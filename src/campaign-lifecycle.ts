@@ -35,6 +35,7 @@ export interface CampaignLifecycleContext {
   closeTownUi: () => void;
   persistChar: (finished: boolean, clearedDifficulty?: number) => Promise<boolean>;
   saveRecord?: (rec: CampaignRecord) => Promise<unknown>;
+  suppressAutosave?: () => void;
 }
 
 export interface CampaignLifecycleController {
@@ -76,6 +77,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       : null;
     crec.progress.node = targetNode.id;
     crec.carry = carry;
+    ctx.suppressAutosave?.();
     await persistRecord(crec);
     await deleteSave(AUTO).catch(() => undefined);
     location.assign(withCharParam(`${nodeUrl(targetNode)}&spawnX=${tp.x}&spawnY=${tp.y}&session=${crec.progress.sessionSeed ?? 1234567}`));
@@ -122,6 +124,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       const carry = extractCarryover(sim, crec.progress, townSeed(1, crec.progress.townVisits + 1), ctx.getSlots());
       crec.progress.node = townNode.id;
       crec.carry = carry;
+      ctx.suppressAutosave?.();
       await persistRecord(crec);
       await deleteSave(AUTO).catch(() => undefined);
       location.assign(withCharParam(`${nodeUrl(townNode)}&tpReturn=1`));
@@ -172,6 +175,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
             : null;
           crec.progress.node = targetNode.id;
           crec.carry = carry;
+          ctx.suppressAutosave?.();
           await persistRecord(crec);
           await deleteSave(AUTO).catch(() => undefined);
           const url = withCharParam(`${nodeUrl(targetNode)}&session=${crec.progress.sessionSeed ?? 1234567}`);
@@ -214,6 +218,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
         }
         crec.progress.node = targetNode.id;
         crec.carry = carry;
+        ctx.suppressAutosave?.();
         await persistRecord(crec);
         await deleteSave(AUTO).catch(() => undefined);
         const url = withCharParam(`${nodeUrl(targetNode)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}&session=${crec.progress.sessionSeed ?? 1234567}`);
@@ -228,12 +233,14 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
   async function saveAndExit(): Promise<void> {
     if (ctx.getOutcome()) return;
     ctx.setUserPause(true);
+    ctx.suppressAutosave?.();
     ctx.toast('💾 Saving character & exiting... Returning to Town Hub...');
     ctx.closeAllOverlays();
 
     const campaign = ctx.getCampaign();
     const crec = ctx.getCrec();
     const sim = ctx.getSim();
+    await ctx.persistChar(false).catch(() => false);
     if (campaign && crec) {
       const carry = sim.hero
         ? extractCarryover(sim, crec.progress, townSeed(1, crec.progress.townVisits + 1), ctx.getSlots())
@@ -241,9 +248,9 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       const updated = saveAndExitRecord(campaign, crec, carry);
       ctx.setCrec(updated);
       await persistRecord(updated);
-      await deleteSave(AUTO).catch(() => undefined);
     }
-    location.assign('./');
+    await deleteSave(AUTO).catch(() => undefined);
+    location.assign('./?menu=hub');
   }
 
   async function endNode(win: boolean, text: string, dest: 'town' | 'map' = 'map'): Promise<void> {
@@ -285,6 +292,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       };
     }
     ctx.setCrec(crec);
+    ctx.suppressAutosave?.();
     await persistRecord(crec);
     await deleteSave(AUTO).catch(() => undefined);
     if (canGoTown && townNode) {
@@ -307,6 +315,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       await ctx.persistChar(false).catch(() => false);
       const crec = afterTown(campaign, crec0, campaignId, carry);
       ctx.setCrec(crec);
+      ctx.suppressAutosave?.();
       await persistRecord(crec);
       await deleteSave(AUTO).catch(() => undefined);
     }

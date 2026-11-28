@@ -5239,6 +5239,7 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
 /* In-world screen-edge quest compass indicator */
 #quest-compass {
   position: fixed;
+  bottom: auto;
   z-index: 28;
   transform: translate(-50%, -50%);
   display: inline-flex;

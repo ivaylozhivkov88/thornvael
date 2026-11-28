@@ -82,4 +82,22 @@ describe('quest progress', () => {
 
     expect(new SteppedQuestAdapter(defs, stored.progress.quests).isTaken(quest.id)).toBe(true);
   });
+
+  it('Save & Exit from Act 1 wilderness preserves progress, rotates sessionSeed, and Continue respawns in Town', () => {
+    const rec = newRecord(camp, { cls: 1, female: true }, 1);
+    rec.progress.node = 'm01-blood-at-the-ford';
+    const carry = carryFor(rec, 420);
+    carry.hero.xp = 1500;
+    carry.hero.level = 3;
+
+    const saved = saveAndExitRecord(camp, rec, carry);
+    expect(saved.progress.node).toBe('town-thornwick');
+    expect(saved.progress.sessionSeed).not.toBe(rec.progress.sessionSeed);
+    expect(saved.progress.waypoints).toContain('town-thornwick');
+    expect(saved.carry?.gold).toBe(420);
+    expect(saved.carry?.hero.xp).toBe(1500);
+    expect(saved.carry?.hero.level).toBe(3);
+    expect(saved.carry?.mercs[0].hpPct).toBe(100);
+    expect(resumeCampaignUrl(camp, saved)).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford&spawnX=14&spawnY=14');
+  });
 });

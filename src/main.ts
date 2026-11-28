@@ -152,7 +152,12 @@ let resumed: { save: SaveFile; game: MissionGame } | null = null;
 if (loadId && !crowd && !stress && !battle) {
   try {
     const save = await getSave(loadId);
-    if (!save) throw new Error(`"${loadId}" is empty.`);
+    if (!save) {
+      if (loadId === 'auto') {
+        location.replace('./?menu=hub');
+      }
+      throw new Error(`"${loadId}" is empty.`);
+    }
     resumed = { save, game: resumeSave(save) };
     loadedMission = resumed.game.loaded;
   } catch (e) {
@@ -708,6 +713,7 @@ const campaignLifecycle = createCampaignLifecycle({
   closeTownUi: () => townUi.close(),
   persistChar,
   saveRecord: () => saveRecord(),
+  suppressAutosave: () => { autosaveSuppressed = true; },
 });
 
 const { castTownPortal, triggerWaypointTravel, transitionToZone, saveAndExit, endNode, toMap } = campaignLifecycle;
@@ -2339,14 +2345,15 @@ d2rActionBarUi = new D2RActionBarUi(gamepadController, (slotIdx) => {
   skillAssignmentModal.open(slotIdx);
 });
 let lastAutosave = 0;
+let autosaveSuppressed = false;
 function autosave(): void {
-  if (townUi.open || heroUi.creating || sim.tick === lastAutosave) return;
+  if (autosaveSuppressed || townUi.open || heroUi.creating || sim.tick === lastAutosave) return;
   lastAutosave = sim.tick;
   void saveUi.autosave();
 }
 setInterval(() => {
-  if (!hidden && !userPause && sim.tick - lastAutosave >= 60 * TICKS_PER_SECOND) autosave();
-}, 5000);
+  if (!hidden && !userPause && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND) autosave();
+}, 3000);
 function preloadKnownSpellAudio(): void {
   const hero = sim.hero;
   if (!hero) return;
@@ -3440,8 +3447,11 @@ function frame(): void {
         compassEl = btn;
       }
       const distTiles = Math.max(1, Math.round(arrow.distancePx / (32 * renderer.zoom)));
+      const hudCenter = document.querySelector('#gothic-hud .hud-center, .gothic-hud .hud-center') as HTMLElement | null;
+      const hudTop = hudCenter ? hudCenter.getBoundingClientRect().top : renderer.viewH - 130;
+      const maxCompassY = Math.min(renderer.viewH - 156, hudTop - 24);
       const clampedX = Math.max(110, Math.min(renderer.viewW - 110, arrow.screenX));
-      const clampedY = Math.max(78, Math.min(renderer.viewH - 125, arrow.screenY));
+      const clampedY = Math.max(78, Math.min(maxCompassY, arrow.screenY));
       compassEl.style.left = `${Math.round(clampedX)}px`;
       compassEl.style.top = `${Math.round(clampedY)}px`;
       const arrowSpan = compassEl.querySelector('.qc-arrow') as HTMLElement | null;
