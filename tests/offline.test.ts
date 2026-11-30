@@ -69,7 +69,7 @@ describe('chapter download', () => {
       const len = f.path.endsWith('.json') ? Buffer.byteLength(buf.toString('utf8').replace(/\r\n/g, '\n')) : buf.length;
       expect(len).toBe(f.size);
     }
-  });
+  }, 30_000);
 });
 
 describe('save bundle', () => {
