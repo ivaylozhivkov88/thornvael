@@ -94,6 +94,22 @@ describe('towns', () => {
     expect(Math.abs(sim.x[merc.unit] / FP - (dx + 4.5))).toBeLessThan(1);
   });
 
+  it('at most one mercenary can be hired at a time', () => {
+    const { sim } = game();
+    steps(sim, 2);
+    const mercs = sim.towns[0].def.mercs!;
+    if (mercs.length < 2) return;
+    sim.cb.gold[0] = 2000;
+    at(sim, Role.Tavern);
+    sim.now(cmd('enter', Role.Tavern));
+    sim.now(cmd('hire', 0));
+    expect(sim.hidden[mercs[0].unit]).toBe(0);
+    const goldAfterFirst = sim.cb.gold[0];
+    sim.now(cmd('hire', 1));
+    expect(sim.hidden[mercs[1].unit]).toBe(1);
+    expect(sim.cb.gold[0]).toBe(goldAfterFirst);
+  });
+
   it('a fallen mercenary is raised at the tavern for 60% of the hire fee', () => {
     const { sim } = game();
     steps(sim, 2);

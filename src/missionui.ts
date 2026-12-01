@@ -1267,7 +1267,8 @@ export class MissionUi {
   /** Evaluates live quest progress directly from the simulation state */
   private evaluateQuestDossier(sim: Sim | null): QuestDossier {
     const st = sim?.script?.st;
-    const isFordMap = this.doc.name.toLowerCase().includes('ford') || this.doc.name.toLowerCase().includes('blood');
+    const isMultiZone = Boolean(this.doc.zones && this.doc.zones.length > 1);
+    const isFordMap = !isMultiZone && (this.doc.name.toLowerCase().includes('ford') || this.doc.name.toLowerCase().includes('blood'));
 
     if (isFordMap) {
       // Build objectives from doc.text if present, ensuring live tracking from st.sub
@@ -1281,6 +1282,7 @@ export class MissionUi {
       ];
       if (st) {
         for (let i = 0; i < 16 && this.doc.text[`obj.${i}`] !== undefined; i++) {
+          if (i > 0 && st.sub[i] === 0) continue; // only show accepted/activated objectives
           const text = this.doc.text[`obj.${i}`];
           const isCompleted = st.sub[i] === 2;
           const kindSpec = (this.doc.text[`obj.${i}.kind`] ?? '').toLowerCase();
@@ -1386,6 +1388,29 @@ export class MissionUi {
     const genericObjs: QuestObjective[] = [];
     const hunt = sim ? zoneHunt(this.doc, (i) => sim.cb.hp[i] > 0, (i) => [sim.x[i] / FP, sim.y[i] / FP]) : null;
     if (hunt) genericObjs.push(hunt);
+    if (sim) {
+      for (const [qi, tq] of sim.town.quests.entries()) {
+        const label = `Town Contract (${tq.reward}g)`;
+        genericObjs.push({
+          id: `town-quest-${qi}`,
+          text: label,
+          completed: false,
+          current: 0,
+          total: 1,
+          optional: true,
+        });
+      }
+    }
+    for (const sq of this.host.takenQuests?.() ?? []) {
+      genericObjs.push({
+        id: `taken-${sq.id}`,
+        text: sq.task ? `${sq.title}: ${sq.task}` : sq.title,
+        completed: sq.completed,
+        current: sq.completed ? 1 : 0,
+        total: 1,
+        optional: true,
+      });
+    }
     if (st && !hunt) {
       for (let i = 0; i < 16 && this.doc.text[`obj.${i}`] !== undefined; i++) {
         const text = this.doc.text[`obj.${i}`];

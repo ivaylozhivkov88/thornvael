@@ -768,9 +768,10 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       const m = rt.def.mercs?.[v];
       if (!m || sim.hidden[m.unit] === 0 || sim.cb.hp[m.unit] <= 0) return;
       const fee = mercPrice(sim, m.price);
-      // At most 3 hired mercenaries, one of each kind.
-      const mine = (rt.def.mercs ?? []).filter((o) => o !== m && sim.hidden[o.unit] === 0 && sim.cb.hp[o.unit] > 0);
-      if (mine.length >= 3 || mine.some((o) => sim.cb.kind[o.unit] === sim.cb.kind[m.unit])) {
+      // At most 1 hired mercenary at a time (Hero + 1 Mercenary).
+      const activeMercs = (rt.def.mercs ?? []).filter((o) => o !== m && sim.hidden[o.unit] === 0 && sim.cb.hp[o.unit] > 0);
+      const carriedMercs = (st.mercenaries ?? []).filter((rec) => !rec.fallen && rec.unitId !== m.unit && sim.hidden[rec.unitId] === 0 && sim.cb.hp[rec.unitId] > 0);
+      if (activeMercs.length >= 1 || carriedMercs.length >= 1) {
         refuse(sim, Why.Busy);
         return;
       }
@@ -797,6 +798,11 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
     case 'revive': {
       const m = rt.def.mercs?.[v];
       if (!m || sim.hidden[m.unit] !== 0 || sim.cb.hp[m.unit] > 0) return;
+      const activeMercs = (rt.def.mercs ?? []).filter((o) => o !== m && sim.hidden[o.unit] === 0 && sim.cb.hp[o.unit] > 0);
+      if (activeMercs.length >= 1) {
+        refuse(sim, Why.Busy);
+        return;
+      }
       const fee = reviveFee(mercPrice(sim, m.price));
       if (fee > gold[0]) {
         refuse(sim, Why.Gold);

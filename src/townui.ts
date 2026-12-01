@@ -922,15 +922,16 @@ export class TownUi {
     const mercPanel = el('section', 'merc-panel');
     mercPanel.append(el('h3', '', S.town.mercs));
     const ml = el('div', 'items');
+    const activeMerc = (def.mercs ?? []).some((o) => sim.hidden[o.unit] === 0 && sim.cb.hp[o.unit] > 0);
     for (const [k, m] of (def.mercs ?? []).entries()) {
       const free = sim.hidden[m.unit] === 1 && sim.cb.hp[m.unit] > 0;
       const fallen = sim.hidden[m.unit] === 0 && sim.cb.hp[m.unit] <= 0;
       const b = button(DEFS[sim.cb.kind[m.unit]].name, () => {
         this.mercIndex = k;
         this.render();
-      }, free ? `${S.town.hire}: ${mercPrice(sim, m.price)} ${S.town.gold.toLowerCase()}` : fallen ? `${S.town.revive}: ${reviveFee(mercPrice(sim, m.price))} ${S.town.gold.toLowerCase()}` : S.town.hired);
+      }, free ? (activeMerc ? '1/1 Max' : `${S.town.hire}: ${mercPrice(sim, m.price)} ${S.town.gold.toLowerCase()}`) : fallen ? `${S.town.revive}: ${reviveFee(mercPrice(sim, m.price))} ${S.town.gold.toLowerCase()}` : S.town.hired);
       b.setAttribute('aria-pressed', String(k === this.mercIndex));
-      if (free && mercPrice(sim, m.price) > sim.cb.gold[0]) b.classList.add('no');
+      if (free && (activeMerc || mercPrice(sim, m.price) > sim.cb.gold[0])) b.classList.add('no');
       ml.append(b);
     }
     const controls = el('div', 'tavern-controls');
@@ -956,16 +957,17 @@ export class TownUi {
       mercPanel.append(el('h3', '', data.name), stats);
       const free = sim.hidden[chosen.unit] === 1 && sim.cb.hp[chosen.unit] > 0;
       const fallen = sim.hidden[chosen.unit] === 0 && sim.cb.hp[chosen.unit] <= 0;
+      const blockedByCap = (free || fallen) && activeMerc;
       const mercCost = fallen ? reviveFee(mercPrice(sim, chosen.price)) : mercPrice(sim, chosen.price);
-      const hire = button(free ? S.town.hire : fallen ? S.town.revive : S.town.hired, () => {
+      const hire = button(blockedByCap ? 'Max 1 Mercenary' : free ? S.town.hire : fallen ? S.town.revive : S.town.hired, () => {
         this.cmd(fallen ? 'revive' : 'hire', this.mercIndex);
         const hired = sim.hidden[chosen.unit] === 0 && sim.cb.hp[chosen.unit] > 0;
         this.setMood(hired ? 1 : 2);
         if (hired) playTraderBark('guildmaster', 'buy');
         this.ctx.changed();
         this.render();
-      }, String(mercCost));
-      hire.disabled = !free && !fallen;
+      }, blockedByCap ? '1/1' : String(mercCost));
+      hire.disabled = (!free && !fallen) || blockedByCap;
       controls.append(hire);
     }
     controls.append(button('📜 Rumors & Lore', () => this.openLoreDialogue('tavern')), button(S.town.leave, () => this.close()));
