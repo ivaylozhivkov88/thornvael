@@ -621,7 +621,7 @@ body.town-open :is(#objectives, .gothic-hud-tracker, #minimap, #btn-minimap-togg
     right: auto;
     bottom: calc(56px + env(safe-area-inset-bottom));
     top: calc(12px + env(safe-area-inset-top));
-    width: min(450px, 46vw);
+    width: min(425px, 30vw);
     max-height: calc(100dvh - 72px);
     transform: none;
     margin: 0;
@@ -631,7 +631,7 @@ body.town-open :is(#objectives, .gothic-hud-tracker, #minimap, #btn-minimap-togg
     left: auto;
     bottom: calc(56px + env(safe-area-inset-bottom));
     top: calc(12px + env(safe-area-inset-top));
-    width: min(530px, 48vw);
+    width: min(500px, 36vw);
     max-height: calc(100dvh - 72px);
     transform: none;
     margin: 0;
@@ -5269,3 +5269,10 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
 #quest-compass[hidden] { display: none; }
 #quest-compass .qc-arrow { display: inline-block; font-size: 14px; color: #ffd700; line-height: 1; }
 #quest-compass .qc-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* Short phone landscape: smaller stick that clears the squad bar and the hero portrait. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .virtual-stick-container { width: 64px; height: 64px; bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .virtual-stick-ring { width: 40px; height: 40px; }
+  .virtual-stick-thumb { width: 32px; height: 32px; }
+}

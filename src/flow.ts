@@ -1,3 +1,4 @@
+import { migrateFlags } from './campaign-flags';
 import { actOf, completeNode, newProgress, nextSessionSeed, nodeOf, townNodeForAct, visitTown, type Campaign, type CampaignNode, type CampaignProgress } from './campaign';
 import type { CarryoverState } from './carryover';
 
@@ -34,7 +35,7 @@ export function newRecord(c: Campaign, pick: HeroPick, difficulty: number): Camp
 export function parseRecord(raw: unknown): CampaignRecord | null {
   const r = raw as CampaignRecord | null;
   if (!r || r.v !== 1 || !r.progress || !Array.isArray(r.progress.unlocked) || !r.hero) return null;
-  return r;
+  return { ...r, progress: migrateFlags(r.progress) };
 }
 
 /** The page address that starts a node: the engine reads `mission` for the map and `campaign` for the node. */

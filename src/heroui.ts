@@ -964,7 +964,7 @@ export class HeroUi {
     this.charHead.replaceChildren();
     const titleWrap = el('div', 'sheet-head-title-wrap');
     const title = el('h2', 'sheet-title', 'Character Stats');
-    const info = el('span', 'hero-sub-meta', `${S.hero.classes[h.cls]}, ${S.hero.sexes[h.female ? 1 : 0].toLowerCase()} · ${DIFF_NAMES[h.diff]}`);
+    const info = el('span', 'hero-sub-meta', `${S.hero.classNames[h.cls]}, ${S.hero.sexes[h.female ? 1 : 0].toLowerCase()} · ${DIFF_NAMES[h.diff]}`);
     titleWrap.append(title, info);
     const actionsWrap = el('div', 'sheet-head-actions');
     const codex = button('🏆 Codex', 'codex', () => this.codexUi.toggle());
@@ -1050,7 +1050,7 @@ export class HeroUi {
 
     const levelWrap = el('div', 'hero-level-wrap');
     const levelTitle = el('div', 'hero-level-title');
-    levelTitle.innerHTML = `<span class="hl-class">${S.hero.classes[h.cls]}</span> · <span class="hl-title">${S.hero.sexes[h.female ? 1 : 0]}</span> · <span class="hl-badge">Level ${heroLevel}</span> <span class="hl-pct">${xpCur}/${xpMax} XP (${overallProgressPct}%)${h.statPoints ? ` · <b class="hl-stat-pts">+${h.statPoints} Stat Points</b>` : ''}</span>`;
+    levelTitle.innerHTML = `<span class="hl-class">${S.hero.classNames[h.cls]}</span> · <span class="hl-title">${S.hero.sexes[h.female ? 1 : 0]}</span> · <span class="hl-badge">Level ${heroLevel}</span> <span class="hl-pct">${xpCur}/${xpMax} XP (${overallProgressPct}%)${h.statPoints ? ` · <b class="hl-stat-pts">+${h.statPoints} Stat Points</b>` : ''}</span>`;
 
     const goldProgressBar = el('div', 'hero-gold-progress-bar');
     const goldProgressFill = el('div', 'gold-progress-fill');
@@ -1337,8 +1337,43 @@ export class HeroUi {
     if (set) {
       slots.classList.add('with-doll');
       const art = el('div', 'hero-figure hero-doll');
+      art.dataset.equipmentTarget = 'doll';
       art.append(wornDoll(set, (slot) => (h.eq[slot] >= 0 ? (getItemDef(h.eq[slot]) ?? undefined) : undefined), import.meta.env.BASE_URL));
-      for (const o of art.querySelectorAll<HTMLElement>('[data-layer]')) o.dataset.item = String(h.eq[Number(o.dataset.layer)]);
+      for (const o of art.querySelectorAll<HTMLElement>('[data-layer]')) {
+        const eqSlot = Number(o.dataset.layer);
+        const eqItem = h.eq[eqSlot];
+        o.dataset.item = String(eqItem);
+        if (eqItem >= 0) {
+          o.dataset.source = `eq/${eqSlot}/${eqItem}`;
+          o.style.cursor = 'grab';
+          o.addEventListener('pointerenter', (e) => {
+            if ((e as PointerEvent).pointerType !== 'touch') this.showCardTooltip(eqItem, o);
+          });
+          o.addEventListener('pointerleave', () => this.hideCardTooltip());
+          o.oncontextmenu = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const intent = this.intent({ from: 'eq', item: eqItem, slot: eqSlot });
+            if (intent) {
+              playPickupRustle();
+              this.submit(intent);
+            }
+          };
+        }
+      }
+      art.onclick = () => {
+        if (this.sel && this.sel.from === 'inv') {
+          const intent = this.intent(this.sel);
+          const preview = intent ? this.preview(intent) : null;
+          if (intent && preview && preview.target.startsWith('eq') && !preview.why) {
+            const def = getItemDef(this.sel.item);
+            const isMetal = def ? (def.tier >= 3 || /sword|blade|iron|steel|plate|mail|shield|helm/i.test(def.name)) : true;
+            playEquipSfx(isMetal);
+            this.sel = null;
+            this.submit(intent);
+          }
+        }
+      };
       slots.append(art);
     } else slots.append(figure(h));
     for (let s = 0; s < SLOT_COUNT; s++) {

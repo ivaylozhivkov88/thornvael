@@ -180,7 +180,9 @@ export class PaperdollController {
     const target = this.targetAt(e);
     drag.target?.removeAttribute('data-drop-state');
     drag.target = target;
-    const matches = target?.dataset.equipmentTarget === preview.target;
+    const matches =
+      target?.dataset.equipmentTarget === preview.target ||
+      (target?.dataset.equipmentTarget === 'doll' && preview.target.startsWith('eq'));
     if (target) target.dataset.dropState = matches && !preview.why ? 'valid' : 'invalid';
     this.host.feedback.textContent = preview.why ? WHY_TEXT[preview.why]
       : !matches ? S.hero.invalidEquipmentTarget
@@ -219,7 +221,10 @@ export class PaperdollController {
     const preview = drag.ghost && this.preview(drag.intent);
     const target = drag.ghost && this.targetAt(e);
     this.cancelDrag();
-    if (preview && target?.dataset.equipmentTarget === preview.target && !preview.why) {
+    const targetMatches =
+      target?.dataset.equipmentTarget === preview?.target ||
+      (target?.dataset.equipmentTarget === 'doll' && Boolean(preview?.target.startsWith('eq')));
+    if (preview && targetMatches && !preview.why) {
       const def = getItemDef(drag.intent.source.item);
       const isMetal = def ? (def.tier >= 3 || /sword|blade|iron|steel|plate|mail|shield|helm/i.test(def.name)) : true;
       playEquipSfx(isMetal);

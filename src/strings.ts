@@ -166,6 +166,7 @@ export const S = {
     createTitle: 'Create your hero',
     cls: 'Class',
     classes: ['Warrior', 'Mage'],
+    classNames: ['Warrior', 'Mage', 'Archer', 'Necromancer'], // every hero class id; `classes` is only what the creation sheet offers
     classTips: ['Strong and tough: high Body, heavy gear, Healing to start.', 'Frail but wise: high Mind, many spells, Fire Bolt, Frost Bolt and Healing to start.'],
     sex: 'Sex',
     sexes: ['Male', 'Female'],

@@ -31,7 +31,7 @@ export function getUnitPlateData(sim: Sim, i: number): UnitPlateData {
   if (isMine) {
     let name = 'Ally';
     if (isHero || kind === Kind.Hero) {
-      name = sim.hero ? (sim.hero.cls ? 'Battle Mage' : 'Warrior') : 'Hero';
+      name = sim.hero ? (['Warrior', 'Battle Mage', 'Archer', 'Necromancer'][sim.hero.cls] ?? 'Warrior') : 'Hero';
     } else if (kind === Kind.Archer) {
       name = 'Rogue Archer';
     } else if (kind === Kind.Golem) {

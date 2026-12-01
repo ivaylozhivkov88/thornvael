@@ -49,6 +49,8 @@ export interface CampaignProgress {
   sessionSeed?: number; // current session seed; rotates on every Save & Exit!
   townPortal?: TownPortalRecord | null;
   storyFlags?: StoryFlags;
+  flags?: Record<string, boolean | string | number>; // campaign flag registry (src/campaign-flags.ts), readable in every act
+  flagsV?: number;
   quests?: unknown; // stepped quest save (src/sidequests.ts); a new visit to a map restores it
 }
 
@@ -73,6 +75,8 @@ export function newProgress(c: Campaign, difficulty: number): CampaignProgress {
     sessionSeed: 1234567,
     townPortal: null,
     storyFlags: { ...DEFAULT_STORY_FLAGS },
+    flags: {},
+    flagsV: 1,
   };
 }
 
@@ -112,7 +116,9 @@ export function completeNode(c: Campaign, p: CampaignProgress, id: string, branc
   } else if (id === 'm35-burning-harbor') {
     storyFlags.allEvacuationShipsSailed = true;
   }
-  return { ...p, unlocked, completed, node: id, storyFlags };
+  const flags: Record<string, boolean | string | number> = { ...(p.flags ?? {}) };
+  for (const [k, v] of Object.entries(storyFlags)) if (v) flags[k] = v as boolean | string;
+  return { ...p, unlocked, completed, node: id, storyFlags, flags, flagsV: 1 };
 }
 
 /** Leaving a town: counts the visit (the shop and tavern refresh from this number). */

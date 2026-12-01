@@ -1984,7 +1984,7 @@ const saveUi = new SaveUi({
       ui: { cam: [renderer.camX, renderer.camY, renderer.zoom], groups: Array.from({ length: GROUP_COUNT + 1 }, (_, n) => [...groups.get(n)]), slots: [...slots], selected: [...selected] },
     };
   },
-  label: () => `${loadedMission?.doc.name ?? S.title}, ${sim.hero ? S.hero.classes[sim.hero.cls] : ''}, ${Math.floor(sim.tick / TICKS_PER_SECOND / 60)} min`,
+  label: () => `${loadedMission?.doc.name ?? S.title}, ${sim.hero ? S.hero.classNames[sim.hero.cls] : ''}, ${Math.floor(sim.tick / TICKS_PER_SECOND / 60)} min`,
   toast,
   onOpen: () => {
     if (!bookEl.hidden) closeBook();

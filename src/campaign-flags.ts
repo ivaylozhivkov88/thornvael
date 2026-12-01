@@ -1,0 +1,52 @@
+// Campaign-wide flag registry (plan-14 item 3, GAP-04): choices made in one act stay readable in every later act.
+// Stored in CampaignProgress.flags; parseRecord migrates older saves from storyFlags and the stepped-quest save.
+import type { CampaignProgress } from './campaign';
+
+export type FlagValue = boolean | string | number;
+export const FLAGS_VERSION = 1;
+
+export interface FlagDef { act: 1 | 2 | 3 | 4; note: string }
+
+/** Known campaign flags. Quest step flags (sets_flag / reward.flag) are free-form and need no entry here. */
+export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
+  hasMorvessaRing: { act: 1, note: 'Took the ring from the Undervault.' },
+  sparedRavenwatchTraitor: { act: 1, note: 'Spared the traitor at Ravenwatch.' },
+  donatedGalleryFourSilver: { act: 1, note: 'Paid the gallery toll in silver.' },
+  returnedVelenMedallion: { act: 1, note: 'Returned the medallion to its family.' },
+  canceledTobinsLien: { act: 1, note: 'Cancelled the lien on the farm.' },
+  cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
+  evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
+  redeemedThirdDynastyDebt: { act: 2, note: 'Redeemed the old dynasty debt.' },
+  rescuedTidalShipwrights: { act: 3, note: 'Rescued the tidal shipwrights.' },
+  executedMutineerCaptain: { act: 3, note: 'Executed the mutineer captain.' },
+  allEvacuationShipsSailed: { act: 3, note: 'Every evacuation ship sailed.' },
+  chosenBranch: { act: 4, note: 'Final branch: order or ember.' },
+};
+
+export const getFlag = (p: Pick<CampaignProgress, 'flags'>, id: string): FlagValue | undefined => p.flags?.[id];
+export const hasFlag = (p: Pick<CampaignProgress, 'flags'>, id: string): boolean => {
+  const v = p.flags?.[id];
+  return v !== undefined && v !== false && v !== '' && v !== 0;
+};
+
+/** Pure setter: returns a new progress object. */
+export function setFlag(p: CampaignProgress, id: string, value: FlagValue = true): CampaignProgress {
+  return { ...p, flags: { ...(p.flags ?? {}), [id]: value }, flagsV: FLAGS_VERSION };
+}
+
+/** Copies truthy flags of a stepped-quest runtime (Record<string, boolean>) into the registry. */
+export function mergeQuestFlags(p: CampaignProgress, questFlags: Readonly<Record<string, boolean>>): CampaignProgress {
+  let out = p;
+  for (const [k, v] of Object.entries(questFlags)) if (v && !hasFlag(out, k)) out = setFlag(out, k, true);
+  return out;
+}
+
+/** Brings any older progress record to the current flag shape. Idempotent; never drops a flag that is already set. */
+export function migrateFlags(p: CampaignProgress): CampaignProgress {
+  if (p.flagsV === FLAGS_VERSION && p.flags) return p;
+  const flags: Record<string, FlagValue> = { ...(p.flags ?? {}) };
+  for (const [k, v] of Object.entries(p.storyFlags ?? {})) if (v && flags[k] === undefined) flags[k] = v as FlagValue;
+  const q = p.quests as { flags?: Record<string, boolean> } | null | undefined;
+  for (const [k, v] of Object.entries(q?.flags ?? {})) if (v && flags[k] === undefined) flags[k] = true;
+  return { ...p, flags, flagsV: FLAGS_VERSION };
+}

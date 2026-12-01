@@ -474,7 +474,7 @@ export class TownUi {
     figure.style.cursor = 'pointer';
     const image = el('img');
     image.src = `${import.meta.env.BASE_URL}townart/frame-hero-${sim.hero!.cls ? 'mage' : 'warrior'}.jpg`;
-    image.alt = S.hero.classes[sim.hero!.cls];
+    image.alt = S.hero.classNames[sim.hero!.cls];
     const h = sim.hero!;
     const trySlot = this.tryOn >= 0 ? (getItemDef(this.tryOn)?.slot ?? -1) : -1;
     const doll = el('div', 'doll-badges');
@@ -514,7 +514,7 @@ export class TownUi {
         return item >= 0 ? (getItemDef(item) ?? undefined) : undefined;
       }, import.meta.env.BASE_URL);
     }
-    const captionText = this.tryOn >= 0 ? `[Preview] ${getItemDef(this.tryOn)?.name ?? ''}` : S.hero.classes[sim.hero!.cls];
+    const captionText = this.tryOn >= 0 ? `[Preview] ${getItemDef(this.tryOn)?.name ?? ''}` : S.hero.classNames[sim.hero!.cls];
     figure.append(art, doll, el('figcaption', '', captionText));
     figure.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('.doll-badges')) return;

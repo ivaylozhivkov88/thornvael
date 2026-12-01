@@ -1,0 +1,12 @@
+mission,name,w,h,enemy_units,neutral_units,gold_scripted,items_scripted,xp_scripted
+m01,Blood at the Ford,640,480,115,0,550,0,0
+m02,Whispers in the Fen,80,56,20,0,150,1,0
+m03,Nightfall at Ravenwatch,72,56,25,0,350,0,0
+m04,The Sunken Sanctum,64,64,15,0,450,0,0
+m05,Lantern Passage,64,64,12,1,250,0,0
+m06,Greywood Supply,64,64,13,0,560,1,0
+m07,Split Vanguard,64,64,14,0,400,0,0
+m08,Alder Bridge,64,64,14,0,400,0,0
+m09,Ironhide Hunt,64,64,14,0,400,0,0
+m10,Undervault Links,64,64,15,0,500,0,0
+m11,Ashbrook Retreat,96,96,21,0,600,0,0

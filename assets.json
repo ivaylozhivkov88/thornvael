@@ -21059,6 +21059,150 @@
       "license": "own",
       "source": "Gemini / .planning/gemini-results/doll-layers/",
       "note": "Paperdoll equipment layer"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_bellows.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.bellows for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_carter.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.carter for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_cooper.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.cooper for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_fenwick.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.fenwick for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_fisher.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.fisher for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_garrick.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.garrick for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_gate_e1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.gate_e1 for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_gate_e2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.gate_e2 for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_gate_n1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.gate_n1 for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_gate_n2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.gate_n2 for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_grave.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.grave for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_hobb.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.hobb for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_hound.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.hound for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_marta.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.marta for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_scribe.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.scribe for Thornwick Market"
+    },
+    {
+      "path": "public/audio/voices/map__thornwick_market__npc_tanner.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Map NPC dialogue npc.tanner for Thornwick Market"
+    },
+    {
+      "path": "public/itemicons/mint-toll-ledger.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/sealed-courier-tube.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/customs-wardens-seal.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/copper-grounding-ring.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/alder-flatbow.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/watchmans-arming-sword.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/flintbound-cuirass.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
+    },
+    {
+      "path": "public/itemicons/leaden-parish-amulet.png",
+      "license": "own",
+      "source": "Canva generate-image (AI), see public/itemicons/PROVENANCE-act1-chronicle.md",
+      "note": "Act I chronicle item icon, not yet in game data"
     }
   ],
   "townart/portrait-necromancer.png": {

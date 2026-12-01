@@ -104,9 +104,9 @@
 
 .sheet.town--shop .trade-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.65fr) minmax(0, .85fr);
-  grid-template-areas: "stock scene actions" "stock tray portrait" "pack pack pack" "details details details";
-  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas: "stock scene portrait" "stock tray portrait" "pack actions portrait" "details details details";
+  grid-template-rows: minmax(220px, 1.1fr) auto auto auto;
   flex: 1 1 auto;
   min-height: 0;
   gap: 10px;
@@ -503,7 +503,7 @@
     right: auto;
     bottom: calc(56px + env(safe-area-inset-bottom));
     top: calc(12px + env(safe-area-inset-top));
-    width: min(450px, 46vw);
+    width: min(425px, 30vw);
     max-height: calc(100dvh - 72px);
     border-radius: 8px;
     border-bottom: 1px solid #785328;
@@ -514,7 +514,7 @@
     left: auto;
     bottom: calc(56px + env(safe-area-inset-bottom));
     top: calc(12px + env(safe-area-inset-top));
-    width: min(530px, 48vw);
+    width: min(500px, 36vw);
     max-height: calc(100dvh - 72px);
     border-radius: 8px;
     border-bottom: 1px solid #785328;
@@ -526,8 +526,22 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+@media (min-width: 651px) and (min-height: 520px) {
+  #sheet {
+    width: min(980px, 96vw);
+    max-height: 94dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  #sheet > #sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
 }
 #sheet .hero-gear-panel {
   min-width: 0;
@@ -657,8 +671,8 @@
 #sheet .hero-drag-handle { display: none !important; }
 #sheet .hero-pack-grid {
   display: grid;
-  grid-template-columns: repeat(4, 52px);
-  grid-template-rows: repeat(6, 52px);
+  grid-template-columns: repeat(6, 52px);
+  grid-template-rows: repeat(4, 52px);
   gap: 4px;
   justify-content: center;
   padding: 6px;
@@ -2542,37 +2556,50 @@
   font-size: 11px;
 }
 
-/* Performance: no always-on animated blend layers behind the shop and tavern panels. */
-.sheet.town :is(.forge-glow, .hearth-glow, .anvil-spark, .altar-glow, .patron-badge, .merchant-actor) { animation: none !important; }
+/* Performance: keep decorative glow layers disabled, but allow the shopkeeper actor to breathe and gesture. */
+.sheet.town :is(.forge-glow, .hearth-glow, .anvil-spark, .altar-glow, .patron-badge) { animation: none !important; }
 .sheet.town .scene-art :is([class*="glow"], [class*="spark"], [class*="flicker"]) { display: none; }
 .sheet.town--shop .gamble-slot { min-height: 44px; min-width: 44px; background: #2a1e14; color: #d6b37a; border: 1px solid #634320; border-radius: 3px; font-size: 13px; }
 .sheet.town--shop .bill { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
 .sheet.town--shop .bill .neg { color: #ff8a7a; }
 
-/* One-screen shop (desktop): sheet fills the viewport, only the shelf and pack scroll internally. */
-@media (min-width: 641px) and (min-height: 640px) {
-  .sheet.town.town--shop { display: flex; flex-direction: column; overflow: hidden; height: min(760px, calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); scrollbar-gutter: auto; }
+/* One-screen shop (desktop): right third is a full-height paperdoll, left two thirds hold shelf, large animated keeper, tray, pack and all actions. No vertical scroll. */
+@media (min-width: 641px) and (min-height: 520px) {
+  .sheet.town.town--shop { width: min(1500px, 98vw); display: flex; flex-direction: column; overflow: hidden; height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-height: none; scrollbar-gutter: auto; padding: 10px 14px; }
+  .sheet.town.town--shop > .sheet-head { margin-bottom: 6px; padding-bottom: 4px; }
+  .sheet.town.town--shop > :not(.sheet-head):not(.trade-layout) { flex: 0 0 auto; overflow: visible; margin: 0 0 4px; }
+  .sheet.town.town--shop > .trade-layout { flex: 1 1 0; min-height: 0; overflow: hidden; }
   .sheet.town--shop .trade-details { display: none; }
-  .sheet.town--shop .trade-layout { grid-template-areas: "stock scene actions" "stock tray portrait" "pack pack pack"; grid-template-rows: minmax(215px, 1fr) auto auto; }
-  .sheet.town.town--shop .keeper { align-self: stretch; display: flex; flex-direction: column; min-height: 0; }
-  .sheet.town.town--shop .keeper .scene-art { flex: 1 1 0; min-height: 0; aspect-ratio: 4 / 3; width: auto; max-width: 100%; align-self: center; }
-  .sheet.town.town--shop .keeper .say { flex: 0 0 auto; max-height: 3.6em; overflow: hidden; }
+  .sheet.town--shop .trade-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "stock scene portrait" "stock tray portrait" "pack actions portrait";
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .sheet.town.town--shop .keeper { align-self: stretch; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .sheet.town.town--shop .keeper .scene-art { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; }
+  .sheet.town.town--shop .keeper .merchant-actor { left: 6%; width: 88%; height: 96%; bottom: 0; object-fit: contain; object-position: center bottom; }
+  .sheet.town.town--shop .keeper .say { flex: 0 0 auto; max-height: 3.4em; overflow: hidden; }
   .sheet.town--shop .stock-panel { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .sheet.town--shop .stock-panel .scroll-wrap { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
   .sheet.town--shop .stock-panel .scroll-box { max-height: none; height: 100%; min-height: 0; }
-  .sheet.town--shop .grid.shelf .cell { min-height: 70px; }
-  .sheet.town--shop .grid.pack { grid-template-columns: repeat(8, minmax(44px, 1fr)); }
-  .sheet.town--shop .grid.pack .cell { min-height: 64px; }
-  .sheet.town--shop .pack-panel .scroll-box { max-height: 136px; }
-  .sheet.town--shop .trade-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; }
+  .sheet.town--shop .grid.shelf .cell { min-height: 64px; }
+  .sheet.town--shop .grid.pack { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
+  .sheet.town--shop .grid.pack .cell { min-height: 58px; }
+  .sheet.town--shop .pack-panel { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .sheet.town--shop .pack-panel .scroll-wrap { flex: 1 1 0; min-height: 0; }
+  .sheet.town--shop .pack-panel .scroll-box { max-height: 150px; min-height: 0; }
+  .sheet.town--shop .trade-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; align-content: start; }
   .sheet.town--shop .trade-actions .deal-btn { grid-column: 1 / -1; }
-  .sheet.town--shop .trade-actions button, .sheet.town--shop .trade-actions select { min-height: 44px; padding: 4px 6px; font-size: 13px; }
-  .sheet.town.town--shop .hero-portrait { padding: 4px; align-self: stretch; }
-  .sheet.town.town--shop .hero-portrait .doll-stack { height: 96px; }
-  .sheet.town.town--shop .hero-portrait { justify-content: flex-start; }
+  .sheet.town--shop .trade-actions button, .sheet.town--shop .trade-actions select { min-height: 40px; padding: 2px 4px; font-size: 13px; }
+  .sheet.town--shop .trade-tray { align-self: end; min-height: 0; }
+  .sheet.town--shop .tray-sides .tray-side { max-height: none; overflow: hidden; min-height: 60px; }
+  /* paperdoll column */
+  .sheet.town.town--shop .hero-portrait { grid-area: portrait; padding: 6px; align-self: stretch; justify-content: flex-start; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #2b1e14 0%, #140d08 75%, #090604 100%); }
+  .sheet.town.town--shop .hero-portrait .doll-stack { flex: 1 1 0; min-height: 0; height: auto; width: auto; max-width: 100%; }
+  .sheet.town.town--shop .hero-portrait > img { flex: 1 1 0; min-height: 0; height: auto; border-radius: 6px; border: 0; background: transparent; }
   .sheet.town--shop .hero-portrait figcaption { display: none; }
-  .sheet.town--shop .trade-tray { align-self: end; }
-  .sheet.town--shop .tray-sides .tray-side { max-height: none; overflow: visible; min-height: 100px; }
+  .sheet.town--shop .hero-portrait .doll-badges { flex: 0 0 auto; max-height: 76px; }
 }
 .sheet.town--shop .tray-tiles { display: grid; grid-template-columns: repeat(auto-fill, 48px); gap: 5px; }
 .sheet.town--shop .tray-tiles .tray-row { position: relative; width: 48px; height: 48px; min-width: 44px; min-height: 44px; padding: 2px; display: flex; align-items: center; justify-content: center; text-align: center; }
@@ -2580,10 +2607,24 @@
 .sheet.town--shop .tray-n { position: absolute; left: 2px; top: 1px; font-size: 11px; color: var(--town-gold); text-shadow: 0 1px 2px #000; }
 .sheet.town--shop .tray-price { position: absolute; right: 2px; bottom: 1px; font-size: 10px; line-height: 1.1; padding: 0 2px; border-radius: 2px; background: #17120be8; color: var(--town-gold); }
 
-/* painted figure inside the gear board (inventory): slots in two side columns, figure between them */
-#sheet .hero-gear-board.with-doll { grid-template-columns: 52px minmax(0, 170px) 52px; grid-template-rows: repeat(5, 52px); }
-#sheet .hero-figure.hero-doll { grid-area: 1 / 2 / 6 / 3; min-height: 0; opacity: 1; filter: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-#sheet .hero-doll .doll-stack { position: relative; width: 100%; aspect-ratio: 597 / 800; }
+/* painted figure inside the gear board (inventory): slots in two side columns, interactive figure between them */
+#sheet .hero-gear-board.with-doll { grid-template-columns: 52px minmax(180px, 215px) 52px; grid-template-rows: repeat(5, 52px); }
+#sheet .hero-figure.hero-doll {
+  grid-area: 1 / 2 / 6 / 3;
+  min-height: 0;
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #6b4c28;
+  background: radial-gradient(ellipse at 50% 35%, #2b1e14 0%, #140d08 75%, #090604 100%);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+}
+#sheet .hero-doll .doll-stack { position: relative; width: 100%; height: 100%; max-height: 260px; aspect-ratio: 597 / 800; }
 #sheet .hero-doll .doll-stack > img:first-child { display: block; width: 100%; height: 100%; border-radius: 4px; }
 #sheet .hero-doll .doll-layer { position: absolute; }
 #sheet .hero-gear-board.with-doll [data-equipment-target="eq2"] { grid-area: 1 / 1; }
@@ -2599,4 +2640,131 @@
 #sheet .hero-gear-board.with-doll [data-equipment-target="eq5_alt"] { grid-area: 5 / 3; }
 @media (max-height: 500px) {
   #sheet .hero-gear-board.with-doll { grid-template-columns: 48px minmax(0, 150px) 48px; grid-template-rows: repeat(5, 48px); }
+}
+
+/* Paperdoll base art has an opaque flat grey backdrop: fade it into the dark frame instead of showing a grey slab. */
+.doll-stack > img:first-child,
+#sheet .hero-doll .doll-stack > img:first-child {
+  -webkit-mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, #000 58%, transparent 100%);
+}
+.sheet .hero-portrait .doll-stack { background: radial-gradient(ellipse at 50% 40%, #2b1e14 0%, #140d08 75%, #090604 100%); border-color: #6b4c28; }
+/* Small fallback class portrait: no grey oval frame. */
+.sheet:is(.town--shop, .town--tavern) .hero-portrait > img { border: 0; border-radius: 6px; background: transparent; }
+
+/* One-screen tavern (desktop): the sheet itself never scrolls; long lists scroll inside their own panel. */
+@media (min-width: 641px) and (min-height: 520px) {
+  .sheet.town.town--tavern { width: min(1360px, 98vw); display: flex; flex-direction: column; overflow: hidden; height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-height: none; scrollbar-gutter: auto; padding: 10px 14px; }
+  .sheet.town.town--tavern > .sheet-head { margin-bottom: 6px; padding-bottom: 4px; }
+  .sheet.town.town--tavern > :not(.sheet-head):not(.tavern-layout) { flex: 0 0 auto; overflow: visible; margin: 0 0 3px; font-size: 13px; line-height: 1.3; }
+  .sheet.town.town--tavern > .tavern-layout { flex: 1 1 0; min-height: 0; overflow: hidden; }
+  .sheet.town--tavern .tavern-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, .9fr);
+    grid-template-areas: "merc scene portrait" "merc scene controls" "quests quests quests";
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .sheet.town--tavern .merc-panel { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sheet.town--tavern .merc-panel img { max-height: 120px; }
+  .sheet.town--tavern .quest-panel { max-height: 150px; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px; }
+  .sheet.town.town--tavern .keeper { grid-area: scene; align-self: stretch; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .sheet.town.town--tavern .keeper .scene-art { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; }
+  .sheet.town--tavern .hero-portrait { align-self: stretch; justify-content: flex-start; min-height: 0; overflow: hidden; padding: 6px; }
+  .sheet.town--tavern .hero-portrait .doll-stack { flex: 1 1 0; min-height: 0; height: auto; width: auto; max-width: 100%; }
+  .sheet.town--tavern .hero-portrait > img { flex: 1 1 0; min-height: 0; height: auto; }
+  .sheet.town--tavern .hero-portrait figcaption { display: none; }
+}
+
+/* Inventory and stats headers: single line, Close never drops to its own row. */
+:is(#sheet, #char-sheet) > .sheet-head { flex-wrap: nowrap; gap: 6px; }
+:is(#sheet, #char-sheet) > .sheet-head :is(h2, .sheet-title) { min-width: 0; flex: 0 1 auto; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(15px, 1.5vw, 21px); }
+:is(#sheet, #char-sheet) > .sheet-head button { flex: 0 0 auto; padding: 4px 8px; white-space: nowrap; }
+#sheet > .sheet-head .hero-gold-badge { flex: 0 0 auto; white-space: nowrap; font-size: 13px; }
+#sheet > .sheet-head .spacer { flex: 1 1 0; min-width: 0; }
+
+/* Stats (left) and inventory (right) stay narrow so the map remains visible between them; no overlap with the quest tracker. */
+@media (min-width: 901px) {
+  body:has(#char-sheet:not([hidden])) :is(#objectives, .gothic-hud-tracker) { left: calc(min(425px, 30vw) + 28px); }
+}
+
+/* Classic ARPG inventory: equipment board on top, 6x4 pack below, everything on one screen. */
+@media (min-width: 901px) and (min-height: 640px) {
+  #sheet { --inv-cell: clamp(36px, calc((100dvh - 372px) / 9), 56px); }
+  #sheet > #sheet-body { overflow-x: hidden; overflow-y: auto; }
+  #sheet .hero-workspace { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  #sheet .hero-gear-panel { padding: 6px 8px; }
+  #sheet .hero-gear-panel h3 { margin-bottom: 4px; }
+  #sheet .hero-gear-board.with-doll {
+    grid-template-columns: var(--inv-cell) minmax(0, 1fr) var(--inv-cell);
+    grid-template-rows: repeat(5, var(--inv-cell));
+    gap: 4px; padding: 0; justify-content: center; align-content: start; overflow: visible;
+  }
+  #sheet .hero-gear-cell, #sheet .hero-gear-cell > button { width: var(--inv-cell); height: var(--inv-cell); min-width: 0; min-height: 0; }
+  #sheet .hero-gear-board.with-doll .hero-figure.hero-doll { width: 100%; justify-self: center; }
+  #sheet .hero-doll .doll-stack { height: 100%; max-height: none; width: auto; max-width: 100%; margin: 0 auto; border: 0; box-shadow: none; background: transparent; }
+  #sheet .hero-pack-grid { grid-template-columns: repeat(6, var(--inv-cell)); grid-template-rows: repeat(4, var(--inv-cell)); gap: 4px; padding: 4px; }
+  #sheet .hero-pack-empty, #sheet .hero-pack-grid .hero-gear-cell, #sheet .hero-pack-grid .hero-gear-cell > button { width: var(--inv-cell); height: var(--inv-cell); min-width: 0; min-height: 0; }
+}
+
+/* Phone landscape (height <= 500px): inventory with zero body scroll. Equipment board left, 6x4 pack right, cells >= 44px. */
+@media (max-height: 500px) and (orientation: landscape) {
+  body #sheet.sheet { --pc: clamp(44px, min(calc((100dvh - 118px) / 5), calc((100vw - 70px) / 11.8)), 56px); max-height: 100dvh; height: 100dvh; width: 100vw; top: 0; padding: 2px calc(8px + env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); border-radius: 0; }
+  #sheet > .sheet-head { margin: 0; padding: 0 0 2px; min-height: 0; }
+  #sheet > .sheet-head button { min-height: 44px; min-width: 44px; padding: 2px 10px; }
+  #sheet > #sheet-body { overflow: hidden; }
+  #sheet .hero-return { display: none; }
+  #sheet .hero-workspace { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: start; }
+  #sheet .hero-gear-panel { padding: 3px 6px; }
+  #sheet .hero-gear-panel h3 { margin: 0 0 2px; font-size: 12px; line-height: 1.2; }
+  #sheet .hero-gear-board.with-doll { grid-template-columns: var(--pc) calc(var(--pc) * 3.4) var(--pc); grid-template-rows: repeat(5, var(--pc)); gap: 3px; padding: 0; }
+  #sheet .hero-gear-cell, #sheet .hero-gear-cell > button { width: var(--pc); height: var(--pc); min-width: 44px; min-height: 44px; }
+  #sheet .hero-doll .doll-stack { max-height: none; height: 100%; width: auto; max-width: 100%; margin: 0 auto; }
+  #sheet .hero-pack-grid { grid-template-columns: repeat(6, var(--pc)); grid-template-rows: repeat(4, var(--pc)); gap: 3px; padding: 2px; justify-content: center; }
+  #sheet .hero-pack-empty, #sheet .hero-pack-grid .hero-gear-cell, #sheet .hero-pack-grid .hero-gear-cell > button { width: var(--pc); height: var(--pc); min-width: 44px; min-height: 44px; }
+}
+
+/* Phone landscape (height <= 430px): shop and tavern fit 100dvh. Keeper art and paperdoll are dropped; long lists scroll inside their own panel. Touch targets >= 44px. */
+@media (max-height: 430px) and (orientation: landscape) {
+  body .sheet.town:is(.town--shop, .town--tavern) {
+    top: 0; bottom: 0; height: 100dvh; max-height: 100dvh; width: 100vw; border-radius: 0;
+    display: flex; flex-direction: column; overflow: hidden; scrollbar-gutter: auto;
+    padding: 2px calc(8px + env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+  }
+  .sheet.town:is(.town--shop, .town--tavern) > .sheet-head { margin: 0 0 2px; padding: 0; min-height: 0; flex: 0 0 auto; }
+  .sheet.town:is(.town--shop, .town--tavern) > .sheet-head :is(h2, .sheet-title) { font-size: 15px; line-height: 1.2; }
+  .sheet.town:is(.town--shop, .town--tavern) > .sheet-head button { min-height: 44px; min-width: 44px; }
+  .sheet.town:is(.town--shop, .town--tavern) :is(p.muted, .town-hub-ambient, .trade-details) { display: none; }
+  .sheet.town:is(.town--shop, .town--tavern) :is(.keeper, .hero-portrait) { display: none; }
+  .sheet.town--shop > .trade-layout, .sheet.town--tavern > .tavern-layout { flex: 1 1 0; min-height: 0; overflow: hidden; display: grid; gap: 4px 6px; }
+
+  /* shop: shelf | tray + pack | actions */
+  .sheet.town--shop > .trade-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: "stock tray actions" "stock pack actions"; grid-template-rows: auto minmax(0, 1fr); }
+  .sheet.town--shop .stock-panel { grid-area: stock; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 4px 6px; }
+  .sheet.town--shop .stock-panel h3, .sheet.town--shop .pack-panel h3 { margin: 0 0 2px; font-size: 13px; line-height: 1.2; }
+  .sheet.town--shop .stock-panel .scroll-wrap, .sheet.town--shop .pack-panel .scroll-wrap { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .sheet.town--shop .stock-panel .scroll-box, .sheet.town--shop .pack-panel .scroll-box { max-height: none; height: 100%; min-height: 0; }
+  .sheet.town--shop .grid.shelf .cell { min-height: 56px; }
+  .sheet.town--shop .grid.pack { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .sheet.town--shop .grid.pack .cell { min-height: 46px; }
+  .sheet.town--shop .trade-tray { grid-area: tray; min-height: 0; align-self: start; padding: 4px 6px; }
+  .sheet.town--shop .tray-sides .tray-side { min-height: 52px; max-height: none; overflow: hidden; }
+  .sheet.town--shop .bill { font-size: 11px; }
+  .sheet.town--shop .pack-panel { grid-area: pack; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 4px 6px; }
+  .sheet.town--shop .trade-actions { grid-area: actions; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sheet.town--shop .trade-actions > :is(.deal-btn, select, button:last-child) { grid-column: 1 / -1; }
+  .sheet.town--shop .trade-actions button, .sheet.town--shop .trade-actions select { min-height: 44px; min-width: 44px; padding: 2px 4px; font-size: 12px; margin: 0; }
+
+  /* tavern: hirelings | quests and bounties | controls */
+  .sheet.town--tavern > .tavern-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, .65fr); grid-template-areas: "merc quests controls"; grid-template-rows: minmax(0, 1fr); }
+  .sheet.town--tavern .merc-panel { grid-area: merc; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px; }
+  .sheet.town--tavern .merc-panel img { display: none; }
+  .sheet.town--tavern .merc-panel h3, .sheet.town--tavern .quest-panel h3 { margin: 0 0 2px; font-size: 13px; line-height: 1.2; }
+  .sheet.town--tavern .quest-panel { grid-area: quests; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px; }
+  .sheet.town--tavern .tavern-controls { grid-area: controls; display: grid; gap: 4px; align-content: start; min-height: 0; overflow-y: auto; }
+  .sheet.town--tavern .tavern-controls button { min-height: 44px; min-width: 44px; margin: 0; }
+}
+
+/* Phone landscape: the stats sheet is modal and wide, so the HUD pieces it would cover (tracker, squad bar, minimap, ALT) are hidden while it is open. */
+@media (max-height: 500px) and (orientation: landscape) {
+  body:has(#char-sheet:not([hidden])) :is(#objectives, .gothic-hud-tracker, .squad-bar, #minimap, #btn-minimap-toggle, #btn-alt) { visibility: hidden; }
 }

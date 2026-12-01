@@ -135,12 +135,12 @@ export function resolveMemberPortrait(opts: {
 }): { portraitUrl: string; fallbackIcon: string; defaultName: string } {
   const baseUrl = opts.baseUrl ?? defaultBaseUrl();
   if (opts.isHero) {
-    const clsName = opts.cls ? 'mage' : 'warrior';
+    const clsName = ['warrior', 'mage', 'archer', 'necromancer'][opts.cls ?? 0] ?? 'warrior';
     const gen = opts.female ? 'f' : 'm';
     return {
       portraitUrl: `${baseUrl}townart/portrait-${clsName}-${gen}.png`,
-      fallbackIcon: opts.cls ? '🔮' : '⚔️',
-      defaultName: opts.cls ? 'Mage' : 'Warrior',
+      fallbackIcon: ['⚔️', '🔮', '🏹', '💀'][opts.cls ?? 0] ?? '⚔️',
+      defaultName: ['Warrior', 'Mage', 'Archer', 'Necromancer'][opts.cls ?? 0] ?? 'Warrior',
     };
   }
 

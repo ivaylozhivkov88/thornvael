@@ -1,18 +1,8 @@
-import uniques1 from '../public/data/content/uniques.json';
 import type { AdvanceStepResult } from './sidequests';
-import { ALL_UNIQUE_ARTIFACTS } from './sim/affixes';
+import { ALL_UNIQUE_ARTIFACTS, jsonUnique } from './sim/affixes';
 import { addHeroXp, addItem } from './sim/hero';
 import { ITEMS, Ik, Slot, itemId, type ItemDef } from './sim/items';
 import type { Sim } from './sim/sim';
-
-interface RawUniqueLookup {
-  id: string;
-  name: string;
-}
-
-const UNIQUE_ID_TO_NAME = new Map<string, string>(
-  (uniques1 as readonly RawUniqueLookup[]).map((u) => [u.id, u.name]),
-);
 
 const slug = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -45,7 +35,7 @@ function grantRewardItem(sim: Sim, itemRef: string): string | null {
     return addItem(sim.hero, directId) >= 0 ? itemRef : null;
   }
 
-  const mappedName = UNIQUE_ID_TO_NAME.get(itemRef);
+  const mappedName = jsonUnique(itemRef)?.def.name;
   const targetSlug = slug(itemRef.replace(/^uniq-/, ''));
   const uniqueDef =
     (mappedName ? ALL_UNIQUE_ARTIFACTS.find((u) => u.name === mappedName) : undefined) ??

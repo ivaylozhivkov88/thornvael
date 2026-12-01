@@ -19,6 +19,7 @@ export class VirtualStick {
   private centerX = 0;
   private centerY = 0;
   private radius = 42;
+  private readonly maxRadius: number;
 
   private vecX = 0;
   private vecY = 0;
@@ -26,6 +27,7 @@ export class VirtualStick {
 
   constructor(opts?: VirtualStickOptions) {
     if (opts?.radius) this.radius = opts.radius;
+    this.maxRadius = this.radius;
 
     this.root = document.createElement('div');
     this.root.id = 'virtual-stick-container';
@@ -77,6 +79,8 @@ export class VirtualStick {
       const rect = this.base.getBoundingClientRect();
       this.centerX = rect.left + rect.width / 2;
       this.centerY = rect.top + rect.height / 2;
+      // compact (phone landscape) sticks are smaller: keep the thumb inside the base
+      this.radius = Math.max(16, Math.min(this.maxRadius, rect.width / 2 - 4));
       this.updatePosition(clientX, clientY);
     };
 
