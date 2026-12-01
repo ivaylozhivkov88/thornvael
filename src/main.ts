@@ -19,6 +19,7 @@ import type { LoadedMission } from './mapdoc';
 import { createMission, loadMissionByName, type MissionGame } from './mission-runtime';
 import { scatterFoes } from './scatter';
 import { actOf, nodeOf, townSeed, type Campaign } from './campaign';
+import { mergeQuestFlags } from './campaign-flags';
 import { loadCampaign, readRecord, writeRecord } from './campaignstore';
 import { applyCarryover, extractCarryover, waivePurse } from './carryover';
 import { characterCarry, getCharacter, saveCharacter } from './characters';
@@ -1860,7 +1861,11 @@ const npcName = (id: string): string =>
 /** Writes the campaign record; quest progress goes with it, so it outlives the mission autosave. */
 function saveRecord(): Promise<unknown> {
   if (!crec) return Promise.resolve();
-  if (questsLoaded) crec.progress.quests = steppedQuests.save();
+  if (questsLoaded) {
+    const qs = steppedQuests.save();
+    crec.progress.quests = qs;
+    crec.progress = mergeQuestFlags(crec.progress, qs.flags ?? {});
+  }
   return writeRecord(crec);
 }
 

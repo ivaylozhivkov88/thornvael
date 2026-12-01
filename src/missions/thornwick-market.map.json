@@ -1161,94 +1161,6 @@
       "x": 20,
       "y": 1,
       "dormant": true
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 41,
-      "y": 10,
-      "group": 2,
-      "pack": 1
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 42,
-      "y": 8,
-      "group": 2,
-      "pack": 1
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 40,
-      "y": 11,
-      "group": 2,
-      "pack": 1
-    },
-    {
-      "kind": 6,
-      "team": 1,
-      "x": 31,
-      "y": 35,
-      "group": 2,
-      "pack": 2
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 8,
-      "y": 33,
-      "group": 2,
-      "pack": 3
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 9,
-      "y": 35,
-      "group": 2,
-      "pack": 3
-    },
-    {
-      "kind": 5,
-      "team": 1,
-      "x": 47,
-      "y": 24,
-      "group": 2,
-      "pack": 4
-    },
-    {
-      "kind": 1,
-      "team": 1,
-      "x": 44,
-      "y": 14,
-      "group": 2,
-      "pack": 5
-    },
-    {
-      "kind": 1,
-      "team": 1,
-      "x": 45,
-      "y": 15,
-      "group": 2,
-      "pack": 5
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 24,
-      "y": 25,
-      "group": 2,
-      "pack": 6
-    },
-    {
-      "kind": 4,
-      "team": 1,
-      "x": 25,
-      "y": 26,
-      "group": 2,
-      "pack": 6
     }
   ],
   "regions": [
@@ -1264,6 +1176,13 @@
       "ambience": "amb_town_thornwick",
       "light": "dusk",
       "weather": "drizzle"
+    },
+    {
+      "name": "exit-gate",
+      "x1": 48,
+      "y1": 20,
+      "x2": 50,
+      "y2": 24
     }
   ],
   "players": [
@@ -1331,22 +1250,26 @@
       ]
     },
     {
-      "id": "cleared",
+      "id": "exit-gate",
       "once": true,
       "enabled": true,
       "conds": [
         {
           "a": {
-            "k": "groupSize",
+            "k": "unitInBox",
             "a": [
-              2
+              0,
+              48,
+              20,
+              50,
+              24
             ]
           },
           "op": 0,
           "b": {
             "k": "constant",
             "a": [
-              0
+              1
             ]
           }
         }
@@ -1399,10 +1322,10 @@
   "text": {
     "title": "Thornwick Market",
     "body": "Thornwick is a fortified frontier market settlement flanked by high timber palisades. Enlist mercenary blades at the tavern, accept contracts from the garrison board, purchase tempered steel at the armory, and master runic incantations at the academy.",
-    "obj.0": "Clear the wilds around Thornwick",
-    "msg.1": "Step within the palisades, Commander. The mud of the outer roads clings heavy to your boots. Before you lies Thornwick: the tavern on the left for mercenary blades and whispers, the armory shop in the center for tempered steel, and the academy on the right for runic incantations. Take these silver crowns from the garrison ledger to equip your cohort.",
+    "obj.0": "Leave Thornwick through the east gate",
+    "msg.1": "Step within the palisades, Commander. The mud of the outer roads clings heavy to your boots. Before you lies Thornwick: the tavern on the left for mercenary blades and whispers, the armory shop in the center for tempered steel, and the academy on the right for runic incantations. Take these silver crowns from the garrison ledger to equip your cohort. When you are ready to take the road, leave through the east gate.",
     "msg.1.who": "Reeve Marlow",
-    "win": "The roads around Thornwick are safe again.",
+    "win": "You pass the east gate and take the road.",
     "fail.1": "Your hero has fallen.",
     "npc.reeve": "Raiders choke every mountain pass, and half the garrison is either shivering with marsh fever or drinking away their back pay. Take the tavern contracts on the board, Commander—Thornwick still pays in silver, even if the coins are tarnished by blood.",
     "npc.miller": "Gnolls broke into the mill at midnight, dragging two sacks of coarse flour into the marsh. If you march eastward toward the border ford, keep your shield tilted high—their barbed horn-bows punch straight through boiled leather.",

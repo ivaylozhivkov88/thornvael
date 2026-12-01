@@ -26,3 +26,20 @@ export function townRoleNpc(townId: string, role: number): TownNpc | undefined {
 
 /** Voice-clip key stem for an NPC, e.g. npc-hobb-smith -> npc.hobb_smith (append .greet.1 etc.). */
 export const npcVoiceStem = (id: string): string => id.replace(/^npc-/, 'npc.').replace(/-/g, '_');
+
+/** Maps a sim town display name (e.g. "Thornwick Market") to a campaign town id; same matching rules as townBark. */
+export function townIdForName(name: string): string | undefined {
+  const key = name.toLowerCase();
+  for (const slug of ['thornwick', 'redmarsh', 'oakhaven', 'ironcamp']) if (key.includes(slug)) return `town-${slug}`;
+  if (key.includes('highcrest') || key.includes('citadel')) return 'town-ironcamp';
+  return undefined;
+}
+
+/** Everything townui needs for a building's NPC; every field degrades to undefined/empty when data is missing. */
+export function townNpcGreeting(townName: string, role: number, variant: number): { npc?: TownNpc; line?: string; voiceKey?: string } {
+  const id = townIdForName(townName);
+  const npc = id ? townRoleNpc(id, role) : undefined;
+  if (!npc) return {};
+  const line = npc.greeting?.trim() || npc.lines?.[variant % (npc.lines?.length || 1)]?.trim() || undefined;
+  return { npc, line, voiceKey: `${npcVoiceStem(npc.id)}.greet.${variant + 1}` };
+}

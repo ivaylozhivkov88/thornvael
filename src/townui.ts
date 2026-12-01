@@ -16,6 +16,7 @@ import { getRumorsByStage, loadTavernRumors, type CampaignStage, type TavernRumo
 import { getHubEvolutionStage, isCanonicalHubId } from './data/hub-evolution';
 import { equipmentLayers } from './hero-presentation';
 import { dollSet, wornDoll } from './doll';
+import { townNpcGreeting } from './town-npcs';
 import { play, playNpcBark, playTraderBark, playTownAmbience, stopTownAmbience, playEquipSfx, blip, playSpeakerSwitchThrill, setDialogueDucking, playDialogueVoice, stopDialogueVoice } from './audio';
 import type { SteppedQuestAdapter } from './sidequests-adapter';
 import { dialogueFor, type DialogueNode, type DialogueQueryState } from './dialogue';
@@ -179,7 +180,9 @@ export class TownUi {
     this.detailItem = -1;
     this.mercIndex = 0;
     this.setMood(0);
-    this.bark = townBark(this.ctx.sim().towns[this.town].def.name);
+    const townName = this.ctx.sim().towns[this.town].def.name;
+    const npcGreet = townNpcGreeting(townName, role, this.town % 2);
+    this.bark = npcGreet.line && npcGreet.npc ? `${npcGreet.npc.name}: ${npcGreet.line}` : townBark(townName);
     if (!this.tavernRumors.length && typeof fetch === 'function') {
       const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) ? import.meta.env.BASE_URL : './';
       void loadTavernRumors(base).then((p) => {
@@ -198,7 +201,7 @@ export class TownUi {
     this.root.scrollTop = 0;
     if (role === Role.Shop) {
       playTraderBark('blacksmith', 'greet');
-      const smithClip = resolveBarkVoiceClip(`npc.hobb_smith.greet.${(this.town % 2) + 1}`);
+      const smithClip = resolveBarkVoiceClip(npcGreet.voiceKey ?? `npc.hobb_smith.greet.${(this.town % 2) + 1}`) ?? resolveBarkVoiceClip(`npc.hobb_smith.greet.${(this.town % 2) + 1}`);
       if (smithClip) playDialogueVoice(smithClip);
       playTownAmbience('blacksmith');
       this.ctx.onShopEnter();
@@ -208,7 +211,7 @@ export class TownUi {
       playTownAmbience('tavern');
     } else if (role === Role.School) {
       playTraderBark('alchemist', 'greet');
-      const sorcClip = resolveBarkVoiceClip(`npc.marta_alchemist.greet.${(this.town % 2) + 1}`);
+      const sorcClip = resolveBarkVoiceClip(npcGreet.voiceKey ?? `npc.marta_alchemist.greet.${(this.town % 2) + 1}`) ?? resolveBarkVoiceClip(`npc.marta_alchemist.greet.${(this.town % 2) + 1}`);
       if (sorcClip) playDialogueVoice(sorcClip);
       playTownAmbience('dungeon');
     }

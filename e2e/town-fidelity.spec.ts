@@ -51,7 +51,7 @@ test('shop lists the whole stock and pack in scroll boxes, with layered shop art
   await expect(shop.locator('.tray-sell')).toBeVisible();
   const columns = await shop.locator('.shelf').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
   expect(columns).toBe(2);
-  for (const image of await shop.locator('img:not([hidden])').all()) await expect.poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => shop.locator('img:not([hidden])').evaluateAll((l) => l.filter((i) => !(i as HTMLImageElement).naturalWidth).map((i) => (i as HTMLImageElement).currentSrc)), { timeout: 20_000 }).toEqual([]);
   const scene = shop.locator('.scene-art');
   const backdrop = scene.locator('img.town-backdrop');
   const merchant = scene.locator('img.merchant-actor');

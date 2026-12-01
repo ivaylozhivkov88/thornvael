@@ -23,3 +23,18 @@ describe('town NPCs come from data', () => {
     expect(npcVoiceStem(n.id)).toBe('npc.hobb_smith');
   });
 });
+
+import { townIdForName, townNpcGreeting } from '../src/town-npcs';
+describe('townNpcGreeting', () => {
+  it('maps display names and returns the role NPC line and voice key', () => {
+    expect(townIdForName('Highcrest Citadel')).toBe('town-ironcamp');
+    const g = townNpcGreeting('Thornwick Market', 1, 0);
+    expect(g.npc?.id).toBe('npc-hobb-smith');
+    expect(g.voiceKey).toBe('npc.hobb_smith.greet.1');
+    expect((g.line ?? '').length).toBeGreaterThan(0);
+  });
+  it('degrades gracefully for unknown towns and for NPCs without lines', () => {
+    expect(townNpcGreeting('Nowhere', 0, 0)).toEqual({});
+    for (const t of towns) for (const r of [0, 1, 2]) expect(() => townNpcGreeting(t.replace('town-', ''), r, 1)).not.toThrow();
+  });
+});

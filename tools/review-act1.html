@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Act I review</title>
+<style>
+body{font:14px system-ui;margin:0;background:#16130f;color:#e8dfc8}
+header{position:sticky;top:0;background:#241e16;padding:8px 12px;display:flex;gap:12px;align-items:center;z-index:5;flex-wrap:wrap}
+button{background:#3a2f20;color:#e8dfc8;border:1px solid #6b5a3c;padding:4px 10px;cursor:pointer;border-radius:4px}
+h2{margin:18px 12px 6px;border-bottom:1px solid #4a3c28}
+.grid{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px}
+.it{width:150px;background:#211b13;border:2px solid #3a2f20;padding:6px;border-radius:4px;display:flex;flex-direction:column;gap:4px}
+.it.ok{border-color:#3f8f3f}.it.bad{border-color:#b83a3a}
+.it.small{width:84px}
+.it .l{font-size:11px;word-break:break-word;min-height:26px}
+.im{height:128px;display:flex;align-items:center;justify-content:center;background:#0d0b08;overflow:hidden}
+.small .im{height:64px}.im img{max-width:100%;max-height:100%}
+.sp{background-repeat:no-repeat}
+.v{display:flex;gap:4px}.v button{flex:1;padding:2px}
+.ok .v .o{background:#2c5a2c}.bad .v .b{background:#6a2222}
+</style>
+<header><b>Act I review</b><span id="stat"></span><button id="exp">Export verdicts JSON</button><button id="clr">Clear</button><input id="q" placeholder="filter" size="14"></header>
+<main id="m"></main>
+<script src="data.js"></script>
+<script>
+const K = 'review-act1-verdicts';
+let V = {};
+try { V = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { V = {}; }
+const save = () => { try { localStorage.setItem(K, JSON.stringify(V)); } catch (e) {} stat(); };
+const R = '../../public/';
+let cur = null;
+function stat() {
+  const v = Object.values(V);
+  document.getElementById('stat').textContent = v.filter((x) => x === 'ok').length + ' OK / ' + v.filter((x) => x === 'bad').length + ' Bad';
+}
+function card(it) {
+  const d = document.createElement('div');
+  d.className = 'it' + (it.small ? ' small' : '');
+  const im = document.createElement('div');
+  im.className = 'im';
+  if (it.kind === 'audio') {
+    const b = document.createElement('button');
+    b.textContent = '▶ Play';
+    b.onclick = () => { if (cur) cur.pause(); cur = new Audio(R + it.path); cur.play().catch(() => { b.textContent = 'error'; }); };
+    im.append(b);
+  } else if (it.kind === 'sprite') {
+    const [x, y, w, h] = it.rect;
+    const s = document.createElement('div');
+    s.className = 'sp';
+    Object.assign(s.style, { width: w + 'px', height: h + 'px', backgroundImage: 'url(' + R + it.path + ')', backgroundPosition: '-' + x + 'px -' + y + 'px' });
+    im.append(s);
+  } else {
+    const i = document.createElement('img');
+    i.loading = 'lazy';
+    i.src = R + it.path;
+    im.append(i);
+  }
+  const l = document.createElement('div');
+  l.className = 'l';
+  l.textContent = it.label;
+  l.title = it.path;
+  const v = document.createElement('div');
+  v.className = 'v';
+  const paint = () => { d.classList.toggle('ok', V[it.path] === 'ok'); d.classList.toggle('bad', V[it.path] === 'bad'); };
+  const set = (val) => { if (V[it.path] === val) delete V[it.path]; else V[it.path] = val; paint(); save(); };
+  for (const [c, t, val] of [['o', 'OK', 'ok'], ['b', 'Bad', 'bad']]) {
+    const b = document.createElement('button');
+    b.className = c;
+    b.textContent = t;
+    b.onclick = () => set(val);
+    v.append(b);
+  }
+  paint();
+  d.append(im, l, v);
+  return d;
+}
+function render(f) {
+  f = f || '';
+  const m = document.getElementById('m');
+  m.replaceChildren();
+  for (const g of REVIEW_DATA.groups) {
+    const its = g.items.filter((i) => !f || (i.label + i.path).toLowerCase().includes(f));
+    if (!its.length) continue;
+    const h = document.createElement('h2');
+    h.textContent = g.title + ' (' + its.length + ')';
+    const gr = document.createElement('div');
+    gr.className = 'grid';
+    its.forEach((i) => gr.append(card(i)));
+    m.append(h, gr);
+  }
+  stat();
+}
+document.getElementById('q').oninput = (e) => render(e.target.value.toLowerCase());
+document.getElementById('clr').onclick = () => { if (confirm('Clear all verdicts?')) { V = {}; save(); render(); } };
+document.getElementById('exp').onclick = () => {
+  const out = { exported: new Date().toISOString(), ok: [], bad: [], unreviewed: 0 };
+  for (const g of REVIEW_DATA.groups) for (const i of g.items) {
+    const v = V[i.path], a = { group: g.id, path: i.path };
+    if (v === 'ok') out.ok.push(a); else if (v === 'bad') out.bad.push(a); else out.unreviewed++;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+  a.download = 'review-act1-verdicts.json';
+  a.click();
+};
+render();
+</script>
