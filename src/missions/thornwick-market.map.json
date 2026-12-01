@@ -1161,6 +1161,94 @@
       "x": 20,
       "y": 1,
       "dormant": true
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 41,
+      "y": 10,
+      "group": 2,
+      "pack": 1
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 42,
+      "y": 8,
+      "group": 2,
+      "pack": 1
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 40,
+      "y": 11,
+      "group": 2,
+      "pack": 1
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 31,
+      "y": 35,
+      "group": 2,
+      "pack": 2
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 8,
+      "y": 33,
+      "group": 2,
+      "pack": 3
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 9,
+      "y": 35,
+      "group": 2,
+      "pack": 3
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 47,
+      "y": 24,
+      "group": 2,
+      "pack": 4
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 44,
+      "y": 14,
+      "group": 2,
+      "pack": 5
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 45,
+      "y": 15,
+      "group": 2,
+      "pack": 5
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 24,
+      "y": 25,
+      "group": 2,
+      "pack": 6
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 25,
+      "y": 26,
+      "group": 2,
+      "pack": 6
     }
   ],
   "regions": [
