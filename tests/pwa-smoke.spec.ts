@@ -287,13 +287,11 @@ test.describe('Act 1 Campaign Flow E2E', () => {
     await page.locator('.sheet.town button', { hasText: /exit/i }).first().click({ force: true });
     await expect(page.locator('.sheet.town')).toBeHidden();
 
+    // Act I is one connected world: the town leads back to the hub, and Continue resumes on the next open mission.
     await page.locator('#btn-missions').click();
-    await page.waitForURL(/\?menu=map/);
-    const fenNode = page.locator('.sh-node', { hasText: /whispers in the fen/i });
-    await expect(fenNode).toBeEnabled();
-    await fenNode.click({ force: true });
-    await page.getByRole('button', { name: /go/i }).click({ force: true });
-    await page.waitForURL(/\?mission=fen&campaign=m02-whispers-in-the-fen/);
+    await page.waitForURL(/\?menu=hub/);
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await page.waitForURL(/\?mission=act1-world&campaign=m02-whispers-in-the-fen/);
     await page.waitForFunction(() => Boolean((window as GameWindow).__game), undefined, { polling: 200 });
 
     expect(errors).toEqual([]);

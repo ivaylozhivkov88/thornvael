@@ -47,7 +47,7 @@ test('touch: hold on open ground opens the radial menu with 44 px buttons; portr
   const y = sy + 20;
   await page.evaluate(([px, py]) => {
     const c = document.getElementById('game')!;
-    c.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, pointerType: 'touch', clientX: px, clientY: py, bubbles: true }));
+    c.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: px, clientY: py, bubbles: true }));
   }, [x, y]);
   await page.waitForTimeout(700);
   const boxes = await page.locator('.radial > button').evaluateAll((els) => els.map((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]));

@@ -3991,6 +3991,8 @@ button:disabled, #shell .sh-btn:disabled { opacity: .6; cursor: default; box-sha
 }
 
 /* --- Mobile Virtual Analog Stick (#virtual-stick-container) --- */
+/* never cover an open sheet (its buttons and drag targets sit under the stick) */
+body:has(.sheet:not([hidden])) .virtual-stick-container { visibility: hidden; }
 .virtual-stick-container {
   position: fixed;
   bottom: calc(136px + env(safe-area-inset-bottom));
@@ -4977,6 +4979,12 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
   animation: tv-music-pulse 2.2s ease-in-out infinite;
 }
 
+/* The label changes on the first gesture (music starts): a fixed width keeps the map bar from shifting under the pointer. */
+#sh-music-btn.is-inline {
+  min-width: 11rem;
+  justify-content: center;
+  white-space: nowrap;
+}
 .sh-music-btn.is-inline {
   position: static;
   flex-shrink: 0;

@@ -374,6 +374,12 @@
       "note": "Generated frame bounds, anchors and SHA-256 hashes for our original terrain atlas. Snow and ruins are unused art variants, without new map semantics."
     },
     {
+      "path": "public/townart/merchant-shop.png",
+      "license": "own",
+      "source": "tools/render-town.py",
+      "note": "Original merchant RGBA overlay, 640x480, same shop camera and foreground holdout occlusion. Neutral pose; parent animates layer."
+    },
+    {
       "path": "public/townart/portrait-warrior-m.png",
       "license": "own",
       "source": "tools/render-town.py",
@@ -763,6 +769,12 @@
     },
     {
       "path": "public/townart/npc-commander.jpg",
+      "license": "own",
+      "source": "Gemini image generation (user subscription), original text prompt, resized with Pillow",
+      "note": "AI-generated painted art, 2026-11-13; style-only inspiration, no reference image used"
+    },
+    {
+      "path": "public/townart/scene-shop.jpg",
       "license": "own",
       "source": "Gemini image generation (user subscription), original text prompt, resized with Pillow",
       "note": "AI-generated painted art, 2026-11-13; style-only inspiration, no reference image used"

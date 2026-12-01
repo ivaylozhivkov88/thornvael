@@ -61,6 +61,13 @@ test.describe('campaign shell, skirmish list, and story slideshows', () => {
 
     for (const act of [1, 2, 3, 4]) {
       await page.locator('#shell .sh-bar').getByRole('button', { name: new RegExp(`^Act ${act}`) }).click();
+      if (act === 1) {
+        // Act I is one connected world: the map shows a single entry card instead of mission nodes.
+        await expect(page.locator('#shell .sh-act1-atlas')).toBeVisible();
+        await expect(page.getByRole('button', { name: /Enter Connected World/ })).toBeVisible();
+        await expect(page.locator('#shell .sh-map .sh-node')).toHaveCount(0);
+        continue;
+      }
       const boxes = await page.locator('#shell .sh-map .sh-node').evaluateAll((els) =>
         els.map((el) => {
           const r = el.getBoundingClientRect();

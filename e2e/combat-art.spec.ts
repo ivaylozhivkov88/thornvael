@@ -44,7 +44,8 @@ for (const [index, clip] of ['stand', 'walk', 'attack', 'cast', 'hurt', 'die'].e
     expect(memory.uniqueGpuSources).toBe(FAMILIES.length);
     const atlasBytes = FAMILIES.reduce((bytes, name) => {
       const { w, h } = JSON.parse(readFileSync(`public/sprites/${name}.json`, 'utf8')).meta.size;
-      return bytes + w * h * 4 * 4;
+      const scale = Math.min(1, 2048 / Math.max(1, w * 2, h * 2)); // loader's GPU cap
+      return bytes + Math.round(w * scale) * Math.round(h * scale) * 4 * 4; // four mask layers per source
     }, 0);
     expect(memory.approxAtlasBytes).toBe(atlasBytes);
     if (clip === 'attack') await page.screenshot({ path: 'test-results/combat-art-attack.png' });

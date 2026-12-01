@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 270932467,
+ "total": 272079823,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -12824,6 +12824,10 @@
    "size": 652998
   },
   {
+   "path": "townart/merchant-shop.png",
+   "size": 1012775
+  },
+  {
    "path": "townart/mon/anvilmaw-smith.jpg",
    "size": 68395
   },
@@ -13330,6 +13334,10 @@
   {
    "path": "townart/portraits/npc-wreck-diver.jpg",
    "size": 46692
+  },
+  {
+   "path": "townart/scene-shop.jpg",
+   "size": 134581
   },
   {
    "path": "townart/scene-tavern.jpg",

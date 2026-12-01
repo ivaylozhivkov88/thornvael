@@ -76,7 +76,7 @@ test('shop lists the whole stock and pack in scroll boxes, with layered shop art
   await page.screenshot({ path: 'test-results/town-shop-scrolled.png' });
 });
 
-test('tray: tap, Undo, and only Confirm deal moves gold; stock refreshes on return', async ({ page }) => {
+test('tray: tap, Undo, and only Confirm deal moves gold; stock stays put on return', async ({ page }) => {
   await boot(page);
   await enter(page);
   const shop = page.locator('.town--shop');
@@ -105,7 +105,7 @@ test('tray: tap, Undo, and only Confirm deal moves gold; stock refreshes on retu
   await expect(shop).toBeHidden();
   await enter(page);
   const stockAfter = await page.evaluate(() => [...(window as unknown as { __game: TownGame }).__game.sim.town.stock[0]]);
-  expect(stockAfter).not.toEqual(stockBefore);
+  expect(stockAfter).toEqual(stockBefore); // One roll per map visit: walking out and back is not a free reroll.
 });
 
 test('unaffordable basket is refused without a charge and gives merchant feedback', async ({ page }) => {

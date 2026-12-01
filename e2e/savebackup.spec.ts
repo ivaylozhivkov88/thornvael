@@ -59,6 +59,11 @@ async function finishDialogue(page: Page): Promise<void> {
   await expect(dialogue).toBeHidden();
 }
 
+function withoutQuests(record: CampaignRecord): CampaignRecord {
+  const { quests: _quests, ...progress } = record.progress;
+  return { ...record, progress };
+}
+
 function advanceToTown(record: CampaignRecord): CampaignRecord {
   return { ...record, progress: { ...record.progress, node: town, completed: [start], unlocked: [start, town, fen], townVisits: 3 } };
 }
@@ -71,9 +76,8 @@ test('actual campaign save capture → New Game B → load A restores A and exit
   const a = advanceToTown(await newCampaign(page, true));
   // Seed earned map progress only; capture and loading run through the actual production UI.
   await storage(page, a);
-  await page.reload();
-  await page.getByRole('button', { name: /Thornwick Market/ }).click();
-  await page.getByRole('button', { name: /Enter the town/i }).click();
+  // Act I is one connected world, so the town has no map node; open its own address, as waypoint travel does.
+  await page.goto('/thornvael/?mission=thornwick-market&campaign=town-thornwick');
   await page.waitForFunction(() => window.__game);
   await finishDialogue(page);
   // A returning town visit waives the opening purse/dialogue; handle either opening flow.
@@ -91,12 +95,13 @@ test('actual campaign save capture → New Game B → load A restores A and exit
   const captured = raw as SaveFile;
   expect(captured.saveVersion).toBe(7);
   expect(captured.state.node).toBe(town);
-  expect(captured.state.campaign).toEqual(a);
+  expect(withoutQuests(captured.state.campaign!)).toEqual(withoutQuests(a));
+  expect(captured.state.campaign!.progress.quests).toBeDefined();
 
   await page.goto('/thornvael/');
   const b = await newCampaign(page, false);
   expect(b.progress.unlocked).toEqual([start]);
-  await expect(page.getByRole('button', { name: /Thornwick Market/ })).toBeDisabled();
+  await expect(page.locator('.sh-act1-atlas')).toContainText('Progress: 0 /');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('button', { name: 'Load / Export Save', exact: true }).click();
   await page.getByRole('button', { name: /^Load: Campaign A/ }).click();
@@ -104,8 +109,8 @@ test('actual campaign save capture → New Game B → load A restores A and exit
   await page.waitForFunction(() => window.__game);
   // The running mission writes its quest state into the record; everything else must match A.
   const restored = (await storage(page)).campaign as CampaignRecord;
-  const { quests: _quests, ...restoredProgress } = restored.progress;
-  expect({ ...restored, progress: restoredProgress }).toEqual(a);
+  expect(withoutQuests(restored)).toEqual(withoutQuests(a));
+  expect(restored.progress.quests).toBeDefined();
   const restoredPose = await page.evaluate(() => (window as unknown as {
     __game: { animation(id: number): { clip: string; unresolved: boolean } };
   }).__game.animation(0));
@@ -114,8 +119,8 @@ test('actual campaign save capture → New Game B → load A restores A and exit
   await expect(page.locator('#btn-missions')).toHaveText('To the map');
   // This uses the restored in-memory record too, proving the load did not just repair IndexedDB.
   await page.locator('#btn-missions').click();
-  // toMap navigates to the global campaign map.
-  await expect(page.locator('.sh-map')).toBeVisible();
+  // In Act I the town leads back to the main menu hub, not to a node map.
+  await expect(page.getByRole('button', { name: 'New Game', exact: true })).toBeVisible();
   const afterTown = (await storage(page)).campaign as CampaignRecord;
   expect(afterTown.hero).toEqual(a.hero);
   expect(afterTown.progress.difficulty).toBe(2);
@@ -140,7 +145,7 @@ test('campaign-only Export All → fresh browser context → import UI restores 
   for await (const chunk of stream) chunks.push(Buffer.from(chunk));
   const backup = Buffer.concat(chunks);
   const bundle = JSON.parse(backup.toString('utf8'));
-  expect(bundle).toMatchObject({ thornvaelBundle: 2, saves: [], campaign: a });
+  expect(bundle).toMatchObject({ thornvaelBundle: 3, saves: [], campaign: a });
 
   const fresh = await browser.newContext({ viewport: { width: 900, height: 450 } });
   try {
@@ -160,12 +165,12 @@ test('campaign-only Export All → fresh browser context → import UI restores 
     // The replaced button proves the async import has refreshed the shell's in-memory record too.
     await expect.poll(() => oldImportButton!.evaluate((button) => button.isConnected)).toBe(false);
     await expect.poll(async () => (await storage(restoredPage)).campaign).toEqual(a);
-    expect(Object.keys(await storage(restoredPage))).toEqual(['campaign']);
+    expect(Object.keys(await storage(restoredPage))).toEqual(['campaign', 'characters']);
     await restoredPage.getByRole('button', { name: 'Back', exact: true }).click();
     await restoredPage.getByRole('button', { name: 'Continue', exact: true }).click();
-    await expect(restoredPage.locator('.sh-map')).toBeVisible();
-    await expect(restoredPage.getByRole('button', { name: /Thornwick Market/ })).toBeEnabled();
-    await expect(restoredPage.getByRole('button', { name: /Whispers in the Fen/ })).toBeEnabled();
+    // Act I is one connected world: Continue launches straight into it, on the first open mission.
+    await restoredPage.waitForURL((url) => url.searchParams.get('mission') === 'act1-world' && url.searchParams.get('campaign') === fen);
+    await restoredPage.waitForFunction(() => Boolean((window as unknown as { __game?: unknown }).__game));
     expect(errors).toEqual([]);
   } finally {
     await fresh.close();

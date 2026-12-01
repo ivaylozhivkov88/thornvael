@@ -118,7 +118,7 @@ async function targetTile(page: Page, p: [number, number]) {
 async function touch(page: Page, phase: 'down' | 'move' | 'up', p: [number, number]) {
   await canvasPoint(page, p);
   await page.locator('#game').dispatchEvent(`pointer${phase}`, {
-    pointerId: 71, pointerType: 'touch', button: 0, buttons: phase === 'up' ? 0 : 1,
+    pointerId: 71, pointerType: 'touch', isPrimary: true, button: 0, buttons: phase === 'up' ? 0 : 1,
     clientX: p[0], clientY: p[1], bubbles: true,
   });
 }

@@ -114,7 +114,7 @@ test.describe('Thornvael Full E2E Journey (Desktop + Mobile)', () => {
 
   test('offline reload after service worker install', async ({ page, context }) => {
     const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => errors.push(e.stack ?? e.message));
 
     await page.goto('/thornvael/?hero=warrior,m,medium');
     await page.waitForFunction(() => Boolean((window as any).__game?.sim));

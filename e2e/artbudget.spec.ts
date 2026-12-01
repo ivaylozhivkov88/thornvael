@@ -41,7 +41,8 @@ test('desktop budget: 300 real animated units, shared atlas sources, bounded tim
     families: expectedFamilies, layersPerArtSprite: 4 });
   const atlasBytes = FAMILIES.reduce((bytes, name) => {
     const { w, h } = JSON.parse(readFileSync(`public/sprites/${name}.json`, 'utf8')).meta.size;
-    return bytes + w * h * 4 * 4; // four RGBA mask layers packed into one source per family
+    const scale = Math.min(1, 2048 / Math.max(1, w * 2, h * 2)); // loader's GPU cap
+      return bytes + Math.round(w * scale) * Math.round(h * scale) * 4 * 4; // four mask layers per source
   }, 0);
   expect(initial.art.approxAtlasBytes).toBe(atlasBytes);
   const details = await page.evaluate(() => {

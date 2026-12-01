@@ -1338,6 +1338,7 @@ export class HeroUi {
       slots.classList.add('with-doll');
       const art = el('div', 'hero-figure hero-doll');
       art.append(wornDoll(set, (slot) => (h.eq[slot] >= 0 ? (getItemDef(h.eq[slot]) ?? undefined) : undefined), import.meta.env.BASE_URL));
+      for (const o of art.querySelectorAll<HTMLElement>('[data-layer]')) o.dataset.item = String(h.eq[Number(o.dataset.layer)]);
       slots.append(art);
     } else slots.append(figure(h));
     for (let s = 0; s < SLOT_COUNT; s++) {

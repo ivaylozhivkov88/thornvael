@@ -213,7 +213,7 @@ const TIER_FILTER: Record<number, string> = {
 };
 export const tierFilter = (tier: number): string => TIER_FILTER[tier] ?? '';
 
-export type DollKey = { key: string; tier: number; filter?: string };
+export type DollKey = { key: string; tier: number; filter?: string; slot?: number };
 
 /** The painted figure wearing what `defAt` reports per equipment slot. */
 export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; tier?: number } | undefined, base: string): HTMLElement {
@@ -225,12 +225,12 @@ export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; 
     if (slot === 7 && set.layers[`gloves-l:${def.name}`] && set.layers[`gloves-r:${def.name}`]) {
       const t = def.tier ?? 1;
       const f = materialFilter(def.name);
-      keys.push({ key: `gloves-l:${def.name}`, tier: t, filter: f });
-      keys.push({ key: `gloves-r:${def.name}`, tier: t, filter: f });
+      keys.push({ key: `gloves-l:${def.name}`, tier: t, filter: f, slot });
+      keys.push({ key: `gloves-r:${def.name}`, tier: t, filter: f, slot });
       continue;
     }
     const key = lookFor(set, slot, def.tier ?? 1, def.name);
-    if (key) keys.push({ key, tier: def.tier ?? 1, filter: slot > 1 ? materialFilter(def.name) : '' });
+    if (key) keys.push({ key, tier: def.tier ?? 1, filter: slot > 1 ? materialFilter(def.name) : '', slot });
   }
   return buildDoll(set, keys, base);
 }
@@ -254,6 +254,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     if (!l) continue;
     const o = document.createElement('img');
     o.className = 'doll-layer';
+    if (typeof e !== 'string' && e.slot !== undefined) o.dataset.layer = String(e.slot);
     o.src = `${base}townart/doll/${l.file}`;
     o.alt = '';
     const f = typeof e === 'string' ? '' : e.filter || tierFilter(e.tier);

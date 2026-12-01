@@ -350,6 +350,12 @@
 @media (max-height: 600px) and (min-width: 641px) {
   .sheet:is(.town--shop, .town--tavern) .keeper { min-height: 320px; }
 }
+/* Short screens cannot hold the one-screen shop: rows keep their natural height and the layout scrolls.
+ * A squeezed first row would push the tray buttons above the sheet, out of reach. */
+@media (max-height: 700px) and (min-width: 641px) {
+  .sheet.town--shop .trade-layout { grid-template-rows: auto auto auto auto; align-content: start; }
+  .sheet.town--shop .stock-panel { max-height: 480px; }
+}
 @media (max-width: 640px) {
   .sheet.town:is(.town--shop, .town--tavern) { padding: 8px; }
   .sheet.town--shop .trade-layout {
@@ -424,9 +430,9 @@
   overscroll-behavior: contain;
   touch-action: pan-y;
 }
+/* item buttons keep touch-action: none (style.css) so a finger drag is not eaten by native scrolling */
 #sheet .hero-pack-grid,
-#sheet .hero-pack-empty,
-#sheet .hero-pack-slot {
+#sheet .hero-pack-empty {
   touch-action: pan-y;
 }
 #char-sheet {

@@ -2370,7 +2370,6 @@ window.addEventListener('pagehide', () => {
 });
 window.addEventListener('beforeunload', () => {
   unloadOnDemandAudio();
-  renderer.destroy();
 });
 
 let fxTickConsumed = -1;

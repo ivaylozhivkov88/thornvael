@@ -44,6 +44,7 @@ describe('painted figure looks', () => {
         src: '',
         alt: '',
         style: { cssText: '' },
+        dataset: {} as Record<string, string>,
         children: [] as unknown[],
         append(...n: unknown[]) { el.children.push(...n); },
         querySelectorAll(sel: string) {
