@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 272079823,
+ "total": 272958432,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -6652,12 +6652,76 @@
    "size": 177982
   },
   {
+   "path": "audio/voices/map__thornwick_market__npc_bellows.m4a",
+   "size": 37325
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_carter.m4a",
+   "size": 35415
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_cooper.m4a",
+   "size": 34975
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_fenwick.m4a",
+   "size": 38734
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_fisher.m4a",
+   "size": 34686
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_garrick.m4a",
+   "size": 49292
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_gate_e1.m4a",
+   "size": 30379
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_gate_e2.m4a",
+   "size": 32981
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_gate_n1.m4a",
+   "size": 28858
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_gate_n2.m4a",
+   "size": 32930
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_grave.m4a",
+   "size": 32182
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_hobb.m4a",
+   "size": 42808
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_hound.m4a",
+   "size": 44825
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_marta.m4a",
+   "size": 65894
+  },
+  {
    "path": "audio/voices/map__thornwick_market__npc_miller.m4a",
    "size": 99534
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_reeve.m4a",
    "size": 118695
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_scribe.m4a",
+   "size": 38852
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_tanner.m4a",
+   "size": 30134
   },
   {
    "path": "audio/voices/map__three_roads_siege__body.m4a",
@@ -7960,6 +8024,10 @@
    "size": 2153
   },
   {
+   "path": "data/content/act1-chronicle-names.json",
+   "size": 1605
+  },
+  {
    "path": "data/content/affixes-2.json",
    "size": 11075
   },
@@ -8209,7 +8277,7 @@
   },
   {
    "path": "data/content/npcs.json",
-   "size": 22973
+   "size": 24656
   },
   {
    "path": "data/content/objective-hints-2.json",
@@ -8304,6 +8372,10 @@
    "size": 20042
   },
   {
+   "path": "data/content/uniques-act1-chronicle.json",
+   "size": 2444
+  },
+  {
    "path": "data/content/uniques.json",
    "size": 22696
   },
@@ -8370,6 +8442,10 @@
   {
    "path": "itemicons/alder-bridge-watchmans-edge.png",
    "size": 13117
+  },
+  {
+   "path": "itemicons/alder-flatbow.png",
+   "size": 17645
   },
   {
    "path": "itemicons/alder-gate-cleaver.png",
@@ -8840,6 +8916,10 @@
    "size": 2213
   },
   {
+   "path": "itemicons/copper-grounding-ring.png",
+   "size": 22859
+  },
+  {
    "path": "itemicons/copper-plumb-amulet.png",
    "size": 2649
   },
@@ -8898,6 +8978,10 @@
   {
    "path": "itemicons/cured-fen-hide-bundle.png",
    "size": 2206
+  },
+  {
+   "path": "itemicons/customs-wardens-seal.png",
+   "size": 26146
   },
   {
    "path": "itemicons/deep-current-mantle.png",
@@ -9062,6 +9146,10 @@
   {
    "path": "itemicons/flint-stiletto.png",
    "size": 2770
+  },
+  {
+   "path": "itemicons/flintbound-cuirass.png",
+   "size": 33688
   },
   {
    "path": "itemicons/ford-picket-francisca.png",
@@ -9408,6 +9496,10 @@
    "size": 1146
   },
   {
+   "path": "itemicons/leaden-parish-amulet.png",
+   "size": 24124
+  },
+  {
    "path": "itemicons/leaden-parish-token.png",
    "size": 2613
   },
@@ -9498,6 +9590,10 @@
   {
    "path": "itemicons/mind-charm.png",
    "size": 3976
+  },
+  {
+   "path": "itemicons/mint-toll-ledger.png",
+   "size": 28468
   },
   {
    "path": "itemicons/mire-watch-ring-mail.png",
@@ -10112,6 +10208,10 @@
    "size": 27906
   },
   {
+   "path": "itemicons/sealed-courier-tube.png",
+   "size": 27078
+  },
+  {
    "path": "itemicons/seawall-grip-bracers.png",
    "size": 25245
   },
@@ -10666,6 +10766,10 @@
   {
    "path": "itemicons/wardstone-scholar-coat.png",
    "size": 2370
+  },
+  {
+   "path": "itemicons/watchmans-arming-sword.png",
+   "size": 22575
   },
   {
    "path": "itemicons/waxed-oilcloth-mantle.png",
@@ -13318,6 +13422,14 @@
   {
    "path": "townart/portraits/npc-threshold-penitent.jpg",
    "size": 49949
+  },
+  {
+   "path": "townart/portraits/npc-vaelen-arcanist.jpg",
+   "size": 26193
+  },
+  {
+   "path": "townart/portraits/npc-vaelen-siege-commander.jpg",
+   "size": 33831
   },
   {
    "path": "townart/portraits/npc-warden-hale.jpg",

@@ -316,7 +316,7 @@ export class AtlasOverlayPass {
           if (p.unitArt && this.folk.draw(role, x, y, animate ? sim.tick + offset * 10 : 0, p.unitArt, n)) continue;
           if (atlases.townnpcs) {
             const animFrame = animate ? ((sim.tick >> 2) + offset) % 4 : 0;
-            this.npcPool.acquire(atlases.townnpcs, `${role}/idle/${animFrame}`, x, y, { scaleX: 0.72, scaleY: 0.72, anchorX: 0.5, anchorY: 0.88 });
+            this.npcPool.acquire(atlases.townnpcs, `${role === 'villager' ? `villager-${'abcdef'[n % 6]}` : role}/idle/${animFrame}`, x, y, { scaleX: 0.72, scaleY: 0.72, anchorX: 0.5, anchorY: 0.88 });
           }
         }
       }

@@ -2941,6 +2941,18 @@
       "note": "Procedural item icon from base-items.json"
     },
     {
+      "path": "public/townart/portraits/npc-vaelen-arcanist.jpg",
+      "license": "own",
+      "source": "Canva generate-image, original text prompt, no references, centre-cropped and Lanczos-resized to 384x512 (source was a 150x199 preview, so soft)",
+      "note": "High Arcanist Vaelen portrait (Thornwick), placeholder-quality, regenerate at higher resolution later"
+    },
+    {
+      "path": "public/townart/portraits/npc-vaelen-siege-commander.jpg",
+      "license": "own",
+      "source": "Canva generate-image, original text prompt, no references, centre-cropped and Lanczos-resized to 384x512 (source was a 150x199 preview, so soft)",
+      "note": "Siege Commander Vaelen portrait (Act I m11), placeholder-quality, regenerate at higher resolution later"
+    },
+    {
       "path": "public/townart/portraits/merc-alder-poacher.jpg",
       "license": "own",
       "source": "Gemini image generation (user subscription), original text prompt, resized with Pillow",
@@ -4366,7 +4378,7 @@
       "path": "public/townnpcs/townnpcs.png",
       "license": "own",
       "source": "tools/gen-new-art-packs.py",
-      "note": "Town NPC idle animation spritesheet (smith, innkeeper, mage, priest, guard, villager)"
+      "note": "Town NPC idle animation spritesheet (smith, innkeeper, mage, priest, guard, villager + 6 villager variants a-f, own procedural art 2026-12-01)"
     },
     {
       "path": "public/loadscreens/load-map1-fords.jpg",

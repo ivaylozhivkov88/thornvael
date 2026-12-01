@@ -2,6 +2,7 @@ import itemsData from '../../public/data/items.json' with { type: 'json' };
 import uniques1 from '../../public/data/content/uniques.json' with { type: 'json' };
 import uniques2 from '../../public/data/content/uniques-2.json' with { type: 'json' };
 import uniques3 from '../../public/data/content/uniques-3.json' with { type: 'json' };
+import uniquesAct1Chronicle from '../../public/data/content/uniques-act1-chronicle.json' with { type: 'json' };
 import { ATTR_NAMES, CLS_BOTH, CLS_MAGE, CLS_WARRIOR, Ik, type ItemDef, PART_NAMES, Slot, SLOT_NAMES } from './item-types';
 
 /**
@@ -791,8 +792,14 @@ const JSON_UNIQUE_ENTRIES = [uniques1, uniques2, uniques3].flat() as readonly (R
 /** A JSON unique by its content id (`uniq-...`), as used by quest rewards. */
 export function jsonUnique(id: string): { def: ItemDef; base: string } | undefined {
   const i = JSON_UNIQUE_ENTRIES.findIndex((u) => u.id === id);
-  return i < 0 ? undefined : { def: JSON_UNIQUE_ARTIFACTS[i], base: JSON_UNIQUE_ENTRIES[i].base };
+  if (i >= 0) return { def: JSON_UNIQUE_ARTIFACTS[i], base: JSON_UNIQUE_ENTRIES[i].base };
+  const j = ACT1_CHRONICLE_ENTRIES.findIndex((u) => u.id === id);
+  return j < 0 ? undefined : { def: ACT1_CHRONICLE_UNIQUES[j], base: ACT1_CHRONICLE_ENTRIES[j].base };
 }
+
+/** Act I chronicle quest rewards. Not in the drop pool or ALL_UNIQUE_ARTIFACTS (quest-only), resolved by `jsonUnique`. */
+const ACT1_CHRONICLE_ENTRIES = uniquesAct1Chronicle as readonly (RawJsonUniqueEntry & { id: string })[];
+export const ACT1_CHRONICLE_UNIQUES: readonly ItemDef[] = ACT1_CHRONICLE_ENTRIES.map(buildUniqueFromJson);
 
 /** Unified pool of all 180 Unique items (48 built-in + 132 JSON uniques). */
 export const ALL_UNIQUE_ARTIFACTS: readonly ItemDef[] = [...UNIQUE_ARTIFACTS, ...JSON_UNIQUE_ARTIFACTS];

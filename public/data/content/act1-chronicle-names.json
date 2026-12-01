@@ -1,0 +1,41 @@
+[
+  {
+    "id": "npc-vaelen-siege-commander",
+    "name": "Siege Commander Vaelen",
+    "act": 1,
+    "mission": "m11-ashbrook-retreat",
+    "lore": "The Southern Crown's iron-fisted commander at Ashbrook Gate, convinced only a hard hand can hold back the Caldera. Twin brother of High Arcanist Vaelen."
+  },
+  {
+    "id": "lore-vaelen-twins",
+    "name": "Vaelen Twins",
+    "act": 1,
+    "lore": "Two halves of a fractured realm: the Arcanist who guards the North's knowledge, and the Commander who enforces the South's survivalism. Estranged for many years."
+  },
+  {
+    "id": "building-mercenary-camp",
+    "name": "Mercenary Camp",
+    "act": 1,
+    "lore": "Tavern-side hire point where Thornwick Levymen, Alder Poachers and Lantern Novices sign on, one mercenary at a time."
+  },
+  {
+    "id": "building-garrison-bounty-board",
+    "name": "Garrison Bounty Board",
+    "act": 1,
+    "lore": "Posted hunts for elite and super-unique monsters, paid in gold and rare finds."
+  },
+  {
+    "id": "quest-mint-toll-ledger",
+    "name": "Mint Toll Ledger",
+    "act": 1,
+    "lore": "The Mint Toll Ledger is a worn leather ledger with brass corners and a cracked wax seal. Its last pages record fresh Border Mint copper paid to gnoll captains.",
+    "icon": "itemicons/mint-toll-ledger.png"
+  },
+  {
+    "id": "quest-sealed-courier-tube",
+    "name": "Sealed Courier Tube",
+    "act": 1,
+    "lore": "The Sealed Courier Tube is a scuffed brass cylinder, wax-sealed and strapped in leather. The orders inside name the day the watch was to be burned.",
+    "icon": "itemicons/sealed-courier-tube.png"
+  }
+]

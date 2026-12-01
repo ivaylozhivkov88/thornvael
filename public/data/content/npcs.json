@@ -271,7 +271,13 @@
     "role": "reeve",
     "town": "town-thornwick",
     "look": "A hollow-cheeked town reeve in a damp wool cloak stained with candle-wax and ink.",
-    "quirk": "Counts grain tallies on his knuckles whenever someone mentions the southern tithe."
+    "quirk": "Counts grain tallies on his knuckles whenever someone mentions the southern tithe.",
+    "greeting": "Tithe, tallies, and trouble. Which one are you bringing me?",
+    "lines": [
+      "The Border Mint copper turned up in gnoll purses. Someone in Oakhaven signed for that coin, and I mean to learn who.",
+      "Every grain tally I keep ends the same way: short. The south takes its share before the frost does.",
+      "Bring me the Mint Toll Ledger and I will read it twice before I trust it once."
+    ]
   },
   {
     "id": "npc-edda-miller",
@@ -279,7 +285,13 @@
     "role": "miller",
     "town": "town-thornwick",
     "look": "A stout, flour-dusted woman with calloused palms and soot under her fingernails.",
-    "quirk": "Taps the rim of her belt-measure as if testing millstones for cracks."
+    "quirk": "Taps the rim of her belt-measure as if testing millstones for cracks.",
+    "greeting": "Mind the sacks. Flour is dear this season and the mill-race runs thin.",
+    "lines": [
+      "The ford raiders broke two of my stones. A mill with one stone grinds slow and gossips faster.",
+      "Soldiers eat like three men and pay like one. Thornwick bread is mostly rye and stubbornness.",
+      "If you pass the fen, bring back clean reed-ash. The bakers will pay in loaves."
+    ]
   },
   {
     "id": "npc-dunstan-innkeeper",
@@ -287,7 +299,13 @@
     "role": "innkeeper",
     "town": "town-thornwick",
     "look": "A barrel-chested tavern keeper with rolled sleeves and a perpetually damp rag over one shoulder.",
-    "quirk": "Listens to the rain on the slate roof before pouring the last finger of ale."
+    "quirk": "Listens to the rain on the slate roof before pouring the last finger of ale.",
+    "greeting": "Sit. The stew is hot and the rumours are free. The ale costs extra.",
+    "lines": [
+      "Mercenaries drink in the corner and talk about the Garrison Bounty Board. Hunters look at it the way hounds look at a butcher's door.",
+      "Rain on the slate means a quiet night. Quiet nights are the dangerous ones.",
+      "I hear things over the bar. Ask nicely and I might forget who told me."
+    ]
   },
   {
     "id": "npc-vaelen-arcanist",
@@ -295,6 +313,12 @@
     "role": "mage",
     "town": "town-thornwick",
     "look": "A silver-bearded scholar in slate-blue robes edged with tarnished brass sigils.",
-    "quirk": "Turns an unlit iron prism in his fingers while weighing every answer."
+    "quirk": "Turns an unlit iron prism in his fingers while weighing every answer.",
+    "greeting": "Speak plainly. The prism listens, and it dislikes flattery.",
+    "lines": [
+      "I teach the four schools: fire, water, earth, air. Mastery is mostly the patience to refuse a shortcut.",
+      "There is another Vaelen, my twin, who holds the south gate with an iron fist. We no longer write.",
+      "Bring me the Copper Grounding Ring from the kiln and I will show you how a storm may be taught to sit still."
+    ]
   }
 ]

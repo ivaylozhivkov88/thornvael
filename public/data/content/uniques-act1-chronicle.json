@@ -1,0 +1,62 @@
+[
+  {
+    "id": "uniq-customs-wardens-seal",
+    "name": "Customs Warden's Seal",
+    "base": "Iron Ration Tag",
+    "act": 1,
+    "cls": "warrior",
+    "mods": [{ "stat": "armor", "value": 2 }],
+    "quirk": "Gold find +15%. Quest reward only.",
+    "lore": "A heavy iron stamp taken from the customs post at the Border Mint road. Every toll it pressed was entered twice, once honestly."
+  },
+  {
+    "id": "uniq-copper-grounding-ring",
+    "name": "Copper Grounding Ring",
+    "base": "Copper-Coil Ring",
+    "act": 1,
+    "cls": "mage",
+    "mods": [{ "stat": "lightning_res", "value": 25 }],
+    "quirk": "Quest reward only.",
+    "lore": "A tarnished copper band wound with fine wire. High Arcanist Vaelen teaches that a storm can be taught to sit still, if it has somewhere to go."
+  },
+  {
+    "id": "uniq-alder-flatbow",
+    "name": "Alder Flatbow",
+    "base": "Alder-Limb Flatbow",
+    "act": 1,
+    "cls": "archer",
+    "mods": [{ "stat": "accuracy", "value": 6 }],
+    "quirk": "Quest reward only. Alternative to the Watchman's Arming Sword.",
+    "lore": "A D-section flatbow of pale reddish alder, strung and waxed by the Alder Bridge watch for hunters who shoot at the ford."
+  },
+  {
+    "id": "uniq-watchmans-arming-sword",
+    "name": "Watchman's Arming Sword",
+    "base": "Warden's Arming Blade",
+    "act": 1,
+    "cls": "warrior",
+    "mods": [{ "stat": "body", "value": 2 }, { "stat": "accuracy", "value": 4 }],
+    "quirk": "Quest reward only. Alternative to the Alder Flatbow.",
+    "lore": "Plain steel, worn leather grip, a crossguard without ornament. It was issued to sergeants of the ford patrol and outlived most of them."
+  },
+  {
+    "id": "uniq-flintbound-cuirass",
+    "name": "Flintbound Cuirass",
+    "base": "Fen-Scale Hauberk",
+    "act": 1,
+    "cls": "warrior",
+    "mods": [{ "stat": "armor", "value": 4 }],
+    "quirk": "Earth resistance +15%. Quest reward only.",
+    "lore": "Riveted grey plates studded with chipped flint, made to turn the claws of whatever crawls out of the fen."
+  },
+  {
+    "id": "uniq-leaden-parish-amulet",
+    "name": "Leaden Parish Amulet",
+    "base": "Leaden Parish Token",
+    "act": 1,
+    "cls": "necromancer",
+    "mods": [{ "stat": "hp", "value": 20 }],
+    "quirk": "Astral and curse resistance +25%. Quest reward only.",
+    "lore": "A dull lead pendant stamped with a bell. The parish gives one to every defender of Thornwick who earns a place among them."
+  }
+]

@@ -665,6 +665,13 @@ def build_townnpcs() -> dict:
         ("priest", (214, 206, 188), (244, 202, 96), "censer"),
         ("guard", (118, 126, 138), (168, 44, 44), "halberd"),
         ("villager", (96, 108, 72), (240, 186, 86), "lantern"),
+        # 2026-12-01 villager variants (own procedural art): distinct cloth, accent, headgear
+        ("villager-a", (140, 96, 70), (226, 176, 92), "lantern"),
+        ("villager-b", (78, 98, 120), (232, 220, 190), "lantern"),
+        ("villager-c", (120, 78, 92), (196, 150, 70), "tankard"),
+        ("villager-d", (156, 142, 104), (150, 190, 130), "lantern"),
+        ("villager-e", (70, 84, 66), (210, 120, 70), "hammer"),
+        ("villager-f", (170, 160, 150), (120, 110, 160), "lantern"),
     ]
 
     for npc, body_col, accent_col, prop in npc_specs:
@@ -681,7 +688,13 @@ def build_townnpcs() -> dict:
             d.polygon([(14, 48 + bob), (17, 25 + bob), (31, 25 + bob), (34, 48 + bob)], fill=(*body_col, 255))
             # Head
             d.ellipse([18, 12 + bob, 30, 24 + bob], fill=(214, 178, 148, 255))
-            if npc == "mage":
+            if npc in ("villager-a", "villager-c"):
+                d.pieslice([17, 9 + bob, 31, 21 + bob], 180, 360, fill=(*accent_col, 255))  # cap / kerchief
+            elif npc in ("villager-b", "villager-e"):
+                d.pieslice([16, 10 + bob, 32, 22 + bob], 170, 370, fill=(86, 64, 44, 255))  # hood
+            elif npc == "villager-d":
+                d.ellipse([20, 22 + bob, 28, 25 + bob], fill=(200, 200, 196, 255))  # grey beard
+            elif npc == "mage":
                 d.polygon([(16, 18 + bob), (24, 6 + bob), (32, 18 + bob)], fill=(*body_col, 255))
             elif npc == "guard":
                 d.pieslice([17, 10 + bob, 31, 22 + bob], 180, 360, fill=(148, 156, 168, 255))
