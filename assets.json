@@ -10807,6 +10807,78 @@
       "note": "Act I chronicle item icon, not yet in game data"
     },
     {
+      "path": "public/itemicons/sh-amulet.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-axe.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-boots.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-bow.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-dagger.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-gloves.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-helm.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-mace.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-material.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-staff.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-sword-long.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-shield.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
       "path": "public/audio/voices/m01_briefing_hale.m4a",
       "license": "own",
       "source": "tools/generate-all-voices.py",
@@ -18023,6 +18095,4854 @@
       "license": "own",
       "source": "tools/generate-all-voices.py",
       "note": "Story slideshow narration for ending-b (eb-2)"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-female/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/archer-male/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-female/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/mage-male/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-female/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/necromancer-male/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-female/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/attack-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/attack-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/attack-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/attack-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/attack-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/attack-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/death-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/death-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/death-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/hurt-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/hurt-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/hurt-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/hurt-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-8.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/idle-9.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/intro-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/kill-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/kill-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/kill-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/kill-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/level_up-7.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/loot_rare-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/low_hp-6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/move-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/move-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/move-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/move-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/move-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/move-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/refusal-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/refusal-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/refusal-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/select-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/select-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/select-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/select-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/select-4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/select-5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/spell_cast-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/spell_cast-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/spell_cast-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/spell_cast-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/town_greeting-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/town_greeting-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/town_greeting-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/victory-0.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/victory-1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/victory-2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/hero/warrior-male/victory-3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__besieged_wall__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__besieged_wall__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__besieged_wall__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__besieged_wall__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__besieged_wall__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__burning_harbor__npc_orson.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__cinder_wards__msg_6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__clashing_banners__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__clashing_banners__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__clashing_banners__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__clashing_banners__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__clashing_banners__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__clashing_banners__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__crown_of_order__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__crown_of_order__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__crown_of_order__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__crown_of_order__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__crown_of_order__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__crown_of_order__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__deep_quarry__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__deep_quarry__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__deep_quarry__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__deep_quarry__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__elder_juggernaut__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__elder_juggernaut__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__elder_juggernaut__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__elder_juggernaut__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__ember_reckoning__msg_6.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__field_infirmary__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__field_infirmary__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__field_infirmary__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__field_infirmary__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__field_infirmary__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__field_infirmary__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fleeing_column__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fleeing_column__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fleeing_column__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fleeing_column__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__flight_of_malrik__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__flight_of_malrik__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__flight_of_malrik__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__flight_of_malrik__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__flight_of_malrik__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fork_of_spears__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fork_of_spears__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fork_of_spears__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fork_of_spears__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fork_of_spears__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__fork_of_spears__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__gauntlet_of_iron__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__gauntlet_of_iron__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__gauntlet_of_iron__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__gauntlet_of_iron__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__gauntlet_of_iron__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__gauntlet_of_iron__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__granary_raid__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__granary_raid__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__granary_raid__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__granary_raid__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__heartland_march__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__heartland_march__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__heartland_march__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__heartland_march__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__heartland_march__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__heartland_march__npc_elda.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hexer_s_hollow__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hexer_s_hollow__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hexer_s_hollow__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hexer_s_hollow__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__high_stakes_gambit__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__high_stakes_gambit__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__high_stakes_gambit__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__high_stakes_gambit__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__high_stakes_gambit__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hourglass_rescue__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hourglass_rescue__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hourglass_rescue__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hourglass_rescue__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__hourglass_rescue__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__lean_garrison__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__lean_garrison__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__lean_garrison__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__lean_garrison__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__lean_garrison__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__mire_convoy__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__mire_convoy__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__mire_convoy__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__mire_convoy__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__mire_convoy__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outer_rampart__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outer_rampart__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outer_rampart__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outer_rampart__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outer_rampart__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outer_rampart__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outpost_palisade__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outpost_palisade__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outpost_palisade__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outpost_palisade__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__outpost_palisade__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__pledge_at_oakhaven__npc_bailiff.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__redmarsh_border__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__redmarsh_border__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__redmarsh_border__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__redmarsh_border__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__redmarsh_border__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__riverlock_crossing__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__riverlock_crossing__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__riverlock_crossing__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__riverlock_crossing__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__riverlock_crossing__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__scattered_scouts__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__scattered_scouts__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__scattered_scouts__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__scattered_scouts__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__scattered_scouts__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__scattered_scouts__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__shattered_beacons__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__shattered_beacons__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__shattered_beacons__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__shattered_beacons__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__shattered_beacons__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__shattered_beacons__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__starved_bastion__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__starved_bastion__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__starved_bastion__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__starved_bastion__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sundered_ranks__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sundered_ranks__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sundered_ranks__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sundered_ranks__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sundered_ranks__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sundered_ranks__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sunken_citadel__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sunken_citadel__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sunken_citadel__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sunken_citadel__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sunken_citadel__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__sunken_citadel__npc_sapper.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__three_roads_siege__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__three_roads_siege__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__three_roads_siege__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__three_roads_siege__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__threshold_choice__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__threshold_choice__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__threshold_choice__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__threshold_choice__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__threshold_choice__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twin_passes__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twin_passes__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twin_passes__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twin_passes__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twin_passes__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twin_passes__msg_5.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twofold_assault__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twofold_assault__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twofold_assault__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twofold_assault__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__twofold_assault__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__wardstone_rupture__body.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__wardstone_rupture__msg_1.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__wardstone_rupture__msg_2.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__wardstone_rupture__msg_3.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/audio/voices/map__wardstone_rupture__msg_4.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Kokoro TTS voice clip (Apache-2.0 model), generated locally"
+    },
+    {
+      "path": "public/itemicons/sh-armor-light.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-armor.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-charm.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-crossbow.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-greatsword.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-hammer.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-hat.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-hood.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-knuckles.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-ring.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-robe.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
+    },
+    {
+      "path": "public/itemicons/sh-wand.png",
+      "license": "own",
+      "source": "Canva AI generated, cut out locally",
+      "note": "Shared category item icon"
     }
   ],
   "townart/portrait-necromancer.png": {
