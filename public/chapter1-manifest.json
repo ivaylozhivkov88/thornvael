@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 288467932,
+ "total": 288675516,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9056,6 +9056,10 @@
    "size": 44047
   },
   {
+   "path": "data/content/achievement-triggers-2.json",
+   "size": 68870
+  },
+  {
    "path": "data/content/achievement-triggers.json",
    "size": 55158
   },
@@ -9066,6 +9070,10 @@
   {
    "path": "data/content/achievements-3.json",
    "size": 10462
+  },
+  {
+   "path": "data/content/achievements-4.json",
+   "size": 21413
   },
   {
    "path": "data/content/achievements.json",
@@ -9248,12 +9256,16 @@
    "size": 7802
   },
   {
+   "path": "data/content/kill-achievements.json",
+   "size": 12298
+  },
+  {
    "path": "data/content/loading-screens.json",
    "size": 7149
   },
   {
    "path": "data/content/loading-tips.json",
-   "size": 5907
+   "size": 19885
   },
   {
    "path": "data/content/lore-books.json",
@@ -9382,6 +9394,10 @@
   {
    "path": "data/content/side-quests.json",
    "size": 41361
+  },
+  {
+   "path": "data/content/skill-data.json",
+   "size": 8792
   },
   {
    "path": "data/content/skill-trees.json",
@@ -11278,6 +11294,54 @@
   {
    "path": "itemicons/sedge-walker-treads.png",
    "size": 25890
+  },
+  {
+   "path": "itemicons/sh-amulet.png",
+   "size": 8701
+  },
+  {
+   "path": "itemicons/sh-axe.png",
+   "size": 5778
+  },
+  {
+   "path": "itemicons/sh-boots.png",
+   "size": 7610
+  },
+  {
+   "path": "itemicons/sh-bow.png",
+   "size": 7694
+  },
+  {
+   "path": "itemicons/sh-dagger.png",
+   "size": 4106
+  },
+  {
+   "path": "itemicons/sh-gloves.png",
+   "size": 7219
+  },
+  {
+   "path": "itemicons/sh-helm.png",
+   "size": 9847
+  },
+  {
+   "path": "itemicons/sh-mace.png",
+   "size": 3868
+  },
+  {
+   "path": "itemicons/sh-material.png",
+   "size": 11073
+  },
+  {
+   "path": "itemicons/sh-shield.png",
+   "size": 10069
+  },
+  {
+   "path": "itemicons/sh-staff.png",
+   "size": 2841
+  },
+  {
+   "path": "itemicons/sh-sword-long.png",
+   "size": 3427
   },
   {
    "path": "itemicons/shadow-dirk.png",

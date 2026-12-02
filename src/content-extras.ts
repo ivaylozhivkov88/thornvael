@@ -14,6 +14,7 @@ export const EXTRA_CONTENT_KEYS = [
   'npc-reactions',
   'rare-name-parts',
   'salvage-lines',
+  'skill-data',
   'ui-strings',
   'vendor-stock',
 ] as const;

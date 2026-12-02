@@ -6,8 +6,8 @@ import { EXTRA_CONTENT_KEYS } from '../src/content-extras';
 const CONTENT_DIR = resolve(__dirname, '..', 'public', 'data', 'content');
 
 describe('Supplementary Content Packs (A9)', () => {
-  it('verifies all 15 extra content JSON packs parse cleanly and are non-empty', () => {
-    expect(EXTRA_CONTENT_KEYS).toHaveLength(15);
+  it('verifies all 16 extra content JSON packs parse cleanly and are non-empty', () => {
+    expect(EXTRA_CONTENT_KEYS).toHaveLength(16);
     for (const key of EXTRA_CONTENT_KEYS) {
       const data = JSON.parse(readFileSync(resolve(CONTENT_DIR, `${key}.json`), 'utf8')) as unknown;
       expect(data).toBeDefined();

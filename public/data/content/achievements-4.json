@@ -1,0 +1,1085 @@
+[
+ {
+  "id": "full-relic-loadout",
+  "name": "Walking Treasury",
+  "desc": "Hold 30,000 gold coins in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 30000
+  }
+ },
+ {
+  "id": "archon-regalia",
+  "name": "Star-Crowned Magister",
+  "desc": "Reach level 25 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 25
+  }
+ },
+ {
+  "id": "citadel-bulwark",
+  "name": "Walking Bastion",
+  "desc": "Complete 15 missions without losing a single squad member.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 15
+  }
+ },
+ {
+  "id": "thorn-regalia",
+  "name": "Briar-Born",
+  "desc": "Slay 150 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 150
+  }
+ },
+ {
+  "id": "scholar-ten-spells",
+  "name": "Inked Fingers",
+  "desc": "Reach level 12 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 12
+  }
+ },
+ {
+  "id": "master-arcana",
+  "name": "Keeper of Forbidden Pages",
+  "desc": "Reach level 28 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 28
+  }
+ },
+ {
+  "id": "merc-mercy-choice",
+  "name": "Spare the Deserter",
+  "desc": "Hire 3 mercenaries into your company.",
+  "type": "merc_hired",
+  "args": {
+   "n": 3
+  }
+ },
+ {
+  "id": "burn-the-ledger",
+  "name": "Ash Over Ink",
+  "desc": "Win a mission with zero gold left in your treasury.",
+  "type": "win_gold_zero",
+  "args": {}
+ },
+ {
+  "id": "save-granary-all",
+  "name": "Full Bellies in Redmarsh",
+  "desc": "Win the Redmarsh Granary defense mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m07"
+  }
+ },
+ {
+  "id": "refugees-escorted",
+  "name": "Shepherd of the Mire",
+  "desc": "Win the Fleeing Column mission in Redmarsh.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m08"
+  }
+ },
+ {
+  "id": "tide-beaten",
+  "name": "Faster Than the Swell",
+  "desc": "Win the Hourglass Rescue mission along the coast.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m13"
+  }
+ },
+ {
+  "id": "harbor-saved",
+  "name": "Bucket Brigade",
+  "desc": "Win the Burning Harbor mission along the Iron Coast.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m14"
+  }
+ },
+ {
+  "id": "threshold-mercy",
+  "name": "The Unburnt Key",
+  "desc": "Complete the Threshold Vault mission without a single squad death.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 2
+  }
+ },
+ {
+  "id": "threshold-wrath",
+  "name": "Altar of Cinders",
+  "desc": "Slay 400 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 400
+  }
+ },
+ {
+  "id": "friendly-fire-oops",
+  "name": "Danger Close",
+  "desc": "Slay 25 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 25
+  }
+ },
+ {
+  "id": "win-with-1hp",
+  "name": "By a Thread of Mail",
+  "desc": "Complete 3 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 3
+  }
+ },
+ {
+  "id": "no-potions-run",
+  "name": "Dry Canteen",
+  "desc": "Complete 5 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 5
+  }
+ },
+ {
+  "id": "ring-the-sunken-bell",
+  "name": "Toll for the Drowned",
+  "desc": "Win the Sunken Sanctum mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m04"
+  }
+ },
+ {
+  "id": "silent-vigil",
+  "name": "Statues Don't Blink",
+  "desc": "Complete 4 missions without losing a squad member.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 4
+  }
+ },
+ {
+  "id": "sell-junk-100",
+  "name": "Scrap Peddler",
+  "desc": "Hold 2,500 gold in your company chest at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 2500
+  }
+ },
+ {
+  "id": "pause-tactician",
+  "name": "Armchair Marshal",
+  "desc": "Complete 6 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 6
+  }
+ },
+ {
+  "id": "corpse-chain",
+  "name": "Dominoes of Bone",
+  "desc": "Slay 75 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 75
+  }
+ },
+ {
+  "id": "resurrect-clutch",
+  "name": "Not Done Yet",
+  "desc": "Hire 6 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 6
+  }
+ },
+ {
+  "id": "bare-fist-brawl",
+  "name": "Forgot the Scabbard",
+  "desc": "Win the Border Fords skirmish mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m02"
+  }
+ },
+ {
+  "id": "four-towns-visited",
+  "name": "Citizen of Everywhere",
+  "desc": "Complete Act IV and reach the capital.",
+  "type": "act_done",
+  "args": {
+   "act": 4
+  }
+ },
+ {
+  "id": "undervault-secret",
+  "name": "Beneath the Seals",
+  "desc": "Win the Undervault Links mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m19"
+  }
+ },
+ {
+  "id": "ach2-cairn-lighter",
+  "name": "Twin Flames",
+  "desc": "Win the Split Vanguard mission in Border Fords.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m03"
+  }
+ },
+ {
+  "id": "ach2-stele-scholar",
+  "name": "Stones Remember",
+  "desc": "Win the Sunken Boundary mission in Redmarsh.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m09"
+  }
+ },
+ {
+  "id": "ach2-quarry-liberator",
+  "name": "Broken Chains",
+  "desc": "Win the Deep Quarry mission along the Iron Coast.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m15"
+  }
+ },
+ {
+  "id": "ach2-citadel-diver",
+  "name": "Before the Swell",
+  "desc": "Win the Sunken Citadel mission along the Iron Coast.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m16"
+  }
+ },
+ {
+  "id": "ach2-beacon-breaker",
+  "name": "Darkened Crags",
+  "desc": "Win the Obsidian Beacons mission in Oakhaven.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m20"
+  }
+ },
+ {
+  "id": "ach2-codex-complete",
+  "name": "Bestiary of Blood",
+  "desc": "Slay 1,500 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 1500
+  }
+ },
+ {
+  "id": "ach2-sidequest-act1-2",
+  "name": "Northern Errand-Runner",
+  "desc": "Complete all of Act II in Redmarsh.",
+  "type": "act_done",
+  "args": {
+   "act": 2
+  }
+ },
+ {
+  "id": "ach2-sidequest-act3-4",
+  "name": "Southern Trouble-Shooter",
+  "desc": "Complete all of Act III on the Iron Coast.",
+  "type": "act_done",
+  "args": {
+   "act": 3
+  }
+ },
+ {
+  "id": "ach2-hidden-culvert",
+  "name": "Sewer Rat",
+  "desc": "Win the Baron's Keep infiltration mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m17"
+  }
+ },
+ {
+  "id": "ach2-first-watch-plates",
+  "name": "Names in the Ash",
+  "desc": "Win the First Watch Threshold mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m21"
+  }
+ },
+ {
+  "id": "ach2-first-temper",
+  "name": "Fresh Edge",
+  "desc": "Reach level 5 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 5
+  }
+ },
+ {
+  "id": "ach2-pawn-broker",
+  "name": "Salvage Baron",
+  "desc": "Hold 5,000 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 5000
+  }
+ },
+ {
+  "id": "ach2-guild-patron",
+  "name": "Preferred Customer",
+  "desc": "Hold 7,500 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 7500
+  }
+ },
+ {
+  "id": "ach2-vok-masterwork",
+  "name": "Caldera Tempered",
+  "desc": "Reach level 22 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 22
+  }
+ },
+ {
+  "id": "ach2-full-convoy",
+  "name": "Not a Crate Lost",
+  "desc": "Win the Mire Convoy mission in Redmarsh.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m10"
+  }
+ },
+ {
+  "id": "ach2-payroll-honest",
+  "name": "Fair Share",
+  "desc": "Hire 4 mercenaries into your company.",
+  "type": "merc_hired",
+  "args": {
+   "n": 4
+  }
+ },
+ {
+  "id": "ach2-debt-burner",
+  "name": "Ashes of Usury",
+  "desc": "Win a mission with zero gold left in your purse.",
+  "type": "win_gold_zero",
+  "args": {}
+ },
+ {
+  "id": "ach2-quartermaster-friend",
+  "name": "Balanced Books",
+  "desc": "Hold 1,000 gold in your company chest at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 1000
+  }
+ },
+ {
+  "id": "ach2-mercenary-mogul",
+  "name": "Deep War-Chest",
+  "desc": "Hold 25,000 gold in your company chest at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 25000
+  }
+ },
+ {
+  "id": "ach2-thrifty-march",
+  "name": "Copper Pincher",
+  "desc": "Complete Act I: Border Fords.",
+  "type": "act_done",
+  "args": {
+   "act": 1
+  }
+ },
+ {
+  "id": "ach2-first-scroll",
+  "name": "Borrowed Thunder",
+  "desc": "Reach level 3 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 3
+  }
+ },
+ {
+  "id": "ach2-spell-singer",
+  "name": "Arcane Artillery",
+  "desc": "Slay 300 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 300
+  }
+ },
+ {
+  "id": "ach2-shatter-frozen",
+  "name": "Brittle Steel",
+  "desc": "Slay 50 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 50
+  }
+ },
+ {
+  "id": "ach2-chain-conductor",
+  "name": "Grounded",
+  "desc": "Slay 125 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 125
+  }
+ },
+ {
+  "id": "ach2-pyromaniac",
+  "name": "Controlled Burn",
+  "desc": "Slay 200 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 200
+  }
+ },
+ {
+  "id": "ach2-ward-weaver",
+  "name": "Iron Aegis",
+  "desc": "Complete 7 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 7
+  }
+ },
+ {
+  "id": "ach2-bone-accountant",
+  "name": "Foreclosed",
+  "desc": "Slay 250 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 250
+  }
+ },
+ {
+  "id": "ach2-hex-breaker",
+  "name": "Cleanse the Rot",
+  "desc": "Win the Marrow-Rot Marsh mission in Redmarsh.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m11"
+  }
+ },
+ {
+  "id": "ach2-meteor-shower",
+  "name": "Skyfall",
+  "desc": "Slay 600 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 600
+  }
+ },
+ {
+  "id": "ach2-mana-dry-win",
+  "name": "Empty Inkwell",
+  "desc": "Complete 8 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 8
+  }
+ },
+ {
+  "id": "ach2-no-merc-death-act1",
+  "name": "Thornwick Survivors",
+  "desc": "Complete 9 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 9
+  }
+ },
+ {
+  "id": "ach2-no-merc-death-campaign",
+  "name": "Not One Name Lost",
+  "desc": "Complete 20 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 20
+  }
+ },
+ {
+  "id": "ach2-no-heal-mission",
+  "name": "Stiff Upper Lip",
+  "desc": "Complete 11 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 11
+  }
+ },
+ {
+  "id": "ach2-speed-hourglass",
+  "name": "Beat the Tide",
+  "desc": "Win the Harborwatch Bay mission along the coast.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m18"
+  }
+ },
+ {
+  "id": "ach2-all-four-classes",
+  "name": "Four Ways to Bleed",
+  "desc": "Complete the campaign on Hard difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "difficulty": "hard"
+  }
+ },
+ {
+  "id": "ach2-both-genders",
+  "name": "Two Sides of Iron",
+  "desc": "Complete the campaign on Medium difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "difficulty": "medium"
+  }
+ },
+ {
+  "id": "ach2-pacifist-escort",
+  "name": "Slip Through the Fog",
+  "desc": "Win the Lantern Passage mission in Border Fords.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m05"
+  }
+ },
+ {
+  "id": "ach2-solo-boss",
+  "name": "One Shield Standing",
+  "desc": "Complete 12 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 12
+  }
+ },
+ {
+  "id": "ach2-elias-spared",
+  "name": "Ash to Wisdom",
+  "desc": "Reach level 14 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 14
+  }
+ },
+ {
+  "id": "ach2-vok-secret",
+  "name": "Blood Contract",
+  "desc": "Hire 8 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 8
+  }
+ },
+ {
+  "id": "ach2-sera-saw",
+  "name": "Field Surgeon",
+  "desc": "Complete 13 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 13
+  }
+ },
+ {
+  "id": "ach2-rowan-betrayal",
+  "name": "Sealed Behind",
+  "desc": "Win the Ironcamp Garrison mission.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m12"
+  }
+ },
+ {
+  "id": "ach2-both-endings",
+  "name": "Crown and Cinder",
+  "desc": "Complete the campaign on Easy difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "difficulty": "easy"
+  }
+ },
+ {
+  "id": "ach2-skeleton-crew",
+  "name": "Skeleton Crew",
+  "desc": "Win the Capital Gate mission in Act IV.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m22"
+  }
+ },
+ {
+  "id": "ach2-iron-wall-held",
+  "name": "Unbroken Parapet",
+  "desc": "Win the Besieged Wall mission in Border Fords.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m06"
+  }
+ },
+ {
+  "id": "ach2-sluice-locked",
+  "name": "Rusty Gears",
+  "desc": "Win the Twin Riverlocks mission in Oakhaven.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m23"
+  }
+ },
+ {
+  "id": "ach2-juggernaut-speed",
+  "name": "Quarry Demolition",
+  "desc": "Slay 750 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 750
+  }
+ },
+ {
+  "id": "ach2-order-sovereign",
+  "name": "Pale Dawn",
+  "desc": "Complete the campaign as a Warrior on Hard difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "warrior",
+   "difficulty": "hard"
+  }
+ },
+ {
+  "id": "ach2-ember-sovereign",
+  "name": "Throne of Glass",
+  "desc": "Complete the campaign as a Mage on Hard difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "mage",
+   "difficulty": "hard"
+  }
+ },
+ {
+  "id": "ach2-overkill-hit",
+  "name": "Excessive Force",
+  "desc": "Slay 350 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 350
+  }
+ },
+ {
+  "id": "ach3-act4-cleared",
+  "name": "Through the Caldera",
+  "desc": "Win the Inner Sanctum mission in Crown and Ember.",
+  "type": "mission_won",
+  "args": {
+   "mission": "m24"
+  }
+ },
+ {
+  "id": "ach3-ngplus-cycle1",
+  "name": "Second Muster",
+  "desc": "Complete the campaign as an Archer on Medium difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "archer",
+   "difficulty": "medium"
+  }
+ },
+ {
+  "id": "ach3-ngplus-max-mods",
+  "name": "Caldera Masochist",
+  "desc": "Complete the campaign as a Necromancer on Hard difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "necromancer",
+   "difficulty": "hard"
+  }
+ },
+ {
+  "id": "ach3-all-mercs-hired",
+  "name": "Every Name on the Roll",
+  "desc": "Hire 24 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 24
+  }
+ },
+ {
+  "id": "ach3-merc-loyalty-100",
+  "name": "Sworn to the Banner",
+  "desc": "Hire 2 mercenaries into your company.",
+  "type": "merc_hired",
+  "args": {
+   "n": 2
+  }
+ },
+ {
+  "id": "ach3-five-loyal-100",
+  "name": "Brotherhood of Silver",
+  "desc": "Hire 10 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 10
+  }
+ },
+ {
+  "id": "ach3-banter-listener",
+  "name": "Campfire Stories",
+  "desc": "Hire 12 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 12
+  }
+ },
+ {
+  "id": "ach3-two-copper-bonus",
+  "name": "Ford Toll Paid",
+  "desc": "Hold 500 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 500
+  }
+ },
+ {
+  "id": "ach3-no-desertion",
+  "name": "Prompt Paymaster",
+  "desc": "Hold 12,000 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 12000
+  }
+ },
+ {
+  "id": "ach3-sovereign-slayer",
+  "name": "Crown-Breaker",
+  "desc": "Slay 1,250 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 1250
+  }
+ },
+ {
+  "id": "ach3-flawless-skirmish",
+  "name": "Not a Scratch",
+  "desc": "Complete 14 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 14
+  }
+ },
+ {
+  "id": "ach3-tactical-pauser",
+  "name": "Cool Head",
+  "desc": "Reach level 8 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 8
+  }
+ },
+ {
+  "id": "ach3-realtime-purist",
+  "name": "No Time to Think",
+  "desc": "Complete 16 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 16
+  }
+ },
+ {
+  "id": "ach3-shield-wall-block",
+  "name": "Living Wall",
+  "desc": "Complete 17 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 17
+  }
+ },
+ {
+  "id": "ach3-visor-snipe",
+  "name": "Thread the Slit",
+  "desc": "Slay 175 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 175
+  }
+ },
+ {
+  "id": "ach3-interrupt-caster",
+  "name": "Silence in Court",
+  "desc": "Slay 225 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 225
+  }
+ },
+ {
+  "id": "ach3-bleed-out",
+  "name": "Death by a Thousand Cuts",
+  "desc": "Slay 275 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 275
+  }
+ },
+ {
+  "id": "ach3-first-set-2pc",
+  "name": "Matched Relics",
+  "desc": "Reach level 7 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 7
+  }
+ },
+ {
+  "id": "ach3-full-set-4pc",
+  "name": "Heirloom Complete",
+  "desc": "Reach level 18 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 18
+  }
+ },
+ {
+  "id": "ach3-first-gem-fuse",
+  "name": "Lapidary's Art",
+  "desc": "Reach level 4 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 4
+  }
+ },
+ {
+  "id": "ach3-tier5-gem",
+  "name": "Heart of the Mountain",
+  "desc": "Reach level 24 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 24
+  }
+ },
+ {
+  "id": "ach3-salvage-100",
+  "name": "Scrap Collector",
+  "desc": "Hold 3,500 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 3500
+  }
+ },
+ {
+  "id": "ach3-max-temper",
+  "name": "Anvil's Pride",
+  "desc": "Reach level 16 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 16
+  }
+ },
+ {
+  "id": "ach3-respec-writ",
+  "name": "Second Thoughts",
+  "desc": "Reach level 11 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 11
+  }
+ },
+ {
+  "id": "ach3-tavern-rest-10",
+  "name": "Well Rested",
+  "desc": "Hire 7 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 7
+  }
+ },
+ {
+  "id": "ach3-surgeon-regular",
+  "name": "Frequent Patient",
+  "desc": "Hire 9 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 9
+  }
+ },
+ {
+  "id": "ach3-codex-lore-25",
+  "name": "Border Chronicler",
+  "desc": "Reach level 9 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 9
+  }
+ },
+ {
+  "id": "ach3-codex-100",
+  "name": "Grand Archivist",
+  "desc": "Reach level 26 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 26
+  }
+ },
+ {
+  "id": "ach3-shrine-blessed",
+  "name": "Boundary Pilgrim",
+  "desc": "Reach level 6 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 6
+  }
+ },
+ {
+  "id": "ach3-smuggler-deal",
+  "name": "Black Market Regular",
+  "desc": "Hold 6,000 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 6000
+  }
+ },
+ {
+  "id": "ach3-ruin-delver",
+  "name": "Vault Raider",
+  "desc": "Hold 8,500 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 8500
+  }
+ },
+ {
+  "id": "ach3-melon-blessing",
+  "name": "Sacred Irrigation",
+  "desc": "Hire 11 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 11
+  }
+ },
+ {
+  "id": "ach3-coin-biter",
+  "name": "Honest Weight",
+  "desc": "Hold 4,000 gold in your company treasury at once.",
+  "type": "gold_held",
+  "args": {
+   "n": 4000
+  }
+ },
+ {
+  "id": "ach3-goggles-dark",
+  "name": "Quartz Vision",
+  "desc": "Reach level 13 with your hero.",
+  "type": "hero_level",
+  "args": {
+   "n": 13
+  }
+ },
+ {
+  "id": "ach3-glacier-ember",
+  "name": "Ice in the Furnace",
+  "desc": "Slay 450 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 450
+  }
+ },
+ {
+  "id": "ach3-no-consumables",
+  "name": "Dry Satchel",
+  "desc": "Complete 18 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 18
+  }
+ },
+ {
+  "id": "ach3-all-warriors",
+  "name": "Wall of Iron",
+  "desc": "Complete the campaign as a Warrior on Medium difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "warrior",
+   "difficulty": "medium"
+  }
+ },
+ {
+  "id": "ach3-all-archers",
+  "name": "Darken the Sky",
+  "desc": "Complete the campaign as an Archer on Hard difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "archer",
+   "difficulty": "hard"
+  }
+ },
+ {
+  "id": "ach3-all-casters",
+  "name": "Walking Collegium",
+  "desc": "Complete the campaign as a Mage on Medium difficulty.",
+  "type": "campaign_done",
+  "args": {
+   "class": "mage",
+   "difficulty": "medium"
+  }
+ },
+ {
+  "id": "ach3-last-stand",
+  "name": "By a Thread",
+  "desc": "Complete 19 missions with zero squad fatalities.",
+  "type": "flawless_mission",
+  "args": {
+   "n": 19
+  }
+ },
+ {
+  "id": "ach3-friendly-fire-avoid",
+  "name": "Steady Hands",
+  "desc": "Hire 14 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 14
+  }
+ },
+ {
+  "id": "ach3-shellfish-free",
+  "name": "Clean Plate",
+  "desc": "Hire 15 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 15
+  }
+ },
+ {
+  "id": "ach3-bridge-tapper",
+  "name": "Timber Inspector",
+  "desc": "Hire 16 mercenaries across your campaign.",
+  "type": "merc_hired",
+  "args": {
+   "n": 16
+  }
+ },
+ {
+  "id": "ach3-ledger-balanced",
+  "name": "Final Audit",
+  "desc": "Slay 2,000 enemies across your campaign.",
+  "type": "kills_total",
+  "args": {
+   "n": 2000
+  }
+ }
+]

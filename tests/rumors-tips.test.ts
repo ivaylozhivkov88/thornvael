@@ -49,10 +49,10 @@ describe('Tavern Rumors & Loading Tips Schema', () => {
     }
   });
 
-  it('contains exactly 40 unique short loading tips', () => {
-    expect(tips).toHaveLength(40);
+  it('contains exactly 120 unique short loading tips', () => {
+    expect(tips).toHaveLength(120);
     const ids = new Set(tips.map((t) => t.id));
-    expect(ids.size).toBe(40);
+    expect(ids.size).toBe(120);
 
     for (const t of tips) {
       expect(typeof t.category).toBe('string');

@@ -28,6 +28,18 @@ export async function loadAchievements(toast: (m: string) => void): Promise<void
     const a = (await get(`${f}.json`)) as Record<string, Def[]> | null;
     if (a) for (const k of Object.keys(a)) if (Array.isArray(a[k])) for (const d of a[k]) if (d?.id) defs.set(d.id, d);
   }
+  // Later Gemini batches: plain arrays of full triggers (id, type, args, name, desc). Existing ids win.
+  const seen0 = new Set(trigs.map((x) => x.id));
+  for (const f of ['achievements-4', 'kill-achievements', 'achievement-triggers-2']) {
+    const a = (await get(`${f}.json`)) as (Trig & Def)[] | null;
+    if (!Array.isArray(a)) continue;
+    for (const d of a) {
+      if (!d?.id || seen0.has(d.id) || defs.has(d.id) || d.type === 'unsupported') continue;
+      defs.set(d.id, { id: d.id, name: d.name, desc: d.desc });
+      trigs.push(d);
+      seen0.add(d.id);
+    }
+  }
   try {
     const curated = await loadAchievementsPack(import.meta.env.BASE_URL);
     const seenIds = new Set(trigs.map((x) => x.id));

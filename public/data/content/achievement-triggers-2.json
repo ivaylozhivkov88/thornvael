@@ -1,0 +1,1618 @@
+[
+ {
+  "id": "m25-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m25"
+  },
+  "name": "Cinder Quencher",
+  "desc": "Shatter the basalt ward-rings and slay the chief fire-binder above Oakhaven."
+ },
+ {
+  "id": "m25-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m25"
+  },
+  "name": "Wet Wool & Iron Lungs",
+  "desc": "Clear Cinder Wards without losing a single soldier to boiling steam or fire-binders."
+ },
+ {
+  "id": "m25-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 900
+  },
+  "name": "Soot-Stained Purse",
+  "desc": "Hold 900 gold in Cinder Wards to bribe Oakhaven's panicked well-wrights."
+ },
+ {
+  "id": "m26-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m26"
+  },
+  "name": "Split Tooth Stormed",
+  "desc": "Silence both flanking arbalest batteries and take the granite spire command tent."
+ },
+ {
+  "id": "m26-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m26"
+  },
+  "name": "Not One Bolt",
+  "desc": "Win Sundered Ranks with zero casualties under interlocking arbalest fire."
+ },
+ {
+  "id": "m26-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 1200
+  },
+  "name": "Battery Paychest",
+  "desc": "Carry 1,200 gold through Sundered Ranks to buy off coastal road wardens."
+ },
+ {
+  "id": "m27-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m27"
+  },
+  "name": "Triage on the Ridge",
+  "desc": "Hold the bracken perimeter until Sera loads the stretchers and the wagon escapes."
+ },
+ {
+  "id": "m27-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m27"
+  },
+  "name": "Unbroken Bandage",
+  "desc": "Complete Field Infirmary without losing a single fighter defending the chapel."
+ },
+ {
+  "id": "m27-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 1500
+  },
+  "name": "Surgeon's Retainer",
+  "desc": "Hold 1,500 gold in Field Infirmary to fund catgut, laudanum, and splint timber."
+ },
+ {
+  "id": "m28-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m28"
+  },
+  "name": "Beat the Spring Tide",
+  "desc": "Blow the kelp-slick water-gate and slay the Castellan on the lighthouse stair."
+ },
+ {
+  "id": "m28-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m28"
+  },
+  "name": "Dry Boots",
+  "desc": "Conquer Sunken Citadel with zero units lost to blade or rising sea-stack surf."
+ },
+ {
+  "id": "m28-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 1800
+  },
+  "name": "Barnacle Bullion",
+  "desc": "Carry 1,800 gold out of Sunken Citadel from the drowned armory's salt-sealed chests."
+ },
+ {
+  "id": "m29-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m29"
+  },
+  "name": "Fourteen Bolts Left",
+  "desc": "Hack through three canyon roadblocks and relieve Gate Warden Lyra's watchtower."
+ },
+ {
+  "id": "m29-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m29"
+  },
+  "name": "Dead Run, Full Ranks",
+  "desc": "Win Hourglass Rescue without losing a single soldier on the canyon sprint."
+ },
+ {
+  "id": "m29-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 2100
+  },
+  "name": "Light Baggage, Heavy Coin",
+  "desc": "Hold 2,100 gold in Hourglass Rescue to pay Lyra's starved pickets double arrears."
+ },
+ {
+  "id": "m30-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m30"
+  },
+  "name": "Empty Cisterns",
+  "desc": "Ambush both mule-trains on the switchbacks and starve High-Orchard Redoubt."
+ },
+ {
+  "id": "m30-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m30"
+  },
+  "name": "Chalk Wall Ghost",
+  "desc": "Complete Starved Bastion with no losses during the ambush or garrison sortie."
+ },
+ {
+  "id": "m30-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 2400
+  },
+  "name": "Mule-Train Manifest",
+  "desc": "Hold 2,400 gold in Starved Bastion from intercepted garrison payroll panniers."
+ },
+ {
+  "id": "m31-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m31"
+  },
+  "name": "Wedged Gears",
+  "desc": "Capture the central sluice island, jam the floodgates, and clear the gatehouse."
+ },
+ {
+  "id": "m31-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m31"
+  },
+  "name": "High & Dry Crossing",
+  "desc": "Win Riverlock Crossing without losing a soldier eighty feet above the black water."
+ },
+ {
+  "id": "m31-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 2800
+  },
+  "name": "Sluice-Master's Toll",
+  "desc": "Carry 2,800 gold across Riverlock Crossing to grease the eastern ferry guilds."
+ },
+ {
+  "id": "m32-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m32"
+  },
+  "name": "Bedrock Cracked",
+  "desc": "Shatter the moss-grown seams of the Age of Chains colossus on the pine ridge."
+ },
+ {
+  "id": "m32-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m32"
+  },
+  "name": "Dodged the Stomp",
+  "desc": "Fell the Elder Juggernaut with zero casualties from tectonic shockwaves."
+ },
+ {
+  "id": "m32-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 3200
+  },
+  "name": "Slag & Sovereign",
+  "desc": "Hold 3,200 gold in Elder Juggernaut to hire ridge sappers for the pass."
+ },
+ {
+  "id": "m33-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m33"
+  },
+  "name": "Audited at the Grate",
+  "desc": "Secure both manor vaults and cut Baron Vane off at the catacomb iron grate."
+ },
+ {
+  "id": "m33-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m33"
+  },
+  "name": "Clean Foreclosure",
+  "desc": "Win High-Stakes Gambit without losing a single mercenary in Vane's manor."
+ },
+ {
+  "id": "m33-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 3600
+  },
+  "name": "Outbid the Turncoat",
+  "desc": "Carry 3,600 gold in High-Stakes Gambit so Vane's sellswords stay bought off."
+ },
+ {
+  "id": "m34-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m34"
+  },
+  "name": "No Truce in the Mud",
+  "desc": "Drive a wedge between Ironclad Banner and Ashen Company and slay both warlords."
+ },
+ {
+  "id": "m34-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m34"
+  },
+  "name": "Mud-Free Boots",
+  "desc": "Complete Clashing Banners with zero losses between two brawling warbands."
+ },
+ {
+  "id": "m34-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 4000
+  },
+  "name": "Salvage Broker",
+  "desc": "Hold 4,000 gold in Clashing Banners to claim the disputed harbor salvage outright."
+ },
+ {
+  "id": "m35-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m35"
+  },
+  "name": "Copper Hull Boarded",
+  "desc": "Retake the seawall catapults, shatter Kael's rudder, and board his flagship."
+ },
+ {
+  "id": "m35-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m35"
+  },
+  "name": "Fireproof Company",
+  "desc": "Win Burning Harbor without losing a single unit to pitch-pots or boarding pikes."
+ },
+ {
+  "id": "m35-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 4400
+  },
+  "name": "Admiralty Prize-Money",
+  "desc": "Hold 4,400 gold in Burning Harbor to charter replacement hulls for the crossing."
+ },
+ {
+  "id": "m36-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m36"
+  },
+  "name": "Highcrest Fortified",
+  "desc": "Cut through ash-stalkers on black glass sand and hold Highcrest bluff by nightfall."
+ },
+ {
+  "id": "m36-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m36"
+  },
+  "name": "Unscorched Soles",
+  "desc": "Complete Heartland March with zero casualties from sulfur vents or ambushers."
+ },
+ {
+  "id": "m36-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 4800
+  },
+  "name": "Ashland Hazard Pay",
+  "desc": "Carry 4,800 gold in Heartland March to keep veterans marching across sulfur crust."
+ },
+ {
+  "id": "m37-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m37"
+  },
+  "name": "Prisms Ground to Dust",
+  "desc": "Slay the three crag beacon-wardens and smash the prisms sealing the obsidian pass."
+ },
+ {
+  "id": "m37-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m37"
+  },
+  "name": "Grounded Steel",
+  "desc": "Win Shattered Beacons without losing a single unit to arcing violet static."
+ },
+ {
+  "id": "m37-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 5200
+  },
+  "name": "Crag-Maul Bounty",
+  "desc": "Hold 5,200 gold in Shattered Beacons to pay out hazard shares after the pass opens."
+ },
+ {
+  "id": "m38-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m38"
+  },
+  "name": "Ashes on the Glacis",
+  "desc": "Tip the siege ladders off Greystone Bastion and sally out to burn all three engines."
+ },
+ {
+  "id": "m38-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m38"
+  },
+  "name": "Pumice & Iron",
+  "desc": "Complete Besieged Wall without a single defender lost on the curtain wall."
+ },
+ {
+  "id": "m38-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 5600
+  },
+  "name": "Bastion Relief Chest",
+  "desc": "Carry 5,600 gold in Besieged Wall to compensate Greystone's battered masons."
+ },
+ {
+  "id": "m39-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m39"
+  },
+  "name": "No Escape up the Gorge",
+  "desc": "Shatter Malrik's obsidian barriers and catch the blind arch-mage on the portal stairs."
+ },
+ {
+  "id": "m39-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m39"
+  },
+  "name": "Glass-Proof Vanguard",
+  "desc": "Win Flight of Malrik with zero losses against obsidian walls and shadow constructs."
+ },
+ {
+  "id": "m39-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 6000
+  },
+  "name": "Cipher-Key Ransom",
+  "desc": "Hold 6,000 gold in Flight of Malrik to secure defectors from Malrik's scriptorium."
+ },
+ {
+  "id": "m40-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m40"
+  },
+  "name": "Spiked the Jaws",
+  "desc": "Climb the blind scree behind both twin crag bastions and spike the mana-cannons."
+ },
+ {
+  "id": "m40-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m40"
+  },
+  "name": "Between Heartbeats",
+  "desc": "Complete Twofold Assault without losing a single soldier to mana-cannon volleys."
+ },
+ {
+  "id": "m40-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 6500
+  },
+  "name": "Causeway War-Chest",
+  "desc": "Carry 6,500 gold in Twofold Assault for the final push onto the citadel causeway."
+ },
+ {
+  "id": "m41-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m41"
+  },
+  "name": "Three Gates Cracked",
+  "desc": "Advance under locked tower-shields, break three portcullises, and strip the nests."
+ },
+ {
+  "id": "m41-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m41"
+  },
+  "name": "Unbent Tower-Shield",
+  "desc": "Win Gauntlet of Iron with zero losses inside the thirty-pace magnetic canyon."
+ },
+ {
+  "id": "m41-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 7000
+  },
+  "name": "Non-Magnetic Coin",
+  "desc": "Hold 7,000 gold in Gauntlet of Iron—pure gold won't stick to the canyon walls."
+ },
+ {
+  "id": "m42-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m42"
+  },
+  "name": "Bridge Over Magma",
+  "desc": "Cut the counterweight winches in both gatehouses and drop the iron drawbridge."
+ },
+ {
+  "id": "m42-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m42"
+  },
+  "name": "Wet Hides Held",
+  "desc": "Complete Outer Rampart without losing a single fighter above the glowing moat."
+ },
+ {
+  "id": "m42-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 7400
+  },
+  "name": "Citadel Breach Bounty",
+  "desc": "Carry 7,400 gold in Outer Rampart to pay the promised first-over-the-wall purse."
+ },
+ {
+  "id": "m43-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m43"
+  },
+  "name": "Three Hosts Broken",
+  "desc": "Smash the northern column, western powder convoy, and eastern relief host."
+ },
+ {
+  "id": "m43-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m43"
+  },
+  "name": "Watch Unbroken",
+  "desc": "Win Three-Roads Siege with zero casualties defending Three-Roads Watch."
+ },
+ {
+  "id": "m43-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 7800
+  },
+  "name": "Three-Roads Payroll",
+  "desc": "Hold 7,800 gold in Three-Roads Siege to settle every mercenary contract before dawn."
+ },
+ {
+  "id": "m44-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m44"
+  },
+  "name": "Silent Phalanx Broken",
+  "desc": "Defeat the Arch-Warden's praetors in the obsidian nave and choose Thornvael's door."
+ },
+ {
+  "id": "m44-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m44"
+  },
+  "name": "Unblemished at the Dais",
+  "desc": "Complete Threshold Choice without losing a single unit to the praetor phalanx."
+ },
+ {
+  "id": "m44-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 8200
+  },
+  "name": "Obol for the Nave",
+  "desc": "Carry 8,200 gold into Threshold Choice—an old captain never enters a temple broke."
+ },
+ {
+  "id": "m45-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m45"
+  },
+  "name": "Leylines Aligned",
+  "desc": "Hold both Anchor Seals against shadow praetorians and set the Crown of Order."
+ },
+ {
+  "id": "m45-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m45"
+  },
+  "name": "Starlight & Steel",
+  "desc": "Win Crown of Order with zero losses beneath the cracked marble vault."
+ },
+ {
+  "id": "m45-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 8600
+  },
+  "name": "Rebuilding Treasury",
+  "desc": "Hold 8,600 gold in Crown of Order to seed the new realm's first honest mint."
+ },
+ {
+  "id": "m46-won",
+  "type": "mission_won",
+  "args": {
+   "mission": "m46"
+  },
+  "name": "Ashkarath Broken",
+  "desc": "Shatter both Conduit Pillars and defeat First Warden Ashkarath on the Obsidian Throne."
+ },
+ {
+  "id": "m46-clean",
+  "type": "flawless_mission",
+  "args": {
+   "mission": "m46"
+  },
+  "name": "Walked Through Fire",
+  "desc": "Win Ember Reckoning without losing a single soldier to magma vents or Ashkarath."
+ },
+ {
+  "id": "m46-rich",
+  "type": "gold_held",
+  "args": {
+   "amount": 9000
+  },
+  "name": "King's Ransom in Ash",
+  "desc": "Carry 9,000 gold in Ember Reckoning—if you survive the throne room, you're retiring rich."
+ },
+ {
+  "mission": "m01",
+  "start": "Tollhouse roof is caving in—wade the gravel shallows under bow cover and grab Fenwick's tax box before the floor drops.",
+  "mid": "Strongbox is clear of the embers! Reform on the bank; Grok'tar's horn is braying from the eastern bluff.",
+  "danger": "Gnoll pack on the flank! Keep shields locked in the current or the river takes the wounded!",
+  "win": "Grok'tar's down in the mud and the Thornwick road stays open. Tally the survivors and wring out your boots.",
+  "lose": "The ford is lost and the ledger burned with the tollhouse. Fall back to Thornwick before nightfall."
+ },
+ {
+  "mission": "m02",
+  "start": "Keep the peat smoke low and the litter level. Burn every willow nest before those barbed darts find a seam.",
+  "mid": "Halfway to the stone watch-post. Bren's fever is climbing—keep scraping that green bile off their shafts.",
+  "danger": "Arrows out of the mist! Form a tight ring around the stretcher—do not let them tip Bren into the bog!",
+  "win": "Watch-post gate barred behind us and Bren's on a dry cot. Good work keeping the lantern out of the fen.",
+  "lose": "The bog swallowed the litter and the poison finished the rest. No scout comes back from those willows."
+ },
+ {
+  "mission": "m03",
+  "start": "Gate's twisted off its hinges. Lock shields around the bailey wellhead—we hold until grey dawn or die wet.",
+  "mid": "First light's hitting the ridge! Coup de main into the pines—chop down all three bone totems feeding that witchfire.",
+  "danger": "They're pouring over the inner wall! Tighten on the wellhead—don't give them an inch of cobble!",
+  "win": "Last totem's kindling and the witchfire's dead. Ravenwatch still flies our rag, battered as it is.",
+  "lose": "The wellhead ran red before sunrise. Ravenwatch belongs to traitors and bone-singers now."
+ },
+ {
+  "mission": "m04",
+  "start": "Watch your footing on the slime-slick causeways. Something old is stirring under that black cloister water.",
+  "mid": "Two flooded galleries cleared. Mordred's chanting louder ahead—keep a rear guard watching the silt behind us.",
+  "danger": "Drowned thralls climbing out of the water behind the column! Turn spears—don't get pinched on the stones!",
+  "win": "Mordred's face-down on his own blood-altar and the water's gone still. Up the stairs before the air turns.",
+  "lose": "Dragged into the silt beneath Ravenwatch. Nobody down here gets a grave marker."
+ },
+ {
+  "mission": "m05",
+  "start": "No lanterns till the summit—hack through the lower deadfall and pull Corin out from under that mail wagon.",
+  "mid": "Corin's breathing and the wax seals are intact. Push up the cliff stair—the northeast beacon waits at the top.",
+  "danger": "Ambushers on the switchback! Shield the courier—if those dispatches burn, the passes fall blind!",
+  "win": "Tar's lit and the northeast beacon is roaring! Every watchtower from here to Thornwick can read the warning.",
+  "lose": "Corin's down and the dispatches are ash in the dark. The high passes won't even know what hit them."
+ },
+ {
+  "mission": "m06",
+  "start": "Salt pork first, accounting ledger second, black powder last—unless you fancy flying over the spruce tops.",
+  "mid": "Rations are smoking and Tarn's ledger is in our satchel. Clear the blast radius before you touch a torch to the kegs.",
+  "danger": "Sparks near the powder depot! Pull back from the timber wall or the whole wood goes up with us!",
+  "win": "Three craters where Tarn's depots stood, and we have every thief's name inked in his own ledger.",
+  "lose": "The powder went up with our company inside the trees. Tarn keeps his stolen iron—and his skin."
+ },
+ {
+  "mission": "m07",
+  "start": "Split into two wings at the granite horn. Keep pace in both frozen gorges—neither side takes the summit alone.",
+  "mid": "Stone sentinels cracking on both defiles! Push to the twin cairns and wait for the single horn blast.",
+  "danger": "One wing is stalled under heavy stone blows! Break through the gorge or the other flank gets butchered!",
+  "win": "Twin Cairns lit on the same breath! The alpine pass is ours from ridge to ridge.",
+  "lose": "One wing broke in the ice and the sentinels ground the rest to bone-meal."
+ },
+ {
+  "mission": "m08",
+  "start": "Drive the sharpened stakes into the mud and lock pikes across the planks. Three thousand folk are behind our backs.",
+  "mid": "Half the carts are over the crest, and the second wave's hitting the timber. Hold the bridgehead!",
+  "danger": "They're hacking at the stake-line! Plug the gap with steel—one broken plank and the refugees drown!",
+  "win": "Last farm cart cleared the ridge and the raiders are floating downstream. Drop your pikes and catch your breath.",
+  "lose": "The bridge buckled and the riders poured into the column. Alder ran red before noon."
+ },
+ {
+  "mission": "m09",
+  "start": "Peat fog's thick enough to chew. Peel off Krag's outriders and grab that vitrified glass from the old quarry kilns.",
+  "mid": "Kiln glass is packed and Krag's drums are right ahead. Aim mauls and lightning at the seams in his rune-hide!",
+  "danger": "Ironhide's charging straight through our shield-line! Scatter and hit his flanks before he tramples the casters!",
+  "win": "Krag Ironhide's down like a felled oak and the moorland drums have quit. That quarry is silent at last.",
+  "lose": "Ironhide's maul broke our line in the fog. The clans will be marching on Thornwick by dusk."
+ },
+ {
+  "mission": "m10",
+  "start": "Keep torches low in the dwarven galleries—foul air pools in the dips. Purge the blood-cultists from all three vents.",
+  "mid": "Two galleries scrubbed clean. Check the rune-locked armory doors before we push for the southern stair.",
+  "danger": "Cultists flooding out of a side shaft! Hold the archway—don't let them trap us in the dark!",
+  "win": "Southern stair is clear and the wind's blowing clean through the Undervault. Ashbrook has its lifeline back.",
+  "lose": "Trapped below the snow-choked passes. The Undervault becomes one more dwarven tomb."
+ },
+ {
+  "mission": "m11",
+  "start": "Brace the splintered postern! Hold the gatehouse until the evacuation wagons roll clear on the north road.",
+  "mid": "Townsfolk are clear! Now open the postern and sally out—take Commander Vaelen's head while Morvessa watches.",
+  "danger": "The ram just cracked the crossbeam! Hold the breach for ten more heartbeats or the wagons are caught!",
+  "win": "Vaelen's banner is in the dirt and Ashbrook's folk are safe. Let Morvessa chew on that from her ridge.",
+  "lose": "The postern gave way too soon. Ashbrook burned with its people still trapped inside the walls."
+ },
+ {
+  "mission": "m12",
+  "start": "Stay on the sunken stone causeway—step onto that pink alkali crust and it'll swallow a pack-mule whole.",
+  "mid": "First bone-pit outpost is ashes. Watch the salt glare ahead; two more block the desert road.",
+  "danger": "Men bogged down in soft alkali while raiders close in! Haul them out onto the flagstones now!",
+  "win": "All three bone-pits burned to white ash and the Redmarsh road is open. Scrape the salt off your greaves.",
+  "lose": "Swallowed by the salt pans and picked clean by bone-pit raiders. Just like the three trains before us."
+ },
+ {
+  "mission": "m13",
+  "start": "Up the blind goat-trails—stay out of the notches until those cliffside horn-bows are silenced.",
+  "mid": "Both high blinds cleared! Grab the iron audit tallies from their baskets and hit the central pass gates.",
+  "danger": "Horn-bow volley raking the ledge! Hug the red granite overhang and rush the nests!",
+  "win": "Central gates shattered and the audit tallies are ours. The Redmarsh escarpment is cracked wide open.",
+  "lose": "Pinned on the red granite like targets on a butt. Never made it past the notches."
+ },
+ {
+  "mission": "m14",
+  "start": "Tie rags over your eyes against the copper grit and watch for red flares—three scout squads are pinned out there.",
+  "mid": "Two squads pulled clear of the sandstone rings. One flare left—push through the wind before the riders regroup.",
+  "danger": "Sand-riders circling out of the dust wall! Tighten formation—don't get separated in the grit!",
+  "win": "All three vanguard squads accounted for and the encirclement broken. Spit the red dust out and march.",
+  "lose": "Lost sight of the flares in the copper storm. The sand-riders picked our squads off one by one."
+ },
+ {
+  "mission": "m15",
+  "start": "Keep sand buckets full on the catwalks—clay firepots are coming up those dry creek beds with the ladders.",
+  "mid": "Midnight's passed and the north palisade still stands. Smash every ladder crew before they hook the timber!",
+  "danger": "Firepot burst on the south catwalk! Douse the pitch before the whole palisade catches!",
+  "win": "Grey dawn over Highgate Watch and the creek beds are choked with broken ladders. Well held.",
+  "lose": "The palisade went up like dry kindling and three warbands poured through the ash."
+ },
+ {
+  "mission": "m16",
+  "start": "Cut down the coven sorcerers around those bleeding quartz spires before they split the climate-wards for good.",
+  "mid": "Two circles purged—snatch their blood-stained parchment rubbings so our mages can re-attune the stone.",
+  "danger": "The third spire is fracturing! Kill the ward-breaker now or the alkali storm flays us alive!",
+  "win": "Black blood stopped weeping and the quartz spires hum true again. Keep those rubbings dry.",
+  "lose": "The wardstones shattered and the alkali sky tore open over our heads."
+ },
+ {
+  "mission": "m17",
+  "start": "Screen both mudbanks with spears and keep every thirsty fool away from the Bitter Well—the wagons must roll.",
+  "mid": "Three axles hauled out of the muck—halfway to camp. Watch the mud for burrowing beetles!",
+  "danger": "Beetles erupting under the water-cask wagon! Protect the wheels—lose those casks and the camp dies dry!",
+  "win": "Six heavy wagons rolled through the camp gate with every bandage and sweet-water cask intact.",
+  "lose": "Axles snapped in the mire and the forward camp's supplies sank into Redmarsh mud."
+ },
+ {
+  "mission": "m18",
+  "start": "Breach the thorn-smoking ditch and stay upwind of those Granary Smokers unless you want to fight blind.",
+  "mid": "Assay vault's cracked and the silver's bagged. Now put torches to the tarred canvas and burn their stolen grain.",
+  "danger": "Wind shifted—choking smoke across the vanguard! Back out of the hollow and reform upwind!",
+  "win": "Granary's a roaring furnace and the assay bullion is clinking in our packs. Let Gorrathul's troops eat cinders.",
+  "lose": "Blinded in the smoke trench and butchered before we ever touched a grain sack."
+ },
+ {
+  "mission": "m19",
+  "start": "Wet cloth over nose and mouth—Kaelen's marrow-rot fumes will sour your blood before you reach the stones.",
+  "mid": "Outer censers smashed and the black fog's thinning. Push into the willow hollow and cut Kaelen down!",
+  "danger": "Censers flaring green—men are coughing blood! Smash the nearest brazier right now!",
+  "win": "Kaelen's dead among his broken megaliths and our wounded twenty miles back can finally breathe clean.",
+  "lose": "Marrow-rot took the vanguard before we crossed the stone ring. The hollow claims more bones."
+ },
+ {
+  "mission": "m20",
+  "start": "Take the upper ballista ledges first—nothing moves on the quarry switchbacks while those bolts fly.",
+  "mid": "Ballistas silenced! Fight down to the third terrace, smash the slave-pens, and drop the chief overseer.",
+  "danger": "Chain-gangs caught in crossfire on the ramp! Draw the guards clear of the ironstone pens!",
+  "win": "Overseer's down the shaft and the miners are striking off their own shackles. Gorrathul's smelters go cold.",
+  "lose": "Pinned on the switchbacks under ballista fire. The Deep Quarry keeps grinding bones for ironstone."
+ },
+ {
+  "mission": "m21",
+  "start": "Forty tired blades and half-built walls—save your spells and guard the inner water cisterns from torches.",
+  "mid": "Two columns blunted on the revetments! Horns on the ridge—relief is coming, just hold the cisterns!",
+  "danger": "Torch-bearers broke through to the well-cover! Cut them down before they foul the water!",
+  "win": "Relief column's pouring through the gate and the cisterns are clean. Forty sentinels held the lifeline.",
+  "lose": "Cisterns burned and the revetments crumbled. Crossroads Redoubt is an empty shell."
+ },
+ {
+  "mission": "m22",
+  "start": "Drop the heavy packs—light troops forward! Bring Vorn down in the gravel before Ironheart's portcullis drops.",
+  "mid": "Rearguard's broken and empty waterskins mark his trail! Close the gap—the fortress gate is in sight!",
+  "danger": "Vorn's nearing the portcullis chain! Loose everything you've got—do not let those blueprints inside!",
+  "win": "Vorn's in the gravel and Gorrathul's fortress blueprints are rolled tight in our belt. Now we know every weak stone.",
+  "lose": "The portcullis slammed shut behind Vorn's heels. Ironheart keeps its secrets."
+ },
+ {
+  "mission": "m23",
+  "start": "Silence the eastern cliff guns first, or those two bog-flanked causeways turn into a slaughterhouse.",
+  "mid": "Eastern redoubts quiet and the bridges are ours! Ram the citadel gate and take the keys off Gorrathul.",
+  "danger": "Artillery bracketing the narrow causeway! Rush the gatehouse—standing still on the stones is death!",
+  "win": "Gorrathul's dead and the iron keys hang from our belt. Redmarsh is broken—on to the coast!",
+  "lose": "Cut to pieces on the forked causeways beneath Ironheart's guns."
+ },
+ {
+  "mission": "m24",
+  "start": "Low water won't last—wade onto the Greywash mudflats, torch the blockade pontoons, and take the storehouses.",
+  "mid": "Pontoons burning and marsh stores secured! Now storm the grounded command hulk and clear Oakhaven's channel.",
+  "danger": "Tide's turning on the mudflats! Push onto the hulk's boarding planks before the water rises!",
+  "win": "Channel's open and Oakhaven's harbor masters are raising our colors. Ironcamp coast has a foothold.",
+  "lose": "Caught between rising tide and ironclad crossbows on the Greywash flats."
+ },
+ {
+  "mission": "m25",
+  "start": "Wet wool over your mouths—the groundwater's boiling. Shatter the three outer ward-rings on the basalt cliffs.",
+  "mid": "Outer rings cracked and the steam's easing! Rush the central vent and finish the chief fire-binder.",
+  "danger": "Steam vent erupting under the line! Clear the cracked basalt before it scalds the vanguard!",
+  "win": "Fire-binder's cold in the basalt and Oakhaven's wells are cooling down. Good work above the cliffs.",
+  "lose": "Blistered lungs and boiled boots—the geomancers turned the cliffside into a kiln."
+ },
+ {
+  "mission": "m26",
+  "start": "Split the column around Split Tooth—silence both arbalest redoubts before anyone climbs that granite spire.",
+  "mid": "Flanking batteries are quiet! Converge on the razor ridge and storm the command tent.",
+  "danger": "Crossfire pinning the east wing! Silence that battery now or the other column gets flanked!",
+  "win": "Command tent taken on Split Tooth's crest and the coastal road is open again.",
+  "lose": "Caught in the interlocking arbalest lanes with nowhere to hide on the razor rock."
+ },
+ {
+  "mission": "m27",
+  "start": "Hold the bracken around the ruined chapel—sixty crippled men are inside and raider hounds are on the scent.",
+  "mid": "Half the stretchers are aboard! Keep the hounds off the canvas while Sera hitches the Triage Wagon.",
+  "danger": "Hounds through the bracken near the hospital tents! Fall back and form a wall in front of Sera!",
+  "win": "Triage Wagon rolled over the ridge with all sixty wounded safe. Not a single stretcher left behind.",
+  "lose": "The hounds got into the chapel tents. Sera didn't make the ridge."
+ },
+ {
+  "mission": "m28",
+  "start": "Two hours till spring tide floods the lower ward chin-deep! Blow the kelp-slick water-gate and move fast.",
+  "mid": "Drowned armory looted and water's at our knees! Up the lighthouse stair—slay the Castellan before we swim!",
+  "danger": "Tide's surging through the lower arch! Climb the stair now or drown in full plate!",
+  "win": "Castellan's down on the lighthouse landing and our packs are heavy with dry armory steel.",
+  "lose": "The spring tide sealed the lower ward and took the company down with the fortress."
+ },
+ {
+  "mission": "m29",
+  "start": "Leave the baggage in the ditch—hack through three canyon roadblocks at a dead run! Lyra has fourteen bolts left.",
+  "mid": "Two roadblocks splintered and red flares are right overhead! Punch through the last barricade!",
+  "danger": "Pickets shouting from the watchtower—they're out of bolts! Charge the courtyard gate!",
+  "win": "Courtyard relieved with Lyra down to her last dagger! Drop the packs and pass the waterskins.",
+  "lose": "One roadblock too many—Iron-Gate Watchtower fell silent before we cleared the canyon."
+ },
+ {
+  "mission": "m30",
+  "start": "Noon's coming fast—ambush both supply mule-trains on the wooded switchbacks before they reach the chalk walls.",
+  "mid": "Both convoys taken and the redoubt's cisterns are dry! Brace for the garrison's desperate sortie.",
+  "danger": "Gate's flying open—starving steel charging down the slope! Hold the switchback choke!",
+  "win": "Sortie broken and High-Orchard Redoubt's white rag is going up. Didn't even need a siege engine.",
+  "lose": "The mule-trains slipped inside the chalk walls and the garrison's sortie swept us off the hill."
+ },
+ {
+  "mission": "m31",
+  "start": "Take the central sluice island and hammer iron wedges into those counterweight gears before they flood the gorge!",
+  "mid": "Gears wedged tight—the floodgates can't drop! Cross the spans and clear the eastern gatehouse.",
+  "danger": "Enemy engineers prying at the gear wedges! Clear the sluice platform before eighty feet of river drops!",
+  "win": "Eastern gatehouse secured and the black river roars harmlessly below. Solid ironwork, lads.",
+  "lose": "The floodgates tripped and the torrent swept both spans clean."
+ },
+ {
+  "mission": "m32",
+  "start": "Spread out against tectonic stomps—pour arcane fire and bodkins into the moss-grown seams of that colossus!",
+  "mid": "Stone plating's cracking and its furnace core is exposed! Keep moving and hammer those glowing joints!",
+  "danger": "It's raising both fists for a quake! Disperse the infantry now or lose the whole front rank!",
+  "win": "The Age of Chains colossus collapsed into cold boulders. Pine ridge pass is open at last.",
+  "lose": "Ground to paste beneath bedrock fists on the pine ridge."
+ },
+ {
+  "mission": "m33",
+  "start": "Smash the main gate and lock down both flanking vaults—don't let Baron Vane lift that extortion bullion!",
+  "mid": "Both vaults secured! Cut Vane off at the catacomb iron grate before he buys half the coast.",
+  "danger": "Vane's guards are lowering the catacomb lift! Rush the grate before the turncoat slips underground!",
+  "win": "Baron Vane's in irons at the grate and every bar of bullion stays right here in our ledger.",
+  "lose": "Vane dropped down the catacomb shaft with the gold—every sellsword on the coast will hunt us tomorrow."
+ },
+ {
+  "mission": "m34",
+  "start": "Drive a steel wedge straight between Ironclad Banner and Ashen Company before they stop brawling and look at us!",
+  "mid": "Standards split in the mud! Drop both warlords before their captains cobble together a truce.",
+  "danger": "Their horns are sounding a parley! Slay the warlords now before both warbands turn on our flanks!",
+  "win": "Both warlords face-down in the hollow and the harbor salvage is ours without a truce to worry over.",
+  "lose": "They settled their quarrel over our corpses in the mud."
+ },
+ {
+  "mission": "m35",
+  "start": "Retake the seawall catapults while the drydocks burn—Kael's copper flagship won't go far without a rudder!",
+  "mid": "Rudder's splinters! Grappling hooks out—board Kael's flagship through the pitch-smoke!",
+  "danger": "Pitch-pots raining onto the seawall! Keep the catapult crews covered or the deck cooks us!",
+  "win": "Flagship taken and Vesperion's mocking stopped right at the point of a blade. Harborwatch is saved.",
+  "lose": "Harborwatch burned to the waterline while Kael's flagship sailed out laughing."
+ },
+ {
+  "mission": "m36",
+  "start": "Form a tight wedge on the black glass sand—watch for yellow sulfur crust and camouflaged ash-stalkers!",
+  "mid": "Halfway across the cinder flats! Push through the stalker packs and fortify Highcrest bluff before dark.",
+  "danger": "Sulfur crust caving in on the left flank! Pull clear of the boiling vents and watch the ash-drifts!",
+  "win": "Stakes driven into Highcrest bluff as night drops. We have solid ground in the volcanic heartland.",
+  "lose": "Swallowed by boiling vents and picked apart in the cinder dark before reaching the bluff."
+ },
+ {
+  "mission": "m37",
+  "start": "Spread wide against arcing violet lightning—slay each crag beacon-warden and smash the prisms with heavy mauls!",
+  "mid": "Two prisms shattered and the static dome is flickering! Take the last crag and break the seal.",
+  "danger": "Lightning chaining down the line! Break formation—do not bunch up near the crystal beacons!",
+  "win": "All three prisms are glass dust and the obsidian pass lies open ahead.",
+  "lose": "Arcing static cooked our armor on the crags before the dome ever flickered."
+ },
+ {
+  "mission": "m38",
+  "start": "Tip those siege ladders off Greystone's parapet—pumice mortar won't take many more hits from those demonic engines!",
+  "mid": "Glacis cleared of ladders! Open the sally port and burn all three catapults to charcoal!",
+  "danger": "Siege-brutes cresting the parapet! Throw them off the wall before they open the gatehouse!",
+  "win": "Three demonic catapults burning on the glacis and Greystone Bastion still stands.",
+  "lose": "Greystone's curtain wall crumbled to gravel and the horde poured over the rubble."
+ },
+ {
+  "mission": "m39",
+  "start": "Shatter Malrik's jagged obsidian walls as fast as he raises them—don't let the blind traitor reach the portal stairs!",
+  "mid": "Two barriers down and shadow constructs are thinning! Malrik's cipher-keys are right ahead on the steps.",
+  "danger": "Obsidian shards erupting across the gorge! Cut through the constructs before Malrik opens the portal!",
+  "win": "Malrik's down on the portal stairs with the leyline codices intact in our hands.",
+  "lose": "The portal snapped shut behind Malrik—and our stolen cipher-keys went with him."
+ },
+ {
+  "mission": "m40",
+  "start": "Count twenty heartbeats between mana-cannon volleys! Sprint cover-to-cover and climb the blind scree behind both crags.",
+  "mid": "One crag gun spiked! Cross the causeway dead-ground and silence the twin battery.",
+  "danger": "Rune-barrels glowing bright—five heartbeats to volley! Get under the scree overhang now!",
+  "win": "Both mana-cannons spiked with iron wedges and the citadel causeway is ours to cross.",
+  "lose": "Caught on the open causeway when the twenty-heartbeat volley vaporized the shield-wall."
+ },
+ {
+  "mission": "m41",
+  "start": "Lock tower-shields overhead—thirty paces of magnetic iron canyon, three spiked portcullises, and cliffside crossbows!",
+  "mid": "Two gates cracked and the iron golems are scrap! Strip the cliff nests and breach the final portcullis.",
+  "danger": "Crossbow bolts hammering the shield-roof while golems close in! Keep the formation locked!",
+  "win": "Third portcullis down and the cliff nests cleared. Nothing left between us and the outer moat.",
+  "lose": "Pinned between animated iron and cliffside bolts inside the magnetic canyon."
+ },
+ {
+  "mission": "m42",
+  "start": "Wet hides over your backs—storm the West and Center gatehouses above the magma moat and cut those counterweight winches!",
+  "mid": "Winches severed! Stand clear of the chains as the heavy iron drawbridge drops across the fire.",
+  "danger": "Hides are smoking over the moat heat! Breach the gatehouse door before the embers catch!",
+  "win": "Iron drawbridge thudded home across the magma. The Citadel's outer rampart is breached!",
+  "lose": "Burned off the basalt ledge above the glowing moat before a single winch was cut."
+ },
+ {
+  "mission": "m43",
+  "start": "Three relief armies on the ash plains—hit the northern column first before they pin us against the citadel wall!",
+  "mid": "Northern column routed! Pivot west and blow their powder convoy before the eastern host closes.",
+  "danger": "Eastern host hitting Three-Roads Watch while we're out on the plain! Wheel back and hold the camp!",
+  "win": "Northern column scattered, powder convoy cratered, and the eastern host broken. The siege holds!",
+  "lose": "Crushed between three relief hosts and the basalt walls of the Citadel."
+ },
+ {
+  "mission": "m44",
+  "start": "Steady ranks in the obsidian nave—break the Arch-Warden's silent praetor phalanx before we touch either door.",
+  "mid": "Phalanx is fracturing! Clear the central dais so we can weigh the stars against the fire.",
+  "danger": "Praetors locking spears around the dais! Punch through their center before they box us in!",
+  "win": "The Arch-Warden's guard lies silent on the obsidian floor. Now step up and choose Thornvael's threshold.",
+  "lose": "Cut down in silence beneath the twin doors of the obsidian nave."
+ },
+ {
+  "mission": "m45",
+  "start": "Hold the West and East Anchor Seals under the cracked dome—keep the shadow praetorians off the marble altar!",
+  "mid": "Celestial leylines are half-aligned! Hold both seals while the pale starlight locks into place.",
+  "danger": "Shadow praetorians flooding the West Seal! Reinforce that circle or the leyline snaps!",
+  "win": "Leylines locked and the Crown of Order rests true upon the altar. Cold light sweeps the realm.",
+  "lose": "The Anchor Seals broke and shadow swallowed the marble vault."
+ },
+ {
+  "mission": "m46",
+  "start": "Watch the floor vents around the Obsidian Throne—shatter the West and East Conduit Pillars to weaken Ashkarath!",
+  "mid": "Both Conduit Pillars down and the primordial fire's guttering! Finish Ashkarath upon the dais!",
+  "danger": "Floor vents splitting wide with roaring magma! Leap clear and keep pressing the First Warden!",
+  "win": "Ashkarath's broken on the Obsidian Throne and the unchained fire dies to embers. Thornvael is free.",
+  "lose": "Consumed on the Obsidian Throne while First Warden Ashkarath kept the primordial flame."
+ },
+ {
+  "id": "cdx-m25",
+  "category": "place",
+  "title": "The Reversed Basalt Pillars",
+  "body": "Carved originally to cool Oakhaven's deep aquifer, these three basalt obelisks were inverted by crimson fire-binders using wedges of meteoric slag. Instead of drawing heat from the rock, they pump subterranean steam straight into the water table until wells boil at noon.",
+  "unlock_hint": "Inspect the cracked slag wedges beside the middle ward-ring in Cinder Wards.",
+  "act": 3,
+  "mission": "m25"
+ },
+ {
+  "id": "cdx-m26",
+  "category": "place",
+  "title": "Split Tooth Redoubts",
+  "body": "Named for a sixty-foot splinter of coastal granite cleaved by winter frost, Split Tooth turns a single wagon track into two narrow killing alleys. Imperial engineers built twin stone arbalest bunkers on either shoulder so every square yard of gravel can be swept twice.",
+  "unlock_hint": "Read the range-slate bolted inside the western arbalest bunker in Sundered Ranks.",
+  "act": 3,
+  "mission": "m26"
+ },
+ {
+  "id": "cdx-m27",
+  "category": "faction",
+  "title": "Sera's Field-Hospital Roll",
+  "body": "Barber-surgeon Sera keeps two ledgers in her apron: brown ink for men who need stitches, charcoal for men who need a priest. When raiders ringed the chapel bracken, she refused to abandon a single stretcher until the last splinted leg was lashed to the Triage Wagon.",
+  "unlock_hint": "Examine the blood-spotted medicine chest behind the chapel in Field Infirmary.",
+  "act": 3,
+  "mission": "m27"
+ },
+ {
+  "id": "cdx-m28",
+  "category": "place",
+  "title": "Tide-Clock of the Sunken Citadel",
+  "body": "Built atop a listing sea-stack off Ironcamp coast, the Sunken Citadel relies on a brass tide-wheel wired to its lighthouse bell. At spring flood, seawater pours through kelp-choked sluices and drowns the lower courtyard in less than two glasses.",
+  "unlock_hint": "Check the corroded brass tide-gauge by the water-gate in Sunken Citadel.",
+  "act": 3,
+  "mission": "m28"
+ },
+ {
+  "id": "cdx-m29",
+  "category": "lore",
+  "title": "Fourteen Bolts at Iron-Gate",
+  "body": "Gate Warden Lyra rationed her watchtower's last fourteen crossbow quarrels by chalking one name onto each ash shaft. None were wasted on shields; every bolt was saved for an officer's throat or a torch-bearer's oilskin.",
+  "unlock_hint": "Inspect the tally marks carved into the watchtower parapet in Hourglass Rescue.",
+  "act": 3,
+  "mission": "m29"
+ },
+ {
+  "id": "cdx-m30",
+  "category": "place",
+  "title": "High-Orchard Cisterns",
+  "body": "Perched on porous chalk above the coastal orchards, this redoubt can turn aside a month of siege-rams yet holds barely four days of rainwater in its lead-lined tanks. Every garrison commander lives in dread of an ambushed mule-train.",
+  "unlock_hint": "Check the dry lead-lined rain tank inside the courtyard in Starved Bastion.",
+  "act": 3,
+  "mission": "m30"
+ },
+ {
+  "id": "cdx-m31",
+  "category": "place",
+  "title": "Riverlock Counterweight Gears",
+  "body": "Eighty feet above black river rapids, twin stone bridges rest on hollow piers housing eight-ton iron counterweights. A single pulled pin drops the floodgates, turning a dry crossing into a roaring sluice in ten heartbeats.",
+  "unlock_hint": "Examine the greased iron gear-housing on the central sluice island in Riverlock Crossing.",
+  "act": 3,
+  "mission": "m31"
+ },
+ {
+  "id": "cdx-m32",
+  "category": "creature",
+  "title": "Age of Chains Colossus",
+  "body": "Bound with dwarf-forged links and packed with anthracite, these bedrock walkers were built to haul siege-towers across mountain passes. Centuries of pine moss hide their granite plates until an intruder wakes the furnace roaring inside their ribs.",
+  "unlock_hint": "Inspect a shattered anthracite rib-plate after felling the Elder Juggernaut.",
+  "act": 3,
+  "mission": "m32"
+ },
+ {
+  "id": "cdx-m33",
+  "category": "faction",
+  "title": "Baron Vane's Extortion Ledger",
+  "body": "Turncoat Baron Vane taxed every herring barrel and anchor chain on the Ironcamp coast, melting the silver into unmarked ingots in his manor cellar. His catacomb lift was rigged to drop straight to a smuggler's cove the moment honest steel knocked at his gate.",
+  "unlock_hint": "Read the stamped bullion manifest inside Vane's eastern vault in High-Stakes Gambit.",
+  "act": 3,
+  "mission": "m33"
+ },
+ {
+  "id": "cdx-m34",
+  "category": "faction",
+  "title": "The Salvage Quarrel",
+  "body": "The Ironclad Banner and the Ashen Company spent six months looting the same wrecked harbor hulks before falling out over three casks of phosphor-tar. Neither warlord trusted the other enough to post a sentry, leaving both camps blind to a third army.",
+  "unlock_hint": "Inspect the disputed phosphor-tar casks in the muddy hollow in Clashing Banners.",
+  "act": 3,
+  "mission": "m34"
+ },
+ {
+  "id": "cdx-m35",
+  "category": "relic",
+  "title": "Admiral Kael's Copper Sheathing",
+  "body": "To keep Harborwatch's fire-arrows from biting into his flagship's hull, Admiral Kael stripped the roofs of three coastal temples and nailed overlapping copper plates down to the waterline. Only an unarmored oak rudder left the vessel vulnerable to seawall catapults.",
+  "unlock_hint": "Examine the scorched copper hull-plates on Kael's quarterdeck in Burning Harbor.",
+  "act": 3,
+  "mission": "m35"
+ },
+ {
+  "id": "cdx-m36",
+  "category": "creature",
+  "title": "Heartland Ash-Stalkers",
+  "body": "Lean hounds with plates of fused volcanic glass along their spines, ash-stalkers bury themselves beneath black cinder drifts until boots crunch overhead. Their hides shed common broadheads unless struck at the soft sulfur-stained throat.",
+  "unlock_hint": "Inspect an ash-stalker carcass near Highcrest bluff in Heartland March.",
+  "act": 4,
+  "mission": "m36"
+ },
+ {
+  "id": "cdx-m37",
+  "category": "relic",
+  "title": "Focusing Prisms of the Pass",
+  "body": "Cut from clear mountain quartz and bound in copper wire, these three crag prisms drink ambient storm-static to weave an impassable violet dome across the obsidian pass. Each prism is chained to a branded warden whose heartbeat keeps the arc steady.",
+  "unlock_hint": "Examine the shattered copper-bound crystal shards on the north crag in Shattered Beacons.",
+  "act": 4,
+  "mission": "m37"
+ },
+ {
+  "id": "cdx-m38",
+  "category": "place",
+  "title": "Greystone's Pumice Mortar",
+  "body": "Built from light volcanic stone quarried near the heartland rim, Greystone Bastion was meant as a supply depot rather than a fortress. Its porous walls absorb small stones well enough, but demonic siege-engines chew the mortar into grey gravel within hours.",
+  "unlock_hint": "Inspect the cracked parapet masonry on Greystone's curtain wall in Besieged Wall.",
+  "act": 4,
+  "mission": "m38"
+ },
+ {
+  "id": "cdx-m39",
+  "category": "lore",
+  "title": "Malrik's Blindfold",
+  "body": "Arch-Mage Malrik burned out his own eyes reading unshielded leyline codices, trading sight for the ability to feel stone seams through the soles of his boots. Even at a dead run up Ashveil Gorge, he could raise jagged obsidian walls without glancing back.",
+  "unlock_hint": "Examine the charred silk blindfold dropped on the portal stairs in Flight of Malrik.",
+  "act": 4,
+  "mission": "m39"
+ },
+ {
+  "id": "cdx-m40",
+  "category": "relic",
+  "title": "Twenty-Heartbeat Mana-Cannons",
+  "body": "Cast from blackened bronze and etched with containment runes, the twin crag cannons drink raw ley-salt to spit bolts of white fire down the citadel causeway. Their barrels glow cherry-red after each discharge, forcing gunners to wait twenty heartbeats before firing again.",
+  "unlock_hint": "Inspect a spiked bronze barrel inside the northern crag bastion in Twofold Assault.",
+  "act": 4,
+  "mission": "m40"
+ },
+ {
+  "id": "cdx-m41",
+  "category": "place",
+  "title": "The Lodestone Canyon",
+  "body": "Cliffs of natural magnetic iron squeeze the approach to the Citadel into a thirty-pace gut where loose daggers leap from sheaths and poorly riveted mail drags against the rock. Only heavy ash-wood tower-shields keep a column moving beneath the cliffside crossbow nests.",
+  "unlock_hint": "Check the iron filings clinging to the middle portcullis in Gauntlet of Iron.",
+  "act": 4,
+  "mission": "m41"
+ },
+ {
+  "id": "cdx-m42",
+  "category": "place",
+  "title": "The Magma Moat Winches",
+  "body": "Fed by a tapped volcanic fissure, a sluggish moat of glowing slag rings the Citadel's outer basalt wall. Its heavy iron drawbridge hangs on grease-packed counterweight winches inside the West and Center gatehouses, shielded from heat by thick oak shutters.",
+  "unlock_hint": "Inspect the severed winch chains in the Center gatehouse in Outer Rampart.",
+  "act": 4,
+  "mission": "m42"
+ },
+ {
+  "id": "cdx-m43",
+  "category": "lore",
+  "title": "Three-Roads Watch",
+  "body": "Where three ash-choked wagon tracks meet outside the Citadel's outer moat, the vanguard threw up a ditch-and-gabion camp out of old powder barrels and volcanic rubble. Holding that crossroads meant fighting on three fronts with no wall at your back.",
+  "unlock_hint": "Examine the scorched powder-convoy manifest on the western road in Three-Roads Siege.",
+  "act": 4,
+  "mission": "m43"
+ },
+ {
+  "id": "cdx-m44",
+  "category": "faction",
+  "title": "The Silent Praetor Phalanx",
+  "body": "Sworn to guard the geometric obsidian nave until the end of the age, the Arch-Warden's praetors had their tongues seared out at induction so no chant or plea could distract them from their spears. They fight without horn-calls, turning on stamped heel-clicks alone.",
+  "unlock_hint": "Inspect a praetor's notched spear-butt beside the central dais in Threshold Choice.",
+  "act": 4,
+  "mission": "m44"
+ },
+ {
+  "id": "cdx-m45",
+  "category": "relic",
+  "title": "The Crown of Order",
+  "body": "Forged from cold meteoric silver rather than gold, the Crown of Order acts as a tuning fork for Thornvael's fractured leylines. When set upon the marble altar between two anchored seals, it binds wild magic back into rigid, predictable law—at the cost of mercy.",
+  "unlock_hint": "Examine the star-etched rim of the marble altar after completing Crown of Order.",
+  "act": 4,
+  "mission": "m45"
+ },
+ {
+  "id": "cdx-m46",
+  "category": "lore",
+  "title": "First Warden Ashkarath",
+  "body": "Once the chief engineer who sealed the primordial fire beneath the Citadel, Ashkarath stayed behind in the magma dark until cinder fused to his plates and his oath twisted into worship. He fed the throne room's twin conduit pillars for centuries rather than let the flame cool.",
+  "unlock_hint": "Inspect the cracked slag breastplate beside the Obsidian Throne in Ember Reckoning.",
+  "act": 4,
+  "mission": "m46"
+ },
+ {
+  "id": "sq-m07-frozen-survey",
+  "mission": "m07",
+  "act": 1,
+  "title": "Surveyor's Brass Theodolite",
+  "giver": "Surveyor Hal",
+  "summary": "Hal's frostbitten apprentice dropped three brass survey stakes and a sighting glass in the frozen gorges before the sentinels woke. Recover the kit so Thornwick can map the pass.",
+  "objectives": [
+   "Recover the brass sighting glass in the west gorge",
+   "Collect both iron-shod survey stakes in the east defile",
+   "Return the survey kit before lighting the Twin Cairns"
+  ],
+  "reward": {
+   "xp": 150,
+   "gold": 80
+  },
+  "accept_line": "My apprentice ran when the rocks started walking—grab that brass glass before the snow buries it.",
+  "complete_line": "Not a dent on the lens! Here's your silver; now we can draw an honest road map."
+ },
+ {
+  "id": "sq-m10-dwarven-paychest",
+  "mission": "m10",
+  "act": 1,
+  "title": "Locked Miners' Paychest",
+  "giver": "Foreman Durn",
+  "summary": "Blood-cultists barricaded an old dwarven shift-office off the second gallery where three months of miners' silver still sits under a rune-bolt.",
+  "objectives": [
+   "Take the rune-key off the cultist warden in gallery two",
+   "Unlock the dwarven shift-office door",
+   "Clear the cultists guarding the iron paychest"
+  ],
+  "reward": {
+   "xp": 180,
+   "gold": 110
+  },
+  "accept_line": "That silver belongs to miners' widows in Ashbrook, not blood-chanting maniacs.",
+  "complete_line": "Seal's unbroken. Take your cut—the rest goes straight back to the widows' ledger."
+ },
+ {
+  "id": "sq-m25-aquifer-valves",
+  "mission": "m25",
+  "act": 3,
+  "title": "Relief Valves on the Cliff",
+  "giver": "Well-Wright Maren",
+  "summary": "Even after the ward-rings crack, trapped steam could burst Oakhaven's lower cistern pipes unless three bronze pressure valves are cranked open.",
+  "objectives": [
+   "Open the western cliff relief valve",
+   "Crank the central cistern vent wheel",
+   "Release the eastern basalt pressure valve"
+  ],
+  "reward": {
+   "xp": 240,
+   "gold": 150
+  },
+  "accept_line": "Wrap wet wool over your hands too—those bronze wheels will take the skin right off your palms.",
+  "complete_line": "Hear that whistle? Pipes won't burst now. Oakhaven owes you a dry cellar."
+ },
+ {
+  "id": "sq-m26-spotter-mirrors",
+  "mission": "m26",
+  "act": 3,
+  "title": "Break the Signal Mirrors",
+  "giver": "Scout Captain Corin",
+  "summary": "Hidden spotters perched along Split Tooth's flanks flash polished tin mirrors to guide arbalest volleys onto advancing infantry.",
+  "objectives": [
+   "Smash the west ridge signal mirror",
+   "Clear the spotter perch above the coastal road",
+   "Shatter the east granite signal post"
+  ],
+  "reward": {
+   "xp": 270,
+   "gold": 170
+  },
+  "accept_line": "Every glint on that granite means another volley in our teeth. Smash their tin.",
+  "complete_line": "No more flashes from the crags—their arbalest crews are shooting blind now."
+ },
+ {
+  "id": "sq-m27-laudanum-crates",
+  "mission": "m27",
+  "act": 3,
+  "title": "Salvage the Apothecary Cart",
+  "giver": "Surgeon Sera",
+  "summary": "An overturned supply cart in the drizzle holds Sera's last crates of laudanum and clean linen bandages, right where raider hounds are prowling.",
+  "objectives": [
+   "Fight through the hound pack in the south bracken",
+   "Recover the strapped laudanum crate",
+   "Haul the linen bandage bales back to the chapel"
+  ],
+  "reward": {
+   "xp": 300,
+   "gold": 190
+  },
+  "accept_line": "Sixty men on wooden planks and I'm down to torn shirts—fetch that cart before the rain ruins it!",
+  "complete_line": "Dry linen and full bottles. Half these lads will keep their legs thanks to you."
+ },
+ {
+  "id": "sq-m28-harbor-charts",
+  "mission": "m28",
+  "act": 3,
+  "title": "Drowned Chart-Room",
+  "giver": "Harbor Pilot Venn",
+  "summary": "Before the lower ward floods chin-deep, Pilot Venn wants the reef soundings locked inside the Sunken Citadel's sea-level chart-room.",
+  "objectives": [
+   "Force the swollen oak door of the lower chart-room",
+   "Retrieve the oiled-leather reef charts",
+   "Escape the lower ward before the tide rises"
+  ],
+  "reward": {
+   "xp": 330,
+   "gold": 210
+  },
+  "accept_line": "Those soundings show every hidden fang between here and Harborwatch—grab them before the sea does!",
+  "complete_line": "Oiled leather kept the ink crisp. Our ships won't tear their keels out now."
+ },
+ {
+  "id": "sq-m29-dropped-quivers",
+  "mission": "m29",
+  "act": 3,
+  "title": "Quivers on the Canyon Trail",
+  "giver": "Gate Warden Lyra",
+  "summary": "Lyra's relief runners were cut down along the canyon track, leaving three iron-bound bolt chests scattered behind the roadblocks.",
+  "objectives": [
+   "Recover the bolt chest behind the first deadfall",
+   "Reclaim the quiver bundle near the canyon bend",
+   "Deliver the quarrels to Iron-Gate Watchtower"
+  ],
+  "reward": {
+   "xp": 360,
+   "gold": 230
+  },
+  "accept_line": "Fourteen bolts won't hold a goat-pen—if you spot my runners' chests on the way up, bring every shaft!",
+  "complete_line": "Two hundred steel bodkins! Tell the raiders to come try the gate again."
+ },
+ {
+  "id": "sq-m30-orchard-well",
+  "mission": "m30",
+  "act": 3,
+  "title": "Cap the Hidden Spring",
+  "giver": "Sapper Tobb",
+  "summary": "Even with their cisterns low, High-Orchard's garrison sneaks water-bearers down a wooded gully to an old stone springhouse after dark.",
+  "objectives": [
+   "Clear the water-bearers guarding the gully",
+   "Collapse the springhouse culvert with a powder charge",
+   "Block the wooded path back to the redoubt"
+  ],
+  "reward": {
+   "xp": 390,
+   "gold": 250
+  },
+  "accept_line": "Cut off the mules and plug their secret spring—thirst will open that gate faster than rams.",
+  "complete_line": "Not a drop left for their kettles. They'll be chewing dry chalk by supper."
+ },
+ {
+  "id": "sq-m31-toll-strongbox",
+  "mission": "m31",
+  "act": 3,
+  "title": "The Bridge-Warden's Ledger",
+  "giver": "Quartermaster Bram",
+  "summary": "The riverlock's turncoat warden collected three seasons of bridge tolls in an iron chest bolted inside the western toll-booth.",
+  "objectives": [
+   "Breach the western toll-booth iron door",
+   "Slay the turncoat toll-collector",
+   "Confiscate the bridge-warden's strongbox"
+  ],
+  "reward": {
+   "xp": 420,
+   "gold": 280
+  },
+  "accept_line": "He taxed our own supply wagons twice over—go audit his strongbox while the gears are jammed.",
+  "complete_line": "Heavy with silver pennies and forged receipts. That'll pay for fresh bridge timber."
+ },
+ {
+  "id": "sq-m32-binding-anchors",
+  "mission": "m32",
+  "act": 3,
+  "title": "Shatter the Anchor Pylons",
+  "giver": "Arcanist Orin",
+  "summary": "Three ancient rune-pylons along the pine ridge feed slow regeneration into the Elder Juggernaut's anthracite core.",
+  "objectives": [
+   "Smash the west ridge binding pylon",
+   "Topple the moss-covered center rune-stone",
+   "Destroy the east cliff anchor pylon"
+  ],
+  "reward": {
+   "xp": 450,
+   "gold": 310
+  },
+  "accept_line": "Those pylons keep knitting its granite seams back together—crack them and the beast stays cracked!",
+  "complete_line": "The hum in the pine needles just died. Now hit its furnace core before it cools."
+ },
+ {
+  "id": "sq-m33-blackmail-writs",
+  "mission": "m33",
+  "act": 3,
+  "title": "Burn Vane's Debt Writs",
+  "giver": "Captain Mara",
+  "summary": "Baron Vane keeps a box of signed debt-writs in his study, holding dozens of coastal shipwrights hostage to his treason.",
+  "objectives": [
+   "Force the door to Vane's upper manor study",
+   "Seize the iron-bound debt-writ coffer",
+   "Burn the writs in the manor hearth"
+  ],
+  "reward": {
+   "xp": 480,
+   "gold": 340
+  },
+  "accept_line": "Gold buys sellswords, but paper owns shipwrights. Torch those writs before Vane slips away.",
+  "complete_line": "Nothing left in the grate but black curl and melted wax. The shipwrights owe Vane nothing."
+ },
+ {
+  "id": "sq-m34-salvage-manifest",
+  "mission": "m34",
+  "act": 3,
+  "title": "Reclaim the Stolen Cannon-Parts",
+  "giver": "Master Gunner Rolf",
+  "summary": "Among the harbor salvage the two mercenary bands are fighting over are three bronze trunnions meant for Oakhaven's seawall.",
+  "objectives": [
+   "Secure the salvage crate on the northern mudbank",
+   "Recover the bronze trunnion from the eastern camp",
+   "Tag the third crate in the hollow for haulage"
+  ],
+  "reward": {
+   "xp": 510,
+   "gold": 370
+  },
+  "accept_line": "Those idiots are bashing skulls over bronze gun-mounts they don't even know how to cast!",
+  "complete_line": "All three trunnions accounted for. Harborwatch's seawall batteries will bark again."
+ },
+ {
+  "id": "sq-m35-drydock-winches",
+  "mission": "m35",
+  "act": 3,
+  "title": "Save the Unfinished Brig",
+  "giver": "Shipwright Odo",
+  "summary": "A half-planked brig sits in Harborwatch's drydock as burning pitch-pots rain down; cutting its keel-chocks will slide it into safe water.",
+  "objectives": [
+   "Clear the pitch-throwers on the drydock catwalk",
+   "Cut the port-side keel-chocks",
+   "Knock free the starboard launch wedges"
+  ],
+  "reward": {
+   "xp": 540,
+   "gold": 400
+  },
+  "accept_line": "Six months of seasoned oak on those blocks—knock the wedges loose before Kael's fire catches her!",
+  "complete_line": "She hit the water with a hiss and not a scorch on her ribs! Best launch I ever saw."
+ },
+ {
+  "id": "sq-m36-beacon-cairns",
+  "mission": "m36",
+  "act": 4,
+  "title": "Mark Safe Paths in the Ash",
+  "giver": "Pathfinder Joren",
+  "summary": "Sulfur crust hides boiling steam vents across the black glass sand; planting iron trail-poles will save the main baggage train.",
+  "objectives": [
+   "Plant a marker pole past the western sulfur sink",
+   "Drive a stake along the central glass ridge",
+   "Set the final trail-marker below Highcrest bluff"
+  ],
+  "reward": {
+   "xp": 570,
+   "gold": 430
+  },
+  "accept_line": "One wrong step on that yellow crust boils a horse to the hock. Mark the solid stone for the wagons.",
+  "complete_line": "Three iron poles standing tall against the ash. The main column can march without losing a mule."
+ },
+ {
+  "id": "sq-m37-grounded-rods",
+  "mission": "m37",
+  "act": 4,
+  "title": "Salvage the Copper Conductors",
+  "giver": "Artificer Kel",
+  "summary": "Heavy copper grounding rods driven beside each crag beacon can be pried loose to shield our sappers against static traps ahead.",
+  "objectives": [
+   "Pry the copper rod from the west beacon crag",
+   "Recover the grounding spike on the north ridge",
+   "Collect the third copper conductor by the east prism"
+  ],
+  "reward": {
+   "xp": 600,
+   "gold": 460
+  },
+  "accept_line": "Pure drawn copper is worth its weight in gold up here—pull those spikes once the prisms crack!",
+  "complete_line": "Still warm from the lightning, and not a pit in the metal. Our sappers will thank you."
+ },
+ {
+  "id": "sq-m38-mortar-barrels",
+  "mission": "m38",
+  "act": 4,
+  "title": "Haul Quicklime to the Breach",
+  "giver": "Mason-Sergeant Vane",
+  "summary": "Greystone's curtain wall is crumbling to gravel; hauling three barrels of quicklime-grout to the parapet will keep the gate-arch standing.",
+  "objectives": [
+   "Roll the first grout barrel up the west stair",
+   "Deliver quicklime to the cracked center parapet",
+   "Reinforce the eastern gatehouse arch"
+  ],
+  "reward": {
+   "xp": 640,
+   "gold": 490
+  },
+  "accept_line": "Pumice dust won't hold an arch—get that quicklime up the steps before the next boulder lands!",
+  "complete_line": "Sets hard as iron in this heat. The wall will hold long enough for you to burn their engines."
+ },
+ {
+  "id": "sq-m39-dropped-codices",
+  "mission": "m39",
+  "act": 4,
+  "title": "Malrik's Scattered Folios",
+  "giver": "Archivist Selene",
+  "summary": "Running blind up Ashveil Gorge, Malrik shed three lead-cased leyline folios behind his jagged obsidian barricades.",
+  "objectives": [
+   "Recover the folio behind the lower obsidian wall",
+   "Reclaim the lead case in the middle gorge",
+   "Collect the third codex near the portal stairs"
+  ],
+  "reward": {
+   "xp": 680,
+   "gold": 520
+  },
+  "accept_line": "He stole those folios from Oakhaven's vault—pick up every page he drops in the ash!",
+  "complete_line": "All three lead cases intact. Now we can read the Citadel's wards before we knock."
+ },
+ {
+  "id": "sq-m40-leysalt-stores",
+  "mission": "m40",
+  "act": 4,
+  "title": "Flood the Ley-Salt Magazines",
+  "giver": "Sapper Captain Dax",
+  "summary": "Even after the mana-cannons are spiked, their underground ley-salt magazines could detonate and collapse the citadel causeway.",
+  "objectives": [
+   "Douse the ley-salt casks under the west crag",
+   "Ruin the powder-salt stores in the east bunker",
+   "Collapse the magazine vent shaft"
+  ],
+  "reward": {
+   "xp": 720,
+   "gold": 550
+  },
+  "accept_line": "One stray spark in those magazines and the causeway goes into the chasm—soak the casks!",
+  "complete_line": "Turned to grey sludge. Those bronze cannons won't bark again this century."
+ },
+ {
+  "id": "sq-m41-golem-cores",
+  "mission": "m41",
+  "act": 4,
+  "title": "Extract the Lodestone Cores",
+  "giver": "Smith-Master Tor",
+  "summary": "The animated iron golems patrolling the canyon carry fist-sized lodestone cores that can demagnetize our vanguard's blades.",
+  "objectives": [
+   "Pry the core from the first gate's iron golem",
+   "Recover the lodestone heart in the canyon narrows",
+   "Claim the third core before the final portcullis"
+  ],
+  "reward": {
+   "xp": 760,
+   "gold": 580
+  },
+  "accept_line": "Half my lads can't draw a dagger straight in this canyon—bring me those golem cores!",
+  "complete_line": "Reverse the poles and the pull drops to nothing. Now our steel swings true again."
+ },
+ {
+  "id": "sq-m42-slag-sluices",
+  "mission": "m42",
+  "act": 4,
+  "title": "Choke the Magma Feeders",
+  "giver": "Engineer Hollis",
+  "summary": "Two basalt sluice-gates feed fresh molten rock into the Citadel moat; dropping their iron portcullises will cool the crossing.",
+  "objectives": [
+   "Drop the western magma feeder gate",
+   "Jam the eastern slag-channel shutter",
+   "Clear the fire-tenders guarding the moat wall"
+  ],
+  "reward": {
+   "xp": 800,
+   "gold": 610
+  },
+  "accept_line": "Cut the feed and that moat crusts over black in minutes—drop those iron shutters!",
+  "complete_line": "Glow's fading fast. Even if a plank slips, nobody's boiling today."
+ },
+ {
+  "id": "sq-m43-signal-towers",
+  "mission": "m43",
+  "act": 4,
+  "title": "Cut the Relief Signal Flags",
+  "giver": "Captain Mara",
+  "summary": "Three ash-plain watch-towers coordinate the converging relief armies with colored smoke pots; blinding them buys precious time.",
+  "objectives": [
+   "Topple the northern signal scaffold",
+   "Smash the western smoke-pot brazier",
+   "Burn the eastern relay tower"
+  ],
+  "reward": {
+   "xp": 840,
+   "gold": 640
+  },
+  "accept_line": "Blind their signalers and those three armies will march right past each other in the ash!",
+  "complete_line": "No more colored smoke on the horizon—their generals are fighting with blindfolds on."
+ },
+ {
+  "id": "sq-m44-warden-tablets",
+  "mission": "m44",
+  "act": 4,
+  "title": "Read the Threshold Steles",
+  "giver": "Archivist Selene",
+  "summary": "Four obsidian steles ring the geometric nave, recording the true price paid by the last ruler who walked through either colossal door.",
+  "objectives": [
+   "Transcribe the silver-star stele on the west wall",
+   "Inspect the liquid-fire tablet on the east plinth",
+   "Read the central oath-stone behind the praetor line"
+  ],
+  "reward": {
+   "xp": 860,
+   "gold": 660
+  },
+  "accept_line": "Don't step through either door blind—read what the builders carved into the obsidian first!",
+  "complete_line": "Grim reading, Commander. Whatever threshold you pick, at least you go in with open eyes."
+ },
+ {
+  "id": "sq-m45-fractured-resonators",
+  "mission": "m45",
+  "act": 4,
+  "title": "Steady the Marble Resonators",
+  "giver": "Arcanist Orin",
+  "summary": "Three cracked marble chimes beneath the vault dome stabilize the leyline alignment so the Crown of Order doesn't shatter the altar.",
+  "objectives": [
+   "Clear shadow praetorians from the north chime",
+   "Bind the cracked west resonator with silver wire",
+   "Strike the south chime as the leylines align"
+  ],
+  "reward": {
+   "xp": 880,
+   "gold": 680
+  },
+  "accept_line": "If those chimes crack under the starlight, the whole dome comes down on our heads!",
+  "complete_line": "Clear as winter ice. Set the Crown—the vault will hold."
+ },
+ {
+  "id": "sq-m46-quench-braziers",
+  "mission": "m46",
+  "act": 4,
+  "title": "Smother the Oath-Braziers",
+  "giver": "Sapper Captain Dax",
+  "summary": "Four iron oath-braziers around the Obsidian Throne vent fresh sulfur gas into the chamber, feeding Ashkarath's flames.",
+  "objectives": [
+   "Tip the northwest sulfur brazier into the trench",
+   "Smother the northeast gas vent with slag-sand",
+   "Cap both southern throne-room braziers"
+  ],
+  "reward": {
+   "xp": 900,
+   "gold": 700
+  },
+  "accept_line": "Choke those four vents and Ashkarath loses half the fire in this room—smother them!",
+  "complete_line": "Air's clearing already! Now finish the First Warden before the throne cools."
+ }
+]

@@ -198,5 +198,446 @@
     "id": "tip-40",
     "category": "controls",
     "text": "Pause anytime with Space or the HUD button to queue orders calmly."
+  },
+  {
+    "id": "tip-g041",
+    "category": "squad",
+    "text": "Spread your company out when facing enemy artillery or fireball casters so one blast cannot cripple everyone."
+  },
+  {
+    "id": "tip-g042",
+    "category": "squad",
+    "text": "Wedge formation punches cleanly through chokepoints, while line formation prevents flanking on open ground."
+  },
+  {
+    "id": "tip-g043",
+    "category": "squad",
+    "text": "Keep one fast melee fighter in reserve to peel hounds and stalkers off your backline healers."
+  },
+  {
+    "id": "tip-g044",
+    "category": "squad",
+    "text": "Double-tapping a control group key centers your camera immediately on that squad's banner."
+  },
+  {
+    "id": "tip-g045",
+    "category": "squad",
+    "text": "Never march your entire column down a narrow bridge without scouting the far bank first.",
+    "act": 1
+  },
+  {
+    "id": "tip-g046",
+    "category": "squad",
+    "text": "Boardwalks in Redmarsh force single-file columns; keep shield-bearers at both ends of your line.",
+    "act": 2
+  },
+  {
+    "id": "tip-g047",
+    "category": "squad",
+    "text": "Coastal cliff paths punish wide formations—group your archers on rocky ledges above the surf.",
+    "act": 3
+  },
+  {
+    "id": "tip-g048",
+    "category": "squad",
+    "text": "Against Cinder Citadel halberdiers, anchor your flanks against ruined walls to deny rear strikes.",
+    "act": 4
+  },
+  {
+    "id": "tip-g049",
+    "category": "combat",
+    "text": "Flanking an enemy from behind bypasses their shield block chance and deals bonus physical damage."
+  },
+  {
+    "id": "tip-g050",
+    "category": "combat",
+    "text": "Stunning or knocking back a caster interrupts long ritual chants before the spell finishes."
+  },
+  {
+    "id": "tip-g051",
+    "category": "combat",
+    "text": "High ground extends bow and spell range while penalizing the accuracy of foes shooting uphill."
+  },
+  {
+    "id": "tip-g052",
+    "category": "combat",
+    "text": "Heavy armor slows movement and drains stamina faster; swap to lighter gear for long flanking marches."
+  },
+  {
+    "id": "tip-g053",
+    "category": "combat",
+    "text": "Briar-hounds telegraph their lunge with a low crouch—step back or raise shields before they leap.",
+    "act": 1
+  },
+  {
+    "id": "tip-g054",
+    "category": "combat",
+    "text": "Plague-toads burst in a cloud of venom upon death; finish them with arrows rather than greataxes.",
+    "act": 2
+  },
+  {
+    "id": "tip-g055",
+    "category": "combat",
+    "text": "Barnacle-hulks shrug off glancing sword blows—bring maces, warhammers, or armor-piercing bolts.",
+    "act": 3
+  },
+  {
+    "id": "tip-g056",
+    "category": "combat",
+    "text": "Pyre-knights ignite nearby tiles when struck in melee; keep a water draught or frost spell handy.",
+    "act": 4
+  },
+  {
+    "id": "tip-g057",
+    "category": "magic",
+    "text": "Chilled targets swing slower and move sluggishly, buying precious seconds for your archers to reload."
+  },
+  {
+    "id": "tip-g058",
+    "category": "magic",
+    "text": "Lightning spells arc farther across wet mud, shallow fords, and salt-soaked coastal stone."
+  },
+  {
+    "id": "tip-g059",
+    "category": "magic",
+    "text": "Save single-use scrolls for boss phases or unexpected ambushes when your mage's mana runs dry."
+  },
+  {
+    "id": "tip-g060",
+    "category": "magic",
+    "text": "Necromancers can detonate enemy corpses to break tightly packed enemy shield walls."
+  },
+  {
+    "id": "tip-g061",
+    "category": "magic",
+    "text": "Fire spells ignite dry reeds along the Border Fords, creating brief walls of smoke and flame.",
+    "act": 1
+  },
+  {
+    "id": "tip-g062",
+    "category": "magic",
+    "text": "Marsh-gas pockets in Redmarsh detonate violently if struck by even the smallest spark bolt.",
+    "act": 2
+  },
+  {
+    "id": "tip-g063",
+    "category": "magic",
+    "text": "Storm charms and lightning wards drastically cut damage from Iron Coast tide-priests.",
+    "act": 3
+  },
+  {
+    "id": "tip-g064",
+    "category": "magic",
+    "text": "Frost magic cools molten slag-golems, briefly cracking their hardened obsidian shells.",
+    "act": 4
+  },
+  {
+    "id": "tip-g065",
+    "category": "economy",
+    "text": "Always keep enough coin for two days of mercenary wages before buying luxury unique gear."
+  },
+  {
+    "id": "tip-g066",
+    "category": "economy",
+    "text": "Town blacksmiths pay better coin for intact armor than muddy, blood-stained rags."
+  },
+  {
+    "id": "tip-g067",
+    "category": "economy",
+    "text": "Check tavern rumors before departing; an optional side-stash often pays for an entire expedition."
+  },
+  {
+    "id": "tip-g068",
+    "category": "economy",
+    "text": "Selling unused scrolls and elixirs early funds the whetstones and healing draughts you actually need."
+  },
+  {
+    "id": "tip-g069",
+    "category": "economy",
+    "text": "Thornwick merchants charge less for hemp rope and rations than quartermasters deeper in the fens.",
+    "act": 1
+  },
+  {
+    "id": "tip-g070",
+    "category": "economy",
+    "text": "Apothecaries in Redmarsh pay a premium for harvested toad-glands and intact wisp-lanterns.",
+    "act": 2
+  },
+  {
+    "id": "tip-g071",
+    "category": "economy",
+    "text": "Salvaged brass astrolabes and naval pay-boxes fetch top silver from Ironcamp harbor brokers.",
+    "act": 3
+  },
+  {
+    "id": "tip-g072",
+    "category": "economy",
+    "text": "Royal paper scrip loses value near the capital—insist on hard silver and bullion in Oakhaven.",
+    "act": 4
+  },
+  {
+    "id": "tip-g073",
+    "category": "exploration",
+    "text": "Optional ruins and wayshrines often hide permanent stat charms behind simple environmental puzzles."
+  },
+  {
+    "id": "tip-g074",
+    "category": "exploration",
+    "text": "Listen closely to ambient sound; creaking leather and clinking mail betray hidden ambushes."
+  },
+  {
+    "id": "tip-g075",
+    "category": "exploration",
+    "text": "Inspecting landmarks unlocks regional lore entries and occasionally reveals hidden supply caches."
+  },
+  {
+    "id": "tip-g076",
+    "category": "exploration",
+    "text": "Dead-end paths along riverbanks and cliff edges frequently conceal smugglers' lockboxes."
+  },
+  {
+    "id": "tip-g077",
+    "category": "exploration",
+    "text": "Follow white-painted milestone posts to find safe shallow crossings across the Border Fords.",
+    "act": 1
+  },
+  {
+    "id": "tip-g078",
+    "category": "exploration",
+    "text": "Glowing green lanterns off the Redmarsh dikes rarely lead to shelter—keep your steel drawn.",
+    "act": 2
+  },
+  {
+    "id": "tip-g079",
+    "category": "exploration",
+    "text": "Low tide exposes hidden sea-caves and wrecked galley holds along the southern Iron Coast.",
+    "act": 3
+  },
+  {
+    "id": "tip-g080",
+    "category": "exploration",
+    "text": "Deep gray ash drifts in Crown and Ember often conceal collapsed cellar grates and lost strongboxes.",
+    "act": 4
+  },
+  {
+    "id": "tip-g081",
+    "category": "lore",
+    "text": "The First Border Compact was signed in river-clay and iron, yet broken the moment silver ran scarce."
+  },
+  {
+    "id": "tip-g082",
+    "category": "lore",
+    "text": "Sellswords in Thornvael rarely die of old age; most retire to a shallow ditch with unpaid wages."
+  },
+  {
+    "id": "tip-g083",
+    "category": "lore",
+    "text": "Every royal tax-ledger in the capital weighs more in blood than in parchment."
+  },
+  {
+    "id": "tip-g084",
+    "category": "lore",
+    "text": "Old veterans say the land itself remembers every oath sworn over cold steel."
+  },
+  {
+    "id": "tip-g085",
+    "category": "lore",
+    "text": "Thornwick's granaries once fed three provinces before river-tariffs strangled the barge trade.",
+    "act": 1
+  },
+  {
+    "id": "tip-g086",
+    "category": "lore",
+    "text": "Redmarsh was dry farmland a century ago until the old river dikes were sabotaged during the First Rising.",
+    "act": 2
+  },
+  {
+    "id": "tip-g087",
+    "category": "lore",
+    "text": "Ironcamp's sea-wall was built from ballast stones dumped by merchant galleys that never returned.",
+    "act": 3
+  },
+  {
+    "id": "tip-g088",
+    "category": "lore",
+    "text": "The Cinder Throne earned its name when the First King burned his own siege-towers after taking the gate.",
+    "act": 4
+  },
+  {
+    "id": "tip-g089",
+    "category": "merc",
+    "text": "A surviving mercenary levels up and gains tougher traits; losing veterans hurts worse than losing gold."
+  },
+  {
+    "id": "tip-g090",
+    "category": "merc",
+    "text": "Equip your hired shield-bearers with spare iron bucklers and greaves before marching into heavy fights."
+  },
+  {
+    "id": "tip-g091",
+    "category": "merc",
+    "text": "Low morale makes wounded mercenaries waver; keep your hero close to rally faltering ranks."
+  },
+  {
+    "id": "tip-g092",
+    "category": "merc",
+    "text": "Mix melee blockers with ranged crossbows so your company can adapt to both charges and kiting foes."
+  },
+  {
+    "id": "tip-g093",
+    "category": "merc",
+    "text": "Thornwick tavern recruits come cheap, though most have never seen anything fiercer than a river-rat.",
+    "act": 1
+  },
+  {
+    "id": "tip-g094",
+    "category": "merc",
+    "text": "Fenland guides hired in Redmarsh ignore mud movement penalties and spot hidden bog-traps early.",
+    "act": 2
+  },
+  {
+    "id": "tip-g095",
+    "category": "merc",
+    "text": "Former galley-oarsmen recruited in Ironcamp excel at breaking shields with heavy boarding axes.",
+    "act": 3
+  },
+  {
+    "id": "tip-g096",
+    "category": "merc",
+    "text": "Disgraced royal deserters in Oakhaven demand steep coin, yet bring heavy plate and siege discipline.",
+    "act": 4
+  },
+  {
+    "id": "tip-g097",
+    "category": "craft",
+    "text": "Salvaging duplicate common weapons yields iron ingots and leather scraps for upgrading trusted gear."
+  },
+  {
+    "id": "tip-g098",
+    "category": "craft",
+    "text": "Applying whetstones before a major mission grants a temporary edge bonus to all melee blades."
+  },
+  {
+    "id": "tip-g099",
+    "category": "craft",
+    "text": "Combining minor resistance charms at an apothecary bench creates stronger multi-element wards."
+  },
+  {
+    "id": "tip-g100",
+    "category": "craft",
+    "text": "Reinforcing leather armor with boiled hide plates boosts defense without slowing dodge recovery."
+  },
+  {
+    "id": "tip-g101",
+    "category": "craft",
+    "text": "Bog-smelted ore from Redbank pits makes sturdy early arrowheads and replacement shield bosses.",
+    "act": 1
+  },
+  {
+    "id": "tip-g102",
+    "category": "craft",
+    "text": "Bitter-root salves brewed at Redmarsh campfires cure swamp-ague before it drains max stamina.",
+    "act": 2
+  },
+  {
+    "id": "tip-g103",
+    "category": "craft",
+    "text": "Whale-oil coatings crafted in Ironcamp prevent sea-spray from corroding steel armor ratings.",
+    "act": 3
+  },
+  {
+    "id": "tip-g104",
+    "category": "craft",
+    "text": "Mica-lined plating forged in Oakhaven insulates heavy armor against crown-fire and slag-golems.",
+    "act": 4
+  },
+  {
+    "id": "tip-g105",
+    "category": "combat",
+    "text": "Pause frequently during chaotic multi-front skirmishes to reassign targets and drink draughts."
+  },
+  {
+    "id": "tip-g106",
+    "category": "combat",
+    "text": "Poison damage bypasses regular armor; rely on antidote vials and high poison resistance in wet regions.",
+    "act": 2
+  },
+  {
+    "id": "tip-g107",
+    "category": "exploration",
+    "text": "Unstable rifts reward bold companies with rare set pieces, provided you clear surrounding patrols first."
+  },
+  {
+    "id": "tip-g108",
+    "category": "squad",
+    "text": "A well-timed tactical retreat preserves your veteran roster when an elite boss catches you unprepared."
+  },
+  {
+    "id": "tip-g109",
+    "category": "magic",
+    "text": "Necromancer minions draw enemy aggro away from fragile mages without costing a single copper in wages."
+  },
+  {
+    "id": "tip-g110",
+    "category": "craft",
+    "text": "Repairing dented armor at town smithies restores full block and mitigation values before hard marches."
+  },
+  {
+    "id": "tip-g111",
+    "category": "exploration",
+    "text": "Border toll-collectors always hide their real silver beneath false bottoms in overturned chests.",
+    "act": 1
+  },
+  {
+    "id": "tip-g112",
+    "category": "merc",
+    "text": "Never camp beside stagnant red water without posting a sentry against night-creeping rot-hounds.",
+    "act": 2
+  },
+  {
+    "id": "tip-g113",
+    "category": "combat",
+    "text": "Corsair captains carry signal-horns; silence them first before they summon reinforcements from the coves.",
+    "act": 3
+  },
+  {
+    "id": "tip-g114",
+    "category": "lore",
+    "text": "The Sovereign's Inquisitors burned half the realm's ledgers to hide how deeply the Crown was in debt.",
+    "act": 4
+  },
+  {
+    "id": "tip-g115",
+    "category": "economy",
+    "text": "Stockpile Greater Healing Draughts in Oakhaven—the final approach to the throne offers few safe camps.",
+    "act": 4
+  },
+  {
+    "id": "tip-g116",
+    "category": "craft",
+    "text": "Completing a four-piece armor set unlocks powerful combat passives tailored to your hero's class."
+  },
+  {
+    "id": "tip-g117",
+    "category": "squad",
+    "text": "Archers using heavy arbalests pierce thick plate easily, though they require protection while reloading.",
+    "act": 3
+  },
+  {
+    "id": "tip-g118",
+    "category": "economy",
+    "text": "Fire-ward charms sold by Oakhaven merchants are worth their weight in gold against pyre-knights.",
+    "act": 4
+  },
+  {
+    "id": "tip-g119",
+    "category": "merc",
+    "text": "Every fallen mercenary leaves a name on the company roll—lead wisely so the list stays short."
+  },
+  {
+    "id": "tip-g120",
+    "category": "combat",
+    "text": "Smoke and ash reduce ranged accuracy in Act 4; push melee vanguards closer before loosing volleys.",
+    "act": 4
   }
 ]
