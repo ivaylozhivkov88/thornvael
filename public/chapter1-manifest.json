@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289025371,
+ "total": 289200781,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -14301,11 +14301,11 @@
   },
   {
    "path": "townart/portrait-archer-f.png",
-   "size": 566251
+   "size": 582085
   },
   {
    "path": "townart/portrait-archer-m.png",
-   "size": 560516
+   "size": 582950
   },
   {
    "path": "townart/portrait-mage-f.png",
@@ -14317,11 +14317,11 @@
   },
   {
    "path": "townart/portrait-necromancer-f.png",
-   "size": 490225
+   "size": 580251
   },
   {
    "path": "townart/portrait-necromancer-m.png",
-   "size": 485508
+   "size": 532624
   },
   {
    "path": "townart/portrait-necromancer.png",
