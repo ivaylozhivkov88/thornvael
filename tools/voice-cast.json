@@ -1,0 +1,728 @@
+{
+ "narrator": {
+  "voice": "bm_george",
+  "shift": 0,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "hero": {
+  "voice": "am_michael",
+  "shift": 0,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "hale": {
+  "voice": "bm_lewis",
+  "shift": -1,
+  "speed": 0.92,
+  "fx": ""
+ },
+ "garrick": {
+  "voice": "am_adam",
+  "shift": -1,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "marlow": {
+  "voice": "am_michael",
+  "shift": -3,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "aldric": {
+  "voice": "bm_daniel",
+  "shift": -2,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "vance": {
+  "voice": "am_liam",
+  "shift": -2,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "rowan": {
+  "voice": "am_liam",
+  "shift": 2,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "isolde": {
+  "voice": "af_bella",
+  "shift": 0,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "lyra": {
+  "voice": "af_alloy",
+  "shift": 0,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "veyra": {
+  "voice": "af_nova",
+  "shift": -1,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "elowen": {
+  "voice": "bf_lily",
+  "shift": 0,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "orla": {
+  "voice": "bf_alice",
+  "shift": -2,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "sera": {
+  "voice": "af_heart",
+  "shift": 0,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "zahra": {
+  "voice": "af_aoede",
+  "shift": 0,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "marta": {
+  "voice": "af_nicole",
+  "shift": 0,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "wren": {
+  "voice": "af_jessica",
+  "shift": 1,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "tessa": {
+  "voice": "af_river",
+  "shift": 1,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "alda": {
+  "voice": "bf_emma",
+  "shift": 0,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "linna": {
+  "voice": "af_sarah",
+  "shift": 0,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "pip": {
+  "voice": "af_sky",
+  "shift": 4,
+  "speed": 1.08,
+  "fx": ""
+ },
+ "morvessa": {
+  "voice": "bf_isabella",
+  "shift": -2,
+  "speed": 0.88,
+  "fx": "aecho=0.8:0.5:60:0.25"
+ },
+ "gorrathul": {
+  "voice": "am_onyx",
+  "shift": -4,
+  "speed": 0.82,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "ashkarath": {
+  "voice": "am_fenrir",
+  "shift": -4,
+  "speed": 0.84,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "vorak": {
+  "voice": "am_onyx",
+  "shift": -2,
+  "speed": 0.8,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500,tremolo=f=5:d=0.2"
+ },
+ "korrath": {
+  "voice": "bm_lewis",
+  "shift": -4,
+  "speed": 0.82,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "malrik": {
+  "voice": "bm_fable",
+  "shift": -3,
+  "speed": 0.85,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "juggernaut": {
+  "voice": "am_onyx",
+  "shift": -6,
+  "speed": 0.78,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "korvus": {
+  "voice": "am_eric",
+  "shift": -4,
+  "speed": 0.85,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "vesperion": {
+  "voice": "bm_george",
+  "shift": -4,
+  "speed": 0.82,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "groktar": {
+  "voice": "am_puck",
+  "shift": -3,
+  "speed": 0.88,
+  "fx": "aecho=0.8:0.6:70|140:0.35|0.2,lowpass=f=6500"
+ },
+ "aldren": {
+  "voice": "am_adam",
+  "shift": 0,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "bram": {
+  "voice": "am_echo",
+  "shift": 0,
+  "speed": 1.03,
+  "fx": ""
+ },
+ "brecht": {
+  "voice": "am_eric",
+  "shift": 0,
+  "speed": 1.01,
+  "fx": ""
+ },
+ "bren": {
+  "voice": "am_fenrir",
+  "shift": 0,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "corin": {
+  "voice": "am_liam",
+  "shift": 0,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "corin_scout": {
+  "voice": "am_puck",
+  "shift": 0,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "draven": {
+  "voice": "am_santa",
+  "shift": 0,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "elda": {
+  "voice": "af_jessica",
+  "shift": 0,
+  "speed": 1.03,
+  "fx": ""
+ },
+ "elias": {
+  "voice": "bm_daniel",
+  "shift": 0,
+  "speed": 1.03,
+  "fx": ""
+ },
+ "fenwick": {
+  "voice": "bm_fable",
+  "shift": 0,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "hal": {
+  "voice": "bm_lewis",
+  "shift": 0,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "herald": {
+  "voice": "am_adam",
+  "shift": 2,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "hobb": {
+  "voice": "am_echo",
+  "shift": 2,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "kael": {
+  "voice": "am_eric",
+  "shift": 2,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "kors": {
+  "voice": "am_fenrir",
+  "shift": 2,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "lorn": {
+  "voice": "am_michael",
+  "shift": 2,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "merrick": {
+  "voice": "am_puck",
+  "shift": 2,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "misc_alder_poacher": {
+  "voice": "am_santa",
+  "shift": 2,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "misc_apprentice": {
+  "voice": "bm_daniel",
+  "shift": 2,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "misc_ash_battlemage": {
+  "voice": "bm_fable",
+  "shift": 2,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_bastion": {
+  "voice": "bm_george",
+  "shift": 2,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "misc_bellows": {
+  "voice": "bm_lewis",
+  "shift": 2,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_carter": {
+  "voice": "am_adam",
+  "shift": -2,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_cistern": {
+  "voice": "am_echo",
+  "shift": -2,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_cistern_acolyte": {
+  "voice": "am_eric",
+  "shift": -2,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_cooper": {
+  "voice": "am_fenrir",
+  "shift": -2,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_courier": {
+  "voice": "am_michael",
+  "shift": -2,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_drover": {
+  "voice": "am_puck",
+  "shift": -2,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "misc_fisher": {
+  "voice": "am_santa",
+  "shift": -2,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_gate_e1": {
+  "voice": "bm_fable",
+  "shift": -2,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_gate_e2": {
+  "voice": "bm_george",
+  "shift": -2,
+  "speed": 1.03,
+  "fx": ""
+ },
+ "misc_gate_n1": {
+  "voice": "bm_lewis",
+  "shift": -2,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "misc_gate_n2": {
+  "voice": "am_adam",
+  "shift": 3,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_gate_s1": {
+  "voice": "am_echo",
+  "shift": 3,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_gate_s2": {
+  "voice": "am_eric",
+  "shift": 3,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_granary_cache": {
+  "voice": "am_fenrir",
+  "shift": 3,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "misc_grave": {
+  "voice": "am_liam",
+  "shift": 3,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_guide": {
+  "voice": "am_michael",
+  "shift": 3,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "misc_handler": {
+  "voice": "am_puck",
+  "shift": 3,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_harbor": {
+  "voice": "am_santa",
+  "shift": 3,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_harbor_arbalest": {
+  "voice": "bm_daniel",
+  "shift": 3,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "misc_high_tide_oracle": {
+  "voice": "af_kore",
+  "shift": 0,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_hound": {
+  "voice": "bm_fable",
+  "shift": 3,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_inquisitor_varro": {
+  "voice": "bm_george",
+  "shift": 3,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "misc_ironcamp_halberdier": {
+  "voice": "bm_lewis",
+  "shift": 3,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_ironclad_leviathan": {
+  "voice": "am_adam",
+  "shift": -3,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "misc_lady_selene": {
+  "voice": "af_nova",
+  "shift": 0,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_lantern": {
+  "voice": "am_echo",
+  "shift": -3,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_lantern_novice": {
+  "voice": "am_eric",
+  "shift": -3,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "misc_malakor_the_drowned": {
+  "voice": "am_fenrir",
+  "shift": -3,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_mariner": {
+  "voice": "am_liam",
+  "shift": -3,
+  "speed": 0.94,
+  "fx": ""
+ },
+ "misc_matriarch_voss": {
+  "voice": "af_river",
+  "shift": 0,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "misc_mess": {
+  "voice": "am_santa",
+  "shift": -3,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "misc_miller": {
+  "voice": "bm_daniel",
+  "shift": -3,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "misc_oakhaven_marine": {
+  "voice": "bm_george",
+  "shift": -3,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_old_briarmaw": {
+  "voice": "bm_lewis",
+  "shift": -3,
+  "speed": 0.95,
+  "fx": ""
+ },
+ "misc_outrider": {
+  "voice": "am_adam",
+  "shift": 1,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_pathfinder": {
+  "voice": "am_echo",
+  "shift": 1,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "misc_penitent_flagellant": {
+  "voice": "am_eric",
+  "shift": 1,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_pier_e": {
+  "voice": "am_fenrir",
+  "shift": 1,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_pier_w": {
+  "voice": "am_liam",
+  "shift": 1,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "misc_pilot": {
+  "voice": "am_michael",
+  "shift": 1,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_powder": {
+  "voice": "am_puck",
+  "shift": 1,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "misc_purified_shrine": {
+  "voice": "am_santa",
+  "shift": 1,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_quarry_sapper": {
+  "voice": "bm_daniel",
+  "shift": 1,
+  "speed": 0.94,
+  "fx": ""
+ },
+ "misc_quarter": {
+  "voice": "bm_fable",
+  "shift": 1,
+  "speed": 1.04,
+  "fx": ""
+ },
+ "misc_ranger": {
+  "voice": "bm_george",
+  "shift": 1,
+  "speed": 1.03,
+  "fx": ""
+ },
+ "misc_sapper": {
+  "voice": "bm_lewis",
+  "shift": 1,
+  "speed": 1.03,
+  "fx": ""
+ },
+ "misc_scout": {
+  "voice": "am_echo",
+  "shift": -1,
+  "speed": 0.94,
+  "fx": ""
+ },
+ "misc_scribe": {
+  "voice": "am_eric",
+  "shift": -1,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "misc_seti_notary": {
+  "voice": "am_fenrir",
+  "shift": -1,
+  "speed": 1.01,
+  "fx": ""
+ },
+ "misc_smith": {
+  "voice": "am_liam",
+  "shift": -1,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "misc_storm_channeler": {
+  "voice": "am_michael",
+  "shift": -1,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "misc_tanner": {
+  "voice": "am_puck",
+  "shift": -1,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_the_ashen_sovereign": {
+  "voice": "am_santa",
+  "shift": -1,
+  "speed": 1.0,
+  "fx": ""
+ },
+ "misc_the_peat_monolith": {
+  "voice": "bm_daniel",
+  "shift": -1,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "misc_thornwick_levyman": {
+  "voice": "bm_fable",
+  "shift": -1,
+  "speed": 0.96,
+  "fx": ""
+ },
+ "misc_tomb_notary": {
+  "voice": "bm_george",
+  "shift": -1,
+  "speed": 0.98,
+  "fx": ""
+ },
+ "misc_warden_krell": {
+  "voice": "am_adam",
+  "shift": 4,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "misc_watchman": {
+  "voice": "am_echo",
+  "shift": 4,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "orlen": {
+  "voice": "am_eric",
+  "shift": 4,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "orson": {
+  "voice": "am_fenrir",
+  "shift": 4,
+  "speed": 1.02,
+  "fx": ""
+ },
+ "quillon": {
+  "voice": "am_liam",
+  "shift": 4,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "sabik": {
+  "voice": "am_michael",
+  "shift": 4,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "sapper_hale": {
+  "voice": "am_puck",
+  "shift": 4,
+  "speed": 0.97,
+  "fx": ""
+ },
+ "tavin": {
+  "voice": "am_santa",
+  "shift": 4,
+  "speed": 0.99,
+  "fx": ""
+ },
+ "toma": {
+  "voice": "bm_daniel",
+  "shift": 4,
+  "speed": 0.94,
+  "fx": ""
+ },
+ "tomas": {
+  "voice": "bm_fable",
+  "shift": 4,
+  "speed": 1.01,
+  "fx": ""
+ },
+ "toren": {
+  "voice": "bm_george",
+  "shift": 4,
+  "speed": 0.93,
+  "fx": ""
+ },
+ "tull": {
+  "voice": "bm_lewis",
+  "shift": 4,
+  "speed": 0.98,
+  "fx": ""
+ }
+}

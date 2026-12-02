@@ -20,6 +20,11 @@ import subprocess
 import sys
 from dataclasses import dataclass
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voice_cast  # noqa: E402
+
+CAST = voice_cast.load() if os.path.exists(voice_cast.CAST_JSON) else {}
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICES_DIR = os.path.join(ROOT_DIR, 'public', 'audio', 'voices')
 SRC_MISSIONS = os.path.join(ROOT_DIR, 'src', 'missions')
@@ -626,7 +631,11 @@ def generate_audio_kokoro(clips: dict[str, ClipSpec], force: bool, limit: int, o
         todo = todo[:limit]
     print(f'Kokoro: {len(todo)} clips to synthesize', flush=True)
     for i, spec in enumerate(todo, 1):
-        voice, speed, fx = kokoro_cast_for(spec.profile)
+        entry = CAST.get(voice_cast.canon(spec.speaker))
+        if entry:
+            voice, speed, fx = entry['voice'], entry['speed'], voice_cast.fx_for(entry)
+        else:
+            voice, speed, fx = kokoro_cast_for(spec.profile)
         wav = os.path.join(out_dir, f'{spec.clip_id}.wav')
         m4a = os.path.join(out_dir, f'{spec.clip_id}.m4a')
         samples, sr = kok.create(spec.spoken_text, voice=voice, speed=speed, lang='en-gb' if voice[0] == 'b' else 'en-us')

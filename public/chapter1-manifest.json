@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 272958432,
+ "total": 288467932,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -1053,771 +1053,771 @@
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_combat_1.m4a",
-   "size": 18280
+   "size": 18933
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_combat_2.m4a",
-   "size": 21792
+   "size": 23743
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_hurt_1.m4a",
-   "size": 22353
+   "size": 25134
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_hurt_2.m4a",
-   "size": 20936
+   "size": 25426
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_idle_1.m4a",
-   "size": 27920
+   "size": 28400
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_idle_2.m4a",
-   "size": 20840
+   "size": 21623
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_order_1.m4a",
-   "size": 24423
+   "size": 28134
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_order_2.m4a",
-   "size": 24298
+   "size": 27624
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_select_1.m4a",
-   "size": 23709
+   "size": 26614
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_select_2.m4a",
-   "size": 22360
+   "size": 25786
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_victory_1.m4a",
-   "size": 25432
+   "size": 30489
   },
   {
    "path": "audio/voices/bark__merc_alder_poacher_victory_2.m4a",
-   "size": 18466
+   "size": 23133
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_combat_1.m4a",
-   "size": 25575
+   "size": 24690
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_combat_2.m4a",
-   "size": 25203
+   "size": 26240
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_hurt_1.m4a",
-   "size": 26747
+   "size": 26861
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_hurt_2.m4a",
-   "size": 24923
+   "size": 24139
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_idle_1.m4a",
-   "size": 27397
+   "size": 25832
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_idle_2.m4a",
-   "size": 29145
+   "size": 27962
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_order_1.m4a",
-   "size": 25478
+   "size": 25683
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_order_2.m4a",
-   "size": 17968
+   "size": 17765
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_select_1.m4a",
-   "size": 29589
+   "size": 29312
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_select_2.m4a",
-   "size": 27956
+   "size": 27023
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_victory_1.m4a",
-   "size": 26926
+   "size": 26768
   },
   {
    "path": "audio/voices/bark__merc_ash_battlemage_victory_2.m4a",
-   "size": 25237
+   "size": 24438
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_combat_1.m4a",
-   "size": 22250
+   "size": 19679
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_combat_2.m4a",
-   "size": 21201
+   "size": 19804
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_hurt_1.m4a",
-   "size": 18963
+   "size": 16407
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_hurt_2.m4a",
-   "size": 21179
+   "size": 20030
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_idle_1.m4a",
-   "size": 24338
+   "size": 21645
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_idle_2.m4a",
-   "size": 25137
+   "size": 21821
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_order_1.m4a",
-   "size": 25315
+   "size": 21643
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_order_2.m4a",
-   "size": 16920
+   "size": 15989
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_select_1.m4a",
-   "size": 24992
+   "size": 22449
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_select_2.m4a",
-   "size": 25498
+   "size": 22437
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_victory_1.m4a",
-   "size": 24695
+   "size": 23037
   },
   {
    "path": "audio/voices/bark__merc_cistern_acolyte_victory_2.m4a",
-   "size": 19773
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_combat_1.m4a",
-   "size": 20506
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_combat_2.m4a",
-   "size": 20159
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_hurt_1.m4a",
-   "size": 23402
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_hurt_2.m4a",
-   "size": 21980
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_idle_1.m4a",
-   "size": 25830
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_idle_2.m4a",
-   "size": 26721
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_order_1.m4a",
-   "size": 21529
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_order_2.m4a",
-   "size": 21839
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_select_1.m4a",
-   "size": 26888
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_select_2.m4a",
-   "size": 22552
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_victory_1.m4a",
-   "size": 22263
-  },
-  {
-   "path": "audio/voices/bark__merc_harbor_arbalest_victory_2.m4a",
-   "size": 22529
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_combat_1.m4a",
-   "size": 19739
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_combat_2.m4a",
-   "size": 19926
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_hurt_1.m4a",
-   "size": 20637
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_hurt_2.m4a",
-   "size": 23371
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_idle_1.m4a",
-   "size": 27958
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_idle_2.m4a",
-   "size": 23723
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_order_1.m4a",
-   "size": 21639
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_order_2.m4a",
-   "size": 17064
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_select_1.m4a",
-   "size": 23812
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_select_2.m4a",
-   "size": 20578
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_victory_1.m4a",
-   "size": 19054
-  },
-  {
-   "path": "audio/voices/bark__merc_ironcamp_halberdier_victory_2.m4a",
-   "size": 21579
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_combat_1.m4a",
-   "size": 21624
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_combat_2.m4a",
-   "size": 24933
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_hurt_1.m4a",
-   "size": 23358
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_hurt_2.m4a",
-   "size": 21814
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_idle_1.m4a",
-   "size": 22491
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_idle_2.m4a",
-   "size": 24505
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_order_1.m4a",
-   "size": 23509
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_order_2.m4a",
-   "size": 25962
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_select_1.m4a",
-   "size": 24733
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_select_2.m4a",
-   "size": 25049
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_victory_1.m4a",
-   "size": 23196
-  },
-  {
-   "path": "audio/voices/bark__merc_lantern_novice_victory_2.m4a",
-   "size": 21462
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_combat_1.m4a",
-   "size": 19155
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_combat_2.m4a",
-   "size": 17920
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_hurt_1.m4a",
-   "size": 17755
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_hurt_2.m4a",
-   "size": 19081
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_idle_1.m4a",
-   "size": 22754
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_idle_2.m4a",
-   "size": 22180
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_order_1.m4a",
-   "size": 16915
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_order_2.m4a",
-   "size": 16063
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_select_1.m4a",
-   "size": 22146
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_select_2.m4a",
-   "size": 24109
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_victory_1.m4a",
-   "size": 19421
-  },
-  {
-   "path": "audio/voices/bark__merc_oakhaven_marine_victory_2.m4a",
    "size": 17945
   },
   {
+   "path": "audio/voices/bark__merc_harbor_arbalest_combat_1.m4a",
+   "size": 20065
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_combat_2.m4a",
+   "size": 17654
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_hurt_1.m4a",
+   "size": 21871
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_hurt_2.m4a",
+   "size": 20199
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_idle_1.m4a",
+   "size": 23035
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_idle_2.m4a",
+   "size": 23917
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_order_1.m4a",
+   "size": 20320
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_order_2.m4a",
+   "size": 20352
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_select_1.m4a",
+   "size": 22996
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_select_2.m4a",
+   "size": 21510
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_victory_1.m4a",
+   "size": 19906
+  },
+  {
+   "path": "audio/voices/bark__merc_harbor_arbalest_victory_2.m4a",
+   "size": 21633
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_combat_1.m4a",
+   "size": 21831
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_combat_2.m4a",
+   "size": 21731
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_hurt_1.m4a",
+   "size": 22747
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_hurt_2.m4a",
+   "size": 27998
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_idle_1.m4a",
+   "size": 30676
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_idle_2.m4a",
+   "size": 24242
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_order_1.m4a",
+   "size": 23104
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_order_2.m4a",
+   "size": 18838
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_select_1.m4a",
+   "size": 25785
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_select_2.m4a",
+   "size": 21647
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_victory_1.m4a",
+   "size": 20627
+  },
+  {
+   "path": "audio/voices/bark__merc_ironcamp_halberdier_victory_2.m4a",
+   "size": 24460
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_combat_1.m4a",
+   "size": 20982
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_combat_2.m4a",
+   "size": 21639
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_hurt_1.m4a",
+   "size": 21630
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_hurt_2.m4a",
+   "size": 19578
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_idle_1.m4a",
+   "size": 21277
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_idle_2.m4a",
+   "size": 23009
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_order_1.m4a",
+   "size": 20033
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_order_2.m4a",
+   "size": 23652
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_select_1.m4a",
+   "size": 23737
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_select_2.m4a",
+   "size": 23214
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_victory_1.m4a",
+   "size": 21964
+  },
+  {
+   "path": "audio/voices/bark__merc_lantern_novice_victory_2.m4a",
+   "size": 20962
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_combat_1.m4a",
+   "size": 23609
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_combat_2.m4a",
+   "size": 20950
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_hurt_1.m4a",
+   "size": 21890
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_hurt_2.m4a",
+   "size": 21428
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_idle_1.m4a",
+   "size": 26693
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_idle_2.m4a",
+   "size": 27501
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_order_1.m4a",
+   "size": 19148
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_order_2.m4a",
+   "size": 19743
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_select_1.m4a",
+   "size": 26199
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_select_2.m4a",
+   "size": 27576
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_victory_1.m4a",
+   "size": 22451
+  },
+  {
+   "path": "audio/voices/bark__merc_oakhaven_marine_victory_2.m4a",
+   "size": 20371
+  },
+  {
    "path": "audio/voices/bark__merc_penitent_flagellant_combat_1.m4a",
-   "size": 23624
+   "size": 18501
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_combat_2.m4a",
-   "size": 21529
+   "size": 17001
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_hurt_1.m4a",
-   "size": 23429
+   "size": 19438
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_hurt_2.m4a",
-   "size": 19260
+   "size": 16888
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_idle_1.m4a",
-   "size": 29095
+   "size": 21569
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_idle_2.m4a",
-   "size": 25181
+   "size": 19684
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_order_1.m4a",
-   "size": 21446
+   "size": 17357
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_order_2.m4a",
-   "size": 17876
+   "size": 15502
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_select_1.m4a",
-   "size": 28256
+   "size": 22802
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_select_2.m4a",
-   "size": 23000
+   "size": 19044
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_victory_1.m4a",
-   "size": 24397
+   "size": 20856
   },
   {
    "path": "audio/voices/bark__merc_penitent_flagellant_victory_2.m4a",
-   "size": 21691
+   "size": 17414
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_combat_1.m4a",
-   "size": 17211
+   "size": 20630
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_combat_2.m4a",
-   "size": 18900
+   "size": 19900
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_hurt_1.m4a",
-   "size": 21501
+   "size": 21804
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_hurt_2.m4a",
-   "size": 18012
+   "size": 20346
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_idle_1.m4a",
-   "size": 25730
+   "size": 25846
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_idle_2.m4a",
-   "size": 25512
+   "size": 25333
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_order_1.m4a",
-   "size": 20745
+   "size": 22387
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_order_2.m4a",
-   "size": 15385
+   "size": 19014
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_select_1.m4a",
-   "size": 20640
+   "size": 21579
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_select_2.m4a",
-   "size": 23010
+   "size": 24391
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_victory_1.m4a",
-   "size": 22016
+   "size": 22861
   },
   {
    "path": "audio/voices/bark__merc_quarry_sapper_victory_2.m4a",
-   "size": 22724
+   "size": 24230
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_combat_1.m4a",
-   "size": 28837
+   "size": 25906
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_combat_2.m4a",
-   "size": 24470
+   "size": 24845
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_hurt_1.m4a",
-   "size": 25165
+   "size": 21189
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_hurt_2.m4a",
-   "size": 22124
+   "size": 18150
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_idle_1.m4a",
-   "size": 30459
+   "size": 28489
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_idle_2.m4a",
-   "size": 31881
+   "size": 31533
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_order_1.m4a",
-   "size": 29224
+   "size": 26382
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_order_2.m4a",
-   "size": 20113
+   "size": 16306
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_select_1.m4a",
-   "size": 30145
+   "size": 27295
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_select_2.m4a",
-   "size": 28126
+   "size": 24803
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_victory_1.m4a",
-   "size": 27072
+   "size": 25613
   },
   {
    "path": "audio/voices/bark__merc_storm_channeler_victory_2.m4a",
-   "size": 25837
+   "size": 19769
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_combat_1.m4a",
-   "size": 20763
+   "size": 25479
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_combat_2.m4a",
-   "size": 19407
+   "size": 25993
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_hurt_1.m4a",
-   "size": 20445
+   "size": 26879
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_hurt_2.m4a",
-   "size": 17892
+   "size": 24823
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_idle_1.m4a",
-   "size": 21440
+   "size": 26923
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_idle_2.m4a",
-   "size": 23584
+   "size": 29632
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_order_1.m4a",
-   "size": 20816
+   "size": 26568
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_order_2.m4a",
-   "size": 22726
+   "size": 27338
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_select_1.m4a",
-   "size": 20979
+   "size": 25409
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_select_2.m4a",
-   "size": 22977
+   "size": 29692
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_victory_1.m4a",
-   "size": 23153
+   "size": 28778
   },
   {
    "path": "audio/voices/bark__merc_thornwick_levyman_victory_2.m4a",
-   "size": 23023
+   "size": 29007
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_combat_1.m4a",
-   "size": 22719
+   "size": 22730
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_combat_2.m4a",
-   "size": 27379
+   "size": 24257
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_hurt_1.m4a",
-   "size": 30312
+   "size": 28037
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_hurt_2.m4a",
-   "size": 26085
+   "size": 24044
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_idle_1.m4a",
-   "size": 29191
+   "size": 27284
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_idle_2.m4a",
-   "size": 27677
+   "size": 24515
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_order_1.m4a",
-   "size": 22628
+   "size": 18540
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_order_2.m4a",
-   "size": 25844
+   "size": 21780
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_select_1.m4a",
-   "size": 30717
+   "size": 29169
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_select_2.m4a",
-   "size": 27216
+   "size": 25575
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_victory_1.m4a",
-   "size": 30320
+   "size": 28918
   },
   {
    "path": "audio/voices/bark__merc_tomb_notary_victory_2.m4a",
-   "size": 28887
+   "size": 27409
   },
   {
    "path": "audio/voices/bark__npc_bram_quartermaster_farewell_1.m4a",
-   "size": 20029
+   "size": 22159
   },
   {
    "path": "audio/voices/bark__npc_bram_quartermaster_farewell_2.m4a",
-   "size": 19606
+   "size": 22910
   },
   {
    "path": "audio/voices/bark__npc_bram_quartermaster_greet_1.m4a",
-   "size": 26732
+   "size": 31199
   },
   {
    "path": "audio/voices/bark__npc_bram_quartermaster_greet_2.m4a",
-   "size": 23596
+   "size": 28593
   },
   {
    "path": "audio/voices/bark__npc_bram_quartermaster_rumor_1.m4a",
-   "size": 24770
+   "size": 29084
   },
   {
    "path": "audio/voices/bark__npc_bram_quartermaster_trade_1.m4a",
-   "size": 21878
+   "size": 24844
   },
   {
    "path": "audio/voices/bark__npc_elias_penitent_farewell_1.m4a",
-   "size": 26383
+   "size": 21264
   },
   {
    "path": "audio/voices/bark__npc_elias_penitent_farewell_2.m4a",
-   "size": 21873
+   "size": 16443
   },
   {
    "path": "audio/voices/bark__npc_elias_penitent_greet_1.m4a",
-   "size": 32661
+   "size": 26130
   },
   {
    "path": "audio/voices/bark__npc_elias_penitent_greet_2.m4a",
-   "size": 31962
+   "size": 25888
   },
   {
    "path": "audio/voices/bark__npc_elias_penitent_rumor_1.m4a",
-   "size": 29617
+   "size": 23389
   },
   {
    "path": "audio/voices/bark__npc_elias_penitent_trade_1.m4a",
-   "size": 31748
+   "size": 24466
   },
   {
    "path": "audio/voices/bark__npc_fenwick_ferryman_farewell_1.m4a",
-   "size": 28252
+   "size": 26319
   },
   {
    "path": "audio/voices/bark__npc_fenwick_ferryman_farewell_2.m4a",
-   "size": 22864
+   "size": 22272
   },
   {
    "path": "audio/voices/bark__npc_fenwick_ferryman_greet_1.m4a",
-   "size": 34458
+   "size": 30720
   },
   {
    "path": "audio/voices/bark__npc_fenwick_ferryman_greet_2.m4a",
-   "size": 27344
+   "size": 26300
   },
   {
    "path": "audio/voices/bark__npc_fenwick_ferryman_rumor_1.m4a",
-   "size": 27322
+   "size": 26387
   },
   {
    "path": "audio/voices/bark__npc_fenwick_ferryman_trade_1.m4a",
-   "size": 25519
+   "size": 25007
   },
   {
    "path": "audio/voices/bark__npc_garrick_captain_farewell_1.m4a",
-   "size": 20860
+   "size": 21086
   },
   {
    "path": "audio/voices/bark__npc_garrick_captain_farewell_2.m4a",
-   "size": 20961
+   "size": 19765
   },
   {
    "path": "audio/voices/bark__npc_garrick_captain_greet_1.m4a",
-   "size": 29073
+   "size": 28193
   },
   {
    "path": "audio/voices/bark__npc_garrick_captain_greet_2.m4a",
-   "size": 24880
+   "size": 25161
   },
   {
    "path": "audio/voices/bark__npc_garrick_captain_rumor_1.m4a",
-   "size": 26244
+   "size": 24901
   },
   {
    "path": "audio/voices/bark__npc_garrick_captain_trade_1.m4a",
-   "size": 25006
+   "size": 23675
   },
   {
    "path": "audio/voices/bark__npc_harbor_master_tavin_farewell_1.m4a",
-   "size": 21568
+   "size": 22375
   },
   {
    "path": "audio/voices/bark__npc_harbor_master_tavin_farewell_2.m4a",
-   "size": 13322
+   "size": 12716
   },
   {
    "path": "audio/voices/bark__npc_harbor_master_tavin_greet_1.m4a",
-   "size": 29586
-  },
-  {
-   "path": "audio/voices/bark__npc_harbor_master_tavin_greet_2.m4a",
-   "size": 32616
-  },
-  {
-   "path": "audio/voices/bark__npc_harbor_master_tavin_rumor_1.m4a",
    "size": 29238
   },
   {
+   "path": "audio/voices/bark__npc_harbor_master_tavin_greet_2.m4a",
+   "size": 30769
+  },
+  {
+   "path": "audio/voices/bark__npc_harbor_master_tavin_rumor_1.m4a",
+   "size": 31616
+  },
+  {
    "path": "audio/voices/bark__npc_harbor_master_tavin_trade_1.m4a",
-   "size": 31758
+   "size": 30323
   },
   {
    "path": "audio/voices/bark__npc_hobb_smith_farewell_1.m4a",
-   "size": 17104
+   "size": 22209
   },
   {
    "path": "audio/voices/bark__npc_hobb_smith_farewell_2.m4a",
-   "size": 17853
+   "size": 22289
   },
   {
    "path": "audio/voices/bark__npc_hobb_smith_greet_1.m4a",
-   "size": 23605
+   "size": 26617
   },
   {
    "path": "audio/voices/bark__npc_hobb_smith_greet_2.m4a",
-   "size": 25429
+   "size": 29014
   },
   {
    "path": "audio/voices/bark__npc_hobb_smith_rumor_1.m4a",
-   "size": 21559
+   "size": 26457
   },
   {
    "path": "audio/voices/bark__npc_hobb_smith_trade_1.m4a",
-   "size": 21198
+   "size": 25017
   },
   {
    "path": "audio/voices/bark__npc_kors_shipwright_farewell_1.m4a",
-   "size": 22245
+   "size": 17088
   },
   {
    "path": "audio/voices/bark__npc_kors_shipwright_farewell_2.m4a",
-   "size": 18152
+   "size": 14618
   },
   {
    "path": "audio/voices/bark__npc_kors_shipwright_greet_1.m4a",
-   "size": 29133
+   "size": 21419
   },
   {
    "path": "audio/voices/bark__npc_kors_shipwright_greet_2.m4a",
-   "size": 28691
+   "size": 22249
   },
   {
    "path": "audio/voices/bark__npc_kors_shipwright_rumor_1.m4a",
-   "size": 31373
+   "size": 28442
   },
   {
    "path": "audio/voices/bark__npc_kors_shipwright_trade_1.m4a",
-   "size": 31304
+   "size": 25084
   },
   {
    "path": "audio/voices/bark__npc_lyra_warden_farewell_1.m4a",
-   "size": 18234
+   "size": 24483
   },
   {
    "path": "audio/voices/bark__npc_lyra_warden_farewell_2.m4a",
-   "size": 12823
+   "size": 19046
   },
   {
    "path": "audio/voices/bark__npc_lyra_warden_greet_1.m4a",
-   "size": 26411
+   "size": 29306
   },
   {
    "path": "audio/voices/bark__npc_lyra_warden_greet_2.m4a",
-   "size": 26720
+   "size": 29691
   },
   {
    "path": "audio/voices/bark__npc_lyra_warden_rumor_1.m4a",
-   "size": 25810
+   "size": 29295
   },
   {
    "path": "audio/voices/bark__npc_lyra_warden_trade_1.m4a",
-   "size": 25206
+   "size": 28611
   },
   {
    "path": "audio/voices/bark__npc_marta_alchemist_farewell_1.m4a",
@@ -1845,195 +1845,195 @@
   },
   {
    "path": "audio/voices/bark__npc_orlen_gravetender_farewell_1.m4a",
-   "size": 22681
+   "size": 18796
   },
   {
    "path": "audio/voices/bark__npc_orlen_gravetender_farewell_2.m4a",
-   "size": 23932
+   "size": 18159
   },
   {
    "path": "audio/voices/bark__npc_orlen_gravetender_greet_1.m4a",
-   "size": 32549
+   "size": 25459
   },
   {
    "path": "audio/voices/bark__npc_orlen_gravetender_greet_2.m4a",
-   "size": 30185
+   "size": 22478
   },
   {
    "path": "audio/voices/bark__npc_orlen_gravetender_rumor_1.m4a",
-   "size": 34318
+   "size": 25718
   },
   {
    "path": "audio/voices/bark__npc_orlen_gravetender_trade_1.m4a",
-   "size": 31869
+   "size": 23066
   },
   {
    "path": "audio/voices/bark__npc_pip_mudlark_farewell_1.m4a",
-   "size": 16206
+   "size": 15574
   },
   {
    "path": "audio/voices/bark__npc_pip_mudlark_farewell_2.m4a",
-   "size": 15545
+   "size": 15542
   },
   {
    "path": "audio/voices/bark__npc_pip_mudlark_greet_1.m4a",
-   "size": 28091
+   "size": 27760
   },
   {
    "path": "audio/voices/bark__npc_pip_mudlark_greet_2.m4a",
-   "size": 23823
+   "size": 22139
   },
   {
    "path": "audio/voices/bark__npc_pip_mudlark_rumor_1.m4a",
-   "size": 25042
+   "size": 25849
   },
   {
    "path": "audio/voices/bark__npc_pip_mudlark_trade_1.m4a",
-   "size": 23146
+   "size": 23091
   },
   {
    "path": "audio/voices/bark__npc_reeve_marlow_farewell_1.m4a",
-   "size": 20721
+   "size": 21588
   },
   {
    "path": "audio/voices/bark__npc_reeve_marlow_farewell_2.m4a",
-   "size": 19454
+   "size": 19437
   },
   {
    "path": "audio/voices/bark__npc_reeve_marlow_greet_1.m4a",
-   "size": 30973
+   "size": 30966
   },
   {
    "path": "audio/voices/bark__npc_reeve_marlow_greet_2.m4a",
-   "size": 26006
+   "size": 26844
   },
   {
    "path": "audio/voices/bark__npc_reeve_marlow_rumor_1.m4a",
-   "size": 28700
+   "size": 27671
   },
   {
    "path": "audio/voices/bark__npc_reeve_marlow_trade_1.m4a",
-   "size": 27535
+   "size": 28183
   },
   {
    "path": "audio/voices/bark__npc_rowan_commander_farewell_1.m4a",
-   "size": 18377
+   "size": 18037
   },
   {
    "path": "audio/voices/bark__npc_rowan_commander_farewell_2.m4a",
-   "size": 18000
+   "size": 17275
   },
   {
    "path": "audio/voices/bark__npc_rowan_commander_greet_1.m4a",
-   "size": 22374
+   "size": 21877
   },
   {
    "path": "audio/voices/bark__npc_rowan_commander_greet_2.m4a",
-   "size": 25581
+   "size": 26651
   },
   {
    "path": "audio/voices/bark__npc_rowan_commander_rumor_1.m4a",
-   "size": 28177
+   "size": 27874
   },
   {
    "path": "audio/voices/bark__npc_rowan_commander_trade_1.m4a",
-   "size": 24652
+   "size": 23712
   },
   {
    "path": "audio/voices/bark__npc_sabik_sandwalker_farewell_1.m4a",
-   "size": 26406
+   "size": 26683
   },
   {
    "path": "audio/voices/bark__npc_sabik_sandwalker_farewell_2.m4a",
-   "size": 18434
+   "size": 16791
   },
   {
    "path": "audio/voices/bark__npc_sabik_sandwalker_greet_1.m4a",
-   "size": 28355
+   "size": 29188
   },
   {
    "path": "audio/voices/bark__npc_sabik_sandwalker_greet_2.m4a",
-   "size": 28927
+   "size": 30563
   },
   {
    "path": "audio/voices/bark__npc_sabik_sandwalker_rumor_1.m4a",
-   "size": 29239
+   "size": 29019
   },
   {
    "path": "audio/voices/bark__npc_sabik_sandwalker_trade_1.m4a",
-   "size": 26940
+   "size": 26172
   },
   {
    "path": "audio/voices/bark__npc_sage_quillon_farewell_1.m4a",
-   "size": 26956
+   "size": 21220
   },
   {
    "path": "audio/voices/bark__npc_sage_quillon_farewell_2.m4a",
-   "size": 24395
+   "size": 18790
   },
   {
    "path": "audio/voices/bark__npc_sage_quillon_greet_1.m4a",
-   "size": 25756
+   "size": 20113
   },
   {
    "path": "audio/voices/bark__npc_sage_quillon_greet_2.m4a",
-   "size": 29784
+   "size": 24208
   },
   {
    "path": "audio/voices/bark__npc_sage_quillon_rumor_1.m4a",
-   "size": 31900
+   "size": 23449
   },
   {
    "path": "audio/voices/bark__npc_sage_quillon_trade_1.m4a",
-   "size": 33512
+   "size": 24685
   },
   {
    "path": "audio/voices/bark__npc_sera_healer_farewell_1.m4a",
-   "size": 23554
+   "size": 19576
   },
   {
    "path": "audio/voices/bark__npc_sera_healer_farewell_2.m4a",
-   "size": 19428
+   "size": 16312
   },
   {
    "path": "audio/voices/bark__npc_sera_healer_greet_1.m4a",
-   "size": 25791
+   "size": 24505
   },
   {
    "path": "audio/voices/bark__npc_sera_healer_greet_2.m4a",
-   "size": 27988
+   "size": 27927
   },
   {
    "path": "audio/voices/bark__npc_sera_healer_rumor_1.m4a",
-   "size": 29304
+   "size": 28063
   },
   {
    "path": "audio/voices/bark__npc_sera_healer_trade_1.m4a",
-   "size": 22186
+   "size": 21658
   },
   {
    "path": "audio/voices/bark__npc_tull_water_seller_farewell_1.m4a",
-   "size": 20895
+   "size": 20410
   },
   {
    "path": "audio/voices/bark__npc_tull_water_seller_farewell_2.m4a",
-   "size": 19194
+   "size": 17752
   },
   {
    "path": "audio/voices/bark__npc_tull_water_seller_greet_1.m4a",
-   "size": 32172
+   "size": 31215
   },
   {
    "path": "audio/voices/bark__npc_tull_water_seller_greet_2.m4a",
-   "size": 30229
+   "size": 31313
   },
   {
    "path": "audio/voices/bark__npc_tull_water_seller_rumor_1.m4a",
-   "size": 29626
+   "size": 27271
   },
   {
    "path": "audio/voices/bark__npc_tull_water_seller_trade_1.m4a",
-   "size": 25188
+   "size": 25808
   },
   {
    "path": "audio/voices/bark__npc_vok_forgemaster_farewell_1.m4a",
@@ -2061,135 +2061,135 @@
   },
   {
    "path": "audio/voices/bark__npc_warden_hale_farewell_1.m4a",
-   "size": 29492
+   "size": 28835
   },
   {
    "path": "audio/voices/bark__npc_warden_hale_farewell_2.m4a",
-   "size": 22835
+   "size": 22929
   },
   {
    "path": "audio/voices/bark__npc_warden_hale_greet_1.m4a",
-   "size": 29458
+   "size": 30477
   },
   {
    "path": "audio/voices/bark__npc_warden_hale_greet_2.m4a",
-   "size": 31155
+   "size": 31154
   },
   {
    "path": "audio/voices/bark__npc_warden_hale_rumor_1.m4a",
-   "size": 30227
+   "size": 29475
   },
   {
    "path": "audio/voices/bark__npc_warden_hale_trade_1.m4a",
-   "size": 28702
+   "size": 28498
   },
   {
    "path": "audio/voices/bark__npc_zahra_scholar_farewell_1.m4a",
-   "size": 21136
+   "size": 17551
   },
   {
    "path": "audio/voices/bark__npc_zahra_scholar_farewell_2.m4a",
-   "size": 24060
+   "size": 18973
   },
   {
    "path": "audio/voices/bark__npc_zahra_scholar_greet_1.m4a",
-   "size": 27829
+   "size": 26613
   },
   {
    "path": "audio/voices/bark__npc_zahra_scholar_greet_2.m4a",
-   "size": 27975
+   "size": 27167
   },
   {
    "path": "audio/voices/bark__npc_zahra_scholar_rumor_1.m4a",
-   "size": 28136
+   "size": 27709
   },
   {
    "path": "audio/voices/bark__npc_zahra_scholar_trade_1.m4a",
-   "size": 25095
+   "size": 24899
   },
   {
    "path": "audio/voices/bd_arch_mage_malrik_intro.m4a",
-   "size": 84888
+   "size": 72660
   },
   {
    "path": "audio/voices/bd_arch_warden_korrath_intro.m4a",
-   "size": 97504
+   "size": 97917
   },
   {
    "path": "audio/voices/bd_ashkarath_intro.m4a",
-   "size": 66945
+   "size": 68907
   },
   {
    "path": "audio/voices/bd_captain_draven_intro.m4a",
-   "size": 63710
+   "size": 76145
   },
   {
    "path": "audio/voices/bd_elder_juggernaut_intro.m4a",
-   "size": 72206
+   "size": 82659
   },
   {
    "path": "audio/voices/bd_ember_overlord_vorak_intro.m4a",
-   "size": 87130
+   "size": 94063
   },
   {
    "path": "audio/voices/bd_gorrathul_intro.m4a",
-   "size": 70625
+   "size": 70081
   },
   {
    "path": "audio/voices/bd_high_tide_oracle_intro.m4a",
-   "size": 72765
+   "size": 73696
   },
   {
    "path": "audio/voices/bd_inquisitor_varro_intro.m4a",
-   "size": 78404
+   "size": 78004
   },
   {
    "path": "audio/voices/bd_ironclad_leviathan_intro.m4a",
-   "size": 76776
+   "size": 67011
   },
   {
    "path": "audio/voices/bd_lady_selene_intro.m4a",
-   "size": 76141
+   "size": 69315
   },
   {
    "path": "audio/voices/bd_lord_captain_korvus_intro.m4a",
-   "size": 63753
+   "size": 54332
   },
   {
    "path": "audio/voices/bd_malakor_the_drowned_intro.m4a",
-   "size": 88726
+   "size": 84433
   },
   {
    "path": "audio/voices/bd_matriarch_voss_intro.m4a",
-   "size": 75493
+   "size": 59313
   },
   {
    "path": "audio/voices/bd_morvessa_intro.m4a",
-   "size": 60513
+   "size": 61485
   },
   {
    "path": "audio/voices/bd_old_briarmaw_intro.m4a",
-   "size": 90260
+   "size": 90775
   },
   {
    "path": "audio/voices/bd_pyre_marshal_kael_intro.m4a",
-   "size": 62320
+   "size": 61186
   },
   {
    "path": "audio/voices/bd_the_ashen_sovereign_intro.m4a",
-   "size": 73136
+   "size": 69592
   },
   {
    "path": "audio/voices/bd_the_peat_monolith_intro.m4a",
-   "size": 80873
+   "size": 65600
   },
   {
    "path": "audio/voices/bd_vesperion_intro.m4a",
-   "size": 80668
+   "size": 80911
   },
   {
    "path": "audio/voices/bd_warden_krell_intro.m4a",
-   "size": 75578
+   "size": 66473
   },
   {
    "path": "audio/voices/boss_arch_mage_malrik_pre_01_narrator.m4a",
@@ -2197,11 +2197,11 @@
   },
   {
    "path": "audio/voices/boss_arch_mage_malrik_pre_02_arch_mage_malrik.m4a",
-   "size": 68149
+   "size": 58467
   },
   {
    "path": "audio/voices/boss_arch_mage_malrik_pre_03_npc_vance_marshal.m4a",
-   "size": 39044
+   "size": 39690
   },
   {
    "path": "audio/voices/boss_arch_mage_malrik_pre_04_hero.m4a",
@@ -2213,11 +2213,11 @@
   },
   {
    "path": "audio/voices/boss_arch_warden_korrath_pre_02_arch_warden_korrath.m4a",
-   "size": 97549
+   "size": 93561
   },
   {
    "path": "audio/voices/boss_arch_warden_korrath_pre_03_npc_orla_archivist.m4a",
-   "size": 56641
+   "size": 58583
   },
   {
    "path": "audio/voices/boss_arch_warden_korrath_pre_04_hero.m4a",
@@ -2229,15 +2229,15 @@
   },
   {
    "path": "audio/voices/boss_ashkarath_pre_02_ashkarath.m4a",
-   "size": 55256
+   "size": 54304
   },
   {
    "path": "audio/voices/boss_ashkarath_pre_03_npc_elias_penitent.m4a",
-   "size": 48914
+   "size": 40954
   },
   {
    "path": "audio/voices/boss_ashkarath_pre_04_ashkarath.m4a",
-   "size": 60347
+   "size": 58661
   },
   {
    "path": "audio/voices/boss_ashkarath_pre_05_hero.m4a",
@@ -2245,7 +2245,7 @@
   },
   {
    "path": "audio/voices/boss_ashkarath_pre_06_ashkarath.m4a",
-   "size": 44108
+   "size": 40043
   },
   {
    "path": "audio/voices/boss_elder_juggernaut_pre_01_narrator.m4a",
@@ -2253,7 +2253,7 @@
   },
   {
    "path": "audio/voices/boss_elder_juggernaut_pre_02_npc_kael_huntsman.m4a",
-   "size": 61054
+   "size": 54452
   },
   {
    "path": "audio/voices/boss_elder_juggernaut_pre_03_hero.m4a",
@@ -2261,7 +2261,7 @@
   },
   {
    "path": "audio/voices/boss_elder_juggernaut_pre_04_elder_juggernaut.m4a",
-   "size": 58396
+   "size": 66177
   },
   {
    "path": "audio/voices/boss_ember_overlord_vorak_pre_01_narrator.m4a",
@@ -2269,11 +2269,11 @@
   },
   {
    "path": "audio/voices/boss_ember_overlord_vorak_pre_02_ember_overlord_vorak.m4a",
-   "size": 83051
+   "size": 88989
   },
   {
    "path": "audio/voices/boss_ember_overlord_vorak_pre_03_npc_vance_marshal.m4a",
-   "size": 66799
+   "size": 66408
   },
   {
    "path": "audio/voices/boss_ember_overlord_vorak_pre_04_hero.m4a",
@@ -2285,15 +2285,15 @@
   },
   {
    "path": "audio/voices/boss_gorrathul_pre_02_gorrathul.m4a",
-   "size": 52402
+   "size": 52452
   },
   {
    "path": "audio/voices/boss_gorrathul_pre_03_npc_tull_water_seller.m4a",
-   "size": 41827
+   "size": 41336
   },
   {
    "path": "audio/voices/boss_gorrathul_pre_04_gorrathul.m4a",
-   "size": 61307
+   "size": 61389
   },
   {
    "path": "audio/voices/boss_gorrathul_pre_05_hero.m4a",
@@ -2301,7 +2301,7 @@
   },
   {
    "path": "audio/voices/boss_gorrathul_pre_06_gorrathul.m4a",
-   "size": 34557
+   "size": 34641
   },
   {
    "path": "audio/voices/boss_lord_captain_korvus_pre_01_narrator.m4a",
@@ -2309,11 +2309,11 @@
   },
   {
    "path": "audio/voices/boss_lord_captain_korvus_pre_02_lord_captain_korvus.m4a",
-   "size": 63753
+   "size": 54332
   },
   {
    "path": "audio/voices/boss_lord_captain_korvus_pre_03_npc_veyra_marshal.m4a",
-   "size": 72319
+   "size": 62225
   },
   {
    "path": "audio/voices/boss_lord_captain_korvus_pre_04_hero.m4a",
@@ -2325,15 +2325,15 @@
   },
   {
    "path": "audio/voices/boss_morvessa_pre_02_morvessa.m4a",
-   "size": 51529
+   "size": 50892
   },
   {
    "path": "audio/voices/boss_morvessa_pre_03_npc_garrick_captain.m4a",
-   "size": 48343
+   "size": 47383
   },
   {
    "path": "audio/voices/boss_morvessa_pre_04_morvessa.m4a",
-   "size": 49856
+   "size": 50071
   },
   {
    "path": "audio/voices/boss_morvessa_pre_05_hero.m4a",
@@ -2341,7 +2341,7 @@
   },
   {
    "path": "audio/voices/boss_morvessa_pre_06_morvessa.m4a",
-   "size": 41785
+   "size": 41658
   },
   {
    "path": "audio/voices/boss_vesperion_pre_01_narrator.m4a",
@@ -2349,15 +2349,15 @@
   },
   {
    "path": "audio/voices/boss_vesperion_pre_02_vesperion.m4a",
-   "size": 48948
+   "size": 48464
   },
   {
    "path": "audio/voices/boss_vesperion_pre_03_npc_kors_shipwright.m4a",
-   "size": 42687
+   "size": 42038
   },
   {
    "path": "audio/voices/boss_vesperion_pre_04_vesperion.m4a",
-   "size": 60334
+   "size": 60437
   },
   {
    "path": "audio/voices/boss_vesperion_pre_05_hero.m4a",
@@ -2365,7 +2365,7 @@
   },
   {
    "path": "audio/voices/boss_vesperion_pre_06_vesperion.m4a",
-   "size": 37761
+   "size": 37982
   },
   {
    "path": "audio/voices/cs_act1_end_01_narrator.m4a",
@@ -2373,7 +2373,7 @@
   },
   {
    "path": "audio/voices/cs_act1_end_02_npc_garrick_captain.m4a",
-   "size": 45732
+   "size": 43655
   },
   {
    "path": "audio/voices/cs_act1_end_03_npc_marta_alchemist.m4a",
@@ -2381,11 +2381,11 @@
   },
   {
    "path": "audio/voices/cs_act1_end_04_npc_hobb_smith.m4a",
-   "size": 49045
+   "size": 46569
   },
   {
    "path": "audio/voices/cs_act1_end_05_npc_fenwick_ferryman.m4a",
-   "size": 48570
+   "size": 42923
   },
   {
    "path": "audio/voices/cs_act1_end_06_hero.m4a",
@@ -2393,7 +2393,7 @@
   },
   {
    "path": "audio/voices/cs_act1_end_07_npc_garrick_captain.m4a",
-   "size": 26579
+   "size": 27253
   },
   {
    "path": "audio/voices/cs_act1_end_08_narrator.m4a",
@@ -2405,11 +2405,11 @@
   },
   {
    "path": "audio/voices/cs_act1_start_02_garrick.m4a",
-   "size": 42268
+   "size": 41517
   },
   {
    "path": "audio/voices/cs_act1_start_03_garrick.m4a",
-   "size": 37365
+   "size": 39327
   },
   {
    "path": "audio/voices/cs_act1_start_04_npc_marta_alchemist.m4a",
@@ -2417,7 +2417,7 @@
   },
   {
    "path": "audio/voices/cs_act1_start_05_npc_fenwick_ferryman.m4a",
-   "size": 51821
+   "size": 44262
   },
   {
    "path": "audio/voices/cs_act1_start_06_hero.m4a",
@@ -2425,7 +2425,7 @@
   },
   {
    "path": "audio/voices/cs_act1_start_07_npc_garrick_captain.m4a",
-   "size": 37365
+   "size": 39327
   },
   {
    "path": "audio/voices/cs_act1_start_08_narrator.m4a",
@@ -2437,19 +2437,19 @@
   },
   {
    "path": "audio/voices/cs_act2_end_02_npc_bram_quartermaster.m4a",
-   "size": 39889
+   "size": 42410
   },
   {
    "path": "audio/voices/cs_act2_end_03_npc_zahra_scholar.m4a",
-   "size": 41508
+   "size": 41472
   },
   {
    "path": "audio/voices/cs_act2_end_04_npc_tull_water_seller.m4a",
-   "size": 56161
+   "size": 52521
   },
   {
    "path": "audio/voices/cs_act2_end_05_field_miner_tomas.m4a",
-   "size": 47035
+   "size": 42694
   },
   {
    "path": "audio/voices/cs_act2_end_06_hero.m4a",
@@ -2457,7 +2457,7 @@
   },
   {
    "path": "audio/voices/cs_act2_end_07_field_warden_hale.m4a",
-   "size": 36765
+   "size": 36133
   },
   {
    "path": "audio/voices/cs_act2_end_08_narrator.m4a",
@@ -2469,19 +2469,19 @@
   },
   {
    "path": "audio/voices/cs_act2_start_02_npc_bram_quartermaster.m4a",
-   "size": 37596
+   "size": 40922
   },
   {
    "path": "audio/voices/cs_act2_start_03_npc_tull_water_seller.m4a",
-   "size": 51761
+   "size": 49132
   },
   {
    "path": "audio/voices/cs_act2_start_04_npc_zahra_scholar.m4a",
-   "size": 53647
+   "size": 56235
   },
   {
    "path": "audio/voices/cs_act2_start_05_field_warden_hale.m4a",
-   "size": 50169
+   "size": 49389
   },
   {
    "path": "audio/voices/cs_act2_start_06_hero.m4a",
@@ -2489,7 +2489,7 @@
   },
   {
    "path": "audio/voices/cs_act2_start_07_npc_bram_quartermaster.m4a",
-   "size": 32987
+   "size": 36196
   },
   {
    "path": "audio/voices/cs_act2_start_08_narrator.m4a",
@@ -2501,19 +2501,19 @@
   },
   {
    "path": "audio/voices/cs_act3_end_02_npc_veyra_marshal.m4a",
-   "size": 67384
+   "size": 63702
   },
   {
    "path": "audio/voices/cs_act3_end_03_npc_kors_shipwright.m4a",
-   "size": 68906
+   "size": 65254
   },
   {
    "path": "audio/voices/cs_act3_end_04_npc_orson_quartermaster.m4a",
-   "size": 56248
+   "size": 66481
   },
   {
    "path": "audio/voices/cs_act3_end_05_npc_aldric_bailiff.m4a",
-   "size": 87300
+   "size": 69071
   },
   {
    "path": "audio/voices/cs_act3_end_06_hero.m4a",
@@ -2521,7 +2521,7 @@
   },
   {
    "path": "audio/voices/cs_act3_end_07_npc_veyra_marshal.m4a",
-   "size": 37256
+   "size": 39423
   },
   {
    "path": "audio/voices/cs_act3_end_08_narrator.m4a",
@@ -2533,11 +2533,11 @@
   },
   {
    "path": "audio/voices/cs_act3_start_02_npc_aldric_bailiff.m4a",
-   "size": 90842
+   "size": 70428
   },
   {
    "path": "audio/voices/cs_act3_start_03_npc_kors_shipwright.m4a",
-   "size": 76493
+   "size": 73949
   },
   {
    "path": "audio/voices/cs_act3_start_04_npc_elowen_scholar.m4a",
@@ -2545,7 +2545,7 @@
   },
   {
    "path": "audio/voices/cs_act3_start_05_npc_sera_healer.m4a",
-   "size": 67377
+   "size": 70723
   },
   {
    "path": "audio/voices/cs_act3_start_06_hero.m4a",
@@ -2553,7 +2553,7 @@
   },
   {
    "path": "audio/voices/cs_act3_start_07_npc_aldric_bailiff.m4a",
-   "size": 46030
+   "size": 39050
   },
   {
    "path": "audio/voices/cs_act3_start_08_narrator.m4a",
@@ -2565,15 +2565,15 @@
   },
   {
    "path": "audio/voices/cs_act4_end_02_npc_orla_archivist.m4a",
-   "size": 61198
+   "size": 63521
   },
   {
    "path": "audio/voices/cs_act4_end_03_npc_veyra_marshal.m4a",
-   "size": 56297
+   "size": 53626
   },
   {
    "path": "audio/voices/cs_act4_end_04_npc_vance_marshal.m4a",
-   "size": 33243
+   "size": 34050
   },
   {
    "path": "audio/voices/cs_act4_end_05_hero.m4a",
@@ -2581,11 +2581,11 @@
   },
   {
    "path": "audio/voices/cs_act4_end_06_npc_orla_archivist.m4a",
-   "size": 31872
+   "size": 33515
   },
   {
    "path": "audio/voices/cs_act4_end_07_npc_vance_marshal.m4a",
-   "size": 26171
+   "size": 26112
   },
   {
    "path": "audio/voices/cs_act4_end_08_narrator.m4a",
@@ -2597,19 +2597,19 @@
   },
   {
    "path": "audio/voices/cs_act4_start_02_npc_vance_marshal.m4a",
-   "size": 54733
+   "size": 55081
   },
   {
    "path": "audio/voices/cs_act4_start_03_npc_veyra_marshal.m4a",
-   "size": 54105
+   "size": 52152
   },
   {
    "path": "audio/voices/cs_act4_start_04_npc_elda_smith.m4a",
-   "size": 71338
+   "size": 54189
   },
   {
    "path": "audio/voices/cs_act4_start_05_npc_orla_archivist.m4a",
-   "size": 76106
+   "size": 78813
   },
   {
    "path": "audio/voices/cs_act4_start_06_hero.m4a",
@@ -2617,7 +2617,7 @@
   },
   {
    "path": "audio/voices/cs_act4_start_07_npc_vance_marshal.m4a",
-   "size": 38741
+   "size": 39856
   },
   {
    "path": "audio/voices/cs_act4_start_08_narrator.m4a",
@@ -5057,27 +5057,27 @@
   },
   {
    "path": "audio/voices/lore__captain_merrick_1.m4a",
-   "size": 141681
+   "size": 142918
   },
   {
    "path": "audio/voices/lore__captain_merrick_2.m4a",
-   "size": 125427
+   "size": 132973
   },
   {
    "path": "audio/voices/lore__captain_merrick_3.m4a",
-   "size": 133877
+   "size": 139007
   },
   {
    "path": "audio/voices/lore__ford_scout_bren_1.m4a",
-   "size": 147228
+   "size": 147883
   },
   {
    "path": "audio/voices/lore__ford_scout_bren_2.m4a",
-   "size": 108659
+   "size": 126614
   },
   {
    "path": "audio/voices/lore__ford_scout_bren_3.m4a",
-   "size": 134807
+   "size": 147946
   },
   {
    "path": "audio/voices/lore__high_arcanist_vaelen_1.m4a",
@@ -5093,55 +5093,55 @@
   },
   {
    "path": "audio/voices/lore__master_corin_1.m4a",
-   "size": 139723
+   "size": 128197
   },
   {
    "path": "audio/voices/lore__master_corin_2.m4a",
-   "size": 139896
+   "size": 128809
   },
   {
    "path": "audio/voices/lore__master_corin_3.m4a",
-   "size": 131333
+   "size": 113252
   },
   {
    "path": "audio/voices/lore__warden_hale_1.m4a",
-   "size": 198219
+   "size": 196092
   },
   {
    "path": "audio/voices/lore__warden_hale_2.m4a",
-   "size": 165386
+   "size": 164574
   },
   {
    "path": "audio/voices/lore__warden_hale_3.m4a",
-   "size": 165161
+   "size": 169726
   },
   {
    "path": "audio/voices/m01_briefing_hale.m4a",
-   "size": 117037
+   "size": 117671
   },
   {
    "path": "audio/voices/map__alder_bridge__body.m4a",
-   "size": 95937
+   "size": 97039
   },
   {
    "path": "audio/voices/map__alder_bridge__msg_1.m4a",
-   "size": 26545
+   "size": 32180
   },
   {
    "path": "audio/voices/map__alder_bridge__msg_2.m4a",
-   "size": 25818
+   "size": 29559
   },
   {
    "path": "audio/voices/map__alder_bridge__msg_3.m4a",
-   "size": 22270
+   "size": 26784
   },
   {
    "path": "audio/voices/map__alder_bridge__msg_4.m4a",
-   "size": 24342
+   "size": 28364
   },
   {
    "path": "audio/voices/map__ashbrook_retreat__body.m4a",
-   "size": 100765
+   "size": 99125
   },
   {
    "path": "audio/voices/map__ashbrook_retreat__msg_1.m4a",
@@ -5173,27 +5173,27 @@
   },
   {
    "path": "audio/voices/map__ashen_tier__body.m4a",
-   "size": 114645
+   "size": 114195
   },
   {
    "path": "audio/voices/map__ashen_tier__msg_1.m4a",
-   "size": 45219
+   "size": 45837
   },
   {
    "path": "audio/voices/map__ashen_tier__msg_2.m4a",
-   "size": 42328
+   "size": 42331
   },
   {
    "path": "audio/voices/map__ashen_tier__msg_3.m4a",
-   "size": 94324
+   "size": 94974
   },
   {
    "path": "audio/voices/map__ashen_tier__msg_4.m4a",
-   "size": 24266
+   "size": 24891
   },
   {
    "path": "audio/voices/map__ashen_tier__npc_pathfinder.m4a",
-   "size": 86335
+   "size": 77993
   },
   {
    "path": "audio/voices/map__besieged_wall__body.m4a",
@@ -5216,100 +5216,120 @@
    "size": 40036
   },
   {
+   "path": "audio/voices/map__besieged_wall_256x256__body.m4a",
+   "size": 141457
+  },
+  {
+   "path": "audio/voices/map__besieged_wall_256x256__msg_1.m4a",
+   "size": 58400
+  },
+  {
+   "path": "audio/voices/map__besieged_wall_256x256__msg_2.m4a",
+   "size": 40900
+  },
+  {
+   "path": "audio/voices/map__besieged_wall_256x256__msg_3.m4a",
+   "size": 32305
+  },
+  {
+   "path": "audio/voices/map__besieged_wall_256x256__msg_4.m4a",
+   "size": 39697
+  },
+  {
    "path": "audio/voices/map__blackmire_basin__body.m4a",
-   "size": 52659
+   "size": 53501
   },
   {
    "path": "audio/voices/map__blackmire_basin__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__blackwater_reach__body.m4a",
-   "size": 127161
+   "size": 126501
   },
   {
    "path": "audio/voices/map__blackwater_reach__msg_1.m4a",
-   "size": 45779
+   "size": 47335
   },
   {
    "path": "audio/voices/map__blackwater_reach__msg_2.m4a",
-   "size": 42206
+   "size": 39529
   },
   {
    "path": "audio/voices/map__blackwater_reach__msg_3.m4a",
-   "size": 80514
+   "size": 77051
   },
   {
    "path": "audio/voices/map__blackwater_reach__msg_4.m4a",
-   "size": 85927
+   "size": 83243
   },
   {
    "path": "audio/voices/map__blackwater_reach__npc_ferryman.m4a",
-   "size": 97070
+   "size": 80868
   },
   {
    "path": "audio/voices/map__blackwater_reach__npc_scout.m4a",
-   "size": 53817
+   "size": 53754
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__body.m4a",
-   "size": 153095
+   "size": 156066
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_1.m4a",
-   "size": 125355
+   "size": 125132
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_2.m4a",
-   "size": 50847
+   "size": 50966
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_3.m4a",
-   "size": 69154
+   "size": 70396
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_4.m4a",
-   "size": 77631
+   "size": 78490
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_6.m4a",
-   "size": 60140
+   "size": 58578
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_7.m4a",
-   "size": 66877
+   "size": 62739
   },
   {
    "path": "audio/voices/map__blood_at_the_ford__msg_8.m4a",
-   "size": 64338
+   "size": 59806
   },
   {
    "path": "audio/voices/map__bracken_crossing__body.m4a",
-   "size": 107803
+   "size": 104881
   },
   {
    "path": "audio/voices/map__bracken_glade__body.m4a",
-   "size": 133051
+   "size": 131022
   },
   {
    "path": "audio/voices/map__bracken_glade__msg_1.m4a",
-   "size": 55566
+   "size": 59115
   },
   {
    "path": "audio/voices/map__bracken_glade__msg_2.m4a",
-   "size": 35756
+   "size": 34545
   },
   {
    "path": "audio/voices/map__bracken_glade__msg_3.m4a",
-   "size": 87810
+   "size": 85724
   },
   {
    "path": "audio/voices/map__bracken_glade__msg_4.m4a",
-   "size": 25127
+   "size": 25491
   },
   {
    "path": "audio/voices/map__bracken_glade__npc_ranger.m4a",
-   "size": 76697
+   "size": 89239
   },
   {
    "path": "audio/voices/map__burning_harbor__body.m4a",
@@ -5340,16 +5360,44 @@
    "size": 85467
   },
   {
+   "path": "audio/voices/map__burning_harbor_192x192__body.m4a",
+   "size": 189078
+  },
+  {
+   "path": "audio/voices/map__burning_harbor_192x192__msg_1.m4a",
+   "size": 80004
+  },
+  {
+   "path": "audio/voices/map__burning_harbor_192x192__msg_2.m4a",
+   "size": 82132
+  },
+  {
+   "path": "audio/voices/map__burning_harbor_192x192__msg_3.m4a",
+   "size": 88197
+  },
+  {
+   "path": "audio/voices/map__burning_harbor_192x192__msg_4.m4a",
+   "size": 68992
+  },
+  {
+   "path": "audio/voices/map__burning_harbor_192x192__msg_5.m4a",
+   "size": 59023
+  },
+  {
+   "path": "audio/voices/map__burning_harbor_192x192__npc_orson.m4a",
+   "size": 101686
+  },
+  {
    "path": "audio/voices/map__cinder_throne__body.m4a",
-   "size": 107179
+   "size": 106355
   },
   {
    "path": "audio/voices/map__cinder_throne__msg_1.m4a",
-   "size": 136747
+   "size": 139222
   },
   {
    "path": "audio/voices/map__cinder_throne__msg_2.m4a",
-   "size": 51810
+   "size": 53011
   },
   {
    "path": "audio/voices/map__cinder_wards__body.m4a",
@@ -5380,6 +5428,34 @@
    "size": 35614
   },
   {
+   "path": "audio/voices/map__cinder_wards_192x192__body.m4a",
+   "size": 163505
+  },
+  {
+   "path": "audio/voices/map__cinder_wards_192x192__msg_1.m4a",
+   "size": 88385
+  },
+  {
+   "path": "audio/voices/map__cinder_wards_192x192__msg_2.m4a",
+   "size": 54371
+  },
+  {
+   "path": "audio/voices/map__cinder_wards_192x192__msg_3.m4a",
+   "size": 49124
+  },
+  {
+   "path": "audio/voices/map__cinder_wards_192x192__msg_4.m4a",
+   "size": 45220
+  },
+  {
+   "path": "audio/voices/map__cinder_wards_192x192__msg_5.m4a",
+   "size": 45284
+  },
+  {
+   "path": "audio/voices/map__cinder_wards_192x192__msg_6.m4a",
+   "size": 35614
+  },
+  {
    "path": "audio/voices/map__clashing_banners__body.m4a",
    "size": 160672
   },
@@ -5404,36 +5480,60 @@
    "size": 48835
   },
   {
+   "path": "audio/voices/map__clashing_banners_192x192__body.m4a",
+   "size": 160244
+  },
+  {
+   "path": "audio/voices/map__clashing_banners_192x192__msg_1.m4a",
+   "size": 73786
+  },
+  {
+   "path": "audio/voices/map__clashing_banners_192x192__msg_2.m4a",
+   "size": 40242
+  },
+  {
+   "path": "audio/voices/map__clashing_banners_192x192__msg_3.m4a",
+   "size": 52108
+  },
+  {
+   "path": "audio/voices/map__clashing_banners_192x192__msg_4.m4a",
+   "size": 50208
+  },
+  {
+   "path": "audio/voices/map__clashing_banners_192x192__msg_5.m4a",
+   "size": 47378
+  },
+  {
    "path": "audio/voices/map__crossroads_of_ash__body.m4a",
-   "size": 108835
+   "size": 105353
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__msg_1.m4a",
-   "size": 42488
+   "size": 43908
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__msg_2.m4a",
-   "size": 19945
+   "size": 19419
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__msg_3.m4a",
-   "size": 81820
+   "size": 80205
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__msg_4.m4a",
-   "size": 82984
+   "size": 83686
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__msg_5.m4a",
-   "size": 20918
+   "size": 21051
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__npc_courier.m4a",
-   "size": 85809
+   "size": 91724
   },
   {
    "path": "audio/voices/map__crossroads_of_ash__npc_quarter.m4a",
-   "size": 75992
+   "size": 62630
   },
   {
    "path": "audio/voices/map__crown_of_order__body.m4a",
@@ -5460,6 +5560,30 @@
    "size": 38618
   },
   {
+   "path": "audio/voices/map__crown_of_order_256x256__body.m4a",
+   "size": 154850
+  },
+  {
+   "path": "audio/voices/map__crown_of_order_256x256__msg_1.m4a",
+   "size": 147754
+  },
+  {
+   "path": "audio/voices/map__crown_of_order_256x256__msg_2.m4a",
+   "size": 29247
+  },
+  {
+   "path": "audio/voices/map__crown_of_order_256x256__msg_3.m4a",
+   "size": 36647
+  },
+  {
+   "path": "audio/voices/map__crown_of_order_256x256__msg_4.m4a",
+   "size": 93561
+  },
+  {
+   "path": "audio/voices/map__crown_of_order_256x256__msg_5.m4a",
+   "size": 39558
+  },
+  {
    "path": "audio/voices/map__deep_quarry__body.m4a",
    "size": 93911
   },
@@ -5476,16 +5600,32 @@
    "size": 74478
   },
   {
+   "path": "audio/voices/map__deep_quarry_128x128__body.m4a",
+   "size": 94257
+  },
+  {
+   "path": "audio/voices/map__deep_quarry_128x128__msg_1.m4a",
+   "size": 32532
+  },
+  {
+   "path": "audio/voices/map__deep_quarry_128x128__msg_2.m4a",
+   "size": 33647
+  },
+  {
+   "path": "audio/voices/map__deep_quarry_128x128__msg_3.m4a",
+   "size": 74478
+  },
+  {
    "path": "audio/voices/map__drowned_choir__body.m4a",
-   "size": 122687
+   "size": 121229
   },
   {
    "path": "audio/voices/map__drowned_choir__msg_1.m4a",
-   "size": 129925
+   "size": 123136
   },
   {
    "path": "audio/voices/map__drowned_choir__msg_2.m4a",
-   "size": 35727
+   "size": 37193
   },
   {
    "path": "audio/voices/map__elder_juggernaut__body.m4a",
@@ -5502,6 +5642,22 @@
   {
    "path": "audio/voices/map__elder_juggernaut__msg_3.m4a",
    "size": 61591
+  },
+  {
+   "path": "audio/voices/map__elder_juggernaut_192x192__body.m4a",
+   "size": 145526
+  },
+  {
+   "path": "audio/voices/map__elder_juggernaut_192x192__msg_1.m4a",
+   "size": 85806
+  },
+  {
+   "path": "audio/voices/map__elder_juggernaut_192x192__msg_2.m4a",
+   "size": 38519
+  },
+  {
+   "path": "audio/voices/map__elder_juggernaut_192x192__msg_3.m4a",
+   "size": 58405
   },
   {
    "path": "audio/voices/map__ember_reckoning__body.m4a",
@@ -5532,6 +5688,34 @@
    "size": 52190
   },
   {
+   "path": "audio/voices/map__ember_reckoning_256x256__body.m4a",
+   "size": 148838
+  },
+  {
+   "path": "audio/voices/map__ember_reckoning_256x256__msg_1.m4a",
+   "size": 108227
+  },
+  {
+   "path": "audio/voices/map__ember_reckoning_256x256__msg_2.m4a",
+   "size": 22473
+  },
+  {
+   "path": "audio/voices/map__ember_reckoning_256x256__msg_3.m4a",
+   "size": 34298
+  },
+  {
+   "path": "audio/voices/map__ember_reckoning_256x256__msg_4.m4a",
+   "size": 36135
+  },
+  {
+   "path": "audio/voices/map__ember_reckoning_256x256__msg_5.m4a",
+   "size": 60687
+  },
+  {
+   "path": "audio/voices/map__ember_reckoning_256x256__msg_6.m4a",
+   "size": 54557
+  },
+  {
    "path": "audio/voices/map__field_infirmary__body.m4a",
    "size": 164307
   },
@@ -5556,6 +5740,30 @@
    "size": 52444
   },
   {
+   "path": "audio/voices/map__field_infirmary_192x192__body.m4a",
+   "size": 167047
+  },
+  {
+   "path": "audio/voices/map__field_infirmary_192x192__msg_1.m4a",
+   "size": 85218
+  },
+  {
+   "path": "audio/voices/map__field_infirmary_192x192__msg_2.m4a",
+   "size": 43268
+  },
+  {
+   "path": "audio/voices/map__field_infirmary_192x192__msg_3.m4a",
+   "size": 38240
+  },
+  {
+   "path": "audio/voices/map__field_infirmary_192x192__msg_4.m4a",
+   "size": 40741
+  },
+  {
+   "path": "audio/voices/map__field_infirmary_192x192__msg_5.m4a",
+   "size": 57019
+  },
+  {
    "path": "audio/voices/map__fleeing_column__body.m4a",
    "size": 87625
   },
@@ -5569,6 +5777,22 @@
   },
   {
    "path": "audio/voices/map__fleeing_column__msg_3.m4a",
+   "size": 29357
+  },
+  {
+   "path": "audio/voices/map__fleeing_column_128x128__body.m4a",
+   "size": 82617
+  },
+  {
+   "path": "audio/voices/map__fleeing_column_128x128__msg_1.m4a",
+   "size": 36574
+  },
+  {
+   "path": "audio/voices/map__fleeing_column_128x128__msg_2.m4a",
+   "size": 33760
+  },
+  {
+   "path": "audio/voices/map__fleeing_column_128x128__msg_3.m4a",
    "size": 29357
   },
   {
@@ -5590,6 +5814,26 @@
   {
    "path": "audio/voices/map__flight_of_malrik__msg_4.m4a",
    "size": 111451
+  },
+  {
+   "path": "audio/voices/map__flight_of_malrik_256x256__body.m4a",
+   "size": 136087
+  },
+  {
+   "path": "audio/voices/map__flight_of_malrik_256x256__msg_1.m4a",
+   "size": 78573
+  },
+  {
+   "path": "audio/voices/map__flight_of_malrik_256x256__msg_2.m4a",
+   "size": 38275
+  },
+  {
+   "path": "audio/voices/map__flight_of_malrik_256x256__msg_3.m4a",
+   "size": 38403
+  },
+  {
+   "path": "audio/voices/map__flight_of_malrik_256x256__msg_4.m4a",
+   "size": 113778
   },
   {
    "path": "audio/voices/map__fork_of_spears__body.m4a",
@@ -5616,12 +5860,36 @@
    "size": 42265
   },
   {
+   "path": "audio/voices/map__fork_of_spears_128x128__body.m4a",
+   "size": 89004
+  },
+  {
+   "path": "audio/voices/map__fork_of_spears_128x128__msg_1.m4a",
+   "size": 45607
+  },
+  {
+   "path": "audio/voices/map__fork_of_spears_128x128__msg_2.m4a",
+   "size": 25924
+  },
+  {
+   "path": "audio/voices/map__fork_of_spears_128x128__msg_3.m4a",
+   "size": 29362
+  },
+  {
+   "path": "audio/voices/map__fork_of_spears_128x128__msg_4.m4a",
+   "size": 33677
+  },
+  {
+   "path": "audio/voices/map__fork_of_spears_128x128__msg_5.m4a",
+   "size": 42265
+  },
+  {
    "path": "audio/voices/map__four_corner_keep__body.m4a",
-   "size": 51673
+   "size": 50735
   },
   {
    "path": "audio/voices/map__four_corner_keep__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__gauntlet_of_iron__body.m4a",
@@ -5648,6 +5916,30 @@
    "size": 39547
   },
   {
+   "path": "audio/voices/map__gauntlet_of_iron_256x256__body.m4a",
+   "size": 123723
+  },
+  {
+   "path": "audio/voices/map__gauntlet_of_iron_256x256__msg_1.m4a",
+   "size": 52259
+  },
+  {
+   "path": "audio/voices/map__gauntlet_of_iron_256x256__msg_2.m4a",
+   "size": 45160
+  },
+  {
+   "path": "audio/voices/map__gauntlet_of_iron_256x256__msg_3.m4a",
+   "size": 34988
+  },
+  {
+   "path": "audio/voices/map__gauntlet_of_iron_256x256__msg_4.m4a",
+   "size": 39270
+  },
+  {
+   "path": "audio/voices/map__gauntlet_of_iron_256x256__msg_5.m4a",
+   "size": 40385
+  },
+  {
    "path": "audio/voices/map__granary_raid__body.m4a",
    "size": 94657
   },
@@ -5664,16 +5956,32 @@
    "size": 33807
   },
   {
+   "path": "audio/voices/map__granary_raid_128x128__body.m4a",
+   "size": 91974
+  },
+  {
+   "path": "audio/voices/map__granary_raid_128x128__msg_1.m4a",
+   "size": 37380
+  },
+  {
+   "path": "audio/voices/map__granary_raid_128x128__msg_2.m4a",
+   "size": 23614
+  },
+  {
+   "path": "audio/voices/map__granary_raid_128x128__msg_3.m4a",
+   "size": 33807
+  },
+  {
    "path": "audio/voices/map__grand_iron_estuary__body.m4a",
-   "size": 52191
+   "size": 53095
   },
   {
    "path": "audio/voices/map__grand_iron_estuary__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__greywood_supply__body.m4a",
-   "size": 92818
+   "size": 91676
   },
   {
    "path": "audio/voices/map__greywood_supply__msg_1.m4a",
@@ -5701,15 +6009,15 @@
   },
   {
    "path": "audio/voices/map__gullet_of_dunes__body.m4a",
-   "size": 118707
+   "size": 116758
   },
   {
    "path": "audio/voices/map__gullet_of_dunes__msg_1.m4a",
-   "size": 122083
+   "size": 160774
   },
   {
    "path": "audio/voices/map__gullet_of_dunes__msg_2.m4a",
-   "size": 34294
+   "size": 34585
   },
   {
    "path": "audio/voices/map__heartland_march__body.m4a",
@@ -5736,6 +6044,30 @@
    "size": 113159
   },
   {
+   "path": "audio/voices/map__heartland_march_256x256__body.m4a",
+   "size": 140389
+  },
+  {
+   "path": "audio/voices/map__heartland_march_256x256__msg_1.m4a",
+   "size": 80777
+  },
+  {
+   "path": "audio/voices/map__heartland_march_256x256__msg_2.m4a",
+   "size": 49867
+  },
+  {
+   "path": "audio/voices/map__heartland_march_256x256__msg_3.m4a",
+   "size": 37780
+  },
+  {
+   "path": "audio/voices/map__heartland_march_256x256__msg_4.m4a",
+   "size": 37706
+  },
+  {
+   "path": "audio/voices/map__heartland_march_256x256__npc_elda.m4a",
+   "size": 89664
+  },
+  {
    "path": "audio/voices/map__hexer_s_hollow__body.m4a",
    "size": 86583
   },
@@ -5749,6 +6081,22 @@
   },
   {
    "path": "audio/voices/map__hexer_s_hollow__msg_3.m4a",
+   "size": 31828
+  },
+  {
+   "path": "audio/voices/map__hexer_s_hollow_128x128__body.m4a",
+   "size": 86920
+  },
+  {
+   "path": "audio/voices/map__hexer_s_hollow_128x128__msg_1.m4a",
+   "size": 40461
+  },
+  {
+   "path": "audio/voices/map__hexer_s_hollow_128x128__msg_2.m4a",
+   "size": 29516
+  },
+  {
+   "path": "audio/voices/map__hexer_s_hollow_128x128__msg_3.m4a",
    "size": 31828
   },
   {
@@ -5772,6 +6120,130 @@
    "size": 39938
   },
   {
+   "path": "audio/voices/map__high_stakes_gambit_192x192__body.m4a",
+   "size": 146395
+  },
+  {
+   "path": "audio/voices/map__high_stakes_gambit_192x192__msg_1.m4a",
+   "size": 79919
+  },
+  {
+   "path": "audio/voices/map__high_stakes_gambit_192x192__msg_2.m4a",
+   "size": 59371
+  },
+  {
+   "path": "audio/voices/map__high_stakes_gambit_192x192__msg_3.m4a",
+   "size": 45979
+  },
+  {
+   "path": "audio/voices/map__high_stakes_gambit_192x192__msg_4.m4a",
+   "size": 44732
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__body.m4a",
+   "size": 132247
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__msg_1.m4a",
+   "size": 178233
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_bastion.m4a",
+   "size": 39855
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_bellows.m4a",
+   "size": 37279
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_carter.m4a",
+   "size": 31707
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_cistern.m4a",
+   "size": 33149
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_cooper.m4a",
+   "size": 30047
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_elda.m4a",
+   "size": 27768
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_fisher.m4a",
+   "size": 36176
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_gate_e1.m4a",
+   "size": 30093
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_gate_e2.m4a",
+   "size": 31782
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_gate_n1.m4a",
+   "size": 29677
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_gate_n2.m4a",
+   "size": 29048
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_gate_s1.m4a",
+   "size": 30961
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_gate_s2.m4a",
+   "size": 26136
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_grave.m4a",
+   "size": 26858
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_hound.m4a",
+   "size": 40495
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_mess.m4a",
+   "size": 40418
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_miller.m4a",
+   "size": 84939
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_orla.m4a",
+   "size": 36851
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_powder.m4a",
+   "size": 34437
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_reeve.m4a",
+   "size": 134753
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_scribe.m4a",
+   "size": 32485
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_tanner.m4a",
+   "size": 25920
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_vance.m4a",
+   "size": 32437
+  },
+  {
+   "path": "audio/voices/map__highcrest_citadel__npc_veyra.m4a",
+   "size": 39352
+  },
+  {
    "path": "audio/voices/map__hourglass_rescue__body.m4a",
    "size": 153978
   },
@@ -5792,32 +6264,52 @@
    "size": 62665
   },
   {
+   "path": "audio/voices/map__hourglass_rescue_192x192__body.m4a",
+   "size": 150868
+  },
+  {
+   "path": "audio/voices/map__hourglass_rescue_192x192__msg_1.m4a",
+   "size": 75376
+  },
+  {
+   "path": "audio/voices/map__hourglass_rescue_192x192__msg_2.m4a",
+   "size": 46460
+  },
+  {
+   "path": "audio/voices/map__hourglass_rescue_192x192__msg_3.m4a",
+   "size": 35517
+  },
+  {
+   "path": "audio/voices/map__hourglass_rescue_192x192__msg_4.m4a",
+   "size": 59990
+  },
+  {
    "path": "audio/voices/map__inward_march__body.m4a",
-   "size": 93480
+   "size": 91109
   },
   {
    "path": "audio/voices/map__inward_march__msg_1.m4a",
-   "size": 52907
+   "size": 50592
   },
   {
    "path": "audio/voices/map__inward_march__msg_2.m4a",
-   "size": 76126
+   "size": 75462
   },
   {
    "path": "audio/voices/map__inward_march__msg_3.m4a",
-   "size": 38974
+   "size": 37049
   },
   {
    "path": "audio/voices/map__inward_march__msg_4.m4a",
-   "size": 26504
+   "size": 26216
   },
   {
    "path": "audio/voices/map__inward_march__npc_watchman.m4a",
-   "size": 85550
+   "size": 73696
   },
   {
    "path": "audio/voices/map__ironhide_hunt__body.m4a",
-   "size": 101839
+   "size": 100795
   },
   {
    "path": "audio/voices/map__ironhide_hunt__msg_1.m4a",
@@ -5837,15 +6329,15 @@
   },
   {
    "path": "audio/voices/map__lantern_hedge_maze__body.m4a",
-   "size": 55138
+   "size": 55455
   },
   {
    "path": "audio/voices/map__lantern_hedge_maze__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__lantern_passage__body.m4a",
-   "size": 111642
+   "size": 114924
   },
   {
    "path": "audio/voices/map__lantern_passage__msg_1.m4a",
@@ -5888,6 +6380,26 @@
    "size": 30005
   },
   {
+   "path": "audio/voices/map__lean_garrison_128x128__body.m4a",
+   "size": 97373
+  },
+  {
+   "path": "audio/voices/map__lean_garrison_128x128__msg_1.m4a",
+   "size": 44957
+  },
+  {
+   "path": "audio/voices/map__lean_garrison_128x128__msg_2.m4a",
+   "size": 27167
+  },
+  {
+   "path": "audio/voices/map__lean_garrison_128x128__msg_3.m4a",
+   "size": 28551
+  },
+  {
+   "path": "audio/voices/map__lean_garrison_128x128__msg_4.m4a",
+   "size": 26396
+  },
+  {
    "path": "audio/voices/map__mire_convoy__body.m4a",
    "size": 97919
   },
@@ -5908,8 +6420,28 @@
    "size": 21238
   },
   {
+   "path": "audio/voices/map__mire_convoy_128x128__body.m4a",
+   "size": 96081
+  },
+  {
+   "path": "audio/voices/map__mire_convoy_128x128__msg_1.m4a",
+   "size": 31137
+  },
+  {
+   "path": "audio/voices/map__mire_convoy_128x128__msg_2.m4a",
+   "size": 21868
+  },
+  {
+   "path": "audio/voices/map__mire_convoy_128x128__msg_3.m4a",
+   "size": 49116
+  },
+  {
+   "path": "audio/voices/map__mire_convoy_128x128__msg_4.m4a",
+   "size": 23590
+  },
+  {
    "path": "audio/voices/map__muddlefen__body.m4a",
-   "size": 83764
+   "size": 85024
   },
   {
    "path": "audio/voices/map__muddlefen__msg_1.m4a",
@@ -5917,23 +6449,23 @@
   },
   {
    "path": "audio/voices/map__muddlefen__msg_2.m4a",
-   "size": 37706
+   "size": 36768
   },
   {
    "path": "audio/voices/map__muddlefen__msg_3.m4a",
-   "size": 71454
+   "size": 69791
   },
   {
    "path": "audio/voices/map__muddlefen__msg_4.m4a",
-   "size": 23339
+   "size": 21563
   },
   {
    "path": "audio/voices/map__muddlefen__npc_guide.m4a",
-   "size": 69494
+   "size": 69944
   },
   {
    "path": "audio/voices/map__nightfall_at_ravenwatch__body.m4a",
-   "size": 141419
+   "size": 141371
   },
   {
    "path": "audio/voices/map__nightfall_at_ravenwatch__msg_1.m4a",
@@ -5954,6 +6486,110 @@
   {
    "path": "audio/voices/map__nightfall_at_ravenwatch__msg_5.m4a",
    "size": 24997
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__body.m4a",
+   "size": 132247
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__msg_1.m4a",
+   "size": 178233
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_aldric.m4a",
+   "size": 33189
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_bellows.m4a",
+   "size": 37279
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_brecht.m4a",
+   "size": 27943
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_carter.m4a",
+   "size": 31707
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_cooper.m4a",
+   "size": 30047
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_elowen.m4a",
+   "size": 36395
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_fisher.m4a",
+   "size": 36176
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_gate_e1.m4a",
+   "size": 30093
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_gate_e2.m4a",
+   "size": 31782
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_gate_n1.m4a",
+   "size": 32729
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_gate_n2.m4a",
+   "size": 29719
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_grave.m4a",
+   "size": 26858
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_hound.m4a",
+   "size": 40495
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_lantern.m4a",
+   "size": 31827
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_miller.m4a",
+   "size": 84939
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_pier_e.m4a",
+   "size": 27185
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_pier_w.m4a",
+   "size": 26154
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_reeve.m4a",
+   "size": 134753
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_scribe.m4a",
+   "size": 32485
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_sera.m4a",
+   "size": 41918
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_shipwright.m4a",
+   "size": 26328
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_tanner.m4a",
+   "size": 25920
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_toren.m4a",
+   "size": 42336
+  },
+  {
+   "path": "audio/voices/map__oakhaven_bastion__npc_ysolde.m4a",
+   "size": 34242
   },
   {
    "path": "audio/voices/map__outer_rampart__body.m4a",
@@ -5980,6 +6616,30 @@
    "size": 44818
   },
   {
+   "path": "audio/voices/map__outer_rampart_256x256__body.m4a",
+   "size": 132581
+  },
+  {
+   "path": "audio/voices/map__outer_rampart_256x256__msg_1.m4a",
+   "size": 71036
+  },
+  {
+   "path": "audio/voices/map__outer_rampart_256x256__msg_2.m4a",
+   "size": 25105
+  },
+  {
+   "path": "audio/voices/map__outer_rampart_256x256__msg_3.m4a",
+   "size": 31546
+  },
+  {
+   "path": "audio/voices/map__outer_rampart_256x256__msg_4.m4a",
+   "size": 25495
+  },
+  {
+   "path": "audio/voices/map__outer_rampart_256x256__msg_5.m4a",
+   "size": 44693
+  },
+  {
    "path": "audio/voices/map__outpost_palisade__body.m4a",
    "size": 88531
   },
@@ -5997,6 +6657,26 @@
   },
   {
    "path": "audio/voices/map__outpost_palisade__msg_4.m4a",
+   "size": 33259
+  },
+  {
+   "path": "audio/voices/map__outpost_palisade_128x128__body.m4a",
+   "size": 88549
+  },
+  {
+   "path": "audio/voices/map__outpost_palisade_128x128__msg_1.m4a",
+   "size": 36958
+  },
+  {
+   "path": "audio/voices/map__outpost_palisade_128x128__msg_2.m4a",
+   "size": 30619
+  },
+  {
+   "path": "audio/voices/map__outpost_palisade_128x128__msg_3.m4a",
+   "size": 39501
+  },
+  {
+   "path": "audio/voices/map__outpost_palisade_128x128__msg_4.m4a",
    "size": 33259
   },
   {
@@ -6028,6 +6708,34 @@
    "size": 138678
   },
   {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__body.m4a",
+   "size": 151074
+  },
+  {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__msg_1.m4a",
+   "size": 93053
+  },
+  {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__msg_2.m4a",
+   "size": 40652
+  },
+  {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__msg_3.m4a",
+   "size": 51887
+  },
+  {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__msg_4.m4a",
+   "size": 42284
+  },
+  {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__msg_5.m4a",
+   "size": 41788
+  },
+  {
+   "path": "audio/voices/map__pledge_at_oakhaven_192x192__npc_bailiff.m4a",
+   "size": 108174
+  },
+  {
    "path": "audio/voices/map__redmarsh_border__body.m4a",
    "size": 114069
   },
@@ -6046,6 +6754,122 @@
   {
    "path": "audio/voices/map__redmarsh_border__msg_4.m4a",
    "size": 110576
+  },
+  {
+   "path": "audio/voices/map__redmarsh_border_128x128__body.m4a",
+   "size": 113487
+  },
+  {
+   "path": "audio/voices/map__redmarsh_border_128x128__msg_1.m4a",
+   "size": 35781
+  },
+  {
+   "path": "audio/voices/map__redmarsh_border_128x128__msg_2.m4a",
+   "size": 24784
+  },
+  {
+   "path": "audio/voices/map__redmarsh_border_128x128__msg_3.m4a",
+   "size": 73905
+  },
+  {
+   "path": "audio/voices/map__redmarsh_border_128x128__msg_4.m4a",
+   "size": 110576
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__body.m4a",
+   "size": 132247
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__msg_1.m4a",
+   "size": 178233
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_apprentice.m4a",
+   "size": 29450
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_bellows.m4a",
+   "size": 37279
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_bram.m4a",
+   "size": 35442
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_carter.m4a",
+   "size": 31707
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_cistern.m4a",
+   "size": 31890
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_cooper.m4a",
+   "size": 30047
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_drover.m4a",
+   "size": 24403
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_fisher.m4a",
+   "size": 36176
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_gate_e1.m4a",
+   "size": 36083
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_gate_e2.m4a",
+   "size": 31149
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_gate_n1.m4a",
+   "size": 35358
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_gate_n2.m4a",
+   "size": 28239
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_grave.m4a",
+   "size": 26858
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_handler.m4a",
+   "size": 28916
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_hound.m4a",
+   "size": 40495
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_miller.m4a",
+   "size": 84939
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_outrider.m4a",
+   "size": 23425
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_reeve.m4a",
+   "size": 134753
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_scribe.m4a",
+   "size": 32485
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_tanner.m4a",
+   "size": 25920
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_tull.m4a",
+   "size": 39435
+  },
+  {
+   "path": "audio/voices/map__redmarsh_outpost__npc_zahra.m4a",
+   "size": 32767
   },
   {
    "path": "audio/voices/map__riverlock_crossing__body.m4a",
@@ -6068,32 +6892,52 @@
    "size": 51101
   },
   {
+   "path": "audio/voices/map__riverlock_crossing_192x192__body.m4a",
+   "size": 140889
+  },
+  {
+   "path": "audio/voices/map__riverlock_crossing_192x192__msg_1.m4a",
+   "size": 80335
+  },
+  {
+   "path": "audio/voices/map__riverlock_crossing_192x192__msg_2.m4a",
+   "size": 61522
+  },
+  {
+   "path": "audio/voices/map__riverlock_crossing_192x192__msg_3.m4a",
+   "size": 50535
+  },
+  {
+   "path": "audio/voices/map__riverlock_crossing_192x192__msg_4.m4a",
+   "size": 60540
+  },
+  {
    "path": "audio/voices/map__riverlock_crossroads__body.m4a",
-   "size": 54330
+   "size": 52930
   },
   {
    "path": "audio/voices/map__riverlock_crossroads__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__scarlet_ridge__body.m4a",
-   "size": 107767
+   "size": 111269
   },
   {
    "path": "audio/voices/map__scarlet_ridge__msg_1.m4a",
-   "size": 75134
+   "size": 72745
   },
   {
    "path": "audio/voices/map__scarlet_ridge__msg_2.m4a",
-   "size": 42438
+   "size": 43179
   },
   {
    "path": "audio/voices/map__scarlet_ridge__msg_3.m4a",
-   "size": 58079
+   "size": 55930
   },
   {
    "path": "audio/voices/map__scarlet_ridge__npc_scout.m4a",
-   "size": 44594
+   "size": 47548
   },
   {
    "path": "audio/voices/map__scattered_scouts__body.m4a",
@@ -6120,28 +6964,52 @@
    "size": 34002
   },
   {
+   "path": "audio/voices/map__scattered_scouts_128x128__body.m4a",
+   "size": 84711
+  },
+  {
+   "path": "audio/voices/map__scattered_scouts_128x128__msg_1.m4a",
+   "size": 36561
+  },
+  {
+   "path": "audio/voices/map__scattered_scouts_128x128__msg_2.m4a",
+   "size": 35461
+  },
+  {
+   "path": "audio/voices/map__scattered_scouts_128x128__msg_3.m4a",
+   "size": 20321
+  },
+  {
+   "path": "audio/voices/map__scattered_scouts_128x128__msg_4.m4a",
+   "size": 33042
+  },
+  {
+   "path": "audio/voices/map__scattered_scouts_128x128__msg_5.m4a",
+   "size": 34002
+  },
+  {
    "path": "audio/voices/map__shallow_ford__body.m4a",
-   "size": 99892
+   "size": 99964
   },
   {
    "path": "audio/voices/map__shallow_ford__msg_1.m4a",
-   "size": 49715
+   "size": 54154
   },
   {
    "path": "audio/voices/map__shallow_ford__msg_2.m4a",
-   "size": 38815
+   "size": 39078
   },
   {
    "path": "audio/voices/map__shallow_ford__msg_3.m4a",
-   "size": 79200
+   "size": 83816
   },
   {
    "path": "audio/voices/map__shallow_ford__msg_4.m4a",
-   "size": 28410
+   "size": 28298
   },
   {
    "path": "audio/voices/map__shallow_ford__npc_scout.m4a",
-   "size": 70160
+   "size": 71180
   },
   {
    "path": "audio/voices/map__shattered_beacons__body.m4a",
@@ -6168,64 +7036,88 @@
    "size": 42701
   },
   {
+   "path": "audio/voices/map__shattered_beacons_256x256__body.m4a",
+   "size": 161644
+  },
+  {
+   "path": "audio/voices/map__shattered_beacons_256x256__msg_1.m4a",
+   "size": 85064
+  },
+  {
+   "path": "audio/voices/map__shattered_beacons_256x256__msg_2.m4a",
+   "size": 42430
+  },
+  {
+   "path": "audio/voices/map__shattered_beacons_256x256__msg_3.m4a",
+   "size": 23833
+  },
+  {
+   "path": "audio/voices/map__shattered_beacons_256x256__msg_4.m4a",
+   "size": 43340
+  },
+  {
+   "path": "audio/voices/map__shattered_beacons_256x256__msg_5.m4a",
+   "size": 44539
+  },
+  {
    "path": "audio/voices/map__shattered_shore__body.m4a",
-   "size": 115612
+   "size": 112913
   },
   {
    "path": "audio/voices/map__shattered_shore__msg_1.m4a",
-   "size": 38559
+   "size": 38312
   },
   {
    "path": "audio/voices/map__shattered_shore__msg_2.m4a",
-   "size": 41172
+   "size": 41652
   },
   {
    "path": "audio/voices/map__shattered_shore__msg_3.m4a",
-   "size": 81465
+   "size": 80688
   },
   {
    "path": "audio/voices/map__shattered_shore__msg_4.m4a",
-   "size": 88160
+   "size": 84444
   },
   {
    "path": "audio/voices/map__shattered_shore__npc_harbor.m4a",
-   "size": 52921
+   "size": 50717
   },
   {
    "path": "audio/voices/map__shattered_shore__npc_pilot.m4a",
-   "size": 40113
+   "size": 37227
   },
   {
    "path": "audio/voices/map__split_stone_passes__body.m4a",
-   "size": 54122
+   "size": 53451
   },
   {
    "path": "audio/voices/map__split_stone_passes__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__split_vanguard__body.m4a",
-   "size": 102597
+   "size": 102156
   },
   {
    "path": "audio/voices/map__split_vanguard__msg_1.m4a",
-   "size": 45034
+   "size": 45588
   },
   {
    "path": "audio/voices/map__split_vanguard__msg_2.m4a",
-   "size": 22105
+   "size": 19783
   },
   {
    "path": "audio/voices/map__split_vanguard__msg_3.m4a",
-   "size": 26312
+   "size": 22720
   },
   {
    "path": "audio/voices/map__split_vanguard__msg_4.m4a",
-   "size": 22609
+   "size": 18138
   },
   {
    "path": "audio/voices/map__split_vanguard__msg_5.m4a",
-   "size": 33684
+   "size": 32147
   },
   {
    "path": "audio/voices/map__starved_bastion__body.m4a",
@@ -6241,6 +7133,22 @@
   },
   {
    "path": "audio/voices/map__starved_bastion__msg_3.m4a",
+   "size": 61398
+  },
+  {
+   "path": "audio/voices/map__starved_bastion_192x192__body.m4a",
+   "size": 133096
+  },
+  {
+   "path": "audio/voices/map__starved_bastion_192x192__msg_1.m4a",
+   "size": 91476
+  },
+  {
+   "path": "audio/voices/map__starved_bastion_192x192__msg_2.m4a",
+   "size": 77768
+  },
+  {
+   "path": "audio/voices/map__starved_bastion_192x192__msg_3.m4a",
    "size": 61398
   },
   {
@@ -6268,12 +7176,36 @@
    "size": 43161
   },
   {
+   "path": "audio/voices/map__sundered_ranks_192x192__body.m4a",
+   "size": 131586
+  },
+  {
+   "path": "audio/voices/map__sundered_ranks_192x192__msg_1.m4a",
+   "size": 83663
+  },
+  {
+   "path": "audio/voices/map__sundered_ranks_192x192__msg_2.m4a",
+   "size": 65238
+  },
+  {
+   "path": "audio/voices/map__sundered_ranks_192x192__msg_3.m4a",
+   "size": 60762
+  },
+  {
+   "path": "audio/voices/map__sundered_ranks_192x192__msg_4.m4a",
+   "size": 44093
+  },
+  {
+   "path": "audio/voices/map__sundered_ranks_192x192__msg_5.m4a",
+   "size": 49342
+  },
+  {
    "path": "audio/voices/map__sunken_causeway__body.m4a",
-   "size": 52376
+   "size": 51791
   },
   {
    "path": "audio/voices/map__sunken_causeway__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__sunken_citadel__body.m4a",
@@ -6300,56 +7232,80 @@
    "size": 82412
   },
   {
+   "path": "audio/voices/map__sunken_citadel_192x192__body.m4a",
+   "size": 128548
+  },
+  {
+   "path": "audio/voices/map__sunken_citadel_192x192__msg_1.m4a",
+   "size": 87497
+  },
+  {
+   "path": "audio/voices/map__sunken_citadel_192x192__msg_2.m4a",
+   "size": 61488
+  },
+  {
+   "path": "audio/voices/map__sunken_citadel_192x192__msg_3.m4a",
+   "size": 53369
+  },
+  {
+   "path": "audio/voices/map__sunken_citadel_192x192__msg_4.m4a",
+   "size": 48914
+  },
+  {
+   "path": "audio/voices/map__sunken_citadel_192x192__npc_sapper.m4a",
+   "size": 81376
+  },
+  {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__body.m4a",
-   "size": 129834
+   "size": 127959
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_1.m4a",
-   "size": 210135
+   "size": 212759
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_10.m4a",
-   "size": 100257
+   "size": 115813
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_11.m4a",
-   "size": 103037
+   "size": 118125
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_12.m4a",
-   "size": 122151
+   "size": 108488
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_13.m4a",
-   "size": 125477
+   "size": 125783
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_2.m4a",
-   "size": 129761
+   "size": 143231
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_3.m4a",
-   "size": 122121
+   "size": 125107
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_4.m4a",
-   "size": 129073
+   "size": 117602
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_5.m4a",
-   "size": 128972
+   "size": 112437
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_6.m4a",
-   "size": 141212
+   "size": 144444
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_7.m4a",
-   "size": 148382
+   "size": 150025
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_8.m4a",
-   "size": 131493
+   "size": 132462
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__msg_9.m4a",
@@ -6357,111 +7313,111 @@
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__npc_bren.m4a",
-   "size": 57964
+   "size": 63452
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__npc_hale.m4a",
-   "size": 61760
+   "size": 62721
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__npc_marlow.m4a",
-   "size": 85967
+   "size": 84971
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__npc_miller.m4a",
-   "size": 72234
+   "size": 58461
   },
   {
    "path": "audio/voices/map__the_border_fords_weeping_ossuary__npc_orlen.m4a",
-   "size": 70591
+   "size": 62982
   },
   {
    "path": "audio/voices/map__the_cinder_hourglass__body.m4a",
-   "size": 53044
+   "size": 51406
   },
   {
    "path": "audio/voices/map__the_cinder_hourglass__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__body.m4a",
-   "size": 176436
+   "size": 181595
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_1.m4a",
-   "size": 439967
+   "size": 415400
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_10.m4a",
-   "size": 68307
+   "size": 61956
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_11.m4a",
-   "size": 41971
+   "size": 37390
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_12.m4a",
-   "size": 61946
+   "size": 52699
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_13.m4a",
-   "size": 119953
+   "size": 119869
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_2.m4a",
-   "size": 53035
+   "size": 57376
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_3.m4a",
-   "size": 86279
+   "size": 79759
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_4.m4a",
-   "size": 70927
+   "size": 70269
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_5.m4a",
-   "size": 56404
+   "size": 45860
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_6.m4a",
-   "size": 65377
+   "size": 60645
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_7.m4a",
-   "size": 100005
+   "size": 99617
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_8.m4a",
-   "size": 147398
+   "size": 125757
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__msg_9.m4a",
-   "size": 75669
+   "size": 74754
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__npc_kors.m4a",
-   "size": 88695
+   "size": 87462
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__npc_lyra.m4a",
-   "size": 89871
+   "size": 83226
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__npc_quillon.m4a",
-   "size": 102534
+   "size": 96664
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__npc_sera.m4a",
-   "size": 67169
+   "size": 71889
   },
   {
    "path": "audio/voices/map__the_iron_coast_drowned_citadel__npc_tavin.m4a",
-   "size": 86030
+   "size": 82126
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__body.m4a",
-   "size": 179441
+   "size": 179204
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_1.m4a",
@@ -6469,43 +7425,43 @@
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_10.m4a",
-   "size": 49590
+   "size": 42823
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_11.m4a",
-   "size": 45037
+   "size": 51329
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_12.m4a",
-   "size": 47414
+   "size": 42466
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_13.m4a",
-   "size": 54138
+   "size": 49659
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_14.m4a",
-   "size": 51540
+   "size": 48324
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_2.m4a",
-   "size": 49443
+   "size": 48185
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_3.m4a",
-   "size": 62539
+   "size": 52389
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_4.m4a",
-   "size": 60113
+   "size": 59878
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_5.m4a",
-   "size": 60726
+   "size": 53292
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_6.m4a",
-   "size": 274802
+   "size": 273410
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__msg_7.m4a",
@@ -6521,19 +7477,19 @@
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__npc_aldren.m4a",
-   "size": 85959
+   "size": 84724
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__npc_draven.m4a",
-   "size": 80504
+   "size": 96968
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__npc_elias.m4a",
-   "size": 86513
+   "size": 78799
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__npc_rowan.m4a",
-   "size": 78266
+   "size": 79450
   },
   {
    "path": "audio/voices/map__the_obsidian_caldera_cinder_throne__npc_vok.m4a",
@@ -6541,83 +7497,83 @@
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__body.m4a",
-   "size": 152018
+   "size": 151672
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_1.m4a",
-   "size": 154879
+   "size": 165388
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_10.m4a",
-   "size": 128317
+   "size": 123259
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_11.m4a",
-   "size": 124372
+   "size": 129994
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_12.m4a",
-   "size": 137891
+   "size": 113763
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_13.m4a",
-   "size": 95175
+   "size": 112724
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_2.m4a",
-   "size": 108902
+   "size": 117981
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_3.m4a",
-   "size": 112034
+   "size": 139660
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_4.m4a",
-   "size": 123681
+   "size": 136978
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_5.m4a",
-   "size": 135571
+   "size": 106761
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_6.m4a",
-   "size": 120673
+   "size": 154644
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_7.m4a",
-   "size": 173939
+   "size": 180148
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_8.m4a",
-   "size": 86829
+   "size": 103170
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__msg_9.m4a",
-   "size": 102831
+   "size": 125616
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__npc_bram.m4a",
-   "size": 65087
+   "size": 72619
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__npc_sabik.m4a",
-   "size": 84476
+   "size": 109332
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__npc_tomas.m4a",
-   "size": 88872
+   "size": 76355
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__npc_tull.m4a",
-   "size": 89502
+   "size": 84703
   },
   {
    "path": "audio/voices/map__the_redmarsh_wastes_ironheart_cisterns__npc_zahra.m4a",
-   "size": 73261
+   "size": 80919
   },
   {
    "path": "audio/voices/map__the_sunken_sanctum__body.m4a",
-   "size": 118746
+   "size": 118455
   },
   {
    "path": "audio/voices/map__the_sunken_sanctum__msg_1.m4a",
@@ -6633,75 +7589,75 @@
   },
   {
    "path": "audio/voices/map__the_weeping_ossuary__body.m4a",
-   "size": 102073
+   "size": 101308
   },
   {
    "path": "audio/voices/map__the_weeping_ossuary__msg_1.m4a",
-   "size": 132568
+   "size": 126497
   },
   {
    "path": "audio/voices/map__the_weeping_ossuary__msg_2.m4a",
-   "size": 41635
+   "size": 43743
   },
   {
    "path": "audio/voices/map__thornwick_market__body.m4a",
-   "size": 128295
+   "size": 132247
   },
   {
    "path": "audio/voices/map__thornwick_market__msg_1.m4a",
-   "size": 177982
+   "size": 202651
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_bellows.m4a",
-   "size": 37325
+   "size": 37279
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_carter.m4a",
-   "size": 35415
+   "size": 31707
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_cooper.m4a",
-   "size": 34975
+   "size": 30047
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_fenwick.m4a",
-   "size": 38734
+   "size": 34228
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_fisher.m4a",
-   "size": 34686
+   "size": 36176
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_garrick.m4a",
-   "size": 49292
+   "size": 49710
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_gate_e1.m4a",
-   "size": 30379
+   "size": 30093
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_gate_e2.m4a",
-   "size": 32981
+   "size": 31782
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_gate_n1.m4a",
-   "size": 28858
+   "size": 27025
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_gate_n2.m4a",
-   "size": 32930
+   "size": 28180
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_grave.m4a",
-   "size": 32182
+   "size": 26858
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_hobb.m4a",
-   "size": 42808
+   "size": 40687
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_hound.m4a",
-   "size": 44825
+   "size": 40495
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_marta.m4a",
@@ -6709,19 +7665,19 @@
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_miller.m4a",
-   "size": 99534
+   "size": 84939
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_reeve.m4a",
-   "size": 118695
+   "size": 134753
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_scribe.m4a",
-   "size": 38852
+   "size": 32485
   },
   {
    "path": "audio/voices/map__thornwick_market__npc_tanner.m4a",
-   "size": 30134
+   "size": 25920
   },
   {
    "path": "audio/voices/map__three_roads_siege__body.m4a",
@@ -6738,6 +7694,22 @@
   {
    "path": "audio/voices/map__three_roads_siege__msg_3.m4a",
    "size": 47670
+  },
+  {
+   "path": "audio/voices/map__three_roads_siege_256x256__body.m4a",
+   "size": 133419
+  },
+  {
+   "path": "audio/voices/map__three_roads_siege_256x256__msg_1.m4a",
+   "size": 64999
+  },
+  {
+   "path": "audio/voices/map__three_roads_siege_256x256__msg_2.m4a",
+   "size": 43079
+  },
+  {
+   "path": "audio/voices/map__three_roads_siege_256x256__msg_3.m4a",
+   "size": 42000
   },
   {
    "path": "audio/voices/map__threshold_choice__body.m4a",
@@ -6760,72 +7732,92 @@
    "size": 43093
   },
   {
+   "path": "audio/voices/map__threshold_choice_256x256__body.m4a",
+   "size": 152393
+  },
+  {
+   "path": "audio/voices/map__threshold_choice_256x256__msg_1.m4a",
+   "size": 126680
+  },
+  {
+   "path": "audio/voices/map__threshold_choice_256x256__msg_2.m4a",
+   "size": 64233
+  },
+  {
+   "path": "audio/voices/map__threshold_choice_256x256__msg_3.m4a",
+   "size": 49732
+  },
+  {
+   "path": "audio/voices/map__threshold_choice_256x256__msg_4.m4a",
+   "size": 43831
+  },
+  {
    "path": "audio/voices/map__throne_of_cinders__body.m4a",
-   "size": 52829
+   "size": 52452
   },
   {
    "path": "audio/voices/map__throne_of_cinders__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__tidebreak_cove__body.m4a",
-   "size": 113221
+   "size": 115167
   },
   {
    "path": "audio/voices/map__tidebreak_cove__msg_1.m4a",
-   "size": 43817
+   "size": 42353
   },
   {
    "path": "audio/voices/map__tidebreak_cove__msg_2.m4a",
-   "size": 23782
+   "size": 24409
   },
   {
    "path": "audio/voices/map__tidebreak_cove__msg_3.m4a",
-   "size": 53744
+   "size": 53789
   },
   {
    "path": "audio/voices/map__tidebreak_cove__msg_4.m4a",
-   "size": 24818
+   "size": 24927
   },
   {
    "path": "audio/voices/map__tidebreak_cove__npc_mariner.m4a",
-   "size": 53925
+   "size": 57101
   },
   {
    "path": "audio/voices/map__twin_fords_of_alder__body.m4a",
-   "size": 55716
+   "size": 56206
   },
   {
    "path": "audio/voices/map__twin_fords_of_alder__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__twin_furies__body.m4a",
-   "size": 101632
+   "size": 103507
   },
   {
    "path": "audio/voices/map__twin_furies__msg_1.m4a",
-   "size": 39803
+   "size": 37811
   },
   {
    "path": "audio/voices/map__twin_furies__msg_2.m4a",
-   "size": 69874
+   "size": 67652
   },
   {
    "path": "audio/voices/map__twin_furies__msg_3.m4a",
-   "size": 64166
+   "size": 64920
   },
   {
    "path": "audio/voices/map__twin_furies__msg_4.m4a",
-   "size": 72539
+   "size": 72829
   },
   {
    "path": "audio/voices/map__twin_furies__npc_ranger.m4a",
-   "size": 65862
+   "size": 76713
   },
   {
    "path": "audio/voices/map__twin_furies__npc_smith.m4a",
-   "size": 80652
+   "size": 66585
   },
   {
    "path": "audio/voices/map__twin_passes__body.m4a",
@@ -6852,6 +7844,30 @@
    "size": 30725
   },
   {
+   "path": "audio/voices/map__twin_passes_128x128__body.m4a",
+   "size": 98289
+  },
+  {
+   "path": "audio/voices/map__twin_passes_128x128__msg_1.m4a",
+   "size": 40937
+  },
+  {
+   "path": "audio/voices/map__twin_passes_128x128__msg_2.m4a",
+   "size": 13131
+  },
+  {
+   "path": "audio/voices/map__twin_passes_128x128__msg_3.m4a",
+   "size": 11352
+  },
+  {
+   "path": "audio/voices/map__twin_passes_128x128__msg_4.m4a",
+   "size": 67128
+  },
+  {
+   "path": "audio/voices/map__twin_passes_128x128__msg_5.m4a",
+   "size": 30725
+  },
+  {
    "path": "audio/voices/map__twofold_assault__body.m4a",
    "size": 124006
   },
@@ -6872,8 +7888,28 @@
    "size": 39921
   },
   {
+   "path": "audio/voices/map__twofold_assault_256x256__body.m4a",
+   "size": 126856
+  },
+  {
+   "path": "audio/voices/map__twofold_assault_256x256__msg_1.m4a",
+   "size": 61448
+  },
+  {
+   "path": "audio/voices/map__twofold_assault_256x256__msg_2.m4a",
+   "size": 31767
+  },
+  {
+   "path": "audio/voices/map__twofold_assault_256x256__msg_3.m4a",
+   "size": 16422
+  },
+  {
+   "path": "audio/voices/map__twofold_assault_256x256__msg_4.m4a",
+   "size": 40624
+  },
+  {
    "path": "audio/voices/map__undervault_links__body.m4a",
-   "size": 100622
+   "size": 102037
   },
   {
    "path": "audio/voices/map__undervault_links__msg_1.m4a",
@@ -6893,19 +7929,19 @@
   },
   {
    "path": "audio/voices/map__vigil_of_ironcamp__body.m4a",
-   "size": 53130
+   "size": 53481
   },
   {
    "path": "audio/voices/map__vigil_of_ironcamp__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__wardstone_atoll__body.m4a",
-   "size": 51815
+   "size": 54057
   },
   {
    "path": "audio/voices/map__wardstone_atoll__msg_1.m4a",
-   "size": 51055
+   "size": 47678
   },
   {
    "path": "audio/voices/map__wardstone_rupture__body.m4a",
@@ -6928,32 +7964,52 @@
    "size": 88061
   },
   {
+   "path": "audio/voices/map__wardstone_rupture_128x128__body.m4a",
+   "size": 99824
+  },
+  {
+   "path": "audio/voices/map__wardstone_rupture_128x128__msg_1.m4a",
+   "size": 42578
+  },
+  {
+   "path": "audio/voices/map__wardstone_rupture_128x128__msg_2.m4a",
+   "size": 37037
+  },
+  {
+   "path": "audio/voices/map__wardstone_rupture_128x128__msg_3.m4a",
+   "size": 19943
+  },
+  {
+   "path": "audio/voices/map__wardstone_rupture_128x128__msg_4.m4a",
+   "size": 92390
+  },
+  {
    "path": "audio/voices/map__whispers_in_the_fen__body.m4a",
-   "size": 134113
+   "size": 134568
   },
   {
    "path": "audio/voices/map__whispers_in_the_fen__msg_1.m4a",
-   "size": 42760
+   "size": 36809
   },
   {
    "path": "audio/voices/map__whispers_in_the_fen__msg_2.m4a",
-   "size": 15855
+   "size": 12797
   },
   {
    "path": "audio/voices/map__whispers_in_the_fen__msg_3.m4a",
-   "size": 21257
+   "size": 18783
   },
   {
    "path": "audio/voices/map__whispers_in_the_fen__msg_4.m4a",
-   "size": 66544
+   "size": 61865
   },
   {
    "path": "audio/voices/map__whispers_in_the_fen__msg_5.m4a",
-   "size": 16043
+   "size": 13632
   },
   {
    "path": "audio/voices/map__whispers_in_the_fen__msg_6.m4a",
-   "size": 31589
+   "size": 28830
   },
   {
    "path": "audio/voices/mc_m01_blood_at_the_ford_intro_01_narrator.m4a",
@@ -6961,15 +8017,15 @@
   },
   {
    "path": "audio/voices/mc_m01_blood_at_the_ford_intro_02_npc_garrick_captain.m4a",
-   "size": 42355
+   "size": 42454
   },
   {
    "path": "audio/voices/mc_m01_blood_at_the_ford_intro_03_npc_fenwick_ferryman.m4a",
-   "size": 59917
+   "size": 54453
   },
   {
    "path": "audio/voices/mc_m01_blood_at_the_ford_intro_04_npc_garrick_captain.m4a",
-   "size": 51167
+   "size": 49981
   },
   {
    "path": "audio/voices/mc_m01_blood_at_the_ford_intro_05_hero.m4a",
@@ -6981,7 +8037,7 @@
   },
   {
    "path": "audio/voices/mc_m02_whispers_in_the_fen_intro_02_field_scout_bren.m4a",
-   "size": 48496
+   "size": 54478
   },
   {
    "path": "audio/voices/mc_m02_whispers_in_the_fen_intro_03_npc_marta_alchemist.m4a",
@@ -6989,7 +8045,7 @@
   },
   {
    "path": "audio/voices/mc_m02_whispers_in_the_fen_intro_04_npc_garrick_captain.m4a",
-   "size": 45797
+   "size": 47332
   },
   {
    "path": "audio/voices/mc_m02_whispers_in_the_fen_intro_05_hero.m4a",
@@ -7001,11 +8057,11 @@
   },
   {
    "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_02_npc_garrick_captain.m4a",
-   "size": 57283
+   "size": 55860
   },
   {
    "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_03_npc_hobb_smith.m4a",
-   "size": 52994
+   "size": 49126
   },
   {
    "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_04_npc_marta_alchemist.m4a",
@@ -7025,11 +8081,11 @@
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_03_npc_garrick_captain.m4a",
-   "size": 42488
+   "size": 42687
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_04_npc_hobb_smith.m4a",
-   "size": 37594
+   "size": 36702
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_05_hero.m4a",
@@ -7041,15 +8097,15 @@
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_02_npc_garrick_captain.m4a",
-   "size": 52962
+   "size": 52606
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_03_npc_fenwick_ferryman.m4a",
-   "size": 54865
+   "size": 46175
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_04_npc_garrick_captain.m4a",
-   "size": 49469
+   "size": 50743
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_05_hero.m4a",
@@ -7061,7 +8117,7 @@
   },
   {
    "path": "audio/voices/mc_m06_greywood_supply_intro_02_npc_hobb_smith.m4a",
-   "size": 65080
+   "size": 57425
   },
   {
    "path": "audio/voices/mc_m06_greywood_supply_intro_03_npc_marta_alchemist.m4a",
@@ -7069,7 +8125,7 @@
   },
   {
    "path": "audio/voices/mc_m06_greywood_supply_intro_04_npc_garrick_captain.m4a",
-   "size": 44609
+   "size": 46689
   },
   {
    "path": "audio/voices/mc_m06_greywood_supply_intro_05_hero.m4a",
@@ -7085,11 +8141,11 @@
   },
   {
    "path": "audio/voices/mc_m07_split_vanguard_intro_03_npc_garrick_captain.m4a",
-   "size": 58023
+   "size": 57567
   },
   {
    "path": "audio/voices/mc_m07_split_vanguard_intro_04_npc_hobb_smith.m4a",
-   "size": 39945
+   "size": 39711
   },
   {
    "path": "audio/voices/mc_m07_split_vanguard_intro_05_hero.m4a",
@@ -7101,15 +8157,15 @@
   },
   {
    "path": "audio/voices/mc_m08_alder_bridge_intro_02_npc_fenwick_ferryman.m4a",
-   "size": 60478
+   "size": 51091
   },
   {
    "path": "audio/voices/mc_m08_alder_bridge_intro_03_npc_garrick_captain.m4a",
-   "size": 58299
+   "size": 56215
   },
   {
    "path": "audio/voices/mc_m08_alder_bridge_intro_04_npc_hobb_smith.m4a",
-   "size": 44310
+   "size": 42961
   },
   {
    "path": "audio/voices/mc_m08_alder_bridge_intro_05_hero.m4a",
@@ -7121,7 +8177,7 @@
   },
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_02_npc_hobb_smith.m4a",
-   "size": 57074
+   "size": 53001
   },
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_03_npc_marta_alchemist.m4a",
@@ -7129,7 +8185,7 @@
   },
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_04_npc_garrick_captain.m4a",
-   "size": 51311
+   "size": 51335
   },
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_05_hero.m4a",
@@ -7141,7 +8197,7 @@
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_02_npc_hobb_smith.m4a",
-   "size": 54589
+   "size": 52551
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_03_npc_marta_alchemist.m4a",
@@ -7149,7 +8205,7 @@
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_04_npc_garrick_captain.m4a",
-   "size": 27780
+   "size": 27305
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_05_hero.m4a",
@@ -7161,11 +8217,11 @@
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_02_npc_garrick_captain.m4a",
-   "size": 44640
+   "size": 45902
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_03_morvessa.m4a",
-   "size": 44104
+   "size": 43687
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_04_npc_marta_alchemist.m4a",
@@ -7173,15 +8229,15 @@
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_05_npc_hobb_smith.m4a",
-   "size": 53041
+   "size": 50560
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_06_morvessa.m4a",
-   "size": 46991
+   "size": 44486
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_07_npc_fenwick_ferryman.m4a",
-   "size": 37852
+   "size": 35318
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_08_hero.m4a",
@@ -7193,15 +8249,15 @@
   },
   {
    "path": "audio/voices/mc_m12_redmarsh_border_intro_02_npc_bram_quartermaster.m4a",
-   "size": 44481
+   "size": 49485
   },
   {
    "path": "audio/voices/mc_m12_redmarsh_border_intro_03_npc_tull_water_seller.m4a",
-   "size": 57631
+   "size": 54189
   },
   {
    "path": "audio/voices/mc_m12_redmarsh_border_intro_04_npc_zahra_scholar.m4a",
-   "size": 53018
+   "size": 56491
   },
   {
    "path": "audio/voices/mc_m12_redmarsh_border_intro_05_hero.m4a",
@@ -7209,7 +8265,7 @@
   },
   {
    "path": "audio/voices/mc_m12_redmarsh_border_intro_06_npc_seti_notary.m4a",
-   "size": 94170
+   "size": 96100
   },
   {
    "path": "audio/voices/mc_m13_twin_passes_intro_01_narrator.m4a",
@@ -7217,15 +8273,15 @@
   },
   {
    "path": "audio/voices/mc_m13_twin_passes_intro_02_npc_bram_quartermaster.m4a",
-   "size": 50042
+   "size": 53746
   },
   {
    "path": "audio/voices/mc_m13_twin_passes_intro_03_npc_zahra_scholar.m4a",
-   "size": 54924
+   "size": 58964
   },
   {
    "path": "audio/voices/mc_m13_twin_passes_intro_04_field_warden_hale.m4a",
-   "size": 41295
+   "size": 42268
   },
   {
    "path": "audio/voices/mc_m13_twin_passes_intro_05_hero.m4a",
@@ -7237,15 +8293,15 @@
   },
   {
    "path": "audio/voices/mc_m14_scattered_scouts_intro_02_field_warden_hale.m4a",
-   "size": 57107
+   "size": 56957
   },
   {
    "path": "audio/voices/mc_m14_scattered_scouts_intro_03_npc_tull_water_seller.m4a",
-   "size": 64398
+   "size": 62525
   },
   {
    "path": "audio/voices/mc_m14_scattered_scouts_intro_04_npc_bram_quartermaster.m4a",
-   "size": 30224
+   "size": 34687
   },
   {
    "path": "audio/voices/mc_m14_scattered_scouts_intro_05_hero.m4a",
@@ -7257,15 +8313,15 @@
   },
   {
    "path": "audio/voices/mc_m15_outpost_palisade_intro_02_npc_bram_quartermaster.m4a",
-   "size": 57760
+   "size": 61471
   },
   {
    "path": "audio/voices/mc_m15_outpost_palisade_intro_03_npc_tull_water_seller.m4a",
-   "size": 60267
+   "size": 57920
   },
   {
    "path": "audio/voices/mc_m15_outpost_palisade_intro_04_field_warden_hale.m4a",
-   "size": 46908
+   "size": 46006
   },
   {
    "path": "audio/voices/mc_m15_outpost_palisade_intro_05_hero.m4a",
@@ -7277,7 +8333,7 @@
   },
   {
    "path": "audio/voices/mc_m16_wardstone_rupture_intro_02_npc_zahra_scholar.m4a",
-   "size": 52374
+   "size": 53526
   },
   {
    "path": "audio/voices/mc_m16_wardstone_rupture_intro_03_npc_marta_alchemist.m4a",
@@ -7285,7 +8341,7 @@
   },
   {
    "path": "audio/voices/mc_m16_wardstone_rupture_intro_04_npc_bram_quartermaster.m4a",
-   "size": 32906
+   "size": 36216
   },
   {
    "path": "audio/voices/mc_m16_wardstone_rupture_intro_05_hero.m4a",
@@ -7297,15 +8353,15 @@
   },
   {
    "path": "audio/voices/mc_m17_mire_convoy_intro_02_npc_bram_quartermaster.m4a",
-   "size": 53885
+   "size": 60725
   },
   {
    "path": "audio/voices/mc_m17_mire_convoy_intro_03_npc_tull_water_seller.m4a",
-   "size": 58554
+   "size": 57626
   },
   {
    "path": "audio/voices/mc_m17_mire_convoy_intro_04_field_warden_hale.m4a",
-   "size": 38239
+   "size": 37026
   },
   {
    "path": "audio/voices/mc_m17_mire_convoy_intro_05_hero.m4a",
@@ -7317,15 +8373,15 @@
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_02_npc_bram_quartermaster.m4a",
-   "size": 49572
+   "size": 55451
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_03_npc_tull_water_seller.m4a",
-   "size": 52111
+   "size": 53011
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_04_field_warden_hale.m4a",
-   "size": 46656
+   "size": 47391
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_05_hero.m4a",
@@ -7341,11 +8397,11 @@
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_03_npc_zahra_scholar.m4a",
-   "size": 55413
+   "size": 56612
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_04_npc_bram_quartermaster.m4a",
-   "size": 31269
+   "size": 36780
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_05_hero.m4a",
@@ -7357,15 +8413,15 @@
   },
   {
    "path": "audio/voices/mc_m20_deep_quarry_intro_02_npc_bram_quartermaster.m4a",
-   "size": 39909
+   "size": 44925
   },
   {
    "path": "audio/voices/mc_m20_deep_quarry_intro_03_npc_zahra_scholar.m4a",
-   "size": 50248
+   "size": 54188
   },
   {
    "path": "audio/voices/mc_m20_deep_quarry_intro_04_field_miner_tomas.m4a",
-   "size": 42227
+   "size": 39095
   },
   {
    "path": "audio/voices/mc_m20_deep_quarry_intro_05_hero.m4a",
@@ -7377,15 +8433,15 @@
   },
   {
    "path": "audio/voices/mc_m21_lean_garrison_intro_02_field_warden_hale.m4a",
-   "size": 64246
+   "size": 68193
   },
   {
    "path": "audio/voices/mc_m21_lean_garrison_intro_03_npc_bram_quartermaster.m4a",
-   "size": 38848
+   "size": 43395
   },
   {
    "path": "audio/voices/mc_m21_lean_garrison_intro_04_npc_tull_water_seller.m4a",
-   "size": 47856
+   "size": 44541
   },
   {
    "path": "audio/voices/mc_m21_lean_garrison_intro_05_hero.m4a",
@@ -7397,15 +8453,15 @@
   },
   {
    "path": "audio/voices/mc_m22_fleeing_column_intro_02_field_warden_hale.m4a",
-   "size": 59241
+   "size": 59050
   },
   {
    "path": "audio/voices/mc_m22_fleeing_column_intro_03_npc_tull_water_seller.m4a",
-   "size": 58937
+   "size": 59150
   },
   {
    "path": "audio/voices/mc_m22_fleeing_column_intro_04_npc_zahra_scholar.m4a",
-   "size": 48421
+   "size": 50151
   },
   {
    "path": "audio/voices/mc_m22_fleeing_column_intro_05_hero.m4a",
@@ -7417,27 +8473,27 @@
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_02_gorrathul.m4a",
-   "size": 50678
+   "size": 51015
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_03_npc_bram_quartermaster.m4a",
-   "size": 48790
+   "size": 52015
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_04_npc_zahra_scholar.m4a",
-   "size": 51938
+   "size": 54574
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_05_gorrathul.m4a",
-   "size": 45616
+   "size": 45398
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_06_npc_tull_water_seller.m4a",
-   "size": 43856
+   "size": 40667
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_07_field_miner_tomas.m4a",
-   "size": 41035
+   "size": 37813
   },
   {
    "path": "audio/voices/mc_m23_fork_of_spears_intro_08_hero.m4a",
@@ -7449,15 +8505,15 @@
   },
   {
    "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_02_npc_aldric_bailiff.m4a",
-   "size": 88448
+   "size": 70377
   },
   {
    "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_03_npc_kors_shipwright.m4a",
-   "size": 73072
+   "size": 69330
   },
   {
    "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_04_npc_aldric_bailiff.m4a",
-   "size": 56248
+   "size": 46452
   },
   {
    "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_05_hero.m4a",
@@ -7473,7 +8529,7 @@
   },
   {
    "path": "audio/voices/mc_m25_cinder_wards_intro_03_npc_zahra_scholar.m4a",
-   "size": 45907
+   "size": 45413
   },
   {
    "path": "audio/voices/mc_m25_cinder_wards_intro_04_hero.m4a",
@@ -7485,7 +8541,7 @@
   },
   {
    "path": "audio/voices/mc_m26_sundered_ranks_intro_02_npc_toren_armorer.m4a",
-   "size": 78661
+   "size": 94433
   },
   {
    "path": "audio/voices/mc_m26_sundered_ranks_intro_03_hero.m4a",
@@ -7497,7 +8553,7 @@
   },
   {
    "path": "audio/voices/mc_m27_field_infirmary_intro_02_npc_sera_healer.m4a",
-   "size": 70762
+   "size": 76323
   },
   {
    "path": "audio/voices/mc_m27_field_infirmary_intro_03_hero.m4a",
@@ -7509,7 +8565,7 @@
   },
   {
    "path": "audio/voices/mc_m28_sunken_citadel_intro_02_npc_hale_sapper.m4a",
-   "size": 98828
+   "size": 90535
   },
   {
    "path": "audio/voices/mc_m28_sunken_citadel_intro_03_hero.m4a",
@@ -7521,7 +8577,7 @@
   },
   {
    "path": "audio/voices/mc_m29_hourglass_rescue_intro_02_npc_lyra_warden.m4a",
-   "size": 88591
+   "size": 79003
   },
   {
    "path": "audio/voices/mc_m29_hourglass_rescue_intro_03_hero.m4a",
@@ -7545,7 +8601,7 @@
   },
   {
    "path": "audio/voices/mc_m31_riverlock_crossing_intro_02_npc_hal_bridgewright.m4a",
-   "size": 66058
+   "size": 79210
   },
   {
    "path": "audio/voices/mc_m31_riverlock_crossing_intro_03_hero.m4a",
@@ -7557,7 +8613,7 @@
   },
   {
    "path": "audio/voices/mc_m32_elder_juggernaut_intro_02_npc_kael_huntsman.m4a",
-   "size": 87954
+   "size": 86094
   },
   {
    "path": "audio/voices/mc_m32_elder_juggernaut_intro_03_hero.m4a",
@@ -7569,7 +8625,7 @@
   },
   {
    "path": "audio/voices/mc_m33_high_stakes_gambit_intro_02_npc_orson_quartermaster.m4a",
-   "size": 77228
+   "size": 95266
   },
   {
    "path": "audio/voices/mc_m33_high_stakes_gambit_intro_03_hero.m4a",
@@ -7581,7 +8637,7 @@
   },
   {
    "path": "audio/voices/mc_m34_clashing_banners_intro_02_npc_veyra_marshal.m4a",
-   "size": 85401
+   "size": 78821
   },
   {
    "path": "audio/voices/mc_m34_clashing_banners_intro_03_hero.m4a",
@@ -7593,11 +8649,11 @@
   },
   {
    "path": "audio/voices/mc_m35_burning_harbor_intro_02_npc_orson_quartermaster.m4a",
-   "size": 67793
+   "size": 81137
   },
   {
    "path": "audio/voices/mc_m35_burning_harbor_intro_03_npc_veyra_marshal.m4a",
-   "size": 67804
+   "size": 65921
   },
   {
    "path": "audio/voices/mc_m35_burning_harbor_intro_04_hero.m4a",
@@ -7609,11 +8665,11 @@
   },
   {
    "path": "audio/voices/mc_m36_heartland_march_intro_02_npc_vance_marshal.m4a",
-   "size": 82093
+   "size": 83067
   },
   {
    "path": "audio/voices/mc_m36_heartland_march_intro_03_npc_veyra_marshal.m4a",
-   "size": 39354
+   "size": 39752
   },
   {
    "path": "audio/voices/mc_m36_heartland_march_intro_04_hero.m4a",
@@ -7625,7 +8681,7 @@
   },
   {
    "path": "audio/voices/mc_m37_shattered_beacons_intro_02_npc_vance_marshal.m4a",
-   "size": 73889
+   "size": 74503
   },
   {
    "path": "audio/voices/mc_m37_shattered_beacons_intro_03_hero.m4a",
@@ -7637,7 +8693,7 @@
   },
   {
    "path": "audio/voices/mc_m38_besieged_wall_intro_02_npc_rowan_commander.m4a",
-   "size": 71488
+   "size": 70783
   },
   {
    "path": "audio/voices/mc_m38_besieged_wall_intro_03_hero.m4a",
@@ -7649,7 +8705,7 @@
   },
   {
    "path": "audio/voices/mc_m39_flight_of_malrik_intro_02_npc_vance_marshal.m4a",
-   "size": 68562
+   "size": 69683
   },
   {
    "path": "audio/voices/mc_m39_flight_of_malrik_intro_03_hero.m4a",
@@ -7661,7 +8717,7 @@
   },
   {
    "path": "audio/voices/mc_m40_twofold_assault_intro_02_npc_vance_marshal.m4a",
-   "size": 71027
+   "size": 71608
   },
   {
    "path": "audio/voices/mc_m40_twofold_assault_intro_03_hero.m4a",
@@ -7673,7 +8729,7 @@
   },
   {
    "path": "audio/voices/mc_m41_gauntlet_of_iron_intro_02_npc_vance_marshal.m4a",
-   "size": 84273
+   "size": 84091
   },
   {
    "path": "audio/voices/mc_m41_gauntlet_of_iron_intro_03_hero.m4a",
@@ -7685,11 +8741,11 @@
   },
   {
    "path": "audio/voices/mc_m42_outer_rampart_intro_02_npc_veyra_marshal.m4a",
-   "size": 92963
+   "size": 84960
   },
   {
    "path": "audio/voices/mc_m42_outer_rampart_intro_03_npc_vance_marshal.m4a",
-   "size": 45977
+   "size": 46446
   },
   {
    "path": "audio/voices/mc_m42_outer_rampart_intro_04_hero.m4a",
@@ -7701,7 +8757,7 @@
   },
   {
    "path": "audio/voices/mc_m43_three_roads_siege_intro_02_npc_tessa_warden.m4a",
-   "size": 88887
+   "size": 70828
   },
   {
    "path": "audio/voices/mc_m43_three_roads_siege_intro_03_hero.m4a",
@@ -7713,7 +8769,7 @@
   },
   {
    "path": "audio/voices/mc_m44_threshold_choice_intro_02_npc_orla_archivist.m4a",
-   "size": 114993
+   "size": 114051
   },
   {
    "path": "audio/voices/mc_m44_threshold_choice_intro_03_hero.m4a",
@@ -7725,11 +8781,11 @@
   },
   {
    "path": "audio/voices/mc_m45_crown_of_order_intro_02_npc_orla_archivist.m4a",
-   "size": 118805
+   "size": 122123
   },
   {
    "path": "audio/voices/mc_m45_crown_of_order_intro_03_arch_warden_korrath.m4a",
-   "size": 51430
+   "size": 49852
   },
   {
    "path": "audio/voices/mc_m45_crown_of_order_intro_04_hero.m4a",
@@ -7741,11 +8797,11 @@
   },
   {
    "path": "audio/voices/mc_m46_ember_reckoning_intro_02_npc_vance_marshal.m4a",
-   "size": 86419
+   "size": 89463
   },
   {
    "path": "audio/voices/mc_m46_ember_reckoning_intro_03_ember_overlord_vorak.m4a",
-   "size": 50871
+   "size": 54176
   },
   {
    "path": "audio/voices/mc_m46_ember_reckoning_intro_04_hero.m4a",
@@ -7985,11 +9041,11 @@
   },
   {
    "path": "audio/voices/town__barkeep_greet_1.m4a",
-   "size": 61770
+   "size": 51572
   },
   {
    "path": "audio/voices/town__barkeep_greet_2.m4a",
-   "size": 53048
+   "size": 42644
   },
   {
    "path": "audio/yew_release_01.m4a",
@@ -8429,11 +9485,11 @@
   },
   {
    "path": "itemicons/adamantium-needle.png",
-   "size": 2992
+   "size": 3121
   },
   {
    "path": "itemicons/aegis-of-the-citadel.png",
-   "size": 4595
+   "size": 6598
   },
   {
    "path": "itemicons/aegis-of-the-sunken-citadel.png",
@@ -8453,15 +9509,15 @@
   },
   {
    "path": "itemicons/alder-limb-flatbow.png",
-   "size": 1193
+   "size": 3102
   },
   {
    "path": "itemicons/alkali-blood-restorative.png",
-   "size": 2209
+   "size": 5384
   },
   {
    "path": "itemicons/alkali-etched-band.png",
-   "size": 3709
+   "size": 6232
   },
   {
    "path": "itemicons/alkali-proof-gauntlets.png",
@@ -8473,11 +9529,11 @@
   },
   {
    "path": "itemicons/amber-fen-beetle-charm.png",
-   "size": 2652
+   "size": 5793
   },
   {
    "path": "itemicons/amber-focus-wand.png",
-   "size": 2377
+   "size": 3164
   },
   {
    "path": "itemicons/amulet-of-the-blood-altar.png",
@@ -8497,7 +9553,7 @@
   },
   {
    "path": "itemicons/apprentice-circlet.png",
-   "size": 3281
+   "size": 4058
   },
   {
    "path": "itemicons/arbiters-velvet-mantle.png",
@@ -8505,7 +9561,7 @@
   },
   {
    "path": "itemicons/archmage-diadem.png",
-   "size": 3719
+   "size": 5058
   },
   {
    "path": "itemicons/archon-handwraps.png",
@@ -8513,7 +9569,7 @@
   },
   {
    "path": "itemicons/ash-draft-greatbow.png",
-   "size": 6604
+   "size": 3458
   },
   {
    "path": "itemicons/ash-knobbed-bludgeon.png",
@@ -8529,15 +9585,15 @@
   },
   {
    "path": "itemicons/ash-shortbow.png",
-   "size": 3214
+   "size": 3224
   },
   {
    "path": "itemicons/ash-spire-warbow.png",
-   "size": 1264
+   "size": 3328
   },
   {
    "path": "itemicons/ash-staff.png",
-   "size": 2816
+   "size": 3017
   },
   {
    "path": "itemicons/ash-urn-reliquary.png",
@@ -8561,7 +9617,7 @@
   },
   {
    "path": "itemicons/astral-archon-wand.png",
-   "size": 2595
+   "size": 3417
   },
   {
    "path": "itemicons/astral-medallion.png",
@@ -8601,7 +9657,7 @@
   },
   {
    "path": "itemicons/bastard-greatsword.png",
-   "size": 3932
+   "size": 3283
   },
   {
    "path": "itemicons/bastion-of-the-sunlit-oath.png",
@@ -8613,7 +9669,7 @@
   },
   {
    "path": "itemicons/bearded-battleaxe.png",
-   "size": 2492
+   "size": 4123
   },
   {
    "path": "itemicons/berserker-decapitator.png",
@@ -8733,7 +9789,7 @@
   },
   {
    "path": "itemicons/brine-etched-spire-rod.png",
-   "size": 1267
+   "size": 3043
   },
   {
    "path": "itemicons/brine-sealed-brigandine.png",
@@ -8769,7 +9825,7 @@
   },
   {
    "path": "itemicons/caldera-jaw-greataxe.png",
-   "size": 1271
+   "size": 4704
   },
   {
    "path": "itemicons/caldera-plate-girdle.png",
@@ -8837,7 +9893,7 @@
   },
   {
    "path": "itemicons/cinder-vein-greatsword.png",
-   "size": 1248
+   "size": 3426
   },
   {
    "path": "itemicons/cinder-weavers-wraps.png",
@@ -8865,7 +9921,7 @@
   },
   {
    "path": "itemicons/cliff-gale-selfbow.png",
-   "size": 1226
+   "size": 3375
   },
   {
    "path": "itemicons/cliff-grip-greaves.png",
@@ -8885,7 +9941,7 @@
   },
   {
    "path": "itemicons/cobblers-awl-blade.png",
-   "size": 1208
+   "size": 4067
   },
   {
    "path": "itemicons/colossus-of-the-fallen-dynasty.png",
@@ -8893,7 +9949,7 @@
   },
   {
    "path": "itemicons/composite-war-bow.png",
-   "size": 3422
+   "size": 3337
   },
   {
    "path": "itemicons/conclave-grounding-hat.png",
@@ -8945,7 +10001,7 @@
   },
   {
    "path": "itemicons/cracked-horn-buckler.png",
-   "size": 2319
+   "size": 8024
   },
   {
    "path": "itemicons/cranequin-sea-arbalest.png",
@@ -8953,7 +10009,7 @@
   },
   {
    "path": "itemicons/crescent-broadaxe.png",
-   "size": 2992
+   "size": 4385
   },
   {
    "path": "itemicons/crown-ember-coronet.png",
@@ -8973,7 +10029,7 @@
   },
   {
    "path": "itemicons/crystal-siphon-wand.png",
-   "size": 2541
+   "size": 3493
   },
   {
    "path": "itemicons/cured-fen-hide-bundle.png",
@@ -9021,7 +10077,7 @@
   },
   {
    "path": "itemicons/driftwood-crook-staff.png",
-   "size": 1089
+   "size": 3364
   },
   {
    "path": "itemicons/drowned-bell-yew.png",
@@ -9073,7 +10129,7 @@
   },
   {
    "path": "itemicons/executioner-blade.png",
-   "size": 3952
+   "size": 4274
   },
   {
    "path": "itemicons/expelled-fellows-staff.png",
@@ -9101,7 +10157,7 @@
   },
   {
    "path": "itemicons/fen-reed-longbow.png",
-   "size": 1215
+   "size": 2995
   },
   {
    "path": "itemicons/fen-scale-hauberk.png",
@@ -9141,7 +10197,7 @@
   },
   {
    "path": "itemicons/flanged-mace.png",
-   "size": 3315
+   "size": 3681
   },
   {
    "path": "itemicons/flint-stiletto.png",
@@ -9161,7 +10217,7 @@
   },
   {
    "path": "itemicons/foundry-sledge-mace.png",
-   "size": 1299
+   "size": 3983
   },
   {
    "path": "itemicons/frog-bone-locket.png",
@@ -9201,7 +10257,7 @@
   },
   {
    "path": "itemicons/galvanic-copper-aegis.png",
-   "size": 2545
+   "size": 7098
   },
   {
    "path": "itemicons/galvanic-ether-ampoule.png",
@@ -9449,7 +10505,7 @@
   },
   {
    "path": "itemicons/iron-shield.png",
-   "size": 3987
+   "size": 6690
   },
   {
    "path": "itemicons/iron-studded-war-sash.png",
@@ -9457,7 +10513,7 @@
   },
   {
    "path": "itemicons/iron-sword.png",
-   "size": 3648
+   "size": 3335
   },
   {
    "path": "itemicons/ivory-testament-ritual-rod.png",
@@ -9485,15 +10541,15 @@
   },
   {
    "path": "itemicons/knight-shield.png",
-   "size": 4189
+   "size": 6637
   },
   {
    "path": "itemicons/knight-sword.png",
-   "size": 3692
+   "size": 3503
   },
   {
    "path": "itemicons/latched-poacher-prod.png",
-   "size": 1146
+   "size": 4129
   },
   {
    "path": "itemicons/leaden-parish-amulet.png",
@@ -9605,7 +10661,7 @@
   },
   {
    "path": "itemicons/mithril-gale-buckler.png",
-   "size": 5226
+   "size": 7377
   },
   {
    "path": "itemicons/molten-bell-astrolabe.png",
@@ -9633,7 +10689,7 @@
   },
   {
    "path": "itemicons/notarized-bone-awl-wand.png",
-   "size": 17570
+   "size": 3202
   },
   {
    "path": "itemicons/notarized-hex-vellum.png",
@@ -9649,7 +10705,7 @@
   },
   {
    "path": "itemicons/oak-staff.png",
-   "size": 2772
+   "size": 2977
   },
   {
    "path": "itemicons/oakhaven-aqua-vitae.png",
@@ -9657,7 +10713,7 @@
   },
   {
    "path": "itemicons/oakhaven-galley-shield.png",
-   "size": 2475
+   "size": 6570
   },
   {
    "path": "itemicons/oakhaven-plate-cuirass.png",
@@ -9673,7 +10729,7 @@
   },
   {
    "path": "itemicons/obsidian-bulwark.png",
-   "size": 2508
+   "size": 6695
   },
   {
    "path": "itemicons/obsidian-dais-zweihander.png",
@@ -9809,7 +10865,7 @@
   },
   {
    "path": "itemicons/quarry-splitting-axe.png",
-   "size": 1335
+   "size": 4369
   },
   {
    "path": "itemicons/quarrymans-grievance.png",
@@ -9825,11 +10881,11 @@
   },
   {
    "path": "itemicons/reaver-lochaber-axe.png",
-   "size": 1181
+   "size": 3828
   },
   {
    "path": "itemicons/recurve-bow.png",
-   "size": 3178
+   "size": 3403
   },
   {
    "path": "itemicons/redmarsh-lamellar-coat.png",
@@ -9901,7 +10957,7 @@
   },
   {
    "path": "itemicons/rune-staff.png",
-   "size": 2840
+   "size": 3471
   },
   {
    "path": "itemicons/ruptured-spire-lens.png",
@@ -9913,7 +10969,7 @@
   },
   {
    "path": "itemicons/rusty-sword.png",
-   "size": 3677
+   "size": 3545
   },
   {
    "path": "itemicons/saelens-marrow-needle.png",
@@ -9925,7 +10981,7 @@
   },
   {
    "path": "itemicons/salt-backed-horn-bow.png",
-   "size": 1223
+   "size": 3579
   },
   {
    "path": "itemicons/salt-bed-gastraphetes.png",
@@ -10329,7 +11385,7 @@
   },
   {
    "path": "itemicons/spiked-cudgel.png",
-   "size": 3172
+   "size": 3554
   },
   {
    "path": "itemicons/spiked-targe-of-redmarsh.png",
@@ -10361,7 +11417,7 @@
   },
   {
    "path": "itemicons/star-staff.png",
-   "size": 3037
+   "size": 3658
   },
   {
    "path": "itemicons/steel-basinet.png",
@@ -10381,7 +11437,7 @@
   },
   {
    "path": "itemicons/steel-kite-shield.png",
-   "size": 4202
+   "size": 6774
   },
   {
    "path": "itemicons/steel-rondel.png",
@@ -10389,11 +11445,11 @@
   },
   {
    "path": "itemicons/steel-sword.png",
-   "size": 3407
+   "size": 3445
   },
   {
    "path": "itemicons/steel-warhammer.png",
-   "size": 3231
+   "size": 4116
   },
   {
    "path": "itemicons/stone-charm.png",
@@ -10421,7 +11477,7 @@
   },
   {
    "path": "itemicons/surveyors-plumb-staff.png",
-   "size": 1303
+   "size": 3371
   },
   {
    "path": "itemicons/swift-boots.png",
@@ -10481,7 +11537,7 @@
   },
   {
    "path": "itemicons/tempered-war-axe.png",
-   "size": 2575
+   "size": 3818
   },
   {
    "path": "itemicons/the-barons-cooking-ledger-ring.png",
@@ -10489,11 +11545,11 @@
   },
   {
    "path": "itemicons/thorn-blade.png",
-   "size": 3691
+   "size": 3675
   },
   {
    "path": "itemicons/thorn-staff.png",
-   "size": 3400
+   "size": 3341
   },
   {
    "path": "itemicons/thorn-thicket-cap.png",
@@ -10613,7 +11669,7 @@
   },
   {
    "path": "itemicons/tower-shield.png",
-   "size": 4396
+   "size": 6348
   },
   {
    "path": "itemicons/tracker-treads.png",
@@ -10757,11 +11813,11 @@
   },
   {
    "path": "itemicons/wardens-arming-blade.png",
-   "size": 1176
+   "size": 3456
   },
   {
    "path": "itemicons/wardens-seal-wand.png",
-   "size": 7957
+   "size": 3276
   },
   {
    "path": "itemicons/wardstone-scholar-coat.png",
@@ -10797,11 +11853,11 @@
   },
   {
    "path": "itemicons/willow-wand.png",
-   "size": 2404
+   "size": 3359
   },
   {
    "path": "itemicons/windpiercer-greatbow.png",
-   "size": 3767
+   "size": 4198
   },
   {
    "path": "itemicons/windrunner-striders.png",
@@ -10813,11 +11869,11 @@
   },
   {
    "path": "itemicons/woodcutter-handaxe.png",
-   "size": 2427
+   "size": 4012
   },
   {
    "path": "itemicons/wooden-buckler.png",
-   "size": 4677
+   "size": 7025
   },
   {
    "path": "itemicons/wreck-divers-bracers.png",
@@ -10833,7 +11889,7 @@
   },
   {
    "path": "itemicons/yew-wand.png",
-   "size": 2464
+   "size": 3505
   },
   {
    "path": "itemicons/zephyr-bough-of-the-tempest.png",
@@ -13133,11 +14189,11 @@
   },
   {
    "path": "townart/portrait-archer-f.png",
-   "size": 582085
+   "size": 566251
   },
   {
    "path": "townart/portrait-archer-m.png",
-   "size": 582950
+   "size": 560516
   },
   {
    "path": "townart/portrait-mage-f.png",
@@ -13149,11 +14205,11 @@
   },
   {
    "path": "townart/portrait-necromancer-f.png",
-   "size": 580251
+   "size": 490225
   },
   {
    "path": "townart/portrait-necromancer-m.png",
-   "size": 532624
+   "size": 485508
   },
   {
    "path": "townart/portrait-necromancer.png",
