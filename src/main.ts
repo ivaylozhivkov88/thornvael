@@ -446,6 +446,8 @@ if (campaign && campaignId) {
   currentBiomeKey = detectedBiome;
   renderer.setBiome(detectedBiome);
 }
+// A mission whose regions declare the volcanic biome gets the ash ground whatever the campaign act says.
+if (loadedMission?.doc.regions?.some((r) => r.biome === 'volcanic')) currentBiomeKey = 'volcanic';
 if (loadedMission?.doc.regions?.length && !expeditionSeed && !skirmishSeed) {
   const { setTerrainTheme } = await import('./terrain');
   await setTerrainTheme(currentBiomeKey, missionSeed, loadedMission.doc.regions);

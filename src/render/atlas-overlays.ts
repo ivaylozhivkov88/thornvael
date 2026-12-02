@@ -280,9 +280,9 @@ export class AtlasOverlayPass {
           if (atlases.cityBuildings) {
             const roleKey = CITY_ROLES[role % CITY_ROLES.length]!;
             this.cityPool.acquire(atlases.cityBuildings, `${cityKey}/${roleKey}`, bx, by + 18, {
-              scaleX: 0.68,
-              scaleY: 0.68,
-              alpha: 0.94,
+              scaleX: 1.0,
+              scaleY: 1.0,
+              alpha: 0.96,
               anchorX: 0.5,
               anchorY: 0.9,
             });

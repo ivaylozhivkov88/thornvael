@@ -78,6 +78,8 @@ export const BIOME_ZONES: Record<string, string[]> = {
 };
 const skins = new Map<string, HTMLImageElement>();
 let mainSkin: HTMLImageElement | null = null;
+/** Volcanic maps: the ash skin replaces Grass tiles too, so no green patches show through. */
+let skinCoversGrass = false;
 let zoneSkins: HTMLImageElement[] = [];
 let zoneNames: string[] = [];
 let objImage: HTMLImageElement | null = null;
@@ -127,6 +129,7 @@ export async function setTerrainTheme(biome: string, seed: number, regions: read
   themeRegions = regions;
   const main = BIOME_SKINS[biome];
   mainSkin = main ? await loadSkin(main) : null;
+  skinCoversGrass = biome === 'volcanic';
   const loaded = await Promise.all((BIOME_ZONES[biome] ?? []).map(loadSkin));
   const names = BIOME_ZONES[biome] ?? [];
   zoneSkins = [];
@@ -271,6 +274,8 @@ export interface SceneryPlacement {
   obj?: boolean;
   /** Frame lives in the Wave 2 props atlas (`public/props-wave2/`). */
   wave2?: boolean;
+  /** Draw scale of a terrain-atlas frame (default 1); x/y/w/h already include it. */
+  s?: number;
   x: number;
   y: number;
   w: number;
@@ -298,8 +303,13 @@ export function sceneryPlacement(map: GameMap, o: MapObject): SceneryPlacement |
     name = `house/${terrainVariant(o.x, o.y, o.kind, 2)}`;
   } else return null;
   const f = TERRAIN_SHEET.frames[name];
-  return { frame: name, x: o.x * TILE - f.anchor![0], y: o.y * TILE - f.anchor![1], w: f.w, h: f.h };
+  // Heroes 3 proportions: buildings and trees tower over the people walking past them (visual only).
+  const s = o.kind === ObjectKind.House ? HOUSE_SCALE : TREE_SCALE;
+  return { frame: name, s, x: o.x * TILE - f.anchor![0] * s, y: o.y * TILE - f.anchor![1] * s, w: f.w * s, h: f.h * s };
 }
+
+const HOUSE_SCALE = 1.6;
+const TREE_SCALE = 1.3;
 
 /** Prepare once per map, without sorting/mutating the gameplay object array. */
 export function prepareScenery(map: GameMap): SceneryPlacement[] {
@@ -502,7 +512,8 @@ export function paintTerrainChunk(
       const kind = map.terrain[i];
       const px = tx * TILE;
       const py = ty * TILE;
-      if (mainSkin && kind === Terrain.Dirt) g.drawImage(mainSkin, terrainVariant(x, y, kind) * 32, 0, 32, 32, px, py, TILE, TILE);
+      const skinGround = mainSkin && (kind === Terrain.Dirt || (kind === Terrain.Grass && skinCoversGrass));
+      if (mainSkin && skinGround) g.drawImage(mainSkin, terrainVariant(x, y, kind) * 32, 0, 32, 32, px, py, TILE, TILE);
       else draw(g, art, `${NAMES[kind]}/${terrainVariant(x, y, kind)}`, px, py);
       for (let side = 0; side < 4; side++) {
         const next = terrainEdge(map, x, y, side);
@@ -513,6 +524,7 @@ export function paintTerrainChunk(
       // Vibrant HOMM III color balance: emerald grass, warm sunlit trails, deep sapphire water, murky marsh
       switch (kind) {
         case Terrain.Grass:
+          if (skinCoversGrass && mainSkin) break; // ash ground: no green wash
           g.fillStyle = 'rgba(35, 175, 55, 0.08)';
           g.fillRect(px, py, TILE, TILE);
           break;
@@ -530,7 +542,7 @@ export function paintTerrainChunk(
           break;
       }
       const zoneMix = kind === Terrain.Water || kind === Terrain.Rock ? 0 : paintZones(g, map, x, y, px, py);
-      if (zoneMix < 0.5) paintDecals(g, kind, x, y, px, py);
+      if (zoneMix < 0.5 && !(skinCoversGrass && kind === Terrain.Grass)) paintDecals(g, kind, x, y, px, py);
       // Preserve map slope lighting and height brightening; all applied at bake time.
       paintSmoothLight(g, map, x, y, px, py);
       if (map.height[i]) {
@@ -559,6 +571,9 @@ export function paintTerrainChunk(
     } else if (p.obj) {
       const f = objSheet.frames[p.frame as keyof typeof objSheet.frames];
       if (objImage) g.drawImage(objImage, f.x, f.y, f.w, f.h, x, y, f.w, f.h);
+    } else if (p.s && p.s !== 1) {
+      const f = TERRAIN_SHEET.frames[p.frame];
+      g.drawImage(art, f.x, f.y, f.w, f.h, x, y, p.w, p.h);
     } else draw(g, art, p.frame, x, y);
   }
   g.restore();
