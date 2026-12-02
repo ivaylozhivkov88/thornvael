@@ -2607,7 +2607,7 @@ export function buildWikiData() {
       extra: [['Secret', a.secret ? 'Yes' : 'No']],
     })),
     ...['achievements-4', 'kill-achievements', 'achievement-triggers-2'].flatMap((f) =>
-      (readJson(`public/data/content/${f}.json`, []) || []).filter((a) => a && a.id).map((a) => ({
+      (readJson(`public/data/content/${f}.json`, []) || []).filter((a) => a && a.id && a.name).map((a) => ({
         id: a.id,
         title: a.name,
         desc: a.desc,
