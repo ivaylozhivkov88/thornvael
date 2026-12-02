@@ -107,6 +107,14 @@ const WAVE2_ZONE_DECOR: Record<string, string[]> = {
   snow: ['props/fence-wood', 'flora/driftwood', 'props/signpost'],
 };
 let zoneSeed = 0;
+let themeBiome = '';
+/** Hand-authored maps place plain trees; these biomes swap in matching bare/palm trees (visual only). */
+const BIOME_TREE_FRAMES: Record<string, readonly string[]> = {
+  desert: ['desert/palm-a', 'desert/palm-b', 'desert/dead'],
+  oasis: ['desert/palm-a', 'desert/palm-b'],
+  crypt: ['volcanic/dead-a', 'volcanic/dead-b', 'desert/dead'],
+  volcanic: ['volcanic/dead-a', 'volcanic/dead-b'],
+};
 let themeRegions: readonly Region[] = [];
 
 function loadSkin(name: string): Promise<HTMLImageElement | null> {
@@ -126,6 +134,7 @@ function loadSkin(name: string): Promise<HTMLImageElement | null> {
 /** Load the biome skin and its zone skins. Call before the renderer bakes chunks. */
 export async function setTerrainTheme(biome: string, seed: number, regions: readonly Region[] = []): Promise<void> {
   zoneSeed = seed >>> 0;
+  themeBiome = biome;
   themeRegions = regions;
   const main = BIOME_SKINS[biome];
   mainSkin = main ? await loadSkin(main) : null;
@@ -297,6 +306,14 @@ export function sceneryPlacement(map: GameMap, o: MapObject): SceneryPlacement |
   }
   let name: string;
   if (o.kind === ObjectKind.Tree) {
+    const biomeFrames = BIOME_TREE_FRAMES[themeBiome];
+    if (biomeFrames && map.terrain[o.y * map.w + o.x] !== Terrain.Marsh) {
+      const frame = biomeFrames[terrainVariant(o.x, o.y, o.kind, biomeFrames.length)];
+      const f = objSheet.frames[frame as keyof typeof objSheet.frames];
+      if (f) {
+        return { frame, obj: true, s: TREE_SCALE, x: o.x * TILE - f.anchor[0] * TREE_SCALE, y: o.y * TILE - f.anchor[1] * TREE_SCALE, w: f.w * TREE_SCALE, h: f.h * TREE_SCALE };
+      }
+    }
     const marsh = map.terrain[o.y * map.w + o.x] === Terrain.Marsh;
     name = `tree/${marsh ? 2 : terrainVariant(o.x, o.y, o.kind, 2)}`;
   } else if (o.kind === ObjectKind.House) {
@@ -570,7 +587,7 @@ export function paintTerrainChunk(
       if (propsWave2Img && f) g.drawImage(propsWave2Img, f.x, f.y, f.w, f.h, x, y, f.w, f.h);
     } else if (p.obj) {
       const f = objSheet.frames[p.frame as keyof typeof objSheet.frames];
-      if (objImage) g.drawImage(objImage, f.x, f.y, f.w, f.h, x, y, f.w, f.h);
+      if (objImage) g.drawImage(objImage, f.x, f.y, f.w, f.h, x, y, p.w, p.h);
     } else if (p.s && p.s !== 1) {
       const f = TERRAIN_SHEET.frames[p.frame];
       g.drawImage(art, f.x, f.y, f.w, f.h, x, y, p.w, p.h);

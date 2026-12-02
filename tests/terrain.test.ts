@@ -17,8 +17,7 @@ function canvas() {
     imageSmoothingEnabled: true, globalCompositeOperation: 'source-over', fillStyle: '',
     save: vi.fn(), restore: vi.fn(),
     drawImage(_image: unknown, sx: number, sy: number, w: number, h: number, x: number, y: number, dw: number, dh: number) {
-      expect([dw, dh]).toEqual([w, h]);
-      draws.push({ sx, sy, w, h, x, y });
+      draws.push({ sx, sy, w: dw, h: dh, x, y });
     },
     fillRect(x: number, y: number, w: number, h: number) {
       fills.push({ style: this.fillStyle, op: this.globalCompositeOperation, x, y, w, h });
@@ -106,7 +105,7 @@ describe('procedural terrain contract', () => {
       for (const cy of [0, 1]) for (const cx of [0, 1]) {
         const c = canvas();
         paintTerrainChunk(c.g, m, cx, cy, image, scenery);
-        const object = c.draws.filter((d) => d.sx === f.x && d.sy === f.y && d.w === f.w && d.h === f.h);
+        const object = c.draws.filter((d) => d.sx === f.x && d.sy === f.y && d.w === p.w && d.h === p.h);
         expect(object).toHaveLength(1);
         expect([object[0].x + cx * 512, object[0].y + cy * 512]).toEqual([p.x, p.y]);
       }
