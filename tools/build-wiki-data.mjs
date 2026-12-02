@@ -58,7 +58,29 @@ const readJson = (rel, fallback = null) => {
     return fallback;
   }
 };
-const has = (rel) => existsSync(P('public', rel));
+const BAD_ICONS = new Set(readJson('src/data/bad-itemicons.json', []));
+const has = (rel) => {
+  const m = /^itemicons\/(.+)\.png$/.exec(rel);
+  if (m && BAD_ICONS.has(m[1])) return false;
+  return existsSync(P('public', rel));
+};
+const sharedFor = (name) => {
+  const l = String(name).toLowerCase();
+  const t = [
+    [/crossbow|arbalest/, 'crossbow'], [/bow|bough|yew/, 'bow'], [/axe|cleaver|halberd|voulge/, 'axe'],
+    [/hammer|maul/, 'hammer'], [/mace|club|bludgeon|truncheon|morning|flail|scepter/, 'mace'],
+    [/dagger|dirk|stiletto|kriss|kris|knife|needle/, 'dagger'], [/claymore|zweihander|flamberge|greatsword/, 'greatsword'],
+    [/sword|blade|sabre|estoc|edge|spatha/, 'sword-long'], [/wand|rod|pointer/, 'wand'], [/staff|crozier/, 'staff'],
+    [/shield|pavise|targe|bulwark|aegis|buckler/, 'shield'], [/cowl|hood|veil|mask|wimple/, 'hood'],
+    [/hat|cap|circlet|crown|diadem|coronet/, 'hat'], [/helm|basinet|armet|coif|visor/, 'helm'],
+    [/robe|habit|cassock|mantle|vestment|shroud/, 'robe'], [/jerkin|doublet|brigandine|leather/, 'armor-light'],
+    [/plate|mail|cuirass|armor|coat|lamellar/, 'armor'], [/boots|greaves|treads|striders|sabatons|waders|clogs|slippers/, 'boots'],
+    [/gloves|gauntlet|grips|wraps|bracers|cuffs|knuckle/, 'gloves'], [/ring|signet|band|seal/, 'ring'],
+    [/amulet|locket|pendant|medallion|talisman|necklace/, 'amulet'],
+  ];
+  for (const [re, n] of t) if (re.test(l)) return `itemicons/sh-${n}.png`;
+  return 'itemicons/sh-charm.png';
+};
 const slug = (s) =>
   String(s)
     .toLowerCase()
@@ -343,8 +365,10 @@ function achievementAssetFor(a) {
 
 export function buildWikiData() {
   const missing = []; // { id, type, where }
+  const SHARED_BY_TYPE = { gem: 'itemicons/sh-charm.png', set: 'itemicons/sh-armor.png', skill: 'itemicons/sh-material.png' };
   function pic(type, id, where, ...candidates) {
     for (const c of candidates) if (c && has(c)) return { src: c };
+    if (SHARED_BY_TYPE[type] && has(SHARED_BY_TYPE[type])) return { src: SHARED_BY_TYPE[type] };
     missing.push({ id, type, where });
     return null;
   }
@@ -796,6 +820,7 @@ export function buildWikiData() {
       ...extraSlugs.filter(Boolean).map((s) => `itemicons/${s}.png`),
       `itemicons/${slug(name)}.png`,
       ...(String(name).startsWith('Scroll of ') ? ['itemicons/scroll-of-marrow-dart.png'] : []),
+      sharedFor(name),
     );
 
   const SIM_BASE_ICON = {

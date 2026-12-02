@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 288675516,
+ "total": 289025371,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -11297,51 +11297,99 @@
   },
   {
    "path": "itemicons/sh-amulet.png",
-   "size": 8701
+   "size": 21041
+  },
+  {
+   "path": "itemicons/sh-armor-light.png",
+   "size": 25225
+  },
+  {
+   "path": "itemicons/sh-armor.png",
+   "size": 28483
   },
   {
    "path": "itemicons/sh-axe.png",
-   "size": 5778
+   "size": 14557
   },
   {
    "path": "itemicons/sh-boots.png",
-   "size": 7610
+   "size": 30606
   },
   {
    "path": "itemicons/sh-bow.png",
-   "size": 7694
+   "size": 13242
+  },
+  {
+   "path": "itemicons/sh-charm.png",
+   "size": 23695
+  },
+  {
+   "path": "itemicons/sh-crossbow.png",
+   "size": 19160
   },
   {
    "path": "itemicons/sh-dagger.png",
-   "size": 4106
+   "size": 4741
   },
   {
    "path": "itemicons/sh-gloves.png",
-   "size": 7219
+   "size": 18316
+  },
+  {
+   "path": "itemicons/sh-greatsword.png",
+   "size": 7338
+  },
+  {
+   "path": "itemicons/sh-hammer.png",
+   "size": 15047
+  },
+  {
+   "path": "itemicons/sh-hat.png",
+   "size": 18380
   },
   {
    "path": "itemicons/sh-helm.png",
-   "size": 9847
+   "size": 19593
+  },
+  {
+   "path": "itemicons/sh-hood.png",
+   "size": 24179
+  },
+  {
+   "path": "itemicons/sh-knuckles.png",
+   "size": 23818
   },
   {
    "path": "itemicons/sh-mace.png",
-   "size": 3868
+   "size": 14013
   },
   {
    "path": "itemicons/sh-material.png",
    "size": 11073
   },
   {
+   "path": "itemicons/sh-ring.png",
+   "size": 22859
+  },
+  {
+   "path": "itemicons/sh-robe.png",
+   "size": 19708
+  },
+  {
    "path": "itemicons/sh-shield.png",
-   "size": 10069
+   "size": 25265
   },
   {
    "path": "itemicons/sh-staff.png",
-   "size": 2841
+   "size": 11917
   },
   {
    "path": "itemicons/sh-sword-long.png",
-   "size": 3427
+   "size": 11885
+  },
+  {
+   "path": "itemicons/sh-wand.png",
+   "size": 7947
   },
   {
    "path": "itemicons/shadow-dirk.png",

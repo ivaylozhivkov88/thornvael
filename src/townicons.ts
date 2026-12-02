@@ -1,4 +1,8 @@
 import { CLS_MAGE, Ik, ITEMS, getItemDef, ItemDef, Slot } from './sim/items';
+import { iconForItemDef } from './codex';
+import badItemIcons from './data/bad-itemicons.json';
+
+const BAD_ICONS = new Set<string>(badItemIcons);
 import { SPELLS } from './sim/spelldata';
 import { getRarityBadge, loadUxSettings, type ItemRarityTier } from './ui-extra/settings-panel';
 
@@ -331,14 +335,20 @@ export function itemIconEl(itemOrId: number | ItemDef): HTMLElement | SVGSVGElem
   img.loading = 'lazy';
   img.decoding = 'async';
   img.style.pointerEvents = 'none';
-  img.src = `${base}itemicons/${slug}.png`;
-
-  const baseSlug = fallbackBaseItemSlug(def);
+  const baseSlug0 = fallbackBaseItemSlug(def);
+  const baseSlug = baseSlug0 && !BAD_ICONS.has(baseSlug0) ? baseSlug0 : null;
+  img.src = BAD_ICONS.has(slug) ? `${base}${iconForItemDef(def)}` : `${base}itemicons/${slug}.png`;
   let triedBase = false;
+  let triedShared = false;
   img.onerror = () => {
     if (!triedBase && baseSlug && baseSlug !== slug) {
       triedBase = true;
       img.src = `${base}itemicons/${baseSlug}.png`;
+      return;
+    }
+    if (!triedShared) {
+      triedShared = true;
+      img.src = `${base}${iconForItemDef(def)}`;
       return;
     }
     img.onerror = null;

@@ -1,4 +1,5 @@
 import ownItemIcons from './own-item-icons.json';
+import badItemIcons from './data/bad-itemicons.json';
 import uniques1 from '../public/data/content/uniques.json' with { type: 'json' };
 import uniques2 from '../public/data/content/uniques-2.json' with { type: 'json' };
 import uniques3 from '../public/data/content/uniques-3.json' with { type: 'json' };
@@ -150,7 +151,8 @@ const BESPOKE_UNIQUE_ICONS = new Set([
   'uniq-ashkarath-crown-shard',
 ]);
 
-const OWN_ICONS = new Set<string>(ownItemIcons);
+const BAD_ICONS = new Set<string>(badItemIcons);
+const OWN_ICONS = new Set<string>(ownItemIcons.filter((x) => !BAD_ICONS.has(x)));
 
 /** The item's own drawn icon when there is one, otherwise the given fallback. */
 function ownIcon(name: string, fallback: string): string {
@@ -158,45 +160,40 @@ function ownIcon(name: string, fallback: string): string {
   return OWN_ICONS.has(own) ? `itemicons/${own}.png` : fallback;
 }
 
-function iconForItemDef(def: ItemDef): string {
+export function iconForItemDef(def: ItemDef): string {
   const lower = def.name.toLowerCase();
+  const sh = (n: string) => `itemicons/sh-${n}.png`;
   switch (def.slot) {
     case Slot.Weapon:
-      if (def.cls === CLS_MAGE) {
-        return lower.includes('wand') ? 'itemicons/willow-wand.png' : 'itemicons/ash-staff.png';
-      }
-      if (lower.includes('bow') || lower.includes('bough') || lower.includes('arbalest')) {
-        return 'itemicons/ash-shortbow.png';
-      }
-      if (lower.includes('axe') || lower.includes('cleaver')) {
-        return 'itemicons/bearded-battleaxe.png';
-      }
-      if (lower.includes('hammer') || lower.includes('maul') || lower.includes('cudgel')) {
-        return 'itemicons/steel-warhammer.png';
-      }
-      return 'itemicons/steel-sword.png';
+      if (def.cls === CLS_MAGE) return sh(lower.includes('wand') ? 'wand' : 'staff');
+      if (/crossbow|arbalest|prod/.test(lower)) return sh('crossbow');
+      if (/bow|bough/.test(lower)) return sh('bow');
+      if (/axe|cleaver|halberd|voulge/.test(lower)) return sh('axe');
+      if (/hammer|maul/.test(lower)) return sh('hammer');
+      if (/mace|club|bludgeon|truncheon|pernach|morningstar|morning star|pillar|bec|flail/.test(lower)) return sh('mace');
+      if (/dagger|dirk|stiletto|poignard|misericorde|kriss|kris|rondel|main-gauche|knife/.test(lower)) return sh('dagger');
+      if (/claymore|zweihander|flamberge|greatsword|two-handed/.test(lower)) return sh('greatsword');
+      return sh('sword-long');
     case Slot.Shield:
-      return def.cls === CLS_MAGE ? 'itemicons/novice-glass-focus.png' : 'itemicons/tower-shield.png';
+      return sh('shield');
     case Slot.Helm:
-      if (lower.includes('crown') || lower.includes('diadem') || lower.includes('circlet')) {
-        return 'itemicons/archmage-diadem.png';
-      }
-      if (lower.includes('cowl') || lower.includes('hood')) {
-        return 'itemicons/sage-cowl.png';
-      }
-      return def.cls === CLS_MAGE ? 'itemicons/scholar-hat.png' : 'itemicons/iron-helm.png';
+      if (/cowl|hood|veil|mask|wimple/.test(lower)) return sh('hood');
+      if (/hat|cap|circlet|crown|diadem/.test(lower) || def.cls === CLS_MAGE) return sh('hat');
+      return sh('helm');
     case Slot.Armor:
-      return def.cls === CLS_MAGE ? 'itemicons/mage-robe.png' : 'itemicons/chain-mail.png';
+      if (def.cls === CLS_MAGE || /robe|habit|cassock|mantle|vestment/.test(lower)) return sh('robe');
+      if (/jerkin|doublet|leather|quilted|brigandine/.test(lower)) return sh('armor-light');
+      return sh('armor');
     case Slot.Boots:
-      return 'itemicons/leather-boots.png';
+      return sh('boots');
     case Slot.Ring:
-      return 'itemicons/ring-of-might.png';
+      return sh('ring');
     case Slot.Amulet:
-      return 'itemicons/ward-charm.png';
+      return sh('amulet');
     case Slot.Gloves:
-      return def.cls === CLS_MAGE ? 'itemicons/silk-gloves.png' : 'itemicons/leather-gloves.png';
+      return sh('gloves');
     default:
-      return 'itemicons/ward-charm.png';
+      return sh('charm');
   }
 }
 
