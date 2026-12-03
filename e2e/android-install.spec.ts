@@ -17,7 +17,7 @@ for (const viewport of [{ width: 844, height: 390 }, { width: 1180, height: 820 
     test.use({ viewport, hasTouch: true });
     test('one-shot prompt, busy choice, fallback, display mode and appinstalled', async ({ page }) => {
       const errors: string[] = [];
-      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('pageerror', (error) => errors.push(error.stack ?? error.message));
       await page.addInitScript(() => {
         const original = window.matchMedia.bind(window);
         const media = Object.assign(new EventTarget(), { matches: false });

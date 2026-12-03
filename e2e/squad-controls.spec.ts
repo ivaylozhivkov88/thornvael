@@ -129,7 +129,10 @@ const pageErrors = new WeakMap<Page, string[]>();
 test.beforeEach(({ page }) => {
   const errors: string[] = [];
   pageErrors.set(page, errors);
-  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(`${error.name}: ${error.message}\n${error.stack ?? ''}`));
+  page.on('console', (message) => {
+    if (message.type() === 'error') console.error(`[browser console] ${message.text()}`);
+  });
 });
 test.afterEach(({ page }) => { expect(pageErrors.get(page)).toEqual([]); });
 test('selection clicks replace, Shift toggles, empty ground preserves or clears without orders', async ({ page }) => {

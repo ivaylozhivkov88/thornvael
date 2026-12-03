@@ -4,6 +4,23 @@ import { loadAchievements as loadAchievementsPack } from './data/text/index';
 // UI-only; never touches the sim.
 type Trig = { id: string; type: string; args: Record<string, unknown>; name?: string; desc?: string };
 type Def = { id: string; name?: string; desc?: string; description?: string };
+const TRIGGER_TYPES = new Set([
+  'kills_total', 'merc_hired', 'flawless_mission', 'hero_level', 'gold_held',
+  'mission_won', 'act_done', 'family_kills', 'boss_kill', 'win_gold_zero', 'campaign_done',
+]);
+
+/** Ignore unrelated or malformed records in the generated content batches. */
+export function isSupportedAchievementTrigger(value: unknown): value is Trig {
+  if (!value || typeof value !== 'object') return false;
+  const trigger = value as Partial<Trig>;
+  return typeof trigger.id === 'string'
+    && typeof trigger.type === 'string'
+    && TRIGGER_TYPES.has(trigger.type)
+    && Boolean(trigger.args)
+    && typeof trigger.args === 'object'
+    && !Array.isArray(trigger.args);
+}
+
 interface Stats { kills: number; hired: number; flawless: number; won: string[]; acts: number[]; maxLevel: number; maxGold: number; done: string[]; unlocked: string[]; fam: Record<string, number>; bosses: string[]; }
 const KEY = 'thornvael.achievements.v1';
 let stats: Stats = { kills: 0, hired: 0, flawless: 0, won: [], acts: [], maxLevel: 0, maxGold: 0, done: [], unlocked: [], fam: {}, bosses: [] };
@@ -21,7 +38,7 @@ export async function loadAchievements(toast: (m: string) => void): Promise<void
   const base = `${import.meta.env.BASE_URL}data/content/`;
   const get = async (f: string): Promise<unknown> => { try { const r = await fetch(base + f); return r.ok ? await r.json() : null; } catch { return null; } };
   const t = (await get('achievement-triggers.json')) as { triggers?: Trig[] } | null;
-  trigs = t?.triggers?.filter((x) => x.type !== 'unsupported') ?? [];
+  trigs = t?.triggers?.filter(isSupportedAchievementTrigger) ?? [];
   const ro = (await get('mission-rosters.json')) as { mission_rosters?: { mission: string; boss: string | null }[] } | null;
   for (const r of ro?.mission_rosters ?? []) if (r.boss) rosterBoss[r.mission] = r.boss;
   for (const f of ['achievements', 'achievements-2', 'achievements-3']) {
@@ -34,7 +51,7 @@ export async function loadAchievements(toast: (m: string) => void): Promise<void
     const a = (await get(`${f}.json`)) as (Trig & Def)[] | null;
     if (!Array.isArray(a)) continue;
     for (const d of a) {
-      if (!d?.id || seen0.has(d.id) || defs.has(d.id) || d.type === 'unsupported') continue;
+      if (!isSupportedAchievementTrigger(d) || seen0.has(d.id) || defs.has(d.id)) continue;
       defs.set(d.id, { id: d.id, name: d.name, desc: d.desc });
       trigs.push(d);
       seen0.add(d.id);

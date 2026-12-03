@@ -14,7 +14,7 @@ declare global {
 for (const name of ['ford', 'market', 'fen', 'ravenwatch', 'sanctum']) {
   test(`mission ${name} opens and ticks`, async ({ page }) => {
     const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => errors.push(e.stack ?? e.message));
     await page.goto(`/thornvael/?mission=${name}&hero=warrior,m,medium`);
     await page.waitForFunction(() => window.__game);
     const dialogue = page.locator('#gothic-dialogue');
