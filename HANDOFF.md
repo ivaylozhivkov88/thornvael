@@ -146,3 +146,65 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - [x] 6 villager variants in `public/townnpcs/` atlas (tools/gen-new-art-packs.py `build_townnpcs` only; other packs untouched), atlas fallback wired in `src/render/atlas-overlays.ts`.
 - [x] Portraits `public/townart/portraits/npc-vaelen-arcanist.jpg`, `npc-vaelen-siege-commander.jpg` (Canva, soft: 150x199 source upscaled). assets.json updated by targeted merge.
 - [ ] Open: Marlow/Edda/Dunstan portraits, 16-dir villager unit art (Blender off-limits), doll layers for new items, voice clips for new NPC lines, hi-res Vaelen portraits.
+
+## Входящи задачи
+- [ ] 2026-12-02 · Rendering upgrade (.planning/RENDER-UPGRADE-PLAN.md): стъпка 1 (vignette + гладък fog) готова в render.ts; следват 2 сенки/AO, 3 преходи, 4 декали+клътър, 5 Y-sort (high/medium) · висок
+
+## Handoff 2026-12-03 — BAD икони + wiki deploy
+**Свършено (комити в `codex/release-plan`, пушнати в main):** `f13788f` BAD икони скрити в играта и wiki, одобрени `sh-*` икони като резерва · `2eb68a4` assets.json provenance за 796 Kokoro клипа + `sh-*` · `7cc0364` wiki: пропуснати безименни achievements (0 placeholders, 2378 записа) · `b4f3f32` `chapter1-manifest.json` размери = комитнатите портрети · `29f7b59` terrain: scenery scaled + тест.
+**Deploy:** `build` (check:repo + unit тестове) ЗЕЛЕН. Run `46920917541` първоначално имаше 44 e2e failures и пропуснат deploy; първопричината е описана и поправена в handoff секцията по-долу. Живият wiki не е обновен от този run. CI Biome има 2× `useButtonType` в `tools/review-act1.html` (не е причина за e2e провала).
+**Следва:** 1) прегледай описаната поправка и пусни пълната E2E suite; 2) изолирай/поправи други останали failures без да отслабваш тестовете; 3) след зелена suite остави GitHub Actions Deploy да мине и чак тогава провери живото wiki; 4) поправи `type="button"` в `tools/review-act1.html` отделно.
+**Некомитнато (чужда работа, не комитвай без „да“):** `.gitignore`, `public/townart/portrait-{archer,necromancer}-{f,m}.png`, `src/render.ts`, `tools/review-act1.html`, `HANDOFF.md`, много untracked. `.planning/review-act1/*-sheet.png` НЕ комитвай (чупят check:repo).
+**Още BAD категории, нерешени (само по искане):** 196 SFX, 11 спрайта, 9 boss-intro гласа, музика/ambience, 2 necromancer портрета, 1 town NPC sheet.
+**Стоящи:** render-upgrade стъпки 2-5 (`.planning/RENDER-UPGRADE-PLAN.md`; въпроси: светлина NW, Y-sort само desktop?), paperdoll преглед, невалиден `gemini-code-1794990382554.json`, спри preview сървър `7a9328fa-0548-41f0-b34f-9f0d535ca459`.
+
+## E2E runtime грешка — root cause, fix и handoff за Claude Code (2026-12-03)
+> Историческият checkpoint от първоначалното разследване; текущите проверки и deploy статус са в последната секция на този файл.
+- Източник: `C:\Users\SD\Downloads\e2e-full.log`, GitHub Actions run `46920917541`, job `143603631271`: 44 failed / 30 passed.
+- Потвърдена грешка: `TypeError: Cannot read properties of undefined (reading 'n')`. Source map преведе minified stack до `src/achievements.ts:74` (`t.args.n`), извикано от `achLevel()` при `updateStats()` в `src/main.ts`.
+- Точна причина: loader-ът на achievements приемаше всеки запис с `id` от `achievement-triggers-2.json` като trigger. Този файл съдържа и несвързани codex/side-quest записи (например `cdx-m25`, `sq-m07-frozen-survey`) без `type`/`args`. `check()` стигаше до такъв запис и хвърляше при `t.args.n`; последвалите липсващи UI/tick и town failures бяха каскада от runtime exception-а.
+- Поправка в `src/achievements.ts`: добавен е `isSupportedAchievementTrigger()`; primary и secondary batch-ууд приемат само известни runtime trigger types с валиден `args` object. Неподходящите content записи се пропускат.
+- Регресия: `tests/achievement-triggers.test.ts` проверява валиден trigger и отхвърля реалните codex/quest записи. `e2e/android-install.spec.ts` и mission smoke tests пазят stack trace за бъдещи browser errors.
+- Проверено след поправката: `npm run typecheck` успешно; `npx vitest run tests/achievement-triggers.test.ts` — 2/2; `npm run build` успешно; mission Ford — 1/1; всички mission smoke — 5/5; install/audio (`--grep=one-shot`) — 3/3; преди това падналият town test — 1/1.
+- Към момента на този checkpoint ПЪЛНАТА 74-test E2E suite и новият GitHub Actions run още не бяха проверени. Актуалните резултати са записани в секцията по-долу.
+- Windows Playwright: browser-ът е инсталиран в `%LOCALAPPDATA%\ms-playwright`, затова преди E2E задай `$env:PLAYWRIGHT_BROWSERS_PATH="$env:LOCALAPPDATA\ms-playwright"`. В Codex sandbox може да е нужно E2E да работи извън sandbox, защото loopback връзката Playwright ↔ Vite preview се блокира.
+
+### Готов prompt за Claude Code
+```text
+Продължи работата по e2e deploy failure в game/. Прочети HANDOFF.md, секцията “E2E runtime грешка — root cause, fix и handoff за Claude Code”.
+
+Установената първопричина вече е поправена: achievement-triggers-2.json съдържа несвързани codex/side-quest записи; src/achievements.ts ги приемаше за achievement triggers само по id и после check() хвърляше при t.args.n. Loader-ът вече валидира известни trigger types и args; tests/achievement-triggers.test.ts покрива дефекта.
+
+Задача:
+1. Прегледай текущия diff преди редакции. Работното дърво има други незакомитнати промени и нови item icon assets; запази ги и не ги включвай в този фикс.
+2. Провери точково src/achievements.ts, tests/achievement-triggers.test.ts и променените pageerror listeners.
+3. Пусни typecheck, targeted unit test, build и пълната e2e suite последователно. В PowerShell за Playwright задай: $env:PLAYWRIGHT_BROWSERS_PATH="$env:LOCALAPPDATA\ms-playwright". Ако sandbox блокира localhost preview, изпълни E2E с разрешен local loopback.
+4. Не премахвай assertions, retries, error listeners или failing tests, за да направиш suite зелена. Ако други тестове паднат, запази първия error.stack, изолирай причината и поправи кода.
+5. Не пиши, че Deploy/wiki са готови преди новия GitHub Actions run да покаже e2e и deploy зелени.
+6. Не stage-вай, commit-вай или push-вай несвързани промени. Преди commit/push провери branch и staged diff, stage-вай само файловете от този fix, после докладвай commit SHA и CI run.
+```
+
+## РЕШЕНО: червен Deploy e2e (2026-12-03, commit 33cb50c)
+Причини: (1) `achievement-triggers-2.json` съдържа записи без type/args, loader-ът ги приемаше по id → TypeError в check() → 44 паднали e2e; (2) desktop override в `townstyle.css` разваляше 4:3 на сцената в магазина.
+Проверка: локален пълен E2E 74/74. CI/Deploy run 47068412786: build, e2e и deploy зелени (2026-12-03).
+
+### Правила (за всеки AI/сесия по проекта)
+- [ ] При червен тест/CI: първо вземи първия `error.stack` от лога; без предположения. `pageerror` listener-ите записват stack.
+- [ ] Loader на JSON данни валидира формата (type, args), не само id; нов data файл = тест за невалиден запис.
+- [ ] Преди push: `npm run typecheck`, unit тестове и ПЪЛЕН `npm run e2e`; не само „свързаните“.
+- [ ] Проверявай в чист worktree (HEAD + само своите файлове), за да съвпада с CI.
+- [ ] CSS промени по градските екрани → задължително town e2e.
+- [ ] Не махай/отслабвай assertions, retries или тестове за зелен резултат.
+- [ ] „Готово/качено“ се казва само след зелен GitHub Actions run (e2e + deploy). В handoff отделяй проверено от непроверено.
+
+## Предаване към Codex (2026-12-03)
+- `main` = origin/main = `33cb50c`; Deploy зелен; live: https://ivaylozhivkov88.github.io/thornvael/wiki.html (секциите/иконите не са прегледани ръчно).
+- Незакомитнати (не са live): .gitignore, HANDOFF.md, assets.json, public/chapter1-manifest.json, portraits, src/codex.ts, src/render.ts, src/townicons.ts, src/wiki/data/*, tools/build-wiki-data.mjs, tools/review-act1.html + нови item икони. Прегледай diff-а преди commit; `.planning/review-act1/*-sheet.png` не се комитват.
+- Отворено: останалите BAD категории, render-upgrade стъпки 2-5, paperdoll преглед, невалиден gemini-code-1794990382554.json, 2 Biome useButtonType грешки в tools/review-act1.html (CI workflow).
+- Правилата в секция „РЕШЕНО: червен Deploy e2e“ важат.
+
+## Проверка на wiki и генерираните item икони (2026-12-03)
+- Оригиналните 62 генерирани PNG са преместени от `D:\downloads\tvitems-1125` в `tools/source-item-icons/tvitems-1125`; `assets.json` регистрира оригиналите и обработаните копия. Повторната обработка: 36.9 MiB → 2.9 MiB; source set и `generated-item-icons.json` съвпадат точно (62/62, без липсващи/излишни). Контактният лист е визуално прегледан.
+- Локални проверки на тази ревизия: build PASS (3717 precache files, 292,086,150 bytes), typecheck PASS, validate PASS (112 quests / 219 dialogues), check:repo PASS (4873 files), check:atlases PASS, check:lore PASS, generated-item-icon tests PASS (4/4), unit PASS (187 files; 1305 passed, 1 skipped), full E2E PASS (75/75, 10.9m), Chromium smoke PASS (13/13), WebKit smoke при `CI=true` PASS (9 passed, 4 skipped).
+- Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
+- Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.

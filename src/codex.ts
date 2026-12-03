@@ -1,5 +1,6 @@
 import ownItemIcons from './own-item-icons.json';
 import badItemIcons from './data/bad-itemicons.json';
+import { generatedItemIcon } from './generated-item-icons';
 import uniques1 from '../public/data/content/uniques.json' with { type: 'json' };
 import uniques2 from '../public/data/content/uniques-2.json' with { type: 'json' };
 import uniques3 from '../public/data/content/uniques-3.json' with { type: 'json' };
@@ -160,13 +161,18 @@ function ownIcon(name: string, fallback: string): string {
   return OWN_ICONS.has(own) ? `itemicons/${own}.png` : fallback;
 }
 
+export function hasOwnItemIcon(name: string): boolean {
+  return OWN_ICONS.has(slugNoApos(name));
+}
+
 export function iconForItemDef(def: ItemDef): string {
   const lower = def.name.toLowerCase();
-  const sh = (n: string) => `itemicons/sh-${n}.png`;
+  const sh = (n: string) => generatedItemIcon(def.name, n, `itemicons/sh-${n}.png`);
   switch (def.slot) {
     case Slot.Weapon:
       if (def.cls === CLS_MAGE) return sh(lower.includes('wand') ? 'wand' : 'staff');
       if (/crossbow|arbalest|prod/.test(lower)) return sh('crossbow');
+      if (/spear|lance|pike/.test(lower)) return sh('spear');
       if (/bow|bough/.test(lower)) return sh('bow');
       if (/axe|cleaver|halberd|voulge/.test(lower)) return sh('axe');
       if (/hammer|maul/.test(lower)) return sh('hammer');

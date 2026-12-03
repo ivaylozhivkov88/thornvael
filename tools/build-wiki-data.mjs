@@ -59,6 +59,7 @@ const readJson = (rel, fallback = null) => {
   }
 };
 const BAD_ICONS = new Set(readJson('src/data/bad-itemicons.json', []));
+const GENERATED_ITEM_ICONS = readJson('src/data/generated-item-icons.json', { byName: {}, byCategory: {} });
 const has = (rel) => {
   const m = /^itemicons\/(.+)\.png$/.exec(rel);
   if (m && BAD_ICONS.has(m[1])) return false;
@@ -78,8 +79,15 @@ const sharedFor = (name) => {
     [/gloves|gauntlet|grips|wraps|bracers|cuffs|knuckle/, 'gloves'], [/ring|signet|band|seal/, 'ring'],
     [/amulet|locket|pendant|medallion|talisman|necklace/, 'amulet'],
   ];
-  for (const [re, n] of t) if (re.test(l)) return `itemicons/sh-${n}.png`;
-  return 'itemicons/sh-charm.png';
+  const category = t.find(([re]) => re.test(l))?.[1] ?? 'amulet';
+  const slugName = String(name).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const exact = GENERATED_ITEM_ICONS.byName?.[slugName];
+  if (exact) return `itemicons/${exact}`;
+  const pool = GENERATED_ITEM_ICONS.byCategory?.[category];
+  if (!pool?.length) return `itemicons/sh-${category}.png`;
+  let hash = 2166136261;
+  for (let i = 0; i < slugName.length; i++) hash = Math.imul(hash ^ slugName.charCodeAt(i), 16777619);
+  return `itemicons/${pool[(hash >>> 0) % pool.length]}`;
 };
 const slug = (s) =>
   String(s)
@@ -1252,6 +1260,7 @@ export function buildWikiData() {
         s.id,
         'infobox/icon',
         ...s.pieces.map((p) => `itemicons/${slug(p.name)}.png`),
+        ...s.pieces.map((p) => sharedFor(p.name)),
         ...s.pieces.map((p) => `itemicons/${slug(p.base)}.png`),
       ),
       infobox: [
@@ -1318,6 +1327,7 @@ export function buildWikiData() {
         id,
         'infobox/icon',
         ...s.pieces.map((p) => `itemicons/${slug(p.name)}.png`),
+        ...s.pieces.map((p) => sharedFor(p.name)),
         SIM_SET_ICON[s.id] ? `itemicons/${SIM_SET_ICON[s.id]}.png` : null,
         ...s.pieces.map((p) => `itemicons/${SET_SLOT_FALLBACK[SLOT_NAME[p.slot]] ?? 'iron-sword'}.png`),
       ),

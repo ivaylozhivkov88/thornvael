@@ -1,0 +1,188 @@
+{
+  "byName": {
+    "alder-plank-kite-shield": "tvitem-alder-plank-kite-shield.png",
+    "alder-vanguards-brigandine": "tvitem-alder-vanguards-brigandine.png",
+    "alder-vanguards-grips": "tvitem-alder-vanguards-grips.png",
+    "alder-vanguards-sallet": "tvitem-alder-vanguards-sallet.png",
+    "alder-vanguards-striders": "tvitem-alder-vanguards-striders.png",
+    "anvilmaw-riveted-gauntlets": "tvitem-anvilmaw-riveted-gauntlets.png",
+    "astral-sovereigns-diadem": "tvitem-astral-sovereigns-diadem.png",
+    "astral-sovereigns-eye": "tvitem-astral-sovereigns-eye.png",
+    "astral-sovereigns-handwraps": "tvitem-astral-sovereigns-handwraps.png",
+    "astral-sovereigns-robes": "tvitem-astral-sovereigns-robes.png",
+    "astral-sovereigns-spire": "tvitem-astral-sovereigns-spire.png",
+    "basalt-splitter-greaves": "tvitem-basalt-splitter-greaves.png",
+    "bog-tanned-leather-jerkin": "tvitem-bog-tanned-leather-jerkin.png",
+    "bog-tannin-linen-wraps": "tvitem-bog-tannin-linen-wraps.png",
+    "boots-of-the-mist-strider": "tvitem-boots-of-the-mist-strider.png",
+    "border-picket-broadsword": "tvitem-border-picket-broadsword.png",
+    "boreal-frost-weavers-band": "tvitem-boreal-frost-weavers-band.png",
+    "boreal-frost-weavers-circlet": "tvitem-boreal-frost-weavers-circlet.png",
+    "boreal-frost-weavers-robe": "tvitem-boreal-frost-weavers-robe.png",
+    "boreal-frost-weavers-wand": "tvitem-boreal-frost-weavers-wand.png",
+    "constellation-loomed-robe": "tvitem-constellation-loomed-robe.png",
+    "copper-threaded-scholar-hat": "tvitem-copper-threaded-scholar-hat.png",
+    "crown-forged-full-plate": "tvitem-crown-forged-full-plate.png",
+    "crown-forged-gauntlets": "tvitem-crown-forged-gauntlets.png",
+    "crown-forged-great-helm": "tvitem-crown-forged-great-helm.png",
+    "crown-forged-greatmaul": "tvitem-crown-forged-greatmaul.png",
+    "crown-forged-greaves": "tvitem-crown-forged-greaves.png",
+    "customs-tower-steel-arbalest": "tvitem-customs-tower-steel-arbalest.png",
+    "ditch-walker-kettle-helm": "tvitem-ditch-walker-kettle-helm.png",
+    "drowned-belfry-yew-wand": "tvitem-drowned-belfry-yew-wand.png",
+    "ember-weavers-focus": "tvitem-ember-weavers-focus.png",
+    "fissure-tempered-plate": "tvitem-fissure-tempered-plate.png",
+    "foundry-quenched-flamberge": "tvitem-foundry-quenched-flamberge.png",
+    "galvanic-assaying-staff": "tvitem-galvanic-assaying-staff.png",
+    "grip-of-the-night-hunter": "tvitem-grip-of-the-night-hunter.png",
+    "grounded-slate-wool-robe": "tvitem-grounded-slate-wool-robe.png",
+    "heart-of-cinders": "tvitem-heart-of-cinders.png",
+    "insulated-brass-eyelet-gloves": "tvitem-insulated-brass-eyelet-gloves.png",
+    "iron-wardens-greaves": "tvitem-iron-wardens-greaves.png",
+    "iron-wardens-hauberk": "tvitem-iron-wardens-hauberk.png",
+    "iron-wardens-tower": "tvitem-iron-wardens-tower.png",
+    "iron-wardens-visor": "tvitem-iron-wardens-visor.png",
+    "lime-dusted-burial-habit": "tvitem-lime-dusted-burial-habit.png",
+    "mica-layered-full-plate": "tvitem-mica-layered-full-plate.png",
+    "muster-roll-ring-mail": "tvitem-muster-roll-ring-mail.png",
+    "peat-stained-stalker-cowl": "tvitem-peat-stained-stalker-cowl.png",
+    "pre-schism-leyline-wand": "tvitem-pre-schism-leyline-wand.png",
+    "redmarsh-reavers-claws": "tvitem-redmarsh-reavers-claws.png",
+    "redmarsh-reavers-cleaver": "tvitem-redmarsh-reavers-cleaver.png",
+    "redmarsh-reavers-hauberk": "tvitem-redmarsh-reavers-hauberk.png",
+    "redmarsh-reavers-visage": "tvitem-redmarsh-reavers-visage.png",
+    "refracting-diamond-diadem": "tvitem-refracting-diamond-diadem.png",
+    "robe-of-the-blazing-core": "tvitem-robe-of-the-blazing-core.png",
+    "salt-cured-brigandine-coat": "tvitem-salt-cured-brigandine-coat.png",
+    "sedge-runner-deerhide-boots": "tvitem-sedge-runner-deerhide-boots.png",
+    "shadow-stalkers-cowl": "tvitem-shadow-stalkers-cowl.png",
+    "slag-quenched-warhammer": "tvitem-slag-quenched-warhammer.png",
+    "slag-scarred-citadel-aegis": "tvitem-slag-scarred-citadel-aegis.png",
+    "soot-blackened-dread-helm": "tvitem-soot-blackened-dread-helm.png",
+    "threshold-astral-walkers": "tvitem-threshold-astral-walkers.png",
+    "waxed-fen-yew-bow": "tvitem-waxed-fen-yew-bow.png",
+    "wormwood-filter-cowl": "tvitem-wormwood-filter-cowl.png"
+  },
+  "byCategory": {
+    "shield": [
+      "tvitem-alder-plank-kite-shield.png",
+      "tvitem-iron-wardens-tower.png",
+      "tvitem-slag-scarred-citadel-aegis.png"
+    ],
+    "armor-light": [
+      "tvitem-alder-vanguards-brigandine.png",
+      "tvitem-bog-tanned-leather-jerkin.png",
+      "tvitem-iron-wardens-hauberk.png",
+      "tvitem-redmarsh-reavers-hauberk.png",
+      "tvitem-salt-cured-brigandine-coat.png"
+    ],
+    "gloves": [
+      "tvitem-alder-vanguards-grips.png",
+      "tvitem-anvilmaw-riveted-gauntlets.png",
+      "tvitem-astral-sovereigns-handwraps.png",
+      "tvitem-bog-tannin-linen-wraps.png",
+      "tvitem-crown-forged-gauntlets.png",
+      "tvitem-insulated-brass-eyelet-gloves.png"
+    ],
+    "helm": [
+      "tvitem-alder-vanguards-sallet.png",
+      "tvitem-astral-sovereigns-diadem.png",
+      "tvitem-crown-forged-great-helm.png",
+      "tvitem-ditch-walker-kettle-helm.png",
+      "tvitem-refracting-diamond-diadem.png",
+      "tvitem-soot-blackened-dread-helm.png"
+    ],
+    "boots": [
+      "tvitem-alder-vanguards-striders.png",
+      "tvitem-boots-of-the-mist-strider.png",
+      "tvitem-sedge-runner-deerhide-boots.png"
+    ],
+    "crown": [
+      "tvitem-astral-sovereigns-diadem.png",
+      "tvitem-crown-forged-full-plate.png",
+      "tvitem-crown-forged-gauntlets.png",
+      "tvitem-crown-forged-great-helm.png",
+      "tvitem-crown-forged-greatmaul.png",
+      "tvitem-crown-forged-greaves.png",
+      "tvitem-refracting-diamond-diadem.png"
+    ],
+    "amulet": [
+      "tvitem-astral-sovereigns-eye.png",
+      "tvitem-ember-weavers-focus.png",
+      "tvitem-heart-of-cinders.png",
+      "tvitem-grip-of-the-night-hunter.png"
+    ],
+    "robe": [
+      "tvitem-astral-sovereigns-robes.png",
+      "tvitem-boreal-frost-weavers-robe.png",
+      "tvitem-constellation-loomed-robe.png",
+      "tvitem-grounded-slate-wool-robe.png",
+      "tvitem-lime-dusted-burial-habit.png",
+      "tvitem-robe-of-the-blazing-core.png"
+    ],
+    "staff": [
+      "tvitem-astral-sovereigns-spire.png",
+      "tvitem-galvanic-assaying-staff.png"
+    ],
+    "greatsword": [
+      "tvitem-border-picket-broadsword.png",
+      "tvitem-foundry-quenched-flamberge.png"
+    ],
+    "sword-long": [
+      "tvitem-border-picket-broadsword.png",
+      "tvitem-redmarsh-reavers-cleaver.png"
+    ],
+    "ring": [
+      "tvitem-boreal-frost-weavers-band.png"
+    ],
+    "hat": [
+      "tvitem-boreal-frost-weavers-circlet.png",
+      "tvitem-copper-threaded-scholar-hat.png"
+    ],
+    "wand": [
+      "tvitem-boreal-frost-weavers-wand.png",
+      "tvitem-drowned-belfry-yew-wand.png",
+      "tvitem-ember-weavers-focus.png",
+      "tvitem-pre-schism-leyline-wand.png"
+    ],
+    "armor": [
+      "tvitem-crown-forged-full-plate.png",
+      "tvitem-fissure-tempered-plate.png",
+      "tvitem-mica-layered-full-plate.png"
+    ],
+    "hammer": [
+      "tvitem-crown-forged-greatmaul.png",
+      "tvitem-slag-quenched-warhammer.png"
+    ],
+    "crossbow": [
+      "tvitem-customs-tower-steel-arbalest.png"
+    ],
+    "bow": [
+      "tvitem-waxed-fen-yew-bow.png"
+    ],
+    "hood": [
+      "tvitem-peat-stained-stalker-cowl.png",
+      "tvitem-redmarsh-reavers-visage.png",
+      "tvitem-shadow-stalkers-cowl.png",
+      "tvitem-wormwood-filter-cowl.png"
+    ],
+    "axe": [
+      "tvitem-redmarsh-reavers-cleaver.png"
+    ],
+    "mace": [
+      "tvitem-crown-forged-greatmaul.png",
+      "tvitem-slag-quenched-warhammer.png"
+    ],
+    "dagger": [
+      "tvitem-redmarsh-reavers-claws.png"
+    ],
+    "charm": [
+      "tvitem-astral-sovereigns-eye.png",
+      "tvitem-ember-weavers-focus.png",
+      "tvitem-heart-of-cinders.png"
+    ],
+    "spear": [
+      "tvitem-galvanic-assaying-staff.png"
+    ]
+  }
+}

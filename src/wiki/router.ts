@@ -1,4 +1,4 @@
-import { CAT_TO_TYPE } from './sections';
+import { CAT_TO_TYPE, TYPE_TO_CAT } from './sections';
 import type { WikiEntryType } from './types';
 
 export type WikiRoute =
@@ -6,6 +6,10 @@ export type WikiRoute =
   | { kind: 'search'; query: string }
   | { kind: 'category'; cat: string; entryType: WikiEntryType }
   | { kind: 'article'; entryType: WikiEntryType; id: string };
+
+export function articleHash(entryType: WikiEntryType, id: string): string {
+  return `#/${TYPE_TO_CAT[entryType]}/${encodeURIComponent(id)}`;
+}
 
 const ALIAS_CAT: Record<string, string> = {
   ...Object.fromEntries(Object.keys(CAT_TO_TYPE).map((c) => [c, c])),

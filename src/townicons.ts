@@ -1,5 +1,5 @@
 import { CLS_MAGE, Ik, ITEMS, getItemDef, ItemDef, Slot } from './sim/items';
-import { iconForItemDef } from './codex';
+import { hasOwnItemIcon, iconForItemDef } from './codex';
 import badItemIcons from './data/bad-itemicons.json';
 
 const BAD_ICONS = new Set<string>(badItemIcons);
@@ -337,11 +337,12 @@ export function itemIconEl(itemOrId: number | ItemDef): HTMLElement | SVGSVGElem
   img.style.pointerEvents = 'none';
   const baseSlug0 = fallbackBaseItemSlug(def);
   const baseSlug = baseSlug0 && !BAD_ICONS.has(baseSlug0) ? baseSlug0 : null;
-  img.src = BAD_ICONS.has(slug) ? `${base}${iconForItemDef(def)}` : `${base}itemicons/${slug}.png`;
+  const hasOwnIcon = hasOwnItemIcon(def.name) && !BAD_ICONS.has(slug);
+  img.src = hasOwnIcon ? `${base}itemicons/${slug}.png` : `${base}${iconForItemDef(def)}`;
   let triedBase = false;
   let triedShared = false;
   img.onerror = () => {
-    if (!triedBase && baseSlug && baseSlug !== slug) {
+    if (hasOwnIcon && !triedBase && baseSlug && baseSlug !== slug) {
       triedBase = true;
       img.src = `${base}itemicons/${baseSlug}.png`;
       return;

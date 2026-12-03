@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { computeSpoilerProgress, isGateSpoiled } from '../src/wiki/spoilers';
-import { parseHash } from '../src/wiki/router';
+import { articleHash, parseHash } from '../src/wiki/router';
 import { searchEntries } from '../src/wiki/SearchBar';
 import { loadWikiIndex, WIKI_INDEX } from '../src/wiki/dataLoader';
 
@@ -45,6 +45,12 @@ describe('wiki hash router & search', () => {
     expect(parseHash('#/bestiary')).toEqual({ kind: 'category', cat: 'bestiary', entryType: 'bestiary' });
     expect(parseHash('#/bestiary/gnoll')).toEqual({ kind: 'article', entryType: 'bestiary', id: 'gnoll' });
     expect(parseHash('#/search?q=hollow')).toEqual({ kind: 'search', query: 'hollow' });
+  });
+
+  it('builds article links with category routes for singular entry types', () => {
+    const hash = articleHash('item', 'adamantium-needle');
+    expect(hash).toBe('#/items/adamantium-needle');
+    expect(parseHash(hash)).toEqual({ kind: 'article', entryType: 'item', id: 'adamantium-needle' });
   });
 
   it('finds matching entries for creature and item queries', () => {

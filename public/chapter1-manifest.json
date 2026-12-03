@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289200781,
+ "total": 292086150,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -11792,6 +11792,254 @@
    "size": 13933
   },
   {
+   "path": "itemicons/tvitem-alder-plank-kite-shield.png",
+   "size": 57788
+  },
+  {
+   "path": "itemicons/tvitem-alder-vanguards-brigandine.png",
+   "size": 76485
+  },
+  {
+   "path": "itemicons/tvitem-alder-vanguards-grips.png",
+   "size": 44238
+  },
+  {
+   "path": "itemicons/tvitem-alder-vanguards-sallet.png",
+   "size": 45440
+  },
+  {
+   "path": "itemicons/tvitem-alder-vanguards-striders.png",
+   "size": 45692
+  },
+  {
+   "path": "itemicons/tvitem-anvilmaw-riveted-gauntlets.png",
+   "size": 57437
+  },
+  {
+   "path": "itemicons/tvitem-astral-sovereigns-diadem.png",
+   "size": 57917
+  },
+  {
+   "path": "itemicons/tvitem-astral-sovereigns-eye.png",
+   "size": 72406
+  },
+  {
+   "path": "itemicons/tvitem-astral-sovereigns-handwraps.png",
+   "size": 43735
+  },
+  {
+   "path": "itemicons/tvitem-astral-sovereigns-robes.png",
+   "size": 55154
+  },
+  {
+   "path": "itemicons/tvitem-astral-sovereigns-spire.png",
+   "size": 22098
+  },
+  {
+   "path": "itemicons/tvitem-basalt-splitter-greaves.png",
+   "size": 42673
+  },
+  {
+   "path": "itemicons/tvitem-bog-tanned-leather-jerkin.png",
+   "size": 60066
+  },
+  {
+   "path": "itemicons/tvitem-bog-tannin-linen-wraps.png",
+   "size": 52635
+  },
+  {
+   "path": "itemicons/tvitem-boots-of-the-mist-strider.png",
+   "size": 47577
+  },
+  {
+   "path": "itemicons/tvitem-border-picket-broadsword.png",
+   "size": 31087
+  },
+  {
+   "path": "itemicons/tvitem-boreal-frost-weavers-band.png",
+   "size": 38673
+  },
+  {
+   "path": "itemicons/tvitem-boreal-frost-weavers-circlet.png",
+   "size": 24322
+  },
+  {
+   "path": "itemicons/tvitem-boreal-frost-weavers-robe.png",
+   "size": 53789
+  },
+  {
+   "path": "itemicons/tvitem-boreal-frost-weavers-wand.png",
+   "size": 28168
+  },
+  {
+   "path": "itemicons/tvitem-constellation-loomed-robe.png",
+   "size": 53357
+  },
+  {
+   "path": "itemicons/tvitem-copper-threaded-scholar-hat.png",
+   "size": 55756
+  },
+  {
+   "path": "itemicons/tvitem-crown-forged-full-plate.png",
+   "size": 79743
+  },
+  {
+   "path": "itemicons/tvitem-crown-forged-gauntlets.png",
+   "size": 51265
+  },
+  {
+   "path": "itemicons/tvitem-crown-forged-great-helm.png",
+   "size": 46392
+  },
+  {
+   "path": "itemicons/tvitem-crown-forged-greatmaul.png",
+   "size": 38988
+  },
+  {
+   "path": "itemicons/tvitem-crown-forged-greaves.png",
+   "size": 39234
+  },
+  {
+   "path": "itemicons/tvitem-customs-tower-steel-arbalest.png",
+   "size": 47442
+  },
+  {
+   "path": "itemicons/tvitem-ditch-walker-kettle-helm.png",
+   "size": 47892
+  },
+  {
+   "path": "itemicons/tvitem-drowned-belfry-yew-wand.png",
+   "size": 25860
+  },
+  {
+   "path": "itemicons/tvitem-ember-weavers-focus.png",
+   "size": 26281
+  },
+  {
+   "path": "itemicons/tvitem-fissure-tempered-plate.png",
+   "size": 68047
+  },
+  {
+   "path": "itemicons/tvitem-foundry-quenched-flamberge.png",
+   "size": 27480
+  },
+  {
+   "path": "itemicons/tvitem-galvanic-assaying-staff.png",
+   "size": 31799
+  },
+  {
+   "path": "itemicons/tvitem-grip-of-the-night-hunter.png",
+   "size": 49231
+  },
+  {
+   "path": "itemicons/tvitem-grounded-slate-wool-robe.png",
+   "size": 56201
+  },
+  {
+   "path": "itemicons/tvitem-heart-of-cinders.png",
+   "size": 50044
+  },
+  {
+   "path": "itemicons/tvitem-insulated-brass-eyelet-gloves.png",
+   "size": 52390
+  },
+  {
+   "path": "itemicons/tvitem-iron-wardens-greaves.png",
+   "size": 36409
+  },
+  {
+   "path": "itemicons/tvitem-iron-wardens-hauberk.png",
+   "size": 62784
+  },
+  {
+   "path": "itemicons/tvitem-iron-wardens-tower.png",
+   "size": 59570
+  },
+  {
+   "path": "itemicons/tvitem-iron-wardens-visor.png",
+   "size": 44334
+  },
+  {
+   "path": "itemicons/tvitem-lime-dusted-burial-habit.png",
+   "size": 42299
+  },
+  {
+   "path": "itemicons/tvitem-mica-layered-full-plate.png",
+   "size": 76717
+  },
+  {
+   "path": "itemicons/tvitem-muster-roll-ring-mail.png",
+   "size": 85858
+  },
+  {
+   "path": "itemicons/tvitem-peat-stained-stalker-cowl.png",
+   "size": 54447
+  },
+  {
+   "path": "itemicons/tvitem-pre-schism-leyline-wand.png",
+   "size": 29752
+  },
+  {
+   "path": "itemicons/tvitem-redmarsh-reavers-claws.png",
+   "size": 43189
+  },
+  {
+   "path": "itemicons/tvitem-redmarsh-reavers-cleaver.png",
+   "size": 38820
+  },
+  {
+   "path": "itemicons/tvitem-redmarsh-reavers-hauberk.png",
+   "size": 75638
+  },
+  {
+   "path": "itemicons/tvitem-redmarsh-reavers-visage.png",
+   "size": 61175
+  },
+  {
+   "path": "itemicons/tvitem-refracting-diamond-diadem.png",
+   "size": 40315
+  },
+  {
+   "path": "itemicons/tvitem-robe-of-the-blazing-core.png",
+   "size": 55076
+  },
+  {
+   "path": "itemicons/tvitem-salt-cured-brigandine-coat.png",
+   "size": 71960
+  },
+  {
+   "path": "itemicons/tvitem-sedge-runner-deerhide-boots.png",
+   "size": 45343
+  },
+  {
+   "path": "itemicons/tvitem-shadow-stalkers-cowl.png",
+   "size": 51096
+  },
+  {
+   "path": "itemicons/tvitem-slag-quenched-warhammer.png",
+   "size": 38813
+  },
+  {
+   "path": "itemicons/tvitem-slag-scarred-citadel-aegis.png",
+   "size": 52644
+  },
+  {
+   "path": "itemicons/tvitem-soot-blackened-dread-helm.png",
+   "size": 50963
+  },
+  {
+   "path": "itemicons/tvitem-threshold-astral-walkers.png",
+   "size": 47045
+  },
+  {
+   "path": "itemicons/tvitem-waxed-fen-yew-bow.png",
+   "size": 26868
+  },
+  {
+   "path": "itemicons/tvitem-wormwood-filter-cowl.png",
+   "size": 64882
+  },
+  {
    "path": "itemicons/twisted-bog-wire-ring.png",
    "size": 3492
   },
@@ -14301,11 +14549,11 @@
   },
   {
    "path": "townart/portrait-archer-f.png",
-   "size": 582085
+   "size": 566251
   },
   {
    "path": "townart/portrait-archer-m.png",
-   "size": 582950
+   "size": 560516
   },
   {
    "path": "townart/portrait-mage-f.png",
@@ -14317,11 +14565,11 @@
   },
   {
    "path": "townart/portrait-necromancer-f.png",
-   "size": 580251
+   "size": 490225
   },
   {
    "path": "townart/portrait-necromancer-m.png",
-   "size": 532624
+   "size": 485508
   },
   {
    "path": "townart/portrait-necromancer.png",
