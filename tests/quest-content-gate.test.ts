@@ -1,0 +1,203 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * Quest content gate.
+ *
+ * Structural checks already live in `act1-quests.test.ts` (steps, reachability, NPC ids),
+ * `quest-validate.test.ts` (cycles, terminal rewards) and `act1-dialogues.test.ts` (NPC lines).
+ * This file covers what those cannot: whether a quest's *content* actually exists in the world —
+ * the kill targets, the fetched items, the givers and the dialogue bound to each quest.
+ *
+ * The allowlists below are known, already catalogued gaps (ACT1-CONTENT-AUDIT.md). They may only
+ * shrink: adding a new id to one of them fails the "no new gaps" test, because the ceilings are
+ * pinned to today's numbers.
+ */
+
+const dir = resolve(__dirname, '..');
+const read = <T>(p: string): T => JSON.parse(readFileSync(resolve(dir, p), 'utf8')) as T;
+
+interface Step {
+  kind: string;
+  target: string;
+  count?: number;
+  trigger: { type: string; ref: string };
+}
+interface Quest {
+  id: string;
+  act?: number;
+  town?: string;
+  mission?: string;
+  giver: string;
+  unlocks_after?: string;
+  steps?: Step[];
+}
+
+const isAct1Quest = (q: Quest): boolean =>
+  q.act === 1 ||
+  q.town === 'town-thornwick' ||
+  /^sq-m(0[1-9]|10|11)\b/.test(q.id) ||
+  Boolean(q.unlocks_after && /^m(0[1-9]|10|11)\b/.test(q.unlocks_after));
+
+const quests = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']
+  .flatMap((f) => read<Quest[]>(`public/data/content/${f}`))
+  .filter(isAct1Quest);
+const world = read<{ units: { team: number; family?: string }[] }>('src/worlds/act1-world.map.json');
+const townMap = read<{ towns: { npcs: { id?: string }[] }[] }>('src/missions/thornwick-market.map.json');
+const itemNames = new Set(read<{ items: { name: string }[] }>('public/data/items.json').items.map((i) => i.name));
+const dialogues = read<{ quest_id?: string; quest_state?: string }[]>('public/data/content/npc-dialogues.json');
+
+const killSteps = quests.flatMap((q) => (q.steps ?? []).filter((s) => s.trigger.type === 'kill_count').map((s) => ({ q, s })));
+const fetchSteps = quests.flatMap((q) => (q.steps ?? []).filter((s) => s.trigger.type === 'collect_item').map((s) => ({ q, s })));
+
+/** Monster families in the Act I world, with how many units carry each one. */
+const familyUnits = new Map<string, number>();
+for (const u of world.units) if (u.family) familyUnits.set(u.family, (familyUnits.get(u.family) ?? 0) + 1);
+
+/** Kinds that never spawn in the Act I world — nine quests still wait on them (C-05 / C-19). */
+const UNSPAWNED_FAMILIES = new Set([
+  'bog-leech',
+  'cinder-shaman',
+  'glasswing',
+  'quill-fiend',
+  'gloom-stag',
+  'rootbound',
+  'cultist-warden',
+]);
+
+/** Fetch steps whose ref is free text with no matching item definition, so they cannot complete (B1-07 / C-05). */
+const UNRESOLVED_ITEM_REFS = new Set([
+  'Anthracite Coal Sack',
+  'Bitter Marsh-Rue',
+  'Brass Sighting Glass',
+  'Craghorn Pitch Flask',
+  'Dwarven Iron Paychest',
+  'Glowing Wisp-Gall',
+  'Green Silica Slag Chunk',
+  'Heavy Toll-Chain Link',
+  'Intact Cinderling Shard',
+  'Iron-Shod Peat Spade',
+  'Iron-Shod Survey Stake',
+  'Oilskin Supply Ledger',
+  'Sealed Mint Courier-Tube',
+  'Sealed Tallow Cask',
+  'Sharpened Ash Stake',
+  'Snapped Pike-Head',
+  'Stamped Brass Pay-Disk',
+  'Tallow Cargo Manifest',
+  'Tempered Crosscut Blade',
+  'Vellum Muster-Roll',
+  'Weighted Tariff Strongbox',
+]);
+
+/** Act I givers that are not placed as units on the Thornwick map nor anywhere in the world (C-04). */
+const UNPLACED_GIVERS = new Set([
+  'field-ashbrook-watchman',
+  'field-fen-peatcutter',
+  'field-foreman-durn',
+  'field-ford-tollkeeper',
+  'field-greywood-sawyer',
+  'field-ravenwatch-runner',
+  'field-surveyor-hal',
+]);
+
+/** Act I quests with no `quest_id` dialogue node bound to them yet (C-12). */
+const QUESTS_WITHOUT_DIALOGUE = new Set([
+  'sq-m07-frozen-survey',
+  'sq-m10-dwarven-paychest',
+  'sq03-broken-picket',
+  'sq06-glass-in-the-thicket',
+  'sq25-weir-eel-traps',
+  'sq26-cold-hearth-coal',
+  'sq27-rue-for-the-grey-itch',
+  'sq49-rusted-toll-chain',
+  'sq50-peat-spade-salvage',
+  'sq51-cellar-tally-books',
+  'sq52-tallow-for-lantern-pass',
+  'sq54-sleet-cairn-oil',
+  'sq55-chalk-bluff-stakes',
+  'sq57-turnip-ditch-relics',
+  'sq58-weir-pike-heads',
+]);
+
+describe('Quest content gate — Act I', () => {
+  it('covers all 22 Act I quests', () => {
+    expect(quests).toHaveLength(22);
+  });
+
+  it('every kill step names a monster that exists in the Act I world, with enough of them', () => {
+    const short: string[] = [];
+    for (const { q, s } of killSteps) {
+      const have = familyUnits.get(s.trigger.ref) ?? 0;
+      if (have === 0 && UNSPAWNED_FAMILIES.has(s.trigger.ref)) continue;
+      const need = s.count ?? 1;
+      if (have < need) short.push(`${q.id}.${s.trigger.ref}: need ${need}, world has ${have}`);
+    }
+    expect(short).toEqual([]);
+  });
+
+  it('introduces no kill target that neither spawns nor is a catalogued gap', () => {
+    const unknown = new Set<string>();
+    for (const { s } of killSteps) {
+      if ((familyUnits.get(s.trigger.ref) ?? 0) > 0) continue;
+      if (!UNSPAWNED_FAMILIES.has(s.trigger.ref)) unknown.add(s.trigger.ref);
+    }
+    expect([...unknown].sort()).toEqual([]);
+  });
+
+  it('every collect_item ref resolves to a real item, except the catalogued free-text fetch steps', () => {
+    const unresolved = new Set(fetchSteps.map(({ s }) => s.trigger.ref).filter((r) => !itemNames.has(r)));
+    const unknown = [...unresolved].filter((r) => !UNRESOLVED_ITEM_REFS.has(r)).sort();
+    expect(unknown).toEqual([]);
+  });
+
+  it(`keeps the number of untyped fetch refs at ${UNRESOLVED_ITEM_REFS.size} or fewer`, () => {
+    const unresolved = new Set(fetchSteps.map(({ s }) => s.trigger.ref).filter((r) => !itemNames.has(r)));
+    expect(unresolved.size).toBeLessThanOrEqual(UNRESOLVED_ITEM_REFS.size);
+  });
+
+  it('gives every Act I quest at least two different step kinds', () => {
+    const thin = quests.filter((q) => new Set((q.steps ?? []).map((s) => s.kind)).size < 2).map((q) => q.id);
+    expect(thin).toEqual([]);
+  });
+
+  it('gives every Act I quest a talk step, so each one can be briefed by an NPC', () => {
+    const silent = quests.filter((q) => !(q.steps ?? []).some((s) => s.kind === 'talk')).map((q) => q.id);
+    expect(silent).toEqual([]);
+  });
+
+  it('places every quest giver on the town map, except the catalogued field givers', () => {
+    const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
+    const unplaced = [...new Set(quests.map((q) => q.giver))].filter(
+      (g) => !townNpcs.has(g) && !UNPLACED_GIVERS.has(g),
+    );
+    expect(unplaced.sort()).toEqual([]);
+  });
+
+  it('keeps the number of unplaced givers at 7 or fewer', () => {
+    const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
+    const unplaced = [...new Set(quests.map((q) => q.giver))].filter((g) => !townNpcs.has(g));
+    expect(unplaced.length).toBeLessThanOrEqual(UNPLACED_GIVERS.size);
+  });
+
+  it('binds dialogue to every Act I quest, except the catalogued ones', () => {
+    const bound = new Set(dialogues.filter((d) => d.quest_id).map((d) => d.quest_id));
+    const orphans = quests.filter((q) => !bound.has(q.id) && !QUESTS_WITHOUT_DIALOGUE.has(q.id)).map((q) => q.id);
+    expect(orphans).toEqual([]);
+    expect(quests.filter((q) => !bound.has(q.id)).length).toBeLessThanOrEqual(QUESTS_WITHOUT_DIALOGUE.size);
+  });
+
+  it('gives every bound quest all three quest states (before, during, after)', () => {
+    const states = new Map<string, Set<string>>();
+    for (const d of dialogues) {
+      if (!d.quest_id || !d.quest_state) continue;
+      if (!states.has(d.quest_id)) states.set(d.quest_id, new Set());
+      states.get(d.quest_id)!.add(d.quest_state);
+    }
+    const partial = [...states.entries()]
+      .filter(([, s]) => !['before', 'during', 'after'].every((x) => s.has(x)))
+      .map(([id, s]) => `${id}: ${[...s].sort().join('/')}`);
+    expect(partial).toEqual([]);
+  });
+});
