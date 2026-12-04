@@ -13,7 +13,7 @@
     },
     "reward": {
       "gold": 45,
-      "xp": 190,
+      "xp": 180,
       "item": null
     },
     "twist": "Choice A (flag_fenwick_mint_returned: Deliver the sealed courier-tube to npc-garrick-captain): Garrick rewards you with +80 gold and unlocks +1 militia archer in m08-alder-bridge. Choice B (flag_fenwick_mint_fence: Let npc-fenwick-ferryman sell the wax dies to river smugglers): You pocket +160 gold immediately, but Fenwick's river-salvage prices rise by +15%.",
@@ -85,7 +85,7 @@
         "next": null,
         "reward": {
           "gold": 45,
-          "xp": 190,
+          "xp": 180,
           "item": null,
           "flag": "flag_fenwick_mint_returned"
         }
@@ -104,7 +104,7 @@
         "next": null,
         "reward": {
           "gold": 60,
-          "xp": 190,
+          "xp": 180,
           "item": null,
           "flag": "flag_fenwick_mint_fence"
         }
@@ -125,7 +125,7 @@
     },
     "reward": {
       "gold": 30,
-      "xp": 230,
+      "xp": 215,
       "item": null
     },
     "twist": null,
@@ -180,7 +180,7 @@
         "next": null,
         "reward": {
           "gold": 30,
-          "xp": 230,
+          "xp": 215,
           "item": null
         }
       }
@@ -200,7 +200,7 @@
     },
     "reward": {
       "gold": 35,
-      "xp": 280,
+      "xp": 265,
       "item": null
     },
     "twist": null,
@@ -255,7 +255,7 @@
         "next": null,
         "reward": {
           "gold": 35,
-          "xp": 280,
+          "xp": 265,
           "item": null
         }
       }
@@ -275,7 +275,7 @@
     },
     "reward": {
       "gold": 45,
-      "xp": 330,
+      "xp": 310,
       "item": null
     },
     "twist": "Choice A (flag_alder_bolts_garrison: Deliver all three hundred quarrels to npc-garrick-captain): Garrison crossbowmen gain +15% volley damage during m08-alder-bridge and m11-ashbrook-retreat. Choice B (flag_alder_bolts_sold: Sell half the crate to private caravan guards before reporting in): You gain +140 gold immediately, but Garrick docks your next ration issue (-10% starting stamina in m08-alder-bridge).",
@@ -317,7 +317,7 @@
         "next": null,
         "reward": {
           "gold": 45,
-          "xp": 330,
+          "xp": 310,
           "item": null
         }
       }

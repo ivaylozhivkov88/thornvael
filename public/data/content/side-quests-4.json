@@ -12,7 +12,7 @@
       "Return the survey kit before lighting the Twin Cairns"
     ],
     "reward": {
-      "xp": 150,
+      "xp": 140,
       "gold": 20
     },
     "accept_line": "My apprentice ran when the rocks started walking—grab that brass glass before the snow buries it.",
@@ -79,7 +79,7 @@
         "journal": "Returned the full survey kit to Surveyor Hal before lighting the Twin Cairns.",
         "next": null,
         "reward": {
-          "xp": 150,
+          "xp": 140,
           "gold": 20
         }
       }
@@ -98,7 +98,7 @@
       "Clear the cultists guarding the iron paychest"
     ],
     "reward": {
-      "xp": 180,
+      "xp": 170,
       "gold": 145
     },
     "accept_line": "That silver belongs to miners' widows in Ashbrook, not blood-chanting maniacs.",
@@ -153,7 +153,7 @@
         "journal": "Delivered the recovered paychest to Foreman Durn.",
         "next": null,
         "reward": {
-          "xp": 180,
+          "xp": 170,
           "gold": 145
         }
       }
