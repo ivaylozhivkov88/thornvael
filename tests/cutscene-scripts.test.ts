@@ -117,6 +117,35 @@ describe('C-24 cutscene-scripts.json is playable', () => {
   });
 });
 
+describe('Act I cutscenes load through the continuous world', () => {
+  it('resolves the ford intro by campaign node id on act1-world', async () => {
+    const byId = await loadMissionContent('act1-world', 'm01-blood-at-the-ford');
+    const byMap = await loadMissionContent('ford');
+    expect(byId?.intro_scene?.length ?? 0).toBeGreaterThan(0);
+    expect(byId?.intro_scene).toEqual(byMap?.intro_scene);
+    const script = act1Scripts.find((s) => s.id === 'cs-act1-sunken-ford-breach')!;
+    expect(byId!.intro_scene!.some((l) => l.line === script.lines!.at(-1)!.line)).toBe(true);
+  });
+
+  it('resolves the m11 epilogue with the act ending and boundary teaser on act1-world', async () => {
+    const content = await loadMissionContent('act1-world', 'm11-ashbrook-retreat');
+    const epilogue = content?.victory_epilogue ?? [];
+    const obelisk = act1Scripts.find((s) => s.id === 'cs-act1-boundary-obelisk')!;
+    expect(epilogue.some((l) => l.line === obelisk.lines![0].line)).toBe(true);
+    expect(epilogue.at(-1)!.line).toContain('Ash on the Southern Road');
+    expect(epilogue.at(-1)!.line).toContain('Ashbrook');
+  });
+
+  it('plays all six Act I scripted scenes when loaded by node id on act1-world', async () => {
+    for (const scene of act1Scripts) {
+      const content = await loadMissionContent('act1-world', scene.mission!);
+      const pool = scene.timing === 'epilogue' ? content?.victory_epilogue : content?.intro_scene;
+      const lines = new Set((pool ?? []).map((l) => l.line));
+      for (const line of scene.lines!) expect(lines.has(line.line), `${scene.id} line missing`).toBe(true);
+    }
+  });
+});
+
 // Real content files behind the fetches the mission loader performs.
 beforeAll(() => {
   vi.stubGlobal('fetch', async (input: unknown) => {

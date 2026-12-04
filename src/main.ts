@@ -447,6 +447,8 @@ if (campaignId && loadedMission) {
     missionError = (e as Error).message;
   }
 }
+/** Content lookups key on the campaign node id, because Act I shares one `act1-world` map. */
+const contentKey: string = campaignId ?? missionName ?? "";
 const missionSeed =
   resumed?.save.state.seed ??
   (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
@@ -1292,12 +1294,12 @@ function updateGothicHud(): void {
       const drop = (lastHeroHp - hp) / hpMax;
       if (drop > 0.2 && Date.now() - lastBossLineAt > 25000) {
         lastBossLineAt = Date.now();
-        void bossLine(missionName, "big_hit").then((l) => {
+        void bossLine(contentKey, "big_hit").then((l) => {
           if (l) toast(`"${l}"`);
         });
       } else if (hpPct < 40 && !bossEnraged) {
         bossEnraged = true;
-        void bossLine(missionName, "enrage").then((l) => {
+        void bossLine(contentKey, "enrage").then((l) => {
           if (l) toast(`"${l}"`);
         });
       }
@@ -2462,7 +2464,7 @@ await loadTownBarks();
 await loadSpellText();
 if (activeChar) await loadHeroVoices(activeChar.cls, activeChar.female);
 const missionContent = loadedMission
-  ? await loadMissionContent(missionName)
+  ? await loadMissionContent(missionName, campaignId)
   : null;
 let lastBossLineAt = 0,
   bossEnraged = false;
@@ -2477,11 +2479,11 @@ if (loadedMission && missionName && !isTownNode) {
   radioLow = false;
 }
 if (loadedMission && missionName)
-  void missionRadio(missionName, "start").then((l) => {
+  void missionRadio(contentKey, "start").then((l) => {
     if (l) setTimeout(() => toast(`Radio: ${l}`), 2500);
   });
 if (loadedMission && missionName)
-  void loadMissionHints(missionName).then((h) => {
+  void loadMissionHints(contentKey).then((h) => {
     if (h[0]) setTimeout(() => toast(h[0]), 6000);
     if (h[1]) setTimeout(() => toast(h[1]), 45000);
   });
@@ -3621,9 +3623,9 @@ function updateMusic(now: number): void {
         }
       }
       if (missionName)
-        void missionRadio(missionName, "win").then((l) => {
+        void missionRadio(contentKey, "win").then((l) => {
           if (l) toast(`Radio: ${l}`);
-          void missionRadio(missionName, "victory_flavour").then((v) => {
+          void missionRadio(contentKey, "victory_flavour").then((v) => {
             if (v) setTimeout(() => toast(`Radio: ${v}`), 3500);
           });
         });
@@ -3759,14 +3761,14 @@ function updateStats(): void {
       radioFoes0 = Math.max(radioFoes0, aliveFoes);
       if (!radioHalf && radioFoes0 >= 6 && aliveFoes <= radioFoes0 / 2) {
         radioHalf = true;
-        void missionRadio(missionName, "half_cleared").then((l) => {
+        void missionRadio(contentKey, "half_cleared").then((l) => {
           if (l) toast(`Radio: ${l}`);
         });
       }
       const hh = sim.cb.hpMax[0] > 0 ? sim.cb.hp[0] / sim.cb.hpMax[0] : 1;
       if (!radioLow && alive(0) && hh < 0.3) {
         radioLow = true;
-        void missionRadio(missionName, "low_hp").then((l) => {
+        void missionRadio(contentKey, "low_hp").then((l) => {
           if (l) toast(`Radio: ${l}`);
         });
       }
@@ -3858,14 +3860,14 @@ function finish(kind: "win" | "lose", text?: string): void {
   } else {
     const fx = defeatFlavor();
     if (missionName) {
-      void bossLine(missionName, "hero_down").then((bd) => {
+      void bossLine(contentKey, "hero_down").then((bd) => {
         if (bd) setTimeout(() => toast(`"${bd}"`), 1500);
       });
       const md = mercBark("hero_down", missionAct, Date.now() & 255);
       if (md) setTimeout(() => toast(`"${md}"`), 3200);
     }
     if (missionName)
-      void missionRadio(missionName, "lose").then((l) => {
+      void missionRadio(contentKey, "lose").then((l) => {
         if (l) toast(`Radio: ${l}`);
       });
     showDefeatScreen(fx ? [text, fx].filter(Boolean).join("\n\n") : text);

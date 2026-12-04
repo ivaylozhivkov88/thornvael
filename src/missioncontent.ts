@@ -121,9 +121,21 @@ function fetchCampaignData(): Promise<{ nodes: CampaignNodeRef[] }> {
   return cachedCampaignNodes;
 }
 
-/** Looks the mission up by its map name (the campaign node's `map`). Returns null when anything is missing. */
-export async function loadMissionContent(map: string | null): Promise<MissionContent | null> {
-  if (!map) return null;
+/** Finds a campaign node by id first, then by map name. Act I shares one map, so the node id is authoritative. */
+function resolveNode<T extends CampaignNodeRef>(nodes: readonly T[], ref: string | null | undefined): T | undefined {
+  if (!ref) return undefined;
+  return nodes.find((n) => n.id === ref) ?? nodes.find((n) => n.map === ref);
+}
+
+/**
+ * Looks a mission up by its campaign node id or, for a standalone map, by map name.
+ * Act I plays on the continuous `act1-world`, so pass the campaign node id (`nodeId`) there.
+ */
+export async function loadMissionContent(
+  map: string | null,
+  nodeId?: string | null,
+): Promise<MissionContent | null> {
+  if (!map && !nodeId) return null;
   try {
     const base = import.meta.env.BASE_URL;
     const [camp, all, bosses, endings, texts, bossLines, scripted] = await Promise.all([
@@ -147,7 +159,7 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
     ]);
     const scripts = normalizeCutsceneScripts(scripted, camp.nodes);
     const nodes = camp.nodes;
-    const node = nodes.find((n) => n.map === map);
+    const node = resolveNode(nodes, nodeId) ?? nodes.find((n) => n.map === map);
     if (!node) return null;
     const base0: MissionContent = { ...(all[node.id] ?? {}) };
     // Pack 11 mission texts: briefing opens the intro, win/loss debriefs close the mission.
@@ -547,7 +559,7 @@ export async function loadMissionHints(mission: string): Promise<string[]> {
   try {
     const base = import.meta.env.BASE_URL;
     const camp = await fetchCampaignData();
-    const id = camp.nodes.find((n) => n.map === mission)?.id;
+    const id = resolveNode(camp.nodes, mission)?.id;
     const r = await fetch(`${base}data/content/objective-hints-2.json`);
     if (id && r.ok) return ((await r.json()) as Record<string, string[]>)[id] ?? [];
   } catch {
@@ -556,17 +568,17 @@ export async function loadMissionHints(mission: string): Promise<string[]> {
   return [];
 }
 
-/** The mXX key of a map name from campaign.json. */
+/** The mXX key of a campaign node id or map name from campaign.json. */
 export async function missionKey(mission: string): Promise<string | null> {
   try {
     const camp = await fetchCampaignData();
-    return camp.nodes.find((n) => n.map === mission)?.id.split('-')[0] ?? null;
+    return resolveNode(camp.nodes, mission)?.id.split('-')[0] ?? null;
   } catch {
     return null;
   }
 }
 
-/** In-mission radio line (content/mission-radio.json) for a map name and kind (start|mid|danger|win|lose). */
+/** In-mission radio line (content/mission-radio.json) for a campaign node id or map name and kind (start|mid|danger|win|lose). */
 export async function missionRadio(
   mission: string,
   kind:
@@ -585,7 +597,7 @@ export async function missionRadio(
   try {
     const base = import.meta.env.BASE_URL;
     const camp = await fetchCampaignData();
-    const key = camp.nodes.find((n) => n.map === mission)?.id.split('-')[0];
+    const key = resolveNode(camp.nodes, mission)?.id.split('-')[0];
     const extra = ['reinforce', 'low_hp', 'half_cleared', 'boss_spawn', 'boss_low', 'victory_flavour'].includes(kind);
     const r = await fetch(`${base}data/content/${extra ? 'mission-radio-extra' : 'mission-radio'}.json`);
     if (key && r.ok && extra)
