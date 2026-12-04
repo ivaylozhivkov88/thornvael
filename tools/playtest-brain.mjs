@@ -368,15 +368,15 @@ export function decide(snap, ctx = {}) {
     return { keys, drink, reason: "retreat", distance: null, retreat: true };
   }
 
-  // A hurt hero does not stop for distant foes: walking into every pack on the
-  // road is how a level-2 character dies to a wandering group. Only a foe that
-  // is nearly on top of them, or a healthy hero, starts a fight.
+  // A hero on the way somewhere does not stop for distant foes: walking into
+  // every wandering pack on the road is how a level-2 character dies. Only a
+  // foe that is nearly on top of them starts a fight; once the hero is at the
+  // objective, everything nearby is fair game.
   const objectiveFar =
     objective !== null &&
     Number.isFinite(objective?.x) &&
     Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
-  const engageRange =
-    objectiveFar && hpRatio < 0.6 ? HURT_ENGAGE_RANGE : ENGAGE_RANGE;
+  const engageRange = objectiveFar ? HURT_ENGAGE_RANGE : ENGAGE_RANGE;
   const crowd = nearest
     ? enemies.filter(
         (e) =>

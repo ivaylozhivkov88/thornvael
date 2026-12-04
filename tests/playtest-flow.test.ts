@@ -358,7 +358,7 @@ describe("combat pacing", () => {
     expect(out.keys.right).toBe(true);
   });
 
-  it("lets a hurt hero walk past distant foes on the way to an objective", () => {
+  it("lets a hero walk past distant foes on the way to an objective", () => {
     const enemies = [{ x: 18, y: 10, hp: 30, family: "gnoll", dist: 8 }];
     const out = decide(
       {
@@ -371,7 +371,7 @@ describe("combat pacing", () => {
     );
     expect(out.reason).toBe("objective");
     expect(out.keys.down).toBe(true);
-    // A healthy hero still engages the same foe.
+    // A healthy hero walks past them too: the object is the pack, not the road.
     const healthy = decide(
       {
         hero: hero(55),
@@ -381,7 +381,18 @@ describe("combat pacing", () => {
       },
       {},
     );
-    expect(healthy.reason).toBe("fight");
+    expect(healthy.reason).toBe("objective");
+    // At the objective the same foe is fought.
+    const atGoal = decide(
+      {
+        hero: hero(55),
+        enemies,
+        prompt: { open: false },
+        objective: { x: 16, y: 12, label: "pack" },
+      },
+      {},
+    );
+    expect(atGoal.reason).toBe("fight");
   });
 });
 
