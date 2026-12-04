@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { generateMap, type GameMap } from '../src/map';
-import { DEFS, Kind, M, MODN } from '../src/sim/combat';
+import type { GameMap } from '../src/map';
+import { DEFS, Kind, M } from '../src/sim/combat';
 import { Sim } from '../src/sim/sim';
 import { applyEarlyGrace, graceForZoneIndex, graceZones, inZone, type ZoneBox } from '../src/sim/early-grace';
 
