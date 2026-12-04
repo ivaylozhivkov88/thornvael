@@ -185,15 +185,16 @@ describe("routing", () => {
     ).toBe(false);
     // The nearer pack is first even though the grid starts at the zone corner.
     const next = nextSweepPoint(points, { x: 86, y: 20 }, new Set());
-    expect(next.label).toBe("pack:m01-willows");
-    expect(next.x).toBe(90);
-    const afterOne = new Set([`${next.x.toFixed(1)},${next.y.toFixed(1)}`]);
-    expect(nextSweepPoint(points, next, afterOne).x).toBe(125);
+    expect(next?.label).toBe("pack:m01-willows");
+    expect(next?.x).toBe(90);
+    const at = next ?? { x: 0, y: 0 };
+    const afterOne = new Set([`${at.x.toFixed(1)},${at.y.toFixed(1)}`]);
+    expect(nextSweepPoint(points, at, afterOne)?.x).toBe(125);
     // Once every pack is visited the grid takes over.
     const allPacks = new Set(
       packs.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
     );
-    expect(nextSweepPoint(points, next, allPacks).priority).toBeFalsy();
+    expect(nextSweepPoint(points, at, allPacks)?.priority).toBeFalsy();
   });
 });
 
@@ -326,7 +327,7 @@ describe("retreat", () => {
 });
 
 describe("combat pacing", () => {
-  const hero = (hp) => ({ x: 10, y: 10, hp, maxHp: 60, potions: 0 });
+  const hero = (hp: number) => ({ x: 10, y: 10, hp, maxHp: 60, potions: 0 });
 
   it("backs out of a crowd while hurt instead of trading with all of it", () => {
     const enemies = [
