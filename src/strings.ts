@@ -49,6 +49,7 @@ export const S = {
   },
   quality: 'Quality',
   qualityLowered: 'Slow frames: quality lowered to',
+  qualityRaised: 'Smooth frames: quality raised to',
   buttons: {
     'btn-box': 'Box',
     'btn-add': 'Add',

@@ -73,6 +73,7 @@ import { LOW_HP_TIP, Tips, hydrateCuratedTips } from './tips';
 import { loadLocationPlaques, } from './data/text/index';
 import { applyUxSettings, loadUxSettings } from './ui-extra/settings-panel';
 import { readPreferences, writePreference } from './preferences';
+import { getDeviceProfile, pickInitialQuality } from './device-tier';
 import { detectBiomeFromMap } from './aesthetic-vfx';
 import { DoubleTap, unitsOfKind } from './touchx';
 import { SquadBar, extractSquadMembers } from './ui/squad-bar';
@@ -458,7 +459,22 @@ renderer.setRegionContext({
 });
 const cameraController = new CameraController({ viewW: renderer.viewW, viewH: renderer.viewH, zoom: renderer.zoom, camX: renderer.camX, camY: renderer.camY });
 const preferences = readPreferences();
-renderer.quality = preferences.quality;
+// A saved manual choice always wins; otherwise the hardware, form factor and
+// network decide the starting quality (YouTube-style auto).
+let qualityUserOverride = false;
+try {
+  qualityUserOverride = localStorage.getItem('thornvael.quality') !== null;
+} catch {
+  // storage may be blocked
+}
+const deviceProfile = getDeviceProfile();
+const initialQuality = qualityUserOverride ? preferences.quality : pickInitialQuality(deviceProfile);
+renderer.quality = initialQuality;
+console.info(
+  '[quality]',
+  `auto=${!qualityUserOverride} tier=${initialQuality} device=${deviceProfile.form}/${deviceProfile.os} gpu=${deviceProfile.gpu} network=${deviceProfile.network}`,
+  deviceProfile.reasons.join('; '),
+);
 renderer.setWeatherEnabled(preferences.weather);
 renderer.setAtmosphereRegions(loadedMission?.doc.regions);
 let autoRecenter = localStorage.getItem('thornvael.autoRecenter') === 'true';
@@ -1493,6 +1509,7 @@ function setQuality(q: number, auto = false): void {
   renderer.setQuality(q);
   $('btn-quality').textContent = `${S.quality}: ${QUALITY_NAMES[renderer.quality]}`;
   if (!auto) {
+    qualityUserOverride = true;
     try {
       localStorage.setItem('thornvael.quality', String(renderer.quality));
     } catch {
@@ -2773,6 +2790,7 @@ let fpsText = '';
 let lastReport = lastNow;
 let lastMini = 0;
 let slowSince = 0;
+let fastSince = 0;
 let emaDt = 16; // smoothed frame time in ms; quality drops when it stays above 36 (under about 28 fps)
 const dbg = $('debug');
 dbg.hidden = !debug;
@@ -3515,9 +3533,22 @@ function frame(): void {
       setQuality(renderer.quality - 1, true);
       toast(`${S.qualityLowered}: ${QUALITY_NAMES[renderer.quality]}`);
       slowSince = 0;
+      fastSince = 0;
       emaDt = 16;
     }
   } else slowSince = 0;
+  // Recovery: after a sustained smooth stretch, climb one step. Never past a slow
+  // network's initial low and never against a manual choice.
+  const qualityCap = deviceProfile.network === 'slow' ? 0 : 2;
+  if (!hidden && !userPause && !qualityUserOverride && renderer.quality < qualityCap && emaDt < 19) {
+    fastSince = fastSince || now;
+    if (now - fastSince > 4000) {
+      setQuality(renderer.quality + 1, true);
+      toast(`${S.qualityRaised}: ${QUALITY_NAMES[renderer.quality]}`);
+      fastSince = 0;
+      emaDt = 16;
+    }
+  } else fastSince = 0;
   if ((debug || diag) && now - lastReport >= 1000) {
     const secs = (now - lastReport) / 1000;
     live = { fps: frames / secs, drawMs: sumMs / frames, stepMs: simMs / Math.max(1, simSteps), worstMs: worst };
