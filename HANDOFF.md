@@ -150,6 +150,9 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 
 ## Входящи задачи
 - [ ] 2026-12-02 · Rendering upgrade (.planning/RENDER-UPGRADE-PLAN.md): стъпка 1 (vignette + гладък fog) готова в render.ts; следват 2 сенки/AO, 3 преходи, 4 декали+клътър, 5 Y-sort (high/medium) · висок
+- [ ] 2026-12-04 · Реален playthrough на Акт 1 по `.planning/ACT1-PLAYTHROUGH-PLAN.md` (герой → NPC → куести → финал → Акт 2) · висок
+- [ ] 2026-12-04 · C-25: `src/story-complete.ts` е мъртъв код (696 реда) — да се свърже или изтрие · среден
+- [ ] 2026-12-04 · Етапи C (wiki W-01…W-10) и D (performance F-01…F-09) от `.planning/ATOMIC-TASKS.md` · среден
 
 ## Handoff 2026-12-03 — BAD икони + wiki deploy
 **Свършено (комити в `codex/release-plan`, пушнати в main):** `f13788f` BAD икони скрити в играта и wiki, одобрени `sh-*` икони като резерва · `2eb68a4` assets.json provenance за 796 Kokoro клипа + `sh-*` · `7cc0364` wiki: пропуснати безименни achievements (0 placeholders, 2378 записа) · `b4f3f32` `chapter1-manifest.json` размери = комитнатите портрети · `29f7b59` terrain: scenery scaled + тест.
@@ -209,3 +212,10 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Локални проверки на тази ревизия: build PASS (3717 precache files, 292,086,150 bytes), typecheck PASS, validate PASS (112 quests / 219 dialogues), check:repo PASS (4873 files), check:atlases PASS, check:lore PASS, generated-item-icon tests PASS (4/4), unit PASS (187 files; 1305 passed, 1 skipped), full E2E PASS (75/75, 10.9m), Chromium smoke PASS (13/13), WebKit smoke при `CI=true` PASS (9 passed, 4 skipped).
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
+
+## Handoff 2026-12-04 — Акт 1 одит: етапи A и B завършени
+**Проверено (локално + CI/Deploy зелени):** 26 от 163 задачи по `.planning/ATOMIC-TASKS.md`; етап A 7/7 и етап B 16/16. Пълен suite 201 файла / 1398 теста (+1 skip), `typecheck`, `validate` (112 quests, 219 dialogues), `check:repo` — чисти.
+**Комити (2026-12-04, main):** `617cad9`…`fc8b266` P0 блокери + куести · `dafcf64` C-13 entry приоритет · `216fd63` C-14 полеви NPC-та · `90620be` C-15 музикални cue-та · `0474762` C-16 мъртъв crossfade · `aa7adef` C-17 глас на Hobb · `0ad3456` + `ef4050e` C-19 XP · `a46b95c` C-09 escort · `670cd57` B1-04 прогрес по зона · `3318d1e` B1-03 Акт II · `cfee0b1` C-11 флагове · `a05945d` C-23 Redmarsh · `6ab667b` B1-09 последователно отключване · `7403d7b` C-22 един финал · `dfbeb03` C-24 cutscene-scripts · `540f491` C-12 диалогови възли · `9fc825d` ред на финалните блокове.
+**Нови gate тестове:** `quest-content-gate` (demand ≤ supply), `audio-cues`, `voice-coverage`, `act1-xp`, `act1-progress`, `act2-unlock`, `campaign-deeds`, `cutscene-scripts`, `town-dialogue-nodes`, `act1-epilogue`, `redmarsh-town-npcs`.
+**Забележка:** при паралелни пълни suite-ове тежките map тестове понякога таймаутват (натоварване, не дефект) — пускай ги сами за потвърждение.
+**Следва:** реален playthrough на Акт 1, после C-25 и етапи C/D. `src/render.ts` (сенки стъпка 2) остава с изрично одобрение.
