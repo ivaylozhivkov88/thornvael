@@ -651,8 +651,11 @@ async function main() {
           : allJobs;
       const job = jobs[0] ?? null;
       if (job) {
+        // Stand one tile south of the giver, the way the game's own tap moves
+        // the hero: walking onto an NPC's tile never "arrives", which used to
+        // burn a 45 s stall at every quest giver inside a building's shadow.
         const distance = Math.hypot(job.x - hero.x, job.y - hero.y);
-        objective = { x: job.x, y: job.y, label: `${job.kind}:${job.questId}` };
+        objective = { x: job.x, y: job.y + 1.1, label: `${job.kind}:${job.questId}` };
         if (distance <= 2.6) {
           // In reach: confirm the panel, then keep pressing interact so the
           // dialogue advances and the first choice is taken (accept / hand in).
