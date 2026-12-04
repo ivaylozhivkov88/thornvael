@@ -97,6 +97,18 @@ for (const town of world.towns ?? []) {
   townCentre[town.name] = town;
 }
 const TOWN = zones.get("town") ?? null;
+/** Shop counters the town UI opens from; the road north of each has no NPC. */
+const SHOP_SPOTS = [
+  { x: 16.5, y: 5.5 },
+  { x: 12.5, y: 5.5 },
+  { x: 20.5, y: 5.5 },
+];
+const nearestShopSpot = (hero) =>
+  SHOP_SPOTS.reduce((best, spot) => {
+    const d = Math.hypot(spot.x - hero.x, spot.y - hero.y);
+    return d < best.d ? { ...spot, d } : best;
+  }, { ...SHOP_SPOTS[0], d: Number.POSITIVE_INFINITY });
+const atShopCounter = (hero) => nearestShopSpot(hero).d < 2.2;
 const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
 
 // Static pack coordinates from the shipped map: a walkthrough the player could
@@ -300,11 +312,7 @@ async function restock(page, log) {
   const potionsBefore = before.hero.potions ?? 0;
 
   const panel = page.locator('[data-testid="town-panel"]');
-  const spots = [
-    { x: 16.5, y: 5.5 },
-    { x: 12.5, y: 5.5 },
-    { x: 20.5, y: 5.5 },
-  ];
+  const spots = SHOP_SPOTS;
   for (const spot of spots) {
     await moveTo(page, spot.x, spot.y);
     await sleep(1400);
@@ -602,24 +610,6 @@ async function main() {
       continue;
     }
 
-    // -------------------------------------------------------------- shopping
-    // Stock up while in town: draughts are cheap and the walk back is long.
-    const needPotions = (hero.potions ?? 0) < 5 && (hero.gold ?? 0) >= 100;
-    if (zoneId === "town" && needPotions && now > shopDisabledUntil && now - lastShopAt > 45_000) {
-      lastShopAt = now;
-      const bought = await restock(page, log);
-      stats.restocks += bought;
-      if (bought > 0) {
-        supplyTrip = false;
-        await shoot(page, "restocked");
-      } else {
-        // The shelf refused (no gold, panel missing). Stop planning supply runs
-        // for a while instead of bouncing between town and the gate road.
-        supplyTrip = false;
-        shopDisabledUntil = now + 180_000;
-      }
-    }
-
     // ----------------------------------------------------------- town actions
     let objective = null;
     let retreatTo = null;
@@ -629,8 +619,40 @@ async function main() {
     if (zoneId === "town") {
       mode = "town";
       supplyTrip = false;
+      // Town is friendly ground: a low bar is no reason to "flee", it is a
+      // reason to drink or to buy draughts.
+      ctx = { safe: true };
       if (pendingReturn) pendingReturn = false;
-      const allJobs = questPlan({
+      const townHpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
+      const shops = nearestShopSpot(hero);
+      const canBuy = (hero.gold ?? 0) >= 100;
+      const wantsDraughts = (hero.potions ?? 0) < 5 && canBuy;
+      const emptyBelt = (hero.potions ?? 0) === 0 && canBuy;
+      let shopTrip = false;
+      if (
+        wantsDraughts &&
+        shops.d < 2.2 &&
+        now > shopDisabledUntil &&
+        now - lastShopAt > 20_000
+      ) {
+        lastShopAt = now;
+        const bought = await restock(page, log);
+        stats.restocks += bought;
+        if (bought > 0) {
+          supplyTrip = false;
+          await shoot(page, "restocked");
+        } else {
+          // The shelf refused (panel missing, no stock). Retry soon, not in
+          // three minutes: a hurt hero with an empty belt depends on it.
+          shopDisabledUntil = now + 60_000;
+        }
+      }
+      // Walking to the counter is a real objective, so the hero does not sit at
+      // 8 HP beside a quest giver because the shop is "handled" elsewhere.
+      if (emptyBelt && townHpRatio < 0.6 && shops.d >= 2.2) shopTrip = true;
+      const allJobs = shopTrip
+        ? []
+        : questPlan({
         quests: quests.filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
         npcs: townNpcs,
         accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
@@ -650,7 +672,10 @@ async function main() {
           ? allJobs.filter((job) => job.kind === "turnin")
           : allJobs;
       const job = jobs[0] ?? null;
-      if (job) {
+      if (shopTrip) {
+        objective = { x: shops.x, y: shops.y, label: "shop" };
+        mode = "shop";
+      } else if (job) {
         // Stand one tile south of the giver, the way the game's own tap moves
         // the hero: walking onto an NPC's tile never "arrives", which used to
         // burn a 45 s stall at every quest giver inside a building's shadow.
@@ -659,7 +684,10 @@ async function main() {
         if (distance <= 2.6) {
           // In reach: confirm the panel, then keep pressing interact so the
           // dialogue advances and the first choice is taken (accept / hand in).
-          const result = decide({ ...snapshot, objective: { ...objective, interact: true } });
+          const result = decide(
+            { ...snapshot, objective: { ...objective, interact: true } },
+            { safe: true },
+          );
           if (result.reason === "arrive" || result.reason === "prompt") {
             if (townJob !== job.questId) {
               townJob = job.questId;
@@ -681,6 +709,10 @@ async function main() {
             }
             // The accept itself is only recorded when the game says so (the
             // choice click emits quest_step/quest_complete); nothing is assumed.
+            if (result.drink && now - drinkAt > 1600) {
+              drinkAt = now;
+              await page.keyboard.press("1").catch(() => {});
+            }
             await setKeys({ ...result.keys, interact: true });
             await sleep(450);
             continue;
@@ -722,13 +754,19 @@ async function main() {
           }
         }
         const nearest = snapshot.enemies[0];
+        const foesNear = (point, radius) =>
+          snapshot.enemies.some(
+            (foe) => Math.hypot(foe.x - point.x, foe.y - point.y) < radius,
+          );
         for (const point of sweep) {
           // Stand on a point before calling it done. Marking from 2.5 tiles
           // away skipped dormant packs the hero walked past, so the sweep
-          // moved on while the zone's own units were still alive.
-          if (Math.hypot(point.x - hero.x, point.y - hero.y) < 1.6) {
-            sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
-          }
+          // moved on while the zone's own units were still alive. A pack point
+          // is only cleared when its guards are not standing around it.
+          const stood = Math.hypot(point.x - hero.x, point.y - hero.y) < 1.6;
+          if (!stood) continue;
+          if (point.priority && foesNear(point, 8)) continue;
+          sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
         }
         if (!nearest || nearest.dist > 12) {
           const point = nextSweepPoint(sweep, hero, sweepVisited);
