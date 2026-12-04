@@ -19,6 +19,13 @@ describe('HOMM III Terrain Aesthetic & Micro-animations', () => {
         fills.push(String(mockCtx.fillStyle));
       },
       drawImage: () => {},
+      translate: () => {},
+      scale: () => {},
+      beginPath: () => {},
+      arc: () => {},
+      fill: () => {},
+      createRadialGradient: () => ({ addColorStop: () => {} }),
+      createLinearGradient: () => ({ addColorStop: () => {} }),
     } as unknown as CanvasRenderingContext2D;
 
     const mockArt = {} as CanvasImageSource;

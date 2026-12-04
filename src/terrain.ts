@@ -474,6 +474,106 @@ function paintDecals(g: CanvasRenderingContext2D, kind: number, x: number, y: nu
   }
 }
 
+/** Frame-name tails (after the biome prefix) that read as a building: longer, flatter cast shadow + foundation AO. */
+const BUILDING_FRAME_TAILS = new Set([
+  'wall', 'arch', 'column', 'column-broken', 'statue', 'tent', 'palisade', 'well',
+  'dungeon-door', 'cave-mouth', 'healing', 'mana', 'war', 'shipwreck', 'siege-catapult',
+]);
+/** Tall props that ground themselves with a contact shadow (trees, boulders, standing stones). */
+const TALL_FRAME_TAILS = new Set([
+  'oak', 'pine-a', 'pine-b', 'palm-a', 'palm-b', 'dead', 'dead-a', 'dead-b', 'gorse', 'stump',
+  'cactus', 'spire', 'obsidian', 'standing-stone', 'boulder-l', 'boulder-m', 'crystal',
+]);
+
+/** Shadow family by frame name; `null` for low ground clutter (bones, rubble, reeds) that needs none. */
+function sceneryShadowKind(frame: string): 'building' | 'tree' | null {
+  if (frame.startsWith('house/') || frame.startsWith('roof/')) return 'building';
+  const slash = frame.indexOf('/');
+  const tail = slash >= 0 ? frame.slice(slash + 1) : frame;
+  if (BUILDING_FRAME_TAILS.has(tail)) return 'building';
+  if (frame.startsWith('tree/') || TALL_FRAME_TAILS.has(tail)) return 'tree';
+  return null;
+}
+
+interface SceneryFootprint {
+  /** Base centre in placement pixels (world space before chunk offsetting). */
+  cx: number;
+  /** Ground line (sprite bottom; the atlas bakes its contact shadow there). */
+  baseY: number;
+  /** Footprint width, not sprite width: canopy/roof overhang must not widen the AO. */
+  w: number;
+}
+
+function sceneryFootprint(p: SceneryPlacement, kind: 'building' | 'tree'): SceneryFootprint {
+  const frac = kind === 'building' ? 0.7 : 0.34;
+  return { cx: p.x + p.w / 2, baseY: p.y + p.h, w: Math.max(6, p.w * frac) };
+}
+
+/** More than half of the base samples sit on water: the shadow would float on the surface. */
+function baseOverWater(map: GameMap, fp: SceneryFootprint): boolean {
+  const ty = Math.floor((fp.baseY - 2) / TILE);
+  if (ty < 0 || ty >= map.h) return false;
+  let wet = 0;
+  let samples = 0;
+  for (let i = -2; i <= 2; i++) {
+    const tx = Math.floor((fp.cx + (i / 2) * fp.w * 0.6) / TILE);
+    if (tx < 0 || tx >= map.w) continue;
+    samples++;
+    if (map.terrain[ty * map.w + tx] === Terrain.Water) wet++;
+  }
+  return samples > 0 && wet * 2 > samples;
+}
+
+/**
+ * Directional cast shadow: fixed NW sun, so every tall prop throws a soft ellipse to the SE.
+ * One radial gradient in a locally squashed space keeps the edge blurry without per-pixel work.
+ * `source-over` black only darkens: no hue shift on grass/dirt and no tint on marsh.
+ */
+function drawCastShadow(g: CanvasRenderingContext2D, p: SceneryPlacement, kind: 'building' | 'tree'): void {
+  const fp = sceneryFootprint(p, kind);
+  const dx = p.w * 0.26;
+  const dy = p.h * 0.07;
+  const cx = fp.cx + dx;
+  const cy = fp.baseY + dy - fp.w * 0.12;
+  const rx = kind === 'building' ? p.w * 0.62 : p.w * 0.46;
+  const ry = kind === 'building' ? p.w * 0.26 : p.w * 0.3;
+  const alpha = kind === 'building' ? 0.22 : 0.2;
+  g.save();
+  g.globalCompositeOperation = 'source-over';
+  g.translate(cx, cy);
+  g.scale(1, ry / rx);
+  const grad = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+  grad.addColorStop(0, `rgba(8,10,14,${alpha})`);
+  grad.addColorStop(0.55, `rgba(8,10,14,${(alpha * 0.55).toFixed(2)})`);
+  grad.addColorStop(1, 'rgba(8,10,14,0)');
+  g.beginPath();
+  g.arc(0, 0, rx, 0, Math.PI * 2);
+  g.fillStyle = grad;
+  g.fill();
+  g.restore();
+}
+
+/** Foundation AO: soft dark halo hugging the base of buildings (never tinted, never on water). */
+function drawFoundationAO(g: CanvasRenderingContext2D, p: SceneryPlacement): void {
+  const fp = sceneryFootprint(p, 'building');
+  const rx = fp.w * 0.62;
+  const ry = fp.w * 0.24;
+  const cy = fp.baseY - ry * 0.5;
+  g.save();
+  g.globalCompositeOperation = 'source-over';
+  g.translate(fp.cx, cy);
+  g.scale(1, ry / rx);
+  const grad = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+  grad.addColorStop(0, 'rgba(6,8,10,0.3)');
+  grad.addColorStop(0.6, 'rgba(6,8,10,0.14)');
+  grad.addColorStop(1, 'rgba(6,8,10,0)');
+  g.beginPath();
+  g.arc(0, 0, rx, 0, Math.PI * 2);
+  g.fillStyle = grad;
+  g.fill();
+  g.restore();
+}
+
 /** Corner light = mean of the 4 tiles around the vertex, bilinear over 8px cells: soft relief, no tile steps. */
 function cornerLight(map: GameMap, vx: number, vy: number): number {
   let sum = 0;
@@ -506,6 +606,15 @@ function paintSmoothLight(g: CanvasRenderingContext2D, map: GameMap, x: number, 
   }
 }
 
+export interface TerrainPaintOptions {
+  /**
+   * Bake scenery contact shadows and building foundation AO (default true).
+   * Chunk-cache keys are `cx,cy` only, so callers must not vary this per chunk
+   * (TerrainChunkCache always bakes with the default).
+   */
+  shadows?: boolean;
+}
+
 /** Called only while baking a chunk. Canvas clips shared overhangs at chunk boundaries. */
 export function paintTerrainChunk(
   g: CanvasRenderingContext2D,
@@ -515,6 +624,7 @@ export function paintTerrainChunk(
   art: CanvasImageSource,
   scenery: readonly SceneryPlacement[],
   chunk = 16,
+  options: TerrainPaintOptions = {},
 ): void {
   g.save();
   g.imageSmoothingEnabled = false;
@@ -578,6 +688,21 @@ export function paintTerrainChunk(
   const originY = startY * TILE;
   const size = chunk * TILE;
   const wave2Frames = propsWave2Sheet.frames as Record<string, Wave2FrameEntry>;
+  // Shadows/AO go after the whole ground pass (which paints lighting on top of its own tiles)
+  // and before the sprites, so ground shading cannot dim them and every prop covers its shadow.
+  if (options.shadows !== false) {
+    for (const p of scenery) {
+      const kind = sceneryShadowKind(p.frame);
+      if (!kind) continue;
+      const x = p.x - originX;
+      const y = p.y - originY;
+      if (x + p.w <= 0 || y + p.h <= 0 || x >= size || y >= size) continue;
+      const wet = baseOverWater(map, sceneryFootprint(p, kind));
+      const shifted: SceneryPlacement = { ...p, x, y };
+      if (!wet) drawCastShadow(g, shifted, kind);
+      if (kind === 'building' && !wet) drawFoundationAO(g, shifted);
+    }
+  }
   for (const p of scenery) {
     const x = p.x - originX;
     const y = p.y - originY;

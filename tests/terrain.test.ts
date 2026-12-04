@@ -10,20 +10,44 @@ function map(w = 18, h = 18): GameMap {
 }
 
 type Draw = { sx: number; sy: number; w: number; h: number; x: number; y: number };
+type Stop = [number, string];
+type Gradient = { kind: string; args: number[]; stops: Stop[] };
+type Op = { kind: 'fill' | 'draw' | 'rect'; w?: number; h?: number };
 function canvas() {
   const draws: Draw[] = [];
   const fills: { style: string; op: string; x: number; y: number; w: number; h: number }[] = [];
+  const gradients: Gradient[] = [];
+  const ops: Op[] = [];
+  const makeGradient = (kind: string, args: number[]): Gradient => {
+    const grad: Gradient = { kind, args, stops: [] };
+    (grad as Gradient & { addColorStop: (offset: number, color: string) => void }).addColorStop = (offset, color) => {
+      grad.stops.push([offset, color]);
+    };
+    gradients.push(grad);
+    return grad;
+  };
   const g = {
     imageSmoothingEnabled: true, globalCompositeOperation: 'source-over', fillStyle: '',
-    save: vi.fn(), restore: vi.fn(),
+    save: vi.fn(), restore: vi.fn(), translate: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), arc: vi.fn(),
     drawImage(_image: unknown, sx: number, sy: number, w: number, h: number, x: number, y: number, dw: number, dh: number) {
       draws.push({ sx, sy, w: dw, h: dh, x, y });
+      ops.push({ kind: 'draw', w: dw, h: dh });
     },
     fillRect(x: number, y: number, w: number, h: number) {
-      fills.push({ style: this.fillStyle, op: this.globalCompositeOperation, x, y, w, h });
+      fills.push({ style: String(this.fillStyle), op: this.globalCompositeOperation, x, y, w, h });
+      ops.push({ kind: 'rect', w, h });
+    },
+    createRadialGradient(...args: number[]) {
+      return makeGradient('radial', args);
+    },
+    createLinearGradient(...args: number[]) {
+      return makeGradient('linear', args);
+    },
+    fill() {
+      ops.push({ kind: 'fill' });
     },
   };
-  return { g: g as unknown as CanvasRenderingContext2D, draws, fills };
+  return { g: g as unknown as CanvasRenderingContext2D, draws, fills, gradients, ops };
 }
 const image = {} as CanvasImageSource;
 
@@ -113,6 +137,58 @@ describe('procedural terrain contract', () => {
       paintTerrainChunk(far.g, m, 2, 2, image, scenery);
       expect(far.draws.some((d) => d.w > TILE)).toBe(false);
     }
+  });
+
+  it('bakes cast shadows and foundation AO between the ground pass and the sprites', () => {
+    const m = map();
+    m.objects = [{ kind: ObjectKind.House, x: 4, y: 4 }, { kind: ObjectKind.Tree, x: 10, y: 10 }];
+    const scenery = prepareScenery(m);
+    const c = canvas();
+    paintTerrainChunk(c.g, m, 0, 0, image, scenery);
+    const house = scenery.find((p) => p.frame.startsWith('house/'))!;
+    const sprite = c.ops.findIndex((o) => o.kind === 'draw' && o.w === house.w && o.h === house.h);
+    const fills = c.ops.flatMap((o, i) => (o.kind === 'fill' ? [i] : []));
+    expect(fills.length).toBeGreaterThan(0);
+    expect(Math.max(...fills)).toBeLessThan(sprite);
+    expect(c.ops.slice(0, sprite).some((o) => o.kind === 'rect')).toBe(true);
+    // House: cast shadow + foundation AO. Tree: cast shadow only.
+    expect(c.gradients).toHaveLength(3);
+    expect(c.gradients.every((g) => g.kind === 'radial')).toBe(true);
+    expect(c.gradients.map((g) => g.stops[g.stops.length - 1]![1])).toEqual([
+      'rgba(8,10,14,0)', 'rgba(6,8,10,0)', 'rgba(8,10,14,0)',
+    ]);
+  });
+
+  it('skips cast shadows on water', () => {
+    const m = map();
+    m.objects = [{ kind: ObjectKind.Tree, x: 5, y: 5 }];
+    const scenery = prepareScenery(m);
+    const land = canvas();
+    paintTerrainChunk(land.g, m, 0, 0, image, scenery);
+    expect(land.gradients).toHaveLength(1);
+    for (let x = 2; x <= 8; x++) m.terrain[6 * m.w + x] = Terrain.Water;
+    const water = canvas();
+    paintTerrainChunk(water.g, m, 0, 0, image, scenery);
+    expect(water.gradients).toHaveLength(0);
+    expect(water.ops.some((o) => o.kind === 'fill')).toBe(false);
+    expect(water.draws.some((d) => d.w === scenery[0]!.w && d.h === scenery[0]!.h)).toBe(true);
+  });
+
+  it('is deterministic for the same map and bakes nothing extra when shadows are off', () => {
+    const m = map();
+    m.objects = [{ kind: ObjectKind.House, x: 3, y: 5 }, { kind: ObjectKind.Tree, x: 6, y: 7 }];
+    const scenery = prepareScenery(m);
+    const a = canvas();
+    const b = canvas();
+    paintTerrainChunk(a.g, m, 0, 0, image, scenery);
+    paintTerrainChunk(b.g, m, 0, 0, image, scenery);
+    expect(a.gradients.map((g) => [g.kind, g.args, g.stops])).toEqual(b.gradients.map((g) => [g.kind, g.args, g.stops]));
+    expect(a.ops).toEqual(b.ops);
+    const plain = canvas();
+    paintTerrainChunk(plain.g, m, 0, 0, image, scenery, 16, { shadows: false });
+    expect(plain.gradients).toHaveLength(0);
+    expect(plain.ops.some((o) => o.kind === 'fill')).toBe(false);
+    expect(plain.draws).toEqual(a.draws);
   });
 
   it('sorts scenery in world order without changing gameplay order or inventing object kinds', () => {
