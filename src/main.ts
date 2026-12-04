@@ -2281,6 +2281,13 @@ const squadBar = new SquadBar(document.body, {
     cameraFollow = id === (sim.hero?.id ?? 0);
     renderer.centerOn(px(sim, id), py(sim, id));
   },
+  // A single tap on the hero's own portrait opens the paperdoll ("equip by portrait").
+  onOpenHero: (id) => {
+    if (outcome || id !== (sim.hero?.id ?? -1) || !alive(id)) return;
+    closeCompetingModals();
+    heroUi.open("pack");
+    blip();
+  },
   onStanceChange: (stance) => applySquadStance(stance),
   onRegroup: () => regroupSquad(),
   isAdditive: () => addMode,

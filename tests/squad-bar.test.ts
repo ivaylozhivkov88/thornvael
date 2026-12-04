@@ -309,6 +309,80 @@ describe('SquadBar HUD', () => {
     expect(onFocus).toHaveBeenCalledTimes(1);
   });
 
+  it('opens the hero paperdoll on a single hero tap, but not on a double tap or a merc tap', async () => {
+    let clock = 5000;
+    const onSelect = vi.fn();
+    const onFocus = vi.fn();
+    const onOpenHero = vi.fn();
+    const bar = new SquadBar(mockBody as unknown as HTMLElement, {
+      onSelect,
+      onFocus,
+      onOpenHero,
+      now: () => clock,
+      doubleTapMs: 30,
+    });
+
+    const members: SquadMember[] = [
+      {
+        id: 0,
+        name: 'Dain',
+        kind: Kind.Hero,
+        isHero: true,
+        level: 2,
+        hp: 100,
+        hpMax: 100,
+        mana: 50,
+        manaMax: 50,
+        selected: true,
+        alive: true,
+        fallbackIcon: '⚔️',
+        statusBadges: [],
+      },
+      {
+        id: 2,
+        name: 'Alderwood Poacher',
+        kind: Kind.Archer,
+        isHero: false,
+        level: 1,
+        hp: 40,
+        hpMax: 40,
+        mana: 0,
+        manaMax: 0,
+        selected: false,
+        alive: true,
+        fallbackIcon: '🏹',
+        statusBadges: [],
+      },
+    ];
+    bar.update(members);
+    const cards = (bar.el as unknown as MockElement).querySelectorAll('.squad-member');
+
+    // One tap on the hero: selection is immediate, the sheet waits out the double-tap window.
+    cards[0].onclick?.({});
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onOpenHero).not.toHaveBeenCalled();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(onOpenHero).toHaveBeenCalledTimes(1);
+    expect(onOpenHero).toHaveBeenCalledWith(0);
+
+    // A double tap must cancel the pending open and only centre the camera.
+    clock += 1000;
+    cards[0].onclick?.({});
+    clock += 10;
+    cards[0].onclick?.({});
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(onOpenHero).toHaveBeenCalledTimes(1);
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(onFocus).toHaveBeenCalledWith(0);
+
+    // Mercenary portraits have no paperdoll: selection only.
+    clock += 1000;
+    cards[1].onclick?.({});
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(onOpenHero).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledTimes(3);
+  });
+
   it('applies responsive layout classes and supports collapsing on mobile', () => {
     const bar = new SquadBar(mockBody as unknown as HTMLElement, { onSelect: vi.fn() });
     const sim = makeTestSim();

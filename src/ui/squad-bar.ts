@@ -48,6 +48,11 @@ export interface SquadBarOptions {
   onSelect: (id: number, additive: boolean) => void;
   /** Called on double-tap/double-click of a member card to center the camera on that unit. */
   onFocus?: (id: number) => void;
+  /**
+   * Called on a single tap/click of the hero's own portrait, after the double-tap window,
+   * to open the hero sheet on its equipment/paperdoll panel. Mercenaries have no paperdoll.
+   */
+  onOpenHero?: (id: number) => void;
   /** Optional dynamic check for mobile additive selection toggle mode. */
   isAdditive?: () => boolean;
   /** Optional clock provider (defaults to performance.now) for deterministic tests. */
@@ -287,6 +292,8 @@ export class SquadBar {
   private mobileLandscape = false;
   private lastTapId = -1;
   private lastTapAt = -1e9;
+  private openTimer: ReturnType<typeof setTimeout> | null = null;
+  private pendingOpenId = -1;
   private lastStructureKey = '';
   private currentMembers: SquadMember[] = [];
 
@@ -478,6 +485,7 @@ export class SquadBar {
   }
 
   destroy(): void {
+    this.cancelPendingOpen();
     if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
       window.removeEventListener('resize', this.onResizeBound);
     }
@@ -598,6 +606,8 @@ export class SquadBar {
       'aria-label',
       `${m.name}, Level ${m.level}, HP ${m.hp}/${m.hpMax}${m.manaMax > 0 ? `, Mana ${m.mana}/${m.manaMax}` : ''}`,
     );
+    card.root.title =
+      m.isHero && this.opts.onOpenHero ? 'Tap: equipment · Double-tap: centre camera' : '';
 
     card.name.textContent = m.name;
     card.lvl.textContent = `Lv ${m.level}`;
@@ -662,6 +672,7 @@ export class SquadBar {
     if (isDoubleTap) {
       this.lastTapId = -1;
       this.lastTapAt = -1e9;
+      this.cancelPendingOpen();
       const member = this.currentMembers.find((m) => m.id === id);
       if (member && !member.selected) {
         this.opts.onSelect(id, additive);
@@ -673,5 +684,27 @@ export class SquadBar {
     this.lastTapId = id;
     this.lastTapAt = now;
     this.opts.onSelect(id, additive);
+
+    // "Equip by portrait": a single click on the hero's own chip opens the paperdoll. The open is
+    // delayed by the double-tap window so a double click only selects and centres the camera.
+    const member = this.currentMembers.find((m) => m.id === id);
+    if (member?.isHero && this.opts.onOpenHero) {
+      this.cancelPendingOpen();
+      this.pendingOpenId = id;
+      this.openTimer = setTimeout(() => {
+        this.openTimer = null;
+        const openId = this.pendingOpenId;
+        this.pendingOpenId = -1;
+        if (openId >= 0) this.opts.onOpenHero?.(openId);
+      }, this.doubleTapMs);
+    }
+  }
+
+  private cancelPendingOpen(): void {
+    if (this.openTimer !== null) {
+      clearTimeout(this.openTimer);
+      this.openTimer = null;
+    }
+    this.pendingOpenId = -1;
   }
 }
