@@ -113,6 +113,46 @@ describe('SteppedQuestAdapter offer chain', () => {
   });
 });
 
+describe('SteppedQuestAdapter sequential town unlocks (B1-09)', () => {
+  const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
+  const act1 = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter((q) => q.town === 'town-thornwick');
+  const GARRICK = 'npc-garrick-captain';
+  const MARTA = 'npc-marta-alchemist';
+
+  it('offers only the entry quest and reveals its dependants once it is finished', () => {
+    const completed = new Set(['m01-blood-at-the-ford']);
+    const adapter = new SteppedQuestAdapter(act1, undefined, {
+      isUnlocked: (d) => !d.unlocks_after || completed.has(d.unlocks_after),
+    });
+
+    expect(adapter.npcMark(GARRICK)).toBe('!');
+    expect(adapter.talk(GARRICK)?.questId).toBe('sq01-tollhouse-audit');
+    expect(adapter.npcMark(GARRICK)).toBeNull();
+
+    adapter.onKillFamily('briar-hound', 12);
+    adapter.onCollectItem('Iron Shield', 1);
+    adapter.onDialogueChoice(GARRICK, 0);
+    adapter.onTalkNpc(GARRICK);
+    expect(adapter.isCompleted('sq01-tollhouse-audit')).toBe(true);
+
+    expect(adapter.npcMark(GARRICK)).toBe('!');
+    expect(adapter.talk(GARRICK)?.questId).toBe('sq03-broken-picket');
+  });
+
+  it('keeps a mission-gated quest hidden until its mission node completes', () => {
+    const completed = new Set(['m01-blood-at-the-ford']);
+    const adapter = new SteppedQuestAdapter(act1, undefined, {
+      isUnlocked: (d) => !d.unlocks_after || completed.has(d.unlocks_after),
+    });
+    expect(adapter.npcMark(MARTA)).toBeNull();
+    expect(adapter.talk(MARTA)).toBeNull();
+
+    completed.add('m02-whispers-in-the-fen');
+    expect(adapter.npcMark(MARTA)).toBe('!');
+    expect(adapter.talk(MARTA)?.questId).toBe('sq02-bile-of-the-fen');
+  });
+});
+
 describe('SteppedQuestAdapter fetch counting', () => {
   const giver = 'npc-marta-alchemist';
   const fetch = quest('sq-fetch-five', giver, [

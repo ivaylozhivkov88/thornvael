@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292132770,
+ "total": 292132763,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9397,7 +9397,7 @@
   },
   {
    "path": "data/content/side-quests.json",
-   "size": 41382
+   "size": 41375
   },
   {
    "path": "data/content/skill-data.json",

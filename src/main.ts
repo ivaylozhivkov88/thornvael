@@ -3340,11 +3340,12 @@ void Promise.all(
   .then((chunks) => {
     const defs = chunks.flat().filter((d) => d && typeof d.id === 'string' && Array.isArray(d.steps));
     if (defs.length > 0) {
-      const completedNodes = new Set(crec?.progress.completed ?? []);
       steppedQuests = new SteppedQuestAdapter(
         defs,
         resumed?.save.state.steppedQuests ?? crec?.progress.quests ?? steppedQuests.save(),
-        { isUnlocked: (d) => !d.unlocks_after || completedNodes.has(d.unlocks_after) },
+        // Read the campaign record on every offer: zones completed after load must
+        // open their quests without a page reload.
+        { isUnlocked: (d) => !d.unlocks_after || (crec?.progress.completed ?? []).includes(d.unlocks_after) },
       );
       questsLoaded = true;
       steppedQuests.setOnAdvance((res) => {

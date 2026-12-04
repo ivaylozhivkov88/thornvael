@@ -132,6 +132,10 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
     expect(sim.hero!.inv.filter((s) => s.item >= 0 && s.n > 0).length).toBeGreaterThan(startItems);
     expect(toasts.some((t) => t.includes('Quest Reward'))).toBe(true);
 
+    // Unlock order: sq01 opens sq03, and the next conversation hands out sq28.
+    adapter.onTalkNpc('npc-garrick-captain');
+    adapter.onTalkNpc('npc-garrick-captain');
+
     // Escort hook progresses sq03-broken-picket and sq28-broken-axle-on-alder-road
     expect(adapter.getPendingEscortTargets()).toContain('field-border-peddler');
     // Standing in town is not an escort: the hero has to carry them out and back.

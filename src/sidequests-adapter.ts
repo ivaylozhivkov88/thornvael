@@ -157,6 +157,7 @@ export class SteppedQuestAdapter {
     // two passes: clearing a kill step opens the fetch step behind it
     for (let pass = 0; pass < 2; pass++) {
       for (const qid of this.activeIds()) {
+        if (!this.unlocked(this.state.defs[qid])) continue;
         const step = this.currentStep(qid);
         if (!step || this.huntFamily(qid) !== family) continue;
         const { type, ref } = step.trigger;
@@ -203,6 +204,17 @@ export class SteppedQuestAdapter {
     return (t.type === 'talk_npc' || t.type === 'dialogue_choice') && t.ref === npcId;
   }
 
+  /**
+   * `unlocks_after` names either another quest (its completion opens this one)
+   * or an external key such as a campaign mission node, resolved by the caller.
+   */
+  private unlocked(def: SteppedQuestDef): boolean {
+    const after = def.unlocks_after;
+    if (!after) return true;
+    if (this.state.defs[after]) return this.state.quests[after]?.completed === true;
+    return this.isUnlocked(def);
+  }
+
   private offer(npcId: string): string | null {
     if (this.activeIds().some((q) => this.state.defs[q].giver === npcId)) return null;
     // Walk the giver's chain in order: a quest that is taken, finished or still
@@ -211,7 +223,7 @@ export class SteppedQuestAdapter {
       const def = this.state.defs[q];
       if (def.giver !== npcId) continue;
       if (this.isTaken(q) || this.state.quests[q].completed) continue;
-      if (!this.isUnlocked(def)) continue;
+      if (!this.unlocked(def)) continue;
       return q;
     }
     return null;
@@ -299,7 +311,12 @@ export class SteppedQuestAdapter {
     choiceIndex?: number;
   }): AdvanceStepResult[] {
     const out: AdvanceStepResult[] = [];
+    let eventUsed = false;
     for (const qid of this.questIds) {
+      if (!this.unlocked(this.state.defs[qid])) continue;
+      // One conversation (or kill tick) may finish a quest or start one, not both:
+      // turning in sq01 must not silently hand out sq03 in the same event.
+      if (!this.isTaken(qid) && eventUsed) continue;
       const step = this.currentStep(qid);
       let ev = event;
       if (step && event.type === 'kill_count' && step.trigger.type === 'collect_item') {
@@ -308,7 +325,10 @@ export class SteppedQuestAdapter {
         ev = { type: 'collect_item', ref: step.trigger.ref, count: event.count ?? 1 };
       }
       const res = advanceQuestStep(this.state, qid, ev);
-      if (res.advanced) out.push(res);
+      if (res.advanced) {
+        out.push(res);
+        eventUsed = true;
+      }
     }
     if (out.length > 0) this.onAdvance?.(out);
     return out;

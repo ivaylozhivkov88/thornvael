@@ -249,7 +249,7 @@
       "item": null
     },
     "twist": "Choice A: Execute the deserters on the spot as Garrick ordered (grants +2 Body elixir, reveals Garrick's nephew secret). Choice B: Conscript them into your vanguard for the Sunken Sanctum (you gain 2 free disposable spearman mercs for the next mission, but Garrick withholds the gold reward).",
-    "unlocks_after": "m03-nightfall-at-ravenwatch",
+    "unlocks_after": "sq01-tollhouse-audit",
     "steps": [
       {
         "id": "step-1",
