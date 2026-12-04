@@ -45,13 +45,21 @@ const isAct1Quest = (q: Quest): boolean =>
 const quests = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']
   .flatMap((f) => read<Quest[]>(`public/data/content/${f}`))
   .filter(isAct1Quest);
-const world = read<{ units: { team: number; family?: string }[] }>('src/worlds/act1-world.map.json');
-const townMap = read<{ towns: { npcs: { id?: string }[] }[] }>('src/missions/thornwick-market.map.json');
+const world = read<{ units: { team: number; family?: string }[]; towns: { npcs: { id?: string }[] }[] }>(
+  'src/worlds/act1-world.map.json',
+);
+/** The town NPCs of the map the player actually walks through, not the standalone market mission. */
+const townNpcIds = (): Set<string> =>
+  new Set((world.towns[0]?.npcs ?? []).map((n) => n.id).filter((id): id is string => Boolean(id)));
 const itemNames = new Set(read<{ items: { name: string }[] }>('public/data/items.json').items.map((i) => i.name));
 const dialogues = read<{ quest_id?: string; quest_state?: string }[]>('public/data/content/npc-dialogues.json');
 
-const killSteps = quests.flatMap((q) => (q.steps ?? []).filter((s) => s.trigger.type === 'kill_count').map((s) => ({ q, s })));
-const fetchSteps = quests.flatMap((q) => (q.steps ?? []).filter((s) => s.trigger.type === 'collect_item').map((s) => ({ q, s })));
+const killSteps = quests.flatMap((q) =>
+  (q.steps ?? []).filter((s) => s.trigger.type === 'kill_count').map((s) => ({ q, s })),
+);
+const fetchSteps = quests.flatMap((q) =>
+  (q.steps ?? []).filter((s) => s.trigger.type === 'collect_item').map((s) => ({ q, s })),
+);
 
 /** Monster families in the Act I world, with how many units carry each one. */
 const familyUnits = new Map<string, number>();
@@ -151,8 +159,8 @@ describe('Quest content gate — Act I', () => {
     expect(silent).toEqual([]);
   });
 
-  it('places every quest giver on the town map, except the catalogued field givers', () => {
-    const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
+  it('places every quest giver in the town of the played world, except the catalogued field givers', () => {
+    const townNpcs = townNpcIds();
     const unplaced = [...new Set(quests.map((q) => q.giver))].filter(
       (g) => !townNpcs.has(g) && !UNPLACED_GIVERS.has(g),
     );
@@ -160,14 +168,14 @@ describe('Quest content gate — Act I', () => {
   });
 
   it('keeps the number of unplaced givers at the catalogued ceiling', () => {
-    const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
+    const townNpcs = townNpcIds();
     const unplaced = [...new Set(quests.map((q) => q.giver))].filter((g) => !townNpcs.has(g));
     expect(unplaced.length).toBeLessThanOrEqual(UNPLACED_GIVERS.size);
   });
 
   it('stands every Act I field NPC in town, so none of them is mute and invisible', () => {
     const fieldNpcs = read<{ id: string; act?: number }[]>('public/data/content/field-npcs.json');
-    const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
+    const townNpcs = townNpcIds();
     const missing = fieldNpcs.filter((n) => n.act === 1 && !townNpcs.has(n.id)).map((n) => n.id);
     expect(missing.sort()).toEqual([]);
   });
@@ -194,7 +202,8 @@ describe('Quest content gate — Act I', () => {
     expect(refs.size).toBeGreaterThan(0);
   });
 
-  it('gives every bound quest all three quest states (before, during, after)', () => {    const states = new Map<string, Set<string>>();
+  it('gives every bound quest all three quest states (before, during, after)', () => {
+    const states = new Map<string, Set<string>>();
     for (const d of dialogues) {
       if (!d.quest_id || !d.quest_state) continue;
       if (!states.has(d.quest_id)) states.set(d.quest_id, new Set());
