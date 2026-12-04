@@ -63,3 +63,8 @@ tools/build-act1-world.mjs
 /.planning/review-act1/GEMINI-PROMPTS.html
 /.planning/review-act1/gen-prompts-html.mjs
 /.planning/review-act1/*-sheet.png
+
+# Generated planning artifacts stay local (sources and reports are tracked)
+/.planning/act1-digital-map.html
+/.planning/review-act1/data.js
+/.planning/review-act1/voices-run.log
