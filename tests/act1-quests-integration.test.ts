@@ -148,6 +148,14 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
     ) as { units: Array<{ team: number; x: number; y: number; family?: string; bossMods?: string[] }> };
     const enemiesInThornwick = act1World.units.filter((u) => u.team === 1 && u.x <= 55 && u.y <= 43);
     expect(enemiesInThornwick).toHaveLength(0);
+    const market = JSON.parse(
+      readFileSync(resolve(__dirname, '..', 'src', 'missions', 'thornwick-market.map.json'), 'utf8'),
+    ) as { units: Array<{ team: number; x: number; y: number }>; regions: Array<{ name: string; x1: number; y1: number; x2: number; y2: number }> };
+    const townBox = market.regions.find((r) => r.name === 'town-thornwick')!;
+    const enemiesInTown = market.units.filter(
+      (u) => u.team === 1 && u.x >= townBox.x1 && u.x <= townBox.x2 && u.y >= townBox.y1 && u.y <= townBox.y2,
+    );
+    expect(enemiesInTown).toHaveLength(0);
     const act1Morvessa = act1World.units.find((u) => u.family === 'morvessa');
     expect(act1Morvessa).toBeDefined();
     expect(act1Morvessa?.bossMods?.length).toBeGreaterThanOrEqual(2);
