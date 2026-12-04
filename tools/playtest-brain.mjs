@@ -40,6 +40,12 @@ const CROWD_RANGE = 3.5;
  * past and only fought if it actually lands a hit.
  */
 const ROAD_ENGAGE_RANGE = 2.5;
+/**
+ * Nothing left to walk to, but a foe is visible: close the gap. Without this a
+ * foe that sits just outside `ENGAGE_RANGE` strands the walker in "idle" - it
+ * is too close to sweep past and too far to swing at, so it stands there.
+ */
+const IDLE_HUNT_RANGE = 16;
 
 /** Zones as an array of `{id,x,y,w,h,doors:[{to,x,y}]}` -> id -> zone. */
 export function zoneIndex(zones) {
@@ -410,7 +416,12 @@ export function decide(snap, ctx = {}) {
     objective !== null &&
     Number.isFinite(objective?.x) &&
     Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
-  const engageRange = objectiveFar ? ROAD_ENGAGE_RANGE : ENGAGE_RANGE;
+  const engageRange =
+    objective === null || objective === undefined
+      ? IDLE_HUNT_RANGE
+      : objectiveFar
+        ? ROAD_ENGAGE_RANGE
+        : ENGAGE_RANGE;
   const crowd = nearest
     ? enemies.filter(
         (e) =>

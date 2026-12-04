@@ -186,6 +186,7 @@ import {
   applyAct,
   installPlaytestBridge,
   type BotInput,
+  type PlaytestProbeUnit,
   type PlaytestSnapshot,
 } from "./playtest/bridge";
 import { telemetry } from "./playtest/telemetry";
@@ -4066,6 +4067,36 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
   });
 }
 
+/**
+ * Diagnostic scan for the scripted player: every live unit of a hostile team
+ * within `radius`, hidden (dormant) ones included. Read-only, never used by the
+ * game itself.
+ */
+function readPlaytestProbe(radius = 30): PlaytestProbeUnit[] {
+  const hero = sim.hero;
+  const out: PlaytestProbeUnit[] = [];
+  if (!hero) return out;
+  const hx = sim.x[hero.id] / FP;
+  const hy = sim.y[hero.id] / FP;
+  for (let i = 0; i < sim.count; i++) {
+    if (i === hero.id || sim.team[i] === 0 || sim.cb.hp[i] <= 0) continue;
+    const x = sim.x[i] / FP;
+    const y = sim.y[i] / FP;
+    const dist = Math.hypot(x - hx, y - hy);
+    if (dist > radius) continue;
+    out.push({
+      x: Math.round(x * 10) / 10,
+      y: Math.round(y * 10) / 10,
+      hp: Math.round(sim.cb.hp[i]),
+      hidden: sim.hidden[i] === 1,
+      group: loadedMission?.doc?.units?.[i]?.group ?? 0,
+      dist: Math.round(dist * 10) / 10,
+    });
+  }
+  out.sort((a, b) => a.dist - b.dist);
+  return out;
+}
+
 /** The `interact` bit: confirm what is open, else talk/enter the nearest town thing. */
 function playtestInteract(): void {
   if (missionUi?.isDialogueOpen()) {
@@ -5733,6 +5764,7 @@ if (telemetry.enabled) {
       // Exactly what a left-click on the ground does: a real, path-found move order.
       queue({ type: "move", ids: [0], x, y });
     },
+    onProbe: (radius: number) => readPlaytestProbe(radius),
   });
 }
 

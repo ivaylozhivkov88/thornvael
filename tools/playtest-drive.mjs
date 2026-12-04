@@ -184,6 +184,26 @@ function readEvents(page) {
   ).catch(() => "[]");
 }
 
+/**
+ * Diagnostic scan: every living hostile near the hero, hidden (dormant) ones
+ * included. Absolute truth about "is there a foe here the game has not shown".
+ */
+function readProbe(page, radius = 28) {
+  return withTimeout(
+    page
+      .evaluate((r) => {
+        try {
+          return window.__playtest?.probe?.(r) ?? null;
+        } catch {
+          return null;
+        }
+      }, radius)
+      .catch(() => null),
+    6000,
+    "probe",
+  ).catch(() => null);
+}
+
 async function event(page, kind, fields = {}) {
   try {
     await withTimeout(
@@ -490,6 +510,8 @@ async function main() {
   const clearedTags = new Set();
   const unlockedNodes = new Set([campaign.start]);
   const trace = [];
+  const traceFoes = [];
+  let zoneLiving = null;
   const stalledMilestones = new Set();
 
   let eventCursor = 0;
@@ -504,6 +526,7 @@ async function main() {
   let lastMoveAt = 0;
   let nextDebug = 0;
   let nextTrace = 0;
+  let nextProbe = 0;
   let drinkAt = 0;
   let lastShopAt = 0;
   let shopDisabledUntil = 0;
@@ -855,9 +878,19 @@ async function main() {
           if (point.priority && foesNear(point, 8)) continue;
           sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
         }
-        if (!nearest || nearest.dist > 12) {
+        if (!nearest || nearest.dist > 16) {
           const point = nextSweepPoint(sweep, hero, sweepVisited);
           if (point) objective = { ...point };
+          else objective = null;
+        } else {
+          // A shown foe this close is the sweep's next order: walk it down.
+          // Leaving the objective unset here used to leave the walker "idle"
+          // whenever the foe sat just outside attack range.
+          objective = {
+            x: nearest.x,
+            y: nearest.y,
+            label: `foe:${nearest.family || "foe"}`,
+          };
         }
       } else if (target?.route) {
         mode = "travel";
@@ -871,8 +904,12 @@ async function main() {
       const outOfPotions = (hero.potions ?? 0) <= 0;
       // Refill only when the belt is empty and health is starting to sag; a
       // healthy hero with an empty belt keeps clearing instead of walking home.
+      // A nearly-secured zone is worth one more push before the walk to town.
+      const zoneNearlyDone =
+        zoneLiving !== null && zoneLiving <= 8 && hpRatio >= 0.3;
       if (
         !supplyTrip &&
+        !zoneNearlyDone &&
         outOfPotions &&
         hpRatio < 0.45 &&
         (hero.gold ?? 0) >= 60 &&
@@ -1064,6 +1101,46 @@ async function main() {
     }
 
     // ----------------------------------------------------------------- trace
+    if (now >= nextProbe) {
+      nextProbe = now + 20_000;
+      // The zone's own group, so a per-zone population count means something.
+      const zoneGroup =
+        zoneList.find((zone) => zone.id === zoneId)?.group ?? null;
+      const units = await readProbe(page, zoneId === "town" ? 28 : 200);
+      if (Array.isArray(units)) {
+        const hiddenNear = units.filter((u) => u.dist <= 28 && u.hidden);
+        const shownNear = units.filter((u) => u.dist <= 28 && !u.hidden);
+        if (hiddenNear.length > 0) {
+          const nearest = hiddenNear[0];
+          await event(page, "hidden_foes", {
+            zone: zoneId ?? undefined,
+            x: nearest.x,
+            y: nearest.y,
+            value: hiddenNear.length,
+            detail: `${hiddenNear.length} dormant foe(s) within 28t, nearest ${nearest.dist}t (group ${nearest.group}, hp ${nearest.hp}); ${shownNear.length} shown`,
+          });
+        }
+        if (zoneGroup) {
+          const living = units.filter((u) => u.group === zoneGroup).length;
+          zoneLiving = living;
+          traceFoes.push(living);
+          if (args.debug) {
+            log(
+              `  zone-foes ${zoneId} group=${zoneGroup} living=${living} shownNear=${shownNear.length} hiddenNear=${hiddenNear.length}`,
+            );
+          }
+        }
+        if (args.debug) {
+          log(
+            `  probe zone=${zoneId ?? "-"} shown=${shownNear.length} hidden=${hiddenNear.length} near=${units
+              .filter((u) => u.dist <= 28)
+              .slice(0, 5)
+              .map((u) => `${u.hidden ? "H" : "V"}${u.group}@${u.x},${u.y}`)
+              .join(" ")}`,
+          );
+        }
+      }
+    }
     if (now >= nextTrace) {
       nextTrace = now + 60_000;
       trace.push({
@@ -1121,6 +1198,7 @@ async function main() {
         gold: stats.gold,
         ending: stats.ending ?? "time",
         trace,
+        zoneFoeCounts: traceFoes,
       },
       null,
       2,
