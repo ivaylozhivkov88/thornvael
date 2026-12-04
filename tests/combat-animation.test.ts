@@ -130,7 +130,8 @@ describe('CombatAnimation actual Sim', () => {
     s.place(1, 5.7, 5);
     s.cb.mod[M.Acc] = 5000;
     const a = new CombatAnimation(s);
-    step(s, a, [attack()]);
+    // Even a huge accuracy roll caps at 95%, so keep swinging until a blow actually lands.
+    for (let n = 0; n < 60 && s.cb.hp[1] === s.cb.hpMax[1]; n++) step(s, a, [attack()]);
     expect(pose(a, s, 1)).toMatchObject({ clip: 'hurt', age: 0, frame: 0 });
     step(s, a, [], 3);
     expect(pose(a, s, 1)).toMatchObject({ clip: 'hurt', age: 3, frame: 1 });
