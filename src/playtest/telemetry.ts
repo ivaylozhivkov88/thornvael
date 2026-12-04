@@ -16,6 +16,8 @@ export interface EventFields {
   npc?: string;
   quest?: string;
   family?: string;
+  /** Monster kind index, for packs that carry no family id. */
+  unitKind?: number;
   value?: number;
   detail?: string;
 }

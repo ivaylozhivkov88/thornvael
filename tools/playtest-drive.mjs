@@ -517,6 +517,7 @@ async function main() {
   let eventCursor = 0;
   let nextEventPoll = 0;
   let lastZone = null;
+  let modalFrames = 0;
   let goalSince = Date.now();
   let goalBest = Number.POSITIVE_INFINITY;
   let lastGoalKey = "";
@@ -689,14 +690,35 @@ async function main() {
     }
     if (zoneId !== lastZone) lastZone = zoneId;
     if (snapshot.scene === "defeat" || snapshot.scene === "victory") {
-      await click(
+      // Endless retries here once cost a whole run 53 silent minutes: the modal never
+      // cleared, so nothing was recorded and nothing was reported. Count the tries and
+      // end the run with the data intact instead of looping forever.
+      modalFrames += 1;
+      const retried = await click(
         page,
-        page.getByRole("button", { name: /continue|return|retry|world map/i }),
+        page.getByRole("button", { name: /retry|continue/i }),
         2500,
       );
+      if (!retried)
+        await click(
+          page,
+          page.getByRole("button", { name: /return|world map|leave/i }),
+          2500,
+        );
       await sleep(1200);
+      if (modalFrames >= 8) {
+        stats.ending = `${snapshot.scene}_modal_unhandled`;
+        await event(page, "error", {
+          zone: zoneId ?? undefined,
+          detail: `${snapshot.scene} modal did not clear after ${modalFrames} tries`,
+        });
+        await shoot(page, "modal-unhandled");
+        log(`  ! ${snapshot.scene} modal never cleared; ending the run to keep the data`);
+        break;
+      }
       continue;
     }
+    modalFrames = 0;
 
     // ----------------------------------------------------------- town actions
     let objective = null;

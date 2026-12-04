@@ -4722,6 +4722,9 @@ function questKills(): void {
       if (telemetry.enabled) {
         telemetry.event("kill", {
           family: fam || undefined,
+          // Generic packs carry no family id, so record the kind too: without it a
+          // report cannot tell gnolls from hounds and every quest kill reads "unknown".
+          unitKind: sim.cb.kind[i],
           value: sim.cb.tier[i],
           x: sim.x[i] / FP,
           y: sim.y[i] / FP,
