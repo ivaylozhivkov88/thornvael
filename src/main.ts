@@ -1,6 +1,5 @@
 import { loadDoc } from './mapdoc';
 import { registerWorker } from './updategate';
-import { resolveRegionAudio, computeAudioCrossfade } from './region-audio';
 import { SteppedQuestAdapter, type TalkOutcome } from './sidequests-adapter';
 import { grantSteppedQuestRewards } from './sidequests-rewards';
 import type { SteppedQuestDef } from './sidequests';
@@ -3216,7 +3215,6 @@ function showZoneBanner({ name, lore }: ZoneArrival): void {
   clearTimeout(zoneBannerTimer);
   zoneBannerTimer = window.setTimeout(() => (box.hidden = true), lore ? 8000 : 3000);
 }
-let lastRegionMusicTrack = '';
 void Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/content/npc-dialogues.json`)
     .then((r) => (r.ok ? r.json() : []))
@@ -3341,12 +3339,8 @@ function frame(): void {
     const regs = loadedMission.doc.regions;
     const reg = regionAtTile(regs, Math.floor(sim.x[0] / FP), Math.floor(sim.y[0] / FP));
     if (reg) {
+      // Region index picks the act's explore track; the director crossfades it in.
       setRegionMusicIndex(regs.indexOf(reg));
-      const targetAudio = resolveRegionAudio(reg);
-      const xfade = computeAudioCrossfade(lastRegionMusicTrack || targetAudio.music, targetAudio.music, 1);
-      if (xfade.switched || !lastRegionMusicTrack) {
-        lastRegionMusicTrack = targetAudio.music;
-      }
     }
     checkEscortSafety();
   } else if (isTownNode && heroPresent && now - lastRegionCheck > 500) {
