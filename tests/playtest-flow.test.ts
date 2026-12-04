@@ -68,11 +68,13 @@ describe("zone resolution", () => {
       "m01-outskirts",
     );
     // Once the hero is plainly inside the next zone, the report wins.
-    expect(resolveZone(world, { x: 70, y: 20 }, null, "town")).toBe("m01-outskirts");
+    expect(resolveZone(world, { x: 70, y: 20 }, null, "town")).toBe(
+      "m01-outskirts",
+    );
     // A previous zone far behind does not hold a hero deep in the gap.
-    expect(
-      resolveZone(world, { x: 62, y: 20 }, null, "m01-willows", 5),
-    ).toBe("m01-outskirts");
+    expect(resolveZone(world, { x: 62, y: 20 }, null, "m01-willows", 5)).toBe(
+      "m01-outskirts",
+    );
   });
 
   it("returns null with no zones at all", () => {
@@ -117,9 +119,9 @@ describe("routing", () => {
     expect(routeLegs(noDoors, ["town", "m01-outskirts"])).toEqual([
       { x: 86, y: 20, label: "centre:m01-outskirts" },
     ]);
-    expect(routeLegs(noDoors, ["town", "m01-outskirts", "m01-willows"])).toEqual([
-      { x: 130, y: 20, label: "centre:m01-willows" },
-    ]);
+    expect(
+      routeLegs(noDoors, ["town", "m01-outskirts", "m01-willows"]),
+    ).toEqual([{ x: 130, y: 20, label: "centre:m01-willows" }]);
   });
 
   it("walks straight at the centre when the graph has no route", () => {
@@ -151,8 +153,14 @@ describe("routing", () => {
   it("sweeps a zone in a grid and skips visited points", () => {
     const points = sweepPoints(world[1], 20);
     expect(points).toHaveLength(4);
-    const visited = new Set([`${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`]);
-    const next = nextSweepPoint(points, { x: points[0].x, y: points[0].y }, visited);
+    const visited = new Set([
+      `${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`,
+    ]);
+    const next = nextSweepPoint(
+      points,
+      { x: points[0].x, y: points[0].y },
+      visited,
+    );
     expect(next).not.toBe(points[0]);
     expect(nextSweepPoint(points, { x: 0, y: 0 }, new Set())).toBe(points[0]);
   });
@@ -169,9 +177,11 @@ describe("routing", () => {
     expect(points[0].priority).toBe(true);
     // No grid point sits right next to a pack: the pack itself is the target.
     expect(
-      points.slice(packs.length).some((p) =>
-        packs.some((pack) => Math.hypot(pack.x - p.x, pack.y - p.y) < 9),
-      ),
+      points
+        .slice(packs.length)
+        .some((p) =>
+          packs.some((pack) => Math.hypot(pack.x - p.x, pack.y - p.y) < 9),
+        ),
     ).toBe(false);
     // The nearer pack is first even though the grid starts at the zone corner.
     const next = nextSweepPoint(points, { x: 86, y: 20 }, new Set());
@@ -317,7 +327,9 @@ describe("retreat", () => {
 
 describe("stall reporting", () => {
   it("stays quiet below the limit", () => {
-    expect(stallReport({ stalledMs: 30_000, zone: "m01-outskirts" })).toBeNull();
+    expect(
+      stallReport({ stalledMs: 30_000, zone: "m01-outskirts" }),
+    ).toBeNull();
   });
 
   it("reports the zone and seconds once the limit passes", () => {
