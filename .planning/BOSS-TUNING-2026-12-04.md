@@ -1,10 +1,11 @@
 # Act I final boss (Morvessa) — balance probe
 
-Generated: 2026-12-04 · branch `feat/boss-balance-probe`
+Generated: 2026-12-04 · branch `feat/boss-tune`
 
 ## What was measured
 
 - Real simulation: `createMission(act1-world)` at difficulty **Normal**, boss unit `family: "morvessa"` (kind Mage, tier 5, `fire_enchanted` + `magic_resistant`).
+- The grid, mercenary, tuning-curve and Option B tables are the **pre-tuning baseline**: they are measured with the boss re-pinned to its 1764 HP and the `magic_resistant` +30 resist restored at runtime, so they stay comparable after the map edit. The `След тунинга` section at the end is the shipped map itself.
 - Player model: fixed-seed runs; the archer kites at bow range (7 tiles) while the warrior and caster fight at their archetype range, fires its class actives whenever off cooldown (`whirlwind`/`shield_charge`/`iron_bulwark`, `barbed_volley`/`gale_pin`/`weir_snares`, `chain_lightning`/`frost_nova`), drinks a **Greater Healing Draught** (180 HP) below 50% HP, and moves out of telegraphed boss AoE.
 - Measured on the current tree at commit `49322c7` (exact D2 hit formula: no hidden +40 AR / 1.4x chance, 5% floor, `unitLevel = heroLevel + min(3, tier)`). Numbers from before that commit are not comparable.
 - Autocast follows the shipped bot: casters use Frost Bolt, martial archetypes use Healing.
@@ -39,7 +40,7 @@ Generated: 2026-12-04 · branch `feat/boss-balance-probe`
 | Mercs | Wins | Win % | Avg time (s) | Boss HP left on loss (%) |
 |---:|---:|---:|---:|---:|
 | 0 | 6/15 | 40.0 | 48.6 | 31.3 |
-| 1 | 5/15 | 33.3 | 48.6 | 27.4 |
+| 1 | 5/15 | 33.3 | 48.5 | 27.3 |
 | 2 | 5/15 | 33.3 | 45.0 | 26.1 |
 | 3 | 5/15 | 33.3 | 45.9 | 21.4 |
 
@@ -102,6 +103,36 @@ Pooled: L8 **53.3%**, L10 **93.3%**, L11 **100.0%**; the caster at L11/tier-3 go
 - **Caster finding:** Morvessa's `magic_resistant` (+30 to every resist) plus `fire_enchanted` (+50 fire resist) gut spell damage, and the ~170-200 HP caster has to stand in a tier-5 boss's reach. The caster wins 0.0% at L11/tier-3; removing the +30 resist (Option B) takes it to 100.0%. Prefer that over cutting boss damage.
 - **Mercenary effect at L8/tier-2:** 0 mercs 40.0%, 1 merc 33.3% (shipped cap), 2 mercs 33.3%, 3 mercs 33.3% (what-if). The rows are within one or two fights of each other, i.e. mercenaries do not materially move the win rate; tuning must still be checked with the shipped 1-merc party, not solo only.
 - **Boss damage:** leave the damage roll alone for now. The data says the problem is archetype survivability (caster) and reach (archer), not raw boss DPS for melee; cutting damage would trivialise the L10/L11 warrior runs that already win 100%.
+
+## След тунинга — приложено в `act1-world.map.json`
+
+The levers recommended above are now applied to the map: `magic_resistant` is gone and the effective boss HP is **1534** (was **1764**, i.e. 87.0%). Measured on the shipped map with no runtime overrides (same seeds, gear and player model as the grid above).
+- Exact multiplier: the map format has no per-unit `hp` override, so the affix list is the only lever, and dropping `magic_resistant` also drops its ×1.15 HP. Effective HP lands at 1534 (87.0% of 1764), 18 HP under the 1552 (88%) target — inside the tested 0.86×-0.90× band that all measured at 50-60% at L8.
+
+| Level | Archetype | Gear | Wins | Win % | Avg time (s) | Boss HP left on loss (%) |
+|---:|---|---|---:|---:|---:|---:|
+| 8 | Warrior (Body) | shop tier-2 | 3/5 | 60.0 | 50.4 | 1.2 |
+| 8 | Warrior (Body) | late tier-3 | 5/5 | 100.0 | 43.6 | — |
+| 8 | Archer (Agility) | shop tier-2 | 5/5 | 100.0 | 65.3 | — |
+| 8 | Archer (Agility) | late tier-3 | 5/5 | 100.0 | 38.1 | — |
+| 8 | Caster (Mind) | shop tier-2 | 0/5 | 0.0 | 16.2 | 7.5 |
+| 8 | Caster (Mind) | late tier-3 | 5/5 | 100.0 | 10.3 | — |
+| 10 | Warrior (Body) | shop tier-2 | 5/5 | 100.0 | 35.3 | — |
+| 10 | Warrior (Body) | late tier-3 | 5/5 | 100.0 | 45.7 | — |
+| 10 | Archer (Agility) | shop tier-2 | 5/5 | 100.0 | 62.7 | — |
+| 10 | Archer (Agility) | late tier-3 | 5/5 | 100.0 | 35.4 | — |
+| 10 | Caster (Mind) | shop tier-2 | 4/5 | 80.0 | 14.1 | 6.9 |
+| 10 | Caster (Mind) | late tier-3 | 4/5 | 80.0 | 9.8 | 15.6 |
+| 11 | Warrior (Body) | shop tier-2 | 5/5 | 100.0 | 37.3 | — |
+| 11 | Warrior (Body) | late tier-3 | 5/5 | 100.0 | 50.3 | — |
+| 11 | Archer (Agility) | shop tier-2 | 5/5 | 100.0 | 60.2 | — |
+| 11 | Archer (Agility) | late tier-3 | 5/5 | 100.0 | 35.2 | — |
+| 11 | Caster (Mind) | shop tier-2 | 5/5 | 100.0 | 14.1 | — |
+| 11 | Caster (Mind) | late tier-3 | 5/5 | 100.0 | 10.1 | — |
+
+Pooled at shop tier-2: L8 **53.3%** (target 50-60%), L10 **93.3%** and L11 **100.0%** (target 80%+). Caster at L8/tier-2 0.0%, at L11/tier-3 100.0%; archer at L8/tier-2 100.0%.
+- Archer note: at L8/tier-2 the kiting archer is still 100.0% — the bow's 7-tile reach vs the boss's 6 is untouched by this tuning and needs a design decision (reach 7.5 or a gap-closer); no reach change was made here.
+- Caster note: L8/tier-2 caster is still 0.0% — a ~180 HP caster cannot survive a tier-5 boss's reach at that level; the target band is met through the pooled rate, and the caster clears L10 (80.0%) and L11 (100.0% at tier-3).
 
 ## Honest caveats
 
