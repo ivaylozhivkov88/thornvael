@@ -69,7 +69,7 @@
   ],
   "quirk": "Fire spells deal +20% damage, but standing in water extinguishes the wand for 6 s, reducing spell damage by 15%.",
   "lore": "Carved from bleached alder wood and dipped in rendered tallow from the Ravenwatch crypts. Mordred the Ashen used it to light rituals where dry kindling refused to catch.",
-  "drop_from": "fallen-shaman"
+  "drop_from": "mordred-the-ashen"
  },
  {
   "id": "uniq-ravenwatch-gate-door",
@@ -141,7 +141,7 @@
   ],
   "quirk": "Hits against armored or stone targets deal +35% crushing damage and reduce their armor by 2 for 5 s.",
   "lore": "Bound with quarry-chain and weighted with a chunk of enchanted granite chipped from Krag Ironhide's left knee. It is unsubtle, poorly balanced, and thoroughly persuasive.",
-  "drop_from": "flintback"
+  "drop_from": "krag-ironhide"
  },
  {
   "id": "uniq-corin-dispatch-ring",
@@ -878,5 +878,53 @@
   "quirk": "Every 5th spell or weapon attack unleashes a ring of volcanic fire around you for 38 fire damage.",
   "lore": "A molten iron sword-tip broken from the blazing halo above Ashkarath's brow. Even suspended on a heavy chain, it pulls slightly toward the center of the earth.",
   "drop_from": "ashkarath"
+ },
+ {
+  "id": "uniq-groktar-warhorn",
+  "name": "Horn of the Broken Ford",
+  "base": "Spiked Cudgel",
+  "act": 1,
+  "cls": "warrior",
+  "mods": [
+   {
+    "stat": "body",
+    "value": 2
+   },
+   {
+    "stat": "hp",
+    "value": 18
+   },
+   {
+    "stat": "fire_res",
+    "value": 12
+   }
+  ],
+  "quirk": "Sounding it hardens allies against fear and fire for 4 s, but the bellow draws every nearby raider.",
+  "lore": "Split from a river-ox horn and bound in gnoll sinew, this is the warhorn Chieftain Grok'tar sounded to drive the horde across the ford. It still smells of wet ash.",
+  "drop_from": "grok-tar"
+ },
+ {
+  "id": "uniq-velen-siege-hammer",
+  "name": "Ashbrook Breaker",
+  "base": "Spiked Cudgel",
+  "act": 1,
+  "cls": "warrior",
+  "mods": [
+   {
+    "stat": "body",
+    "value": 2
+   },
+   {
+    "stat": "armor",
+    "value": 3
+   },
+   {
+    "stat": "crit",
+    "value": 4
+   }
+  ],
+  "quirk": "Ignores 25% of shield and armor mitigation, but swings 10% slower.",
+  "lore": "A siege-ram bolt reforged into a maul and stamped with the Ashbrook gate sigil. Siege Commander Velen carried it up the southern road and did not carry it back.",
+  "drop_from": "velen"
  }
 ]

@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292132890,
+ "total": 292145625,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9117,15 +9117,15 @@
   },
   {
    "path": "data/content/boss-dialogue.json",
-   "size": 15868
+   "size": 19203
   },
   {
    "path": "data/content/boss-extra.json",
-   "size": 7899
+   "size": 10263
   },
   {
    "path": "data/content/bosses.json",
-   "size": 29028
+   "size": 34873
   },
   {
    "path": "data/content/bounties.json",
@@ -9321,7 +9321,7 @@
   },
   {
    "path": "data/content/mission-rosters.json",
-   "size": 5961
+   "size": 5970
   },
   {
    "path": "data/content/mission-texts.json",
@@ -9453,7 +9453,7 @@
   },
   {
    "path": "data/content/uniques.json",
-   "size": 22696
+   "size": 23878
   },
   {
    "path": "data/content/vendor-stock.json",

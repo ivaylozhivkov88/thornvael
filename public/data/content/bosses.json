@@ -1,4 +1,188 @@
 {
+ "velen": {
+  "id": "velen",
+  "title": "Siege Commander of the Ashbrook Host",
+  "mission": "m11-ashbrook-retreat",
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "The southern gatehouse shudders as Velen's siege line rolls its rams into the breach, blessed shields locked shoulder to shoulder."
+   },
+   {
+    "speaker": "velen",
+    "line": "Thornwick sent a hedge-knight to hold a siege. I have broken better walls before breakfast."
+   },
+   {
+    "speaker": "hero",
+    "line": "Then break your host on this one. The road south stays shut."
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 50,
+    "line": "Reform the line! Let the blessed shields take the first blow!",
+    "taunt_barks": [
+     "Ram crews forward!",
+     "Bleed them on the gatehouse stone!",
+     "No quarter for the hedge-knight!"
+    ]
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "velen",
+    "line": "So the border dogs still bite. Bury me facing south—I will not look at Thornwick again."
+   },
+   {
+    "speaker": "npc-garrick-captain",
+    "line": "The siege line is breaking! Their rams are burning in the ditch!"
+   },
+   {
+    "speaker": "narrator",
+    "line": "The Ashbrook Breaker slips from his gauntlet and sinks into the churned mud, its gate sigil staring up at the smoke."
+   }
+  ],
+  "hero_reaction": "He counted every ram and never counted the people behind the gate.",
+  "loot_flavor": "A siege-ram bolt reforged into a maul, still warm from the forge-fires of the southern road."
+ },
+ "grok-tar": {
+  "id": "grok-tar",
+  "title": "Chieftain of the River Horde",
+  "mission": "m01-blood-at-the-ford",
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "Hide tents and sharpened logs ring the bluff. Chieftain Grok'tar rises from the war-drums with a cleaver the width of a shield."
+   },
+   {
+    "speaker": "grok-tar",
+    "line": "You crossed my ford to die on my hill. The river will carry your name to no one."
+   },
+   {
+    "speaker": "hero",
+    "line": "The ford is closed, chieftain. Your horde stops here."
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 50,
+    "line": "Sound the horn! Let the whole horde see how a border-knight bleeds!",
+    "taunt_barks": [
+     "Break their line!",
+     "The river is ours!",
+     "No prisoners on the bluff!"
+    ]
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "grok-tar",
+    "line": "The ford... was never yours... it was only... borrowed..."
+   },
+   {
+    "speaker": "narrator",
+    "line": "The chieftain's warhorn rolls down the bluff and the raider drums fall silent one by one."
+   },
+   {
+    "speaker": "hero",
+    "line": "Burn the standard. Let the north see what happens to a horde that crosses the river."
+   }
+  ],
+  "hero_reaction": "A chieftain with a cleaver and a horn, and not one plan past the ford.",
+  "loot_flavor": "A river-ox warhorn bound in gnoll sinew, still wet with the spray of the crossing."
+ },
+ "mordred-the-ashen": {
+  "id": "mordred-the-ashen",
+  "title": "Renegade Warlord of the Sunken Sanctum",
+  "mission": "m04-the-sunken-sanctum",
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "Black water laps the defaced saints as Mordred the Ashen turns from a blood-altar, his robes trailing through the flooded nave."
+   },
+   {
+    "speaker": "mordred-the-ashen",
+    "line": "Another offering walks in uninvited. The sanctum is always hungry, and you are already wet."
+   },
+   {
+    "speaker": "hero",
+    "line": "Your altar drowns with you, warlord. Step away from the stone."
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 50,
+    "line": "Rise from the black water, my blood-guard! Take them from behind!",
+    "taunt_barks": [
+     "The nave remembers every throat!",
+     "Drown them in the aisle!",
+     "Your blood will consecrate the stone!"
+    ]
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "mordred-the-ashen",
+    "line": "The water... will take you too... it always... collects..."
+   },
+   {
+    "speaker": "narrator",
+    "line": "His final curse hisses across the consecrated stones and the black water goes still."
+   },
+   {
+    "speaker": "hero",
+    "line": "Purge the reliquaries. Nothing in this nave is holy anymore."
+   }
+  ],
+  "hero_reaction": "He drowned a temple to feed an altar, and called it faith.",
+  "loot_flavor": "A tallow-dipped wand of bleached alder, cold to the touch even in the flooded dark."
+ },
+ "krag-ironhide": {
+  "id": "krag-ironhide",
+  "title": "The Stonehide Colossus",
+  "mission": "m09-ironhide-hunt",
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "The quarry pit trembles. Krag Ironhide straightens from the rubble, granite plates grinding across his shoulders like a landslide finding its feet."
+   },
+   {
+    "speaker": "krag-ironhide",
+    "line": "Little border-thing. I have worn down mountains with these hands. You are softer than the mountain."
+   },
+   {
+    "speaker": "hero",
+    "line": "And you are slower than the landslide. Let us find out which one breaks."
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 50,
+    "line": "Enough! The moorland clans answer Ironhide—rise and crush them!",
+    "taunt_barks": [
+     "Stone does not bleed!",
+     "Break your hammers on my hide!",
+     "The pit takes all of you!"
+    ]
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "krag-ironhide",
+    "line": "Cracked... but the mountain... will not... kneel..."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Krag's rocky form splits along old quarry seams and settles into the mud with the sound of a collapsing wall."
+   },
+   {
+    "speaker": "hero",
+    "line": "The clans have no warlord now. Let them scatter into the crags."
+   }
+  ],
+  "hero_reaction": "A colossus of granite and grudge, and still he thought the pit was his.",
+  "loot_flavor": "A cudgel weighted with enchanted granite chipped from Krag's knee, bound in quarry-chain."
+ },
  "morvessa": {
   "id": "morvessa",
   "title": "High Quartermaster of the Salt Tithe",

@@ -89,7 +89,7 @@ export function getUnitPlateData(sim: Sim, i: number): UnitPlateData {
   const affixList: string[] = [];
   const effectiveMods = mods.length > 0 ? mods : (su ? su.mods : []);
   for (const m of effectiveMods) {
-    if (m === 'champion') continue;
+    if (m === 'champion' || m === 'boss') continue;
     const label = BOSS_MOD_LABELS[m] ?? m.split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     if (label && !affixList.includes(label)) affixList.push(label);
   }

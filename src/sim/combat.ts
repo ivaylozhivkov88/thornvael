@@ -275,6 +275,14 @@ export class CombatState {
               this.mod[mo + M.Def] += 2;
               this.mod[mo + M.Regen] += 2;
               break;
+            case 'boss':
+              // Rank marker with real weight: a story boss out-hits and out-lasts any elite pack.
+              this.mod[mo + M.Min] += 5;
+              this.mod[mo + M.Max] += 8;
+              this.mod[mo + M.Def] += 4;
+              this.mod[mo + M.Abs] += 4;
+              this.hpMax[i] = Math.min(32000, Math.round(this.hpMax[i] * 1.8));
+              break;
           }
         }
       }
