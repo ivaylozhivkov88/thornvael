@@ -218,7 +218,7 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - `198d743` (merge) **P2-6**: Grok'tar (`m01-warcamp`), Mordred the Ashen (`m04`), Krag Ironhide (`m09`), Velen (`m11`) вече са истински boss юнити с `boss` ранг (1.8× HP, +damage/def/abs), име през nameplate пътя, 3 реда pre-fight + death сцена, class taunts, roster записи и собствени уникати (`uniq-groktar-warhorn`, `uniq-velen-siege-hammer`; Mordred/Krag пренасочени). `encounterOnly` ги държи извън случайния respawn пул. 60-те юнита в m02/m03/m04 получиха валидни `family`; `boss_killed` вече стига до achievement тригерите. Kill XP непроменен → Act I пак завършва на ниво 8.
 - `92dbf18` **e2e след P2 промените**: HUD layout тестът затваря новия hero sheet след клик на портрета (иначе чипът е „covered“), а магазинът вече има 7 tray действия (refresh от P1-1). Deploy падаше точно на тези два спека.
 - Пълен suite след merge: **212 файла / 1594 теста** (+1 skip). validate + check:repo + build зелени.
-**Следва:** пълен e2e пакет → реален playtest (PLAYER + SCRIBE по `.planning/PLAYTEST-PROTOCOL.md`).
+**Следва:** реален playtest (PLAYER + SCRIBE по `.planning/PLAYTEST-PROTOCOL.md`) — **насрочен за 00:05 Europe/Sofia** по желание на потребителя (automation `aut_241cc13cf001A3YhOsIIqIOUOS`); преди старт се проверяват CI/Deploy и preview на порт 4175. Пълният e2e пакет мина 75/75 локално. Забележка: browse MCP беше офлайн, затова PLAYER-ът трябва да кара Chrome през Playwright с реални клавиши/кликове.
 
 ## Handoff 2026-12-04 (шеста част) — P2-1 затворен, XP на ниво 8
 - `a1958f6` (merge) **Пълен clear на Act I вече спира на ниво 8**: kill XP 7440 + mission XP 1300 + quest XP **5840 → 5480** = **14 220** при праг за L9 **14 250** (margin 30). Без квести: 8740 → ниво 7.
