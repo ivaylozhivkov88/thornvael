@@ -1,0 +1,344 @@
+import { describe, expect, it } from "vitest";
+import {
+  decide,
+  emptyKeys,
+  navFailure,
+  nextSweepPoint,
+  questPlan,
+  resolveZone,
+  routeLegs,
+  shouldPath,
+  stallReport,
+  sweepPoints,
+  trimLegs,
+  zoneRoute,
+  zoneSweep,
+} from "../tools/playtest-brain.mjs";
+
+const world = [
+  {
+    id: "town",
+    x: 0,
+    y: 0,
+    w: 56,
+    h: 44,
+    doors: [{ to: "m01-outskirts", x: 55, y: 20 }],
+  },
+  {
+    id: "m01-outskirts",
+    x: 66,
+    y: 0,
+    w: 40,
+    h: 40,
+    doors: [
+      { to: "town", x: 66, y: 20 },
+      { to: "m01-willows", x: 105, y: 20 },
+    ],
+  },
+  {
+    id: "m01-willows",
+    x: 110,
+    y: 0,
+    w: 40,
+    h: 40,
+    doors: [{ to: "m01-outskirts", x: 110, y: 20 }],
+  },
+];
+
+describe("zone resolution", () => {
+  it("trusts the reported zone while the hero stands inside it", () => {
+    expect(resolveZone(world, { x: 10, y: 10 }, "town")).toBe("town");
+  });
+
+  it("ignores a stale reported zone and uses geometry", () => {
+    expect(resolveZone(world, { x: 80, y: 10 }, "town")).toBe("m01-outskirts");
+  });
+
+  it("snaps to the nearest zone when the hero is between zones", () => {
+    expect(resolveZone(world, { x: 60, y: 20 }, "town")).toBe("town");
+    expect(resolveZone(world, { x: 62, y: 20 }, null)).toBe("m01-outskirts");
+  });
+
+  it("keeps the zone the hero came from while crossing the gate road", () => {
+    // The town/road/wilderness corridor is ten tiles wide. Without hysteresis
+    // the nearest zone flips at the midpoint and the bot turns around.
+    expect(resolveZone(world, { x: 61, y: 20 }, null, "town")).toBe("town");
+    expect(resolveZone(world, { x: 64, y: 20 }, null, "town")).toBe("town");
+    expect(resolveZone(world, { x: 60, y: 20 }, null, "m01-outskirts")).toBe(
+      "m01-outskirts",
+    );
+    // Once the hero is plainly inside the next zone, the report wins.
+    expect(resolveZone(world, { x: 70, y: 20 }, null, "town")).toBe("m01-outskirts");
+    // A previous zone far behind does not hold a hero deep in the gap.
+    expect(
+      resolveZone(world, { x: 62, y: 20 }, null, "m01-willows", 5),
+    ).toBe("m01-outskirts");
+  });
+
+  it("returns null with no zones at all", () => {
+    expect(resolveZone([], { x: 1, y: 1 }, null)).toBeNull();
+  });
+});
+
+describe("routing", () => {
+  it("walks the door graph", () => {
+    expect(zoneRoute(world, "town", "m01-willows")).toEqual([
+      "town",
+      "m01-outskirts",
+      "m01-willows",
+    ]);
+  });
+
+  it("returns null when a zone is not in the graph", () => {
+    expect(zoneRoute(world, "town", "m99")).toBeNull();
+  });
+
+  it("walks the destination gate, then the destination centre", () => {
+    expect(routeLegs(world, ["town", "m01-outskirts"])).toEqual([
+      { x: 66.5, y: 20.5, label: "gate:town→m01-outskirts" },
+      { x: 86, y: 20, label: "centre:m01-outskirts" },
+    ]);
+    expect(routeLegs(world, ["town", "m01-outskirts", "m01-willows"])).toEqual([
+      { x: 66.5, y: 20.5, label: "gate:town→m01-outskirts" },
+      { x: 110.5, y: 20.5, label: "gate:m01-outskirts→m01-willows" },
+      { x: 130, y: 20, label: "centre:m01-willows" },
+    ]);
+  });
+
+  it("falls back to a gate behind when walking back to town", () => {
+    expect(routeLegs(world, ["m01-outskirts", "town"])).toEqual([
+      { x: 55.5, y: 20.5, label: "gate:m01-outskirts→town" },
+      { x: 28, y: 22, label: "centre:town" },
+    ]);
+  });
+
+  it("falls back to the destination centre when a zone has no matching door", () => {
+    const noDoors = world.map((zone) => ({ ...zone, doors: [] }));
+    expect(routeLegs(noDoors, ["town", "m01-outskirts"])).toEqual([
+      { x: 86, y: 20, label: "centre:m01-outskirts" },
+    ]);
+    expect(routeLegs(noDoors, ["town", "m01-outskirts", "m01-willows"])).toEqual([
+      { x: 130, y: 20, label: "centre:m01-willows" },
+    ]);
+  });
+
+  it("walks straight at the centre when the graph has no route", () => {
+    const legs = routeLegs(world, ["town"]);
+    expect(legs.map((leg) => leg.label)).toEqual(["centre:town"]);
+    expect(routeLegs(world, null)).toEqual([]);
+  });
+
+  it("trims legs the hero is already standing on", () => {
+    const legs = routeLegs(world, ["town", "m01-outskirts", "m01-willows"]);
+    expect(trimLegs(legs, { x: 66.6, y: 20.4 }).map((l) => l.label)).toEqual([
+      "gate:m01-outskirts→m01-willows",
+      "centre:m01-willows",
+    ]);
+    expect(trimLegs(legs, { x: 10, y: 10 }).map((l) => l.label)).toEqual([
+      "gate:town→m01-outskirts",
+      "gate:m01-outskirts→m01-willows",
+      "centre:m01-willows",
+    ]);
+  });
+
+  it("paths long distances and walks the last step", () => {
+    const legs = routeLegs(world, ["town", "m01-outskirts"]);
+    expect(shouldPath({ x: 80, y: 20 }, { x: 10, y: 10 })).toBe(true);
+    expect(shouldPath({ x: 10.5, y: 10 }, { x: 10, y: 10 })).toBe(false);
+    expect(shouldPath(legs[1], { x: 85, y: 20 })).toBe(false);
+  });
+
+  it("sweeps a zone in a grid and skips visited points", () => {
+    const points = sweepPoints(world[1], 20);
+    expect(points).toHaveLength(4);
+    const visited = new Set([`${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`]);
+    const next = nextSweepPoint(points, { x: points[0].x, y: points[0].y }, visited);
+    expect(next).not.toBe(points[0]);
+    expect(nextSweepPoint(points, { x: 0, y: 0 }, new Set())).toBe(points[0]);
+  });
+
+  it("walks known monster packs before the cleanup grid", () => {
+    const anchors = [
+      { x: 125, y: 35 },
+      { x: 90, y: 10 },
+      { x: 91, y: 11 }, // same pack, deduped
+    ];
+    const points = zoneSweep(world[2], anchors, 20);
+    const packs = points.filter((p) => p.priority);
+    expect(packs).toHaveLength(2);
+    expect(points[0].priority).toBe(true);
+    // No grid point sits right next to a pack: the pack itself is the target.
+    expect(
+      points.slice(packs.length).some((p) =>
+        packs.some((pack) => Math.hypot(pack.x - p.x, pack.y - p.y) < 9),
+      ),
+    ).toBe(false);
+    // The nearer pack is first even though the grid starts at the zone corner.
+    const next = nextSweepPoint(points, { x: 86, y: 20 }, new Set());
+    expect(next.label).toBe("pack:m01-willows");
+    expect(next.x).toBe(90);
+    const afterOne = new Set([`${next.x.toFixed(1)},${next.y.toFixed(1)}`]);
+    expect(nextSweepPoint(points, next, afterOne).x).toBe(125);
+    // Once every pack is visited the grid takes over.
+    const allPacks = new Set(
+      packs.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
+    );
+    expect(nextSweepPoint(points, next, allPacks).priority).toBeFalsy();
+  });
+});
+
+describe("quest accept / turn-in", () => {
+  const quests = [
+    {
+      id: "sq01",
+      giver: "npc-garrick-captain",
+      unlocks_after: "m01-blood-at-the-ford",
+      objective: { type: "kill", target: "briar-hound", count: 12 },
+    },
+    {
+      id: "sq03",
+      giver: "npc-garrick-captain",
+      unlocks_after: "sq01-tollhouse-audit",
+      objective: { type: "kill", target: "thorn-boar", count: 10 },
+    },
+  ];
+  const npcs = {
+    "npc-garrick-captain": { x: 15, y: 13, name: "Garrick" },
+  };
+  const base = {
+    quests,
+    npcs,
+    accepted: {},
+    completed: [],
+    kills: {},
+    unlocked: ["m01-blood-at-the-ford"],
+  };
+
+  it("accepts an unlocked quest at its giver", () => {
+    const jobs = questPlan(base);
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      questId: "sq01",
+      npcId: "npc-garrick-captain",
+      x: 15,
+      y: 13,
+      kind: "accept",
+    });
+  });
+
+  it("does not accept a quest whose prerequisite is locked", () => {
+    const jobs = questPlan({ ...base, quests: [quests[1]] });
+    expect(jobs).toEqual([]);
+  });
+
+  it("turns in a finished objective before accepting anything else", () => {
+    const jobs = questPlan({
+      ...base,
+      accepted: { sq01: true },
+      kills: { "briar-hound": 12 },
+      unlocked: ["m01-blood-at-the-ford", "sq01-tollhouse-audit"],
+    });
+    expect(jobs.map((job) => job.kind)).toEqual(["turnin", "accept"]);
+    expect(jobs[0].questId).toBe("sq01");
+    expect(jobs[1].questId).toBe("sq03");
+  });
+
+  it("waits on an accepted quest with an unfinished objective", () => {
+    const jobs = questPlan({
+      ...base,
+      accepted: { sq01: true },
+      kills: { "briar-hound": 3 },
+    });
+    expect(jobs).toEqual([]);
+  });
+
+  it("never repeats a completed quest and skips unknown givers", () => {
+    const jobs = questPlan({
+      ...base,
+      completed: ["sq01"],
+      quests: [quests[0], { ...quests[1], id: "sq99", giver: "npc-missing" }],
+      accepted: {},
+    });
+    expect(jobs).toEqual([]);
+  });
+});
+
+describe("retreat", () => {
+  const snap = (overrides = {}) => ({
+    hero: { x: 10, y: 10, hp: 5, maxHp: 60, potions: 0 },
+    enemies: [{ x: 11, y: 10, hp: 40, family: "gnoll", dist: 1 }],
+    prompt: { open: false },
+    ...overrides,
+  });
+
+  it("falls back to the exit at critical health", () => {
+    const out = decide(snap(), { retreatTo: { x: 0, y: 10, label: "door" } });
+    expect(out.reason).toBe("retreat");
+    expect(out.retreat).toBe(true);
+    expect(out.keys.left).toBe(true);
+    expect(out.keys.attack).toBe(false);
+  });
+
+  it("drinks instead of fleeing when a potion is left", () => {
+    const out = decide(
+      snap({ hero: { x: 10, y: 10, hp: 8, maxHp: 60, potions: 1 } }),
+      { retreatTo: { x: 0, y: 10 } },
+    );
+    expect(out.reason).toBe("retreat");
+    expect(out.drink).toBe(true);
+  });
+
+  it("fights on above the critical threshold", () => {
+    const out = decide(
+      snap({
+        hero: { x: 10, y: 10, hp: 30, maxHp: 60, potions: 0 },
+        enemies: [{ x: 11, y: 10, hp: 40, family: "gnoll", dist: 1 }],
+      }),
+      { retreat: true },
+    );
+    expect(out.reason).toBe("retreat");
+    expect(out.keys.attack).toBe(false);
+
+    const calm = decide(
+      snap({ hero: { x: 10, y: 10, hp: 30, maxHp: 60, potions: 0 } }),
+      {},
+    );
+    expect(calm.reason).toBe("fight");
+    expect(calm.keys.attack).toBe(true);
+  });
+
+  it("backs away from the pack when no exit is known", () => {
+    const out = decide(snap(), {});
+    expect(out.reason).toBe("retreat");
+    expect(out.keys.left).toBe(true);
+    expect(out.keys).not.toEqual(emptyKeys());
+  });
+});
+
+describe("stall reporting", () => {
+  it("stays quiet below the limit", () => {
+    expect(stallReport({ stalledMs: 30_000, zone: "m01-outskirts" })).toBeNull();
+  });
+
+  it("reports the zone and seconds once the limit passes", () => {
+    const event = stallReport({ stalledMs: 75_000, zone: "m01-outskirts" });
+    expect(event).toEqual({
+      kind: "stuck",
+      detail: "no progress for 75s in m01-outskirts",
+      value: 75,
+      zone: "m01-outskirts",
+    });
+  });
+
+  it("names the target when no zone is known", () => {
+    const event = stallReport({ stalledMs: 61_000, target: "door:town→m01" });
+    expect(event?.detail).toContain("door:town→m01");
+  });
+
+  it("raises a nav failure after repeated attempts", () => {
+    expect(navFailure({ tries: 2, target: "door:a→b" })).toBeNull();
+    const event = navFailure({ tries: 3, target: "door:a→b", zone: "a" });
+    expect(event?.kind).toBe("nav_failed:door:a→b");
+    expect(event?.value).toBe(3);
+  });
+});

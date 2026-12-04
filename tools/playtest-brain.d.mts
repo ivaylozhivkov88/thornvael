@@ -1,4 +1,5 @@
 export declare const KEYS: readonly string[];
+export declare const ATTACK_RANGE: number;
 
 export interface BotSnapshot {
   hero: {
@@ -16,13 +17,114 @@ export interface BotSnapshot {
   [key: string]: unknown;
 }
 
+export interface Zone {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  doors?: Array<{ to: string; x: number; y: number }>;
+  [key: string]: unknown;
+}
+
+export interface Point {
+  x: number;
+  y: number;
+  label?: string;
+  priority?: boolean;
+}
+
 export type BotKeys = Record<"up" | "down" | "left" | "right" | "attack" | "interact", boolean>;
 
 export declare function emptyKeys(): BotKeys;
 
-export declare function decide(snap: BotSnapshot): {
+export declare function zoneIndex(zones: Zone[] | Map<string, Zone>): Map<string, Zone>;
+
+export declare function resolveZone(
+  zones: Zone[] | Map<string, Zone>,
+  point: { x: number; y: number } | null | undefined,
+  reportedId?: string | null,
+  previousId?: string | null,
+  tolerance?: number,
+): string | null;
+
+export declare function zoneRoute(
+  zones: Zone[] | Map<string, Zone>,
+  fromId: string | null,
+  toId: string | null,
+): string[] | null;
+
+export declare function routeLegs(
+  zones: Zone[] | Map<string, Zone>,
+  route: string[] | null,
+): Point[];
+
+export declare function trimLegs(legs: Point[] | null, hero: { x: number; y: number } | null, arrive?: number): Point[];
+
+export declare function shouldPath(objective: Point | null, hero: { x: number; y: number } | null, arrive?: number): boolean;
+
+export declare function sweepPoints(zone: Zone | null, step?: number): Point[];
+
+export declare function zoneSweep(
+  zone: Zone | null,
+  anchors?: Array<{ x: number; y: number }>,
+  step?: number,
+): Point[];
+
+export declare function nextSweepPoint(
+  points: Point[] | null,
+  hero: { x: number; y: number } | null,
+  visited?: Set<string>,
+): Point | null;
+
+export interface QuestDef {
+  id: string;
+  giver: string;
+  unlocks_after?: string;
+  objective?: { type: string; target?: string; count?: number };
+}
+
+export interface QuestJob extends Point {
+  questId: string;
+  npcId: string;
+  name: string;
+  kind: "accept" | "turnin";
+}
+
+export declare function questPlan(input: {
+  quests: QuestDef[];
+  npcs: Record<string, { x: number; y: number; name?: string }>;
+  accepted: Record<string, boolean>;
+  completed: string[];
+  kills: Record<string, number>;
+  unlocked: string[] | Set<string>;
+}): QuestJob[];
+
+export declare function decide(
+  snap: BotSnapshot,
+  ctx?: {
+    objective?: Point | null;
+    retreatTo?: Point | null;
+    retreat?: boolean;
+  },
+): {
   keys: BotKeys;
   drink: boolean;
   reason: string;
   distance: number | null;
+  retreat: boolean;
 };
+
+export declare function stallReport(input: {
+  stalledMs: number;
+  limitMs?: number;
+  zone?: string;
+  target?: string;
+}): { kind: string; detail: string; value: number; zone?: string } | null;
+
+export declare function navFailure(input: {
+  tries: number;
+  limit?: number;
+  target?: string;
+  zone?: string;
+}): { kind: string; detail: string; value: number; zone?: string } | null;

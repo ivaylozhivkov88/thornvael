@@ -1,23 +1,389 @@
 /**
- * Pure decision helper for the scripted playtest player.
+ * Pure decision helpers for the scripted Act I playtest player.
  *
- * Shared by `tools/playtest-drive.mjs` and its unit tests: given a snapshot
- * (hero, nearby foes, open prompt, current goal) it returns the control bits to
- * press plus what it decided to do. No DOM, no timers, no hidden state — the
- * caller keeps the goal and the "stuck" clock.
+ * Everything here is data in / data out: no DOM, no timers, no hidden state.
+ * `tools/playtest-drive.mjs` keeps the bookkeeping (which zone was cleared, the
+ * stall clock, what the quest log says) and asks these functions what to do.
+ *
+ * Kept deliberately small so the unit tests can pin every branch:
+ *  - zone resolution and routing (doors graph),
+ *  - waypoint legs plus a fallback walk when the graph has no route,
+ *  - quest accept / turn-in scheduling against the quest log,
+ *  - low-health retreat,
+ *  - stall reporting.
  */
 
 export const KEYS = ["up", "down", "left", "right", "attack", "interact"];
 
 export function emptyKeys() {
-  return { up: false, down: false, left: false, right: false, attack: false, interact: false };
+  return {
+    up: false,
+    down: false,
+    left: false,
+    right: false,
+    attack: false,
+    interact: false,
+  };
 }
 
-const ATTACK_RANGE = 2.4;
-const ENGAGE_RANGE = 8;
+export const ATTACK_RANGE = 2.4;
+const ENGAGE_RANGE = 10;
 const ARRIVE_RANGE = 1.6;
+const LOW_HP = 0.5;
+const CRITICAL_HP = 0.16;
 
-function moveToward(keys, hero, x, y, deadzone = 0.9) {
+/** Zones as an array of `{id,x,y,w,h,doors:[{to,x,y}]}` -> id -> zone. */
+export function zoneIndex(zones) {
+  const index = new Map();
+  for (const zone of zones ?? []) {
+    if (zone && typeof zone.id === "string") index.set(zone.id, zone);
+  }
+  return index;
+}
+
+function inside(zone, point) {
+  return (
+    point.x >= zone.x &&
+    point.x < zone.x + zone.w &&
+    point.y >= zone.y &&
+    point.y < zone.y + zone.h
+  );
+}
+
+function distanceToZone(zone, point) {
+  const dx = Math.max(zone.x - point.x, 0, point.x - (zone.x + zone.w));
+  const dy = Math.max(zone.y - point.y, 0, point.y - (zone.y + zone.h));
+  return Math.hypot(dx, dy);
+}
+
+/**
+ * The zone the hero is standing in. The game's own snapshot is authoritative
+ * when it has one; otherwise fall back to geometry so a stale/absent zone id
+ * never strands the walker.
+ *
+ * Act I zones sit side by side with narrow unclaimed gaps between them (the
+ * town gate road), so pure "nearest zone" flips back and forth in the corridor.
+ * `previousId` keeps the zone the hero came from until they are clearly inside
+ * the next one, which stops the town/road/wilderness decision from oscillating.
+ */
+export function resolveZone(zones, point, reportedId = null, previousId = null, tolerance = 16) {
+  if (!point) return null;
+  const index = zones instanceof Map ? zones : zoneIndex(zones);
+  if (reportedId && index.has(reportedId)) {
+    const reported = index.get(reportedId);
+    // Trust the game unless it plainly disagrees with the hero's position.
+    if (inside(reported, point)) return reported.id;
+  }
+  for (const zone of index.values()) {
+    if (inside(zone, point)) return zone.id;
+  }
+  if (previousId && index.has(previousId)) {
+    const previous = index.get(previousId);
+    if (distanceToZone(previous, point) <= tolerance) return previous.id;
+  }
+  let best = null;
+  let bestD = Number.POSITIVE_INFINITY;
+  for (const zone of index.values()) {
+    const d = distanceToZone(zone, point);
+    if (d < bestD) {
+      bestD = d;
+      best = zone;
+    }
+  }
+  return best?.id ?? null;
+}
+
+/** Shortest zone path over `doors`; null when the target is unreachable. */
+export function zoneRoute(zones, fromId, toId) {
+  const index = zones instanceof Map ? zones : zoneIndex(zones);
+  if (!fromId || !toId || !index.has(fromId) || !index.has(toId)) return null;
+  if (fromId === toId) return [fromId];
+  const prev = new Map([[fromId, null]]);
+  const queue = [fromId];
+  while (queue.length > 0) {
+    const id = queue.shift();
+    for (const door of index.get(id)?.doors ?? []) {
+      if (prev.has(door.to) || !index.has(door.to)) continue;
+      prev.set(door.to, id);
+      if (door.to === toId) {
+        const path = [toId];
+        let step = id;
+        while (step !== null) {
+          path.unshift(step);
+          step = prev.get(step);
+        }
+        return path;
+      }
+      queue.push(door.to);
+    }
+  }
+  return null;
+}
+
+function centreOf(zone) {
+  return { x: zone.x + zone.w / 2, y: zone.y + zone.h / 2, label: `centre:${zone.id}` };
+}
+
+/**
+ * Walk targets for a zone route. Each hop aims at the gate the *destination*
+ * zone keeps for the zone behind it, so the leg always lies ahead on the road
+ * (the from-zone's gate can already be behind the hero when falling back). The
+ * last leg is the destination centre. A doorless hop falls back to that centre.
+ */
+export function routeLegs(zones, route) {
+  const index = zones instanceof Map ? zones : zoneIndex(zones);
+  if (!route || route.length === 0) return [];
+  const only = index.get(route[0]);
+  if (route.length === 1) return only ? [centreOf(only)] : [];
+  const legs = [];
+  for (let i = 0; i < route.length - 1; i++) {
+    const from = index.get(route[i]);
+    const to = index.get(route[i + 1]);
+    if (!from || !to) return [];
+    const door = (to.doors ?? []).find((d) => d.to === from.id);
+    if (!door) continue; // the final centre leg covers a doorless hop
+    legs.push({ x: door.x + 0.5, y: door.y + 0.5, label: `gate:${from.id}→${to.id}` });
+  }
+  const last = index.get(route[route.length - 1]);
+  if (last) legs.push(centreOf(last));
+  return legs;
+}
+
+/** Drop legs the hero already stands on, so pathing does not jog backwards. */
+export function trimLegs(legs, hero, arrive = 1.8) {
+  if (!hero || !Array.isArray(legs)) return [];
+  let start = 0;
+  while (
+    start < legs.length &&
+    Math.hypot(legs[start].x - hero.x, legs[start].y - hero.y) < arrive
+  ) {
+    start += 1;
+  }
+  return legs.slice(start);
+}
+
+/** True when the plan should path with a move order instead of WASD keys.
+ *  Walk mode is only for tiny corrections inside attack range. */
+export function shouldPath(objective, hero, arrive = ARRIVE_RANGE) {
+  if (!objective || !hero) return false;
+  if (!Number.isFinite(objective.x) || !Number.isFinite(objective.y)) return false;
+  return Math.hypot(objective.x - hero.x, objective.y - hero.y) > arrive;
+}
+
+/** Sweep grid for clearing a zone: points every `step` tiles, clipped inside. */
+export function sweepPoints(zone, step = 20) {
+  if (!zone) return [];
+  const points = [];
+  const cols = Math.max(1, Math.ceil(zone.w / step));
+  const rows = Math.max(1, Math.ceil(zone.h / step));
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const x = zone.x + Math.min(zone.w - 1, (col + 0.5) * (zone.w / cols));
+      const y = zone.y + Math.min(zone.h - 1, (row + 0.5) * (zone.h / rows));
+      points.push({ x, y, label: `sweep:${zone.id}:${col},${row}` });
+    }
+  }
+  return points;
+}
+
+/**
+ * Clear order for a zone: the known monster packs first (that is where the
+ * zone's own units stand), then a coarse grid for anything the packs missed.
+ * Anchors are static map content, the same coordinates a player would learn,
+ * and never replace actually finding and killing the foes.
+ *
+ * @param {{id:string,x:number,y:number,w:number,h:number}} zone
+ * @param {Array<{x:number,y:number}>} anchors
+ * @param {number} step
+ */
+export function zoneSweep(zone, anchors = [], step = 20) {
+  if (!zone) return [];
+  const cleanup = 9; // a grid point this close to a pack adds nothing
+  const packs = [];
+  for (const anchor of anchors ?? []) {
+    if (!Number.isFinite(anchor?.x) || !Number.isFinite(anchor?.y)) continue;
+    const near = packs.some(
+      (p) => Math.hypot(p.x - anchor.x, p.y - anchor.y) < cleanup,
+    );
+    if (near) continue;
+    packs.push({
+      x: anchor.x,
+      y: anchor.y,
+      label: `pack:${zone.id}`,
+      priority: true,
+    });
+  }
+  const grid = sweepPoints(zone, step).filter(
+    (point) =>
+      !packs.some((p) => Math.hypot(p.x - point.x, p.y - point.y) < cleanup),
+  );
+  return [...packs, ...grid];
+}
+
+/**
+ * Nearest sweep point not yet visited (visited keys are `x,y` strings).
+ * Points flagged `priority` (the zone's monster packs) are taken before the
+ * rest of the grid, nearest first inside each group.
+ */
+export function nextSweepPoint(points, hero, visited) {
+  if (!hero || !Array.isArray(points)) return null;
+  let best = null;
+  let bestRank = Number.POSITIVE_INFINITY;
+  let bestD = Number.POSITIVE_INFINITY;
+  for (const point of points) {
+    if (visited?.has(`${point.x.toFixed(1)},${point.y.toFixed(1)}`)) continue;
+    const rank = point.priority ? 0 : 1;
+    const d = Math.hypot(point.x - hero.x, point.y - hero.y);
+    if (rank < bestRank || (rank === bestRank && d < bestD)) {
+      bestRank = rank;
+      bestD = d;
+      best = point;
+    }
+  }
+  return best;
+}
+
+/**
+ * What the quest log wants next, in the order a player would do it:
+ * turn-ins for finished objectives first, then accepts for unlocked quests.
+ *
+ * @param {{
+ *   quests: Array<{id:string,giver:string,unlocks_after?:string,objective?:{type:string,target?:string,count?:number}}>,
+ *   npcs: Record<string,{x:number,y:number,name?:string}>,
+ *   accepted: Record<string, boolean>,
+ *   completed: string[],
+ *   kills: Record<string, number>,
+ *   unlocked: string[] | Set<string>,
+ * }} input
+ */
+export function questPlan(input) {
+  const quests = Array.isArray(input?.quests) ? input.quests : [];
+  const npcs = input?.npcs ?? {};
+  const accepted = input?.accepted ?? {};
+  const completed = new Set(input?.completed ?? []);
+  const kills = input?.kills ?? {};
+  const unlocked =
+    input?.unlocked instanceof Set ? input.unlocked : new Set(input?.unlocked ?? []);
+  const done = (quest) => completed.has(quest.id);
+  const npcOf = (quest) => npcs[quest.giver] ?? null;
+  const ready = (quest) => {
+    const objective = quest.objective;
+    if (!objective) return false;
+    const target = objective.target ?? "";
+    const count = Number(objective.count ?? 1);
+    if (!target) return false;
+    // `kill` and `collect` objectives both advance from the family counter.
+    return (kills[target] ?? 0) >= count;
+  };
+
+  const jobs = [];
+  for (const quest of quests) {
+    if (done(quest)) continue;
+    const npc = npcOf(quest);
+    if (!npc) continue;
+    if (accepted[quest.id]) {
+      if (ready(quest)) {
+        jobs.push({
+          questId: quest.id,
+          npcId: quest.giver,
+          x: npc.x,
+          y: npc.y,
+          name: npc.name ?? quest.giver,
+          kind: "turnin",
+        });
+      }
+      continue;
+    }
+    const gate = quest.unlocks_after;
+    if (gate && !unlocked.has(gate)) continue;
+    jobs.push({
+      questId: quest.id,
+      npcId: quest.giver,
+      x: npc.x,
+      y: npc.y,
+      name: npc.name ?? quest.giver,
+      kind: "accept",
+    });
+  }
+  const rank = { turnin: 0, accept: 1 };
+  jobs.sort((a, b) => rank[a.kind] - rank[b.kind]);
+  return jobs;
+}
+
+/**
+ * Combat / travel / retreat decision for one tick.
+ *
+ * @param {{
+ *   hero: {x:number,y:number,hp:number,maxHp:number,potions:number}|null,
+ *   enemies?: Array<{x:number,y:number,hp:number,family:string,dist:number}>,
+ *   prompt?: {open:boolean,title?:string},
+ *   objective?: {x:number,y:number,label?:string,interact?:boolean}|null,
+ *   retreatTo?: {x:number,y:number,label?:string}|null,
+ *   retreat?: boolean,
+ * }} snap
+ */
+export function decide(snap, ctx = {}) {
+  const keys = emptyKeys();
+  if (!snap || !snap.hero) {
+    return { keys, drink: false, reason: "no-hero", distance: null, retreat: false };
+  }
+  if (snap.prompt && snap.prompt.open) {
+    keys.interact = true;
+    return { keys, drink: false, reason: "prompt", distance: null, retreat: false };
+  }
+
+  const hero = snap.hero;
+  const enemies = Array.isArray(snap.enemies) ? snap.enemies : [];
+  const objective = ctx.objective ?? snap.objective ?? null;
+  const nearest = enemies.find(
+    (e) => Number.isFinite(e.x) && Number.isFinite(e.y),
+  ) ?? null;
+  const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
+  const drink = hpRatio < LOW_HP && (hero.potions ?? 0) > 0;
+  const danger = nearest
+    ? Math.hypot(nearest.x - hero.x, nearest.y - hero.y)
+    : Number.POSITIVE_INFINITY;
+
+  // Retreat beats everything: at critical health, or told to fall back (low
+  // supply / a boss is too strong). No "only if a foe is close" test here -
+  // half-turning back is how a walker gets stuck between two goals.
+  const mustFlee = hpRatio <= CRITICAL_HP || ctx.retreat === true;
+  if (mustFlee) {
+    const to = ctx.retreatTo;
+    if (to && Number.isFinite(to.x) && Number.isFinite(to.y)) {
+      const distance = moveToward(keys, hero, to.x, to.y, 0.9);
+      return { keys, drink, reason: "retreat", distance, retreat: true };
+    }
+    if (nearest) {
+      // No exit known: walk away from the threat instead of into it.
+      const awayX = hero.x - (nearest.x - hero.x);
+      const awayY = hero.y - (nearest.y - hero.y);
+      const distance = moveToward(keys, hero, awayX, awayY, 0.2);
+      return { keys, drink, reason: "retreat", distance, retreat: true };
+    }
+    return { keys, drink, reason: "retreat", distance: null, retreat: true };
+  }
+
+  if (danger <= ENGAGE_RANGE) {
+    const stop = danger <= 1.5 ? 0 : 0.8;
+    moveToward(keys, hero, nearest.x, nearest.y, stop);
+    if (danger <= ATTACK_RANGE) keys.attack = true;
+    return { keys, drink, reason: "fight", distance: danger, retreat: false };
+  }
+
+  if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
+    const distance = moveToward(keys, hero, objective.x, objective.y);
+    if (distance <= ARRIVE_RANGE && objective.interact) {
+      keys.interact = true;
+      return { keys, drink, reason: "arrive", distance, retreat: false };
+    }
+    return { keys, drink, reason: "objective", distance, retreat: false };
+  }
+
+  return { keys, drink, reason: "idle", distance: null, retreat: false };
+}
+
+function moveToward(keys, hero, x, y, deadzone = 0.8) {
   const dx = x - hero.x;
   const dy = y - hero.y;
   if (dx > deadzone) keys.right = true;
@@ -28,52 +394,32 @@ function moveToward(keys, hero, x, y, deadzone = 0.9) {
 }
 
 /**
- * @param {{
- *   hero: {x:number,y:number,hp:number,maxHp:number,potions:number}|null,
- *   enemies?: Array<{x:number,y:number,hp:number,family:string,dist:number}>,
- *   prompt?: {open:boolean,title?:string},
- *   objective?: {x:number,y:number,label?:string,interact?:boolean}|null,
- *   scene?: string,
- * }} snap
- * @returns {{keys: Record<string, boolean>, drink: boolean, reason: string, distance: number|null}}
+ * Something to tell the Scribe when the walker stops making progress.
+ * Returns null while things are moving, so callers only write real stalls.
  */
-export function decide(snap) {
-  const keys = emptyKeys();
-  if (!snap || !snap.hero) {
-    return { keys, drink: false, reason: "no-hero", distance: null };
-  }
-  // Something is open: confirm/close it before anything else (dialogue, shop).
-  if (snap.prompt && snap.prompt.open) {
-    keys.interact = true;
-    return { keys, drink: false, reason: "prompt", distance: null };
-  }
+export function stallReport(input) {
+  const stalledMs = Number(input?.stalledMs ?? 0);
+  const limit = Number(input?.limitMs ?? 60_000);
+  if (!Number.isFinite(stalledMs) || stalledMs < limit) return null;
+  const where = input?.zone ?? input?.target ?? "world";
+  const suffix = input?.zone && input?.target ? ` (${input.target})` : "";
+  return {
+    kind: "stuck",
+    detail: `no progress for ${Math.round(stalledMs / 1000)}s in ${where}${suffix}`,
+    value: Math.round(stalledMs / 1000),
+    zone: input?.zone ?? undefined,
+  };
+}
 
-  const hero = snap.hero;
-  const enemies = Array.isArray(snap.enemies) ? snap.enemies : [];
-  const lowHp = hero.maxHp > 0 && hero.hp / hero.maxHp < 0.45;
-  const drink = lowHp && (hero.potions ?? 0) > 0;
-
-  // Fight only what is already close; never chase across the map mid-quest.
-  const enemy = enemies.find((e) => Number.isFinite(e.x) && Number.isFinite(e.y)) ?? null;
-  if (enemy) {
-    const distance = Math.hypot(enemy.x - hero.x, enemy.y - hero.y);
-    if (distance <= ENGAGE_RANGE) {
-      const stop = distance <= 1.5 ? 0 : 0.9;
-      moveToward(keys, hero, enemy.x, enemy.y, stop);
-      if (distance <= ATTACK_RANGE) keys.attack = true;
-      return { keys, drink, reason: "fight", distance };
-    }
-  }
-
-  const objective = snap.objective;
-  if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
-    const distance = moveToward(keys, hero, objective.x, objective.y);
-    if (distance <= ARRIVE_RANGE && objective.interact) {
-      keys.interact = true;
-      return { keys, drink, reason: "arrive", distance };
-    }
-    return { keys, drink, reason: "objective", distance };
-  }
-
-  return { keys, drink, reason: "idle", distance: null };
+/** Pathing gave up on a target: worth a `nav_failed:<target>` event. */
+export function navFailure(input) {
+  const tries = Number(input?.tries ?? 0);
+  if (!Number.isFinite(tries) || tries < Number(input?.limit ?? 3)) return null;
+  const target = input?.target ?? "unknown";
+  return {
+    kind: `nav_failed:${target}`,
+    detail: `${tries} attempts without reaching ${target}`,
+    value: tries,
+    zone: input?.zone ?? undefined,
+  };
 }
