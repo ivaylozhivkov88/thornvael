@@ -88,3 +88,57 @@ PLAYER не пише дневника (ще губи контекст); SCRIBE �
   issues.md        # дефекти по тежест
   shoots/          # скрийншоти (само ключови моменти, не всичко)
 ```
+
+## Как се пуска
+
+Всичко по-долу се изпълнява от корена на играта, в отделен worktree/клон за playtest.
+Флагът `?playtest=1` е единственото, което включва телеметрията и моста за бот.
+
+1. Вдигни играта локално на фиксиран порт:
+
+   ```
+   npm run dev -- --port 5173 --strictPort
+   ```
+
+   (или `npm run build` + `npm run preview -- --port 4173 --strictPort`, ако играем билда)
+
+2. Пусни скриптовия играч срещу същия адрес:
+
+   ```
+   node tools/playtest-drive.mjs --url http://localhost:5173 --minutes 40 --out .planning/playtest
+   ```
+
+   Скриптът сам добавя `?playtest=1`, играе ~10 решения в секунда и пише:
+   - `.planning/playtest/events.json` — суров експорт на телеметрията;
+   - `.planning/playtest/shoots/NN-reason.png` — само ключови моменти (старт, първи куест,
+     първо връщане в града, първи бос, смърт, нива, край на Акт I, застой).
+
+3. Генерирай дневник, таймлайн и summary от експорта:
+
+   ```
+   node tools/playtest-report.mjs .planning/playtest/events.json
+   ```
+
+   Пише `.planning/playtest/journal.md`, `.planning/playtest/timeline.md` и
+   `.planning/playtest/summary.json` до `events.json` (или в `--out DIR`).
+
+4. Отвори картата през dev/preview сървъра, за да зареди и картата на Акт I:
+
+   ```
+   http://localhost:5173/thornvael/.planning/playtest/map.html
+   (пътят започва с base-а на Vite — `/thornvael/`; при preview е същият)
+   ```
+
+   Страницата чете `events.json` и `summary.json` от същата папка и
+   `../../src/worlds/act1-world.map.json`; без данни показва „Няма данни за играта още“.
+
+5. Ръчен playtest (по избор): отвори `http://localhost:5173/?playtest=1` и играй сам.
+   В конзолата `window.__playtest.export()` връща JSON, `__playtest.clear()` нулира,
+   `__playtest.stats()` показва броя/капацитета. Без флага всичко това липсва и не
+   се пише нищо в `localStorage`.
+
+Ботът не телепортира, не вдига нива и не пропуска бой: `__playtest.act()` подава само
+същите битове, които клавиатурата пише, а отварите се пият с истинския клавиш `1`.
+За пътуване ползва `__playtest.moveTo(x, y)` — същата наредба за движение, която дава
+клик върху земята (движението минава през истинското навигиране на двигателя, не е
+прескачане на стени). Застой над 60 секунди се записва като `stuck` събитие + скрийншот.
