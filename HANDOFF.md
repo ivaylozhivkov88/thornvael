@@ -214,6 +214,14 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
 
+## Handoff 2026-12-04 (шеста част) — P2-1 затворен, XP на ниво 8
+- `a1958f6` (merge) **Пълен clear на Act I вече спира на ниво 8**: kill XP 7440 + mission XP 1300 + quest XP **5840 → 5480** = **14 220** при праг за L9 **14 250** (margin 30). Без квести: 8740 → ниво 7.
+- Рязано е само `xp` по квестите (всичко кратно на 5): 35 от sq03, по 20 от sq58/sq02/sq57/sq56/sq28/sq55/sq01/sq54, по 15 от sq27/sq53/sq05/sq52/sq26/sq51/sq04, по 10 от sq50/sq25/sq49/sq-m10/sq06/sq-m07. Злато, предмети, цени, unit counts — недокоснати.
+- `tests/act1-xp.test.ts` вече смята реалните правила (kill XP по `cb.tier`/rank multiplier, quest XP по `steps[].reward.xp` max-choice, само `giveXp` към героя) и има guard total ≤ L9 − 20. Забележка: прагът е 14 250, не 14 253 (одитът е закръглял).
+- `acb350b` e2e savebackup: сравнява всичко освен квести/waypoints (градът легитимно открива waypoint) и потвърждава Save & Exit през новия диалог.
+- Пълен suite: **211 файла / 1577 теста** (+1 skip).
+**Следва:** P2-6 (named босове + семейства в m02/m03/m04) — в ход; после реален playtest.
+
 ## Handoff 2026-12-04 (пета част) — P2 партида: UI, икономика, XP
 - `c56730e` **Act I → Act II преходът** вече смята завършения възел от `progress.completed`, не launch id-а от URL-а; m11 дава `act-2`, m01 не дава.
 - `66d41df` **Портрет → екипировка**: единичен клик на hero чипа отваря paperdoll-а (`heroUi.open("pack")`), двоен клик центрира камерата; наемниците остават само селекция.
