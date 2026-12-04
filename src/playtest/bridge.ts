@@ -153,9 +153,25 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
+/**
+ * One live unit as the diagnostic probe sees it. Unlike `enemies`, hidden
+ * (dormant / phased-out) units are included so a driver can tell "there is a
+ * foe here that the game has not shown yet" apart from "the zone is empty".
+ */
+export interface PlaytestProbeUnit {
+  x: number;
+  y: number;
+  hp: number;
+  hidden: boolean;
+  group: number;
+  dist: number;
+}
+
 export interface PlaytestBridgeHandlers {
   readSnapshot: () => PlaytestSnapshot;
   onAct: (keys: Partial<BotInput> | undefined) => void;
+  /** Read-only scan of every live unit of a hostile team near the hero. */
+  onProbe?: (radius: number) => PlaytestProbeUnit[];
   /**
    * Click-to-move equivalent: queue a real move order for the hero (the engine
    * paths around props). Same mechanism the WASD bits use; no teleport.
@@ -179,4 +195,5 @@ export function installPlaytestBridge(
   api.snapshot = handlers.readSnapshot;
   api.act = handlers.onAct;
   if (handlers.onMoveTo) api.moveTo = handlers.onMoveTo;
+  if (handlers.onProbe) api.probe = handlers.onProbe;
 }

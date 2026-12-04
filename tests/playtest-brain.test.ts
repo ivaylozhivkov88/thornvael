@@ -67,4 +67,29 @@ describe("playtest brain", () => {
     expect(out.reason).toBe("idle");
     expect(out.keys).toEqual(emptyKeys());
   });
+
+  it("hunts a shown foe when there is nothing left to walk to", () => {
+    // A zone sweep has no points left and a foe is 11 tiles away: too close to
+    // sweep past, too far to swing at. Standing still here froze the walker.
+    const out = decide(
+      snap({
+        hero: { x: 10, y: 10, hp: 80, maxHp: 100, potions: 1 },
+        enemies: [{ x: 21, y: 10, hp: 20, family: "guard", dist: 11 }],
+      }),
+    );
+    expect(out.reason).toBe("fight");
+    expect(out.keys.right).toBe(true);
+    expect(out.keys.attack).toBe(false);
+  });
+
+  it("still walks past a foe while heading to a far objective", () => {
+    const out = decide(
+      snap({
+        hero: { x: 10, y: 10, hp: 80, maxHp: 100, potions: 1 },
+        enemies: [{ x: 20, y: 10, hp: 20, family: "guard", dist: 10 }],
+        objective: { x: 60, y: 10 },
+      }),
+    );
+    expect(out.reason).toBe("objective");
+  });
 });

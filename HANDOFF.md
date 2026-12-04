@@ -153,6 +153,7 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - [ ] 2026-12-04 · Реален playthrough на Акт 1 по `.planning/ACT1-PLAYTHROUGH-PLAN.md` (герой → NPC → куести → финал → Акт 2) · висок
 - [ ] 2026-12-04 · C-25: `src/story-complete.ts` е мъртъв код (696 реда) — да се свърже или изтрие · среден
 - [ ] 2026-12-04 · Етапи C (wiki W-01…W-10) и D (performance F-01…F-09) от `.planning/ATOMIC-TASKS.md` · среден
+- [ ] 2026-12-04 · Playtest bot: `m01-outskirts` не се чисти — 3-те guard юнита (group 1002, dormant, 189/81, 193/83, 191/85) никога не се появяват в `__playtest.snapshot()`, макар зоната да дава XP+80 при влизане; да се провери дали `phaseInGroup`/`enter-m01-outskirts` реално ги отключва в билда · висок
 
 ## Handoff 2026-12-03 — BAD икони + wiki deploy
 **Свършено (комити в `codex/release-plan`, пушнати в main):** `f13788f` BAD икони скрити в играта и wiki, одобрени `sh-*` икони като резерва · `2eb68a4` assets.json provenance за 796 Kokoro клипа + `sh-*` · `7cc0364` wiki: пропуснати безименни achievements (0 placeholders, 2378 записа) · `b4f3f32` `chapter1-manifest.json` размери = комитнатите портрети · `29f7b59` terrain: scenery scaled + тест.
