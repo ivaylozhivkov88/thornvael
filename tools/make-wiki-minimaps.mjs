@@ -19,7 +19,7 @@ if (!process.argv.includes('--no-ts-hook') && !process.env.VITEST && !globalThis
     resolve(specifier, context, nextResolve) {
       if (specifier.startsWith('.') && !/\.[a-z]+$/i.test(specifier) && context.parentURL?.startsWith('file:')) {
         const dir = dirname(fileURLToPath(context.parentURL));
-        const ts = resolve(dir, specifier + '.ts');
+        const ts = resolve(dir, `${specifier}.ts`);
         if (existsSync(ts)) return nextResolve(pathToFileURL(ts).href, context);
       }
       return nextResolve(specifier, context);
@@ -363,9 +363,29 @@ export function getRegionTargets() {
 
 export function getMissionTargets() {
   const camp = JSON.parse(readFileSync(P('public', 'data', 'campaign.json'), 'utf8'));
-  return (camp.nodes ?? [])
-    .filter((n) => n.kind === 'mission')
-    .map((n) => ({ node: n, mapPath: resolveMissionMapFile(n.map) }));
+  return (camp.nodes ?? []).filter((n) => n.kind === 'mission').map((n) => ({ node: n, ...resolveMissionSource(n) }));
+}
+
+/**
+ * A campaign mission renders from its own map file while one ships, and otherwise from its zone in
+ * the act's single stitched world (`act<act>-world`), cropped to the zone's bounds.
+ */
+export function resolveMissionSource(node) {
+  const mapPath = resolveMissionMapFile(node.map);
+  if (mapPath) return { mapPath, worldPath: null, bounds: null };
+  const act = node.act ?? 1;
+  const worldPath = P('src', 'worlds', `act${act}-world.map.json`);
+  if (!existsSync(worldPath)) return { mapPath: null, worldPath: null, bounds: null };
+  const doc = JSON.parse(readFileSync(worldPath, 'utf8'));
+  const tag = /^(m\d{2})-/.exec(node.id)?.[1];
+  const zones = doc.zones ?? [];
+  const zone = zones.find((z) => z.id === tag) ?? zones.find((z) => tag && z.id.startsWith(`${tag}-`));
+  if (!zone) return { mapPath: null, worldPath: null, bounds: null };
+  return {
+    mapPath: null,
+    worldPath,
+    bounds: { x1: zone.x, y1: zone.y, x2: zone.x + zone.w - 1, y2: zone.y + zone.h - 1 },
+  };
 }
 
 export function renderRegionMinimapPng(doc, layers, region) {
@@ -377,12 +397,13 @@ export function renderRegionMinimapPng(doc, layers, region) {
   });
 }
 
-export function renderMissionMinimapPng(missionNode, mapDoc) {
+export function renderMissionMinimapPng(missionNode, mapDoc, bounds = null) {
   const biome = inferMissionBiome(missionNode);
   const doc = mapDoc ?? generateSkirmishMap({ seed: 11 + (missionNode.act ?? 1) * 17, biome, players: 2, size: 64 });
   const layers = decodeDocLayers(doc);
   return drawMinimapFromLayers(doc, layers, {
     biome,
+    bounds,
     targetMax: 240,
     showUnits: true,
   });
@@ -448,9 +469,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
 
   const missions = getMissionTargets();
-  for (const { node, mapPath } of missions) {
-    const doc = mapPath && existsSync(mapPath) ? JSON.parse(readFileSync(mapPath, 'utf8')) : null;
-    const png = renderMissionMinimapPng(node, doc);
+  for (const { node, mapPath, worldPath, bounds } of missions) {
+    const doc = worldPath
+      ? JSON.parse(readFileSync(worldPath, 'utf8'))
+      : mapPath && existsSync(mapPath)
+        ? JSON.parse(readFileSync(mapPath, 'utf8'))
+        : null;
+    const png = renderMissionMinimapPng(node, doc, bounds);
     if (png.length >= 3 * 1024 * 1024) throw new Error(`Mission minimap ${node.id}.png exceeds 3 MiB`);
     writeFileSync(join(misDir, `${node.id}.png`), png);
   }
@@ -458,7 +483,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const assetsPath = P('assets.json');
   const manifest = JSON.parse(readFileSync(assetsPath, 'utf8'));
   const updated = addMinimapAssetsEntries(manifest);
-  writeFileSync(assetsPath, JSON.stringify(updated, null, 2) + '\n');
+  writeFileSync(assetsPath, `${JSON.stringify(updated, null, 2)}\n`);
   console.log(
     `Generated ${BIOMES.length} biome, ${regions.length} region, and ${missions.length} mission minimaps in public/wiki/minimaps/ and registered in assets.json`,
   );
