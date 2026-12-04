@@ -19,7 +19,14 @@ import { dollSet, wornDoll } from './doll';
 import { townNpcGreeting } from './town-npcs';
 import { play, playNpcBark, playTraderBark, playTownAmbience, stopTownAmbience, playEquipSfx, blip, playSpeakerSwitchThrill, setDialogueDucking, playDialogueVoice, stopDialogueVoice } from './audio';
 import type { SteppedQuestAdapter } from './sidequests-adapter';
-import { dialogueFor, type DialogueNode, type DialogueQueryState } from './dialogue';
+import { dialogueFor, type DialogueNode, type DialogueQueryState, type QuestDialogueState } from './dialogue';
+import {
+  applyDialogueChoice,
+  buildTownDialogue,
+  dialogueNodeView,
+  type TownDialogueNodeView,
+  type TownDialogueSpeakerView,
+} from './town-dialogue';
 import { resolveBarkVoiceClip, resolveDialogueVoiceClip } from './audio-catalog';
 import {
   getWardenHalePortraitSvg,
@@ -49,6 +56,10 @@ export interface TownUiCtx {
   completedMissions?: () => readonly string[];
   /** Optional campaign hub node ID override (e.g. 'town-thornwick'). */
   hubId?: () => string | undefined;
+  /** Campaign flag registry for node/choice requirements (npc-dialogues.json). */
+  dialogueFlags?: () => Readonly<Record<string, boolean | string | number>>;
+  /** Persists a choice's sets_flag through the campaign flag registry. */
+  grantDialogueFlag?: (flag: string) => void;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
@@ -1133,6 +1144,234 @@ export class TownUi {
 
   // ---- Interactive Dark Fantasy Lore & Rumors Dialogue System ----
 
+  private npcMeta(npcId: string): { name: string; rank: string } {
+    const def = this.ctx
+      .sim()
+      .towns.flatMap((t) => t.def.npcs ?? [])
+      .find((n) => n.id === npcId);
+    const ranks: Record<string, string> = {
+      'npc-garrick-captain': 'Sergeant-at-Arms',
+      'npc-dunstan-innkeeper': 'Innkeeper',
+      'npc-fenwick-ferryman': 'Ferryman',
+      'npc-marlow-reeve': 'Town Reeve',
+      'npc-hobb-smith': 'Blacksmith',
+      'npc-bram-quartermaster': 'Quartermaster',
+      'npc-tull-water-seller': 'Water Seller',
+      'npc-marta-alchemist': 'Alchemist',
+      'npc-vaelen-arcanist': 'Arcanist',
+      'npc-zahra-scholar': 'Scholar',
+    };
+    return {
+      name: def?.name ?? npcId.replace(/^npc-/, '').replace(/-/g, ' '),
+      rank: ranks[npcId] ?? 'Citizen',
+    };
+  }
+
+  /**
+   * Renders npc-dialogues.json in the existing gothic dialogue modal: speaker tabs, one
+   * current node, its choices and the NPC's quest_before/during/after node. Returns false
+   * when none of the context's NPCs has a node tree, so the old hardcoded lore remains a
+   * fallback only.
+   */
+  private openNodeDialogue(npcIds: readonly string[]): boolean {
+    const flags = (): Readonly<Record<string, boolean | string | number>> => this.ctx.dialogueFlags?.() ?? {};
+    const questState = (questId: string): QuestDialogueState => {
+      if (this.steppedQuests?.isCompleted(questId)) return 'after';
+      return this.steppedQuests?.isTaken(questId) ? 'during' : 'before';
+    };
+    const build = (): TownDialogueSpeakerView[] =>
+      buildTownDialogue({
+        npcs: npcIds.map((id) => ({ id, ...this.npcMeta(id) })),
+        nodes: this.dialogueNodes,
+        reputation: this.reputation,
+        flags: flags(),
+        questState,
+      });
+    const initial = build();
+    if (initial.length === 0) return false;
+
+    const current = new Map(initial.map((s) => [s.npcId, s.greeting.id]));
+    const mode = new Map<string, 'talk' | 'quest'>(initial.map((s) => [s.npcId, 'talk']));
+    let activeIdx = 0;
+    let lastNodeId = '';
+
+    const close = (): void => {
+      this.loreModal.hidden = true;
+      this.lastLoreSpeakerIdx = -1;
+      if (this.loreTypingTimer !== null) {
+        clearInterval(this.loreTypingTimer);
+        this.loreTypingTimer = null;
+      }
+      try {
+        stopDialogueVoice();
+      } catch {}
+      try {
+        setDialogueDucking(false);
+      } catch {}
+    };
+    const cleanupTyping = (): void => {
+      if (this.loreTypingTimer !== null) {
+        clearInterval(this.loreTypingTimer);
+        this.loreTypingTimer = null;
+      }
+    };
+
+    const renderModal = (): void => {
+      const speakers = build();
+      if (speakers.length === 0) {
+        close();
+        return;
+      }
+      activeIdx = Math.min(activeIdx, speakers.length - 1);
+      const speaker = speakers[activeIdx];
+      const isSwitch = this.lastLoreSpeakerIdx !== activeIdx;
+      this.lastLoreSpeakerIdx = activeIdx;
+
+      const direct = this.dialogueNodes.find((n) => n.id === current.get(speaker.npcId));
+      const node: TownDialogueNodeView =
+        (mode.get(speaker.npcId) === 'quest' ? speaker.quest : null) ??
+        (direct ? dialogueNodeView(direct, flags()) : null) ??
+        speaker.greeting;
+      if (!node.quest && mode.get(speaker.npcId) === 'quest') {
+        mode.set(speaker.npcId, 'talk');
+      }
+      if (node.quest) mode.set(speaker.npcId, 'quest');
+      current.set(speaker.npcId, node.id);
+
+      cleanupTyping();
+      this.loreModal.replaceChildren();
+      const frame = el('div', `gothic-dialogue-frame${isSwitch ? ' speaker-switch-thrill' : ''}`);
+      const portraitCol = el('div', `gothic-portrait-wrapper${isSwitch ? ' portrait-shiver-thrill' : ''}`);
+      portraitCol.innerHTML = paintedPortrait(speaker.npcId, getTavernPatronPortraitSvg());
+
+      const contentCol = el('div', 'gothic-dialogue-content');
+      const nameplate = el('div', 'gothic-nameplate');
+      nameplate.innerHTML = `<span class="filigree-flourish">✦</span> <span class="speaker-name">${speaker.name}</span> <span class="filigree-flourish">✦</span>
+        <div class="speaker-rank">${speaker.rank}</div>`;
+      contentCol.append(nameplate);
+
+      if (speakers.length > 1) {
+        const speakerTabs = el('div', 'lore-speaker-tabs');
+        speakers.forEach((sp, idx) => {
+          const tabBtn = button(sp.name, () => {
+            activeIdx = idx;
+            renderModal();
+          });
+          tabBtn.className = `lore-tab-btn ${idx === activeIdx ? 'active' : ''}`;
+          speakerTabs.append(tabBtn);
+        });
+        contentCol.append(speakerTabs);
+      }
+
+      const topicPills = el('div', 'lore-topic-pills');
+      const talkBtn = button('Conversation', () => {
+        mode.set(speaker.npcId, 'talk');
+        current.set(speaker.npcId, speaker.greeting.id);
+        renderModal();
+      });
+      talkBtn.className = `lore-pill-btn ${mode.get(speaker.npcId) === 'talk' ? 'active' : ''}`;
+      topicPills.append(talkBtn);
+      if (speaker.quest) {
+        const questBtn = button('Quest', () => {
+          mode.set(speaker.npcId, 'quest');
+          renderModal();
+        });
+        questBtn.className = `lore-pill-btn ${mode.get(speaker.npcId) === 'quest' ? 'active' : ''}`;
+        topicPills.append(questBtn);
+      }
+      contentCol.append(topicPills);
+
+      const bodyEl = el('div', 'gothic-dialogue-body');
+      const badgeEl = el('div', 'de-skill-badge de-cohort', node.quest ? 'QUEST' : speaker.rank.toUpperCase());
+      const speechEl = el('div', 'de-speech-text', '');
+      const choicesEl = el('div', 'commander-responses-container');
+      choicesEl.style.display = 'none';
+
+      if (node.id !== lastNodeId) {
+        lastNodeId = node.id;
+        try {
+          const clip = resolveDialogueVoiceClip(speaker.name, node.text);
+          if (clip) playDialogueVoice(clip);
+        } catch {
+          // headless tests have no audio graph
+        }
+      }
+      try {
+        setDialogueDucking(true);
+      } catch {}
+
+      node.choices.forEach((choice, idx) => {
+        const choiceBtn = button('', () => {
+          try {
+            blip();
+          } catch {}
+          let changed = false;
+          const next = applyDialogueChoice({
+            nodes: this.dialogueNodes,
+            npcId: speaker.npcId,
+            current: node,
+            choiceIndex: idx,
+            hooks: {
+              onDialogueChoice: (id, original) => {
+                if ((this.steppedQuests?.onDialogueChoice(id, original).length ?? 0) > 0) changed = true;
+              },
+              onQuestTalk: (id) => {
+                if ((this.steppedQuests?.onTalkNpc(id).length ?? 0) > 0) changed = true;
+              },
+              onSetFlag: (flag) => this.ctx.grantDialogueFlag?.(flag),
+            },
+          });
+          if (changed) {
+            this.ctx.changed();
+            this.render();
+          }
+          if (!next) {
+            close();
+            return;
+          }
+          mode.set(speaker.npcId, 'talk');
+          current.set(speaker.npcId, next.id);
+          renderModal();
+        });
+        choiceBtn.className = 'commander-choice-btn';
+        choiceBtn.innerHTML = `<span class="choice-num">${idx + 1}.</span> <span class="choice-text">"${choice.label}"</span>`;
+        choicesEl.append(choiceBtn);
+      });
+
+      bodyEl.append(badgeEl, speechEl, choicesEl);
+      const footer = el('div', 'gothic-dialogue-footer');
+      const topicCounter = el('span', 'dialogue-queue-count', node.node.replace(/_/g, ' '));
+      const closeBtn = button('Close [Esc]', close);
+      closeBtn.className = 'gothic-continue-btn';
+      footer.append(topicCounter, closeBtn);
+      contentCol.append(bodyEl, footer);
+      frame.append(portraitCol, contentCol);
+      this.loreModal.append(frame);
+
+      let charIdx = 0;
+      this.loreTypingTimer = window.setInterval(() => {
+        if (charIdx < node.text.length) {
+          speechEl.textContent += node.text[charIdx];
+          charIdx++;
+        } else {
+          cleanupTyping();
+          speechEl.textContent = node.text;
+          choicesEl.style.display = 'flex';
+        }
+      }, 16);
+      frame.onclick = (e) => {
+        if ((e.target as HTMLElement).closest('button')) return;
+        cleanupTyping();
+        speechEl.textContent = node.text;
+        choicesEl.style.display = 'flex';
+      };
+    };
+
+    this.loreModal.hidden = false;
+    renderModal();
+    return true;
+  }
+
   private openLoreDialogue(context: 'tavern' | 'school' | 'shop'): void {
     const contextNpcIds: Readonly<Record<'tavern' | 'school' | 'shop', readonly string[]>> = {
       tavern: ['npc-garrick-captain', 'npc-dunstan-innkeeper', 'npc-fenwick-ferryman', 'npc-marlow-reeve'],
@@ -1168,6 +1407,10 @@ export class TownUi {
       clearInterval(this.loreTypingTimer);
       this.loreTypingTimer = null;
     }
+
+    // Prefer the node tree from npc-dialogues.json. The hardcoded lore below survives only
+    // for a context where none of the named NPCs has data (see openNodeDialogue).
+    if (this.openNodeDialogue(npcIds)) return;
 
     interface TopicLore {
       label: string;

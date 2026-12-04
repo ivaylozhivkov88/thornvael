@@ -80,7 +80,7 @@ import {
   townSeed,
   type Campaign,
 } from "./campaign";
-import { mergeQuestFlags } from "./campaign-flags";
+import { mergeQuestFlags, setFlag } from "./campaign-flags";
 import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
 import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
@@ -2527,6 +2527,12 @@ const townUi = new TownUi({
   onShopLeave: cancelShopEntry,
   completedMissions: () => crec?.progress.completed ?? [],
   hubId: () => (isTownNode ? (campaignId ?? undefined) : undefined),
+  dialogueFlags: () => crec?.progress.flags ?? {},
+  grantDialogueFlag: (flag) => {
+    if (!crec) return;
+    crec.progress = setFlag(crec.progress, flag, true);
+    void saveRecord();
+  },
 });
 let visit: { town: number; role: number; npc: number; until: number } | null =
   null;
