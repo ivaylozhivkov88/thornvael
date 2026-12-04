@@ -75,7 +75,7 @@ function zoneOf(event, fallback) {
   return event.zone || fallback || '—';
 }
 
-function describe(event, zone) {
+function describeEvent(event, zone) {
   const detail = event.detail ?? '';
   switch (event.kind) {
     case 'session_start':
@@ -285,7 +285,7 @@ function buildJournal(events) {
   };
   const add = (e) => {
     flush();
-    lines.push(`[${clock(e.t)}] ${describe(e, zone)}`);
+    lines.push(`[${clock(e.t)}] ${describeEvent(e, zone)}`);
   };
   for (const e of events) {
     zone = zoneOf(e, zone);
