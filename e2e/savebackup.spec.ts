@@ -92,6 +92,23 @@ function withoutQuests(record: CampaignRecord): CampaignRecord {
   return { ...record, progress };
 }
 
+/**
+ * The town visit legitimately discovers waypoints in the continuous world, so waypoints are
+ * compared separately (they may only be added); everything else must survive the round trip.
+ */
+function withoutQuestAndWaypointState(record: CampaignRecord): CampaignRecord {
+  const {
+    quests: _quests,
+    waypoints: _waypoints,
+    ...progress
+  } = record.progress;
+  return { ...record, progress: progress as CampaignRecord["progress"] };
+}
+
+function waypointsOf(record: CampaignRecord): string[] {
+  return record.progress.waypoints ?? [];
+}
+
 function advanceToTown(record: CampaignRecord): CampaignRecord {
   return {
     ...record,
@@ -156,7 +173,12 @@ test("actual campaign save capture → New Game B → load A restores A and exit
   const captured = raw as SaveFile;
   expect(captured.saveVersion).toBe(7);
   expect(captured.state.node).toBe(town);
-  expect(withoutQuests(captured.state.campaign!)).toEqual(withoutQuests(a));
+  expect(waypointsOf(captured.state.campaign!)).toEqual(
+    expect.arrayContaining(waypointsOf(a)),
+  );
+  expect(withoutQuestAndWaypointState(captured.state.campaign!)).toEqual(
+    withoutQuestAndWaypointState(a),
+  );
   expect(captured.state.campaign!.progress.quests).toBeDefined();
 
   await page.goto("/thornvael/");
@@ -172,7 +194,10 @@ test("actual campaign save capture → New Game B → load A restores A and exit
   await page.waitForFunction(() => window.__game);
   // The running mission writes its quest state into the record; everything else must match A.
   const restored = (await storage(page)).campaign as CampaignRecord;
-  expect(withoutQuests(restored)).toEqual(withoutQuests(a));
+  expect(waypointsOf(restored)).toEqual(expect.arrayContaining(waypointsOf(a)));
+  expect(withoutQuestAndWaypointState(restored)).toEqual(
+    withoutQuestAndWaypointState(a),
+  );
   expect(restored.progress.quests).toBeDefined();
   const restoredPose = await page.evaluate(() =>
     (
@@ -188,6 +213,7 @@ test("actual campaign save capture → New Game B → load A restores A and exit
   // Act I is one continuous world, so the town no longer has a map node: Save & Exit still
   // returns to the hub, and it must work on the restored record without touching the earlier save.
   await page.locator("#btn-save-exit").click();
+  await page.locator("#confirm-dialog .confirm-btn-ok").click();
   await page.waitForURL(/\?menu=hub/);
   await expect(
     page.getByRole("button", { name: "New Game", exact: true }),
