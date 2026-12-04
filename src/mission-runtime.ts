@@ -6,6 +6,7 @@ import { WORLD_SHRINE_KINDS, WorldEventsDirector } from './sim/ai/shrines-events
 import { DIFFICULTY_TIERS, SkirmishModeController } from './sim/ai/skirmish-modes';
 import { MonsterAi, SkirmishDirector, placeScenario } from './sim/bot';
 import { Kind, Ord } from './sim/combat';
+import { applyEarlyGrace } from './sim/early-grace';
 import { placeCampaignGoldPiles } from './sim/loot';
 import { D2R_BOSS_MODS, applyDynamicSessionRespawn } from './sim/respawn';
 import { ScriptRuntime } from './sim/script';
@@ -234,6 +235,9 @@ export function createMission(
       (sim.cb.bossMods as string[][])[i] = next;
     }
   }
+
+  // Act I opens gently, then ramps back to the full bestiary; directors snapshot HP after this.
+  applyEarlyGrace(sim, doc.zones ?? [], options?.act ?? 1);
 
   const useDirector = options?.director ?? SKIRMISH_MAP_NAMES.has(doc.name);
   const ai = useDirector

@@ -1,33 +1,76 @@
-import { isBlockedAt } from '../map';
-import { allocateSkill, computePassiveBonuses, createSkillTreeState } from '../skills/engine';
-import type { SkillClass } from '../skills/types';
-import { STAMINA_DRAIN, STAMINA_REGEN_IDLE, STAMINA_REGEN_WALK, calculateEffectiveMFTable, staminaMax, staminaResumeAt } from './mechanics';
-import { DEFS, Elem, M, MODN, Ord, MAXS, hashStr, strike } from './combat';
-import { rulesOf } from './difficulty';
-import { getDifficultyCalibration } from './balance';
-import { ATTR_NAMES, BUILTIN_GEMS, CLS_MAGE, CLS_WARRIOR, Cls, kitCls, Ik, LOOT_RULES, PART_COUNT, SIGIL_NAMES, SLOT_COUNT, Slot, WRIT_NAME, getItemDef, getUnidentifiedName, itemId, rollLoot, type ItemDef } from './items';
-import { calculateActiveSetBonuses, ALL_SET_ITEMS, COMBINED_SET_ITEMS } from './sets';
-import { ALL_UNIQUE_ARTIFACTS, UNIQUE_ARTIFACTS, rollMagicItem, rollRareItem } from './affixes';
-import { ALL_RUNES } from './runes';
-import { KNOWN_HI, MAX_SPELLS, SPELLS, St, maskHas } from './spelldata';
-import { addStatus, clearAllStatuses } from './spells';
-import { FP, dir16, safeSlideTo } from './path';
-import type { Sim } from './sim';
+import { isBlockedAt } from "../map";
+import {
+  allocateSkill,
+  computePassiveBonuses,
+  createSkillTreeState,
+} from "../skills/engine";
+import type { SkillClass } from "../skills/types";
+import {
+  STAMINA_DRAIN,
+  STAMINA_REGEN_IDLE,
+  STAMINA_REGEN_WALK,
+  calculateEffectiveMFTable,
+  staminaMax,
+  staminaResumeAt,
+} from "./mechanics";
+import { DEFS, Elem, M, MODN, Ord, hashStr, strike } from "./combat";
+import { rulesOf } from "./difficulty";
+import { getDifficultyCalibration } from "./balance";
+import {
+  ATTR_NAMES,
+  BUILTIN_GEMS,
+  CLS_MAGE,
+  CLS_WARRIOR,
+  Cls,
+  kitCls,
+  Ik,
+  LOOT_RULES,
+  PART_COUNT,
+  SIGIL_NAMES,
+  SLOT_COUNT,
+  Slot,
+  WRIT_NAME,
+  getItemDef,
+  getUnidentifiedName,
+  itemId,
+  rollLoot,
+  type ItemDef,
+} from "./items";
+import {
+  calculateActiveSetBonuses,
+  ALL_SET_ITEMS,
+  COMBINED_SET_ITEMS,
+} from "./sets";
+import {
+  ALL_UNIQUE_ARTIFACTS,
+  UNIQUE_ARTIFACTS,
+  rollMagicItem,
+  rollRareItem,
+} from "./affixes";
+import { ALL_RUNES } from "./runes";
+import { KNOWN_HI, MAX_SPELLS, SPELLS, St, maskHas } from "./spelldata";
+import { addStatus, clearAllStatuses } from "./spells";
+import { FP, dir16, safeSlideTo } from "./path";
+import type { Sim } from "./sim";
 
 /** The hero: attributes, skills that grow with use, pack and equipment. All integer, all inside the sim, all changed through commands. */
 
 export const INV_MAX = 24;
-export const SKILL_NAMES = ['Blade', 'Guard', 'Sorcery'] as const;
+export const SKILL_NAMES = ["Blade", "Guard", "Sorcery"] as const;
 export const SKILL_MAX = 10;
-export const SKILL_TIP = ['+5% blow damage per level. Grows with blows struck.', '+1 absorb per 3 levels. Grows with blows taken.', '+4% spell power per level. Grows with spells cast.'] as const;
-export const DIFF_NAMES = ['Easy', 'Medium', 'Hard', 'Hell'] as const;
+export const SKILL_TIP = [
+  "+5% blow damage per level. Grows with blows struck.",
+  "+1 absorb per 3 levels. Grows with blows taken.",
+  "+4% spell power per level. Grows with spells cast.",
+] as const;
+export const DIFF_NAMES = ["Easy", "Medium", "Hard", "Hell"] as const;
 export const FOE_PCT = [75, 100, 150, 220] as const;
 /** Ordinary (tier 1) weapons a new hero of each class may start with. The pick is random per class. */
 export const START_WEAPONS: readonly (readonly string[])[] = [
-  ['Rusty Sword', 'Woodcutter Handaxe', 'Spiked Cudgel', 'Two-Handed Claymore'], // Warrior
-  ['Oak Staff', 'Willow Wand'], // Mage
-  ['Ash Shortbow', 'Flint Stiletto'], // Archer
-  ['Oak Staff', 'Willow Wand'], // Necromancer
+  ["Rusty Sword", "Woodcutter Handaxe", "Spiked Cudgel", "Two-Handed Claymore"], // Warrior
+  ["Oak Staff", "Willow Wand"], // Mage
+  ["Ash Shortbow", "Flint Stiletto"], // Archer
+  ["Oak Staff", "Willow Wand"], // Necromancer
 ];
 /** A new hero always carries exactly this many healing and mana draughts, on every difficulty. */
 export const START_DRAUGHTS = 3;
@@ -42,18 +85,18 @@ export interface Stack {
 }
 
 export type HeroSkillId =
-  | 'whirlwind'
-  | 'shield_charge'
-  | 'iron_bulwark'
-  | 'chain_lightning'
-  | 'frost_nova'
-  | 'teleport'
-  | 'barbed_volley'
-  | 'weir_snares'
-  | 'gale_pin'
-  | 'grave_chill'
-  | 'quicklime_cloud'
-  | 'bone_splinter';
+  | "whirlwind"
+  | "shield_charge"
+  | "iron_bulwark"
+  | "chain_lightning"
+  | "frost_nova"
+  | "teleport"
+  | "barbed_volley"
+  | "weir_snares"
+  | "gale_pin"
+  | "grave_chill"
+  | "quicklime_cloud"
+  | "bone_splinter";
 
 export interface HeroState {
   id: number;
@@ -101,7 +144,8 @@ export function learnSpell(h: HeroState, sid: number): void {
   if (sid < 32) h.known |= 1 << sid;
   else {
     h.knownHi = h.knownHi ?? Array<number>(KNOWN_HI).fill(0);
-    h.knownHi[(sid - 32) >>> 5] = (h.knownHi[(sid - 32) >>> 5] | (1 << (sid & 31))) >>> 0;
+    h.knownHi[(sid - 32) >>> 5] =
+      (h.knownHi[(sid - 32) >>> 5] | (1 << (sid & 31))) >>> 0;
   }
 }
 
@@ -117,16 +161,52 @@ export function spellRankOf(h: HeroState | null, sid: number): number {
 
 /** To raise a spell's rank the hero needs rank 1 in its prerequisite spell (spell id -> prerequisite id). */
 export const SPELL_PREREQ: Readonly<Record<number, number>> = {
-  1: 0, 2: 0, 3: 0, 24: 1, 25: 2, 5: 4, 6: 4, 26: 5, 8: 7, 10: 9, 12: 9, 27: 10, 13: 11,
-  15: 14, 17: 14, 18: 14, 29: 17, 28: 16, 21: 19, 22: 20, 30: 20, 31: 23,
+  1: 0,
+  2: 0,
+  3: 0,
+  24: 1,
+  25: 2,
+  5: 4,
+  6: 4,
+  26: 5,
+  8: 7,
+  10: 9,
+  12: 9,
+  27: 10,
+  13: 11,
+  15: 14,
+  17: 14,
+  18: 14,
+  29: 17,
+  28: 16,
+  21: 19,
+  22: 20,
+  30: 20,
+  31: 23,
 };
 /** Each rank in a source spell adds SPELL_SYNERGY_POW % power to the target spell. */
 export const SPELL_SYNERGY: Readonly<Record<number, readonly number[]>> = {
-  0: [1, 3, 24], 1: [0, 2], 2: [1, 25], 24: [1, 0], 25: [2, 3],
-  4: [5, 6], 5: [4, 26], 6: [4, 5], 26: [5, 4],
-  9: [10, 12], 10: [9, 27], 27: [10, 9],
-  14: [18, 29], 18: [14, 17], 17: [29, 14], 29: [17, 18],
-  19: [16, 7], 7: [8, 19], 8: [7], 20: [22, 30], 22: [20, 21],
+  0: [1, 3, 24],
+  1: [0, 2],
+  2: [1, 25],
+  24: [1, 0],
+  25: [2, 3],
+  4: [5, 6],
+  5: [4, 26],
+  6: [4, 5],
+  26: [5, 4],
+  9: [10, 12],
+  10: [9, 27],
+  27: [10, 9],
+  14: [18, 29],
+  18: [14, 17],
+  17: [29, 14],
+  29: [17, 18],
+  19: [16, 7],
+  7: [8, 19],
+  8: [7],
+  20: [22, 30],
+  22: [20, 21],
 };
 export const SPELL_SYNERGY_POW = 4;
 export function spellSynergy(h: HeroState | null, sid: number): number {
@@ -144,15 +224,29 @@ export const scribeFee = (tier: number): number => 15 * tier;
 
 /** Hero commands go through the command log. */
 export type HeroCommand =
-  | { type: 'hero'; op: 'equip' | 'unequip' | 'use' | 'drop'; item?: number; slot?: number; expectedEquipment?: string }
-  | { type: 'hero'; op: 'stat'; attr: number }
-  | { type: 'hero'; op: 'rank'; spell: number }
-  | { type: 'hero'; op: 'run'; on: boolean }
-  | { type: 'hero'; op: 'skill'; skill: HeroSkillId; x?: number; y?: number; target?: number }
-  | { type: 'hero'; op: 'aura'; aura?: string }
-  | { type: 'hero'; op: 'class_skill'; skillId: string };
+  | {
+      type: "hero";
+      op: "equip" | "unequip" | "use" | "drop";
+      item?: number;
+      slot?: number;
+      expectedEquipment?: string;
+    }
+  | { type: "hero"; op: "stat"; attr: number }
+  | { type: "hero"; op: "rank"; spell: number }
+  | { type: "hero"; op: "run"; on: boolean }
+  | {
+      type: "hero";
+      op: "skill";
+      skill: HeroSkillId;
+      x?: number;
+      y?: number;
+      target?: number;
+    }
+  | { type: "hero"; op: "aura"; aura?: string }
+  | { type: "hero"; op: "class_skill"; skillId: string };
 
-export type EquipmentAction = { op: 'equip'; item: number } | { op: 'unequip'; slot: number };
+export type EquipmentAction =
+  { op: "equip"; item: number } | { op: "unequip"; slot: number };
 
 /**
  * Optional queued equipment precondition, not persistent state or an item-copy UID.
@@ -161,18 +255,67 @@ export type EquipmentAction = { op: 'equip'; item: number } | { op: 'unequip'; s
  */
 export function equipmentStamp(h: HeroState, action: EquipmentAction): string {
   const identity = [h.id, h.cls, h.female];
-  if (action.op === 'unequip') return JSON.stringify([identity, action.op, action.slot, h.eq[action.slot]]);
+  if (action.op === "unequip")
+    return JSON.stringify([
+      identity,
+      action.op,
+      action.slot,
+      h.eq[action.slot],
+    ]);
   const slot = getItemDef(action.item)?.slot ?? -1;
   let count = 0;
   for (const stack of h.inv) if (stack.item === action.item) count += stack.n;
-  return JSON.stringify([identity, action.op, action.item, count, slot, h.eq[slot]]);
+  return JSON.stringify([
+    identity,
+    action.op,
+    action.item,
+    count,
+    slot,
+    h.eq[slot],
+  ]);
 }
 
 /** Why an action was refused (fx type 15, v = reason). */
-export const Why = { Class: 1, Need: 2, Known: 3, Full: 4, Heavy: 5, Dead: 6, None: 7, NoEffect: 8, Gold: 9, Far: 10, Busy: 11, Unidentified: 12, Tired: 13 } as const;
-export const WHY_TEXT = ['', 'Wrong class for this item.', 'Attribute too low for this item.', 'You already know that spell.', 'The pack is full.', 'Too heavy to carry.', 'The hero has fallen.', 'You do not have that.', 'It would have no effect now.', 'Not enough gold.', 'Walk closer to go in.', 'You already carry three quests.', 'Item must be identified before equipping.', 'Too winded to run.'] as const;
+export const Why = {
+  Class: 1,
+  Need: 2,
+  Known: 3,
+  Full: 4,
+  Heavy: 5,
+  Dead: 6,
+  None: 7,
+  NoEffect: 8,
+  Gold: 9,
+  Far: 10,
+  Busy: 11,
+  Unidentified: 12,
+  Tired: 13,
+} as const;
+export const WHY_TEXT = [
+  "",
+  "Wrong class for this item.",
+  "Attribute too low for this item.",
+  "You already know that spell.",
+  "The pack is full.",
+  "Too heavy to carry.",
+  "The hero has fallen.",
+  "You do not have that.",
+  "It would have no effect now.",
+  "Not enough gold.",
+  "Walk closer to go in.",
+  "You already carry three quests.",
+  "Item must be identified before equipping.",
+  "Too winded to run.",
+] as const;
 /** Item events (fx type 14, v = item id, el = what happened). */
-export const Did = { Pick: 0, Equip: 1, Use: 2, Learn: 3, Drop: 4, Unequip: 5 } as const;
+export const Did = {
+  Pick: 0,
+  Equip: 1,
+  Use: 2,
+  Learn: 3,
+  Drop: 4,
+  Unequip: 5,
+} as const;
 
 export const skillNeed = (level: number): number => 8 * (level + 1);
 export const capacityOf = (body: number): number => 20 + 4 * body;
@@ -262,10 +405,10 @@ export interface Derived {
 }
 
 function skillClassOf(cls: number): SkillClass {
-  if (cls === 1) return 'mage';
-  if (cls === 2) return 'archer';
-  if (cls === 3) return 'necromancer';
-  return 'warrior';
+  if (cls === 1) return "mage";
+  if (cls === 2) return "archer";
+  if (cls === 3) return "necromancer";
+  return "warrior";
 }
 
 /** Everything the gear, attributes and skills add up to. The sim copies these into the per-unit arrays. */
@@ -340,13 +483,15 @@ export function derive(h: HeroState): Derived {
       for (let k = 0; k < PART_COUNT; k++) pdef[k] += b.def;
     }
     if ((b as { pdef?: readonly number[] }).pdef) {
-      for (let k = 0; k < PART_COUNT; k++) pdef[k] += (b as { pdef?: readonly number[] }).pdef![k] ?? 0;
+      for (let k = 0; k < PART_COUNT; k++)
+        pdef[k] += (b as { pdef?: readonly number[] }).pdef![k] ?? 0;
     }
     if (b.abs !== undefined) {
       for (let k = 0; k < PART_COUNT; k++) pabs[k] += b.abs;
     }
     if ((b as { pabs?: readonly number[] }).pabs) {
-      for (let k = 0; k < PART_COUNT; k++) pabs[k] += (b as { pabs?: readonly number[] }).pabs![k] ?? 0;
+      for (let k = 0; k < PART_COUNT; k++)
+        pabs[k] += (b as { pabs?: readonly number[] }).pabs![k] ?? 0;
     }
     if (b.pow) pow += b.pow;
     if (b.res) {
@@ -388,11 +533,21 @@ export function derive(h: HeroState): Derived {
   }
   const [blade, guard, sorc] = h.skill;
   const mage = kitCls(h.cls) === Cls.Mage;
-  let dmgMin = min + (t[0] >> 1) + Math.floor((base.min * blade * 5) / 100) - (mage ? 4 : 0);
-  let dmgMax = max + (t[0] >> 1) + Math.floor((base.max * blade * 5) / 100) - (mage ? 6 : 0);
+  let dmgMin =
+    min +
+    (t[0] >> 1) +
+    Math.floor((base.min * blade * 5) / 100) -
+    (mage ? 4 : 0);
+  let dmgMax =
+    max +
+    (t[0] >> 1) +
+    Math.floor((base.max * blade * 5) / 100) -
+    (mage ? 6 : 0);
   let extraAcc = 0;
   if (h.classSkills) {
-    const passives = computePassiveBonuses(createSkillTreeState(skillClassOf(h.cls), h.level ?? 1, h.classSkills));
+    const passives = computePassiveBonuses(
+      createSkillTreeState(skillClassOf(h.cls), h.level ?? 1, h.classSkills),
+    );
     extraDef += passives.def;
     extraAbs += passives.abs;
     extraAcc = passives.acc;
@@ -405,8 +560,14 @@ export function derive(h: HeroState): Derived {
     crit += passives.critPct ?? 0;
     lifesteal += passives.lifestealPct ?? 0;
     if (passives.meleeDmgPct > 0) {
-      dmgMin += Math.max(1, Math.round(((base.min + dmgMin) * passives.meleeDmgPct) / 100));
-      dmgMax += Math.max(1, Math.round(((base.max + dmgMax) * passives.meleeDmgPct) / 100));
+      dmgMin += Math.max(
+        1,
+        Math.round(((base.min + dmgMin) * passives.meleeDmgPct) / 100),
+      );
+      dmgMax += Math.max(
+        1,
+        Math.round(((base.max + dmgMax) * passives.meleeDmgPct) / 100),
+      );
     }
   }
   return {
@@ -420,7 +581,9 @@ export function derive(h: HeroState): Derived {
     abs: Math.floor(guard / 3) + extraAbs,
     pdef,
     pabs,
-    res: res.map((v, k) => Math.min(95, 80 + Math.max(0, maxRes[k]), v + (t[3] >> 1))),
+    res: res.map((v, k) =>
+      Math.min(95, 80 + Math.max(0, maxRes[k]), v + (t[3] >> 1)),
+    ),
     pow: Math.max(0, (t[2] - 3) * 3 + sorc * 4 + pow),
     regen: (t[3] >> 2) + extraRegen,
     capacity: capacityOf(t[0]),
@@ -462,16 +625,24 @@ export function recalc(sim: Sim): void {
   cb.mod[o + M.Regen] = d.regen;
   const dh = d.hpMax - cb.hpMax[i];
   cb.hpMax[i] = d.hpMax;
-  if (cb.hp[i] > 0) cb.hp[i] = Math.max(1, Math.min(d.hpMax, cb.hp[i] + Math.max(0, dh)));
+  if (cb.hp[i] > 0)
+    cb.hp[i] = Math.max(1, Math.min(d.hpMax, cb.hp[i] + Math.max(0, dh)));
   const dm = d.manaMax - cb.manaMax[i];
   cb.manaMax[i] = d.manaMax;
   cb.mana[i] = Math.max(0, Math.min(d.manaMax, cb.mana[i] + Math.max(0, dm)));
   cb.known[i] = h.known;
-  for (let w = 0; w < KNOWN_HI; w++) cb.knownHi[i * KNOWN_HI + w] = h.knownHi?.[w] ?? 0;
+  for (let w = 0; w < KNOWN_HI; w++)
+    cb.knownHi[i * KNOWN_HI + w] = h.knownHi?.[w] ?? 0;
 }
 
 /** The hero a new game starts with. Also used by the creation sheet to preview the choice. */
-export function startState(id: number, cls: number, female: boolean, diff: number, roll?: (max: number) => number): HeroState {
+export function startState(
+  id: number,
+  cls: number,
+  female: boolean,
+  diff: number,
+  roll?: (max: number) => number,
+): HeroState {
   const caster = cls === Cls.Mage || cls === 3;
   const attr = BASE_ATTR[caster ? 1 : 0].slice();
   const h: HeroState = {
@@ -495,15 +666,24 @@ export function startState(id: number, cls: number, female: boolean, diff: numbe
   };
   // New heroes start with a weapon only: no armour, 0 gold, and the same belt on every difficulty.
   const pool = START_WEAPONS[cls] ?? START_WEAPONS[0];
-  const pick = pool.length > 1 && roll ? Math.max(0, Math.min(pool.length - 1, roll(pool.length))) : 0;
+  const pick =
+    pool.length > 1 && roll
+      ? Math.max(0, Math.min(pool.length - 1, roll(pool.length)))
+      : 0;
   h.eq[Slot.Weapon] = itemId(pool[pick]);
-  h.inv.push({ item: itemId('Healing Draught'), n: START_DRAUGHTS });
-  h.inv.push({ item: itemId('Mana Draught'), n: START_DRAUGHTS });
+  h.inv.push({ item: itemId("Healing Draught"), n: START_DRAUGHTS });
+  h.inv.push({ item: itemId("Mana Draught"), n: START_DRAUGHTS });
   return h;
 }
 
 /** Make unit `id` the hero. Setup before the first tick: class, looks, difficulty, first kit. */
-export function createHero(sim: Sim, id: number, cls: number, female: boolean, diff: number): HeroState {
+export function createHero(
+  sim: Sim,
+  id: number,
+  cls: number,
+  female: boolean,
+  diff: number,
+): HeroState {
   const h = startState(id, cls, female, diff, (max) => sim.rng.int(max));
   sim.hero = h;
   const cb = sim.cb;
@@ -570,7 +750,11 @@ export function blocker(h: HeroState, item: number): number {
   const d = getItemDef(item);
   if (!d) return Why.None;
   if (d.unidentified) return Why.Unidentified;
-  if (d.kind === Ik.Gear && (d.cls & (kitCls(h.cls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR)) === 0) return Why.Class;
+  if (
+    d.kind === Ik.Gear &&
+    (d.cls & (kitCls(h.cls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR)) === 0
+  )
+    return Why.Class;
   if (d.needv > 0 && totals(h)[d.need] < d.needv) return Why.Need;
   if (d.kind === Ik.Learn && heroKnowsSpell(h, d.spell)) return Why.Known;
   if (d.kind === Ik.Learn && !spellForHero(h, d.spell)) return Why.Class;
@@ -751,7 +935,10 @@ export function staminaTick(sim: Sim, h: HeroState): void {
     if (next <= 0) h.running = false;
     h.stamina = next;
   } else if (cur < max) {
-    h.stamina = Math.min(max, cur + (moving ? STAMINA_REGEN_WALK : STAMINA_REGEN_IDLE));
+    h.stamina = Math.min(
+      max,
+      cur + (moving ? STAMINA_REGEN_WALK : STAMINA_REGEN_IDLE),
+    );
     if (h.stamina >= max) delete h.stamina;
   }
 }
@@ -777,29 +964,19 @@ export function respawnHero(sim: Sim): boolean {
   const cb = sim.cb;
   const id = h.id;
 
-  // 15% gold penalty (skip dropping empty sacks when broke)
-  const currentGold = cb.gold[0];
-  if (currentGold > 0) {
-    const penalty = Math.max(1, Math.floor(currentGold * 0.15));
-    cb.gold[0] = Math.max(0, currentGold - penalty);
-
-    // Drop corpse sack with penalty gold where hero died
-    for (let s = 0; s < MAXS; s++) {
-      if (cb.sG[s]) continue;
-      cb.sX[s] = sim.x[id];
-      cb.sY[s] = sim.y[id];
-      cb.sG[s] = penalty;
-      break;
-    }
-  }
   cb.emit(10, sim.x[id], sim.y[id], 0, 0);
 
-  // Nearest shrine or spawn waypoint
+  // Dying costs only the walk back: gold, gear and the pack stay with the hero.
+  // The hero wakes in town when the map has one; shrine-less skirmish maps fall back to the
+  // nearest shrine, then to the last spawn waypoint.
   let rx = 5.5 * FP;
   let ry = 5.5 * FP;
   let minDist2 = Infinity;
 
-  if (sim.shrines.length > 0) {
+  if (sim.towns.length > 0 && sim.towns[0].door[0]) {
+    rx = (sim.towns[0].door[0][0] + 0.5) * FP;
+    ry = (sim.towns[0].door[0][1] + 0.5) * FP;
+  } else if (sim.shrines.length > 0) {
     for (const sh of sim.shrines) {
       const sx = (sh.x + 0.5) * FP;
       const sy = (sh.y + 0.5) * FP;
@@ -810,9 +987,6 @@ export function respawnHero(sim: Sim): boolean {
         ry = sy;
       }
     }
-  } else if (sim.towns.length > 0 && sim.towns[0].door[0]) {
-    rx = (sim.towns[0].door[0][0] + 0.5) * FP;
-    ry = (sim.towns[0].door[0][1] + 0.5) * FP;
   } else {
     rx = cb.px[id] || 5.5 * FP;
     ry = cb.py[id] || 5.5 * FP;
@@ -837,9 +1011,22 @@ export function respawnHero(sim: Sim): boolean {
   return true;
 }
 
-function findSkillFoe(sim: Sim, maxRangeTiles: number, x?: number, y?: number, target?: number): number {
+function findSkillFoe(
+  sim: Sim,
+  maxRangeTiles: number,
+  x?: number,
+  y?: number,
+  target?: number,
+): number {
   const cb = sim.cb;
-  if (target !== undefined && target >= 0 && target < sim.count && cb.hp[target] > 0 && sim.team[target] !== 0 && !sim.hidden[target]) {
+  if (
+    target !== undefined &&
+    target >= 0 &&
+    target < sim.count &&
+    cb.hp[target] > 0 &&
+    sim.team[target] !== 0 &&
+    !sim.hidden[target]
+  ) {
     return target;
   }
   const h = sim.hero!;
@@ -875,7 +1062,7 @@ export function executeHeroSkill(
   const d = derive(h);
 
   switch (skill) {
-    case 'whirlwind': {
+    case "whirlwind": {
       if (h.cls !== Cls.Warrior || cb.mana[id] < 15) return false;
       cb.mana[id] -= 15;
       h.skillCd[skill] = 50; // 2.0s cooldown
@@ -892,12 +1079,16 @@ export function executeHeroSkill(
       heroUse(sim, 0); // Blade skill grows
       return true;
     }
-    case 'shield_charge': {
+    case "shield_charge": {
       if (h.cls !== Cls.Warrior || cb.mana[id] < 12) return false;
       let tx = x !== undefined ? Math.round(x * FP) : -1;
       let ty = y !== undefined ? Math.round(y * FP) : -1;
       let foe = target ?? -1;
-      if (foe >= 0 && (foe >= sim.count || cb.hp[foe] <= 0 || sim.team[foe] === 0)) foe = -1;
+      if (
+        foe >= 0 &&
+        (foe >= sim.count || cb.hp[foe] <= 0 || sim.team[foe] === 0)
+      )
+        foe = -1;
       if (foe >= 0) {
         tx = sim.x[foe];
         ty = sim.y[foe];
@@ -913,7 +1104,13 @@ export function executeHeroSkill(
       const stopDist = foe >= 0 ? 0.8 * FP : 0;
       const moveDist = Math.max(0, dist - stopDist);
       const ratio = dist > 0 ? moveDist / dist : 0;
-      const slid = safeSlideTo(sim.map, sim.x[id], sim.y[id], sim.x[id] + dx * ratio, sim.y[id] + dy * ratio);
+      const slid = safeSlideTo(
+        sim.map,
+        sim.x[id],
+        sim.y[id],
+        sim.x[id] + dx * ratio,
+        sim.y[id] + dy * ratio,
+      );
       const nx = slid.x;
       const ny = slid.y;
 
@@ -936,7 +1133,7 @@ export function executeHeroSkill(
       heroUse(sim, 1); // Guard skill grows
       return true;
     }
-    case 'iron_bulwark': {
+    case "iron_bulwark": {
       if (h.cls !== Cls.Warrior || cb.mana[id] < 20) return false;
       cb.mana[id] -= 20;
       h.skillCd[skill] = 150; // 6.0s cooldown
@@ -947,10 +1144,15 @@ export function executeHeroSkill(
       heroUse(sim, 1); // Guard skill grows
       return true;
     }
-    case 'chain_lightning': {
+    case "chain_lightning": {
       if (h.cls !== Cls.Mage || cb.mana[id] < 22) return false;
       let primary = target ?? -1;
-      if (primary < 0 || primary >= sim.count || cb.hp[primary] <= 0 || sim.team[primary] === 0) {
+      if (
+        primary < 0 ||
+        primary >= sim.count ||
+        cb.hp[primary] <= 0 ||
+        sim.team[primary] === 0
+      ) {
         if (x !== undefined && y !== undefined) {
           const gx = Math.round(x * FP);
           const gy = Math.round(y * FP);
@@ -987,8 +1189,15 @@ export function executeHeroSkill(
         let nextFoe = -1;
         let nextD2 = arcR2 + 1;
         for (let u = 0; u < sim.count; u++) {
-          if (sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u] || hitFoes.has(u)) continue;
-          const d2 = (sim.x[u] - sim.x[cur]) ** 2 + (sim.y[u] - sim.y[cur]) ** 2;
+          if (
+            sim.team[u] === 0 ||
+            cb.hp[u] <= 0 ||
+            sim.hidden[u] ||
+            hitFoes.has(u)
+          )
+            continue;
+          const d2 =
+            (sim.x[u] - sim.x[cur]) ** 2 + (sim.y[u] - sim.y[cur]) ** 2;
           if (d2 < nextD2) {
             nextD2 = d2;
             nextFoe = u;
@@ -1005,7 +1214,7 @@ export function executeHeroSkill(
       heroUse(sim, 2); // Sorcery skill grows
       return true;
     }
-    case 'frost_nova': {
+    case "frost_nova": {
       if (h.cls !== Cls.Mage || cb.mana[id] < 20) return false;
       cb.mana[id] -= 20;
       h.skillCd[skill] = 75; // 3.0s cooldown
@@ -1027,7 +1236,7 @@ export function executeHeroSkill(
       heroUse(sim, 2); // Sorcery skill grows
       return true;
     }
-    case 'teleport': {
+    case "teleport": {
       if (h.cls !== Cls.Mage || cb.mana[id] < 25) return false;
       let tx = x !== undefined ? Math.round(x * FP) : -1;
       let ty = y !== undefined ? Math.round(y * FP) : -1;
@@ -1047,8 +1256,10 @@ export function executeHeroSkill(
 
       const minX = sim.map.w > 2 ? FP : 0;
       const minY = sim.map.h > 2 ? FP : 0;
-      const maxX = sim.map.w > 2 ? (sim.map.w - 1) * FP - 1 : sim.map.w * FP - 1;
-      const maxY = sim.map.h > 2 ? (sim.map.h - 1) * FP - 1 : sim.map.h * FP - 1;
+      const maxX =
+        sim.map.w > 2 ? (sim.map.w - 1) * FP - 1 : sim.map.w * FP - 1;
+      const maxY =
+        sim.map.h > 2 ? (sim.map.h - 1) * FP - 1 : sim.map.h * FP - 1;
       tx = Math.max(minX, Math.min(maxX, tx));
       ty = Math.max(minY, Math.min(maxY, ty));
       if (isBlockedAt(sim.map, tx >> 8, ty >> 8)) {
@@ -1057,8 +1268,14 @@ export function executeHeroSkill(
         const steps = Math.max(1, Math.ceil(Math.hypot(bdx, bdy) / 64));
         let landed = false;
         for (let s = 1; s <= steps; s++) {
-          const cx = Math.max(minX, Math.min(maxX, Math.round(tx + (bdx * s) / steps)));
-          const cy = Math.max(minY, Math.min(maxY, Math.round(ty + (bdy * s) / steps)));
+          const cx = Math.max(
+            minX,
+            Math.min(maxX, Math.round(tx + (bdx * s) / steps)),
+          );
+          const cy = Math.max(
+            minY,
+            Math.min(maxY, Math.round(ty + (bdy * s) / steps)),
+          );
           if (!isBlockedAt(sim.map, cx >> 8, cy >> 8)) {
             tx = cx;
             ty = cy;
@@ -1097,7 +1314,7 @@ export function executeHeroSkill(
       heroUse(sim, 2); // Sorcery skill grows
       return true;
     }
-    case 'barbed_volley': {
+    case "barbed_volley": {
       if (h.cls !== 2 || cb.mana[id] < 13) return false;
       const primary = findSkillFoe(sim, 8.5, x, y, target);
       if (primary < 0) return false;
@@ -1108,7 +1325,13 @@ export function executeHeroSkill(
       const hit = [primary];
       const spreadR2 = (2.8 * FP) ** 2;
       for (let u = 0; u < sim.count && hit.length < 3; u++) {
-        if (u === primary || sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u]) continue;
+        if (
+          u === primary ||
+          sim.team[u] === 0 ||
+          cb.hp[u] <= 0 ||
+          sim.hidden[u]
+        )
+          continue;
         const dx = sim.x[u] - sim.x[primary];
         const dy = sim.y[u] - sim.y[primary];
         if (dx * dx + dy * dy <= spreadR2) hit.push(u);
@@ -1117,11 +1340,17 @@ export function executeHeroSkill(
         strike(sim, foe, minDmg, maxDmg, Elem.Physical, d.acc + 12, id);
         if (cb.hp[foe] > 0) addStatus(sim, foe, St.Burn, 100, 4);
       }
-      cb.emit(12, sim.x[id], sim.y[id], dir16(sim.x[primary] - sim.x[id], sim.y[primary] - sim.y[id]), 1);
+      cb.emit(
+        12,
+        sim.x[id],
+        sim.y[id],
+        dir16(sim.x[primary] - sim.x[id], sim.y[primary] - sim.y[id]),
+        1,
+      );
       heroUse(sim, 0);
       return true;
     }
-    case 'weir_snares': {
+    case "weir_snares": {
       if (h.cls !== 2 || cb.mana[id] < 16) return false;
       const gx = x !== undefined ? Math.round(x * FP) : sim.x[id];
       const gy = y !== undefined ? Math.round(y * FP) : sim.y[id];
@@ -1142,7 +1371,7 @@ export function executeHeroSkill(
       heroUse(sim, 1);
       return true;
     }
-    case 'gale_pin': {
+    case "gale_pin": {
       if (h.cls !== 2 || cb.mana[id] < 20) return false;
       const primary = findSkillFoe(sim, 9.0, x, y, target);
       if (primary < 0) return false;
@@ -1157,7 +1386,7 @@ export function executeHeroSkill(
       heroUse(sim, 0);
       return true;
     }
-    case 'grave_chill': {
+    case "grave_chill": {
       if (h.cls !== 3 || cb.mana[id] < 14) return false;
       cb.mana[id] -= 14;
       h.skillCd[skill] = 80;
@@ -1177,7 +1406,7 @@ export function executeHeroSkill(
       heroUse(sim, 2);
       return true;
     }
-    case 'quicklime_cloud': {
+    case "quicklime_cloud": {
       if (h.cls !== 3 || cb.mana[id] < 18) return false;
       const gx = x !== undefined ? Math.round(x * FP) : sim.x[id];
       const gy = y !== undefined ? Math.round(y * FP) : sim.y[id];
@@ -1203,7 +1432,7 @@ export function executeHeroSkill(
       heroUse(sim, 2);
       return true;
     }
-    case 'bone_splinter': {
+    case "bone_splinter": {
       if (h.cls !== 3 || cb.mana[id] < 22) return false;
       const primary = findSkillFoe(sim, 8.0, x, y, target);
       if (primary < 0) return false;
@@ -1220,8 +1449,15 @@ export function executeHeroSkill(
         let next = -1;
         let bestD2 = arcR2 + 1;
         for (let u = 0; u < sim.count; u++) {
-          if (sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u] || hits.has(u)) continue;
-          const d2 = (sim.x[u] - sim.x[cur]) ** 2 + (sim.y[u] - sim.y[cur]) ** 2;
+          if (
+            sim.team[u] === 0 ||
+            cb.hp[u] <= 0 ||
+            sim.hidden[u] ||
+            hits.has(u)
+          )
+            continue;
+          const d2 =
+            (sim.x[u] - sim.x[cur]) ** 2 + (sim.y[u] - sim.y[cur]) ** 2;
           if (d2 < bestD2) {
             bestD2 = d2;
             next = u;
@@ -1247,11 +1483,15 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
     return;
   }
   switch (cmd.op) {
-    case 'equip':
+    case "equip":
       if (cmd.item !== undefined && cmd.item >= 0) {
         const d = getItemDef(cmd.item);
         if (d && d.kind === Ik.Gear) {
-          if (cmd.expectedEquipment !== undefined && cmd.expectedEquipment !== equipmentStamp(h, { op: 'equip', item: cmd.item })) {
+          if (
+            cmd.expectedEquipment !== undefined &&
+            cmd.expectedEquipment !==
+              equipmentStamp(h, { op: "equip", item: cmd.item })
+          ) {
             refuse(sim, Why.None);
             return;
           }
@@ -1259,13 +1499,16 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
         }
       }
       return;
-    case 'use':
+    case "use":
       if (cmd.item !== undefined && cmd.item >= 0) useItem(sim, cmd.item);
       return;
-    case 'unequip': {
+    case "unequip": {
       const s = cmd.slot ?? -1;
       if (s < 0 || s >= SLOT_COUNT) return;
-      if (cmd.expectedEquipment !== undefined && cmd.expectedEquipment !== equipmentStamp(h, { op: 'unequip', slot: s })) {
+      if (
+        cmd.expectedEquipment !== undefined &&
+        cmd.expectedEquipment !== equipmentStamp(h, { op: "unequip", slot: s })
+      ) {
         refuse(sim, Why.None);
         return;
       }
@@ -1284,7 +1527,7 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
       done(sim, item, Did.Unequip);
       return;
     }
-    case 'drop': {
+    case "drop": {
       if (cmd.item === undefined || !takeItem(h, cmd.item)) {
         refuse(sim, Why.None);
         return;
@@ -1298,8 +1541,13 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
       done(sim, cmd.item, Did.Drop);
       return;
     }
-    case 'stat': {
-      if (cmd.attr !== undefined && cmd.attr >= 0 && cmd.attr < 4 && (h.statPoints ?? 0) > 0) {
+    case "stat": {
+      if (
+        cmd.attr !== undefined &&
+        cmd.attr >= 0 &&
+        cmd.attr < 4 &&
+        (h.statPoints ?? 0) > 0
+      ) {
         h.statPoints = (h.statPoints ?? 0) - 1;
         h.attr[cmd.attr]++;
         recalc(sim);
@@ -1307,9 +1555,17 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
       }
       return;
     }
-    case 'rank': {
+    case "rank": {
       const sid = cmd.spell;
-      if (Number.isInteger(sid) && sid >= 0 && sid < MAX_SPELLS && heroKnowsSpell(h, sid) && (h.skillPoints ?? 0) > 0 && spellRankOf(h, sid) < MAX_SPELL_RANK && spellPrereqMet(h, sid)) {
+      if (
+        Number.isInteger(sid) &&
+        sid >= 0 &&
+        sid < MAX_SPELLS &&
+        heroKnowsSpell(h, sid) &&
+        (h.skillPoints ?? 0) > 0 &&
+        spellRankOf(h, sid) < MAX_SPELL_RANK &&
+        spellPrereqMet(h, sid)
+      ) {
         h.spellRank = h.spellRank ?? Array<number>(MAX_SPELLS).fill(0);
         h.spellRank[sid]++;
         h.skillPoints = (h.skillPoints ?? 0) - 1;
@@ -1317,13 +1573,13 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
       }
       return;
     }
-    case 'skill': {
+    case "skill": {
       if (cmd.skill) {
         executeHeroSkill(sim, cmd.skill, cmd.x, cmd.y, cmd.target);
       }
       return;
     }
-    case 'run': {
+    case "run": {
       if (cmd.on) {
         const max = staminaMax(h.attr[0]);
         if ((h.stamina ?? max) < staminaResumeAt(max)) {
@@ -1334,13 +1590,20 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
       h.running = cmd.on ? true : undefined;
       return;
     }
-    case 'aura': {
+    case "aura": {
       h.activeAura = cmd.aura;
       return;
     }
-    case 'class_skill': {
-      const baseState = createSkillTreeState(skillClassOf(h.cls), h.level ?? 1, h.classSkills ?? {});
-      const treeState = h.skillPoints !== undefined ? { ...baseState, availablePoints: h.skillPoints } : baseState;
+    case "class_skill": {
+      const baseState = createSkillTreeState(
+        skillClassOf(h.cls),
+        h.level ?? 1,
+        h.classSkills ?? {},
+      );
+      const treeState =
+        h.skillPoints !== undefined
+          ? { ...baseState, availablePoints: h.skillPoints }
+          : baseState;
       const nextState = allocateSkill(treeState, cmd.skillId);
       if (!nextState) return;
       h.classSkills = { ...nextState.ranks };
@@ -1368,8 +1631,8 @@ export function pickBag(sim: Sim, b: number): void {
   done(sim, item, Did.Pick);
 }
 
-export type ItemQuality = 'unique' | 'set' | 'rare' | 'magic' | 'normal';
-export type MonsterRank = 'normal' | 'champion' | 'boss';
+export type ItemQuality = "unique" | "set" | "rare" | "magic" | "normal";
+export type MonsterRank = "normal" | "champion" | "boss";
 
 /** Quality roll base divisors inspired by classic ARPG ItemRatio.txt */
 export const QUALITY_BASE_DIVISORS = {
@@ -1387,7 +1650,10 @@ export const QUALITY_FACTORS = {
 } as const;
 
 /** Quality bias (reduces divisor, increasing chance of higher quality drops) */
-export const QUALITY_BIAS: Record<MonsterRank, Record<'unique' | 'set' | 'rare' | 'magic', number>> = {
+export const QUALITY_BIAS: Record<
+  MonsterRank,
+  Record<"unique" | "set" | "rare" | "magic", number>
+> = {
   normal: { unique: 0, set: 0, rare: 0, magic: 0 },
   champion: { unique: 200, set: 150, rare: 80, magic: 30 },
   boss: { unique: 500, set: 300, rare: 150, magic: 50 },
@@ -1400,7 +1666,10 @@ export const QUALITY_BIAS: Record<MonsterRank, Record<'unique' | 'set' | 'rare' 
  * - Set: effectiveMF = Math.floor((MF * 400) / (MF + 400))
  * - Unique: effectiveMF = Math.floor((MF * 250) / (MF + 250))
  */
-export function calculateEffectiveMF(mf: number, quality: 'unique' | 'set' | 'rare' | 'magic'): number {
+export function calculateEffectiveMF(
+  mf: number,
+  quality: "unique" | "set" | "rare" | "magic",
+): number {
   return calculateEffectiveMFTable(mf)[quality];
 }
 
@@ -1416,14 +1685,20 @@ export function calculateQualityDivisor(
   monsterBias = 0,
   minLimit = 1,
 ): number {
-  return Math.max(minLimit, baseDiv - (monsterTier - itemTier) * factor - monsterBias);
+  return Math.max(
+    minLimit,
+    baseDiv - (monsterTier - itemTier) * factor - monsterBias,
+  );
 }
 
 /**
  * Chance calculation:
  * chance = Math.floor((div * 1000) / (1000 + effectiveMF * 10))
  */
-export function calculateQualityChance(div: number, effectiveMF: number): number {
+export function calculateQualityChance(
+  div: number,
+  effectiveMF: number,
+): number {
   return Math.max(1, Math.floor((div * 1000) / (1000 + effectiveMF * 10)));
 }
 
@@ -1431,7 +1706,10 @@ export function calculateQualityChance(div: number, effectiveMF: number): number
  * Quality roll check:
  * Success if rnd(chance) < 100.
  */
-export function rollQualitySuccess(chance: number, rnd: (n: number) => number): boolean {
+export function rollQualitySuccess(
+  chance: number,
+  rnd: (n: number) => number,
+): boolean {
   if (chance <= 100) return true;
   return rnd(chance) < 100;
 }
@@ -1442,7 +1720,10 @@ export function rollQualitySuccess(chance: number, rnd: (n: number) => number): 
  * Normal (1): standard.
  * Hard (2): -30% no-drop, guaranteed +1 tier on champions/bosses.
  */
-export function calculateNoDropRate(baseDropChance: number, diff: number): number {
+export function calculateNoDropRate(
+  baseDropChance: number,
+  diff: number,
+): number {
   if (baseDropChance <= 0) return 100;
   const baseNoDrop = 100 - baseDropChance;
   if (diff === 0) return Math.min(100, Math.round(baseNoDrop * 1.2));
@@ -1453,9 +1734,10 @@ export function calculateNoDropRate(baseDropChance: number, diff: number): numbe
 
 export function getMonsterRank(sim: Sim, t: number): MonsterRank {
   const bmods = sim.cb.bossMods[t];
-  if (bmods && (bmods.length >= 2 || bmods.includes('boss'))) return 'boss';
-  if (bmods && (bmods.length === 1 || bmods.includes('champion'))) return 'champion';
-  return 'normal';
+  if (bmods && (bmods.length >= 2 || bmods.includes("boss"))) return "boss";
+  if (bmods && (bmods.length === 1 || bmods.includes("champion")))
+    return "champion";
+  return "normal";
 }
 
 export function getHeroMF(sim: Sim): number {
@@ -1492,15 +1774,18 @@ export function evaluateQualityHierarchy(
 ): LootDropResult {
   const baseItem = getItemDef(baseItemId);
   if (!baseItem || baseItem.kind !== Ik.Gear) {
-    return { quality: 'normal', itemId: baseItemId, itemDef: baseItem };
+    return { quality: "normal", itemId: baseItemId, itemDef: baseItem };
   }
 
   const cal = getDifficultyCalibration(diff);
 
   // 1. Unique Check
-  const effMFUnique = calculateEffectiveMF(mf, 'unique');
+  const effMFUnique = calculateEffectiveMF(mf, "unique");
   const biasUnique = QUALITY_BIAS[rank].unique;
-  const baseDivUnique = Math.max(1, Math.round(QUALITY_BASE_DIVISORS.unique / cal.uniqueDropMult));
+  const baseDivUnique = Math.max(
+    1,
+    Math.round(QUALITY_BASE_DIVISORS.unique / cal.uniqueDropMult),
+  );
   const divUnique = calculateQualityDivisor(
     baseDivUnique,
     monsterTier,
@@ -1511,17 +1796,27 @@ export function evaluateQualityHierarchy(
   const chanceUnique = calculateQualityChance(divUnique, effMFUnique);
   if (rollQualitySuccess(chanceUnique, rnd)) {
     // Pick from unified ALL_UNIQUE_ARTIFACTS matching slot/tier if available
-    const exactMatches = ALL_UNIQUE_ARTIFACTS.filter((a) => a.slot === baseItem.slot && a.tier === baseItem.tier);
-    let slotMatches = exactMatches.length > 0 ? exactMatches : ALL_UNIQUE_ARTIFACTS.filter((a) => a.slot === baseItem.slot);
-    if (exactMatches.length > 0 && !exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))) {
-      const fallbackBuiltin = UNIQUE_ARTIFACTS.find((a) => a.slot === baseItem.slot);
+    const exactMatches = ALL_UNIQUE_ARTIFACTS.filter(
+      (a) => a.slot === baseItem.slot && a.tier === baseItem.tier,
+    );
+    let slotMatches =
+      exactMatches.length > 0
+        ? exactMatches
+        : ALL_UNIQUE_ARTIFACTS.filter((a) => a.slot === baseItem.slot);
+    if (
+      exactMatches.length > 0 &&
+      !exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))
+    ) {
+      const fallbackBuiltin = UNIQUE_ARTIFACTS.find(
+        (a) => a.slot === baseItem.slot,
+      );
       if (fallbackBuiltin) slotMatches = [fallbackBuiltin, ...exactMatches];
     }
     if (slotMatches.length > 0) {
       const match = slotMatches[rnd(slotMatches.length)];
       const regId = itemId(match.name);
       return {
-        quality: 'unique',
+        quality: "unique",
         itemId: regId >= 0 ? regId : baseItemId,
         itemDef: match,
       };
@@ -1529,9 +1824,12 @@ export function evaluateQualityHierarchy(
   }
 
   // 2. Set Check
-  const effMFSet = calculateEffectiveMF(mf, 'set');
+  const effMFSet = calculateEffectiveMF(mf, "set");
   const biasSet = QUALITY_BIAS[rank].set;
-  const baseDivSet = Math.max(1, Math.round(QUALITY_BASE_DIVISORS.set / cal.setDropMult));
+  const baseDivSet = Math.max(
+    1,
+    Math.round(QUALITY_BASE_DIVISORS.set / cal.setDropMult),
+  );
   const divSet = calculateQualityDivisor(
     baseDivSet,
     monsterTier,
@@ -1542,17 +1840,27 @@ export function evaluateQualityHierarchy(
   const chanceSet = calculateQualityChance(divSet, effMFSet);
   if (rollQualitySuccess(chanceSet, rnd)) {
     // Pick from unified COMBINED_SET_ITEMS matching slot/tier if available
-    const exactMatches = COMBINED_SET_ITEMS.filter((s) => s.slot === baseItem.slot && s.tier === baseItem.tier);
-    let slotMatches = exactMatches.length > 0 ? exactMatches : COMBINED_SET_ITEMS.filter((s) => s.slot === baseItem.slot);
-    if (exactMatches.length > 0 && !exactMatches.some((s) => ALL_SET_ITEMS.includes(s))) {
-      const fallbackBuiltin = ALL_SET_ITEMS.find((s) => s.slot === baseItem.slot);
+    const exactMatches = COMBINED_SET_ITEMS.filter(
+      (s) => s.slot === baseItem.slot && s.tier === baseItem.tier,
+    );
+    let slotMatches =
+      exactMatches.length > 0
+        ? exactMatches
+        : COMBINED_SET_ITEMS.filter((s) => s.slot === baseItem.slot);
+    if (
+      exactMatches.length > 0 &&
+      !exactMatches.some((s) => ALL_SET_ITEMS.includes(s))
+    ) {
+      const fallbackBuiltin = ALL_SET_ITEMS.find(
+        (s) => s.slot === baseItem.slot,
+      );
       if (fallbackBuiltin) slotMatches = [fallbackBuiltin, ...exactMatches];
     }
     if (slotMatches.length > 0) {
       const match = slotMatches[rnd(slotMatches.length)];
       const regId = itemId(match.name);
       return {
-        quality: 'set',
+        quality: "set",
         itemId: regId >= 0 ? regId : baseItemId,
         itemDef: match,
       };
@@ -1560,7 +1868,7 @@ export function evaluateQualityHierarchy(
   }
 
   // 3. Rare Check
-  const effMFRare = calculateEffectiveMF(mf, 'rare');
+  const effMFRare = calculateEffectiveMF(mf, "rare");
   const biasRare = QUALITY_BIAS[rank].rare;
   const divRare = calculateQualityDivisor(
     QUALITY_BASE_DIVISORS.rare,
@@ -1574,7 +1882,7 @@ export function evaluateQualityHierarchy(
     // Rare: prefix AND suffix
     const magicDef = rollRareItem(baseItem, baseItem.tier, rnd);
     return {
-      quality: 'rare',
+      quality: "rare",
       itemId: baseItemId,
       itemDef: baseItem,
       magicDef,
@@ -1582,7 +1890,7 @@ export function evaluateQualityHierarchy(
   }
 
   // 4. Magic Check
-  const effMFMagic = calculateEffectiveMF(mf, 'magic');
+  const effMFMagic = calculateEffectiveMF(mf, "magic");
   const biasMagic = QUALITY_BIAS[rank].magic;
   const divMagic = calculateQualityDivisor(
     QUALITY_BASE_DIVISORS.magic,
@@ -1594,9 +1902,9 @@ export function evaluateQualityHierarchy(
   const chanceMagic = calculateQualityChance(divMagic, effMFMagic);
   if (rollQualitySuccess(chanceMagic, rnd)) {
     // Magic: prefix OR suffix
-    const magicDef = rollMagicItem(baseItem, baseItem.tier, rnd, 'magic');
+    const magicDef = rollMagicItem(baseItem, baseItem.tier, rnd, "magic");
     return {
-      quality: 'magic',
+      quality: "magic",
       itemId: baseItemId,
       itemDef: baseItem,
       magicDef,
@@ -1605,7 +1913,7 @@ export function evaluateQualityHierarchy(
 
   // 5. Normal Fallback
   return {
-    quality: 'normal',
+    quality: "normal",
     itemId: baseItemId,
     itemDef: baseItem,
   };
@@ -1620,15 +1928,23 @@ export function dropLoot(sim: Sim, t: number): void {
   const monsterTier = sim.cb.tier[t] || 1;
   const mf = getHeroMF(sim);
   const fam = sim.cb.family[t];
-  const isPinnacle = rank === 'boss' && fam === 'hollow-king' && (sim.cb.bossMods[t]?.length ?? 0) >= 3;
-  const isActBoss = isPinnacle || fam === 'morvessa' || fam === 'gorrathul' || fam === 'vesperion' || fam === 'ashkarath';
+  const isPinnacle =
+    rank === "boss" &&
+    fam === "hollow-king" &&
+    (sim.cb.bossMods[t]?.length ?? 0) >= 3;
+  const isActBoss =
+    isPinnacle ||
+    fam === "morvessa" ||
+    fam === "gorrathul" ||
+    fam === "vesperion" ||
+    fam === "ashkarath";
 
   let picks = 1;
   if (isActBoss) {
     picks = 5; // Prime Act Bosses shower 5 high-tier items
-  } else if (rank === 'boss') {
+  } else if (rank === "boss") {
     picks = 3;
-  } else if (rank === 'champion') {
+  } else if (rank === "champion") {
     picks = 2;
   } else {
     const rule = LOOT_RULES[sim.cb.kind[t]];
@@ -1642,7 +1958,7 @@ export function dropLoot(sim: Sim, t: number): void {
   if (isActBoss) {
     lo = 4;
     hi = 5;
-  } else if (rank === 'boss' || rank === 'champion') {
+  } else if (rank === "boss" || rank === "champion") {
     if (diff === 0) {
       lo = Math.min(5, Math.max(1, monsterTier));
       hi = Math.min(5, Math.max(lo, monsterTier));
@@ -1671,43 +1987,71 @@ export function dropLoot(sim: Sim, t: number): void {
 
   for (let pick = 0; pick < picks; pick++) {
     const baseItemId = rollLoot((n) => lootRng.int(n), lo, hi);
-    let drop = evaluateQualityHierarchy(baseItemId, monsterTier, rank, mf, (n) => lootRng.int(n), diff);
+    let drop = evaluateQualityHierarchy(
+      baseItemId,
+      monsterTier,
+      rank,
+      mf,
+      (n) => lootRng.int(n),
+      diff,
+    );
 
-    if (isActBoss && pick === 0 && drop.quality !== 'unique' && drop.quality !== 'set') {
+    if (
+      isActBoss &&
+      pick === 0 &&
+      drop.quality !== "unique" &&
+      drop.quality !== "set"
+    ) {
       const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter((a) => a.tier >= 4);
       if (highTierUniques.length > 0) {
         const u = highTierUniques[lootRng.int(highTierUniques.length)];
         const regId = itemId(u.name);
-        drop = { quality: 'unique', itemId: regId >= 0 ? regId : baseItemId, itemDef: u };
+        drop = {
+          quality: "unique",
+          itemId: regId >= 0 ? regId : baseItemId,
+          itemDef: u,
+        };
       }
     }
 
     // Secondary relic roll on boss/champion kills when a pick lands on Normal: allow Runes & Gems from SPECIAL_ITEMS
-    if ((rank === 'boss' || rank === 'champion') && drop.quality === 'normal') {
+    if ((rank === "boss" || rank === "champion") && drop.quality === "normal") {
       const relicRoll = lootRng.int(100);
       if (relicRoll < 35) {
-        const eligibleRunes = ALL_RUNES.filter((r) => Math.min(5, Math.ceil(r.id / 7)) <= hi);
+        const eligibleRunes = ALL_RUNES.filter(
+          (r) => Math.min(5, Math.ceil(r.id / 7)) <= hi,
+        );
         if (eligibleRunes.length > 0) {
           const r = eligibleRunes[lootRng.int(eligibleRunes.length)];
           const rid = itemId(r.name);
-          if (rid >= 0) drop = { quality: 'normal', itemId: rid, itemDef: getItemDef(rid) };
+          if (rid >= 0)
+            drop = { quality: "normal", itemId: rid, itemDef: getItemDef(rid) };
         }
       } else if (relicRoll < 65) {
         const eligibleGems = BUILTIN_GEMS.filter((g) => g.tier <= hi);
         if (eligibleGems.length > 0) {
           const g = eligibleGems[lootRng.int(eligibleGems.length)];
           const gid = itemId(g.name);
-          if (gid >= 0) drop = { quality: 'normal', itemId: gid, itemDef: getItemDef(gid) };
+          if (gid >= 0)
+            drop = { quality: "normal", itemId: gid, itemDef: getItemDef(gid) };
         }
       }
     }
 
     let finalItemId = drop.itemId;
-    if ((drop.quality === 'magic' || drop.quality === 'rare') && drop.magicDef) {
-      const inst = sim.createItemInstance(drop.itemId, drop.quality, drop.magicDef);
+    if (
+      (drop.quality === "magic" || drop.quality === "rare") &&
+      drop.magicDef
+    ) {
+      const inst = sim.createItemInstance(
+        drop.itemId,
+        drop.quality,
+        drop.magicDef,
+      );
       finalItemId = inst.id;
-    } else if (drop.quality === 'unique' || drop.quality === 'set') {
-      const targetDef = drop.itemDef ?? sim.getItemDef(drop.itemId) ?? getItemDef(drop.itemId);
+    } else if (drop.quality === "unique" || drop.quality === "set") {
+      const targetDef =
+        drop.itemDef ?? sim.getItemDef(drop.itemId) ?? getItemDef(drop.itemId);
       if (targetDef) {
         const unIdName = getUnidentifiedName(targetDef);
         const unIdDef: ItemDef = {
@@ -1732,7 +2076,12 @@ export function dropLoot(sim: Sim, t: number): void {
     }
   }
   // Hard & Hell elites carry sigils for the endgame cube recipe.
-  if (diff >= 2 && rank !== 'normal' && !isPinnacle && lootRng.int(100) < (rank === 'boss' ? 60 : 20)) {
+  if (
+    diff >= 2 &&
+    rank !== "normal" &&
+    !isPinnacle &&
+    lootRng.int(100) < (rank === "boss" ? 60 : 20)
+  ) {
     const kid = itemId(SIGIL_NAMES[lootRng.int(SIGIL_NAMES.length)]);
     for (let b = 0; b < cb.bI.length; b++) {
       if (cb.bI[b]) continue;
@@ -1745,24 +2094,26 @@ export function dropLoot(sim: Sim, t: number): void {
 }
 
 export function cloneHero(h: HeroState | null): HeroState | null {
-  return h === null ? null : {
-    ...h,
-    attr: h.attr.slice(),
-    skill: h.skill.slice(),
-    use: h.use.slice(),
-    inv: h.inv.map((s) => ({ ...s })),
-    eq: h.eq.slice(),
-    hits: (h.hits ?? [0, 0, 0, 0]).slice(),
-    level: h.level ?? 1,
-    xp: h.xp ?? 0,
-    xpNext: h.xpNext ?? 100,
-    statPoints: h.statPoints ?? 0,
-    skillPoints: h.skillPoints ?? 0,
-    skillCd: h.skillCd ? { ...h.skillCd } : {},
-    ...(h.classSkills ? { classSkills: { ...h.classSkills } } : {}),
-    ...(h.spellRank ? { spellRank: h.spellRank.slice() } : {}),
-    ...(h.knownHi ? { knownHi: h.knownHi.slice() } : {}),
-  };
+  return h === null
+    ? null
+    : {
+        ...h,
+        attr: h.attr.slice(),
+        skill: h.skill.slice(),
+        use: h.use.slice(),
+        inv: h.inv.map((s) => ({ ...s })),
+        eq: h.eq.slice(),
+        hits: (h.hits ?? [0, 0, 0, 0]).slice(),
+        level: h.level ?? 1,
+        xp: h.xp ?? 0,
+        xpNext: h.xpNext ?? 100,
+        statPoints: h.statPoints ?? 0,
+        skillPoints: h.skillPoints ?? 0,
+        skillCd: h.skillCd ? { ...h.skillCd } : {},
+        ...(h.classSkills ? { classSkills: { ...h.classSkills } } : {}),
+        ...(h.spellRank ? { spellRank: h.spellRank.slice() } : {}),
+        ...(h.knownHi ? { knownHi: h.knownHi.slice() } : {}),
+      };
 }
 
 export function hashHero(h: HeroState | null, mix: (v: number) => void): void {
@@ -1777,7 +2128,10 @@ export function hashHero(h: HeroState | null, mix: (v: number) => void): void {
     mix(s.n);
   }
   mix(h.known);
-  if (h.knownHi) h.knownHi.forEach((w, k) => { if (w) mix(w + k * 7919); }); // zero keeps older hashes unchanged
+  if (h.knownHi)
+    h.knownHi.forEach((w, k) => {
+      if (w) mix(w + k * 7919);
+    }); // zero keeps older hashes unchanged
   if (h.hits.some((v) => v > 0)) for (const v of h.hits) mix(v); // zero keeps older hashes unchanged
   if (h.mf !== undefined && h.mf > 0) mix(h.mf);
   if ((h.level ?? 1) > 1) mix(h.level!);
@@ -1788,7 +2142,10 @@ export function hashHero(h: HeroState | null, mix: (v: number) => void): void {
   if (h.running) mix(0x5a17);
   if (h.stamina !== undefined) mix(0x57a0 + h.stamina);
   if (h.activeAura) hashStr(mix, h.activeAura);
-  if (h.spellRank) h.spellRank.forEach((r, i) => { if (r > 0) mix(i * 16 + r); }); // zero keeps older hashes unchanged
+  if (h.spellRank)
+    h.spellRank.forEach((r, i) => {
+      if (r > 0) mix(i * 16 + r);
+    }); // zero keeps older hashes unchanged
   if (h.skillCd) {
     for (const k of Object.keys(h.skillCd).sort()) {
       if (h.skillCd[k] > 0) {

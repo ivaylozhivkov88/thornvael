@@ -215,11 +215,25 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
 
+## Handoff 2026-12-04 (десета част) — ранен grace в Act I и твърд старт след 00:05
+- **Ранен grace** (по искане на потребителя, по модела на D2): нов `src/sim/early-grace.ts`, викан от `createMission` преди директорите да снесат HP. Първите две зони на Act I (`m01-outskirts`, `m01-willows`) са с **0.65× HP и 0.75× щети**, после `m01-ford` 0.8/0.88, `m01-granary` 0.9/0.95 и от `m01-bluff` нататък — пълни стойности. Пипа се само team 1 и само при `act === 1`; градът и героите не се докосват. Скалира се реалният damage roll (`DEFS.min/max + mod`), за да не се губи при elite/aura/champion/boss модификатори.
+- Пример: Gnoll 45 → 29 HP и 4–8 → 3–6 щети; един пак от 3 гнола вече пада за ~9 удара вместо ~12, а не убива героя на ниво 1.
+- Нови тестове `tests/early-grace.test.ts` (5): мекота в ранните зони, непокътнати град/герой/късни зони, скалиран damage roll, ramp към пълна сила, никаква намеса в Акт II.
+- **Твърда долна граница за playtest-а:** не стартира преди **00:05 Europe/Sofia на 2026-12-05**, дори всичко да е готово. Readiness gate `aut_2425545a2001qE7lGEowKB4z35` (на всеки 30 мин) пуска PLAYER+SCRIBE в първия цикъл след 00:05, когато CI+Deploy са зелени, preview на 4175 отговаря и ботът е слят.
+- Локално: `typecheck` зелен; пълният vitest е 213 файла / 1601 теста, като 3 теста (`art-wave3`, `offline`, `sprites`) падат само по таймаут под load (ботът върти headless Chrome) и минават чисто сами/по двойки — не са отслабвани.
+
+## Handoff 2026-12-04 (девета част) — бюджетът за нощния пробег
+- Потребителят изрично освободи **5 декември** от дневния таван (5%/ден), за да не спре нощният playtest по средата. 7-дневният таван (23%) и месечният кумулатив остават ориентир; очакван разход на нощта ~$3–6.
+
+## Handoff 2026-12-04 (осма част) — смъртта вече не струва нищо освен пътя
+- `e822f46` **Правило за смъртта** (по изрично искане на потребителя): махната е 15%-ната загуба на злато и corpse sack-ът от `respawnHero` (`src/sim/hero.ts`). Героят се връща жив при вратата на таверната в града (картите с град — целият Act I–IV свят), а на карти без град пада към най-близкия shrine, после към spawn точката. Злато, екипировка и раница остават непокътнати — губи се само времето за връщане.
+- Тестът в `tests/hero-progression-skills.test.ts` е пренаписан честно: „Death costs only the walk back“ с два случая (град → town door; карта без град → nearest shrine), проверява злато, раница и липса на sack. Пълен suite: **212 файла / 1595 теста** (+1 skip), typecheck/build зелени.
+
 ## Handoff 2026-12-04 (седма част) — named босове, семейства и зелени e2e
 - `198d743` (merge) **P2-6**: Grok'tar (`m01-warcamp`), Mordred the Ashen (`m04`), Krag Ironhide (`m09`), Velen (`m11`) вече са истински boss юнити с `boss` ранг (1.8× HP, +damage/def/abs), име през nameplate пътя, 3 реда pre-fight + death сцена, class taunts, roster записи и собствени уникати (`uniq-groktar-warhorn`, `uniq-velen-siege-hammer`; Mordred/Krag пренасочени). `encounterOnly` ги държи извън случайния respawn пул. 60-те юнита в m02/m03/m04 получиха валидни `family`; `boss_killed` вече стига до achievement тригерите. Kill XP непроменен → Act I пак завършва на ниво 8.
 - `92dbf18` **e2e след P2 промените**: HUD layout тестът затваря новия hero sheet след клик на портрета (иначе чипът е „covered“), а магазинът вече има 7 tray действия (refresh от P1-1). Deploy падаше точно на тези два спека.
 - Пълен suite след merge: **212 файла / 1594 теста** (+1 skip). validate + check:repo + build зелени.
-**Следва:** реален playtest (PLAYER + SCRIBE по `.planning/PLAYTEST-PROTOCOL.md`) — **насрочен за 00:05 Europe/Sofia** по желание на потребителя (automation `aut_241cc13cf001A3YhOsIIqIOUOS`); преди старт се проверяват CI/Deploy и preview на порт 4175. Пълният e2e пакет мина 75/75 локално. Забележка: browse MCP беше офлайн, затова PLAYER-ът трябва да кара Chrome през Playwright с реални клавиши/кликове.
+**Следва:** реален playtest (PLAYER + SCRIBE по `.planning/PLAYTEST-PROTOCOL.md`) — **без фиксиран час, но не преди 00:05 Europe/Sofia** (твърда долна граница по изрично искане на потребителя). Readiness gate на всеки 30 мин (`aut_2425545a2001qE7lGEowKB4z35`): пуска се в първия момент след 00:05, в който CI+Deploy са зелени, preview на 4175 отговаря и ботът е слят; иначе следващият цикъл продължава. Целта е Act I изигран до 09:00. Пълният e2e пакет мина 75/75 локално. Забележка: browse MCP беше офлайн, затова PLAYER-ът трябва да кара Chrome през Playwright с реални клавиши/кликове.
 
 ## Handoff 2026-12-04 (шеста част) — P2-1 затворен, XP на ниво 8
 - `a1958f6` (merge) **Пълен clear на Act I вече спира на ниво 8**: kill XP 7440 + mission XP 1300 + quest XP **5840 → 5480** = **14 220** при праг за L9 **14 250** (margin 30). Без квести: 8740 → ниво 7.
