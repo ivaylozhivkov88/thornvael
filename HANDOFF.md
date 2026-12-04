@@ -214,6 +214,12 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
 
+## Handoff 2026-12-04 (седма част) — named босове, семейства и зелени e2e
+- `198d743` (merge) **P2-6**: Grok'tar (`m01-warcamp`), Mordred the Ashen (`m04`), Krag Ironhide (`m09`), Velen (`m11`) вече са истински boss юнити с `boss` ранг (1.8× HP, +damage/def/abs), име през nameplate пътя, 3 реда pre-fight + death сцена, class taunts, roster записи и собствени уникати (`uniq-groktar-warhorn`, `uniq-velen-siege-hammer`; Mordred/Krag пренасочени). `encounterOnly` ги държи извън случайния respawn пул. 60-те юнита в m02/m03/m04 получиха валидни `family`; `boss_killed` вече стига до achievement тригерите. Kill XP непроменен → Act I пак завършва на ниво 8.
+- `92dbf18` **e2e след P2 промените**: HUD layout тестът затваря новия hero sheet след клик на портрета (иначе чипът е „covered“), а магазинът вече има 7 tray действия (refresh от P1-1). Deploy падаше точно на тези два спека.
+- Пълен suite след merge: **212 файла / 1594 теста** (+1 skip). validate + check:repo + build зелени.
+**Следва:** пълен e2e пакет → реален playtest (PLAYER + SCRIBE по `.planning/PLAYTEST-PROTOCOL.md`).
+
 ## Handoff 2026-12-04 (шеста част) — P2-1 затворен, XP на ниво 8
 - `a1958f6` (merge) **Пълен clear на Act I вече спира на ниво 8**: kill XP 7440 + mission XP 1300 + quest XP **5840 → 5480** = **14 220** при праг за L9 **14 250** (margin 30). Без квести: 8740 → ниво 7.
 - Рязано е само `xp` по квестите (всичко кратно на 5): 35 от sq03, по 20 от sq58/sq02/sq57/sq56/sq28/sq55/sq01/sq54, по 15 от sq27/sq53/sq05/sq52/sq26/sq51/sq04, по 10 от sq50/sq25/sq49/sq-m10/sq06/sq-m07. Злато, предмети, цени, unit counts — недокоснати.
