@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_CAPACITY,
+  SESSION_FLAG_KEY,
   STORAGE_KEY,
   Telemetry,
   type StorageLike,
   playtestFlagEnabled,
+  stickyPlaytestFlag,
 } from "../src/playtest/telemetry";
 
 function memoryStorage(
@@ -47,6 +49,35 @@ describe("playtest telemetry flag", () => {
     expect(playtestFlagEnabled("?playtest=0")).toBe(false);
     expect(playtestFlagEnabled("?playtest=1")).toBe(true);
     expect(playtestFlagEnabled("?mission=x&playtest=1")).toBe(true);
+  });
+
+  it("stays on for later navigations in the same tab", () => {
+    const storage = memoryStorage();
+    expect(stickyPlaytestFlag("?mission=act1-world", storage)).toBe(false);
+    expect(stickyPlaytestFlag("?menu=hub&playtest=1", storage)).toBe(true);
+    expect(storage.data.get(SESSION_FLAG_KEY)).toBe("1");
+    // The shell navigates to a bare mission URL: the flag must survive.
+    expect(stickyPlaytestFlag("?mission=act1-world", storage)).toBe(true);
+    expect(stickyPlaytestFlag("", storage)).toBe(true);
+  });
+
+  it("does not leak between tabs and tolerates blocked storage", () => {
+    expect(stickyPlaytestFlag("?mission=act1-world", memoryStorage())).toBe(
+      false,
+    );
+    const blocked: StorageLike = {
+      getItem: () => {
+        throw new Error("blocked");
+      },
+      setItem: () => {
+        throw new Error("blocked");
+      },
+      removeItem: () => {},
+    };
+    expect(stickyPlaytestFlag("?playtest=1", blocked)).toBe(true);
+    expect(stickyPlaytestFlag("?mission=act1-world", blocked)).toBe(false);
+    expect(stickyPlaytestFlag("?playtest=1", null)).toBe(true);
+    expect(stickyPlaytestFlag("", null)).toBe(false);
   });
 
   it("does nothing at all when disabled", () => {

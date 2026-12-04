@@ -107,6 +107,44 @@ export function playtestFlagEnabled(
   }
 }
 
+/** Session key remembering that this tab asked for playtest mode. */
+export const SESSION_FLAG_KEY = "thornvael:playtest:on";
+
+function defaultSessionStorage(): StorageLike | null {
+  try {
+    return (
+      (globalThis as { sessionStorage?: StorageLike }).sessionStorage ?? null
+    );
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Playtest mode that survives the campaign's own `location.assign` navigations.
+ * The first page carrying `?playtest=1` pins the flag in `sessionStorage`, so the
+ * mission page (which the shell opens with its own query string) keeps telemetry
+ * and the scripted-player bridge. Scoped to the tab and cleared when it closes.
+ */
+export function stickyPlaytestFlag(
+  search: string = typeof location === "undefined" ? "" : location.search,
+  storage: StorageLike | null = defaultSessionStorage(),
+): boolean {
+  if (playtestFlagEnabled(search)) {
+    try {
+      storage?.setItem(SESSION_FLAG_KEY, "1");
+    } catch {
+      /* storage full or blocked: the URL flag still applies */
+    }
+    return true;
+  }
+  try {
+    return storage?.getItem(SESSION_FLAG_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function truncate(text: string): string {
   return text.length > MAX_DETAIL ? `${text.slice(0, MAX_DETAIL)}…` : text;
 }
@@ -148,7 +186,7 @@ export class Telemetry {
     this.wall = options.wall ?? defaultWall;
     this.storage =
       options.storage !== undefined ? options.storage : defaultStorage();
-    this.enabled = options.enabled ?? playtestFlagEnabled();
+    this.enabled = options.enabled ?? stickyPlaytestFlag();
     this.startedAt = this.now();
     if (this.enabled) {
       this.load();
