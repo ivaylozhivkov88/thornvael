@@ -82613,6 +82613,842 @@
       "dormant": true,
       "tier": 1,
       "family": "cultist-warden"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 193,
+      "y": 562,
+      "group": 1014,
+      "pack": 20101,
+      "dormant": true,
+      "tier": 1,
+      "family": "thorn-boar"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 193,
+      "y": 559,
+      "group": 1014,
+      "pack": 20101,
+      "dormant": true,
+      "tier": 1,
+      "family": "thorn-boar"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 191,
+      "y": 562,
+      "group": 1014,
+      "pack": 20101,
+      "dormant": true,
+      "tier": 1,
+      "family": "thorn-boar"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 194,
+      "y": 561,
+      "group": 1014,
+      "pack": 20101,
+      "dormant": true,
+      "tier": 1,
+      "family": "thorn-boar"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 191,
+      "y": 559,
+      "group": 1014,
+      "pack": 20101,
+      "dormant": true,
+      "tier": 1,
+      "family": "thorn-boar"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 194,
+      "y": 560,
+      "group": 1014,
+      "pack": 20101,
+      "dormant": true,
+      "tier": 1,
+      "family": "thorn-boar"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 286,
+      "y": 579,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 284,
+      "y": 580,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 285,
+      "y": 581,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 284,
+      "y": 579,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 286,
+      "y": 581,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 580,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 284,
+      "y": 581,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 286,
+      "y": 578,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 579,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 284,
+      "y": 578,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 581,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 283,
+      "y": 580,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 285,
+      "y": 582,
+      "group": 1015,
+      "pack": 20102,
+      "dormant": true,
+      "tier": 1,
+      "family": "ruin-mite"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 791,
+      "y": 433,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 790,
+      "y": 434,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 789,
+      "y": 432,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 791,
+      "y": 432,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 789,
+      "y": 434,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 791,
+      "y": 434,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 790,
+      "y": 431,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 788,
+      "y": 433,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 792,
+      "y": 433,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 789,
+      "y": 431,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 791,
+      "y": 431,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 788,
+      "y": 432,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 792,
+      "y": 432,
+      "group": 1006,
+      "pack": 20103,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 286,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 288,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 556,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 285,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 289,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 288,
+      "y": 556,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 285,
+      "y": 556,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 289,
+      "y": 556,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 557,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 284,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 290,
+      "y": 555,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 286,
+      "y": 557,
+      "group": 1015,
+      "pack": 20104,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 675,
+      "y": 440,
+      "group": 1006,
+      "pack": 20105,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 678,
+      "y": 441,
+      "group": 1006,
+      "pack": 20105,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 677,
+      "y": 441,
+      "group": 1006,
+      "pack": 20105,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 190,
+      "y": 560,
+      "group": 1014,
+      "pack": 20106,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 190,
+      "y": 561,
+      "group": 1014,
+      "pack": 20106,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 192,
+      "y": 558,
+      "group": 1014,
+      "pack": 20106,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 190,
+      "y": 559,
+      "group": 1014,
+      "pack": 20106,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 194,
+      "y": 559,
+      "group": 1014,
+      "pack": 20106,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 190,
+      "y": 562,
+      "group": 1014,
+      "pack": 20106,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 420,
+      "y": 455,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 422,
+      "y": 455,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 421,
+      "y": 457,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 420,
+      "y": 457,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 422,
+      "y": 457,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 421,
+      "y": 454,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 420,
+      "y": 454,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 422,
+      "y": 454,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 419,
+      "y": 456,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 423,
+      "y": 456,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 419,
+      "y": 455,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 423,
+      "y": 455,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 421,
+      "y": 458,
+      "group": 1007,
+      "pack": 20107,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 283,
+      "y": 579,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 286,
+      "y": 582,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 285,
+      "y": 577,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 283,
+      "y": 581,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 288,
+      "y": 580,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 284,
+      "y": 582,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 286,
+      "y": 577,
+      "group": 1015,
+      "pack": 20108,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 3,
+      "team": 1,
+      "x": 483,
+      "y": 574,
+      "group": 1017,
+      "pack": 20109,
+      "dormant": true,
+      "tier": 1,
+      "family": "cultist-warden"
+    },
+    {
+      "kind": 3,
+      "team": 1,
+      "x": 485,
+      "y": 574,
+      "group": 1017,
+      "pack": 20109,
+      "dormant": true,
+      "tier": 1,
+      "family": "cultist-warden"
     }
   ],
   "regions": [
@@ -83067,7 +83903,7 @@
           "k": "giveXp",
           "a": [
             0,
-            250
+            80
           ]
         }
       ]
@@ -83278,7 +84114,7 @@
           "k": "giveXp",
           "a": [
             0,
-            280
+            90
           ]
         }
       ]
@@ -83319,7 +84155,7 @@
           "k": "giveXp",
           "a": [
             0,
-            300
+            100
           ]
         }
       ]
@@ -83360,7 +84196,7 @@
           "k": "giveXp",
           "a": [
             0,
-            320
+            110
           ]
         }
       ]
@@ -83401,7 +84237,7 @@
           "k": "giveXp",
           "a": [
             0,
-            320
+            120
           ]
         }
       ]
@@ -83442,7 +84278,7 @@
           "k": "giveXp",
           "a": [
             0,
-            320
+            125
           ]
         }
       ]
@@ -83483,7 +84319,7 @@
           "k": "giveXp",
           "a": [
             0,
-            320
+            130
           ]
         }
       ]
@@ -83524,7 +84360,7 @@
           "k": "giveXp",
           "a": [
             0,
-            320
+            135
           ]
         }
       ]
@@ -83565,7 +84401,7 @@
           "k": "giveXp",
           "a": [
             0,
-            330
+            140
           ]
         }
       ]
@@ -83606,7 +84442,7 @@
           "k": "giveXp",
           "a": [
             0,
-            350
+            140
           ]
         }
       ]
@@ -83654,7 +84490,7 @@
           "k": "giveXp",
           "a": [
             0,
-            390
+            130
           ]
         }
       ]
@@ -84308,7 +85144,7 @@
       "y": 397,
       "w": 257,
       "h": 147,
-      "units": 37,
+      "units": 53,
       "group": 1006,
       "doors": [
         {
@@ -84331,7 +85167,7 @@
       "y": 397,
       "w": 217,
       "h": 127,
-      "units": 22,
+      "units": 35,
       "group": 1007,
       "doors": [
         {
@@ -84492,7 +85328,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 22,
+      "units": 34,
       "group": 1014,
       "doors": [
         {
@@ -84515,7 +85351,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 26,
+      "units": 59,
       "group": 1015,
       "doors": [
         {
@@ -84561,7 +85397,7 @@
       "y": 554,
       "w": 96,
       "h": 96,
-      "units": 21,
+      "units": 23,
       "group": 1017,
       "doors": [
         {

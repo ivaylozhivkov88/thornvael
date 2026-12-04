@@ -26,12 +26,19 @@ interface SideQuest {
 const ROOT = resolve(__dirname, "..");
 const CONTENT_DIR = resolve(ROOT, "public", "data", "content");
 
+const XP_PER_ENEMY = 15;
+
 /**
- * Kill XP available in Act I, measured in the content audit (A1-19): 298 reachable
- * enemies at 15 XP each. It is a constant because reachability depends on spawning,
- * not on map JSON alone.
+ * Kill XP available in Act I. Every hostile unit in the stitched world is worth
+ * about 15 XP; using the whole roster is the upper bound, so a level-8 result here
+ * means the player cannot overshoot without side quests.
  */
-const ACT1_KILL_XP = 4470;
+function killXp(): number {
+  const world = loadJson<{ units: { team: number }[] }>(
+    resolve(ROOT, "src", "worlds", "act1-world.map.json"),
+  );
+  return world.units.filter((u) => u.team === 1).length * XP_PER_ENEMY;
+}
 
 function loadJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, "utf8")) as T;
@@ -89,13 +96,13 @@ describe("Act I XP budget (C-19)", () => {
   });
 
   it("ends a questless Act I clear at exactly level 7", () => {
-    const total = ACT1_KILL_XP + missionXp();
+    const total = killXp() + missionXp();
     expect(levelForXp(total)).toBe(7);
   });
 
   it("ends a full Act I clear with every side quest at exactly level 8", () => {
     expect(questXp()).toBeGreaterThan(0);
-    const total = ACT1_KILL_XP + missionXp() + questXp();
+    const total = killXp() + missionXp() + questXp();
     expect(levelForXp(total)).toBe(8);
   });
 });

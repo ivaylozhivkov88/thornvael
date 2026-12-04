@@ -18,7 +18,11 @@ describe('scatterFoes', () => {
 
   it('raises density, stays loadable and adds no foes to the town', () => {
     expect(() => loadDoc(a)).not.toThrow();
-    expect(a.units.length).toBeGreaterThan(doc.units.length * 2);
+    // The engine fills a map up to its unit cap (750), and the hand-authored roster
+    // is already past half of it, so density has to rise to near the cap rather than
+    // exactly doubling.
+    expect(a.units.length).toBeGreaterThan(doc.units.length * 1.5);
+    expect(a.units.length).toBeGreaterThan(700);
     expect(a.units.length).toBeLessThanOrEqual(768);
     const inTown = a.units.slice(doc.units.length).filter((u) => u.x < town.x + town.w && u.y < town.y + town.h);
     expect(inTown).toHaveLength(0);

@@ -121,6 +121,26 @@ describe('Quest content gate — Act I', () => {
     expect(unresolved.size).toBeLessThanOrEqual(UNRESOLVED_ITEM_REFS.size);
   });
 
+  it('spawns enough of every hunted family for all Act I quests, in any order', () => {
+    // A quest that kills a family and then fetches an object from it spends
+    // kills on both steps, so demand is the sum, not the max (B1-06).
+    const demand = new Map<string, number>();
+    for (const q of quests) {
+      const kill = (q.steps ?? []).find((s) => s.trigger.type === 'kill_count');
+      if (!kill) continue;
+      let need = 0;
+      for (const s of q.steps ?? []) {
+        if (s.trigger.type === 'kill_count') need += s.count ?? 1;
+        else if (s.trigger.type === 'collect_item') need += s.count ?? 1;
+      }
+      demand.set(kill.trigger.ref, (demand.get(kill.trigger.ref) ?? 0) + need);
+    }
+    const short = [...demand]
+      .filter(([family, need]) => (familyUnits.get(family) ?? 0) < need)
+      .map(([family, need]) => `${family}: need ${need}, world has ${familyUnits.get(family) ?? 0}`);
+    expect(short.sort()).toEqual([]);
+  });
+
   it('gives every Act I quest at least two different step kinds', () => {
     const thin = quests.filter((q) => new Set((q.steps ?? []).map((s) => s.kind)).size < 2).map((q) => q.id);
     expect(thin).toEqual([]);
