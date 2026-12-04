@@ -12,7 +12,7 @@
       "count": 12
     },
     "reward": {
-      "gold": 250,
+      "gold": 55,
       "xp": 300,
       "item": "uniq-tollkeeper-bill"
     },
@@ -88,7 +88,7 @@
         "journal": "Delivered the sealed strongbox to Sergeant Garrick. The Thornwick militia is paid and ready for Alder Bridge.",
         "next": null,
         "reward": {
-          "gold": 250,
+          "gold": 55,
           "xp": 300,
           "item": "uniq-tollkeeper-bill",
           "flag": "flag_strongbox_garrick"
@@ -107,7 +107,7 @@
         "journal": "Pried the strongbox open with Old Fenwick and split the silver. The extra coin is heavy, though Garrick's watch looks gaunt.",
         "next": null,
         "reward": {
-          "gold": 550,
+          "gold": 125,
           "xp": 300,
           "item": "uniq-tollkeeper-bill",
           "flag": "flag_strongbox_fenwick"
@@ -128,7 +128,7 @@
       "count": 6
     },
     "reward": {
-      "gold": 180,
+      "gold": 40,
       "xp": 350,
       "item": "uniq-bren-dry-boot"
     },
@@ -204,7 +204,7 @@
         "journal": "Marta brewed enough fever-tonic to clear the sickhouse cots.",
         "next": null,
         "reward": {
-          "gold": 180,
+          "gold": 40,
           "xp": 350,
           "item": "uniq-bren-dry-boot",
           "flag": "flag_marta_antidote"
@@ -223,7 +223,7 @@
         "journal": "Distilled the gall into bitter blade-oil, though Marta warned the fever wards would run dry.",
         "next": null,
         "reward": {
-          "gold": 240,
+          "gold": 55,
           "xp": 350,
           "item": "uniq-bren-dry-boot",
           "flag": "flag_marta_poison"
@@ -244,7 +244,7 @@
       "count": 10
     },
     "reward": {
-      "gold": 220,
+      "gold": 50,
       "xp": 420,
       "item": null
     },
@@ -299,7 +299,7 @@
         "journal": "Reported the cleared picket to Sergeant Garrick and delivered Talia's watch tally.",
         "next": null,
         "reward": {
-          "gold": 220,
+          "gold": 50,
           "xp": 420,
           "item": null
         }
@@ -319,7 +319,7 @@
       "count": 4
     },
     "reward": {
-      "gold": 120,
+      "gold": 25,
       "xp": 210,
       "item": "uniq-mordred-tallow-wand"
     },
@@ -375,7 +375,7 @@
         "journal": "Brought the cargo manifest back to Old Fenwick at Thornwick landing.",
         "next": null,
         "reward": {
-          "gold": 120,
+          "gold": 25,
           "xp": 210,
           "item": "uniq-mordred-tallow-wand"
         }
@@ -395,7 +395,7 @@
       "count": 1
     },
     "reward": {
-      "gold": 150,
+      "gold": 35,
       "xp": 260,
       "item": "uniq-corin-dispatch-ring"
     },
@@ -451,7 +451,7 @@
         "journal": "Handed the ledger to Master Hobb; he marked every shorted iron shipment in red chalk.",
         "next": null,
         "reward": {
-          "gold": 150,
+          "gold": 35,
           "xp": 260,
           "item": "uniq-corin-dispatch-ring"
         }
@@ -471,7 +471,7 @@
       "count": 5
     },
     "reward": {
-      "gold": 95,
+      "gold": 20,
       "xp": 175,
       "item": null
     },
@@ -527,7 +527,7 @@
         "journal": "Delivered the Cinderling shards to Widow Marta's apothecary.",
         "next": null,
         "reward": {
-          "gold": 95,
+          "gold": 20,
           "xp": 175,
           "item": null
         }
