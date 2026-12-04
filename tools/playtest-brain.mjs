@@ -31,6 +31,10 @@ const ENGAGE_RANGE = 10;
 const ARRIVE_RANGE = 1.6;
 const LOW_HP = 0.5;
 const CRITICAL_HP = 0.16;
+/** Foes this close are counted as one crowd when deciding whether to back out. */
+const CROWD_RANGE = 3.5;
+/** How many tiles away a foe still stops a hurt hero on the way somewhere. */
+const HURT_ENGAGE_RANGE = 4.5;
 
 /** Zones as an array of `{id,x,y,w,h,doors:[{to,x,y}]}` -> id -> zone. */
 export function zoneIndex(zones) {
@@ -364,13 +368,39 @@ export function decide(snap, ctx = {}) {
     return { keys, drink, reason: "retreat", distance: null, retreat: true };
   }
 
-  if (danger <= ENGAGE_RANGE) {
+  // A hurt hero does not stop for distant foes: walking into every pack on the
+  // road is how a level-2 character dies to a wandering group. Only a foe that
+  // is nearly on top of them, or a healthy hero, starts a fight.
+  const objectiveFar =
+    objective !== null &&
+    Number.isFinite(objective?.x) &&
+    Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
+  const engageRange =
+    objectiveFar && hpRatio < 0.6 ? HURT_ENGAGE_RANGE : ENGAGE_RANGE;
+  const crowd = nearest
+    ? enemies.filter(
+        (e) =>
+          Number.isFinite(e.x) &&
+          Math.hypot(e.x - hero.x, e.y - hero.y) <= CROWD_RANGE,
+      )
+    : [];
+  // Surrounded and hurt: back out of the pack while still swinging at whatever
+  // is in reach. Standing still and trading with three or more foes at once is
+  // a death sentence at Act I levels.
+  if (nearest && crowd.length >= 3 && hpRatio < 0.55) {
+    const cx = crowd.reduce((sum, e) => sum + e.x, 0) / crowd.length;
+    const cy = crowd.reduce((sum, e) => sum + e.y, 0) / crowd.length;
+    const distance = moveToward(keys, hero, hero.x * 2 - cx, hero.y * 2 - cy, 0.4);
+    if (danger <= ATTACK_RANGE) keys.attack = true;
+    return { keys, drink, reason: "kite", distance, retreat: false };
+  }
+
+  if (danger <= engageRange) {
     const stop = danger <= 1.5 ? 0 : 0.8;
     moveToward(keys, hero, nearest.x, nearest.y, stop);
     if (danger <= ATTACK_RANGE) keys.attack = true;
     return { keys, drink, reason: "fight", distance: danger, retreat: false };
   }
-
   if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
     const distance = moveToward(keys, hero, objective.x, objective.y);
     if (distance <= ARRIVE_RANGE && objective.interact) {

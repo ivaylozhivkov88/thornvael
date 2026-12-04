@@ -325,6 +325,66 @@ describe("retreat", () => {
   });
 });
 
+describe("combat pacing", () => {
+  const hero = (hp) => ({ x: 10, y: 10, hp, maxHp: 60, potions: 0 });
+
+  it("backs out of a crowd while hurt instead of trading with all of it", () => {
+    const enemies = [
+      { x: 11, y: 10, hp: 30, family: "gnoll", dist: 1 },
+      { x: 10, y: 11.5, hp: 30, family: "gnoll", dist: 1.5 },
+      { x: 11.5, y: 11, hp: 30, family: "gnoll", dist: 1.8 },
+    ];
+    const out = decide(
+      { hero: hero(18), enemies, prompt: { open: false } },
+      {},
+    );
+    expect(out.reason).toBe("kite");
+    // Moving away from the centroid means pressing left (pack is to the right).
+    expect(out.keys.left).toBe(true);
+    expect(out.keys.attack).toBe(true);
+  });
+
+  it("holds the line when healthy even in a crowd", () => {
+    const enemies = [
+      { x: 11, y: 10, hp: 30, family: "gnoll", dist: 1 },
+      { x: 10, y: 11.5, hp: 30, family: "gnoll", dist: 1.5 },
+      { x: 11.5, y: 11, hp: 30, family: "gnoll", dist: 1.8 },
+    ];
+    const out = decide(
+      { hero: hero(55), enemies, prompt: { open: false } },
+      {},
+    );
+    expect(out.reason).toBe("fight");
+    expect(out.keys.right).toBe(true);
+  });
+
+  it("lets a hurt hero walk past distant foes on the way to an objective", () => {
+    const enemies = [{ x: 18, y: 10, hp: 30, family: "gnoll", dist: 8 }];
+    const out = decide(
+      {
+        hero: hero(24),
+        enemies,
+        prompt: { open: false },
+        objective: { x: 10, y: 40, label: "pack" },
+      },
+      {},
+    );
+    expect(out.reason).toBe("objective");
+    expect(out.keys.down).toBe(true);
+    // A healthy hero still engages the same foe.
+    const healthy = decide(
+      {
+        hero: hero(55),
+        enemies,
+        prompt: { open: false },
+        objective: { x: 10, y: 40, label: "pack" },
+      },
+      {},
+    );
+    expect(healthy.reason).toBe("fight");
+  });
+});
+
 describe("stall reporting", () => {
   it("stays quiet below the limit", () => {
     expect(
