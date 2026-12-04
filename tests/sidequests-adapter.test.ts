@@ -61,3 +61,93 @@ describe('SteppedQuestAdapter (Task 4)', () => {
     }
   });
 });
+
+function quest(
+  id: string,
+  giver: string,
+  steps: SteppedQuestDef['steps'],
+  unlocks_after?: string,
+): SteppedQuestDef {
+  return { id, title: id.toUpperCase(), giver, unlocks_after, briefing: `Brief ${id}`, steps };
+}
+
+const talk = (ref: string, next: string | null): SteppedQuestDef['steps'][number] => ({
+  id: `talk-${ref}-${next ?? 'end'}`,
+  kind: 'talk',
+  target: ref,
+  trigger: { type: 'talk_npc', ref },
+  journal: `Spoke with ${ref}`,
+  next,
+});
+
+describe('SteppedQuestAdapter offer chain', () => {
+  const giver = 'npc-garrick-captain';
+  const locked = quest('sq-locked', giver, [talk(giver, null)], 'm02-whispers-in-the-fen');
+  const open = quest('sq-open', giver, [talk(giver, null)], 'm01-blood-at-the-ford');
+
+  it('offers a gated quest only after its prerequisite mission', () => {
+    const cold = new SteppedQuestAdapter([locked, open], undefined, { isUnlocked: () => false });
+    expect(cold.npcMark(giver)).toBeNull();
+
+    const ready = new SteppedQuestAdapter([locked, open], undefined, { isUnlocked: () => true });
+    expect(ready.npcMark(giver)).toBe('!');
+    expect(ready.talk(giver)?.questId).toBe('sq-locked');
+  });
+
+  it('skips a blocked quest instead of hiding the open one behind it', () => {
+    const adapter = new SteppedQuestAdapter([locked, open], undefined, {
+      isUnlocked: (d) => !d.unlocks_after || d.unlocks_after === 'm01-blood-at-the-ford',
+    });
+    expect(adapter.talk(giver)?.questId).toBe('sq-open');
+  });
+
+  it('moves on to the next quest once the first is finished', () => {
+    const first = quest('sq-first', giver, [talk(giver, null)]);
+    const second = quest('sq-second', giver, [talk(giver, null)]);
+    const adapter = new SteppedQuestAdapter([first, second]);
+    adapter.talk(giver);
+    expect(adapter.isCompleted('sq-first')).toBe(true);
+    adapter.talk(giver);
+    expect(adapter.isCompleted('sq-second')).toBe(true);
+  });
+});
+
+describe('SteppedQuestAdapter fetch counting', () => {
+  const giver = 'npc-marta-alchemist';
+  const fetch = quest('sq-fetch-five', giver, [
+    talk(giver, 'kill'),
+    {
+      id: 'kill',
+      kind: 'kill',
+      target: 'briar-hound',
+      count: 2,
+      trigger: { type: 'kill_count', ref: 'briar-hound' },
+      journal: 'Cleared the hounds',
+      next: 'collect',
+    },
+    {
+      id: 'collect',
+      kind: 'fetch',
+      target: 'Weighted Tariff Strongbox',
+      count: 5,
+      trigger: { type: 'collect_item', ref: 'Weighted Tariff Strongbox' },
+      journal: 'Recovered the strongbox',
+      next: null,
+      reward: { gold: 10 },
+    },
+  ]);
+
+  it('counts one recovered item per kill instead of closing the step at once', () => {
+    const adapter = new SteppedQuestAdapter([fetch]);
+    adapter.onTalkNpc(giver);
+    adapter.onKillFamily('briar-hound', 2);
+    expect(adapter.getState().quests[fetch.id].currentStepId).toBe('collect');
+
+    adapter.onKillFamily('briar-hound', 1);
+    expect(adapter.getState().quests[fetch.id].stepCounts.collect).toBe(1);
+    expect(adapter.isCompleted(fetch.id)).toBe(false);
+
+    adapter.onKillFamily('briar-hound', 4);
+    expect(adapter.isCompleted(fetch.id)).toBe(true);
+  });
+});

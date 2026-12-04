@@ -74,6 +74,7 @@ Detailed in [.planning/MASTER-CAMPAIGN-ACTS-HARMONIZATION-PLAN.md](file:///d:/RO
 - **Git Protocol**: Clean commits, rebase before push, no `git add -A`.
 
 ## Incoming Tasks
+- [ ] 2026-12-04 · **Стартов комплект (ново правило от потребителя):** при нов герой винаги 0 злато, само оръжие (обикновено, произволно за класа), 3 Health + 3 Mana отвари, без други предмети — за всеки клас и пол, независимо от трудността. Днес `src/sim/hero.ts:466-492` дава фиксирано оръжие + броня + отвари според трудността. Задача B1-10 в `.planning/ATOMIC-TASKS.md`. · high
 - [x] 2026-11-25 · Minimap showed sleeping (hidden) enemies; zones wake dynamically (tested: tsc clean, act1-world wake test). · high
 - [x] 2026-11-25 · Hero/mage/archer sprites face movement direction (verified atlas directions, check:atlases; unpublished). · high
 - [ ] 2026-11-25 · Classic ARPG quest loop: town start, quest pickup from NPC `!`, journal shows accepted quests only, return for reward, next act unlock. Act I ready in feat/act1-quests (e505d6e; merged PR #3, 73fdd3b); item rewards uniq-* published (PR #9). Remaining: quests for Acts II–IV. · high

@@ -38,12 +38,14 @@ const titleCase = (ref: string): string => ref.replace(/(^|-)([a-z])/g, (_m, d, 
 export class SteppedQuestAdapter {
   private state: QuestRuntimeState;
   private readonly questIds: string[];
+  private readonly isUnlocked: (def: SteppedQuestDef) => boolean;
   private onAdvance?: (results: AdvanceStepResult[]) => void;
 
-  constructor(defs: readonly SteppedQuestDef[], saved?: unknown) {
+  constructor(defs: readonly SteppedQuestDef[], saved?: unknown, options?: { isUnlocked?: (def: SteppedQuestDef) => boolean }) {
     // Entries without steps are not playable yet (later acts); they are never offered.
     const playable = defs.filter((d) => d.steps?.length);
     this.questIds = playable.map((d) => d.id);
+    this.isUnlocked = options?.isUnlocked ?? (() => true);
     this.state = saved ? deserializeQuestSave(saved, playable) : createQuestRuntimeState(playable);
   }
 
@@ -116,22 +118,12 @@ export class SteppedQuestAdapter {
   }
 
   /**
-   * A kill counts for kill steps. During a fetch step, one more kill of the same
-   * family recovers the item (there are no ground items for quests yet).
+   * A kill counts for kill steps. During a fetch step, each kill of the hunted
+   * family recovers one item (there are no ground items for quests yet), so a
+   * "bring 5" step needs five kills — one kill must not close it.
    */
-  onFoeKilled(family: string): AdvanceStepResult[] {
-    const out: AdvanceStepResult[] = [];
-    for (const qid of this.activeIds()) {
-      const step = this.currentStep(qid)!;
-      let res: AdvanceStepResult | null = null;
-      if (step.trigger.type === 'kill_count') {
-        res = advanceQuestStep(this.state, qid, { type: 'kill_count', ref: family, count: 1 });
-      } else if (step.trigger.type === 'collect_item' && this.huntFamily(qid) === family) {
-        res = advanceQuestStep(this.state, qid, { type: 'collect_item', ref: step.trigger.ref, count: step.count ?? 1 });
-      }
-      if (res?.advanced) out.push(res);
-    }
-    return out;
+  onFoeKilled(family: string, count = 1): AdvanceStepResult[] {
+    return this.dispatch({ type: 'kill_count', ref: family, count });
   }
 
   /**
@@ -191,11 +183,16 @@ export class SteppedQuestAdapter {
 
   private offer(npcId: string): string | null {
     if (this.activeIds().some((q) => this.state.defs[q].giver === npcId)) return null;
-    return (
-      this.questIds.find(
-        (q) => this.state.defs[q].giver === npcId && !this.isTaken(q) && !this.state.quests[q].completed,
-      ) ?? null
-    );
+    // Walk the giver's chain in order: a quest that is taken, finished or still
+    // gated behind a mission must not hide the next one that is actually open.
+    for (const q of this.questIds) {
+      const def = this.state.defs[q];
+      if (def.giver !== npcId) continue;
+      if (this.isTaken(q) || this.state.quests[q].completed) continue;
+      if (!this.isUnlocked(def)) continue;
+      return q;
+    }
+    return null;
   }
 
   private huntFamily(questId: string): string | null {
@@ -248,7 +245,7 @@ export class SteppedQuestAdapter {
   }
 
   onKillFamily(family: string, count = 1): AdvanceStepResult[] {
-    return this.dispatch({ type: 'kill_count', ref: family, count });
+    return this.onFoeKilled(family, count);
   }
 
   onEscortSafe(targetRef: string): AdvanceStepResult[] {
@@ -275,7 +272,14 @@ export class SteppedQuestAdapter {
   }): AdvanceStepResult[] {
     const out: AdvanceStepResult[] = [];
     for (const qid of this.questIds) {
-      const res = advanceQuestStep(this.state, qid, event);
+      const step = this.currentStep(qid);
+      let ev = event;
+      if (step && event.type === 'kill_count' && step.trigger.type === 'collect_item') {
+        // A kill of the hunted family recovers one quest item per kill.
+        if (this.huntFamily(qid) !== event.ref) continue;
+        ev = { type: 'collect_item', ref: step.trigger.ref, count: event.count ?? 1 };
+      }
+      const res = advanceQuestStep(this.state, qid, ev);
       if (res.advanced) out.push(res);
     }
     if (out.length > 0) this.onAdvance?.(out);

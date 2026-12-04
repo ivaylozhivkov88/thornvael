@@ -35,6 +35,10 @@ function grantRewardItem(sim: Sim, itemRef: string): string | null {
     return addItem(sim.hero, directId) >= 0 ? itemRef : null;
   }
 
+  if (!jsonUnique(itemRef)) {
+    console.warn(`[quests] reward "${itemRef}" is not a real item id or unique; granting a generated fallback`);
+  }
+
   const mappedName = jsonUnique(itemRef)?.def.name;
   const targetSlug = slug(itemRef.replace(/^uniq-/, ''));
   const uniqueDef =

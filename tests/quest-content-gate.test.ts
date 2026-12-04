@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { jsonUnique } from '../src/sim/affixes';
+import { itemId } from '../src/sim/items';
 
 /**
  * Quest content gate.
@@ -188,8 +190,22 @@ describe('Quest content gate — Act I', () => {
     expect(quests.filter((q) => !bound.has(q.id)).length).toBeLessThanOrEqual(QUESTS_WITHOUT_DIALOGUE.size);
   });
 
-  it('gives every bound quest all three quest states (before, during, after)', () => {
-    const states = new Map<string, Set<string>>();
+  it('resolves every quest reward item to a real id instead of losing it silently', () => {
+    const refs = new Set<string>();
+    for (const q of quests) {
+      const top = (q as unknown as { reward?: { item?: string | null } }).reward?.item;
+      if (top) refs.add(top);
+      for (const s of q.steps ?? []) {
+        const item = (s as unknown as { reward?: { item?: string | null } }).reward?.item;
+        if (item) refs.add(item);
+      }
+    }
+    const broken = [...refs].filter((r) => itemId(r) < 0 && !jsonUnique(r)).sort();
+    expect(broken).toEqual([]);
+    expect(refs.size).toBeGreaterThan(0);
+  });
+
+  it('gives every bound quest all three quest states (before, during, after)', () => {    const states = new Map<string, Set<string>>();
     for (const d of dialogues) {
       if (!d.quest_id || !d.quest_state) continue;
       if (!states.has(d.quest_id)) states.set(d.quest_id, new Set());

@@ -8,6 +8,7 @@ import { getItemDef } from './sim/items';
 import { TICKS_PER_SECOND, type Sim } from './sim/sim';
 import { endingForCompletedNode } from './story';
 import { S } from './strings';
+import { victoryCopy } from './victory-copy';
 
 export interface VictoryScreenContext {
   sim: Sim;
@@ -38,6 +39,8 @@ function getVictoryModal(): HTMLElement {
 
 export function showVictoryScreen(ctx: VictoryScreenContext, winText?: string): void {
   const { sim, campaign, campaignId, crec, army } = ctx;
+  const currentNode: CampaignNode | null = campaign && campaignId ? nodeOf(campaign, campaignId) : null;
+  const copy = victoryCopy(currentNode);
   const modal = getVictoryModal();
   modal.replaceChildren();
   modal.className = 'gothic-victory-overlay';
@@ -70,14 +73,11 @@ export function showVictoryScreen(ctx: VictoryScreenContext, winText?: string): 
   header.className = 'victory-header-banner';
   header.innerHTML = `
     <div class="laurel-crest">${laurelSvg}</div>
-    <h1 class="victory-title">VICTORY OVER THORNVAEL</h1>
-    <div class="victory-subtitle">✦ Act I · Chapter 1: The Scourge of Thornvael ✦</div>
+    <h1 class="victory-title">${copy.title} OVER THORNVAEL</h1>
+    <div class="victory-subtitle">${copy.subtitle}</div>
   `;
 
-  const narrative =
-    winText && winText !== S.victoryBody
-      ? winText
-      : "With Chieftain Grok'tar slain, the remaining gnoll packs shatter into the high crags. The river crossing is secured, and Thornwick's border lanterns burn steadily through the mist.";
+  const narrative = winText && winText !== S.victoryBody ? winText : copy.narrative;
 
   const aftermathBox = document.createElement('div');
   aftermathBox.className = 'victory-aftermath-box';
@@ -180,9 +180,7 @@ export function showVictoryScreen(ctx: VictoryScreenContext, winText?: string): 
   const actionsBar = document.createElement('div');
   actionsBar.className = 'victory-actions-bar';
 
-  const currentNode: CampaignNode | null = campaign && campaignId ? nodeOf(campaign, campaignId) : null;
-  const hasEndingCutscene = Boolean(campaignId && endingForCompletedNode(campaignId));
-  if (hasEndingCutscene && readPreferences().music) {
+  const hasEndingCutscene = Boolean(campaignId && endingForCompletedNode(campaignId));  if (hasEndingCutscene && readPreferences().music) {
     if (campaignId === 'm45-crown-of-order') playEndingMusic('crown');
     else if (campaignId === 'm46-ember-reckoning') playEndingMusic('ember');
   }
@@ -258,6 +256,7 @@ export function showVictoryScreen(ctx: VictoryScreenContext, winText?: string): 
 
 export function showDefeatScreen(ctx: VictoryScreenContext, defeatText?: string): void {
   const { sim, campaign, campaignId, crec, army } = ctx;
+  const currentNode: CampaignNode | null = campaign && campaignId ? nodeOf(campaign, campaignId) : null;
   const modal = getVictoryModal();
   modal.replaceChildren();
   modal.className = 'gothic-victory-overlay defeat-mode';
@@ -270,14 +269,14 @@ export function showDefeatScreen(ctx: VictoryScreenContext, defeatText?: string)
   header.innerHTML = `
     <div class="laurel-crest">⚔️</div>
     <h1 class="victory-title defeat-title">DEFEAT — HERO FALLEN</h1>
-    <div class="victory-subtitle">The Frontier Company Has Broken</div>
+    <div class="victory-subtitle">The Frontier Company Has Broken${currentNode ? ` · ${currentNode.title}` : ''}</div>
   `;
 
   const aftermathBox = document.createElement('div');
   aftermathBox.className = 'victory-aftermath-box defeat-aftermath';
   aftermathBox.innerHTML = `
     <div class="aftermath-label">✦ CASUALTY REPORT ✦</div>
-    <p class="aftermath-text" style="white-space:pre-line">${defeatText ?? 'Your hero has fallen in the treacherous waters of the ford. Without command, the company scatters before the gnoll onslaught.'}</p>
+    <p class="aftermath-text" style="white-space:pre-line">${defeatText ?? currentNode?.result?.lose ?? 'Your hero has fallen and the company scatters without command.'}</p>
   `;
 
   const [up, size] = army();

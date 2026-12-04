@@ -3301,7 +3301,12 @@ void Promise.all(
   .then((chunks) => {
     const defs = chunks.flat().filter((d) => d && typeof d.id === 'string' && Array.isArray(d.steps));
     if (defs.length > 0) {
-      steppedQuests = new SteppedQuestAdapter(defs, resumed?.save.state.steppedQuests ?? crec?.progress.quests ?? steppedQuests.save());
+      const completedNodes = new Set(crec?.progress.completed ?? []);
+      steppedQuests = new SteppedQuestAdapter(
+        defs,
+        resumed?.save.state.steppedQuests ?? crec?.progress.quests ?? steppedQuests.save(),
+        { isUnlocked: (d) => !d.unlocks_after || completedNodes.has(d.unlocks_after) },
+      );
       questsLoaded = true;
       steppedQuests.setOnAdvance((res) => {
         grantSteppedQuestRewards(sim, res, toast);

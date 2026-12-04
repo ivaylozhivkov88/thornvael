@@ -158,7 +158,7 @@
     "reward": {
       "xp": 220,
       "gold": 130,
-      "item": "item-iron-buckler"
+      "item": "uniq-bram-axle-shield"
     },
     "accept_line": "Half the border families owe widow-silver on those pages. Do not let beetles eat their names.",
     "complete_line": "Ink's smeared, yet the seals hold. At least the dead will be paid properly.",
@@ -214,7 +214,7 @@
         "reward": {
           "xp": 220,
           "gold": 130,
-          "item": "item-iron-buckler"
+          "item": "uniq-bram-axle-shield"
         }
       }
     ]
@@ -522,7 +522,7 @@
     "reward": {
       "xp": 335,
       "gold": 200,
-      "item": "item-alchemist-mortar"
+      "item": "uniq-tallow-candle-focus"
     },
     "accept_line": "Crushed kiln-glass clears bog-film from sentry eyes better than boiled alum.",
     "complete_line": "Clean, bubble-free glass. Give my mortar an hour and the pickets will see clearly again.",
@@ -578,7 +578,7 @@
         "reward": {
           "xp": 335,
           "gold": 200,
-          "item": "item-alchemist-mortar"
+          "item": "uniq-tallow-candle-focus"
         }
       }
     ]
