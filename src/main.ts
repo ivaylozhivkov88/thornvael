@@ -210,6 +210,8 @@ import { getDeviceProfile, pickInitialQuality } from "./device-tier";
 import { detectBiomeFromMap } from "./aesthetic-vfx";
 import { DoubleTap, unitsOfKind } from "./touchx";
 import { SquadBar, extractSquadMembers } from "./ui/squad-bar";
+import { ConfirmDialog } from "./ui/confirm-dialog";
+import { createSaveExitConfirmer } from "./ui/save-exit-confirm";
 import { CameraController } from "./camera";
 import { LootOverlayManager } from "./loot-overlay";
 import {
@@ -2281,6 +2283,13 @@ const squadBar = new SquadBar(document.body, {
     cameraFollow = id === (sim.hero?.id ?? 0);
     renderer.centerOn(px(sim, id), py(sim, id));
   },
+  // A single tap on the hero's own portrait opens the paperdoll ("equip by portrait").
+  onOpenHero: (id) => {
+    if (outcome || id !== (sim.hero?.id ?? -1) || !alive(id)) return;
+    closeCompetingModals();
+    heroUi.open("pack");
+    blip();
+  },
   onStanceChange: (stance) => applySquadStance(stance),
   onRegroup: () => regroupSquad(),
   isAdditive: () => addMode,
@@ -2800,6 +2809,18 @@ const saveUi = new SaveUi({
 
 const virtualStick = new VirtualStick();
 
+// One confirmation gate for every Save & Exit path (HUD, pause menu, mobile).
+const saveExitDialog = new ConfirmDialog();
+const requestSaveAndExit = createSaveExitConfirmer(
+  saveExitDialog,
+  () => void saveAndExit(),
+  {
+    message: S.save.confirmExit,
+    confirm: S.save.saveExit,
+    cancel: S.save.cancel,
+  },
+);
+
 pauseMenu = new PauseMenu({
   resume: () => {
     userPause = false;
@@ -2809,8 +2830,7 @@ pauseMenu = new PauseMenu({
   },
   isPaused: () => userPause,
   saveAndExit: () => {
-    pauseMenu.close();
-    void saveAndExit();
+    requestSaveAndExit(() => pauseMenu.close());
   },
   openSaves: () => {
     pauseMenu.close();
@@ -5348,7 +5368,7 @@ $("btn-missions").onclick = campaign
   : showMissionMenu;
 const btnSaveExit = document.getElementById("btn-save-exit");
 if (btnSaveExit) {
-  btnSaveExit.onclick = () => void saveAndExit();
+  btnSaveExit.onclick = () => requestSaveAndExit();
 }
 const btnQuestsEl = document.getElementById("btn-quests");
 if (btnQuestsEl) {
