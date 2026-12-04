@@ -47,6 +47,11 @@ export function pickGreetingNode(
   const npcNodes = nodes.filter((n) => n.npc === npcId);
   if (npcNodes.length === 0) return null;
 
+  // An entry node is the root of the NPC's branching conversation, so it wins:
+  // picking a flat reputation line instead would leave its whole subtree unread.
+  const entry = npcNodes.find((n) => n.node.startsWith('entry_'));
+  if (entry) return entry;
+
   const tier = reputationTier(reputation);
   const exact =
     npcNodes.find((n) => n.node === `greeting_${tier}` || n.requires_reputation === tier) ?? null;
@@ -54,7 +59,6 @@ export function pickGreetingNode(
 
   return (
     npcNodes.find((n) => n.node === 'greeting_neutral' || n.requires_reputation === 'neutral') ??
-    npcNodes.find((n) => n.node.startsWith('entry_')) ??
     npcNodes[0]
   );
 }
