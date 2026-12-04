@@ -3484,7 +3484,7 @@
       "y2": 35,
       "biome": "highlands",
       "zone": "crypt",
-      "music": "mus-act1-skirmish",
+      "music": "music_battle_act1",
       "ambience": "amb_river_ford",
       "light": "overcast",
       "weather": "rain"
@@ -3497,7 +3497,7 @@
       "y2": 35,
       "biome": "highlands",
       "zone": "crypt",
-      "music": "mus-act1-skirmish",
+      "music": "music_battle_act1",
       "ambience": "amb_river_ford",
       "light": "overcast",
       "weather": "rain"

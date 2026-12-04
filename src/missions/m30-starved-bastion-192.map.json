@@ -7417,7 +7417,7 @@
    "biome": "highlands",
    "zone": "crypt",
    "music": "music_town_oakhaven",
-   "ambience": "amb_canyon_wind",
+   "ambience": "ambience",
    "light": "overcast",
    "weather": "rain"
   }

@@ -3524,8 +3524,8 @@
       "y2": 24,
       "biome": "highlands",
       "zone": "snow",
-      "music": "mus-act1-skirmish",
-      "ambience": "amb_quarry",
+      "music": "music_battle_act1",
+      "ambience": "amb_forge_ironcamp",
       "light": "overcast",
       "weather": "rain"
     }

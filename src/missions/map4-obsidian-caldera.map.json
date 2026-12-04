@@ -6330,7 +6330,7 @@
       "biome": "volcanic",
       "zone": "ruinstone",
       "music": "music_explore_act4_rampart",
-      "ambience": "amb_throne_hall",
+      "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"
     },
@@ -6343,7 +6343,7 @@
       "biome": "volcanic",
       "zone": "ruinstone",
       "music": "music_explore_act4_rampart",
-      "ambience": "amb_throne_hall",
+      "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"
     },
@@ -6356,7 +6356,7 @@
       "biome": "volcanic",
       "zone": "ruinstone",
       "music": "music_boss_ashkarath",
-      "ambience": "amb_throne_hall",
+      "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"
     }

@@ -701,7 +701,7 @@
       "biome": "volcanic",
       "zone": "ruinstone",
       "music": "music_town_ironcamp",
-      "ambience": "amb_throne_hall",
+      "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"
     }

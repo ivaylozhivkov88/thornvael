@@ -2836,7 +2836,7 @@
       "biome": "highlands",
       "zone": "ruinstone",
       "music": "music_town_redmarsh",
-      "ambience": "amb_quarry",
+      "ambience": "amb_forge_ironcamp",
       "light": "haze",
       "weather": "dust"
     },
@@ -2849,7 +2849,7 @@
       "biome": "highlands",
       "zone": "ruinstone",
       "music": "music_town_redmarsh",
-      "ambience": "amb_quarry",
+      "ambience": "amb_forge_ironcamp",
       "light": "haze",
       "weather": "dust"
     }

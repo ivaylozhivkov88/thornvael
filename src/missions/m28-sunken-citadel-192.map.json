@@ -11172,7 +11172,7 @@
    "biome": "marsh",
    "zone": "ruinstone",
    "music": "music_town_oakhaven",
-   "ambience": "amb_sunken_citadel",
+   "ambience": "amb_fen",
    "light": "overcast",
    "weather": "fog"
   },
@@ -11185,7 +11185,7 @@
    "biome": "marsh",
    "zone": "ruinstone",
    "music": "music_town_oakhaven",
-   "ambience": "amb_sunken_citadel",
+   "ambience": "amb_fen",
    "light": "overcast",
    "weather": "fog"
   },
@@ -11198,7 +11198,7 @@
    "biome": "marsh",
    "zone": "ruinstone",
    "music": "music_town_oakhaven",
-   "ambience": "amb_sunken_citadel",
+   "ambience": "amb_fen",
    "light": "overcast",
    "weather": "fog"
   }

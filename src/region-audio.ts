@@ -14,8 +14,8 @@ export interface CrossfadeGains {
 /** Resolve active music and ambience cue names for a region with biome fallbacks. */
 export function resolveRegionAudio(
   region: Region | undefined,
-  defaultMusic = 'mus_act1_march',
-  defaultAmbience = 'amb_forest_wind',
+  defaultMusic = 'music_explore_act1_fords',
+  defaultAmbience = 'ambience',
 ): RegionAudioTarget {
   return {
     music: region?.music || defaultMusic,

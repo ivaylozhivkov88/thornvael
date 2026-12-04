@@ -56355,7 +56355,7 @@
       "y2": 465,
       "biome": "forest",
       "zone": "highland",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_river_ford",
       "light": "morning",
       "weather": "drizzle"
@@ -56368,7 +56368,7 @@
       "y2": 300,
       "biome": "forest",
       "zone": "highland",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_river_ford",
       "light": "morning",
       "weather": "drizzle"
@@ -56381,7 +56381,7 @@
       "y2": 430,
       "biome": "forest",
       "zone": "highland",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_river_ford",
       "light": "morning",
       "weather": "drizzle"
@@ -56394,7 +56394,7 @@
       "y2": 465,
       "biome": "forest",
       "zone": "highland",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_river_ford",
       "light": "morning",
       "weather": "drizzle"
@@ -56407,7 +56407,7 @@
       "y2": 290,
       "biome": "forest",
       "zone": "highland",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_river_ford",
       "light": "morning",
       "weather": "drizzle"
@@ -56420,7 +56420,7 @@
       "y2": 140,
       "biome": "forest",
       "zone": "highland",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_river_ford",
       "light": "morning",
       "weather": "drizzle"

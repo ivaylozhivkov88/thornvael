@@ -1554,7 +1554,7 @@
       "y2": 46,
       "biome": "marsh",
       "zone": "ruinstone",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_fen",
       "light": "dusk",
       "weather": "fog"
@@ -1567,7 +1567,7 @@
       "y2": 37,
       "biome": "marsh",
       "zone": "ruinstone",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_fen",
       "light": "dusk",
       "weather": "fog"
@@ -1580,7 +1580,7 @@
       "y2": 15,
       "biome": "marsh",
       "zone": "ruinstone",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_fen",
       "light": "dusk",
       "weather": "fog"

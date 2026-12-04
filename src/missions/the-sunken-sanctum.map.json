@@ -1199,8 +1199,8 @@
       "y2": 19,
       "biome": "crypt",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
-      "ambience": "amb_ruined_sanctum",
+      "music": "music_explore_act1_kilns",
+      "ambience": "amb_fen",
       "light": "night",
       "weather": "fog"
     },
@@ -1212,8 +1212,8 @@
       "y2": 5,
       "biome": "crypt",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
-      "ambience": "amb_ruined_sanctum",
+      "music": "music_explore_act1_kilns",
+      "ambience": "amb_fen",
       "light": "night",
       "weather": "fog"
     }

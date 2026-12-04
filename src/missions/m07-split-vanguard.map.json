@@ -2973,8 +2973,8 @@
       "y2": 14,
       "biome": "highlands",
       "zone": "snow",
-      "music": "mus-act1-skirmish",
-      "ambience": "amb_canyon_wind",
+      "music": "music_battle_act1",
+      "ambience": "ambience",
       "light": "overcast",
       "weather": "rain"
     },
@@ -2986,8 +2986,8 @@
       "y2": 56,
       "biome": "highlands",
       "zone": "snow",
-      "music": "mus-act1-skirmish",
-      "ambience": "amb_canyon_wind",
+      "music": "music_battle_act1",
+      "ambience": "ambience",
       "light": "overcast",
       "weather": "rain"
     }

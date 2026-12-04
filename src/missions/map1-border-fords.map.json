@@ -15412,7 +15412,7 @@
       "biome": "forest",
       "zone": "highland",
       "music": "music_explore_act1_fords",
-      "ambience": "amb_greywood",
+      "ambience": "amb_fen",
       "light": "dusk",
       "weather": "drizzle"
     },
@@ -15438,7 +15438,7 @@
       "biome": "crypt",
       "zone": "ruinstone",
       "music": "music_explore_act1_fen",
-      "ambience": "amb_ruined_sanctum",
+      "ambience": "amb_fen",
       "light": "dusk",
       "weather": "drizzle"
     },
@@ -15451,7 +15451,7 @@
       "biome": "highlands",
       "zone": "ruinstone",
       "music": "music_explore_act1_fen",
-      "ambience": "amb_ruined_sanctum",
+      "ambience": "amb_fen",
       "light": "dusk",
       "weather": "drizzle"
     }

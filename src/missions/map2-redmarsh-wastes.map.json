@@ -10286,7 +10286,7 @@
       "biome": "desert",
       "zone": "highland",
       "music": "music_explore_act2_canyon",
-      "ambience": "amb_canyon_wind",
+      "ambience": "ambience",
       "light": "haze",
       "weather": "dust"
     },
@@ -10312,7 +10312,7 @@
       "biome": "crypt",
       "zone": "ruinstone",
       "music": "music_explore_act2_marsh",
-      "ambience": "amb_ruined_sanctum",
+      "ambience": "amb_fen",
       "light": "haze",
       "weather": "dust"
     },
@@ -10325,7 +10325,7 @@
       "biome": "highlands",
       "zone": "ruinstone",
       "music": "music_explore_act2_canyon",
-      "ambience": "amb_quarry",
+      "ambience": "amb_forge_ironcamp",
       "light": "haze",
       "weather": "dust"
     },
@@ -10338,7 +10338,7 @@
       "biome": "highlands",
       "zone": "snow",
       "music": "music_explore_act2_canyon",
-      "ambience": "amb_canyon_wind",
+      "ambience": "ambience",
       "light": "haze",
       "weather": "dust"
     }

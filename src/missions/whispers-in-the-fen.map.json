@@ -2004,7 +2004,7 @@
       "y2": 12,
       "biome": "marsh",
       "zone": "ruinstone",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_fen",
       "light": "fog",
       "weather": "fog"
@@ -2017,7 +2017,7 @@
       "y2": 34,
       "biome": "marsh",
       "zone": "ruinstone",
-      "music": "mus-act1-march",
+      "music": "music_explore_act1_fords",
       "ambience": "amb_fen",
       "light": "fog",
       "weather": "fog"

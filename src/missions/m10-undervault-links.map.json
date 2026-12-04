@@ -2309,8 +2309,8 @@
       "y2": 42,
       "biome": "crypt",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
-      "ambience": "amb_quarry",
+      "music": "music_explore_act1_kilns",
+      "ambience": "amb_forge_ironcamp",
       "light": "night",
       "weather": "fog"
     },
@@ -2322,8 +2322,8 @@
       "y2": 50,
       "biome": "crypt",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
-      "ambience": "amb_quarry",
+      "music": "music_explore_act1_kilns",
+      "ambience": "amb_forge_ironcamp",
       "light": "night",
       "weather": "fog"
     },
@@ -2335,8 +2335,8 @@
       "y2": 44,
       "biome": "crypt",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
-      "ambience": "amb_quarry",
+      "music": "music_explore_act1_kilns",
+      "ambience": "amb_forge_ironcamp",
       "light": "night",
       "weather": "fog"
     }

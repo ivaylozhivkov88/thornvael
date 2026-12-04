@@ -6923,7 +6923,7 @@
       "y2": 82,
       "biome": "highlands",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
+      "music": "music_explore_act1_kilns",
       "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"
@@ -6936,7 +6936,7 @@
       "y2": 61,
       "biome": "highlands",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
+      "music": "music_explore_act1_kilns",
       "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"
@@ -6949,7 +6949,7 @@
       "y2": 32,
       "biome": "highlands",
       "zone": "ruinstone",
-      "music": "mus-act1-ashbrook",
+      "music": "music_explore_act1_kilns",
       "ambience": "amb_weather_embers",
       "light": "dusk",
       "weather": "embers"

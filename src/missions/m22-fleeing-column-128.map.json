@@ -4781,7 +4781,7 @@
       "biome": "desert",
       "zone": "sand",
       "music": "music_town_redmarsh",
-      "ambience": "amb_canyon_wind",
+      "ambience": "ambience",
       "light": "haze",
       "weather": "dust"
     },
@@ -4794,7 +4794,7 @@
       "biome": "desert",
       "zone": "sand",
       "music": "music_town_redmarsh",
-      "ambience": "amb_canyon_wind",
+      "ambience": "ambience",
       "light": "haze",
       "weather": "dust"
     }
