@@ -82261,6 +82261,358 @@
         "fire_enchanted",
         "magic_resistant"
       ]
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 287,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 288,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 286,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 289,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 285,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 290,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 284,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 291,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 283,
+      "y": 554,
+      "group": 1015,
+      "pack": 20001,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 790,
+      "y": 433,
+      "group": 1006,
+      "pack": 20002,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinder-shaman"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 789,
+      "y": 433,
+      "group": 1006,
+      "pack": 20002,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinder-shaman"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 678,
+      "y": 440,
+      "group": 1006,
+      "pack": 20003,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 677,
+      "y": 440,
+      "group": 1006,
+      "pack": 20003,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 679,
+      "y": 440,
+      "group": 1006,
+      "pack": 20003,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 676,
+      "y": 440,
+      "group": 1006,
+      "pack": 20003,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 680,
+      "y": 440,
+      "group": 1006,
+      "pack": 20003,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 192,
+      "y": 561,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 192,
+      "y": 560,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 193,
+      "y": 561,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 193,
+      "y": 560,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 191,
+      "y": 561,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 191,
+      "y": 560,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 192,
+      "y": 562,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 192,
+      "y": 559,
+      "group": 1014,
+      "pack": 20004,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 421,
+      "y": 456,
+      "group": 1007,
+      "pack": 20005,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 421,
+      "y": 455,
+      "group": 1007,
+      "pack": 20005,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 422,
+      "y": 456,
+      "group": 1007,
+      "pack": 20005,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 420,
+      "y": 456,
+      "group": 1007,
+      "pack": 20005,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 285,
+      "y": 580,
+      "group": 1015,
+      "pack": 20006,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 285,
+      "y": 579,
+      "group": 1015,
+      "pack": 20006,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 286,
+      "y": 580,
+      "group": 1015,
+      "pack": 20006,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 3,
+      "team": 1,
+      "x": 484,
+      "y": 573,
+      "group": 1017,
+      "pack": 20007,
+      "dormant": true,
+      "tier": 1,
+      "family": "cultist-warden"
     }
   ],
   "regions": [
@@ -83879,7 +84231,7 @@
       "y": 397,
       "w": 257,
       "h": 147,
-      "units": 30,
+      "units": 37,
       "group": 1006,
       "doors": [
         {
@@ -83902,7 +84254,7 @@
       "y": 397,
       "w": 217,
       "h": 127,
-      "units": 18,
+      "units": 22,
       "group": 1007,
       "doors": [
         {
@@ -84063,7 +84415,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 14,
+      "units": 22,
       "group": 1014,
       "doors": [
         {
@@ -84086,7 +84438,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 14,
+      "units": 26,
       "group": 1015,
       "doors": [
         {
@@ -84132,7 +84484,7 @@
       "y": 554,
       "w": 96,
       "h": 96,
-      "units": 20,
+      "units": 21,
       "group": 1017,
       "doors": [
         {

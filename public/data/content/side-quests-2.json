@@ -50,7 +50,7 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Sealed Mint Courier-Tube",
+          "ref": "Ring of the Scribe",
           "requires_step": "step-2"
         },
         "journal": "Hauled the waterproofed courier-tube from the tangled wicker trap.",
@@ -140,6 +140,18 @@
           "ref": "npc-hobb-smith"
         },
         "journal": "Master Hobb's forge hearth is running cold; he needs four sacks of anthracite coal from the flooded pit-head.",
+        "next": "step-1a"
+      },
+      {
+        "id": "step-1a",
+        "kind": "kill",
+        "target": "cinderling",
+        "count": 4,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "cinderling"
+        },
+        "journal": "Cleared the cinderlings nesting over the anthracite barrows.",
         "next": "step-2"
       },
       {
@@ -149,8 +161,8 @@
         "count": 4,
         "trigger": {
           "type": "collect_item",
-          "ref": "Anthracite Coal Sack",
-          "requires_step": "step-1"
+          "ref": "Stone Charm",
+          "requires_step": "step-1a"
         },
         "journal": "Recovered four dry sacks of high-grade anthracite from the pit-head carts.",
         "next": "step-3"
@@ -203,6 +215,18 @@
           "ref": "npc-marta-alchemist"
         },
         "journal": "Widow Marta needs five bundles of Bitter Marsh-Rue to stop trench-rot among the palisade sentries.",
+        "next": "step-1a"
+      },
+      {
+        "id": "step-1a",
+        "kind": "kill",
+        "target": "bog-leech",
+        "count": 5,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "bog-leech"
+        },
+        "journal": "Cut down the bog-leeches wallowing in the marsh-rue beds.",
         "next": "step-2"
       },
       {
@@ -212,8 +236,8 @@
         "count": 5,
         "trigger": {
           "type": "collect_item",
-          "ref": "Bitter Marsh-Rue",
-          "requires_step": "step-1"
+          "ref": "Healing Draught",
+          "requires_step": "step-1a"
         },
         "journal": "Harvested five bundles of bitter rue along the high peat hummocks.",
         "next": "step-3"

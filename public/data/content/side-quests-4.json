@@ -27,6 +27,18 @@
           "ref": "field-surveyor-hal"
         },
         "journal": "Surveyor Hal's apprentice dropped a brass sighting glass and two survey stakes in the frozen Craghorn gorges.",
+        "next": "step-1a"
+      },
+      {
+        "id": "step-1a",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 2,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag"
+        },
+        "journal": "Drove off the gloom-stags trampling the survey kit in the west gorge.",
         "next": "step-2"
       },
       {
@@ -36,8 +48,8 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Brass Sighting Glass",
-          "requires_step": "step-1"
+          "ref": "Novice Glass Focus",
+          "requires_step": "step-1a"
         },
         "journal": "Recovered the brass sighting glass intact from the west gorge snowdrift.",
         "next": "step-3"
@@ -49,7 +61,7 @@
         "count": 2,
         "trigger": {
           "type": "collect_item",
-          "ref": "Iron-Shod Survey Stake",
+          "ref": "Iron Boots",
           "requires_step": "step-2"
         },
         "journal": "Collected both iron-shod survey stakes from the east defile.",
@@ -123,7 +135,7 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Dwarven Iron Paychest",
+          "ref": "Chain Mail",
           "requires_step": "step-2"
         },
         "journal": "Unlocked the shift-office door, cleared the guards, and hauled out the iron paychest.",

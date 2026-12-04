@@ -50,7 +50,7 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Weighted Tariff Strongbox",
+          "ref": "Iron Shield",
           "requires_step": "step-2"
         },
         "journal": "Dragged the mud-caked iron strongbox out of the ford reeds; the Border Mint wax seal is still intact.",
@@ -66,7 +66,10 @@
           "requires_step": "step-3"
         },
         "journal": "Decide whether to hand the sealed strongbox to Garrick for militia back-wages or split the silver with Old Fenwick.",
-        "options": ["Hand it to Garrick for the militia", "Split the silver with Old Fenwick"],
+        "options": [
+          "Hand it to Garrick for the militia",
+          "Split the silver with Old Fenwick"
+        ],
         "next": [
           "step-5a",
           "step-5b"
@@ -163,7 +166,7 @@
         "count": 6,
         "trigger": {
           "type": "collect_item",
-          "ref": "Glowing Wisp-Gall",
+          "ref": "Ward Charm",
           "requires_step": "step-2"
         },
         "journal": "Bottled six intact wisp-galls; their cold green light pulses against the glass.",
@@ -179,7 +182,10 @@
           "requires_step": "step-3"
         },
         "journal": "Choose whether to give Marta the galls for militia healing draughts or distill them into weapon poison.",
-        "options": ["Brew healing draughts", "Distill blade poison"],
+        "options": [
+          "Brew healing draughts",
+          "Distill blade poison"
+        ],
         "next": [
           "step-5a",
           "step-5b"
@@ -351,7 +357,7 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Tallow Cargo Manifest",
+          "ref": "Ring of the Scribe",
           "requires_step": "step-2"
         },
         "journal": "Pulled the oilskin manifest from the burned skiff; it bears southern customs stamps.",
@@ -427,7 +433,7 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Oilskin Supply Ledger",
+          "ref": "Ring of the Scribe",
           "requires_step": "step-2"
         },
         "journal": "Found the Oilskin Supply Ledger wedged beneath a charred wagon axle.",
@@ -503,7 +509,7 @@
         "count": 5,
         "trigger": {
           "type": "collect_item",
-          "ref": "Intact Cinderling Shard",
+          "ref": "Ember Charm",
           "requires_step": "step-2"
         },
         "journal": "Wrapped five razor-sharp glass shards in oiled leather.",

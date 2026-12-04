@@ -209,7 +209,10 @@ export class SteppedQuestAdapter {
     }
     if (type === 'collect_item') {
       const family = this.huntFamily(questId);
-      return `Recover: ${ref}${family ? ` (hunt another ${titleCase(family)})` : ''}`;
+      const n = this.state.quests[questId].stepCounts[step.id] ?? 0;
+      const need = step.count ?? 1;
+      const tally = need > 1 ? ` (${n}/${need})` : '';
+      return `Recover: ${step.target}${tally}${family ? ` (hunt another ${titleCase(family)})` : ''}`;
     }
     if (type === 'escort_safe') return `Report back to ${npcName(this.state.defs[questId].giver ?? '')}`;
     return `Speak with ${npcName(ref)}`;

@@ -48,7 +48,7 @@
         "count": 3,
         "trigger": {
           "type": "collect_item",
-          "ref": "Heavy Toll-Chain Link",
+          "ref": "Chain Mail",
           "requires_step": "step-2"
         },
         "journal": "Pulled three forged iron chain links out of the river silt.",
@@ -120,7 +120,7 @@
         "count": 5,
         "trigger": {
           "type": "collect_item",
-          "ref": "Iron-Shod Peat Spade",
+          "ref": "Woodcutter Handaxe",
           "requires_step": "step-2"
         },
         "journal": "Recovered all five iron-shod spades from the sunken peat banks.",
@@ -194,7 +194,7 @@
         "count": 4,
         "trigger": {
           "type": "collect_item",
-          "ref": "Vellum Muster-Roll",
+          "ref": "Ring of the Scribe",
           "requires_step": "step-2"
         },
         "journal": "Salvaged four mildewed vellum muster-rolls from the upper shelves.",
@@ -267,7 +267,7 @@
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Sealed Tallow Cask",
+          "ref": "Life Charm",
           "requires_step": "step-2"
         },
         "journal": "Refilled and ignited the Third Lantern Post with clean tallow.",
@@ -339,7 +339,7 @@
         "count": 3,
         "trigger": {
           "type": "collect_item",
-          "ref": "Tempered Crosscut Blade",
+          "ref": "Steel Sword",
           "requires_step": "step-2"
         },
         "journal": "Retrieved three tempered steel crosscut blades from the timber shed.",
@@ -412,7 +412,7 @@
         "count": 2,
         "trigger": {
           "type": "collect_item",
-          "ref": "Craghorn Pitch Flask",
+          "ref": "Scroll of Ignite",
           "requires_step": "step-2"
         },
         "journal": "Ignited both Craghorn Weather-Cairns; orange smoke rose above the sleet line.",
@@ -484,7 +484,7 @@
         "count": 4,
         "trigger": {
           "type": "collect_item",
-          "ref": "Sharpened Ash Stake",
+          "ref": "Ash Shortbow",
           "requires_step": "step-2"
         },
         "journal": "Hammered four sharpened ash stakes deep into the bluff embankment.",
@@ -558,7 +558,7 @@
         "count": 6,
         "trigger": {
           "type": "collect_item",
-          "ref": "Green Silica Slag Chunk",
+          "ref": "Stone Charm",
           "requires_step": "step-2"
         },
         "journal": "Collected six glassy chunks of green kiln-slag.",
@@ -631,7 +631,7 @@
         "count": 7,
         "trigger": {
           "type": "collect_item",
-          "ref": "Stamped Brass Pay-Disk",
+          "ref": "Bronze Locket",
           "requires_step": "step-2"
         },
         "journal": "Collected seven mud-caked brass pay-disks from the furrows.",
@@ -703,7 +703,7 @@
         "count": 6,
         "trigger": {
           "type": "collect_item",
-          "ref": "Snapped Pike-Head",
+          "ref": "Iron Sword",
           "requires_step": "step-2"
         },
         "journal": "Pulled six bent iron pike-heads out of the tangled driftwood.",

@@ -121,7 +121,7 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
 
     adapter.onTalkNpc('npc-garrick-captain');
     adapter.onKillFamily('briar-hound', 12);
-    adapter.onCollectItem('Weighted Tariff Strongbox', 1);
+    adapter.onCollectItem('Iron Shield', 1); // the strongbox ref now resolves to a real item id
     adapter.onDialogueChoice('npc-garrick-captain', 0);
     adapter.onTalkNpc('npc-garrick-captain');
 

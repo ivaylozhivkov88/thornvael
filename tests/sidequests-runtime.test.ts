@@ -151,8 +151,9 @@ describe('Stepped Side-Quest Runtime (Act 1)', () => {
     expect(r2b.advanced).toBe(true);
     expect(state2.quests[q.id].currentStepId).toBe('step-3');
 
-    // Step-3 collect_item
-    const r3 = advanceQuestStep(state2, q.id, { type: 'collect_item', ref: 'Weighted Tariff Strongbox' });
+    // Step-3 collect_item (target ref stays a real item id — C-07)
+    const fetchRef = q.steps.find((s) => s.id === 'step-3')!.trigger.ref;
+    const r3 = advanceQuestStep(state2, q.id, { type: 'collect_item', ref: fetchRef });
     expect(r3.advanced).toBe(true);
     expect(state2.quests[q.id].currentStepId).toBe('step-4');
 

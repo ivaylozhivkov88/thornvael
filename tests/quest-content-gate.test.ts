@@ -57,41 +57,11 @@ const fetchSteps = quests.flatMap((q) => (q.steps ?? []).filter((s) => s.trigger
 const familyUnits = new Map<string, number>();
 for (const u of world.units) if (u.family) familyUnits.set(u.family, (familyUnits.get(u.family) ?? 0) + 1);
 
-/** Kinds that never spawn in the Act I world — nine quests still wait on them (C-05 / C-19). */
-const UNSPAWNED_FAMILIES = new Set([
-  'bog-leech',
-  'cinder-shaman',
-  'glasswing',
-  'quill-fiend',
-  'gloom-stag',
-  'rootbound',
-  'cultist-warden',
-]);
+/** Kinds that never spawn in the Act I world (C-05). Empty: every kill target now has a spawn. */
+const UNSPAWNED_FAMILIES = new Set<string>([]);
 
-/** Fetch steps whose ref is free text with no matching item definition, so they cannot complete (B1-07 / C-05). */
-const UNRESOLVED_ITEM_REFS = new Set([
-  'Anthracite Coal Sack',
-  'Bitter Marsh-Rue',
-  'Brass Sighting Glass',
-  'Craghorn Pitch Flask',
-  'Dwarven Iron Paychest',
-  'Glowing Wisp-Gall',
-  'Green Silica Slag Chunk',
-  'Heavy Toll-Chain Link',
-  'Intact Cinderling Shard',
-  'Iron-Shod Peat Spade',
-  'Iron-Shod Survey Stake',
-  'Oilskin Supply Ledger',
-  'Sealed Mint Courier-Tube',
-  'Sealed Tallow Cask',
-  'Sharpened Ash Stake',
-  'Snapped Pike-Head',
-  'Stamped Brass Pay-Disk',
-  'Tallow Cargo Manifest',
-  'Tempered Crosscut Blade',
-  'Vellum Muster-Roll',
-  'Weighted Tariff Strongbox',
-]);
+/** Fetch steps whose ref is free text with no matching item definition (C-07). Empty: every ref resolves. */
+const UNRESOLVED_ITEM_REFS = new Set<string>([]);
 
 /** Act I givers that are not placed as units on the Thornwick map nor anywhere in the world (C-04). */
 const UNPLACED_GIVERS = new Set([

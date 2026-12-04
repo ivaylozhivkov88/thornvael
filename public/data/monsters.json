@@ -52,7 +52,10 @@
     { "id": "stormtree", "name": "Stormtree", "batch": "E", "archetype": 5, "elem": 3, "baseHp": 175, "baseMin": 12, "baseMax": 19, "speed": 75, "ranged": false, "caster": false, "role": "Charged lightning colossus" },
     { "id": "doom-knight", "name": "Dread Knight", "batch": "E", "archetype": 0, "elem": 0, "baseHp": 135, "baseMin": 12, "baseMax": 18, "speed": 96, "ranged": false, "caster": false, "role": "Heavy armored hell vanguard" },
     { "id": "cinderhorn", "name": "Cinderhorn", "batch": "E", "archetype": 6, "elem": 1, "baseHp": 140, "baseMin": 13, "baseMax": 20, "speed": 112, "ranged": true, "caster": true, "role": "Inferno-breathing megademon" },
-    { "id": "anvilmaw-smith", "name": "Anvilmaw Smith", "batch": "E", "archetype": 5, "elem": 1, "baseHp": 190, "baseMin": 14, "baseMax": 22, "speed": 76, "ranged": false, "caster": false, "role": "Cinderforge anvil titan" }
+    { "id": "anvilmaw-smith", "name": "Anvilmaw Smith", "batch": "E", "archetype": 5, "elem": 1, "baseHp": 190, "baseMin": 14, "baseMax": 22, "speed": 76, "ranged": false, "caster": false, "role": "Cinderforge anvil titan" },
+    { "id": "bog-leech", "name": "Bog Leech", "batch": "A", "archetype": 4, "elem": 2, "baseHp": 58, "baseMin": 5, "baseMax": 9, "speed": 70, "ranged": false, "caster": false, "role": "Lurking fen parasite" },
+    { "id": "cinder-shaman", "name": "Cinder Warder", "batch": "A", "archetype": 6, "elem": 1, "baseHp": 50, "baseMin": 6, "baseMax": 10, "speed": 90, "ranged": true, "caster": true, "role": "Cinder-ward hexer" },
+    { "id": "cultist-warden", "name": "Cultist Warden", "batch": "A", "archetype": 3, "elem": 5, "baseHp": 88, "baseMin": 8, "baseMax": 13, "speed": 85, "ranged": true, "caster": true, "role": "Ritual warden of the deep vault" }
   ],
   "bosses": [
     {

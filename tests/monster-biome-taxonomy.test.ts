@@ -37,10 +37,10 @@ describe('Monster Taxonomy & classic ARPG Biome Matrix Verification', () => {
     setMonsters(parseMonsters(catalog));
   }
 
-  it('validates all 41 monster families in monsters.json with complete classic ARPG inspired taxonomy', () => {
-    expect(catalog.families.length).toBe(41);
-    expect(new Set(catalog.families.map((f) => f.id)).size).toBe(41);
-    expect(new Set(catalog.families.map((f) => f.name)).size).toBe(41);
+  it('validates all 44 monster families in monsters.json with complete classic ARPG inspired taxonomy', () => {
+    expect(catalog.families.length).toBe(44);
+    expect(new Set(catalog.families.map((f) => f.id)).size).toBe(44);
+    expect(new Set(catalog.families.map((f) => f.name)).size).toBe(44);
 
     // Verify key classic ARPG inspired families exist
     const requiredFamilies = [
