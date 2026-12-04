@@ -173,7 +173,11 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
     expect(enemiesInTown).toHaveLength(0);
     const act1Morvessa = act1World.units.find((u) => u.family === 'morvessa');
     expect(act1Morvessa).toBeDefined();
-    expect(act1Morvessa?.bossMods?.length).toBeGreaterThanOrEqual(2);
+    // Morvessa keeps a boss affix, but only fire_enchanted: magic_resistant was dropped on
+    // 2026-12-04 so a solo level-8 caster build can land the fight (.planning/BOSS-TUNING).
+    expect(act1Morvessa?.bossMods?.length).toBeGreaterThanOrEqual(1);
+    expect(act1Morvessa?.bossMods).toContain('fire_enchanted');
+    expect(act1Morvessa?.bossMods).not.toContain('magic_resistant');
 
     const m11Raw = JSON.parse(
       readFileSync(resolve(__dirname, '..', 'src', 'missions', 'm11-ashbrook-retreat.map.json'), 'utf8'),
