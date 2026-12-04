@@ -13,7 +13,7 @@
     ],
     "reward": {
       "xp": 150,
-      "gold": 80
+      "gold": 20
     },
     "accept_line": "My apprentice ran when the rocks started walking—grab that brass glass before the snow buries it.",
     "complete_line": "Not a dent on the lens! Here's your silver; now we can draw an honest road map.",
@@ -80,7 +80,7 @@
         "next": null,
         "reward": {
           "xp": 150,
-          "gold": 80
+          "gold": 20
         }
       }
     ]
@@ -99,7 +99,7 @@
     ],
     "reward": {
       "xp": 180,
-      "gold": 110
+      "gold": 145
     },
     "accept_line": "That silver belongs to miners' widows in Ashbrook, not blood-chanting maniacs.",
     "complete_line": "Seal's unbroken. Take your cut—the rest goes straight back to the widows' ledger.",
@@ -154,7 +154,7 @@
         "next": null,
         "reward": {
           "xp": 180,
-          "gold": 110
+          "gold": 145
         }
       }
     ]

@@ -33,7 +33,12 @@ describe('quests are taken and turned in by talking', () => {
     const ask = a.talk(GARRICK)!;
     expect(ask.options).toHaveLength(2);
     const done = a.choose(ask.questId, GARRICK, 0)!;
-    expect(done.rewards).toEqual([expect.objectContaining({ gold: 250, xp: 300 })]);
+    const strongbox = defs
+      .find((q) => q.id === 'sq01-tollhouse-audit')!
+      .steps.find((s) => s.id === 'step-5a')!;
+    expect(done.rewards).toEqual([
+      expect.objectContaining({ gold: strongbox.reward?.gold, xp: strongbox.reward?.xp }),
+    ]);
     expect(a.takenQuests()[0].completed).toBe(true);
     expect(a.talk(GARRICK)!.questId).toBe('sq03-broken-picket'); // the next one, offered separately
   });

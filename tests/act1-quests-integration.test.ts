@@ -127,7 +127,13 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
     adapter.onTalkNpc('npc-garrick-captain');
 
     expect(adapter.isCompleted('sq01-tollhouse-audit')).toBe(true);
-    expect(sim.cb.gold[0] ?? 0).toBeGreaterThanOrEqual(startGold + 250);
+    // The first strongbox branch pays the shipped reward exactly; deriving it from the
+    // data keeps the check honest as the Act I economy is rebalanced (A1-51/P2-7).
+    const branchGold =
+      allDefs.find((q) => q.id === 'sq01-tollhouse-audit')?.steps.find((s) => s.id === 'step-5a')?.reward
+        ?.gold ?? 0;
+    expect(branchGold).toBeGreaterThan(0);
+    expect(sim.cb.gold[0] ?? 0).toBe(startGold + branchGold);
     expect(sim.hero!.xp ?? 0).toBeGreaterThan(startXp);
     expect(sim.hero!.inv.filter((s) => s.item >= 0 && s.n > 0).length).toBeGreaterThan(startItems);
     expect(toasts.some((t) => t.includes('Quest Reward'))).toBe(true);

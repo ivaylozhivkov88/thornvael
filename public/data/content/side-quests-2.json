@@ -12,7 +12,7 @@
       "count": 9
     },
     "reward": {
-      "gold": 110,
+      "gold": 45,
       "xp": 190,
       "item": null
     },
@@ -84,7 +84,7 @@
         "journal": "Turned the courier-tube over to Garrick, who pledged an extra bowman for Alder Bridge.",
         "next": null,
         "reward": {
-          "gold": 190,
+          "gold": 45,
           "xp": 190,
           "item": null,
           "flag": "flag_fenwick_mint_returned"
@@ -103,7 +103,7 @@
         "journal": "Sold the mint dies to river smugglers through Fenwick for immediate silver.",
         "next": null,
         "reward": {
-          "gold": 270,
+          "gold": 60,
           "xp": 190,
           "item": null,
           "flag": "flag_fenwick_mint_fence"
@@ -124,7 +124,7 @@
       "count": 4
     },
     "reward": {
-      "gold": 135,
+      "gold": 30,
       "xp": 230,
       "item": null
     },
@@ -179,7 +179,7 @@
         "journal": "Dumped the anthracite beside Master Hobb's bellows; the forge roared back to white heat.",
         "next": null,
         "reward": {
-          "gold": 135,
+          "gold": 30,
           "xp": 230,
           "item": null
         }
@@ -199,7 +199,7 @@
       "count": 5
     },
     "reward": {
-      "gold": 165,
+      "gold": 35,
       "xp": 280,
       "item": null
     },
@@ -254,7 +254,7 @@
         "journal": "Handed the rue bundles to Widow Marta, who set them straight into the steeping cauldrons.",
         "next": null,
         "reward": {
-          "gold": 165,
+          "gold": 35,
           "xp": 280,
           "item": null
         }
@@ -274,7 +274,7 @@
       "count": 1
     },
     "reward": {
-      "gold": 195,
+      "gold": 45,
       "xp": 330,
       "item": null
     },
@@ -316,7 +316,7 @@
         "journal": "Confirmed the grain wagon reached Thornwick gate intact.",
         "next": null,
         "reward": {
-          "gold": 195,
+          "gold": 45,
           "xp": 330,
           "item": null
         }

@@ -12,7 +12,7 @@
     ],
     "reward": {
       "xp": 180,
-      "gold": 105
+      "gold": 25
     },
     "accept_line": "That iron took three smiths a winter to forge; drag it out before the mud swallows it.",
     "complete_line": "Greased and riveted—the ferry runs again, though my ledger will never recover.",
@@ -67,7 +67,7 @@
         "next": null,
         "reward": {
           "xp": 180,
-          "gold": 105
+          "gold": 25
         }
       }
     ]
@@ -84,7 +84,7 @@
     ],
     "reward": {
       "xp": 200,
-      "gold": 115
+      "gold": 25
     },
     "accept_line": "Without dry peat, Thornwick's ovens go cold by Newmoon. Watch where you plant your boots.",
     "complete_line": "Not a bend in the blades. My crew goes back to cutting at first light.",
@@ -139,7 +139,7 @@
         "next": null,
         "reward": {
           "xp": 200,
-          "gold": 115
+          "gold": 25
         }
       }
     ]
@@ -157,7 +157,7 @@
     ],
     "reward": {
       "xp": 220,
-      "gold": 130,
+      "gold": 30,
       "item": "uniq-bram-axle-shield"
     },
     "accept_line": "Half the border families owe widow-silver on those pages. Do not let beetles eat their names.",
@@ -213,7 +213,7 @@
         "next": null,
         "reward": {
           "xp": 220,
-          "gold": 130,
+          "gold": 30,
           "item": "uniq-bram-axle-shield"
         }
       }
@@ -231,7 +231,7 @@
     ],
     "reward": {
       "xp": 245,
-      "gold": 140
+      "gold": 30
     },
     "accept_line": "Without that high flame, night patrols walk blind straight off the slate ledge.",
     "complete_line": "Saw the blue spark catch from the gatehouse. Good work keeping the pass lit.",
@@ -286,7 +286,7 @@
         "next": null,
         "reward": {
           "xp": 245,
-          "gold": 140
+          "gold": 30
         }
       }
     ]
@@ -303,7 +303,7 @@
     ],
     "reward": {
       "xp": 265,
-      "gold": 155
+      "gold": 35
     },
     "accept_line": "Those sows tusked straight through two-inch ash planks. Mind your shins in the sawdust.",
     "complete_line": "Not a chip on the teeth. We'll have palisade stakes stacked by sundown.",
@@ -358,7 +358,7 @@
         "next": null,
         "reward": {
           "xp": 265,
-          "gold": 155
+          "gold": 35
         }
       }
     ]
@@ -376,7 +376,7 @@
     ],
     "reward": {
       "xp": 290,
-      "gold": 170
+      "gold": 40
     },
     "accept_line": "If the ridge beacons stay dark, our northern pickets freeze before dawn.",
     "complete_line": "Two orange plumes against the sleet—every runner in the valley can steer by them now.",
@@ -431,7 +431,7 @@
         "next": null,
         "reward": {
           "xp": 290,
-          "gold": 170
+          "gold": 40
         }
       }
     ]
@@ -448,7 +448,7 @@
     ],
     "reward": {
       "xp": 310,
-      "gold": 185
+      "gold": 40
     },
     "accept_line": "My archers can't trade shots uphill against bone-spitters. Sweep that bluff clean.",
     "complete_line": "Stakes are set and the clay is quiet. Wagons can cross without hugging their shields.",
@@ -503,7 +503,7 @@
         "next": null,
         "reward": {
           "xp": 310,
-          "gold": 185
+          "gold": 40
         }
       }
     ]
@@ -521,7 +521,7 @@
     ],
     "reward": {
       "xp": 335,
-      "gold": 200,
+      "gold": 45,
       "item": "uniq-tallow-candle-focus"
     },
     "accept_line": "Crushed kiln-glass clears bog-film from sentry eyes better than boiled alum.",
@@ -577,7 +577,7 @@
         "next": null,
         "reward": {
           "xp": 335,
-          "gold": 200,
+          "gold": 45,
           "item": "uniq-tallow-candle-focus"
         }
       }
@@ -595,7 +595,7 @@
     ],
     "reward": {
       "xp": 350,
-      "gold": 210
+      "gold": 45
     },
     "accept_line": "Hobb stamped every one of those disks on his own anvil. Their mothers deserve the metal back.",
     "complete_line": "Seven names accounted for. I'll polish the mud off before the widow-bell rings.",
@@ -650,7 +650,7 @@
         "next": null,
         "reward": {
           "xp": 350,
-          "gold": 210
+          "gold": 45
         }
       }
     ]
@@ -667,7 +667,7 @@
     ],
     "reward": {
       "xp": 370,
-      "gold": 225
+      "gold": 50
     },
     "accept_line": "Good border steel costs three silver a pound; I won't leave it rusting under trout.",
     "complete_line": "Bent, not cracked. Give me bellows-time till midnight and you'll have fresh points.",
@@ -722,7 +722,7 @@
         "next": null,
         "reward": {
           "xp": 370,
-          "gold": 225
+          "gold": 50
         }
       }
     ]
