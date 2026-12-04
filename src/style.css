@@ -7078,3 +7078,45 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
   font-size: 11px;
   color: #b9a98a;
 }
+
+/* Shared confirmation dialog (Save & Exit, destructive actions) */
+.confirm-dialog {
+  width: min(420px, 100%);
+  text-align: center;
+}
+.confirm-title {
+  margin-bottom: 10px;
+}
+.confirm-message {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #d8c8a8;
+}
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.confirm-btn {
+  min-width: 120px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #5b482e;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #221b13 0%, #14100b 100%);
+  color: #f0e6cf;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.confirm-btn:hover,
+.confirm-btn:focus-visible {
+  border-color: #d4af37;
+  background: linear-gradient(135deg, #2e2417 0%, #191309 100%);
+}
+.confirm-btn-ok {
+  border-color: #8a6b3a;
+  color: #ffd88a;
+}
