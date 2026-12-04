@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { applyCarryover, extractCarryover, type CarryoverState, type Merc } from '../src/carryover';
-import { createMission, missionFromName, type MissionGame } from '../src/mission';
+import campaignData from '../public/data/campaign.json';
+import { type Campaign, type CampaignProgress, completeNode, newProgress } from '../src/campaign';
+import { applyCarryover, type CarryoverState, extractCarryover, type Merc } from '../src/carryover';
+import { createMission, type MissionGame, missionFromName } from '../src/mission';
 import { Kind } from '../src/sim/combat';
+import { mercPrice } from '../src/sim/difficulty';
 import { createHero } from '../src/sim/hero';
 import { ITEMS } from '../src/sim/items';
 import { FP } from '../src/sim/sim';
-import { mercPrice } from '../src/sim/difficulty';
 import { makeQuest, QuestType, Role, rollStock } from '../src/sim/town';
 import { build } from '../src/townbuild';
-import { completeNode, newProgress, type Campaign, type CampaignProgress } from '../src/campaign';
-import campaignData from '../public/data/campaign.json';
 
 // Helper to create a mission game instance with hero
 function initMission(mapName: string, seed = 1, diff = 1): MissionGame {
@@ -27,7 +27,14 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
       for (const map of townMaps) {
         // Level 0: 0% discount
         const g0 = initMission(map, 10);
-        const p0: CampaignProgress = { node: 'test', completed: [], unlocked: [], townVisits: 0, difficulty: 1, builds: {} };
+        const p0: CampaignProgress = {
+          node: 'test',
+          completed: [],
+          unlocked: [],
+          townVisits: 0,
+          difficulty: 1,
+          builds: {},
+        };
         const co0: CarryoverState = { hero: g0.sim.hero!, mercs: [], gold: 1000, shopSeed: 1, progress: p0 };
         applyCarryover(g0.sim, co0);
         expect(g0.sim.town.barracks).toBeUndefined();
@@ -145,18 +152,17 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
   });
 
   describe('Shrine: Mercenary Healing Across All 4 Acts', () => {
-    it('heals wounded mercenaries by 20%, 40%, 60% upon carryover into missions across Acts I-IV', () => {
-      // Test representative missions from each act that possess dormant slots
+    it('heals wounded mercenaries by 20%, 40%, 60% upon carryover into missions across Acts I-IV', {
+      timeout: 120_000,
+    }, () => {
+      // Acts II-IV share one stitched world per act, so the act world is the mission (its zone
+      // reserves are what carryover fills); Act I keeps its small maps.
       const testMissions = [
         { act: 1, map: 'fen' },
         { act: 1, map: 'm05' },
-        { act: 2, map: 'm12-128' },
-        { act: 2, map: 'm17-128' },
-        { act: 3, map: 'm24-192' },
-        { act: 3, map: 'm31-192' },
-        { act: 4, map: 'm36-256' },
-        { act: 4, map: 'm44-256' },
-        { act: 4, map: 'm46-256' },
+        { act: 2, map: 'act2-world' },
+        { act: 3, map: 'act3-world' },
+        { act: 4, map: 'act4-world' },
       ];
 
       for (const tm of testMissions) {
@@ -169,8 +175,17 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
         // Level 0 Shrine: retains 30% health (within integer division rounding)
         const g0 = initMission(tm.map, 1);
-        const dormant0 = new Set([...Array(g0.sim.count).keys()].filter((u) => u !== 0 && g0.sim.team[u] === 0 && g0.sim.hidden[u]));
-        const p0: CampaignProgress = { node: tm.map, completed: [], unlocked: [], townVisits: 0, difficulty: 1, builds: {} };
+        const dormant0 = new Set(
+          [...Array(g0.sim.count).keys()].filter((u) => u !== 0 && g0.sim.team[u] === 0 && g0.sim.hidden[u]),
+        );
+        const p0: CampaignProgress = {
+          node: tm.map,
+          completed: [],
+          unlocked: [],
+          townVisits: 0,
+          difficulty: 1,
+          builds: {},
+        };
         const co0: CarryoverState = { hero: g0.sim.hero!, mercs: woundedMercs, gold: 500, shopSeed: 1, progress: p0 };
         const placed0 = applyCarryover(g0.sim, co0);
         expect(placed0).toBe(3);
@@ -182,7 +197,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
         // Level 1 Shrine: +20% -> 50% health
         const g1 = initMission(tm.map, 1);
-        const dormant1 = new Set([...Array(g1.sim.count).keys()].filter((u) => u !== 0 && g1.sim.team[u] === 0 && g1.sim.hidden[u]));
+        const dormant1 = new Set(
+          [...Array(g1.sim.count).keys()].filter((u) => u !== 0 && g1.sim.team[u] === 0 && g1.sim.hidden[u]),
+        );
         const p1: CampaignProgress = { ...p0, builds: { shrine: 1 } };
         applyCarryover(g1.sim, { ...co0, progress: p1 });
         const placedUnits1 = [...dormant1].filter((u) => !g1.sim.hidden[u]);
@@ -191,7 +208,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
         // Level 2 Shrine: +40% -> 70% health
         const g2 = initMission(tm.map, 1);
-        const dormant2 = new Set([...Array(g2.sim.count).keys()].filter((u) => u !== 0 && g2.sim.team[u] === 0 && g2.sim.hidden[u]));
+        const dormant2 = new Set(
+          [...Array(g2.sim.count).keys()].filter((u) => u !== 0 && g2.sim.team[u] === 0 && g2.sim.hidden[u]),
+        );
         const p2: CampaignProgress = { ...p0, builds: { shrine: 2 } };
         applyCarryover(g2.sim, { ...co0, progress: p2 });
         const placedUnits2 = [...dormant2].filter((u) => !g2.sim.hidden[u]);
@@ -200,7 +219,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
         // Level 3 Shrine: +60% -> 90% health
         const g3 = initMission(tm.map, 1);
-        const dormant3 = new Set([...Array(g3.sim.count).keys()].filter((u) => u !== 0 && g3.sim.team[u] === 0 && g3.sim.hidden[u]));
+        const dormant3 = new Set(
+          [...Array(g3.sim.count).keys()].filter((u) => u !== 0 && g3.sim.team[u] === 0 && g3.sim.hidden[u]),
+        );
         const p3: CampaignProgress = { ...p0, builds: { shrine: 3 } };
         applyCarryover(g3.sim, { ...co0, progress: p3 });
         const placedUnits3 = [...dormant3].filter((u) => !g3.sim.hidden[u]);
@@ -210,7 +231,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
         // Capped at 100% when starting from 80% + 40%
         const nearFullMercs: Merc[] = [{ kind: Kind.Warrior, hpPct: 80 }];
         const gCap = initMission(tm.map, 1);
-        const dormantCap = new Set([...Array(gCap.sim.count).keys()].filter((u) => u !== 0 && gCap.sim.team[u] === 0 && gCap.sim.hidden[u]));
+        const dormantCap = new Set(
+          [...Array(gCap.sim.count).keys()].filter((u) => u !== 0 && gCap.sim.team[u] === 0 && gCap.sim.hidden[u]),
+        );
         applyCarryover(gCap.sim, { ...co0, mercs: nearFullMercs, progress: p2 });
         const placedUnitsCap = [...dormantCap].filter((u) => !gCap.sim.hidden[u]);
         const cappedPct = Math.round((gCap.sim.cb.hp[placedUnitsCap[0]] * 100) / gCap.sim.cb.hpMax[placedUnitsCap[0]]);
@@ -275,7 +298,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
       carry.progress = structuredClone(progress);
 
       const g2 = initMission('fen', 30);
-      const dormantFen = new Set([...Array(g2.sim.count).keys()].filter((u) => u !== 0 && g2.sim.team[u] === 0 && g2.sim.hidden[u]));
+      const dormantFen = new Set(
+        [...Array(g2.sim.count).keys()].filter((u) => u !== 0 && g2.sim.team[u] === 0 && g2.sim.hidden[u]),
+      );
       const placedM02 = applyCarryover(g2.sim, carry);
       expect(placedM02).toBe(2);
 
@@ -363,7 +388,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
   });
 
   describe('All 46 Campaign Missions Compatibility Gate', () => {
-    it('verifies that all 46 campaign missions from campaign.json accept carryover with holdings', () => {
+    it('verifies that all 46 campaign missions from campaign.json accept carryover with holdings', {
+      timeout: 180_000,
+    }, () => {
       const campaign = campaignData as unknown as Campaign;
       const missions = campaign.nodes.filter((n) => n.kind === 'mission');
       expect(missions.length).toBe(46);
@@ -377,7 +404,9 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
       for (const m of missions) {
         const game = initMission(m.map, 7);
-        const dormantUnits = new Set([...Array(game.sim.count).keys()].filter((u) => u !== 0 && game.sim.team[u] === 0 && game.sim.hidden[u]));
+        const dormantUnits = new Set(
+          [...Array(game.sim.count).keys()].filter((u) => u !== 0 && game.sim.team[u] === 0 && game.sim.hidden[u]),
+        );
 
         const p: CampaignProgress = {
           node: m.id,
@@ -396,8 +425,8 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
         };
 
         const placed = applyCarryover(game.sim, co);
-        // m01 is the opening solo hero mission (0 dormant carryover slots).
-        // All subsequent missions m02-m46 possess 18-22 dormant slots.
+        // m01 is the opening solo hero mission (0 dormant carryover slots). Act II-IV nodes all
+        // play on their act's stitched world, which reserves 18+ team-0 slots for carryover.
         if (m.id === 'm01-blood-at-the-ford') {
           expect(placed).toBe(0);
         } else {

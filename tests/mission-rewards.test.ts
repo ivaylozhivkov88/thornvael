@@ -1,26 +1,37 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import type { CampaignNode } from '../src/campaign';
+import type { MapDoc } from '../src/mapdoc';
 import { ALL_UNIQUE_ARTIFACTS, jsonUnique } from '../src/sim/affixes';
+import { zoneIdForNode } from '../src/world-zones';
 
-const dir = resolve(__dirname, '..', 'src', 'missions');
-const content = resolve(__dirname, '..', 'public', 'data', 'content');
+const ROOT = resolve(__dirname, '..');
+const content = resolve(ROOT, 'public', 'data', 'content');
 const REWARD_ACTS = new Set(['giveMoney', 'giveXp', 'addItem', 'giveItem', 'dropGold']);
 
-/** Campaign mission number -> map file (m01..m04 predate the numbered file names). */
-const EARLY: Record<number, string> = { 1: 'blood-at-the-ford', 2: 'whispers-in-the-fen', 3: 'nightfall-at-ravenwatch', 4: 'the-sunken-sanctum' };
-function mapFile(n: number): string {
-  if (EARLY[n]) return `${EARLY[n]}.map.json`;
-  const p = `m${String(n).padStart(2, '0')}-`;
-  const f = readdirSync(dir).find((x) => x.startsWith(p) && x.endsWith('.map.json'));
-  if (!f) throw new Error(`no map file for mission ${n}`);
-  return f;
-}
-function rewardCount(file: string): number {
-  const m = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { triggers?: { acts?: { k: string }[] }[] };
-  let c = 0;
-  for (const t of m.triggers ?? []) for (const a of t.acts ?? []) if (REWARD_ACTS.has(a.k)) c++;
-  return c;
+/**
+ * Campaign missions play on the act's single stitched world, so a mission's reward is granted by its
+ * zone's `enter-<zone>` trigger. The per-mission maps were folded into those triggers with their
+ * gold and item rewards preserved (gold piles become a one-off payout on entering the zone).
+ */
+const campaign = JSON.parse(readFileSync(resolve(ROOT, 'public', 'data', 'campaign.json'), 'utf8')) as {
+  nodes: CampaignNode[];
+};
+const worlds: MapDoc[] = [1, 2, 3, 4].map(
+  (act) => JSON.parse(readFileSync(resolve(ROOT, 'src', 'worlds', `act${act}-world.map.json`), 'utf8')) as MapDoc,
+);
+
+function rewardCount(node: CampaignNode): number {
+  const act = (node.act ?? 1) as 1 | 2 | 3 | 4;
+  const doc = worlds[act - 1];
+  const zoneId = zoneIdForNode(
+    node,
+    (doc.zones ?? []).map((z) => z.id),
+  );
+  const trigger = (doc.triggers ?? []).find((t) => t.id === `enter-${zoneId}`);
+  if (!trigger) throw new Error(`no enter-${zoneId} trigger in act${act}-world`);
+  return (trigger.acts ?? []).filter((a) => REWARD_ACTS.has(a.k)).length;
 }
 
 /**
@@ -30,8 +41,11 @@ function rewardCount(file: string): number {
 const KNOWN_REWARD_GAPS: readonly number[] = [27, 29, 37, 38, 39, 40, 42, 43, 44, 45, 46];
 
 describe('every mission has a reward', () => {
-  const missions = Array.from({ length: 46 }, (_, i) => i + 1);
-  const gaps = missions.filter((n) => rewardCount(mapFile(n)) === 0);
+  const gaps = campaign.nodes
+    .filter((n) => n.kind === 'mission')
+    .filter((n) => rewardCount(n) === 0)
+    .map((n) => Number(/^m(\d{2})/.exec(n.id)?.[1]))
+    .sort((a, b) => a - b);
 
   it('lists the missions with no scripted reward exactly', () => {
     expect(gaps).toEqual(KNOWN_REWARD_GAPS);
@@ -44,7 +58,10 @@ describe('unique item pools', () => {
     for (const f of ['uniques.json', 'uniques-2.json', 'uniques-3.json']) {
       const list = JSON.parse(readFileSync(resolve(content, f), 'utf8')) as { id: string }[];
       expect(list.length, f).toBeGreaterThan(0);
-      for (const u of list) { expect(jsonUnique(u.id), u.id).toBeDefined(); total++; }
+      for (const u of list) {
+        expect(jsonUnique(u.id), u.id).toBeDefined();
+        total++;
+      }
     }
     expect(ALL_UNIQUE_ARTIFACTS.length).toBeGreaterThanOrEqual(total);
   });

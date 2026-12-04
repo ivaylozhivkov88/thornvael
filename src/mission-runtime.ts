@@ -62,49 +62,29 @@ const loadOssuary: MapModuleLoader = () => import('./missions/weeping-ossuary.ma
 const loadGullet: MapModuleLoader = () => import('./missions/gullet-of-dunes.map.json');
 const loadDrowned: MapModuleLoader = () => import('./missions/drowned-choir.map.json');
 const loadCinder: MapModuleLoader = () => import('./missions/cinder-throne.map.json');
+const loadAct1World: MapModuleLoader = () => import('./worlds/act1-world.map.json');
+const loadAct2World: MapModuleLoader = () => import('./worlds/act2-world.map.json');
+const loadAct3World: MapModuleLoader = () => import('./worlds/act3-world.map.json');
+const loadAct4World: MapModuleLoader = () => import('./worlds/act4-world.map.json');
+
+/** Old per-mission keys keep working but load the act's one stitched world. */
+function actWorldAliases(act: 2 | 3 | 4, loader: MapModuleLoader): Record<string, MapModuleLoader> {
+  const [first, last, side] = act === 2 ? [12, 23, 128] : act === 3 ? [24, 35, 192] : [36, 46, 256];
+  const out: Record<string, MapModuleLoader> = {};
+  for (let i = first; i <= last; i++) out[`m${String(i).padStart(2, '0')}-${side}`] = loader;
+  return out;
+}
 
 /** Dynamic per-act/skirmish mission loaders for Vite code-splitting (zero eager JSON in initial bundle). */
 export const BUILTIN_MISSION_LOADERS: Readonly<Record<string, MapModuleLoader>> = {
   ford: () => import('./missions/blood-at-the-ford.map.json'),
-  'm12-128': () => import('./missions/m12-redmarsh-border-128.map.json'),
-  'm13-128': () => import('./missions/m13-twin-passes-128.map.json'),
-  'm14-128': () => import('./missions/m14-scattered-scouts-128.map.json'),
-  'm15-128': () => import('./missions/m15-outpost-palisade-128.map.json'),
-  'm16-128': () => import('./missions/m16-wardstone-rupture-128.map.json'),
-  'm17-128': () => import('./missions/m17-mire-convoy-128.map.json'),
-  'm18-128': () => import('./missions/m18-granary-raid-128.map.json'),
-  'm19-128': () => import('./missions/m19-hexer-capture-128.map.json'),
-  'm20-128': () => import('./missions/m20-deep-quarry-128.map.json'),
-  'm21-128': () => import('./missions/m21-lean-garrison-128.map.json'),
-  'm22-128': () => import('./missions/m22-fleeing-column-128.map.json'),
-  'm23-128': () => import('./missions/m23-fork-of-spears-128.map.json'),
-  'm24-192': () => import('./missions/m24-pledge-at-oakhaven-192.map.json'),
-  'm25-192': () => import('./missions/m25-cinder-wards-192.map.json'),
-  'm26-192': () => import('./missions/m26-sundered-ranks-192.map.json'),
-  'm27-192': () => import('./missions/m27-field-infirmary-192.map.json'),
-  'm28-192': () => import('./missions/m28-sunken-citadel-192.map.json'),
-  'm29-192': () => import('./missions/m29-hourglass-rescue-192.map.json'),
-  'm30-192': () => import('./missions/m30-starved-bastion-192.map.json'),
-  'm31-192': () => import('./missions/m31-riverlock-crossing-192.map.json'),
-  'm32-192': () => import('./missions/m32-elder-juggernaut-192.map.json'),
-  'm33-192': () => import('./missions/m33-high-stakes-gambit-192.map.json'),
-  'm34-192': () => import('./missions/m34-clashing-banners-192.map.json'),
-  'm35-192': () => import('./missions/m35-burning-harbor-192.map.json'),
-  'm36-256': () => import('./missions/m36-heartland-march-256.map.json'),
-  'm37-256': () => import('./missions/m37-shattered-beacons-256.map.json'),
-  'm38-256': () => import('./missions/m38-besieged-wall-256.map.json'),
-  'm39-256': () => import('./missions/m39-flight-of-malrik-256.map.json'),
-  'm40-256': () => import('./missions/m40-twofold-assault-256.map.json'),
-  'm41-256': () => import('./missions/m41-gauntlet-of-iron-256.map.json'),
-  'm42-256': () => import('./missions/m42-outer-rampart-256.map.json'),
-  'm43-256': () => import('./missions/m43-three-roads-siege-256.map.json'),
-  'm44-256': () => import('./missions/m44-threshold-choice-256.map.json'),
-  'm45-256': () => import('./missions/m45-crown-of-order-256.map.json'),
-  'm46-256': () => import('./missions/m46-ember-reckoning-256.map.json'),
-  'act2-world': () => import('./worlds/act2-world.map.json'),
-  'act3-world': () => import('./worlds/act3-world.map.json'),
-  'act4-world': () => import('./worlds/act4-world.map.json'),
-  'act1-world': () => import('./worlds/act1-world.map.json'),
+  ...actWorldAliases(2, loadAct2World),
+  ...actWorldAliases(3, loadAct3World),
+  ...actWorldAliases(4, loadAct4World),
+  'act2-world': loadAct2World,
+  'act3-world': loadAct3World,
+  'act4-world': loadAct4World,
+  'act1-world': loadAct1World,
   market: () => import('./missions/thornwick-market.map.json'),
   'thornwick-market': () => import('./missions/thornwick-market.map.json'),
   'redmarsh-outpost': () => import('./missions/redmarsh-outpost.map.json'),

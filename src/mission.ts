@@ -44,41 +44,6 @@ import m08 from './missions/m08-alder-bridge.map.json';
 import m09 from './missions/m09-ironhide-hunt.map.json';
 import m10 from './missions/m10-undervault-links.map.json';
 import m11 from './missions/m11-ashbrook-retreat.map.json';
-import m12_128 from './missions/m12-redmarsh-border-128.map.json';
-import m13_128 from './missions/m13-twin-passes-128.map.json';
-import m14_128 from './missions/m14-scattered-scouts-128.map.json';
-import m15_128 from './missions/m15-outpost-palisade-128.map.json';
-import m16_128 from './missions/m16-wardstone-rupture-128.map.json';
-import m17_128 from './missions/m17-mire-convoy-128.map.json';
-import m18_128 from './missions/m18-granary-raid-128.map.json';
-import m19_128 from './missions/m19-hexer-capture-128.map.json';
-import m20_128 from './missions/m20-deep-quarry-128.map.json';
-import m21_128 from './missions/m21-lean-garrison-128.map.json';
-import m22_128 from './missions/m22-fleeing-column-128.map.json';
-import m23_128 from './missions/m23-fork-of-spears-128.map.json';
-import m24_192 from './missions/m24-pledge-at-oakhaven-192.map.json';
-import m25_192 from './missions/m25-cinder-wards-192.map.json';
-import m26_192 from './missions/m26-sundered-ranks-192.map.json';
-import m27_192 from './missions/m27-field-infirmary-192.map.json';
-import m28_192 from './missions/m28-sunken-citadel-192.map.json';
-import m29_192 from './missions/m29-hourglass-rescue-192.map.json';
-import m30_192 from './missions/m30-starved-bastion-192.map.json';
-import m31_192 from './missions/m31-riverlock-crossing-192.map.json';
-import m32_192 from './missions/m32-elder-juggernaut-192.map.json';
-import m33_192 from './missions/m33-high-stakes-gambit-192.map.json';
-import m34_192 from './missions/m34-clashing-banners-192.map.json';
-import m35_192 from './missions/m35-burning-harbor-192.map.json';
-import m36_256 from './missions/m36-heartland-march-256.map.json';
-import m37_256 from './missions/m37-shattered-beacons-256.map.json';
-import m38_256 from './missions/m38-besieged-wall-256.map.json';
-import m39_256 from './missions/m39-flight-of-malrik-256.map.json';
-import m40_256 from './missions/m40-twofold-assault-256.map.json';
-import m41_256 from './missions/m41-gauntlet-of-iron-256.map.json';
-import m42_256 from './missions/m42-outer-rampart-256.map.json';
-import m43_256 from './missions/m43-three-roads-siege-256.map.json';
-import m44_256 from './missions/m44-threshold-choice-256.map.json';
-import m45_256 from './missions/m45-crown-of-order-256.map.json';
-import m46_256 from './missions/m46-ember-reckoning-256.map.json';
 import ossuary from './missions/weeping-ossuary.map.json';
 import gullet from './missions/gullet-of-dunes.map.json';
 import drowned from './missions/drowned-choir.map.json';
@@ -105,6 +70,14 @@ import sk_skirmish_riverlock_cross from './missions/skirmish-riverlock-cross.map
 import sk_skirmish_citadel_crown from './missions/skirmish-citadel-crown.map.json';
 import sk_skirmish_grand_estuary from './missions/skirmish-grand-estuary.map.json';
 
+/** Old per-mission map keys all play on the act's one stitched world (`m12-128` → `act2-world`). */
+function actWorldAliases(act: 2 | 3 | 4, world: unknown): Record<string, unknown> {
+  const [first, last, side] = act === 2 ? [12, 23, 128] : act === 3 ? [24, 35, 192] : [36, 46, 256];
+  const out: Record<string, unknown> = {};
+  for (let i = first; i <= last; i++) out[`m${String(i).padStart(2, '0')}-${side}`] = world;
+  return out;
+}
+
 /** Missions that ship with the game, by the name used in `?mission=`. */
 export const BUILT_IN: Record<string, unknown> = {
   ford: blood,
@@ -127,39 +100,10 @@ export const BUILT_IN: Record<string, unknown> = {
   muddlefen,
   shallowford,
   ashentier,
-  m05, m06, m07, m08, m09, m10, m11,  'm12-128': m12_128,
-  'm13-128': m13_128,
-  'm14-128': m14_128,
-  'm15-128': m15_128,
-  'm16-128': m16_128,
-  'm17-128': m17_128,
-  'm18-128': m18_128,
-  'm19-128': m19_128,
-  'm20-128': m20_128,
-  'm21-128': m21_128,
-  'm22-128': m22_128,
-  'm23-128': m23_128,  'm24-192': m24_192,
-  'm25-192': m25_192,
-  'm26-192': m26_192,
-  'm27-192': m27_192,
-  'm28-192': m28_192,
-  'm29-192': m29_192,
-  'm30-192': m30_192,
-  'm31-192': m31_192,
-  'm32-192': m32_192,
-  'm33-192': m33_192,
-  'm34-192': m34_192,
-  'm35-192': m35_192,  'm36-256': m36_256,
-  'm37-256': m37_256,
-  'm38-256': m38_256,
-  'm39-256': m39_256,
-  'm40-256': m40_256,
-  'm41-256': m41_256,
-  'm42-256': m42_256,
-  'm43-256': m43_256,
-  'm44-256': m44_256,
-  'm45-256': m45_256,
-  'm46-256': m46_256,
+  m05, m06, m07, m08, m09, m10, m11,
+  ...actWorldAliases(2, act2World),
+  ...actWorldAliases(3, act3World),
+  ...actWorldAliases(4, act4World),
   'weeping-ossuary': ossuary,
   'gullet-of-dunes': gullet,
   'drowned-choir': drowned,
