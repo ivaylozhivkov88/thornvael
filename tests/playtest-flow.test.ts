@@ -324,6 +324,27 @@ describe("retreat", () => {
     expect(out.keys.left).toBe(true);
     expect(out.keys).not.toEqual(emptyKeys());
   });
+
+  it("stays put and drinks on friendly ground instead of fleeing", () => {
+    const hurt = decide(
+      snap({
+        enemies: [],
+        hero: { x: 16, y: 29, hp: 8, maxHp: 120, potions: 2 },
+      }),
+      { safe: true },
+    );
+    expect(hurt.reason).not.toBe("retreat");
+    expect(hurt.retreat).toBe(false);
+    expect(hurt.drink).toBe(true);
+    const noBelt = decide(
+      snap({
+        enemies: [],
+        hero: { x: 16, y: 29, hp: 8, maxHp: 120, potions: 0 },
+      }),
+      { safe: true },
+    );
+    expect(noBelt.reason).not.toBe("retreat");
+  });
 });
 
 describe("combat pacing", () => {
@@ -394,6 +415,30 @@ describe("combat pacing", () => {
       {},
     );
     expect(atGoal.reason).toBe("fight");
+  });
+
+  it("walks round a foe four tiles off the road but fights one in the path", () => {
+    const near = [{ x: 10, y: 14, hp: 30, family: "gnoll", dist: 4 }];
+    const far = decide(
+      {
+        hero: hero(55),
+        enemies: near,
+        prompt: { open: false },
+        objective: { x: 10, y: 60, label: "pack" },
+      },
+      {},
+    );
+    expect(far.reason).toBe("objective");
+    const close = decide(
+      {
+        hero: hero(55),
+        enemies: [{ x: 10, y: 12, hp: 30, family: "gnoll", dist: 2 }],
+        prompt: { open: false },
+        objective: { x: 10, y: 60, label: "pack" },
+      },
+      {},
+    );
+    expect(close.reason).toBe("fight");
   });
 });
 

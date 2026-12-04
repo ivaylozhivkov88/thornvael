@@ -10,9 +10,20 @@ export interface BotSnapshot {
     potions: number;
     [key: string]: unknown;
   } | null;
-  enemies?: Array<{ x: number; y: number; hp: number; family: string; dist: number }>;
+  enemies?: Array<{
+    x: number;
+    y: number;
+    hp: number;
+    family: string;
+    dist: number;
+  }>;
   prompt?: { open: boolean; title?: string };
-  objective?: { x: number; y: number; label?: string; interact?: boolean } | null;
+  objective?: {
+    x: number;
+    y: number;
+    label?: string;
+    interact?: boolean;
+  } | null;
   scene?: string;
   [key: string]: unknown;
 }
@@ -34,11 +45,16 @@ export interface Point {
   priority?: boolean;
 }
 
-export type BotKeys = Record<"up" | "down" | "left" | "right" | "attack" | "interact", boolean>;
+export type BotKeys = Record<
+  "up" | "down" | "left" | "right" | "attack" | "interact",
+  boolean
+>;
 
 export declare function emptyKeys(): BotKeys;
 
-export declare function zoneIndex(zones: Zone[] | Map<string, Zone>): Map<string, Zone>;
+export declare function zoneIndex(
+  zones: Zone[] | Map<string, Zone>,
+): Map<string, Zone>;
 
 export declare function resolveZone(
   zones: Zone[] | Map<string, Zone>,
@@ -59,9 +75,17 @@ export declare function routeLegs(
   route: string[] | null,
 ): Point[];
 
-export declare function trimLegs(legs: Point[] | null, hero: { x: number; y: number } | null, arrive?: number): Point[];
+export declare function trimLegs(
+  legs: Point[] | null,
+  hero: { x: number; y: number } | null,
+  arrive?: number,
+): Point[];
 
-export declare function shouldPath(objective: Point | null, hero: { x: number; y: number } | null, arrive?: number): boolean;
+export declare function shouldPath(
+  objective: Point | null,
+  hero: { x: number; y: number } | null,
+  arrive?: number,
+): boolean;
 
 export declare function sweepPoints(zone: Zone | null, step?: number): Point[];
 
@@ -106,6 +130,8 @@ export declare function decide(
     objective?: Point | null;
     retreatTo?: Point | null;
     retreat?: boolean;
+    /** Town and other friendly ground: critical health is not a reason to flee. */
+    safe?: boolean;
   },
 ): {
   keys: BotKeys;

@@ -33,8 +33,13 @@ const LOW_HP = 0.5;
 const CRITICAL_HP = 0.16;
 /** Foes this close are counted as one crowd when deciding whether to back out. */
 const CROWD_RANGE = 3.5;
-/** How many tiles away a foe still stops a hurt hero on the way somewhere. */
-const HURT_ENGAGE_RANGE = 4.5;
+/**
+ * How many tiles away a foe still stops a hero who is walking to a distant
+ * goal. The wilderness respawns every minute, so a wider radius means the hero
+ * brawls on the road and never arrives; anything further than this is walked
+ * past and only fought if it actually lands a hit.
+ */
+const ROAD_ENGAGE_RANGE = 2.5;
 
 /** Zones as an array of `{id,x,y,w,h,doors:[{to,x,y}]}` -> id -> zone. */
 export function zoneIndex(zones) {
@@ -70,7 +75,13 @@ function distanceToZone(zone, point) {
  * `previousId` keeps the zone the hero came from until they are clearly inside
  * the next one, which stops the town/road/wilderness decision from oscillating.
  */
-export function resolveZone(zones, point, reportedId = null, previousId = null, tolerance = 16) {
+export function resolveZone(
+  zones,
+  point,
+  reportedId = null,
+  previousId = null,
+  tolerance = 16,
+) {
   if (!point) return null;
   const index = zones instanceof Map ? zones : zoneIndex(zones);
   if (reportedId && index.has(reportedId)) {
@@ -125,7 +136,11 @@ export function zoneRoute(zones, fromId, toId) {
 }
 
 function centreOf(zone) {
-  return { x: zone.x + zone.w / 2, y: zone.y + zone.h / 2, label: `centre:${zone.id}` };
+  return {
+    x: zone.x + zone.w / 2,
+    y: zone.y + zone.h / 2,
+    label: `centre:${zone.id}`,
+  };
 }
 
 /**
@@ -146,7 +161,11 @@ export function routeLegs(zones, route) {
     if (!from || !to) return [];
     const door = (to.doors ?? []).find((d) => d.to === from.id);
     if (!door) continue; // the final centre leg covers a doorless hop
-    legs.push({ x: door.x + 0.5, y: door.y + 0.5, label: `gate:${from.id}→${to.id}` });
+    legs.push({
+      x: door.x + 0.5,
+      y: door.y + 0.5,
+      label: `gate:${from.id}→${to.id}`,
+    });
   }
   const last = index.get(route[route.length - 1]);
   if (last) legs.push(centreOf(last));
@@ -170,7 +189,8 @@ export function trimLegs(legs, hero, arrive = 1.8) {
  *  Walk mode is only for tiny corrections inside attack range. */
 export function shouldPath(objective, hero, arrive = ARRIVE_RANGE) {
   if (!objective || !hero) return false;
-  if (!Number.isFinite(objective.x) || !Number.isFinite(objective.y)) return false;
+  if (!Number.isFinite(objective.x) || !Number.isFinite(objective.y))
+    return false;
   return Math.hypot(objective.x - hero.x, objective.y - hero.y) > arrive;
 }
 
@@ -267,7 +287,9 @@ export function questPlan(input) {
   const completed = new Set(input?.completed ?? []);
   const kills = input?.kills ?? {};
   const unlocked =
-    input?.unlocked instanceof Set ? input.unlocked : new Set(input?.unlocked ?? []);
+    input?.unlocked instanceof Set
+      ? input.unlocked
+      : new Set(input?.unlocked ?? []);
   const done = (quest) => completed.has(quest.id);
   const npcOf = (quest) => npcs[quest.giver] ?? null;
   const ready = (quest) => {
@@ -329,19 +351,30 @@ export function questPlan(input) {
 export function decide(snap, ctx = {}) {
   const keys = emptyKeys();
   if (!snap || !snap.hero) {
-    return { keys, drink: false, reason: "no-hero", distance: null, retreat: false };
+    return {
+      keys,
+      drink: false,
+      reason: "no-hero",
+      distance: null,
+      retreat: false,
+    };
   }
   if (snap.prompt && snap.prompt.open) {
     keys.interact = true;
-    return { keys, drink: false, reason: "prompt", distance: null, retreat: false };
+    return {
+      keys,
+      drink: false,
+      reason: "prompt",
+      distance: null,
+      retreat: false,
+    };
   }
 
   const hero = snap.hero;
   const enemies = Array.isArray(snap.enemies) ? snap.enemies : [];
   const objective = ctx.objective ?? snap.objective ?? null;
-  const nearest = enemies.find(
-    (e) => Number.isFinite(e.x) && Number.isFinite(e.y),
-  ) ?? null;
+  const nearest =
+    enemies.find((e) => Number.isFinite(e.x) && Number.isFinite(e.y)) ?? null;
   const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
   const drink = hpRatio < LOW_HP && (hero.potions ?? 0) > 0;
   const danger = nearest
@@ -351,7 +384,8 @@ export function decide(snap, ctx = {}) {
   // Retreat beats everything: at critical health, or told to fall back (low
   // supply / a boss is too strong). No "only if a foe is close" test here -
   // half-turning back is how a walker gets stuck between two goals.
-  const mustFlee = hpRatio <= CRITICAL_HP || ctx.retreat === true;
+  const mustFlee =
+    (hpRatio <= CRITICAL_HP && ctx.safe !== true) || ctx.retreat === true;
   if (mustFlee) {
     const to = ctx.retreatTo;
     if (to && Number.isFinite(to.x) && Number.isFinite(to.y)) {
@@ -376,7 +410,7 @@ export function decide(snap, ctx = {}) {
     objective !== null &&
     Number.isFinite(objective?.x) &&
     Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
-  const engageRange = objectiveFar ? HURT_ENGAGE_RANGE : ENGAGE_RANGE;
+  const engageRange = objectiveFar ? ROAD_ENGAGE_RANGE : ENGAGE_RANGE;
   const crowd = nearest
     ? enemies.filter(
         (e) =>
@@ -390,7 +424,13 @@ export function decide(snap, ctx = {}) {
   if (nearest && crowd.length >= 3 && hpRatio < 0.55) {
     const cx = crowd.reduce((sum, e) => sum + e.x, 0) / crowd.length;
     const cy = crowd.reduce((sum, e) => sum + e.y, 0) / crowd.length;
-    const distance = moveToward(keys, hero, hero.x * 2 - cx, hero.y * 2 - cy, 0.4);
+    const distance = moveToward(
+      keys,
+      hero,
+      hero.x * 2 - cx,
+      hero.y * 2 - cy,
+      0.4,
+    );
     if (danger <= ATTACK_RANGE) keys.attack = true;
     return { keys, drink, reason: "kite", distance, retreat: false };
   }
@@ -401,7 +441,11 @@ export function decide(snap, ctx = {}) {
     if (danger <= ATTACK_RANGE) keys.attack = true;
     return { keys, drink, reason: "fight", distance: danger, retreat: false };
   }
-  if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
+  if (
+    objective &&
+    Number.isFinite(objective.x) &&
+    Number.isFinite(objective.y)
+  ) {
     const distance = moveToward(keys, hero, objective.x, objective.y);
     if (distance <= ARRIVE_RANGE && objective.interact) {
       keys.interact = true;
