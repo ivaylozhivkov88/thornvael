@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thornvael — Акт I playtest карта</title>
+    <style>
+      :root {
+        --ink: #e8ddc6;
+        --muted: #9c8f78;
+        --bg: #100d0a;
+        --panel: #1a1510;
+        --line: #3a2f22;
+        --gold: #c9a45c;
+        --blood: #a33a32;
+        --quest: #6fb3c8;
+        --boss: #b07fd0;
+        --town: #d8b26a;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+      body {
+        font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+        font-size: 13px;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(#1c1712, #120e0a);
+      }
+      header h1 { font-size: 15px; margin: 0; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+      header .sub { color: var(--muted); }
+      header .spacer { flex: 1; }
+      main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 0; }
+      #stage { position: relative; min-width: 0; min-height: 0; border-right: 1px solid var(--line); }
+      #map { display: block; width: 100%; height: 100%; }
+      aside { overflow: auto; padding: 12px; display: grid; gap: 12px; align-content: start; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
+      .card h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+      .row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+      .row label { flex: 1; color: var(--muted); cursor: pointer; }
+      .tag { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+      input[type="checkbox"] { accent-color: var(--gold); }
+      .controls { display: flex; gap: 8px; align-items: center; }
+      .controls button {
+        background: #241c14; color: var(--ink); border: 1px solid var(--line);
+        padding: 5px 12px; border-radius: 3px; cursor: pointer; font: inherit;
+      }
+      .controls button:hover { border-color: var(--gold); color: var(--gold); }
+      input[type="range"] { width: 100%; accent-color: var(--gold); }
+      .mono { font-variant-numeric: tabular-nums; font-family: Consolas, "Courier New", monospace; }
+      .muted { color: var(--muted); }
+      .stat { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px dotted #2a2219; }
+      .stat:last-child { border-bottom: 0; }
+      #overlay {
+        position: absolute; inset: 0; display: none; place-items: center;
+        background: rgba(8, 6, 4, 0.82); color: var(--ink); text-align: center; padding: 24px;
+      }
+      #overlay.show { display: grid; }
+      #overlay code { color: var(--gold); }
+      #tooltip {
+        position: absolute; pointer-events: none; display: none; max-width: 280px;
+        background: #0c0907; border: 1px solid var(--gold); border-radius: 3px;
+        padding: 7px 9px; font-size: 12px; line-height: 1.45; z-index: 5;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      }
+      #tooltip b { color: var(--gold); font-weight: 600; }
+      #pin { font-size: 12px; line-height: 1.5; color: var(--muted); min-height: 3em; }
+      #pin b { color: var(--ink); }
+      @media (max-width: 900px) {
+        main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+        aside { border-top: 1px solid var(--line); max-height: 40vh; grid-template-columns: 1fr 1fr; }
+        #stage { border-right: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Thornvael · Акт I</h1>
+      <span class="sub">playtest инфографика · <span id="counter" class="mono">0 събития</span></span>
+      <span class="spacer"></span>
+      <span class="sub mono" id="clock">00:00</span>
+    </header>
+    <main>
+      <div id="stage">
+        <canvas id="map"></canvas>
+        <div id="tooltip"></div>
+        <div id="overlay"><div id="overlay-text">Зареждане…</div></div>
+      </div>
+      <aside>
+        <section class="card">
+          <h2>Време</h2>
+          <input id="slider" type="range" min="0" max="1000" value="0" step="1" />
+          <div class="controls" style="margin-top: 8px">
+            <button id="play" type="button">▶ Play</button>
+            <button id="reset" type="button">⏮ Начало</button>
+            <span class="muted mono" id="speed">40×</span>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Филтри</h2>
+          <div id="filters"></div>
+          <div class="row" style="margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px">
+            <label for="heat">Топлинна карта</label>
+            <select id="heat" style="background: #241c14; color: var(--ink); border: 1px solid var(--line)">
+              <option value="none">няма</option>
+              <option value="deaths">смърти</option>
+              <option value="time">време по зони</option>
+            </select>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Темпо</h2>
+          <div id="tempo"><span class="muted">няма данни</span></div>
+        </section>
+        <section class="card">
+          <h2>Икономика</h2>
+          <div id="economy"><span class="muted">няма данни</span></div>
+        </section>
+        <section class="card">
+          <h2>Избрано</h2>
+          <div id="pin" class="muted">Кликни точка или зона за подробности.</div>
+        </section>
+        <section class="card">
+          <h2>Легенда</h2>
+          <div id="legend"></div>
+        </section>
+      </aside>
+    </main>
+    <script>
+      (() => {
+        const KIND_GROUPS = [
+          { id: "fight", label: "Бой", color: "#c0564d", kinds: ["kill"] },
+          { id: "quest", label: "Куест", color: "#6fb3c8", kinds: ["talk", "quest_offer", "quest_accept", "quest_step", "quest_complete"] },
+          { id: "town", label: "Град", color: "#d8b26a", kinds: ["town_enter", "town_leave", "shop_open", "equip", "loot"] },
+          { id: "death", label: "Смърт", color: "#e04b3a", kinds: ["hero_down"] },
+          { id: "boss", label: "Бос", color: "#b07fd0", kinds: ["boss_start", "boss_end"] },
+          { id: "cutscene", label: "Сцена", color: "#8d8d8d", kinds: ["cutscene", "act_transition", "zone_enter", "zone_clear"] },
+          { id: "move", label: "Маршрут", color: "#5f7a52", kinds: ["move"] },
+        ];
+        const state = {
+          events: [],
+          summary: null,
+          map: null,
+          t: 0,
+          maxT: 1,
+          playing: false,
+          speed: 40,
+          filters: new Set(KIND_GROUPS.map((g) => g.id)),
+          heat: "none",
+          hover: null,
+          pinned: null,
+          selectedZone: null,
+        };
+        const canvas = document.getElementById("map");
+        const ctx = canvas.getContext("2d");
+        const slider = document.getElementById("slider");
+        const clockEl = document.getElementById("clock");
+        const counterEl = document.getElementById("counter");
+        const tooltip = document.getElementById("tooltip");
+        const overlay = document.getElementById("overlay");
+        const overlayText = document.getElementById("overlay-text");
+        const pin = document.getElementById("pin");
+        const tempoEl = document.getElementById("tempo");
+        const economyEl = document.getElementById("economy");
+        const playBtn = document.getElementById("play");
+
+        const clock = (ms) => {
+          const s = Math.max(0, Math.round(ms / 1000));
+          return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+        };
+        const groupOfKind = (kind) => KIND_GROUPS.find((g) => g.kinds.includes(kind));
+        const visible = (ev) => {
+          const group = groupOfKind(ev.kind);
+          return !group || state.filters.has(group.id);
+        };
+
+        async function boot() {
+          try {
+            const [eventsRes, summaryRes] = await Promise.all([
+              fetch("./events.json", { cache: "no-store" }),
+              fetch("./summary.json", { cache: "no-store" }).catch(() => null),
+            ]);
+            if (!eventsRes.ok) throw new Error("events.json липсва");
+            const raw = await eventsRes.json();
+            state.events = (Array.isArray(raw) ? raw : raw && Array.isArray(raw.events) ? raw.events : [])
+              .filter((e) => e && typeof e.kind === "string" && Number.isFinite(Number(e.t)))
+              .map((e) => ({ ...e, t: Number(e.t) }))
+              .sort((a, b) => a.t - b.t);
+            if (summaryRes && summaryRes.ok) state.summary = await summaryRes.json();
+          } catch (err) {
+            showOverlay(`<b>Няма данни за играта още.</b><br />Пусни PLAYER с <code>?playtest=1</code>, експортирай <code>events.json</code> в тази папка и презареди.<br /><span class="muted">${String(err.message || err)}</span>`);
+            return;
+          }
+          try {
+            const mapRes = await fetch("../../src/worlds/act1-world.map.json", { cache: "no-store" });
+            if (!mapRes.ok) throw new Error(`HTTP ${mapRes.status}`);
+            state.map = await mapRes.json();
+          } catch (err) {
+            state.map = null;
+            showOverlay(`<b>Картата не е достъпна.</b><br />Отвори страницата през <code>npm run dev</code> (или preview), за да се зареди <code>src/worlds/act1-world.map.json</code>.<br /><span class="muted">${String(err.message || err)}</span>`);
+          }
+          state.maxT = Math.max(1, state.events.length ? state.events[state.events.length - 1].t : 1);
+          slider.max = String(state.maxT);
+          slider.value = String(state.maxT);
+          state.t = state.maxT;
+          counterEl.textContent = `${state.events.length} събития`;
+          buildFilters();
+          renderTempo();
+          renderEconomy();
+          renderLegend();
+          hideOverlay();
+          resize();
+          draw();
+        }
+
+        function showOverlay(html) {
+          overlayText.innerHTML = html;
+          overlay.classList.add("show");
+        }
+        function hideOverlay() {
+          overlay.classList.remove("show");
+        }
+
+        function buildFilters() {
+          const host = document.getElementById("filters");
+          host.replaceChildren();
+          for (const group of KIND_GROUPS) {
+            const row = document.createElement("div");
+            row.className = "row";
+            const box = document.createElement("input");
+            box.type = "checkbox";
+            box.checked = state.filters.has(group.id);
+            box.id = `filter-${group.id}`;
+            box.addEventListener("change", () => {
+              if (box.checked) state.filters.add(group.id);
+              else state.filters.delete(group.id);
+              draw();
+            });
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.style.background = group.color;
+            const label = document.createElement("label");
+            label.htmlFor = box.id;
+            label.textContent = group.label;
+            row.append(box, tag, label);
+            host.append(row);
+          }
+        }
+
+        function renderLegend() {
+          const host = document.getElementById("legend");
+          host.replaceChildren();
+          for (const group of KIND_GROUPS) {
+            const row = document.createElement("div");
+            row.className = "row";
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.style.background = group.color;
+            const label = document.createElement("span");
+            label.className = "muted";
+            label.textContent = group.label;
+            row.append(tag, label);
+            host.append(row);
+          }
+        }
+
+        function statRow(host, label, value) {
+          const row = document.createElement("div");
+          row.className = "stat";
+          const a = document.createElement("span");
+          a.className = "muted";
+          a.textContent = label;
+          const b = document.createElement("span");
+          b.className = "mono";
+          b.textContent = value;
+          row.append(a, b);
+          host.append(row);
+        }
+
+        function renderTempo() {
+          const s = state.summary;
+          tempoEl.replaceChildren();
+          if (!s) {
+            tempoEl.innerHTML = '<span class="muted">няма summary.json</span>';
+            return;
+          }
+          const t = s.tempoMinutes || {};
+          const mins = (v) => (v === null || v === undefined ? "—" : `${v} мин`);
+          statRow(tempoEl, "Първи куест", mins(t.firstQuestMin));
+          statRow(tempoEl, "Първо връщане в град", mins(t.firstTownReturnMin));
+          statRow(tempoEl, "L2", mins(t.firstLevel2Min));
+          statRow(tempoEl, "L3", mins(t.firstLevel3Min));
+          statRow(tempoEl, "L5", mins(t.firstLevel5Min));
+          statRow(tempoEl, "Първи бос", mins(t.firstBossMin));
+          statRow(tempoEl, "Край на Акт I", mins(t.actOneEndMin));
+          statRow(tempoEl, "Смърти", String(s.deaths ?? 0));
+          statRow(tempoEl, "В град / поле", `${Math.round((s.timeInTownMs || 0) / 60000)} / ${Math.round((s.timeInFieldMs || 0) / 60000)} мин`);
+        }
+
+        function renderEconomy() {
+          const s = state.summary;
+          economyEl.replaceChildren();
+          if (!s || !s.gold) {
+            economyEl.innerHTML = '<span class="muted">няма summary.json</span>';
+            return;
+          }
+          statRow(economyEl, "Спечелено", `+${s.gold.earned ?? 0}`);
+          statRow(economyEl, "Похарчено", `-${s.gold.spent ?? 0}`);
+          statRow(economyEl, "Остатък", String(s.gold.remaining ?? "—"));
+          statRow(economyEl, "Убийства", String(s.kills?.total ?? 0));
+          statRow(economyEl, "Куести", String(s.quests?.completed ?? 0));
+          statRow(economyEl, "Отвари", String(s.potions ?? 0));
+          statRow(economyEl, "Застои", String(s.stuck ?? 0));
+        }
+
+        // --- drawing -------------------------------------------------------
+        let view = { scale: 1, ox: 0, oy: 0 };
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          canvas.style.width = `${rect.width}px`;
+          canvas.style.height = `${rect.height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const w = rect.width;
+          const h = rect.height;
+          const mw = state.map?.w || 844;
+          const mh = state.map?.h || 650;
+          const scale = Math.min((w - 24) / mw, (h - 24) / mh);
+          view = { scale, ox: (w - mw * scale) / 2, oy: (h - mh * scale) / 2 };
+          draw();
+        }
+        window.addEventListener("resize", resize);
+
+        function toScreen(x, y) {
+          return [view.ox + x * view.scale, view.oy + y * view.scale];
+        }
+
+        function drawZoneFill(zone) {
+          const [x, y] = toScreen(zone.x, zone.y);
+          const w = zone.w * view.scale;
+          const h = zone.h * view.scale;
+          const isTown = zone.id === "town";
+          ctx.fillStyle = isTown ? "rgba(201,164,92,0.16)" : "rgba(120,110,90,0.07)";
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeStyle = isTown ? "rgba(216,178,106,0.7)" : "rgba(120,104,80,0.4)";
+          ctx.lineWidth = isTown ? 1.6 : 0.8;
+          ctx.strokeRect(x, y, w, h);
+          if (zone.name && w > 34 && h > 18) {
+            ctx.fillStyle = isTown ? "#e5c98c" : "rgba(200,188,166,0.62)";
+            ctx.font = `${Math.max(9, Math.min(12, 9 + view.scale * 2))}px "Segoe UI", sans-serif`;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "top";
+            ctx.fillText(zone.name, x + 4, y + 4, w - 8);
+          }
+        }
+
+        function drawDoorLinks() {
+          if (!state.map?.zones) return;
+          const byId = new Map(state.map.zones.map((z) => [z.id, z]));
+          ctx.strokeStyle = "rgba(120,104,80,0.35)";
+          ctx.setLineDash([4, 5]);
+          ctx.lineWidth = 1;
+          for (const zone of state.map.zones) {
+            for (const door of zone.doors || []) {
+              const target = byId.get(door.to);
+              if (!target) continue;
+              const [x1, y1] = toScreen(door.x + 0.5, door.y + 0.5);
+              const [x2, y2] = toScreen(target.x + target.w / 2, target.y + target.h / 2);
+              ctx.beginPath();
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(x2, y2);
+              ctx.stroke();
+            }
+          }
+          ctx.setLineDash([]);
+        }
+
+        function zoneAt(x, y) {
+          const zones = state.map?.zones;
+          if (!zones) return null;
+          return zones.find((z) => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h) || null;
+        }
+
+        function drawHeat() {
+          if (state.heat === "none" || !state.map?.zones) return;
+          if (state.heat === "deaths") {
+            for (const ev of state.events) {
+              if (ev.kind !== "hero_down" || !Number.isFinite(ev.x)) continue;
+              const [x, y] = toScreen(ev.x, ev.y);
+              const r = Math.max(10, view.scale * 5);
+              const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+              g.addColorStop(0, "rgba(224,75,58,0.7)");
+              g.addColorStop(1, "rgba(224,75,58,0)");
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(x, y, r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            return;
+          }
+          // Time per zone: dwell time between consecutive zone events.
+          const dwell = new Map();
+          let current = null;
+          let since = 0;
+          for (const ev of state.events) {
+            if (ev.kind !== "zone_enter") continue;
+            const zone = zoneAt(Number(ev.x), Number(ev.y));
+            if (!zone) continue;
+            if (current) dwell.set(current.id, (dwell.get(current.id) || 0) + Math.max(0, ev.t - since));
+            current = zone;
+            since = ev.t;
+          }
+          const max = Math.max(1, ...dwell.values());
+          for (const [id, ms] of dwell) {
+            const zone = state.map.zones.find((z) => z.id === id);
+            if (!zone) continue;
+            const [x, y] = toScreen(zone.x, zone.y);
+            ctx.fillStyle = `rgba(201,164,92,${0.08 + 0.5 * (ms / max)})`;
+            ctx.fillRect(x, y, zone.w * view.scale, zone.h * view.scale);
+          }
+        }
+
+        function drawRoute() {
+          const points = state.events.filter((e) => e.kind === "move" && e.t <= state.t && Number.isFinite(e.x) && Number.isFinite(e.y));
+          if (points.length < 2) return;
+          ctx.strokeStyle = "rgba(126,163,108,0.8)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          points.forEach((p, i) => {
+            const [x, y] = toScreen(Number(p.x), Number(p.y));
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+
+        function markerRadius(kind) {
+          if (kind === "hero_down") return 5;
+          if (kind === "boss_start" || kind === "boss_end") return 5;
+          if (kind === "quest_complete") return 4.5;
+          return 3;
+        }
+
+        function drawMarkers() {
+          for (const ev of state.events) {
+            if (ev.t > state.t || !visible(ev)) continue;
+            if (!["kill", "talk", "quest_offer", "quest_accept", "quest_step", "quest_complete", "town_enter", "town_leave", "hero_down", "boss_start", "boss_end", "cutscene"].includes(ev.kind)) continue;
+            const x = Number(ev.x);
+            const y = Number(ev.y);
+            if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+            const group = groupOfKind(ev.kind);
+            const [sx, sy] = toScreen(x, y);
+            const r = markerRadius(ev.kind);
+            if (ev.kind === "hero_down") {
+              ctx.strokeStyle = "#e04b3a";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(sx - r, sy - r);
+              ctx.lineTo(sx + r, sy + r);
+              ctx.moveTo(sx + r, sy - r);
+              ctx.lineTo(sx - r, sy + r);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = group ? group.color : "#999";
+              ctx.globalAlpha = ev.t === state.t ? 1 : 0.75;
+              ctx.beginPath();
+              ctx.arc(sx, sy, r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+
+        function draw() {
+          const rect = canvas.getBoundingClientRect();
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          const bg = ctx.createLinearGradient(0, 0, 0, rect.height);
+          bg.addColorStop(0, "#15110d");
+          bg.addColorStop(1, "#0c0907");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, rect.width, rect.height);
+
+          if (state.map?.zones) {
+            for (const zone of state.map.zones) drawZoneFill(zone);
+            drawDoorLinks();
+          } else if (state.events.length) {
+            // No map: fit the route so the page still shows something useful.
+            const xs = state.events.filter((e) => Number.isFinite(e.x)).map((e) => Number(e.x));
+            const ys = state.events.filter((e) => Number.isFinite(e.y)).map((e) => Number(e.y));
+            if (xs.length) {
+              const minX = Math.min(...xs), maxX = Math.max(...xs) || 1;
+              const minY = Math.min(...ys), maxY = Math.max(...ys) || 1;
+              const sx = (rect.width - 24) / Math.max(1, maxX - minX);
+              const sy = (rect.height - 24) / Math.max(1, maxY - minY);
+              view = { scale: Math.min(sx, sy), ox: 12 - minX * Math.min(sx, sy), oy: 12 - minY * Math.min(sx, sy) };
+            }
+          }
+          drawHeat();
+          drawRoute();
+          drawMarkers();
+          clockEl.textContent = clock(state.t);
+        }
+
+        // --- interaction ---------------------------------------------------
+        function eventPoint(ev) {
+          return Number.isFinite(ev.x) && Number.isFinite(ev.y) ? [Number(ev.x), Number(ev.y)] : null;
+        }
+
+        function findNear(px, py) {
+          let best = null;
+          let bestD = 14;
+          for (const ev of state.events) {
+            if (ev.t > state.t || !visible(ev)) continue;
+            const p = eventPoint(ev);
+            if (!p) continue;
+            const [sx, sy] = toScreen(p[0], p[1]);
+            const d = Math.hypot(sx - px, sy - py);
+            if (d < bestD) {
+              bestD = d;
+              best = ev;
+            }
+          }
+          return best;
+        }
+
+        function describeEvent(ev) {
+          const kind = ev.kind;
+          const detail = ev.detail ? ` — ${ev.detail}` : "";
+          const when = `t=${ev.t} (${clock(ev.t)})`;
+          const zone = ev.zone ? ` · ${ev.zone}` : "";
+          const who = ev.npc ? ` · ${ev.npc}` : "";
+          const quest = ev.quest ? ` · ${ev.quest}` : "";
+          const family = ev.family ? ` · ${ev.family}` : "";
+          return `<b>${kind}</b>${zone}${who}${quest}${family}<br />${detail || "—"}<br /><span class="muted mono">${when}</span>`;
+        }
+
+        function pinEvent(ev) {
+          state.pinned = ev;
+          pin.classList.remove("muted");
+          pin.innerHTML = describeEvent(ev);
+        }
+
+        canvas.addEventListener("mousemove", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          const ev = findNear(px, py);
+          state.hover = ev;
+          if (ev) {
+            tooltip.style.display = "block";
+            tooltip.innerHTML = describeEvent(ev);
+            tooltip.style.left = `${Math.min(rect.width - 290, px + 12)}px`;
+            tooltip.style.top = `${Math.min(rect.height - 90, py + 12)}px`;
+            canvas.style.cursor = "pointer";
+          } else {
+            tooltip.style.display = "none";
+            canvas.style.cursor = "default";
+          }
+        });
+        canvas.addEventListener("mouseleave", () => {
+          tooltip.style.display = "none";
+        });
+        canvas.addEventListener("click", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const ev = findNear(e.clientX - rect.left, e.clientY - rect.top);
+          if (ev) pinEvent(ev);
+          else {
+            const p = screenToMap(e.clientX - rect.left, e.clientY - rect.top);
+            const zone = p ? zoneAt(p[0], p[1]) : null;
+            if (zone) {
+              state.selectedZone = zone;
+              pin.classList.remove("muted");
+              pin.innerHTML = `<b>${zone.name}</b><br />зона ${zone.id} · ${zone.w}×${zone.h}`;
+            }
+          }
+        });
+
+        function screenToMap(px, py) {
+          if (!view.scale) return null;
+          return [(px - view.ox) / view.scale, (py - view.oy) / view.scale];
+        }
+
+        slider.addEventListener("input", () => {
+          state.t = Number(slider.value);
+          state.playing = false;
+          playBtn.textContent = "▶ Play";
+          draw();
+        });
+
+        playBtn.addEventListener("click", () => {
+          state.playing = !state.playing;
+          playBtn.textContent = state.playing ? "⏸ Pause" : "▶ Play";
+          if (state.playing && state.t >= state.maxT) state.t = 0;
+        });
+        document.getElementById("reset").addEventListener("click", () => {
+          state.t = 0;
+          state.playing = false;
+          playBtn.textContent = "▶ Play";
+          slider.value = "0";
+          draw();
+        });
+        document.getElementById("heat").addEventListener("change", (e) => {
+          state.heat = e.target.value;
+          draw();
+        });
+
+        let last = performance.now();
+        function tick(now) {
+          const dt = Math.min(200, now - last);
+          last = now;
+          if (state.playing) {
+            state.t = Math.min(state.maxT, state.t + dt * state.speed);
+            slider.value = String(state.t);
+            if (state.t >= state.maxT) {
+              state.playing = false;
+              playBtn.textContent = "▶ Play";
+            }
+            draw();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        window.addEventListener("keydown", (e) => {
+          if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+          if (e.code === "Space") {
+            e.preventDefault();
+            playBtn.click();
+          } else if (e.code === "ArrowRight") {
+            e.preventDefault();
+            state.t = Math.min(state.maxT, state.t + 5_000);
+            slider.value = String(state.t);
+            draw();
+          } else if (e.code === "ArrowLeft") {
+            e.preventDefault();
+            state.t = Math.max(0, state.t - 5_000);
+            slider.value = String(state.t);
+            draw();
+          }
+        });
+
+        boot();
+      })();
+    </script>
+  </body>
+</html>

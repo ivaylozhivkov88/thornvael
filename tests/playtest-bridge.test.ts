@@ -151,19 +151,26 @@ describe("applyAct", () => {
 });
 
 describe("installPlaytestBridge", () => {
-  it("adds snapshot and act to window.__playtest when enabled", () => {
+  it("adds snapshot, act and moveTo to window.__playtest when enabled", () => {
     const api: Record<string, unknown> = { enabled: true };
     vi.stubGlobal("__playtest", api);
     const button = emptyInput();
+    const moves: Array<[number, number]> = [];
     installPlaytestBridge(
-      () => buildSnapshot(raw()),
-      (keys) => applyAct(keys, button),
+      {
+        readSnapshot: () => buildSnapshot(raw()),
+        onAct: (keys) => applyAct(keys, button),
+        onMoveTo: (x, y) => moves.push([x, y]),
+      },
       true,
     );
     expect(typeof api.snapshot).toBe("function");
     expect(typeof api.act).toBe("function");
+    expect(typeof api.moveTo).toBe("function");
     (api.act as (keys: Partial<BotInput>) => void)({ down: true });
     expect(button.down).toBe(true);
+    (api.moveTo as (x: number, y: number) => void)(12, 34);
+    expect(moves).toEqual([[12, 34]]);
     expect((api.snapshot as () => PlaytestSnapshot)().zone).toEqual({
       id: "m01-outskirts",
       name: "Thornwick Outskirts",
@@ -174,11 +181,15 @@ describe("installPlaytestBridge", () => {
     const api: Record<string, unknown> = { enabled: false };
     vi.stubGlobal("__playtest", api);
     installPlaytestBridge(
-      () => buildSnapshot(raw()),
-      () => undefined,
+      {
+        readSnapshot: () => buildSnapshot(raw()),
+        onAct: () => undefined,
+        onMoveTo: () => undefined,
+      },
       false,
     );
     expect(api.snapshot).toBeUndefined();
     expect(api.act).toBeUndefined();
+    expect(api.moveTo).toBeUndefined();
   });
 });

@@ -153,19 +153,30 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
+export interface PlaytestBridgeHandlers {
+  readSnapshot: () => PlaytestSnapshot;
+  onAct: (keys: Partial<BotInput> | undefined) => void;
+  /**
+   * Click-to-move equivalent: queue a real move order for the hero (the engine
+   * paths around props). Same mechanism the WASD bits use; no teleport.
+   */
+  onMoveTo?: (x: number, y: number) => void;
+}
+
 /**
- * Attach `snapshot`/`act` to the already-installed `window.__playtest`.
- * Inert when telemetry is off, so nothing appears without `?playtest=1`.
+ * Attach `snapshot`, `act` and `moveTo` to the already-installed
+ * `window.__playtest`. Inert when telemetry is off, so nothing appears without
+ * `?playtest=1`.
  */
 export function installPlaytestBridge(
-  readSnapshot: () => PlaytestSnapshot,
-  onAct: (keys: Partial<BotInput> | undefined) => void,
+  handlers: PlaytestBridgeHandlers,
   enabled = telemetry.enabled,
 ): void {
   if (!enabled) return;
   const api = (globalThis as { __playtest?: Record<string, unknown> })
     .__playtest;
   if (!api) return;
-  api.snapshot = readSnapshot;
-  api.act = onAct;
+  api.snapshot = handlers.readSnapshot;
+  api.act = handlers.onAct;
+  if (handlers.onMoveTo) api.moveTo = handlers.onMoveTo;
 }

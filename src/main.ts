@@ -5688,10 +5688,15 @@ void renderer
   });
 
 if (telemetry.enabled) {
-  installPlaytestBridge(
-    readPlaytestSnapshot,
-    (keys: Partial<BotInput> | undefined) => applyAct(keys),
-  );
+  installPlaytestBridge({
+    readSnapshot: readPlaytestSnapshot,
+    onAct: (keys: Partial<BotInput> | undefined) => applyAct(keys),
+    onMoveTo: (x: number, y: number) => {
+      if (!heroPresent || !alive(0)) return;
+      // Exactly what a left-click on the ground does: a real, path-found move order.
+      queue({ type: "move", ids: [0], x, y });
+    },
+  });
 }
 
 // HUD: keep --hud-top just under the (possibly wrapped) top bar and --minimap-bottom under the minimap so quest tracker, objectives, minimap and #btn-alt never overlap.
