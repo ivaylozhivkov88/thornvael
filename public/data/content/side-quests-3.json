@@ -11,7 +11,7 @@
       "Return the chain links to Clerk Oswin"
     ],
     "reward": {
-      "xp": 180,
+      "xp": 170,
       "gold": 25
     },
     "accept_line": "That iron took three smiths a winter to forge; drag it out before the mud swallows it.",
@@ -66,7 +66,7 @@
         "journal": "Returned the iron links to Clerk Oswin so the ford ferry can winch across again.",
         "next": null,
         "reward": {
-          "xp": 180,
+          "xp": 170,
           "gold": 25
         }
       }
@@ -83,7 +83,7 @@
       "Collect 5 Iron-Shod Peat Spades"
     ],
     "reward": {
-      "xp": 200,
+      "xp": 190,
       "gold": 25
     },
     "accept_line": "Without dry peat, Thornwick's ovens go cold by Newmoon. Watch where you plant your boots.",
@@ -138,7 +138,7 @@
         "journal": "Handed the spades back to Peat-Cutter Mara so Thornwick's turf fires stay lit.",
         "next": null,
         "reward": {
-          "xp": 200,
+          "xp": 190,
           "gold": 25
         }
       }
@@ -156,7 +156,7 @@
       "Deliver the rolls to Captain Garrick"
     ],
     "reward": {
-      "xp": 220,
+      "xp": 205,
       "gold": 30,
       "item": "uniq-bram-axle-shield"
     },
@@ -212,7 +212,7 @@
         "journal": "Delivered the muster-rolls to Sergeant Garrick, proving the border rosters were padded.",
         "next": null,
         "reward": {
-          "xp": 220,
+          "xp": 205,
           "gold": 30,
           "item": "uniq-bram-axle-shield"
         }
@@ -230,7 +230,7 @@
       "Refill and ignite the Third Lantern Post"
     ],
     "reward": {
-      "xp": 245,
+      "xp": 230,
       "gold": 30
     },
     "accept_line": "Without that high flame, night patrols walk blind straight off the slate ledge.",
@@ -285,7 +285,7 @@
         "journal": "Reported the lit beacon to Watchman Joren.",
         "next": null,
         "reward": {
-          "xp": 245,
+          "xp": 230,
           "gold": 30
         }
       }
@@ -302,7 +302,7 @@
       "Retrieve 3 Tempered Crosscut Blades"
     ],
     "reward": {
-      "xp": 265,
+      "xp": 250,
       "gold": 35
     },
     "accept_line": "Those sows tusked straight through two-inch ash planks. Mind your shins in the sawdust.",
@@ -357,7 +357,7 @@
         "journal": "Returned the saw blades to Sawyer Dobb so the palisade timber cut can resume.",
         "next": null,
         "reward": {
-          "xp": 265,
+          "xp": 250,
           "gold": 35
         }
       }
@@ -375,7 +375,7 @@
       "Ignite both Craghorn Weather-Cairns"
     ],
     "reward": {
-      "xp": 290,
+      "xp": 270,
       "gold": 40
     },
     "accept_line": "If the ridge beacons stay dark, our northern pickets freeze before dawn.",
@@ -430,7 +430,7 @@
         "journal": "Reported the lit cairns to Runner Talia.",
         "next": null,
         "reward": {
-          "xp": 290,
+          "xp": 270,
           "gold": 40
         }
       }
@@ -447,7 +447,7 @@
       "Place 4 Sharpened Ash Stakes along the embankment"
     ],
     "reward": {
-      "xp": 310,
+      "xp": 290,
       "gold": 40
     },
     "accept_line": "My archers can't trade shots uphill against bone-spitters. Sweep that bluff clean.",
@@ -502,7 +502,7 @@
         "journal": "Confirmed the Alder Bluff stakes are set with Sergeant Garrick.",
         "next": null,
         "reward": {
-          "xp": 310,
+          "xp": 290,
           "gold": 40
         }
       }
@@ -520,7 +520,7 @@
       "Bring the slag chunks to Widow Marta"
     ],
     "reward": {
-      "xp": 335,
+      "xp": 315,
       "gold": 45,
       "item": "uniq-tallow-candle-focus"
     },
@@ -576,7 +576,7 @@
         "journal": "Delivered the green slag cullets to Widow Marta for her mortar.",
         "next": null,
         "reward": {
-          "xp": 335,
+          "xp": 315,
           "gold": 45,
           "item": "uniq-tallow-candle-focus"
         }
@@ -594,7 +594,7 @@
       "Collect 7 Stamped Brass Pay-Disks"
     ],
     "reward": {
-      "xp": 350,
+      "xp": 330,
       "gold": 45
     },
     "accept_line": "Hobb stamped every one of those disks on his own anvil. Their mothers deserve the metal back.",
@@ -649,7 +649,7 @@
         "journal": "Turned the seven pay-disks over to Master Hobb for the garrison ledger.",
         "next": null,
         "reward": {
-          "xp": 350,
+          "xp": 330,
           "gold": 45
         }
       }
@@ -666,7 +666,7 @@
       "Salvage 6 Snapped Pike-Heads"
     ],
     "reward": {
-      "xp": 370,
+      "xp": 350,
       "gold": 50
     },
     "accept_line": "Good border steel costs three silver a pound; I won't leave it rusting under trout.",
@@ -721,7 +721,7 @@
         "journal": "Delivered the scrap steel to Master Hobb's anvil.",
         "next": null,
         "reward": {
-          "xp": 370,
+          "xp": 350,
           "gold": 50
         }
       }

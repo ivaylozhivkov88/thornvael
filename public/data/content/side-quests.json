@@ -13,7 +13,7 @@
     },
     "reward": {
       "gold": 55,
-      "xp": 300,
+      "xp": 280,
       "item": "uniq-tollkeeper-bill"
     },
     "twist": "Choice A: Hand the sealed strongbox to Garrick (+1 militia morale, unlocks cheaper mercs in Thornwick). Choice B: Pry the lock open with Old Fenwick and split the silver (+300 extra gold now, but Garrick's militia starts 'Alder Bridge' with 20% less HP).",
@@ -89,7 +89,7 @@
         "next": null,
         "reward": {
           "gold": 55,
-          "xp": 300,
+          "xp": 280,
           "item": "uniq-tollkeeper-bill",
           "flag": "flag_strongbox_garrick"
         }
@@ -108,7 +108,7 @@
         "next": null,
         "reward": {
           "gold": 125,
-          "xp": 300,
+          "xp": 280,
           "item": "uniq-tollkeeper-bill",
           "flag": "flag_strongbox_fenwick"
         }
@@ -129,7 +129,7 @@
     },
     "reward": {
       "gold": 40,
-      "xp": 350,
+      "xp": 330,
       "item": "uniq-bren-dry-boot"
     },
     "twist": "Choice A: Give all 6 bladders to Marta to save the scouts (Marta reduces potion prices by 20% permanently). Choice B: Sell the volatile bladders to the garrison sappers for fire-pots (+250 gold and +1 Fireball scroll, but 3 scouts die and Bren refuses to speak to you).",
@@ -205,7 +205,7 @@
         "next": null,
         "reward": {
           "gold": 40,
-          "xp": 350,
+          "xp": 330,
           "item": "uniq-bren-dry-boot",
           "flag": "flag_marta_antidote"
         }
@@ -224,7 +224,7 @@
         "next": null,
         "reward": {
           "gold": 55,
-          "xp": 350,
+          "xp": 330,
           "item": "uniq-bren-dry-boot",
           "flag": "flag_marta_poison"
         }
@@ -245,7 +245,7 @@
     },
     "reward": {
       "gold": 50,
-      "xp": 420,
+      "xp": 385,
       "item": null
     },
     "twist": "Choice A: Execute the deserters on the spot as Garrick ordered (grants +2 Body elixir, reveals Garrick's nephew secret). Choice B: Conscript them into your vanguard for the Sunken Sanctum (you gain 2 free disposable spearman mercs for the next mission, but Garrick withholds the gold reward).",
@@ -300,7 +300,7 @@
         "next": null,
         "reward": {
           "gold": 50,
-          "xp": 420,
+          "xp": 385,
           "item": null
         }
       }
@@ -320,7 +320,7 @@
     },
     "reward": {
       "gold": 25,
-      "xp": 210,
+      "xp": 195,
       "item": "uniq-mordred-tallow-wand"
     },
     "twist": "Choice A (Return the salvaged sulfur casks to npc-fenwick-ferryman): Fenwick smuggles them upriver; in Act 3, npc-kors-shipwright in town-oakhaven charges -20% on hull and shield repairs. Choice B (Dump the casks into the river to deny everyone powder): m08-alder-bridge has 3 fewer cinderling spawns, but npc-fenwick-ferryman raises river-crossing fees by +25% and mutters about 'pious drowners of good freight'.",
@@ -376,7 +376,7 @@
         "next": null,
         "reward": {
           "gold": 25,
-          "xp": 210,
+          "xp": 195,
           "item": "uniq-mordred-tallow-wand"
         }
       }
@@ -396,7 +396,7 @@
     },
     "reward": {
       "gold": 35,
-      "xp": 260,
+      "xp": 245,
       "item": "uniq-corin-dispatch-ring"
     },
     "twist": "Choice A (Give the unaltered ledger to npc-hobb-smith): Hobb gets his payout and unlocks tier-2 weapon tempering at -15% cost in town-thornwick, while npc-garrick-captain loses face and gives no bonus rations before m09-ironhide-hunt. Choice B (Sell the ledger to npc-garrick-captain to cover up his requisition embezzlement): You gain +90 extra gold immediately, but in Act 2 npc-bram-quartermaster in town-redmarsh recognizes the forged tallies and increases his shop prices by +15%.",
@@ -452,7 +452,7 @@
         "next": null,
         "reward": {
           "gold": 35,
-          "xp": 260,
+          "xp": 245,
           "item": "uniq-corin-dispatch-ring"
         }
       }
@@ -472,7 +472,7 @@
     },
     "reward": {
       "gold": 20,
-      "xp": 175,
+      "xp": 165,
       "item": null
     },
     "twist": "Choice A (Let npc-marta-alchemist distill the cores into militia eye-drops): Ranged mercenaries gain +5 accuracy during m11-ashbrook-retreat, and Marta greets you as 'the one who kept our eyes open'. Choice B (Grind the crystal dust into trade-poison for yourself): Marta's apprentice loses sight in one eye and she refuses to brew cold-resistance draughts for the rest of Act 1, though your party gains +120 gold from contraband buyers.",
@@ -528,7 +528,7 @@
         "next": null,
         "reward": {
           "gold": 20,
-          "xp": 175,
+          "xp": 165,
           "item": null
         }
       }
