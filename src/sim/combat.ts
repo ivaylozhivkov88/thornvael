@@ -757,7 +757,7 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
       hgAccMult = hg.accuracyMult;
       hgCritBonus = hg.critBonusPct;
     }
-    // Reference formula exactly as in Diablo II (mechanics.ts): no hidden multiplier or +40 accuracy.
+    // Reference formula exactly as in mechanics.ts: no hidden multiplier or +40 accuracy.
     chance = Math.max(5, Math.min(95, Math.floor(calculateHitChance(acc * AR_SCALE, dfn * AR_SCALE, aLvl, dLvl))));
     if (hgAccMult !== 1.0) {
       chance = Math.max(5, Math.min(95, Math.floor(chance * hgAccMult)));
