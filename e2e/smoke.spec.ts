@@ -19,7 +19,10 @@ for (const name of ['ford', 'market', 'fen', 'ravenwatch', 'sanctum']) {
     await page.waitForFunction(() => window.__game);
     const dialogue = page.locator('#gothic-dialogue');
     const contBtn = dialogue.locator('.gothic-continue-btn');
-    for (let i = 0; i < 40; i++) {
+    // The briefing pages ahead of the first tick are authored content and grow
+    // with every scene pack, so bound this by time instead of a fixed click count.
+    const deadline = Date.now() + 30_000;
+    while (Date.now() < deadline) {
       const ticked = await page.evaluate(() => (window.__game?.sim.tick ?? 0) >= 1);
       const open = await dialogue.isVisible().catch(() => false);
       if (ticked && !open) break;
