@@ -1,117 +1,245 @@
-import { loadDoc } from './mapdoc';
-import { registerWorker } from './updategate';
-import { SteppedQuestAdapter, type TalkOutcome } from './sidequests-adapter';
-import { grantSteppedQuestRewards } from './sidequests-rewards';
-import type { SteppedQuestDef } from './sidequests';
-import tutorialData from './data/tutorial.json';
-import { loadExtraContent, type ExtraContentKey } from './content-extras';
-import { LoadingScreen } from './loadingscreen';
-import { createInstallController, isInstallPrompt, type InstallPrompt } from './pwa-install';
-import { attachBlurMuteListeners, audioState, blip, cancelShopEntry, isAudioRunning, isMusicPlaying, play, playDialogueVoice, playSurfaceFootstep, playPickupRustle, playShopEntry, playNotEnoughMana, playInventoryFull, playLowHpHeartbeat, preloadAudioCues, resumeAudio, setAmbience, setDialogueDucking, setMusic, setMusicAct, setRegionMusicIndex, setSpecialMusic, setAmbienceAct, setSfx, stopDialogueVoice, suspendAudio, unloadOnDemandAudio, unlock, type MusicMode } from './audio';
-import { resolveBarkVoiceClip, resolveDialogueVoiceClip } from './audio-catalog';
-import { isBossArt } from './sprites/units';
-import { MusicDirector, SPELL_CAST_SFX, classifyWeapon, cueFor, pickPotionDrink, type CueContext } from './audiologic';
-import { ControlGroups, GROUP_COUNT } from './groups';
-import { GestureRecognizer, pickUnit, reticle, unitsInBox, type Intent } from './input';
-import { TILE, generateMap, PropKind, type MapObject } from './map';
-import type { LoadedMission } from './mapdoc';
-import { createMission, loadMissionByName, type MissionGame } from './mission-runtime';
-import { scatterFoes } from './scatter';
-import { actOf, actProgress, completeClearedZones, nodeForZone, nodeOf, townSeed, type Campaign } from './campaign';
-import { mergeQuestFlags } from './campaign-flags';
-import { loadCampaign, readRecord, writeRecord } from './campaignstore';
-import { applyCarryover, extractCarryover, waivePurse } from './carryover';
-import { characterCarry, getCharacter, saveCharacter } from './characters';
-import { type CampaignRecord } from './flow';
-import { ensureConnectedWorldExits } from './connected-world';
-import { createCampaignLifecycle } from './campaign-lifecycle';
-import { createInputController } from './input-controller';
-import { resumeSave, type SaveFile, type SaveState } from './save';
-import { getSave, restoreSaveCampaign } from './savedb';
-import { SaveUi } from './saveui';
-import { TownUi } from './townui';
-import { ROLE_COUNT, Tfx, } from './sim/town';
-import { MissionUi, showMissionMenu } from './missionui';
-import { Minimap } from './minimap';
-import { AutomapOverlay } from './automap';
-import { QUALITY_NAMES, Renderer, type View } from './render';
-import { Bot, MonsterAi, battleScenario, fightScenario, placeScenario, setupCrowd, setupSquads, type Scenario } from './sim/bot';
-import { DEFS, Kind, lootPos, nearestLoot } from './sim/combat';
-import { dir16 } from './sim/path';
-import { D2InteractionController } from './sim/movement';
-import { evaluateAutoCast, computeRegroupFormation, performLootSweep, stepAutoNavigate, type SquadStance } from './sim/tactics';
-import { DAY_TICKS, clockText } from './sim/daynight';
-import { HeroUi, } from './heroui';
-import { staminaMax } from './sim/mechanics';
-import { jsonUnique } from './sim/affixes';
-import { SKILL_MAX, SKILL_NAMES, WHY_TEXT, createHero, heroKnowsSpell, type HeroSkillId } from './sim/hero';
-import { Cls, getItemDef, itemId, itemText, Slot } from './sim/items';
+import { loadDoc } from "./mapdoc";
+import { registerWorker } from "./updategate";
+import { SteppedQuestAdapter, type TalkOutcome } from "./sidequests-adapter";
+import { grantSteppedQuestRewards } from "./sidequests-rewards";
+import type { SteppedQuestDef } from "./sidequests";
+import tutorialData from "./data/tutorial.json";
+import { loadExtraContent, type ExtraContentKey } from "./content-extras";
+import { LoadingScreen } from "./loadingscreen";
+import {
+  createInstallController,
+  isInstallPrompt,
+  type InstallPrompt,
+} from "./pwa-install";
+import {
+  attachBlurMuteListeners,
+  audioState,
+  blip,
+  cancelShopEntry,
+  isAudioRunning,
+  isMusicPlaying,
+  play,
+  playDialogueVoice,
+  playSurfaceFootstep,
+  playPickupRustle,
+  playShopEntry,
+  playNotEnoughMana,
+  playInventoryFull,
+  playLowHpHeartbeat,
+  preloadAudioCues,
+  resumeAudio,
+  setAmbience,
+  setDialogueDucking,
+  setMusic,
+  setMusicAct,
+  setRegionMusicIndex,
+  setSpecialMusic,
+  setAmbienceAct,
+  setSfx,
+  stopDialogueVoice,
+  suspendAudio,
+  unloadOnDemandAudio,
+  unlock,
+  type MusicMode,
+} from "./audio";
+import {
+  resolveBarkVoiceClip,
+  resolveDialogueVoiceClip,
+} from "./audio-catalog";
+import { isBossArt } from "./sprites/units";
+import {
+  MusicDirector,
+  SPELL_CAST_SFX,
+  classifyWeapon,
+  cueFor,
+  pickPotionDrink,
+  type CueContext,
+} from "./audiologic";
+import { ControlGroups, GROUP_COUNT } from "./groups";
+import {
+  GestureRecognizer,
+  pickUnit,
+  reticle,
+  unitsInBox,
+  type Intent,
+} from "./input";
+import { TILE, generateMap, PropKind, type MapObject } from "./map";
+import type { LoadedMission } from "./mapdoc";
+import {
+  createMission,
+  loadMissionByName,
+  type MissionGame,
+} from "./mission-runtime";
+import { scatterFoes } from "./scatter";
+import {
+  actOf,
+  actProgress,
+  completeClearedZones,
+  nodeForZone,
+  nodeOf,
+  townSeed,
+  type Campaign,
+} from "./campaign";
+import { mergeQuestFlags } from "./campaign-flags";
+import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
+import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
+import { characterCarry, getCharacter, saveCharacter } from "./characters";
+import { type CampaignRecord } from "./flow";
+import { ensureConnectedWorldExits } from "./connected-world";
+import { createCampaignLifecycle } from "./campaign-lifecycle";
+import { createInputController } from "./input-controller";
+import { resumeSave, type SaveFile, type SaveState } from "./save";
+import { getSave, restoreSaveCampaign } from "./savedb";
+import { SaveUi } from "./saveui";
+import { TownUi } from "./townui";
+import { ROLE_COUNT, Tfx } from "./sim/town";
+import { MissionUi, showMissionMenu } from "./missionui";
+import { Minimap } from "./minimap";
+import { AutomapOverlay } from "./automap";
+import { QUALITY_NAMES, Renderer, type View } from "./render";
+import {
+  Bot,
+  MonsterAi,
+  battleScenario,
+  fightScenario,
+  placeScenario,
+  setupCrowd,
+  setupSquads,
+  type Scenario,
+} from "./sim/bot";
+import { DEFS, Kind, lootPos, nearestLoot } from "./sim/combat";
+import { dir16 } from "./sim/path";
+import { D2InteractionController } from "./sim/movement";
+import {
+  evaluateAutoCast,
+  computeRegroupFormation,
+  performLootSweep,
+  stepAutoNavigate,
+  type SquadStance,
+} from "./sim/tactics";
+import { DAY_TICKS, clockText } from "./sim/daynight";
+import { HeroUi } from "./heroui";
+import { staminaMax } from "./sim/mechanics";
+import { jsonUnique } from "./sim/affixes";
+import {
+  SKILL_MAX,
+  SKILL_NAMES,
+  WHY_TEXT,
+  createHero,
+  heroKnowsSpell,
+  type HeroSkillId,
+} from "./sim/hero";
+import { Cls, getItemDef, itemId, itemText, Slot } from "./sim/items";
 import {
   checkWaypointTouch,
   checkZoneExitTouch,
   ADVENTURE_OBJECT_KINDS,
-} from './sim/script';
-import { getSuperUniqueForUnit } from './sim/super-uniques';
-import { loadGameData } from './loaddata';
-import { loadHeroVoices, heroBark } from './herovoice';
-import { loadAchievements, achKills, achTrack, achReset, achHired, achLevel, achGold, achWin, achCampaign } from './achievements';
-import { loadMissionContent, loadMissionHints, loadItemFlavor, loadFlavorLists, loadMonsterCodex, loadCodexLore, loadTownBarks, loadSpellText, defeatFlavor, loadDifficultyFlavor, difficultyLine, loadMercLines, mercContent, mercHireLine, regionEnterLine, loadHeroFlavor, promotionLine, classBanter, missionRadio, loadBarkContent, mercBark, bossLine, setMercAct } from './missioncontent';
-import { sqTrack, sqFinish } from './sidequests';
-import { DebugPanel } from './debugpanel';
-import { KNOWN_HI, SPELLS, Tk, maskHas } from './sim/spelldata';
-import { validTarget } from './sim/spells';
-import { installDebugBridge } from './debug-bridge';
-import type { VictoryScreenContext } from './victory-screen';
-import { FP, Sim, TICKS_PER_SECOND, type Command, type OrderName } from './sim/sim';
-import { regionAtTile } from './atmosphere';
-import { zoneAnnouncer, type ZoneArrival } from './zonebanner';
-import { zoneHunt } from './missionui';
-import { globalQuestNavigator } from './questlog';
-import { S } from './strings';
-import { LOW_HP_TIP, Tips, hydrateCuratedTips } from './tips';
-import { loadLocationPlaques, } from './data/text/index';
-import { applyUxSettings, loadUxSettings } from './ui-extra/settings-panel';
-import { readPreferences, writePreference } from './preferences';
-import { getDeviceProfile, pickInitialQuality } from './device-tier';
-import { detectBiomeFromMap } from './aesthetic-vfx';
-import { DoubleTap, unitsOfKind } from './touchx';
-import { SquadBar, extractSquadMembers } from './ui/squad-bar';
-import { CameraController } from './camera';
-import { LootOverlayManager } from './loot-overlay';
-import { HudController, getBeltPotions as getBeltPotionsHelper, } from './hud-controller';
-import { discoverBossTrophy, discoverItem, onDiscovery } from './codex';
-import { SpellbookUi } from './spellbookui';
-import { PauseMenu } from './pausemenu';
+} from "./sim/script";
+import { getSuperUniqueForUnit } from "./sim/super-uniques";
+import { loadGameData } from "./loaddata";
+import { loadHeroVoices, heroBark } from "./herovoice";
+import {
+  loadAchievements,
+  achKills,
+  achTrack,
+  achReset,
+  achHired,
+  achLevel,
+  achGold,
+  achWin,
+  achCampaign,
+} from "./achievements";
+import {
+  loadMissionContent,
+  loadMissionHints,
+  loadItemFlavor,
+  loadFlavorLists,
+  loadMonsterCodex,
+  loadCodexLore,
+  loadTownBarks,
+  loadSpellText,
+  defeatFlavor,
+  loadDifficultyFlavor,
+  difficultyLine,
+  loadMercLines,
+  mercContent,
+  mercHireLine,
+  regionEnterLine,
+  loadHeroFlavor,
+  promotionLine,
+  classBanter,
+  missionRadio,
+  loadBarkContent,
+  mercBark,
+  bossLine,
+  setMercAct,
+} from "./missioncontent";
+import { sqTrack, sqFinish } from "./sidequests";
+import { DebugPanel } from "./debugpanel";
+import { KNOWN_HI, SPELLS, Tk, maskHas } from "./sim/spelldata";
+import { validTarget } from "./sim/spells";
+import { installDebugBridge } from "./debug-bridge";
+import type { VictoryScreenContext } from "./victory-screen";
+import {
+  FP,
+  Sim,
+  TICKS_PER_SECOND,
+  type Command,
+  type OrderName,
+} from "./sim/sim";
+import { regionAtTile } from "./atmosphere";
+import { zoneAnnouncer, type ZoneArrival } from "./zonebanner";
+import { zoneHunt } from "./missionui";
+import { globalQuestNavigator } from "./questlog";
+import { S } from "./strings";
+import { LOW_HP_TIP, Tips, hydrateCuratedTips } from "./tips";
+import { loadLocationPlaques } from "./data/text/index";
+import { applyUxSettings, loadUxSettings } from "./ui-extra/settings-panel";
+import { readPreferences, writePreference } from "./preferences";
+import { getDeviceProfile, pickInitialQuality } from "./device-tier";
+import { detectBiomeFromMap } from "./aesthetic-vfx";
+import { DoubleTap, unitsOfKind } from "./touchx";
+import { SquadBar, extractSquadMembers } from "./ui/squad-bar";
+import { CameraController } from "./camera";
+import { LootOverlayManager } from "./loot-overlay";
+import {
+  HudController,
+  getBeltPotions as getBeltPotionsHelper,
+} from "./hud-controller";
+import { discoverBossTrophy, discoverItem, onDiscovery } from "./codex";
+import { SpellbookUi } from "./spellbookui";
+import { PauseMenu } from "./pausemenu";
 import {
   GamepadController,
   SkillAssignmentModal,
   D2RActionBarUi,
-} from './gamepad';
-import { VirtualStick } from './virtualstick';
-import { getHubEvolutionStage } from './data/hub-evolution';
-import './style.css';
-import './ui/squad-bar.css';
+} from "./gamepad";
+import { VirtualStick } from "./virtualstick";
+import { getHubEvolutionStage } from "./data/hub-evolution";
+import "./style.css";
+import "./ui/squad-bar.css";
 
 const initialParams = new URLSearchParams(location.search);
-const loadingScreen = initialParams.size > 0 && !initialParams.has('menu')
-  ? new LoadingScreen({
-      mission: initialParams.get('mission'),
-      campaign: initialParams.get('campaign'),
-      biome: initialParams.get('biome'),
-    })
-  : null;
-loadingScreen?.setStatus('Loading realm chronicles...', 18);
+const loadingScreen =
+  initialParams.size > 0 && !initialParams.has("menu")
+    ? new LoadingScreen({
+        mission: initialParams.get("mission"),
+        campaign: initialParams.get("campaign"),
+        biome: initialParams.get("biome"),
+      })
+    : null;
+loadingScreen?.setStatus("Loading realm chronicles...", 18);
 
 await loadGameData(); // item and spell tables, before any sim or mission is built
 applyUxSettings(loadUxSettings());
 attachBlurMuteListeners();
-document.addEventListener('gesturestart', (e) => e.preventDefault());
-document.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener("gesturestart", (e) => e.preventDefault());
+document.addEventListener("contextmenu", (e) => e.preventDefault());
 const nav = navigator as Navigator & { standalone?: boolean };
-let persisted: boolean | string = '?';
+let persisted: boolean | string = "?";
 let earlyInstallPrompt: InstallPrompt | null = null;
 let onDeferredInstall: ((ev: InstallPrompt) => void) | null = null;
-window.addEventListener('beforeinstallprompt', (e) => {
+window.addEventListener("beforeinstallprompt", (e) => {
   if (isInstallPrompt(e)) {
     e.preventDefault();
     earlyInstallPrompt = e;
@@ -119,8 +247,14 @@ window.addEventListener('beforeinstallprompt', (e) => {
   }
 });
 void nav.storage?.persist?.().then(
-  (ok) => void nav.storage?.estimate?.().then((q) => (persisted = `${ok} (${Math.round((q.usage ?? 0) / 1024)} KB of ${Math.round((q.quota ?? 0) / 1048576)} MB)`)),
-  () => (persisted = 'error'),
+  (ok) =>
+    void nav.storage
+      ?.estimate?.()
+      .then(
+        (q) =>
+          (persisted = `${ok} (${Math.round((q.usage ?? 0) / 1024)} KB of ${Math.round((q.quota ?? 0) / 1048576)} MB)`),
+      ),
+  () => (persisted = "error"),
 );
 void hydrateCuratedTips();
 void loadLocationPlaques(import.meta.env.BASE_URL).catch(() => undefined);
@@ -129,33 +263,35 @@ const $ = (id: string): HTMLElement => document.getElementById(id)!;
 let spellbookUi!: SpellbookUi;
 const params = initialParams;
 /** The persistent hero that plays this page (picked on the hero screen); null for a one-off hero. */
-const activeChar = params.has('char') ? await getCharacter(params.get('char')!) : null;
-const crowd = params.has('crowd'); // 300 units, all yours, no combat: the crowd-movement benchmark
-const stress = params.has('stress');
-const battle = params.has('battle'); // 150 against 150, both sides swarm: the combat benchmark
-const diag = params.has('diag'); // self-test panel for phones
-const debug = params.has('debug') || stress || crowd || battle;
+const activeChar = params.has("char")
+  ? await getCharacter(params.get("char")!)
+  : null;
+const crowd = params.has("crowd"); // 300 units, all yours, no combat: the crowd-movement benchmark
+const stress = params.has("stress");
+const battle = params.has("battle"); // 150 against 150, both sides swarm: the combat benchmark
+const diag = params.has("diag"); // self-test panel for phones
+const debug = params.has("debug") || stress || crowd || battle;
 // A bare address (or ?menu) opens the campaign shell: main menu, hero creation, global map. Nodes start through ?mission=..&campaign=..
-if (params.size === 0 || params.has('menu')) {
+if (params.size === 0 || params.has("menu")) {
   loadingScreen?.hide();
-  const { runShell } = await import('./shell');
+  const { runShell } = await import("./shell");
   await runShell(registerWorker);
 }
-loadingScreen?.setStatus('Unfolding campaign atlas...', 42);
+loadingScreen?.setStatus("Unfolding campaign atlas...", 42);
 
 // --- world ---
-const missionName = params.get('mission');
+const missionName = params.get("mission");
 let loadedMission: LoadedMission | null = null;
-let missionError = '';
+let missionError = "";
 // `?load=<slot>` resumes a save (the autosave is slot `auto`): the save carries its own map.
-const loadId = params.get('load');
+const loadId = params.get("load");
 let resumed: { save: SaveFile; game: MissionGame } | null = null;
 if (loadId && !crowd && !stress && !battle) {
   try {
     const save = await getSave(loadId);
     if (!save) {
-      if (loadId === 'auto') {
-        location.replace('./?menu=hub');
+      if (loadId === "auto") {
+        location.replace("./?menu=hub");
       }
       throw new Error(`"${loadId}" is empty.`);
     }
@@ -172,61 +308,114 @@ if (!resumed && missionName && !crowd && !stress && !battle) {
     missionError = (e as Error).message;
   }
 }
-const expeditionSeed = params.get('expedition');
-if (!resumed && !loadedMission && expeditionSeed && !crowd && !stress && !battle) {
+const expeditionSeed = params.get("expedition");
+if (
+  !resumed &&
+  !loadedMission &&
+  expeditionSeed &&
+  !crowd &&
+  !stress &&
+  !battle
+) {
   try {
     const seed = Number.parseInt(expeditionSeed, 10) || 12345;
-    const biome = (params.get('biome') as 'forest' | 'marsh' | 'desert' | 'crypt' | 'oasis' | 'highlands' | 'volcanic') || 'forest';
-    const { generateExpeditionMap } = await import('./map-generator');
-    const { loadDoc } = await import('./mapdoc');
+    const biome =
+      (params.get("biome") as
+        | "forest"
+        | "marsh"
+        | "desert"
+        | "crypt"
+        | "oasis"
+        | "highlands"
+        | "volcanic") || "forest";
+    const { generateExpeditionMap } = await import("./map-generator");
+    const { loadDoc } = await import("./mapdoc");
     const doc = generateExpeditionMap({ seed, biome, size: 64 });
     loadedMission = loadDoc(doc);
-    const { setTerrainTheme } = await import('./terrain');
+    const { setTerrainTheme } = await import("./terrain");
     await setTerrainTheme(biome, seed);
   } catch (e) {
     missionError = (e as Error).message;
   }
 }
-const skirmishSeed = params.get('randskirmish');
-if (!resumed && !loadedMission && skirmishSeed && !crowd && !stress && !battle) {
+const skirmishSeed = params.get("randskirmish");
+if (
+  !resumed &&
+  !loadedMission &&
+  skirmishSeed &&
+  !crowd &&
+  !stress &&
+  !battle
+) {
   try {
     const seed = Number.parseInt(skirmishSeed, 10) || 12345;
-    const biome = (params.get('biome') as 'forest' | 'marsh' | 'desert' | 'crypt' | 'oasis' | 'highlands' | 'volcanic') || 'forest';
-    const pc = Number.parseInt(params.get('players') ?? '2', 10);
+    const biome =
+      (params.get("biome") as
+        | "forest"
+        | "marsh"
+        | "desert"
+        | "crypt"
+        | "oasis"
+        | "highlands"
+        | "volcanic") || "forest";
+    const pc = Number.parseInt(params.get("players") ?? "2", 10);
     const players = pc >= 4 ? 4 : pc === 3 ? 3 : 2;
-    const { generateSkirmishMap } = await import('./skirmish-generator');
-    const { loadDoc } = await import('./mapdoc');
-    loadedMission = loadDoc(generateSkirmishMap({ seed, biome, players, size: players === 4 ? 80 : 64 }));
-    const { setTerrainTheme } = await import('./terrain');
+    const { generateSkirmishMap } = await import("./skirmish-generator");
+    const { loadDoc } = await import("./mapdoc");
+    loadedMission = loadDoc(
+      generateSkirmishMap({
+        seed,
+        biome,
+        players,
+        size: players === 4 ? 80 : 64,
+      }),
+    );
+    const { setTerrainTheme } = await import("./terrain");
     await setTerrainTheme(biome, seed);
   } catch (e) {
     missionError = (e as Error).message;
   }
 }
-const depthsSeed = params.get('depths');
+const depthsSeed = params.get("depths");
 if (!resumed && !loadedMission && depthsSeed && !crowd && !stress && !battle) {
   try {
     const seed = Number.parseInt(depthsSeed, 10) || 12345;
-    const depth = Math.max(1, Number.parseInt(params.get('depth') ?? '1', 10) || 1);
-    const { generateDepthsLevel } = await import('./sim/procgen');
-    const { loadDoc } = await import('./mapdoc');
+    const depth = Math.max(
+      1,
+      Number.parseInt(params.get("depth") ?? "1", 10) || 1,
+    );
+    const { generateDepthsLevel } = await import("./sim/procgen");
+    const { loadDoc } = await import("./mapdoc");
     loadedMission = loadDoc(generateDepthsLevel({ seed, depth, size: 64 }));
   } catch (e) {
     missionError = (e as Error).message;
   }
 }
-const pinnacleSeed = params.get('pinnacle');
-if (!resumed && !loadedMission && pinnacleSeed && !crowd && !stress && !battle) {
+const pinnacleSeed = params.get("pinnacle");
+if (
+  !resumed &&
+  !loadedMission &&
+  pinnacleSeed &&
+  !crowd &&
+  !stress &&
+  !battle
+) {
   try {
-    const { generatePinnacleArena } = await import('./sim/procgen');
-    const { loadDoc } = await import('./mapdoc');
-    loadedMission = loadDoc(generatePinnacleArena({ seed: Number.parseInt(pinnacleSeed, 10) || 12345 }));
+    const { generatePinnacleArena } = await import("./sim/procgen");
+    const { loadDoc } = await import("./mapdoc");
+    loadedMission = loadDoc(
+      generatePinnacleArena({
+        seed: Number.parseInt(pinnacleSeed, 10) || 12345,
+      }),
+    );
   } catch (e) {
     missionError = (e as Error).message;
   }
 }
 // Campaign node: the record holds the hero pick, difficulty and what the hero carries in.
-const campaignId = resumed ? resumed.save.state.node ?? null : params.get('campaign');
+const campaignId = resumed
+  ? (resumed.save.state.node ?? null)
+  : params.get("campaign");
 let campaign: Campaign | null = null;
 let crec: CampaignRecord | null = null;
 let isTownNode = false;
@@ -234,7 +423,7 @@ if (campaignId && loadedMission) {
   try {
     campaign = await loadCampaign();
     const cNode = nodeOf(campaign, campaignId);
-    if (cNode.kind === 'town') {
+    if (cNode.kind === "town") {
       isTownNode = true;
       if (loadedMission.doc.towns?.length) {
         loadedMission.doc.towns[0] = {
@@ -244,7 +433,9 @@ if (campaignId && loadedMission) {
         };
       }
     }
-    crec = resumed ? await restoreSaveCampaign(resumed.save, campaign) : await readRecord();
+    crec = resumed
+      ? await restoreSaveCampaign(resumed.save, campaign)
+      : await readRecord();
     if (!crec) campaign = null;
     if (resumed && !crec) missionError = S.save.legacyCampaign;
   } catch (e) {
@@ -252,43 +443,69 @@ if (campaignId && loadedMission) {
     missionError = (e as Error).message;
   }
 }
-const missionSeed = resumed?.save.state.seed ?? (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
+const missionSeed =
+  resumed?.save.state.seed ??
+  (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
 const map = loadedMission ? loadedMission.map : generateMap(7);
 let missionAi: MonsterAi | null = null;
-const dayOffset = params.get('time') === 'night' ? Math.floor(DAY_TICKS * 0.7) : 0;
+const dayOffset =
+  params.get("time") === "night" ? Math.floor(DAY_TICKS * 0.7) : 0;
 let scenario: Scenario | null = null;
 let sim: Sim;
 if (crowd || stress) {
   const mine = crowd ? 300 : 24;
-  sim = new Sim(map, 1, [...Array(mine).fill(0), ...Array(300 - mine).fill(1)], { dayOffset });
+  sim = new Sim(
+    map,
+    1,
+    [...Array(mine).fill(0), ...Array(300 - mine).fill(1)],
+    { dayOffset },
+  );
   if (crowd) setupCrowd(sim, 300);
   else setupSquads(sim);
 } else if (loadedMission) {
   // A fresh visit scatters the foes anew; a resumed save already carries its own map.
   if (!resumed && loadedMission.doc.zones?.length) {
-    const seed = crec?.progress.sessionSeed ?? (Number.parseInt(params.get('session') ?? '', 10) || 1234567);
-    loadedMission = loadDoc(scatterFoes(loadedMission.doc, seed, crec?.progress.difficulty ?? 1));
+    const seed =
+      crec?.progress.sessionSeed ??
+      (Number.parseInt(params.get("session") ?? "", 10) || 1234567);
+    loadedMission = loadDoc(
+      scatterFoes(loadedMission.doc, seed, crec?.progress.difficulty ?? 1),
+    );
   }
-  const g = resumed?.game ?? createMission(loadedMission, missionSeed, {
-    sessionSeed: crec?.progress.sessionSeed ?? (params.has('session') ? Number.parseInt(params.get('session')!, 10) : undefined),
-    nodeId: campaignId ?? undefined,
-    act: campaign && campaignId ? actOf(nodeOf(campaign, campaignId)) : 1,
-    isTownNode: Boolean(campaign && campaignId && nodeOf(campaign, campaignId).kind === 'town'),
-    ngPlusTier: crec?.progress.ngPlusTier ?? 0,
-    difficulty: crec?.progress.difficulty ?? activeChar?.diff ?? 1,
-  });
+  const g =
+    resumed?.game ??
+    createMission(loadedMission, missionSeed, {
+      sessionSeed:
+        crec?.progress.sessionSeed ??
+        (params.has("session")
+          ? Number.parseInt(params.get("session")!, 10)
+          : undefined),
+      nodeId: campaignId ?? undefined,
+      act: campaign && campaignId ? actOf(nodeOf(campaign, campaignId)) : 1,
+      isTownNode: Boolean(
+        campaign && campaignId && nodeOf(campaign, campaignId).kind === "town",
+      ),
+      ngPlusTier: crec?.progress.ngPlusTier ?? 0,
+      difficulty: crec?.progress.difficulty ?? activeChar?.diff ?? 1,
+    });
   sim = g.sim;
   scenario = loadedMission.scenario;
   missionAi = g.ai;
 } else {
   scenario = battle ? battleScenario(map) : fightScenario(map);
-  sim = new Sim(map, 1, scenario.teams, { dayOffset, kinds: scenario.kinds, combat: true, hpMul: battle ? 8 : 1 });
+  sim = new Sim(map, 1, scenario.teams, {
+    dayOffset,
+    kinds: scenario.kinds,
+    combat: true,
+    hpMul: battle ? 8 : 1,
+  });
   placeScenario(sim, scenario);
 }
 sim.cb.recordFx = true;
 sim.updateFog();
 const combatMode = scenario !== null;
-const ai = scenario && !battle ? missionAi ?? new MonsterAi(scenario.packs) : null;
+const ai =
+  scenario && !battle ? (missionAi ?? new MonsterAi(scenario.packs)) : null;
 const bot = combatMode ? null : new Bot(1, 12, 5);
 const groups = new ControlGroups();
 const SPEEDS = [1, 0.5, 0.25];
@@ -315,22 +532,25 @@ let pausedToast = false;
 let pauseMenu!: PauseMenu;
 let hidden = document.hidden;
 let acc = 0;
-let boxMode = typeof matchMedia === 'function' ? !matchMedia('(pointer: fine)').matches : false;
+let boxMode =
+  typeof matchMedia === "function"
+    ? !matchMedia("(pointer: fine)").matches
+    : false;
 let addMode = false;
 let setMode = false;
 let looseMode = false; // orders ignore formations
 let forceState = 0; // 0 off, 1 forced move, 2 forced attack (touch toggle; Alt and Ctrl do the same on desktop)
 let armed: ArmKind | null = null;
-let outcome: 'win' | 'lose' | null = null;
-let boxDrag: View['box'] = null;
+let outcome: "win" | "lose" | null = null;
+let boxDrag: View["box"] = null;
 let ping: { x: number; y: number; t: number } | null = null;
 /** Quest goal set by the journal's Navigate button or auto-guidance; stays marked until the hero arrives. */
 let questGoal: { x: number; y: number } | null = null;
 let manualQuestGoal = false;
-let hover: View['hover'] = null;
+let hover: View["hover"] = null;
 const mods = { alt: false, ctrl: false };
 
-type ArmKind = 'move' | 'attack' | 'guard' | 'defend' | 'spell' | 'pickup';
+type ArmKind = "move" | "attack" | "guard" | "defend" | "spell" | "pickup";
 
 // --- spells: the current spell, nine quick slots (F4 to F12) and the aim reticle ---
 let armedSpell = 0;
@@ -338,39 +558,45 @@ let curSpell = 0; // the spell the Cast button, C key and Auto act on
 let activeRmbSpell: number | null = null;
 let activeRmbSkill: HeroSkillId | null = null;
 
-const SKILL_ICONS: Record<HeroSkillId, { icon: string; name: string; key: string }> = {
-  whirlwind: { icon: '⚔️', name: 'Whirlwind', key: 'Q' },
-  shield_charge: { icon: '🛡️', name: 'Shield Charge', key: 'W' },
-  iron_bulwark: { icon: '⚜️', name: 'Iron Bulwark', key: 'E' },
-  chain_lightning: { icon: '⚡', name: 'Chain Lightning', key: 'Q' },
-  frost_nova: { icon: '❄️', name: 'Frost Nova', key: 'W' },
-  teleport: { icon: '🌀', name: 'Teleport', key: 'E' },
-  barbed_volley: { icon: '🏹', name: 'Barbed Volley', key: 'Q' },
-  weir_snares: { icon: '🕸️', name: 'Weir Snares', key: 'W' },
-  gale_pin: { icon: '💨', name: 'Gale Pin', key: 'E' },
-  grave_chill: { icon: '💀', name: 'Grave Chill', key: 'Q' },
-  quicklime_cloud: { icon: '☠️', name: 'Quicklime Cloud', key: 'W' },
-  bone_splinter: { icon: '🦴', name: 'Bone Splinter', key: 'E' },
+const SKILL_ICONS: Record<
+  HeroSkillId,
+  { icon: string; name: string; key: string }
+> = {
+  whirlwind: { icon: "⚔️", name: "Whirlwind", key: "Q" },
+  shield_charge: { icon: "🛡️", name: "Shield Charge", key: "W" },
+  iron_bulwark: { icon: "⚜️", name: "Iron Bulwark", key: "E" },
+  chain_lightning: { icon: "⚡", name: "Chain Lightning", key: "Q" },
+  frost_nova: { icon: "❄️", name: "Frost Nova", key: "W" },
+  teleport: { icon: "🌀", name: "Teleport", key: "E" },
+  barbed_volley: { icon: "🏹", name: "Barbed Volley", key: "Q" },
+  weir_snares: { icon: "🕸️", name: "Weir Snares", key: "W" },
+  gale_pin: { icon: "💨", name: "Gale Pin", key: "E" },
+  grave_chill: { icon: "💀", name: "Grave Chill", key: "Q" },
+  quicklime_cloud: { icon: "☠️", name: "Quicklime Cloud", key: "W" },
+  bone_splinter: { icon: "🦴", name: "Bone Splinter", key: "E" },
 };
 
 function getHeroSkills(): HeroSkillId[] {
   if (!sim.hero) return [];
-  if (sim.hero.cls === Cls.Mage) return ['chain_lightning', 'frost_nova', 'teleport'];
-  if (sim.hero.cls === 2) return ['barbed_volley', 'weir_snares', 'gale_pin'];
-  if (sim.hero.cls === 3) return ['grave_chill', 'quicklime_cloud', 'bone_splinter'];
-  return ['whirlwind', 'shield_charge', 'iron_bulwark'];
+  if (sim.hero.cls === Cls.Mage)
+    return ["chain_lightning", "frost_nova", "teleport"];
+  if (sim.hero.cls === 2) return ["barbed_volley", "weir_snares", "gale_pin"];
+  if (sim.hero.cls === 3)
+    return ["grave_chill", "quicklime_cloud", "bone_splinter"];
+  return ["whirlwind", "shield_charge", "iron_bulwark"];
 }
 
 function updateActiveSkillUI(): void {
-  const rmbIcon = document.getElementById('icon-rmb');
-  const rmbHotkey = document.getElementById('skill-hotkey-label');
+  const rmbIcon = document.getElementById("icon-rmb");
+  const rmbHotkey = document.getElementById("skill-hotkey-label");
   if (activeRmbSkill && SKILL_ICONS[activeRmbSkill]) {
     const meta = SKILL_ICONS[activeRmbSkill];
     if (rmbIcon) rmbIcon.textContent = meta.icon;
     if (rmbHotkey) rmbHotkey.textContent = `${meta.name} (RMB)`;
   } else if (activeRmbSpell !== null) {
-    if (rmbIcon) rmbIcon.textContent = '✨';
-    if (rmbHotkey) rmbHotkey.textContent = `${SPELLS[activeRmbSpell].name} (RMB)`;
+    if (rmbIcon) rmbIcon.textContent = "✨";
+    if (rmbHotkey)
+      rmbHotkey.textContent = `${SPELLS[activeRmbSpell].name} (RMB)`;
   }
 }
 
@@ -384,18 +610,32 @@ function triggerHeroSkill(idx: number): void {
   const [lpx, lpy] = inputController.getLastPointerPos();
   const [wx, wy] = renderer.toTile(lpx, lpy);
   const targetFoe = pickUnit(sim.count, posEnemy, lpx, lpy, PICK);
-  queue({ type: 'hero', op: 'skill', skill, x: wx, y: wy, target: targetFoe >= 0 ? targetFoe : undefined });
+  queue({
+    type: "hero",
+    op: "skill",
+    skill,
+    x: wx,
+    y: wy,
+    target: targetFoe >= 0 ? targetFoe : undefined,
+  });
   updateActiveSkillUI();
 }
 const DEFAULT_SLOTS = [0, 1, 4, 7, 9, 19, 11, 15, 17]; // Fire Bolt, Fireball, Frost Bolt, Healing, Lightning, Blessing, Haste, Stone Curse, Poison Cloud
 /** A quick slot holds a spell id (0..23), an item (100 + item id) or -1 for empty. */
 const ITEM_BASE = 100;
-const validSlot = (v: unknown): boolean => Number.isInteger(v) && (v as number) >= -1 && ((v as number) < SPELLS.length || ((v as number) >= ITEM_BASE && getItemDef((v as number) - ITEM_BASE) !== undefined));
+const validSlot = (v: unknown): boolean =>
+  Number.isInteger(v) &&
+  (v as number) >= -1 &&
+  ((v as number) < SPELLS.length ||
+    ((v as number) >= ITEM_BASE &&
+      getItemDef((v as number) - ITEM_BASE) !== undefined));
 let slots: number[] = [...DEFAULT_SLOTS];
 let savedSlots = false; // slots the player has already arranged (kept across games)
-let aimView: View['aim'] = null;
+let aimView: View["aim"] = null;
 try {
-  const raw = JSON.parse(localStorage.getItem('thornvael.slots') ?? 'null') as unknown;
+  const raw = JSON.parse(
+    localStorage.getItem("thornvael.slots") ?? "null",
+  ) as unknown;
   if (Array.isArray(raw) && raw.length === 9 && raw.every(validSlot)) {
     slots = raw as number[];
     savedSlots = true;
@@ -405,25 +645,35 @@ try {
 }
 
 let missionAct = 1;
-const renderer = new Renderer($('game') as HTMLCanvasElement, map);
-const ACT_TO_BIOME = ['forest', 'desert', 'highlands', 'volcanic'] as const;
-let currentBiomeKey = 'forest';
+const renderer = new Renderer($("game") as HTMLCanvasElement, map);
+const ACT_TO_BIOME = ["forest", "desert", "highlands", "volcanic"] as const;
+let currentBiomeKey = "forest";
 if (campaign && campaignId) {
   try {
     const cNode = nodeOf(campaign, campaignId);
     missionAct = cNode.act ?? 1;
     setMercAct(missionAct);
     if (!isTownNode) {
-      const idx = (campaign.nodes as { kind?: string; act?: number; id: string }[]).filter((n) => n.kind === 'mission' && n.act === missionAct).findIndex((n) => n.id === campaignId);
-      void regionEnterLine(missionAct, Math.max(0, idx)).then((l) => { if (l) setTimeout(() => toast(l), 4000); });
+      const idx = (
+        campaign.nodes as { kind?: string; act?: number; id: string }[]
+      )
+        .filter((n) => n.kind === "mission" && n.act === missionAct)
+        .findIndex((n) => n.id === campaignId);
+      void regionEnterLine(missionAct, Math.max(0, idx)).then((l) => {
+        if (l) setTimeout(() => toast(l), 4000);
+      });
     }
     renderer.setBiome(cNode.act ?? 1);
-    currentBiomeKey = ACT_TO_BIOME[Math.max(0, Math.min(3, (cNode.act ?? 1) - 1))] ?? 'forest';
+    currentBiomeKey =
+      ACT_TO_BIOME[Math.max(0, Math.min(3, (cNode.act ?? 1) - 1))] ?? "forest";
     setMusicAct(cNode.act ?? 1);
     setAmbienceAct(cNode.act ?? 1, isTownNode);
     if (isTownNode) {
-      const hubStage = getHubEvolutionStage(campaignId, crec?.progress.completed ?? []);
-      const gameCanvas = $('game') as HTMLCanvasElement | null;
+      const hubStage = getHubEvolutionStage(
+        campaignId,
+        crec?.progress.completed ?? [],
+      );
+      const gameCanvas = $("game") as HTMLCanvasElement | null;
       if (gameCanvas?.style) {
         gameCanvas.style.filter = hubStage.visualFilter;
       }
@@ -433,69 +683,92 @@ if (campaign && campaignId) {
       }
     }
   } catch {}
-} else if (params.has('act')) {
-  const a = Number(params.get('act'));
+} else if (params.has("act")) {
+  const a = Number(params.get("act"));
   if (a >= 1 && a <= 4) {
     renderer.setBiome(a);
-    currentBiomeKey = ACT_TO_BIOME[a - 1] ?? 'forest';
+    currentBiomeKey = ACT_TO_BIOME[a - 1] ?? "forest";
     setMusicAct(a);
     setAmbienceAct(a);
   }
 } else if (loadedMission) {
-  const detectedBiome = detectBiomeFromMap(loadedMission.doc.name || '', map.terrain);
+  const detectedBiome = detectBiomeFromMap(
+    loadedMission.doc.name || "",
+    map.terrain,
+  );
   currentBiomeKey = detectedBiome;
   renderer.setBiome(detectedBiome);
 }
 // A mission whose regions declare the volcanic biome gets the ash ground whatever the campaign act says.
-if (loadedMission?.doc.regions?.some((r) => r.biome === 'volcanic')) currentBiomeKey = 'volcanic';
+if (loadedMission?.doc.regions?.some((r) => r.biome === "volcanic"))
+  currentBiomeKey = "volcanic";
 if (loadedMission?.doc.regions?.length && !expeditionSeed && !skirmishSeed) {
-  const { setTerrainTheme } = await import('./terrain');
-  await setTerrainTheme(currentBiomeKey, missionSeed, loadedMission.doc.regions);
+  const { setTerrainTheme } = await import("./terrain");
+  await setTerrainTheme(
+    currentBiomeKey,
+    missionSeed,
+    loadedMission.doc.regions,
+  );
 }
 renderer.setRegionContext({
   biome: currentBiomeKey,
   ...(loadedMission?.doc.name ? { region: loadedMission.doc.name } : {}),
 });
-const cameraController = new CameraController({ viewW: renderer.viewW, viewH: renderer.viewH, zoom: renderer.zoom, camX: renderer.camX, camY: renderer.camY });
+const cameraController = new CameraController({
+  viewW: renderer.viewW,
+  viewH: renderer.viewH,
+  zoom: renderer.zoom,
+  camX: renderer.camX,
+  camY: renderer.camY,
+});
 const preferences = readPreferences();
 // A saved manual choice always wins; otherwise the hardware, form factor and
 // network decide the starting quality (YouTube-style auto).
 let qualityUserOverride = false;
 try {
-  qualityUserOverride = localStorage.getItem('thornvael.quality') !== null;
+  qualityUserOverride = localStorage.getItem("thornvael.quality") !== null;
 } catch {
   // storage may be blocked
 }
 const deviceProfile = getDeviceProfile();
-const initialQuality = qualityUserOverride ? preferences.quality : pickInitialQuality(deviceProfile);
+const initialQuality = qualityUserOverride
+  ? preferences.quality
+  : pickInitialQuality(deviceProfile);
 renderer.quality = initialQuality;
 console.info(
-  '[quality]',
+  "[quality]",
   `auto=${!qualityUserOverride} tier=${initialQuality} device=${deviceProfile.form}/${deviceProfile.os} gpu=${deviceProfile.gpu} network=${deviceProfile.network}`,
-  deviceProfile.reasons.join('; '),
+  deviceProfile.reasons.join("; "),
 );
 renderer.setWeatherEnabled(preferences.weather);
 renderer.setAtmosphereRegions(loadedMission?.doc.regions);
-let autoRecenter = localStorage.getItem('thornvael.autoRecenter') === 'true';
+let autoRecenter = localStorage.getItem("thornvael.autoRecenter") === "true";
 
 // --- helpers ---
 const alive = (i: number): boolean => sim.cb.hp[i] > 0;
 const px = (s: Sim, u: number): number => s.x[u] / FP;
 const py = (s: Sim, u: number): number => s.y[u] / FP;
 let cameraFollow = true;
-const posMine = (i: number): [number, number] | null => (sim.team[i] === 0 && alive(i) ? renderer.unitScreen(i) : null);
-const posEnemy = (i: number): [number, number] | null => (sim.team[i] !== 0 && alive(i) ? renderer.unitScreen(i) : null);
-const posAny = (i: number): [number, number] | null => (alive(i) ? renderer.unitScreen(i) : null);
+const posMine = (i: number): [number, number] | null =>
+  sim.team[i] === 0 && alive(i) ? renderer.unitScreen(i) : null;
+const posEnemy = (i: number): [number, number] | null =>
+  sim.team[i] !== 0 && alive(i) ? renderer.unitScreen(i) : null;
+const posAny = (i: number): [number, number] | null =>
+  alive(i) ? renderer.unitScreen(i) : null;
 const PICK = 24; // screen pixels, so a touch target is 48 px
-const selectedIds = (): number[] => [...selected].filter((i) => alive(i) && sim.team[i] === 0).sort((a, b) => a - b);
+const selectedIds = (): number[] =>
+  [...selected]
+    .filter((i) => alive(i) && sim.team[i] === 0)
+    .sort((a, b) => a - b);
 const forced = (): number => (mods.alt ? 1 : mods.ctrl ? 2 : forceState);
 
 // --- intents ---
 const rec = new GestureRecognizer({
   boxMode: () => boxMode,
   additive: () => addMode,
-  aimMode: () => armed === 'spell',
-  dragSteer: () => inputController.getControlMode() === 'wasd' && !boxMode && armed === null,
+  aimMode: () => armed === "spell",
+  dragSteer: () =>
+    inputController.getControlMode() === "wasd" && !boxMode && armed === null,
 });
 const d2Controller = new D2InteractionController();
 
@@ -508,7 +781,8 @@ function findEnemyNearFacing(sim: Sim, heroId: number, facing: number): number {
   let best = -1;
   let bestD = reach2;
   for (let i = 0; i < sim.count; i++) {
-    if (sim.team[i] === sim.team[heroId] || sim.cb.hp[i] <= 0 || sim.hidden[i]) continue;
+    if (sim.team[i] === sim.team[heroId] || sim.cb.hp[i] <= 0 || sim.hidden[i])
+      continue;
     const dx = sim.x[i] - hx;
     const dy = sim.y[i] - hy;
     const dist2 = dx * dx + dy * dy;
@@ -547,30 +821,36 @@ function execute(kind: ArmKind, sx: number, sy: number): boolean {
   const [x, y] = renderer.toTile(sx, sy);
   const enemy = pickUnit(sim.count, posEnemy, sx, sy, PICK);
   switch (kind) {
-    case 'move':
-      queue({ type: 'move', ids, x, y, loose: looseMode });
-      playMercVoiceBark(ids, 'order');
+    case "move":
+      queue({ type: "move", ids, x, y, loose: looseMode });
+      playMercVoiceBark(ids, "order");
       break;
-    case 'attack': {
-      const t = forced() === 2 ? pickUnit(sim.count, posAny, sx, sy, PICK) : enemy;
-      queue(t >= 0 ? { type: 'order', order: 'attack', ids, target: t } : { type: 'order', order: 'attack', ids, x, y });
-      playMercVoiceBark(ids, t >= 0 ? 'combat' : 'order');
+    case "attack": {
+      const t =
+        forced() === 2 ? pickUnit(sim.count, posAny, sx, sy, PICK) : enemy;
+      queue(
+        t >= 0
+          ? { type: "order", order: "attack", ids, target: t }
+          : { type: "order", order: "attack", ids, x, y },
+      );
+      playMercVoiceBark(ids, t >= 0 ? "combat" : "order");
       break;
     }
-    case 'guard':
-      queue({ type: 'order', order: 'guard', ids, x, y });
+    case "guard":
+      queue({ type: "order", order: "guard", ids, x, y });
       break;
-    case 'defend': {
+    case "defend": {
       const w = pickUnit(sim.count, posMine, sx, sy, PICK);
       if (w < 0) return false;
-      queue({ type: 'order', order: 'defend', ids, target: w });
+      queue({ type: "order", order: "defend", ids, target: w });
       break;
     }
-    case 'spell':
+    case "spell":
       return castAt(armedSpell, sx, sy, PICK);
-    case 'pickup':
-      if (nearestLoot(sim, Math.round(x * FP), Math.round(y * FP), 2 * FP) < 0) return false;
-      queue({ type: 'order', order: 'pickup', ids, x, y });
+    case "pickup":
+      if (nearestLoot(sim, Math.round(x * FP), Math.round(y * FP), 2 * FP) < 0)
+        return false;
+      queue({ type: "order", order: "pickup", ids, x, y });
       break;
   }
   notePing(sx, sy);
@@ -578,14 +858,28 @@ function execute(kind: ArmKind, sx: number, sy: number): boolean {
 }
 
 const casters = (sid: number): number[] => {
-  const who = selectedIds().filter((i) => maskHas(sim.cb.known[i], sim.cb.knownHi, i * KNOWN_HI, sid));
+  const who = selectedIds().filter((i) =>
+    maskHas(sim.cb.known[i], sim.cb.knownHi, i * KNOWN_HI, sid),
+  );
   // WASD mode drives the hero without selecting him, so the right button casts as him.
-  if (who.length === 0 && inputController.getControlMode() === 'wasd' && sim.hero && alive(sim.hero.id) && heroKnows(sid)) return [sim.hero.id];
+  if (
+    who.length === 0 &&
+    inputController.getControlMode() === "wasd" &&
+    sim.hero &&
+    alive(sim.hero.id) &&
+    heroKnows(sid)
+  )
+    return [sim.hero.id];
   return who;
 };
 
 /** The unit (or body) a spell would take as its target at a screen point, or -1. */
-function spellTargetAt(sid: number, sx: number, sy: number, snap: number): number {
+function spellTargetAt(
+  sid: number,
+  sx: number,
+  sy: number,
+  snap: number,
+): number {
   const who = casters(sid);
   if (who.length === 0) return -1;
   switch (SPELLS[sid].tk) {
@@ -595,7 +889,16 @@ function spellTargetAt(sid: number, sx: number, sy: number, snap: number): numbe
     case Tk.Ally:
       return pickUnit(sim.count, posMine, sx, sy, snap);
     case Tk.Corpse:
-      return pickUnit(sim.count, (i) => (validTarget(sim, who[0], sid, i) ? renderer.pointScreen(sim.x[i], sim.y[i]) : null), sx, sy, snap);
+      return pickUnit(
+        sim.count,
+        (i) =>
+          validTarget(sim, who[0], sid, i)
+            ? renderer.pointScreen(sim.x[i], sim.y[i])
+            : null,
+        sx,
+        sy,
+        snap,
+      );
     default:
       return -1;
   }
@@ -609,8 +912,10 @@ function castAt(sid: number, sx: number, sy: number, snap: number): boolean {
     return false;
   }
   if (who.every((i) => sim.cb.mana[i] < SPELLS[sid].cost)) {
-    try { playNotEnoughMana(); } catch {}
-    toast('⚠️ Not enough mana!');
+    try {
+      playNotEnoughMana();
+    } catch {}
+    toast("⚠️ Not enough mana!");
     return false;
   }
   const tk = SPELLS[sid].tk;
@@ -620,17 +925,39 @@ function castAt(sid: number, sx: number, sy: number, snap: number): boolean {
     toast(`${SPELLS[sid].name}: point at a target`);
     return false;
   }
-  queue({ type: 'order', order: 'cast', ids: who, spell: sid, target: target >= 0 ? target : undefined, x, y });
+  queue({
+    type: "order",
+    order: "cast",
+    ids: who,
+    spell: sid,
+    target: target >= 0 ? target : undefined,
+    x,
+    y,
+  });
   notePing(sx, sy);
   return true;
 }
 
 /** Reticle data for the renderer. `cancel` marks the touch cancel zone. */
-function aimInfo(sid: number, sx: number, sy: number, cancel = false): View['aim'] {
+function aimInfo(
+  sid: number,
+  sx: number,
+  sy: number,
+  cancel = false,
+): View["aim"] {
   const sp = SPELLS[sid];
   const target = spellTargetAt(sid, sx, sy, 30);
-  const ok = !cancel && (sp.tk === Tk.Ground || sp.tk === Tk.Self || target >= 0) && casters(sid).length > 0;
-  return { x: sx, y: sy, r: sp.tk === Tk.Ground ? sp.radius * TILE * renderer.zoom : 0, ok, target };
+  const ok =
+    !cancel &&
+    (sp.tk === Tk.Ground || sp.tk === Tk.Self || target >= 0) &&
+    casters(sid).length > 0;
+  return {
+    x: sx,
+    y: sy,
+    r: sp.tk === Tk.Ground ? sp.radius * TILE * renderer.zoom : 0,
+    ok,
+    target,
+  };
 }
 
 function spellBanner(sid: number): string {
@@ -647,22 +974,25 @@ function armSpell(sid: number): void {
     return;
   }
   if (who.every((i) => sim.cb.mana[i] < SPELLS[sid].cost)) {
-    try { playNotEnoughMana(); } catch {}
-    toast('⚠️ Not enough mana!');
+    try {
+      playNotEnoughMana();
+    } catch {}
+    toast("⚠️ Not enough mana!");
     return;
   }
   curSpell = sid;
   if (SPELLS[sid].tk === Tk.Self) {
-    queue({ type: 'order', order: 'cast', ids: who, spell: sid });
+    queue({ type: "order", order: "cast", ids: who, spell: sid });
     blip();
     arm(null);
     return;
   }
   armedSpell = sid;
-  arm('spell');
+  arm("spell");
 }
 
-const itemCount = (id: number): number => sim.hero?.inv.find((s) => s.item === id)?.n ?? 0;
+const itemCount = (id: number): number =>
+  sim.hero?.inv.find((s) => s.item === id)?.n ?? 0;
 
 /** Use an item from the quick row: potions drink, scrolls are read, gear is put on. */
 function useItemSlot(id: number): void {
@@ -675,7 +1005,7 @@ function useItemSlot(id: number): void {
     toast(S.hero.noItem);
     return;
   }
-  queue({ type: 'hero', op: 'use', item: id });
+  queue({ type: "hero", op: "use", item: id });
 }
 
 function getBeltPotions() {
@@ -687,9 +1017,22 @@ const hudController = new HudController({
   isOutcome: () => Boolean(outcome),
   toast: (m) => toast(m),
   useItemSlot: (id) => useItemSlot(id),
-  playSfx: (name, bus) => play(name === 'potion_drink' ? pickPotionDrink() : name, bus),
-  addFloater: (text, x, y, color) => renderer.feel.addDamageFloater(text, x, y, color, true, true, performance.now()),
-  toggleHeroUi: () => { heroUi.toggle(); blip(); },
+  playSfx: (name, bus) =>
+    play(name === "potion_drink" ? pickPotionDrink() : name, bus),
+  addFloater: (text, x, y, color) =>
+    renderer.feel.addDamageFloater(
+      text,
+      x,
+      y,
+      color,
+      true,
+      true,
+      performance.now(),
+    ),
+  toggleHeroUi: () => {
+    heroUi.toggle();
+    blip();
+  },
   openSpellbook: () => openBook(-1),
   getCurSpell: () => curSpell,
   getQuickSlots: () => slots,
@@ -707,7 +1050,9 @@ const campaignLifecycle = createCampaignLifecycle({
   getCampaign: () => campaign,
   getCampaignId: () => campaignId,
   getCrec: () => crec,
-  setCrec: (next) => { crec = next; },
+  setCrec: (next) => {
+    crec = next;
+  },
   getActiveChar: () => activeChar,
   getLoadedMission: () => loadedMission,
   getMissionName: () => missionName,
@@ -715,7 +1060,9 @@ const campaignLifecycle = createCampaignLifecycle({
   getSlots: () => slots,
   alive,
   army,
-  setUserPause: (v) => { userPause = v; },
+  setUserPause: (v) => {
+    userPause = v;
+  },
   centerCamera: (tx: number, ty: number) => {
     cameraFollow = true;
     renderer.centerOn(tx, ty);
@@ -731,10 +1078,19 @@ const campaignLifecycle = createCampaignLifecycle({
   closeTownUi: () => townUi.close(),
   persistChar,
   saveRecord: () => saveRecord(),
-  suppressAutosave: () => { autosaveSuppressed = true; },
+  suppressAutosave: () => {
+    autosaveSuppressed = true;
+  },
 });
 
-const { castTownPortal, triggerWaypointTravel, transitionToZone, saveAndExit, endNode, toMap } = campaignLifecycle;
+const {
+  castTownPortal,
+  triggerWaypointTravel,
+  transitionToZone,
+  saveAndExit,
+  endNode,
+  toMap,
+} = campaignLifecycle;
 
 // --- classic ARPG Style Ground Loot Overlay ---
 const lootOverlay = new LootOverlayManager();
@@ -769,7 +1125,7 @@ function orderPickupLoot(code: number): void {
   const wx = lx / FP;
   const wy = ly / FP;
   const pt = renderer.pointScreen(lx, ly);
-  queue({ type: 'order', order: 'pickup', ids, x: wx, y: wy });
+  queue({ type: "order", order: "pickup", ids, x: wx, y: wy });
   if (pt) notePing(pt[0], pt[1]);
   blip();
 }
@@ -786,26 +1142,26 @@ function updateLootOverlay(now: number): void {
 }
 
 function toggleMinimap(): void {
-  const miniEl = document.getElementById('minimap');
+  const miniEl = document.getElementById("minimap");
   if (!miniEl) return;
-  const isLarge = miniEl.classList.toggle('large');
-  const btnToggle = document.getElementById('btn-minimap-toggle');
+  const isLarge = miniEl.classList.toggle("large");
+  const btnToggle = document.getElementById("btn-minimap-toggle");
   if (btnToggle) {
-    btnToggle.textContent = isLarge ? '⤡' : '⤢';
-    tipOn(btnToggle, isLarge ? 'Minimize Minimap [M]' : 'Enlarge Minimap [M]');
-    btnToggle.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+    btnToggle.textContent = isLarge ? "⤡" : "⤢";
+    tipOn(btnToggle, isLarge ? "Minimize Minimap [M]" : "Enlarge Minimap [M]");
+    btnToggle.setAttribute("aria-pressed", isLarge ? "true" : "false");
   }
 }
 
-function closeCompetingModals(except?: 'hero' | 'spellbook' | 'quest'): void {
-  if (except !== 'hero' && heroUi.isOpen) heroUi.close();
-  if (except !== 'spellbook') {
+function closeCompetingModals(except?: "hero" | "spellbook" | "quest"): void {
+  if (except !== "hero" && heroUi.isOpen) heroUi.close();
+  if (except !== "spellbook") {
     if (spellbookUi?.isOpen) spellbookUi.close();
     if (!bookEl.hidden) closeBook();
   }
-  if (except !== 'quest') {
+  if (except !== "quest") {
     if (missionUi?.isJournalOpen()) missionUi.closeJournal();
-    const qm = document.getElementById('quest-modal');
+    const qm = document.getElementById("quest-modal");
     if (qm) qm.hidden = true;
   }
   if (townUi.open) townUi.close();
@@ -815,50 +1171,56 @@ function closeCompetingModals(except?: 'hero' | 'spellbook' | 'quest'): void {
 function toggleQuestLog(): void {
   if (missionUi) {
     const opening = !missionUi.isJournalOpen();
-    if (opening) closeCompetingModals('quest');
+    if (opening) closeCompetingModals("quest");
     missionUi.toggleJournal(sim);
     return;
   }
-  const qm = document.getElementById('quest-modal');
+  const qm = document.getElementById("quest-modal");
   if (!qm) return;
   if (!qm.hidden) {
     qm.hidden = true;
     return;
   }
-  closeCompetingModals('quest');
-  const title = loadedMission?.doc.name || (campaign && campaignId ? campaign.nodes.find((n) => n.id === campaignId)?.title : null) || 'Adventure';
-  const titleEl = document.getElementById('quest-title');
+  closeCompetingModals("quest");
+  const title =
+    loadedMission?.doc.name ||
+    (campaign && campaignId
+      ? campaign.nodes.find((n) => n.id === campaignId)?.title
+      : null) ||
+    "Adventure";
+  const titleEl = document.getElementById("quest-title");
   if (titleEl) titleEl.textContent = title;
 
-  let desc = '';
-  if (loadedMission?.doc.text['body']) desc = loadedMission.doc.text['body'];
-  else if (loadedMission?.doc.text['briefing']) desc = loadedMission.doc.text['briefing'];
-  else desc = 'Slay all foes and bring peace to the realm.';
-  const descEl = document.getElementById('quest-desc');
+  let desc = "";
+  if (loadedMission?.doc.text["body"]) desc = loadedMission.doc.text["body"];
+  else if (loadedMission?.doc.text["briefing"])
+    desc = loadedMission.doc.text["briefing"];
+  else desc = "Slay all foes and bring peace to the realm.";
+  const descEl = document.getElementById("quest-desc");
   if (descEl) descEl.textContent = desc;
 
-  const goalsList = document.getElementById('quest-goals');
+  const goalsList = document.getElementById("quest-goals");
   if (goalsList) {
     goalsList.replaceChildren();
     if (loadedMission?.doc) {
       const st = sim.script?.st;
       let anyGoals = false;
       for (let i = 0; loadedMission.doc.text[`obj.${i}`] !== undefined; i++) {
-        const li = document.createElement('li');
+        const li = document.createElement("li");
         const text = loadedMission.doc.text[`obj.${i}`];
         const isDone = st && st.sub[i] === 2;
-        li.textContent = `${isDone ? '✓ ' : '⚔️ '} ${text}`;
-        li.className = isDone ? 'goal-done' : 'goal-active';
+        li.textContent = `${isDone ? "✓ " : "⚔️ "} ${text}`;
+        li.className = isDone ? "goal-done" : "goal-active";
         goalsList.append(li);
         anyGoals = true;
       }
       if (!anyGoals) {
-        const li = document.createElement('li');
+        const li = document.createElement("li");
         li.textContent = `⚔️ Enemies remaining: ${sim.cb.alive[1]}`;
         goalsList.append(li);
       }
     } else {
-      const li = document.createElement('li');
+      const li = document.createElement("li");
       li.textContent = `⚔️ Enemies remaining: ${sim.cb.alive[1]}`;
       goalsList.append(li);
     }
@@ -871,17 +1233,21 @@ function togglePauseMenu(): void {
   if (pauseMenu && pauseMenu.isOpen) {
     pauseMenu.close();
     userPause = false;
-    $('btn-pause').classList.remove('on');
+    $("btn-pause").classList.remove("on");
   } else if (pauseMenu) {
     userPause = true;
-    $('btn-pause').classList.add('on');
+    $("btn-pause").classList.add("on");
     pauseMenu.open();
     blip();
   }
 }
 
 let tipStore: Storage | null = null;
-try { tipStore = localStorage; } catch { /* private mode */ }
+try {
+  tipStore = localStorage;
+} catch {
+  /* private mode */
+}
 const tips = new Tips(tipStore);
 
 let lastHeroHp = 0;
@@ -890,109 +1256,191 @@ let lastFoes = 0;
 let lastHeroLevel = 0;
 let idleN = 0;
 let lastInputAt = Date.now();
-for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { lastInputAt = Date.now(); }, { passive: true });
+for (const ev of ["pointerdown", "keydown"])
+  window.addEventListener(
+    ev,
+    () => {
+      lastInputAt = Date.now();
+    },
+    { passive: true },
+  );
 function updateGothicHud(): void {
   const hp = Math.max(0, sim.cb.hp[0] ?? 0);
   const hpMax = Math.max(1, sim.cb.hpMax[0] ?? 1);
   const hpPct = Math.min(100, Math.max(0, (hp / hpMax) * 100));
-  if (combatMode && sim.cb.kind[0] === Kind.Hero && hp > 0 && hpPct < LOW_HP_TIP && tips.once('lowHp')) toast(S.firstTips.lowHp);
+  if (
+    combatMode &&
+    sim.cb.kind[0] === Kind.Hero &&
+    hp > 0 &&
+    hpPct < LOW_HP_TIP &&
+    tips.once("lowHp")
+  )
+    toast(S.firstTips.lowHp);
   if (combatMode && sim.cb.kind[0] === Kind.Hero && hp > 0) {
-    const bark = hpPct < 25 ? heroBark('low_hp', 20000) : hp < lastHeroHp ? heroBark('hurt', 12000) : null;
+    const bark =
+      hpPct < 25
+        ? heroBark("low_hp", 20000)
+        : hp < lastHeroHp
+          ? heroBark("hurt", 12000)
+          : null;
     if (bark) toast(`"${bark}"`);
     if (missionName && !isTownNode && lastHeroHp > 0) {
       const drop = (lastHeroHp - hp) / hpMax;
-      if (drop > 0.2 && Date.now() - lastBossLineAt > 25000) { lastBossLineAt = Date.now(); void bossLine(missionName, 'big_hit').then((l) => { if (l) toast(`"${l}"`); }); }
-      else if (hpPct < 40 && !bossEnraged) { bossEnraged = true; void bossLine(missionName, 'enrage').then((l) => { if (l) toast(`"${l}"`); }); }
+      if (drop > 0.2 && Date.now() - lastBossLineAt > 25000) {
+        lastBossLineAt = Date.now();
+        void bossLine(missionName, "big_hit").then((l) => {
+          if (l) toast(`"${l}"`);
+        });
+      } else if (hpPct < 40 && !bossEnraged) {
+        bossEnraged = true;
+        void bossLine(missionName, "enrage").then((l) => {
+          if (l) toast(`"${l}"`);
+        });
+      }
     }
   }
   lastHeroHp = hp;
   const hl = sim.hero?.level ?? 0;
-  if (lastHeroLevel && hl > lastHeroLevel) { const lb = heroBark('level_up', 0); if (lb) toast(`"${lb}"`); const pl = promotionLine(hl); if (pl) setTimeout(() => toast(pl), 1800); }
+  if (lastHeroLevel && hl > lastHeroLevel) {
+    const lb = heroBark("level_up", 0);
+    if (lb) toast(`"${lb}"`);
+    const pl = promotionLine(hl);
+    if (pl) setTimeout(() => toast(pl), 1800);
+  }
   lastHeroLevel = hl;
-  if (hl && Date.now() - lastInputAt > 45000) { lastInputAt = Date.now(); const ib = heroBark('idle', 0); if (ib) toast(`"${ib}"`); { const mi = mercBark('idle', missionAct, idleN + 7); if (mi && idleN % 2 === 1) setTimeout(() => toast(`"${mi}"`), 1200); } if (activeChar && idleN++ % 3 === 2) { const cb = classBanter(['warrior', 'mage', 'archer', 'necromancer'][activeChar.cls] ?? 'warrior', idleN); if (cb) setTimeout(() => toast(cb), 2500); } }
+  if (hl && Date.now() - lastInputAt > 45000) {
+    lastInputAt = Date.now();
+    const ib = heroBark("idle", 0);
+    if (ib) toast(`"${ib}"`);
+    {
+      const mi = mercBark("idle", missionAct, idleN + 7);
+      if (mi && idleN % 2 === 1) setTimeout(() => toast(`"${mi}"`), 1200);
+    }
+    if (activeChar && idleN++ % 3 === 2) {
+      const cb = classBanter(
+        ["warrior", "mage", "archer", "necromancer"][activeChar.cls] ??
+          "warrior",
+        idleN,
+      );
+      if (cb) setTimeout(() => toast(cb), 2500);
+    }
+  }
 
   const mana = Math.max(0, sim.cb.mana[0] ?? 0);
   const manaMax = Math.max(1, sim.cb.manaMax[0] ?? 1);
   const manaPct = Math.min(100, Math.max(0, (mana / manaMax) * 100));
 
-  const liquidHealth = document.getElementById('liquid-health');
+  const liquidHealth = document.getElementById("liquid-health");
   if (liquidHealth) liquidHealth.style.height = `${hpPct}%`;
-  const globeHpText = document.getElementById('globe-health-text');
+  const globeHpText = document.getElementById("globe-health-text");
   if (globeHpText) globeHpText.textContent = `${hp} / ${hpMax}`;
 
-  const liquidMana = document.getElementById('liquid-mana');
+  const liquidMana = document.getElementById("liquid-mana");
   if (liquidMana) liquidMana.style.height = `${manaPct}%`;
-  const globeManaText = document.getElementById('globe-mana-text');
+  const globeManaText = document.getElementById("globe-mana-text");
   if (globeManaText) globeManaText.textContent = `${mana} / ${manaMax}`;
 
   const belt = getBeltPotions();
-  const c1 = document.getElementById('belt-count-1');
+  const c1 = document.getElementById("belt-count-1");
   if (c1) {
     c1.textContent = String(belt.heal.count);
-    document.getElementById('belt-slot-1')?.classList.toggle('empty', belt.heal.count === 0);
+    document
+      .getElementById("belt-slot-1")
+      ?.classList.toggle("empty", belt.heal.count === 0);
   }
-  const c2 = document.getElementById('belt-count-2');
+  const c2 = document.getElementById("belt-count-2");
   if (c2) {
     c2.textContent = String(belt.mana.count);
-    document.getElementById('belt-slot-2')?.classList.toggle('empty', belt.mana.count === 0);
+    document
+      .getElementById("belt-slot-2")
+      ?.classList.toggle("empty", belt.mana.count === 0);
   }
-  const c3 = document.getElementById('belt-count-3');
+  const c3 = document.getElementById("belt-count-3");
   if (c3) {
     c3.textContent = String(belt.greater.count);
-    document.getElementById('belt-slot-3')?.classList.toggle('empty', belt.greater.count === 0);
+    document
+      .getElementById("belt-slot-3")
+      ?.classList.toggle("empty", belt.greater.count === 0);
   }
-  const c4 = document.getElementById('belt-count-4');
+  const c4 = document.getElementById("belt-count-4");
   if (c4) {
     c4.textContent = String(belt.buff.count);
-    document.getElementById('belt-slot-4')?.classList.toggle('empty', belt.buff.count === 0);
+    document
+      .getElementById("belt-slot-4")
+      ?.classList.toggle("empty", belt.buff.count === 0);
   }
 
   const sp = SPELLS[curSpell];
-  const rmbIcon = document.getElementById('icon-rmb');
-  const rmbHotkey = document.getElementById('skill-hotkey-label');
-  const slotRmb = document.getElementById('slot-rmb');
+  const rmbIcon = document.getElementById("icon-rmb");
+  const rmbHotkey = document.getElementById("skill-hotkey-label");
+  const slotRmb = document.getElementById("slot-rmb");
   if (rmbIcon && sp) {
-    const schoolIcons = ['✨', '🔥', '💧', '⚡', '🌿', '💀'];
-    rmbIcon.textContent = schoolIcons[sp.school] ?? '✨';
+    const schoolIcons = ["✨", "🔥", "💧", "⚡", "🌿", "💀"];
+    rmbIcon.textContent = schoolIcons[sp.school] ?? "✨";
     const slotIdx = slots.indexOf(curSpell);
-    if (rmbHotkey) rmbHotkey.textContent = slotIdx >= 0 ? `F${slotIdx + 4}` : `${sp.cost}M`;
+    if (rmbHotkey)
+      rmbHotkey.textContent = slotIdx >= 0 ? `F${slotIdx + 4}` : `${sp.cost}M`;
     if (slotRmb) tipOn(slotRmb, `${sp.name} [RMB]\nCost: ${sp.cost} MP`);
   }
 
   if (sim.hero) {
-    const heroImg = document.getElementById('hud-hero-img') as HTMLImageElement | null;
+    const heroImg = document.getElementById(
+      "hud-hero-img",
+    ) as HTMLImageElement | null;
     if (heroImg) {
-      const clsName = sim.hero.cls === 3 ? 'necromancer' : sim.hero.cls === 2 ? 'archer' : sim.hero.cls ? 'mage' : 'warrior';
-      const gen = sim.hero.female ? 'f' : 'm';
+      const clsName =
+        sim.hero.cls === 3
+          ? "necromancer"
+          : sim.hero.cls === 2
+            ? "archer"
+            : sim.hero.cls
+              ? "mage"
+              : "warrior";
+      const gen = sim.hero.female ? "f" : "m";
       const src = `${import.meta.env.BASE_URL}townart/portrait-${clsName}-${gen}.png`;
       if (!heroImg.src.endsWith(src)) heroImg.src = src;
     }
-    const heroLvl = document.getElementById('hud-hero-lvl');
+    const heroLvl = document.getElementById("hud-hero-lvl");
     if (heroLvl) {
       const lvl = Math.max(1, sim.hero.skill.reduce((a, b) => a + b, 0) - 2);
       heroLvl.textContent = `Lvl ${lvl}`;
     }
-    const heroName = document.getElementById('hud-hero-name');
+    const heroName = document.getElementById("hud-hero-name");
     if (heroName) {
-      heroName.textContent = sim.hero.cls === 3 ? 'Necromancer' : sim.hero.cls === 2 ? 'Archer' : sim.hero.cls ? 'Mage' : 'Warrior';
+      heroName.textContent =
+        sim.hero.cls === 3
+          ? "Necromancer"
+          : sim.hero.cls === 2
+            ? "Archer"
+            : sim.hero.cls
+              ? "Mage"
+              : "Warrior";
     }
   }
 
-  const runBtn = document.getElementById('btn-run');
+  const runBtn = document.getElementById("btn-run");
   if (runBtn && sim.hero) {
     const on = sim.hero.running === true;
-    const pct = Math.round(((sim.hero.stamina ?? staminaMax(sim.hero.attr[0])) * 100) / staminaMax(sim.hero.attr[0]));
-    runBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    runBtn.classList.toggle('on', on);
-    const lbl = document.getElementById('run-label');
-    if (lbl) lbl.textContent = on ? `Run ${pct}%` : pct < 100 ? `Walk ${pct}%` : 'Walk';
+    const pct = Math.round(
+      ((sim.hero.stamina ?? staminaMax(sim.hero.attr[0])) * 100) /
+        staminaMax(sim.hero.attr[0]),
+    );
+    runBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    runBtn.classList.toggle("on", on);
+    const lbl = document.getElementById("run-label");
+    if (lbl)
+      lbl.textContent = on
+        ? `Run ${pct}%`
+        : pct < 100
+          ? `Walk ${pct}%`
+          : "Walk";
   }
 
   defaultRmb();
-  const pinBtn = document.getElementById('btn-pinnacle');
+  const pinBtn = document.getElementById("btn-pinnacle");
   if (pinBtn) pinBtn.hidden = sim.hero?.pinnacle !== true;
 
-  const statsEl = document.getElementById('stats');
+  const statsEl = document.getElementById("stats");
   if (statsEl) {
     statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}  Foes: ${sim.cb.alive[1] ?? 0}`;
   }
@@ -1000,7 +1448,7 @@ function updateGothicHud(): void {
 
 function toggleRun(): void {
   if (!sim.hero) return;
-  queue({ type: 'hero', op: 'run', on: sim.hero.running !== true });
+  queue({ type: "hero", op: "run", on: sim.hero.running !== true });
 }
 
 /** A caster starts with a known spell on the right button; a fighter with a skill. The hero may appear after the HUD is built. */
@@ -1019,10 +1467,14 @@ function initGothicHud(): void {
     if (slot) slot.onclick = () => drinkBelt(i);
   }
 
-  const decal = document.getElementById('hero-decal');
-  if (decal) decal.onclick = () => { heroUi.toggle(); blip(); };
+  const decal = document.getElementById("hero-decal");
+  if (decal)
+    decal.onclick = () => {
+      heroUi.toggle();
+      blip();
+    };
 
-  const slotRmb = document.getElementById('slot-rmb');
+  const slotRmb = document.getElementById("slot-rmb");
   if (slotRmb) {
     slotRmb.onclick = () => {
       const skills = getHeroSkills();
@@ -1038,40 +1490,56 @@ function initGothicHud(): void {
       toast(`RMB Skill: ${SKILL_ICONS[activeRmbSkill].name}`);
     };
   }
-  const slotLmb = document.getElementById('slot-lmb');
-  if (slotLmb) slotLmb.onclick = () => {
-    arm(null);
-    toast('Primary Attack / Move (LMB)');
-  };
+  const slotLmb = document.getElementById("slot-lmb");
+  if (slotLmb)
+    slotLmb.onclick = () => {
+      arm(null);
+      toast("Primary Attack / Move (LMB)");
+    };
 
-  const btnQuest = document.getElementById('btn-quest');
-  if (btnQuest) btnQuest.onclick = () => {
-    if (missionUi) missionUi.toggleObjectives();
-    else toggleQuestLog();
-  };
-  const btnInv = document.getElementById('btn-inv');
+  const btnQuest = document.getElementById("btn-quest");
+  if (btnQuest)
+    btnQuest.onclick = () => {
+      if (missionUi) missionUi.toggleObjectives();
+      else toggleQuestLog();
+    };
+  const btnInv = document.getElementById("btn-inv");
   if (btnInv) btnInv.onclick = () => heroUi.toggleInventory();
-  const btnSpells = document.getElementById('btn-spells-hud');
+  const btnSpells = document.getElementById("btn-spells-hud");
   if (btnSpells) btnSpells.onclick = () => openBook(-1);
-  const btnChar = document.getElementById('btn-char');
+  const btnChar = document.getElementById("btn-char");
   if (btnChar) btnChar.onclick = () => heroUi.toggleStats();
-  const btnAlt = document.getElementById('btn-alt-loot');
+  const btnAlt = document.getElementById("btn-alt-loot");
   if (btnAlt) btnAlt.onclick = toggleLootMode;
-  const btnMenu = document.getElementById('btn-menu');
+  const btnMenu = document.getElementById("btn-menu");
   if (btnMenu) btnMenu.onclick = togglePauseMenu;
-  const btnRun = document.getElementById('btn-run');
+  const btnRun = document.getElementById("btn-run");
   if (btnRun) btnRun.onclick = toggleRun;
-  const btnPin = document.getElementById('btn-pinnacle');
-  if (btnPin) btnPin.onclick = () => { location.assign(`./?pinnacle=${(sim.rng.state >>> 1) || 1}&hero=${encodeURIComponent(params.get('hero') ?? 'warrior,m,hard')}`); };
+  const btnPin = document.getElementById("btn-pinnacle");
+  if (btnPin)
+    btnPin.onclick = () => {
+      location.assign(
+        `./?pinnacle=${sim.rng.state >>> 1 || 1}&hero=${encodeURIComponent(params.get("hero") ?? "warrior,m,hard")}`,
+      );
+    };
 
-  const questClose = document.getElementById('quest-close');
-  if (questClose) questClose.onclick = () => { const q = document.getElementById('quest-modal'); if (q) q.hidden = true; };
-  const questAll = document.getElementById('quest-all-missions');
+  const questClose = document.getElementById("quest-close");
+  if (questClose)
+    questClose.onclick = () => {
+      const q = document.getElementById("quest-modal");
+      if (q) q.hidden = true;
+    };
+  const questAll = document.getElementById("quest-all-missions");
   if (questAll) {
-    const isConnectedWorld = Boolean(loadedMission?.doc.zones && loadedMission.doc.zones.length > 1 && loadedMission.doc.waypoints?.length);
-    if (campaign) questAll.textContent = isConnectedWorld ? 'Waypoints' : S.shell.toMap;
+    const isConnectedWorld = Boolean(
+      loadedMission?.doc.zones &&
+      loadedMission.doc.zones.length > 1 &&
+      loadedMission.doc.waypoints?.length,
+    );
+    if (campaign)
+      questAll.textContent = isConnectedWorld ? "Waypoints" : S.shell.toMap;
     questAll.onclick = () => {
-      const q = document.getElementById('quest-modal');
+      const q = document.getElementById("quest-modal");
       if (q) q.hidden = true;
       if (isConnectedWorld) triggerWaypointTravel();
       else if (campaign) void toMap();
@@ -1097,7 +1565,7 @@ function toggleAuto(): void {
     return;
   }
   const on = who.every((i) => sim.cb.auto[i] === curSpell + 1);
-  queue({ type: 'autocast', ids: who, spell: on ? -1 : curSpell });
+  queue({ type: "autocast", ids: who, spell: on ? -1 : curSpell });
   toast(`${SPELLS[curSpell].name}: ${on ? S.autoOff : S.autoOn}`);
 }
 
@@ -1107,8 +1575,15 @@ const queuedAdvObjects = new WeakSet<object>();
 function findDestructibleProp(tx: number, ty: number): MapObject | null {
   for (const obj of map.objects) {
     if (obj.destroyed) continue;
-    if (obj.kind === PropKind.Barrel || obj.kind === PropKind.Urn || obj.kind === PropKind.Sarcophagus) {
-      if (Math.abs(tx - (obj.x + 0.5)) <= 0.85 && Math.abs(ty - (obj.y + 0.5)) <= 0.85) {
+    if (
+      obj.kind === PropKind.Barrel ||
+      obj.kind === PropKind.Urn ||
+      obj.kind === PropKind.Sarcophagus
+    ) {
+      if (
+        Math.abs(tx - (obj.x + 0.5)) <= 0.85 &&
+        Math.abs(ty - (obj.y + 0.5)) <= 0.85
+      ) {
         return obj;
       }
     }
@@ -1120,13 +1595,18 @@ function findDestructibleProp(tx: number, ty: number): MapObject | null {
 function smart(sx: number, sy: number): void {
   if (townTap(sx, sy)) return;
   const [wx, wy] = renderer.toTile(sx, sy);
-  const loot = nearestLoot(sim, Math.round(wx * FP), Math.round(wy * FP), 2.0 * FP);
+  const loot = nearestLoot(
+    sim,
+    Math.round(wx * FP),
+    Math.round(wy * FP),
+    2.0 * FP,
+  );
   if (loot >= 0) {
     if (sim.hero !== null && alive(sim.hero.id) && !selected.has(sim.hero.id)) {
       select([sim.hero.id], false);
     }
     if (selectedIds().length > 0) {
-      execute('pickup', sx, sy);
+      execute("pickup", sx, sy);
       return;
     }
   }
@@ -1135,13 +1615,22 @@ function smart(sx: number, sy: number): void {
     const ids = selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
     if (ids.length > 0) {
       const heroId = sim.hero ? sim.hero.id : 0;
-      const hDist = Math.hypot((sim.x[heroId] / FP) - (prop.x + 0.5), (sim.y[heroId] / FP) - (prop.y + 0.5));
+      const hDist = Math.hypot(
+        sim.x[heroId] / FP - (prop.x + 0.5),
+        sim.y[heroId] / FP - (prop.y + 0.5),
+      );
       if (hDist <= 2.0) {
-        queue({ type: 'smash_prop', x: prop.x, y: prop.y });
+        queue({ type: "smash_prop", x: prop.x, y: prop.y });
       } else {
         pendingSmashProp = prop;
-        queue({ type: 'move', ids, x: prop.x + 0.5, y: prop.y + 0.5, loose: true });
-        toast('Marching to break prop...');
+        queue({
+          type: "move",
+          ids,
+          x: prop.x + 0.5,
+          y: prop.y + 0.5,
+          loose: true,
+        });
+        toast("Marching to break prop...");
       }
       return;
     }
@@ -1149,38 +1638,70 @@ function smart(sx: number, sy: number): void {
   if (selectedIds().length === 0) return;
   const f = forced();
   const enemy = pickUnit(sim.count, posEnemy, sx, sy, PICK);
-  execute(f === 1 ? 'move' : f === 2 || enemy >= 0 ? 'attack' : 'move', sx, sy);
+  execute(f === 1 ? "move" : f === 2 || enemy >= 0 ? "attack" : "move", sx, sy);
 }
 
 function arm(kind: ArmKind | null): void {
   armed = kind;
-  const lit = kind === 'spell' ? 'cast' : kind;
-  for (const b of document.querySelectorAll<HTMLButtonElement>('#cmds button')) b.classList.toggle('on', b.dataset.ord === lit);
-  if (kind !== 'spell') aimView = null;
-  const banner = $('armed');
+  const lit = kind === "spell" ? "cast" : kind;
+  for (const b of document.querySelectorAll<HTMLButtonElement>("#cmds button"))
+    b.classList.toggle("on", b.dataset.ord === lit);
+  if (kind !== "spell") aimView = null;
+  const banner = $("armed");
   banner.hidden = kind === null;
-  if (kind) banner.textContent = kind === 'spell' ? spellBanner(armedSpell) : S.armed[kind];
-  canvas.style.cursor = kind ? 'crosshair' : '';
+  if (kind)
+    banner.textContent =
+      kind === "spell" ? spellBanner(armedSpell) : S.armed[kind];
+  canvas.style.cursor = kind ? "crosshair" : "";
 }
 
 let lastMercVoiceAt = 0;
 let mercVoiceSeq = 0;
-const ACT_MERC_BARK_IDS: Record<number, { warrior: string; archer: string; mage: string }> = {
-  1: { warrior: 'thornwick_levyman', archer: 'alder_poacher', mage: 'lantern_novice' },
-  2: { warrior: 'quarry_sapper', archer: 'cistern_acolyte', mage: 'tomb_notary' },
-  3: { warrior: 'oakhaven_marine', archer: 'harbor_arbalest', mage: 'storm_channeler' },
-  4: { warrior: 'ironcamp_halberdier', archer: 'penitent_flagellant', mage: 'ash_battlemage' },
+const ACT_MERC_BARK_IDS: Record<
+  number,
+  { warrior: string; archer: string; mage: string }
+> = {
+  1: {
+    warrior: "thornwick_levyman",
+    archer: "alder_poacher",
+    mage: "lantern_novice",
+  },
+  2: {
+    warrior: "quarry_sapper",
+    archer: "cistern_acolyte",
+    mage: "tomb_notary",
+  },
+  3: {
+    warrior: "oakhaven_marine",
+    archer: "harbor_arbalest",
+    mage: "storm_channeler",
+  },
+  4: {
+    warrior: "ironcamp_halberdier",
+    archer: "penitent_flagellant",
+    mage: "ash_battlemage",
+  },
 };
 
-function playMercVoiceBark(ids: readonly number[], category: 'select' | 'order' | 'combat'): void {
+function playMercVoiceBark(
+  ids: readonly number[],
+  category: "select" | "order" | "combat",
+): void {
   if (ids.length === 0) return;
-  if (townUi.open || !$('panel').hidden || missionUi?.isDialogueOpen()) return;
+  if (townUi.open || !$("panel").hidden || missionUi?.isDialogueOpen()) return;
   const now = performance.now();
   if (now - lastMercVoiceAt < 4500) return;
-  const mercId = ids.find((id) => alive(id) && sim.team[id] === 0 && sim.cb.kind[id] !== Kind.Hero);
+  const mercId = ids.find(
+    (id) => alive(id) && sim.team[id] === 0 && sim.cb.kind[id] !== Kind.Hero,
+  );
   if (mercId === undefined) return;
   const k = sim.cb.kind[mercId];
-  const role = k === Kind.Archer ? 'archer' : k === Kind.Mage || k === Kind.Imp ? 'mage' : 'warrior';
+  const role =
+    k === Kind.Archer
+      ? "archer"
+      : k === Kind.Mage || k === Kind.Imp
+        ? "mage"
+        : "warrior";
   const actPack = ACT_MERC_BARK_IDS[missionAct] ?? ACT_MERC_BARK_IDS[1];
   const arch = actPack[role];
   const idx = (mercVoiceSeq++ % 2) + 1;
@@ -1194,10 +1715,11 @@ function playMercVoiceBark(ids: readonly number[], category: 'select' | 'order' 
 function select(ids: number[], additive: boolean, toggleSingle = true): void {
   if (!additive) selected.clear();
   for (const id of ids) {
-    if (additive && toggleSingle && ids.length === 1 && selected.has(id)) selected.delete(id);
+    if (additive && toggleSingle && ids.length === 1 && selected.has(id))
+      selected.delete(id);
     else selected.add(id);
   }
-  playMercVoiceBark(ids, 'select');
+  playMercVoiceBark(ids, "select");
 }
 
 const dtap = new DoubleTap();
@@ -1205,8 +1727,8 @@ const dtap = new DoubleTap();
 function handle(intents: Intent[]): void {
   for (const it of intents) {
     switch (it.type) {
-      case 'click':
-      case 'tap': {
+      case "click":
+      case "tap": {
         if (inputController.isHoldShown()) break; // a press-and-hold only shows info
         if (armed) {
           if (execute(armed, it.x, it.y)) arm(null);
@@ -1214,20 +1736,39 @@ function handle(intents: Intent[]): void {
           break;
         }
         const hit = pickUnit(sim.count, posMine, it.x, it.y, PICK);
-        if (hit >= 0 && it.type === 'tap' && dtap.hit(performance.now(), it.x, it.y, hit)) {
+        if (
+          hit >= 0 &&
+          it.type === "tap" &&
+          dtap.hit(performance.now(), it.x, it.y, hit)
+        ) {
           // Double tap: every living unit of the same kind (the whole map, not just the screen)
-          select(unitsOfKind(sim.count, (i) => sim.cb.kind[i], (i) => sim.team[i] === 0 && alive(i) && !sim.hidden[i], sim.cb.kind[hit]), it.additive, false);
+          select(
+            unitsOfKind(
+              sim.count,
+              (i) => sim.cb.kind[i],
+              (i) => sim.team[i] === 0 && alive(i) && !sim.hidden[i],
+              sim.cb.kind[hit],
+            ),
+            it.additive,
+            false,
+          );
           toast(S.touch.sameKind);
           break;
         }
-        if (hit >= 0 && !(forced() === 2 && it.type === 'tap')) select([hit], it.additive);
+        if (hit >= 0 && !(forced() === 2 && it.type === "tap"))
+          select([hit], it.additive);
         else if (townTap(it.x, it.y)) break;
         else {
           const [wx, wy] = renderer.toTile(it.x, it.y);
-          const loot = nearestLoot(sim, Math.round(wx * FP), Math.round(wy * FP), 2.0 * FP);
+          const loot = nearestLoot(
+            sim,
+            Math.round(wx * FP),
+            Math.round(wy * FP),
+            2.0 * FP,
+          );
           if (loot >= 0) {
             smart(it.x, it.y);
-          } else if (it.type === 'tap') {
+          } else if (it.type === "tap") {
             smart(it.x, it.y);
           } else if (!it.additive) {
             selected.clear();
@@ -1235,30 +1776,49 @@ function handle(intents: Intent[]): void {
         }
         break;
       }
-      case 'move-to':
+      case "move-to":
         if (armed) arm(null);
-        else if (inputController.getControlMode() === 'wasd' && activeRmbSkill !== null && sim.hero && alive(sim.hero.id)) {
+        else if (
+          inputController.getControlMode() === "wasd" &&
+          activeRmbSkill !== null &&
+          sim.hero &&
+          alive(sim.hero.id)
+        ) {
           const [wx, wy] = renderer.toTile(it.x, it.y);
           const targetFoe = pickUnit(sim.count, posEnemy, it.x, it.y, PICK);
-          queue({ type: 'hero', op: 'skill', skill: activeRmbSkill, x: wx, y: wy, target: targetFoe >= 0 ? targetFoe : undefined });
-        } else if (inputController.getControlMode() === 'wasd' && activeRmbSpell !== null && casters(activeRmbSpell).length > 0) {
+          queue({
+            type: "hero",
+            op: "skill",
+            skill: activeRmbSkill,
+            x: wx,
+            y: wy,
+            target: targetFoe >= 0 ? targetFoe : undefined,
+          });
+        } else if (
+          inputController.getControlMode() === "wasd" &&
+          activeRmbSpell !== null &&
+          casters(activeRmbSpell).length > 0
+        ) {
           castAt(activeRmbSpell, it.x, it.y, PICK);
         } else {
           smart(it.x, it.y);
         }
         break;
-      case 'box-preview':
-        boxDrag = it.x0 === it.x1 && it.y0 === it.y1 ? null : { x0: it.x0, y0: it.y0, x1: it.x1, y1: it.y1 };
+      case "box-preview":
+        boxDrag =
+          it.x0 === it.x1 && it.y0 === it.y1
+            ? null
+            : { x0: it.x0, y0: it.y0, x1: it.x1, y1: it.y1 };
         break;
-      case 'box':
+      case "box":
         // Additive area selection unions membership, even when the box holds one unit.
         select(unitsInBox(sim.count, posMine, it), it.additive, false);
         break;
-      case 'aim': {
-        if (armed !== 'spell') break;
+      case "aim": {
+        if (armed !== "spell") break;
         const r = reticle(it.x, it.y, canvas.clientHeight);
-        if (it.phase === 'cancel') aimView = null;
-        else if (it.phase === 'end') {
+        if (it.phase === "cancel") aimView = null;
+        else if (it.phase === "end") {
           aimView = null;
           if (r.cancel) {
             arm(null);
@@ -1268,11 +1828,11 @@ function handle(intents: Intent[]): void {
         } else aimView = aimInfo(armedSpell, r.x, r.y, r.cancel);
         break;
       }
-      case 'pan':
+      case "pan":
         cameraFollow = false;
         renderer.pan(it.dx, it.dy);
         break;
-      case 'zoom':
+      case "zoom":
         renderer.zoomBy(it.dir, it.x, it.y);
         break;
     }
@@ -1280,7 +1840,7 @@ function handle(intents: Intent[]): void {
 }
 
 // --- tooltips: toolbar and skill buttons ---
-const tipEl = $('tip');
+const tipEl = $("tip");
 let tipHide = 0;
 let hoveredUnit: number | null = null;
 function showTip(text: string, x: number, y: number): void {
@@ -1294,42 +1854,44 @@ function hideTip(): void {
   clearTimeout(tipHide);
 }
 function tipOn(b: HTMLElement, text: string): void {
-  b.setAttribute('aria-label', text.replace(/\n/g, ' '));
+  b.setAttribute("aria-label", text.replace(/\n/g, " "));
   (b as unknown as { __tipText?: string }).__tipText = text;
   if ((b as unknown as { __hasTipOn?: boolean }).__hasTipOn) return;
   (b as unknown as { __hasTipOn?: boolean }).__hasTipOn = true;
 
   let t = 0;
   let shown = false;
-  b.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse') {
-      const curText = (b as unknown as { __tipText?: string }).__tipText ?? text;
+  b.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") {
+      const curText =
+        (b as unknown as { __tipText?: string }).__tipText ?? text;
       const r = b.getBoundingClientRect();
       showTip(curText, r.left + r.width / 2 + 120, r.top - 4 + 70);
     }
   });
-  b.addEventListener('pointerleave', (e) => {
-    if (e.pointerType === 'mouse') {
+  b.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") {
       hideTip();
     }
   });
-  b.addEventListener('pointerdown', (e) => {
+  b.addEventListener("pointerdown", (e) => {
     shown = false;
-    if (e.pointerType === 'mouse') return;
+    if (e.pointerType === "mouse") return;
     t = window.setTimeout(() => {
       shown = true;
-      const curText = (b as unknown as { __tipText?: string }).__tipText ?? text;
+      const curText =
+        (b as unknown as { __tipText?: string }).__tipText ?? text;
       const r = b.getBoundingClientRect();
       showTip(curText, r.left + r.width / 2 + 120, r.top - 4 + 70);
       tipHide = window.setTimeout(hideTip, 2500);
     }, 450);
   });
   const stop = (): void => clearTimeout(t);
-  b.addEventListener('pointerup', stop);
-  b.addEventListener('pointerleave', stop);
-  b.addEventListener('pointercancel', stop);
+  b.addEventListener("pointerup", stop);
+  b.addEventListener("pointerleave", stop);
+  b.addEventListener("pointercancel", stop);
   b.addEventListener(
-    'click',
+    "click",
     (e) => {
       if (shown) {
         e.stopImmediatePropagation();
@@ -1344,7 +1906,7 @@ function unitAt(x: number, y: number, r: number): number {
   return pickUnit(sim.count, posAny, x, y, r);
 }
 
-const canvas = $('game') as HTMLCanvasElement;
+const canvas = $("game") as HTMLCanvasElement;
 const inputController = createInputController({
   canvas,
   pickRadius: PICK,
@@ -1369,11 +1931,19 @@ const inputController = createInputController({
   arm,
   getArmedSpell: () => armedSpell,
   aimInfo,
-  setAimView: (aim) => { aimView = aim; },
+  setAimView: (aim) => {
+    aimView = aim;
+  },
   forced,
-  setHover: (h) => { hover = h; },
-  setHoveredUnit: (u) => { hoveredUnit = u; },
-  setBoxDrag: (b) => { boxDrag = b; },
+  setHover: (h) => {
+    hover = h;
+  },
+  setHoveredUnit: (u) => {
+    hoveredUnit = u;
+  },
+  setBoxDrag: (b) => {
+    boxDrag = b;
+  },
   getOutcome: () => outcome,
   hideTip,
   hasActiveRmb: () => activeRmbSkill !== null || activeRmbSpell !== null,
@@ -1395,7 +1965,9 @@ const inputController = createInputController({
   toggleAutomap: () => automap.toggle(),
   regroupSquad,
   toggleRun,
-  setCameraFollow: (v) => { cameraFollow = v; },
+  setCameraFollow: (v) => {
+    cameraFollow = v;
+  },
   drinkBelt,
   groupKey,
   canToggleDebugF3: () => slots[2] < 0,
@@ -1407,7 +1979,7 @@ const inputController = createInputController({
   closePauseMenu: () => {
     pauseMenu.close();
     userPause = false;
-    $('btn-pause').classList.remove('on');
+    $("btn-pause").classList.remove("on");
   },
   togglePauseMenu,
   togglePause,
@@ -1415,7 +1987,7 @@ const inputController = createInputController({
   closeTownUi: () => townUi.close(),
   isSaveOpen: () => saveUi.open,
   closeSaveUi: () => saveUi.close(),
-  isBookOpen: () => !$('book').hidden,
+  isBookOpen: () => !$("book").hidden,
   closeBook,
   openBook,
   isHeroUiOpen: () => heroUi.isOpen,
@@ -1435,7 +2007,7 @@ const inputController = createInputController({
 const { heldMoveKeys, keys } = inputController;
 
 // --- command bar ---
-const INSTANT = new Set(['swarm', 'hold', 'retreat', 'still']);
+const INSTANT = new Set(["swarm", "hold", "retreat", "still"]);
 function orderButton(ord: string): void {
   if (outcome) return;
   if (INSTANT.has(ord)) {
@@ -1444,15 +2016,15 @@ function orderButton(ord: string): void {
       toast(S.selectFirst);
       return;
     }
-    queue({ type: 'order', order: ord as OrderName, ids });
-    if (ord === 'hold') squadBar.setStance('hold');
-    else if (ord === 'swarm') squadBar.setStance('aggressive');
+    queue({ type: "order", order: ord as OrderName, ids });
+    if (ord === "hold") squadBar.setStance("hold");
+    else if (ord === "swarm") squadBar.setStance("aggressive");
     blip();
     arm(null);
     return;
   }
-  if (ord === 'cast') {
-    if (armed === 'spell') arm(null);
+  if (ord === "cast") {
+    if (armed === "spell") arm(null);
     else armSpell(curSpell);
     return;
   }
@@ -1462,12 +2034,12 @@ function orderButton(ord: string): void {
   }
   arm(armed === ord ? null : (ord as ArmKind));
 }
-const cmds = $('cmds');
+const cmds = $("cmds");
 for (const [ord, info] of Object.entries(S.orders)) {
-  const b = document.createElement('button');
+  const b = document.createElement("button");
   b.dataset.ord = ord;
   b.textContent = info.name;
-  const k = document.createElement('small');
+  const k = document.createElement("small");
   k.textContent = info.key;
   b.append(k);
   b.onclick = () => orderButton(ord);
@@ -1482,35 +2054,39 @@ function selectAll(): void {
     selected.add(0);
     return;
   }
-  for (let i = 0; i < sim.count; i++) if (sim.team[i] === 0 && alive(i)) selected.add(i);
+  for (let i = 0; i < sim.count; i++)
+    if (sim.team[i] === 0 && alive(i)) selected.add(i);
 }
 function togglePause(): void {
   userPause = !userPause;
   pausedToast = false;
-  $('btn-pause').classList.toggle('on', userPause);
+  $("btn-pause").classList.toggle("on", userPause);
 }
 function cycleSpeed(): void {
   speedIdx = (speedIdx + 1) % SPEEDS.length;
-  $('btn-speed').textContent = S.speed[speedIdx];
-  $('btn-speed').classList.toggle('on', speedIdx > 0);
+  $("btn-speed").textContent = S.speed[speedIdx];
+  $("btn-speed").classList.toggle("on", speedIdx > 0);
 }
 function toggleLoose(): void {
   looseMode = !looseMode;
-  $('btn-loose').classList.toggle('on', looseMode);
-  $('btn-loose').textContent = looseMode ? S.buttons['btn-loose-on'] : S.buttons['btn-loose'];
+  $("btn-loose").classList.toggle("on", looseMode);
+  $("btn-loose").textContent = looseMode
+    ? S.buttons["btn-loose-on"]
+    : S.buttons["btn-loose"];
 }
 function cycleForce(): void {
   forceState = (forceState + 1) % 3;
-  $('btn-force').textContent = S.force[forceState];
-  $('btn-force').classList.toggle('on', forceState > 0);
+  $("btn-force").textContent = S.force[forceState];
+  $("btn-force").classList.toggle("on", forceState > 0);
 }
 function setQuality(q: number, auto = false): void {
   renderer.setQuality(q);
-  $('btn-quality').textContent = `${S.quality}: ${QUALITY_NAMES[renderer.quality]}`;
+  $("btn-quality").textContent =
+    `${S.quality}: ${QUALITY_NAMES[renderer.quality]}`;
   if (!auto) {
     qualityUserOverride = true;
     try {
-      localStorage.setItem('thornvael.quality', String(renderer.quality));
+      localStorage.setItem("thornvael.quality", String(renderer.quality));
     } catch {
       // storage may be blocked
     }
@@ -1518,44 +2094,63 @@ function setQuality(q: number, auto = false): void {
 }
 
 // --- quick row (spells now, items in a later phase) and the spellbook sheet ---
-const SCHOOL_BORDER = ['', '#e0802a', '#4aa8e0', '#c8e0f0', '#a88a4a', '#c07ae0'];
+const SCHOOL_BORDER = [
+  "",
+  "#e0802a",
+  "#4aa8e0",
+  "#c8e0f0",
+  "#a88a4a",
+  "#c07ae0",
+];
 const slotButtons: HTMLButtonElement[] = [];
 function saveSlots(): void {
   try {
-    localStorage.setItem('thornvael.slots', JSON.stringify(slots));
+    localStorage.setItem("thornvael.slots", JSON.stringify(slots));
   } catch {
     // storage may be blocked
   }
 }
 function spellTip(sid: number): string {
   const sp = SPELLS[sid];
-  const parts = [`${sp.name} (${S.schools[sp.school]}, ${S.targeting[sp.tk]})`, `${S.cost} ${sp.cost}${sp.reach ? `, ${S.range} ${sp.reach} ${S.tiles}` : ''}`];
-  if (sp.max > 0) parts.push(`${sp.heal ? 'Heals' : 'Damage'} ${sp.min}-${sp.max}${sp.radius ? `, radius ${sp.radius}` : ''}${sp.count > 1 ? `, up to ${sp.count} targets` : ''}`);
+  const parts = [
+    `${sp.name} (${S.schools[sp.school]}, ${S.targeting[sp.tk]})`,
+    `${S.cost} ${sp.cost}${sp.reach ? `, ${S.range} ${sp.reach} ${S.tiles}` : ""}`,
+  ];
+  if (sp.max > 0)
+    parts.push(
+      `${sp.heal ? "Heals" : "Damage"} ${sp.min}-${sp.max}${sp.radius ? `, radius ${sp.radius}` : ""}${sp.count > 1 ? `, up to ${sp.count} targets` : ""}`,
+    );
   if (sp.st >= 0) parts.push(S.statusTips[sp.st]);
-  if (sp.tk === Tk.Corpse) parts.push(sid === 21 ? 'Raises a fallen friend with 40% hit points.' : 'Consumes a body and hurts enemies around it.');
-  if (sid === 23) parts.push('Restores 12 mana.');
-  return parts.join('\n');
+  if (sp.tk === Tk.Corpse)
+    parts.push(
+      sid === 21
+        ? "Raises a fallen friend with 40% hit points."
+        : "Consumes a body and hurts enemies around it.",
+    );
+  if (sid === 23) parts.push("Restores 12 mana.");
+  return parts.join("\n");
 }
-const slotTip = (v: number): string => (v >= ITEM_BASE ? itemText(v - ITEM_BASE) : spellTip(v));
+const slotTip = (v: number): string =>
+  v >= ITEM_BASE ? itemText(v - ITEM_BASE) : spellTip(v);
 const slotCount = (v: number): string => `x${itemCount(v - ITEM_BASE)}`;
 function buildQuick(): void {
   for (let n = 0; n < 9; n++) {
     const b = slotButtons[n];
     const sid = slots[n];
     b.replaceChildren();
-    const name = document.createElement('span');
-    name.className = 'quick-label';
-    const small = document.createElement('small');
+    const name = document.createElement("span");
+    name.className = "quick-label";
+    const small = document.createElement("small");
     if (sid < 0) {
-      name.textContent = '+';
+      name.textContent = "+";
       small.textContent = `F${n + 1}`;
       tipOn(b, S.slotEmpty);
-      b.style.borderColor = '';
+      b.style.borderColor = "";
     } else if (sid >= ITEM_BASE) {
-      name.textContent = getItemDef(sid - ITEM_BASE)?.name ?? '';
+      name.textContent = getItemDef(sid - ITEM_BASE)?.name ?? "";
       small.textContent = `F${n + 1} · ${slotCount(sid)}`;
       tipOn(b, itemText(sid - ITEM_BASE));
-      b.style.borderColor = '#7ab4ff';
+      b.style.borderColor = "#7ab4ff";
     } else {
       name.textContent = SPELLS[sid].name;
       small.textContent = `F${n + 1} \u00b7 ${SPELLS[sid].cost}`;
@@ -1572,30 +2167,41 @@ function refreshQuick(): void {
     if (sid >= ITEM_BASE) {
       const have = itemCount(sid - ITEM_BASE);
       const label = `F${n + 1} · ${slotCount(sid)}`;
-      if (b.lastElementChild && b.lastElementChild.textContent !== label) b.lastElementChild.textContent = label;
-      b.classList.toggle('on', false);
-      b.classList.toggle('dim', have === 0);
-      b.classList.toggle('low', false);
+      if (b.lastElementChild && b.lastElementChild.textContent !== label)
+        b.lastElementChild.textContent = label;
+      b.classList.toggle("on", false);
+      b.classList.toggle("dim", have === 0);
+      b.classList.toggle("low", false);
       continue;
     }
     const who = sid >= 0 ? casters(sid) : [];
     const best = who.reduce((m, i) => Math.max(m, sim.cb.mana[i]), 0);
-    b.classList.toggle('on', sid >= 0 && armed === 'spell' && armedSpell === sid);
-    b.classList.toggle('dim', sid >= 0 && who.length === 0);
-    b.classList.toggle('low', sid >= 0 && who.length > 0 && best < SPELLS[sid].cost);
+    b.classList.toggle(
+      "on",
+      sid >= 0 && armed === "spell" && armedSpell === sid,
+    );
+    b.classList.toggle("dim", sid >= 0 && who.length === 0);
+    b.classList.toggle(
+      "low",
+      sid >= 0 && who.length > 0 && best < SPELLS[sid].cost,
+    );
   }
   const who = casters(curSpell);
-  $('btn-auto').classList.toggle('on', who.length > 0 && who.every((i) => sim.cb.auto[i] === curSpell + 1));
-  $('btn-auto').textContent = `${S.autoBtn}: ${SPELLS[curSpell].name}`;
+  $("btn-auto").classList.toggle(
+    "on",
+    who.length > 0 && who.every((i) => sim.cb.auto[i] === curSpell + 1),
+  );
+  $("btn-auto").textContent = `${S.autoBtn}: ${SPELLS[curSpell].name}`;
 }
 // --- squad bar: hero + active party portraits for 1-tap selection, double-tap camera focus, stances & regroup ---
-let squadStance: SquadStance = 'guard';
+let squadStance: SquadStance = "guard";
 
 function squadAllyIds(): number[] {
   const heroId = sim.hero?.id ?? -1;
   const allies: number[] = [];
   for (let i = 0; i < sim.count; i++) {
-    if (i !== heroId && sim.team[i] === 0 && !sim.hidden[i] && alive(i)) allies.push(i);
+    if (i !== heroId && sim.team[i] === 0 && !sim.hidden[i] && alive(i))
+      allies.push(i);
   }
   return allies;
 }
@@ -1607,22 +2213,29 @@ function applySquadStance(stance: SquadStance): void {
   const heroId = sim.hero?.id ?? -1;
   const selAllies = selectedIds().filter((id) => id !== heroId);
   const allies = selAllies.length > 0 ? selAllies : squadAllyIds();
-  const targets = allies.length > 0 ? allies : (heroId >= 0 && alive(heroId) ? [heroId] : []);
+  const targets =
+    allies.length > 0 ? allies : heroId >= 0 && alive(heroId) ? [heroId] : [];
   if (targets.length === 0) return;
 
-  if (stance === 'hold') {
-    queue({ type: 'order', order: 'hold', ids: targets });
-    toast('🛡 Squad Stance: Hold Ground');
-  } else if (stance === 'aggressive') {
-    queue({ type: 'order', order: 'swarm', ids: targets });
-    toast('⚔ Squad Stance: Aggressive Pursuit');
+  if (stance === "hold") {
+    queue({ type: "order", order: "hold", ids: targets });
+    toast("🛡 Squad Stance: Hold Ground");
+  } else if (stance === "aggressive") {
+    queue({ type: "order", order: "swarm", ids: targets });
+    toast("⚔ Squad Stance: Aggressive Pursuit");
   } else if (heroId >= 0 && alive(heroId) && allies.length > 0) {
-    queue({ type: 'order', order: 'defend', ids: targets, target: heroId });
-    toast('⚖ Squad Stance: Escort Hero');
+    queue({ type: "order", order: "defend", ids: targets, target: heroId });
+    toast("⚖ Squad Stance: Escort Hero");
   } else {
     const anchorId = heroId >= 0 && alive(heroId) ? heroId : targets[0];
-    queue({ type: 'order', order: 'guard', ids: targets, x: sim.x[anchorId] / FP, y: sim.y[anchorId] / FP });
-    toast('⚖ Squad Stance: Guard Position');
+    queue({
+      type: "order",
+      order: "guard",
+      ids: targets,
+      x: sim.x[anchorId] / FP,
+      y: sim.y[anchorId] / FP,
+    });
+    toast("⚖ Squad Stance: Guard Position");
   }
   blip();
 }
@@ -1631,15 +2244,15 @@ function regroupSquad(): void {
   if (outcome || !sim.hero || !alive(sim.hero.id)) return;
   const allies = squadAllyIds();
   if (allies.length === 0) {
-    toast('🛡 Squad in formation (solo hero).');
+    toast("🛡 Squad in formation (solo hero).");
     return;
   }
   const formation = computeRegroupFormation(sim, sim.hero.id, allies);
   for (const pos of formation) {
-    queue({ type: 'move', ids: [pos.id], x: pos.targetX, y: pos.targetY });
+    queue({ type: "move", ids: [pos.id], x: pos.targetX, y: pos.targetY });
   }
   if (formation.length > 0) {
-    toast('🛡 Squad regrouping into formation!');
+    toast("🛡 Squad regrouping into formation!");
     blip();
   }
 }
@@ -1660,7 +2273,8 @@ function refreshPortraits(): void {
   const { members, totalCount } = extractSquadMembers(sim, selected, {
     getMercInfo: (id) => {
       const k = sim.cb.kind[id];
-      const hint = k === Kind.Archer ? 'archer' : k === Kind.Mage ? 'mage' : 'warrior';
+      const hint =
+        k === Kind.Archer ? "archer" : k === Kind.Mage ? "mage" : "warrior";
       return mercContent(id, hint);
     },
   });
@@ -1674,13 +2288,14 @@ function dropSpell(n: number, cx: number, cy: number): void {
   if (unit < 0 || sid < 0 || sid >= ITEM_BASE) return;
   if (SPELLS[sid].tk !== Tk.Ally) return void toast(S.touch.notAlly);
   const who = casters(sid);
-  if (who.length === 0) return void toast(selectedIds().length === 0 ? S.selectFirst : S.noKnown);
-  queue({ type: 'order', order: 'cast', ids: who, spell: sid, target: unit });
+  if (who.length === 0)
+    return void toast(selectedIds().length === 0 ? S.selectFirst : S.noKnown);
+  queue({ type: "order", order: "cast", ids: who, spell: sid, target: unit });
   blip();
 }
 
 for (let n = 0; n < 9; n++) {
-  const b = document.createElement('button');
+  const b = document.createElement("button");
   b.onclick = () => {
     if (dragClick) {
       dragClick = false;
@@ -1689,17 +2304,23 @@ for (let n = 0; n < 9; n++) {
     castSlot(n);
   };
   let start: [number, number] | null = null;
-  b.addEventListener('pointerdown', (e) => {
+  b.addEventListener("pointerdown", (e) => {
     start = [e.clientX, e.clientY];
     dragSlot = -1;
   });
-  b.addEventListener('pointermove', (e) => {
-    if (start && dragSlot < 0 && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 14 && slots[n] >= 0 && slots[n] < ITEM_BASE) {
+  b.addEventListener("pointermove", (e) => {
+    if (
+      start &&
+      dragSlot < 0 &&
+      Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 14 &&
+      slots[n] >= 0 &&
+      slots[n] < ITEM_BASE
+    ) {
       dragSlot = n;
       toast(S.touch.dropHere);
       // Window-level, so a mouse drop onto a portrait (which is not this button) also lands.
       window.addEventListener(
-        'pointerup',
+        "pointerup",
         (u) => {
           dragClick = u.target === b || b.contains(u.target as Node);
           dropSpell(n, u.clientX, u.clientY);
@@ -1711,26 +2332,31 @@ for (let n = 0; n < 9; n++) {
       );
     }
   });
-  b.addEventListener('pointercancel', () => {
+  b.addEventListener("pointercancel", () => {
     start = null;
     dragSlot = -1;
   });
   const sid = (): number => slots[n];
-  b.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
+  b.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
     const t = window.setTimeout(() => {
-      if (sid() >= 0) showTip(slotTip(sid()), b.getBoundingClientRect().left + 120, b.getBoundingClientRect().top + 60);
+      if (sid() >= 0)
+        showTip(
+          slotTip(sid()),
+          b.getBoundingClientRect().left + 120,
+          b.getBoundingClientRect().top + 60,
+        );
     }, 450);
     const stop = (): void => clearTimeout(t);
-    b.addEventListener('pointerup', stop, { once: true });
-    b.addEventListener('pointerleave', stop, { once: true });
+    b.addEventListener("pointerup", stop, { once: true });
+    b.addEventListener("pointerleave", stop, { once: true });
   });
   slotButtons.push(b);
-  $('quick').append(b);
+  $("quick").append(b);
 }
-$('btn-spells').onclick = () => openBook(-1);
-$('btn-auto').onclick = toggleAuto;
-tipOn($('btn-auto'), S.autoTip);
+$("btn-spells").onclick = () => openBook(-1);
+$("btn-auto").onclick = toggleAuto;
+tipOn($("btn-auto"), S.autoTip);
 buildQuick();
 
 spellbookUi = new SpellbookUi({
@@ -1753,11 +2379,11 @@ spellbookUi = new SpellbookUi({
   queue,
   toast,
   onOpen: () => {
-    closeCompetingModals('spellbook');
+    closeCompetingModals("spellbook");
   },
 });
 
-const bookEl = $('book');
+const bookEl = $("book");
 function openBook(slot = -1): void {
   heroUi.close();
   if (spellbookUi.isOpen && slot < 0) {
@@ -1771,23 +2397,34 @@ function closeBook(): void {
   bookEl.hidden = true;
 }
 
-$('btn-spells').onclick = () => spellbookUi.toggle();
-const btnSpellsHud = document.getElementById('btn-spells-hud');
+$("btn-spells").onclick = () => spellbookUi.toggle();
+const btnSpellsHud = document.getElementById("btn-spells-hud");
 if (btnSpellsHud) btnSpellsHud.onclick = () => spellbookUi.toggle();
-const menuSpells = document.getElementById('menu-spells');
+const menuSpells = document.getElementById("menu-spells");
 if (menuSpells) {
   menuSpells.onclick = () => {
-    const mm = document.getElementById('menu-modal');
-    if (mm) { mm.hidden = true; userPause = false; }
+    const mm = document.getElementById("menu-modal");
+    if (mm) {
+      mm.hidden = true;
+      userPause = false;
+    }
     spellbookUi.open();
   };
 }
 function heroKnows(sid: number): boolean {
-  return sim.hero === null || maskHas(sim.cb.known[sim.hero.id], sim.cb.knownHi, sim.hero.id * KNOWN_HI, sid);
+  return (
+    sim.hero === null ||
+    maskHas(
+      sim.cb.known[sim.hero.id],
+      sim.cb.knownHi,
+      sim.hero.id * KNOWN_HI,
+      sid,
+    )
+  );
 }
-$('book-close').onclick = closeBook;
-$('book-help').textContent = S.bookHelp;
-$('book-title').textContent = S.bookTitle;
+$("book-close").onclick = closeBook;
+$("book-help").textContent = S.bookHelp;
+$("book-title").textContent = S.bookTitle;
 
 // --- hero sheets: creation, attributes, equipment, pack ---
 const heroUi = new HeroUi({
@@ -1802,10 +2439,10 @@ const heroUi = new HeroUi({
   },
   openBook: () => spellbookUi.open(),
   onOpen: () => {
-    closeCompetingModals('hero');
+    closeCompetingModals("hero");
   },
 });
-$('btn-hero').onclick = () => heroUi.toggle();
+$("btn-hero").onclick = () => heroUi.toggle();
 initGothicHud();
 const heroPresent = combatMode && !battle && sim.cb.kind[0] === Kind.Hero;
 await loadItemFlavor();
@@ -1820,34 +2457,56 @@ await loadHeroFlavor();
 await loadTownBarks();
 await loadSpellText();
 if (activeChar) await loadHeroVoices(activeChar.cls, activeChar.female);
-const missionContent = loadedMission ? await loadMissionContent(missionName) : null;
-let lastBossLineAt = 0, bossEnraged = false;
-let radioFoes0 = 0, radioHalf = false, radioLow = false;
-if (loadedMission && missionName && !isTownNode) { achReset(); bossEnraged = false; radioFoes0 = 0; radioHalf = false; radioLow = false; }
-if (loadedMission && missionName) void missionRadio(missionName, 'start').then((l) => { if (l) setTimeout(() => toast(`Radio: ${l}`), 2500); });
-if (loadedMission && missionName) void loadMissionHints(missionName).then((h) => { if (h[0]) setTimeout(() => toast(h[0]), 6000); if (h[1]) setTimeout(() => toast(h[1]), 45000); });
+const missionContent = loadedMission
+  ? await loadMissionContent(missionName)
+  : null;
+let lastBossLineAt = 0,
+  bossEnraged = false;
+let radioFoes0 = 0,
+  radioHalf = false,
+  radioLow = false;
+if (loadedMission && missionName && !isTownNode) {
+  achReset();
+  bossEnraged = false;
+  radioFoes0 = 0;
+  radioHalf = false;
+  radioLow = false;
+}
+if (loadedMission && missionName)
+  void missionRadio(missionName, "start").then((l) => {
+    if (l) setTimeout(() => toast(`Radio: ${l}`), 2500);
+  });
+if (loadedMission && missionName)
+  void loadMissionHints(missionName).then((h) => {
+    if (h[0]) setTimeout(() => toast(h[0]), 6000);
+    if (h[1]) setTimeout(() => toast(h[1]), 45000);
+  });
 const missionUi = loadedMission
-  ? new MissionUi(loadedMission.doc, {
-      pause: (on) => (userPause = on || outcome !== null),
-      navigateTo: (tx: number, ty: number, label: string) => {
-        const sel = selectedIds();
-        const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
-        if (ids.length > 0) {
-          queue({ type: 'move', ids, x: tx, y: ty, loose: true });
-        }
-        cameraFollow = true; // stay with the hero; the minimap and ping show the goal
-        ping = { x: tx, y: ty, t: performance.now() };
-        manualQuestGoal = true;
-        questGoal = { x: tx, y: ty };
-        minimap.setQuestGoal(tx, ty);
-        globalQuestNavigator.setTarget(tx, ty, label);
-        try {
-          blip();
-        } catch {}
-        toast(`🧭 Marching to: ${label}`);
+  ? new MissionUi(
+      loadedMission.doc,
+      {
+        pause: (on) => (userPause = on || outcome !== null),
+        navigateTo: (tx: number, ty: number, label: string) => {
+          const sel = selectedIds();
+          const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
+          if (ids.length > 0) {
+            queue({ type: "move", ids, x: tx, y: ty, loose: true });
+          }
+          cameraFollow = true; // stay with the hero; the minimap and ping show the goal
+          ping = { x: tx, y: ty, t: performance.now() };
+          manualQuestGoal = true;
+          questGoal = { x: tx, y: ty };
+          minimap.setQuestGoal(tx, ty);
+          globalQuestNavigator.setTarget(tx, ty, label);
+          try {
+            blip();
+          } catch {}
+          toast(`🧭 Marching to: ${label}`);
+        },
+        takenQuests: () => steppedQuests.takenQuests(npcName),
       },
-      takenQuests: () => steppedQuests.takenQuests(npcName),
-    }, missionContent)
+      missionContent,
+    )
   : null;
 
 // --- towns: tap a building to walk there and go in, tap a person to talk ---
@@ -1869,12 +2528,18 @@ const townUi = new TownUi({
   completedMissions: () => crec?.progress.completed ?? [],
   hubId: () => (isTownNode ? (campaignId ?? undefined) : undefined),
 });
-let visit: { town: number; role: number; npc: number; until: number } | null = null;
+let visit: { town: number; role: number; npc: number; until: number } | null =
+  null;
 const TALK_REACH = 3;
-const heroNear = (x: number, y: number, r: number): boolean => sim.hero !== null && alive(0) && Math.abs(sim.x[0] / FP - x) <= r && Math.abs(sim.y[0] / FP - y) <= r;
+const heroNear = (x: number, y: number, r: number): boolean =>
+  sim.hero !== null &&
+  alive(0) &&
+  Math.abs(sim.x[0] / FP - x) <= r &&
+  Math.abs(sim.y[0] / FP - y) <= r;
 
 const npcName = (id: string): string =>
-  sim.towns.flatMap((t) => t.def.npcs ?? []).find((n) => n.id === id)?.name ?? id.replace(/^(npc|field)-/, '').replace(/-/g, ' ');
+  sim.towns.flatMap((t) => t.def.npcs ?? []).find((n) => n.id === id)?.name ??
+  id.replace(/^(npc|field)-/, "").replace(/-/g, " ");
 
 /** Writes the campaign record; quest progress goes with it, so it outlives the mission autosave. */
 function saveRecord(): Promise<unknown> {
@@ -1888,12 +2553,33 @@ function saveRecord(): Promise<unknown> {
 }
 
 function refreshMarks(): void {
-  const marks: { x: number; y: number; label: string; npc: boolean; quest?: '!' | '?' | null }[] = [];
+  const marks: {
+    x: number;
+    y: number;
+    label: string;
+    npc: boolean;
+    quest?: "!" | "?" | null;
+  }[] = [];
   for (const t of sim.towns) {
-    t.centre.forEach((c, role) => c && marks.push({ x: c[0], y: c[1] - 1.1, label: S.town.roles[role], npc: false }));
+    t.centre.forEach(
+      (c, role) =>
+        c &&
+        marks.push({
+          x: c[0],
+          y: c[1] - 1.1,
+          label: S.town.roles[role],
+          npc: false,
+        }),
+    );
     for (const n of t.def.npcs ?? []) {
       const mark = n.id ? steppedQuests.npcMark(n.id) : null;
-      marks.push({ x: n.x + 0.5, y: n.y + 0.5, label: n.name, npc: true, quest: mark });
+      marks.push({
+        x: n.x + 0.5,
+        y: n.y + 0.5,
+        label: n.name,
+        npc: true,
+        quest: mark,
+      });
     }
   }
   if (marks.length) renderer.setMarks(marks);
@@ -1908,21 +2594,23 @@ function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
     gold += r.gold ?? 0;
     xp += r.xp ?? 0;
   }
-  const items = talk.rewards.flatMap((r) => (r.item && jsonUnique(r.item) ? [r.item] : []));
+  const items = talk.rewards.flatMap((r) =>
+    r.item && jsonUnique(r.item) ? [r.item] : [],
+  );
   const due = gold > 0 || xp > 0 || items.length > 0;
-  if (due) queue({ type: 'reward', gold, xp, items });
-  const names = items.map((id) => `, ${jsonUnique(id)!.def.name}`).join('');
-  const paid = due ? `\n\nReward: ${gold} gold, ${xp} XP${names}` : '';
+  if (due) queue({ type: "reward", gold, xp, items });
+  const names = items.map((id) => `, ${jsonUnique(id)!.def.name}`).join("");
+  const paid = due ? `\n\nReward: ${gold} gold, ${xp} XP${names}` : "";
   openPanel(name, `${talk.title}\n\n${talk.text}${paid}`);
   (talk.options ?? []).forEach((label, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'tv-btn';
+    const btn = document.createElement("button");
+    btn.className = "tv-btn";
     btn.textContent = label;
     btn.onclick = () => {
       const next = steppedQuests.choose(talk.questId, npcId, i);
       if (next) showQuestTalk(npcId, name, next);
     };
-    $('panel-choices').append(btn);
+    $("panel-choices").append(btn);
   });
   refreshMarks();
 }
@@ -1933,15 +2621,20 @@ function arrive(town: number, role: number, npc: number): boolean {
   if (npc >= 0) {
     const n = t.def.npcs![npc];
     if (!heroNear(n.x + 0.5, n.y + 0.5, TALK_REACH)) return false;
-    $('toast').hidden = true;
+    $("toast").hidden = true;
     const quest = n.id ? steppedQuests.talk(n.id, npcName) : null;
     if (quest) {
       showQuestTalk(n.id!, n.name, quest);
       return true;
     }
-    const npcText = loadedMission?.doc.text[n.text] ?? '';
+    const npcText = loadedMission?.doc.text[n.text] ?? "";
     openPanel(n.name, npcText);
-    const npcClip = resolveDialogueVoiceClip(n.name, npcText, loadedMission?.doc.name ?? '', n.text);
+    const npcClip = resolveDialogueVoiceClip(
+      n.name,
+      npcText,
+      loadedMission?.doc.name ?? "",
+      n.text,
+    );
     if (npcClip) {
       setDialogueDucking(true);
       playDialogueVoice(npcClip);
@@ -1950,7 +2643,7 @@ function arrive(town: number, role: number, npc: number): boolean {
   }
   const c = t.centre[role]!;
   if (!heroNear(c[0], c[1], 4.5)) return false;
-  $('toast').hidden = true;
+  $("toast").hidden = true;
   closeCompetingModals();
   return townUi.enter(town, role);
 }
@@ -1960,15 +2653,30 @@ function townTap(sx: number, sy: number): boolean {
   if (!heroPresent || sim.towns.length === 0 || outcome) return false;
   const [tx, ty] = renderer.toTile(sx, sy);
   for (const [ti, t] of sim.towns.entries()) {
-    const npc = (t.def.npcs ?? []).findIndex((n) => Math.abs(tx - n.x - 0.5) <= 0.8 && Math.abs(ty - n.y - 0.3) <= 1);
-    const role = npc >= 0 ? -1 : t.centre.findIndex((c) => c !== null && tx >= c[0] - 1 && tx < c[0] + 1 && ty >= c[1] - 1.6 && ty < c[1] + 1);
+    const npc = (t.def.npcs ?? []).findIndex(
+      (n) => Math.abs(tx - n.x - 0.5) <= 0.8 && Math.abs(ty - n.y - 0.3) <= 1,
+    );
+    const role =
+      npc >= 0
+        ? -1
+        : t.centre.findIndex(
+            (c) =>
+              c !== null &&
+              tx >= c[0] - 1 &&
+              tx < c[0] + 1 &&
+              ty >= c[1] - 1.6 &&
+              ty < c[1] + 1,
+          );
     if (npc < 0 && role < 0) continue;
     if (arrive(ti, role, npc)) return true;
     if (!alive(0)) return true;
-    const [gx, gy] = npc >= 0 ? [t.def.npcs![npc].x, t.def.npcs![npc].y + 1] : t.door[role]!;
-    queue({ type: 'move', ids: [0], x: gx + 0.5, y: gy + 0.5 });
+    const [gx, gy] =
+      npc >= 0 ? [t.def.npcs![npc].x, t.def.npcs![npc].y + 1] : t.door[role]!;
+    queue({ type: "move", ids: [0], x: gx + 0.5, y: gy + 0.5 });
     visit = { town: ti, role, npc, until: sim.tick + 40 * TICKS_PER_SECOND };
-    toast(`${S.town.walking} ${npc >= 0 ? t.def.npcs![npc].name : S.town.roles[role].toLowerCase()}`);
+    toast(
+      `${S.town.walking} ${npc >= 0 ? t.def.npcs![npc].name : S.town.roles[role].toLowerCase()}`,
+    );
     return true;
   }
   return false;
@@ -1980,7 +2688,11 @@ function checkVisit(): void {
       pendingSmashProp = null;
     } else if (alive(0)) {
       if (heroNear(pendingSmashProp.x + 0.5, pendingSmashProp.y + 0.5, 2.0)) {
-        queue({ type: 'smash_prop', x: pendingSmashProp.x, y: pendingSmashProp.y });
+        queue({
+          type: "smash_prop",
+          x: pendingSmashProp.x,
+          y: pendingSmashProp.y,
+        });
         pendingSmashProp = null;
       }
     }
@@ -1993,21 +2705,30 @@ function checkVisit(): void {
 // --- saves: slots sheet, autosave, continue on start ---
 const saveUi = new SaveUi({
   capture: (): SaveState | null => {
-    if (!loadedMission || !heroPresent || sim.hero === null || outcome) return null;
+    if (!loadedMission || !heroPresent || sim.hero === null || outcome)
+      return null;
     return {
       doc: loadedMission.doc,
       seed: missionSeed,
-      node: campaign ? campaignId ?? undefined : undefined,
+      node: campaign ? (campaignId ?? undefined) : undefined,
       campaign: campaign && crec ? structuredClone(crec) : undefined,
       snap: sim.snapshot(),
       ai: missionAi?.snapshot() ?? [],
       aix: missionAi?.snapshotExtra(),
       steppedQuests: steppedQuests.save(),
       reputation: townUi.getReputation(),
-      ui: { cam: [renderer.camX, renderer.camY, renderer.zoom], groups: Array.from({ length: GROUP_COUNT + 1 }, (_, n) => [...groups.get(n)]), slots: [...slots], selected: [...selected] },
+      ui: {
+        cam: [renderer.camX, renderer.camY, renderer.zoom],
+        groups: Array.from({ length: GROUP_COUNT + 1 }, (_, n) => [
+          ...groups.get(n),
+        ]),
+        slots: [...slots],
+        selected: [...selected],
+      },
     };
   },
-  label: () => `${loadedMission?.doc.name ?? S.title}, ${sim.hero ? S.hero.classNames[sim.hero.cls] : ''}, ${Math.floor(sim.tick / TICKS_PER_SECOND / 60)} min`,
+  label: () =>
+    `${loadedMission?.doc.name ?? S.title}, ${sim.hero ? S.hero.classNames[sim.hero.cls] : ""}, ${Math.floor(sim.tick / TICKS_PER_SECOND / 60)} min`,
   toast,
   onOpen: () => {
     if (!bookEl.hidden) closeBook();
@@ -2015,8 +2736,12 @@ const saveUi = new SaveUi({
     if (pauseMenu && pauseMenu.isOpen) pauseMenu.close();
     townUi.close();
   },
-  standalone: window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true,
-  ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+  standalone:
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true,
+  ios:
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
 });
 
 const virtualStick = new VirtualStick();
@@ -2025,7 +2750,7 @@ pauseMenu = new PauseMenu({
   resume: () => {
     userPause = false;
     pausedToast = false;
-    $('btn-pause').classList.remove('on');
+    $("btn-pause").classList.remove("on");
     pauseMenu.close();
   },
   isPaused: () => userPause,
@@ -2040,32 +2765,37 @@ pauseMenu = new PauseMenu({
   exitToMain: () => {
     pauseMenu.close();
     if (campaign && isTownNode) void toMap();
-    else location.assign('./');
+    else location.assign("./");
   },
   setQuality: (q: number) => setQuality(q),
   getQuality: () => renderer.quality,
   setWeather: (on: boolean) => {
     renderer.setWeatherEnabled(on);
-    writePreference('weather', on);
+    writePreference("weather", on);
   },
   isWeatherOn: () => renderer.isWeatherEnabled(),
   setAutoRecenter: (on: boolean) => {
     autoRecenter = on;
-    try { localStorage.setItem('thornvael.autoRecenter', String(on)); } catch {}
+    try {
+      localStorage.setItem("thornvael.autoRecenter", String(on));
+    } catch {}
   },
   getAutoRecenter: () => autoRecenter,
-  heroKnownSpells: () => (sid: number) => (sim.hero ? heroKnowsSpell(sim.hero, sid) : maskHas(sim.cb.known[0], sim.cb.knownHi, 0, sid)),
+  heroKnownSpells: () => (sid: number) =>
+    sim.hero
+      ? heroKnowsSpell(sim.hero, sid)
+      : maskHas(sim.cb.known[0], sim.cb.knownHi, 0, sid),
   openSpellbook: () => {
     pauseMenu.close();
     openBook(-1);
   },
   openInventory: () => {
     pauseMenu.close();
-    heroUi.open('pack');
+    heroUi.open("pack");
   },
   openStats: () => {
     pauseMenu.close();
-    heroUi.open('hero');
+    heroUi.open("hero");
   },
   openQuests: () => {
     pauseMenu.close();
@@ -2075,18 +2805,18 @@ pauseMenu = new PauseMenu({
   toggleMusic: () => {
     unlock();
     musicOn = !musicOn;
-    writePreference('music', musicOn);
+    writePreference("music", musicOn);
     setMusic(musicOn, musicMode);
-    $('btn-music').textContent = musicOn ? S.musicOn : S.musicOff;
-    toggle('btn-music', musicOn);
+    $("btn-music").textContent = musicOn ? S.musicOn : S.musicOff;
+    toggle("btn-music", musicOn);
   },
   isMusicOn: () => musicOn,
   toggleSfx: () => {
     unlock();
     sfxOn = !sfxOn;
-    writePreference('sound', sfxOn);
+    writePreference("sound", sfxOn);
     setSfx(sfxOn);
-    toggle('btn-sound', !sfxOn);
+    toggle("btn-sound", !sfxOn);
   },
   isSfxOn: () => sfxOn,
   openSkillAssignment: () => skillAssignmentModal?.open(),
@@ -2106,7 +2836,7 @@ function castSpellById(sid: number): void {
   }
   const sp = SPELLS[sid];
   if (sp.tk === Tk.Self) {
-    queue({ type: 'order', order: 'cast', ids: who, spell: sid });
+    queue({ type: "order", order: "cast", ids: who, spell: sid });
     blip();
   } else if (sp.tk === Tk.Ally) {
     let targetAlly = who[0];
@@ -2120,7 +2850,13 @@ function castSpellById(sid: number): void {
         }
       }
     }
-    queue({ type: 'order', order: 'cast', ids: who, spell: sid, target: targetAlly });
+    queue({
+      type: "order",
+      order: "cast",
+      ids: who,
+      spell: sid,
+      target: targetAlly,
+    });
     blip();
   } else {
     const leadCaster = who[0];
@@ -2143,8 +2879,8 @@ function castSpellById(sid: number): void {
       const tx = px(sim, nearestEnemy);
       const ty = py(sim, nearestEnemy);
       queue({
-        type: 'order',
-        order: 'cast',
+        type: "order",
+        order: "cast",
         ids: who,
         spell: sid,
         target: sp.tk === Tk.Ground ? undefined : nearestEnemy,
@@ -2156,7 +2892,14 @@ function castSpellById(sid: number): void {
       const angle = (sim.dir[leadCaster] * Math.PI) / 8;
       const tx = Math.max(0.5, Math.min(map.w - 1.5, cx + Math.cos(angle) * 4));
       const ty = Math.max(0.5, Math.min(map.h - 1.5, cy + Math.sin(angle) * 4));
-      queue({ type: 'order', order: 'cast', ids: who, spell: sid, x: tx, y: ty });
+      queue({
+        type: "order",
+        order: "cast",
+        ids: who,
+        spell: sid,
+        x: tx,
+        y: ty,
+      });
       blip();
     } else {
       toast(S.noTarget);
@@ -2177,17 +2920,23 @@ const gamepadController = new GamepadController({
   },
   onExecuteSlot: (slotIdx, binding) => {
     if (outcome || hidden) return;
-    if (binding.type === 'action') {
+    if (binding.type === "action") {
       switch (binding.action) {
-        case 'attack': {
-          const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+        case "attack": {
+          const ids =
+            selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
           if (ids.length === 0) return;
           const leadId = ids.includes(0) ? 0 : ids[0];
           const lx = px(sim, leadId);
           const ly = py(sim, leadId);
 
           // Check if there is dropped loot within 4.0 tiles from hero (Controller A / Cross / Slot 0 loot pickup)
-          const nearbyLootCode = nearestLoot(sim, Math.round(lx * FP), Math.round(ly * FP), 4.0 * FP);
+          const nearbyLootCode = nearestLoot(
+            sim,
+            Math.round(lx * FP),
+            Math.round(ly * FP),
+            4.0 * FP,
+          );
           if (nearbyLootCode >= 0) {
             orderPickupLoot(nearbyLootCode);
             playPickupRustle();
@@ -2208,7 +2957,12 @@ const gamepadController = new GamepadController({
             }
           }
           if (nearestEnemy >= 0) {
-            queue({ type: 'order', order: 'attack', ids, target: nearestEnemy });
+            queue({
+              type: "order",
+              order: "attack",
+              ids,
+              target: nearestEnemy,
+            });
             const spos = renderer.unitScreen(nearestEnemy);
             if (spos) notePing(spos[0], spos[1]);
           } else {
@@ -2222,12 +2976,13 @@ const gamepadController = new GamepadController({
             }
             const tx = Math.max(0.5, Math.min(map.w - 1.5, lx + moveDx * 3));
             const ty = Math.max(0.5, Math.min(map.h - 1.5, ly + moveDy * 3));
-            queue({ type: 'move', ids, x: tx, y: ty });
+            queue({ type: "move", ids, x: tx, y: ty });
           }
           break;
         }
-        case 'move': {
-          const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+        case "move": {
+          const ids =
+            selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
           if (ids.length === 0) return;
           const leadId = ids.includes(0) ? 0 : ids[0];
           const lx = px(sim, leadId);
@@ -2242,27 +2997,34 @@ const gamepadController = new GamepadController({
           }
           const tx = Math.max(0.5, Math.min(map.w - 1.5, lx + moveDx * 3));
           const ty = Math.max(0.5, Math.min(map.h - 1.5, ly + moveDy * 3));
-          queue({ type: 'move', ids, x: tx, y: ty });
+          queue({ type: "move", ids, x: tx, y: ty });
           break;
         }
-        case 'hold': {
-          const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+        case "hold": {
+          const ids =
+            selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
           if (ids.length > 0) {
-            queue({ type: 'order', order: 'hold', ids });
+            queue({ type: "order", order: "hold", ids });
             blip();
           }
           break;
         }
-        case 'town_portal':
+        case "town_portal":
           castTownPortal();
           break;
-        case 'loot': {
-          const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+        case "loot": {
+          const ids =
+            selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
           if (ids.length > 0) {
             const leadId = ids.includes(0) ? 0 : ids[0];
             const lx = px(sim, leadId);
             const ly = py(sim, leadId);
-            const nearbyLootCode = nearestLoot(sim, Math.round(lx * FP), Math.round(ly * FP), 4.0 * FP);
+            const nearbyLootCode = nearestLoot(
+              sim,
+              Math.round(lx * FP),
+              Math.round(ly * FP),
+              4.0 * FP,
+            );
             if (nearbyLootCode >= 0) {
               orderPickupLoot(nearbyLootCode);
               playPickupRustle();
@@ -2273,24 +3035,29 @@ const gamepadController = new GamepadController({
           break;
         }
       }
-    } else if (binding.type === 'skill') {
+    } else if (binding.type === "skill") {
       const skills = getHeroSkills();
       const idx = skills.indexOf(binding.skillId as HeroSkillId);
       if (idx >= 0) {
         triggerHeroSkill(idx);
       }
-    } else if (binding.type === 'spell') {
+    } else if (binding.type === "spell") {
       castSpellById(binding.spellId);
     }
   },
   onDrinkPotion: (slot) => drinkBelt(slot),
   onToggleLootHighlight: () => {
-    const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+    const ids = selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
     if (ids.length > 0) {
       const leadId = ids.includes(0) ? 0 : ids[0];
       const lx = px(sim, leadId);
       const ly = py(sim, leadId);
-      const nearbyLootCode = nearestLoot(sim, Math.round(lx * FP), Math.round(ly * FP), 4.0 * FP);
+      const nearbyLootCode = nearestLoot(
+        sim,
+        Math.round(lx * FP),
+        Math.round(ly * FP),
+        4.0 * FP,
+      );
       if (nearbyLootCode >= 0) {
         orderPickupLoot(nearbyLootCode);
         playPickupRustle();
@@ -2312,8 +3079,8 @@ const gamepadController = new GamepadController({
       selected.add(0);
       cameraFollow = true;
       renderer.centerOn(px(sim, 0), py(sim, 0));
-      play('select_hero', 5);
-      const line = heroBark('select');
+      play("select_hero", 5);
+      const line = heroBark("select");
       if (line) toast(`"${line}"`);
     }
   },
@@ -2333,7 +3100,7 @@ const gamepadController = new GamepadController({
     return skillIds.map((id) => ({
       id,
       name: SKILL_ICONS[id]?.name || id,
-      icon: SKILL_ICONS[id]?.icon || '⚔',
+      icon: SKILL_ICONS[id]?.icon || "⚔",
     }));
   },
 });
@@ -2353,7 +3120,7 @@ skillAssignmentModal = new SkillAssignmentModal(gamepadController, {
     return skillIds.map((id) => ({
       id,
       name: SKILL_ICONS[id]?.name || id,
-      icon: SKILL_ICONS[id]?.icon || '⚔',
+      icon: SKILL_ICONS[id]?.icon || "⚔",
     }));
   },
   onExecuteSlot: () => {},
@@ -2370,28 +3137,36 @@ d2rActionBarUi = new D2RActionBarUi(gamepadController, (slotIdx) => {
 let lastAutosave = 0;
 let autosaveSuppressed = false;
 function autosave(): void {
-  if (autosaveSuppressed || townUi.open || heroUi.creating || sim.tick === lastAutosave) return;
+  if (
+    autosaveSuppressed ||
+    townUi.open ||
+    heroUi.creating ||
+    sim.tick === lastAutosave
+  )
+    return;
   lastAutosave = sim.tick;
   void saveUi.autosave();
 }
 setInterval(() => {
-  if (!hidden && !userPause && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND) autosave();
+  if (!hidden && !userPause && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND)
+    autosave();
 }, 3000);
 function preloadKnownSpellAudio(): void {
   const hero = sim.hero;
   if (!hero) return;
   const cues: string[] = [];
   for (let s = 0; s < SPELL_CAST_SFX.length; s++) {
-    if (heroKnowsSpell(hero, s) && SPELL_CAST_SFX[s]) cues.push(SPELL_CAST_SFX[s]);
+    if (heroKnowsSpell(hero, s) && SPELL_CAST_SFX[s])
+      cues.push(SPELL_CAST_SFX[s]);
   }
   if (cues.length > 0) void preloadAudioCues(cues);
 }
 
-window.addEventListener('pagehide', () => {
+window.addEventListener("pagehide", () => {
   autosave();
   unloadOnDemandAudio();
 });
-window.addEventListener('beforeunload', () => {
+window.addEventListener("beforeunload", () => {
   unloadOnDemandAudio();
 });
 
@@ -2407,18 +3182,34 @@ function heroEvents(startIdx: number): void {
     if (e.type === 14) {
       const d = getItemDef(e.v);
       if (!d) continue;
-      const verbs = [S.hero.picked, S.hero.equipped, S.hero.used, S.hero.learned, S.hero.dropped, S.hero.unequipped];
-      toast(`${verbs[e.el]}: ${e.el === 3 && d.spell >= 0 ? SPELLS[d.spell].name : d.name}`);
-      if (e.el === 0 && d.rarity !== 'normal' && d.rarity !== 'magic') { const rb = heroBark('loot_rare', 8000); if (rb) setTimeout(() => toast(`"${rb}"`), 1200); }
-      if (e.el === 0 && tips.once('firstLoot')) setTimeout(() => toast(S.firstTips.firstLoot), 2200);
+      const verbs = [
+        S.hero.picked,
+        S.hero.equipped,
+        S.hero.used,
+        S.hero.learned,
+        S.hero.dropped,
+        S.hero.unequipped,
+      ];
+      toast(
+        `${verbs[e.el]}: ${e.el === 3 && d.spell >= 0 ? SPELLS[d.spell].name : d.name}`,
+      );
+      if (e.el === 0 && d.rarity !== "normal" && d.rarity !== "magic") {
+        const rb = heroBark("loot_rare", 8000);
+        if (rb) setTimeout(() => toast(`"${rb}"`), 1200);
+      }
+      if (e.el === 0 && tips.once("firstLoot"))
+        setTimeout(() => toast(S.firstTips.firstLoot), 2200);
       else if (e.el === 3) {
         preloadKnownSpellAudio();
-        if (tips.once('firstSpell')) setTimeout(() => toast(S.firstTips.firstSpell), 2200);
+        if (tips.once("firstSpell"))
+          setTimeout(() => toast(S.firstTips.firstSpell), 2200);
       }
       touched = true;
     } else if (e.type === 15) {
       if (e.v === 4 || e.v === 5) {
-        try { playInventoryFull(); } catch {}
+        try {
+          playInventoryFull();
+        } catch {}
       }
       toast(WHY_TEXT[e.v]);
     } else if (e.type === Tfx.Paid) {
@@ -2429,56 +3220,78 @@ function heroEvents(startIdx: number): void {
     } else if (e.type === Tfx.Hired) {
       toast(S.town.hiredToast);
       if (e.el === 0) achHired();
-      if (e.el === 0) { const hl = mercHireLine(missionAct, e.v); if (hl) setTimeout(() => toast(hl), 1200); const mb = mercBark('hired', missionAct, e.v); if (mb) setTimeout(() => toast(`"${mb}"`), 3000); }
+      if (e.el === 0) {
+        const hl = mercHireLine(missionAct, e.v);
+        if (hl) setTimeout(() => toast(hl), 1200);
+        const mb = mercBark("hired", missionAct, e.v);
+        if (mb) setTimeout(() => toast(`"${mb}"`), 3000);
+      }
     } else if (e.type === 6) {
-      if (e.el >= 2 && e.el <= SKILL_MAX && e.v >= 0 && e.v < SKILL_NAMES.length) {
+      if (
+        e.el >= 2 &&
+        e.el <= SKILL_MAX &&
+        e.v >= 0 &&
+        e.v < SKILL_NAMES.length
+      ) {
         toast(`${S.hero.skillUp}: ${SKILL_NAMES[e.v]} ${e.el}`);
         touched = true;
       }
     } else if (e.type === 13) {
       const t = e.v;
-      const fam = sim.cb.family[t] ?? '';
+      const fam = sim.cb.family[t] ?? "";
       const su = e.el === 1 ? getSuperUniqueForUnit(sim, t) : undefined;
       const trophyId = su?.id || fam;
       if (trophyId) {
-        discoverBossTrophy(trophyId, 'normal', {
+        discoverBossTrophy(trophyId, "normal", {
           heroName: sim.hero?.name,
           heroLevel: sim.hero?.level,
           droppedBy: su?.name || fam,
         });
       }
     } else if (e.type === 16) {
-      try { play('hit', 5); } catch {}
+      try {
+        play("hit", 5);
+      } catch {}
       if (e.v === PropKind.Barrel) {
         if (e.el > 0) {
           toast(`💰 Smashed Barrel: Found ${e.el} gold!`);
-          try { play('pickup_gold', 5); } catch {}
-        } else if (Math.abs(e.el) - 1 === itemId('Iron Dagger')) {
-          toast('🗡️ Smashed Barrel: Found equipment!');
+          try {
+            play("pickup_gold", 5);
+          } catch {}
+        } else if (Math.abs(e.el) - 1 === itemId("Iron Dagger")) {
+          toast("🗡️ Smashed Barrel: Found equipment!");
         } else {
-          toast('🏺 Smashed Barrel: Uncovered a Draught potion!');
+          toast("🏺 Smashed Barrel: Uncovered a Draught potion!");
         }
       } else if (e.v === PropKind.Urn) {
         if (e.el > 0) {
           toast(`💰 Shattered Ancient Urn: Found ${e.el} gold!`);
-          try { play('pickup_gold', 5); } catch {}
+          try {
+            play("pickup_gold", 5);
+          } catch {}
         } else {
-          toast('✨ Shattered Ancient Urn: Uncovered a Sacred Draught!');
+          toast("✨ Shattered Ancient Urn: Uncovered a Sacred Draught!");
         }
       } else if (e.v === PropKind.Sarcophagus) {
-        toast(`⚰️ Opened Sarcophagus: Cleansed tomb and looted ${e.el} Gold & Relics!`);
-        try { play('pickup_gold', 5); } catch {}
+        toast(
+          `⚰️ Opened Sarcophagus: Cleansed tomb and looted ${e.el} Gold & Relics!`,
+        );
+        try {
+          play("pickup_gold", 5);
+        } catch {}
       }
     } else if (e.type === 17) {
       const kind = ADVENTURE_OBJECT_KINDS[e.v];
-      if (kind === 'watermill' || kind === 'windmill') {
+      if (kind === "watermill" || kind === "windmill") {
         toast(`💰 Plundered mill stores: +${e.el} gold!`);
-      } else if (kind === 'magic_well' || kind === 'fountain_of_youth') {
-        toast('✨ The sacred well restored vitality and bestowed a Blessing!');
-      } else if (kind === 'creature_bank') {
+      } else if (kind === "magic_well" || kind === "fountain_of_youth") {
+        toast("✨ The sacred well restored vitality and bestowed a Blessing!");
+      } else if (kind === "creature_bank") {
         toast(`🏆 Monster den cleansed: looted +${e.el} gold and trophies!`);
       }
-      try { play('pickup_gold', 5); } catch {}
+      try {
+        play("pickup_gold", 5);
+      } catch {}
     }
   }
   if (touched) {
@@ -2495,11 +3308,11 @@ function refreshGroupButtons(): void {
     const size = groups.get(n).filter(alive).length;
     b.replaceChildren(String(n));
     if (size > 0) {
-      const small = document.createElement('small');
+      const small = document.createElement("small");
       small.textContent = String(size);
       b.append(small);
     }
-    b.classList.toggle('has', size > 0);
+    b.classList.toggle("has", size > 0);
   }
 }
 function centerOnGroup(ids: readonly number[]): void {
@@ -2514,11 +3327,11 @@ function centerOnGroup(ids: readonly number[]): void {
   renderer.centerOn(sx / ids.length / FP, sy / ids.length / FP);
 }
 /** One entry for keys and buttons: save, add to, or recall a group. */
-function groupKey(n: number, how: 'set' | 'add' | 'recall'): void {
-  if (how === 'recall') {
+function groupKey(n: number, how: "set" | "add" | "recall"): void {
+  if (how === "recall") {
     const ids = groups.get(n).filter(alive);
     if (ids.length === 0) return;
-    if (groups.press(n, performance.now()) === 'center') centerOnGroup(ids);
+    if (groups.press(n, performance.now()) === "center") centerOnGroup(ids);
     else if (addMode) for (const id of ids) selected.add(id);
     else {
       selected.clear();
@@ -2530,66 +3343,90 @@ function groupKey(n: number, how: 'set' | 'add' | 'recall'): void {
     toast(S.groupEmpty);
     return;
   }
-  if (how === 'set') groups.set(n, selected);
+  if (how === "set") groups.set(n, selected);
   else groups.add(n, selected);
   refreshGroupButtons();
-  toast(how === 'set' ? S.groupSet : S.groupAdded);
+  toast(how === "set" ? S.groupSet : S.groupAdded);
 }
 for (let n = 1; n <= GROUP_COUNT; n++) {
-  const b = document.createElement('button');
-  b.setAttribute('aria-label', `Group ${n}`);
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", `Group ${n}`);
   // On a phone: Set + number saves, Add + number adds to the group, a number alone recalls it.
-  b.onclick = () => groupKey(n, setMode ? (addMode ? 'add' : 'set') : 'recall');
+  b.onclick = () => groupKey(n, setMode ? (addMode ? "add" : "set") : "recall");
   groupButtons.push(b);
-  $('groups').append(b);
+  $("groups").append(b);
 }
 refreshGroupButtons();
 function toggle(id: string, on: boolean): void {
   const node = document.getElementById(id);
   if (!node) return;
-  node.classList.toggle('on', on);
-  node.setAttribute('aria-pressed', String(on));
+  node.classList.toggle("on", on);
+  node.setAttribute("aria-pressed", String(on));
 }
 function syncBoxAddUi(): void {
-  toggle('btn-box', boxMode);
-  toggle('btn-hud-box', boxMode);
-  toggle('btn-add', addMode);
-  toggle('btn-hud-add', addMode);
+  toggle("btn-box", boxMode);
+  toggle("btn-hud-box", boxMode);
+  toggle("btn-add", addMode);
+  toggle("btn-hud-add", addMode);
 }
 syncBoxAddUi();
-$('btn-box').onclick = () => { boxMode = !boxMode; syncBoxAddUi(); };
-$('btn-add').onclick = () => { addMode = !addMode; syncBoxAddUi(); };
-const hudBoxBtn = document.getElementById('btn-hud-box');
-if (hudBoxBtn) hudBoxBtn.onclick = () => { boxMode = !boxMode; syncBoxAddUi(); };
-const hudAddBtn = document.getElementById('btn-hud-add');
-if (hudAddBtn) hudAddBtn.onclick = () => { addMode = !addMode; syncBoxAddUi(); };
-$('btn-set').onclick = () => toggle('btn-set', (setMode = !setMode));
-$('btn-all').onclick = selectAll;
-$('btn-pause').onclick = () => {
+$("btn-box").onclick = () => {
+  boxMode = !boxMode;
+  syncBoxAddUi();
+};
+$("btn-add").onclick = () => {
+  addMode = !addMode;
+  syncBoxAddUi();
+};
+const hudBoxBtn = document.getElementById("btn-hud-box");
+if (hudBoxBtn)
+  hudBoxBtn.onclick = () => {
+    boxMode = !boxMode;
+    syncBoxAddUi();
+  };
+const hudAddBtn = document.getElementById("btn-hud-add");
+if (hudAddBtn)
+  hudAddBtn.onclick = () => {
+    addMode = !addMode;
+    syncBoxAddUi();
+  };
+$("btn-set").onclick = () => toggle("btn-set", (setMode = !setMode));
+$("btn-all").onclick = selectAll;
+$("btn-pause").onclick = () => {
   if (pauseMenu && pauseMenu.isOpen) {
     pauseMenu.close();
     userPause = false;
-    $('btn-pause').classList.remove('on');
+    $("btn-pause").classList.remove("on");
   } else if (userPause) {
     togglePause();
   } else {
     userPause = true;
-    $('btn-pause').classList.add('on');
+    $("btn-pause").classList.add("on");
     pauseMenu.open();
   }
 };
-$('btn-speed').onclick = cycleSpeed;
-$('btn-speed').textContent = S.speed[0];
-$('btn-loose').onclick = toggleLoose;
-$('btn-force').onclick = cycleForce;
-$('btn-quality').onclick = () => setQuality((renderer.quality + 1) % 3);
-for (const id of ['btn-loose', 'btn-force', 'btn-quality', 'btn-box', 'btn-add', 'btn-set', 'btn-all', 'btn-pause', 'btn-speed']) {
+$("btn-speed").onclick = cycleSpeed;
+$("btn-speed").textContent = S.speed[0];
+$("btn-loose").onclick = toggleLoose;
+$("btn-force").onclick = cycleForce;
+$("btn-quality").onclick = () => setQuality((renderer.quality + 1) % 3);
+for (const id of [
+  "btn-loose",
+  "btn-force",
+  "btn-quality",
+  "btn-box",
+  "btn-add",
+  "btn-set",
+  "btn-all",
+  "btn-pause",
+  "btn-speed",
+]) {
   const tip = S.tips[id as keyof typeof S.tips];
   if (tip) tipOn($(id), tip);
 }
 
 // --- minimap: tap or drag to move the camera ---
-const miniCanvas = $('minimap') as HTMLCanvasElement;
+const miniCanvas = $("minimap") as HTMLCanvasElement;
 const minimap = new Minimap(miniCanvas, map);
 const automap = new AutomapOverlay();
 let miniDown = false;
@@ -2598,7 +3435,7 @@ const miniJump = (e: PointerEvent): void => {
   cameraFollow = false;
   renderer.centerOn(tx, ty);
 };
-miniCanvas.addEventListener('pointerdown', (e) => {
+miniCanvas.addEventListener("pointerdown", (e) => {
   unlock();
   miniDown = true;
   try {
@@ -2608,17 +3445,17 @@ miniCanvas.addEventListener('pointerdown', (e) => {
   }
   miniJump(e);
 });
-miniCanvas.addEventListener('pointermove', (e) => miniDown && miniJump(e));
-miniCanvas.addEventListener('pointerup', () => (miniDown = false));
-miniCanvas.addEventListener('pointercancel', () => (miniDown = false));
-miniCanvas.addEventListener('dblclick', (e) => {
+miniCanvas.addEventListener("pointermove", (e) => miniDown && miniJump(e));
+miniCanvas.addEventListener("pointerup", () => (miniDown = false));
+miniCanvas.addEventListener("pointercancel", () => (miniDown = false));
+miniCanvas.addEventListener("dblclick", (e) => {
   e.preventDefault();
   e.stopPropagation();
   toggleMinimap();
 });
-const btnMinimapToggle = document.getElementById('btn-minimap-toggle');
+const btnMinimapToggle = document.getElementById("btn-minimap-toggle");
 if (btnMinimapToggle) {
-  tipOn(btnMinimapToggle, 'Enlarge Minimap [M]');
+  tipOn(btnMinimapToggle, "Enlarge Minimap [M]");
   btnMinimapToggle.onclick = (e) => {
     e.stopPropagation();
     toggleMinimap();
@@ -2627,18 +3464,18 @@ if (btnMinimapToggle) {
 let sfxOn = preferences.sound;
 setSfx(sfxOn);
 setAmbience(sfxOn);
-$('btn-sound').onclick = () => {
+$("btn-sound").onclick = () => {
   unlock();
   sfxOn = !sfxOn;
-  writePreference('sound', sfxOn);
+  writePreference("sound", sfxOn);
   setSfx(sfxOn);
   setAmbience(sfxOn);
-  $('btn-sound').textContent = sfxOn ? S.sfxOn : S.sfxOff;
-  toggle('btn-sound', !sfxOn);
+  $("btn-sound").textContent = sfxOn ? S.sfxOn : S.sfxOff;
+  toggle("btn-sound", !sfxOn);
   if (sfxOn) blip();
 };
 let musicOn = preferences.music;
-let musicMode: MusicMode = isTownNode ? 'town' : 'explore';
+let musicMode: MusicMode = isTownNode ? "town" : "explore";
 const musicDir = new MusicDirector();
 // Restore intent, but start audio only inside a real player gesture (mobile autoplay).
 const startPreferredMusic = (): void => {
@@ -2646,22 +3483,31 @@ const startPreferredMusic = (): void => {
   if (musicOn) setMusic(true, musicMode);
   setTimeout(() => {
     if (isAudioRunning() && (!musicOn || isMusicPlaying())) {
-      window.removeEventListener('pointerdown', startPreferredMusic, true);
-      window.removeEventListener('click', startPreferredMusic, true);
-      window.removeEventListener('keydown', startPreferredMusic, true);
+      window.removeEventListener("pointerdown", startPreferredMusic, true);
+      window.removeEventListener("click", startPreferredMusic, true);
+      window.removeEventListener("keydown", startPreferredMusic, true);
     }
   }, 200);
 };
-window.addEventListener('pointerdown', startPreferredMusic, { capture: true, passive: true });
-window.addEventListener('click', startPreferredMusic, { capture: true, passive: true });
-window.addEventListener('keydown', startPreferredMusic, { capture: true, passive: true });
-$('btn-music').onclick = () => {
+window.addEventListener("pointerdown", startPreferredMusic, {
+  capture: true,
+  passive: true,
+});
+window.addEventListener("click", startPreferredMusic, {
+  capture: true,
+  passive: true,
+});
+window.addEventListener("keydown", startPreferredMusic, {
+  capture: true,
+  passive: true,
+});
+$("btn-music").onclick = () => {
   unlock();
   musicOn = !musicOn;
-  writePreference('music', musicOn);
+  writePreference("music", musicOn);
   setMusic(musicOn, musicMode);
-  $('btn-music').textContent = musicOn ? S.musicOn : S.musicOff;
-  toggle('btn-music', musicOn);
+  $("btn-music").textContent = musicOn ? S.musicOn : S.musicOff;
+  toggle("btn-music", musicOn);
 };
 
 /** Sound effects for this frame's combat events, panned and faded by where they happen on screen. */
@@ -2687,11 +3533,12 @@ function playFx(): void {
           if (d) ctx = { weapon: classifyWeapon(d.name) };
         }
       }
-      if (!ctx) ctx = { weapon: 'sword' };
+      if (!ctx) ctx = { weapon: "sword" };
     }
     const c = cueFor(e, ctx);
     if (!c) continue;
-    if (!sim.visible[Math.floor(e.y / FP) * map.w + Math.floor(e.x / FP)]) continue;
+    if (!sim.visible[Math.floor(e.y / FP) * map.w + Math.floor(e.x / FP)])
+      continue;
     const [sx, sy] = renderer.pointScreen(e.x, e.y);
     play(c.name, c.priority, { x: sx, y: sy, w, h });
   }
@@ -2714,18 +3561,21 @@ function playSteps(now: number): void {
     const tx = Math.floor(sim.x[i] / FP);
     const ty = Math.floor(sim.y[i] / FP);
     const terrain = map.terrain[ty * map.w + tx] ?? 0;
-    const isBridge = terrain === 2 && (map.blocked[ty * map.w + tx] ?? 0) === 0 && ((tx + ty) % 2 === 1);
-    let surface: 'water' | 'stone' | 'grass' | 'mud' | 'wood' = 'grass';
+    const isBridge =
+      terrain === 2 &&
+      (map.blocked[ty * map.w + tx] ?? 0) === 0 &&
+      (tx + ty) % 2 === 1;
+    let surface: "water" | "stone" | "grass" | "mud" | "wood" = "grass";
     if (isBridge) {
-      surface = 'wood';
+      surface = "wood";
     } else if (terrain === 2) {
-      surface = 'water';
+      surface = "water";
     } else if (terrain === 3) {
-      surface = 'stone';
+      surface = "stone";
     } else if (terrain === 4 || terrain === 1) {
-      surface = 'mud';
+      surface = "mud";
     } else {
-      surface = 'grass';
+      surface = "grass";
     }
     playSurfaceFootstep(surface, { x: p[0], y: p[1], w, h });
     n++;
@@ -2738,18 +3588,64 @@ function updateMusic(now: number): void {
   let seen = false;
   if (combatMode) {
     for (let i = 0; i < sim.count && !seen; i++) {
-      if (sim.team[i] !== 0 && alive(i) && sim.visible[Math.floor(sim.y[i] / FP) * map.w + Math.floor(sim.x[i] / FP)]) seen = true;
+      if (
+        sim.team[i] !== 0 &&
+        alive(i) &&
+        sim.visible[
+          Math.floor(sim.y[i] / FP) * map.w + Math.floor(sim.x[i] / FP)
+        ]
+      )
+        seen = true;
     }
   }
   if (outcome) {
-    if (outcome === 'win' && !victoryBarked) { victoryBarked = true; recordAchWin(); { const [up, size] = army(); for (const q of sqFinish(true, up === size)) { const extra = Math.round((sim.cb.gold[0] ?? 0) * q.bonus / 100); sim.cb.gold[0] += extra; toast(`Side quest done: ${q.title} (+${extra} gold)`); } } if (missionName) void missionRadio(missionName, 'win').then((l) => { if (l) toast(`Radio: ${l}`); void missionRadio(missionName, 'victory_flavour').then((v) => { if (v) setTimeout(() => toast(`Radio: ${v}`), 3500); }); }); const vb = heroBark('victory', 0); if (vb) toast(`"${vb}"`); if (missionName) void bossLine(missionName, 'hero_after', ['warrior', 'mage', 'archer', 'necromancer'][activeChar?.cls ?? 0] ?? 'warrior').then((ba) => { if (ba) setTimeout(() => toast(`"${ba}"`), 6500); }); }
-    setSpecialMusic(outcome === 'win' ? 'music_victory' : 'music_defeat', false);
+    if (outcome === "win" && !victoryBarked) {
+      victoryBarked = true;
+      recordAchWin();
+      {
+        const [up, size] = army();
+        for (const q of sqFinish(true, up === size)) {
+          const extra = Math.round(((sim.cb.gold[0] ?? 0) * q.bonus) / 100);
+          sim.cb.gold[0] += extra;
+          toast(`Side quest done: ${q.title} (+${extra} gold)`);
+        }
+      }
+      if (missionName)
+        void missionRadio(missionName, "win").then((l) => {
+          if (l) toast(`Radio: ${l}`);
+          void missionRadio(missionName, "victory_flavour").then((v) => {
+            if (v) setTimeout(() => toast(`Radio: ${v}`), 3500);
+          });
+        });
+      const vb = heroBark("victory", 0);
+      if (vb) toast(`"${vb}"`);
+      if (missionName)
+        void bossLine(
+          missionName,
+          "hero_after",
+          ["warrior", "mage", "archer", "necromancer"][activeChar?.cls ?? 0] ??
+            "warrior",
+        ).then((ba) => {
+          if (ba) setTimeout(() => toast(`"${ba}"`), 6500);
+        });
+    }
+    setSpecialMusic(
+      outcome === "win" ? "music_victory" : "music_defeat",
+      false,
+    );
     return;
   }
   let boss: string | null = null;
   if (seen && !isTownNode) {
     for (let i = 0; i < sim.count && !boss; i++) {
-      if (sim.team[i] === 0 || !alive(i) || !sim.visible[Math.floor(sim.y[i] / FP) * map.w + Math.floor(sim.x[i] / FP)]) continue;
+      if (
+        sim.team[i] === 0 ||
+        !alive(i) ||
+        !sim.visible[
+          Math.floor(sim.y[i] / FP) * map.w + Math.floor(sim.x[i] / FP)
+        ]
+      )
+        continue;
       const art = renderer.unitArt(i)?.unit;
       if (art && isBossArt(art)) boss = `music_boss_${art}`;
     }
@@ -2758,7 +3654,7 @@ function updateMusic(now: number): void {
   if (boss) return;
   let mode: MusicMode;
   if (townUi.open || isTownNode) {
-    mode = 'town';
+    mode = "town";
   } else {
     mode = musicDir.update(seen, now);
   }
@@ -2767,7 +3663,7 @@ function updateMusic(now: number): void {
     if (musicOn) setMusic(true, mode);
   }
 }
-document.addEventListener('visibilitychange', () => {
+document.addEventListener("visibilitychange", () => {
   hidden = document.hidden;
   if (hidden) autosave();
   if (hidden) suspendAudio();
@@ -2785,42 +3681,57 @@ let worst = 0;
 let sumMs = 0;
 let simMs = 0;
 let simSteps = 0;
-let fpsText = '';
+let fpsText = "";
 let lastReport = lastNow;
 let lastMini = 0;
 let slowSince = 0;
 let fastSince = 0;
 let emaDt = 16; // smoothed frame time in ms; quality drops when it stays above 36 (under about 28 fps)
-const dbg = $('debug');
+const dbg = $("debug");
 dbg.hidden = !debug;
 const f3 = new DebugPanel(document.body); // F3: tiles, paths, hit log
 let live = { fps: 0, drawMs: 0, stepMs: 0, worstMs: 0 };
-if (diag) void import('./diag').then((m) => m.startDiag(document.body, () => live));
+if (diag)
+  void import("./diag").then((m) => m.startDiag(document.body, () => live));
 
 function updateStats(): void {
   for (const id of [...selected]) if (!alive(id)) selected.delete(id);
   if (sim.hero && alive(0) && selected.size === 0) {
     selected.add(0);
   }
-  if (selected.size >= 1) triggerTutorial('selection_count');
+  if (selected.size >= 1) triggerTutorial("selection_count");
   refreshGroupButtons();
   if (combatMode) {
-    const heroMana = sim.cb.kind[0] === Kind.Hero ? `  ${S.hp} ${sim.cb.hp[0]}/${sim.cb.hpMax[0]}  ${S.mana} ${sim.cb.mana[0]}/${sim.cb.manaMax[0]}` : '';
+    const heroMana =
+      sim.cb.kind[0] === Kind.Hero
+        ? `  ${S.hp} ${sim.cb.hp[0]}/${sim.cb.hpMax[0]}  ${S.mana} ${sim.cb.mana[0]}/${sim.cb.manaMax[0]}`
+        : "";
     const aliveFoes = sim.cb.alive[1] ?? 0;
     if (aliveFoes < lastFoes && !isTownNode) {
       achKills(lastFoes - aliveFoes);
-      triggerTutorial('enemy_killed');
+      triggerTutorial("enemy_killed");
     }
     if (!isTownNode) questKills();
     if (!isTownNode) achTrack(sim.count, sim.team, sim.cb.hp, sim.cb.family);
-    if (!isTownNode) sqTrack(sim.count, sim.team, sim.cb.hp, sim.cb.family, sim.cb.gold[0] ?? 0);
+    if (!isTownNode)
+      sqTrack(
+        sim.count,
+        sim.team,
+        sim.cb.hp,
+        sim.cb.family,
+        sim.cb.gold[0] ?? 0,
+      );
     if (sim.hero) {
       const currentCounts = new Map<string, number>();
       for (const slot of sim.hero.inv) {
         if (slot.item < 0 || slot.n <= 0) continue;
         const itemDef = getItemDef(slot.item);
         const itemName = itemDef?.trueName ?? itemDef?.name;
-        if (itemName) currentCounts.set(itemName, (currentCounts.get(itemName) ?? 0) + slot.n);
+        if (itemName)
+          currentCounts.set(
+            itemName,
+            (currentCounts.get(itemName) ?? 0) + slot.n,
+          );
       }
       if (!steppedInvInit) {
         steppedInvInit = true;
@@ -2836,25 +3747,42 @@ function updateStats(): void {
     }
     if (!isTownNode && missionName) {
       radioFoes0 = Math.max(radioFoes0, aliveFoes);
-      if (!radioHalf && radioFoes0 >= 6 && aliveFoes <= radioFoes0 / 2) { radioHalf = true; void missionRadio(missionName, 'half_cleared').then((l) => { if (l) toast(`Radio: ${l}`); }); }
+      if (!radioHalf && radioFoes0 >= 6 && aliveFoes <= radioFoes0 / 2) {
+        radioHalf = true;
+        void missionRadio(missionName, "half_cleared").then((l) => {
+          if (l) toast(`Radio: ${l}`);
+        });
+      }
       const hh = sim.cb.hpMax[0] > 0 ? sim.cb.hp[0] / sim.cb.hpMax[0] : 1;
-      if (!radioLow && alive(0) && hh < 0.3) { radioLow = true; void missionRadio(missionName, 'low_hp').then((l) => { if (l) toast(`Radio: ${l}`); }); }
+      if (!radioLow && alive(0) && hh < 0.3) {
+        radioLow = true;
+        void missionRadio(missionName, "low_hp").then((l) => {
+          if (l) toast(`Radio: ${l}`);
+        });
+      }
     }
     lastFoes = aliveFoes;
-    achGold(sim.cb.gold[0] ?? 0); achLevel(sim.hero?.level ?? 0);
+    achGold(sim.cb.gold[0] ?? 0);
+    achLevel(sim.hero?.level ?? 0);
     const [up, size] = army();
-    $('stats').textContent = `${S.army} ${up}/${size}  ${S.foes} ${sim.cb.alive[1]}  ${S.gold} ${sim.cb.gold[0]}${heroMana}`;
+    $("stats").textContent =
+      `${S.army} ${up}/${size}  ${S.foes} ${sim.cb.alive[1]}  ${S.gold} ${sim.cb.gold[0]}${heroMana}`;
     refreshQuick();
     refreshPortraits();
     heroUi.refresh();
     updateGothicHud();
     if (missionUi) missionUi.update(sim);
     if (missionUi && sim.script) {
-      if (!outcome && !missionUi.busy && sim.script.st.status !== 0) finish(sim.script.st.status === 1 ? 'win' : 'lose', missionUi.resultText(sim));
+      if (!outcome && !missionUi.busy && sim.script.st.status !== 0)
+        finish(
+          sim.script.st.status === 1 ? "win" : "lose",
+          missionUi.resultText(sim),
+        );
     } else if (!outcome) {
-      if (sim.cb.hp[0] <= 0 && sim.cb.kind[0] === Kind.Hero) finish('lose');
-      else if (sim.cb.alive[1] === 0 && !battle) finish('win');
-      else if (battle && (sim.cb.alive[0] === 0 || sim.cb.alive[1] === 0)) finish(sim.cb.alive[1] === 0 ? 'win' : 'lose');
+      if (sim.cb.hp[0] <= 0 && sim.cb.kind[0] === Kind.Hero) finish("lose");
+      else if (sim.cb.alive[1] === 0 && !battle) finish("win");
+      else if (battle && (sim.cb.alive[0] === 0 || sim.cb.alive[1] === 0))
+        finish(sim.cb.alive[1] === 0 ? "win" : "lose");
     }
   }
 }
@@ -2877,55 +3805,85 @@ function victoryCtx(): VictoryScreenContext {
 }
 
 function showVictoryScreen(winText?: string): void {
-  void import('./victory-screen').then((m) => m.showVictoryScreen(victoryCtx(), winText));
+  void import("./victory-screen").then((m) =>
+    m.showVictoryScreen(victoryCtx(), winText),
+  );
 }
 
 function showDefeatScreen(defeatText?: string): void {
-  void import('./victory-screen').then((m) => m.showDefeatScreen(victoryCtx(), defeatText));
+  void import("./victory-screen").then((m) =>
+    m.showDefeatScreen(victoryCtx(), defeatText),
+  );
 }
 
 /** Keep what the persistent hero earned: level, skills, gear, spells and the quick row. */
-function persistChar(finished: boolean, clearedDifficulty?: number): Promise<boolean> {
+function persistChar(
+  finished: boolean,
+  clearedDifficulty?: number,
+): Promise<boolean> {
   if (!activeChar || !sim.hero) return Promise.resolve(false);
-  const co = extractCarryover(sim, crec?.progress ?? ({} as Parameters<typeof extractCarryover>[1]), 0, slots);
-  return saveCharacter(activeChar.id, { hero: co.hero, items: co.items, slots: co.slots, gold: crec ? co.gold : undefined, finished, clearedDifficulty });
+  const co = extractCarryover(
+    sim,
+    crec?.progress ?? ({} as Parameters<typeof extractCarryover>[1]),
+    0,
+    slots,
+  );
+  return saveCharacter(activeChar.id, {
+    hero: co.hero,
+    items: co.items,
+    slots: co.slots,
+    gold: crec ? co.gold : undefined,
+    finished,
+    clearedDifficulty,
+  });
 }
 
-function finish(kind: 'win' | 'lose', text?: string): void {
+function finish(kind: "win" | "lose", text?: string): void {
   if (!crec) void persistChar(true);
   outcome = kind;
   arm(null);
   userPause = true;
-  if (kind === 'win') {
+  if (kind === "win") {
     showVictoryScreen(text);
   } else {
     const fx = defeatFlavor();
-    if (missionName) { void bossLine(missionName, 'hero_down').then((bd) => { if (bd) setTimeout(() => toast(`"${bd}"`), 1500); }); const md = mercBark('hero_down', missionAct, Date.now() & 255); if (md) setTimeout(() => toast(`"${md}"`), 3200); }
-    if (missionName) void missionRadio(missionName, 'lose').then((l) => { if (l) toast(`Radio: ${l}`); });
-    showDefeatScreen(fx ? [text, fx].filter(Boolean).join('\n\n') : text);
+    if (missionName) {
+      void bossLine(missionName, "hero_down").then((bd) => {
+        if (bd) setTimeout(() => toast(`"${bd}"`), 1500);
+      });
+      const md = mercBark("hero_down", missionAct, Date.now() & 255);
+      if (md) setTimeout(() => toast(`"${md}"`), 3200);
+    }
+    if (missionName)
+      void missionRadio(missionName, "lose").then((l) => {
+        if (l) toast(`Radio: ${l}`);
+      });
+    showDefeatScreen(fx ? [text, fx].filter(Boolean).join("\n\n") : text);
   }
 }
 
-
 let modalFrameDirty = true;
-let lastPauseSig = '';
+let lastPauseSig = "";
 function getPauseRenderSig(): string {
   const firstSel = selected.values().next().value ?? -1;
-  const aimKey = aimView ? `${aimView.x | 0},${aimView.y | 0},${aimView.ok ? 1 : 0},${aimView.target}` : '';
-  const hoverKey = hover ? `${hover.id},${hover.ok ? 1 : 0}` : '';
-  return `${sim.tick}|${sim.cb.mana[0]}|${sim.cb.hp[0]}|${sim.cb.cd[0]}|${renderer.camX | 0},${renderer.camY | 0},${renderer.zoom},${renderer.viewW}x${renderer.viewH},${renderer.quality}|${armed ?? ''},${curSpell},${aimKey}|${hoverKey},${hoveredUnit ?? -1}|${selected.size},${firstSel}|${pending.length}|${ping ? 1 : 0}|${boxDrag ? 1 : 0}`;
+  const aimKey = aimView
+    ? `${aimView.x | 0},${aimView.y | 0},${aimView.ok ? 1 : 0},${aimView.target}`
+    : "";
+  const hoverKey = hover ? `${hover.id},${hover.ok ? 1 : 0}` : "";
+  return `${sim.tick}|${sim.cb.mana[0]}|${sim.cb.hp[0]}|${sim.cb.cd[0]}|${renderer.camX | 0},${renderer.camY | 0},${renderer.zoom},${renderer.viewW}x${renderer.viewH},${renderer.quality}|${armed ?? ""},${curSpell},${aimKey}|${hoverKey},${hoveredUnit ?? -1}|${selected.size},${firstSel}|${pending.length}|${ping ? 1 : 0}|${boxDrag ? 1 : 0}`;
 }
 function isAnyModalOpen(): boolean {
   const pmOpen = pauseMenu
-    ? (typeof (pauseMenu as unknown as { isOpen?: (() => boolean) | boolean }).isOpen === 'function'
+    ? typeof (pauseMenu as unknown as { isOpen?: (() => boolean) | boolean })
+        .isOpen === "function"
       ? (pauseMenu as unknown as { isOpen: () => boolean }).isOpen()
-      : Boolean(pauseMenu.isOpen))
+      : Boolean(pauseMenu.isOpen)
     : false;
   return Boolean(
     heroUi.isOpen ||
     townUi.open ||
     saveUi.open ||
-    !$('book').hidden ||
+    !$("book").hidden ||
     outcome !== null ||
     Boolean(missionUi?.isDialogueOpen()) ||
     Boolean(missionUi?.isJournalOpen()) ||
@@ -2941,24 +3899,50 @@ function advanceStep(): void {
   commands.push(...pending.splice(0));
 
   // WASD Hero Movement (fixed-tick simulation loop)
-  if (inputController.getControlMode() === 'wasd' && sim.count > 0 && alive(0)) {
-    const isTyping = document.activeElement && (
-      document.activeElement.matches('input, textarea, select') ||
-      (document.activeElement as HTMLElement).isContentEditable
-    );
+  if (
+    inputController.getControlMode() === "wasd" &&
+    sim.count > 0 &&
+    alive(0)
+  ) {
+    const isTyping =
+      document.activeElement &&
+      (document.activeElement.matches("input, textarea, select") ||
+        (document.activeElement as HTMLElement).isContentEditable);
     const inModal = isAnyModalOpen();
     if (!isTyping && !inModal) {
-      const heldD = heldMoveKeys.has('KeyD') || heldMoveKeys.has('d') || heldMoveKeys.has('ArrowRight') || heldMoveKeys.has('arrowright');
-      const heldA = heldMoveKeys.has('KeyA') || heldMoveKeys.has('a') || heldMoveKeys.has('ArrowLeft') || heldMoveKeys.has('arrowleft');
-      const heldS = heldMoveKeys.has('KeyS') || heldMoveKeys.has('s') || heldMoveKeys.has('ArrowDown') || heldMoveKeys.has('arrowdown');
-      const heldW = heldMoveKeys.has('KeyW') || heldMoveKeys.has('w') || heldMoveKeys.has('ArrowUp') || heldMoveKeys.has('arrowup');
+      const heldD =
+        heldMoveKeys.has("KeyD") ||
+        heldMoveKeys.has("d") ||
+        heldMoveKeys.has("ArrowRight") ||
+        heldMoveKeys.has("arrowright");
+      const heldA =
+        heldMoveKeys.has("KeyA") ||
+        heldMoveKeys.has("a") ||
+        heldMoveKeys.has("ArrowLeft") ||
+        heldMoveKeys.has("arrowleft");
+      const heldS =
+        heldMoveKeys.has("KeyS") ||
+        heldMoveKeys.has("s") ||
+        heldMoveKeys.has("ArrowDown") ||
+        heldMoveKeys.has("arrowdown");
+      const heldW =
+        heldMoveKeys.has("KeyW") ||
+        heldMoveKeys.has("w") ||
+        heldMoveKeys.has("ArrowUp") ||
+        heldMoveKeys.has("arrowup");
       const dx = (heldD ? 1 : 0) - (heldA ? 1 : 0);
       const dy = (heldS ? 1 : 0) - (heldW ? 1 : 0);
       if (dx !== 0 || dy !== 0) {
         cameraFollow = true;
-        const targetX = Math.max(0.5, Math.min(map.w - 1.5, px(sim, 0) + dx * 2.5));
-        const targetY = Math.max(0.5, Math.min(map.h - 1.5, py(sim, 0) + dy * 2.5));
-        commands.push({ type: 'move', ids: [0], x: targetX, y: targetY });
+        const targetX = Math.max(
+          0.5,
+          Math.min(map.w - 1.5, px(sim, 0) + dx * 2.5),
+        );
+        const targetY = Math.max(
+          0.5,
+          Math.min(map.h - 1.5, py(sim, 0) + dy * 2.5),
+        );
+        commands.push({ type: "move", ids: [0], x: targetX, y: targetY });
       }
     }
   }
@@ -2966,20 +3950,27 @@ function advanceStep(): void {
   // Gamepad Analog Movement (fixed-tick simulation loop)
   const [gpDx, gpDy] = gamepadController.getMovementVector();
   if ((gpDx !== 0 || gpDy !== 0) && sim.count > 0) {
-    const isTyping = document.activeElement && (
-      document.activeElement.matches('input, textarea, select') ||
-      (document.activeElement as HTMLElement).isContentEditable
-    );
+    const isTyping =
+      document.activeElement &&
+      (document.activeElement.matches("input, textarea, select") ||
+        (document.activeElement as HTMLElement).isContentEditable);
     const inModal = isAnyModalOpen();
     if (!isTyping && !inModal) {
-      const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+      const ids =
+        selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
       if (ids.length > 0) {
         const leadId = ids.includes(0) ? 0 : ids[0];
         if (alive(leadId)) {
           cameraFollow = true;
-          const targetX = Math.max(0.5, Math.min(map.w - 1.5, px(sim, leadId) + gpDx * 2.5));
-          const targetY = Math.max(0.5, Math.min(map.h - 1.5, py(sim, leadId) + gpDy * 2.5));
-          commands.push({ type: 'move', ids, x: targetX, y: targetY });
+          const targetX = Math.max(
+            0.5,
+            Math.min(map.w - 1.5, px(sim, leadId) + gpDx * 2.5),
+          );
+          const targetY = Math.max(
+            0.5,
+            Math.min(map.h - 1.5, py(sim, leadId) + gpDy * 2.5),
+          );
+          commands.push({ type: "move", ids, x: targetX, y: targetY });
         }
       }
     }
@@ -2988,73 +3979,153 @@ function advanceStep(): void {
   // Virtual Analog Stick Movement (mobile / touch controls)
   const [vsDx, vsDy] = virtualStick.getMovementVector();
   if ((vsDx !== 0 || vsDy !== 0) && sim.count > 0) {
-    const isTyping = document.activeElement && (
-      document.activeElement.matches('input, textarea, select') ||
-      (document.activeElement as HTMLElement).isContentEditable
-    );
+    const isTyping =
+      document.activeElement &&
+      (document.activeElement.matches("input, textarea, select") ||
+        (document.activeElement as HTMLElement).isContentEditable);
     const inModal = isAnyModalOpen();
     if (!isTyping && !inModal) {
-      const ids = selectedIds().length > 0 ? selectedIds() : (alive(0) ? [0] : []);
+      const ids =
+        selectedIds().length > 0 ? selectedIds() : alive(0) ? [0] : [];
       if (ids.length > 0) {
         const leadId = ids.includes(0) ? 0 : ids[0];
         if (alive(leadId)) {
           cameraFollow = true;
-          const targetX = Math.max(0.5, Math.min(map.w - 1.5, px(sim, leadId) + vsDx * 2.5));
-          const targetY = Math.max(0.5, Math.min(map.h - 1.5, py(sim, leadId) + vsDy * 2.5));
-          commands.push({ type: 'move', ids, x: targetX, y: targetY });
+          const targetX = Math.max(
+            0.5,
+            Math.min(map.w - 1.5, px(sim, leadId) + vsDx * 2.5),
+          );
+          const targetY = Math.max(
+            0.5,
+            Math.min(map.h - 1.5, py(sim, leadId) + vsDy * 2.5),
+          );
+          commands.push({ type: "move", ids, x: targetX, y: targetY });
         }
       }
     }
   }
 
   // Classic ARPG Mouse-Hold Steering, Target Locking & Stand-Ground Attack
-  const heroLeadId = sim.hero ? sim.hero.id : (alive(0) ? 0 : -1);
-  if (inputController.getControlMode() === 'wasd' && heroLeadId >= 0 && alive(heroLeadId) && d2Controller.isHolding) {
-    const isTyping = document.activeElement && (
-      document.activeElement.matches('input, textarea, select') ||
-      (document.activeElement as HTMLElement).isContentEditable
-    );
+  const heroLeadId = sim.hero ? sim.hero.id : alive(0) ? 0 : -1;
+  if (
+    inputController.getControlMode() === "wasd" &&
+    heroLeadId >= 0 &&
+    alive(heroLeadId) &&
+    d2Controller.isHolding
+  ) {
+    const isTyping =
+      document.activeElement &&
+      (document.activeElement.matches("input, textarea, select") ||
+        (document.activeElement as HTMLElement).isContentEditable);
     const inModal = isAnyModalOpen();
     if (!isTyping && !inModal && !outcome) {
       const d2Action = d2Controller.step(sim, heroLeadId);
-      if (d2Action.type === 'hold_ground') {
-        commands.push({ type: 'face', id: heroLeadId, stop: true });
-      } else if (d2Action.type === 'stand_attack') {
+      if (d2Action.type === "hold_ground") {
+        commands.push({ type: "face", id: heroLeadId, stop: true });
+      } else if (d2Action.type === "stand_attack") {
         if (d2Action.button === 0) {
           if (sim.cb.cd[heroLeadId] === 0) {
-            const enemyInReach = findEnemyNearFacing(sim, heroLeadId, d2Action.facing);
+            const enemyInReach = findEnemyNearFacing(
+              sim,
+              heroLeadId,
+              d2Action.facing,
+            );
             if (enemyInReach >= 0) {
-              commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true });
-              commands.push({ type: 'order', order: 'attack', ids: [heroLeadId], target: enemyInReach });
+              commands.push({
+                type: "face",
+                id: heroLeadId,
+                dir: d2Action.facing,
+                stop: true,
+              });
+              commands.push({
+                type: "order",
+                order: "attack",
+                ids: [heroLeadId],
+                target: enemyInReach,
+              });
             } else {
-              commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true, swing: true });
+              commands.push({
+                type: "face",
+                id: heroLeadId,
+                dir: d2Action.facing,
+                stop: true,
+                swing: true,
+              });
             }
           } else {
-            commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true });
+            commands.push({
+              type: "face",
+              id: heroLeadId,
+              dir: d2Action.facing,
+              stop: true,
+            });
           }
         } else if (d2Action.button === 2) {
-          commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true });
+          commands.push({
+            type: "face",
+            id: heroLeadId,
+            dir: d2Action.facing,
+            stop: true,
+          });
           if (activeRmbSkill !== null) {
-            queue({ type: 'hero', op: 'skill', skill: activeRmbSkill, x: d2Action.x, y: d2Action.y });
-          } else if (activeRmbSpell !== null && casters(activeRmbSpell).length > 0) {
+            queue({
+              type: "hero",
+              op: "skill",
+              skill: activeRmbSkill,
+              x: d2Action.x,
+              y: d2Action.y,
+            });
+          } else if (
+            activeRmbSpell !== null &&
+            casters(activeRmbSpell).length > 0
+          ) {
             const [lpx, lpy] = inputController.getLastPointerPos();
             castAt(activeRmbSpell, lpx, lpy, PICK);
           }
         } else {
-          commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true });
+          commands.push({
+            type: "face",
+            id: heroLeadId,
+            dir: d2Action.facing,
+            stop: true,
+          });
         }
-      } else if (d2Action.type === 'attack_target') {
-        commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true });
+      } else if (d2Action.type === "attack_target") {
+        commands.push({
+          type: "face",
+          id: heroLeadId,
+          dir: d2Action.facing,
+          stop: true,
+        });
         if (sim.cb.cd[heroLeadId] === 0) {
-          commands.push({ type: 'order', order: 'attack', ids: [heroLeadId], target: d2Action.targetId });
+          commands.push({
+            type: "order",
+            order: "attack",
+            ids: [heroLeadId],
+            target: d2Action.targetId,
+          });
         }
-      } else if (d2Action.type === 'chase_target') {
+      } else if (d2Action.type === "chase_target") {
         cameraFollow = true;
-        commands.push({ type: 'order', order: 'attack', ids: [heroLeadId], target: d2Action.targetId, x: d2Action.targetX, y: d2Action.targetY });
-      } else if (d2Action.type === 'interact') {
-        commands.push({ type: 'face', id: heroLeadId, stop: true });
-        if (d2Action.interactable.type === 'item') {
-          const lootId = d2Action.interactable.id ?? nearestLoot(sim, Math.round(d2Action.interactable.x * FP), Math.round(d2Action.interactable.y * FP), 2.0 * FP);
+        commands.push({
+          type: "order",
+          order: "attack",
+          ids: [heroLeadId],
+          target: d2Action.targetId,
+          x: d2Action.targetX,
+          y: d2Action.targetY,
+        });
+      } else if (d2Action.type === "interact") {
+        commands.push({ type: "face", id: heroLeadId, stop: true });
+        if (d2Action.interactable.type === "item") {
+          const lootId =
+            d2Action.interactable.id ??
+            nearestLoot(
+              sim,
+              Math.round(d2Action.interactable.x * FP),
+              Math.round(d2Action.interactable.y * FP),
+              2.0 * FP,
+            );
           if (lootId >= 0) {
             orderPickupLoot(lootId);
             playPickupRustle();
@@ -3063,28 +4134,48 @@ function advanceStep(): void {
               steppedQuests.onCollectItem(itemName, 1);
               refreshMarks();
             }
-            triggerTutorial('loot_collected');
+            triggerTutorial("loot_collected");
           }
-        } else if (d2Action.interactable.type === 'chest' && d2Action.interactable.obj) {
+        } else if (
+          d2Action.interactable.type === "chest" &&
+          d2Action.interactable.obj
+        ) {
           const adv = d2Action.interactable.obj;
           if (!adv.visited && !queuedAdvObjects.has(adv)) {
             queuedAdvObjects.add(adv);
-            commands.push({ type: 'interact_object', x: adv.x, y: adv.y });
+            commands.push({ type: "interact_object", x: adv.x, y: adv.y });
           }
-        } else if (d2Action.interactable.type === 'shrine') {
-          toast('✨ Ancient shrine activated!');
-          play('pickup_gold', 5);
+        } else if (d2Action.interactable.type === "shrine") {
+          toast("✨ Ancient shrine activated!");
+          play("pickup_gold", 5);
         }
-      } else if (d2Action.type === 'move_to_interact') {
+      } else if (d2Action.type === "move_to_interact") {
         cameraFollow = true;
-        commands.push({ type: 'move', ids: [heroLeadId], x: d2Action.x, y: d2Action.y, loose: true });
-      } else if (d2Action.type === 'steer') {
+        commands.push({
+          type: "move",
+          ids: [heroLeadId],
+          x: d2Action.x,
+          y: d2Action.y,
+          loose: true,
+        });
+      } else if (d2Action.type === "steer") {
         if (d2Action.inDeadzone) {
-          commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing, stop: true });
+          commands.push({
+            type: "face",
+            id: heroLeadId,
+            dir: d2Action.facing,
+            stop: true,
+          });
         } else {
           cameraFollow = true;
-          commands.push({ type: 'move', ids: [heroLeadId], x: d2Action.nextX, y: d2Action.nextY, loose: true });
-          commands.push({ type: 'face', id: heroLeadId, dir: d2Action.facing });
+          commands.push({
+            type: "move",
+            ids: [heroLeadId],
+            x: d2Action.nextX,
+            y: d2Action.nextY,
+            loose: true,
+          });
+          commands.push({ type: "face", id: heroLeadId, dir: d2Action.facing });
         }
       }
     }
@@ -3115,12 +4206,12 @@ function advanceStep(): void {
           }
         }
       }
-      if (preferences.autoCastMode === 'smart') {
+      if (preferences.autoCastMode === "smart") {
         const ac = evaluateAutoCast(sim, sim.hero.id, preferences);
         if (ac && heroKnowsSpell(sim.hero, ac.spellId)) {
           queue({
-            type: 'order',
-            order: 'cast',
+            type: "order",
+            order: "cast",
             ids: [sim.hero.id],
             spell: ac.spellId,
             target: ac.targetId,
@@ -3132,20 +4223,52 @@ function advanceStep(): void {
       if (preferences.autoLootSweep) {
         const sweep = performLootSweep(sim, sim.hero.id, 4);
         if (sweep.canLoot && sweep.targets.length > 0) {
-          const lid = nearestLoot(sim, sim.x[sim.hero.id], sim.y[sim.hero.id], 4 * FP);
+          const lid = nearestLoot(
+            sim,
+            sim.x[sim.hero.id],
+            sim.y[sim.hero.id],
+            4 * FP,
+          );
           if (lid >= 0) orderPickupLoot(lid);
         }
       }
-      if (preferences.autoNavigateObjectives && sim.town.quests.length > 0 && !d2Controller.isHolding && heldMoveKeys.size === 0) {
+      if (
+        preferences.autoNavigateObjectives &&
+        sim.town.quests.length > 0 &&
+        !d2Controller.isHolding &&
+        heldMoveKeys.size === 0
+      ) {
         const q = sim.town.quests[0];
         if (q && q.pts.length >= 2) {
           const squadIds: number[] = [];
           for (let i = 0; i < sim.count; i++) {
-            if (i !== sim.hero.id && sim.team[i] === 0 && !sim.hidden[i] && alive(i)) squadIds.push(i);
+            if (
+              i !== sim.hero.id &&
+              sim.team[i] === 0 &&
+              !sim.hidden[i] &&
+              alive(i)
+            )
+              squadIds.push(i);
           }
-          const nav = stepAutoNavigate(sim, sim.hero.id, squadIds, q.pts[0], q.pts[1]);
-          if (!nav.haltedByEnemy && !nav.arrived && nav.nextX !== undefined && nav.nextY !== undefined) {
-            queue({ type: 'move', ids: [sim.hero.id, ...squadIds], x: nav.nextX, y: nav.nextY });
+          const nav = stepAutoNavigate(
+            sim,
+            sim.hero.id,
+            squadIds,
+            q.pts[0],
+            q.pts[1],
+          );
+          if (
+            !nav.haltedByEnemy &&
+            !nav.arrived &&
+            nav.nextX !== undefined &&
+            nav.nextY !== undefined
+          ) {
+            queue({
+              type: "move",
+              ids: [sim.hero.id, ...squadIds],
+              x: nav.nextX,
+              y: nav.nextY,
+            });
           }
         }
       }
@@ -3159,21 +4282,37 @@ function advanceStep(): void {
       const hx = Math.floor(sim.x[h] / FP);
       const hy = Math.floor(sim.y[h] / FP);
       for (const obj of loadedMission.doc.adventureObjects) {
-        if (!obj.visited && !queuedAdvObjects.has(obj) && Math.hypot(hx - obj.x, hy - obj.y) <= 2.0) {
+        if (
+          !obj.visited &&
+          !queuedAdvObjects.has(obj) &&
+          Math.hypot(hx - obj.x, hy - obj.y) <= 2.0
+        ) {
           queuedAdvObjects.add(obj);
-          queue({ type: 'interact_object', x: obj.x, y: obj.y });
+          queue({ type: "interact_object", x: obj.x, y: obj.y });
         }
       }
     }
-    const allWaypoints = loadedMission.doc.waypoints ?? (isTownNode ? [{ id: campaignId ?? 'town_wp', name: 'Town Waypoint', x: 10, y: 10 }] : []);
+    const allWaypoints =
+      loadedMission.doc.waypoints ??
+      (isTownNode
+        ? [{ id: campaignId ?? "town_wp", name: "Town Waypoint", x: 10, y: 10 }]
+        : []);
     if (allWaypoints.length > 0) {
       const wp = checkWaypointTouch(sim, allWaypoints, activeWaypoints);
       if (wp) {
-        const isConnectedWorld = Boolean(loadedMission.doc.zones && loadedMission.doc.zones.length > 1);
-        toast(isConnectedWorld ? `🗿 Waypoint discovered: ${wp.name}! Click [Waypoints] to fast-travel.` : `🗿 Ancient Waypoint activated: ${wp.name}!`);
-        play('select_hero', 5);
+        const isConnectedWorld = Boolean(
+          loadedMission.doc.zones && loadedMission.doc.zones.length > 1,
+        );
+        toast(
+          isConnectedWorld
+            ? `🗿 Waypoint discovered: ${wp.name}! Click [Waypoints] to fast-travel.`
+            : `🗿 Ancient Waypoint activated: ${wp.name}!`,
+        );
+        play("select_hero", 5);
         if (crec) {
-          const wps = crec.progress.waypoints ? [...crec.progress.waypoints] : [];
+          const wps = crec.progress.waypoints
+            ? [...crec.progress.waypoints]
+            : [];
           if (campaignId && !wps.includes(campaignId)) wps.push(campaignId);
           if (!wps.includes(wp.id)) wps.push(wp.id);
           crec.progress.waypoints = wps;
@@ -3182,7 +4321,9 @@ function advanceStep(): void {
         if (!isConnectedWorld) triggerWaypointTravel();
       }
     }
-    const allExits = loadedMission.doc.exits ?? ensureConnectedWorldExits(loadedMission.doc, campaign, campaignId);
+    const allExits =
+      loadedMission.doc.exits ??
+      ensureConnectedWorldExits(loadedMission.doc, campaign, campaignId);
     if (allExits.length > 0) {
       const exit = checkZoneExitTouch(sim, allExits);
       if (exit) {
@@ -3194,26 +4335,32 @@ function advanceStep(): void {
 
 let lastHeartbeat = 0;
 let lastRegionCheck = 0;
-const announceZone = zoneAnnouncer(loadedMission?.doc.zones ?? [], loadedMission?.doc.text ?? {});
+const announceZone = zoneAnnouncer(
+  loadedMission?.doc.zones ?? [],
+  loadedMission?.doc.text ?? {},
+);
 let lastZoneCheck = 0;
 let zoneBannerTimer = 0;
 function showZoneBanner({ name, lore }: ZoneArrival): void {
-  let box = document.getElementById('zone-banner');
+  let box = document.getElementById("zone-banner");
   if (!box) {
-    box = document.createElement('div');
-    box.id = 'zone-banner';
-    box.setAttribute('role', 'status');
+    box = document.createElement("div");
+    box.id = "zone-banner";
+    box.setAttribute("role", "status");
     document.body.append(box);
   }
-  const title = document.createElement('h2');
+  const title = document.createElement("h2");
   title.textContent = name;
-  const line = document.createElement('p');
-  line.textContent = lore ?? '';
+  const line = document.createElement("p");
+  line.textContent = lore ?? "";
   line.hidden = !lore;
   box.replaceChildren(title, line);
   box.hidden = false;
   clearTimeout(zoneBannerTimer);
-  zoneBannerTimer = window.setTimeout(() => (box.hidden = true), lore ? 8000 : 3000);
+  zoneBannerTimer = window.setTimeout(
+    () => (box.hidden = true),
+    lore ? 8000 : 3000,
+  );
 }
 void Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/content/npc-dialogues.json`)
@@ -3225,15 +4372,27 @@ void Promise.all([
 ])
   .then(([nodes, barks]) => {
     if (Array.isArray(nodes)) {
-      townUi.setDialogueData(nodes, Array.isArray(barks) ? barks : [], resumed?.save.state.reputation ?? 0);
+      townUi.setDialogueData(
+        nodes,
+        Array.isArray(barks) ? barks : [],
+        resumed?.save.state.reputation ?? 0,
+      );
     }
   })
   .catch(() => {});
 const extraContentCache = new Map<ExtraContentKey, unknown>();
-for (const key of ['vendor-stock', 'npc-reactions', 'merc-hire-dialogues', 'ui-strings'] as ExtraContentKey[]) {
-  void loadExtraContent(key, import.meta.env.BASE_URL).then((data) => {
-    if (data !== null) extraContentCache.set(key, data);
-  }).catch(() => {});
+for (const key of [
+  "vendor-stock",
+  "npc-reactions",
+  "merc-hire-dialogues",
+  "ui-strings",
+  "cutscene-scripts",
+] as ExtraContentKey[]) {
+  void loadExtraContent(key, import.meta.env.BASE_URL)
+    .then((data) => {
+      if (data !== null) extraContentCache.set(key, data);
+    })
+    .catch(() => {});
 }
 const steppedDeadUnits = new Set<number>();
 const steppedInvCounts = new Map<string, number>();
@@ -3247,7 +4406,8 @@ function questKills(): void {
   for (let i = 0; i < sim.count; i++) {
     if (sim.team[i] !== 1) continue;
     const family = sim.cb.family[i];
-    if (family) families.set(family, families.get(family) === true || sim.cb.hp[i] > 0);
+    if (family)
+      families.set(family, families.get(family) === true || sim.cb.hp[i] > 0);
     if (sim.cb.hp[i] > 0) steppedDeadUnits.delete(i);
     else if (!steppedDeadUnits.has(i)) {
       steppedDeadUnits.add(i);
@@ -3302,7 +4462,8 @@ function clearedWorldNodes(): string[] {
 
 /** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
 function syncClearedZones(): void {
-  if (!campaign || !crec || !loadedMission?.doc.zones?.length || outcome) return;
+  if (!campaign || !crec || !loadedMission?.doc.zones?.length || outcome)
+    return;
   const cleared = clearedWorldNodes();
   if (cleared.length === 0) return;
   const res = completeClearedZones(campaign, crec.progress, cleared);
@@ -3315,37 +4476,64 @@ function syncClearedZones(): void {
   void saveRecord();
 }
 
-const seenTutorials = new Set<string>(JSON.parse(localStorage.getItem('thornvael:tutorialSeen') || '[]') as string[]);
+const seenTutorials = new Set<string>(
+  JSON.parse(
+    localStorage.getItem("thornvael:tutorialSeen") || "[]",
+  ) as string[],
+);
 function triggerTutorial(triggerType: string): void {
-  if (localStorage.getItem('thornvael:tutorialDisabled') === '1') return;
-  const step = tutorialData.steps.find((s) => s.trigger?.type === triggerType && !seenTutorials.has(s.id));
+  if (localStorage.getItem("thornvael:tutorialDisabled") === "1") return;
+  const step = tutorialData.steps.find(
+    (s) => s.trigger?.type === triggerType && !seenTutorials.has(s.id),
+  );
   if (!step) return;
   seenTutorials.add(step.id);
-  try { localStorage.setItem('thornvael:tutorialSeen', JSON.stringify([...seenTutorials])); } catch {}
+  try {
+    localStorage.setItem(
+      "thornvael:tutorialSeen",
+      JSON.stringify([...seenTutorials]),
+    );
+  } catch {}
   toast(`${step.popup.heading}: ${step.popup.body}`);
 }
 let questsLoaded = false;
-let steppedQuests = new SteppedQuestAdapter([], resumed?.save.state.steppedQuests);
+let steppedQuests = new SteppedQuestAdapter(
+  [],
+  resumed?.save.state.steppedQuests,
+);
 steppedQuests.setOnAdvance((res) => {
   grantSteppedQuestRewards(sim, res, toast);
   refreshMarks();
 });
 void Promise.all(
-  ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'].map((file) =>
+  [
+    "side-quests.json",
+    "side-quests-2.json",
+    "side-quests-3.json",
+    "side-quests-4.json",
+  ].map((file) =>
     fetch(`${import.meta.env.BASE_URL}data/content/${file}`)
       .then((r) => (r.ok ? (r.json() as Promise<SteppedQuestDef[]>) : []))
       .catch(() => [] as SteppedQuestDef[]),
   ),
 )
   .then((chunks) => {
-    const defs = chunks.flat().filter((d) => d && typeof d.id === 'string' && Array.isArray(d.steps));
+    const defs = chunks
+      .flat()
+      .filter((d) => d && typeof d.id === "string" && Array.isArray(d.steps));
     if (defs.length > 0) {
       steppedQuests = new SteppedQuestAdapter(
         defs,
-        resumed?.save.state.steppedQuests ?? crec?.progress.quests ?? steppedQuests.save(),
+        resumed?.save.state.steppedQuests ??
+          crec?.progress.quests ??
+          steppedQuests.save(),
         // Read the campaign record on every offer: zones completed after load must
         // open their quests without a page reload.
-        { isUnlocked: (d) => !d.unlocks_after || (crec?.progress.completed ?? []).includes(d.unlocks_after) },
+        {
+          isUnlocked: (d) =>
+            !d.unlocks_after ||
+            (crec?.progress.completed ?? []).includes(d.unlocks_after),
+        },
       );
       questsLoaded = true;
       steppedQuests.setOnAdvance((res) => {
@@ -3367,8 +4555,17 @@ function checkEscortSafety(): void {
   const reg = regs.length > 0 ? regionAtTile(regs, hx, hy) : undefined;
   const inSafeRegion =
     isTownNode ||
-    Boolean(reg && (reg.zone === 'town' || reg.zone?.startsWith('town') || reg.name === 'post')) ||
-    Boolean(loadedMission?.doc.waypoints?.some((w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5));
+    Boolean(
+      reg &&
+      (reg.zone === "town" ||
+        reg.zone?.startsWith("town") ||
+        reg.name === "post"),
+    ) ||
+    Boolean(
+      loadedMission?.doc.waypoints?.some(
+        (w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5,
+      ),
+    );
   if (!inSafeRegion) {
     // The escorted NPC is out in the field with the hero; arriving will count.
     steppedQuests.onLeaveSafeZone();
@@ -3380,10 +4577,18 @@ function checkEscortSafety(): void {
 }
 function frame(): void {
   const now = performance.now();
-  if (loadedMission?.doc.regions?.length && heroPresent && now - lastRegionCheck > 500) {
+  if (
+    loadedMission?.doc.regions?.length &&
+    heroPresent &&
+    now - lastRegionCheck > 500
+  ) {
     lastRegionCheck = now;
     const regs = loadedMission.doc.regions;
-    const reg = regionAtTile(regs, Math.floor(sim.x[0] / FP), Math.floor(sim.y[0] / FP));
+    const reg = regionAtTile(
+      regs,
+      Math.floor(sim.x[0] / FP),
+      Math.floor(sim.y[0] / FP),
+    );
     if (reg) {
       // Region index picks the act's explore track; the director crossfades it in.
       setRegionMusicIndex(regs.indexOf(reg));
@@ -3393,11 +4598,24 @@ function frame(): void {
     lastRegionCheck = now;
     checkEscortSafety();
   }
-  if (heroPresent && alive(0) && now - lastZoneCheck > 500 && !missionUi?.isDialogueOpen() && !townUi.open) {
+  if (
+    heroPresent &&
+    alive(0) &&
+    now - lastZoneCheck > 500 &&
+    !missionUi?.isDialogueOpen() &&
+    !townUi.open
+  ) {
     lastZoneCheck = now;
-    const arrival = announceZone(Math.floor(sim.x[0] / FP), Math.floor(sim.y[0] / FP));
+    const arrival = announceZone(
+      Math.floor(sim.x[0] / FP),
+      Math.floor(sim.y[0] / FP),
+    );
     if (arrival) showZoneBanner(arrival);
-    if (!manualQuestGoal && loadedMission?.doc.zones && loadedMission.doc.zones.length > 1) {
+    if (
+      !manualQuestGoal &&
+      loadedMission?.doc.zones &&
+      loadedMission.doc.zones.length > 1
+    ) {
       const hunt = zoneHunt(
         loadedMission.doc,
         (i) => i < sim.count && sim.cb.hp[i] > 0,
@@ -3406,7 +4624,12 @@ function frame(): void {
       if (hunt && hunt.targetX !== undefined && hunt.targetY !== undefined) {
         questGoal = { x: hunt.targetX, y: hunt.targetY };
         minimap.setQuestGoal(hunt.targetX, hunt.targetY);
-        globalQuestNavigator.setTarget(hunt.targetX, hunt.targetY, hunt.text, now);
+        globalQuestNavigator.setTarget(
+          hunt.targetX,
+          hunt.targetY,
+          hunt.text,
+          now,
+        );
       } else {
         questGoal = null;
         minimap.setQuestGoal(null, null);
@@ -3416,10 +4639,17 @@ function frame(): void {
   }
   const dt = Math.min(250, now - lastNow);
   lastNow = now;
-  if (heroPresent && alive(0) && sim.cb.hp[0] > 0 && sim.cb.hp[0] < Math.floor(sim.cb.hpMax[0] * 0.25)) {
+  if (
+    heroPresent &&
+    alive(0) &&
+    sim.cb.hp[0] > 0 &&
+    sim.cb.hp[0] < Math.floor(sim.cb.hpMax[0] * 0.25)
+  ) {
     if (now - lastHeartbeat >= 1200) {
       lastHeartbeat = now;
-      try { playLowHpHeartbeat(); } catch {}
+      try {
+        playLowHpHeartbeat();
+      } catch {}
     }
   }
   if (!hidden && !userPause) {
@@ -3456,7 +4686,7 @@ function frame(): void {
   }
 
   // In classic mouse mode, arrow keys pan the camera
-  if (inputController.getControlMode() === 'mouse') {
+  if (inputController.getControlMode() === "mouse") {
     cameraController.camX = renderer.camX;
     cameraController.camY = renderer.camY;
     if (cameraController.keyPan(keys)) {
@@ -3481,33 +4711,48 @@ function frame(): void {
     renderer.camY = cameraController.camY;
     renderer.clamp();
   }
-  if (questGoal && sim.hero !== null && alive(0) && Math.hypot(sim.x[0] / FP - questGoal.x, sim.y[0] / FP - questGoal.y) < 2.5) {
-    if (manualQuestGoal) toast('🧭 You have arrived');
+  if (
+    questGoal &&
+    sim.hero !== null &&
+    alive(0) &&
+    Math.hypot(sim.x[0] / FP - questGoal.x, sim.y[0] / FP - questGoal.y) < 2.5
+  ) {
+    if (manualQuestGoal) toast("🧭 You have arrived");
     manualQuestGoal = false;
     questGoal = null;
     minimap.setQuestGoal(null, null);
     globalQuestNavigator.clearTarget();
   }
   {
-    let compassEl = document.getElementById('quest-compass');
+    let compassEl = document.getElementById("quest-compass");
     const target = globalQuestNavigator.getTarget();
     const arrow =
       target && heroPresent && alive(0) && !isAnyModalOpen() && !hidden
-        ? globalQuestNavigator.computeScreenEdgeArrow(renderer.camX, renderer.camY, renderer.viewW, renderer.viewH, renderer.zoom, 32, 64)
+        ? globalQuestNavigator.computeScreenEdgeArrow(
+            renderer.camX,
+            renderer.camY,
+            renderer.viewW,
+            renderer.viewH,
+            renderer.zoom,
+            32,
+            64,
+          )
         : null;
     if (arrow && arrow.isOutside && target) {
       if (!compassEl) {
-        const btn = document.createElement('button');
-        btn.id = 'quest-compass';
-        btn.type = 'button';
-        btn.title = 'Click to march toward active objective';
-        btn.innerHTML = '<span class="qc-arrow">➤</span><span class="qc-label"></span>';
+        const btn = document.createElement("button");
+        btn.id = "quest-compass";
+        btn.type = "button";
+        btn.title = "Click to march toward active objective";
+        btn.innerHTML =
+          '<span class="qc-arrow">➤</span><span class="qc-label"></span>';
         btn.onclick = () => {
           const t = globalQuestNavigator.getTarget();
           if (!t) return;
           const sel = selectedIds();
           const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
-          if (ids.length > 0) queue({ type: 'move', ids, x: t.x, y: t.y, loose: true });
+          if (ids.length > 0)
+            queue({ type: "move", ids, x: t.x, y: t.y, loose: true });
           cameraFollow = true;
           ping = { x: t.x, y: t.y, t: performance.now() };
           toast(`🧭 Marching to: ${t.label}`);
@@ -3515,19 +4760,35 @@ function frame(): void {
         document.body.append(btn);
         compassEl = btn;
       }
-      const distTiles = Math.max(1, Math.round(arrow.distancePx / (32 * renderer.zoom)));
-      const hudCenter = document.querySelector('#gothic-hud .hud-center, .gothic-hud .hud-center') as HTMLElement | null;
-      const hudTop = hudCenter ? hudCenter.getBoundingClientRect().top : renderer.viewH - 130;
+      const distTiles = Math.max(
+        1,
+        Math.round(arrow.distancePx / (32 * renderer.zoom)),
+      );
+      const hudCenter = document.querySelector(
+        "#gothic-hud .hud-center, .gothic-hud .hud-center",
+      ) as HTMLElement | null;
+      const hudTop = hudCenter
+        ? hudCenter.getBoundingClientRect().top
+        : renderer.viewH - 130;
       const maxCompassY = Math.min(renderer.viewH - 156, hudTop - 24);
-      const clampedX = Math.max(110, Math.min(renderer.viewW - 110, arrow.screenX));
+      const clampedX = Math.max(
+        110,
+        Math.min(renderer.viewW - 110, arrow.screenX),
+      );
       const clampedY = Math.max(78, Math.min(maxCompassY, arrow.screenY));
       compassEl.style.left = `${Math.round(clampedX)}px`;
       compassEl.style.top = `${Math.round(clampedY)}px`;
-      const arrowSpan = compassEl.querySelector('.qc-arrow') as HTMLElement | null;
+      const arrowSpan = compassEl.querySelector(
+        ".qc-arrow",
+      ) as HTMLElement | null;
       if (arrowSpan) arrowSpan.style.transform = `rotate(${arrow.angle}rad)`;
-      const labelSpan = compassEl.querySelector('.qc-label') as HTMLElement | null;
+      const labelSpan = compassEl.querySelector(
+        ".qc-label",
+      ) as HTMLElement | null;
       if (labelSpan) {
-        const shortName = target.label.replace(/^Leave town and hunt the foes in\s+/i, '').replace(/\s*\(\d+\s*left\)$/i, '');
+        const shortName = target.label
+          .replace(/^Leave town and hunt the foes in\s+/i, "")
+          .replace(/\s*\(\d+\s*left\)$/i, "");
         labelSpan.textContent = `${shortName} · ${distTiles}m`;
       }
       compassEl.hidden = false;
@@ -3541,9 +4802,18 @@ function frame(): void {
   playFx();
   if (!hidden && !userPause) playSteps(now);
   updateMusic(now);
-  const pauseSig = userPause ? getPauseRenderSig() : '';
-  const pauseUnchanged = userPause && !ping && !boxDrag && !renderer.previewArt() && !modalFrameDirty && pauseSig === lastPauseSig;
-  const freezeWorldDraw = hidden || pauseUnchanged || (userPause && isAnyModalOpen() && !modalFrameDirty);
+  const pauseSig = userPause ? getPauseRenderSig() : "";
+  const pauseUnchanged =
+    userPause &&
+    !ping &&
+    !boxDrag &&
+    !renderer.previewArt() &&
+    !modalFrameDirty &&
+    pauseSig === lastPauseSig;
+  const freezeWorldDraw =
+    hidden ||
+    pauseUnchanged ||
+    (userPause && isAnyModalOpen() && !modalFrameDirty);
   if (!freezeWorldDraw) {
     renderer.draw(sim, prevX, prevY, hidden || userPause ? 1 : acc / STEP_MS, {
       selected,
@@ -3552,7 +4822,7 @@ function frame(): void {
       goal: questGoal,
       hover,
       hoverUnit: hoveredUnit,
-      aim: armed === 'spell' ? aimView : null,
+      aim: armed === "spell" ? aimView : null,
     });
     lastPauseSig = pauseSig;
     modalFrameDirty = false;
@@ -3562,7 +4832,7 @@ function frame(): void {
   if (now - lastMini >= 125) {
     lastMini = now;
     minimap.draw(sim, renderer.viewTiles(), selected);
-    $('clock').textContent = clockText(sim.tick + sim.dayOffset);
+    $("clock").textContent = clockText(sim.tick + sim.dayOffset);
     updateStats();
     checkVisit();
   }
@@ -3584,8 +4854,14 @@ function frame(): void {
   } else slowSince = 0;
   // Recovery: after a sustained smooth stretch, climb one step. Never past a slow
   // network's initial low and never against a manual choice.
-  const qualityCap = deviceProfile.network === 'slow' ? 0 : 2;
-  if (!hidden && !userPause && !qualityUserOverride && renderer.quality < qualityCap && emaDt < 19) {
+  const qualityCap = deviceProfile.network === "slow" ? 0 : 2;
+  if (
+    !hidden &&
+    !userPause &&
+    !qualityUserOverride &&
+    renderer.quality < qualityCap &&
+    emaDt < 19
+  ) {
     fastSince = fastSince || now;
     if (now - fastSince > 4000) {
       setQuality(renderer.quality + 1, true);
@@ -3596,7 +4872,12 @@ function frame(): void {
   } else fastSince = 0;
   if ((debug || diag) && now - lastReport >= 1000) {
     const secs = (now - lastReport) / 1000;
-    live = { fps: frames / secs, drawMs: sumMs / frames, stepMs: simMs / Math.max(1, simSteps), worstMs: worst };
+    live = {
+      fps: frames / secs,
+      drawMs: sumMs / frames,
+      stepMs: simMs / Math.max(1, simSteps),
+      worstMs: worst,
+    };
     fpsText = `${(frames / secs).toFixed(0)} fps, draw ${(sumMs / frames).toFixed(2)} ms, sim ${(simMs / Math.max(1, simSteps)).toFixed(2)} ms/step, worst frame ${worst.toFixed(0)} ms`;
     frames = 0;
     sumMs = 0;
@@ -3619,19 +4900,26 @@ function frame(): void {
 // --- overlays ---
 function recordAchWin(): void {
   if (isTownNode || !campaign || !campaignId) return;
-  const ms = (campaign.nodes as { kind?: string; act?: number; id: string }[]).filter((n) => n.kind === 'mission' && n.act === missionAct);
+  const ms = (
+    campaign.nodes as { kind?: string; act?: number; id: string }[]
+  ).filter((n) => n.kind === "mission" && n.act === missionAct);
   const last = ms.length > 0 && ms[ms.length - 1].id === campaignId;
   const [up, size] = army();
   achWin(campaignId, missionAct, last, up === size, sim.cb.gold[0] ?? 0);
-  if (last && missionAct === 4) achCampaign(['easy', 'medium', 'hard'][crec?.progress.difficulty ?? 1] ?? 'medium', ['warrior', 'mage', 'archer', 'necromancer'][activeChar?.cls ?? 0] ?? 'warrior');
+  if (last && missionAct === 4)
+    achCampaign(
+      ["easy", "medium", "hard"][crec?.progress.difficulty ?? 1] ?? "medium",
+      ["warrior", "mage", "archer", "necromancer"][activeChar?.cls ?? 0] ??
+        "warrior",
+    );
 }
 let toastTimer = 0;
 function toast(msg: string, action?: { label: string; run: () => void }): void {
   clearTimeout(toastTimer);
-  const t = $('toast');
-  t.textContent = msg + ' ';
+  const t = $("toast");
+  t.textContent = msg + " ";
   if (action) {
-    const b = document.createElement('button');
+    const b = document.createElement("button");
     b.textContent = action.label;
     b.onclick = action.run;
     t.append(b);
@@ -3644,125 +4932,149 @@ onDiscovery((id) => {
   if (item) toast(`✨ Codex: Discovered ${item.name}!`);
 });
 function openPanel(title: string, body: string, restart = false): void {
-  $('panel-title').textContent = title;
-  $('panel-body').textContent = body;
-  $('panel-choices').replaceChildren();
-  $('panel-restart').hidden = !restart;
-  $('panel').hidden = false;
+  $("panel-title").textContent = title;
+  $("panel-body").textContent = body;
+  $("panel-choices").replaceChildren();
+  $("panel-restart").hidden = !restart;
+  $("panel").hidden = false;
 }
-$('panel-close').onclick = () => {
-  $('panel').hidden = true;
+$("panel-close").onclick = () => {
+  $("panel").hidden = true;
   stopDialogueVoice();
   setDialogueDucking(false);
 };
-$('panel-restart').onclick = () => location.reload();
-$('btn-credits').onclick = () => openPanel(S.credits, S.creditsBody);
+$("panel-restart").onclick = () => location.reload();
+$("btn-credits").onclick = () => openPanel(S.credits, S.creditsBody);
 
-const isIos = /iphone|ipad|ipod/i.test(nav.userAgent) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
-const installMode = window.matchMedia('(display-mode: standalone)');
-const installButton = $('btn-install') as HTMLButtonElement;
+const isIos =
+  /iphone|ipad|ipod/i.test(nav.userAgent) ||
+  (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+const installMode = window.matchMedia("(display-mode: standalone)");
+const installButton = $("btn-install") as HTMLButtonElement;
 const install = createInstallController({
   standalone: () => installMode.matches || nav.standalone === true,
   render: ({ hidden, disabled }) => {
     installButton.hidden = hidden;
     installButton.disabled = disabled;
-    installButton.setAttribute('aria-busy', String(disabled));
+    installButton.setAttribute("aria-busy", String(disabled));
   },
-  instructions: () => openPanel(S.installTitle, isIos ? S.installIos : S.installOther),
+  instructions: () =>
+    openPanel(S.installTitle, isIos ? S.installIos : S.installOther),
 });
 onDeferredInstall = (e) => install.defer(e);
 if (earlyInstallPrompt) install.defer(earlyInstallPrompt);
-window.addEventListener('appinstalled', () => install.installed());
-installMode.addEventListener('change', install.refresh);
-window.addEventListener('pageshow', install.refresh);
-document.addEventListener('visibilitychange', install.refresh);
+window.addEventListener("appinstalled", () => install.installed());
+installMode.addEventListener("change", install.refresh);
+window.addEventListener("pageshow", install.refresh);
+document.addEventListener("visibilitychange", install.refresh);
 installButton.onclick = () => void install.activate();
 
 // Inside a mission an update is never offered or applied: the new worker waits until the menu or map banner is pressed.
 registerWorker();
 
 document.title = S.title;
-const WASD_HINT_COMBAT = 'WASD moves hero; click or hold LMB to attack or interact; RMB casts skill. Space recenter; I opens Hero.';
-const WASD_HINT = 'WASD moves hero; click or hold LMB to steer. Wheel zooms. Space recenter.';
+const WASD_HINT_COMBAT =
+  "WASD moves hero; click or hold LMB to attack or interact; RMB casts skill. Space recenter; I opens Hero.";
+const WASD_HINT =
+  "WASD moves hero; click or hold LMB to steer. Wheel zooms. Space recenter.";
 function syncHintText(): void {
-  if (!matchMedia('(pointer: fine)').matches) {
-    $('hint').textContent = combatMode ? S.hintCombat : S.hint;
+  if (!matchMedia("(pointer: fine)").matches) {
+    $("hint").textContent = combatMode ? S.hintCombat : S.hint;
     return;
   }
-  if (inputController.getControlMode() === 'wasd') {
-    $('hint').textContent = combatMode ? WASD_HINT_COMBAT : WASD_HINT;
+  if (inputController.getControlMode() === "wasd") {
+    $("hint").textContent = combatMode ? WASD_HINT_COMBAT : WASD_HINT;
   } else {
-    $('hint').textContent = combatMode ? S.desktopHintCombat : S.desktopHint;
+    $("hint").textContent = combatMode ? S.desktopHintCombat : S.desktopHint;
   }
 }
 syncHintText();
-$('cmds').hidden = !combatMode;
-$('quick').hidden = !combatMode;
-$('stats').hidden = !combatMode;
+$("cmds").hidden = !combatMode;
+$("quick").hidden = !combatMode;
+$("stats").hidden = !combatMode;
 for (const [id, text] of Object.entries(S.buttons)) {
-  if (!id.endsWith('-on')) $(id).textContent = text;
+  if (!id.endsWith("-on")) $(id).textContent = text;
 }
-$('btn-sound').textContent = sfxOn ? S.sfxOn : S.sfxOff;
-toggle('btn-sound', !sfxOn);
-$('btn-music').textContent = musicOn ? S.musicOn : S.musicOff;
-toggle('btn-music', musicOn);
-$('btn-force').textContent = S.force[0];
-if (!combatMode) for (const id of ['btn-loose', 'btn-force']) $(id).hidden = true;
-const isConnectedWorldMap = Boolean(loadedMission?.doc.zones && loadedMission.doc.zones.length > 1 && loadedMission.doc.waypoints?.length);
-$('btn-missions').textContent = campaign ? (isConnectedWorldMap ? 'Waypoints' : S.shell.toMap) : S.mission.open;
-$('btn-missions').onclick = campaign ? (isConnectedWorldMap ? () => triggerWaypointTravel() : () => void toMap()) : showMissionMenu;
-const btnSaveExit = document.getElementById('btn-save-exit');
+$("btn-sound").textContent = sfxOn ? S.sfxOn : S.sfxOff;
+toggle("btn-sound", !sfxOn);
+$("btn-music").textContent = musicOn ? S.musicOn : S.musicOff;
+toggle("btn-music", musicOn);
+$("btn-force").textContent = S.force[0];
+if (!combatMode)
+  for (const id of ["btn-loose", "btn-force"]) $(id).hidden = true;
+const isConnectedWorldMap = Boolean(
+  loadedMission?.doc.zones &&
+  loadedMission.doc.zones.length > 1 &&
+  loadedMission.doc.waypoints?.length,
+);
+$("btn-missions").textContent = campaign
+  ? isConnectedWorldMap
+    ? "Waypoints"
+    : S.shell.toMap
+  : S.mission.open;
+$("btn-missions").onclick = campaign
+  ? isConnectedWorldMap
+    ? () => triggerWaypointTravel()
+    : () => void toMap()
+  : showMissionMenu;
+const btnSaveExit = document.getElementById("btn-save-exit");
 if (btnSaveExit) {
   btnSaveExit.onclick = () => void saveAndExit();
 }
-const btnQuestsEl = document.getElementById('btn-quests');
+const btnQuestsEl = document.getElementById("btn-quests");
 if (btnQuestsEl) {
   btnQuestsEl.onclick = () => {
     toggleQuestLog();
   };
 }
-$('btn-saves').textContent = S.save.open;
-$('btn-saves').onclick = () => {
+$("btn-saves").textContent = S.save.open;
+$("btn-saves").onclick = () => {
   if (!saveUi.open) closeCompetingModals();
   saveUi.toggle();
 };
-const btnControls = document.getElementById('btn-controls') as HTMLButtonElement | null;
+const btnControls = document.getElementById(
+  "btn-controls",
+) as HTMLButtonElement | null;
 function updateControlModeUI(): void {
   const mode = inputController.getControlMode();
   syncHintText();
   if (btnControls) {
-    btnControls.textContent = mode === 'wasd' ? 'WASD' : 'Mouse';
+    btnControls.textContent = mode === "wasd" ? "WASD" : "Mouse";
     tipOn(
       btnControls,
-      mode === 'wasd'
-        ? 'Controls: WASD (move hero) + Mouse. Click for Mouse mode.'
-        : 'Controls: Mouse (classic RTS) + Arrows. Click for WASD mode.',
+      mode === "wasd"
+        ? "Controls: WASD (move hero) + Mouse. Click for Mouse mode."
+        : "Controls: Mouse (classic RTS) + Arrows. Click for WASD mode.",
     );
-    btnControls.classList.toggle('on', mode === 'wasd');
+    btnControls.classList.toggle("on", mode === "wasd");
   }
 }
 if (btnControls) {
   btnControls.onclick = () => {
-    const next = inputController.getControlMode() === 'wasd' ? 'mouse' : 'wasd';
+    const next = inputController.getControlMode() === "wasd" ? "mouse" : "wasd";
     inputController.setControlMode(next);
     d2Controller.reset();
-    try { localStorage.setItem('thornvael.controls', next); } catch {}
+    try {
+      localStorage.setItem("thornvael.controls", next);
+    } catch {}
     updateControlModeUI();
-    toast(next === 'wasd' ? 'Controls: WASD & Mouse' : 'Controls: Mouse (Classic)');
+    toast(
+      next === "wasd" ? "Controls: WASD & Mouse" : "Controls: Mouse (Classic)",
+    );
   };
   updateControlModeUI();
 }
-$('btn-hero').hidden = !heroPresent;
-tipOn($('btn-hero'), S.tips['btn-hero']);
+$("btn-hero").hidden = !heroPresent;
+tipOn($("btn-hero"), S.tips["btn-hero"]);
 
 /** `?hero=mage,f,hard` skips the creation sheet (tests, links); otherwise the game waits on it. */
 function startHero(): void {
   const begin = (cls: number, female: boolean, diff: number): void => {
     createHero(sim, 0, cls, female, diff);
-    const dl = difficultyLine('on_select', diff);
+    const dl = difficultyLine("on_select", diff);
     if (dl) toast(dl);
-    if (params.has('gold')) {
-      const g = Number.parseInt(params.get('gold')!, 10);
+    if (params.has("gold")) {
+      const g = Number.parseInt(params.get("gold")!, 10);
       if (!Number.isNaN(g) && g > 0) {
         sim.cb.gold[0] = (sim.cb.gold[0] ?? 0) + g;
       }
@@ -3773,9 +5085,12 @@ function startHero(): void {
       for (const id of sim.hero.eq) if (id >= 0) discoverItem(id, sim);
     }
     if (!savedSlots) {
-      const heal = ITEM_BASE + itemId('Healing Draught');
-      const mana = ITEM_BASE + itemId('Mana Draught');
-      slots = cls === 1 || cls === 3 ? [0, 4, 7, 1, 19, 20, 11, mana, heal] : [7, 19, 11, 15, 17, -1, -1, -1, heal];
+      const heal = ITEM_BASE + itemId("Healing Draught");
+      const mana = ITEM_BASE + itemId("Mana Draught");
+      slots =
+        cls === 1 || cls === 3
+          ? [0, 4, 7, 1, 19, 20, 11, mana, heal]
+          : [7, 19, 11, 15, 17, -1, -1, -1, heal];
       buildQuick();
     }
     userPause = false;
@@ -3784,49 +5099,82 @@ function startHero(): void {
   if (campaign && crec) {
     // The hero was picked on the shell; later nodes bring the hero along (applied before the first tick).
     begin(crec.hero.cls, crec.hero.female, crec.progress.difficulty);
-    waivePurse(sim, crec.progress.townVisits, Boolean(crec.progress.purseClaimed));
+    waivePurse(
+      sim,
+      crec.progress.townVisits,
+      Boolean(crec.progress.purseClaimed),
+    );
     if (crec.carry && applyCarryover(sim, crec.carry) >= 0) {
       const kept = crec.carry.slots;
-      if (kept && kept.length === slots.length && kept.every(validSlot)) slots = kept.slice(); // the quick row follows the hero from node to node
+      if (kept && kept.length === slots.length && kept.every(validSlot))
+        slots = kept.slice(); // the quick row follows the hero from node to node
       buildQuick();
       heroUi.refresh(true);
       updateStats();
     }
-    if (params.has('spawnX') && params.has('spawnY')) {
-      const sx = Number.parseFloat(params.get('spawnX')!);
-      const sy = Number.parseFloat(params.get('spawnY')!);
+    if (params.has("spawnX") && params.has("spawnY")) {
+      const sx = Number.parseFloat(params.get("spawnX")!);
+      const sy = Number.parseFloat(params.get("spawnY")!);
       if (!Number.isNaN(sx) && !Number.isNaN(sy)) {
         const hid = sim.hero?.id ?? 0;
         sim.x[hid] = sim.tx[hid] = sim.cb.px[hid] = (sx + 0.5) * FP;
         sim.y[hid] = sim.ty[hid] = sim.cb.py[hid] = (sy + 0.5) * FP;
         let placed = 0;
         for (let u = 0; u < sim.count; u++) {
-          if (u === hid || sim.team[u] !== 0 || sim.hidden[u] || sim.cb.hp[u] <= 0) continue;
+          if (
+            u === hid ||
+            sim.team[u] !== 0 ||
+            sim.hidden[u] ||
+            sim.cb.hp[u] <= 0
+          )
+            continue;
           const a = (placed * 2.4) % (Math.PI * 2);
-          sim.x[u] = sim.tx[u] = sim.cb.px[u] = sim.x[hid] + Math.round(Math.cos(a) * 1.2 * FP);
-          sim.y[u] = sim.ty[u] = sim.cb.py[u] = sim.y[hid] + Math.round(Math.sin(a) * 1.2 * FP);
+          sim.x[u] =
+            sim.tx[u] =
+            sim.cb.px[u] =
+              sim.x[hid] + Math.round(Math.cos(a) * 1.2 * FP);
+          sim.y[u] =
+            sim.ty[u] =
+            sim.cb.py[u] =
+              sim.y[hid] + Math.round(Math.sin(a) * 1.2 * FP);
           placed++;
         }
         renderer.centerOn(sx, sy);
       }
     }
-    if (isTownNode && (params.has('tpReturn') || crec.progress.townPortal)) {
-      toast('🌀 Blue Town Portal opened! Press [T] to return to the wilderness.');
+    if (isTownNode && (params.has("tpReturn") || crec.progress.townPortal)) {
+      toast(
+        "🌀 Blue Town Portal opened! Press [T] to return to the wilderness.",
+      );
     }
     renderer.resetAnimation(sim);
     return;
   }
-  const raw = params.get('hero');
+  const raw = params.get("hero");
   if (raw !== null) {
-    const p = raw.split(',').map((s) => s.trim().toLowerCase());
-    const d = ['easy', 'medium', 'hard', 'hell'].indexOf(p[2] ?? 'medium');
-    begin(p[0] === 'mage' ? 1 : p[0] === 'necromancer' ? 3 : p[0] === 'archer' ? 2 : 0, p[1] === 'f' || p[1] === 'female', d < 0 ? 1 : d);
+    const p = raw.split(",").map((s) => s.trim().toLowerCase());
+    const d = ["easy", "medium", "hard", "hell"].indexOf(p[2] ?? "medium");
+    begin(
+      p[0] === "mage"
+        ? 1
+        : p[0] === "necromancer"
+          ? 3
+          : p[0] === "archer"
+            ? 2
+            : 0,
+      p[1] === "f" || p[1] === "female",
+      d < 0 ? 1 : d,
+    );
     if (activeChar?.hero) {
       // A hero that has played before keeps its level, gear and spells in every skirmish; the purse is this game's.
-      const co = characterCarry(activeChar, { progress: undefined as never, shopSeed: 1 });
+      const co = characterCarry(activeChar, {
+        progress: undefined as never,
+        shopSeed: 1,
+      });
       if (co && applyCarryover(sim, { ...co, gold: sim.cb.gold[0] }) >= 0) {
         const kept = co.slots;
-        if (kept && kept.length === slots.length && kept.every(validSlot)) slots = kept.slice();
+        if (kept && kept.length === slots.length && kept.every(validSlot))
+          slots = kept.slice();
         buildQuick();
         heroUi.refresh(true);
         updateStats();
@@ -3838,151 +5186,202 @@ function startHero(): void {
   heroUi.showCreate(begin);
 }
 
-loadingScreen?.setStatus('Forging terrain & summoning cohort...', 72);
-void renderer.init(sim).then(() => {
-  loadingScreen?.setStatus('Preparing spells & unsealing world...', 94);
-  ensureLootOverlay();
-  initAltButton();
-  setQuality(renderer.quality, true);
-  if (combatMode) selectAll();
-  if (missionError) toast(`${S.mission.loadFailed} ${missionError}`);
-  refreshMarks();
-  if (resumed) {
-    // Back exactly where the save was taken: no briefing, no hero creation, the same view.
-    const ui = resumed.save.state.ui;
-    if (sim.town.inside >= 0) sim.now({ type: 'town', op: 'leave', town: Math.floor(sim.town.inside / ROLE_COUNT) });
-    missionUi?.resync(sim);
+loadingScreen?.setStatus("Forging terrain & summoning cohort...", 72);
+void renderer
+  .init(sim)
+  .then(() => {
+    loadingScreen?.setStatus("Preparing spells & unsealing world...", 94);
+    ensureLootOverlay();
+    initAltButton();
+    setQuality(renderer.quality, true);
+    if (combatMode) selectAll();
+    if (missionError) toast(`${S.mission.loadFailed} ${missionError}`);
+    refreshMarks();
+    if (resumed) {
+      // Back exactly where the save was taken: no briefing, no hero creation, the same view.
+      const ui = resumed.save.state.ui;
+      if (sim.town.inside >= 0)
+        sim.now({
+          type: "town",
+          op: "leave",
+          town: Math.floor(sim.town.inside / ROLE_COUNT),
+        });
+      missionUi?.resync(sim);
+      preloadKnownSpellAudio();
+      renderer.zoom = ui.cam[2];
+      renderer.camX = ui.cam[0];
+      renderer.camY = ui.cam[1];
+      renderer.clamp();
+      ui.groups.forEach(
+        (g, n) => n > 0 && n <= GROUP_COUNT && groups.set(n, g),
+      );
+      if (ui.slots.length === slots.length && ui.slots.every(validSlot))
+        slots = ui.slots.slice();
+      buildQuick();
+      selected.clear();
+      for (const i of ui.selected) selected.add(i);
+      userPause = false;
+      lastAutosave = sim.tick;
+    } else if (missionUi) {
+      userPause = true;
+      missionUi.briefing(() =>
+        heroPresent ? startHero() : (userPause = false),
+      );
+    } else if (heroPresent) startHero();
     preloadKnownSpellAudio();
-    renderer.zoom = ui.cam[2];
-    renderer.camX = ui.cam[0];
-    renderer.camY = ui.cam[1];
-    renderer.clamp();
-    ui.groups.forEach((g, n) => n > 0 && n <= GROUP_COUNT && groups.set(n, g));
-    if (ui.slots.length === slots.length && ui.slots.every(validSlot)) slots = ui.slots.slice();
-    buildQuick();
-    selected.clear();
-    for (const i of ui.selected) selected.add(i);
-    userPause = false;
-    lastAutosave = sim.tick;
-  } else if (missionUi) {
-    userPause = true;
-    missionUi.briefing(() => (heroPresent ? startHero() : (userPause = false)));
-  } else if (heroPresent) startHero();
-  preloadKnownSpellAudio();
-  void saveUi.greet(resumed !== null);
-  if (battle) {
-    const a = [...Array(150).keys()];
-    pending.push({ type: 'order', order: 'swarm', ids: a, x: 38, y: map.h - 9 });
-    pending.push({ type: 'order', order: 'swarm', ids: a.map((i) => i + 150), x: 10, y: map.h - 9 });
-  }
-  lastNow = performance.now();
-  renderer.resetAnimation(sim);
-  renderer.draw(sim, prevX, prevY, 1, {
-    selected,
-    box: boxDrag,
-    ping: null,
-    goal: questGoal,
-    hover,
-    hoverUnit: hoveredUnit,
-    aim: armed === 'spell' ? aimView : null,
+    void saveUi.greet(resumed !== null);
+    if (battle) {
+      const a = [...Array(150).keys()];
+      pending.push({
+        type: "order",
+        order: "swarm",
+        ids: a,
+        x: 38,
+        y: map.h - 9,
+      });
+      pending.push({
+        type: "order",
+        order: "swarm",
+        ids: a.map((i) => i + 150),
+        x: 10,
+        y: map.h - 9,
+      });
+    }
+    lastNow = performance.now();
+    renderer.resetAnimation(sim);
+    renderer.draw(sim, prevX, prevY, 1, {
+      selected,
+      box: boxDrag,
+      ping: null,
+      goal: questGoal,
+      hover,
+      hoverUnit: hoveredUnit,
+      aim: armed === "spell" ? aimView : null,
+    });
+    minimap.draw(sim, renderer.viewTiles(), selected);
+    loadingScreen?.setStatus("Ready", 100);
+    loadingScreen?.hide();
+    requestAnimationFrame(frame);
+    // Test and debug hook: deterministic access for the Playwright smoke test and the device bench.
+    installDebugBridge({
+      sim,
+      queue,
+      selected: () => [...selected],
+      unitScreen: (i: number) => renderer.unitScreen(i),
+      unitArt: (i: number) => renderer.unitArt(i),
+      animation: (i: number) => renderer.animationPose(sim, i),
+      step: (n = 1): number => {
+        if (
+          !userPause ||
+          hidden ||
+          !Number.isSafeInteger(n) ||
+          n < 1 ||
+          n > 125
+        )
+          throw new Error(
+            "Diagnostic stepping requires an explicit pause and 1..125 steps",
+          );
+        for (let i = 0; i < n; i++) advanceStep();
+        modalFrameDirty = true;
+        return sim.tick;
+      },
+      previewArt: () => renderer.previewArt(),
+      artMetrics: () => renderer.artMetrics(),
+      stats: () => ({
+        ...live,
+        reportAtMs: lastReport,
+        quality: renderer.quality,
+        resolution: renderer.app.renderer.resolution,
+        paused: hidden || userPause,
+      }),
+      tile: (x: number, y: number) => [
+        Math.round(x * TILE * renderer.zoom - renderer.camX),
+        Math.round(y * TILE * renderer.zoom - renderer.camY),
+      ],
+      posTiles: (i: number) => [sim.x[i] / FP, sim.y[i] / FP],
+      zoom: () => renderer.zoom,
+      groups,
+      speed: () => SPEEDS[speedIdx],
+      centerOn: (x: number, y: number) => renderer.centerOn(x, y),
+      paused: () => hidden || userPause,
+      armed: () => armed,
+      order: orderButton,
+      spells: SPELLS,
+      slots: () => slots,
+      castSlot,
+      armSpell,
+      curSpell: () => curSpell,
+      aim: () => aimView,
+      openBook,
+      spellbook: spellbookUi,
+      activeRmbSpell: () => activeRmbSpell,
+      setActiveRmb: (sid: number | null) => {
+        activeRmbSpell = sid;
+        if (sid !== null) activeRmbSkill = null;
+        updateActiveSkillUI();
+      },
+      toggleAuto,
+      heroUi,
+      useItemSlot,
+      mission: missionUi,
+      townUi,
+      saveUi,
+      pauseMenu: () => pauseMenu,
+      townTap,
+      controls: () => inputController.getControlMode(),
+      setControls: (mode: "wasd" | "mouse") => {
+        inputController.setControlMode(mode);
+        d2Controller.reset();
+        try {
+          localStorage.setItem("thornvael.controls", mode);
+        } catch {}
+        updateControlModeUI();
+      },
+      cameraFollow: () => cameraFollow,
+      setCameraFollow: (on: boolean) => {
+        cameraFollow = on;
+      },
+      gamepad: () => gamepadController,
+      skillAssignment: () => skillAssignmentModal,
+      d2rActionBar: () => d2rActionBarUi,
+    });
+  })
+  .catch((e) => {
+    console.error("renderer init failed", e);
+    const msg = e instanceof Error ? e.message : String(e);
+    if (loadingScreen) loadingScreen.showError(msg);
+    else toast(`${S.mission.loadFailed} ${msg}`);
   });
-  minimap.draw(sim, renderer.viewTiles(), selected);
-  loadingScreen?.setStatus('Ready', 100);
-  loadingScreen?.hide();
-  requestAnimationFrame(frame);
-  // Test and debug hook: deterministic access for the Playwright smoke test and the device bench.
-  installDebugBridge({
-    sim,
-    queue,
-    selected: () => [...selected],
-    unitScreen: (i: number) => renderer.unitScreen(i),
-    unitArt: (i: number) => renderer.unitArt(i),
-    animation: (i: number) => renderer.animationPose(sim, i),
-    step: (n = 1): number => {
-      if (!userPause || hidden || !Number.isSafeInteger(n) || n < 1 || n > 125)
-        throw new Error('Diagnostic stepping requires an explicit pause and 1..125 steps');
-      for (let i = 0; i < n; i++) advanceStep();
-      modalFrameDirty = true;
-      return sim.tick;
-    },
-    previewArt: () => renderer.previewArt(),
-    artMetrics: () => renderer.artMetrics(),
-    stats: () => ({ ...live, reportAtMs: lastReport, quality: renderer.quality,
-      resolution: renderer.app.renderer.resolution, paused: hidden || userPause }),
-    tile: (x: number, y: number) => [Math.round(x * TILE * renderer.zoom - renderer.camX), Math.round(y * TILE * renderer.zoom - renderer.camY)],
-    posTiles: (i: number) => [sim.x[i] / FP, sim.y[i] / FP],
-    zoom: () => renderer.zoom,
-    groups,
-    speed: () => SPEEDS[speedIdx],
-    centerOn: (x: number, y: number) => renderer.centerOn(x, y),
-    paused: () => hidden || userPause,
-    armed: () => armed,
-    order: orderButton,
-    spells: SPELLS,
-    slots: () => slots,
-    castSlot,
-    armSpell,
-    curSpell: () => curSpell,
-    aim: () => aimView,
-    openBook,
-    spellbook: spellbookUi,
-    activeRmbSpell: () => activeRmbSpell,
-    setActiveRmb: (sid: number | null) => {
-      activeRmbSpell = sid;
-      if (sid !== null) activeRmbSkill = null;
-      updateActiveSkillUI();
-    },
-    toggleAuto,
-    heroUi,
-    useItemSlot,
-    mission: missionUi,
-    townUi,
-    saveUi,
-    pauseMenu: () => pauseMenu,
-    townTap,
-    controls: () => inputController.getControlMode(),
-    setControls: (mode: 'wasd' | 'mouse') => {
-      inputController.setControlMode(mode);
-      d2Controller.reset();
-      try { localStorage.setItem('thornvael.controls', mode); } catch {}
-      updateControlModeUI();
-    },
-    cameraFollow: () => cameraFollow,
-    setCameraFollow: (on: boolean) => { cameraFollow = on; },
-    gamepad: () => gamepadController,
-    skillAssignment: () => skillAssignmentModal,
-    d2rActionBar: () => d2rActionBarUi,
-  });
-}).catch((e) => {
-  console.error('renderer init failed', e);
-  const msg = e instanceof Error ? e.message : String(e);
-  if (loadingScreen) loadingScreen.showError(msg);
-  else toast(`${S.mission.loadFailed} ${msg}`);
-});
 
 // HUD: keep --hud-top just under the (possibly wrapped) top bar and --minimap-bottom under the minimap so quest tracker, objectives, minimap and #btn-alt never overlap.
 {
-  const barEl = document.querySelector<HTMLElement>('.bar');
-  const miniEl = document.getElementById('minimap');
+  const barEl = document.querySelector<HTMLElement>(".bar");
+  const miniEl = document.getElementById("minimap");
   const sync = (): void => {
     if (barEl) {
       const r = barEl.getBoundingClientRect();
-      document.documentElement.style.setProperty('--hud-top', `${Math.ceil(r.bottom) + 6}px`);
+      document.documentElement.style.setProperty(
+        "--hud-top",
+        `${Math.ceil(r.bottom) + 6}px`,
+      );
     }
     if (miniEl) {
       const mr = miniEl.getBoundingClientRect();
       if (mr.height > 0) {
-        document.documentElement.style.setProperty('--minimap-bottom', `${Math.ceil(mr.bottom) + 6}px`);
+        document.documentElement.style.setProperty(
+          "--minimap-bottom",
+          `${Math.ceil(mr.bottom) + 6}px`,
+        );
       }
     }
   };
   if (barEl || miniEl) {
     sync();
-    if (typeof ResizeObserver !== 'undefined') {
+    if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(sync);
       if (barEl) ro.observe(barEl);
       if (miniEl) ro.observe(miniEl);
     }
-    window.addEventListener('resize', sync);
+    window.addEventListener("resize", sync);
   }
 }

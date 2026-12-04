@@ -1,9 +1,14 @@
-import type { MapDoc } from './mapdoc';
-import type { TakenQuest } from './sidequests-adapter';
-import { speakerName, type MissionContent } from './missioncontent';
-import { getPlaquesByAct, loadLocationPlaques, type CampaignStage, type LocationPlaqueEntry } from './data/text/index';
-import { FP, type Sim } from './sim/sim';
-import { S } from './strings';
+import type { MapDoc } from "./mapdoc";
+import type { TakenQuest } from "./sidequests-adapter";
+import { sceneSteps, speakerName, type MissionContent } from "./missioncontent";
+import {
+  getPlaquesByAct,
+  loadLocationPlaques,
+  type CampaignStage,
+  type LocationPlaqueEntry,
+} from "./data/text/index";
+import { FP, type Sim } from "./sim/sim";
+import { S } from "./strings";
 import {
   blip,
   play,
@@ -12,8 +17,8 @@ import {
   playSpeakerSwitchThrill,
   setDialogueDucking,
   stopDialogueVoice,
-} from './audio';
-import { resolveDialogueVoiceClip } from './audio-catalog';
+} from "./audio";
+import { resolveDialogueVoiceClip } from "./audio-catalog";
 
 /** Host callbacks: the game owns the pause flag. */
 export interface MissionHost {
@@ -23,7 +28,7 @@ export interface MissionHost {
   takenQuests?(): TakenQuest[];
 }
 
-import type { QuestObjective, QuestReward, QuestDossier } from './questlog';
+import type { QuestObjective, QuestReward, QuestDossier } from "./questlog";
 export type { QuestObjective, QuestReward, QuestDossier };
 
 /** SVG Vector Portraits for Gothic Characters */
@@ -420,15 +425,22 @@ export function getCompletedWaxSealSvg(): string {
 export function zoneHunt(
   doc: MapDoc,
   alive: (unit: number) => boolean,
-  at: (unit: number) => [number, number] = (i) => [doc.units[i].x, doc.units[i].y],
+  at: (unit: number) => [number, number] = (i) => [
+    doc.units[i].x,
+    doc.units[i].y,
+  ],
 ): QuestObjective | null {
   const [hx, hy] = at(0); // unit 0 is the hero
   const far = (i: number) => (at(i)[0] - hx) ** 2 + (at(i)[1] - hy) ** 2;
   for (const zone of doc.zones ?? []) {
     if (!zone.group) continue;
-    const foes = doc.units.flatMap((u, i) => (u.group === zone.group && u.team !== 0 && alive(i) ? [i] : []));
+    const foes = doc.units.flatMap((u, i) =>
+      u.group === zone.group && u.team !== 0 && alive(i) ? [i] : [],
+    );
     if (foes.length === 0) continue;
-    const [tx, ty] = at(foes.reduce((a, b) => (far(b) < far(a) ? b : a))).map(Math.floor);
+    const [tx, ty] = at(foes.reduce((a, b) => (far(b) < far(a) ? b : a))).map(
+      Math.floor,
+    );
     return {
       id: `hunt-${zone.id}`,
       text: `Leave town and hunt the foes in ${zone.name} (${foes.length} left)`,
@@ -443,19 +455,19 @@ export function zoneHunt(
 }
 
 export class MissionUi {
-  private readonly goals = document.createElement('div');
-  private readonly dialogueModal = document.createElement('div');
-  private readonly questJournalModal = document.createElement('div');
+  private readonly goals = document.createElement("div");
+  private readonly dialogueModal = document.createElement("div");
+  private readonly questJournalModal = document.createElement("div");
 
   private queue: { who: string; text: string; msgId?: number }[] = [];
   private cursor = 0;
   private dialogueActive = false;
   private journalOpen = false;
-  private activeQuestId = 'main-scourge';
+  private activeQuestId = "main-scourge";
   private lastSim: Sim | null = null;
   private currentMsgId: number | undefined = undefined;
   private typingTimer: number | null = null;
-  private fullTypingText = '';
+  private fullTypingText = "";
   private typingCallback: (() => void) | null = null;
   private finishCurrentTyping: (() => void) | null = null;
   private lastSpeaker: string | null = null;
@@ -468,8 +480,10 @@ export class MissionUi {
   ) {
     // HUD Objectives Tracker (expanded by default on multi-zone connected world maps for clear guidance)
     this.isObjectivesCollapsed = !(doc.zones && doc.zones.length > 1);
-    this.goals.id = 'objectives';
-    this.goals.className = this.isObjectivesCollapsed ? 'gothic-hud-tracker collapsed' : 'gothic-hud-tracker expanded';
+    this.goals.id = "objectives";
+    this.goals.className = this.isObjectivesCollapsed
+      ? "gothic-hud-tracker collapsed"
+      : "gothic-hud-tracker expanded";
     this.goals.hidden = true;
     this.goals.onclick = () => this.toggleObjectives();
     this.goals.ondblclick = (e) => {
@@ -478,23 +492,27 @@ export class MissionUi {
     };
 
     // Gothic Character Dialogue Frame
-    this.dialogueModal.id = 'gothic-dialogue';
-    this.dialogueModal.className = 'gothic-dialogue-overlay';
+    this.dialogueModal.id = "gothic-dialogue";
+    this.dialogueModal.className = "gothic-dialogue-overlay";
     this.dialogueModal.hidden = true;
 
     // Interactive Quest Journal Tome
-    this.questJournalModal.id = 'quest-journal';
-    this.questJournalModal.className = 'gothic-journal-overlay';
+    this.questJournalModal.id = "quest-journal";
+    this.questJournalModal.className = "gothic-journal-overlay";
     this.questJournalModal.hidden = true;
 
-    document.body.append(this.goals, this.dialogueModal, this.questJournalModal);
+    document.body.append(
+      this.goals,
+      this.dialogueModal,
+      this.questJournalModal,
+    );
 
     // Bind [Q Quests] button in HUD if present
     this.bindHudButtons();
   }
 
   private bindHudButtons(): void {
-    const btn = document.getElementById('btn-quests');
+    const btn = document.getElementById("btn-quests");
     if (btn) {
       btn.onclick = () => this.toggleJournal(this.lastSim ?? undefined);
     }
@@ -513,209 +531,487 @@ export class MissionUi {
     return this.journalOpen;
   }
 
-  private t(key: string, fallback = ''): string {
+  private t(key: string, fallback = ""): string {
     return this.doc.text[key] ?? fallback;
   }
 
   /** Speaker metadata: title, rank, and portrait SVG */
-  private getSpeakerInfo(who: string): { name: string; rank: string; portraitSvg: string } {
+  private getSpeakerInfo(who: string): {
+    name: string;
+    rank: string;
+    portraitSvg: string;
+  } {
     const lower = who.toLowerCase();
     const pid = /^(field|merc|npc)-([a-z-]+)$/.exec(lower);
-    if (pid && pid[2] !== 'warden-hale') {
-      const artKey = `${pid[1] === 'merc' ? 'merc' : 'npc'}-${pid[2]}`;
+    if (pid && pid[2] !== "warden-hale") {
+      const artKey = `${pid[1] === "merc" ? "merc" : "npc"}-${pid[2]}`;
       if (PAINTED_SPEAKERS.has(artKey)) {
-        const title = pid[2].split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+        const title = pid[2]
+          .split("-")
+          .map((w) => w[0].toUpperCase() + w.slice(1))
+          .join(" ");
         return {
           name: title,
-          rank: pid[1] === 'merc' ? 'Hired Sellsword' : 'Border Folk',
-          portraitSvg: paintedPortrait(`portraits/${artKey}`, getFallbackPortraitSvg()),
+          rank: pid[1] === "merc" ? "Hired Sellsword" : "Border Folk",
+          portraitSvg: paintedPortrait(
+            `portraits/${artKey}`,
+            getFallbackPortraitSvg(),
+          ),
         };
       }
     }
-    if (lower.includes('garrick')) {
+    if (lower.includes("garrick")) {
       return {
-        name: 'Captain Garrick',
-        rank: 'Highland Border Sentinel & Commander of the Sunken Ford Picket',
-        portraitSvg: paintedPortrait('portraits/npc-ashbrook-watchman', getCaptainMerrickPortraitSvg()),
+        name: "Captain Garrick",
+        rank: "Highland Border Sentinel & Commander of the Sunken Ford Picket",
+        portraitSvg: paintedPortrait(
+          "portraits/npc-ashbrook-watchman",
+          getCaptainMerrickPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('hale') || lower.includes('warden')) {
+    if (lower.includes("hale") || lower.includes("warden")) {
       return {
-        name: 'Warden Hale',
-        rank: 'High Captain of the Thornwick Border Guard & Knight-Commander',
-        portraitSvg: paintedPortrait('portraits/npc-warden-hale', getWardenHalePortraitSvg()),
+        name: "Warden Hale",
+        rank: "High Captain of the Thornwick Border Guard & Knight-Commander",
+        portraitSvg: paintedPortrait(
+          "portraits/npc-warden-hale",
+          getWardenHalePortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('vaelen') || lower.includes('arcanist')) {
+    if (lower.includes("vaelen") || lower.includes("arcanist")) {
       return {
-        name: 'High Arcanist Vaelen',
-        rank: 'Grand Scholar of the Astral Veil & Keeper of the Primeval Runes',
-        portraitSvg: paintedPortrait('npc-aldren', getHighArcanistVaelenPortraitSvg()),
+        name: "High Arcanist Vaelen",
+        rank: "Grand Scholar of the Astral Veil & Keeper of the Primeval Runes",
+        portraitSvg: paintedPortrait(
+          "npc-aldren",
+          getHighArcanistVaelenPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('bren') || lower.includes('ford-scout') || lower.includes('river scout')) {
+    if (
+      lower.includes("bren") ||
+      lower.includes("ford-scout") ||
+      lower.includes("river scout")
+    ) {
       return {
-        name: 'Ford-Scout Bren',
-        rank: 'Chief Frontier Pathfinder & Master of the River Marches',
-        portraitSvg: paintedPortrait('npc-scout', getFordScoutBrenPortraitSvg()),
+        name: "Ford-Scout Bren",
+        rank: "Chief Frontier Pathfinder & Master of the River Marches",
+        portraitSvg: paintedPortrait(
+          "npc-scout",
+          getFordScoutBrenPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('merrick') || lower.includes('commander merrick')) {
+    if (lower.includes("merrick") || lower.includes("commander merrick")) {
       return {
-        name: 'Captain Merrick',
-        rank: 'Garrison Commander of the High Keep & Master of Ordnance',
-        portraitSvg: paintedPortrait('npc-aldren', getCaptainMerrickPortraitSvg()),
+        name: "Captain Merrick",
+        rank: "Garrison Commander of the High Keep & Master of Ordnance",
+        portraitSvg: paintedPortrait(
+          "npc-aldren",
+          getCaptainMerrickPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('patron') || lower.includes('barkeep') || lower.includes('corin') || lower.includes('rumor')) {
+    if (
+      lower.includes("patron") ||
+      lower.includes("barkeep") ||
+      lower.includes("corin") ||
+      lower.includes("rumor")
+    ) {
       return {
-        name: 'Master Corin',
-        rank: 'Tavern Chronicler & Informant of the Frontier Underworld',
-        portraitSvg: paintedPortrait('npc-quillon', getTavernPatronPortraitSvg()),
+        name: "Master Corin",
+        rank: "Tavern Chronicler & Informant of the Frontier Underworld",
+        portraitSvg: paintedPortrait(
+          "npc-quillon",
+          getTavernPatronPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('grok') || lower.includes('chief') || lower.includes('gnoll')) {
+    if (
+      lower.includes("grok") ||
+      lower.includes("chief") ||
+      lower.includes("gnoll")
+    ) {
       return {
         name: "Chieftain Grok'tar",
-        rank: 'Blood-Warlord of the Riverfang Gnoll Horde',
-        portraitSvg: paintedPortrait('npc-groktar', getChieftainGroktarPortraitSvg()),
+        rank: "Blood-Warlord of the Riverfang Gnoll Horde",
+        portraitSvg: paintedPortrait(
+          "npc-groktar",
+          getChieftainGroktarPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('korvus') || lower.includes('iron anchor')) {
+    if (lower.includes("korvus") || lower.includes("iron anchor")) {
       return {
-        name: 'Lord-Captain Korvus',
-        rank: 'The Iron Anchor, Warlord of the Eastern War Pier',
-        portraitSvg: paintedPortrait('frame-ashkarath', getBossOverlordPortraitSvg()),
+        name: "Lord-Captain Korvus",
+        rank: "The Iron Anchor, Warlord of the Eastern War Pier",
+        portraitSvg: paintedPortrait(
+          "frame-ashkarath",
+          getBossOverlordPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('malrik')) {
+    if (lower.includes("malrik")) {
       return {
-        name: 'Arch-Mage Malrik',
-        rank: 'Grand Conspirator of the Iron Pact',
-        portraitSvg: paintedPortrait('frame-vesperion', getHighNecromancerPortraitSvg()),
+        name: "Arch-Mage Malrik",
+        rank: "Grand Conspirator of the Iron Pact",
+        portraitSvg: paintedPortrait(
+          "frame-vesperion",
+          getHighNecromancerPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('juggernaut')) {
+    if (lower.includes("juggernaut")) {
       return {
-        name: 'Elder Juggernaut',
-        rank: 'Primeval Titan of the Highland Cairn',
-        portraitSvg: paintedPortrait('frame-gorrathul', getBossOverlordPortraitSvg()),
+        name: "Elder Juggernaut",
+        rank: "Primeval Titan of the Highland Cairn",
+        portraitSvg: paintedPortrait(
+          "frame-gorrathul",
+          getBossOverlordPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('vorak') || lower.includes('ashkarath') || lower.includes('cinder') || lower.includes('ember')) {
+    if (
+      lower.includes("vorak") ||
+      lower.includes("ashkarath") ||
+      lower.includes("cinder") ||
+      lower.includes("ember")
+    ) {
       return {
-        name: who.includes('Ashkarath') ? 'Ashkarath the Cinder King' : 'Ember Overlord Vorak',
-        rank: 'Primordial Sovereign of the Obsidian Caldera & Cleansing Flame',
-        portraitSvg: paintedPortrait('frame-ashkarath', getBossOverlordPortraitSvg()),
+        name: who.includes("Ashkarath")
+          ? "Ashkarath the Cinder King"
+          : "Ember Overlord Vorak",
+        rank: "Primordial Sovereign of the Obsidian Caldera & Cleansing Flame",
+        portraitSvg: paintedPortrait(
+          "frame-ashkarath",
+          getBossOverlordPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('malgath') || lower.includes('necro') || lower.includes('mordred') || lower.includes('vesperion')) {
+    if (
+      lower.includes("malgath") ||
+      lower.includes("necro") ||
+      lower.includes("mordred") ||
+      lower.includes("vesperion")
+    ) {
       return {
-        name: who.includes('Mordred') ? 'Mordred the Ashen' : who.includes('Vesperion') ? 'Vesperion the Hollow Choir' : 'High Necromancer Malgath',
-        rank: 'Arch-Prelate of Immutable Silence & the Bone Choir',
-        portraitSvg: paintedPortrait('frame-vesperion', getHighNecromancerPortraitSvg()),
+        name: who.includes("Mordred")
+          ? "Mordred the Ashen"
+          : who.includes("Vesperion")
+            ? "Vesperion the Hollow Choir"
+            : "High Necromancer Malgath",
+        rank: "Arch-Prelate of Immutable Silence & the Bone Choir",
+        portraitSvg: paintedPortrait(
+          "frame-vesperion",
+          getHighNecromancerPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('korrath') || lower.includes('arch-warden')) {
+    if (lower.includes("korrath") || lower.includes("arch-warden")) {
       return {
-        name: 'Arch-Warden Korrath',
-        rank: 'Eternal Sentinel of Imperial Law & Granite Petrifaction',
-        portraitSvg: paintedPortrait('frame-gorrathul', getBossOverlordPortraitSvg()),
+        name: "Arch-Warden Korrath",
+        rank: "Eternal Sentinel of Imperial Law & Granite Petrifaction",
+        portraitSvg: paintedPortrait(
+          "frame-gorrathul",
+          getBossOverlordPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('gorrathul')) {
+    if (lower.includes("gorrathul")) {
       return {
-        name: 'Gorrathul the Sand Glutton',
-        rank: 'Subterranean Frost-Gorged Colossus of the Dunes',
-        portraitSvg: paintedPortrait('frame-gorrathul', getBossOverlordPortraitSvg()),
+        name: "Gorrathul the Sand Glutton",
+        rank: "Subterranean Frost-Gorged Colossus of the Dunes",
+        portraitSvg: paintedPortrait(
+          "frame-gorrathul",
+          getBossOverlordPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('morvessa')) {
+    if (lower.includes("morvessa")) {
       return {
-        name: 'Morvessa the Silk Matron',
-        rank: 'Brood Queen of the Sunless Bone Catacombs',
-        portraitSvg: paintedPortrait('frame-morvessa', getHighNecromancerPortraitSvg()),
+        name: "Morvessa the Silk Matron",
+        rank: "Brood Queen of the Sunless Bone Catacombs",
+        portraitSvg: paintedPortrait(
+          "frame-morvessa",
+          getHighNecromancerPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('narrator') || lower === 'chronicle') {
+    if (lower.includes("narrator") || lower === "chronicle") {
       return {
-        name: 'Chronicle of Thornvael',
-        rank: 'Campaign Record',
-        portraitSvg: paintedPortrait('portraits/npc-disgraced-scribe', getCaptainMerrickPortraitSvg()),
+        name: "Chronicle of Thornvael",
+        rank: "Campaign Record",
+        portraitSvg: paintedPortrait(
+          "portraits/npc-disgraced-scribe",
+          getCaptainMerrickPortraitSvg(),
+        ),
       };
     }
-    if (lower.includes('hero') || lower.includes('you')) {
+    if (lower.includes("hero") || lower.includes("you")) {
       return {
-        name: 'Expeditionary Commander',
-        rank: 'Leader of the Twelve & Chosen Champion of Thornvael',
-        portraitSvg: paintedPortrait('npc-commander', getHeroPortraitSvg()),
+        name: "Expeditionary Commander",
+        rank: "Leader of the Twelve & Chosen Champion of Thornvael",
+        portraitSvg: paintedPortrait("npc-commander", getHeroPortraitSvg()),
       };
     }
     const named: Array<[string, string, string, string]> = [
-      ['garrick', 'Captain Garrick', 'Highland Border Sentinel & Commander of the Sunken Ford Picket', 'portraits/npc-ashbrook-watchman'],
-      ['fenwick', 'Ferryman Fenwick', 'Master of the Border Shallows & River Ferry', 'portraits/npc-alder-ferryman'],
-      ['bram', 'Quartermaster Bram', 'Provincial Requisition Officer & Camp Purveyor', 'portraits/npc-border-peddler'],
-      ['elias', 'Brother Elias the Scorched', 'Penitent Cleric of the Ashen Way', 'portraits/npc-threshold-penitent'],
-      ['hobb', 'Hobb the Smith', 'Frontier Armorer & Anvil Master', 'portraits/npc-foundry-stoker'],
-      ['kors', 'Shipwright Kors', 'Master Carpenter of the Drowned Coast', 'portraits/npc-harbor-pilot'],
-      ['lyra', 'Warden Lyra', 'Shield-Captain of the Highland Patrols', 'portraits/npc-warden-hale'],
-      ['marta', 'Alchemist Marta', 'Keeper of Vials & Peat Distillates', 'portraits/npc-leech-apothecary'],
-      ['pip', 'Pip the Mudlark', 'Canal Scavenger & Fen Runner', 'portraits/npc-fen-peatcutter'],
-      ['rowan', 'Commander Rowan', 'Garrison Commander of the Caldera Redoubts', 'portraits/npc-greystone-sentry'],
-      ['sera', 'Healer Sera', 'Field Chirurgeon of the Border Levies', 'portraits/npc-ford-herbalist'],
-      ['tull', 'Tull the Water-Seller', 'Alkali Basin Carver & Sump Trader', 'portraits/npc-alkali-drover'],
-      ['vok', 'Forgemaster Vok', 'Imperial Smith & Blade Hardener', 'portraits/npc-foundry-stoker'],
-      ['zahra', 'Scholar Zahra', 'Antiquarian & Chronicle Notary', 'portraits/npc-disgraced-scribe'],
-      ['orlen', 'Orlen the Grave-Tender', 'Marsh Herbalist & Master of Rot-Wards', 'npc-orlen'],
-      ['sabik', 'Sabik the Sand-Walker', 'Chief Dune Scout of the Glass Wastes', 'npc-sabik'],
-      ['quillon', 'Sage Quillon', 'High Sage of the Drowned Coast & Tide-Caller', 'npc-quillon'],
-      ['aldren', 'Sir Aldren the Iron-Willed', 'Veteran Knight-Commander of the Burnt Keep', 'npc-aldren'],
-      ['isolde', 'Captain Isolde', 'Vanguard Commander of the Ashbrook Relief Cohort', 'npc-commander'],
-      ['vance', 'Marshal Vance', 'Supreme Commander of the Highcrest Vanguard', 'npc-commander'],
-      ['veyra', 'Harbor Marshal Veyra', 'Defender of the Drowned Bastions & Sea Lanes', 'npc-quillon'],
-      ['marlow', 'Reeve Marlow', 'Frontier Bailiff of Thornwick Market', 'npc-hale'],
-      ['aldric', 'Bailiff Aldric', 'Harbor Bailiff & Civic Auditor of Oakhaven', 'portraits/npc-ashbrook-watchman'],
-      ['orla', 'Archivist Orla', 'Keeper of the Highcrest Pre-Calamity Archives', 'portraits/npc-disgraced-scribe'],
-      ['elowen', 'Ward-Scholar Elowen', 'Keeper of Coastal Harmonics at Oakhaven', 'portraits/npc-disgraced-scribe'],
-      ['toren', 'Master-at-Arms Toren', 'Arms Instructor of Oakhaven Ironwood Armory', 'npc-commander'],
-      ['orson', 'Quartermaster Orson', 'Requisition Officer of Harborwatch', 'portraits/npc-border-peddler'],
-      ['elda', 'Weaponsmith Elda', 'Master Meteoric Forger of Highcrest Citadel', 'portraits/npc-foundry-stoker'],
-      ['tessa', 'Warden Tessa', 'Outrider Captain of Three-Roads Watch', 'npc-commander'],
-      ['hal', 'Bridgewright Hal', 'Canal Engineer of the Harborwatch Riverlocks', 'portraits/npc-harbor-pilot'],
-      ['kael', 'Huntsman Kael', 'Highland Tracker of the Iron Coast', 'npc-scout'],
-      ['gorin', 'Miner Gorin', 'Foreman of the Freed Deep Quarry Smiths', 'portraits/npc-foundry-stoker'],
-      ['seti', 'Tomb-Notary Seti', 'Chronicler & Bailiff of Redmarsh Outpost', 'portraits/npc-disgraced-scribe'],
-      ['cael', 'Father Cael', 'Northern Parish Priest of Thornwick', 'portraits/npc-disgraced-scribe'],
-      ['outpost scout', 'Frontier Ranger', 'Highland Reconnaissance Scout', 'npc-scout'],
+      [
+        "garrick",
+        "Captain Garrick",
+        "Highland Border Sentinel & Commander of the Sunken Ford Picket",
+        "portraits/npc-ashbrook-watchman",
+      ],
+      [
+        "fenwick",
+        "Ferryman Fenwick",
+        "Master of the Border Shallows & River Ferry",
+        "portraits/npc-alder-ferryman",
+      ],
+      [
+        "bram",
+        "Quartermaster Bram",
+        "Provincial Requisition Officer & Camp Purveyor",
+        "portraits/npc-border-peddler",
+      ],
+      [
+        "elias",
+        "Brother Elias the Scorched",
+        "Penitent Cleric of the Ashen Way",
+        "portraits/npc-threshold-penitent",
+      ],
+      [
+        "hobb",
+        "Hobb the Smith",
+        "Frontier Armorer & Anvil Master",
+        "portraits/npc-foundry-stoker",
+      ],
+      [
+        "kors",
+        "Shipwright Kors",
+        "Master Carpenter of the Drowned Coast",
+        "portraits/npc-harbor-pilot",
+      ],
+      [
+        "lyra",
+        "Warden Lyra",
+        "Shield-Captain of the Highland Patrols",
+        "portraits/npc-warden-hale",
+      ],
+      [
+        "marta",
+        "Alchemist Marta",
+        "Keeper of Vials & Peat Distillates",
+        "portraits/npc-leech-apothecary",
+      ],
+      [
+        "pip",
+        "Pip the Mudlark",
+        "Canal Scavenger & Fen Runner",
+        "portraits/npc-fen-peatcutter",
+      ],
+      [
+        "rowan",
+        "Commander Rowan",
+        "Garrison Commander of the Caldera Redoubts",
+        "portraits/npc-greystone-sentry",
+      ],
+      [
+        "sera",
+        "Healer Sera",
+        "Field Chirurgeon of the Border Levies",
+        "portraits/npc-ford-herbalist",
+      ],
+      [
+        "tull",
+        "Tull the Water-Seller",
+        "Alkali Basin Carver & Sump Trader",
+        "portraits/npc-alkali-drover",
+      ],
+      [
+        "vok",
+        "Forgemaster Vok",
+        "Imperial Smith & Blade Hardener",
+        "portraits/npc-foundry-stoker",
+      ],
+      [
+        "zahra",
+        "Scholar Zahra",
+        "Antiquarian & Chronicle Notary",
+        "portraits/npc-disgraced-scribe",
+      ],
+      [
+        "orlen",
+        "Orlen the Grave-Tender",
+        "Marsh Herbalist & Master of Rot-Wards",
+        "npc-orlen",
+      ],
+      [
+        "sabik",
+        "Sabik the Sand-Walker",
+        "Chief Dune Scout of the Glass Wastes",
+        "npc-sabik",
+      ],
+      [
+        "quillon",
+        "Sage Quillon",
+        "High Sage of the Drowned Coast & Tide-Caller",
+        "npc-quillon",
+      ],
+      [
+        "aldren",
+        "Sir Aldren the Iron-Willed",
+        "Veteran Knight-Commander of the Burnt Keep",
+        "npc-aldren",
+      ],
+      [
+        "isolde",
+        "Captain Isolde",
+        "Vanguard Commander of the Ashbrook Relief Cohort",
+        "npc-commander",
+      ],
+      [
+        "vance",
+        "Marshal Vance",
+        "Supreme Commander of the Highcrest Vanguard",
+        "npc-commander",
+      ],
+      [
+        "veyra",
+        "Harbor Marshal Veyra",
+        "Defender of the Drowned Bastions & Sea Lanes",
+        "npc-quillon",
+      ],
+      [
+        "marlow",
+        "Reeve Marlow",
+        "Frontier Bailiff of Thornwick Market",
+        "npc-hale",
+      ],
+      [
+        "aldric",
+        "Bailiff Aldric",
+        "Harbor Bailiff & Civic Auditor of Oakhaven",
+        "portraits/npc-ashbrook-watchman",
+      ],
+      [
+        "orla",
+        "Archivist Orla",
+        "Keeper of the Highcrest Pre-Calamity Archives",
+        "portraits/npc-disgraced-scribe",
+      ],
+      [
+        "elowen",
+        "Ward-Scholar Elowen",
+        "Keeper of Coastal Harmonics at Oakhaven",
+        "portraits/npc-disgraced-scribe",
+      ],
+      [
+        "toren",
+        "Master-at-Arms Toren",
+        "Arms Instructor of Oakhaven Ironwood Armory",
+        "npc-commander",
+      ],
+      [
+        "orson",
+        "Quartermaster Orson",
+        "Requisition Officer of Harborwatch",
+        "portraits/npc-border-peddler",
+      ],
+      [
+        "elda",
+        "Weaponsmith Elda",
+        "Master Meteoric Forger of Highcrest Citadel",
+        "portraits/npc-foundry-stoker",
+      ],
+      [
+        "tessa",
+        "Warden Tessa",
+        "Outrider Captain of Three-Roads Watch",
+        "npc-commander",
+      ],
+      [
+        "hal",
+        "Bridgewright Hal",
+        "Canal Engineer of the Harborwatch Riverlocks",
+        "portraits/npc-harbor-pilot",
+      ],
+      [
+        "kael",
+        "Huntsman Kael",
+        "Highland Tracker of the Iron Coast",
+        "npc-scout",
+      ],
+      [
+        "gorin",
+        "Miner Gorin",
+        "Foreman of the Freed Deep Quarry Smiths",
+        "portraits/npc-foundry-stoker",
+      ],
+      [
+        "seti",
+        "Tomb-Notary Seti",
+        "Chronicler & Bailiff of Redmarsh Outpost",
+        "portraits/npc-disgraced-scribe",
+      ],
+      [
+        "cael",
+        "Father Cael",
+        "Northern Parish Priest of Thornwick",
+        "portraits/npc-disgraced-scribe",
+      ],
+      [
+        "outpost scout",
+        "Frontier Ranger",
+        "Highland Reconnaissance Scout",
+        "npc-scout",
+      ],
     ];
     for (const [key, name, rank, imgKey] of named) {
       if (lower.includes(key)) {
-        return { name, rank, portraitSvg: paintedPortrait(imgKey, getCaptainMerrickPortraitSvg()) };
+        return {
+          name,
+          rank,
+          portraitSvg: paintedPortrait(imgKey, getCaptainMerrickPortraitSvg()),
+        };
       }
     }
-    if (lower.includes('cache') || lower.includes('coffer') || lower.includes('granary') || lower.includes('lockbox')) {
+    if (
+      lower.includes("cache") ||
+      lower.includes("coffer") ||
+      lower.includes("granary") ||
+      lower.includes("lockbox")
+    ) {
       return {
-        name: who || 'Garrison Requisition Coffer',
-        rank: 'Recovered Military Baggage & Ledgers',
+        name: who || "Garrison Requisition Coffer",
+        rank: "Recovered Military Baggage & Ledgers",
         portraitSvg: getFallbackPortraitSvg(),
       };
     }
-    if (lower.includes('shrine')) {
+    if (lower.includes("shrine")) {
       return {
-        name: 'Purified Shrine',
-        rank: 'Ancient Elemental Wardstone',
+        name: "Purified Shrine",
+        rank: "Ancient Elemental Wardstone",
         portraitSvg: getFallbackPortraitSvg(),
       };
     }
     return {
-      name: who || 'Garrison Scout',
-      rank: 'Highland Border Sentinel',
-      portraitSvg: paintedPortrait('portraits/npc-ashbrook-watchman', getCaptainMerrickPortraitSvg()),
+      name: who || "Garrison Scout",
+      rank: "Highland Border Sentinel",
+      portraitSvg: paintedPortrait(
+        "portraits/npc-ashbrook-watchman",
+        getCaptainMerrickPortraitSvg(),
+      ),
     };
   }
 
   /** Formats dialogues into rich literary prose with internal voices, sensory action beats, and player stances */
-  private formatDiscoDialogue(who: string, text: string, allowChoices = false): {
+  private formatDiscoDialogue(
+    who: string,
+    text: string,
+    allowChoices = false,
+  ): {
     badgeTag: string;
     badgeClass: string;
     sensoryBeat: string;
@@ -724,9 +1020,9 @@ export class MissionUi {
   } {
     const lower = who.toLowerCase();
 
-    let badgeTag = '';
-    let badgeClass = 'de-war-logic';
-    let sensoryBeat = '';
+    let badgeTag = "";
+    let badgeClass = "de-war-logic";
+    let sensoryBeat = "";
     let speech = text;
 
     const tagMatch = speech.match(/^\[([A-Z\s/-]+(?::\s*[A-Za-z]+)?)\]\s*/);
@@ -734,13 +1030,20 @@ export class MissionUi {
       badgeTag = tagMatch[1];
       speech = speech.slice(tagMatch[0].length);
       const tagLower = badgeTag.toLowerCase();
-      if (tagLower.includes('astral') || tagLower.includes('veil')) badgeClass = 'de-astral';
-      else if (tagLower.includes('tactical') || tagLower.includes('perception')) badgeClass = 'de-tactical';
-      else if (tagLower.includes('quartermaster') || tagLower.includes('logistics')) badgeClass = 'de-quartermaster';
-      else if (tagLower.includes('skepticism') || tagLower.includes('humor')) badgeClass = 'de-skepticism';
-      else if (tagLower.includes('dread')) badgeClass = 'de-dread';
-      else if (tagLower.includes('primordial')) badgeClass = 'de-primordial';
-      else if (tagLower.includes('cohort')) badgeClass = 'de-cohort';
+      if (tagLower.includes("astral") || tagLower.includes("veil"))
+        badgeClass = "de-astral";
+      else if (tagLower.includes("tactical") || tagLower.includes("perception"))
+        badgeClass = "de-tactical";
+      else if (
+        tagLower.includes("quartermaster") ||
+        tagLower.includes("logistics")
+      )
+        badgeClass = "de-quartermaster";
+      else if (tagLower.includes("skepticism") || tagLower.includes("humor"))
+        badgeClass = "de-skepticism";
+      else if (tagLower.includes("dread")) badgeClass = "de-dread";
+      else if (tagLower.includes("primordial")) badgeClass = "de-primordial";
+      else if (tagLower.includes("cohort")) badgeClass = "de-cohort";
     }
 
     const sensoryMatch = speech.match(/^\*\((.*?)\)\*\s*/s);
@@ -751,122 +1054,296 @@ export class MissionUi {
 
     // Default cognitive framing if not explicitly present in raw text
     if (!badgeTag) {
-      if (lower.includes('narrator') || lower === 'chronicle') {
-        badgeTag = 'CHRONICLE OF THE MARCH';
-        badgeClass = 'de-cohort';
-      } else if (lower.includes('garrick')) {
+      if (lower.includes("narrator") || lower === "chronicle") {
+        badgeTag = "CHRONICLE OF THE MARCH";
+        badgeClass = "de-cohort";
+      } else if (lower.includes("garrick")) {
         badgeTag = "WATCH CAPTAIN'S REPORT - Medium: Success";
-        badgeClass = 'de-war-logic';
-        if (!sensoryBeat) sensoryBeat = 'Rain streaks the blackened rivets of his brigandine as he gestures toward the mist-choked shallows.';
-      } else if (lower.includes('hobb')) {
-        badgeTag = 'ANVIL & REQUISITIONS - Easy: Success';
-        badgeClass = 'de-quartermaster';
-        if (!sensoryBeat) sensoryBeat = 'Charcoal grit and forge-scale cling to his leather apron while he tests the balance of a spare spearhead.';
-      } else if (lower.includes('marta')) {
-        badgeTag = 'HEARTH & VIGIL - Medium: Success';
-        badgeClass = 'de-skepticism';
-        if (!sensoryBeat) sensoryBeat = 'Her eyes measure the cohort over glass phials of peat distillate, sharp as cold iron.';
-      } else if (lower.includes('fenwick')) {
-        badgeTag = 'RIVERMAN LORE - Easy: Success';
-        badgeClass = 'de-tactical';
-        if (!sensoryBeat) sensoryBeat = 'River silt stains his oilskin cloak; his gaze tracks every swirl of current along the piling stones.';
-      } else if (lower.includes('hero') || lower.includes('commander') || lower === 'you') {
+        badgeClass = "de-war-logic";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Rain streaks the blackened rivets of his brigandine as he gestures toward the mist-choked shallows.";
+      } else if (lower.includes("hobb")) {
+        badgeTag = "ANVIL & REQUISITIONS - Easy: Success";
+        badgeClass = "de-quartermaster";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Charcoal grit and forge-scale cling to his leather apron while he tests the balance of a spare spearhead.";
+      } else if (lower.includes("marta")) {
+        badgeTag = "HEARTH & VIGIL - Medium: Success";
+        badgeClass = "de-skepticism";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Her eyes measure the cohort over glass phials of peat distillate, sharp as cold iron.";
+      } else if (lower.includes("fenwick")) {
+        badgeTag = "RIVERMAN LORE - Easy: Success";
+        badgeClass = "de-tactical";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "River silt stains his oilskin cloak; his gaze tracks every swirl of current along the piling stones.";
+      } else if (
+        lower.includes("hero") ||
+        lower.includes("commander") ||
+        lower === "you"
+      ) {
         badgeTag = "COMMANDER'S RESOLVE - Easy: Success";
-        badgeClass = 'de-war-logic';
-        if (!sensoryBeat) sensoryBeat = 'Your gauntlet settles onto the hilt as the company waits in silence for the order to advance.';
-      } else if (lower.includes('hale') || lower.includes('warden')) {
-        badgeTag = 'WAR LOGIC - Medium: Success';
-        badgeClass = 'de-war-logic';
-        if (!sensoryBeat) sensoryBeat = 'A damp mountain gale rattles the tarnished plates of his gorget. He exhales a gray plume smelling of bitter chicory and cold tallow.';
-      } else if (lower.includes('bren') || lower.includes('scout')) {
-        badgeTag = 'TACTICAL CALCULUS - Easy: Success';
-        badgeClass = 'de-tactical';
-        if (!sensoryBeat) sensoryBeat = 'His breath comes in ragged, shallow gasps. Mud is caked to his brow and his fingers nervously trace the fletching of an arrow.';
-      } else if (lower.includes('vaelen') || lower.includes('arcanist')) {
-        badgeTag = 'ASTRAL SHIVER - Challenging: Success';
-        badgeClass = 'de-astral';
-        if (!sensoryBeat) sensoryBeat = 'The air around his sleeves vibrates with the faint metallic taste of ozone. His pale eyes reflect runic calculations invisible to mortal sight.';
-      } else if (lower.includes('merrick')) {
+        badgeClass = "de-war-logic";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Your gauntlet settles onto the hilt as the company waits in silence for the order to advance.";
+      } else if (lower.includes("hale") || lower.includes("warden")) {
+        badgeTag = "WAR LOGIC - Medium: Success";
+        badgeClass = "de-war-logic";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "A damp mountain gale rattles the tarnished plates of his gorget. He exhales a gray plume smelling of bitter chicory and cold tallow.";
+      } else if (lower.includes("bren") || lower.includes("scout")) {
+        badgeTag = "TACTICAL CALCULUS - Easy: Success";
+        badgeClass = "de-tactical";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "His breath comes in ragged, shallow gasps. Mud is caked to his brow and his fingers nervously trace the fletching of an arrow.";
+      } else if (lower.includes("vaelen") || lower.includes("arcanist")) {
+        badgeTag = "ASTRAL SHIVER - Challenging: Success";
+        badgeClass = "de-astral";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "The air around his sleeves vibrates with the faint metallic taste of ozone. His pale eyes reflect runic calculations invisible to mortal sight.";
+      } else if (lower.includes("merrick")) {
         badgeTag = "QUARTERMASTER'S EYE - Easy: Success";
-        badgeClass = 'de-quartermaster';
-        if (!sensoryBeat) sensoryBeat = 'He taps the pommel of his broadsword against iron greaves, calculating tensile strength and the physics of blunt impact.';
-      } else if (lower.includes('corin') || lower.includes('patron') || lower.includes('barkeep')) {
-        badgeTag = 'FRONTIER SKEPTICISM - Formidable: Success';
-        badgeClass = 'de-skepticism';
-        if (!sensoryBeat) sensoryBeat = 'He wrings a grease-blackened rag over the timber counter, his eyes darting to the locked coffer beneath the shelf.';
-      } else if (lower.includes('grok') || lower.includes('boss') || lower.includes('chief')) {
-        badgeTag = 'VISCERAL DREAD - Extreme: Success';
-        badgeClass = 'de-dread';
-        if (!sensoryBeat) sensoryBeat = 'Yellowed fangs glisten with spit and bile. A scarred chest heaves like a dying furnace beneath soot-blackened leather straps.';
-      } else if (lower.includes('vorak') || lower.includes('ashkarath') || lower.includes('cinder') || lower.includes('ember')) {
-        badgeTag = 'PRIMORDIAL RECKONING - Heroic: Success';
-        badgeClass = 'de-primordial';
-        if (!sensoryBeat) sensoryBeat = 'The air before him shimmers with white heat, scorching the eyes. The bedrock groans under magma veins answering his heartbeat.';
-      } else if (lower.includes('malgath') || lower.includes('necro') || lower.includes('mordred') || lower.includes('vesperion')) {
-        badgeTag = 'CHILL OF THE VEIL - Challenging: Success';
-        badgeClass = 'de-astral';
-        if (!sensoryBeat) sensoryBeat = 'A profound, unnatural stillness falls over the hall. The air drops below freezing, drawing frost across the edges of your mail.';
-      } else if (lower.includes('cache') || lower.includes('coffer') || lower.includes('granary') || lower.includes('lockbox')) {
-        badgeTag = 'LOGISTICS - Trivial: Success';
-        badgeClass = 'de-quartermaster';
-        if (!sensoryBeat) sensoryBeat = 'Prying back the iron-reinforced lid reveals the tangible spoils of frontier warfare.';
+        badgeClass = "de-quartermaster";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "He taps the pommel of his broadsword against iron greaves, calculating tensile strength and the physics of blunt impact.";
+      } else if (
+        lower.includes("corin") ||
+        lower.includes("patron") ||
+        lower.includes("barkeep")
+      ) {
+        badgeTag = "FRONTIER SKEPTICISM - Formidable: Success";
+        badgeClass = "de-skepticism";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "He wrings a grease-blackened rag over the timber counter, his eyes darting to the locked coffer beneath the shelf.";
+      } else if (
+        lower.includes("grok") ||
+        lower.includes("boss") ||
+        lower.includes("chief")
+      ) {
+        badgeTag = "VISCERAL DREAD - Extreme: Success";
+        badgeClass = "de-dread";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Yellowed fangs glisten with spit and bile. A scarred chest heaves like a dying furnace beneath soot-blackened leather straps.";
+      } else if (
+        lower.includes("vorak") ||
+        lower.includes("ashkarath") ||
+        lower.includes("cinder") ||
+        lower.includes("ember")
+      ) {
+        badgeTag = "PRIMORDIAL RECKONING - Heroic: Success";
+        badgeClass = "de-primordial";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "The air before him shimmers with white heat, scorching the eyes. The bedrock groans under magma veins answering his heartbeat.";
+      } else if (
+        lower.includes("malgath") ||
+        lower.includes("necro") ||
+        lower.includes("mordred") ||
+        lower.includes("vesperion")
+      ) {
+        badgeTag = "CHILL OF THE VEIL - Challenging: Success";
+        badgeClass = "de-astral";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "A profound, unnatural stillness falls over the hall. The air drops below freezing, drawing frost across the edges of your mail.";
+      } else if (
+        lower.includes("cache") ||
+        lower.includes("coffer") ||
+        lower.includes("granary") ||
+        lower.includes("lockbox")
+      ) {
+        badgeTag = "LOGISTICS - Trivial: Success";
+        badgeClass = "de-quartermaster";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Prying back the iron-reinforced lid reveals the tangible spoils of frontier warfare.";
       } else {
-        badgeTag = 'FIELD REPORT - Easy: Success';
-        badgeClass = 'de-cohort';
-        if (!sensoryBeat) sensoryBeat = 'The company watches the skyline through drifting mist as steel and leather settle into battle trim.';
+        badgeTag = "FIELD REPORT - Easy: Success";
+        badgeClass = "de-cohort";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "The company watches the skyline through drifting mist as steel and leather settle into battle trim.";
       }
     }
 
     // Commander stance responses appear only when choices are explicitly appropriate
     let choices: Array<{ num: number; tag: string; text: string }> = [];
     if (allowChoices) {
-      if (lower.includes('hale') || lower.includes('warden') || lower.includes('garrick')) {
+      if (
+        lower.includes("hale") ||
+        lower.includes("warden") ||
+        lower.includes("garrick")
+      ) {
         choices = [
-          { num: 1, tag: '[War Logic]', text: 'Understood, Captain. Vanguard maintains wedge formation and secures the choke points.' },
-          { num: 2, tag: '[Frontier Skepticism]', text: 'Another ditch to drown in for a High Council that wouldn\'t know our graves.' },
-          { num: 3, tag: '[Iron Will]', text: 'Sound the advance. We do not yield an inch of this ground.' },
+          {
+            num: 1,
+            tag: "[War Logic]",
+            text: "Understood, Captain. Vanguard maintains wedge formation and secures the choke points.",
+          },
+          {
+            num: 2,
+            tag: "[Frontier Skepticism]",
+            text: "Another ditch to drown in for a High Council that wouldn't know our graves.",
+          },
+          {
+            num: 3,
+            tag: "[Iron Will]",
+            text: "Sound the advance. We do not yield an inch of this ground.",
+          },
         ];
-      } else if (lower.includes('bren') || lower.includes('scout') || lower.includes('fenwick')) {
+      } else if (
+        lower.includes("bren") ||
+        lower.includes("scout") ||
+        lower.includes("fenwick")
+      ) {
         choices = [
-          { num: 1, tag: '[Tactical Calculus]', text: 'Report enemy dispositions. Where is their flanking reserve?' },
-          { num: 2, tag: '[Frontier Skepticism]', text: 'If their bowmen hold the high bluff, we are marching into a slaughterhouse.' },
-          { num: 3, tag: '[Iron Will]', text: 'Keep your nerve. Lead the vanguard through the reeds.' },
+          {
+            num: 1,
+            tag: "[Tactical Calculus]",
+            text: "Report enemy dispositions. Where is their flanking reserve?",
+          },
+          {
+            num: 2,
+            tag: "[Frontier Skepticism]",
+            text: "If their bowmen hold the high bluff, we are marching into a slaughterhouse.",
+          },
+          {
+            num: 3,
+            tag: "[Iron Will]",
+            text: "Keep your nerve. Lead the vanguard through the reeds.",
+          },
         ];
-      } else if (lower.includes('vaelen') || lower.includes('arcanist')) {
+      } else if (lower.includes("vaelen") || lower.includes("arcanist")) {
         choices = [
-          { num: 1, tag: '[Astral Shiver]', text: 'I can feel the cold vibration in my teeth. The Veil is tearing.' },
-          { num: 2, tag: '[War Logic]', text: 'Channel the ley-energy into protective wards. We need defense, not theories.' },
-          { num: 3, tag: '[Veteran Flesh]', text: 'Sorcery or cold iron, blood spilled on stones dries the same.' },
+          {
+            num: 1,
+            tag: "[Astral Shiver]",
+            text: "I can feel the cold vibration in my teeth. The Veil is tearing.",
+          },
+          {
+            num: 2,
+            tag: "[War Logic]",
+            text: "Channel the ley-energy into protective wards. We need defense, not theories.",
+          },
+          {
+            num: 3,
+            tag: "[Veteran Flesh]",
+            text: "Sorcery or cold iron, blood spilled on stones dries the same.",
+          },
         ];
-      } else if (lower.includes('merrick') || lower.includes('hobb')) {
+      } else if (lower.includes("merrick") || lower.includes("hobb")) {
         choices = [
-          { num: 1, tag: '[Quartermaster\'s Eye]', text: 'Are the shields braced for heavy blunt trauma?' },
-          { num: 2, tag: '[War Logic]', text: 'Tighten the vanguard harness. We push step by step.' },
-          { num: 3, tag: '[Iron Will]', text: 'Frontier steel will hold. To the line!' },
+          {
+            num: 1,
+            tag: "[Quartermaster's Eye]",
+            text: "Are the shields braced for heavy blunt trauma?",
+          },
+          {
+            num: 2,
+            tag: "[War Logic]",
+            text: "Tighten the vanguard harness. We push step by step.",
+          },
+          {
+            num: 3,
+            tag: "[Iron Will]",
+            text: "Frontier steel will hold. To the line!",
+          },
         ];
-      } else if (lower.includes('corin') || lower.includes('patron') || lower.includes('barkeep') || lower.includes('marta')) {
+      } else if (
+        lower.includes("corin") ||
+        lower.includes("patron") ||
+        lower.includes("barkeep") ||
+        lower.includes("marta")
+      ) {
         choices = [
-          { num: 1, tag: '[Frontier Skepticism]', text: 'Watered ale and exaggerated terror—the frontier never changes.' },
-          { num: 2, tag: '[Quartermaster\'s Eye]', text: 'What is the true price of these rumors?' },
-          { num: 3, tag: '[Iron Will]', text: 'Give me the truth. My cohort moves at first light.' },
+          {
+            num: 1,
+            tag: "[Frontier Skepticism]",
+            text: "Watered ale and exaggerated terror—the frontier never changes.",
+          },
+          {
+            num: 2,
+            tag: "[Quartermaster's Eye]",
+            text: "What is the true price of these rumors?",
+          },
+          {
+            num: 3,
+            tag: "[Iron Will]",
+            text: "Give me the truth. My cohort moves at first light.",
+          },
         ];
-      } else if (lower.includes('grok') || lower.includes('vorak') || lower.includes('malgath') || lower.includes('boss') || lower.includes('chief') || lower.includes('mordred')) {
+      } else if (
+        lower.includes("grok") ||
+        lower.includes("vorak") ||
+        lower.includes("malgath") ||
+        lower.includes("boss") ||
+        lower.includes("chief") ||
+        lower.includes("mordred")
+      ) {
         choices = [
-          { num: 1, tag: '[War Logic]', text: 'Your flanks are overextended. Your reign ends in this dirt.' },
-          { num: 2, tag: '[Visceral Dread]', text: 'Steel against fang. Let\'s see whose marrow splinters first.' },
-          { num: 3, tag: '[Iron Will]', text: 'For Thornwick and the fallen. To the death.' },
+          {
+            num: 1,
+            tag: "[War Logic]",
+            text: "Your flanks are overextended. Your reign ends in this dirt.",
+          },
+          {
+            num: 2,
+            tag: "[Visceral Dread]",
+            text: "Steel against fang. Let's see whose marrow splinters first.",
+          },
+          {
+            num: 3,
+            tag: "[Iron Will]",
+            text: "For Thornwick and the fallen. To the death.",
+          },
         ];
-      } else if (lower.includes('cache') || lower.includes('coffer') || lower.includes('granary') || lower.includes('lockbox')) {
+      } else if (
+        lower.includes("cache") ||
+        lower.includes("coffer") ||
+        lower.includes("granary") ||
+        lower.includes("lockbox")
+      ) {
         choices = [
-          { num: 1, tag: '[Quartermaster\'s Eye]', text: 'Secure the coinage and inspect the requisition scrolls.' },
-          { num: 2, tag: '[War Logic]', text: 'Distribute the silver among the mercenary cohort.' },
-          { num: 3, tag: '[Iron Will]', text: 'Lock the coffer in the baggage train. We press on.' },
+          {
+            num: 1,
+            tag: "[Quartermaster's Eye]",
+            text: "Secure the coinage and inspect the requisition scrolls.",
+          },
+          {
+            num: 2,
+            tag: "[War Logic]",
+            text: "Distribute the silver among the mercenary cohort.",
+          },
+          {
+            num: 3,
+            tag: "[Iron Will]",
+            text: "Lock the coffer in the baggage train. We press on.",
+          },
         ];
       } else {
         choices = [
-          { num: 1, tag: '[War Logic]', text: 'Understood. Deploy the archers and hold the line.' },
-          { num: 2, tag: '[Frontier Skepticism]', text: 'They promise glory, but deliver only mud and grave-markers.' },
-          { num: 3, tag: '[Iron Will]', text: 'Forward. Not one step back.' },
+          {
+            num: 1,
+            tag: "[War Logic]",
+            text: "Understood. Deploy the archers and hold the line.",
+          },
+          {
+            num: 2,
+            tag: "[Frontier Skepticism]",
+            text: "They promise glory, but deliver only mud and grave-markers.",
+          },
+          { num: 3, tag: "[Iron Will]", text: "Forward. Not one step back." },
         ];
       }
     }
@@ -878,12 +1355,21 @@ export class MissionUi {
    * Character Portrait Dialogue Box (#gothic-dialogue):
    * Speaker portrait on left, gold filigree nameplate, clean silent typewriter typography.
    */
-  private showDialogue(who: string, text: string, buttonText: string, done: () => void, msgKey?: string): void {
-    const loadingEl = typeof document !== 'undefined' ? document.getElementById('tv-loading-screen') : null;
+  private showDialogue(
+    who: string,
+    text: string,
+    buttonText: string,
+    done: () => void,
+    msgKey?: string,
+  ): void {
+    const loadingEl =
+      typeof document !== "undefined"
+        ? document.getElementById("tv-loading-screen")
+        : null;
     if (loadingEl) {
-      loadingEl.classList?.remove('is-hiding');
+      loadingEl.classList?.remove("is-hiding");
       loadingEl.hidden = true;
-      loadingEl.style.display = 'none';
+      loadingEl.style.display = "none";
     }
     this.dialogueActive = true;
     this.host.pause(true);
@@ -891,18 +1377,30 @@ export class MissionUi {
     this.dialogueModal.replaceChildren();
 
     const lowerWho = who.toLowerCase();
-    const isNarrator = lowerWho.includes('narrator') || lowerWho === 'chronicle';
+    const isNarrator =
+      lowerWho.includes("narrator") || lowerWho === "chronicle";
     const hasRealChoiceVar =
-      this.currentMsgId !== undefined && this.doc.text[`msg.${this.currentMsgId}.var`] !== undefined;
+      this.currentMsgId !== undefined &&
+      this.doc.text[`msg.${this.currentMsgId}.var`] !== undefined;
     const isFinalBriefingLine = buttonText === S.mission.begin;
-    const allowChoices = !isNarrator && (hasRealChoiceVar || isFinalBriefingLine);
+    const allowChoices =
+      !isNarrator && (hasRealChoiceVar || isFinalBriefingLine);
 
     const info = this.getSpeakerInfo(who);
     const formatted = this.formatDiscoDialogue(who, text, allowChoices);
-    const explicitOrCurrentKey = msgKey ?? (this.currentMsgId !== undefined ? `msg.${this.currentMsgId}` : '');
-    const voiceClip = resolveDialogueVoiceClip(who, text, this.doc.name, explicitOrCurrentKey);
+    const explicitOrCurrentKey =
+      msgKey ??
+      (this.currentMsgId !== undefined ? `msg.${this.currentMsgId}` : "");
+    const voiceClip = resolveDialogueVoiceClip(
+      who,
+      text,
+      this.doc.name,
+      explicitOrCurrentKey,
+    );
 
-    const isSpeakerSwitch = this.lastSpeaker === null || this.lastSpeaker.toLowerCase() !== who.toLowerCase();
+    const isSpeakerSwitch =
+      this.lastSpeaker === null ||
+      this.lastSpeaker.toLowerCase() !== who.toLowerCase();
     this.lastSpeaker = who;
 
     try {
@@ -931,53 +1429,55 @@ export class MissionUi {
       // Safe in headless or audio-disabled test runs
     }
 
-    const frame = document.createElement('div');
-    frame.className = `gothic-dialogue-frame${isSpeakerSwitch ? ' speaker-switch-thrill' : ''}`;
+    const frame = document.createElement("div");
+    frame.className = `gothic-dialogue-frame${isSpeakerSwitch ? " speaker-switch-thrill" : ""}`;
 
     // Left Column: Speaker Portrait (Disco Elysium Grand Side Canvas)
-    const portraitCol = document.createElement('div');
-    portraitCol.className = `gothic-portrait-wrapper${isSpeakerSwitch ? ' portrait-shiver-thrill' : ''}`;
+    const portraitCol = document.createElement("div");
+    portraitCol.className = `gothic-portrait-wrapper${isSpeakerSwitch ? " portrait-shiver-thrill" : ""}`;
     portraitCol.innerHTML = info.portraitSvg;
 
     // Right Column: Dialogue Nameplate & Body
-    const contentCol = document.createElement('div');
-    contentCol.className = 'gothic-dialogue-content';
+    const contentCol = document.createElement("div");
+    contentCol.className = "gothic-dialogue-content";
 
-    const nameplate = document.createElement('div');
-    nameplate.className = 'gothic-nameplate';
+    const nameplate = document.createElement("div");
+    nameplate.className = "gothic-nameplate";
     nameplate.innerHTML = `<span class="filigree-flourish">✦</span> <span class="speaker-name">${info.name}</span> <span class="filigree-flourish">✦</span>
       <div class="speaker-rank">${info.rank}</div>`;
 
-    const bodyEl = document.createElement('div');
-    bodyEl.className = 'gothic-dialogue-body';
+    const bodyEl = document.createElement("div");
+    bodyEl.className = "gothic-dialogue-body";
 
-    const badgeEl = document.createElement('div');
+    const badgeEl = document.createElement("div");
     badgeEl.className = `de-skill-badge ${formatted.badgeClass}`;
     badgeEl.textContent = formatted.badgeTag;
 
-    const sensoryEl = document.createElement('div');
-    sensoryEl.className = 'de-sensory-beat';
+    const sensoryEl = document.createElement("div");
+    sensoryEl.className = "de-sensory-beat";
     sensoryEl.textContent = formatted.sensoryBeat;
     sensoryEl.hidden = !formatted.sensoryBeat;
 
-    const speechEl = document.createElement('div');
-    speechEl.className = 'de-speech-text';
-    speechEl.textContent = '';
+    const speechEl = document.createElement("div");
+    speechEl.className = "de-speech-text";
+    speechEl.textContent = "";
 
-    const choicesEl = document.createElement('div');
-    choicesEl.className = 'commander-responses-container';
+    const choicesEl = document.createElement("div");
+    choicesEl.className = "commander-responses-container";
     choicesEl.hidden = formatted.choices.length === 0;
-    choicesEl.style.display = 'none';
+    choicesEl.style.display = "none";
 
-    const footer = document.createElement('div');
-    footer.className = 'gothic-dialogue-footer';
+    const footer = document.createElement("div");
+    footer.className = "gothic-dialogue-footer";
 
-    const queueCounter = document.createElement('span');
-    queueCounter.className = 'dialogue-queue-count';
-    queueCounter.textContent = this.queue.length ? `Next in Queue: +${this.queue.length}` : 'Directive Final';
+    const queueCounter = document.createElement("span");
+    queueCounter.className = "dialogue-queue-count";
+    queueCounter.textContent = this.queue.length
+      ? `Next in Queue: +${this.queue.length}`
+      : "Directive Final";
 
-    const contBtn = document.createElement('button');
-    contBtn.className = 'gothic-continue-btn';
+    const contBtn = document.createElement("button");
+    contBtn.className = "gothic-continue-btn";
     contBtn.innerHTML = `${buttonText} <span class="btn-hotkey">[Space / Click]</span>`;
 
     footer.append(queueCounter, contBtn);
@@ -1001,12 +1501,14 @@ export class MissionUi {
       isTyping = false;
       if (formatted.choices.length > 0) {
         choicesEl.hidden = false;
-        choicesEl.style.display = 'flex';
+        choicesEl.style.display = "flex";
       } else {
         choicesEl.hidden = true;
-        choicesEl.style.display = 'none';
+        choicesEl.style.display = "none";
       }
-      const firstChoice = choicesEl.querySelector<HTMLButtonElement>('.commander-choice-btn');
+      const firstChoice = choicesEl.querySelector<HTMLButtonElement>(
+        ".commander-choice-btn",
+      );
       if (firstChoice) firstChoice.focus();
       else contBtn.focus();
     };
@@ -1037,24 +1539,33 @@ export class MissionUi {
     };
 
     formatted.choices.forEach((c) => {
-      const choiceBtn = document.createElement('button');
-      choiceBtn.type = 'button';
-      choiceBtn.className = 'commander-choice-btn';
+      const choiceBtn = document.createElement("button");
+      choiceBtn.type = "button";
+      choiceBtn.className = "commander-choice-btn";
       choiceBtn.innerHTML = `<span class="choice-num">${c.num}.</span> <span class="choice-tag">${c.tag}</span> <span class="choice-text">"${c.text}"</span>`;
       choiceBtn.onclick = (e) => {
         e.stopPropagation();
         const st = this.lastSim?.script?.st;
         if (st) {
           st.vars[31] = c.num;
-          const varSpec = this.currentMsgId !== undefined ? this.doc.text[`msg.${this.currentMsgId}.var`] : undefined;
+          const varSpec =
+            this.currentMsgId !== undefined
+              ? this.doc.text[`msg.${this.currentMsgId}.var`]
+              : undefined;
           if (varSpec !== undefined) {
             const varIdx = Number.parseInt(varSpec, 10);
-            if (Number.isInteger(varIdx) && varIdx >= 0 && varIdx < st.vars.length) {
+            if (
+              Number.isInteger(varIdx) &&
+              varIdx >= 0 &&
+              varIdx < st.vars.length
+            ) {
               st.vars[varIdx] = c.num;
             }
           }
         }
-        try { blip(); } catch {}
+        try {
+          blip();
+        } catch {}
         advance();
       };
       choicesEl.append(choiceBtn);
@@ -1066,7 +1577,7 @@ export class MissionUi {
       advance();
     };
     frame.onclick = (e) => {
-      if ((e.target as HTMLElement).closest('button')) return;
+      if ((e.target as HTMLElement).closest("button")) return;
       if (isTyping) {
         finishTyping();
       }
@@ -1089,11 +1600,15 @@ export class MissionUi {
     if (this.typingTimer !== null) {
       this.finishCurrentTyping?.();
     } else {
-      const choiceBtns = this.dialogueModal.querySelectorAll<HTMLButtonElement>('.commander-choice-btn');
+      const choiceBtns = this.dialogueModal.querySelectorAll<HTMLButtonElement>(
+        ".commander-choice-btn",
+      );
       if (choiceBtns && choiceBtns[choiceIdx - 1]) {
         choiceBtns[choiceIdx - 1].click();
       } else {
-        try { blip(); } catch {}
+        try {
+          blip();
+        } catch {}
         this.advanceDialogue();
       }
     }
@@ -1110,23 +1625,38 @@ export class MissionUi {
    * Mission briefing: Warden Hale's opening gothic dialogue leading into active deployment.
    */
   briefing(begin: () => void): void {
-    const title = this.t('title', this.doc.name);
-    const body = this.t('body', 'Hostile warbands have breached the frontier riverbanks and fired the watch outposts. Rally your vanguard, advance across the shallows under covering fire, and strike down their warlord before our lines are encircled.');
+    const title = this.t("title", this.doc.name);
+    const body = this.t(
+      "body",
+      "Hostile warbands have breached the frontier riverbanks and fired the watch outposts. Rally your vanguard, advance across the shallows under covering fire, and strike down their warlord before our lines are encircled.",
+    );
     const go = () => {
       this.host.pause(false);
       begin();
       // Render initial objectives
       if (this.lastSim) this.update(this.lastSim);
     };
-    const scene = this.content?.intro_scene ?? [];
+    const scene = sceneSteps(this.content?.intro_scene ?? []);
     const play = (i: number): void => {
       if (i >= scene.length) {
         go();
         return;
       }
-      this.showDialogue(speakerName(scene[i].speaker), scene[i].line, i + 1 < scene.length ? S.mission.next : S.mission.begin, () => play(i + 1));
+      const step = scene[i];
+      this.showDialogue(
+        speakerName(step.speaker),
+        step.line,
+        step.last ? S.mission.begin : S.mission.next,
+        () => play(i + 1),
+      );
     };
-    this.showDialogue('Warden Hale', `${title}: ${body}`, scene.length ? S.mission.next : S.mission.begin, () => play(0), 'body');
+    this.showDialogue(
+      "Warden Hale",
+      `${title}: ${body}`,
+      scene.length ? S.mission.next : S.mission.begin,
+      () => play(0),
+      "body",
+    );
   }
 
   /** Called a few times a second: handles dialogue queue and live HUD objectives */
@@ -1139,7 +1669,7 @@ export class MissionUi {
     for (; this.cursor < st.msgs.length; this.cursor += 2) {
       const n = st.msgs[this.cursor + 1];
       this.queue.push({
-        who: this.t(`msg.${n}.who`, 'Warden Hale'),
+        who: this.t(`msg.${n}.who`, "Warden Hale"),
         text: this.t(`msg.${n}`, `(${S.mission.noText} ${n})`),
         msgId: n,
       });
@@ -1149,14 +1679,19 @@ export class MissionUi {
     if (!this.dialogueActive && this.queue.length) {
       const m = this.queue.shift()!;
       this.currentMsgId = m.msgId;
-      this.showDialogue(m.who, m.text, this.queue.length ? S.mission.next : S.mission.go, () => {
-        this.currentMsgId = undefined;
-        if (!this.queue.length) {
-          this.host.pause(false);
-        } else {
-          this.update(sim);
-        }
-      });
+      this.showDialogue(
+        m.who,
+        m.text,
+        this.queue.length ? S.mission.next : S.mission.go,
+        () => {
+          this.currentMsgId = undefined;
+          if (!this.queue.length) {
+            this.host.pause(false);
+          } else {
+            this.update(sim);
+          }
+        },
+      );
     }
 
     // Update HUD Quest Tracker
@@ -1164,7 +1699,7 @@ export class MissionUi {
   }
 
   public isObjectivesCollapsed = true;
-  private trackerShown = '';
+  private trackerShown = "";
 
   /** Toggle on-demand quest objectives banner */
   public toggleObjectives(): void {
@@ -1180,26 +1715,31 @@ export class MissionUi {
     const quest = this.evaluateQuestDossier(sim);
     if (!quest.objectives.length) {
       this.goals.hidden = true;
-      this.trackerShown = '';
+      this.trackerShown = "";
       return;
     }
 
     this.goals.hidden = false;
     // Rebuild only on change: a rebuild every update swallows clicks on the rows.
-    const shown = JSON.stringify([this.isObjectivesCollapsed, quest.title, quest.objectives]);
+    const shown = JSON.stringify([
+      this.isObjectivesCollapsed,
+      quest.title,
+      quest.objectives,
+    ]);
     if (shown === this.trackerShown) return;
     this.trackerShown = shown;
     this.goals.replaceChildren();
 
     if (this.isObjectivesCollapsed) {
-      this.goals.className = 'gothic-hud-tracker collapsed';
+      this.goals.className = "gothic-hud-tracker collapsed";
       const completed = quest.objectives.filter((o) => o.completed).length;
-      const header = document.createElement('div');
-      header.className = 'tracker-collapsed-row';
+      const header = document.createElement("div");
+      header.className = "tracker-collapsed-row";
       header.innerHTML = `<span class="tracker-icon">📜</span> <span class="tracker-title-text">Quests [Q] (${completed}/${quest.objectives.length})</span> <span class="tracker-chevron">▾</span>`;
       // The current task stays readable while the panel is folded.
       const next = quest.objectives.find((o) => !o.completed);
-      if (next) header.querySelector('.tracker-title-text')!.textContent = next.text;
+      if (next)
+        header.querySelector(".tracker-title-text")!.textContent = next.text;
       header.onclick = (e) => {
         e.stopPropagation(); // the panel behind toggles too
         this.toggleObjectives();
@@ -1210,11 +1750,11 @@ export class MissionUi {
       };
       this.goals.append(header);
     } else {
-      this.goals.className = 'gothic-hud-tracker expanded';
+      this.goals.className = "gothic-hud-tracker expanded";
 
       // Header Bar
-      const header = document.createElement('div');
-      header.className = 'tracker-title';
+      const header = document.createElement("div");
+      header.className = "tracker-title";
       header.innerHTML = `
         <div class="tracker-title-bar">
           <span class="tracker-title-text">📜 ${quest.title}</span>
@@ -1233,15 +1773,18 @@ export class MissionUi {
       this.goals.append(header);
 
       // Objective list
-      const list = document.createElement('div');
-      list.className = 'tracker-obj-list';
+      const list = document.createElement("div");
+      list.className = "tracker-obj-list";
 
       for (const obj of quest.objectives) {
-        const row = document.createElement('div');
-        row.className = `tracker-obj-row ${obj.completed ? 'completed' : ''} ${obj.targetX !== undefined ? 'navigable' : ''}`;
-        const mark = obj.completed ? '✔' : '◻';
-        const progress = obj.total > 1 ? ` (${obj.current}/${obj.total})` : '';
-        const navPin = obj.targetX !== undefined && !obj.completed ? '<span class="tracker-nav-pin" aria-label="Auto-Navigate">🧭</span>' : '';
+        const row = document.createElement("div");
+        row.className = `tracker-obj-row ${obj.completed ? "completed" : ""} ${obj.targetX !== undefined ? "navigable" : ""}`;
+        const mark = obj.completed ? "✔" : "◻";
+        const progress = obj.total > 1 ? ` (${obj.current}/${obj.total})` : "";
+        const navPin =
+          obj.targetX !== undefined && !obj.completed
+            ? '<span class="tracker-nav-pin" aria-label="Auto-Navigate">🧭</span>'
+            : "";
         row.innerHTML = `
           <span class="tracker-mark">${mark}</span>
           <span class="tracker-obj-text">${obj.text}${progress}</span>
@@ -1268,7 +1811,10 @@ export class MissionUi {
   private evaluateQuestDossier(sim: Sim | null): QuestDossier {
     const st = sim?.script?.st;
     const isMultiZone = Boolean(this.doc.zones && this.doc.zones.length > 1);
-    const isFordMap = !isMultiZone && (this.doc.name.toLowerCase().includes('ford') || this.doc.name.toLowerCase().includes('blood'));
+    const isFordMap =
+      !isMultiZone &&
+      (this.doc.name.toLowerCase().includes("ford") ||
+        this.doc.name.toLowerCase().includes("blood"));
 
     if (isFordMap) {
       // Build objectives from doc.text if present, ensuring live tracking from st.sub
@@ -1278,32 +1824,47 @@ export class MissionUi {
         [34, 18], // River Ambush
         [39, 31], // High Ridge
         [52, 12], // Chieftain Grok'tar
-        [8, 28],  // Granary Supply Cache
+        [8, 28], // Granary Supply Cache
       ];
       if (st) {
-        for (let i = 0; i < 16 && this.doc.text[`obj.${i}`] !== undefined; i++) {
+        for (
+          let i = 0;
+          i < 16 && this.doc.text[`obj.${i}`] !== undefined;
+          i++
+        ) {
           if (i > 0 && st.sub[i] === 0) continue; // only show accepted/activated objectives
           const text = this.doc.text[`obj.${i}`];
           const isCompleted = st.sub[i] === 2;
-          const kindSpec = (this.doc.text[`obj.${i}.kind`] ?? '').toLowerCase();
+          const kindSpec = (this.doc.text[`obj.${i}.kind`] ?? "").toLowerCase();
           const isOptional =
-            kindSpec === 'side' ||
-            (kindSpec !== 'main' &&
-              (text.toLowerCase().includes('recover') ||
-                text.toLowerCase().includes('purify') ||
-                text.toLowerCase().includes('optional') ||
-                text.toLowerCase().startsWith('side:')));
+            kindSpec === "side" ||
+            (kindSpec !== "main" &&
+              (text.toLowerCase().includes("recover") ||
+                text.toLowerCase().includes("purify") ||
+                text.toLowerCase().includes("optional") ||
+                text.toLowerCase().startsWith("side:")));
           let coords: [number, number] = fordCoords[i] ?? [32, 32];
           const posSpec = this.doc.text[`obj.${i}.pos`];
           if (posSpec) {
-            const parts = posSpec.split(',').map((s) => Number.parseInt(s.trim(), 10));
-            if (parts.length === 2 && Number.isInteger(parts[0]) && Number.isInteger(parts[1])) {
+            const parts = posSpec
+              .split(",")
+              .map((s) => Number.parseInt(s.trim(), 10));
+            if (
+              parts.length === 2 &&
+              Number.isInteger(parts[0]) &&
+              Number.isInteger(parts[1])
+            ) {
               coords = [parts[0], parts[1]];
             }
           }
           customObjs.push({
             id: `obj-${i}`,
-            text: isOptional && !text.toLowerCase().includes('optional') && !text.toLowerCase().startsWith('side:') ? `Optional: ${text}` : text,
+            text:
+              isOptional &&
+              !text.toLowerCase().includes("optional") &&
+              !text.toLowerCase().startsWith("side:")
+                ? `Optional: ${text}`
+                : text,
             completed: isCompleted,
             current: isCompleted ? 1 : 0,
             total: 1,
@@ -1317,46 +1878,53 @@ export class MissionUi {
       // Default fallback objectives if none in text
       const defaultObjs: QuestObjective[] = [
         {
-          id: 'obj-ford',
-          text: 'Cross the Sunken Ford',
-          completed: st ? (st.sub[0] === 2 || (st.sv[0] ?? 0) >= 1) : false,
-          current: (st && (st.sub[0] === 2 || (st.sv[0] ?? 0) >= 1)) ? 1 : 0,
+          id: "obj-ford",
+          text: "Cross the Sunken Ford",
+          completed: st ? st.sub[0] === 2 || (st.sv[0] ?? 0) >= 1 : false,
+          current: st && (st.sub[0] === 2 || (st.sv[0] ?? 0) >= 1) ? 1 : 0,
           total: 1,
           targetX: 32,
           targetY: 32,
         },
         {
-          id: 'obj-ambush',
-          text: 'Clear the River Ambush',
+          id: "obj-ambush",
+          text: "Clear the River Ambush",
           completed: st ? st.sub[1] === 2 : false,
-          current: (st && st.sub[1] === 2) ? 4 : (st && (st.sv[0] ?? 0) >= 1 ? 2 : 0),
+          current:
+            st && st.sub[1] === 2 ? 4 : st && (st.sv[0] ?? 0) >= 1 ? 2 : 0,
           total: 4,
           targetX: 34,
           targetY: 18,
         },
         {
-          id: 'obj-ridge',
-          text: 'Infiltrate the High Ridge',
-          completed: st ? (st.sub[2] === 2 || (st.sub[3] ?? 0) === 2) : false,
-          current: (st && (st.sub[2] === 2 || (st.sub[3] ?? 0) === 2)) ? 1 : 0,
+          id: "obj-ridge",
+          text: "Infiltrate the High Ridge",
+          completed: st ? st.sub[2] === 2 || (st.sub[3] ?? 0) === 2 : false,
+          current: st && (st.sub[2] === 2 || (st.sub[3] ?? 0) === 2) ? 1 : 0,
           total: 1,
           targetX: 39,
           targetY: 31,
         },
         {
-          id: 'obj-chief',
+          id: "obj-chief",
           text: "Slay Chieftain Grok'tar",
-          completed: sim ? (sim.cb.hp[12] <= 0 || (st?.sub[3] ?? 0) === 2) : false,
-          current: (sim && (sim.cb.hp[12] <= 0 || (st?.sub[3] ?? 0) === 2)) ? 1 : 0,
+          completed: sim
+            ? sim.cb.hp[12] <= 0 || (st?.sub[3] ?? 0) === 2
+            : false,
+          current:
+            sim && (sim.cb.hp[12] <= 0 || (st?.sub[3] ?? 0) === 2) ? 1 : 0,
           total: 1,
           targetX: 52,
           targetY: 12,
         },
         {
-          id: 'obj-granary',
-          text: 'Optional: Recover Granary Supply Cache',
-          completed: sim ? (sim.cb.gold[0] >= 40 || (st?.sub[4] ?? 0) === 2) : false,
-          current: (sim && (sim.cb.gold[0] >= 40 || (st?.sub[4] ?? 0) === 2)) ? 1 : 0,
+          id: "obj-granary",
+          text: "Optional: Recover Granary Supply Cache",
+          completed: sim
+            ? sim.cb.gold[0] >= 40 || (st?.sub[4] ?? 0) === 2
+            : false,
+          current:
+            sim && (sim.cb.gold[0] >= 40 || (st?.sub[4] ?? 0) === 2) ? 1 : 0,
           total: 1,
           optional: true,
           targetX: 8,
@@ -1364,29 +1932,37 @@ export class MissionUi {
         },
       ];
 
-      const narrativeText = this.t('body') || `Warden Hale has sounded the grim muster bells at Thornwick Keep. Following weeks of escalating border skirmishes, the highland gnoll packs have united under Chieftain Grok'tar. They have burned the river mills, butchered the frontier patrols, and severed the grain supply roads to Thornwick.\n\nIntelligence reveals that Grok'tar is performing dark blood sacrifices upon ancient warding stones to shatter the realm's protective barriers. Your direct orders from the high garrison watch: march your company east, force a bloody crossing through the Sunken Ford, break the river ambushes, storm the High Ridge redoubt, and execute Chieftain Grok'tar upon his command bluff.\n\nField Warnings: Beware deep mud along the riverbanks that impedes heavy armor; gnoll archers conceal themselves behind the willows and fire poisoned barbed iron.`;
+      const narrativeText =
+        this.t("body") ||
+        `Warden Hale has sounded the grim muster bells at Thornwick Keep. Following weeks of escalating border skirmishes, the highland gnoll packs have united under Chieftain Grok'tar. They have burned the river mills, butchered the frontier patrols, and severed the grain supply roads to Thornwick.\n\nIntelligence reveals that Grok'tar is performing dark blood sacrifices upon ancient warding stones to shatter the realm's protective barriers. Your direct orders from the high garrison watch: march your company east, force a bloody crossing through the Sunken Ford, break the river ambushes, storm the High Ridge redoubt, and execute Chieftain Grok'tar upon his command bluff.\n\nField Warnings: Beware deep mud along the riverbanks that impedes heavy armor; gnoll archers conceal themselves behind the willows and fire poisoned barbed iron.`;
 
       return {
-        id: 'main-scourge',
-        category: 'main',
-        actTitle: 'Act I · Chapter 1: The Scourge of Thornvael',
-        title: this.t('title', 'Blood at the Ford'),
-        location: 'Thornwick Marches · The Sunken Ford',
+        id: "main-scourge",
+        category: "main",
+        actTitle: "Act I · Chapter 1: The Scourge of Thornvael",
+        title: this.t("title", "Blood at the Ford"),
+        location: "Thornwick Marches · The Sunken Ford",
         narrative: narrativeText,
         objectives: customObjs.length >= 3 ? customObjs : defaultObjs,
         rewards: {
           gold: 250,
           xp: 500,
-          renown: '+15 Thornwick Favor',
-          item: 'Guaranteed Magic / Rare Tier II Item Drop',
+          renown: "+15 Thornwick Favor",
+          item: "Guaranteed Magic / Rare Tier II Item Drop",
         },
-        sealText: 'SEALED BY WARDEN HALE · THORNWICK GARRISON',
+        sealText: "SEALED BY WARDEN HALE · THORNWICK GARRISON",
       };
     }
 
     // Generic fallback for custom / other campaign maps
     const genericObjs: QuestObjective[] = [];
-    const hunt = sim ? zoneHunt(this.doc, (i) => sim.cb.hp[i] > 0, (i) => [sim.x[i] / FP, sim.y[i] / FP]) : null;
+    const hunt = sim
+      ? zoneHunt(
+          this.doc,
+          (i) => sim.cb.hp[i] > 0,
+          (i) => [sim.x[i] / FP, sim.y[i] / FP],
+        )
+      : null;
     if (hunt) genericObjs.push(hunt);
     if (sim) {
       for (const [qi, tq] of sim.town.quests.entries()) {
@@ -1415,18 +1991,25 @@ export class MissionUi {
       for (let i = 0; i < 16 && this.doc.text[`obj.${i}`] !== undefined; i++) {
         const text = this.doc.text[`obj.${i}`];
         const state = st.sub[i] ?? 0;
-        const kindSpec = (this.doc.text[`obj.${i}.kind`] ?? '').toLowerCase();
+        const kindSpec = (this.doc.text[`obj.${i}.kind`] ?? "").toLowerCase();
         const isOptional =
-          kindSpec === 'side' ||
-          (kindSpec !== 'main' &&
-            (text.toLowerCase().includes('optional') || text.toLowerCase().startsWith('side:')));
+          kindSpec === "side" ||
+          (kindSpec !== "main" &&
+            (text.toLowerCase().includes("optional") ||
+              text.toLowerCase().startsWith("side:")));
         let gx = Math.round(this.doc.w / 2);
         let gy = Math.round(this.doc.h / 2);
         const posSpec = this.doc.text[`obj.${i}.pos`];
         let parsedPos = false;
         if (posSpec) {
-          const parts = posSpec.split(',').map((s) => Number.parseInt(s.trim(), 10));
-          if (parts.length === 2 && Number.isInteger(parts[0]) && Number.isInteger(parts[1])) {
+          const parts = posSpec
+            .split(",")
+            .map((s) => Number.parseInt(s.trim(), 10));
+          if (
+            parts.length === 2 &&
+            Number.isInteger(parts[0]) &&
+            Number.isInteger(parts[1])
+          ) {
             gx = parts[0];
             gy = parts[1];
             parsedPos = true;
@@ -1457,28 +2040,35 @@ export class MissionUi {
     }
 
     return {
-      id: 'generic-mission',
-      category: 'main',
+      id: "generic-mission",
+      category: "main",
       actTitle: `Campaign Operation: ${this.doc.name}`,
-      title: this.t('title', this.doc.name),
-      location: 'Frontiers of Thornvael',
-      narrative: this.t('body', 'Advance your detachment, fulfill the mission objectives, and ensure the company prevails against hostile forces.'),
-      objectives: genericObjs.length ? genericObjs : [{
-        id: 'obj-primary',
-        text: 'Destroy all enemy forces',
-        completed: st ? st.status === 1 : false,
-        current: st?.status === 1 ? 1 : 0,
-        total: 1,
-        targetX: Math.round(this.doc.w / 2),
-        targetY: Math.round(this.doc.h / 2),
-      }],
+      title: this.t("title", this.doc.name),
+      location: "Frontiers of Thornvael",
+      narrative: this.t(
+        "body",
+        "Advance your detachment, fulfill the mission objectives, and ensure the company prevails against hostile forces.",
+      ),
+      objectives: genericObjs.length
+        ? genericObjs
+        : [
+            {
+              id: "obj-primary",
+              text: "Destroy all enemy forces",
+              completed: st ? st.status === 1 : false,
+              current: st?.status === 1 ? 1 : 0,
+              total: 1,
+              targetX: Math.round(this.doc.w / 2),
+              targetY: Math.round(this.doc.h / 2),
+            },
+          ],
       rewards: {
         gold: 200,
         xp: 400,
-        renown: '+10 Regional Favor',
-        item: 'Frontier Equipment Spoils',
+        renown: "+10 Regional Favor",
+        item: "Frontier Equipment Spoils",
       },
-      sealText: 'OFFICIAL GARRISON DISPATCH',
+      sealText: "OFFICIAL GARRISON DISPATCH",
     };
   }
 
@@ -1498,19 +2088,24 @@ export class MissionUi {
     this.journalOpen = true;
     this.renderQuestJournal();
     this.questJournalModal.hidden = false;
-    if (!this.plaques.length && typeof fetch === 'function') {
-      const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) ? import.meta.env.BASE_URL : './';
-      void loadLocationPlaques(base).then((pack) => {
-        if (Array.isArray(pack?.entries)) {
-          this.plaques = pack.entries;
-          if (this.journalOpen && this.activeQuestId === 'field-plaques') {
-            this.renderQuestJournal();
+    if (!this.plaques.length && typeof fetch === "function") {
+      const base =
+        typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
+          ? import.meta.env.BASE_URL
+          : "./";
+      void loadLocationPlaques(base)
+        .then((pack) => {
+          if (Array.isArray(pack?.entries)) {
+            this.plaques = pack.entries;
+            if (this.journalOpen && this.activeQuestId === "field-plaques") {
+              this.renderQuestJournal();
+            }
           }
-        }
-      }).catch(() => undefined);
+        })
+        .catch(() => undefined);
     }
     try {
-      play('click', 3);
+      play("click", 3);
     } catch {
       // Audio context ignored in tests
     }
@@ -1529,12 +2124,12 @@ export class MissionUi {
     const mainDossier = this.evaluateQuestDossier(this.lastSim);
 
     // Outer Journal Tome Container
-    const journalFrame = document.createElement('div');
-    journalFrame.className = 'gothic-journal-frame';
+    const journalFrame = document.createElement("div");
+    journalFrame.className = "gothic-journal-frame";
 
     // Header with wax seal crest & close button
-    const header = document.createElement('div');
-    header.className = 'gothic-journal-header';
+    const header = document.createElement("div");
+    header.className = "gothic-journal-header";
     header.innerHTML = `
       <div class="journal-title-box">
         <span class="journal-header-crest">📜</span>
@@ -1545,40 +2140,40 @@ export class MissionUi {
       </div>
     `;
 
-    const closeBtn = document.createElement('button');
-    closeBtn.className = 'journal-close-btn';
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "journal-close-btn";
     closeBtn.innerHTML = '✕ <span class="btn-hotkey">[Q / Esc]</span>';
     closeBtn.onclick = () => this.closeJournal();
     header.append(closeBtn);
 
     // Dual-Pane Layout
-    const dualPane = document.createElement('div');
-    dualPane.className = 'gothic-journal-dual-pane';
+    const dualPane = document.createElement("div");
+    dualPane.className = "gothic-journal-dual-pane";
 
     // Left Pane: Quest Navigation
-    const leftPane = document.createElement('div');
-    leftPane.className = 'journal-nav-pane';
+    const leftPane = document.createElement("div");
+    leftPane.className = "journal-nav-pane";
 
-    const mainQuestsLabel = document.createElement('div');
-    mainQuestsLabel.className = 'journal-section-label';
-    mainQuestsLabel.textContent = 'ACTIVE CAMPAIGN';
+    const mainQuestsLabel = document.createElement("div");
+    mainQuestsLabel.className = "journal-section-label";
+    mainQuestsLabel.textContent = "ACTIVE CAMPAIGN";
 
-    const questList = document.createElement('div');
-    questList.className = 'journal-quest-list';
+    const questList = document.createElement("div");
+    questList.className = "journal-quest-list";
 
     // Quest Item 1: Main Quest
-    const mainItem = document.createElement('div');
-    mainItem.className = `journal-quest-card ${this.activeQuestId === 'main-scourge' ? 'selected' : ''}`;
+    const mainItem = document.createElement("div");
+    mainItem.className = `journal-quest-card ${this.activeQuestId === "main-scourge" ? "selected" : ""}`;
     mainItem.innerHTML = `
       <div class="quest-seal-icon">${getGoldWaxSealSvg()}</div>
       <div class="quest-card-meta">
         <div class="quest-card-title">${mainDossier.title}</div>
-        <div class="quest-card-chapter">${mainDossier.actTitle.split(':')[0]}</div>
+        <div class="quest-card-chapter">${mainDossier.actTitle.split(":")[0]}</div>
         <div class="quest-card-status">${mainDossier.objectives.filter((o) => o.completed).length}/${mainDossier.objectives.length} Objectives</div>
       </div>
     `;
     mainItem.onclick = () => {
-      this.activeQuestId = 'main-scourge';
+      this.activeQuestId = "main-scourge";
       this.renderQuestJournal();
     };
 
@@ -1586,14 +2181,14 @@ export class MissionUi {
     const taken = this.host.takenQuests?.() ?? [];
     const sideItems = taken.map((quest) => {
       const id = `sq:${quest.id}`;
-      const card = document.createElement('div');
-      card.className = `journal-quest-card ${this.activeQuestId === id ? 'selected' : ''}`;
+      const card = document.createElement("div");
+      card.className = `journal-quest-card ${this.activeQuestId === id ? "selected" : ""}`;
       card.innerHTML = `
         <div class="quest-seal-icon">${getSilverWaxSealSvg()}</div>
         <div class="quest-card-meta">
           <div class="quest-card-title">${quest.title}</div>
           <div class="quest-card-chapter">Side Quest</div>
-          <div class="quest-card-status">${quest.completed ? 'Completed' : 'In Progress'}</div>
+          <div class="quest-card-status">${quest.completed ? "Completed" : "In Progress"}</div>
         </div>
       `;
       card.onclick = () => {
@@ -1604,8 +2199,8 @@ export class MissionUi {
     });
 
     // Quest Item 5: Act II Strategic Briefing
-    const act2Item = document.createElement('div');
-    act2Item.className = `journal-quest-card ${this.activeQuestId === 'act-2-dossier' ? 'selected' : ''}`;
+    const act2Item = document.createElement("div");
+    act2Item.className = `journal-quest-card ${this.activeQuestId === "act-2-dossier" ? "selected" : ""}`;
     act2Item.innerHTML = `
       <div class="quest-seal-icon">${getGoldWaxSealSvg()}</div>
       <div class="quest-card-meta">
@@ -1615,13 +2210,13 @@ export class MissionUi {
       </div>
     `;
     act2Item.onclick = () => {
-      this.activeQuestId = 'act-2-dossier';
+      this.activeQuestId = "act-2-dossier";
       this.renderQuestJournal();
     };
 
     // Quest Item 6: Act III Strategic Briefing
-    const act3Item = document.createElement('div');
-    act3Item.className = `journal-quest-card ${this.activeQuestId === 'act-3-dossier' ? 'selected' : ''}`;
+    const act3Item = document.createElement("div");
+    act3Item.className = `journal-quest-card ${this.activeQuestId === "act-3-dossier" ? "selected" : ""}`;
     act3Item.innerHTML = `
       <div class="quest-seal-icon">${getGoldWaxSealSvg()}</div>
       <div class="quest-card-meta">
@@ -1631,13 +2226,13 @@ export class MissionUi {
       </div>
     `;
     act3Item.onclick = () => {
-      this.activeQuestId = 'act-3-dossier';
+      this.activeQuestId = "act-3-dossier";
       this.renderQuestJournal();
     };
 
     // Quest Item 7: Act IV Strategic Briefing
-    const act4Item = document.createElement('div');
-    act4Item.className = `journal-quest-card ${this.activeQuestId === 'act-4-dossier' ? 'selected' : ''}`;
+    const act4Item = document.createElement("div");
+    act4Item.className = `journal-quest-card ${this.activeQuestId === "act-4-dossier" ? "selected" : ""}`;
     act4Item.innerHTML = `
       <div class="quest-seal-icon">${getGoldWaxSealSvg()}</div>
       <div class="quest-card-meta">
@@ -1647,13 +2242,13 @@ export class MissionUi {
       </div>
     `;
     act4Item.onclick = () => {
-      this.activeQuestId = 'act-4-dossier';
+      this.activeQuestId = "act-4-dossier";
       this.renderQuestJournal();
     };
 
     // Quest Item 8: Completed Prologue
-    const completedItem = document.createElement('div');
-    completedItem.className = `journal-quest-card ${this.activeQuestId === 'prologue-muster' ? 'selected' : ''}`;
+    const completedItem = document.createElement("div");
+    completedItem.className = `journal-quest-card ${this.activeQuestId === "prologue-muster" ? "selected" : ""}`;
     completedItem.innerHTML = `
       <div class="quest-seal-icon">${getCompletedWaxSealSvg()}</div>
       <div class="quest-card-meta">
@@ -1663,34 +2258,45 @@ export class MissionUi {
       </div>
     `;
     completedItem.onclick = () => {
-      this.activeQuestId = 'prologue-muster';
+      this.activeQuestId = "prologue-muster";
       this.renderQuestJournal();
     };
 
     // Quest Item 9: Field Plaques & Regional Gazetteer
-    const plaquesItem = document.createElement('div');
-    plaquesItem.className = `journal-quest-card ${this.activeQuestId === 'field-plaques' ? 'selected' : ''}`;
+    const plaquesItem = document.createElement("div");
+    plaquesItem.className = `journal-quest-card ${this.activeQuestId === "field-plaques" ? "selected" : ""}`;
     plaquesItem.innerHTML = `
       <div class="quest-seal-icon">${getSilverWaxSealSvg()}</div>
       <div class="quest-card-meta">
         <div class="quest-card-title">Field Plaques & Landmarks</div>
         <div class="quest-card-chapter">Provincial Gazetteer</div>
-        <div class="quest-card-status">${this.plaques.length ? `${this.plaques.length} Monuments` : 'Archive'}</div>
+        <div class="quest-card-status">${this.plaques.length ? `${this.plaques.length} Monuments` : "Archive"}</div>
       </div>
     `;
     plaquesItem.onclick = () => {
-      this.activeQuestId = 'field-plaques';
+      this.activeQuestId = "field-plaques";
       this.renderQuestJournal();
     };
 
-    questList.append(mainItem, ...sideItems, act2Item, act3Item, act4Item, completedItem, plaquesItem);
+    questList.append(
+      mainItem,
+      ...sideItems,
+      act2Item,
+      act3Item,
+      act4Item,
+      completedItem,
+      plaquesItem,
+    );
     leftPane.append(mainQuestsLabel, questList);
 
     // Right Pane: Detailed Quest Dossier
-    const rightPane = document.createElement('div');
-    rightPane.className = 'journal-dossier-pane';
+    const rightPane = document.createElement("div");
+    rightPane.className = "journal-dossier-pane";
 
-    if (this.activeQuestId === 'main-scourge' || this.activeQuestId === 'generic-mission') {
+    if (
+      this.activeQuestId === "main-scourge" ||
+      this.activeQuestId === "generic-mission"
+    ) {
       rightPane.innerHTML = `
         <div class="dossier-header">
           <div class="dossier-act">${mainDossier.actTitle}</div>
@@ -1721,24 +2327,38 @@ export class MissionUi {
       `;
 
       // Fill in interactive live objectives with checkboxes & counters
-      const objContainer = rightPane.querySelector('#dossier-objectives');
+      const objContainer = rightPane.querySelector("#dossier-objectives");
       if (objContainer) {
         for (const obj of mainDossier.objectives) {
-          const item = document.createElement('div');
-          item.className = `dossier-obj-row ${obj.completed ? 'completed' : ''}`;
-          const progressTag = obj.total > 1 ? `<span class="obj-counter">(${obj.current}/${obj.total})</span>` : '';
-          const optTag = obj.optional ? '<span class="obj-optional">[Optional]</span> ' : '';
-          const navAction = obj.targetX !== undefined && obj.targetY !== undefined && !obj.completed
-            ? `<button type="button" class="dossier-nav-btn"><span class="nav-compass">🧭</span> Navigate</button>`
-            : '';
+          const item = document.createElement("div");
+          item.className = `dossier-obj-row ${obj.completed ? "completed" : ""}`;
+          const progressTag =
+            obj.total > 1
+              ? `<span class="obj-counter">(${obj.current}/${obj.total})</span>`
+              : "";
+          const optTag = obj.optional
+            ? '<span class="obj-optional">[Optional]</span> '
+            : "";
+          const navAction =
+            obj.targetX !== undefined &&
+            obj.targetY !== undefined &&
+            !obj.completed
+              ? `<button type="button" class="dossier-nav-btn"><span class="nav-compass">🧭</span> Navigate</button>`
+              : "";
           item.innerHTML = `
-            <span class="obj-checkbox">${obj.completed ? '✔' : '◻'}</span>
+            <span class="obj-checkbox">${obj.completed ? "✔" : "◻"}</span>
             <span class="obj-text">${optTag}${obj.text} ${progressTag}</span>
-            <span class="obj-badge ${obj.completed ? 'done' : 'active'}">${obj.completed ? 'COMPLETED' : 'IN PROGRESS'}</span>
+            <span class="obj-badge ${obj.completed ? "done" : "active"}">${obj.completed ? "COMPLETED" : "IN PROGRESS"}</span>
             ${navAction}
           `;
-          if (obj.targetX !== undefined && obj.targetY !== undefined && !obj.completed) {
-            const btn = item.querySelector('.dossier-nav-btn') as HTMLButtonElement | null;
+          if (
+            obj.targetX !== undefined &&
+            obj.targetY !== undefined &&
+            !obj.completed
+          ) {
+            const btn = item.querySelector(
+              ".dossier-nav-btn",
+            ) as HTMLButtonElement | null;
             if (btn) {
               btn.onclick = (e) => {
                 e.stopPropagation();
@@ -1750,7 +2370,7 @@ export class MissionUi {
           objContainer.append(item);
         }
       }
-    } else if (this.activeQuestId.startsWith('sq:')) {
+    } else if (this.activeQuestId.startsWith("sq:")) {
       const quest = taken.find((t) => `sq:${t.id}` === this.activeQuestId);
       if (quest) {
         const row = (mark: string, text: string) =>
@@ -1763,12 +2383,12 @@ export class MissionUi {
           <p class="dossier-narrative">${quest.briefing}</p>
           <div class="dossier-section-heading">OBJECTIVES</div>
           <div class="dossier-objectives-list">
-            ${quest.done.map((text) => row('✔', text)).join('')}
-            ${quest.task ? row('◻', quest.task) : ''}
+            ${quest.done.map((text) => row("✔", text)).join("")}
+            ${quest.task ? row("◻", quest.task) : ""}
           </div>
         `;
       }
-    } else if (this.activeQuestId === 'act-2-dossier') {
+    } else if (this.activeQuestId === "act-2-dossier") {
       rightPane.innerHTML = `
         <div class="dossier-header">
           <div class="dossier-act">Act II · Imperial Campaign Strategic Dossier</div>
@@ -1800,15 +2420,17 @@ export class MissionUi {
           <div class="signature-text">IMPERIAL HIGH WAR OFFICE DISPATCH</div>
         </div>
       `;
-      const btn = rightPane.querySelector('.dossier-nav-btn') as HTMLButtonElement | null;
+      const btn = rightPane.querySelector(
+        ".dossier-nav-btn",
+      ) as HTMLButtonElement | null;
       if (btn) {
         btn.onclick = (e) => {
           e.stopPropagation();
           this.closeJournal();
-          this.host.navigateTo?.(42, 38, 'Redmarsh Frontier');
+          this.host.navigateTo?.(42, 38, "Redmarsh Frontier");
         };
       }
-    } else if (this.activeQuestId === 'act-3-dossier') {
+    } else if (this.activeQuestId === "act-3-dossier") {
       rightPane.innerHTML = `
         <div class="dossier-header">
           <div class="dossier-act">Act III · Subterranean Incursion Strategic Dossier</div>
@@ -1840,15 +2462,17 @@ export class MissionUi {
           <div class="signature-text">DECREE OF THE IRON COUNCIL</div>
         </div>
       `;
-      const btn = rightPane.querySelector('.dossier-nav-btn') as HTMLButtonElement | null;
+      const btn = rightPane.querySelector(
+        ".dossier-nav-btn",
+      ) as HTMLButtonElement | null;
       if (btn) {
         btn.onclick = (e) => {
           e.stopPropagation();
           this.closeJournal();
-          this.host.navigateTo?.(28, 44, 'Sunless Abyss');
+          this.host.navigateTo?.(28, 44, "Sunless Abyss");
         };
       }
-    } else if (this.activeQuestId === 'act-4-dossier') {
+    } else if (this.activeQuestId === "act-4-dossier") {
       rightPane.innerHTML = `
         <div class="dossier-header">
           <div class="dossier-act">Act IV · Apex Campaign Final Reckoning Dossier</div>
@@ -1880,23 +2504,27 @@ export class MissionUi {
           <div class="signature-text">SOVEREIGN SEAL OF THE ALLIED REALMS</div>
         </div>
       `;
-      const btn = rightPane.querySelector('.dossier-nav-btn') as HTMLButtonElement | null;
+      const btn = rightPane.querySelector(
+        ".dossier-nav-btn",
+      ) as HTMLButtonElement | null;
       if (btn) {
         btn.onclick = (e) => {
           e.stopPropagation();
           this.closeJournal();
-          this.host.navigateTo?.(50, 15, 'Infernal Citadel');
+          this.host.navigateTo?.(50, 15, "Infernal Citadel");
         };
       }
-    } else if (this.activeQuestId === 'field-plaques') {
-      const actNum: CampaignStage = mainDossier.actTitle.includes('IV')
+    } else if (this.activeQuestId === "field-plaques") {
+      const actNum: CampaignStage = mainDossier.actTitle.includes("IV")
         ? 4
-        : mainDossier.actTitle.includes('III')
+        : mainDossier.actTitle.includes("III")
           ? 3
-          : mainDossier.actTitle.includes('II')
+          : mainDossier.actTitle.includes("II")
             ? 2
             : 1;
-      const entries = this.plaques.length ? getPlaquesByAct(this.plaques, actNum) : [];
+      const entries = this.plaques.length
+        ? getPlaquesByAct(this.plaques, actNum)
+        : [];
       rightPane.innerHTML = `
         <div class="dossier-header">
           <div class="dossier-act">Act ${actNum} · Imperial Frontier Gazetteer</div>
@@ -1905,25 +2533,26 @@ export class MissionUi {
         </div>
         <div class="dossier-divider">✦ ─── ❖ ─── ✦</div>
       `;
-      const list = document.createElement('div');
-      list.className = 'journal-plaques-grid';
+      const list = document.createElement("div");
+      list.className = "journal-plaques-grid";
       if (!entries.length) {
-        const note = document.createElement('p');
-        note.className = 'dossier-narrative';
-        note.textContent = 'Regional cartography entries are loading from the imperial ledger...';
+        const note = document.createElement("p");
+        note.className = "dossier-narrative";
+        note.textContent =
+          "Regional cartography entries are loading from the imperial ledger...";
         list.append(note);
       } else {
         for (const p of entries) {
-          const card = document.createElement('article');
-          card.className = 'journal-plaque-card';
-          const reg = document.createElement('div');
-          reg.className = 'journal-plaque-region';
+          const card = document.createElement("article");
+          card.className = "journal-plaque-card";
+          const reg = document.createElement("div");
+          reg.className = "journal-plaque-region";
           reg.textContent = p.region;
-          const title = document.createElement('h3');
-          title.className = 'journal-plaque-title';
+          const title = document.createElement("h3");
+          title.className = "journal-plaque-title";
           title.textContent = p.title;
-          const body = document.createElement('p');
-          body.className = 'journal-plaque-text';
+          const body = document.createElement("p");
+          body.className = "journal-plaque-text";
           body.textContent = p.text;
           card.append(reg, title, body);
           list.append(card);
@@ -1975,60 +2604,137 @@ export class MissionUi {
   resultText(sim: Sim): string {
     const st = sim.script!.st;
     if (st.status === 1) {
-      const ep = (this.content?.victory_epilogue ?? []).map((e) => `${speakerName(e.speaker)}: ${e.line}`).join('\n');
-      return this.t('win', S.victoryBody) + (ep ? `\n\n${ep}` : '');
+      const ep = (this.content?.victory_epilogue ?? [])
+        .map((e) => `${speakerName(e.speaker)}: ${e.line}`)
+        .join("\n");
+      return this.t("win", S.victoryBody) + (ep ? `\n\n${ep}` : "");
     }
     const lose = this.t(`fail.${st.cause}`, S.defeatBody);
-    return this.content?.defeat_line ? `${lose}\n\n${this.content.defeat_line}` : lose;
+    return this.content?.defeat_line
+      ? `${lose}\n\n${this.content.defeat_line}`
+      : lose;
   }
 }
 
 /** The list of missions and tools, opened from the bar */
 export function showMissionMenu(): void {
-  let el = document.getElementById('missions');
+  let el = document.getElementById("missions");
   if (!el) {
-    el = document.createElement('div');
-    el.id = 'missions';
-    el.className = 'sheet';
+    el = document.createElement("div");
+    el.id = "missions";
+    el.className = "sheet";
     document.body.append(el);
   }
   const root = el;
   root.replaceChildren();
-  const h = document.createElement('h2');
+  const h = document.createElement("h2");
   h.textContent = S.mission.menu;
   root.append(h);
-  const isDebug = typeof location !== 'undefined' && location.search.includes('debug');
+  const isDebug =
+    typeof location !== "undefined" && location.search.includes("debug");
   const links: [string, string][] = [
-    ...(isDebug ? [[S.mission.free, './?free=1'] as [string, string]] : []),
-    [S.mission.ford, './?mission=ford'],
-    [S.mission.market, './?mission=market'],
+    ...(isDebug ? [[S.mission.free, "./?free=1"] as [string, string]] : []),
+    [S.mission.ford, "./?mission=ford"],
+    [S.mission.market, "./?mission=market"],
     ...(isDebug
       ? ([
-          [S.mission.test, './?mission=test'],
-          [S.mission.editor, './editor.html'],
+          [S.mission.test, "./?mission=test"],
+          [S.mission.editor, "./editor.html"],
         ] as [string, string][])
       : []),
   ];
   for (const [label, href] of links) {
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.textContent = label;
     a.href = href;
-    a.className = 'menu-link';
+    a.className = "menu-link";
     root.append(a);
   }
-  const close = document.createElement('button');
+  const close = document.createElement("button");
   close.textContent = S.mission.close;
   close.onclick = () => (root.hidden = true);
   root.append(close);
   root.hidden = false;
 }
 
-const PAINTED_SPEAKERS = new Set<string>(["merc-alder-poacher", "merc-ash-battlemage", "merc-catacomb-bailiff", "merc-cistern-acolyte", "merc-drowned-arbiter", "merc-dune-houndmaster", "merc-greywood-chopper", "merc-harbor-arbalest", "merc-hedge-leech", "merc-ironcamp-halberdier", "merc-ironclad-turncoat", "merc-lantern-novice", "merc-oakhaven-marine", "merc-obsidian-sapper", "merc-parish-sexton", "merc-penitent-flagellant", "merc-quarry-sapper", "merc-redmarsh-slinger", "merc-salt-mercenary", "merc-slag-hound-sniper", "merc-storm-channeler", "merc-thornwick-levyman", "merc-tomb-notary", "merc-triage-surgeon", "npc-alder-ferryman", "npc-alkali-drover", "npc-ash-collector", "npc-ash-scout", "npc-ashbrook-watchman", "npc-bog-scavenger", "npc-border-peddler", "npc-bridge-tinker", "npc-cairn-pilgrim", "npc-cinder-apothecary", "npc-cistern-guard", "npc-cliff-falconer", "npc-dike-surveyor", "npc-disgraced-scribe", "npc-escaped-oarsman", "npc-fen-hermit", "npc-fen-peatcutter", "npc-ford-herbalist", "npc-ford-tollkeeper", "npc-foundry-stoker", "npc-greystone-sentry", "npc-greywood-sawyer", "npc-harbor-firewarden", "npc-harbor-pilot", "npc-leech-apothecary", "npc-lighthouse-keeper", "npc-mad-prophet", "npc-marsh-flagellant", "npc-miner-tomas", "npc-net-mender", "npc-oakhaven-surgeon", "npc-peat-cutter", "npc-ravenwatch-runner", "npc-relic-smuggler", "npc-riverlock-keeper", "npc-salt-corporal", "npc-salt-raker", "npc-siege-deserter", "npc-siege-sapper", "npc-threshold-penitent", "npc-warden-hale", "npc-wardstone-surveyor", "npc-willow-deserter", "npc-wreck-diver"]);
+const PAINTED_SPEAKERS = new Set<string>([
+  "merc-alder-poacher",
+  "merc-ash-battlemage",
+  "merc-catacomb-bailiff",
+  "merc-cistern-acolyte",
+  "merc-drowned-arbiter",
+  "merc-dune-houndmaster",
+  "merc-greywood-chopper",
+  "merc-harbor-arbalest",
+  "merc-hedge-leech",
+  "merc-ironcamp-halberdier",
+  "merc-ironclad-turncoat",
+  "merc-lantern-novice",
+  "merc-oakhaven-marine",
+  "merc-obsidian-sapper",
+  "merc-parish-sexton",
+  "merc-penitent-flagellant",
+  "merc-quarry-sapper",
+  "merc-redmarsh-slinger",
+  "merc-salt-mercenary",
+  "merc-slag-hound-sniper",
+  "merc-storm-channeler",
+  "merc-thornwick-levyman",
+  "merc-tomb-notary",
+  "merc-triage-surgeon",
+  "npc-alder-ferryman",
+  "npc-alkali-drover",
+  "npc-ash-collector",
+  "npc-ash-scout",
+  "npc-ashbrook-watchman",
+  "npc-bog-scavenger",
+  "npc-border-peddler",
+  "npc-bridge-tinker",
+  "npc-cairn-pilgrim",
+  "npc-cinder-apothecary",
+  "npc-cistern-guard",
+  "npc-cliff-falconer",
+  "npc-dike-surveyor",
+  "npc-disgraced-scribe",
+  "npc-escaped-oarsman",
+  "npc-fen-hermit",
+  "npc-fen-peatcutter",
+  "npc-ford-herbalist",
+  "npc-ford-tollkeeper",
+  "npc-foundry-stoker",
+  "npc-greystone-sentry",
+  "npc-greywood-sawyer",
+  "npc-harbor-firewarden",
+  "npc-harbor-pilot",
+  "npc-leech-apothecary",
+  "npc-lighthouse-keeper",
+  "npc-mad-prophet",
+  "npc-marsh-flagellant",
+  "npc-miner-tomas",
+  "npc-net-mender",
+  "npc-oakhaven-surgeon",
+  "npc-peat-cutter",
+  "npc-ravenwatch-runner",
+  "npc-relic-smuggler",
+  "npc-riverlock-keeper",
+  "npc-salt-corporal",
+  "npc-salt-raker",
+  "npc-siege-deserter",
+  "npc-siege-sapper",
+  "npc-threshold-penitent",
+  "npc-warden-hale",
+  "npc-wardstone-surveyor",
+  "npc-willow-deserter",
+  "npc-wreck-diver",
+]);
 
 /** Painted portrait (Gemini-generated, see assets.json) with the vector portrait as an offline fallback. */
 export function paintedPortrait(file: string, fallbackSvg: string): string {
-  const fb = fallbackSvg.replace(/"/g, '&quot;').replace(/\s+/g, ' ');
-  const ext = file.endsWith('.png') || file.endsWith('.jpg') || file.endsWith('.webp') ? '' : '.jpg';
-  const fileName = file.includes('.') ? file : `${file}${ext}`;
+  const fb = fallbackSvg.replace(/"/g, "&quot;").replace(/\s+/g, " ");
+  const ext =
+    file.endsWith(".png") || file.endsWith(".jpg") || file.endsWith(".webp")
+      ? ""
+      : ".jpg";
+  const fileName = file.includes(".") ? file : `${file}${ext}`;
   return `<img class="portrait-img" src="${import.meta.env.BASE_URL}townart/${fileName}" alt="" onerror="this.outerHTML=this.dataset.fb" data-fb="${fb}">`;
 }

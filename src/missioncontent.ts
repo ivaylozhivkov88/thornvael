@@ -1,7 +1,100 @@
 import { heroEnding } from './herovoice';
 /** Flavour text for campaign missions (Gemini packs 4a/4b, imported to public/data/content/missions.json). Optional: the game plays without it. */
-export interface Scene { speaker: string; line: string }
-export interface MissionContent { intro_scene?: Scene[]; victory_epilogue?: Scene[]; defeat_line?: string }
+export interface Scene {
+  speaker: string;
+  line: string;
+}
+export interface MissionContent {
+  intro_scene?: Scene[];
+  victory_epilogue?: Scene[];
+  defeat_line?: string;
+}
+
+/** Raw shape of public/data/content/cutscene-scripts.json (Act I beats carry a mission trigger). */
+export interface CutsceneScript {
+  id: string;
+  act?: number;
+  mission?: string;
+  timing?: 'intro' | 'epilogue';
+  lines?: Scene[];
+  camera_notes?: string;
+}
+
+/** A scene script bound to a campaign mission trigger. */
+export interface ScriptedScene {
+  id: string;
+  mission: string;
+  timing: 'intro' | 'epilogue';
+  lines: Scene[];
+}
+
+type CampaignNodeRef = {
+  id: string;
+  map?: string;
+  act?: number;
+  kind?: string;
+};
+let cachedCampaignNodes: Promise<{ nodes: CampaignNodeRef[] }> | null = null;
+
+const sceneKey = (line: Scene): string => `${line.speaker}\u0000${line.line}`;
+
+/**
+ * Adapts cutscene-scripts.json to the mission scene format. The script pack has no
+ * mission field for Acts II-IV, so only entries that name a real campaign mission
+ * (the six Act I beats) become playable; the rest stay available as loaded data.
+ */
+export function normalizeCutsceneScripts(raw: unknown, nodes: readonly CampaignNodeRef[]): ScriptedScene[] {
+  if (!Array.isArray(raw)) return [];
+  const known = new Set(nodes.map((n) => n.id));
+  const seen = new Set<string>();
+  const out: ScriptedScene[] = [];
+  for (const entry of raw as CutsceneScript[]) {
+    if (!entry || typeof entry.id !== 'string' || !entry.id.trim() || seen.has(entry.id)) continue;
+    if (typeof entry.mission !== 'string' || !known.has(entry.mission)) continue;
+    const lines = Array.isArray(entry.lines)
+      ? entry.lines
+          .filter((l) => l && typeof l.speaker === 'string' && typeof l.line === 'string')
+          .map((l) => ({ speaker: l.speaker, line: l.line }))
+          .filter((l) => l.speaker.trim().length > 0 && l.line.trim().length > 0)
+      : [];
+    if (lines.length === 0) continue;
+    seen.add(entry.id);
+    out.push({
+      id: entry.id,
+      mission: entry.mission,
+      timing: entry.timing === 'epilogue' ? 'epilogue' : 'intro',
+      lines,
+    });
+  }
+  return out;
+}
+
+/** Appends scene lines that are not already present, so two packs can never play the same line twice. */
+export function appendSceneLines(dest: Scene[], extra: readonly Scene[]): Scene[] {
+  const have = new Set(dest.map(sceneKey));
+  for (const line of extra) {
+    const key = sceneKey(line);
+    if (have.has(key)) continue;
+    have.add(key);
+    dest.push(line);
+  }
+  return dest;
+}
+
+export const scriptedScenesFor = (
+  scripts: readonly ScriptedScene[],
+  mission: string,
+  timing: ScriptedScene['timing'],
+): ScriptedScene[] => scripts.filter((s) => s.mission === mission && s.timing === timing);
+
+/** The steps the mission briefing player walks through; the last one closes the scene. */
+export function sceneSteps(scene: readonly Scene[]): { speaker: string; line: string; last: boolean }[] {
+  return scene.map((s, i) => ({
+    speaker: s.speaker,
+    line: s.line,
+    last: i === scene.length - 1,
+  }));
+}
 
 const prettySpeaker = (s: string): string =>
   s === 'narrator'
@@ -16,8 +109,6 @@ const prettySpeaker = (s: string): string =>
           .join(' ') || 'Narrator';
 export const speakerName = prettySpeaker;
 
-type CampaignNodeRef = { id: string; map?: string; act?: number; kind?: string };
-let cachedCampaignNodes: Promise<{ nodes: CampaignNodeRef[] }> | null = null;
 function fetchCampaignData(): Promise<{ nodes: CampaignNodeRef[] }> {
   if (!cachedCampaignNodes) {
     cachedCampaignNodes = fetch(`${import.meta.env.BASE_URL}data/campaign.json`)
@@ -35,31 +126,68 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
   if (!map) return null;
   try {
     const base = import.meta.env.BASE_URL;
-    const [camp, all, bosses, endings, texts, bossLines] = await Promise.all([
+    const [camp, all, bosses, endings, texts, bossLines, scripted] = await Promise.all([
       fetchCampaignData(),
       fetch(`${base}data/content/missions.json`).then((r) => r.json()),
-      fetch(`${base}data/content/bosses.json`).then((r) => r.json()).catch(() => ({})),
-      fetch(`${base}data/content/act-endings.json`).then((r) => r.json()).catch(() => []),
-      fetch(`${base}data/content/mission-texts.json`).then((r) => r.json()).catch(() => []),
-      fetch(`${base}data/content/boss-dialogue.json`).then((r) => r.json()).catch(() => []),
+      fetch(`${base}data/content/bosses.json`)
+        .then((r) => r.json())
+        .catch(() => ({})),
+      fetch(`${base}data/content/act-endings.json`)
+        .then((r) => r.json())
+        .catch(() => []),
+      fetch(`${base}data/content/mission-texts.json`)
+        .then((r) => r.json())
+        .catch(() => []),
+      fetch(`${base}data/content/boss-dialogue.json`)
+        .then((r) => r.json())
+        .catch(() => []),
+      fetch(`${base}data/content/cutscene-scripts.json`)
+        .then((r) => r.json())
+        .catch(() => []),
     ]);
+    const scripts = normalizeCutsceneScripts(scripted, camp.nodes);
     const nodes = camp.nodes;
     const node = nodes.find((n) => n.map === map);
     if (!node) return null;
     const base0: MissionContent = { ...(all[node.id] ?? {}) };
     // Pack 11 mission texts: briefing opens the intro, win/loss debriefs close the mission.
-    const mt = (texts as { mission_id: string; briefing?: string; debrief_win?: string; debrief_loss?: string }[]).find((t) => t.mission_id === node.id);
+    const mt = (
+      texts as {
+        mission_id: string;
+        briefing?: string;
+        debrief_win?: string;
+        debrief_loss?: string;
+      }[]
+    ).find((t) => t.mission_id === node.id);
     if (mt) {
       if (mt.briefing) base0.intro_scene = [{ speaker: 'narrator', line: mt.briefing }, ...(base0.intro_scene ?? [])];
-      if (mt.debrief_win) base0.victory_epilogue = [{ speaker: 'narrator', line: mt.debrief_win }, ...(base0.victory_epilogue ?? [])];
-      if (mt.debrief_loss) base0.defeat_line = base0.defeat_line ? `${mt.debrief_loss} ${base0.defeat_line}` : mt.debrief_loss;
+      if (mt.debrief_win)
+        base0.victory_epilogue = [{ speaker: 'narrator', line: mt.debrief_win }, ...(base0.victory_epilogue ?? [])];
+      if (mt.debrief_loss)
+        base0.defeat_line = base0.defeat_line ? `${mt.debrief_loss} ${base0.defeat_line}` : mt.debrief_loss;
     }
-    const boss = Object.values(bosses as Record<string, { mission: string; pre_fight?: Scene[]; death_scene?: Scene[]; hero_reaction?: string }>).find((b) => b.mission === node.id);
+    const boss = Object.values(
+      bosses as Record<
+        string,
+        {
+          mission: string;
+          pre_fight?: Scene[];
+          death_scene?: Scene[];
+          hero_reaction?: string;
+        }
+      >,
+    ).find((b) => b.mission === node.id);
     if (boss) {
       base0.intro_scene = [...(base0.intro_scene ?? []), ...(boss.pre_fight ?? [])];
-      const bossKey = Object.keys(bosses as Record<string, { mission: string }>).find((k) => (bosses as Record<string, { mission: string }>)[k].mission === node.id);
+      const bossKey = Object.keys(bosses as Record<string, { mission: string }>).find(
+        (k) => (bosses as Record<string, { mission: string }>)[k].mission === node.id,
+      );
       const bl = (bossLines as { boss?: string; intro?: string }[]).find((b) => b.boss === bossKey);
-      if (bl?.intro) (base0.intro_scene as Scene[]).push({ speaker: bossKey ?? 'boss', line: bl.intro });
+      if (bl?.intro)
+        (base0.intro_scene as Scene[]).push({
+          speaker: bossKey ?? 'boss',
+          line: bl.intro,
+        });
       const reaction = boss.hero_reaction ? [{ speaker: 'hero', line: boss.hero_reaction }] : [];
       base0.victory_epilogue = [...(base0.victory_epilogue ?? []), ...(boss.death_scene ?? []), ...reaction];
     }
@@ -69,21 +197,53 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
     // Ashbrook and Redmarsh in a single breath.
     const missions = nodes.filter((n) => n.kind === 'mission' && n.act === node.act);
     const isLast = missions[missions.length - 1]?.id === node.id;
-    const end = (endings as { act: number; title: string; text: string; cliffhanger?: string }[]).find((e) => e.act === node.act);
+    const end = (endings as { act: number; title: string; text: string; cliffhanger?: string }[]).find(
+      (e) => e.act === node.act,
+    );
     // Pack 13 act cutscenes: the first mission of an act opens with the act-start scene; the last closes with the act-end scene only when no act ending exists.
     try {
-      const cs = await (await fetch(`${base}data/content/cutscenes.json`)).json() as { act: number; timing: string; lines: Scene[] }[];
+      D;
+      const cs = (await (await fetch(`${base}data/content/cutscenes.json`)).json()) as {
+        act: number;
+        timing: string;
+        lines: Scene[];
+      }[];
       const first = nodes.filter((n) => n.kind === 'mission' && n.act === node.act)[0]?.id === node.id;
       const st = first ? cs.find((c) => c.act === node.act && c.timing === 'start') : undefined;
       const en = isLast && !end ? cs.find((c) => c.act === node.act && c.timing === 'end') : undefined;
       if (st) base0.intro_scene = [...st.lines, ...(base0.intro_scene ?? [])];
       if (en) base0.victory_epilogue = [...(base0.victory_epilogue ?? []), ...en.lines];
-    } catch { /* optional */ }
+    } catch {
+      /* optional */
+    }
     if (isLast && !end) {
+      // Mission-bound scripted beats (cutscene-scripts.json). cutscenes.json is merged first,
+      // so an identical line there wins and a scene never plays twice.
+      const scriptedIntro = scriptedScenesFor(scripts, node.id, 'intro').flatMap((sc) => sc.lines);
+      if (scriptedIntro.length > 0) {
+        base0.intro_scene = appendSceneLines(base0.intro_scene ?? [], scriptedIntro);
+      }
+      const scriptedEpilogue = scriptedScenesFor(scripts, node.id, 'epilogue').flatMap((sc) => sc.lines);
+      if (scriptedEpilogue.length > 0) {
+        base0.victory_epilogue = appendSceneLines(base0.victory_epilogue ?? [], scriptedEpilogue);
+      }
+
       try {
-        const epi = (await (await fetch(`${base}data/content/act-epilogues.json`)).json() as { act: number; title: string; text: string }[]).find((e) => e.act === node.act);
-        if (epi) base0.victory_epilogue = [...(base0.victory_epilogue ?? []), { speaker: 'narrator', line: `${epi.title}\n${epi.text}` }];
-      } catch { /* optional */ }
+        const epi = (
+          (await (await fetch(`${base}data/content/act-epilogues.json`)).json()) as {
+            act: number;
+            title: string;
+            text: string;
+          }[]
+        ).find((e) => e.act === node.act);
+        if (epi)
+          base0.victory_epilogue = [
+            ...(base0.victory_epilogue ?? []),
+            { speaker: 'narrator', line: `${epi.title}\n${epi.text}` },
+          ];
+      } catch {
+        /* optional */
+      }
     }
     if (node.act === 4 && isLast) {
       const ce = await heroEnding();
@@ -92,9 +252,16 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
     if (end && isLast) {
       base0.victory_epilogue = [
         ...(base0.victory_epilogue ?? []),
-        { speaker: 'narrator', line: `${end.title}
-${end.text}${end.cliffhanger ? `
-${end.cliffhanger}` : ''}` },
+        {
+          speaker: 'narrator',
+          line: `${end.title}
+${end.text}${
+  end.cliffhanger
+    ? `
+${end.cliffhanger}`
+    : ''
+}`,
+        },
       ];
     }
     return Object.keys(base0).length ? base0 : null;
@@ -104,14 +271,19 @@ ${end.cliffhanger}` : ''}` },
 }
 
 /** Item flavor/inspect text from content/item-flavor.json, keyed by item name. Empty until loaded. */
-export interface ItemFlavor { flavor?: string; inspect?: string }
+export interface ItemFlavor {
+  flavor?: string;
+  inspect?: string;
+}
 let itemFlavor: Record<string, ItemFlavor> = {};
 export const getItemFlavor = (name: string): ItemFlavor | undefined => itemFlavor[name];
 export async function loadItemFlavor(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/item-flavor.json`);
     if (r.ok) itemFlavor = await r.json();
-  } catch { /* flavor is optional */ }
+  } catch {
+    /* flavor is optional */
+  }
 }
 
 /** Death quotes and loading tips (content/death-quotes.json, loading-tips.json) for the defeat screen. */
@@ -119,31 +291,51 @@ let deathQuotes: { quote: string; source: string }[] = [];
 let loadingTips: { tip: string }[] = [];
 export async function loadFlavorLists(): Promise<void> {
   const base = import.meta.env.BASE_URL;
-  try { deathQuotes = await (await fetch(`${base}data/content/death-quotes.json`)).json(); } catch { /* optional */ }
-  try { loadingTips = await (await fetch(`${base}data/content/loading-tips.json`)).json(); } catch { /* optional */ }
+  try {
+    deathQuotes = await (await fetch(`${base}data/content/death-quotes.json`)).json();
+  } catch {
+    /* optional */
+  }
+  try {
+    loadingTips = await (await fetch(`${base}data/content/loading-tips.json`)).json();
+  } catch {
+    /* optional */
+  }
   try {
     const more = (await (await fetch(`${base}data/content/tips-2.json`)).json()) as { text: string }[];
     loadingTips = loadingTips.concat(more.map((t) => ({ tip: t.text })));
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
   try {
     const ls = (await (await fetch(`${base}data/content/loading-screens.json`)).json()) as { text: string }[];
     loadingTips = loadingTips.concat(ls.map((t) => ({ tip: t.text })));
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
 }
-const pick = <T,>(a: T[]): T | undefined => (a.length ? a[Math.floor(Math.random() * a.length)] : undefined);
+const pick = <T>(a: T[]): T | undefined => (a.length ? a[Math.floor(Math.random() * a.length)] : undefined);
 /** UI-only randomness (never feeds the sim). */
 export function defeatFlavor(): string {
-  const q = pick(deathQuotes), t = pick(loadingTips);
+  const q = pick(deathQuotes),
+    t = pick(loadingTips);
   return [q ? `"${q.quote}" - ${q.source}` : '', t ? `Tip: ${t.tip}` : ''].filter(Boolean).join('\n');
 }
 
 /** Difficulty flavor (content/difficulty-flavor.json). diff index 0 easy, 1 normal, 2 hard. */
-let diffFlavor: { level: string; on_select: string[]; on_death: string[]; on_win: string[] }[] = [];
+let diffFlavor: {
+  level: string;
+  on_select: string[];
+  on_death: string[];
+  on_win: string[];
+}[] = [];
 export async function loadDifficultyFlavor(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/difficulty-flavor.json`);
     if (r.ok) diffFlavor = await r.json();
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
 }
 export function difficultyLine(kind: 'on_select' | 'on_death' | 'on_win', diff: number): string | undefined {
   const lv = ['easy', 'normal', 'hard', 'nightmare'][diff] ?? 'normal';
@@ -151,38 +343,75 @@ export function difficultyLine(kind: 'on_select' | 'on_death' | 'on_win', diff: 
 }
 
 /** Bestiary entries (content/monster-codex.json). Empty until loaded. */
-export interface MonsterCodexEntry { id: string; name: string; codex: string; weakness?: string; special?: string; loot_theme?: string }
+export interface MonsterCodexEntry {
+  id: string;
+  name: string;
+  codex: string;
+  weakness?: string;
+  special?: string;
+  loot_theme?: string;
+}
 let monsterCodex: MonsterCodexEntry[] = [];
 export const getMonsterCodex = (): MonsterCodexEntry[] => monsterCodex;
 export async function loadMonsterCodex(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/monster-codex.json`);
     if (r.ok) monsterCodex = await r.json();
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/bestiary-extra.json`);
     if (r.ok) {
       const have = new Set(monsterCodex.map((m) => m.id));
-      for (const b of await r.json() as { id: string; name: string; behavior: string; lore: string; weakness?: string }[]) {
-        if (!have.has(b.id)) monsterCodex.push({ id: b.id, name: b.name, codex: `${b.lore} ${b.behavior}`, weakness: b.weakness });
+      for (const b of (await r.json()) as {
+        id: string;
+        name: string;
+        behavior: string;
+        lore: string;
+        weakness?: string;
+      }[]) {
+        if (!have.has(b.id))
+          monsterCodex.push({
+            id: b.id,
+            name: b.name,
+            codex: `${b.lore} ${b.behavior}`,
+            weakness: b.weakness,
+          });
       }
     }
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
 }
 
 /** Spell flavor text (content/spell-text.json), keyed by spell name. Empty until loaded. */
-export interface SpellText { name: string; tooltip?: string; flavor?: string; cast_line?: string }
+export interface SpellText {
+  name: string;
+  tooltip?: string;
+  flavor?: string;
+  cast_line?: string;
+}
 let spellText: Record<string, SpellText> = {};
 export const getSpellText = (name: string): SpellText | undefined => spellText[name];
 export async function loadSpellText(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/spell-text.json`);
-    if (r.ok) spellText = Object.fromEntries((await r.json() as SpellText[]).map((x) => [x.name, x]));
-  } catch { /* optional */ }
+    if (r.ok) spellText = Object.fromEntries(((await r.json()) as SpellText[]).map((x) => [x.name, x]));
+  } catch {
+    /* optional */
+  }
 }
 
 /** Codex lore entries (content/codex-entries.json + codex-missing.json). Empty until loaded. */
-export interface CodexLore { id: string; category: string; title: string; body: string; act?: number; unlock_hint?: string }
+export interface CodexLore {
+  id: string;
+  category: string;
+  title: string;
+  body: string;
+  act?: number;
+  unlock_hint?: string;
+}
 let codexLore: CodexLore[] = [];
 export const getCodexLore = (): CodexLore[] => codexLore;
 export async function loadCodexLore(): Promise<void> {
@@ -191,21 +420,58 @@ export async function loadCodexLore(): Promise<void> {
   for (const f of ['codex-entries', 'codex-entries-2', 'codex-missing']) {
     try {
       const r = await fetch(`${base}data/content/${f}.json`);
-      if (r.ok) out.push(...(await r.json() as CodexLore[]));
-    } catch { /* optional */ }
+      if (r.ok) out.push(...((await r.json()) as CodexLore[]));
+    } catch {
+      /* optional */
+    }
   }
   try {
-    const books = await (await fetch(`${base}data/content/lore-books.json`)).json() as { id: string; title: string; author?: string; text: string; act?: number }[];
-    for (const b of books) out.push({ id: b.id, category: 'book', title: b.title, body: `${b.author ? `By ${b.author}. ` : ''}${b.text}`, act: b.act });
-  } catch { /* optional */ }
+    const books = (await (await fetch(`${base}data/content/lore-books.json`)).json()) as {
+      id: string;
+      title: string;
+      author?: string;
+      text: string;
+      act?: number;
+    }[];
+    for (const b of books)
+      out.push({
+        id: b.id,
+        category: 'book',
+        title: b.title,
+        body: `${b.author ? `By ${b.author}. ` : ''}${b.text}`,
+        act: b.act,
+      });
+  } catch {
+    /* optional */
+  }
   try {
-    const facs = await (await fetch(`${base}data/content/factions.json`)).json() as { id: string; name: string; desc: string; ranks?: string[] }[];
-    for (const f of facs) out.push({ id: f.id, category: 'faction', title: f.name, body: `${f.desc}${f.ranks?.length ? ` Ranks: ${f.ranks.join(', ')}.` : ''}` });
-  } catch { /* optional */ }
+    const facs = (await (await fetch(`${base}data/content/factions.json`)).json()) as {
+      id: string;
+      name: string;
+      desc: string;
+      ranks?: string[];
+    }[];
+    for (const f of facs)
+      out.push({
+        id: f.id,
+        category: 'faction',
+        title: f.name,
+        body: `${f.desc}${f.ranks?.length ? ` Ranks: ${f.ranks.join(', ')}.` : ''}`,
+      });
+  } catch {
+    /* optional */
+  }
   try {
-    const tl = await (await fetch(`${base}data/content/timeline.json`)).json() as { year: string; event: string }[];
-    out.push({ id: 'timeline', category: 'history', title: 'Timeline of Thornvael', body: tl.map((t) => `${t.year}: ${t.event}`).join('\n') });
-  } catch { /* optional */ }
+    const tl = (await (await fetch(`${base}data/content/timeline.json`)).json()) as { year: string; event: string }[];
+    out.push({
+      id: 'timeline',
+      category: 'history',
+      title: 'Timeline of Thornvael',
+      body: tl.map((t) => `${t.year}: ${t.event}`).join('\n'),
+    });
+  } catch {
+    /* optional */
+  }
   codexLore = out;
 }
 
@@ -215,7 +481,9 @@ export async function loadTownBarks(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/town-barks.json`);
     if (r.ok) townBarks = await r.json();
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
 }
 /** One random ambient line for the town whose display name matches (UI-only randomness). */
 export function townBark(townName: string): string | undefined {
@@ -230,25 +498,49 @@ export function townBark(townName: string): string | undefined {
 }
 
 /** Help pages and credits lines (content/help-pages.json, content/credits-and-menu.json). */
-export interface HelpPage { id: string; title: string; body: string }
+export interface HelpPage {
+  id: string;
+  title: string;
+  body: string;
+}
 let helpPages: HelpPage[] = [];
 let creditLines: { key: string; text: string }[] = [];
 export const getHelpPages = (): HelpPage[] => helpPages;
 export const getCreditLines = (): { key: string; text: string }[] => creditLines;
 export async function loadHelpAndCredits(): Promise<void> {
   const base = import.meta.env.BASE_URL;
-  try { const r = await fetch(`${base}data/content/help-pages.json`); if (r.ok) helpPages = await r.json(); } catch { /* optional */ }
+  try {
+    const r = await fetch(`${base}data/content/help-pages.json`);
+    if (r.ok) helpPages = await r.json();
+  } catch {
+    /* optional */
+  }
   try {
     const r = await fetch(`${base}data/content/tutorial.json`);
     if (r.ok) {
-      const steps = await r.json() as { step: number; title: string; text: string }[];
-      helpPages = helpPages.concat(steps.map((s) => ({ id: `tutorial-${s.step}`, title: `Field Lesson ${s.step}: ${s.title}`, body: s.text })));
+      const steps = (await r.json()) as {
+        step: number;
+        title: string;
+        text: string;
+      }[];
+      helpPages = helpPages.concat(
+        steps.map((s) => ({
+          id: `tutorial-${s.step}`,
+          title: `Field Lesson ${s.step}: ${s.title}`,
+          body: s.text,
+        })),
+      );
     }
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
   try {
     const r = await fetch(`${base}data/content/credits-and-menu.json`);
-    if (r.ok) creditLines = (await r.json() as { key: string; text: string }[]).filter((e) => e.key.startsWith('credits.'));
-  } catch { /* optional */ }
+    if (r.ok)
+      creditLines = ((await r.json()) as { key: string; text: string }[]).filter((e) => e.key.startsWith('credits.'));
+  } catch {
+    /* optional */
+  }
 }
 
 /** Two-line mission hints (content/objective-hints-2.json), keyed by mission id. */
@@ -259,7 +551,9 @@ export async function loadMissionHints(mission: string): Promise<string[]> {
     const id = camp.nodes.find((n) => n.map === mission)?.id;
     const r = await fetch(`${base}data/content/objective-hints-2.json`);
     if (id && r.ok) return ((await r.json()) as Record<string, string[]>)[id] ?? [];
-  } catch { /* optional */ }
+  } catch {
+    /* optional */
+  }
   return [];
 }
 
@@ -268,36 +562,69 @@ export async function missionKey(mission: string): Promise<string | null> {
   try {
     const camp = await fetchCampaignData();
     return camp.nodes.find((n) => n.map === mission)?.id.split('-')[0] ?? null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 /** In-mission radio line (content/mission-radio.json) for a map name and kind (start|mid|danger|win|lose). */
-export async function missionRadio(mission: string, kind: 'start' | 'mid' | 'danger' | 'win' | 'lose' | 'reinforce' | 'low_hp' | 'half_cleared' | 'boss_spawn' | 'boss_low' | 'victory_flavour'): Promise<string | null> {
+export async function missionRadio(
+  mission: string,
+  kind:
+    | 'start'
+    | 'mid'
+    | 'danger'
+    | 'win'
+    | 'lose'
+    | 'reinforce'
+    | 'low_hp'
+    | 'half_cleared'
+    | 'boss_spawn'
+    | 'boss_low'
+    | 'victory_flavour',
+): Promise<string | null> {
   try {
     const base = import.meta.env.BASE_URL;
     const camp = await fetchCampaignData();
     const key = camp.nodes.find((n) => n.map === mission)?.id.split('-')[0];
     const extra = ['reinforce', 'low_hp', 'half_cleared', 'boss_spawn', 'boss_low', 'victory_flavour'].includes(kind);
     const r = await fetch(`${base}data/content/${extra ? 'mission-radio-extra' : 'mission-radio'}.json`);
-    if (key && r.ok && extra) return ((await r.json()) as { radio_extra: Record<string, string>[] }).radio_extra.find((x) => x.mission === key)?.[kind] ?? null;
-    if (key && r.ok) return ((await r.json()) as Record<string, string>[]).find((x) => x.mission === key)?.[kind] ?? null;
-  } catch { /* optional */ }
+    if (key && r.ok && extra)
+      return (
+        ((await r.json()) as { radio_extra: Record<string, string>[] }).radio_extra.find((x) => x.mission === key)?.[
+          kind
+        ] ?? null
+      );
+    if (key && r.ok)
+      return ((await r.json()) as Record<string, string>[]).find((x) => x.mission === key)?.[kind] ?? null;
+  } catch {
+    /* optional */
+  }
   return null;
 }
 
-interface MercLine { act: number; name: string; hire_line: string; id?: string; class_hint?: string }
+interface MercLine {
+  act: number;
+  name: string;
+  hire_line: string;
+  id?: string;
+  class_hint?: string;
+}
 let mercLines: MercLine[] = [];
 let mercAct = 1;
 /** Act whose content mercenaries the tavern shows (set when a mission starts). */
-export function setMercAct(act: number): void { mercAct = act; }
+export function setMercAct(act: number): void {
+  mercAct = act;
+}
 /** Content mercenary (id for the portrait file and display name) shown for a hired-unit id, same pick as mercHireLine. */
-export function mercContent(unit: number, kindHint?: 'warrior' | 'archer' | 'mage'): { id: string; name: string } | null {
+export function mercContent(
+  unit: number,
+  kindHint?: 'warrior' | 'archer' | 'mage',
+): { id: string; name: string } | null {
   const actPool = mercLines.filter((m) => m.act === mercAct && m.id);
   const typedPool = kindHint
     ? actPool.filter((m) =>
-        kindHint === 'mage'
-          ? m.class_hint === 'mage' || m.class_hint === 'necromancer'
-          : m.class_hint === kindHint,
+        kindHint === 'mage' ? m.class_hint === 'mage' || m.class_hint === 'necromancer' : m.class_hint === kindHint,
       )
     : actPool;
   const pool = typedPool.length ? typedPool : actPool;
@@ -308,8 +635,10 @@ export function mercContent(unit: number, kindHint?: 'warrior' | 'archer' | 'mag
 export async function loadMercLines(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/mercenaries.json`);
-    if (r.ok) mercLines = (await r.json() as MercLine[]).filter((m) => m.hire_line);
-  } catch { /* optional */ }
+    if (r.ok) mercLines = ((await r.json()) as MercLine[]).filter((m) => m.hire_line);
+  } catch {
+    /* optional */
+  }
 }
 /** A hire line for the given act, picked by unit id so it stays stable per mercenary. */
 export function mercHireLine(act: number, unit: number): string | null {
@@ -318,37 +647,77 @@ export function mercHireLine(act: number, unit: number): string | null {
   return m ? `${m.name}: "${m.hire_line}"` : null;
 }
 
-interface Region { act: number; enter_line: string }
+interface Region {
+  act: number;
+  enter_line: string;
+}
 /** Region entry line for a mission (Gemini region-flavor.json); regions of the act are cycled by the mission's index. */
 export async function regionEnterLine(act: number, index: number): Promise<string | null> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/region-flavor.json`);
     if (!r.ok) return null;
-    const pool = (await r.json() as Region[]).filter((x) => x.act === act && x.enter_line);
+    const pool = ((await r.json()) as Region[]).filter((x) => x.act === act && x.enter_line);
     return pool.length ? pool[index % pool.length].enter_line : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 let promoLines: string[] = [];
 let banterLines: Record<string, string[]> = {};
 /** Loads promotion-lines.json and class-banter.json (optional flavour). */
 export async function loadHeroFlavor(): Promise<void> {
   const base = import.meta.env.BASE_URL;
-  try { promoLines = await (await fetch(`${base}data/content/promotion-lines.json`)).json(); } catch { /* optional */ }
-  try { banterLines = await (await fetch(`${base}data/content/class-banter.json`)).json(); } catch { /* optional */ }
+  try {
+    promoLines = await (await fetch(`${base}data/content/promotion-lines.json`)).json();
+  } catch {
+    /* optional */
+  }
+  try {
+    banterLines = await (await fetch(`${base}data/content/class-banter.json`)).json();
+  } catch {
+    /* optional */
+  }
 }
-export const promotionLine = (level: number): string | null => (promoLines.length && level % 5 === 0 ? promoLines[(level / 5 - 1) % promoLines.length] : null);
-export const classBanter = (cls: string, salt: number): string | null => { const l = banterLines[cls]; return l?.length ? l[salt % l.length] : null; };
+export const promotionLine = (level: number): string | null =>
+  promoLines.length && level % 5 === 0 ? promoLines[(level / 5 - 1) % promoLines.length] : null;
+export const classBanter = (cls: string, salt: number): string | null => {
+  const l = banterLines[cls];
+  return l?.length ? l[salt % l.length] : null;
+};
 
-interface MercBark { merc: string; [k: string]: string | string[] }
+interface MercBark {
+  merc: string;
+  [k: string]: string | string[];
+}
 let mercBarks: MercBark[] = [];
 let mercActs: Record<string, number> = {};
-let bossExtra: Record<string, { hero_down: string; big_hit: string; enrage: string; hero_after: Record<string, string> }> = {};
+let bossExtra: Record<
+  string,
+  {
+    hero_down: string;
+    big_hit: string;
+    enrage: string;
+    hero_after: Record<string, string>;
+  }
+> = {};
 let bossOfMission: Record<string, string> = {};
 /** Loads merc-barks.json, boss-extra.json and the roster→boss map (all optional flavour). */
 export async function loadBarkContent(): Promise<void> {
   const base = import.meta.env.BASE_URL;
-  const get = async (f: string) => { try { const r = await fetch(`${base}data/content/${f}.json`); return r.ok ? await r.json() : null; } catch { return null; } };
-  const [mb, be, ro, ml] = await Promise.all([get('merc-barks'), get('boss-extra'), get('mission-rosters'), get('mercenaries')]);
+  const get = async (f: string) => {
+    try {
+      const r = await fetch(`${base}data/content/${f}.json`);
+      return r.ok ? await r.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const [mb, be, ro, ml] = await Promise.all([
+    get('merc-barks'),
+    get('boss-extra'),
+    get('mission-rosters'),
+    get('mercenaries'),
+  ]);
   mercBarks = mb?.merc_barks ?? [];
   for (const m of (ml ?? []) as { id: string; act: number }[]) mercActs[m.id] = m.act;
   for (const b of be?.boss_extra ?? []) bossExtra[b.boss] = b;
@@ -362,8 +731,12 @@ export function mercBark(kind: string, act: number, seed: number): string | null
   return Array.isArray(arr) && arr.length ? arr[(seed >> 3) % arr.length] : null;
 }
 /** Boss line for a mission: hero_down / big_hit / enrage, or hero_after for the given class. Null if the mission has no boss. */
-export async function bossLine(mission: string, kind: 'hero_down' | 'big_hit' | 'enrage' | 'hero_after', cls = ''): Promise<string | null> {
+export async function bossLine(
+  mission: string,
+  kind: 'hero_down' | 'big_hit' | 'enrage' | 'hero_after',
+  cls = '',
+): Promise<string | null> {
   const b = bossExtra[bossOfMission[(await missionKey(mission)) ?? ''] ?? ''];
   if (!b) return null;
-  return kind === 'hero_after' ? b.hero_after[cls] ?? null : b[kind] ?? null;
+  return kind === 'hero_after' ? (b.hero_after[cls] ?? null) : (b[kind] ?? null);
 }

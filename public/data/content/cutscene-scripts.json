@@ -2,6 +2,8 @@
  {
   "id": "cs-act1-sunken-ford-breach",
   "act": 1,
+  "mission": "m01-blood-at-the-ford",
+  "timing": "intro",
   "lines": [
    {
     "speaker": "narrator",
@@ -33,6 +35,8 @@
  {
   "id": "cs-act1-sanctum-reliquary",
   "act": 1,
+  "mission": "m04-the-sunken-sanctum",
+  "timing": "intro",
   "lines": [
    {
     "speaker": "narrator",
@@ -64,6 +68,8 @@
  {
   "id": "cs-act1-alder-bridge-stand",
   "act": 1,
+  "mission": "m08-alder-bridge",
+  "timing": "intro",
   "lines": [
    {
     "speaker": "narrator",
@@ -95,6 +101,8 @@
  {
   "id": "cs-act1-greywood-poacher-camp",
   "act": 1,
+  "mission": "m06-greywood-supply",
+  "timing": "intro",
   "lines": [
    {
     "speaker": "narrator",
@@ -126,6 +134,8 @@
  {
   "id": "cs-act1-ashbrook-parley",
   "act": 1,
+  "mission": "m11-ashbrook-retreat",
+  "timing": "intro",
   "lines": [
    {
     "speaker": "narrator",
@@ -161,6 +171,8 @@
  {
   "id": "cs-act1-boundary-obelisk",
   "act": 1,
+  "mission": "m11-ashbrook-retreat",
+  "timing": "epilogue",
   "lines": [
    {
     "speaker": "narrator",
