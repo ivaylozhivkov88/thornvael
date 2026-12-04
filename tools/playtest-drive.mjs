@@ -199,14 +199,20 @@ async function event(page, kind, fields = {}) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** One real click; true when something was clicked. */
+/** One real click; true when something was clicked. Never blocks the run. */
 async function click(page, locator, timeout = 2000) {
   try {
-    if ((await locator.count()) === 0) return false;
-    const first = locator.first();
-    if (!(await first.isVisible())) return false;
-    await first.click({ timeout });
-    return true;
+    return await withTimeout(
+      (async () => {
+        if ((await locator.count()) === 0) return false;
+        const first = locator.first();
+        if (!(await first.isVisible())) return false;
+        await first.click({ timeout });
+        return true;
+      })(),
+      timeout + 5000,
+      "click",
+    );
   } catch {
     return false;
   }
@@ -432,7 +438,11 @@ async function main() {
       .replace(/[^a-z0-9-]+/gi, "-")
       .toLowerCase()}.png`;
     try {
-      await page.screenshot({ path: join(shoots, name) });
+      await withTimeout(
+        page.screenshot({ path: join(shoots, name) }),
+        15_000,
+        "screenshot",
+      );
     } catch {}
   };
 
@@ -691,7 +701,11 @@ async function main() {
         now - lastShopAt > 20_000
       ) {
         lastShopAt = now;
-        const bought = await restock(page, log);
+        const bought = await withTimeout(
+          restock(page, log),
+          45_000,
+          "restock",
+        ).catch(() => 0);
         stats.restocks += bought;
         if (bought > 0) {
           supplyTrip = false;
