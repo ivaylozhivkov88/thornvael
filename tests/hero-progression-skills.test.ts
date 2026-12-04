@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import type { GameMap } from '../src/map';
-import { Kind, strike } from '../src/sim/combat';
-import { createHero, totals } from '../src/sim/hero';
-import { Cls } from '../src/sim/items';
-import { FP, Sim } from '../src/sim/sim';
-import { St } from '../src/sim/spelldata';
+import { describe, expect, it } from "vitest";
+import type { GameMap } from "../src/map";
+import { Kind, strike } from "../src/sim/combat";
+import { createHero, totals } from "../src/sim/hero";
+import { Cls } from "../src/sim/items";
+import { FP, Sim } from "../src/sim/sim";
+import { St } from "../src/sim/spelldata";
 
 function field(w: number, h: number): GameMap {
   return {
@@ -18,9 +18,12 @@ function field(w: number, h: number): GameMap {
   };
 }
 
-describe('Hero Progression & Leveling', () => {
-  it('levels up when XP threshold is reached, granting stat points and restoring HP/mana', () => {
-    const sim = new Sim(field(30, 30), 10, [0], { kinds: [Kind.Hero], combat: true });
+describe("Hero Progression & Leveling", () => {
+  it("levels up when XP threshold is reached, granting stat points and restoring HP/mana", () => {
+    const sim = new Sim(field(30, 30), 10, [0], {
+      kinds: [Kind.Hero],
+      combat: true,
+    });
     sim.place(0, 5, 5);
     const hero = createHero(sim, 0, Cls.Warrior, false, 1);
 
@@ -37,7 +40,7 @@ describe('Hero Progression & Leveling', () => {
       kinds: [Kind.Hero, Kind.Gnoll],
       combat: true,
       tiers: [1, 2],
-      bossMods: [[], ['champion']],
+      bossMods: [[], ["champion"]],
     });
     simWithFoe.place(0, 5, 5);
     simWithFoe.place(1, 6, 5);
@@ -53,7 +56,7 @@ describe('Hero Progression & Leveling', () => {
       kinds: [Kind.Hero, Kind.Gnoll],
       combat: true,
       tiers: [1, 2],
-      bossMods: [[], ['champion']],
+      bossMods: [[], ["champion"]],
     });
     simWithFoe2.place(0, 5, 5);
     simWithFoe2.place(1, 6, 5);
@@ -67,8 +70,11 @@ describe('Hero Progression & Leveling', () => {
     expect(simWithFoe2.cb.hp[0]).toBe(simWithFoe2.cb.hpMax[0]); // Fully restored!
   });
 
-  it('allocates stat points via heroCommand', () => {
-    const sim = new Sim(field(30, 30), 10, [0], { kinds: [Kind.Hero], combat: true });
+  it("allocates stat points via heroCommand", () => {
+    const sim = new Sim(field(30, 30), 10, [0], {
+      kinds: [Kind.Hero],
+      combat: true,
+    });
     sim.place(0, 5, 5);
     const hero = createHero(sim, 0, Cls.Warrior, false, 1);
     hero.statPoints = 5;
@@ -77,20 +83,20 @@ describe('Hero Progression & Leveling', () => {
     const prevHpMax = sim.cb.hpMax[0];
 
     // Allocate 1 point to Body (attr 0)
-    sim.step([{ type: 'hero', op: 'stat', attr: 0 }]);
+    sim.step([{ type: "hero", op: "stat", attr: 0 }]);
     expect(hero.statPoints).toBe(4);
     expect(hero.attr[0]).toBe(baseBody + 1);
     expect(sim.cb.hpMax[0]).toBeGreaterThan(prevHpMax);
 
     // Allocate to Agility (attr 1)
-    sim.step([{ type: 'hero', op: 'stat', attr: 1 }]);
+    sim.step([{ type: "hero", op: "stat", attr: 1 }]);
     expect(hero.statPoints).toBe(3);
     expect(hero.attr[1]).toBe(totals(hero)[1]);
   });
 });
 
-describe('Warrior Active Skills', () => {
-  it('whirlwind deals 360 AoE damage to all nearby enemies', () => {
+describe("Warrior Active Skills", () => {
+  it("whirlwind deals 360 AoE damage to all nearby enemies", () => {
     // Hero surrounded by 3 gnolls
     const sim = new Sim(field(30, 30), 42, [0, 1, 1, 1], {
       kinds: [Kind.Hero, Kind.Gnoll, Kind.Gnoll, Kind.Gnoll],
@@ -98,7 +104,7 @@ describe('Warrior Active Skills', () => {
     });
     sim.place(0, 10, 10);
     sim.place(1, 11, 10); // dist 1.0
-    sim.place(2, 9, 10);  // dist 1.0
+    sim.place(2, 9, 10); // dist 1.0
     sim.place(3, 10, 12); // dist 2.0 (within 2.5)
     createHero(sim, 0, Cls.Warrior, false, 1);
 
@@ -106,15 +112,15 @@ describe('Warrior Active Skills', () => {
     const hp2 = sim.cb.hp[2];
     const hp3 = sim.cb.hp[3];
 
-    sim.step([{ type: 'hero', op: 'skill', skill: 'whirlwind' }]);
+    sim.step([{ type: "hero", op: "skill", skill: "whirlwind" }]);
 
     expect(sim.cb.hp[1]).toBeLessThan(hp1);
     expect(sim.cb.hp[2]).toBeLessThan(hp2);
     expect(sim.cb.hp[3]).toBeLessThan(hp3);
-    expect(sim.hero!.skillCd!['whirlwind']).toBeGreaterThan(0);
+    expect(sim.hero!.skillCd!["whirlwind"]).toBeGreaterThan(0);
   });
 
-  it('shield charge dashes to enemy, deals damage and applies stun (St.Stone)', () => {
+  it("shield charge dashes to enemy, deals damage and applies stun (St.Stone)", () => {
     const sim = new Sim(field(30, 30), 42, [0, 1], {
       kinds: [Kind.Hero, Kind.Golem], // tough enough to survive the charge and show the stun
       combat: true,
@@ -124,7 +130,9 @@ describe('Warrior Active Skills', () => {
     createHero(sim, 0, Cls.Warrior, false, 1);
 
     const initHp = sim.cb.hp[1];
-    sim.step([{ type: 'hero', op: 'skill', skill: 'shield_charge', target: 1 }]);
+    sim.step([
+      { type: "hero", op: "skill", skill: "shield_charge", target: 1 },
+    ]);
 
     // Hero gap-closed to near the gnoll
     const distToGnoll = Math.hypot(sim.x[0] - sim.x[1], sim.y[0] - sim.y[1]);
@@ -133,7 +141,7 @@ describe('Warrior Active Skills', () => {
     expect(sim.cb.stMask[1] & (1 << St.Stone)).not.toBe(0); // Stunned!
   });
 
-  it('iron bulwark applies heavy shield and bless buff', () => {
+  it("iron bulwark applies heavy shield and bless buff", () => {
     const sim = new Sim(field(30, 30), 42, [0], {
       kinds: [Kind.Hero],
       combat: true,
@@ -141,19 +149,26 @@ describe('Warrior Active Skills', () => {
     sim.place(0, 10, 10);
     createHero(sim, 0, Cls.Warrior, false, 1);
 
-    sim.step([{ type: 'hero', op: 'skill', skill: 'iron_bulwark' }]);
+    sim.step([{ type: "hero", op: "skill", skill: "iron_bulwark" }]);
 
     expect(sim.cb.stMask[0] & (1 << St.Shield)).not.toBe(0);
     expect(sim.cb.stMask[0] & (1 << St.Bless)).not.toBe(0);
-    expect(sim.hero!.skillCd!['iron_bulwark']).toBeGreaterThan(0);
+    expect(sim.hero!.skillCd!["iron_bulwark"]).toBeGreaterThan(0);
   });
 });
 
-describe('Mage Active Skills', () => {
-  it('chain lightning arcs across up to 5 enemies', () => {
+describe("Mage Active Skills", () => {
+  it("chain lightning arcs across up to 5 enemies", () => {
     // Hero plus 5 gnolls spaced within 3 tiles of each other
     const sim = new Sim(field(30, 30), 42, [0, 1, 1, 1, 1, 1], {
-      kinds: [Kind.Hero, Kind.Gnoll, Kind.Gnoll, Kind.Gnoll, Kind.Gnoll, Kind.Gnoll],
+      kinds: [
+        Kind.Hero,
+        Kind.Gnoll,
+        Kind.Gnoll,
+        Kind.Gnoll,
+        Kind.Gnoll,
+        Kind.Gnoll,
+      ],
       combat: true,
     });
     sim.place(0, 10, 10);
@@ -166,7 +181,9 @@ describe('Mage Active Skills', () => {
 
     const hps = [1, 2, 3, 4, 5].map((i) => sim.cb.hp[i]);
 
-    sim.step([{ type: 'hero', op: 'skill', skill: 'chain_lightning', target: 1 }]);
+    sim.step([
+      { type: "hero", op: "skill", skill: "chain_lightning", target: 1 },
+    ]);
 
     // All 5 gnolls were struck by the arc
     for (let i = 1; i <= 5; i++) {
@@ -174,7 +191,7 @@ describe('Mage Active Skills', () => {
     }
   });
 
-  it('frost nova pulses 360 frost damage and freezes/slows all enemies in 3.5 tiles', () => {
+  it("frost nova pulses 360 frost damage and freezes/slows all enemies in 3.5 tiles", () => {
     const sim = new Sim(field(30, 30), 42, [0, 1, 1], {
       kinds: [Kind.Hero, Kind.Gnoll, Kind.Gnoll],
       combat: true,
@@ -187,7 +204,7 @@ describe('Mage Active Skills', () => {
     const hp1 = sim.cb.hp[1];
     const hp2 = sim.cb.hp[2];
 
-    sim.step([{ type: 'hero', op: 'skill', skill: 'frost_nova' }]);
+    sim.step([{ type: "hero", op: "skill", skill: "frost_nova" }]);
 
     expect(sim.cb.hp[1]).toBeLessThan(hp1);
     expect(sim.cb.hp[2]).toBeLessThan(hp2);
@@ -195,7 +212,7 @@ describe('Mage Active Skills', () => {
     expect(sim.cb.stMask[2] & (1 << St.Slow)).not.toBe(0);
   });
 
-  it('teleport blinks hero up to 7 tiles to target position and breaks aggro', () => {
+  it("teleport blinks hero up to 7 tiles to target position and breaks aggro", () => {
     const sim = new Sim(field(30, 30), 42, [0, 1], {
       kinds: [Kind.Hero, Kind.Gnoll],
       combat: true,
@@ -205,7 +222,7 @@ describe('Mage Active Skills', () => {
     createHero(sim, 0, Cls.Mage, false, 1);
     sim.cb.tgt[1] = 0; // gnoll targeting hero
 
-    sim.step([{ type: 'hero', op: 'skill', skill: 'teleport', x: 16, y: 10 }]);
+    sim.step([{ type: "hero", op: "skill", skill: "teleport", x: 16, y: 10 }]);
 
     // Hero repositioned 6 tiles away
     expect(Math.floor(sim.x[0] / FP)).toBe(16);
@@ -215,8 +232,8 @@ describe('Mage Active Skills', () => {
   });
 });
 
-describe('Corpse Drop & Shrine Respawn', () => {
-  it('drops 15% gold penalty corpse sack and respawns hero at nearest shrine instead of game over', () => {
+describe("Death costs only the walk back", () => {
+  it("keeps gold and the pack and respawns at the nearest shrine when the map has no town", () => {
     const sim = new Sim(field(30, 30), 42, [0, 1], {
       kinds: [Kind.Hero, Kind.Golem],
       combat: true,
@@ -224,31 +241,61 @@ describe('Corpse Drop & Shrine Respawn', () => {
     sim.place(0, 15, 15);
     sim.place(1, 15, 16);
     sim.attachShrines([
-      { kind: 'healing', x: 5, y: 5 },
-      { kind: 'mana', x: 25, y: 25 },
+      { kind: "healing", x: 5, y: 5 },
+      { kind: "mana", x: 25, y: 25 },
     ]);
     createHero(sim, 0, Cls.Warrior, false, 1);
     sim.cb.gold[0] = 1000;
-
-    const deathX = sim.x[0];
-    const deathY = sim.y[0];
+    const pack = JSON.stringify(sim.hero!.inv);
 
     // Deal lethal damage to hero
     strike(sim, 0, 10000, 10000, 0, 100, 1);
 
-    // Hero suffered 15% gold penalty (150 gold)
-    expect(sim.cb.gold[0]).toBe(850);
-
-    // Gold sack spawned at death position with 150 gold
-    const sack = [0, 1, 2, 3].find((s) => sim.cb.sG[s] === 150);
-    expect(sack).toBeDefined();
-    expect(sim.cb.sX[sack!]).toBe(deathX);
-    expect(sim.cb.sY[sack!]).toBe(deathY);
+    // No gold penalty and no corpse sack: the purse and the pack are untouched.
+    expect(sim.cb.gold[0]).toBe(1000);
+    expect([0, 1, 2, 3].some((s) => sim.cb.sG[s] > 0)).toBe(false);
+    expect(JSON.stringify(sim.hero!.inv)).toBe(pack);
 
     // Hero is ALIVE and respawned at the nearest shrine (shrine at 5, 5 is closer to 15, 15 than 25, 25)
     expect(sim.cb.hp[0]).toBe(sim.cb.hpMax[0]);
     expect(Math.floor(sim.x[0] / FP)).toBe(5);
     expect(Math.floor(sim.y[0] / FP)).toBe(5);
+    expect(sim.alive(0)).toBe(true);
+  });
+
+  it("respawns in town when the map has a town, so dying costs only the walk back", () => {
+    const map = field(40, 40);
+    map.objects = [
+      { kind: 1, x: 8, y: 8 },
+      { kind: 1, x: 14, y: 8 },
+      { kind: 1, x: 20, y: 8 },
+    ];
+    const sim = new Sim(map, 42, [0, 1], {
+      kinds: [Kind.Hero, Kind.Golem],
+      combat: true,
+    });
+    sim.place(0, 30, 30);
+    sim.place(1, 30, 31);
+    sim.attachTowns([
+      { name: "Thornwick", tavern: 0, shop: 1, school: 2, mercs: [] },
+    ]);
+    sim.attachShrines([
+      { kind: "healing", x: 35, y: 35 },
+      { kind: "mana", x: 2, y: 2 },
+    ]);
+    createHero(sim, 0, Cls.Warrior, false, 1);
+    sim.cb.gold[0] = 640;
+    const pack = JSON.stringify(sim.hero!.inv);
+
+    strike(sim, 0, 10000, 10000, 0, 100, 1);
+
+    const door = sim.towns[0]!.door[0]!;
+    expect(Math.floor(sim.x[0] / FP)).toBe(door[0]);
+    expect(Math.floor(sim.y[0] / FP)).toBe(door[1]);
+    expect(sim.cb.gold[0]).toBe(640);
+    expect(JSON.stringify(sim.hero!.inv)).toBe(pack);
+    expect([0, 1, 2, 3].some((s) => sim.cb.sG[s] > 0)).toBe(false);
+    expect(sim.cb.hp[0]).toBe(sim.cb.hpMax[0]);
     expect(sim.alive(0)).toBe(true);
   });
 });
