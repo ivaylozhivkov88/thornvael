@@ -42,6 +42,8 @@ const TICKS_PER_SECOND = 25; // hero attack cooldown 18 ticks + "50 ticks = 2.0s
 const MAX_TICKS = 90 * TICKS_PER_SECOND;
 const SEEDS = [101, 202, 303, 404, 505] as const;
 const BOW_RE = /bow|arbalest|crossbow|windpiercer/i;
+/** Morvessa's effective HP before the 2026-12-04 tuning (tier-5 palette + both affixes). */
+const BOSS_HP_BEFORE_TUNING = 1764;
 
 const ARCHETYPES = [
   { key: 'warrior', label: 'Warrior (Body)', cls: 0, primary: 0, skill: ['whirlwind', 'shield_charge', 'iron_bulwark'] },
@@ -69,6 +71,13 @@ interface RunConfig {
   seed: number;
   /** What-if lever: remove the boss's +30 all-resist from `magic_resistant`. */
   stripMagicResist?: boolean;
+  /**
+   * Measure the pre-tuning boss regardless of what the map ships now: pin HP to
+   * `BOSS_HP_BEFORE_TUNING` and restore `magic_resistant`'s +30 to every resist.
+   * The historical tables (grid, mercs, tuning curve, projector, Option B) use
+   * this so they stay comparable after the map edit.
+   */
+  legacyBaseline?: boolean;
 }
 
 interface RunResult {
@@ -79,6 +88,8 @@ interface RunResult {
   heroHpPctAtEnd: number;
   mercsAlive: number;
   potionsUsed: number;
+  /** Boss max HP for the fight (after any tuning override), so reports can show it. */
+  bossHpMax: number;
 }
 
 interface Cell {
@@ -343,13 +354,23 @@ function runFight(cfg: RunConfig): RunResult {
   const bossIdx = findBossIndex(sim);
   const dirs = game.directors;
   const ctrlIdx = dirs?.bossUnitIds ? dirs.bossUnitIds.indexOf(bossIdx) : -1;
-  if (cfg.hpScale !== 1) {
-    cb.hpMax[bossIdx] = Math.max(1, Math.round(cb.hpMax[bossIdx] * cfg.hpScale));
+  const setBossHp = (hp: number): void => {
+    cb.hpMax[bossIdx] = Math.max(1, Math.round(hp));
     cb.hp[bossIdx] = cb.hpMax[bossIdx];
     if (dirs && ctrlIdx >= 0) {
       dirs.bosses[ctrlIdx].encounter.maxHp = cb.hpMax[bossIdx];
       dirs.bosses[ctrlIdx].encounter.hp = cb.hpMax[bossIdx];
     }
+  };
+  if (cfg.legacyBaseline) {
+    // Rebuild the pre-tuning boss: its exact HP and the +30 all-resist that
+    // `magic_resistant` used to grant. The map itself no longer carries that mod.
+    setBossHp(BOSS_HP_BEFORE_TUNING);
+    const mo = bossIdx * MODN;
+    for (let r = 0; r < 5; r++) cb.mod[mo + M.Res + r] += 30;
+  }
+  if (cfg.hpScale !== 1 || cfg.legacyBaseline) {
+    setBossHp(cb.hpMax[bossIdx] * cfg.hpScale);
   }
   if (cfg.stripMagicResist) {
     const mo = bossIdx * MODN;
@@ -514,6 +535,7 @@ function runFight(cfg: RunConfig): RunResult {
     heroHpPctAtEnd: (cb.hp[heroId] / Math.max(1, cb.hpMax[heroId])) * 100,
     mercsAlive: mercIds.filter((id) => cb.hp[id] > 0 && !sim.hidden[id]).length,
     potionsUsed,
+    bossHpMax: cb.hpMax[bossIdx],
   };
 }
 
@@ -524,6 +546,7 @@ function runCell(
   mercs: number,
   hpScale: number,
   seeds: readonly number[] = SEEDS,
+  legacyBaseline = false,
 ): Cell {
   const results = seeds.map((seed) =>
     runFight({
@@ -534,6 +557,7 @@ function runCell(
       mercs,
       hpScale,
       seed,
+      legacyBaseline,
     }),
   );
   return { level, cls, gearTier, mercs, hpScale, results };
@@ -562,7 +586,7 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     for (const level of [8, 10, 11]) {
       for (const a of ARCHETYPES) {
         for (const gearTier of [2, 3]) {
-          grid.push(runCell(level, a.cls, gearTier, 0, 1));
+          grid.push(runCell(level, a.cls, gearTier, 0, 1, SEEDS, true));
         }
       }
     }
@@ -571,7 +595,7 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     //    pooled (9 fights per row) so the row is not just a warrior sample.
     const mercGrid: Cell[] = [];
     for (const mercs of [0, 1, 2, 3]) {
-      const cells = ARCHETYPES.map((a) => runCell(8, a.cls, 2, mercs, 1));
+      const cells = ARCHETYPES.map((a) => runCell(8, a.cls, 2, mercs, 1, SEEDS, true));
       mercGrid.push({
         level: 8,
         cls: -1,
@@ -586,7 +610,7 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     const hpScales = [1, 0.95, 0.92, 0.9, 0.88, 0.86, 0.84, 0.82, 0.8, 0.75, 0.7, 0.6];
     const tuning: Cell[] = [];
     for (const scale of hpScales) {
-      const cells = ARCHETYPES.map((a) => runCell(8, a.cls, 2, 0, scale));
+      const cells = ARCHETYPES.map((a) => runCell(8, a.cls, 2, 0, scale, SEEDS, true));
       // Merge into one synthetic cell for the curve.
       tuning.push({
         level: 8,
@@ -599,8 +623,8 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     }
 
     // 4. Determinism control: same seed twice must produce identical numbers.
-    const controlA = runCell(8, 0, 2, 0, 1, [777]);
-    const controlB = runCell(8, 0, 2, 0, 1, [777]);
+    const controlA = runCell(8, 0, 2, 0, 1, [777], true);
+    const controlB = runCell(8, 0, 2, 0, 1, [777], true);
     expect(controlB.results[0]).toEqual(controlA.results[0]);
 
     // Pick the boss HP multiplier whose overall L8 win-rate lands nearest 55%.
@@ -624,7 +648,7 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     const projected: Cell[] = [];
     for (const level of [8, 10, 11]) {
       for (const a of ARCHETYPES) {
-        projected.push(runCell(level, a.cls, 2, 0, recommended));
+        projected.push(runCell(level, a.cls, 2, 0, recommended, SEEDS, true));
       }
     }
 
@@ -643,6 +667,7 @@ describe('Act I final boss (Morvessa) balance probe', () => {
             hpScale: recommended,
             seed,
             stripMagicResist: true,
+            legacyBaseline: true,
           }),
         );
         lever.push({
@@ -656,17 +681,34 @@ describe('Act I final boss (Morvessa) balance probe', () => {
       }
     }
 
+    // 6. Shipped map after the 2026-12-04 tuning: the same grid rows with no
+    //    runtime overrides, i.e. Morvessa as players actually meet her now.
+    const shipped: Cell[] = [];
+    for (const level of [8, 10, 11]) {
+      for (const a of ARCHETYPES) {
+        for (const gearTier of [2, 3]) {
+          shipped.push(runCell(level, a.cls, gearTier, 0, 1));
+        }
+      }
+    }
+    const shippedHp = shipped[0]?.results[0]?.bossHpMax ?? 0;
+
     // ----- Report -----
     const lines: string[] = [];
     lines.push('# Act I final boss (Morvessa) — balance probe');
     lines.push('');
-    lines.push('Generated: 2026-12-04 · branch `feat/boss-balance-probe`');
+    lines.push('Generated: 2026-12-04 · branch `feat/boss-tune`');
     lines.push('');
     lines.push('## What was measured');
     lines.push('');
     lines.push(
       '- Real simulation: `createMission(act1-world)` at difficulty **Normal**, boss unit `family: "morvessa"` ' +
         '(kind Mage, tier 5, `fire_enchanted` + `magic_resistant`).',
+    );
+    lines.push(
+      '- The grid, mercenary, tuning-curve and Option B tables are the **pre-tuning baseline**: they are measured ' +
+        'with the boss re-pinned to its 1764 HP and the `magic_resistant` +30 resist restored at runtime, so they ' +
+        'stay comparable after the map edit. The `След тунинга` section at the end is the shipped map itself.',
     );
     lines.push(
       '- Player model: fixed-seed runs; the archer kites at bow range (7 tiles) while the warrior and caster ' +
@@ -831,6 +873,60 @@ describe('Act I final boss (Morvessa) balance probe', () => {
         'trivialise the L10/L11 warrior runs that already win 100%.',
     );
     lines.push('');
+    // 6b. Applied result, measured on the shipped map itself.
+    const tier2 = (level: number): Cell[] =>
+      shipped.filter((c) => c.level === level && c.gearTier === 2);
+    const pooledPct = (cells: Cell[]): number =>
+      (cells.reduce((s, c) => s + wins(c), 0) / cells.reduce((s, c) => s + c.results.length, 0)) * 100;
+    const ship8 = pooledPct(tier2(8));
+    const ship10 = pooledPct(tier2(10));
+    const ship11 = pooledPct(tier2(11));
+    const shipArcher8 = shipped.find((c) => c.level === 8 && c.cls === 2 && c.gearTier === 2) as Cell;
+    const shipCaster8 = shipped.find((c) => c.level === 8 && c.cls === 1 && c.gearTier === 2) as Cell;
+    const shipCaster11 = shipped.find((c) => c.level === 11 && c.cls === 1 && c.gearTier === 3) as Cell;
+
+    lines.push('## След тунинга — приложено в `act1-world.map.json`');
+    lines.push('');
+    lines.push(
+      'The levers recommended above are now applied to the map: `magic_resistant` is gone and the ' +
+        `effective boss HP is **${shippedHp}** (was **${BOSS_HP_BEFORE_TUNING}**, i.e. ` +
+        `${fmt((shippedHp / BOSS_HP_BEFORE_TUNING) * 100)}%). Measured on the shipped map with no ` +
+        'runtime overrides (same seeds, gear and player model as the grid above).',
+    );
+    lines.push(
+      '- Exact multiplier: the map format has no per-unit `hp` override, so the affix list is the only lever, and ' +
+        'dropping `magic_resistant` also drops its ×1.15 HP. Effective HP lands at 1534 (87.0% of 1764), 18 HP under ' +
+        'the 1552 (88%) target — inside the tested 0.86×-0.90× band that all measured at 50-60% at L8.',
+    );
+    lines.push('');
+    lines.push('| Level | Archetype | Gear | Wins | Win % | Avg time (s) | Boss HP left on loss (%) |');
+    lines.push('|---:|---|---|---:|---:|---:|---:|');
+    for (const c of shipped) {
+      const left = avgBossLeftLoss(c);
+      lines.push(
+        `| ${c.level} | ${ARCH_LABEL(c.cls)} | ${GEAR_LABEL(c.gearTier)} | ${wins(c)}/${c.results.length} | ` +
+          `${fmt(winPct(c))} | ${fmt(avgTime(c))} | ${left === null ? '—' : fmt(left)} |`,
+      );
+    }
+    lines.push('');
+    lines.push(
+      `Pooled at shop tier-2: L8 **${fmt(ship8)}%** (target 50-60%), L10 **${fmt(ship10)}%** and ` +
+        `L11 **${fmt(ship11)}%** (target 80%+). Caster at L8/tier-2 ${fmt(winPct(shipCaster8))}%, ` +
+        `at L11/tier-3 ${fmt(winPct(shipCaster11))}%; archer at L8/tier-2 ${fmt(winPct(shipArcher8))}%.`,
+    );
+    lines.push(
+      `- Archer note: at L8/tier-2 the kiting archer is still ${fmt(winPct(shipArcher8))}% — the bow's 7-tile ` +
+        'reach vs the boss\'s 6 is untouched by this tuning and needs a design decision (reach 7.5 or a ' +
+        'gap-closer); no reach change was made here.',
+    );
+    lines.push(
+      `- Caster note: L8/tier-2 caster is still ${fmt(winPct(shipCaster8))}% — a ~180 HP caster cannot survive a ` +
+        'tier-5 boss\'s reach at that level; the target band is met through the pooled rate, and the caster clears ' +
+        `L10 (${fmt(winPct(shipped.find((c) => c.level === 10 && c.cls === 1 && c.gearTier === 2) as Cell))}%) ` +
+        `and L11 (${fmt(winPct(shipCaster11))}% at tier-3).`,
+    );
+    lines.push('');
+
     lines.push('## Honest caveats');
     lines.push('');
     lines.push(
@@ -883,6 +979,9 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     console.log(
       `Option B (drop magic_resistant) → L8 ${fmt(lever8)}%, L10 ${fmt(lever10)}%, L11 ${fmt(lever11)}%`,
     );
+    console.log(
+      `Shipped map (HP ${shippedHp}) → L8 ${fmt(ship8)}%, L10 ${fmt(ship10)}%, L11 ${fmt(ship11)}%`,
+    );
 
     // The probe itself must be reproducible; balance numbers are for the report.
     expect(grid).toHaveLength(18);
@@ -890,6 +989,7 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     expect(tuning).toHaveLength(hpScales.length);
     expect(projected).toHaveLength(9);
     expect(lever).toHaveLength(9);
+    expect(shipped).toHaveLength(18);
     expect(controlB.results[0].win).toBe(controlA.results[0].win);
   }, 900_000);
 });
