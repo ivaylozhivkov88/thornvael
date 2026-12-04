@@ -319,6 +319,13 @@ export class Renderer {
   private fogTex!: Texture;
   private fogImg!: ImageData;
   private fogBuf32!: Uint32Array;
+  /** Smooth fog: per-tile current/target alpha (0..1), upsampled FOG_S times with smoothstep bilinear. */
+  private fogS = 1;
+  private fogCur!: Float32Array;
+  private fogTgt!: Float32Array;
+  private fogReady = false;
+  private fogAnimating = false;
+  private vignette?: Sprite;
   private fogSeen = -1;
   private fog!: Sprite;
   vfx?: VfxSystem;
@@ -895,10 +902,14 @@ export class Renderer {
     chunkCache.init(this.map, terrainArt, scenery, this.ensureVram());
 
     // Fog: one pixel per tile, stretched over the map with linear filtering for soft edges.
+    this.fogS = this.map.w > 128 || this.map.h > 128 ? 2 : 4;
+    this.fogCur = new Float32Array(this.map.w * this.map.h);
+    this.fogTgt = new Float32Array(this.map.w * this.map.h);
+    this.fogReady = false;
     this.fogCv = document.createElement('canvas');
-    this.fogCv.width = this.map.w;
-    this.fogCv.height = this.map.h;
-    this.fogImg = this.fogCv.getContext('2d')!.createImageData(this.map.w, this.map.h);
+    this.fogCv.width = this.map.w * this.fogS;
+    this.fogCv.height = this.map.h * this.fogS;
+    this.fogImg = this.fogCv.getContext('2d')!.createImageData(this.fogCv.width, this.fogCv.height);
     this.fogBuf32 = new Uint32Array(this.fogImg.data.buffer);
     this.fogTex = Texture.from(this.fogCv);
     const fog = new Sprite(this.fogTex);
@@ -1056,6 +1067,10 @@ export class Renderer {
     const stageItems: Container[] = [this.world];
     stageItems.push(...this.ensureLightingPass().initStageLayers());
     stageItems.push(this.gradeOverlay);
+    if (typeof document !== 'undefined') {
+      this.vignette = this.makeVignette();
+      stageItems.push(this.vignette);
+    }
     if (this.aestheticVfx) stageItems.push(this.aestheticVfx.weatherLayer);
     if (this.feel.floaterContainer) stageItems.push(this.feel.floaterContainer);
     stageItems.push(this.nameplates.container, this.overlay);
@@ -1428,17 +1443,124 @@ export class Renderer {
   }
 
   private updateFog(sim: Sim): void {
-    if (!this.fogBuf32 || sim.fogVersion === this.fogSeen) return;
-    this.fogSeen = sim.fogVersion;
-    const buf32 = this.fogBuf32;
-    const vis = sim.visible;
-    const exp = sim.explored;
-    const len = this.map.w * this.map.h;
-    for (let i = 0; i < len; i++) {
-      buf32[i] = vis[i] ? 0x000c0608 : exp[i] ? 0x820c0608 : 0xf50c0608;
+    if (!this.fogBuf32) return;
+    const w = this.map.w;
+    const h = this.map.h;
+    const cur = this.fogCur;
+    const tgt = this.fogTgt;
+    if (sim.fogVersion !== this.fogSeen) {
+      this.fogSeen = sim.fogVersion;
+      const vis = sim.visible;
+      const exp = sim.explored;
+      const len = w * h;
+      for (let i = 0; i < len; i++) tgt[i] = vis[i] ? 0 : exp[i] ? 0x82 / 255 : 0xf5 / 255;
+      if (!this.fogReady) {
+        cur.set(tgt); // first frame / restore: no fade-in from black
+        this.fogReady = true;
+        this.upsampleFog(0, 0, w - 1, h - 1);
+        this.fogTex.source.update();
+        this.fogAnimating = false;
+        return;
+      }
+      this.fogAnimating = true;
     }
-    this.fogCv.getContext('2d')!.putImageData(this.fogImg, 0, 0);
+    if (!this.fogAnimating) return;
+    // Temporal fade: exponential approach (~0.2 per call), snap when close.
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        const i = row + x;
+        const d = tgt[i]! - cur[i]!;
+        if (d === 0) continue;
+        cur[i] = Math.abs(d) < 0.01 ? tgt[i]! : cur[i]! + d * 0.2;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    if (x1 < 0) {
+      this.fogAnimating = false;
+      return;
+    }
+    this.upsampleFog(x0 - 1, y0 - 1, x1 + 1, y1 + 1);
     this.fogTex.source.update();
+  }
+
+  /** Smoothstep-bilinear upsample of tile fog alpha into the S-times larger canvas, for the tile rect given. */
+  private upsampleFog(tx0: number, ty0: number, tx1: number, ty1: number): void {
+    const S = this.fogS;
+    const w = this.map.w;
+    const h = this.map.h;
+    tx0 = Math.max(0, tx0);
+    ty0 = Math.max(0, ty0);
+    tx1 = Math.min(w - 1, tx1);
+    ty1 = Math.min(h - 1, ty1);
+    const W = w * S;
+    const buf = this.fogBuf32;
+    const cur = this.fogCur;
+    const px0 = tx0 * S;
+    const px1 = (tx1 + 1) * S - 1;
+    const colI = new Int32Array(px1 - px0 + 1);
+    const colJ = new Int32Array(colI.length);
+    const colF = new Float32Array(colI.length);
+    for (let px = px0; px <= px1; px++) {
+      const u = (px + 0.5) / S - 0.5;
+      const xi = Math.floor(u);
+      const f = u - xi;
+      colI[px - px0] = Math.max(0, Math.min(w - 1, xi));
+      colJ[px - px0] = Math.max(0, Math.min(w - 1, xi + 1));
+      colF[px - px0] = f * f * (3 - 2 * f);
+    }
+    for (let py = ty0 * S; py <= (ty1 + 1) * S - 1; py++) {
+      const v = (py + 0.5) / S - 0.5;
+      const yi = Math.floor(v);
+      const fv = v - yi;
+      const sv = fv * fv * (3 - 2 * fv);
+      const r0 = Math.max(0, Math.min(h - 1, yi)) * w;
+      const r1 = Math.max(0, Math.min(h - 1, yi + 1)) * w;
+      const out = py * W;
+      for (let px = px0; px <= px1; px++) {
+        const c = px - px0;
+        const fu = colF[c]!;
+        const i = colI[c]!;
+        const j = colJ[c]!;
+        const top = cur[r0 + i]! + (cur[r0 + j]! - cur[r0 + i]!) * fu;
+        const bot = cur[r1 + i]! + (cur[r1 + j]! - cur[r1 + i]!) * fu;
+        const a = ((top + (bot - top) * sv) * 255 + 0.5) | 0;
+        buf[out + px] = ((a << 24) | 0x000c0608) >>> 0;
+      }
+    }
+    this.fogCv
+      .getContext('2d')!
+      .putImageData(this.fogImg, 0, 0, px0, ty0 * S, px1 - px0 + 1, (ty1 - ty0 + 1) * S);
+  }
+
+  /** Radial edge darkening, strength tied to daylight. One stretched sprite, quality > 0 only. */
+  private updateVignette(daylight: number): void {
+    if (!this.vignette) return;
+    this.vignette.visible = this.quality > 0;
+    if (!this.vignette.visible) return;
+    this.vignette.width = this.viewW;
+    this.vignette.height = this.viewH;
+    this.vignette.alpha = 0.55 + 0.3 * (1 - Math.max(0, Math.min(1, daylight / 255)));
+  }
+
+  private makeVignette(): Sprite {
+    const cv = document.createElement('canvas');
+    cv.width = 256;
+    cv.height = 144;
+    const g = cv.getContext('2d')!;
+    const grad = g.createRadialGradient(128, 72, 40, 128, 72, 150);
+    grad.addColorStop(0, 'rgba(6,3,4,0)');
+    grad.addColorStop(0.6, 'rgba(6,3,4,0.18)');
+    grad.addColorStop(1, 'rgba(6,3,4,0.72)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 144);
+    const sp = new Sprite(Texture.from(cv));
+    sp.eventMode = 'none';
+    return sp;
   }
 
   /** Day and night: one full-screen multiply layer, white at noon and blue-grey at night. */
@@ -1542,6 +1664,7 @@ export class Renderer {
 
     // A7 Region / Weather / Daylight Color Grade overlay
     const grade = this.fxEngine.regionGrade.getCurrentGrade();
+    this.updateVignette(sim.daylight);
     this.gradeOverlay.clear();
     if (grade.tintAlpha > 0.004) {
       this.gradeOverlay.rect(0, 0, this.viewW, this.viewH).fill({ color: grade.tintColor, alpha: grade.tintAlpha });
