@@ -1650,72 +1650,84 @@
       ],
       "npcs": [
         {
+          "id": "npc-bram-quartermaster",
           "name": "Quartermaster Bram",
           "x": 16,
           "y": 13,
           "text": "npc.bram"
         },
         {
+          "id": "npc-tull-water-seller",
           "name": "Cask-Master Tull",
           "x": 10,
           "y": 13,
           "text": "npc.tull"
         },
         {
+          "id": "npc-zahra-scholar",
           "name": "Chronicler Zahra",
           "x": 22,
           "y": 13,
           "text": "npc.zahra"
         },
         {
+          "id": "npc-gate-n1-salt-guard",
           "name": "North Gate Salt-Guard",
           "x": 26,
           "y": 6,
           "text": "npc.gate_n1"
         },
         {
+          "id": "npc-gate-n2-lookout",
           "name": "North Gate Lookout",
           "x": 30,
           "y": 6,
           "text": "npc.gate_n2"
         },
         {
+          "id": "npc-gate-e1-caravan-sentry",
           "name": "East Gate Caravan-Sentry",
           "x": 46,
           "y": 18,
           "text": "npc.gate_e1"
         },
         {
+          "id": "npc-gate-e2-dune-slinger",
           "name": "East Gate Dune-Slinger",
           "x": 46,
           "y": 20,
           "text": "npc.gate_e2"
         },
         {
+          "id": "npc-drover-caravan",
           "name": "Caravan Drover",
           "x": 14,
           "y": 19,
           "text": "npc.drover"
         },
         {
+          "id": "npc-cistern-water-bearer",
           "name": "Cistern Water-Bearer",
           "x": 38,
           "y": 13,
           "text": "npc.cistern"
         },
         {
+          "id": "npc-apprentice-salt-scale",
           "name": "Salt-Scale Apprentice",
           "x": 19,
           "y": 19,
           "text": "npc.apprentice"
         },
         {
+          "id": "npc-outrider-outpost",
           "name": "Outpost Outrider",
           "x": 34,
           "y": 19,
           "text": "npc.outrider"
         },
         {
+          "id": "npc-handler-mule-train",
           "name": "Mule-Train Handler",
           "x": 40,
           "y": 23,
