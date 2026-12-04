@@ -927,15 +927,12 @@ function eliteOnHit(sim: Sim, t: number, dmg: number, src: number): void {
 
 function die(sim: Sim, t: number, elem = 0, depth = 0, src = -1): void {
   if (sim.hero !== null && t === sim.hero.id) {
-    const hasLoseTrigger = Boolean(
-      sim.script?.def.triggers.some(
-        (tr, idx) => sim.script!.st.on[idx] !== 0 && tr.acts.some((a) => a.k === 'lose'),
-      ),
-    );
-    if (!hasLoseTrigger) {
-      respawnHero(sim);
-      return;
-    }
+    // Dying costs the walk back, never the run: the hero always respawns (in town when
+    // the map has one) with the purse and the pack. Older mission maps still carry a
+    // `hero-dead` -> `lose` trigger; it is inert now, because the hero is alive again
+    // before the script gets to look. The defeat screen stays for scripted failures.
+    respawnHero(sim);
+    return;
   }
   const cb = sim.cb;
   if (cb.bossMods[t]?.includes('fire_enchanted')) {

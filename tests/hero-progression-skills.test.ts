@@ -4,6 +4,7 @@ import { Kind, strike } from "../src/sim/combat";
 import { createHero, totals } from "../src/sim/hero";
 import { Cls } from "../src/sim/items";
 import { FP, Sim } from "../src/sim/sim";
+import { ScriptRuntime } from "../src/sim/script";
 import { St } from "../src/sim/spelldata";
 
 function field(w: number, h: number): GameMap {
@@ -249,8 +250,10 @@ describe("Death costs only the walk back", () => {
     sim.cb.gold[0] = 1000;
     const pack = JSON.stringify(sim.hero!.inv);
 
-    // Deal lethal damage to hero
-    strike(sim, 0, 10000, 10000, 0, 100, 1);
+    // Deal lethal damage to hero. A swing can miss, so keep swinging until one lands
+    // and the hero is standing somewhere else (the respawn point).
+    for (let i = 0; i < 200 && Math.floor(sim.x[0] / FP) === 15; i++)
+      strike(sim, 0, 10000, 10000, 0, 100, 1);
 
     // No gold penalty and no corpse sack: the purse and the pack are untouched.
     expect(sim.cb.gold[0]).toBe(1000);
@@ -288,7 +291,8 @@ describe("Death costs only the walk back", () => {
     sim.cb.gold[0] = 640;
     const pack = JSON.stringify(sim.hero!.inv);
 
-    strike(sim, 0, 10000, 10000, 0, 100, 1);
+    for (let i = 0; i < 200 && Math.floor(sim.x[0] / FP) === 30; i++)
+      strike(sim, 0, 10000, 10000, 0, 100, 1);
 
     const door = sim.towns[0]!.door[0]!;
     expect(Math.floor(sim.x[0] / FP)).toBe(door[0]);
@@ -298,5 +302,54 @@ describe("Death costs only the walk back", () => {
     expect([0, 1, 2, 3].some((s) => sim.cb.sG[s] > 0)).toBe(false);
     expect(sim.cb.hp[0]).toBe(sim.cb.hpMax[0]);
     expect(sim.alive(0)).toBe(true);
+  });
+
+  it("respawns in town instead of failing the mission when the map carries a hero-dead lose trigger", () => {
+    const map = field(40, 40);
+    map.objects = [
+      { kind: 1, x: 8, y: 8 },
+      { kind: 1, x: 14, y: 8 },
+      { kind: 1, x: 20, y: 8 },
+    ];
+    const sim = new Sim(map, 43, [0, 1], {
+      kinds: [Kind.Hero, Kind.Golem],
+      combat: true,
+    });
+    sim.place(0, 30, 30);
+    sim.place(1, 30, 31);
+    sim.attachTowns([{ name: "Thornwick", tavern: 0, shop: 1, school: 2, mercs: [] }]);
+    // Every shipped act map still carries this trigger. It must not end the run: the hero
+    // wakes up in town with the purse and the pack, and the walk back is the only cost.
+    sim.attachScript(
+      new ScriptRuntime({
+        triggers: [
+          {
+            id: "hero-dead",
+            once: true,
+            enabled: true,
+            conds: [{ a: { k: "unitAlive", a: [0] }, op: 0, b: { k: "constant", a: [0] } }],
+            acts: [{ k: "lose", a: [1] }],
+          },
+        ],
+        groups: {},
+        vip: [],
+        home: [],
+        dormant: [],
+        buildings: [],
+      }),
+    );
+    createHero(sim, 0, Cls.Warrior, false, 1);
+    sim.cb.gold[0] = 500;
+
+    for (let i = 0; i < 200 && Math.floor(sim.x[0] / FP) === 30; i++)
+      strike(sim, 0, 10000, 10000, 0, 100, 1);
+    for (let i = 0; i < 20; i++) sim.step([]);
+    const door = sim.towns[0]!.door[0]!;
+    expect(Math.floor(sim.x[0] / FP)).toBe(door[0]);
+    expect(Math.floor(sim.y[0] / FP)).toBe(door[1]);
+    expect(sim.cb.hp[0]).toBe(sim.cb.hpMax[0]);
+    expect(sim.cb.gold[0]).toBe(500);
+    expect(sim.alive(0)).toBe(true);
+    expect(sim.script!.st.status).toBe(0);
   });
 });

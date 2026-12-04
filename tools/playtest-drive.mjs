@@ -1157,6 +1157,34 @@ async function main() {
         target: objective?.label ?? null,
         reason: decision.reason,
       });
+      // A live trace, so a run can be watched (and a stall caught) while it is still going.
+      // events.json and run.json are only written when the run ends.
+      try {
+        writeFileSync(
+          join(args.out, "live.json"),
+          JSON.stringify(
+            {
+              at: new Date(now).toISOString(),
+              minute: Math.round((now - stats.startAt) / 6000) / 10,
+              zone: zoneId,
+              mode,
+              hero: { x: Math.round(hero.x), y: Math.round(hero.y) },
+              hp: `${Math.round(hero.hp)}/${Math.round(hero.maxHp)}`,
+              gold: hero.gold,
+              level: hero.level,
+              kills: stats.kills,
+              target: objective?.label ?? null,
+              reason: decision.reason,
+              trace,
+            },
+            null,
+            2,
+          ),
+          "utf8",
+        );
+      } catch {
+        // the live file is a convenience, never a reason to stop the run
+      }
     }
     if (args.debug && now >= nextDebug) {
       nextDebug = now + 2000;
