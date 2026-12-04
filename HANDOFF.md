@@ -193,6 +193,7 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 Проверка: локален пълен E2E 74/74. CI/Deploy run 47068412786: build, e2e и deploy зелени (2026-12-03).
 
 ### Правила (за всеки AI/сесия по проекта)
+- [ ] **Акт 1 е ЕДНА непрекъсната карта** `src/worlds/act1-world.map.json` с региони и преходи между тях. Градът е регион в нея, не отделна карта. `thornwick-market.map.json` и `m01…m11` картите НЕ се зареждат по време на игра; те са само източник на данни. Всяка промяна, която връща малка карта в runtime (напр. `worldMapOf` → `thornwick-market`), е дефект.
 - [ ] При червен тест/CI: първо вземи първия `error.stack` от лога; без предположения. `pageerror` listener-ите записват stack.
 - [ ] Loader на JSON данни валидира формата (type, args), не само id; нов data файл = тест за невалиден запис.
 - [ ] Преди push: `npm run typecheck`, unit тестове и ПЪЛЕН `npm run e2e`; не само „свързаните“.
@@ -212,6 +213,12 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Локални проверки на тази ревизия: build PASS (3717 precache files, 292,086,150 bytes), typecheck PASS, validate PASS (112 quests / 219 dialogues), check:repo PASS (4873 files), check:atlases PASS, check:lore PASS, generated-item-icon tests PASS (4/4), unit PASS (187 files; 1305 passed, 1 skipped), full E2E PASS (75/75, 10.9m), Chromium smoke PASS (13/13), WebKit smoke при `CI=true` PASS (9 passed, 4 skipped).
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
+
+## Handoff 2026-12-04 (втора част) — одит на готовността + P1 поправки
+- Одит: `.planning/ACT1-READINESS-2026-12-04.md` — 0 P0, 4 P1, 7 P2 (комит `bb1875c`).
+- Грешка, която се повтаря: Act I се играе на една карта `act1-world`, но `worldMapOf` в `src/flow.ts` връща `thornwick-market` за `town-thornwick`, а mission content се търси по `n.map` → малките карти се връщат в runtime. Правилото е записано в „Правила“ по-горе.
+- В ход: поправки на P1-1 (refresh на стока), P1-2 (mission content на света), P1-3 (дарители в `act1-world`), P1-4 (неизтребими семейства), P1-5 (градът като регион, без `thornwick-market` в runtime).
+- Playtest: `.planning/PLAYTEST-PROTOCOL.md` (телеметрия, дневник, таймлайн, инфографика, дефекти); старт след 00:00.
 
 ## Handoff 2026-12-04 — Акт 1 одит: етапи A и B завършени
 **Проверено (локално + CI/Deploy зелени):** 26 от 163 задачи по `.planning/ATOMIC-TASKS.md`; етап A 7/7 и етап B 16/16. Пълен suite 201 файла / 1398 теста (+1 skip), `typecheck`, `validate` (112 quests, 219 dialogues), `check:repo` — чисти.
