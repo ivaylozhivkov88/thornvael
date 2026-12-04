@@ -158,6 +158,18 @@ export function startNewGamePlusRecord(c: Campaign, rec: CampaignRecord, nextDif
 export const clearLast = (rec: CampaignRecord): CampaignRecord => ({ ...rec, last: null });
 
 /**
+ * The node whose victory produced this result screen. `last.node` is the campaign id the page was
+ * launched with (usually `m01` on the continuous Act I world), not the node just completed, so the
+ * record's completed list is authoritative. A defeat has no completed entry and keeps `last.node`.
+ */
+export function completedNodeForResult(rec: CampaignRecord | null, last: LastResult): string {
+  if (last.win && rec && rec.progress.completed.length > 0) {
+    return rec.progress.completed[rec.progress.completed.length - 1];
+  }
+  return last.node;
+}
+
+/**
  * D2R Save and Exit:
  * Saves the hero's progress (XP, attributes, inventory, eq, gold, spells, mercs)
  * Moves current node to the Town Hub of the current Act.

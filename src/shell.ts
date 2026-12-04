@@ -4,6 +4,7 @@ import { loadCampaign, readRecord, writeRecord } from './campaignstore';
 import {
   canEnter,
   clearLast,
+  completedNodeForResult,
   heroParam,
   hubActForRecord,
   newRecord,
@@ -749,7 +750,8 @@ Items, skills and levels carry over.`));
   // ---- result screen: shown once after a mission or when leaving it ----
   function result(last: NonNullable<CampaignRecord['last']>): void {
     const n = nodeOf(c, last.node);
-    const isCampaignEndingWin = Boolean(last.win && endingForCompletedNode(n.id) && rec);
+    const completedNodeId = completedNodeForResult(rec, last);
+    const isCampaignEndingWin = Boolean(last.win && endingForCompletedNode(completedNodeId) && rec);
     const nextDiff = rec ? nextDifficultyAfterVictory(rec.progress.difficulty) : 2;
     const nextNgTier = (rec?.progress.ngPlusTier ?? 0) + 1;
     const ngPlusLabel = isCampaignEndingWin && rec
@@ -785,15 +787,15 @@ Items, skills and levels carry over.`));
         }
         map();
         if (last.win) {
-          const completionEnding = endingForCompletedNode(n.id);
+          const completionEnding = endingForCompletedNode(completedNodeId);
           if (completionEnding) {
             showStory(completionEnding.id);
           } else {
-            const ending = sequenceForNode(n.id);
+            const ending = sequenceForNode(completedNodeId);
             if (ending && ending.kind === 'ending') {
               showStory(ending.id);
             } else {
-              const transition = actTransitionForCompletedNode(n.id);
+              const transition = actTransitionForCompletedNode(completedNodeId);
               if (transition) showStory(transition.id);
             }
           }

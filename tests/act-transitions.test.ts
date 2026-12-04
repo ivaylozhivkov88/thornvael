@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { completeNode, nodeOf, parseCampaign, type CampaignProgress } from '../src/campaign';
+import { completeClearedZones, completeNode, nodeOf, parseCampaign, type CampaignProgress } from '../src/campaign';
+import { afterMission, completedNodeForResult, newRecord } from '../src/flow';
 import {
   actTransitionForCompletedNode,
   advanceStory,
@@ -250,5 +251,42 @@ describe('Campaign Act Transitions & Slideshow System (P22)', () => {
     // Fade animation transition
     expect(css).toContain('.sh-slideshow-content.fading');
     expect(css).toContain('opacity: 0');
+  });
+});
+
+describe('Result screen node resolution (P2-3)', () => {
+  const campaignJson = JSON.parse(readFileSync(new URL('../public/data/campaign.json', import.meta.url), 'utf8'));
+  const campaign = parseCampaign(campaignJson);
+  const last = { text: 'Victory', up: 10, size: 10, gold: 0 };
+
+  it('uses the completed m11 node, not the m01 launch id, so the Act II transition plays', () => {
+    let rec = newRecord(campaign, { cls: 0, female: false }, 1);
+    rec = afterMission(campaign, rec, 'm01-blood-at-the-ford', true, null, last);
+    const act1 = campaign.nodes.filter((n) => n.act === 1 && n.kind === 'mission').map((n) => n.id);
+    const upToM11 = act1.slice(0, act1.indexOf('m11-ashbrook-retreat') + 1);
+    // The continuous world completes zone by zone; the page was launched as m01 all along.
+    const res = completeClearedZones(campaign, rec.progress, upToM11);
+    rec = { ...rec, progress: res.progress };
+    rec = afterMission(campaign, rec, 'm01-blood-at-the-ford', true, null, last);
+
+    expect(rec.last?.node).toBe('m01-blood-at-the-ford');
+    expect(rec.progress.completed.at(-1)).toBe('m11-ashbrook-retreat');
+    expect(completedNodeForResult(rec, rec.last!)).toBe('m11-ashbrook-retreat');
+    expect(actTransitionForCompletedNode(completedNodeForResult(rec, rec.last!))?.id).toBe('act-2');
+  });
+
+  it('keeps m01 completion from triggering the Act II transition', () => {
+    let rec = newRecord(campaign, { cls: 0, female: false }, 1);
+    rec = afterMission(campaign, rec, 'm01-blood-at-the-ford', true, null, last);
+
+    expect(completedNodeForResult(rec, rec.last!)).toBe('m01-blood-at-the-ford');
+    expect(actTransitionForCompletedNode(completedNodeForResult(rec, rec.last!))).toBeNull();
+  });
+
+  it('falls back to the result node on a defeat', () => {
+    const rec = newRecord(campaign, { cls: 0, female: false }, 1);
+    expect(completedNodeForResult(rec, { ...last, node: 'm11-ashbrook-retreat', win: false })).toBe(
+      'm11-ashbrook-retreat',
+    );
   });
 });
