@@ -214,6 +214,17 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
 
+## Handoff 2026-12-04 (трета част) — P1 поправки приложени
+Всички четири P1 от одита + P1-5 са поправени с отделни комити (push-нати в `main`):
+- `c0693cc` P1-3: 13-те `field-*` давача вече са в `act1-world`; gate + BFS тест.
+- `67649b7` P1-4: ловните семейства са в ≥2 зони (+25 unit-а); XP остава L7/L8.
+- `9408670` P1-1: нова стока при всяко влизане + до 3 reroll-а, детерминирана по seed.
+- `5bce06d` P1-5: `town-thornwick` и всички Act I възли → `act1-world`; спаун в града; `act1-single-map` тест.
+- `56de651` P1-2: mission content по campaign node id; 6-те Act I cutscene-а играят в общия свят.
+- `88fe725` e2e: изчакването на първия tick е по време, не 40 клика (интрото е 20 страници).
+Проверки: 203 файла / 1415 теста (+1 skip), typecheck, validate, check:repo — зелени. Deploy за `9b45985` падна само на `smoke` ford (фиксирано в `88fe725`).
+**Следва:** merge на `feat/one-map-per-act` (Акт II–IV на огромните карти) и реален playtest след 00:00.
+
 ## Handoff 2026-12-04 (втора част) — одит на готовността + P1 поправки
 - Одит: `.planning/ACT1-READINESS-2026-12-04.md` — 0 P0, 4 P1, 7 P2 (комит `bb1875c`).
 - Грешка, която се повтаря: Act I се играе на една карта `act1-world`, но `worldMapOf` в `src/flow.ts` връща `thornwick-market` за `town-thornwick`, а mission content се търси по `n.map` → малките карти се връщат в runtime. Правилото е записано в „Правила“ по-горе.
