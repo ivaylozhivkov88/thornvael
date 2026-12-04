@@ -214,6 +214,14 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - Ограничение на локалния WebKit: извън CI iPhone offline smoke понякога/повторно хвърля access-control грешка при offline fetch на JSON. Същото се възпроизвежда на чист `HEAD` (`33cb50c`), с различни data JSON файлове; в GitHub CI тази проверка е умишлено skip-ната от съществуващия `process.env.CI` guard. Не е променян test assertion или service worker.
 - Тестът item-card → article е включен в пълната E2E и мина. Това още не доказва GitHub deploy: commit/push и новият Actions run остават непотвърдени.
 
+## Handoff 2026-12-04 (четвърта част) — една карта на акт + playtest харнес
+- `d30334b` (merge) **Всяка карта е една огромна карта**: Act II–IV вече играят на `act2/3/4-world`; изтрити са 35 per-mission карти (~290 MB JSON). `worldMapOf` връща `act<n>-world` за всеки възел; `town-thornwick` също е в `act1-world`.
+- `9e48fc9` **Waypoint мрежата** вече предлага и всички отключени мисии на акта, не само физически откритите точки; диалогът има стилове и е над HUD. След връщане в града следващата мисия е на един клик.
+- `b79e8e5` lint поправка в `tools/playtest-report.mjs`.
+- **Playtest харнес** (merge от `feat/playtest-harness`): opt-in телеметрия `?playtest=1`, `snapshot()`/`act()` мост, `tools/playtest-drive.mjs` (Playwright играч), `tools/playtest-report.mjs` (дневник/таймлайн), `.planning/playtest/map.html` (инфографика). Пълен suite 209 файла / 1561 теста.
+- **Известни P2 (в ход):** Save & Exit без потвърждение, портретът не отваря екипировка, Act II преходът тръгва от грешен node, икономиката е ~4× по-богата от плана, XP gate мери грешни числа. Named босове (Grok'tar и др.) още липсват като юнити.
+**Следва:** двата P2 агента (UI + баланс) → merge → named босове → реален playtest.
+
 ## Handoff 2026-12-04 (трета част) — P1 поправки приложени
 Всички четири P1 от одита + P1-5 са поправени с отделни комити (push-нати в `main`):
 - `c0693cc` P1-3: 13-те `field-*` давача вече са в `act1-world`; gate + BFS тест.
