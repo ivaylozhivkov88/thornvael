@@ -86,6 +86,7 @@ import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { type CampaignRecord } from "./flow";
 import { ensureConnectedWorldExits } from "./connected-world";
+import { spawnTileForNode } from "./world-zones";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
@@ -456,8 +457,8 @@ if (campaignId && loadedMission) {
     missionError = (e as Error).message;
   }
 }
-/** Content lookups key on the campaign node id, because Act I shares one `act1-world` map. */
-const contentKey: string = campaignId ?? missionName ?? "";
+/** Content is keyed by campaign node when the page was opened for one; a world map name is shared by every node. */
+const contentKey = campaignId ?? missionName ?? "";
 const missionSeed =
   resumed?.save.state.seed ??
   (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
@@ -2481,18 +2482,18 @@ let telemetryBossMusic: string | null = null;
 let radioFoes0 = 0,
   radioHalf = false,
   radioLow = false;
-if (loadedMission && missionName && !isTownNode) {
+if (loadedMission && contentKey && !isTownNode) {
   achReset();
   bossEnraged = false;
   radioFoes0 = 0;
   radioHalf = false;
   radioLow = false;
 }
-if (loadedMission && missionName)
+if (loadedMission && contentKey)
   void missionRadio(contentKey, "start").then((l) => {
     if (l) setTimeout(() => toast(`Radio: ${l}`), 2500);
   });
-if (loadedMission && missionName)
+if (loadedMission && contentKey)
   void loadMissionHints(contentKey).then((h) => {
     if (h[0]) setTimeout(() => toast(h[0]), 6000);
     if (h[1]) setTimeout(() => toast(h[1]), 45000);
@@ -5447,35 +5448,45 @@ function startHero(): void {
       heroUi.refresh(true);
       updateStats();
     }
+    // A node starts at the door of its stitched-world zone (the town centre for a town node).
+    // Explicit ?spawnX/?spawnY still wins; a resumed save keeps the hero where it was saved.
+    let spawn: { x: number; y: number } | null = null;
     if (params.has("spawnX") && params.has("spawnY")) {
       const sx = Number.parseFloat(params.get("spawnX")!);
       const sy = Number.parseFloat(params.get("spawnY")!);
-      if (!Number.isNaN(sx) && !Number.isNaN(sy)) {
-        const hid = sim.hero?.id ?? 0;
-        sim.x[hid] = sim.tx[hid] = sim.cb.px[hid] = (sx + 0.5) * FP;
-        sim.y[hid] = sim.ty[hid] = sim.cb.py[hid] = (sy + 0.5) * FP;
-        let placed = 0;
-        for (let u = 0; u < sim.count; u++) {
-          if (
-            u === hid ||
-            sim.team[u] !== 0 ||
-            sim.hidden[u] ||
-            sim.cb.hp[u] <= 0
-          )
-            continue;
-          const a = (placed * 2.4) % (Math.PI * 2);
-          sim.x[u] =
-            sim.tx[u] =
-            sim.cb.px[u] =
-              sim.x[hid] + Math.round(Math.cos(a) * 1.2 * FP);
-          sim.y[u] =
-            sim.ty[u] =
-            sim.cb.py[u] =
-              sim.y[hid] + Math.round(Math.sin(a) * 1.2 * FP);
-          placed++;
-        }
-        renderer.centerOn(sx, sy);
+      if (!Number.isNaN(sx) && !Number.isNaN(sy)) spawn = { x: sx, y: sy };
+    } else if (!resumed && campaign && campaignId && loadedMission?.doc.zones?.length) {
+      try {
+        spawn = spawnTileForNode(loadedMission.doc, actOf(nodeOf(campaign, campaignId)), nodeOf(campaign, campaignId));
+      } catch {
+        // A node with no zone keeps the map's own hero position.
       }
+    }
+    if (spawn) {
+      const hid = sim.hero?.id ?? 0;
+      sim.x[hid] = sim.tx[hid] = sim.cb.px[hid] = (spawn.x + 0.5) * FP;
+      sim.y[hid] = sim.ty[hid] = sim.cb.py[hid] = (spawn.y + 0.5) * FP;
+      let placed = 0;
+      for (let u = 0; u < sim.count; u++) {
+        if (
+          u === hid ||
+          sim.team[u] !== 0 ||
+          sim.hidden[u] ||
+          sim.cb.hp[u] <= 0
+        )
+          continue;
+        const a = (placed * 2.4) % (Math.PI * 2);
+        sim.x[u] =
+          sim.tx[u] =
+          sim.cb.px[u] =
+            sim.x[hid] + Math.round(Math.cos(a) * 1.2 * FP);
+        sim.y[u] =
+          sim.ty[u] =
+          sim.cb.py[u] =
+            sim.y[hid] + Math.round(Math.sin(a) * 1.2 * FP);
+        placed++;
+      }
+      renderer.centerOn(spawn.x, spawn.y);
     }
     if (isTownNode && (params.has("tpReturn") || crec.progress.townPortal)) {
       toast(

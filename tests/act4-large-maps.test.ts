@@ -1,61 +1,79 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { loadDoc, migrate, validate, type MapDoc } from '../src/mapdoc';
+import { loadDoc, type MapDoc, migrate, validate } from '../src/mapdoc';
 import { createMission } from '../src/mission';
 import { chunkSizeForMap, neededChunkCoords } from '../src/render/chunk-cache';
 import { createHero } from '../src/sim/hero';
+import { zoneOf } from '../src/world-zones';
 
-const ACT4_256_FILES = [
-  'm36-heartland-march-256.map.json',
-  'm37-shattered-beacons-256.map.json',
-  'm38-besieged-wall-256.map.json',
-  'm39-flight-of-malrik-256.map.json',
-  'm40-twofold-assault-256.map.json',
-  'm41-gauntlet-of-iron-256.map.json',
-  'm42-outer-rampart-256.map.json',
-  'm43-three-roads-siege-256.map.json',
-  'm44-threshold-choice-256.map.json',
-  'm45-crown-of-order-256.map.json',
-  'm46-ember-reckoning-256.map.json',
-] as const;
+// Act IV no longer ships per-mission maps: every m36..m46 node is a zone of act4-world.
+const ACT4_ZONES = ['m36', 'm37', 'm38', 'm39', 'm40', 'm41', 'm42', 'm43', 'm44', 'm45', 'm46'] as const;
 
-describe('Act IV 256x256 generated maps', () => {
-  it.each(ACT4_256_FILES)('%s validates, loads cleanly, and keeps all units passable', (file) => {
-    const raw = JSON.parse(
-      readFileSync(resolve(__dirname, '..', 'src', 'missions', file), 'utf8'),
-    ) as MapDoc;
+const raw = JSON.parse(
+  readFileSync(resolve(__dirname, '..', 'src', 'worlds', 'act4-world.map.json'), 'utf8'),
+) as MapDoc;
 
-    expect(raw.w).toBe(256);
-    expect(raw.h).toBe(256);
+/** Zones are chained door-to-door; a zone reaches town when following doors leads there. */
+function reachesTown(zones: NonNullable<MapDoc['zones']>, startId: string): boolean {
+  const byId = new Map(zones.map((z) => [z.id, z] as const));
+  const seen = new Set([startId]);
+  const queue = [startId];
+  for (let i = 0; i < queue.length; i++) {
+    for (const door of byId.get(queue[i])?.doors ?? []) {
+      if (door.to === 'town') return true;
+      if (byId.has(door.to) && !seen.has(door.to)) {
+        seen.add(door.to);
+        queue.push(door.to);
+      }
+    }
+  }
+  return false;
+}
 
+describe('Act IV zones on the stitched act4-world map', () => {
+  it('validates, loads, and streams the one act map in bounded chunks', () => {
     const doc = migrate(raw);
     expect(validate(doc)).toEqual([]);
-
     const loaded = loadDoc(raw);
-    expect(loaded.map.w).toBe(256);
-    expect(loaded.map.h).toBe(256);
-
-    for (const u of doc.units) {
-      expect(loaded.map.blocked[u.y * loaded.map.w + u.x], `Unit blocked at (${u.x},${u.y})`).toBe(0);
-    }
+    expect(loaded.map.w).toBe(doc.w);
+    expect(loaded.map.h).toBe(doc.h);
+    expect(doc.units.filter((u) => !u.dormant).length).toBeLessThanOrEqual(300);
 
     const acts = (doc.triggers ?? []).flatMap((t) => t.acts ?? []);
     expect(acts.some((a) => a.k === 'win')).toBe(true);
     expect(acts.some((a) => a.k === 'lose')).toBe(true);
 
-    // Chunk streaming check: 256x256 streams in 32x32 chunks, bounded to <= 24 around camera
-    const chunk = chunkSizeForMap(256, 256);
+    const chunk = chunkSizeForMap(doc.w, doc.h);
     expect(chunk).toBe(32);
-    const ring = neededChunkCoords(256, 256, { x0: 0, y0: 0, x1: 24, y1: 16 }, chunk, 24);
+    const ring = neededChunkCoords(doc.w, doc.h, { x0: 0, y0: 0, x1: 24, y1: 16 }, chunk, 24);
     expect(ring.length).toBeLessThanOrEqual(24);
     expect(ring.length).toBeGreaterThan(0);
+  });
 
-    const game = createMission(loaded, 1);
-    createHero(game.sim, 0, 0, false, 1);
-    for (let t = 0; t < 5; t++) {
-      game.sim.step(game.ai.commands(game.sim));
+  it.each(ACT4_ZONES)('%s exists as a zone, keeps its units passable, and links back to town', (zoneId) => {
+    const doc = migrate(raw);
+    const zone = zoneOf(doc, zoneId);
+    const loaded = loadDoc(raw);
+    expect(zone.x + zone.w).toBeLessThanOrEqual(loaded.map.w);
+    expect(zone.y + zone.h).toBeLessThanOrEqual(loaded.map.h);
+    expect((zone.doors ?? []).length, `${zoneId} doors`).toBeGreaterThan(0);
+    expect(reachesTown(doc.zones ?? [], zoneId), `${zoneId} reaches town`).toBe(true);
+
+    const inZone = doc.units.filter(
+      (u) => u.x >= zone.x && u.x < zone.x + zone.w && u.y >= zone.y && u.y < zone.y + zone.h,
+    );
+    expect(inZone.length, `${zoneId} units`).toBeGreaterThan(0);
+    for (const u of inZone) {
+      expect(loaded.map.blocked[u.y * loaded.map.w + u.x], `${zoneId} unit blocked at (${u.x},${u.y})`).toBe(0);
+      if (u.team !== 0) expect(u.group, `${zoneId} unit group`).toBe(zone.group);
     }
+  });
+
+  it('steps the act map deterministically without touching a per-mission file', () => {
+    const game = createMission(loadDoc(raw), 1);
+    createHero(game.sim, 0, 0, false, 1);
+    for (let t = 0; t < 5; t++) game.sim.step(game.ai.commands(game.sim));
     expect(game.sim.tick).toBe(5);
   });
 });

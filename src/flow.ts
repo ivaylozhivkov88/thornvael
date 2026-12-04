@@ -39,11 +39,11 @@ export function parseRecord(raw: unknown): CampaignRecord | null {
 }
 
 /**
- * Act I plays as ONE continuous world (`act1-world`): every node, town included, resolves there.
- * `thornwick-market` and the `m01…m11` maps are authoring sources only and are never loaded for an
- * Act I node at runtime. Later acts keep their per-node maps.
+ * Act I plays on ONE continuous world (`act1-world`): every node, town included, resolves there.
+ * Acts II-IV play on their own stitched world (`act2-world` …), never on a per-mission map.
+ * The `src/missions/*.map.json` files are authoring sources only and are not loaded at runtime.
  */
-export const worldMapOf = (n: CampaignNode): string => (actOf(n) === 1 ? 'act1-world' : n.map);
+export const worldMapOf = (n: CampaignNode): string => `act${actOf(n)}-world`;
 
 /** Tile the hero must start on for the Act I town node: inside the Thornwick region of `act1-world`. */
 export const ACT1_TOWN_SPAWN = { x: 14, y: 14 } as const;

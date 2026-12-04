@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BUILT_IN, missionFromName } from '../src/mission';
 import { BUILT_IN_NAMES, createMission, loadMissionByName } from '../src/mission-runtime';
-import { LruVramManager, estimateTextureBytes } from '../src/render/vram-manager';
+import { estimateTextureBytes, LruVramManager } from '../src/render/vram-manager';
 
 describe('Phase B1: dynamic mission code-splitting parity', () => {
   it('matches legacy BUILT_IN keys exactly and excludes internal opening slice from BUILT_IN_NAMES', () => {
@@ -11,8 +11,20 @@ describe('Phase B1: dynamic mission code-splitting parity', () => {
     expect(BUILT_IN_NAMES.has('kids-paradise-opening')).toBe(false);
   });
 
-  it('dynamically loads representative campaign acts, bosses, skirmish maps, and produces identical sim state', async () => {
-    const samples = ['ford', 'm14-128', 'm25-192', 'm36-256', 'ossuary', 'skirmish-twin-fords', 'kids-paradise-opening'];
+  // Acts II-IV keys now resolve to one large stitched world per act, so building all seven sample
+  // sims takes far longer than the 5 s default.
+  it('dynamically loads representative campaign acts, bosses, skirmish maps, and produces identical sim state', {
+    timeout: 120_000,
+  }, async () => {
+    const samples = [
+      'ford',
+      'm14-128',
+      'm25-192',
+      'm36-256',
+      'ossuary',
+      'skirmish-twin-fords',
+      'kids-paradise-opening',
+    ];
     for (const key of samples) {
       const loadedAsync = await loadMissionByName(key);
       const loadedSync = missionFromName(key);
