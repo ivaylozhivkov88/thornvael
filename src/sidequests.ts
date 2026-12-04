@@ -146,6 +146,8 @@ export interface AdvanceStepResult {
   completedQuest: boolean;
   stepId: string | null;
   grantedReward: GrantedStepReward | null;
+  /** The quest this step belongs to (set by `advanceQuestStep`). */
+  questId?: string;
 }
 
 export interface QuestRuntimeState {
@@ -217,20 +219,21 @@ export function advanceQuestStep(
       completedQuest: prog?.completed ?? false,
       stepId: prog?.currentStepId ?? null,
       grantedReward: null,
+      questId,
     };
   }
 
   const step = Array.isArray(def.steps) ? def.steps.find((s) => s.id === prog.currentStepId) : undefined;
   if (!step) {
-    return { advanced: false, completedQuest: false, stepId: prog.currentStepId, grantedReward: null };
+    return { advanced: false, completedQuest: false, stepId: prog.currentStepId, grantedReward: null, questId };
   }
 
   if (step.trigger.type !== event.type || step.trigger.ref !== event.ref) {
-    return { advanced: false, completedQuest: false, stepId: step.id, grantedReward: null };
+    return { advanced: false, completedQuest: false, stepId: step.id, grantedReward: null, questId };
   }
 
   if (step.trigger.requires_step && !prog.completedStepIds.includes(step.trigger.requires_step)) {
-    return { advanced: false, completedQuest: false, stepId: step.id, grantedReward: null };
+    return { advanced: false, completedQuest: false, stepId: step.id, grantedReward: null, questId };
   }
 
   const requiredCount = step.count ?? 1;
@@ -239,7 +242,7 @@ export function advanceQuestStep(
     const nextCount = (prog.stepCounts[step.id] ?? 0) + inc;
     prog.stepCounts[step.id] = nextCount;
     if (nextCount < requiredCount) {
-      return { advanced: false, completedQuest: false, stepId: step.id, grantedReward: null };
+      return { advanced: false, completedQuest: false, stepId: step.id, grantedReward: null, questId };
     }
   }
 
@@ -282,6 +285,7 @@ export function advanceQuestStep(
     completedQuest: prog.completed,
     stepId: step.id,
     grantedReward,
+    questId,
   };
 }
 

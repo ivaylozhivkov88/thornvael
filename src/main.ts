@@ -179,6 +179,15 @@ import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, Tk, maskHas } from "./sim/spelldata";
 import { validTarget } from "./sim/spells";
 import { installDebugBridge } from "./debug-bridge";
+import {
+  botInput,
+  buildSnapshot,
+  applyAct,
+  installPlaytestBridge,
+  type BotInput,
+  type PlaytestSnapshot,
+} from "./playtest/bridge";
+import { telemetry } from "./playtest/telemetry";
 import type { VictoryScreenContext } from "./victory-screen";
 import {
   FP,
@@ -2462,6 +2471,7 @@ const missionContent = loadedMission
   : null;
 let lastBossLineAt = 0,
   bossEnraged = false;
+let telemetryBossMusic: string | null = null;
 let radioFoes0 = 0,
   radioHalf = false,
   radioLow = false;
@@ -2523,13 +2533,18 @@ const townUi = new TownUi({
     if (!bookEl.hidden) closeBook();
     if (heroUi.isOpen) heroUi.close();
   },
-  onShopEnter: playShopEntry,
+  onShopEnter: () => {
+    playShopEntry();
+    if (telemetry.enabled)
+      telemetry.event("shop_open", { zone: sim.towns[0]?.def.name });
+  },
   onShopLeave: cancelShopEntry,
   completedMissions: () => crec?.progress.completed ?? [],
   hubId: () => (isTownNode ? (campaignId ?? undefined) : undefined),
   dialogueFlags: () => crec?.progress.flags ?? {},
   grantDialogueFlag: (flag) => {
     if (!crec) return;
+    if (telemetry.enabled) telemetry.event("flag", { detail: flag });
     crec.progress = setFlag(crec.progress, flag, true);
     void saveRecord();
   },
@@ -2594,6 +2609,14 @@ function refreshMarks(): void {
 }
 
 function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
+  if (telemetry.enabled) {
+    const hasOptions = Boolean(talk.options && talk.options.length > 0);
+    telemetry.event(hasOptions ? "quest_offer" : "quest_step", {
+      npc: npcId,
+      quest: talk.questId,
+      detail: talk.title,
+    });
+  }
   let gold = 0;
   let xp = 0;
   for (const r of talk.rewards) {
@@ -2614,6 +2637,15 @@ function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
     btn.textContent = label;
     btn.onclick = () => {
       const next = steppedQuests.choose(talk.questId, npcId, i);
+      if (telemetry.enabled) {
+        const done =
+          steppedQuests.getState().quests[talk.questId]?.completed === true;
+        telemetry.event(done ? "quest_complete" : "quest_step", {
+          npc: npcId,
+          quest: talk.questId,
+          detail: label,
+        });
+      }
       if (next) showQuestTalk(npcId, name, next);
     };
     $("panel-choices").append(btn);
@@ -2627,6 +2659,15 @@ function arrive(town: number, role: number, npc: number): boolean {
   if (npc >= 0) {
     const n = t.def.npcs![npc];
     if (!heroNear(n.x + 0.5, n.y + 0.5, TALK_REACH)) return false;
+    if (telemetry.enabled) {
+      telemetry.event("talk", {
+        npc: n.id,
+        zone: sim.towns[town]?.def.name,
+        detail: n.name,
+        x: n.x + 0.5,
+        y: n.y + 0.5,
+      });
+    }
     $("toast").hidden = true;
     const quest = n.id ? steppedQuests.talk(n.id, npcName) : null;
     if (quest) {
@@ -3151,6 +3192,7 @@ function autosave(): void {
   )
     return;
   lastAutosave = sim.tick;
+  if (telemetry.enabled) telemetry.event("save", { detail: "autosave" });
   void saveUi.autosave();
 }
 setInterval(() => {
@@ -3199,6 +3241,9 @@ function heroEvents(startIdx: number): void {
       toast(
         `${verbs[e.el]}: ${e.el === 3 && d.spell >= 0 ? SPELLS[d.spell].name : d.name}`,
       );
+      if (telemetry.enabled && (e.el === 0 || e.el === 1)) {
+        telemetry.event(e.el === 0 ? "loot" : "equip", { detail: d.name });
+      }
       if (e.el === 0 && d.rarity !== "normal" && d.rarity !== "magic") {
         const rb = heroBark("loot_rare", 8000);
         if (rb) setTimeout(() => toast(`"${rb}"`), 1200);
@@ -3657,6 +3702,13 @@ function updateMusic(now: number): void {
     }
   }
   setSpecialMusic(boss);
+  if (telemetry.enabled && boss !== telemetryBossMusic) {
+    telemetry.event(boss ? "boss_start" : "boss_end", {
+      detail: boss ?? telemetryBossMusic ?? undefined,
+      zone: loadedMission?.doc.name,
+    });
+    telemetryBossMusic = boss;
+  }
   if (boss) return;
   let mode: MusicMode;
   if (townUi.open || isTownNode) {
@@ -3845,6 +3897,22 @@ function persistChar(
 }
 
 function finish(kind: "win" | "lose", text?: string): void {
+  if (telemetry.enabled) {
+    if (kind === "lose") {
+      telemetry.event("hero_down", {
+        zone: loadedMission?.doc.name,
+        x: sim.hero ? sim.x[sim.hero.id] / FP : undefined,
+        y: sim.hero ? sim.y[sim.hero.id] / FP : undefined,
+        detail: text,
+      });
+    } else {
+      telemetry.event("act_transition", {
+        zone: campaignId ?? undefined,
+        value: campaign && campaignId ? actOf(nodeOf(campaign, campaignId)) : 1,
+        detail: `win:${missionName ?? "skirmish"}`,
+      });
+    }
+  }
   if (!crec) void persistChar(true);
   outcome = kind;
   arm(null);
@@ -3897,6 +3965,119 @@ function isAnyModalOpen(): boolean {
   );
 }
 
+/** A `prompt` title for the playtest snapshot, cheap enough to read every 100 ms. */
+function playtestPromptTitle(): string | undefined {
+  if (missionUi?.isDialogueOpen()) {
+    const name = document.querySelector<HTMLElement>(
+      ".gothic-dialogue-frame .gothic-name, .gothic-dialogue-frame h3",
+    )?.textContent;
+    return name?.trim() || "dialogue";
+  }
+  if (!$("panel").hidden) return $("panel-title").textContent ?? "panel";
+  if (townUi.open) return "town";
+  if (heroUi.isOpen) return "hero";
+  if (saveUi.open) return "saves";
+  return undefined;
+}
+
+/** Read-only view of the game for the scripted player. */
+function readPlaytestSnapshot(): PlaytestSnapshot {
+  const hero = sim.hero;
+  const belt = hero ? getBeltPotions() : null;
+  const enemies: Array<{ x: number; y: number; hp: number; family: string }> =
+    [];
+  if (hero) {
+    for (let i = 0; i < sim.count; i++) {
+      if (
+        i === hero.id ||
+        sim.team[i] === 0 ||
+        sim.cb.hp[i] <= 0 ||
+        sim.hidden[i]
+      )
+        continue;
+      enemies.push({
+        x: sim.x[i] / FP,
+        y: sim.y[i] / FP,
+        hp: sim.cb.hp[i],
+        family: sim.cb.family[i] || "",
+      });
+    }
+  }
+  const zoneId = currentZoneId();
+  const zoneName =
+    loadedMission?.doc.zones?.find((z) => z.id === zoneId)?.name ??
+    loadedMission?.doc.name ??
+    null;
+  let scene = "world";
+  if (outcome) scene = outcome;
+  else if (missionUi?.isDialogueOpen()) scene = "dialogue";
+  else if (missionUi?.isJournalOpen()) scene = "journal";
+  else if (townUi.open) scene = "town";
+  else if (heroUi.isOpen) scene = "hero";
+  else if (saveUi.open) scene = "saves";
+  return buildSnapshot({
+    hero: hero
+      ? {
+          x: sim.x[hero.id] / FP,
+          y: sim.y[hero.id] / FP,
+          hp: sim.cb.hp[hero.id],
+          maxHp: sim.cb.hpMax[hero.id],
+          mana: Math.round(sim.cb.mana[hero.id] ?? 0),
+          level: hero.level ?? 1,
+          xp: Math.round(hero.xp ?? 0),
+          gold: Math.round(sim.cb.gold[0] ?? 0),
+          potions: belt?.heal.count ?? 0,
+        }
+      : null,
+    zone: zoneId && zoneName ? { id: zoneId, name: zoneName } : null,
+    scene,
+    enemies,
+    prompt: {
+      open: isAnyModalOpen(),
+      ...(playtestPromptTitle() ? { title: playtestPromptTitle() } : {}),
+    },
+  });
+}
+
+/** The `interact` bit: confirm what is open, else talk/enter the nearest town thing. */
+function playtestInteract(): void {
+  if (missionUi?.isDialogueOpen()) {
+    missionUi.advanceDialogue();
+    return;
+  }
+  const choices =
+    $("panel-choices").querySelectorAll<HTMLButtonElement>("button");
+  if (choices.length > 0) {
+    choices[0].click();
+    return;
+  }
+  if (!$("panel").hidden) {
+    ($("panel-close") as HTMLButtonElement).click();
+    return;
+  }
+  if (townUi.open) {
+    townUi.close();
+    return;
+  }
+  if (!heroPresent || !alive(0) || sim.towns.length === 0) return;
+  const hx = Math.floor(sim.x[0] / FP);
+  const hy = Math.floor(sim.y[0] / FP);
+  for (const [ti, t] of sim.towns.entries()) {
+    const npc = (t.def.npcs ?? []).findIndex(
+      (n) =>
+        Math.abs(hx - n.x) <= TALK_REACH && Math.abs(hy - n.y) <= TALK_REACH,
+    );
+    if (npc >= 0 && arrive(ti, -1, npc)) return;
+    const role = t.centre.findIndex(
+      (c) =>
+        c !== null && Math.abs(hx - c[0]) <= 4.5 && Math.abs(hy - c[1]) <= 4.5,
+    );
+    if (role >= 0 && arrive(ti, role, -1)) return;
+  }
+}
+
+let botInteractLatch = false;
+
 /** Shared by the real-time loop and bounded paused-only browser diagnostics. */
 function advanceStep(): void {
   prevX.set(sim.x);
@@ -3920,22 +4101,26 @@ function advanceStep(): void {
         heldMoveKeys.has("KeyD") ||
         heldMoveKeys.has("d") ||
         heldMoveKeys.has("ArrowRight") ||
-        heldMoveKeys.has("arrowright");
+        heldMoveKeys.has("arrowright") ||
+        botInput.right;
       const heldA =
         heldMoveKeys.has("KeyA") ||
         heldMoveKeys.has("a") ||
         heldMoveKeys.has("ArrowLeft") ||
-        heldMoveKeys.has("arrowleft");
+        heldMoveKeys.has("arrowleft") ||
+        botInput.left;
       const heldS =
         heldMoveKeys.has("KeyS") ||
         heldMoveKeys.has("s") ||
         heldMoveKeys.has("ArrowDown") ||
-        heldMoveKeys.has("arrowdown");
+        heldMoveKeys.has("arrowdown") ||
+        botInput.down;
       const heldW =
         heldMoveKeys.has("KeyW") ||
         heldMoveKeys.has("w") ||
         heldMoveKeys.has("ArrowUp") ||
-        heldMoveKeys.has("arrowup");
+        heldMoveKeys.has("arrowup") ||
+        botInput.up;
       const dx = (heldD ? 1 : 0) - (heldA ? 1 : 0);
       const dy = (heldS ? 1 : 0) - (heldW ? 1 : 0);
       if (dx !== 0 || dy !== 0) {
@@ -3951,6 +4136,40 @@ function advanceStep(): void {
         commands.push({ type: "move", ids: [0], x: targetX, y: targetY });
       }
     }
+  }
+
+  // Scripted playtest player: attack the nearest foe in reach, and edge-trigger interact.
+  if (botInput.attack && heroPresent && alive(0) && sim.hero) {
+    const lead = sim.hero.id;
+    if (sim.cb.cd[lead] === 0) {
+      let best = -1;
+      let bestD = 8 * 8;
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.team[i] === 0 || sim.cb.hp[i] <= 0 || sim.hidden[i]) continue;
+        const dx = (sim.x[i] - sim.x[lead]) / FP;
+        const dy = (sim.y[i] - sim.y[lead]) / FP;
+        const d = dx * dx + dy * dy;
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      }
+      if (best >= 0)
+        commands.push({
+          type: "order",
+          order: "attack",
+          ids: [lead],
+          target: best,
+        });
+    }
+  }
+  if (botInput.interact) {
+    if (!botInteractLatch) {
+      botInteractLatch = true;
+      playtestInteract();
+    }
+  } else {
+    botInteractLatch = false;
   }
 
   // Gamepad Analog Movement (fixed-tick simulation loop)
@@ -4346,8 +4565,32 @@ const announceZone = zoneAnnouncer(
   loadedMission?.doc.text ?? {},
 );
 let lastZoneCheck = 0;
+let telemetryInTown = false;
+let lastPlaytestAt = 0;
+let lastPlaytestGold = 0;
+let lastPlaytestXp = 0;
+let lastPlaytestLevel = 0;
+let lastCutsceneMsgs = 0;
+function currentZoneId(): string | undefined {
+  const zones = loadedMission?.doc.zones;
+  if (!zones?.length || !sim.hero) return undefined;
+  const x = Math.floor(sim.x[sim.hero.id] / FP);
+  const y = Math.floor(sim.y[sim.hero.id] / FP);
+  return zones.find(
+    (z) => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h,
+  )?.id;
+}
 let zoneBannerTimer = 0;
 function showZoneBanner({ name, lore }: ZoneArrival): void {
+  if (telemetry.enabled && heroPresent && sim.hero) {
+    const known = loadedMission?.doc.zones?.find((z) => z.name === name);
+    telemetry.event("zone_enter", {
+      zone: known?.id ?? name,
+      x: sim.x[sim.hero.id] / FP,
+      y: sim.y[sim.hero.id] / FP,
+      detail: name,
+    });
+  }
   let box = document.getElementById("zone-banner");
   if (!box) {
     box = document.createElement("div");
@@ -4418,6 +4661,14 @@ function questKills(): void {
     else if (!steppedDeadUnits.has(i)) {
       steppedDeadUnits.add(i);
       const fam = sim.cb.family[i];
+      if (telemetry.enabled) {
+        telemetry.event("kill", {
+          family: fam || undefined,
+          value: sim.cb.tier[i],
+          x: sim.x[i] / FP,
+          y: sim.y[i] / FP,
+        });
+      }
       if (steppedSeeded && fam) {
         const res = steppedQuests.onFoeKilled(fam);
         if (res.length > 0) {
@@ -4438,6 +4689,15 @@ function questKills(): void {
     }
   }
   if (stepResults.length > 0) grantSteppedQuestRewards(sim, stepResults, toast);
+  if (telemetry.enabled) {
+    for (const res of stepResults) {
+      telemetry.event(res.completedQuest ? "quest_complete" : "quest_step", {
+        quest: res.questId,
+        detail: res.stepId ?? undefined,
+        value: res.grantedReward?.gold ?? 0,
+      });
+    }
+  }
   if (changed) refreshMarks();
   syncClearedZones();
 }
@@ -4479,6 +4739,13 @@ function syncClearedZones(): void {
   const node = nodeOf(campaign, res.progress.node);
   const { done, total } = actProgress(campaign, res.progress, actOf(node));
   toast(`Zone secured: ${node.title} (${done}/${total})`);
+  if (telemetry.enabled) {
+    telemetry.event("zone_clear", {
+      zone: node.id,
+      value: done,
+      detail: `${node.title} (${done}/${total})`,
+    });
+  }
   void saveRecord();
 }
 
@@ -4583,6 +4850,55 @@ function checkEscortSafety(): void {
 }
 function frame(): void {
   const now = performance.now();
+  if (telemetry.enabled) {
+    const inside = sim.town.inside >= 0;
+    if (inside !== telemetryInTown) {
+      telemetryInTown = inside;
+      telemetry.event(inside ? "town_enter" : "town_leave", {
+        zone: sim.towns[0]?.def.name ?? "town",
+        value: inside ? sim.town.inside : undefined,
+        x: sim.hero ? sim.x[sim.hero.id] / FP : undefined,
+        y: sim.hero ? sim.y[sim.hero.id] / FP : undefined,
+      });
+    }
+    if (now - lastPlaytestAt >= 1000) {
+      lastPlaytestAt = now;
+      const hero = sim.hero;
+      if (hero && heroPresent && alive(0)) {
+        telemetry.position(
+          sim.x[hero.id] / FP,
+          sim.y[hero.id] / FP,
+          currentZoneId(),
+        );
+        const gold = sim.cb.gold[0] ?? 0;
+        if (gold !== lastPlaytestGold) {
+          telemetry.event("gold", {
+            value: gold - lastPlaytestGold,
+            detail: `balance=${gold}`,
+          });
+          lastPlaytestGold = gold;
+        }
+        const level = hero.level ?? 1;
+        const xp = hero.xp ?? 0;
+        if (level !== lastPlaytestLevel) {
+          telemetry.event("level_up", { value: level, detail: `xp=${xp}` });
+          lastPlaytestLevel = level;
+        } else if (xp !== lastPlaytestXp) {
+          telemetry.event("xp", { value: xp - lastPlaytestXp });
+        }
+        lastPlaytestXp = xp;
+      }
+      const msgs = sim.script?.st.msgs.length ?? 0;
+      if (msgs > lastCutsceneMsgs) {
+        telemetry.event("cutscene", {
+          value: msgs,
+          zone: loadedMission?.doc.name,
+          detail: `line=${msgs}`,
+        });
+      }
+      lastCutsceneMsgs = msgs;
+    }
+  }
   if (
     loadedMission?.doc.regions?.length &&
     heroPresent &&
@@ -5077,6 +5393,13 @@ tipOn($("btn-hero"), S.tips["btn-hero"]);
 function startHero(): void {
   const begin = (cls: number, female: boolean, diff: number): void => {
     createHero(sim, 0, cls, female, diff);
+    if (telemetry.enabled) {
+      telemetry.event("session_start", {
+        value: diff,
+        detail: `class=${cls},gender=${female ? "f" : "m"},difficulty=${diff}`,
+        zone: loadedMission?.doc.name ?? "unknown",
+      });
+    }
     const dl = difficultyLine("on_select", diff);
     if (dl) toast(dl);
     if (params.has("gold")) {
@@ -5204,6 +5527,11 @@ void renderer
     if (missionError) toast(`${S.mission.loadFailed} ${missionError}`);
     refreshMarks();
     if (resumed) {
+      if (telemetry.enabled)
+        telemetry.event("load", {
+          zone: campaignId ?? undefined,
+          detail: loadId ?? "auto",
+        });
       // Back exactly where the save was taken: no briefing, no hero creation, the same view.
       const ui = resumed.save.state.ui;
       if (sim.town.inside >= 0)
@@ -5358,6 +5686,13 @@ void renderer
     if (loadingScreen) loadingScreen.showError(msg);
     else toast(`${S.mission.loadFailed} ${msg}`);
   });
+
+if (telemetry.enabled) {
+  installPlaytestBridge(
+    readPlaytestSnapshot,
+    (keys: Partial<BotInput> | undefined) => applyAct(keys),
+  );
+}
 
 // HUD: keep --hud-top just under the (possibly wrapped) top bar and --minimap-bottom under the minimap so quest tracker, objectives, minimap and #btn-alt never overlap.
 {
