@@ -50,7 +50,8 @@ function parseArgs(argv) {
     const arg = argv[i];
     const next = () => argv[++i];
     if (arg === "--url") out.url = String(next());
-    else if (arg === "--minutes") out.minutes = Math.max(0.2, Number(next()) || 15);
+    else if (arg === "--minutes")
+      out.minutes = Math.max(0.2, Number(next()) || 15);
     else if (arg === "--out") out.out = resolve(String(next()));
     else if (arg === "--headful") out.headful = true;
     else if (arg === "--debug") out.debug = true;
@@ -68,8 +69,14 @@ function readJson(rel, fallback) {
   }
 }
 
-const world = readJson("src/worlds/act1-world.map.json", { zones: [], towns: [] });
-const campaign = readJson("public/data/campaign.json", { nodes: [], start: "" });
+const world = readJson("src/worlds/act1-world.map.json", {
+  zones: [],
+  towns: [],
+});
+const campaign = readJson("public/data/campaign.json", {
+  nodes: [],
+  start: "",
+});
 const quests = [
   ...readJson("public/data/content/side-quests.json", []),
   ...readJson("public/data/content/side-quests-2.json", []),
@@ -92,7 +99,8 @@ const townNpcs = {};
 const townCentre = {};
 for (const town of world.towns ?? []) {
   for (const npc of town.npcs ?? []) {
-    if (npc.id) townNpcs[npc.id] = { x: npc.x + 0.5, y: npc.y + 0.5, name: npc.name };
+    if (npc.id)
+      townNpcs[npc.id] = { x: npc.x + 0.5, y: npc.y + 0.5, name: npc.name };
   }
   townCentre[town.name] = town;
 }
@@ -104,11 +112,14 @@ const SHOP_SPOTS = [
   { x: 20.5, y: 5.5 },
 ];
 const nearestShopSpot = (hero) =>
-  SHOP_SPOTS.reduce((best, spot) => {
-    const d = Math.hypot(spot.x - hero.x, spot.y - hero.y);
-    return d < best.d ? { ...spot, d } : best;
-  }, { ...SHOP_SPOTS[0], d: Number.POSITIVE_INFINITY });
-const atShopCounter = (hero) => nearestShopSpot(hero).d < 2.2;
+  SHOP_SPOTS.reduce(
+    (best, spot) => {
+      const d = Math.hypot(spot.x - hero.x, spot.y - hero.y);
+      return d < best.d ? { ...spot, d } : best;
+    },
+    { ...SHOP_SPOTS[0], d: Number.POSITIVE_INFINITY },
+  );
+
 const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
 
 // Static pack coordinates from the shipped map: a walkthrough the player could
@@ -224,7 +235,9 @@ async function startCampaign(page, base, log) {
   // First run: name view. Later runs: hero list with its own Create button.
   for (let i = 0; i < 12; i++) {
     if (await page.locator("input.sh-input").count()) break;
-    if (await click(page, page.getByRole("button", { name: /create new hero/i }))) {
+    if (
+      await click(page, page.getByRole("button", { name: /create new hero/i }))
+    ) {
       await page.waitForTimeout(900);
       continue;
     }
@@ -243,14 +256,17 @@ async function startCampaign(page, base, log) {
     await page.waitForTimeout(500);
   }
   const started = await click(page, begin, 5000);
-  if (!started) log("  ⚠ BEGIN CAMPAIGN not found; continuing on the current page");
+  if (!started)
+    log("  ⚠ BEGIN CAMPAIGN not found; continuing on the current page");
 
   // The intro slideshow runs before the mission URL appears. Skip it the way a
   // player can, then wait for the real navigation.
   const deadline = Date.now() + 45_000;
   while (Date.now() < deadline) {
     if (/[?&]mission=/.test(page.url())) break;
-    if (!(await click(page, page.getByRole("button", { name: /skip/i }), 1200))) {
+    if (
+      !(await click(page, page.getByRole("button", { name: /skip/i }), 1200))
+    ) {
       await page.keyboard.press("Escape").catch(() => {});
     }
     await page.waitForTimeout(900);
@@ -263,7 +279,10 @@ async function startCampaign(page, base, log) {
   if (!/[?&]playtest=1/.test(page.url())) {
     const url = new URL(page.url());
     url.searchParams.set("playtest", "1");
-    await page.goto(url.toString(), { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.goto(url.toString(), {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
   }
   await page.waitForTimeout(2500);
 
@@ -273,8 +292,11 @@ async function startCampaign(page, base, log) {
   let introClicks = 0;
   for (let i = 0; i < 90; i++) {
     const snap = await readSnapshot(page);
-    const next = page.getByRole("button", { name: /^(next|continue|begin|advance)/i }).first();
-    const nextVisible = (await next.count()) > 0 && (await next.isVisible().catch(() => false));
+    const next = page
+      .getByRole("button", { name: /^(next|continue|begin|advance)/i })
+      .first();
+    const nextVisible =
+      (await next.count()) > 0 && (await next.isVisible().catch(() => false));
     if (snap?.hero && !nextVisible) return true;
     if (nextVisible) {
       await next.click({ timeout: 1200 }).catch(() => {});
@@ -283,10 +305,14 @@ async function startCampaign(page, base, log) {
       await page.keyboard.press("Space").catch(() => {});
     }
     if (introClicks > 0 && introClicks % 10 === 0 && i % 10 === 0) {
-      const buttons = await page.locator("button:visible").evaluateAll((els) =>
-        els.map((e) => (e.textContent || "").trim().slice(0, 24)),
+      const buttons = await page
+        .locator("button:visible")
+        .evaluateAll((els) =>
+          els.map((e) => (e.textContent || "").trim().slice(0, 24)),
+        );
+      log(
+        `  intro ${introClicks}: ${page.url().slice(0, 110)} buttons=${JSON.stringify(buttons.slice(-4))}`,
       );
-      log(`  intro ${introClicks}: ${page.url().slice(0, 110)} buttons=${JSON.stringify(buttons.slice(-4))}`);
     }
     await page.waitForTimeout(350);
   }
@@ -306,7 +332,7 @@ async function startCampaign(page, base, log) {
  * NPC is within talk reach. Returns how many draughts the hero actually gained.
  */
 async function restock(page, log) {
-  let before = await readSnapshot(page);
+  const before = await readSnapshot(page);
   if (!before?.hero || (before.hero.gold ?? 0) < 40) return 0;
   const goldBefore = before.hero.gold ?? 0;
   const potionsBefore = before.hero.potions ?? 0;
@@ -316,7 +342,11 @@ async function restock(page, log) {
   for (const spot of spots) {
     await moveTo(page, spot.x, spot.y);
     await sleep(1400);
-    for (let i = 0; i < 8 && !(await panel.isVisible().catch(() => false)); i++) {
+    for (
+      let i = 0;
+      i < 8 && !(await panel.isVisible().catch(() => false));
+      i++
+    ) {
       await act(page, { interact: true });
       await sleep(450);
       await act(page, {});
@@ -329,7 +359,9 @@ async function restock(page, log) {
     return 0;
   }
 
-  const draught = panel.getByRole("button", { name: /healing draught/i }).first();
+  const draught = panel
+    .getByRole("button", { name: /healing draught/i })
+    .first();
   let picked = 0;
   for (let i = 0; i < 4; i++) {
     if ((await draught.count()) === 0) break;
@@ -341,16 +373,25 @@ async function restock(page, log) {
     await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
     return 0;
   }
-  const dealt = await click(page, panel.getByRole("button", { name: /confirm deal/i }), 2000);
+  const dealt = await click(
+    page,
+    panel.getByRole("button", { name: /confirm deal/i }),
+    2000,
+  );
   await sleep(400);
   await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
   await sleep(800);
 
   const after = await readSnapshot(page);
-  const gained = Math.max(0, (after?.hero?.potions ?? potionsBefore) - potionsBefore);
+  const gained = Math.max(
+    0,
+    (after?.hero?.potions ?? potionsBefore) - potionsBefore,
+  );
   const spent = Math.max(0, goldBefore - (after?.hero?.gold ?? goldBefore));
   if (gained > 0 || spent > 0) {
-    log(`  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? "ok" : "failed"})`);
+    log(
+      `  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? "ok" : "failed"})`,
+    );
   }
   return gained;
 }
@@ -396,7 +437,9 @@ async function main() {
   };
 
   const browser = await chromium.launch({ headless: !args.headful });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+  });
   const page = await context.newPage();
   page.on("pageerror", (err) => {
     if (args.debug) log(`  pageerror: ${String(err).slice(0, 160)}`);
@@ -455,13 +498,13 @@ async function main() {
   let lastShopAt = 0;
   let shopDisabledUntil = 0;
   let supplyTrip = false;
-  let townMode = "idle";
+
   let townJob = null;
   let townJobTries = 0;
   let townAcceptsThisVisit = 0;
-  let townJobAt = 0;
-  let questBlocked = new Set();
-  let visitTag = null;
+
+  const questBlocked = new Set();
+
   let sweep = [];
   let sweepVisited = new Set();
   let navTries = 0;
@@ -480,8 +523,9 @@ async function main() {
   };
 
   const currentTargetTag = () =>
-    act1Nodes.map((node) => nodeTag(node.id)).find((tag) => tag && !clearedTags.has(tag)) ??
-    null;
+    act1Nodes
+      .map((node) => nodeTag(node.id))
+      .find((tag) => tag && !clearedTags.has(tag)) ?? null;
 
   const targetZoneFor = (fromId) => {
     const tag = currentTargetTag();
@@ -575,9 +619,16 @@ async function main() {
     }
 
     // ------------------------------------------------------- death / respawn
-    const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone);
+    const zoneId = resolveZone(
+      zones,
+      hero,
+      snapshot.zone?.id ?? null,
+      lastZone,
+    );
     const zone = zoneId ? zones.get(zoneId) : null;
-    const moved = lastPos ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y) : 0;
+    const moved = lastPos
+      ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y)
+      : 0;
     lastPos = { x: hero.x, y: hero.y };
     if (deathPending && zoneId === "town") {
       deathPending = false;
@@ -605,7 +656,11 @@ async function main() {
     }
     if (zoneId !== lastZone) lastZone = zoneId;
     if (snapshot.scene === "defeat" || snapshot.scene === "victory") {
-      await click(page, page.getByRole("button", { name: /continue|return|retry|world map/i }), 2500);
+      await click(
+        page,
+        page.getByRole("button", { name: /continue|return|retry|world map/i }),
+        2500,
+      );
       await sleep(1200);
       continue;
     }
@@ -653,17 +708,21 @@ async function main() {
       const allJobs = shopTrip
         ? []
         : questPlan({
-        quests: quests.filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
-        npcs: townNpcs,
-        accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
-        completed: [...stats.questsCompleted],
-        kills: stats.killsByFamily,
-        unlocked: new Set(
-          act1Nodes
-            .map((node) => node.id)
-            .filter((id) => clearedTags.has(nodeTag(id))),
-        ),
-      });
+            quests: quests.filter(
+              (quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id),
+            ),
+            npcs: townNpcs,
+            accepted: Object.fromEntries(
+              [...stats.questsAccepted].map((id) => [id, true]),
+            ),
+            completed: [...stats.questsCompleted],
+            kills: stats.killsByFamily,
+            unlocked: new Set(
+              act1Nodes
+                .map((node) => node.id)
+                .filter((id) => clearedTags.has(nodeTag(id))),
+            ),
+          });
       // A full town tour is 17 walk-ups; the quests are secondary to clearing
       // the campaign nodes, so a visit takes a handful of accepts and leaves.
       // Turn-ins are always taken (they are the point of doing them).
@@ -680,7 +739,11 @@ async function main() {
         // the hero: walking onto an NPC's tile never "arrives", which used to
         // burn a 45 s stall at every quest giver inside a building's shadow.
         const distance = Math.hypot(job.x - hero.x, job.y - hero.y);
-        objective = { x: job.x, y: job.y + 1.1, label: `${job.kind}:${job.questId}` };
+        objective = {
+          x: job.x,
+          y: job.y + 1.1,
+          label: `${job.kind}:${job.questId}`,
+        };
         if (distance <= 2.6) {
           // In reach: confirm the panel, then keep pressing interact so the
           // dialogue advances and the first choice is taken (accept / hand in).
@@ -692,7 +755,7 @@ async function main() {
             if (townJob !== job.questId) {
               townJob = job.questId;
               townJobTries = 0;
-              townJobAt = now;
+
               if (job.kind === "accept") townAcceptsThisVisit += 1;
             }
             townJobTries += 1;
@@ -723,14 +786,18 @@ async function main() {
           mode = "travel-town";
         }
       } else {
-        townMode = "exit";
         const target = targetZoneFor("town");
         if (target?.route) {
           const legs = trimLegs(routeLegs(zones, target.route), hero);
           if (legs[0]) objective = { ...legs[0] };
         } else if (TOWN) {
           const door = TOWN.doors?.find((d) => d.to.startsWith("m01"));
-          if (door) objective = { x: door.x + 0.5, y: door.y + 0.5, label: "town-exit" };
+          if (door)
+            objective = {
+              x: door.x + 0.5,
+              y: door.y + 0.5,
+              label: "town-exit",
+            };
         }
         mode = "travel";
       }
@@ -743,14 +810,20 @@ async function main() {
       const inTarget = target && target.zone.id === zoneId;
       if (inTarget) {
         mode = "clear";
-        visitTag = tagOf(zoneId);
+
         if (sweep.length === 0 || sweep[0]?.x === undefined) {
           // Known packs first, then a coarse grid for respawned stragglers.
-          sweep = zoneSweep(zone ?? target.zone, packAnchors.get(zoneId) ?? [], 20);
+          sweep = zoneSweep(
+            zone ?? target.zone,
+            packAnchors.get(zoneId) ?? [],
+            20,
+          );
           sweepVisited = new Set();
           if (args.debug) {
             const packs = sweep.filter((point) => point.priority).length;
-            log(`  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points`);
+            log(
+              `  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points`,
+            );
           }
         }
         const nearest = snapshot.enemies[0];
@@ -837,7 +910,9 @@ async function main() {
         await shoot(page, "stuck");
         // Drop the unreachable sweep target and try the next one.
         if (objective?.label && sweep.length) {
-          sweepVisited.add(`${objective.x.toFixed(1)},${objective.y.toFixed(1)}`);
+          sweepVisited.add(
+            `${objective.x.toFixed(1)},${objective.y.toFixed(1)}`,
+          );
         } else {
           sweep = [];
           sweepVisited = new Set();
@@ -851,7 +926,10 @@ async function main() {
             zone: zoneId ?? undefined,
           });
           if (failure) {
-            await event(page, failure.kind, { detail: failure.detail, value: failure.value });
+            await event(page, failure.kind, {
+              detail: failure.detail,
+              value: failure.value,
+            });
             // A quest target we cannot reach twice is abandoned for this run;
             // retrying it just repeats the same 45 s stall.
             const questId = /^(?:accept|turnin):(.+)$/.exec(goal.label)?.[1];
@@ -877,7 +955,9 @@ async function main() {
     );
     const view = {
       ...snapshot,
-      enemies: (snapshot.enemies ?? []).filter((foe) => !ignoredNow.has(foeKey(foe))),
+      enemies: (snapshot.enemies ?? []).filter(
+        (foe) => !ignoredNow.has(foeKey(foe)),
+      ),
     };
     const decision = decide({ ...view, objective }, ctx);
     if (decision.reason === "prompt") {
@@ -901,7 +981,9 @@ async function main() {
       }
     } else if (decision.reason === "fight") {
       const foe = snapshot.enemies?.[0] ?? null;
-      const foeDist = foe ? Math.hypot(foe.x - hero.x, foe.y - hero.y) : Infinity;
+      const foeDist = foe
+        ? Math.hypot(foe.x - hero.x, foe.y - hero.y)
+        : Infinity;
       if (foe && foeDist > 2.2) {
         // Path to the foe instead of pushing into a wall: the engine walks
         // around houses and water, and the facing follows the movement.
@@ -1043,7 +1125,9 @@ async function main() {
     `Quests: ${stats.questsAccepted.size} accepted, ${stats.questsCompleted.size} completed | kills: ${stats.kills} | deaths: ${stats.deaths} | stalls: ${stats.stalls} | boss starts: ${stats.bossAttempts}`,
   );
   console.log(`Level ${stats.level}, gold ${stats.gold}`);
-  console.log(`Wrote ${join(args.out, "events.json")} and run.json (+${shootIndex} screenshots)`);
+  console.log(
+    `Wrote ${join(args.out, "events.json")} and run.json (+${shootIndex} screenshots)`,
+  );
 }
 
 main().catch((err) => {
