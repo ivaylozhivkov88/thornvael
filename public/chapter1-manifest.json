@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292087696,
+ "total": 292132770,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -2410,6 +2410,10 @@
   {
    "path": "audio/voices/cs_act1_start_03_garrick.m4a",
    "size": 39327
+  },
+  {
+   "path": "audio/voices/cs_act1_start_03_npc_hobb_smith.m4a",
+   "size": 45074
   },
   {
    "path": "audio/voices/cs_act1_start_04_npc_marta_alchemist.m4a",
