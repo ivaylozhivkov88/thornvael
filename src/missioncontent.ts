@@ -63,30 +63,33 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
       const reaction = boss.hero_reaction ? [{ speaker: 'hero', line: boss.hero_reaction }] : [];
       base0.victory_epilogue = [...(base0.victory_epilogue ?? []), ...(boss.death_scene ?? []), ...reaction];
     }
-    // Pack 13 act cutscenes: the first mission of an act opens with the act-start scene, the last closes with the act-end scene.
+    // The last mission of an act closes it. An act ending already carries the
+    // whole closing narration, so the shorter act epilogue and the cutscene end
+    // are only fallbacks: appending all three made one epilogue name the ford,
+    // Ashbrook and Redmarsh in a single breath.
+    const missions = nodes.filter((n) => n.kind === 'mission' && n.act === node.act);
+    const isLast = missions[missions.length - 1]?.id === node.id;
+    const end = (endings as { act: number; title: string; text: string; cliffhanger?: string }[]).find((e) => e.act === node.act);
+    // Pack 13 act cutscenes: the first mission of an act opens with the act-start scene; the last closes with the act-end scene only when no act ending exists.
     try {
       const cs = await (await fetch(`${base}data/content/cutscenes.json`)).json() as { act: number; timing: string; lines: Scene[] }[];
       const first = nodes.filter((n) => n.kind === 'mission' && n.act === node.act)[0]?.id === node.id;
-      const last = nodes.filter((n) => n.kind === 'mission' && n.act === node.act).slice(-1)[0]?.id === node.id;
       const st = first ? cs.find((c) => c.act === node.act && c.timing === 'start') : undefined;
-      const en = last ? cs.find((c) => c.act === node.act && c.timing === 'end') : undefined;
+      const en = isLast && !end ? cs.find((c) => c.act === node.act && c.timing === 'end') : undefined;
       if (st) base0.intro_scene = [...st.lines, ...(base0.intro_scene ?? [])];
       if (en) base0.victory_epilogue = [...(base0.victory_epilogue ?? []), ...en.lines];
     } catch { /* optional */ }
-    // The last mission of an act closes it with the act-ending text.
-    const missions = nodes.filter((n) => n.kind === 'mission' && n.act === node.act);
-    const end = (endings as { act: number; title: string; text: string; cliffhanger?: string }[]).find((e) => e.act === node.act);
-    if (missions[missions.length - 1]?.id === node.id) {
+    if (isLast && !end) {
       try {
         const epi = (await (await fetch(`${base}data/content/act-epilogues.json`)).json() as { act: number; title: string; text: string }[]).find((e) => e.act === node.act);
         if (epi) base0.victory_epilogue = [...(base0.victory_epilogue ?? []), { speaker: 'narrator', line: `${epi.title}\n${epi.text}` }];
       } catch { /* optional */ }
     }
-    if (node.act === 4 && missions[missions.length - 1]?.id === node.id) {
+    if (node.act === 4 && isLast) {
       const ce = await heroEnding();
       if (ce) base0.victory_epilogue = [...(base0.victory_epilogue ?? []), { speaker: 'narrator', line: ce }];
     }
-    if (end && missions[missions.length - 1]?.id === node.id) {
+    if (end && isLast) {
       base0.victory_epilogue = [
         ...(base0.victory_epilogue ?? []),
         { speaker: 'narrator', line: `${end.title}

@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292132763,
+ "total": 292132581,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9085,7 +9085,7 @@
   },
   {
    "path": "data/content/act-endings.json",
-   "size": 5626
+   "size": 5444
   },
   {
    "path": "data/content/act-epilogues.json",
