@@ -10897,6 +10897,12 @@
       "note": "Neural human speech dialogue line for Garrick Captain"
     },
     {
+      "path": "public/audio/voices/cs_act1_start_03_npc_hobb_smith.m4a",
+      "license": "own",
+      "source": "tools/generate-all-voices.py",
+      "note": "Neural human speech dialogue line for Master Hobb, Act 1 opening"
+    },
+    {
       "path": "public/audio/voices/cs_act1_start_03_garrick.m4a",
       "license": "own",
       "source": "tools/generate-all-voices.py",
