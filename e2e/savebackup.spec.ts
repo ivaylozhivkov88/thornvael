@@ -87,22 +87,15 @@ async function finishDialogue(page: Page): Promise<void> {
   await expect(dialogue).toBeHidden();
 }
 
-function withoutQuests(record: CampaignRecord): CampaignRecord {
-  const { quests: _quests, ...progress } = record.progress;
-  return { ...record, progress };
-}
-
 /**
  * The town visit legitimately discovers waypoints in the continuous world, so waypoints are
  * compared separately (they may only be added); everything else must survive the round trip.
  */
 function withoutQuestAndWaypointState(record: CampaignRecord): CampaignRecord {
-  const {
-    quests: _quests,
-    waypoints: _waypoints,
-    ...progress
-  } = record.progress;
-  return { ...record, progress: progress as CampaignRecord["progress"] };
+  const progress = { ...record.progress };
+  delete progress.quests;
+  delete progress.waypoints;
+  return { ...record, progress };
 }
 
 function waypointsOf(record: CampaignRecord): string[] {
