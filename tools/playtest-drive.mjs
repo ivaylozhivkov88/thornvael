@@ -2,27 +2,42 @@
 /**
  * Scripted Act I playtest player.
  *
- *   node tools/playtest-drive.mjs --url http://localhost:5173 --minutes 40
- *   node tools/playtest-drive.mjs --url http://localhost:4173 --minutes 40 --out .planning/playtest
+ *   node tools/playtest-drive.mjs --url http://127.0.0.1:4175/thornvael --minutes 15
  *
- * Opens the game with `?playtest=1` in Chromium, reads `window.__playtest.snapshot()`
- * ~10 times a second, decides with `tools/playtest-brain.mjs` and writes the same
- * control bits the keyboard would (`window.__playtest.act`). Potions are drunk by
- * pressing the real `1` key, shopping is done by clicking the real shop buttons.
- * Nothing is teleported, spawned or skipped: if the bot cannot make progress it
- * records `stuck`, takes a screenshot and moves on.
+ * The bot plays the real build the way a player would:
+ *   1. opens the game through the menu (`?menu=hub&playtest=1`),
+ *   2. creates a hero with the shell's own buttons and starts the campaign,
+ *   3. talks to quest givers, clears zones, shops for potions and walks the
+ *      connected world with the engine's own move orders,
+ *   4. writes `events.json` (game telemetry), `run.json` (one decision trace per
+ *      minute) and screenshots of milestones and stalls.
  *
- * Screenshots land in `<out>/shoots/NN-reason.png`, the raw telemetry export in
- * `<out>/events.json`. The process never fails the run on a game error.
+ * Nothing is injected, spawned or skipped: the only calls into the page are the
+ * documented `__playtest.snapshot/act/moveTo/event` helpers plus real DOM clicks
+ * and key presses.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
-import { decide } from "./playtest-brain.mjs";
+import {
+  decide,
+  navFailure,
+  nextSweepPoint,
+  questPlan,
+  resolveZone,
+  routeLegs,
+  shouldPath,
+  stallReport,
+  trimLegs,
+  zoneIndex,
+  zoneRoute,
+  zoneSweep,
+} from "./playtest-brain.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
+const HERO_NAME = "Botrick";
 
 function parseArgs(argv) {
   const out = {
@@ -44,508 +59,905 @@ function parseArgs(argv) {
   return out;
 }
 
-/** Zone graph from the shipped map: `zones[].doors[]` is all a walker needs. */
-function loadWorldMap() {
-  const file = join(ROOT, "src", "worlds", "act1-world.map.json");
+function readJson(rel, fallback) {
   try {
-    const doc = JSON.parse(readFileSync(file, "utf8"));
-    const zones = new Map();
-    for (const zone of doc.zones ?? []) {
-      zones.set(zone.id, {
-        id: zone.id,
-        name: zone.name,
-        x: zone.x,
-        y: zone.y,
-        w: zone.w,
-        h: zone.h,
-        units: zone.units ?? 0,
-        town: zone.id === "town",
-        doors: zone.doors ?? [],
-      });
-    }
-    return { zones };
+    return JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
   } catch (err) {
-    console.warn(`Could not read the world map (${err.message}); using snapshots only.`);
-    return { zones: new Map() };
+    console.warn(`Could not read ${rel}: ${err.message}`);
+    return fallback;
   }
 }
 
-function zoneRoute(world, fromId, toId) {
-  if (!world.zones.size || !fromId || !toId) return null;
-  if (fromId === toId) return [toId];
-  const prev = new Map([[fromId, null]]);
-  const queue = [fromId];
-  while (queue.length) {
-    const id = queue.shift();
-    const zone = world.zones.get(id);
-    if (!zone) continue;
-    for (const door of zone.doors) {
-      if (prev.has(door.to) || !world.zones.has(door.to)) continue;
-      prev.set(door.to, id);
-      if (door.to === toId) {
-        const path = [toId];
-        let step = id;
-        while (step !== null) {
-          path.unshift(step);
-          step = prev.get(step);
-        }
-        return path;
-      }
-      queue.push(door.to);
-    }
+const world = readJson("src/worlds/act1-world.map.json", { zones: [], towns: [] });
+const campaign = readJson("public/data/campaign.json", { nodes: [], start: "" });
+const quests = [
+  ...readJson("public/data/content/side-quests.json", []),
+  ...readJson("public/data/content/side-quests-2.json", []),
+  ...readJson("public/data/content/side-quests-3.json", []),
+  ...readJson("public/data/content/side-quests-4.json", []),
+].filter((quest) => quest && typeof quest.id === "string");
+const zones = zoneIndex(world.zones ?? []);
+const zoneList = [...zones.values()];
+const act1Nodes = (campaign.nodes ?? []).filter(
+  (node) => node.kind === "mission" && (node.act ?? 1) === 1,
+);
+/** Every Act I quest begins with a talk step to its giver, so talking to a
+ * giver is the game's own "quest started" signal (no heuristic needed). */
+const questByGiver = new Map();
+for (const quest of quests) {
+  if ((quest.act ?? 1) !== 1 || !quest.giver || !quest.id) continue;
+  if (!questByGiver.has(quest.giver)) questByGiver.set(quest.giver, quest.id);
+}
+const townNpcs = {};
+const townCentre = {};
+for (const town of world.towns ?? []) {
+  for (const npc of town.npcs ?? []) {
+    if (npc.id) townNpcs[npc.id] = { x: npc.x + 0.5, y: npc.y + 0.5, name: npc.name };
   }
-  return null;
+  townCentre[town.name] = town;
+}
+const TOWN = zones.get("town") ?? null;
+const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
+
+// Static pack coordinates from the shipped map: a walkthrough the player could
+// read. They only decide *where to walk first*; every foe still has to be found
+// and killed with real attacks, and a zone counts as cleared by the game, not
+// by this list.
+const packAnchors = new Map();
+for (const unit of world.units ?? []) {
+  if (unit.team === 0) continue;
+  const zone = zoneList.find((candidate) => candidate.group === unit.group);
+  if (!zone) continue;
+  const list = packAnchors.get(zone.id) ?? [];
+  list.push({ x: unit.x + 0.5, y: unit.y + 0.5 });
+  packAnchors.set(zone.id, list);
 }
 
-/** Waypoints (tile coordinates) from the current zone along a route. */
-function waypointsFor(world, route, hero) {
-  if (!route || route.length === 0) return [];
-  const points = [];
-  for (let i = 0; i < route.length - 1; i++) {
-    const zone = world.zones.get(route[i]);
-    const door = zone?.doors.find((d) => d.to === route[i + 1]);
-    if (!zone || !door) return points;
-    points.push({ x: door.x + 0.5, y: door.y + 0.5, label: `door:${route[i]}→${route[i + 1]}` });
-  }
-  const last = world.zones.get(route[route.length - 1]);
-  if (last) points.push({ x: last.x + last.w / 2, y: last.y + last.h / 2, label: `centre:${last.id}` });
-  if (hero) {
-    while (points.length > 1 && Math.hypot(points[0].x - hero.x, points[0].y - hero.y) < 1.2) points.shift();
-  }
-  return points;
+const tagOf = (zoneId) => /^(m\d{2})/.exec(String(zoneId ?? ""))?.[1] ?? null;
+const nodeTag = (nodeId) => /^(m\d{2})/.exec(String(nodeId ?? ""))?.[1] ?? null;
+
+function representativeZone(tag) {
+  return zoneList.find((zone) => tagOf(zone.id) === tag) ?? null;
 }
 
-function zoneAtPoint(world, point) {
-  if (!point) return null;
-  for (const zone of world.zones.values()) {
-    if (point.x >= zone.x && point.x < zone.x + zone.w && point.y >= zone.y && point.y < zone.y + zone.h) {
-      return zone;
-    }
-  }
-  return null;
-}
-
-function closestZone(world, point) {
-  let best = null;
-  let bestD = Number.POSITIVE_INFINITY;
-  for (const zone of world.zones.values()) {
-    const dx = Math.max(zone.x - point.x, 0, point.x - (zone.x + zone.w));
-    const dy = Math.max(zone.y - point.y, 0, point.y - (zone.y + zone.h));
-    const d = Math.hypot(dx, dy);
-    if (d < bestD) {
-      bestD = d;
-      best = zone;
-    }
-  }
-  return best;
-}
-
-function pickTargetZone(world, snapshot, cleared, visited, wantsRestock) {
-  const hero = snapshot.hero;
-  const current =
-    snapshot.zone?.id ?? (hero ? zoneAtPoint(world, hero)?.id ?? closestZone(world, hero)?.id : null);
-  const scored = [];
-  for (const zone of world.zones.values()) {
-    const route = zoneRoute(world, current, zone.id);
-    if (!route) continue;
-    const cost = route.length - 1;
-    if (zone.town) {
-      if (!wantsRestock) continue;
-      scored.push({ zone, cost: cost - 2 });
-      continue;
-    }
-    if ((zone.units ?? 0) <= 0 || cleared.has(zone.id)) continue;
-    scored.push({ zone, cost: cost + (visited.has(zone.id) ? 0.5 : 0) });
-  }
-  scored.sort((a, b) => a.cost - b.cost || (b.zone.units ?? 0) - (a.zone.units ?? 0));
-  return scored[0]?.zone ?? null;
-}
-
-/** Buy the cheap healer stock from the real shop UI; best effort, never fatal. */
-async function restockInTown(page) {
-  const click = async (name) => {
-    try {
-      const button = page.getByRole("button", { name }).first();
-      if ((await button.count()) === 0) return false;
-      await button.click({ timeout: 1500 });
-      await page.waitForTimeout(250);
-      return true;
-    } catch {
-      return false;
-    }
-  };
-  if (!(await click(/^shop$/i))) return 0;
-  let bought = 0;
-  for (let i = 0; i < 4; i++) {
-    try {
-      const draught = page.getByRole("button", { name: /draught|potion|elm|salve|tonic/i }).first();
-      if ((await draught.count()) === 0) break;
-      await draught.click({ timeout: 1200 });
-      bought++;
-      await page.waitForTimeout(150);
-    } catch {
-      break;
-    }
-  }
-  if (bought > 0) {
-    await click(/^confirm deal$/i);
-    console.log(`  🧪 restocked ${bought} item(s)`);
-  }
-  await click(/^exit$/i);
-  return bought;
-}
-
-async function main() {
-  const args = parseArgs(process.argv.slice(2));
-  if (args.help) {
-    console.log("Usage: node tools/playtest-drive.mjs [--url URL] [--minutes N] [--out DIR] [--headful]");
-    return;
-  }
-  const shoots = join(args.out, "shoots");
-  mkdirSync(shoots, { recursive: true });
-
-  const world = loadWorldMap();
-  const cleared = new Set();
-  const visited = new Set();
-  const milestones = new Set();
-  let shootIndex = 0;
-  let restocks = 0;
-  const stats = { zones: new Set(), kills: 0, quests: 0, deaths: 0, stuck: 0, errors: 0, restocks: 0 };
-
-  const browser = await chromium.launch({ headless: !args.headful });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  const page = await context.newPage();
-  const shoot = async (reason) => {
-    shootIndex += 1;
-    const name = `${String(shootIndex).padStart(2, "0")}-${reason.replace(/[^a-z0-9-]+/gi, "-")}.png`;
-    try {
-      await page.screenshot({ path: join(shoots, name) });
-      console.log(`  📸 ${name}`);
-    } catch (err) {
-      console.warn(`  screenshot failed: ${err.message}`);
-    }
-  };
-
-  const url = new URL(args.url);
-  url.searchParams.set("playtest", "1");
-  console.log(`Opening ${url.toString()} (${args.minutes} min budget)`);
-  try {
-    await page.goto(url.toString(), { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForFunction(() => Boolean(window.__playtest?.snapshot), null, { timeout: 120_000 });
-  } catch (err) {
-    stats.errors += 1;
-    console.error(`Game did not start: ${err.message}`);
-    await shoot("start-failed");
-    await browser.close();
-    return;
-  }
-
-  // A fresh session begins the same way a player's does: a click and a key.
-  // The intro can still be building the world, so keep nudging until a hero exists.
-  let heroReady = false;
-  for (let i = 0; i < 60 && !heroReady; i++) {
-    const snap = await page
-      .evaluate(() => {
-        try {
-          return window.__playtest.snapshot();
-        } catch {
-          return null;
-        }
-      })
-      .catch(() => null);
-    heroReady = Boolean(snap?.hero);
-    if (heroReady) break;
-    // The first screen is the "Create your hero" panel: default picks + Start,
-    // exactly what a player does. Fall back to a click/Space for the intro.
-    try {
-      const startButton = page.getByRole("button", { name: /^start$/i }).first();
-      if ((await startButton.count()) > 0 && (await startButton.isVisible())) {
-        await startButton.click({ timeout: 2000 });
-      } else {
-        await page.mouse.click(640, 420);
-        await page.keyboard.press("Space");
-      }
-    } catch {
-      try {
-        await page.mouse.click(640, 420);
-        await page.keyboard.press("Space");
-      } catch {}
-    }
-    await page.waitForTimeout(1200);
-  }
-  if (!heroReady) console.warn("No hero after 90 s of nudging; playing anyway.");
-  await shoot("session-start");
-
-  const endAt = Date.now() + args.minutes * 60_000;
-  let target = null;
-  let waypoints = [];
-  let wpIndex = 0;
-  let lastZone = null;
-  let progressAt = Date.now();
-  let lastPos = null;
-  let lastKeys = "";
-  let nudgeUntil = 0;
-  let nudgeDir = null;
-  let nextEventPoll = 0;
-  let eventCursor = 0;
-  let shopping = false;
-  let debugAt = 0;
-  const NUDGES = [
-    { x: 0, y: 4 },
-    { x: 0, y: -4 },
-    { x: -4, y: 0 },
-    { x: 4, y: 0 },
-  ];
-  let nudgeCount = 0;
-  let moveKey = "";
-  let moveAt = 0;
-  let drinkAt = 0;
-
-  const callAct = async (keys) => {
-    const payload = keys ?? {};
-    const sig = `${payload.up ? 1 : 0}${payload.down ? 1 : 0}${payload.left ? 1 : 0}${payload.right ? 1 : 0}${payload.attack ? 1 : 0}${payload.interact ? 1 : 0}`;
-    if (sig === lastKeys) return;
-    lastKeys = sig;
-    try {
-      await page.evaluate((k) => window.__playtest.act(k), payload);
-    } catch {}
-  };
-
-  while (Date.now() < endAt) {
-    const snapshot = await page
-      .evaluate(() => {
-        try {
-          return window.__playtest.snapshot();
-        } catch {
-          return null;
-        }
-      })
-      .catch(() => null);
-    if (!snapshot || !snapshot.hero) {
-      await page.waitForTimeout(500);
-      continue;
-    }
-    stats.zones.add(snapshot.zone?.id ?? "unknown");
-    const now = Date.now();
-
-    // Milestones come from the game's own telemetry, polled twice a second.
-    if (now >= nextEventPoll) {
-      nextEventPoll = now + 500;
-      const exported = await page
-        .evaluate(() => {
-          try {
-            return window.__playtest.export();
-          } catch {
-            return "[]";
-          }
-        })
-        .catch(() => "[]");
-      let events = [];
-      try {
-        events = JSON.parse(exported);
-      } catch {}
-      for (const ev of events.slice(eventCursor)) {
-        if (ev.kind === "kill") stats.kills += 1;
-        else if (ev.kind === "hero_down") {
-          stats.deaths += 1;
-          await shoot("death");
-        } else if (ev.kind === "quest_complete") {
-          stats.quests += 1;
-          if (!milestones.has("quest-complete")) {
-            milestones.add("quest-complete");
-            await shoot("first-quest-complete");
-          }
-        } else if (ev.kind === "quest_offer" && !milestones.has("quest-offer")) {
-          milestones.add("quest-offer");
-          await shoot("first-quest");
-        } else if (ev.kind === "level_up" && !milestones.has(`level:${ev.value}`)) {
-          milestones.add(`level:${ev.value}`);
-          await shoot(`level-${ev.value}`);
-        } else if (ev.kind === "boss_start" && !milestones.has("boss")) {
-          milestones.add("boss");
-          await shoot("first-boss");
-        } else if (ev.kind === "act_transition" && !milestones.has("act1")) {
-          milestones.add("act1");
-          await shoot("act1-end");
-        } else if (ev.kind === "town_enter" && !milestones.has("town1")) {
-          milestones.add("town1");
-          await shoot("first-town-return");
-        } else if (ev.kind === "zone_clear" && ev.zone) cleared.add(ev.zone);
-        else if (ev.kind === "shop_open" && !milestones.has("shop")) {
-          milestones.add("shop");
-          await shoot("shop-open");
-        }
-      }
-      eventCursor = events.length;
-    }
-
-    const hero = snapshot.hero;
-    const moved = lastPos ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y) : 0;
-    lastPos = { x: hero.x, y: hero.y };
-    const zoneKey = snapshot.zone?.id ?? null;
-    if (zoneKey !== lastZone || moved > 0.1) {
-      lastZone = zoneKey;
-      progressAt = now;
-    }
-
-    // --------------------------------------------------------------- shopping
-    if (snapshot.scene === "town" && !shopping) {
-      shopping = true;
-      const bought = await restockInTown(page);
-      restocks += bought;
-      stats.restocks += bought;
-      shopping = false;
-      continue;
-    }
-
-    // ------------------------------------------------------------------- plan
-    const potions = hero.potions ?? 0;
-    const wantsRestock = potions === 0 && (hero.gold ?? 0) >= 40 && restocks === 0;
-    if (target && (cleared.has(target.id) || (target.town && !wantsRestock))) target = null;
-    if (!target && world.zones.size) {
-      target = pickTargetZone(world, snapshot, cleared, visited, wantsRestock);
-      waypoints = [];
-      wpIndex = 0;
-    }
-
-    let objective = null;
-    if (target) {
-      const fromId =
-        snapshot.zone?.id ??
-        (zoneAtPoint(world, hero) ?? closestZone(world, hero))?.id ??
-        null;
-      if (!waypoints.length) {
-        const route = zoneRoute(world, fromId, target.id);
-        waypoints = route ? waypointsFor(world, route, hero) : [];
-        wpIndex = 0;
-        // No route (unknown zone or missing doors): walk straight at the centre.
-        if (!waypoints.length && target) {
-          waypoints = [
-            { x: target.x + target.w / 2, y: target.y + target.h / 2, label: `straight:${target.id}` },
-          ];
-        }
-      }
-      while (wpIndex < waypoints.length) {
-        const wp = waypoints[wpIndex];
-        if (Math.hypot(wp.x - hero.x, wp.y - hero.y) < 1.8) wpIndex += 1;
-        else break;
-      }
-      const wp = waypoints[wpIndex];
-      if (wp) objective = { x: wp.x, y: wp.y, label: wp.label };
-      else if (snapshot.zone?.id === target.id) {
-        visited.add(target.id);
-        objective = { x: target.x + target.w / 2, y: target.y + target.h / 2, label: "patrol" };
-      }
-    }
-
-    if (now < nudgeUntil && nudgeDir) objective = { x: hero.x + nudgeDir.x, y: hero.y + nudgeDir.y };
-
-    // ------------------------------------------------------------------ stuck
-    const stalledMs = now - progressAt;
-    if (stalledMs > 60_000) {
-      stats.stuck += 1;
-      progressAt = now;
-      try {
-        await page.evaluate(
-          (detail) => window.__playtest.event("stuck", { detail, value: 60 }),
-          `no progress in ${target?.id ?? snapshot.zone?.id ?? "world"}`,
-        );
-      } catch {}
-      await shoot("stuck");
-      waypoints = [];
-      wpIndex = 0;
-      if (target) {
-        visited.add(target.id);
-        target = null;
-      }
-      nudgeUntil = now + 1200;
-      nudgeDir = Math.random() < 0.5 ? { x: -4, y: -2 } : { x: 0, y: -4 };
-      continue;
-    }
-    if (stalledMs > 3000 && now >= nudgeUntil) {
-      nudgeUntil = now + 700;
-      // Rotate through the four directions so a wall on one side gets tried from all.
-      nudgeDir = NUDGES[nudgeCount++ % NUDGES.length];
-    }
-
-    // ------------------------------------------------------------------- act
-    const decision = decide({ ...snapshot, objective });
-    const wantMove =
-      decision.reason === "objective" &&
-      objective &&
-      Number.isFinite(objective.x) &&
-      Number.isFinite(objective.y);
-    if (decision.reason === "fight") {
-      // Short-range fighting is done with the same bits a keyboard writes.
-      await callAct(decision.keys);
-      moveKey = "";
-    } else if (wantMove) {
-      // Travel uses the engine's own click-to-move pathing (a real move order).
-      // Never mix that with movement keys: each key step would cancel the path.
-      await callAct({});
-      const targetKey = `${objective.x.toFixed(1)},${objective.y.toFixed(1)}`;
-      if (targetKey !== moveKey || now - moveAt > 1500) {
-        moveKey = targetKey;
-        moveAt = now;
-        try {
-          await page.evaluate(
-            ([x, y]) => window.__playtest.moveTo(x, y),
-            [objective.x, objective.y],
-          );
-        } catch {}
-      }
-    } else {
-      await callAct(decision.keys);
-      if (moveKey) {
-        moveKey = "";
-        try {
-          await page.evaluate(() => window.__playtest.act({}));
-        } catch {}
-      }
-    }
-    if (args.debug && now - debugAt > 2000) {
-      debugAt = now;
-      console.log(
-        `  dbg t=${Math.round(now - endAt + args.minutes * 60000)}ms hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${hero.hp}/${hero.maxHp} zone=${snapshot.zone?.id ?? "null"} scene=${snapshot.scene} target=${target?.id ?? "-"} wp=${wpIndex}/${waypoints.length} stalled=${stalledMs} reason=${decision.reason} keys=${JSON.stringify(decision.keys)}`,
-      );
-    }
-    if (decision.drink && now - drinkAt > 1500) {
-      drinkAt = now;
-      try {
-        await page.keyboard.press("1");
-      } catch {}
-    }
-    await page.waitForTimeout(90);
-  }
-
-  await callAct({});
-  const exported = await page
+function readSnapshot(page) {
+  return page
     .evaluate(() => {
       try {
-        return window.__playtest.export();
+        return window.__playtest?.snapshot?.() ?? null;
+      } catch {
+        return null;
+      }
+    })
+    .catch(() => null);
+}
+
+function readEvents(page) {
+  return page
+    .evaluate(() => {
+      try {
+        return window.__playtest?.export?.() ?? "[]";
       } catch {
         return "[]";
       }
     })
     .catch(() => "[]");
-  const eventsFile = join(args.out, "events.json");
-  writeFileSync(eventsFile, exported, "utf8");
-  await shoot("final");
+}
+
+async function event(page, kind, fields = {}) {
+  try {
+    await page.evaluate(
+      ([k, f]) => window.__playtest?.event?.(k, f),
+      [kind, fields],
+    );
+  } catch {}
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** One real click; true when something was clicked. */
+async function click(page, locator, timeout = 2000) {
+  try {
+    if ((await locator.count()) === 0) return false;
+    const first = locator.first();
+    if (!(await first.isVisible())) return false;
+    await first.click({ timeout });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Menu -> hero -> campaign, with the shell's own controls. Returns true when a
+ * playable mission page with a hero is up.
+ */
+async function startCampaign(page, base, log) {
+  const hub = `${base}/?menu=hub&playtest=1`;
+  await page.goto(hub, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.waitForTimeout(1500);
+  for (let i = 0; i < 40; i++) {
+    if (await page.locator('[data-testid="btn-single-player"]').count()) break;
+    await page.waitForTimeout(500);
+  }
+  const single =
+    (await click(page, page.locator('[data-testid="btn-single-player"]'))) ||
+    (await click(page, page.getByRole("button", { name: /single player/i })));
+  if (!single) {
+    log("  ⚠ could not find Single Player; assuming the world is already open");
+  }
+  await page.waitForTimeout(1000);
+
+  // First run: name view. Later runs: hero list with its own Create button.
+  for (let i = 0; i < 12; i++) {
+    if (await page.locator("input.sh-input").count()) break;
+    if (await click(page, page.getByRole("button", { name: /create new hero/i }))) {
+      await page.waitForTimeout(900);
+      continue;
+    }
+    await page.waitForTimeout(500);
+  }
+  const nameInput = page.locator("input.sh-input").first();
+  if (await nameInput.count()) {
+    await nameInput.fill(HERO_NAME).catch(() => {});
+    await click(page, page.getByRole("button", { name: /^next$/i }));
+  }
+  await page.waitForTimeout(1200);
+
+  const begin = page.getByRole("button", { name: /begin campaign/i });
+  for (let i = 0; i < 30; i++) {
+    if (await begin.count()) break;
+    await page.waitForTimeout(500);
+  }
+  const started = await click(page, begin, 5000);
+  if (!started) log("  ⚠ BEGIN CAMPAIGN not found; continuing on the current page");
+
+  // The intro slideshow runs before the mission URL appears. Skip it the way a
+  // player can, then wait for the real navigation.
+  const deadline = Date.now() + 45_000;
+  while (Date.now() < deadline) {
+    if (/[?&]mission=/.test(page.url())) break;
+    if (!(await click(page, page.getByRole("button", { name: /skip/i }), 1200))) {
+      await page.keyboard.press("Escape").catch(() => {});
+    }
+    await page.waitForTimeout(900);
+  }
+  log(`  campaign url: ${page.url()}`);
+
+  // The build this bot runs against may predate the sticky playtest flag, and
+  // the shell navigates away from `?playtest=1`. Re-open with the flag so the
+  // read-only bridge is available (same campaign record, same saved hero).
+  if (!/[?&]playtest=1/.test(page.url())) {
+    const url = new URL(page.url());
+    url.searchParams.set("playtest", "1");
+    await page.goto(url.toString(), { waitUntil: "domcontentloaded", timeout: 60_000 });
+  }
+  await page.waitForTimeout(2500);
+
+  // The story intro sits on top of the live world and swallows input until the
+  // last page. Click through it the way a player does (Next / Space), then wait
+  // for the hero to exist.
+  let introClicks = 0;
+  for (let i = 0; i < 90; i++) {
+    const snap = await readSnapshot(page);
+    const next = page.getByRole("button", { name: /^(next|continue|begin|advance)/i }).first();
+    const nextVisible = (await next.count()) > 0 && (await next.isVisible().catch(() => false));
+    if (snap?.hero && !nextVisible) return true;
+    if (nextVisible) {
+      await next.click({ timeout: 1200 }).catch(() => {});
+      introClicks += 1;
+    } else if (!snap?.hero) {
+      await page.keyboard.press("Space").catch(() => {});
+    }
+    if (introClicks > 0 && introClicks % 10 === 0 && i % 10 === 0) {
+      const buttons = await page.locator("button:visible").evaluateAll((els) =>
+        els.map((e) => (e.textContent || "").trim().slice(0, 24)),
+      );
+      log(`  intro ${introClicks}: ${page.url().slice(0, 110)} buttons=${JSON.stringify(buttons.slice(-4))}`);
+    }
+    await page.waitForTimeout(350);
+  }
+  log(`  intro clicks: ${introClicks}`);
+  for (let i = 0; i < 60; i++) {
+    const snap = await readSnapshot(page);
+    if (snap?.hero) return true;
+    await page.waitForTimeout(1000);
+  }
+  return false;
+}
+
+/**
+ * Walk to the shop and open the town panel with the interact bit. The door
+ * tile sits next to the town blacksmith, and interact prefers people over
+ * buildings, so the panel is opened from the road north of the shop where no
+ * NPC is within talk reach. Returns how many draughts the hero actually gained.
+ */
+async function restock(page, log) {
+  let before = await readSnapshot(page);
+  if (!before?.hero || (before.hero.gold ?? 0) < 40) return 0;
+  const goldBefore = before.hero.gold ?? 0;
+  const potionsBefore = before.hero.potions ?? 0;
+
+  const panel = page.locator('[data-testid="town-panel"]');
+  const spots = [
+    { x: 16.5, y: 5.5 },
+    { x: 12.5, y: 5.5 },
+    { x: 20.5, y: 5.5 },
+  ];
+  for (const spot of spots) {
+    await moveTo(page, spot.x, spot.y);
+    await sleep(1400);
+    for (let i = 0; i < 8 && !(await panel.isVisible().catch(() => false)); i++) {
+      await act(page, { interact: true });
+      await sleep(450);
+      await act(page, {});
+      await sleep(700);
+    }
+    if (await panel.isVisible().catch(() => false)) break;
+  }
+  if (!(await panel.isVisible().catch(() => false))) {
+    log("  ⚠ shop panel did not open");
+    return 0;
+  }
+
+  const draught = panel.getByRole("button", { name: /healing draught/i }).first();
+  let picked = 0;
+  for (let i = 0; i < 4; i++) {
+    if ((await draught.count()) === 0) break;
+    if (!(await click(page, draught, 1500))) break;
+    picked += 1;
+    await sleep(150);
+  }
+  if (picked === 0) {
+    await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
+    return 0;
+  }
+  const dealt = await click(page, panel.getByRole("button", { name: /confirm deal/i }), 2000);
+  await sleep(400);
+  await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
+  await sleep(800);
+
+  const after = await readSnapshot(page);
+  const gained = Math.max(0, (after?.hero?.potions ?? potionsBefore) - potionsBefore);
+  const spent = Math.max(0, goldBefore - (after?.hero?.gold ?? goldBefore));
+  if (gained > 0 || spent > 0) {
+    log(`  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? "ok" : "failed"})`);
+  }
+  return gained;
+}
+
+async function act(page, keys) {
+  await page.evaluate((k) => window.__playtest?.act?.(k), keys).catch(() => {});
+}
+
+async function moveTo(page, x, y) {
+  await page
+    .evaluate(([px, py]) => window.__playtest?.moveTo?.(px, py), [x, y])
+    .catch(() => {});
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (args.help) {
+    console.log(
+      "Usage: node tools/playtest-drive.mjs [--url URL] [--minutes N] [--out DIR] [--headful] [--debug]",
+    );
+    return;
+  }
+  const base = args.url.replace(/\/+$/, "");
+  const shoots = join(args.out, "shoots");
+  mkdirSync(shoots, { recursive: true });
+  const log = (line) => console.log(line);
+
+  let shootIndex = 0;
+  const shoot = async (page, reason) => {
+    shootIndex += 1;
+    const name = `${String(shootIndex).padStart(2, "0")}-${reason
+      .replace(/[^a-z0-9-]+/gi, "-")
+      .toLowerCase()}.png`;
+    try {
+      await page.screenshot({ path: join(shoots, name) });
+    } catch {}
+  };
+
+  const browser = await chromium.launch({ headless: !args.headful });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  page.on("pageerror", (err) => {
+    if (args.debug) log(`  pageerror: ${String(err).slice(0, 160)}`);
+  });
+
+  log(`Opening ${base} (${args.minutes} min budget)`);
+  let ready = false;
+  try {
+    ready = await startCampaign(page, base, log);
+  } catch (err) {
+    log(`  start failed: ${err.message}`);
+  }
+  if (!ready) {
+    await shoot(page, "start-failed");
+    await browser.close();
+    console.error("The bot could not reach a playable campaign page.");
+    process.exitCode = 1;
+    return;
+  }
+  await shoot(page, "session-start");
+
+  const stats = {
+    zonesVisited: new Set(),
+    zonesCleared: new Set(),
+    kills: 0,
+    killsByFamily: {},
+    questsOffered: new Set(),
+    questsAccepted: new Set(),
+    questsCompleted: new Set(),
+    deaths: 0,
+    stalls: 0,
+    restocks: 0,
+    gold: 0,
+    level: 1,
+    bossAttempts: 0,
+    startAt: Date.now(),
+  };
+  const clearedTags = new Set();
+  const unlockedNodes = new Set([campaign.start]);
+  const trace = [];
+  const stalledMilestones = new Set();
+
+  let eventCursor = 0;
+  let nextEventPoll = 0;
+  let lastZone = null;
+  let goalSince = Date.now();
+  let goalBest = Number.POSITIVE_INFINITY;
+  let lastGoalKey = "";
+  let lastPos = null;
+  let lastKeys = "";
+  let lastMoveKey = "";
+  let lastMoveAt = 0;
+  let nextDebug = 0;
+  let nextTrace = 0;
+  let drinkAt = 0;
+  let lastShopAt = 0;
+  let shopDisabledUntil = 0;
+  let supplyTrip = false;
+  let townMode = "idle";
+  let townJob = null;
+  let townJobTries = 0;
+  let townAcceptsThisVisit = 0;
+  let townJobAt = 0;
+  let questBlocked = new Set();
+  let visitTag = null;
+  let sweep = [];
+  let sweepVisited = new Set();
+  let navTries = 0;
+  let navTriesAt = 0;
+  let deathPending = false;
+  let pendingReturn = false;
+  const ignoredFoes = new Map();
+  let fightSince = 0;
+  let fightPos = null;
+
+  const setKeys = async (keys) => {
+    const sig = `${keys.up ? 1 : 0}${keys.down ? 1 : 0}${keys.left ? 1 : 0}${keys.right ? 1 : 0}${keys.attack ? 1 : 0}${keys.interact ? 1 : 0}`;
+    if (sig === lastKeys) return;
+    lastKeys = sig;
+    await act(page, keys);
+  };
+
+  const currentTargetTag = () =>
+    act1Nodes.map((node) => nodeTag(node.id)).find((tag) => tag && !clearedTags.has(tag)) ??
+    null;
+
+  const targetZoneFor = (fromId) => {
+    const tag = currentTargetTag();
+    if (!tag) return null;
+    const wanted = representativeZone(tag);
+    if (!wanted) return null;
+    const route = zoneRoute(zones, fromId, wanted.id);
+    return { zone: wanted, route };
+  };
+
+  const endAt = Date.now() + args.minutes * 60_000;
+  while (Date.now() < endAt) {
+    const snapshot = await readSnapshot(page);
+    if (!snapshot?.hero) {
+      await sleep(500);
+      continue;
+    }
+    const now = Date.now();
+    const hero = snapshot.hero;
+    stats.gold = hero.gold ?? stats.gold;
+    stats.level = hero.level ?? stats.level;
+
+    // ------------------------------------------------------------- telemetry
+    if (now >= nextEventPoll) {
+      nextEventPoll = now + 500;
+      const exported = await readEvents(page);
+      let events = [];
+      try {
+        events = JSON.parse(exported);
+      } catch {}
+      for (const ev of events.slice(eventCursor)) {
+        if (ev.kind === "kill") {
+          stats.kills += 1;
+          goalSince = now; // kills are progress even when the hero stands still
+          const family = ev.family ?? ev.detail ?? "unknown";
+          stats.killsByFamily[family] = (stats.killsByFamily[family] ?? 0) + 1;
+        } else if (ev.kind === "hero_down") {
+          stats.deaths += 1;
+          deathPending = true;
+          await shoot(page, "death");
+        } else if (ev.kind === "quest_offer") {
+          if (ev.quest) stats.questsOffered.add(ev.quest);
+          if (!stalledMilestones.has("first-quest")) {
+            stalledMilestones.add("first-quest");
+            await shoot(page, "first-quest");
+          }
+        } else if (ev.kind === "talk") {
+          // Act I quests start on the first step, which is a talk with the
+          // giver: the game's talk event is the acceptance signal.
+          const started = ev.npc ? questByGiver.get(ev.npc) : null;
+          if (started) stats.questsAccepted.add(started);
+        } else if (ev.kind === "quest_complete" && ev.quest) {
+          stats.questsCompleted.add(ev.quest);
+          await shoot(page, `quest-complete-${ev.quest}`);
+        } else if (ev.kind === "level_up") {
+          stats.level = ev.value ?? stats.level;
+          await shoot(page, `level-${stats.level}`);
+        } else if (ev.kind === "boss_start") {
+          stats.bossAttempts += 1;
+          await shoot(page, "boss-start");
+        } else if (ev.kind === "zone_clear" && ev.zone) {
+          const tag = nodeTag(ev.zone);
+          if (tag) {
+            clearedTags.add(tag);
+            stats.zonesCleared.add(tag);
+            sweep = [];
+            sweepVisited = new Set();
+            await shoot(page, `zone-clear-${tag}`);
+          }
+          if (!unlockedNodes.has(ev.zone)) unlockedNodes.add(ev.zone);
+        } else if (ev.kind === "zone_enter" && ev.zone) {
+          stats.zonesVisited.add(ev.zone);
+        } else if (ev.kind === "act_transition") {
+          await shoot(page, "act1-transition");
+        } else if (ev.kind === "shop_open" && !stalledMilestones.has("shop")) {
+          stalledMilestones.add("shop");
+          await shoot(page, "shop-open");
+        }
+      }
+      eventCursor = events.length;
+    }
+
+    // ------------------------------------------------------- death / respawn
+    const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone);
+    const zone = zoneId ? zones.get(zoneId) : null;
+    const moved = lastPos ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y) : 0;
+    lastPos = { x: hero.x, y: hero.y };
+    if (deathPending && zoneId === "town") {
+      deathPending = false;
+      pendingReturn = true;
+      await event(page, "death_return_town", {
+        zone: "town",
+        x: Math.round(hero.x),
+        y: Math.round(hero.y),
+        detail: "respawned at the tavern door",
+      });
+      log("  ☠ respawned in town; heading back out");
+    }
+    if (moved > 40) {
+      // A large jump is either the death return or a campaign teleport. Both are
+      // real game transitions, so they reset the progress clocks instead of
+      // alarming as a nav failure.
+      goalSince = now;
+      goalBest = Infinity;
+      if (!deathPending) {
+        await event(page, "position_jump", {
+          zone: zoneId ?? undefined,
+          detail: `moved ${Math.round(moved)} tiles`,
+        });
+      }
+    }
+    if (zoneId !== lastZone) lastZone = zoneId;
+    if (snapshot.scene === "defeat" || snapshot.scene === "victory") {
+      await click(page, page.getByRole("button", { name: /continue|return|retry|world map/i }), 2500);
+      await sleep(1200);
+      continue;
+    }
+
+    // -------------------------------------------------------------- shopping
+    // Stock up while in town: draughts are cheap and the walk back is long.
+    const needPotions = (hero.potions ?? 0) < 5 && (hero.gold ?? 0) >= 100;
+    if (zoneId === "town" && needPotions && now > shopDisabledUntil && now - lastShopAt > 45_000) {
+      lastShopAt = now;
+      const bought = await restock(page, log);
+      stats.restocks += bought;
+      if (bought > 0) {
+        supplyTrip = false;
+        await shoot(page, "restocked");
+      } else {
+        // The shelf refused (no gold, panel missing). Stop planning supply runs
+        // for a while instead of bouncing between town and the gate road.
+        supplyTrip = false;
+        shopDisabledUntil = now + 180_000;
+      }
+    }
+
+    // ----------------------------------------------------------- town actions
+    let objective = null;
+    let retreatTo = null;
+    let ctx = {};
+    let mode = "clear";
+
+    if (zoneId === "town") {
+      mode = "town";
+      supplyTrip = false;
+      if (pendingReturn) pendingReturn = false;
+      const allJobs = questPlan({
+        quests: quests.filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
+        npcs: townNpcs,
+        accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
+        completed: [...stats.questsCompleted],
+        kills: stats.killsByFamily,
+        unlocked: new Set(
+          act1Nodes
+            .map((node) => node.id)
+            .filter((id) => clearedTags.has(nodeTag(id))),
+        ),
+      });
+      // A full town tour is 17 walk-ups; the quests are secondary to clearing
+      // the campaign nodes, so a visit takes a handful of accepts and leaves.
+      // Turn-ins are always taken (they are the point of doing them).
+      const jobs =
+        townAcceptsThisVisit >= TOWN_ACCEPT_LIMIT
+          ? allJobs.filter((job) => job.kind === "turnin")
+          : allJobs;
+      const job = jobs[0] ?? null;
+      if (job) {
+        const distance = Math.hypot(job.x - hero.x, job.y - hero.y);
+        objective = { x: job.x, y: job.y, label: `${job.kind}:${job.questId}` };
+        if (distance <= 2.6) {
+          // In reach: confirm the panel, then keep pressing interact so the
+          // dialogue advances and the first choice is taken (accept / hand in).
+          const result = decide({ ...snapshot, objective: { ...objective, interact: true } });
+          if (result.reason === "arrive" || result.reason === "prompt") {
+            if (townJob !== job.questId) {
+              townJob = job.questId;
+              townJobTries = 0;
+              townJobAt = now;
+              if (job.kind === "accept") townAcceptsThisVisit += 1;
+            }
+            townJobTries += 1;
+            if (townJobTries > 14) {
+              questBlocked.add(job.questId);
+              await event(page, `quest_blocked:${job.questId}`, {
+                detail: `no dialogue progress with ${job.name}`,
+                zone: "town",
+                quest: job.questId,
+              });
+              log(`  ⚠ quest blocked: ${job.questId}`);
+              townJob = null;
+              townJobTries = 0;
+            }
+            // The accept itself is only recorded when the game says so (the
+            // choice click emits quest_step/quest_complete); nothing is assumed.
+            await setKeys({ ...result.keys, interact: true });
+            await sleep(450);
+            continue;
+          }
+        } else {
+          townJob = null;
+          townJobTries = 0;
+          mode = "travel-town";
+        }
+      } else {
+        townMode = "exit";
+        const target = targetZoneFor("town");
+        if (target?.route) {
+          const legs = trimLegs(routeLegs(zones, target.route), hero);
+          if (legs[0]) objective = { ...legs[0] };
+        } else if (TOWN) {
+          const door = TOWN.doors?.find((d) => d.to.startsWith("m01"));
+          if (door) objective = { x: door.x + 0.5, y: door.y + 0.5, label: "town-exit" };
+        }
+        mode = "travel";
+      }
+    }
+
+    // ---------------------------------------------------------- wilderness
+    if (zoneId !== "town") townAcceptsThisVisit = 0;
+    if (zoneId && zoneId !== "town") {
+      const target = targetZoneFor(zoneId);
+      const inTarget = target && target.zone.id === zoneId;
+      if (inTarget) {
+        mode = "clear";
+        visitTag = tagOf(zoneId);
+        if (sweep.length === 0 || sweep[0]?.x === undefined) {
+          // Known packs first, then a coarse grid for respawned stragglers.
+          sweep = zoneSweep(zone ?? target.zone, packAnchors.get(zoneId) ?? [], 20);
+          sweepVisited = new Set();
+        }
+        const nearest = snapshot.enemies[0];
+        for (const point of sweep) {
+          if (Math.hypot(point.x - hero.x, point.y - hero.y) < 2.5) {
+            sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
+          }
+        }
+        if (!nearest || nearest.dist > 12) {
+          const point = nextSweepPoint(sweep, hero, sweepVisited);
+          if (point) objective = { ...point };
+        }
+      } else if (target?.route) {
+        mode = "travel";
+        const legs = trimLegs(routeLegs(zones, target.route), hero);
+        objective = legs[0] ?? null;
+      } else {
+        mode = "no-route";
+      }
+
+      const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
+      const outOfPotions = (hero.potions ?? 0) <= 0;
+      // Refill only when the belt is empty and health is starting to sag; a
+      // healthy hero with an empty belt keeps clearing instead of walking home.
+      if (
+        !supplyTrip &&
+        outOfPotions &&
+        hpRatio < 0.45 &&
+        (hero.gold ?? 0) >= 60 &&
+        now > shopDisabledUntil
+      ) {
+        supplyTrip = true;
+      }
+      if (hpRatio < 0.2 || supplyTrip) {
+        const toTown = zoneRoute(zones, zoneId, "town");
+        if (toTown && toTown.length > 1) {
+          const legs = trimLegs(routeLegs(zones, toTown), hero);
+          retreatTo = legs[0] ?? null;
+        }
+        if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: "away" };
+        ctx = { retreat: true, retreatTo };
+        mode = supplyTrip ? "supply" : "retreat";
+      }
+    }
+
+    // ------------------------------------------------------------------ stuck
+    // Progress is measured against the current goal, not raw movement: pacing
+    // back and forth in the gate road is not progress.
+    const goal = ctx.retreat ? retreatTo : objective;
+    const goalKey = `${mode}:${goal?.label ?? "-"}`;
+    const goalDist = goal ? Math.hypot(goal.x - hero.x, goal.y - hero.y) : null;
+    if (goalKey !== lastGoalKey) {
+      lastGoalKey = goalKey;
+      goalBest = goalDist ?? Infinity;
+      goalSince = now;
+    } else if (goalDist !== null && goalDist < goalBest - 1.5) {
+      goalBest = goalDist;
+      goalSince = now;
+    }
+    const inFight = snapshot.enemies.some((foe) => foe.dist <= 12);
+    if (!inFight && now - goalSince > 45_000) {
+      const report = stallReport({
+        stalledMs: now - goalSince,
+        limitMs: 45_000,
+        zone: zoneId ?? undefined,
+        target: goal?.label,
+      });
+      if (report) {
+        stats.stalls += 1;
+        await event(page, report.kind, {
+          detail: report.detail,
+          value: report.value,
+          zone: report.zone,
+        });
+        await shoot(page, "stuck");
+        // Drop the unreachable sweep target and try the next one.
+        if (objective?.label && sweep.length) {
+          sweepVisited.add(`${objective.x.toFixed(1)},${objective.y.toFixed(1)}`);
+        } else {
+          sweep = [];
+          sweepVisited = new Set();
+        }
+        navTries += 1;
+        if (goal?.label) {
+          const failure = navFailure({
+            tries: navTries,
+            limit: 2,
+            target: goal.label,
+            zone: zoneId ?? undefined,
+          });
+          if (failure) {
+            await event(page, failure.kind, { detail: failure.detail, value: failure.value });
+            // A quest target we cannot reach twice is abandoned for this run;
+            // retrying it just repeats the same 45 s stall.
+            const questId = /^(?:accept|turnin):(.+)$/.exec(goal.label)?.[1];
+            if (questId) {
+              questBlocked.add(questId);
+              log(`  ⚠ quest unreachable, skipping: ${questId}`);
+            }
+          }
+        }
+      }
+      goalSince = now;
+      goalBest = Infinity;
+    }
+    if (now - navTriesAt > 120_000) {
+      navTriesAt = now;
+      navTries = 0;
+    }
+
+    // ------------------------------------------------------------------- act
+    const foeKey = (foe) => `${Math.round(foe.x / 3)},${Math.round(foe.y / 3)}`;
+    const ignoredNow = new Set(
+      [...ignoredFoes].filter(([, until]) => until > now).map(([key]) => key),
+    );
+    const view = {
+      ...snapshot,
+      enemies: (snapshot.enemies ?? []).filter((foe) => !ignoredNow.has(foeKey(foe))),
+    };
+    const decision = decide({ ...view, objective }, ctx);
+    if (decision.reason === "prompt") {
+      await setKeys(decision.keys);
+      await sleep(300);
+      continue;
+    }
+    if (decision.retreat && retreatTo) {
+      // Falling back is travel too: use the engine's pathing so walls and
+      // houses do not trap the walker at a door.
+      await setKeys({});
+      const key = `retreat:${retreatTo.x.toFixed(1)},${retreatTo.y.toFixed(1)}`;
+      if (shouldPath(retreatTo, hero, 1.5)) {
+        if (key !== lastMoveKey || now - lastMoveAt > 2500) {
+          lastMoveKey = key;
+          lastMoveAt = now;
+          await moveTo(page, retreatTo.x, retreatTo.y);
+        }
+      } else {
+        await setKeys(decide({ ...snapshot, objective: retreatTo }, ctx).keys);
+      }
+    } else if (decision.reason === "fight") {
+      const foe = snapshot.enemies?.[0] ?? null;
+      const foeDist = foe ? Math.hypot(foe.x - hero.x, foe.y - hero.y) : Infinity;
+      if (foe && foeDist > 2.2) {
+        // Path to the foe instead of pushing into a wall: the engine walks
+        // around houses and water, and the facing follows the movement.
+        await setKeys({});
+        const key = `foe:${foe.x.toFixed(1)},${foe.y.toFixed(1)}`;
+        if (key !== lastMoveKey || now - lastMoveAt > 900) {
+          lastMoveKey = key;
+          lastMoveAt = now;
+          await moveTo(page, foe.x, foe.y);
+        }
+      } else {
+        if (lastMoveKey) {
+          lastMoveKey = "";
+          await act(page, {});
+        }
+        await setKeys(decision.keys);
+      }
+    } else if (decision.reason === "arrive") {
+      if (lastMoveKey) {
+        lastMoveKey = "";
+        await act(page, {});
+      }
+      await setKeys(decision.keys);
+    } else if (objective && shouldPath(objective, hero)) {
+      await setKeys({});
+      const key = `${objective.x.toFixed(1)},${objective.y.toFixed(1)}`;
+      if (key !== lastMoveKey || now - lastMoveAt > 2500) {
+        lastMoveKey = key;
+        lastMoveAt = now;
+        await moveTo(page, objective.x, objective.y);
+      }
+    } else {
+      await setKeys(decision.keys);
+    }
+
+    if (decision.drink && now - drinkAt > 1600) {
+      drinkAt = now;
+      await page.keyboard.press("1").catch(() => {});
+    }
+
+    // A foe that cannot be reached (behind a wall, across water) must not hold
+    // the bot forever: blacklist its patch for a while and keep sweeping.
+    if (decision.reason === "fight" && view.enemies.length > 0) {
+      const foe = view.enemies[0];
+      if (!fightSince) {
+        fightSince = now;
+        fightPos = { x: hero.x, y: hero.y };
+      } else if (
+        now - fightSince > 12_000 &&
+        Math.hypot(hero.x - fightPos.x, hero.y - fightPos.y) < 2.5
+      ) {
+        ignoredFoes.set(foeKey(foe), now + 45_000);
+        await event(page, `nav_failed:${foe.family || "foe"}`, {
+          zone: zoneId ?? undefined,
+          x: Math.round(foe.x),
+          y: Math.round(foe.y),
+          detail: "fight made no progress for 12s",
+        });
+        fightSince = now;
+        fightPos = { x: hero.x, y: hero.y };
+      }
+    } else {
+      fightSince = 0;
+    }
+
+    // ----------------------------------------------------------------- trace
+    if (now >= nextTrace) {
+      nextTrace = now + 60_000;
+      trace.push({
+        minute: Math.round((now - stats.startAt) / 6000) / 10,
+        zone: zoneId,
+        mode,
+        hp: `${Math.round(hero.hp)}/${Math.round(hero.maxHp)}`,
+        gold: hero.gold,
+        level: hero.level,
+        potions: hero.potions,
+        kills: stats.kills,
+        questsAccepted: stats.questsAccepted.size,
+        questsCompleted: stats.questsCompleted.size,
+        target: objective?.label ?? null,
+        reason: decision.reason,
+      });
+    }
+    if (args.debug && now >= nextDebug) {
+      nextDebug = now + 2000;
+      log(
+        `  dbg zone=${zoneId ?? "null"} mode=${mode} hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${Math.round(hero.hp)}/${Math.round(hero.maxHp)} pot=${hero.potions} gold=${hero.gold} reason=${decision.reason} target=${objective?.label ?? "-"} tags=${[...clearedTags].join(",")}`,
+      );
+    }
+    await sleep(90);
+  }
+
+  await setKeys({});
+  const exported = await readEvents(page);
+  try {
+    JSON.parse(exported);
+  } catch {
+    // keep the raw text; the report tool treats it as data
+  }
+  writeFileSync(join(args.out, "events.json"), exported, "utf8");
+  writeFileSync(
+    join(args.out, "run.json"),
+    JSON.stringify(
+      {
+        url: base,
+        startedAt: new Date(stats.startAt).toISOString(),
+        minutes: args.minutes,
+        zonesVisited: [...stats.zonesVisited],
+        zonesCleared: [...stats.zonesCleared],
+        tagsCleared: [...clearedTags],
+        kills: stats.kills,
+        killsByFamily: stats.killsByFamily,
+        questsOffered: [...stats.questsOffered],
+        questsAccepted: [...stats.questsAccepted],
+        questsCompleted: [...stats.questsCompleted],
+        deaths: stats.deaths,
+        stalls: stats.stalls,
+        restocks: stats.restocks,
+        bossAttempts: stats.bossAttempts,
+        level: stats.level,
+        gold: stats.gold,
+        trace,
+      },
+      null,
+      2,
+    ),
+    "utf8",
+  );
+  await shoot(page, "final");
   await browser.close();
 
-  let playedMs = 0;
-  try {
-    const parsed = JSON.parse(exported);
-    playedMs = parsed.length ? parsed[parsed.length - 1].t : 0;
-  } catch {}
   console.log("");
-  console.log(`Played ${(playedMs / 60_000).toFixed(1)} in-game minutes (${args.minutes} min wall clock).`);
+  console.log(`Played ${args.minutes} min wall clock.`);
   console.log(
-    `Zones: ${stats.zones.size} | kills: ${stats.kills} | quests: ${stats.quests} | deaths: ${stats.deaths} | stuck: ${stats.stuck} | restocks: ${stats.restocks}`,
+    `Zones cleared: ${clearedTags.size}/11 (${[...clearedTags].join(", ") || "none"}) | visited: ${stats.zonesVisited.size}`,
   );
-  console.log(`Events written to ${eventsFile}`);
-  console.log(`Screenshots: ${shootIndex} in ${shoots}`);
-  console.log("Next: node tools/playtest-report.mjs .planning/playtest/events.json");
+  console.log(
+    `Quests: ${stats.questsAccepted.size} accepted, ${stats.questsCompleted.size} completed | kills: ${stats.kills} | deaths: ${stats.deaths} | stalls: ${stats.stalls} | boss starts: ${stats.bossAttempts}`,
+  );
+  console.log(`Level ${stats.level}, gold ${stats.gold}`);
+  console.log(`Wrote ${join(args.out, "events.json")} and run.json (+${shootIndex} screenshots)`);
 }
 
 main().catch((err) => {
