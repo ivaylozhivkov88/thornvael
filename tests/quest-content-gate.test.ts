@@ -139,10 +139,17 @@ describe('Quest content gate — Act I', () => {
     expect(unplaced.sort()).toEqual([]);
   });
 
-  it('keeps the number of unplaced givers at 7 or fewer', () => {
+  it('keeps the number of unplaced givers at the catalogued ceiling', () => {
     const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
     const unplaced = [...new Set(quests.map((q) => q.giver))].filter((g) => !townNpcs.has(g));
     expect(unplaced.length).toBeLessThanOrEqual(UNPLACED_GIVERS.size);
+  });
+
+  it('stands every Act I field NPC in town, so none of them is mute and invisible', () => {
+    const fieldNpcs = read<{ id: string; act?: number }[]>('public/data/content/field-npcs.json');
+    const townNpcs = new Set((townMap.towns[0]?.npcs ?? []).map((n) => n.id).filter(Boolean));
+    const missing = fieldNpcs.filter((n) => n.act === 1 && !townNpcs.has(n.id)).map((n) => n.id);
+    expect(missing.sort()).toEqual([]);
   });
 
   it('binds dialogue to every Act I quest, except the catalogued ones', () => {

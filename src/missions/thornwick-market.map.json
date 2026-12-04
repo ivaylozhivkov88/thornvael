@@ -1439,7 +1439,13 @@
     "npc.field-ravenwatch-runner": "The bone totems in the pines are feeding their wards—burn them before night falls!",
     "npc.field-greywood-sawyer": "Tarn's turncoats locked our best iron axes inside the central timber shed.",
     "npc.field-surveyor-hal": "My apprentice bolted when the stone sentinels woke—grab that brass sighting glass before the snow hides it.",
-    "npc.field-foreman-durn": "Cultists locked the shift-office before we could haul out the paychest. Cut the warden down and crack that door."
+    "npc.field-foreman-durn": "Cultists locked the shift-office before we could haul out the paychest. Cut the warden down and crack that door.",
+    "npc.field-alder-ferryman": "Bridge is out upstream, and the toll-brigands watch the shallow gravel. Pay a silver if you want dry knees.",
+    "npc.field-border-peddler": "Even the highwaymen rarely rob a man carrying turnips and boot-grease—too heavy to run with!",
+    "npc.field-willow-deserter": "They sent twenty of us to hold a flooded ditch without rations. I chose mud over a grave.",
+    "npc.field-ford-herbalist": "Chew white willow bark when the river-chill gets in your joints—keeps the shaking fever off.",
+    "npc.field-cairn-pilgrim": "I walk the old border stones to pray for those who fell before the Compact broke.",
+    "npc.field-bridge-tinker": "Cracked kettle? Bent buckle? Give me ten minutes and a pinch of flux, good as forged!"
   },
   "towns": [
     {
@@ -1639,6 +1645,48 @@
           "x": 40,
           "y": 24,
           "text": "npc.field-foreman-durn"
+        },
+        {
+          "id": "field-alder-ferryman",
+          "name": "Ferryman Garren",
+          "x": 10,
+          "y": 18,
+          "text": "npc.field-alder-ferryman"
+        },
+        {
+          "id": "field-border-peddler",
+          "name": "Peddler Merrin",
+          "x": 20,
+          "y": 22,
+          "text": "npc.field-border-peddler"
+        },
+        {
+          "id": "field-willow-deserter",
+          "name": "Corporal Vane",
+          "x": 30,
+          "y": 22,
+          "text": "npc.field-willow-deserter"
+        },
+        {
+          "id": "field-ford-herbalist",
+          "name": "Mother Tilda",
+          "x": 38,
+          "y": 20,
+          "text": "npc.field-ford-herbalist"
+        },
+        {
+          "id": "field-cairn-pilgrim",
+          "name": "Brother Aldous",
+          "x": 42,
+          "y": 26,
+          "text": "npc.field-cairn-pilgrim"
+        },
+        {
+          "id": "field-bridge-tinker",
+          "name": "Tinker Pip",
+          "x": 46,
+          "y": 26,
+          "text": "npc.field-bridge-tinker"
         }
       ]
     }
