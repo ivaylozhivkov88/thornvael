@@ -116,7 +116,7 @@ describe('Warrior Active Skills', () => {
 
   it('shield charge dashes to enemy, deals damage and applies stun (St.Stone)', () => {
     const sim = new Sim(field(30, 30), 42, [0, 1], {
-      kinds: [Kind.Hero, Kind.Gnoll],
+      kinds: [Kind.Hero, Kind.Golem], // tough enough to survive the charge and show the stun
       combat: true,
     });
     sim.place(0, 10, 10);

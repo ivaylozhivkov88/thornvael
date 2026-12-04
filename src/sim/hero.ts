@@ -22,7 +22,15 @@ export const SKILL_MAX = 10;
 export const SKILL_TIP = ['+5% blow damage per level. Grows with blows struck.', '+1 absorb per 3 levels. Grows with blows taken.', '+4% spell power per level. Grows with spells cast.'] as const;
 export const DIFF_NAMES = ['Easy', 'Medium', 'Hard', 'Hell'] as const;
 export const FOE_PCT = [75, 100, 150, 220] as const;
-const START_DRAUGHTS = [3, 2, 1, 1] as const;
+/** Ordinary (tier 1) weapons a new hero of each class may start with. The pick is random per class. */
+export const START_WEAPONS: readonly (readonly string[])[] = [
+  ['Rusty Sword', 'Woodcutter Handaxe', 'Spiked Cudgel', 'Two-Handed Claymore'], // Warrior
+  ['Oak Staff', 'Willow Wand'], // Mage
+  ['Ash Shortbow', 'Flint Stiletto'], // Archer
+  ['Oak Staff', 'Willow Wand'], // Necromancer
+];
+/** A new hero always carries exactly this many healing and mana draughts, on every difficulty. */
+export const START_DRAUGHTS = 3;
 const BASE_ATTR: readonly (readonly number[])[] = [
   [8, 6, 3, 4], // Warrior: Body, Agility, Mind, Spirit
   [4, 5, 9, 6], // Mage
@@ -463,7 +471,7 @@ export function recalc(sim: Sim): void {
 }
 
 /** The hero a new game starts with. Also used by the creation sheet to preview the choice. */
-export function startState(id: number, cls: number, female: boolean, diff: number): HeroState {
+export function startState(id: number, cls: number, female: boolean, diff: number, roll?: (max: number) => number): HeroState {
   const caster = cls === Cls.Mage || cls === 3;
   const attr = BASE_ATTR[caster ? 1 : 0].slice();
   const h: HeroState = {
@@ -485,16 +493,18 @@ export function startState(id: number, cls: number, female: boolean, diff: numbe
     skillPoints: 0,
     skillCd: {},
   };
-  h.eq[Slot.Weapon] = itemId(caster ? 'Oak Staff' : cls === 2 ? 'Short Bow' : 'Rusty Sword');
-  h.eq[Slot.Armor] = itemId(caster ? 'Cloth Robe' : cls === 2 ? 'Leather Jerkin' : 'Padded Jerkin');
-  h.inv.push({ item: itemId('Healing Draught'), n: START_DRAUGHTS[diff] });
-  if (caster) h.inv.push({ item: itemId('Mana Draught'), n: 1 });
+  // New heroes start with a weapon only: no armour, 0 gold, and the same belt on every difficulty.
+  const pool = START_WEAPONS[cls] ?? START_WEAPONS[0];
+  const pick = pool.length > 1 && roll ? Math.max(0, Math.min(pool.length - 1, roll(pool.length))) : 0;
+  h.eq[Slot.Weapon] = itemId(pool[pick]);
+  h.inv.push({ item: itemId('Healing Draught'), n: START_DRAUGHTS });
+  h.inv.push({ item: itemId('Mana Draught'), n: START_DRAUGHTS });
   return h;
 }
 
 /** Make unit `id` the hero. Setup before the first tick: class, looks, difficulty, first kit. */
 export function createHero(sim: Sim, id: number, cls: number, female: boolean, diff: number): HeroState {
-  const h = startState(id, cls, female, diff);
+  const h = startState(id, cls, female, diff, (max) => sim.rng.int(max));
   sim.hero = h;
   const cb = sim.cb;
   for (let j = 0; j < sim.count; j++) {

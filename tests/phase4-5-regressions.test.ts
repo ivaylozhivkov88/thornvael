@@ -14,8 +14,9 @@ import {
   heroCommand,
   spellForHero,
   startState,
+  START_WEAPONS,
 } from '../src/sim/hero';
-import { Cls, SIGIL_NAMES, Slot, itemId, kitCls } from '../src/sim/items';
+import { Cls, ITEMS, SIGIL_NAMES, Slot, itemId, kitCls } from '../src/sim/items';
 import { transmuteCube } from '../src/sim/cube';
 import { MAGE_SPELLS, SPELLS, St } from '../src/sim/spelldata';
 import { spellHit } from '../src/sim/spells';
@@ -45,16 +46,16 @@ function flatField(w = 24, h = 24): GameMap {
 }
 
 describe('Phase 4.1 Core Gameplay, Spell, Set, Aura & Economy Fixes', () => {
-  it('supports Hell difficulty (index 3) and 4 starting healing draughts cleanly', () => {
+  it('supports Hell difficulty (index 3) and the same 3+3 starting belt', () => {
     expect(RULES.length).toBe(4);
     expect(RULES[3].foeHitPct).toBe(220);
     const hellHero = startState(0, 0, false, 3);
-    expect(hellHero.inv[0].n).toBe(1);
+    expect(hellHero.inv.map((s) => s.n)).toEqual([3, 3]);
     const archer = startState(0, 2, true, 1);
     const necro = startState(0, 3, false, 2);
     expect(kitCls(archer.cls)).toBe(Cls.Warrior);
     expect(kitCls(necro.cls)).toBe(Cls.Mage);
-    expect(archer.eq[Slot.Weapon]).toBe(itemId('Short Bow'));
+    expect(START_WEAPONS[2]).toContain(ITEMS[archer.eq[Slot.Weapon]].name);
   });
 
   it('MAGE_SPELLS includes Stone Skin (16), Poison Cloud (17), Weaken (20), Resurrect (21)', () => {
@@ -93,7 +94,8 @@ describe('Phase 4.1 Core Gameplay, Spell, Set, Aura & Economy Fixes', () => {
     sim.place(0, 5, 5);
     sim.place(1, 10, 5); // 5 tiles apart: melee cannot reach, Archer with Short Bow can!
     const h = createHero(sim, 0, 2, false, 1);
-    expect(h.eq[Slot.Weapon]).toBe(itemId('Short Bow'));
+    h.eq[Slot.Weapon] = itemId('Ash Shortbow'); // the bow projectile wiring, not the random starter
+    expect(h.eq[Slot.Weapon]).toBe(itemId('Ash Shortbow'));
     const hp0 = sim.cb.hp[1];
     sim.step([{ type: 'order', order: 'attack', ids: [0], target: 1 }]);
     for (let t = 0; t < 40; t++) sim.step();
@@ -129,6 +131,7 @@ describe('Phase 4.1 Core Gameplay, Spell, Set, Aura & Economy Fixes', () => {
     const sim = game.sim;
     createHero(sim, 0, Cls.Warrior, false, 1);
     const h = sim.hero!;
+    h.eq[Slot.Armor] = itemId('Padded Jerkin'); // the exploit needs a covered part to unequip
     expect(h.eq[Slot.Armor]).toBeGreaterThanOrEqual(0);
     sim.town.quests.push({ type: QuestType.Gather, town: 0, reward: 50, a: 1, b: 0, base: h.inv.reduce((n, s) => n + s.n, 0), start: 0, ids: [], pts: [], prog: 0 });
     heroCommand(sim, { type: 'hero', op: 'unequip', slot: Slot.Armor });

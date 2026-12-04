@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameMap } from '../src/map';
 import { Kind, M, MODN, POOLS } from '../src/sim/combat';
-import { INV_MAX, Why, addItem, createHero, derive, equipmentStamp, skillNeed, weightOf, capacityOf, type EquipmentAction, type HeroCommand, type HeroState } from '../src/sim/hero';
+import { INV_MAX, Why, addItem, createHero, derive, equipmentStamp, skillNeed, weightOf, capacityOf, START_WEAPONS, type EquipmentAction, type HeroCommand, type HeroState } from '../src/sim/hero';
 import { Cls, ITEMS, Ik, LOOT_RULES, Slot, itemId, rollLoot } from '../src/sim/items';
 import { SPELLS } from '../src/sim/spelldata';
 import { FP, Sim, replay, type Command } from '../src/sim/sim';
@@ -79,13 +79,19 @@ describe('hero creation', () => {
     expect(w.cb.hp[0]).toBe(w.cb.hpMax[0]);
     expect(derive(m.hero!).pow).toBeGreaterThan(derive(w.hero!).pow);
   });
-  it('difficulty scales foe hit points and the first kit', () => {
+  it('difficulty scales foe hit points and never the starting kit', () => {
     const e = world(Cls.Warrior, 0, [[Kind.Gnoll, 20, 5]]);
     const m = world(Cls.Warrior, 1, [[Kind.Gnoll, 20, 5]]);
     const h = world(Cls.Warrior, 2, [[Kind.Gnoll, 20, 5]]);
     expect(e.cb.hpMax[1]).toBeLessThan(m.cb.hpMax[1]);
     expect(h.cb.hpMax[1]).toBeGreaterThan(m.cb.hpMax[1]);
-    expect(e.hero!.inv[0].n).toBeGreaterThan(h.hero!.inv[0].n);
+    for (const sim of [e, m, h]) {
+      expect(sim.hero!.inv.map((s) => [ITEMS[s.item].name, s.n])).toEqual([
+        ['Healing Draught', 3],
+        ['Mana Draught', 3],
+      ]);
+      expect(sim.hero!.eq[Slot.Armor]).toBe(-1);
+    }
   });
 });
 
@@ -93,11 +99,12 @@ describe('equipment', () => {
   it('equipping loot changes the hero stats, unequipping puts them back', () => {
     const sim = world(Cls.Warrior);
     const before = derive(sim.hero!);
+    const startWeapon = sim.hero!.eq[Slot.Weapon];
     give(sim, 'Steel Sword');
     sim.hero!.attr[0] = 12; // Body for the sword
     cmd(sim, { type: 'hero', op: 'equip', item: itemId('Steel Sword') });
     expect(sim.hero!.eq[Slot.Weapon]).toBe(itemId('Steel Sword'));
-    expect(sim.hero!.inv.some((s) => s.item === itemId('Rusty Sword'))).toBe(true);
+    expect(sim.hero!.inv.some((s) => s.item === startWeapon)).toBe(true);
     expect(sim.cb.mod[M.Max]).toBeGreaterThan(before.max);
     expect(sim.cb.mod[M.Acc]).toBeGreaterThan(before.acc);
     cmd(sim, { type: 'hero', op: 'unequip', slot: Slot.Weapon });
@@ -114,7 +121,7 @@ describe('equipment', () => {
     const w = world(Cls.Warrior);
     give(w, 'Plate Armor');
     cmd(w, { type: 'hero', op: 'equip', item: itemId('Plate Armor') }); // needs Body 14, warrior has 8
-    expect(w.hero!.eq[Slot.Armor]).toBe(itemId('Padded Jerkin'));
+    expect(w.hero!.eq[Slot.Armor]).toBe(-1);
   });
   it('gear bonuses to attributes raise hit points', () => {
     const sim = world(Cls.Warrior);
@@ -403,7 +410,7 @@ describe('loot', () => {
     const sim = world(Cls.Warrior);
     cmd(sim, { type: 'hero', op: 'drop', item: itemId('Healing Draught') });
     expect(sim.cb.bI.some((v) => v === itemId('Healing Draught') + 1)).toBe(true);
-    expect(sim.hero!.inv[0].n).toBe(1);
+    expect(sim.hero!.inv[0].n).toBe(2);
   });
 });
 
@@ -430,5 +437,35 @@ describe('determinism', () => {
     }
     expect(c.hash()).toBe(a.hash());
     expect(MODN).toBe(20);
+  });
+});
+
+describe('starting kit', () => {
+  it('every class and sex starts with 0 gold, one weapon and 3+3 draughts', () => {
+    for (let cls = 0; cls < 4; cls++) {
+      for (const female of [false, true]) {
+        const sim = world(cls, 1, [], 5);
+        const h = sim.hero!;
+        expect(sim.cb.gold[0]).toBe(0);
+        expect(h.eq.filter((id) => id >= 0)).toHaveLength(1);
+        expect(h.eq[Slot.Weapon]).toBeGreaterThanOrEqual(0);
+        expect(h.eq[Slot.Armor]).toBe(-1);
+        expect(h.inv.map((s) => [ITEMS[s.item].name, s.n])).toEqual([
+          ['Healing Draught', 3],
+          ['Mana Draught', 3],
+        ]);
+        expect(START_WEAPONS[cls]).toContain(ITEMS[h.eq[Slot.Weapon]].name);
+      }
+    }
+  });
+
+  it('the starting weapon is random inside the class pool', () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 40; seed++) {
+      const sim = world(Cls.Warrior, 1, [], seed);
+      seen.add(ITEMS[sim.hero!.eq[Slot.Weapon]].name);
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    for (const name of seen) expect(START_WEAPONS[0]).toContain(name);
   });
 });

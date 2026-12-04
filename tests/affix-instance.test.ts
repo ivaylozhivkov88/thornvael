@@ -72,6 +72,7 @@ describe('Procedural Affix Instances Architecture', () => {
     const h = sim.hero!;
 
     const base = ITEMS.find((d) => d.kind === Ik.Gear && d.slot === Slot.Weapon)!;
+    h.eq[Slot.Weapon] = ITEMS.indexOf(base); // the instance replaces this exact base
     const baseStats = derive(h);
 
     const customDef: ItemDef = {

@@ -68,6 +68,7 @@ describe('economy', () => {
 
   it('carry-over charges upkeep once, caps it at the purse and clears the hits', () => {
     const sim = world(0);
+    sim.hero!.eq[Slot.Armor] = itemId('Padded Jerkin'); // upkeep only exists on covered body parts
     sim.hero!.hits = [3, 10, 4, 4];
     sim.cb.gold[0] = 5000;
     const fee = upkeepFee(sim.hero!.hits, sim.hero!.eq);
