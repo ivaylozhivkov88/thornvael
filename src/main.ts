@@ -3327,7 +3327,11 @@ function checkEscortSafety(): void {
     isTownNode ||
     Boolean(reg && (reg.zone === 'town' || reg.zone?.startsWith('town') || reg.name === 'post')) ||
     Boolean(loadedMission?.doc.waypoints?.some((w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5));
-  if (!inSafeRegion) return;
+  if (!inSafeRegion) {
+    // The escorted NPC is out in the field with the hero; arriving will count.
+    steppedQuests.onLeaveSafeZone();
+    return;
+  }
   for (const ref of pendingEscorts) {
     steppedQuests.onEscortSafe(ref);
   }

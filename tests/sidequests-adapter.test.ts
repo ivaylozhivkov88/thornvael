@@ -48,6 +48,7 @@ describe('SteppedQuestAdapter (Task 4)', () => {
             adapter.onKillFamily(step.trigger.ref, cnt);
             break;
           case 'escort_safe':
+            adapter.onLeaveSafeZone();
             adapter.onEscortSafe(step.trigger.ref);
             break;
           case 'dialogue_choice':
@@ -149,5 +150,51 @@ describe('SteppedQuestAdapter fetch counting', () => {
 
     adapter.onKillFamily('briar-hound', 4);
     expect(adapter.isCompleted(fetch.id)).toBe(true);
+  });
+
+  it('only completes an escort step after the hero has left a safe area', () => {
+    const escortQuest = {
+      id: 'sq-escort-test',
+      act: 1,
+      town: 'town-thornwick',
+      giver,
+      title: 'Escort Test',
+      briefing: 'Walk them home.',
+      steps: [
+        {
+          id: 'talk',
+          kind: 'talk' as const,
+          target: giver,
+          trigger: { type: 'talk_npc' as const, ref: giver },
+          journal: 'Took the job',
+          next: 'escort',
+        },
+        {
+          id: 'escort',
+          kind: 'escort' as const,
+          target: 'field-border-peddler',
+          trigger: {
+            type: 'escort_safe' as const,
+            ref: 'field-border-peddler',
+            requires_step: 'talk',
+          },
+          journal: 'Brought them home',
+          next: null,
+          reward: { gold: 10 },
+        },
+      ],
+    } as unknown as SteppedQuestDef;
+
+    const adapter = new SteppedQuestAdapter([escortQuest]);
+    adapter.onTalkNpc(giver);
+    expect(adapter.getPendingEscortTargets()).toEqual(['field-border-peddler']);
+
+    // Still in town: turning straight around must not count.
+    expect(adapter.onEscortSafe('field-border-peddler')).toEqual([]);
+    expect(adapter.isCompleted(escortQuest.id)).toBe(false);
+
+    adapter.onLeaveSafeZone();
+    adapter.onEscortSafe('field-border-peddler');
+    expect(adapter.isCompleted(escortQuest.id)).toBe(true);
   });
 });

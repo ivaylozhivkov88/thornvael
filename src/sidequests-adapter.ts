@@ -40,6 +40,8 @@ export class SteppedQuestAdapter {
   private readonly questIds: string[];
   private readonly isUnlocked: (def: SteppedQuestDef) => boolean;
   private onAdvance?: (results: AdvanceStepResult[]) => void;
+  /** Escort quests the hero has carried into the field; only these may complete. */
+  private readonly armedEscorts = new Set<string>();
 
   constructor(defs: readonly SteppedQuestDef[], saved?: unknown, options?: { isUnlocked?: (def: SteppedQuestDef) => boolean }) {
     // Entries without steps are not playable yet (later acts); they are never offered.
@@ -65,6 +67,26 @@ export class SteppedQuestAdapter {
       refs.push(step.trigger.ref);
     }
     return refs;
+  }
+
+  /**
+   * The hero walked out of a safe area: an escort that is waiting becomes real,
+   * because the escorted NPC has to survive the journey back. Accepting a quest
+   * and turning around in the same square never counts as an escort (C-09).
+   */
+  onLeaveSafeZone(): void {
+    for (const qid of this.questIds) {
+      if (this.currentStep(qid)?.trigger.type === 'escort_safe') this.armedEscorts.add(qid);
+    }
+  }
+
+  /** Escort quests whose target is in the field with the hero, so arriving counts. */
+  private armedEscortQuestFor(targetRef: string): string | null {
+    for (const qid of this.armedEscorts) {
+      const step = this.currentStep(qid);
+      if (step?.trigger.type === 'escort_safe' && step.trigger.ref === targetRef) return qid;
+    }
+    return null;
   }
 
   getState(): QuestRuntimeState {
@@ -252,6 +274,9 @@ export class SteppedQuestAdapter {
   }
 
   onEscortSafe(targetRef: string): AdvanceStepResult[] {
+    const questId = this.armedEscortQuestFor(targetRef);
+    if (!questId) return [];
+    this.armedEscorts.delete(questId);
     return this.dispatch({ type: 'escort_safe', ref: targetRef });
   }
 

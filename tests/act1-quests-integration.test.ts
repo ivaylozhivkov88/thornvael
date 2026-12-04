@@ -50,6 +50,7 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
         } else if (t === 'kill_count') {
           adapter.onKillFamily(ref, step.count ?? 1);
         } else if (t === 'escort_safe') {
+          adapter.onLeaveSafeZone();
           adapter.onEscortSafe(ref);
         } else if (t === 'dialogue_choice') {
           adapter.onDialogueChoice(ref, 0);
@@ -133,9 +134,13 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
 
     // Escort hook progresses sq03-broken-picket and sq28-broken-axle-on-alder-road
     expect(adapter.getPendingEscortTargets()).toContain('field-border-peddler');
+    // Standing in town is not an escort: the hero has to carry them out and back.
+    expect(adapter.onEscortSafe('field-border-peddler')).toEqual([]);
+    adapter.onLeaveSafeZone();
     adapter.onEscortSafe('field-border-peddler');
     adapter.onKillFamily('thorn-boar', 10);
     expect(adapter.getPendingEscortTargets()).toContain('field-ravenwatch-runner');
+    adapter.onLeaveSafeZone();
     adapter.onEscortSafe('field-ravenwatch-runner');
     adapter.onTalkNpc('npc-garrick-captain');
     expect(adapter.isCompleted('sq03-broken-picket')).toBe(true);
