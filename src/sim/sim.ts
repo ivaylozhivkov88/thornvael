@@ -142,6 +142,8 @@ const COSMETIC_RNG_SALT = 0x85ebca6b;
 /** Deterministic world state. No DOM, no renderer, no Math.random, no float state. */
 export class Sim {
   tick = 0;
+  /** The seed this world was built from; the campaign rotates it per session (Save & Exit). */
+  readonly mapSeed: number;
   readonly rng: Rng;
   readonly lootRng: Rng;
   readonly cosmeticRng: Rng;
@@ -271,6 +273,7 @@ export class Sim {
     opts: SimOptions = {},
   ) {
     this.rng = new Rng(seed);
+    this.mapSeed = seed >>> 0;
     this.lootRng = new Rng(((seed ^ LOOT_RNG_SALT) >>> 0) || 1);
     this.cosmeticRng = new Rng(((seed ^ COSMETIC_RNG_SALT) >>> 0) || 1);
     this.dayOffset = opts.dayOffset ?? 0;

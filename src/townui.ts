@@ -7,7 +7,7 @@ import { renderItemTooltipDom } from './heroui';
 import { isSetItem } from './sim/sets';
 import type { Sim } from './sim/sim';
 import { SPELLS } from './sim/spelldata';
-import { OFFERS, isUnlimited, QuestType, reviveFee, ROLE_COUNT, Role, SHELF, gambleCost, priceOf, sellPrice, spellPrice, trainPrice, type Quest, type TownCommand } from './sim/town';
+import { MAX_SHOP_REFRESHES, OFFERS, isUnlimited, QuestType, reviveFee, ROLE_COUNT, Role, SHELF, gambleCost, priceOf, sellPrice, spellPrice, trainPrice, type Quest, type TownCommand } from './sim/town';
 import { computeItemComparison, getCompatibleRunewordsForItem } from './town';
 import { VETERAN_RANKS, templeResurrectionCost } from './sim/mercs';
 import { S } from './strings';
@@ -752,6 +752,18 @@ export class TownUi {
       this.exitTimer = window.setTimeout(() => this.close(), 350);
     });
     const gCost = gambleCost(sim);
+    const rerolls = sim.town.stockRefreshes?.[this.town] ?? 0;
+    const refresh = button(S.town.refresh, () => {
+      this.hideCardTooltip();
+      this.buys = [];
+      this.picks = this.picks.filter((p) => p.kind === 's');
+      this.cmd('refresh');
+      this.ctx.changed();
+      this.render();
+    }, `${Math.max(0, MAX_SHOP_REFRESHES - rerolls)}/${MAX_SHOP_REFRESHES}`);
+    refresh.disabled = rerolls >= MAX_SHOP_REFRESHES;
+    refresh.className = 'refresh-btn';
+    this.ctx.tipOn(refresh, S.town.refreshHelp);
     const gamble = button(S.town.gamble, () => {
       const g0 = sim.cb.gold[0];
       if (this.gambleSlot >= 0) this.cmd('gamble', this.gambleSlot); else this.cmd('gamble');
@@ -792,7 +804,7 @@ export class TownUi {
     identify.disabled = unid === 0;
     this.ctx.tipOn(identify, 'Reveal all unidentified items (pack and equipped) — free');
 
-    acts.append(deal, undo, slotPick, gamble, identify, button('💬 Lore & Spoils', () => this.openLoreDialogue('shop')), exit);
+    acts.append(deal, undo, refresh, slotPick, gamble, identify, button('💬 Lore & Spoils', () => this.openLoreDialogue('shop')), exit);
     const details = el('section', 'trade-details');
     details.setAttribute('aria-label', S.town.itemDetails);
     details.append(this.renderDetailView(h));

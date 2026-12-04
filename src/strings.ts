@@ -249,6 +249,8 @@ export const S = {
     after: 'Gold after settling both lists',
     undo: 'Undo',
     gamble: 'Gamble',
+    refresh: 'Reroll stock',
+    refreshHelp: 'Ask the keeper for a different shelf. A few rerolls are allowed per visit.',
     gambleHelp: "Smuggler's Casket: Gamble gold for unknown gear with a chance at set and unique artifacts.",
     keeper: ['Welcome, traveller. Look around.', 'A fine choice!', 'The trade was refused. Check your gold, pack space and carrying weight.', 'Safe roads to you.', 'Hmm, let me see...', 'Pleasure doing business.', 'Only part of the order fitted. The remaining items are still selected.'],
     mercs: 'Swords for hire',

@@ -105,7 +105,8 @@ test('tray: tap, Undo, and only Confirm deal moves gold; stock stays put on retu
   await expect(shop).toBeHidden();
   await enter(page);
   const stockAfter = await page.evaluate(() => [...(window as unknown as { __game: TownGame }).__game.sim.town.stock[0]]);
-  expect(stockAfter).toEqual(stockBefore); // One roll per map visit: walking out and back is not a free reroll.
+  const changed = stockBefore.filter((id, k) => k >= 2 && id !== stockAfter[k]).length;
+  expect(changed).toBeGreaterThan(0); // Each shop visit rolls a fresh shelf (audit P1-1).
 });
 
 test('unaffordable basket is refused without a charge and gives merchant feedback', async ({ page }) => {

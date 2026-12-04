@@ -7,6 +7,7 @@ import { ITEMS, itemId } from '../src/sim/items';
 import { ALL_SET_ITEMS } from '../src/sim/sets';
 import { FP, Sim } from '../src/sim/sim';
 import {
+  MAX_SHOP_REFRESHES,
   Role,
   SHELF,
   gambleCost,
@@ -44,34 +45,53 @@ const cmd = (op: TownCommand['op'], v?: number, list?: number[]): TownCommand =>
 });
 
 describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
-  it('refreshes shop stock on enter and on leave', () => {
+  it('rerolls the shelf once per shop visit and reproduces it from the same seed', () => {
+    const a = game(101, 0, 1).sim;
+    const b = game(101, 0, 1).sim;
+    for (const sim of [a, b]) {
+      sim.cb.gold[0] = 500;
+      at(sim, Role.Shop);
+      sim.now(cmd('enter', Role.Shop));
+    }
+    // Same seed and same visit count must produce the same shelf.
+    expect(a.town.stock[0]).toEqual(b.town.stock[0]);
+    const first = a.town.stock[0].slice();
+    expect(ITEMS[first[0]].name).toBe('Healing Draught');
+
+    // The shelf holds still while the visit lasts, even if enter is repeated.
+    a.now(cmd('enter', Role.Shop));
+    expect(a.town.stock[0]).toEqual(first);
+
+    // Leaving and coming back starts a new visit, so the wares change.
+    a.now(cmd('leave'));
+    expect(a.town.inside).toBe(-1);
+    expect(a.town.stockVisits![0]).toBe(1);
+    a.now(cmd('enter', Role.Shop));
+    const second = a.town.stock[0].slice();
+    const changed = first.filter((id, k) => k >= 2 && id !== second[k]).length;
+    expect(changed).toBeGreaterThanOrEqual(3);
+
+    // A second sim replayed through the same visits lands on the same second shelf.
+    b.now(cmd('leave'));
+    b.now(cmd('enter', Role.Shop));
+    expect(b.town.stock[0]).toEqual(second);
+  });
+
+  it('caps explicit rerolls at MAX_SHOP_REFRESHES per visit', () => {
     const { sim } = game(101, 0, 1);
-    sim.cb.gold[0] = 500;
     at(sim, Role.Shop);
-
-    // Enter shop: rolls stock
     sim.now(cmd('enter', Role.Shop));
-    expect(sim.town.inside).toBe(Role.Shop);
-    const enterStock = sim.town.stock[0].slice();
-    expect(enterStock[0]).toBeGreaterThanOrEqual(0);
-    expect(ITEMS[enterStock[0]].name).toBe('Healing Draught');
+    for (let i = 0; i < MAX_SHOP_REFRESHES; i++) sim.now(cmd('refresh'));
+    expect(sim.town.stockRefreshes![0]).toBe(MAX_SHOP_REFRESHES);
+    const capped = sim.town.stock[0].slice();
+    sim.now(cmd('refresh'));
+    expect(sim.town.stockRefreshes![0]).toBe(MAX_SHOP_REFRESHES);
+    expect(sim.town.stock[0]).toEqual(capped);
 
-    // Buy an item from shelf[0]
-    sim.now(cmd('buy', undefined, [0]));
-    expect(sim.town.stock[0][0]).toBeGreaterThanOrEqual(0); // potions are unlimited, slot stays
-
-    // Leave shop: must trigger restock on leave when player was inside shop
+    // A new visit restores the allowance.
     sim.now(cmd('leave'));
-    expect(sim.town.inside).toBe(-1);
-    const afterLeaveStock = sim.town.stock[0].slice();
-    expect(afterLeaveStock[0]).toBeGreaterThanOrEqual(0); // Restocked immediately on exit!
-    expect(ITEMS[afterLeaveStock[0]].name).toBe('Healing Draught');
-
-    // Enter shop again: rolls stock again
     sim.now(cmd('enter', Role.Shop));
-    expect(sim.town.inside).toBe(Role.Shop);
-    const secondEnterStock = sim.town.stock[0].slice();
-    expect(secondEnterStock[0]).toBeGreaterThanOrEqual(0);
+    expect(sim.town.stockRefreshes![0]).toBe(0);
   });
 
   it('distributes stock tiers accurately on Easy difficulty (0): tier 1..2, 90% common / 10% magic', () => {

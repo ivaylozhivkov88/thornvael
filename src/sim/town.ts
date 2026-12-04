@@ -7,6 +7,7 @@ import { FP } from './path';
 import { ALL_RUNES, runeShortName } from './runes';
 import { revive } from './spells';
 import { DEFS, Ord, hashStr } from './combat';
+import { Rng } from './rng';
 import { isSetItem, ALL_SET_ITEMS } from './sets';
 import { SUPER_UNIQUES } from './super-uniques';
 import { createMercenaryRecord, templeResurrectionCost, type MercenaryRecord } from './mercs';
@@ -26,6 +27,8 @@ export const SHELF = 28; // shop shelf slots (a scrolling list)
 export const isUnlimited = (id: number): boolean => id >= 0 && (ITEMS[id]?.name === 'Healing Draught' || ITEMS[id]?.name === 'Mana Draught');
 export const OFFERS = 3;
 export const MAX_QUESTS = 3;
+/** Rerolls the player may ask for inside one shop visit, on top of the automatic roll on entry. */
+export const MAX_SHOP_REFRESHES = 3;
 const REACH = 4.5; // tiles from a building's centre to enter it
 const CHECK_EVERY = 25; // quests are checked once a second
 
@@ -109,6 +112,8 @@ export interface BountyContract {
 export interface TownState {
   stock: number[][]; // per town, item id per shelf slot (-1 empty)
   stockRolled?: boolean[]; // true once stock has been rolled during the current visit
+  stockVisits?: number[]; // completed shop visits per town; drives the deterministic shelf seed
+  stockRefreshes?: number[]; // explicit rerolls already used during the current visit
   offers: Quest[][]; // per town
   quests: Quest[];
   inside: number; // town * ROLE_COUNT + role, or -1
@@ -124,6 +129,7 @@ export interface TownState {
 export type TownOp =
   | 'enter'
   | 'leave'
+  | 'refresh'
   | 'buy'
   | 'sell'
   | 'deal'
@@ -199,6 +205,8 @@ export function newTownState(towns: number, act = 1): TownState {
   return {
     stock: Array.from({ length: towns }, () => Array<number>(SHELF).fill(-1)),
     stockRolled: Array<boolean>(towns).fill(false),
+    stockVisits: Array<number>(towns).fill(0),
+    stockRefreshes: Array<number>(towns).fill(0),
     offers: Array.from({ length: towns }, () => []),
     quests: [],
     inside: -1,
@@ -482,6 +490,19 @@ function refuse(sim: Sim, why: number): void {
 
 // ---- commands ----
 
+/**
+ * Shelf seed for one shop stop. Mixing the world seed with the town, the completed visit count and the
+ * reroll count keeps a reload/replay identical while still giving each visit a distinct shelf.
+ */
+function stockSeed(sim: Sim, town: number, visit: number, refresh: number): number {
+  let h = sim.mapSeed ^ 0x9e3779b1;
+  h = Math.imul(h ^ (town + 1), 0x85ebca6b);
+  h = Math.imul(h ^ (visit + 1), 0xc2b2ae35);
+  h = Math.imul(h ^ (refresh + 1), 0x27d4eb2f);
+  h ^= h >>> 15;
+  return h >>> 0 || 1;
+}
+
 export function townCommand(sim: Sim, cmd: TownCommand): void {
   const h = sim.hero;
   const st = sim.town;
@@ -502,8 +523,11 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
     st.inside = cmd.town * ROLE_COUNT + role;
     if (role === Role.Shop) {
       st.stockRolled = st.stockRolled ?? Array<boolean>(sim.towns.length).fill(false);
+      st.stockVisits = st.stockVisits ?? Array<number>(sim.towns.length).fill(0);
+      st.stockRefreshes = st.stockRefreshes ?? Array<number>(sim.towns.length).fill(0);
       if (!st.stockRolled[cmd.town]) {
-        rollStock(sim, cmd.town);
+        st.stockRefreshes[cmd.town] = 0;
+        rollStock(sim, cmd.town, new Rng(stockSeed(sim, cmd.town, st.stockVisits[cmd.town], 0)));
         st.stockRolled[cmd.town] = true;
       }
     }
@@ -514,7 +538,35 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
     return;
   }
   if (cmd.op === 'leave') {
+    const leftShop = st.inside === cmd.town * ROLE_COUNT + Role.Shop;
     st.inside = -1;
+    if (leftShop) {
+      // Leaving the shop ends the visit: the next entry rolls a fresh shelf (audit P1-1).
+      st.stockVisits = st.stockVisits ?? Array<number>(sim.towns.length).fill(0);
+      st.stockRefreshes = st.stockRefreshes ?? Array<number>(sim.towns.length).fill(0);
+      st.stockRolled = st.stockRolled ?? Array<boolean>(sim.towns.length).fill(false);
+      st.stockVisits[cmd.town] = (st.stockVisits[cmd.town] ?? 0) + 1;
+      st.stockRefreshes[cmd.town] = 0;
+      st.stockRolled[cmd.town] = false;
+    }
+    return;
+  }
+  if (cmd.op === 'refresh') {
+    if (st.inside !== cmd.town * ROLE_COUNT + Role.Shop) return;
+    st.stockVisits = st.stockVisits ?? Array<number>(sim.towns.length).fill(0);
+    st.stockRefreshes = st.stockRefreshes ?? Array<number>(sim.towns.length).fill(0);
+    st.stockRolled = st.stockRolled ?? Array<boolean>(sim.towns.length).fill(false);
+    if ((st.stockRefreshes[cmd.town] ?? 0) >= MAX_SHOP_REFRESHES) {
+      refuse(sim, Why.None);
+      return;
+    }
+    st.stockRefreshes[cmd.town] = (st.stockRefreshes[cmd.town] ?? 0) + 1;
+    rollStock(
+      sim,
+      cmd.town,
+      new Rng(stockSeed(sim, cmd.town, st.stockVisits[cmd.town] ?? 0, st.stockRefreshes[cmd.town])),
+    );
+    st.stockRolled[cmd.town] = true;
     return;
   }
   if (cmd.op === 'identify_all') {
@@ -972,7 +1024,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
 
 // ---- shop ----
 
-export function rollStock(sim: Sim, town: number): void {
+export function rollStock(sim: Sim, town: number, rng: Rng = sim.lootRng ?? sim.rng): void {
   const [baseLo, baseHi] = sim.towns[town].def.tiers ?? [1, 2];
   const diff = Math.max(0, Math.min(3, sim.hero ? sim.hero.diff : 1));
 
@@ -1018,37 +1070,36 @@ export function rollStock(sim: Sim, town: number): void {
     }
   });
 
-  const lootRng = sim.lootRng ?? sim.rng;
-  const n = Math.min(SHELF, k + 14 + lootRng.int(9));
+  const n = Math.min(SHELF, k + 14 + rng.int(9));
   while (k < n) {
     let chosenId = -1;
-    const roll = lootRng.int(100);
+    const roll = rng.int(100);
 
     if (diff === 0) {
       // Easy (0): 90% common (tier 1) / 10% magic (tier 2)
       const targetTier = roll < 90 ? 1 : 2;
       const candidates = byTier[targetTier]?.length ? byTier[targetTier] : pool;
-      chosenId = candidates[lootRng.int(candidates.length)];
+      chosenId = candidates[rng.int(candidates.length)];
     } else if (diff === 1) {
       // Normal (1): 65% common (tier 1) / 30% magic (tier 2) / 5% rare (tier 3)
       const targetTier = roll < 65 ? 1 : roll < 95 ? 2 : 3;
       const candidates = byTier[targetTier]?.length ? byTier[targetTier] : pool;
-      chosenId = candidates[lootRng.int(candidates.length)];
+      chosenId = candidates[rng.int(candidates.length)];
     } else {
       // Hard (2): 40% common (tier 2) / 45% magic (tier 3) / 14% rare (tier 4) / 1% rare set piece opportunity
       if (roll === 99 && setPool.length > 0) {
-        chosenId = setPool[lootRng.int(setPool.length)];
+        chosenId = setPool[rng.int(setPool.length)];
       } else {
         const targetTier = roll < 40 ? 2 : roll < 85 ? 3 : 4;
         const candidates = byTier[targetTier]?.length ? byTier[targetTier] : pool;
-        chosenId = candidates[lootRng.int(candidates.length)];
+        chosenId = candidates[rng.int(candidates.length)];
       }
     }
 
     if (forge && chosenId >= 0) {
       // The forge reworks some wares one tier up (no extra draws without a forge, so old runs replay unchanged).
       const up = byTier[ITEMS[chosenId].tier + 1];
-      if (up?.length && lootRng.int(100) < 30 * forge) chosenId = up[lootRng.int(up.length)];
+      if (up?.length && rng.int(100) < 30 * forge) chosenId = up[rng.int(up.length)];
     }
     shelf[k++] = chosenId;
   }

@@ -126,7 +126,7 @@ describe('Phase 4.1 Core Gameplay, Spell, Set, Aura & Economy Fixes', () => {
     expect(b3.regen).toBe(2);
   });
 
-  it('prevents Gather unequip exploit, shop re-roll per leave, and strips runeword bonuses on Cube Un-socket', () => {
+  it('prevents Gather unequip exploit, rerolls the shop per visit, and strips runeword bonuses on Cube Un-socket', () => {
     const game = createMission(missionFromName('market'), 5);
     const sim = game.sim;
     createHero(sim, 0, Cls.Warrior, false, 1);
@@ -138,14 +138,15 @@ describe('Phase 4.1 Core Gameplay, Spell, Set, Aura & Economy Fixes', () => {
     // Unequipping adjusted q.base so pack count delta stays 0, never auto-completing Gather
     expect(h.inv.reduce((n, s) => n + s.n, 0) - sim.town.quests[0].base).toBe(0);
 
-    // Shop stock stays fixed within one town visit across enter/leave
+    // Each shop visit gets a fresh shelf (audit P1-1), so the old stock cannot be farmed by re-entering.
     const [cx, cy] = sim.towns[0].centre[1]!;
     sim.place(0, cx, cy);
     townCommand(sim, { type: 'town', op: 'enter', town: 0, v: 1 });
-    const stockFirst = sim.town.stock[0].slice();
+    const firstVisit = sim.town.stockVisits![0];
     townCommand(sim, { type: 'town', op: 'leave', town: 0 });
     townCommand(sim, { type: 'town', op: 'enter', town: 0, v: 1 });
-    expect(sim.town.stock[0]).toEqual(stockFirst);
+    expect(sim.town.stockVisits![0]).toBe(firstVisit + 1);
+    expect(sim.town.stockRefreshes![0]).toBe(0);
 
     // Cube Un-socketing strips bonus stats
     const baseSword = {
