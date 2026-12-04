@@ -6,7 +6,7 @@ type Trig = { id: string; type: string; args: Record<string, unknown>; name?: st
 type Def = { id: string; name?: string; desc?: string; description?: string };
 const TRIGGER_TYPES = new Set([
   'kills_total', 'merc_hired', 'flawless_mission', 'hero_level', 'gold_held',
-  'mission_won', 'act_done', 'family_kills', 'boss_kill', 'win_gold_zero', 'campaign_done',
+  'mission_won', 'act_done', 'family_kills', 'boss_kill', 'boss_killed', 'win_gold_zero', 'campaign_done',
 ]);
 
 /** Ignore unrelated or malformed records in the generated content batches. */
@@ -99,7 +99,8 @@ function check(): void {
       case 'mission_won': ok = stats.won.includes(String(t.args.mission)); break;
       case 'act_done': ok = stats.acts.includes(Number(t.args.act)); break;
       case 'family_kills': ok = (stats.fam[String(t.args.family)] ?? 0) >= Number(t.args.count ?? 50); break;
-      case 'boss_kill': ok = stats.bosses.includes(String(t.args.boss)); break;
+      case 'boss_kill':
+      case 'boss_killed': ok = stats.bosses.includes(String(t.args.boss)); break;
       case 'win_gold_zero': ok = stats.done.includes('goldzero'); break;
       case 'campaign_done': ok = stats.done.includes(`campaign:${t.args.difficulty ?? '*'}:${t.args.class ?? '*'}`); break;
       default: break;
