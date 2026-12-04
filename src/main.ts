@@ -17,7 +17,7 @@ import { TILE, generateMap, PropKind, type MapObject } from './map';
 import type { LoadedMission } from './mapdoc';
 import { createMission, loadMissionByName, type MissionGame } from './mission-runtime';
 import { scatterFoes } from './scatter';
-import { actOf, nodeOf, townSeed, type Campaign } from './campaign';
+import { actOf, actProgress, completeClearedZones, nodeForZone, nodeOf, townSeed, type Campaign } from './campaign';
 import { mergeQuestFlags } from './campaign-flags';
 import { loadCampaign, readRecord, writeRecord } from './campaignstore';
 import { applyCarryover, extractCarryover, waivePurse } from './carryover';
@@ -3273,7 +3273,48 @@ function questKills(): void {
   }
   if (stepResults.length > 0) grantSteppedQuestRewards(sim, stepResults, toast);
   if (changed) refreshMarks();
+  syncClearedZones();
 }
+/**
+ * Campaign nodes whose connected-world zone has no living foe left. The world map is one
+ * continuous mission, so this is what "the mission that was won" means for m01..m11.
+ */
+function clearedWorldNodes(): string[] {
+  const doc = loadedMission?.doc;
+  if (!campaign || !doc?.zones?.length) return [];
+  const out: string[] = [];
+  for (const zone of doc.zones) {
+    if (!zone.group) continue;
+    const node = nodeForZone(campaign, zone.id);
+    if (!node) continue;
+    let foes = 0;
+    let standing = 0;
+    for (let i = 0; i < doc.units.length && i < sim.count; i++) {
+      const u = doc.units[i];
+      if (u.group !== zone.group || u.team === 0) continue;
+      foes++;
+      if (sim.cb.hp[i] > 0) standing++;
+    }
+    if (foes > 0 && standing === 0) out.push(node.id);
+  }
+  return out;
+}
+
+/** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
+function syncClearedZones(): void {
+  if (!campaign || !crec || !loadedMission?.doc.zones?.length || outcome) return;
+  const cleared = clearedWorldNodes();
+  if (cleared.length === 0) return;
+  const res = completeClearedZones(campaign, crec.progress, cleared);
+  if (!res.changed) return;
+  crec.progress = res.progress;
+  if (crec.carry) crec.carry.progress = res.progress;
+  const node = nodeOf(campaign, res.progress.node);
+  const { done, total } = actProgress(campaign, res.progress, actOf(node));
+  toast(`Zone secured: ${node.title} (${done}/${total})`);
+  void saveRecord();
+}
+
 const seenTutorials = new Set<string>(JSON.parse(localStorage.getItem('thornvael:tutorialSeen') || '[]') as string[]);
 function triggerTutorial(triggerType: string): void {
   if (localStorage.getItem('thornvael:tutorialDisabled') === '1') return;

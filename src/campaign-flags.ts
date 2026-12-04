@@ -14,6 +14,7 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   donatedGalleryFourSilver: { act: 1, note: 'Paid the gallery toll in silver.' },
   returnedVelenMedallion: { act: 1, note: 'Returned the medallion to its family.' },
   canceledTobinsLien: { act: 1, note: 'Cancelled the lien on the farm.' },
+  'act1-cleared': { act: 1, note: 'Every Act I zone is complete; Act II is open.' },
   cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
   evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
   redeemedThirdDynastyDebt: { act: 2, note: 'Redeemed the old dynasty debt.' },

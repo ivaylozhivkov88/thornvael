@@ -86,6 +86,30 @@ export const nodeOf = (c: Campaign, id: string): CampaignNode => {
   return n;
 };
 
+/** Raised on the progress record once every Act I mission node is complete. */
+export const ACT1_CLEARED_FLAG = 'act1-cleared';
+
+/** The mission nodes of one act (towns are hubs, not zones to clear). */
+export function actMissionNodes(c: Campaign, act: 1 | 2 | 3 | 4): CampaignNode[] {
+  return c.nodes.filter((n) => actOf(n) === act && n.kind === 'mission');
+}
+
+/** How many mission nodes of an act are complete, e.g. Act I `1 / 11`, `5 / 11`, `11 / 11`. */
+export function actProgress(c: Campaign, p: CampaignProgress, act: 1 | 2 | 3 | 4 = 1): { done: number; total: number } {
+  const nodes = actMissionNodes(c, act);
+  return { done: nodes.filter((n) => p.completed.includes(n.id)).length, total: nodes.length };
+}
+
+/**
+ * A connected-world zone id (`m05`, `m01-outskirts`, ...) names the mission node it belongs to.
+ * The world map reuses the campaign tag, so the mapping is data-driven and needs no extra field.
+ */
+export function nodeForZone(c: Campaign, zoneId: string): CampaignNode | null {
+  const tag = /^(m\d{2})/.exec(zoneId)?.[1];
+  if (!tag) return null;
+  return c.nodes.find((n) => n.kind === 'mission' && n.id.startsWith(`${tag}-`)) ?? null;
+}
+
 export const isOpen = (p: CampaignProgress, id: string): boolean => p.unlocked.includes(id);
 
 /** A won mission: mark it done and open what it unlocks. Returns a new progress object. */
@@ -118,7 +142,29 @@ export function completeNode(c: Campaign, p: CampaignProgress, id: string, branc
   }
   const flags: Record<string, boolean | string | number> = { ...(p.flags ?? {}) };
   for (const [k, v] of Object.entries(storyFlags)) if (v) flags[k] = v as boolean | string;
+  // Act I is cleared only when all 11 zones are done; re-completing a node keeps the flag set.
+  const act1 = actMissionNodes(c, 1);
+  if (act1.length > 0 && act1.every((n) => completed.includes(n.id))) flags[ACT1_CLEARED_FLAG] = true;
   return { ...p, unlocked, completed, node: id, storyFlags, flags, flagsV: 1 };
+}
+
+/**
+ * Marks every zone that the player has fully cleared as complete. Nodes still locked by the campaign
+ * chain are skipped (and picked up by a later call), so clearing a zone out of order never throws.
+ */
+export function completeClearedZones(
+  c: Campaign,
+  p: CampaignProgress,
+  clearedNodeIds: readonly string[],
+): { progress: CampaignProgress; changed: boolean } {
+  let progress = p;
+  let changed = false;
+  for (const id of clearedNodeIds) {
+    if (progress.completed.includes(id) || !isOpen(progress, id)) continue;
+    progress = completeNode(c, progress, id);
+    changed = true;
+  }
+  return { progress, changed };
 }
 
 /** Leaving a town: counts the visit (the shop and tavern refresh from this number). */
