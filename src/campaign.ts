@@ -129,8 +129,15 @@ export function completeNode(c: Campaign, p: CampaignProgress, id: string, branc
   if (id === 'm44-threshold-choice') {
     if (branch === 1) storyFlags.chosenBranch = 'order';
     else if (branch === 2) storyFlags.chosenBranch = 'ember';
+  } else if (id === 'm02-whispers-in-the-fen') {
+    storyFlags.canceledTobinsLien = true;
+  } else if (id === 'm03-nightfall-at-ravenwatch') {
+    storyFlags.sparedRavenwatchTraitor = true;
+  } else if (id === 'm11-ashbrook-retreat') {
+    storyFlags.returnedVelenMedallion = true;
   } else if (id === 'm10-undervault-links') {
     storyFlags.hasMorvessaRing = true;
+    storyFlags.donatedGalleryFourSilver = true;
   } else if (id === 'm16-wardstone-rupture') {
     storyFlags.cleansedQuartzWardstones = true;
   } else if (id === 'm20-deep-quarry') {

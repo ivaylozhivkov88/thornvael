@@ -24,6 +24,24 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   chosenBranch: { act: 4, note: 'Final branch: order or ember.' },
 };
 
+/** Visible deed shown on the victory result the first time a flag is raised. */
+const DEED_LINES: Readonly<Record<string, string>> = {
+  sparedRavenwatchTraitor: 'Deed: the Ravenwatch traitor was taken alive; his confession follows the company south.',
+  donatedGalleryFourSilver: 'Deed: four silver paid at the gallery toll; the vault wardens remember your name.',
+  returnedVelenMedallion: "Deed: Velen's medallion was returned to his family; Ashbrook will not forget it.",
+  canceledTobinsLien: "Deed: the lien on Tobin's farm was cancelled; the fen folk owe you a favour.",
+};
+
+/** Deed lines for flags that this result raised for the first time. */
+export function raisedDeedLines(
+  before: Pick<CampaignProgress, 'flags'>,
+  after: Pick<CampaignProgress, 'flags'>,
+): string[] {
+  return Object.entries(DEED_LINES)
+    .filter(([id]) => !hasFlag(before, id) && hasFlag(after, id))
+    .map(([, line]) => line);
+}
+
 export const getFlag = (p: Pick<CampaignProgress, 'flags'>, id: string): FlagValue | undefined => p.flags?.[id];
 export const hasFlag = (p: Pick<CampaignProgress, 'flags'>, id: string): boolean => {
   const v = p.flags?.[id];

@@ -1,4 +1,4 @@
-import { migrateFlags } from './campaign-flags';
+import { migrateFlags, raisedDeedLines } from './campaign-flags';
 import { actOf, actProgress, completeNode, newProgress, nextSessionSeed, nodeOf, townNodeForAct, visitTown, type Campaign, type CampaignNode, type CampaignProgress } from './campaign';
 import type { CarryoverState } from './carryover';
 
@@ -103,6 +103,9 @@ export function afterMission(c: Campaign, rec: CampaignRecord, id: string, win: 
   if (id === 'm01-blood-at-the-ford' || id === 'town-thornwick') {
     progress = { ...progress, purseClaimed: true };
   }
+  // A flag raised by this win gets a visible deed line on the result screen, once.
+  const deeds = raisedDeedLines(rec.progress, progress);
+  if (deeds.length > 0) result.text = result.text ? `${result.text}\n\n${deeds.join('\n')}` : deeds.join('\n');
   return { ...rec, progress, carry: carry ? { ...carry, progress } : rec.carry, last: result };
 }
 
