@@ -38,12 +38,22 @@ export function parseRecord(raw: unknown): CampaignRecord | null {
   return { ...r, progress: migrateFlags(r.progress) };
 }
 
+/**
+ * Act I plays as ONE continuous world (`act1-world`): every node, town included, resolves there.
+ * `thornwick-market` and the `m01…m11` maps are authoring sources only and are never loaded for an
+ * Act I node at runtime. Later acts keep their per-node maps.
+ */
+export const worldMapOf = (n: CampaignNode): string => (actOf(n) === 1 ? 'act1-world' : n.map);
+
+/** Tile the hero must start on for the Act I town node: inside the Thornwick region of `act1-world`. */
+export const ACT1_TOWN_SPAWN = { x: 14, y: 14 } as const;
+
 /** The page address that starts a node: the engine reads `mission` for the map and `campaign` for the node. */
-/** Act I plays on the continuous `act1-world` map; `town-thornwick` routes to Thornwick Market when entered standalone. */
-const worldMapOf = (n: CampaignNode): string => (
-  n.id === 'town-thornwick' ? 'thornwick-market' : actOf(n) === 1 && n.kind === 'mission' ? 'act1-world' : n.map
-);
-export const nodeUrl = (n: CampaignNode): string => `./?mission=${encodeURIComponent(worldMapOf(n))}&campaign=${encodeURIComponent(n.id)}`;
+export const nodeUrl = (n: CampaignNode): string => {
+  const spawn =
+    actOf(n) === 1 && n.kind === 'town' ? `&spawnX=${ACT1_TOWN_SPAWN.x}&spawnY=${ACT1_TOWN_SPAWN.y}` : '';
+  return `./?mission=${encodeURIComponent(worldMapOf(n))}&campaign=${encodeURIComponent(n.id)}${spawn}`;
+};
 
 /** Sim class ids in URL order: 0 warrior, 1 mage, 2 archer, 3 necromancer. */
 export const CLASS_KEYS = ['warrior', 'mage', 'archer', 'necromancer'] as const;
@@ -67,7 +77,7 @@ export function resumeCampaignUrl(c: Campaign, rec: CampaignRecord): string {
       const activeMission =
         c.nodes.find((n) => actOf(n) === 1 && n.kind === 'mission' && rec.progress.unlocked.includes(n.id) && !rec.progress.completed.includes(n.id)) ??
         nodeOf(c, c.start);
-      return `${nodeUrl(activeMission)}&spawnX=14&spawnY=14`;
+      return `${nodeUrl(activeMission)}&spawnX=${ACT1_TOWN_SPAWN.x}&spawnY=${ACT1_TOWN_SPAWN.y}`;
     }
     return nodeUrl(current);
   }

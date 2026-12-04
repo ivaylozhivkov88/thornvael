@@ -423,6 +423,10 @@ if (campaignId && loadedMission) {
   try {
     campaign = await loadCampaign();
     const cNode = nodeOf(campaign, campaignId);
+    // Act I is one continuous world: a hand-written or stale URL must not open a solo map for it.
+    if (!resumed && actOf(cNode) === 1 && missionName !== "act1-world") {
+      loadedMission = await loadMissionByName("act1-world");
+    }
     if (cNode.kind === "town") {
       isTownNode = true;
       if (loadedMission.doc.towns?.length) {

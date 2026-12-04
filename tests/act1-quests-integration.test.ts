@@ -151,7 +151,7 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
     expect(adapter.isCompleted('sq28-broken-axle-on-alder-road')).toBe(true);
   });
 
-  it('keeps Thornwick free of enemy units, routes town-thornwick to thornwick-market, prevents m01 skip, and places Morvessa in m11', () => {
+  it('keeps Thornwick free of enemy units, routes town-thornwick to the continuous world, prevents m01 skip, and places Morvessa in m11', () => {
     const act1World = JSON.parse(
       readFileSync(resolve(__dirname, '..', 'src', 'worlds', 'act1-world.map.json'), 'utf8'),
     ) as { units: Array<{ team: number; x: number; y: number; family?: string; bossMods?: string[] }> };
@@ -183,8 +183,9 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
       JSON.parse(readFileSync(resolve(__dirname, '..', 'public', 'data', 'campaign.json'), 'utf8')),
     );
     const townNode = camp.nodes.find((n) => n.id === 'town-thornwick')!;
-    expect(nodeUrl(townNode)).toBe('./?mission=thornwick-market&campaign=town-thornwick');
-    expect(missionFromName('thornwick-market').doc.name).toBe('Thornwick Market');
+    // Act I is one continuous map: the town node opens act1-world, never the standalone market map.
+    expect(nodeUrl(townNode)).toBe('./?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14');
+    expect(missionFromName('thornwick-market').doc.name).toBe('Thornwick Market'); // source data only
 
     const rec = newRecord(camp, { cls: 0, female: false }, 1);
     const wonM01 = afterMission(camp, rec, 'm01-blood-at-the-ford', true, null, { text: '', up: 1, size: 1, gold: 0 });
