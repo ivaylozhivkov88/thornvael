@@ -80443,12 +80443,14 @@
       "group": 1007,
       "pack": 7060,
       "tier": 2,
-      "family": "dune-lurker",
+      "family": "grok-tar",
       "bossMods": [
         "extra_fast",
-        "fire_enchanted"
+        "fire_enchanted",
+        "boss"
       ],
-      "dormant": true
+      "dormant": true,
+      "vip": true
     },
     {
       "kind": 4,
@@ -80616,7 +80618,8 @@
       "y": 409,
       "group": 1008,
       "pack": 8001,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80625,7 +80628,8 @@
       "y": 411,
       "group": 1008,
       "pack": 8001,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80634,7 +80638,8 @@
       "y": 409,
       "group": 1008,
       "pack": 8001,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80643,7 +80648,8 @@
       "y": 412,
       "group": 1008,
       "pack": 8001,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 5,
@@ -80652,7 +80658,8 @@
       "y": 409,
       "group": 1008,
       "pack": 8002,
-      "dormant": true
+      "dormant": true,
+      "family": "rootbound"
     },
     {
       "kind": 6,
@@ -80661,7 +80668,8 @@
       "y": 411,
       "group": 1008,
       "pack": 8002,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 6,
@@ -80670,7 +80678,8 @@
       "y": 410,
       "group": 1008,
       "pack": 8002,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 5,
@@ -80682,7 +80691,8 @@
       "bossMods": [
         "extra_fast"
       ],
-      "dormant": true
+      "dormant": true,
+      "family": "rootbound"
     },
     {
       "kind": 6,
@@ -80691,7 +80701,8 @@
       "y": 417,
       "group": 1008,
       "pack": 8003,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 6,
@@ -80700,7 +80711,8 @@
       "y": 416,
       "group": 1008,
       "pack": 8003,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 4,
@@ -80709,7 +80721,8 @@
       "y": 413,
       "group": 1008,
       "pack": 8004,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80718,7 +80731,8 @@
       "y": 414,
       "group": 1008,
       "pack": 8004,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80727,7 +80741,8 @@
       "y": 416,
       "group": 1008,
       "pack": 8004,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80736,7 +80751,8 @@
       "y": 407,
       "group": 1008,
       "pack": 8005,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80745,7 +80761,8 @@
       "y": 409,
       "group": 1008,
       "pack": 8005,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80753,7 +80770,8 @@
       "x": 306,
       "y": 427,
       "group": 1008,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80761,7 +80779,8 @@
       "x": 308,
       "y": 428,
       "group": 1008,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -80769,7 +80788,8 @@
       "x": 310,
       "y": 427,
       "group": 1008,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 6,
@@ -80777,7 +80797,8 @@
       "x": 307,
       "y": 430,
       "group": 1008,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 6,
@@ -80785,7 +80806,8 @@
       "x": 309,
       "y": 430,
       "group": 1008,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 4,
@@ -80793,7 +80815,8 @@
       "x": 218,
       "y": 402,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80801,7 +80824,8 @@
       "x": 220,
       "y": 402,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80809,7 +80833,8 @@
       "x": 222,
       "y": 402,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80817,7 +80842,8 @@
       "x": 224,
       "y": 402,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80825,7 +80851,8 @@
       "x": 226,
       "y": 402,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80833,7 +80860,8 @@
       "x": 194,
       "y": 421,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80841,7 +80869,8 @@
       "x": 194,
       "y": 423,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80849,7 +80878,8 @@
       "x": 194,
       "y": 425,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80857,7 +80887,8 @@
       "x": 194,
       "y": 427,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 6,
@@ -80865,7 +80896,8 @@
       "x": 192,
       "y": 422,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 6,
@@ -80873,7 +80905,8 @@
       "x": 192,
       "y": 426,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 5,
@@ -80881,7 +80914,8 @@
       "x": 254,
       "y": 423,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 5,
@@ -80889,7 +80923,8 @@
       "x": 254,
       "y": 427,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 6,
@@ -80897,7 +80932,8 @@
       "x": 256,
       "y": 421,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 6,
@@ -80905,7 +80941,8 @@
       "x": 256,
       "y": 425,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 6,
@@ -80913,7 +80950,8 @@
       "x": 256,
       "y": 429,
       "group": 1009,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 5,
@@ -80922,7 +80960,8 @@
       "y": 407,
       "group": 1009,
       "pack": 9011,
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 4,
@@ -80931,7 +80970,8 @@
       "y": 407,
       "group": 1009,
       "pack": 9011,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80940,7 +80980,8 @@
       "y": 409,
       "group": 1009,
       "pack": 9011,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 5,
@@ -80949,7 +80990,8 @@
       "y": 409,
       "group": 1009,
       "pack": 9012,
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 4,
@@ -80958,7 +81000,8 @@
       "y": 409,
       "group": 1009,
       "pack": 9012,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80967,7 +81010,8 @@
       "y": 411,
       "group": 1009,
       "pack": 9012,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 5,
@@ -80979,7 +81023,8 @@
       "bossMods": [
         "stone_skin"
       ],
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 4,
@@ -80988,7 +81033,8 @@
       "y": 447,
       "group": 1009,
       "pack": 9013,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -80997,7 +81043,8 @@
       "y": 449,
       "group": 1009,
       "pack": 9013,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 6,
@@ -81006,7 +81053,8 @@
       "y": 430,
       "group": 1010,
       "pack": 10001,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 6,
@@ -81015,7 +81063,8 @@
       "y": 432,
       "group": 1010,
       "pack": 10001,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 6,
@@ -81024,7 +81073,8 @@
       "y": 430,
       "group": 1010,
       "pack": 10001,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 3,
@@ -81033,7 +81083,8 @@
       "y": 431,
       "group": 1010,
       "pack": 10002,
-      "dormant": true
+      "dormant": true,
+      "family": "cultist-warden"
     },
     {
       "kind": 3,
@@ -81042,7 +81093,8 @@
       "y": 431,
       "group": 1010,
       "pack": 10002,
-      "dormant": true
+      "dormant": true,
+      "family": "cultist-warden"
     },
     {
       "kind": 5,
@@ -81051,7 +81103,8 @@
       "y": 411,
       "group": 1010,
       "pack": 10003,
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 5,
@@ -81060,7 +81113,8 @@
       "y": 411,
       "group": 1010,
       "pack": 10003,
-      "dormant": true
+      "dormant": true,
+      "family": "hollow-knight"
     },
     {
       "kind": 3,
@@ -81070,9 +81124,11 @@
       "group": 1010,
       "pack": 10003,
       "bossMods": [
-        "fire_enchanted"
+        "boss"
       ],
-      "dormant": true
+      "dormant": true,
+      "family": "mordred-the-ashen",
+      "vip": true
     },
     {
       "kind": 4,
@@ -81080,7 +81136,8 @@
       "x": 140,
       "y": 456,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -81088,7 +81145,8 @@
       "x": 144,
       "y": 457,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -81096,7 +81154,8 @@
       "x": 148,
       "y": 457,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 6,
@@ -81104,7 +81163,8 @@
       "x": 152,
       "y": 455,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 6,
@@ -81112,7 +81172,8 @@
       "x": 142,
       "y": 455,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "cinder-shaman"
     },
     {
       "kind": 3,
@@ -81120,7 +81181,8 @@
       "x": 142,
       "y": 400,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "cultist-warden"
     },
     {
       "kind": 3,
@@ -81128,7 +81190,8 @@
       "x": 150,
       "y": 400,
       "group": 1010,
-      "dormant": true
+      "dormant": true,
+      "family": "cultist-warden"
     },
     {
       "kind": 0,
@@ -81722,13 +81785,15 @@
       "group": 1015,
       "pack": 15001,
       "tier": 2,
-      "family": "flintback",
+      "family": "krag-ironhide",
       "bossMods": [
         "fire_enchanted",
         "extra_fast",
-        "magic_resistant"
+        "magic_resistant",
+        "boss"
       ],
-      "dormant": true
+      "dormant": true,
+      "vip": true
     },
     {
       "kind": 4,
@@ -82127,18 +82192,19 @@
       "family": "mire-wisp"
     },
     {
-      "kind": 3,
+      "kind": 0,
       "team": 1,
       "x": 485,
       "y": 573,
       "group": 1017,
       "pack": 17001,
       "tier": 2,
-      "family": "mire-wisp",
+      "family": "velen",
       "bossMods": [
-        "fire_enchanted"
+        "boss"
       ],
-      "dormant": true
+      "dormant": true,
+      "vip": true
     },
     {
       "kind": 5,

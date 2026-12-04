@@ -286,5 +286,69 @@
    "mage": "You brought books to a volcano, scholar—watch your wards evaporate.",
    "necromancer": "No bones survive the kiln, clerk—only cinders and sovereign iron."
   }
+ },
+ {
+  "boss": "grok-tar",
+  "intro": "The ford was mine before your crown ever drew a line on a map. Come up the bluff and I will teach you what the river already knows.",
+  "phase_lines": [
+   "The horde does not break—it only gathers where the fighting is thickest.",
+   "You bleed like a settler. Good. The drums were getting bored.",
+   "Then let the river carry what is left of you back south."
+  ],
+  "death_line": "Borrowed water... borrowed stones... the north will send a louder horde than mine...",
+  "taunt_class": {
+   "warrior": "A shield-wall of one. Your shield will make a fine tent-door.",
+   "archer": "Loose your little arrows. The horde has swallowed whole volleys.",
+   "mage": "Spark and smoke. The river will put your fire out soon enough.",
+   "necromancer": "You cannot raise what the river already took."
+  }
+ },
+ {
+  "boss": "mordred-the-ashen",
+  "intro": "Every stone in this nave has drunk deeper than you will ever bleed. The sanctum takes its offering wet or dry.",
+  "phase_lines": [
+   "The black water is patient. It has been waiting under this altar for centuries.",
+   "My blood-guard do not tire. They are already dead, and they remember your face.",
+   "Drown, then. The reliquaries will welcome another relic."
+  ],
+  "death_line": "You have only... let the water out... it will find every road you love...",
+  "taunt_class": {
+   "warrior": "Iron rusts in holy water, and so do the men who swing it.",
+   "archer": "Your bow will float when the nave fills. You will not.",
+   "mage": "A candle against a sunken sun. How brave, how brief.",
+   "necromancer": "You call it necromancy. I call it a smaller, drier altar."
+  }
+ },
+ {
+  "boss": "krag-ironhide",
+  "intro": "They call me Ironhide because the last hero to crack it is buried under the quarry floor. Shall I add a second?",
+  "phase_lines": [
+   "Good. The mountain likes a hammer that does not flinch.",
+   "You dented a plait of stone. The rest of me is less forgiving.",
+   "Break, little thing. The pit is patient and I am not."
+  ],
+  "death_line": "The quarry... remembers... every blow... and it will not... forget yours...",
+  "taunt_class": {
+   "warrior": "Two warriors. One anvil. Only one of us is the hammer.",
+   "archer": "Feathers and splinters. The face of the pit is my shield.",
+   "mage": "Burn stone, if you can. I have outlasted better fires.",
+   "necromancer": "Raise the dead, then. They make small rubble."
+  }
+ },
+ {
+  "boss": "velen",
+  "intro": "I have taken towns with fewer men than you brought to this gate. Hold it if you like; I have already written the surrender in the mud.",
+  "phase_lines": [
+   "The rams are in the ditch and the shields are still steady. This is where you lose.",
+   "Blessed steel does not tire. My line will outlast your courage.",
+   "You bought the gate a morning. The road south costs more than you have."
+  ],
+  "death_line": "Bury me... facing south... and tell the host... the gate held... longer than I promised...",
+  "taunt_class": {
+   "warrior": "A single shield against a siege line. Bring two, and I will still have more.",
+   "archer": "Shoot through a wall of blessed shields, then. I will wait.",
+   "mage": "Your spells break like rain on a ram roof. The gate comes down.",
+   "necromancer": "Raise the garrison if you want. I will siege them twice."
+  }
  }
 ]

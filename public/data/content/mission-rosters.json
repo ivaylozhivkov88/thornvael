@@ -7,7 +7,7 @@
     "flintback",
     "thorn-boar"
    ],
-   "boss": null
+   "boss": "grok-tar"
   },
   {
    "mission": "m02",
@@ -34,7 +34,7 @@
     "rootbound",
     "fallen-shaman"
    ],
-   "boss": "old-briarmaw"
+   "boss": "mordred-the-ashen"
   },
   {
    "mission": "m05",
@@ -79,7 +79,7 @@
     "cinderling",
     "gloom-stag"
    ],
-   "boss": "warden-krell"
+   "boss": "krag-ironhide"
   },
   {
    "mission": "m10",
@@ -97,7 +97,7 @@
     "fallen-shaman",
     "cinderling"
    ],
-   "boss": "morvessa"
+   "boss": "velen"
   },
   {
    "mission": "m12",

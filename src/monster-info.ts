@@ -114,7 +114,8 @@ export function monsterInfo(kind: number, tier = 1, familyId = '', bossMods: rea
   const def = DEFS[kind] ?? (fam ? DEFS[fam.archetype] : undefined);
   if (!def) return null;
   if (!fam && kind !== Kind.Gnoll && kind !== Kind.Golem && kind !== Kind.Imp && kind !== Kind.Archer) return null;
-  const effectiveMods = bossMods.length > 0 ? bossMods : (su ? su.mods : []);
+  // 'boss' is a rank marker, not a displayable affix.
+  const effectiveMods = (bossMods.length > 0 ? bossMods : (su ? su.mods : [])).filter((m) => m !== 'boss');
   const modLabels = effectiveMods.map((m) => BOSS_MOD_LABELS[m] || m);
   if (tier === 1 && !fam && effectiveMods.length === 0) {
     // Detached, frozen arrays prevent a presentation consumer from editing combat definitions.

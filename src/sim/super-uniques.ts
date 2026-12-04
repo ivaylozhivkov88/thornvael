@@ -47,6 +47,8 @@ export interface SuperUniqueDef {
   readonly visual: SuperUniqueVisual;
   readonly signatureAbilities: readonly string[];
   readonly summary: string;
+  /** Placed by hand on a map (a story encounter), so it must never join random Act spawn pools. */
+  readonly encounterOnly?: boolean;
 }
 
 export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
@@ -377,6 +379,92 @@ export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
     ],
     summary: 'Inferno Stampede blitz, Soulfire Breath, Ember Fury berserk',
   },
+
+  // ===== Act I story encounters (hand-placed in act1-world, never random) =====
+  {
+    id: 'grok-tar',
+    name: "Chieftain Grok'tar",
+    title: 'Chieftain of the River Horde',
+    act: 1,
+    family: 'dune-lurker',
+    kind: K.Gnoll,
+    elem: E.Fire,
+    tier: 5,
+    mods: ['extra_fast', 'fire_enchanted', 'extra_strong'],
+    retinue: { family: 'dune-lurker', count: 4, kind: K.Gnoll, tier: 2 },
+    ai: 'berserker_charger',
+    visual: { scale: 1.5, tint: 0xc8642a, auraColor: 0xff7a2a, crown: 'flame' },
+    signatureAbilities: [
+      'Red River Charge: Screen-shaking charge that scatters the front rank.',
+      'Warhorn Rally: Drives his warband into a fire-enchanted frenzy.',
+      "Chieftain's Cleaver: Heavy extra-strong blows that bleed through armor.",
+    ],
+    summary: 'Red River Charge, Warhorn Rally, Chieftain Cleaver',
+    encounterOnly: true,
+  },
+  {
+    id: 'mordred-the-ashen',
+    name: 'Mordred the Ashen',
+    title: 'Renegade Warlord of the Sunken Sanctum',
+    act: 1,
+    family: 'greater-mummy',
+    kind: K.Mage,
+    elem: E.Astral,
+    tier: 5,
+    mods: ['cursed', 'magic_resistant', 'mana_burn'],
+    retinue: { family: 'cultist-warden', count: 4, kind: K.Mage, tier: 2 },
+    ai: 'hexer_caster',
+    visual: { scale: 1.55, tint: 0x8a7f9e, auraColor: 0xb08cff, crown: 'skull' },
+    signatureAbilities: [
+      'Ashen Blood Rite: Drains mana with every hex he lays.',
+      'Drowned Choir: Calls blood-guard flankers out of the black water.',
+      'Cursed Sermon: Weakens armor and curses the hero on contact.',
+    ],
+    summary: 'Ashen Blood Rite mana drain, Drowned Choir flankers, Cursed Sermon',
+    encounterOnly: true,
+  },
+  {
+    id: 'krag-ironhide',
+    name: 'Krag Ironhide',
+    title: 'The Stonehide Colossus',
+    act: 1,
+    family: 'rootbound',
+    kind: K.Golem,
+    elem: E.Earth,
+    tier: 5,
+    mods: ['stone_skin', 'fire_enchanted', 'magic_resistant'],
+    retinue: { family: 'rootbound', count: 4, kind: K.Golem, tier: 2 },
+    ai: 'juggernaut_tank',
+    visual: { scale: 1.7, tint: 0x7a6a4a, auraColor: 0xd4a24a, crown: 'thorns' },
+    signatureAbilities: [
+      'Granite Carapace: Rock-like skin soaks physical blows.',
+      'Quarry Maul: Pulverizing overhead slam with a slow, telegraphed windup.',
+      'Ironhide Roar: Rallies the broken moorland bands around the pit.',
+    ],
+    summary: 'Granite Carapace, Quarry Maul, Ironhide Roar',
+    encounterOnly: true,
+  },
+  {
+    id: 'velen',
+    name: 'Siege Commander Velen',
+    title: 'Siege Commander of the Ashbrook Host',
+    act: 1,
+    family: 'hollow-knight',
+    kind: K.Warrior,
+    elem: E.Physical,
+    tier: 5,
+    mods: ['extra_strong', 'blessed_aura', 'stone_skin'],
+    retinue: { family: 'hollow-knight', count: 4, kind: K.Warrior, tier: 2 },
+    ai: 'juggernaut_tank',
+    visual: { scale: 1.6, tint: 0x9a8b6a, auraColor: 0xffd27a, crown: 'blood' },
+    signatureAbilities: [
+      'Siege Line: Digs in behind a wall of shields and blessed retinue.',
+      'Ram-Hammer Blow: Extra-strong strikes that buckle plate.',
+      'Counter-Thrust: Punishes any hero who lets the siege line reform.',
+    ],
+    summary: 'Siege Line, Ram-Hammer Blow, Counter-Thrust',
+    encounterOnly: true,
+  },
 ] as const;
 
 const SUPER_UNIQUE_MAP = new Map<string, SuperUniqueDef>(SUPER_UNIQUES.map((su) => [su.id, su]));
@@ -389,7 +477,8 @@ export function getSuperUniqueById(id: string): SuperUniqueDef | undefined {
 
 /** Return the 4 Super-Unique bosses belonging to the specified Act (1..4). */
 export function getSuperUniquesForAct(act: 1 | 2 | 3 | 4): readonly SuperUniqueDef[] {
-  return SUPER_UNIQUES.filter((su) => su.act === act);
+  // Hand-placed story encounters are spawned by their map, never rolled into wilderness packs.
+  return SUPER_UNIQUES.filter((su) => su.act === act && !su.encounterOnly);
 }
 
 /** Synthesize a MonsterFamilyDef for a Super-Unique so data/combat/inspection lookups work seamlessly. */

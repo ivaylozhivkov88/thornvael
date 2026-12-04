@@ -49,6 +49,7 @@ export const BOSS_MOD_IDS = [
   'cursed',
   'mana_burn',
   'teleporting',
+  'boss',
 ] as const;
 export type BossModId = (typeof BOSS_MOD_IDS)[number];
 

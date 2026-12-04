@@ -29,18 +29,23 @@ function createTestMap(w = 48, h = 48): GameMap {
 }
 
 describe('Thornvael Super-Unique Monsters & Tactical Enemy AI', () => {
-  describe('Catalog of 16 Super-Unique Named Bosses (Acts I–IV)', () => {
-    it('defines all 16 iconic Super-Unique bosses with 4 per Act, unique affixes, visuals, and retinues', () => {
-      expect(SUPER_UNIQUES.length).toBe(16);
+  describe('Catalog of Super-Unique Named Bosses (Acts I–IV)', () => {
+    it('defines all 16 random-act Super-Uniques plus 4 Act I story encounters, with unique affixes, visuals, and retinues', () => {
+      expect(SUPER_UNIQUES.length).toBe(20);
       const ids = new Set(SUPER_UNIQUES.map((s) => s.id));
-      expect(ids.size).toBe(16);
+      expect(ids.size).toBe(20);
 
       const expectedIds = [
-        // Act I
+        // Act I random pool
         'pyre-chanter-malgath',
         'volt-stalker-krazak',
         'frostquill-skara',
         'bramblefist-oakhulk',
+        // Act I story encounters (hand-placed, encounterOnly)
+        'grok-tar',
+        'mordred-the-ashen',
+        'krag-ironhide',
+        'velen',
         // Act II
         'arc-carapace-vekor',
         'venomscale-ssorath',

@@ -179,6 +179,54 @@
     "mage": "The primordial flame is finally contained. At last.",
     "necromancer": "An eternity of guarding fire, ended in seconds."
    }
+  },
+  {
+   "boss": "grok-tar",
+   "hero_down": "The drums roll for the fallen. The horde will eat well tonight.",
+   "big_hit": "Grok'tar's cleaver bites through the shield wall!",
+   "enrage": "The chieftain bellows and the whole bluff answers with war-drums!",
+   "hero_after": {
+    "warrior": "A chieftain should not have been so easy to out-stance.",
+    "archer": "Every arrow found its mark. He just refused to sit down.",
+    "mage": "The smoke of his tents smells almost like a pyre.",
+    "necromancer": "A horde with no guiding hand is just a field of bones waiting."
+   }
+  },
+  {
+   "boss": "mordred-the-ashen",
+   "hero_down": "Mordred whispers the names of the drowned into the black water.",
+   "big_hit": "A blood-hex sinks through armor and into the marrow!",
+   "enrage": "Curses crawl up the flooded aisle as Mordred calls his blood-guard!",
+   "hero_after": {
+    "warrior": "Hexes and dead men do not make a shield-wall.",
+    "archer": "He never saw the arrow. He was too busy looking at the water.",
+    "mage": "His altar is just stone and wet rot now. Good.",
+    "necromancer": "He argued with the dead and did not listen. Predictable."
+   }
+  },
+  {
+   "boss": "krag-ironhide",
+   "hero_down": "Krag drags the body to the pit and adds it to the cairn of challengers.",
+   "big_hit": "The quarry maul cracks the ground beneath your feet!",
+   "enrage": "Granite plates grind and lock as Krag settles for the last exchange!",
+   "hero_after": {
+    "warrior": "A mountain with a grudge and a hammer. Not a bad day.",
+    "archer": "Its hide turned my arrows. The second volley did not.",
+    "mage": "Granite does not burn, but it does crack. Eventually.",
+    "necromancer": "Nothing to raise there. The stone never had a spirit."
+   }
+  },
+  {
+   "boss": "velen",
+   "hero_down": "Velen orders the survivor dragged into the ditch and the siege continues.",
+   "big_hit": "The ram-hammer buckles plate and sends you into the mud!",
+   "enrage": "The siege line closes ranks for the final assault on the breach!",
+   "hero_after": {
+    "warrior": "A commander who knew his trade. Still only one of him.",
+    "archer": "I could not find a gap in the shields. I waited. He found one first.",
+    "mage": "The blessed line absorbed everything I had. Then it broke.",
+    "necromancer": "Now their whole siege line is mine to raise."
+   }
   }
  ]
 }

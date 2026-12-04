@@ -28,7 +28,8 @@ describe('Macro Engine Gaps (GAP-01..06)', () => {
       expect(BOSS_MOD_IDS).toContain(mod);
     }
 
-    expect(SUPER_UNIQUES.length).toBe(16);
+    // 16 random-act Super-Uniques + 4 hand-placed Act I story encounters.
+    expect(SUPER_UNIQUES.length).toBe(20);
     const doc = blankDoc(64, 64, 'Super Unique Test');
     SUPER_UNIQUES.forEach((su, idx) => {
       const fam = monsterFamilyById(su.id);
