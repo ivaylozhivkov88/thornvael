@@ -2,6 +2,36 @@
   "_comment": "Provenance manifest. Every binary file under public/ and src/ needs an entry. license must be one of own, CC0, OFL-1.1.",
   "assets": [
     {
+      "path": "docs/media/shot-town.png",
+      "license": "own",
+      "source": "Captured in-game with Playwright",
+      "note": "Real gameplay screenshot: Thornwick market (1600x900)"
+    },
+    {
+      "path": "docs/media/shot-shop.png",
+      "license": "own",
+      "source": "Captured in-game with Playwright",
+      "note": "Real gameplay screenshot: town shop screen (1600x900)"
+    },
+    {
+      "path": "docs/media/shot-combat.png",
+      "license": "own",
+      "source": "Captured in-game with Playwright",
+      "note": "Real gameplay screenshot: gnoll pack fight in Thornwick Outskirts (1600x900)"
+    },
+    {
+      "path": "docs/media/gameplay.gif",
+      "license": "own",
+      "source": "Screen recording of in-game play, encoded with FFmpeg",
+      "note": "Animated preview: town walk and skirmish, 620x348, 9 fps"
+    },
+    {
+      "path": "docs/media/social-preview.png",
+      "license": "own",
+      "source": "Composed from public/art/slides/slide_act1_thornwick_rain.jpg with sharp",
+      "note": "Repository social preview image (1280x640)"
+    },
+    {
       "path": "public/icons/icon-192.png",
       "license": "own",
       "source": "tools/make-icons.mjs",
