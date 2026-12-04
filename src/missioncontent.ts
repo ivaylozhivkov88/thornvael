@@ -202,7 +202,6 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
     );
     // Pack 13 act cutscenes: the first mission of an act opens with the act-start scene; the last closes with the act-end scene only when no act ending exists.
     try {
-      D;
       const cs = (await (await fetch(`${base}data/content/cutscenes.json`)).json()) as {
         act: number;
         timing: string;
@@ -216,18 +215,18 @@ export async function loadMissionContent(map: string | null): Promise<MissionCon
     } catch {
       /* optional */
     }
+    // Mission-bound scripted beats (cutscene-scripts.json). cutscenes.json is merged first,
+    // so an identical line there wins and a scene never plays twice.
+    const scriptedIntro = scriptedScenesFor(scripts, node.id, 'intro').flatMap((sc) => sc.lines);
+    if (scriptedIntro.length > 0) {
+      base0.intro_scene = appendSceneLines(base0.intro_scene ?? [], scriptedIntro);
+    }
+    // Scripted act beats run before the closing narration, so the act ending is the final word.
+    const scriptedEpilogue = scriptedScenesFor(scripts, node.id, 'epilogue').flatMap((sc) => sc.lines);
+    if (scriptedEpilogue.length > 0) {
+      base0.victory_epilogue = appendSceneLines(base0.victory_epilogue ?? [], scriptedEpilogue);
+    }
     if (isLast && !end) {
-      // Mission-bound scripted beats (cutscene-scripts.json). cutscenes.json is merged first,
-      // so an identical line there wins and a scene never plays twice.
-      const scriptedIntro = scriptedScenesFor(scripts, node.id, 'intro').flatMap((sc) => sc.lines);
-      if (scriptedIntro.length > 0) {
-        base0.intro_scene = appendSceneLines(base0.intro_scene ?? [], scriptedIntro);
-      }
-      const scriptedEpilogue = scriptedScenesFor(scripts, node.id, 'epilogue').flatMap((sc) => sc.lines);
-      if (scriptedEpilogue.length > 0) {
-        base0.victory_epilogue = appendSceneLines(base0.victory_epilogue ?? [], scriptedEpilogue);
-      }
-
       try {
         const epi = (
           (await (await fetch(`${base}data/content/act-epilogues.json`)).json()) as {
