@@ -45,6 +45,17 @@ const worldMapOf = (n: CampaignNode): string => (
 );
 export const nodeUrl = (n: CampaignNode): string => `./?mission=${encodeURIComponent(worldMapOf(n))}&campaign=${encodeURIComponent(n.id)}`;
 
+/** Sim class ids in URL order: 0 warrior, 1 mage, 2 archer, 3 necromancer. */
+export const CLASS_KEYS = ['warrior', 'mage', 'archer', 'necromancer'] as const;
+export const DIFFICULTY_KEYS = ['easy', 'medium', 'hard', 'hell'] as const;
+
+/** The `?hero=` value: class, sex, difficulty. One place so every launch path agrees. */
+export function heroParam(cls: number, female: boolean, diff: number): string {
+  const c = CLASS_KEYS[cls] ?? 'warrior';
+  const d = DIFFICULTY_KEYS[diff] ?? 'medium';
+  return `${c},${female ? 'f' : 'm'},${d}`;
+}
+
 /**
  * Direct launch URL for resuming a campaign without passing through a disconnected node-grid screen.
  * For Act I, always launches into the continuous `act1-world` (spawning at Thornwick if the record is in town).

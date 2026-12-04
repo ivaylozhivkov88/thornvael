@@ -4,6 +4,7 @@ import { loadCampaign, readRecord, writeRecord } from './campaignstore';
 import {
   canEnter,
   clearLast,
+  heroParam,
   newRecord,
   nextDifficultyAfterVictory,
   nodeUrl,
@@ -410,27 +411,18 @@ Items, skills and levels carry over.`));
     // Footer
     const footer = el('div', 'sh-skirmish-footer');
     const startUrl = (): string => {
-      const clsStr = ['warrior', 'mage', 'archer', 'necromancer'][pick.cls] ?? 'warrior';
-      const diffStr = (['easy', 'medium', 'hard', 'hell'] as const)[diff] ?? 'medium';
-      const heroStr = `${clsStr},${pick.female ? 'f' : 'm'},${diffStr}`;
       const mKey = maps[selectedMapIdx].key;
-      return `./?mission=${encodeURIComponent(mKey)}&hero=${encodeURIComponent(heroStr)}&gold=${gold}`;
+      return `./?mission=${encodeURIComponent(mKey)}&hero=${encodeURIComponent(heroParam(pick.cls, pick.female, diff))}&gold=${gold}`;
     };
 
     const expeditionUrl = (): string => {
       const seed = (Math.random() * 0x7fffffff) | 0;
-      const clsStr = ['warrior', 'mage', 'archer', 'necromancer'][pick.cls] ?? 'warrior';
-      const diffStr = (['easy', 'medium', 'hard', 'hell'] as const)[diff] ?? 'medium';
-      const heroStr = `${clsStr},${pick.female ? 'f' : 'm'},${diffStr}`;
-      return `./?expedition=${seed}&hero=${encodeURIComponent(heroStr)}&gold=${gold}`;
+      return `./?expedition=${seed}&hero=${encodeURIComponent(heroParam(pick.cls, pick.female, diff))}&gold=${gold}`;
     };
 
     const depthsUrl = (): string => {
       const seed = (Math.random() * 0x7fffffff) | 0;
-      const clsStr = ['warrior', 'mage', 'archer', 'necromancer'][pick.cls] ?? 'warrior';
-      const diffStr = (['easy', 'medium', 'hard', 'hell'] as const)[diff] ?? 'medium';
-      const heroStr = `${clsStr},${pick.female ? 'f' : 'm'},${diffStr}`;
-      return `./?depths=${seed}&hero=${encodeURIComponent(heroStr)}&gold=${gold}`;
+      return `./?depths=${seed}&hero=${encodeURIComponent(heroParam(pick.cls, pick.female, diff))}&gold=${gold}`;
     };
 
     footer.append(
@@ -462,10 +454,8 @@ Items, skills and levels carry over.`));
     await deleteSave(AUTO).catch(() => undefined);
     auto = null;
     const startNode = nodeOf(c, c.start);
-    const diffStr = (['easy', 'medium', 'hard'] as const)[diff];
-    const heroStr = `${pick.cls === 1 ? 'mage' : 'warrior'},${pick.female ? 'f' : 'm'},${diffStr}`;
     const worldStart = startNode.id === 'm01-blood-at-the-ford' ? nodeUrl(startNode).replace(/mission=[^&]+/, 'mission=act1-world') : nodeUrl(startNode);
-    const url = `${worldStart}&hero=${encodeURIComponent(heroStr)}`;
+    const url = `${worldStart}&hero=${encodeURIComponent(heroParam(pick.cls, pick.female, diff))}`;
     const seq = sequenceForNode(startNode.id);
     if (seq && seq.kind === 'intro') {
       showStory(seq.id, () => go(url, { title: startNode.title, act: actOf(startNode) }));

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseCampaign } from '../src/campaign';
 import type { CarryoverState } from '../src/carryover';
-import { afterMission, afterTown, canEnter, clearLast, newRecord, nodeUrl, parseRecord, resumeCampaignUrl, saveAndExitRecord } from '../src/flow';
+import { afterMission, afterTown, canEnter, clearLast, heroParam, newRecord, nodeUrl, parseRecord, resumeCampaignUrl, saveAndExitRecord } from '../src/flow';
 import type { SteppedQuestDef } from '../src/sidequests';
 import { SteppedQuestAdapter } from '../src/sidequests-adapter';
 import { startState } from '../src/sim/hero';
@@ -99,5 +99,28 @@ describe('quest progress', () => {
     expect(saved.carry?.hero.level).toBe(3);
     expect(saved.carry?.mercs[0].hpPct).toBe(100);
     expect(resumeCampaignUrl(camp, saved)).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford&spawnX=14&spawnY=14');
+  });
+});
+
+describe('hero launch parameter', () => {
+  it('keeps the chosen class, sex and difficulty for every combination', () => {
+    expect(heroParam(0, false, 0)).toBe('warrior,m,easy');
+    expect(heroParam(1, true, 1)).toBe('mage,f,medium');
+    expect(heroParam(2, false, 2)).toBe('archer,m,hard');
+    expect(heroParam(3, true, 3)).toBe('necromancer,f,hell');
+  });
+
+  it('never silently downgrades a valid class or difficulty', () => {
+    for (const cls of [0, 1, 2, 3]) {
+      for (const diff of [0, 1, 2, 3]) {
+        const parts = heroParam(cls, cls % 2 === 1, diff).split(',');
+        expect(parts[0]).toBe(['warrior', 'mage', 'archer', 'necromancer'][cls]);
+        expect(parts[2]).toBe(['easy', 'medium', 'hard', 'hell'][diff]);
+      }
+    }
+  });
+
+  it('falls back to warrior/medium on unknown values', () => {
+    expect(heroParam(9, false, 9)).toBe('warrior,m,medium');
   });
 });
