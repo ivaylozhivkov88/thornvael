@@ -120,35 +120,56 @@ function representativeZone(tag) {
   return zoneList.find((zone) => tagOf(zone.id) === tag) ?? null;
 }
 
+/** Reject instead of waiting forever: an unattended run must never hang. */
+function withTimeout(promise, ms, label) {
+  let timer = null;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`timeout:${label}`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 function readSnapshot(page) {
-  return page
-    .evaluate(() => {
-      try {
-        return window.__playtest?.snapshot?.() ?? null;
-      } catch {
-        return null;
-      }
-    })
-    .catch(() => null);
+  return withTimeout(
+    page
+      .evaluate(() => {
+        try {
+          return window.__playtest?.snapshot?.() ?? null;
+        } catch {
+          return null;
+        }
+      })
+      .catch(() => null),
+    8000,
+    "snapshot",
+  ).catch(() => null);
 }
 
 function readEvents(page) {
-  return page
-    .evaluate(() => {
-      try {
-        return window.__playtest?.export?.() ?? "[]";
-      } catch {
-        return "[]";
-      }
-    })
-    .catch(() => "[]");
+  return withTimeout(
+    page
+      .evaluate(() => {
+        try {
+          return window.__playtest?.export?.() ?? "[]";
+        } catch {
+          return "[]";
+        }
+      })
+      .catch(() => "[]"),
+    12_000,
+    "export",
+  ).catch(() => "[]");
 }
 
 async function event(page, kind, fields = {}) {
   try {
-    await page.evaluate(
-      ([k, f]) => window.__playtest?.event?.(k, f),
-      [kind, fields],
+    await withTimeout(
+      page.evaluate(
+        ([k, f]) => window.__playtest?.event?.(k, f),
+        [kind, fields],
+      ),
+      6000,
+      `event:${kind}`,
     );
   } catch {}
 }
@@ -327,13 +348,19 @@ async function restock(page, log) {
 }
 
 async function act(page, keys) {
-  await page.evaluate((k) => window.__playtest?.act?.(k), keys).catch(() => {});
+  await withTimeout(
+    page.evaluate((k) => window.__playtest?.act?.(k), keys),
+    8000,
+    "act",
+  ).catch(() => {});
 }
 
 async function moveTo(page, x, y) {
-  await page
-    .evaluate(([px, py]) => window.__playtest?.moveTo?.(px, py), [x, y])
-    .catch(() => {});
+  await withTimeout(
+    page.evaluate(([px, py]) => window.__playtest?.moveTo?.(px, py), [x, y]),
+    12_000,
+    "moveTo",
+  ).catch(() => {});
 }
 
 async function main() {
@@ -458,12 +485,22 @@ async function main() {
   };
 
   const endAt = Date.now() + args.minutes * 60_000;
+  let blindTicks = 0;
   while (Date.now() < endAt) {
     const snapshot = await readSnapshot(page);
     if (!snapshot?.hero) {
-      await sleep(500);
+      // A page that stops answering must not become an infinite wait: five
+      // dead reads in a row end the run with a recorded reason.
+      blindTicks += 1;
+      if (blindTicks >= 5) {
+        log("  ⚠ the game page stopped answering; ending the run");
+        stats.ending = "page_unresponsive";
+        break;
+      }
+      await sleep(700);
       continue;
     }
+    blindTicks = 0;
     const now = Date.now();
     const hero = snapshot.hero;
     stats.gold = hero.gold ?? stats.gold;
@@ -676,10 +713,17 @@ async function main() {
           // Known packs first, then a coarse grid for respawned stragglers.
           sweep = zoneSweep(zone ?? target.zone, packAnchors.get(zoneId) ?? [], 20);
           sweepVisited = new Set();
+          if (args.debug) {
+            const packs = sweep.filter((point) => point.priority).length;
+            log(`  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points`);
+          }
         }
         const nearest = snapshot.enemies[0];
         for (const point of sweep) {
-          if (Math.hypot(point.x - hero.x, point.y - hero.y) < 2.5) {
+          // Stand on a point before calling it done. Marking from 2.5 tiles
+          // away skipped dormant packs the hero walked past, so the sweep
+          // moved on while the zone's own units were still alive.
+          if (Math.hypot(point.x - hero.x, point.y - hero.y) < 1.6) {
             sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
           }
         }
@@ -938,6 +982,7 @@ async function main() {
         bossAttempts: stats.bossAttempts,
         level: stats.level,
         gold: stats.gold,
+        ending: stats.ending ?? "time",
         trace,
       },
       null,
