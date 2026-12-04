@@ -48,7 +48,8 @@ describe("Hero Progression & Leveling", () => {
     simWithFoe.cb.hp[0] = 30;
 
     // Gnoll tier 2 champion: 15 * 2 * 2 = 60 XP. Killing 2 gnolls gives 120 XP -> level up!
-    strike(simWithFoe, 1, 1000, 1000, 0, 100, 0); // kills gnoll 1
+    // One swing can miss now that the roll is the plain D2 chance, so swing until it falls.
+    for (let n = 0; n < 200 && simWithFoe.cb.hp[1] > 0; n++) strike(simWithFoe, 1, 1000, 1000, 0, 100, 0); // kills gnoll 1
     expect(simWithFoe.hero!.xp).toBe(60);
 
     // Add another 60 XP
@@ -64,7 +65,7 @@ describe("Hero Progression & Leveling", () => {
     simWithFoe2.hero!.xp = 60;
     simWithFoe2.cb.hp[0] = 30;
 
-    strike(simWithFoe2, 1, 1000, 1000, 0, 100, 0); // kills gnoll -> +60 XP -> total 120 XP
+    for (let n = 0; n < 200 && simWithFoe2.cb.hp[1] > 0; n++) strike(simWithFoe2, 1, 1000, 1000, 0, 100, 0); // kills gnoll -> +60 XP -> total 120 XP
     expect(simWithFoe2.hero!.level).toBe(2);
     expect(simWithFoe2.hero!.statPoints).toBe(5);
     expect(simWithFoe2.cb.hp[0]).toBe(simWithFoe2.cb.hpMax[0]); // Fully restored!

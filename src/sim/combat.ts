@@ -693,7 +693,7 @@ function unitLevel(sim: Sim, i: number): number {
   const hl = sim.hero?.level ?? 1;
   if (i < 0) return hl;
   if (sim.hero !== null && i === sim.hero.id) return hl;
-  return hl + (sim.team[i] === 0 ? 0 : sim.cb.tier[i]);
+  return hl + (sim.team[i] === 0 ? 0 : Math.min(3, sim.cb.tier[i]));
 }
 
 /** Defence of unit i on body part k: dodge plus the armour on that part. */
@@ -757,9 +757,10 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
       hgAccMult = hg.accuracyMult;
       hgCritBonus = hg.critBonusPct;
     }
-    chance = Math.max(15, Math.min(95, Math.floor(calculateHitChance(acc * AR_SCALE + 40, dfn * AR_SCALE, aLvl, dLvl) * 1.4)));
+    // Reference formula exactly as in mechanics.ts: no hidden multiplier or +40 accuracy.
+    chance = Math.max(5, Math.min(95, Math.floor(calculateHitChance(acc * AR_SCALE, dfn * AR_SCALE, aLvl, dLvl))));
     if (hgAccMult !== 1.0) {
-      chance = Math.max(15, Math.min(95, Math.floor(chance * hgAccMult)));
+      chance = Math.max(5, Math.min(95, Math.floor(chance * hgAccMult)));
     }
     roll = sim.rng.int(100);
     if (roll >= chance) {

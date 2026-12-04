@@ -1,8 +1,8 @@
 import { isBlockedAt } from '../map';
-import { UNIQUE_ARTIFACTS } from './affixes';
+import { UNIQUE_ARTIFACTS, rollMagicItem } from './affixes';
 import { Did, INV_MAX, SKILL_MAX, Why, addHeroXp, addItem, blocker, heroKnowsSpell, learnSpell, recalc, spellForHero, takeItem } from './hero';
 import { mercPrice } from './difficulty';
-import { getItemDef, getUnidentifiedName, ITEMS, Ik, itemId, transmuteItems, type ItemDef } from './items';
+import { getItemDef, getUnidentifiedName, DYNAMIC_ITEM_OFFSET, ITEMS, Ik, itemId, transmuteItems, type ItemDef } from './items';
 import { FP } from './path';
 import { ALL_RUNES, runeShortName } from './runes';
 import { revive } from './spells';
@@ -1101,9 +1101,25 @@ export function rollStock(sim: Sim, town: number, rng: Rng = sim.lootRng ?? sim.
       const up = byTier[ITEMS[chosenId].tier + 1];
       if (up?.length && rng.int(100) < 30 * forge) chosenId = up[rng.int(up.length)];
     }
+
+    // A vendor keeps some enchanted wares, as in D2: without them the only guaranteed way to
+    // gear up (the shop) never carries a single point of resistance.
+    if (chosenId >= 0) {
+      const base = ITEMS[chosenId];
+      if (base.kind === Ik.Gear) {
+        const rareChance = diff >= 2 ? 8 : 5;
+        const quality = rng.int(100) < rareChance ? 'rare' : rng.int(100) < 30 ? 'magic' : null;
+        if (quality) {
+          const def = rollMagicItem(base, base.tier, (m) => rng.int(m), quality);
+          chosenId = sim.createItemInstance(chosenId, quality, def).id;
+        }
+      }
+    }
     shelf[k++] = chosenId;
   }
 
+  // Drop the previous visit's enchanted wares so repeated restocks do not pile up item instances.
+  for (const id of sim.town.stock[town]) if (id >= DYNAMIC_ITEM_OFFSET) sim.destroyItemInstance(id);
   sim.town.stock[town] = shelf;
 }
 

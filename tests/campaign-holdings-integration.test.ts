@@ -6,7 +6,7 @@ import { createMission, type MissionGame, missionFromName } from '../src/mission
 import { Kind } from '../src/sim/combat';
 import { mercPrice } from '../src/sim/difficulty';
 import { createHero } from '../src/sim/hero';
-import { ITEMS } from '../src/sim/items';
+import { ITEMS, getItemDef } from '../src/sim/items';
 import { FP } from '../src/sim/sim';
 import { makeQuest, QuestType, Role, rollStock } from '../src/sim/town';
 import { build } from '../src/townbuild';
@@ -115,7 +115,7 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
         rollStock(game.sim, 0);
         const stock1 = game.sim.town.stock[0].filter((id) => id >= 0);
         expect(stock1.length).toBeGreaterThan(0);
-        const maxTier1 = Math.max(...stock1.map((id) => ITEMS[id].tier));
+        const maxTier1 = Math.max(...stock1.map((id) => getItemDef(id)!.tier));
         expect(maxTier1).toBeLessThanOrEqual(Math.min(5, town.base[1] + diffBump + 1));
 
         // Level 2 Forge: +2 tiers
@@ -125,7 +125,7 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
         rollStock(game.sim, 0);
         const stock2 = game.sim.town.stock[0].filter((id) => id >= 0);
-        const maxTier2 = Math.max(...stock2.map((id) => ITEMS[id].tier));
+        const maxTier2 = Math.max(...stock2.map((id) => getItemDef(id)!.tier));
         expect(maxTier2).toBeLessThanOrEqual(Math.min(5, town.base[1] + diffBump + 2));
       }
     });
@@ -334,7 +334,7 @@ describe('Campaign Holdings & Missions Integration (Masterpiece Drive)', () => {
 
       rollStock(gTown2.sim, 0);
       const redmarshStock = gTown2.sim.town.stock[0].filter((id) => id >= 0);
-      const redmarshMaxTier = Math.max(...redmarshStock.map((id) => ITEMS[id].tier));
+      const redmarshMaxTier = Math.max(...redmarshStock.map((id) => getItemDef(id)!.tier));
       expect(redmarshMaxTier).toBeLessThanOrEqual(4); // Base 3 + 1 Forge
 
       // 8. Carry over into Act III (m24-192) and Act IV (m44, m45, m46-256)

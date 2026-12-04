@@ -3,7 +3,7 @@ import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
 import { UNIQUE_ARTIFACTS } from '../src/sim/affixes';
 import { createHero } from '../src/sim/hero';
-import { ITEMS, itemId } from '../src/sim/items';
+import { ITEMS, getItemDef, itemId } from '../src/sim/items';
 import { ALL_SET_ITEMS } from '../src/sim/sets';
 import { FP, Sim } from '../src/sim/sim';
 import {
@@ -108,7 +108,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
       for (let k = 2; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
-        const tier = ITEMS[id].tier;
+        const tier = getItemDef(id)!.tier;
         counts[tier] = (counts[tier] ?? 0) + 1;
       }
     }
@@ -142,7 +142,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
       for (let k = 2; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
-        const tier = ITEMS[id].tier;
+        const tier = getItemDef(id)!.tier;
         counts[tier] = (counts[tier] ?? 0) + 1;
       }
     }
@@ -179,7 +179,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
       for (let k = 2; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
-        const d = ITEMS[id];
+        const d = getItemDef(id)!;
         counts[d.tier] = (counts[d.tier] ?? 0) + 1;
         if (isSetPiece(d)) setPieceCount++;
       }
@@ -291,7 +291,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
       for (let k = 0; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
-        const d = ITEMS[id];
+        const d = getItemDef(id)!;
 
         // Must never be unique
         expect(isUniqueItem(d)).toBe(false);
@@ -359,7 +359,7 @@ describe('campaign forge', () => {
       rollStock(sim, 0);
       for (let k = 2; k < SHELF; k++) {
         const id = sim.town.stock[0][k];
-        if (id >= 0) top = Math.max(top, ITEMS[id].tier);
+        if (id >= 0) top = Math.max(top, getItemDef(id)!.tier);
       }
     }
     return top;
