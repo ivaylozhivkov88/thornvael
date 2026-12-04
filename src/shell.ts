@@ -1,10 +1,11 @@
 import { attachBlurMuteListeners, isMusicPlaying, resumeAudio, setCharSelectMusic, setMainMenuMusic, setMusic, suspendAudio, unlock } from './audio';
-import { actOf, nodeOf, type CampaignNode } from './campaign';
+import { actOf, actProgress, nodeOf, type CampaignNode } from './campaign';
 import { loadCampaign, readRecord, writeRecord } from './campaignstore';
 import {
   canEnter,
   clearLast,
   heroParam,
+  hubActForRecord,
   newRecord,
   nextDifficultyAfterVictory,
   nodeUrl,
@@ -551,17 +552,7 @@ Items, skills and levels carry over.`));
   }
 
   // ---- global map ----
-  const activeAct = (r: CampaignRecord | null): 1 | 2 | 3 | 4 => {
-    if (!r) return 1;
-    let best = actOf(nodeOf(c, r.progress.node));
-    if (!r.last && r.progress.completed.includes(r.progress.node)) {
-      for (const u of r.progress.unlocked) {
-        const a = actOf(nodeOf(c, u));
-        if (a > best) best = a;
-      }
-    }
-    return best;
-  };
+  const activeAct = (r: CampaignRecord | null): 1 | 2 | 3 | 4 => hubActForRecord(c, r);
   let currentAct: 1 | 2 | 3 | 4 = activeAct(rec);
   function map(): void {
     if (!rec) {
@@ -685,11 +676,11 @@ Items, skills and levels carry over.`));
       );
       const act1Card = el('div', 'sh-act1-atlas');
       const currentTitle = nodeOf(c, r.progress.node).title;
-      const doneCount = visibleNodes.filter((n) => n.kind === 'mission' && r.progress.completed.includes(n.id)).length;
-      const totalCount = visibleNodes.filter((n) => n.kind === 'mission').length;
+      const { done: doneCount, total: totalCount } = actProgress(c, r.progress, 1);
+      const act2Open = c.nodes.some((n) => actOf(n) === 2 && r.progress.unlocked.includes(n.id));
       act1Card.append(
         el('h2', '', 'Act I — The Border (Connected World)'),
-        el('p', 'note', `Thornwick, the Border Fords, Ravenwatch, Greywood, and Ashbrook form one continuous world.\nProgress: ${doneCount} / ${totalCount} zones cleared · Current: ${currentTitle}`),
+        el('p', 'note', `Thornwick, the Border Fords, Ravenwatch, Greywood, and Ashbrook form one continuous world.\nProgress: ${doneCount} / ${totalCount} zones cleared · Current: ${currentTitle}${act2Open ? '\nAct II is unlocked: the Desiccated Marches await.' : ''}`),
         btn('⚔️ Enter Connected World', () => go(resumeCampaignUrl(c, r), { title: 'Act I — The Border', act: 1 }), 'sh-on'),
       );
       stage.append(act1Card);

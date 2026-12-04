@@ -1,5 +1,5 @@
 import { migrateFlags } from './campaign-flags';
-import { actOf, completeNode, newProgress, nextSessionSeed, nodeOf, townNodeForAct, visitTown, type Campaign, type CampaignNode, type CampaignProgress } from './campaign';
+import { actOf, actProgress, completeNode, newProgress, nextSessionSeed, nodeOf, townNodeForAct, visitTown, type Campaign, type CampaignNode, type CampaignProgress } from './campaign';
 import type { CarryoverState } from './carryover';
 
 /** Pure screen-flow rules of the campaign shell: what the record holds and how it changes between screens. No browser access. */
@@ -72,6 +72,22 @@ export function resumeCampaignUrl(c: Campaign, rec: CampaignRecord): string {
     return nodeUrl(current);
   }
   return nodeUrl(current);
+}
+
+/**
+ * The act tab the hub opens on. A finished act hands the view to the next one as soon as its
+ * successor is unlocked, so clearing Act I shows Act II without a manual tab press.
+ */
+export function hubActForRecord(c: Campaign, rec: CampaignRecord | null): 1 | 2 | 3 | 4 {
+  if (!rec) return 1;
+  let act = actOf(nodeOf(c, rec.progress.node));
+  for (;;) {
+    const { done, total } = actProgress(c, rec.progress, act);
+    if (act === 4 || total === 0 || done < total) return act;
+    const next = (act + 1) as 1 | 2 | 3 | 4;
+    if (!c.nodes.some((n) => actOf(n) === next && rec.progress.unlocked.includes(n.id))) return act;
+    act = next;
+  }
 }
 
 /** A node can be entered when it is unlocked and its map ships with the game. */
