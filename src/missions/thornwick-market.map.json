@@ -1432,7 +1432,14 @@
     "npc.garrick": "Sergeant-at-Arms Garrick: The militia has not been paid and the road is not held. If you want work, I have it.",
     "npc.marta": "Widow Marta: The sickhouse is full and my shelves are empty. Fetch me what the marsh grows.",
     "npc.hobb": "Master Hobb: Iron on credit and no tallies to show for it. Help me get what I am owed.",
-    "npc.fenwick": "Old Fenwick: The river tells me things, Commander. Some of them are worth silver."
+    "npc.fenwick": "Old Fenwick: The river tells me things, Commander. Some of them are worth silver.",
+    "npc.field-ford-tollkeeper": "Three months of river tariffs sank in that ditch! Don't let the gnolls chew the box.",
+    "npc.field-fen-peatcutter": "Step only on the black tussocks—green moss hides sinkholes deep enough to swallow a horse.",
+    "npc.field-ashbrook-watchman": "Keep low by the gatehouse—their archers have the cobbled lane ranged to the inch.",
+    "npc.field-ravenwatch-runner": "The bone totems in the pines are feeding their wards—burn them before night falls!",
+    "npc.field-greywood-sawyer": "Tarn's turncoats locked our best iron axes inside the central timber shed.",
+    "npc.field-surveyor-hal": "My apprentice bolted when the stone sentinels woke—grab that brass sighting glass before the snow hides it.",
+    "npc.field-foreman-durn": "Cultists locked the shift-office before we could haul out the paychest. Cut the warden down and crack that door."
   },
   "towns": [
     {
@@ -1583,6 +1590,55 @@
           "x": 38,
           "y": 31,
           "text": "npc.fenwick"
+        },
+        {
+          "id": "field-ford-tollkeeper",
+          "name": "Clerk Oswin",
+          "x": 12,
+          "y": 20,
+          "text": "npc.field-ford-tollkeeper"
+        },
+        {
+          "id": "field-fen-peatcutter",
+          "name": "Peat-Cutter Mara",
+          "x": 16,
+          "y": 28,
+          "text": "npc.field-fen-peatcutter"
+        },
+        {
+          "id": "field-ashbrook-watchman",
+          "name": "Watchman Joren",
+          "x": 44,
+          "y": 8,
+          "text": "npc.field-ashbrook-watchman"
+        },
+        {
+          "id": "field-ravenwatch-runner",
+          "name": "Runner Talia",
+          "x": 44,
+          "y": 14,
+          "text": "npc.field-ravenwatch-runner"
+        },
+        {
+          "id": "field-greywood-sawyer",
+          "name": "Sawyer Dobb",
+          "x": 8,
+          "y": 24,
+          "text": "npc.field-greywood-sawyer"
+        },
+        {
+          "id": "field-surveyor-hal",
+          "name": "Surveyor Hal",
+          "x": 34,
+          "y": 20,
+          "text": "npc.field-surveyor-hal"
+        },
+        {
+          "id": "field-foreman-durn",
+          "name": "Foreman Durn",
+          "x": 40,
+          "y": 24,
+          "text": "npc.field-foreman-durn"
         }
       ]
     }

@@ -63,16 +63,8 @@ const UNSPAWNED_FAMILIES = new Set<string>([]);
 /** Fetch steps whose ref is free text with no matching item definition (C-07). Empty: every ref resolves. */
 const UNRESOLVED_ITEM_REFS = new Set<string>([]);
 
-/** Act I givers that are not placed as units on the Thornwick map nor anywhere in the world (C-04). */
-const UNPLACED_GIVERS = new Set([
-  'field-ashbrook-watchman',
-  'field-fen-peatcutter',
-  'field-foreman-durn',
-  'field-ford-tollkeeper',
-  'field-greywood-sawyer',
-  'field-ravenwatch-runner',
-  'field-surveyor-hal',
-]);
+/** Act I givers that are not placed as NPCs on the Thornwick map (C-04). Empty: every giver stands in town. */
+const UNPLACED_GIVERS = new Set<string>([]);
 
 /** Act I quests with no `quest_id` dialogue node bound to them yet (C-12). */
 const QUESTS_WITHOUT_DIALOGUE = new Set([
