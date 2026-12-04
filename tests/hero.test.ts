@@ -12,12 +12,12 @@ function field(w: number, h: number): GameMap {
 }
 
 /** Hero at unit 0 plus foes: `foes` lists [kind, tileX, tileY]. */
-function world(cls: number, diff = 1, foes: [number, number, number][] = [], seed = 3): Sim {
+function world(cls: number, diff = 1, foes: [number, number, number][] = [], seed = 3, female = false): Sim {
   const kinds = [Kind.Hero, ...foes.map((f) => f[0])];
   const sim = new Sim(field(40, 30), seed, [0, ...foes.map(() => 1)], { kinds, combat: true });
   sim.place(0, 5, 5);
   foes.forEach((f, n) => sim.place(n + 1, f[1], f[2]));
-  createHero(sim, 0, cls, false, diff);
+  createHero(sim, 0, cls, female, diff);
   return sim;
 }
 const cmd = (sim: Sim, c: Command): void => sim.step([c]);
@@ -444,7 +444,7 @@ describe('starting kit', () => {
   it('every class and sex starts with 0 gold, one weapon and 3+3 draughts', () => {
     for (let cls = 0; cls < 4; cls++) {
       for (const female of [false, true]) {
-        const sim = world(cls, 1, [], 5);
+        const sim = world(cls, 1, [], 5, female);
         const h = sim.hero!;
         expect(sim.cb.gold[0]).toBe(0);
         expect(h.eq.filter((id) => id >= 0)).toHaveLength(1);
