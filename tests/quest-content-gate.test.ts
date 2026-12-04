@@ -45,9 +45,10 @@ const isAct1Quest = (q: Quest): boolean =>
 const quests = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']
   .flatMap((f) => read<Quest[]>(`public/data/content/${f}`))
   .filter(isAct1Quest);
-const world = read<{ units: { team: number; family?: string }[]; towns: { npcs: { id?: string }[] }[] }>(
-  'src/worlds/act1-world.map.json',
-);
+const world = read<{
+  units: { team: number; family?: string; group?: number }[];
+  towns: { npcs: { id?: string }[] }[];
+}>('src/worlds/act1-world.map.json');
 /** The town NPCs of the map the player actually walks through, not the standalone market mission. */
 const townNpcIds = (): Set<string> =>
   new Set((world.towns[0]?.npcs ?? []).map((n) => n.id).filter((id): id is string => Boolean(id)));
@@ -147,6 +148,35 @@ describe('Quest content gate — Act I', () => {
       .filter(([family, need]) => (familyUnits.get(family) ?? 0) < need)
       .map(([family, need]) => `${family}: need ${need}, world has ${familyUnits.get(family) ?? 0}`);
     expect(short.sort()).toEqual([]);
+  });
+
+  it('keeps every hunted family in at least two zones, so no single clear can strand a kill quest', () => {
+    const families = new Set(killSteps.map(({ s }) => s.trigger.ref));
+    const zones = new Map<string, Set<number>>();
+    for (const u of world.units) {
+      if (!u.family || u.group === undefined) continue;
+      if (!zones.has(u.family)) zones.set(u.family, new Set());
+      zones.get(u.family)!.add(u.group);
+    }
+    const thin = [...families]
+      .filter((f) => (zones.get(f)?.size ?? 0) < 2)
+      .map((f) => `${f}: ${[...(zones.get(f) ?? [])].join(',') || 'nowhere'}`);
+    expect(thin.sort()).toEqual([]);
+  });
+
+  it('spreads the bluff fire families into the later zones as well', () => {
+    // sq06 unlocks after m09 and sq26 after m03, while m01-bluff is cleared before m02; a single
+    // bluff-only brood can therefore never satisfy them. Keep cinderlings, shamans and glasswings
+    // in at least two later zones as content grows.
+    const groupsOf = (family: string): Set<number> =>
+      new Set(world.units.filter((u) => u.family === family && u.group !== undefined).map((u) => u.group!));
+    for (const family of ['cinderling', 'cinder-shaman', 'glasswing']) {
+      const groups = groupsOf(family);
+      expect(groups.size, `${family} zones`).toBeGreaterThanOrEqual(3);
+      expect(groups.has(1006), `${family} keeps its m01-bluff brood`).toBe(true);
+      expect(groups.has(1016), `${family} reaches m10`).toBe(true);
+      expect(groups.has(1017), `${family} reaches m11`).toBe(true);
+    }
   });
 
   it('gives every Act I quest at least two different step kinds', () => {

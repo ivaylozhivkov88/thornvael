@@ -83449,6 +83449,281 @@
       "dormant": true,
       "tier": 1,
       "family": "cultist-warden"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 70,
+      "y": 554,
+      "group": 1012,
+      "pack": 30001,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 71,
+      "y": 554,
+      "group": 1012,
+      "pack": 30001,
+      "dormant": true,
+      "tier": 1,
+      "family": "gloom-stag"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 262,
+      "y": 554,
+      "group": 1015,
+      "pack": 30002,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 263,
+      "y": 554,
+      "group": 1015,
+      "pack": 30002,
+      "dormant": true,
+      "tier": 1,
+      "family": "quill-fiend"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 367,
+      "y": 568,
+      "group": 1016,
+      "pack": 30003,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 368,
+      "y": 568,
+      "group": 1016,
+      "pack": 30003,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 367,
+      "y": 569,
+      "group": 1016,
+      "pack": 30003,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 373,
+      "y": 568,
+      "group": 1016,
+      "pack": 30004,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinder-shaman"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 372,
+      "y": 568,
+      "group": 1016,
+      "pack": 30004,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinder-shaman"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 367,
+      "y": 574,
+      "group": 1016,
+      "pack": 30005,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 367,
+      "y": 573,
+      "group": 1016,
+      "pack": 30005,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 3,
+      "team": 1,
+      "x": 375,
+      "y": 574,
+      "group": 1016,
+      "pack": 30006,
+      "dormant": true,
+      "tier": 1,
+      "family": "cultist-warden"
+    },
+    {
+      "kind": 3,
+      "team": 1,
+      "x": 374,
+      "y": 573,
+      "group": 1016,
+      "pack": 30006,
+      "dormant": true,
+      "tier": 1,
+      "family": "cultist-warden"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 414,
+      "y": 558,
+      "group": 1017,
+      "pack": 30007,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 415,
+      "y": 558,
+      "group": 1017,
+      "pack": 30007,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 414,
+      "y": 559,
+      "group": 1017,
+      "pack": 30007,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinderling"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 420,
+      "y": 558,
+      "group": 1017,
+      "pack": 30008,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinder-shaman"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 419,
+      "y": 558,
+      "group": 1017,
+      "pack": 30008,
+      "dormant": true,
+      "tier": 1,
+      "family": "cinder-shaman"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 427,
+      "y": 558,
+      "group": 1017,
+      "pack": 30009,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 426,
+      "y": 559,
+      "group": 1017,
+      "pack": 30009,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 427,
+      "y": 559,
+      "group": 1017,
+      "pack": 30009,
+      "dormant": true,
+      "tier": 1,
+      "family": "glasswing"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 433,
+      "y": 558,
+      "group": 1017,
+      "pack": 30010,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 432,
+      "y": 558,
+      "group": 1017,
+      "pack": 30010,
+      "dormant": true,
+      "tier": 1,
+      "family": "bog-leech"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 439,
+      "y": 558,
+      "group": 1017,
+      "pack": 30011,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 438,
+      "y": 558,
+      "group": 1017,
+      "pack": 30011,
+      "dormant": true,
+      "tier": 1,
+      "family": "rootbound"
     }
   ],
   "regions": [
@@ -85386,7 +85661,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 13,
+      "units": 15,
       "group": 1012,
       "doors": [
         {
@@ -85455,7 +85730,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 59,
+      "units": 61,
       "group": 1015,
       "doors": [
         {
@@ -85478,7 +85753,7 @@
       "y": 554,
       "w": 64,
       "h": 64,
-      "units": 15,
+      "units": 24,
       "group": 1016,
       "doors": [
         {
@@ -85501,7 +85776,7 @@
       "y": 554,
       "w": 96,
       "h": 96,
-      "units": 23,
+      "units": 36,
       "group": 1017,
       "doors": [
         {
