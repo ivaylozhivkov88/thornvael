@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292077042,
+ "total": 292077385,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9341,7 +9341,7 @@
   },
   {
    "path": "data/content/npc-dialogues.json",
-   "size": 125554
+   "size": 125721
   },
   {
    "path": "data/content/npc-reactions.json",
@@ -9365,7 +9365,7 @@
   },
   {
    "path": "data/content/quest-specs.json",
-   "size": 23483
+   "size": 23482
   },
   {
    "path": "data/content/random-events.json",
@@ -9389,7 +9389,7 @@
   },
   {
    "path": "data/content/side-quests-3.json",
-   "size": 54599
+   "size": 54776
   },
   {
    "path": "data/content/side-quests-4.json",

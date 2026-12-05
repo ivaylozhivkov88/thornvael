@@ -75,3 +75,6 @@ tools/build-act1-world.mjs
 /.planning/review-act1/voices-run.log
 /.planning/playtest4/
 /.planning/playtest5/
+/.planning/playtest5b/
+/.planning/playtest6/
+debug.log
