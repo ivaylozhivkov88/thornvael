@@ -325,7 +325,12 @@ test.describe('Act 1 Campaign Flow E2E', () => {
       );
       const missionsItem = page.locator('.pause-btn', { hasText: /Missions/i }).first();
       await page.locator('.bar-menu-btn').click();
-      if (await missionsItem.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) {
+      if (
+        await missionsItem.waitFor({ state: 'visible', timeout: 3000 }).then(
+          () => true,
+          () => false,
+        )
+      ) {
         await missionsItem.click();
       } else {
         // The sheet can refuse to open over an active toast / paused overlay; the phone
