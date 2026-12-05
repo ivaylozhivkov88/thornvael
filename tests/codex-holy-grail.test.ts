@@ -433,8 +433,9 @@ describe('Phase 4: The Holy Grail & Imperial Reliquary System', () => {
       const tomeI = catalog.filter((c) => c.tome === 'uniques');
       const tomeII = catalog.filter((c) => c.tome === 'sets');
 
-      expect(tomeI.length).toBe(183); // 135 JSON + 48 built-in (2 are Act I boss uniques)
-      expect(ALL_UNIQUE_ARTIFACTS.length).toBe(183);
+      // 136 JSON + 48 built-in (2 are Act I boss uniques); A-13 added the granary tithe-seal.
+      expect(tomeI.length).toBe(184);
+      expect(ALL_UNIQUE_ARTIFACTS.length).toBe(184);
 
       const uniqueNames = new Set(ALL_UNIQUE_ARTIFACTS.map((u) => u.name.toLowerCase()));
       for (const entry of tomeI) {
