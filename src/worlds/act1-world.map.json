@@ -79391,7 +79391,8 @@
       "y": 52,
       "group": 2,
       "pack": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -79400,7 +79401,8 @@
       "y": 52,
       "group": 2,
       "pack": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -79409,7 +79411,8 @@
       "y": 52,
       "group": 2,
       "pack": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 6,
@@ -79418,7 +79421,8 @@
       "y": 52,
       "group": 2,
       "pack": 2,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 4,
@@ -79427,7 +79431,8 @@
       "y": 52,
       "group": 2,
       "pack": 3,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -79436,7 +79441,8 @@
       "y": 52,
       "group": 2,
       "pack": 3,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 5,
@@ -79445,7 +79451,8 @@
       "y": 52,
       "group": 2,
       "pack": 4,
-      "dormant": true
+      "dormant": true,
+      "family": "flintback"
     },
     {
       "kind": 1,
@@ -79454,7 +79461,8 @@
       "y": 52,
       "group": 2,
       "pack": 5,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -79463,7 +79471,8 @@
       "y": 52,
       "group": 2,
       "pack": 5,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -79472,7 +79481,8 @@
       "y": 52,
       "group": 2,
       "pack": 6,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -79481,7 +79491,8 @@
       "y": 52,
       "group": 2,
       "pack": 6,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -79491,7 +79502,8 @@
       "group": 1002,
       "pack": 2010,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 4,
@@ -79501,7 +79513,8 @@
       "group": 1002,
       "pack": 2010,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "briar-hound"
     },
     {
       "kind": 1,
@@ -79511,7 +79524,8 @@
       "group": 1002,
       "pack": 2010,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -79521,7 +79535,8 @@
       "group": 1003,
       "pack": 3011,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79531,7 +79546,8 @@
       "group": 1003,
       "pack": 3011,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 1,
@@ -79541,7 +79557,8 @@
       "group": 1003,
       "pack": 3011,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "mire-wisp"
     },
     {
       "kind": 4,
@@ -79683,7 +79700,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79693,7 +79711,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79703,7 +79722,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79713,7 +79733,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79723,7 +79744,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79733,7 +79755,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "bog-leech"
     },
     {
       "kind": 1,
@@ -79743,7 +79766,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "mire-wisp"
     },
     {
       "kind": 1,
@@ -79753,7 +79777,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "mire-wisp"
     },
     {
       "kind": 1,
@@ -79763,7 +79788,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "mire-wisp"
     },
     {
       "kind": 1,
@@ -79773,7 +79799,8 @@
       "pack": 3040,
       "tier": 1,
       "dormant": true,
-      "group": 1003
+      "group": 1003,
+      "family": "mire-wisp"
     },
     {
       "kind": 4,
@@ -79783,7 +79810,8 @@
       "group": 1004,
       "pack": 4012,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79793,7 +79821,8 @@
       "group": 1004,
       "pack": 4012,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "bog-leech"
     },
     {
       "kind": 1,
@@ -79803,7 +79832,8 @@
       "group": 1004,
       "pack": 4012,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -79813,7 +79843,8 @@
       "group": 1004,
       "pack": 4030,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79823,7 +79854,8 @@
       "group": 1004,
       "pack": 4030,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "bog-leech"
     },
     {
       "kind": 1,
@@ -79833,7 +79865,8 @@
       "group": 1004,
       "pack": 4030,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -79843,7 +79876,8 @@
       "group": 1004,
       "pack": 4030,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "bog-leech"
     },
     {
       "kind": 6,
@@ -79875,7 +79909,8 @@
       "group": 1004,
       "pack": 4031,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "bog-leech"
     },
     {
       "kind": 4,
@@ -79885,7 +79920,8 @@
       "group": 1004,
       "pack": 4031,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "bog-leech"
     },
     {
       "kind": 1,
@@ -79895,7 +79931,8 @@
       "group": 1004,
       "pack": 4031,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -79905,7 +79942,8 @@
       "group": 1004,
       "pack": 4031,
       "dormant": true,
-      "tier": 1
+      "tier": 1,
+      "family": "bog-leech"
     },
     {
       "kind": 6,
@@ -80014,7 +80052,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80024,7 +80063,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80034,7 +80074,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80044,7 +80085,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80054,7 +80096,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80064,7 +80107,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80074,7 +80118,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 4,
@@ -80084,7 +80129,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "ruin-mite"
     },
     {
       "kind": 1,
@@ -80094,7 +80140,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80104,7 +80151,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80114,7 +80162,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80124,7 +80173,8 @@
       "group": 1005,
       "pack": 5041,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -80134,7 +80184,8 @@
       "group": 1006,
       "pack": 6013,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80144,7 +80195,8 @@
       "group": 1006,
       "pack": 6013,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 1,
@@ -80154,7 +80206,8 @@
       "group": 1006,
       "pack": 6013,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 5,
@@ -80186,7 +80239,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80196,7 +80250,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80206,7 +80261,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80216,7 +80272,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80226,7 +80283,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80236,7 +80294,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80246,7 +80305,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 1,
@@ -80256,7 +80316,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80266,7 +80327,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80276,7 +80338,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80286,7 +80349,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80296,7 +80360,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80306,7 +80371,8 @@
       "group": 1006,
       "pack": 6042,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "quill-fiend"
     },
     {
       "kind": 3,
@@ -80393,7 +80459,8 @@
       "group": 1006,
       "pack": 6050,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80403,7 +80470,8 @@
       "group": 1006,
       "pack": 6050,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80413,7 +80481,8 @@
       "group": 1006,
       "pack": 6050,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80423,7 +80492,8 @@
       "group": 1006,
       "pack": 6050,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80433,7 +80503,8 @@
       "group": 1006,
       "pack": 6050,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80460,7 +80531,8 @@
       "group": 1007,
       "pack": 7060,
       "tier": 1,
-      "dormant": true
+      "dormant": true,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80469,7 +80541,8 @@
       "y": 458,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "thorn-boar"
     },
     {
       "kind": 5,
@@ -80498,7 +80571,8 @@
       "y": 418,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80507,7 +80581,8 @@
       "y": 418,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "quill-fiend"
     },
     {
       "kind": 5,
@@ -80536,7 +80611,8 @@
       "y": 455,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80545,7 +80621,8 @@
       "y": 475,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "quill-fiend"
     },
     {
       "kind": 4,
@@ -80554,7 +80631,8 @@
       "y": 464,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80563,7 +80641,8 @@
       "y": 476,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "thorn-boar"
     },
     {
       "kind": 1,
@@ -80572,7 +80651,8 @@
       "y": 468,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "quill-fiend"
     },
     {
       "kind": 1,
@@ -80581,7 +80661,8 @@
       "y": 472,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "quill-fiend"
     },
     {
       "kind": 3,
@@ -80600,7 +80681,8 @@
       "y": 464,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "thorn-boar"
     },
     {
       "kind": 4,
@@ -80609,7 +80691,8 @@
       "y": 472,
       "tier": 1,
       "dormant": true,
-      "group": 1007
+      "group": 1007,
+      "family": "thorn-boar"
     },
     {
       "kind": 1,
@@ -85412,10 +85495,24 @@
       "activated": true
     },
     {
+      "id": "wp-m01-outskirts",
+      "name": "Thornwick Outskirts",
+      "x": 66,
+      "y": 16,
+      "activated": false
+    },
+    {
       "id": "wp-m01-willows",
       "name": "The Whispering Willows & Marshes",
       "x": 341,
       "y": 133,
+      "activated": false
+    },
+    {
+      "id": "wp-m01-ford",
+      "name": "The Broad River Crossing",
+      "x": 460,
+      "y": 128,
       "activated": false
     },
     {
@@ -85426,6 +85523,13 @@
       "activated": false
     },
     {
+      "id": "wp-m01-bluff",
+      "name": "The High Bluff Ridge",
+      "x": 715,
+      "y": 397,
+      "activated": false
+    },
+    {
       "id": "wp-m01-warcamp",
       "name": "Warlord Grok'tar's War-Camp",
       "x": 468,
@@ -85433,9 +85537,23 @@
       "activated": false
     },
     {
+      "id": "wp-m02",
+      "name": "Whispers in the Fen",
+      "x": 349,
+      "y": 419,
+      "activated": false
+    },
+    {
       "id": "wp-m03",
       "name": "Nightfall at Ravenwatch",
       "x": 224,
+      "y": 425,
+      "activated": false
+    },
+    {
+      "id": "wp-m04",
+      "name": "The Sunken Sanctum",
+      "x": 152,
       "y": 425,
       "activated": false
     },
@@ -85447,6 +85565,13 @@
       "activated": false
     },
     {
+      "id": "wp-m06",
+      "name": "Greywood Supply",
+      "x": 66,
+      "y": 557,
+      "activated": false
+    },
+    {
       "id": "wp-m07",
       "name": "Split Vanguard",
       "x": 146,
@@ -85454,10 +85579,24 @@
       "activated": false
     },
     {
+      "id": "wp-m08",
+      "name": "Alder Bridge",
+      "x": 188,
+      "y": 580,
+      "activated": false
+    },
+    {
       "id": "wp-m09",
       "name": "Ironhide Hunt",
       "x": 294,
       "y": 586,
+      "activated": false
+    },
+    {
+      "id": "wp-m10",
+      "name": "Undervault Links",
+      "x": 340,
+      "y": 580,
       "activated": false
     },
     {
