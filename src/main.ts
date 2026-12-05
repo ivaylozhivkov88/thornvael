@@ -213,6 +213,7 @@ import {
 } from "./sim/sim";
 import { regionAtTile } from "./atmosphere";
 import { zoneAnnouncer, type ZoneArrival } from "./zonebanner";
+import { cityQuestBarks } from "./city-quest-barks";
 import { zoneHunt } from "./missionui";
 import { globalQuestNavigator } from "./questlog";
 import { S } from "./strings";
@@ -4950,6 +4951,8 @@ function currentZoneId(): string | undefined {
   )?.id;
 }
 let zoneBannerTimer = 0;
+/** Quest barks already played this run, so re-entering m03 does not repeat them. */
+const shownCityQuestBarks = new Set<string>();
 function showZoneBanner({ name, lore }: ZoneArrival): void {
   if (telemetry.enabled && heroPresent && sim.hero) {
     const known = loadedMission?.doc.zones?.find((z) => z.name === name);
@@ -5342,7 +5345,25 @@ function frame(): void {
       Math.floor(sim.x[0] / FP),
       Math.floor(sim.y[0] / FP),
     );
-    if (arrival) showZoneBanner(arrival);
+    if (arrival) {
+      // City-quest flags (sq59–sq61) surface as text-only m03 barks on the
+      // existing zone banner; each one plays once per run.
+      const questFlags = {
+        ...(crec?.progress.flags ?? {}),
+        ...(questsLoaded ? steppedQuests.getState().flags : {}),
+      };
+      const barks = cityQuestBarks(questFlags, currentZoneId() ?? "").filter(
+        (bark) => !shownCityQuestBarks.has(bark.flag),
+      );
+      for (const bark of barks) shownCityQuestBarks.add(bark.flag);
+      showZoneBanner({
+        name: arrival.name,
+        lore:
+          [arrival.lore, ...barks.map((bark) => bark.line)]
+            .filter(Boolean)
+            .join("\n\n") || null,
+      });
+    }
     // The record's `node` is what Save & Exit, the hub and a result screen read. On the continuous
     // world it must follow the zone the hero stands in, not stay on the node the page launched with.
     if (campaign && crec && !outcome) {
