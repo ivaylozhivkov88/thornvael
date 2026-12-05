@@ -493,14 +493,22 @@ export function questKillNeeds(input) {
   for (const quest of quests) {
     if (!quest || completed.has(quest.id) || blocked.has(quest.id)) continue;
     if (!accepted.has(quest.id)) continue;
+    // A quest only counts kills banked since it was accepted (run 6, D2);
+    // callers pass that per-quest tally as `killsSince`, falling back to the
+    // lifetime counter for old call sites.
+    const since = quest.killsSince ?? kills;
     for (const [family, count] of questKillWants(quest)) {
-      totals.set(family, (totals.get(family) ?? 0) + count);
+      const seen = totals.get(family) ?? { need: 0, have: Number.POSITIVE_INFINITY };
+      seen.need += count;
+      // The least-advanced quest is the one still worth hunting.
+      seen.have = Math.min(seen.have, since[family] ?? 0);
+      totals.set(family, seen);
     }
   }
   return [...totals]
-    .map(([family, count]) => ({
+    .map(([family, { need, have }]) => ({
       family,
-      remaining: count - (kills[family] ?? 0),
+      remaining: need - (Number.isFinite(have) ? have : 0),
     }))
     .filter((need) => need.remaining > 0);
 }
@@ -536,9 +544,11 @@ export function questPlan(input) {
   const ready = (quest) => {
     const wanted = wantedKills(quest);
     if (wanted.size === 0) return false;
-    // `kill` and `collect` objectives both advance from the family counter.
+    // `kill` and `collect` objectives both advance from the family counter, but
+    // only from kills earned after this quest was accepted (run 6, D2).
+    const since = quest.killsSince ?? kills;
     for (const [family, count] of wanted) {
-      if ((kills[family] ?? 0) < count) return false;
+      if ((since[family] ?? 0) < count) return false;
     }
     return true;
   };
@@ -1037,4 +1047,59 @@ export function navFailure(input) {
     value: tries,
     zone: input?.zone ?? undefined,
   };
+}
+
+/** How long a closed town panel may take to disappear before the trip is a softlock. */
+export const TOWN_PANEL_CLOSE_POLLS = 10;
+export const TOWN_PANEL_CLOSE_INTERVAL_MS = 300;
+
+/**
+ * True when the town panel is really gone. `scene === "town"` is the game's own
+ * `townUi.open`; a panel titled "town" also means the modal is still up (run 6,
+ * D1 - a shop that never closes eats the rest of the run).
+ */
+export function townPanelClosed(snapshot) {
+  if (!snapshot) return false;
+  if (snapshot.scene === "town") return false;
+  if (snapshot.prompt?.title === "town") return false;
+  return true;
+}
+
+/**
+ * Close an open town panel (shop, tavern, temple, market) and prove it closed.
+ * Tries Exit, waits up to ~3 s, then retries once with Escape. Returns false and
+ * emits a `softlock` event only when the panel outlives both attempts, so the
+ * caller can fail the trip instead of playing on behind an invisible modal.
+ */
+export async function closeTownPanel(deps) {
+  const {
+    readSnapshot,
+    clickExit = async () => {},
+    pressEscape = async () => {},
+    emit = async () => {},
+    log = () => {},
+    purpose = "town panel",
+    polls = TOWN_PANEL_CLOSE_POLLS,
+    intervalMs = TOWN_PANEL_CLOSE_INTERVAL_MS,
+    sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  } = deps ?? {};
+
+  const stillOpen = async () => !townPanelClosed(await readSnapshot());
+  if (!(await stillOpen())) return true;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt === 0) await clickExit();
+    else await pressEscape();
+    for (let i = 0; i < polls; i++) {
+      await sleep(intervalMs);
+      if (!(await stillOpen())) return true;
+    }
+  }
+
+  await emit("softlock", {
+    zone: "town",
+    detail: `${purpose} stayed open after Exit and Esc`,
+  });
+  log(`  \u26d4 softlock: ${purpose} stayed open after Exit and Esc`);
+  return false;
 }

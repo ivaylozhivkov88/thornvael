@@ -151,6 +151,8 @@ export interface ZoneFoe {
   x: number;
   y: number;
   team?: number;
+  /** The unit's spawn group; a zone owns only units of its own group (U-04 / run 6 D3). */
+  group?: number;
   alive: boolean;
   hidden?: boolean;
 }
@@ -159,9 +161,23 @@ export interface ZoneFoe {
 export const tileInZone = (zone: WorldZone, x: number, y: number): boolean =>
   x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h;
 
-/** The visible hostile units a zone owns, dead or alive (dead ones still count, so a wipe reads as cleared). */
+/**
+ * The visible hostile units a zone owns, dead or alive (dead ones still count, so a wipe reads as
+ * cleared).
+ *
+ * A zone's rectangle can overlap a foreign pack: `m01-outskirts`'s box contains the dormant group-2
+ * tutorial pack next to its own group-1002 garrison. Counting purely by tile made that pack (once
+ * phased in) keep the zone from ever clearing after its real garrison fell, so a unit that carries
+ * a group belongs to the zone only when the groups match. Foes without a group stay spatial.
+ */
 export function zoneGarrison(zone: WorldZone, foes: readonly ZoneFoe[]): ZoneFoe[] {
-  return foes.filter((f) => (f.team ?? 1) === 1 && !f.hidden && tileInZone(zone, f.x, f.y));
+  return foes.filter(
+    (f) =>
+      (f.team ?? 1) === 1 &&
+      !f.hidden &&
+      tileInZone(zone, f.x, f.y) &&
+      (f.group === undefined || !zone.group || f.group === zone.group),
+  );
 }
 
 /**

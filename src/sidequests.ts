@@ -129,6 +129,12 @@ export interface QuestStepProgress {
   currentStepId: string | null;
   completedStepIds: string[];
   stepCounts: Record<string, number>;
+  /**
+   * Kill total of the step's family at the moment the step became current.
+   * Progress for a kill step is `killTotals[family] - stepBaselines[step]`, so
+   * kills earned before the quest was accepted never count (run 6, D2).
+   */
+  stepBaselines: Record<string, number>;
   completed: boolean;
   claimedRewards: string[];
 }
@@ -157,6 +163,8 @@ export interface QuestRuntimeState {
   totalGold: number;
   totalXp: number;
   items: string[];
+  /** Lifetime kills the adapter has seen per family; step baselines are cut from this. */
+  killTotals: Record<string, number>;
 }
 
 export interface SteppedQuestSaveV1 {
@@ -173,6 +181,8 @@ export interface SteppedQuestSaveV2 {
   totalGold: number;
   totalXp: number;
   items: string[];
+  /** Lifetime kills per family; optional so older saves still migrate. */
+  killTotals?: Record<string, number>;
 }
 
 function makeInitialProgress(q: SteppedQuestDef): QuestStepProgress {
@@ -182,9 +192,44 @@ function makeInitialProgress(q: SteppedQuestDef): QuestStepProgress {
     currentStepId: firstStep,
     completedStepIds: [],
     stepCounts: {},
+    stepBaselines: {},
     completed: firstStep === null,
     claimedRewards: [],
   };
+}
+
+/** The family a count step hunts: a kill step's ref, or the kill step in front of a collect step. */
+export function huntFamilyOf(def: SteppedQuestDef, stepId: string): string | null {
+  const step = def.steps.find((s) => s.id === stepId);
+  if (!step) return null;
+  if (step.trigger.type === 'kill_count') return step.trigger.ref;
+  if (step.trigger.type === 'collect_item') {
+    return def.steps.find((s) => s.trigger.type === 'kill_count')?.trigger.ref ?? null;
+  }
+  return null;
+}
+
+/**
+ * Cut a count step's baseline at the family kill total it starts from. Kills
+ * banked before the quest was accepted stay out of the progress (run 6, D2).
+ * Re-entering a step never resets what it already earned.
+ */
+export function armStepBaseline(state: QuestRuntimeState, prog: QuestStepProgress, stepId: string): void {
+  const def = state.defs[prog.questId];
+  const family = def ? huntFamilyOf(def, stepId) : null;
+  if (!family) return;
+  if (prog.stepBaselines[stepId] !== undefined) return;
+  prog.stepBaselines[stepId] = state.killTotals[family] ?? 0;
+}
+
+/** Kills a count step has earned since it became current. */
+export function stepKillProgress(state: QuestRuntimeState, questId: string, stepId: string): number {
+  const prog = state.quests[questId];
+  if (!prog) return 0;
+  const def = state.defs[questId];
+  const family = def ? huntFamilyOf(def, stepId) : null;
+  if (!family) return prog.stepCounts[stepId] ?? 0;
+  return Math.max(0, (state.killTotals[family] ?? 0) - (prog.stepBaselines[stepId] ?? 0));
 }
 
 /** Create a fresh headless quest runtime state from stepped quest definitions. */
@@ -202,6 +247,7 @@ export function createQuestRuntimeState(quests: readonly SteppedQuestDef[]): Que
     totalGold: 0,
     totalXp: 0,
     items: [],
+    killTotals: {},
   };
 }
 
@@ -280,6 +326,9 @@ export function advanceQuestStep(
     if (chosen === null) prog.completed = true;
   }
 
+  // A kill/collect step banks progress from the moment it becomes current.
+  if (prog.currentStepId) armStepBaseline(state, prog, prog.currentStepId);
+
   return {
     advanced: true,
     completedQuest: prog.completed,
@@ -319,6 +368,7 @@ export function serializeQuestSave(state: QuestRuntimeState): SteppedQuestSaveV2
       currentStepId: p.currentStepId,
       completedStepIds: [...p.completedStepIds],
       stepCounts: { ...p.stepCounts },
+      stepBaselines: { ...p.stepBaselines },
       completed: p.completed,
       claimedRewards: [...p.claimedRewards],
     };
@@ -330,6 +380,7 @@ export function serializeQuestSave(state: QuestRuntimeState): SteppedQuestSaveV2
     totalGold: state.totalGold,
     totalXp: state.totalXp,
     items: [...state.items],
+    killTotals: { ...state.killTotals },
   };
 }
 
@@ -348,6 +399,8 @@ export function migrateQuestSave(raw: unknown): SteppedQuestSaveV2 {
         currentStepId: p.currentStepId ?? null,
         completedStepIds: Array.isArray(p.completedStepIds) ? [...p.completedStepIds] : [],
         stepCounts: p.stepCounts && typeof p.stepCounts === 'object' ? { ...p.stepCounts } : {},
+        stepBaselines:
+          p.stepBaselines && typeof p.stepBaselines === 'object' ? { ...p.stepBaselines } : {},
         completed: Boolean(p.completed),
         claimedRewards: Array.isArray(p.claimedRewards) ? [...p.claimedRewards] : [],
       };
@@ -359,6 +412,10 @@ export function migrateQuestSave(raw: unknown): SteppedQuestSaveV2 {
       totalGold: typeof obj.totalGold === 'number' ? obj.totalGold : 0,
       totalXp: typeof obj.totalXp === 'number' ? obj.totalXp : 0,
       items: Array.isArray(obj.items) ? [...(obj.items as string[])] : [],
+      killTotals:
+        obj.killTotals && typeof obj.killTotals === 'object'
+          ? { ...(obj.killTotals as Record<string, number>) }
+          : {},
     };
   }
 
@@ -374,6 +431,7 @@ export function migrateQuestSave(raw: unknown): SteppedQuestSaveV2 {
         currentStepId: done ? null : currentStepId,
         completedStepIds: [],
         stepCounts: {},
+        stepBaselines: {},
         completed: done,
         claimedRewards: [],
       };
@@ -386,6 +444,7 @@ export function migrateQuestSave(raw: unknown): SteppedQuestSaveV2 {
         currentStepId: null,
         completedStepIds: [],
         stepCounts: {},
+        stepBaselines: {},
         completed: true,
         claimedRewards: [],
       };
@@ -398,6 +457,7 @@ export function migrateQuestSave(raw: unknown): SteppedQuestSaveV2 {
     totalGold: 0,
     totalXp: 0,
     items: [],
+    killTotals: {},
   };
 }
 
@@ -412,6 +472,7 @@ export function deserializeQuestSave(raw: unknown, defs: readonly SteppedQuestDe
         currentStepId: savedProg.currentStepId,
         completedStepIds: [...savedProg.completedStepIds],
         stepCounts: { ...savedProg.stepCounts },
+        stepBaselines: { ...savedProg.stepBaselines },
         completed: savedProg.completed,
         claimedRewards: [...savedProg.claimedRewards],
       };
@@ -421,5 +482,19 @@ export function deserializeQuestSave(raw: unknown, defs: readonly SteppedQuestDe
   state.totalGold = migrated.totalGold;
   state.totalXp = migrated.totalXp;
   state.items = [...migrated.items];
+  state.killTotals = { ...(migrated.killTotals ?? {}) };
+  // Saves written before the baseline existed kept their progress only in
+  // `stepCounts`. Re-cut the baseline so resumed progress is not lost and later
+  // kills keep counting from where the save left off.
+  for (const [id, prog] of Object.entries(state.quests)) {
+    if (!prog.currentStepId || prog.completed) continue;
+    const def = state.defs[id];
+    const family = def ? huntFamilyOf(def, prog.currentStepId) : null;
+    if (!family || prog.stepBaselines[prog.currentStepId] !== undefined) continue;
+    prog.stepBaselines[prog.currentStepId] = Math.max(
+      0,
+      (state.killTotals[family] ?? 0) - (prog.stepCounts[prog.currentStepId] ?? 0),
+    );
+  }
   return state;
 }

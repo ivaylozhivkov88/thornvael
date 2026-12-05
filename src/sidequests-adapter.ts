@@ -131,7 +131,18 @@ export class SteppedQuestAdapter {
       return this.outcome(waiting, step.journal, [], step.options ?? branches.map((_n, i) => `Option ${i + 1}`));
     }
     const own = this.activeIds().find((q) => this.state.defs[q].giver === npcId);
-    if (own) return this.outcome(own, this.task(own, npcName) ?? '', [], null);
+    if (own) {
+      // A count step the hero has already satisfied (kills banked in an older
+      // save, or a family wiped while the quest was open) closes on this talk
+      // instead of repeating the task text forever (run 6, D2).
+      const settled = this.settleSatisfiedCountStep(own);
+      const after = this.currentStep(own);
+      const rewards = settled?.grantedReward ? [settled.grantedReward] : [];
+      if (after?.trigger.type === 'talk_npc' && after.trigger.ref === npcId) {
+        return this.turnIn(own, npcId);
+      }
+      return this.outcome(own, settled ? (after?.journal ?? '') : (this.task(own, npcName) ?? ''), rewards, null);
+    }
     const next = this.offer(npcId);
     if (!next) return null;
     advanceQuestStep(this.state, next, { type: 'talk_npc', ref: npcId });
@@ -279,6 +290,15 @@ export class SteppedQuestAdapter {
   private turnIn(questId: string, npcId: string): TalkOutcome {
     const rewards: GrantedStepReward[] = [];
     let text = '';
+    // An already-satisfied count step (kills banked before this code existed, or
+    // a family wiped while the quest was open) closes on this talk; otherwise the
+    // NPC repeats the task text forever (run 6, D2).
+    const settled = this.settleSatisfiedCountStep(questId);
+    if (settled) {
+      const step = this.state.defs[questId].steps.find((s) => s.id === settled.stepId);
+      text = step?.journal ?? '';
+      if (settled.grantedReward) rewards.push(settled.grantedReward);
+    }
     const apply = (type: 'talk_npc' | 'escort_safe', ref: string): void => {
       const step = this.currentStep(questId);
       if (!step || step.trigger.type !== type) return;
@@ -291,6 +311,20 @@ export class SteppedQuestAdapter {
     if (first?.trigger.type === 'escort_safe') apply('escort_safe', first.trigger.ref);
     apply('talk_npc', npcId);
     return this.outcome(questId, text, rewards, null);
+  }
+
+  /** Close a kill/collect step whose count was already met before this talk. */
+  private settleSatisfiedCountStep(questId: string): AdvanceStepResult | null {
+    const step = this.currentStep(questId);
+    if (!step) return null;
+    if (step.trigger.type !== 'kill_count' && step.trigger.type !== 'collect_item') return null;
+    const need = step.count ?? 1;
+    const have = this.state.quests[questId].stepCounts[step.id] ?? 0;
+    if (have < need) return null;
+    const res = advanceQuestStep(this.state, questId, { type: step.trigger.type, ref: step.trigger.ref });
+    if (!res.advanced) return null;
+    this.onAdvance?.([res]);
+    return res;
   }
 
   private outcome(questId: string, text: string, rewards: GrantedStepReward[], options: string[] | null): TalkOutcome {
@@ -372,6 +406,11 @@ export class SteppedQuestAdapter {
   }): AdvanceStepResult[] {
     const out: AdvanceStepResult[] = [];
     let eventUsed = false;
+    // Every kill feeds the lifetime counter the step baselines are cut from, so
+    // a quest accepted after a family has already been farmed starts at zero.
+    if (event.type === 'kill_count') {
+      this.state.killTotals[event.ref] = (this.state.killTotals[event.ref] ?? 0) + (event.count ?? 1);
+    }
     for (const qid of this.questIds) {
       if (!this.unlocked(this.state.defs[qid])) continue;
       // One conversation (or kill tick) may finish a quest or start one, not both:

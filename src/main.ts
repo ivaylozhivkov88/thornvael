@@ -5107,6 +5107,7 @@ function worldFoes(): ZoneFoe[] {
     x: u.x,
     y: u.y,
     team: u.team,
+    group: u.group,
     alive: i < sim.count && sim.cb.hp[i] > 0,
     // A unit the sim never created (and a dormant one) is not part of the live garrison.
     hidden: i >= sim.count || sim.hidden[i] === 1,

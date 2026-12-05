@@ -23,6 +23,7 @@ import { chromium } from "@playwright/test";
 import {
   chooseMercHire,
   chooseSale,
+  closeTownPanel,
   decide,
   navFailure,
   nextSweepPoint,
@@ -468,6 +469,23 @@ async function startCampaign(page, base, log) {
 }
 
 /**
+ * Close the open town panel and prove it, or fail the trip. Shared by the shop
+ * and the tavern (and any later temple/market panel): a panel that ignores Exit
+ * used to leave the bot playing behind an invisible modal (run 6, D1).
+ */
+async function closeTownPanelOrFail(page, log, purpose) {
+  const panel = page.locator('[data-testid="town-panel"]');
+  return closeTownPanel({
+    readSnapshot: () => readSnapshot(page),
+    clickExit: () => click(page, panel.getByRole("button", { name: /^exit$/i }), 1500),
+    pressEscape: () => page.keyboard.press("Escape").catch(() => {}),
+    emit: (kind, fields) => event(page, kind, fields),
+    log,
+    purpose,
+  });
+}
+
+/**
  * Walk to the shop and open the town panel with the interact bit. The door
  * tile sits next to the town blacksmith, and interact prefers people over
  * buildings, so the panel is opened from the road north of the shop where no
@@ -475,7 +493,7 @@ async function startCampaign(page, base, log) {
  */
 async function restock(page, log, sellSlots = []) {
   const before = await readSnapshot(page);
-  const empty = { gained: 0, spent: 0, sold: 0, soldGold: 0 };
+  const empty = { gained: 0, spent: 0, sold: 0, soldGold: 0, softlock: false };
   if (!before?.hero || (before.hero.gold ?? 0) < 40) return empty;
   const goldBefore = before.hero.gold ?? 0;
   const potionsBefore = before.hero.potions ?? 0;
@@ -525,8 +543,8 @@ async function restock(page, log, sellSlots = []) {
     await sleep(150);
   }
   if (picked === 0) {
-    await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
-    return { gained: 0, spent: 0, sold, soldGold };
+    const closed = await closeTownPanelOrFail(page, log, "shop panel");
+    return { gained: 0, spent: 0, sold, soldGold, softlock: !closed };
   }
   const dealt = await click(
     page,
@@ -534,8 +552,9 @@ async function restock(page, log, sellSlots = []) {
     2000,
   );
   await sleep(400);
-  await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
-  await sleep(800);
+  const closed = await closeTownPanelOrFail(page, log, "shop panel");
+  if (!closed) return { gained: 0, spent: 0, sold, soldGold, softlock: true };
+  await sleep(400);
 
   const after = await readSnapshot(page);
   const gained = Math.max(
@@ -631,14 +650,13 @@ async function readManaRatio(page) {
  * hire button. Returns { hired, price } from the real gold difference.
  */
 async function hireMercTown(page, log, budget = 200) {
-  if (!TAVERN_SPOT) return { hired: false, price: 0 };
+  if (!TAVERN_SPOT) return { hired: false, price: 0, softlock: false };
   const before = await readSnapshot(page);
   if (!before?.hero || (before.hero.gold ?? 0) < 120) {
-    return { hired: false, price: 0 };
+    return { hired: false, price: 0, softlock: false };
   }
   const goldBefore = before.hero.gold;
 
-  const panel = page.locator('[data-testid="town-panel"]');
   await moveTo(page, TAVERN_SPOT.x, TAVERN_SPOT.y);
   await sleep(1400);
   for (
@@ -654,7 +672,7 @@ async function hireMercTown(page, log, budget = 200) {
   const board = page.locator(".merc-panel");
   if (!(await board.isVisible().catch(() => false))) {
     log("  ⚠ tavern board did not open");
-    return { hired: false, price: 0 };
+    return { hired: false, price: 0, softlock: false };
   }
 
   // Choose the cheapest affordable offer, the same choice the brain makes.
@@ -672,9 +690,9 @@ async function hireMercTown(page, log, budget = 200) {
     }
   }
   if (!chosen) {
-    await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
+    const closed = await closeTownPanelOrFail(page, log, "tavern panel");
     log("  ⚠ no affordable mercenary on the board");
-    return { hired: false, price: 0 };
+    return { hired: false, price: 0, softlock: !closed };
   }
   await chosen.click({ timeout: 2000 }).catch(() => {});
   await sleep(250);
@@ -684,8 +702,9 @@ async function hireMercTown(page, log, budget = 200) {
     .first();
   const clicked = await click(page, hireButton, 2000);
   await sleep(500);
-  await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
-  await sleep(700);
+  const closed = await closeTownPanelOrFail(page, log, "tavern panel");
+  if (!closed) return { hired: false, price: 0, softlock: true };
+  await sleep(300);
 
   const after = await readSnapshot(page);
   const spent = Math.max(0, goldBefore - (after?.hero?.gold ?? goldBefore));
@@ -695,7 +714,7 @@ async function hireMercTown(page, log, budget = 200) {
       ? `  ⚔ mercenary hired for ${spent} gold`
       : `  ⚠ mercenary hire failed (button ${clicked ? "clicked" : "missing"})`,
   );
-  return { hired, price: spent };
+  return { hired, price: spent, softlock: false };
 }
 
 
@@ -870,12 +889,41 @@ async function main() {
 
   const questNeeds = () =>
     questKillNeeds({
-      quests,
+      quests: questsSinceAccept(),
       accepted: stats.questsAccepted,
       completed: [...stats.questsCompleted],
       blocked: [...questBlocked],
       kills: stats.killsByFamily,
     });
+
+  // Kills are lifetime totals, but a quest only counts the ones earned after its
+  // accept talk (run 6, D2): snapshot the family totals when it starts.
+  const questKillBaseline = new Map();
+  const noteQuestAccepted = (id) => {
+    if (!id || stats.questsAccepted.has(id)) return;
+    stats.questsAccepted.add(id);
+    questKillBaseline.set(id, { ...stats.killsByFamily });
+  };
+  const killsSinceAccept = (id) => {
+    const base = questKillBaseline.get(id);
+    if (!base) return stats.killsByFamily;
+    const out = {};
+    for (const family of new Set([
+      ...Object.keys(base),
+      ...Object.keys(stats.killsByFamily),
+    ])) {
+      out[family] = Math.max(
+        0,
+        (stats.killsByFamily[family] ?? 0) - (base[family] ?? 0),
+      );
+    }
+    return out;
+  };
+  const questsSinceAccept = () =>
+    quests.map((quest) => ({
+      ...quest,
+      killsSince: killsSinceAccept(quest.id),
+    }));
 
   /**
    * Concrete zone to work on, plus the route from where the hero stands.
@@ -971,7 +1019,11 @@ async function main() {
           // Act I quests start on the first step, which is a talk with the
           // giver: the game's talk event is the acceptance signal.
           const started = ev.npc ? questByGiver.get(ev.npc) : null;
-          if (started) stats.questsAccepted.add(started);
+          if (started) noteQuestAccepted(started);
+        } else if (ev.kind === "quest_step" && ev.quest) {
+          // The first step transition is the real acceptance: bank the family
+          // totals here so only later kills count toward the quest (run 6, D2).
+          noteQuestAccepted(ev.quest);
         } else if (ev.kind === "quest_complete" && ev.quest) {
           stats.questsCompleted.add(ev.quest);
           await shoot(page, `quest-complete-${ev.quest}`);
@@ -1143,6 +1195,13 @@ async function main() {
           // three minutes: a hurt hero with an empty belt depends on it.
           shopDisabledUntil = now + 60_000;
         }
+        if (bought.softlock) {
+          // A panel that survives Exit and Esc blocks everything else; end the
+          // run honestly instead of walking into a modal for forty minutes.
+          stats.ending = "softlock";
+          log("  ⛔ ending the run: shop panel softlocked");
+          break;
+        }
       }
       // One mercenary is the whole allowance; hire before the town tour so the
       // new sword walks out with the hero instead of idling at the tavern.
@@ -1187,6 +1246,11 @@ async function main() {
             });
             await shoot(page, "merc-hired");
           }
+          if (hired.softlock) {
+            stats.ending = "softlock";
+            log("  ⛔ ending the run: tavern panel softlocked");
+            break;
+          }
         }
       }
       // Walking to the counter is a real objective, so the hero does not sit at
@@ -1195,7 +1259,7 @@ async function main() {
       const allJobs = shopTrip
         ? []
         : questPlan({
-            quests: quests.filter(
+            quests: questsSinceAccept().filter(
               (quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id),
             ),
             npcs: townNpcs,
