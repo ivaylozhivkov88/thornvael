@@ -1533,5 +1533,301 @@
         }
       }
     ]
+  },
+  {
+    "id": "sq62-kiln-row-reliquary",
+    "act": 1,
+    "title": "The Kiln-Row Reliquary",
+    "giver": "field-cairn-pilgrim",
+    "summary": "Brother Aldous has traced a Compact mason to the abandoned kiln row and wants the man's reliquary recovered before the brambles take it.",
+    "objectives": [
+      "Hear Brother Aldous at the north road",
+      "Recover two bone rings from the kiln row",
+      "Find the mason's stone charm",
+      "Return the reliquary to Brother Aldous"
+    ],
+    "reward": {
+      "xp": 100,
+      "gold": 5,
+      "item": "uniq-briar-stalker-hood",
+      "flag": "flag_kiln_reliquary"
+    },
+    "accept_line": "The kiln row swallowed a good mason the year the bailiffs came. His reliquary is still in the cinders, and I am too old to crawl for it. Bring back his rings and charm, and I will see you fitted for the briar.",
+    "complete_line": "Bone and stone, just as the old rite asks. He kept the Compact better than the town that starved him. Wear the cap I cut from the thicket; it belonged to the man who did not come back.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-cairn-pilgrim",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cairn-pilgrim"
+        },
+        "journal": "Brother Aldous asks for the reliquary of a Compact mason lost in the kiln row.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "fetch",
+        "target": "Bone Ring",
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Bone Ring",
+          "requires_step": "step-1"
+        },
+        "journal": "Sifted two bone rings from the cinders of the collapsed kiln.",
+        "next": "step-3",
+        "count": 2
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Stone Charm",
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Stone Charm",
+          "requires_step": "step-2"
+        },
+        "journal": "Found the mason's stone charm wedged beneath the kiln lintel.",
+        "next": "step-4",
+        "count": 1
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-cairn-pilgrim",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cairn-pilgrim",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the kiln-row reliquary to Brother Aldous and took the thicket cap as bounty.",
+        "next": null,
+        "reward": {
+          "gold": 5,
+          "xp": 100,
+          "item": "uniq-briar-stalker-hood",
+          "flag": "flag_kiln_reliquary"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq63-peat-cut-hounds",
+    "unlocks_after": "sq62-kiln-row-reliquary",
+    "act": 1,
+    "title": "Hounds in the Peat-Cuts",
+    "giver": "field-fen-peatcutter",
+    "summary": "Briar-hounds have denned in the willow peat-cuts and are running Mara's turf-cutters off the plank-walks.",
+    "objectives": [
+      "Speak with Peat-Cutter Mara",
+      "Kill six briar-hounds in the peat-cuts",
+      "Report the cleared plank-walks to Mara"
+    ],
+    "reward": {
+      "xp": 105,
+      "gold": 5,
+      "item": "uniq-willow-snare-bow",
+      "flag": "flag_peat_cuts_clear"
+    },
+    "accept_line": "Six hounds at least, denned where the peat is soft. My cutters will not go back on the planks until the brutes are dead. Do that and the willow bow is yours; it was my husband's and it wants a string that pulls true.",
+    "complete_line": "The planks are quiet again. Take the bow and the waxed string with it; the fen gives up its dead slowly, but it pays what it owes.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-fen-peatcutter",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-fen-peatcutter"
+        },
+        "journal": "Mara asks for the briar-hound den in the willow peat-cuts to be broken.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "briar-hound",
+        "trigger": {
+          "type": "kill_count",
+          "ref": "briar-hound",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed six briar-hounds among the willow peat-cuts.",
+        "next": "step-3",
+        "count": 6
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-fen-peatcutter",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-fen-peatcutter",
+          "requires_step": "step-2"
+        },
+        "journal": "Reported the cleared plank-walks to Mara and took the willow snare bow.",
+        "next": null,
+        "reward": {
+          "gold": 5,
+          "xp": 105,
+          "item": "uniq-willow-snare-bow",
+          "flag": "flag_peat_cuts_clear"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq64-pilgrim-past-the-ford",
+    "unlocks_after": "sq63-peat-cut-hounds",
+    "act": 1,
+    "title": "Past the Ford Stakes",
+    "giver": "field-ford-herbalist",
+    "summary": "Mother Tilda will not leave her stillroom, but Brother Aldous must cross the Alder before the ford closes. See him past the stakes.",
+    "objectives": [
+      "Speak with Mother Tilda at the ford",
+      "Escort Brother Aldous past the stakes",
+      "Return to Mother Tilda"
+    ],
+    "reward": {
+      "xp": 110,
+      "gold": 5,
+      "item": "uniq-ford-wader-greaves",
+      "flag": "flag_pilgrim_crossed"
+    },
+    "accept_line": "The pilgrim walks slower than the river rises. Take him past the stakes and see him to the far bank, and I will give you the waders I keep for the drowned months. They have kept worse men dry.",
+    "complete_line": "He is across, then. Good. The greaves are triple-greased; the ford will not claim you while you wear them.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-ford-herbalist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ford-herbalist"
+        },
+        "journal": "Mother Tilda asks you to see Brother Aldous across the Alder before the ford closes.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "escort",
+        "target": "field-cairn-pilgrim",
+        "trigger": {
+          "type": "escort_safe",
+          "ref": "field-cairn-pilgrim",
+          "requires_step": "step-1"
+        },
+        "journal": "Brought Brother Aldous past the ford stakes to the far bank.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-ford-herbalist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ford-herbalist",
+          "requires_step": "step-2"
+        },
+        "journal": "Returned to Mother Tilda and collected the silt-plodder greaves.",
+        "next": null,
+        "reward": {
+          "gold": 5,
+          "xp": 110,
+          "item": "uniq-ford-wader-greaves",
+          "flag": "flag_pilgrim_crossed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq65-tithe-vault-seals",
+    "unlocks_after": "sq64-pilgrim-past-the-ford",
+    "act": 1,
+    "title": "The Tithe-Vault Seals",
+    "giver": "field-foreman-durn",
+    "summary": "Foreman Durn has found the burned granary's tithe vault intact and cannot decide whether to feed the farmsteads or leave the bailiff's seals unbroken.",
+    "objectives": [
+      "Hear Foreman Durn at the burned granary",
+      "Decide what becomes of the sealed tithe vault",
+      "Report your decision to Durn"
+    ],
+    "reward": {
+      "xp": 115,
+      "gold": 5,
+      "item": "uniq-granary-tithe-seal",
+      "flag": "flag_tithe_vault_opened"
+    },
+    "accept_line": "The vault is whole and the seals are the bailiff's. Break them and the farmsteads eat; keep them and the bailiff's clerks eat. I have held a shovel longer than I have held a conscience. You decide.",
+    "complete_line": "Whatever the clerks write of us, the vault is settled now. Take the signet; it opened the seals, and it should answer to a hand that chose.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-foreman-durn",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-foreman-durn"
+        },
+        "journal": "Durn shows you the sealed tithe vault beneath the burned granary and asks for a decision.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "choice",
+        "target": "field-foreman-durn",
+        "trigger": {
+          "type": "dialogue_choice",
+          "ref": "field-foreman-durn",
+          "requires_step": "step-1"
+        },
+        "journal": "Weighed the bailiff's seals against the hungry farmsteads at the vault door.",
+        "next": [
+          "step-3a",
+          "step-3b"
+        ],
+        "options": [
+          "Break the seals and feed the farmsteads",
+          "Seal the vault for the bailiff's audit"
+        ]
+      },
+      {
+        "id": "step-3a",
+        "kind": "talk",
+        "target": "field-foreman-durn",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-foreman-durn",
+          "requires_step": "step-2"
+        },
+        "journal": "Broke the tithe-vault seals and set the grain aside for the farmsteads.",
+        "next": null,
+        "reward": {
+          "gold": 5,
+          "xp": 115,
+          "item": "uniq-granary-tithe-seal",
+          "flag": "flag_tithe_vault_opened"
+        }
+      },
+      {
+        "id": "step-3b",
+        "kind": "talk",
+        "target": "field-foreman-durn",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-foreman-durn",
+          "requires_step": "step-2"
+        },
+        "journal": "Left the tithe-vault seals unbroken for the bailiff's audit.",
+        "next": null,
+        "reward": {
+          "gold": 5,
+          "xp": 115,
+          "item": "uniq-granary-tithe-seal",
+          "flag": "flag_tithe_vault_sealed"
+        }
+      }
+    ]
   }
 ]

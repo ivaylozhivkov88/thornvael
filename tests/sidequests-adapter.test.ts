@@ -23,8 +23,8 @@ describe('SteppedQuestAdapter (Task 4)', () => {
   const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
   const act1Quests = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter(isAct1Quest);
 
-  it('drives all 13 Act 1 quests to completion via adapter dispatchers', () => {
-    expect(act1Quests).toHaveLength(13);
+  it('drives all 17 Act 1 quests to completion via adapter dispatchers', () => {
+    expect(act1Quests).toHaveLength(17);
 
     for (const q of act1Quests) {
       const adapter = new SteppedQuestAdapter([q]);

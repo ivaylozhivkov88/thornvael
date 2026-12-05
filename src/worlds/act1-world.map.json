@@ -83872,6 +83872,203 @@
       "dormant": true,
       "tier": 1,
       "family": "rootbound"
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 190,
+      "y": 30,
+      "group": 1002,
+      "pack": 62001,
+      "tier": 2,
+      "family": "volt-stalker-krazak",
+      "bossMods": [
+        "lightning_enchanted",
+        "extra_fast"
+      ],
+      "dormant": true,
+      "vip": true
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 188,
+      "y": 29,
+      "group": 1002,
+      "pack": 62001,
+      "tier": 2,
+      "family": "briar-hound",
+      "dormant": true
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 192,
+      "y": 29,
+      "group": 1002,
+      "pack": 62001,
+      "tier": 2,
+      "family": "briar-hound",
+      "dormant": true
+    },
+    {
+      "kind": 4,
+      "team": 1,
+      "x": 191,
+      "y": 31,
+      "group": 1002,
+      "pack": 62001,
+      "tier": 2,
+      "family": "briar-hound",
+      "dormant": true
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 300,
+      "y": 250,
+      "group": 1003,
+      "pack": 62002,
+      "tier": 2,
+      "family": "frostquill-skara",
+      "bossMods": [
+        "cold_enchanted",
+        "extra_strong"
+      ],
+      "dormant": true,
+      "vip": true
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 298,
+      "y": 249,
+      "group": 1003,
+      "pack": 62002,
+      "tier": 2,
+      "family": "quill-fiend",
+      "dormant": true
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 302,
+      "y": 249,
+      "group": 1003,
+      "pack": 62002,
+      "tier": 2,
+      "family": "quill-fiend",
+      "dormant": true
+    },
+    {
+      "kind": 1,
+      "team": 1,
+      "x": 300,
+      "y": 251,
+      "group": 1003,
+      "pack": 62002,
+      "tier": 2,
+      "family": "quill-fiend",
+      "dormant": true
+    },
+    {
+      "kind": 3,
+      "team": 1,
+      "x": 500,
+      "y": 350,
+      "group": 1004,
+      "pack": 62003,
+      "tier": 3,
+      "family": "pyre-chanter-malgath",
+      "bossMods": [
+        "fire_enchanted",
+        "magic_resistant"
+      ],
+      "dormant": true,
+      "vip": true
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 498,
+      "y": 349,
+      "group": 1004,
+      "pack": 62003,
+      "tier": 3,
+      "family": "cinderling",
+      "dormant": true
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 502,
+      "y": 349,
+      "group": 1004,
+      "pack": 62003,
+      "tier": 3,
+      "family": "cinderling",
+      "dormant": true
+    },
+    {
+      "kind": 6,
+      "team": 1,
+      "x": 501,
+      "y": 351,
+      "group": 1004,
+      "pack": 62003,
+      "tier": 3,
+      "family": "cinderling",
+      "dormant": true
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 790,
+      "y": 40,
+      "group": 1005,
+      "pack": 62004,
+      "tier": 3,
+      "family": "bramblefist-oakhulk",
+      "bossMods": [
+        "extra_strong",
+        "stone_skin",
+        "cursed"
+      ],
+      "dormant": true,
+      "vip": true
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 788,
+      "y": 39,
+      "group": 1005,
+      "pack": 62004,
+      "tier": 3,
+      "family": "rootbound",
+      "dormant": true
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 792,
+      "y": 39,
+      "group": 1005,
+      "pack": 62004,
+      "tier": 3,
+      "family": "rootbound",
+      "dormant": true
+    },
+    {
+      "kind": 5,
+      "team": 1,
+      "x": 791,
+      "y": 41,
+      "group": 1005,
+      "pack": 62004,
+      "tier": 3,
+      "family": "rootbound",
+      "dormant": true
     }
   ],
   "regions": [

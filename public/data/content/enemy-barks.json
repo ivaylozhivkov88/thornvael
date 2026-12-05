@@ -1358,5 +1358,61 @@
    "The ledger... remains...",
    "*gilded seal clattering*"
   ]
+ },
+ {
+  "enemy": "volt-stalker-krazak",
+  "aggro": [
+   "*crackling snarl*",
+   "You cannot outrun the storm."
+  ],
+  "hurt": [
+   "*arcs spitting wild*",
+   "*fur singed and standing*"
+  ],
+  "death": [
+   "*the charge earths out*"
+  ]
+ },
+ {
+  "enemy": "frostquill-skara",
+  "aggro": [
+   "*chattering frost-quills*",
+   "The cold finds every gap."
+  ],
+  "hurt": [
+   "*splintering spine-song*",
+   "*hissing melt*"
+  ],
+  "death": [
+   "*a last brittle rattle*"
+  ]
+ },
+ {
+  "enemy": "bramblefist-oakhulk",
+  "aggro": [
+   "*ironroot groaning*",
+   "The floor answers to me."
+  ],
+  "hurt": [
+   "*cracked bark splitting*",
+   "*deep knot-grunt*"
+  ],
+  "death": [
+   "*timber avalanche*"
+  ]
+ },
+ {
+  "enemy": "pyre-chanter-malgath",
+  "aggro": [
+   "*ash-choked chant*",
+   "Ember take you all."
+  ],
+  "hurt": [
+   "*cinder hiss*",
+   "The pyre is not yet fed."
+  ],
+  "death": [
+   "*the chant gutters out*"
+  ]
  }
 ]

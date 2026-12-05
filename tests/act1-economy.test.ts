@@ -88,8 +88,8 @@ const payouts = quests.map((quest) => ({
 }));
 
 describe("Act I quest gold economy", () => {
-  it("covers exactly the thirteen Act I quests", () => {
-    expect(quests).toHaveLength(13);
+  it("covers exactly the seventeen Act I quests", () => {
+    expect(quests).toHaveLength(17);
   });
 
   it("keeps the whole Act I quest budget between 1380 and 1430 gold", () => {

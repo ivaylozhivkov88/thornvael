@@ -135,6 +135,7 @@ import {
   SKILL_MAX,
   SKILL_NAMES,
   WHY_TEXT,
+  addHeroXp,
   addItem,
   createHero,
   heroKnowsSpell,
@@ -214,6 +215,13 @@ import {
 import { regionAtTile } from "./atmosphere";
 import { zoneAnnouncer, type ZoneArrival } from "./zonebanner";
 import { cityQuestBarks } from "./city-quest-barks";
+import { zoneBarks } from "./zone-barks";
+import {
+  buildZoneContent,
+  loadZoneContent,
+  type ZoneContent,
+  type ZoneEvent,
+} from "./zone-content";
 import { zoneHunt } from "./missionui";
 import { globalQuestNavigator } from "./questlog";
 import { S } from "./strings";
@@ -4983,6 +4991,110 @@ function showZoneBanner({ name, lore }: ZoneArrival): void {
     lore ? 8000 : 3000,
   );
 }
+
+/**
+ * Zone-bound content packs (`random-events`, `map-locations`, `lore-books`,
+ * `enemy-barks`) loaded once at boot. Until the fetch settles the index is
+ * empty, so gameplay never waits on the network.
+ */
+let zoneContent: ZoneContent = buildZoneContent({});
+void loadZoneContent(import.meta.env.BASE_URL)
+  .then((content) => {
+    zoneContent = content;
+  })
+  .catch(() => {});
+/** One-shot guards so re-entering a zone does not repeat its content. */
+const shownZoneLocations = new Set<string>();
+const shownZoneEvents = new Set<string>();
+const shownLoreBooks = new Set<string>();
+const shownEliteAggro = new Set<number>();
+const shownEliteHurt = new Set<number>();
+
+/** Banner lines for a zone: shipped barks + one undiscovered map location. */
+function zoneArrivalLines(zoneId: string): string[] {
+  const lines = [...zoneBarks(zoneId)];
+  for (const location of zoneContent.locations.get(zoneId) ?? []) {
+    if (shownZoneLocations.has(location.id)) continue;
+    shownZoneLocations.add(location.id);
+    const line = location.discovered_line ?? location.blurb;
+    if (line) lines.push(line);
+  }
+  for (const book of zoneContent.books.get(zoneId) ?? []) {
+    if (shownLoreBooks.has(book.id)) continue;
+    shownLoreBooks.add(book.id);
+    lines.push(`You find a water-stained book: “${book.title}”.`);
+  }
+  return lines;
+}
+
+/** Apply a random-event effect through the existing economy primitives. */
+function applyZoneEventEffect(effect: {
+  gold?: number;
+  xp?: number;
+  hp?: number;
+  item?: string;
+}): void {
+  const hero = sim.hero;
+  if (!hero) return;
+  if (effect.gold) sim.cb.gold[0] = Math.max(0, sim.cb.gold[0] + effect.gold);
+  if (effect.xp && effect.xp > 0) addHeroXp(sim, effect.xp);
+  if (effect.hp) {
+    const max = sim.cb.hpMax[hero.id];
+    sim.cb.hp[hero.id] = Math.max(1, Math.min(max, sim.cb.hp[hero.id] + effect.hp));
+  }
+  if (effect.item) {
+    const id = itemId(effect.item);
+    if (id >= 0) addItem(hero, id);
+  }
+}
+
+/** Show a zone's bound random event once per run (panel with its choices). */
+function showZoneEvent(zoneId: string): void {
+  if (shownZoneEvents.has(zoneId)) return;
+  const event: ZoneEvent | undefined = zoneContent.events.get(zoneId);
+  if (!event) return;
+  shownZoneEvents.add(zoneId);
+  openPanel(event.id.replace(/^evt-/, "A Moment on the Road: "), event.text);
+  for (const choice of event.choices ?? []) {
+    const btn = document.createElement("button");
+    btn.className = "tv-btn";
+    btn.textContent = choice.label;
+    btn.onclick = () => {
+      if (choice.effect) applyZoneEventEffect(choice.effect);
+      openPanel(event.id.replace(/^evt-/, "A Moment on the Road: "), choice.outcome);
+      if (telemetry.enabled) {
+        telemetry.event("zone_event", { zone: zoneId, detail: event.id });
+      }
+    };
+    $("panel-choices").append(btn);
+  }
+}
+
+/** Mid-fight barks for named elites, keyed by the unit's family id. */
+function eliteBarks(): void {
+  if (!heroPresent || !alive(0)) return;
+  const hx = sim.x[0] / FP;
+  const hy = sim.y[0] / FP;
+  for (let i = 0; i < sim.count; i++) {
+    if (sim.team[i] === 0 || sim.cb.hp[i] <= 0) continue;
+    const family = sim.cb.family[i];
+    const bark = family ? zoneContent.barks.get(family) : undefined;
+    if (!bark) continue;
+    const near = Math.hypot(sim.x[i] / FP - hx, sim.y[i] / FP - hy) <= 9;
+    if (near && !shownEliteAggro.has(i) && bark.aggro?.length) {
+      shownEliteAggro.add(i);
+      toast(bark.aggro[Math.floor(Math.random() * bark.aggro.length)]);
+    }
+    if (
+      sim.cb.hp[i] < sim.cb.hpMax[i] * 0.5 &&
+      !shownEliteHurt.has(i) &&
+      bark.hurt?.length
+    ) {
+      shownEliteHurt.add(i);
+      toast(bark.hurt[Math.floor(Math.random() * bark.hurt.length)]);
+    }
+  }
+}
 void Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/content/npc-dialogues.json`)
     .then((r) => (r.ok ? r.json() : []))
@@ -5346,24 +5458,31 @@ function frame(): void {
       Math.floor(sim.y[0] / FP),
     );
     if (arrival) {
+      const zoneId = currentZoneId() ?? "";
       // City-quest flags (sq59–sq61) surface as text-only m03 barks on the
       // existing zone banner; each one plays once per run.
       const questFlags = {
         ...(crec?.progress.flags ?? {}),
         ...(questsLoaded ? steppedQuests.getState().flags : {}),
       };
-      const barks = cityQuestBarks(questFlags, currentZoneId() ?? "").filter(
+      const barks = cityQuestBarks(questFlags, zoneId).filter(
         (bark) => !shownCityQuestBarks.has(bark.flag),
       );
       for (const bark of barks) shownCityQuestBarks.add(bark.flag);
       showZoneBanner({
         name: arrival.name,
         lore:
-          [arrival.lore, ...barks.map((bark) => bark.line)]
+          [
+            arrival.lore,
+            ...barks.map((bark) => bark.line),
+            ...zoneArrivalLines(zoneId),
+          ]
             .filter(Boolean)
             .join("\n\n") || null,
       });
+      showZoneEvent(zoneId);
     }
+    eliteBarks();
     // The record's `node` is what Save & Exit, the hub and a result screen read. On the continuous
     // world it must follow the zone the hero stands in, not stay on the node the page launched with.
     if (campaign && crec && !outcome) {
