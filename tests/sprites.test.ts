@@ -91,6 +91,52 @@ describe('rendered hero atlas', () => {
     const sheet = JSON.parse(readFileSync('public/sprites/hero.json', 'utf8')) as UnitSheet;
     expect(checkSheet(sheet)).toEqual([]);
   });
+  it('routes the warrior class to the pre-rendered 3D atlas', async () => {
+    const { HERO_CLASS_ART, heroArtForClass, UNIT_ART } = await import('../src/sprites/units');
+    expect(heroArtForClass(0)).toBe('hero-warrior');
+    expect(heroArtForClass(undefined)).toBe('hero-warrior');
+    expect(heroArtForClass(1)).toBe('mage');
+    expect(heroArtForClass(2)).toBe('archer');
+    expect(heroArtForClass(3)).toBe('necromancer');
+    expect(heroArtForClass(99)).toBe('hero-warrior');
+    // the pipeline output ships as a first-class unit, so it is validated and budgeted like any other
+    expect((UNIT_ART as readonly string[]).includes('hero-warrior')).toBe(true);
+    expect(Object.values(HERO_CLASS_ART).every((id) => (UNIT_ART as readonly string[]).includes(id))).toBe(true);
+  });
+  it('ships the pre-rendered warrior atlas as a complete combat sheet', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sheet = JSON.parse(readFileSync('public/sprites/hero-warrior.json', 'utf8')) as UnitSheet;
+    expect(checkSheet(sheet)).toEqual([]);
+    expect(checkCombatSheet(sheet)).toEqual([]);
+    expect(Object.keys(sheet.frames)).toHaveLength(416);
+  });
+});
+
+describe('mixamo warrior atlas', () => {
+  it('ships a complete, contract-valid combat sheet under its own unit id', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sheet = JSON.parse(readFileSync('public/sprites/hero-warrior-mixamo.json', 'utf8')) as UnitSheet;
+    expect(checkSheet(sheet)).toEqual([]);
+    expect(checkCombatSheet(sheet)).toEqual([]);
+    expect(sheet.meta.thornvael!.unit).toBe('hero-warrior-mixamo');
+    expect(sheet.meta.thornvael!.cell).toEqual([96, 96]);
+    expect(Object.keys(sheet.frames)).toHaveLength(416);
+    // every direction of every clip is a distinct 96px cell (no repeated stills)
+    expect(new Set(Object.keys(sheet.frames)).size).toBe(416);
+  });
+  it('keeps the old warrior as the default and exposes the new art as an A/B variant', async () => {
+    const { HERO_ART_VARIANTS, HERO_CLASS_ART, HERO_CLASS_ART_MIXAMO, UNIT_ART, heroArtForClass, heroArtForClassVariant } =
+      await import('../src/sprites/units');
+    expect(HERO_CLASS_ART[0]).toBe('hero-warrior');
+    expect(HERO_CLASS_ART_MIXAMO[0]).toBe('hero-warrior-mixamo');
+    expect(HERO_CLASS_ART_MIXAMO[3]).toBe('necromancer');
+    expect(heroArtForClass(0)).toBe('hero-warrior');
+    expect(heroArtForClassVariant(0, 'hero-warrior-mixamo')).toBe('hero-warrior-mixamo');
+    expect(heroArtForClassVariant(3, 'hero-warrior-mixamo')).toBe('necromancer');
+    expect(heroArtForClassVariant(99, 'hero-warrior-mixamo')).toBe('hero-warrior-mixamo');
+    expect(HERO_ART_VARIANTS).toContain('hero-warrior-mixamo');
+    expect((UNIT_ART as readonly string[]).includes('hero-warrior-mixamo')).toBe(true);
+  });
 });
 
 describe('atlas CI gate', () => {
