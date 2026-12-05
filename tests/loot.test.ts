@@ -275,6 +275,25 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
       const uniquePositions = new Set(positions);
       expect(uniquePositions.size).toBe(3);
     });
+
+    // Run 6 recorded 0 `loot` events in 57 kills, which read as "nothing ever
+    // drops". This proves an ordinary act-1 foe does leave bags; the missing
+    // piece was the driver never walking over and picking one up (D6).
+    it('leaves bags for ordinary foes across a normal kill batch', () => {
+      const sim = createTestWorld(1, [{ kind: Kind.Gnoll, bossMods: [] }]);
+      sim.cb.hp[1] = 0;
+      for (let kill = 0; kill < 57; kill++) dropLoot(sim, 1);
+      const bags = sim.cb.bI.filter((b) => b > 0).length;
+      expect(bags).toBeGreaterThan(0);
+      // The hero can reach and pick one up with a single order.
+      const code = nearestLoot(
+        sim,
+        Math.round(10 * FP),
+        Math.round(10 * FP),
+        3 * FP,
+      );
+      expect(code).toBeGreaterThanOrEqual(0);
+    });
   });
 
   describe('4. Difficulty Scaling on Drop Rates and Tiers', () => {

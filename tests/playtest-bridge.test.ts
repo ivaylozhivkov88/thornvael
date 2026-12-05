@@ -258,4 +258,45 @@ describe("playtest bridge actions", () => {
       { slot: 1, id: 4, name: "Rusted Blade", price: 6 },
     ]);
   });
+
+  it("passes the merc-slot flag and nearby loot through the snapshot", () => {
+    const snap = buildSnapshot(
+      raw({
+        activeMerc: true,
+        loot: [{ x: 12, y: 11, dist: 2.2 }],
+      }),
+    );
+    expect(snap.activeMerc).toBe(true);
+    expect(snap.loot).toEqual([{ x: 12, y: 11, dist: 2.2 }]);
+  });
+
+  it("registers pickupLoot as an action and reports the zone population probe", () => {
+    const api: Record<string, unknown> = {};
+    vi.stubGlobal("__playtest", api);
+    const picked: number[] = [];
+    installPlaytestBridge(
+      {
+        readSnapshot: () => buildSnapshot(raw()),
+        onAct: () => undefined,
+        pickupLoot: (radius) => {
+          picked.push(radius ?? -1);
+          return { ok: true, id: 3 };
+        },
+        onZonePopulation: () => ({ living: 7, hidden: 2, total: 9 }),
+      },
+      true,
+    );
+    expect(typeof api.pickupLoot).toBe("function");
+    expect((api.pickupLoot as (r?: number) => unknown)(6)).toEqual({
+      ok: true,
+      id: 3,
+    });
+    expect(picked).toEqual([6]);
+    const pop = api.zonePopulation as (z: string, g: number) => unknown;
+    expect(pop("m01-outskirts", 2)).toEqual({
+      living: 7,
+      hidden: 2,
+      total: 9,
+    });
+  });
 });

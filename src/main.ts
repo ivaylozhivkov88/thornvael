@@ -201,6 +201,7 @@ import {
   type BotInput,
   type PlaytestProbeUnit,
   type PlaytestSnapshot,
+  type PlaytestZonePopulation,
   type RawSnapshot,
 } from "./playtest/bridge";
 import { telemetry } from "./playtest/telemetry";
@@ -4279,6 +4280,7 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
       ...(playtestPromptTitle() ? { title: playtestPromptTitle() } : {}),
     },
     ...(playtestTownIndex() >= 0 ? playtestTownOffers(hero) : {}),
+    ...(hero ? { loot: playtestNearbyLoot() } : {}),
   });
 }
 
@@ -4289,9 +4291,12 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
 function playtestTownOffers(hero: HeroState | null): Partial<RawSnapshot> {
   const town = playtestTownIndex();
   if (town < 0) return {};
-  const shopOpen =
-    sim.town.inside === town * ROLE_COUNT + Role.Shop;
+  // Offers and the shelf are readable anywhere in the town's region, so the
+  // driver can decide what to sell before walking to the counter (D5/D6). The
+  // buy/sell orders themselves still require the shop panel to be open.
+  const shopOpen = town >= 0;
   return {
+    activeMerc: partyMercIds(sim).length >= MERC_CAP,
     mercs: (sim.towns[town]?.def.mercs ?? []).map((m, index) => ({
       index,
       price: mercPrice(sim, m.price),
@@ -4324,6 +4329,32 @@ function playtestTownOffers(hero: HeroState | null): Partial<RawSnapshot> {
 }
 
 /**
+ * Dropped item bags within `radius` tiles of the hero, nearest first. The
+ * driver walks to one and calls `pickupLoot`; without it a kill's bag is never
+ * seen, so `loot` telemetry never fires (run 6: 0 loot in 57 kills, D6).
+ */
+function playtestNearbyLoot(radius = 7): Array<{ x: number; y: number; dist: number }> {
+  const hero = sim.hero;
+  if (!hero) return [];
+  const hx = sim.x[hero.id];
+  const hy = sim.y[hero.id];
+  const max = Math.round(radius * FP);
+  const out: Array<{ x: number; y: number; dist: number }> = [];
+  for (let b = 0; b < sim.cb.bI.length; b++) {
+    if (!sim.cb.bI[b]) continue;
+    const dist = Math.hypot(sim.cb.bX[b] - hx, sim.cb.bY[b] - hy);
+    if (dist > max) continue;
+    out.push({
+      x: sim.cb.bX[b] / FP,
+      y: sim.cb.bY[b] / FP,
+      dist: Math.round((dist / FP) * 10) / 10,
+    });
+  }
+  out.sort((a, b) => a.dist - b.dist);
+  return out;
+}
+
+/**
  * Diagnostic scan for the scripted player: every live unit of a hostile team
  * within `radius`, hidden (dormant) ones included. Read-only, never used by the
  * game itself.
@@ -4351,6 +4382,44 @@ function readPlaytestProbe(radius = 30): PlaytestProbeUnit[] {
   }
   out.sort((a, b) => a.dist - b.dist);
   return out;
+}
+
+/**
+ * Zone garrison as the game knows it, independent of the hero's proximity: the
+ * zone's own rectangle in a stitched act world (so respawned units count too),
+ * else the zone's authored group. Keeps `living` honest at a zone edge (D8).
+ */
+function readPlaytestZonePopulation(
+  zoneId: string | undefined,
+  group: number,
+): PlaytestZonePopulation {
+  const doc = loadedMission?.doc;
+  const zone = zoneId ? doc?.zones?.find((z) => z.id === zoneId) : undefined;
+  let living = 0;
+  let hidden = 0;
+  let total = 0;
+  for (let i = 0; i < sim.count; i++) {
+    if (sim.team[i] === 0) continue;
+    const u = doc?.units?.[i];
+    let inZone: boolean;
+    if (zone) {
+      // Authored position is stable: a unit that wandered out is still the
+      // zone's garrison, and a straggler from elsewhere is not counted (D8).
+      const x = u?.x ?? Math.floor(sim.x[i] / FP);
+      const y = u?.y ?? Math.floor(sim.y[i] / FP);
+      inZone = x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h;
+    } else if (group > 0) {
+      inZone = (u?.group ?? 0) === group;
+    } else {
+      continue;
+    }
+    if (!inZone) continue;
+    total += 1;
+    if (sim.cb.hp[i] <= 0) continue;
+    living += 1;
+    if (sim.hidden[i] === 1) hidden += 1;
+  }
+  return { living, hidden, total };
 }
 
 /** The `interact` bit: confirm what is open, else talk/enter the nearest town thing. */
@@ -4461,17 +4530,59 @@ function playtestCastSpell(sid: number): ActionOutcome {
   return { ok: true, id: sid, name: sp.name, cost: sp.cost };
 }
 
-/** The town whose panel is open, or -1 outside town. */
+/**
+ * The town the hero is in: the open building's town, else the town whose
+ * spatial region (a `group: 0` zone in a stitched act world, or the town's
+ * market/hub region in a standalone map) contains the hero. Standing in the
+ * square counts, so offers/inventory are readable before a panel is opened
+ * (run 6, D5/D6). `-1` outside every town.
+ */
 function playtestTownIndex(): number {
   const inside = sim.town.inside ?? -1;
-  return inside >= 0 ? Math.floor(inside / ROLE_COUNT) : -1;
+  if (inside >= 0) return Math.floor(inside / ROLE_COUNT);
+  const hero = sim.hero;
+  if (!hero || sim.towns.length === 0 || !loadedMission) return -1;
+  const tx = Math.floor(sim.x[hero.id] / FP);
+  const ty = Math.floor(sim.y[hero.id] / FP);
+  const zones = loadedMission.doc.zones ?? [];
+  if (zones.length > 0) {
+    const zone = zones.find(
+      (z) => tx >= z.x && tx < z.x + z.w && ty >= z.y && ty < z.y + z.h,
+    );
+    if (!zone || zone.group !== 0) return -1;
+    const named = sim.towns.findIndex((t) =>
+      playtestTownNameMatches(t.def.name, zone.name),
+    );
+    return named >= 0 ? named : sim.towns.length === 1 ? 0 : -1;
+  }
+  const regions = loadedMission.doc.regions ?? [];
+  const reg = regions.length > 0 ? regionAtTile(regions, tx, ty) : undefined;
+  if (!reg) return -1;
+  const named = sim.towns.findIndex((t) =>
+    playtestTownNameMatches(t.def.name, reg.name),
+  );
+  if (reg.zone === "town" || reg.zone?.startsWith("town/"))
+    return named >= 0 ? named : sim.towns.length === 1 ? 0 : -1;
+  // Standalone mission maps carry no zones: only a manifestly town-like region
+  // ("Thornwick Market (City Hub)") may claim the town's name.
+  if (named >= 0 && /market|hub|town|city|square/i.test(reg.name)) return named;
+  return -1;
+}
+
+/** `Thornwick` matches `Thornwick`, `Thornwick Market (City Hub)` and `town/town-thornwick`. */
+function playtestTownNameMatches(townName: string, place: string): boolean {
+  const a = townName.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const b = place.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return a.length > 0 && (b.includes(a) || a.includes(b));
 }
 
 function playtestHireMerc(index: number): ActionOutcome {
   const town = playtestTownIndex();
   if (town < 0) return { ok: false, reason: "no-town" };
-  // The tavern is the only place that takes a hire order; the shop school would silently drop it.
-  if (sim.town.inside !== town * ROLE_COUNT + Role.Tavern)
+  // Inside a building only the tavern takes a hire order; the shop/school would
+  // silently drop it. Standing in the town square is allowed (run 6, D5).
+  const inside = sim.town.inside ?? -1;
+  if (inside >= 0 && inside !== town * ROLE_COUNT + Role.Tavern)
     return { ok: false, reason: "no-tavern" };
   const offer = sim.towns[town]?.def.mercs?.[index];
   if (!offer) return { ok: false, reason: "offer" };
@@ -4527,6 +4638,15 @@ function playtestSellItems(slots: number[]): ActionOutcome {
   if (got <= 0) return { ok: false, reason: "refused" };
   emitShopTrade({ town, buys: [], sells: ids.map((id) => ({ id, price: sellPrice(id) })), goldDelta: got });
   return { ok: true, cost: got, name: `${ids.length} item(s)` };
+}
+
+function playtestPickupLoot(radius = 7): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  const code = nearestLoot(sim, sim.x[h.id], sim.y[h.id], radius * FP);
+  if (code < 0) return { ok: false, reason: "empty" };
+  orderPickupLoot(code);
+  return { ok: true, id: code };
 }
 
 /** Shared by the real-time loop and bounded paused-only browser diagnostics. */
@@ -6387,11 +6507,14 @@ if (telemetry.enabled) {
       queue({ type: "move", ids: [0], x, y });
     },
     onProbe: (radius: number) => readPlaytestProbe(radius),
+    onZonePopulation: (zoneId: string | undefined, group: number) =>
+      readPlaytestZonePopulation(zoneId, group),
     useSkill: (index: number) => playtestUseSkill(index),
     castSpell: (id: number) => playtestCastSpell(id),
     hireMerc: (index: number) => playtestHireMerc(index),
     buyItems: (slots: number[]) => playtestBuyItems(slots),
     sellItems: (slots: number[]) => playtestSellItems(slots),
+    pickupLoot: (radius?: number) => playtestPickupLoot(radius),
   });
 }
 
