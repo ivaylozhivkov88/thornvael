@@ -268,6 +268,10 @@ export class OverheadNameplateLayer {
   ): void {
     this.activeUnitIds.clear();
 
+    // Phones: shrink the floating names so they stop covering the map centre.
+    const compactPlates = viewW <= 900 || viewH <= 500;
+    for (const entry of this.pool) entry.root.scale.set(compactPlates ? 0.76 : 1);
+
     // Determine target unit IDs to show
     const targetUnitIds: number[] = [];
 

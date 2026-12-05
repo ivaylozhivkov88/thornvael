@@ -235,6 +235,7 @@ import {
 import { discoverBossTrophy, discoverItem, onDiscovery } from "./codex";
 import { SpellbookUi } from "./spellbookui";
 import { PauseMenu } from "./pausemenu";
+import { initMobileHud } from "./ui/mobile-hud";
 import {
   GamepadController,
   SkillAssignmentModal,
@@ -2911,6 +2912,72 @@ pauseMenu = new PauseMenu({
     pauseMenu.close();
     if (missionUi) missionUi.briefing(() => {});
     else toggleQuestLog();
+  },
+  // Phone sheet: the bar keeps only Gold/Foes, Quests, Save & Exit and ☰, so the
+  // actions that used to live there are reachable from this same pause sheet.
+  extraItems: () => {
+    if (!document.body.classList.contains("hud-compact")) return [];
+    const close = (): void => {
+      userPause = false;
+      pausedToast = false;
+      $("btn-pause").classList.remove("on");
+      pauseMenu.close();
+    };
+    const items: Array<{
+      icon: string;
+      title: string;
+      subtitle: string;
+      action: () => void;
+    }> = [];
+    const missions = document.getElementById("btn-missions");
+    if (missions && !missions.hidden) {
+      items.push({
+        icon: "🗺",
+        title: missions.textContent?.trim() || "Missions",
+        subtitle: "Campaign map, waypoints & mission select",
+        action: () => {
+          close();
+          missions.click();
+        },
+      });
+    }
+    const controls = document.getElementById("btn-controls");
+    if (controls) {
+      items.push({
+        icon: "🖱",
+        title: "Controls: WASD / Mouse",
+        subtitle: "Switch movement & cursor mode",
+        action: () => {
+          close();
+          controls.click();
+        },
+      });
+    }
+    const install = document.getElementById("btn-install") as HTMLButtonElement | null;
+    if (install && !install.hidden) {
+      items.push({
+        icon: "⬇",
+        title: "Install App",
+        subtitle: "Add Thornvael to your home screen",
+        action: () => {
+          close();
+          install.click();
+        },
+      });
+    }
+    const credits = document.getElementById("btn-credits");
+    if (credits) {
+      items.push({
+        icon: "📜",
+        title: "Credits",
+        subtitle: "The company behind Thornvael",
+        action: () => {
+          close();
+          credits.click();
+        },
+      });
+    }
+    return items;
   },
   toggleMusic: () => {
     unlock();
@@ -6105,3 +6172,14 @@ if (telemetry.enabled) {
     window.addEventListener("resize", sync);
   }
 }
+
+// Phone HUD: fold the utility row and the extra bar buttons on small screens.
+// The tracker opens collapsed on compact so the map stays visible (tap to expand).
+initMobileHud({
+  onOpenMenu: () => togglePauseMenu(),
+  onCompactChange: (compact) => {
+    if (compact && missionUi && !missionUi.isObjectivesCollapsed) {
+      missionUi.toggleObjectives();
+    }
+  },
+});

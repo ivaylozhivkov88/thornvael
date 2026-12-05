@@ -46,6 +46,8 @@ export interface PauseMenuCtx {
   openSkillAssignment?: () => void;
   isVirtualStickOn?: () => boolean;
   setVirtualStick?: (on: boolean) => void;
+  /** Compact-phone sheet: actions folded out of the top bar (Missions, Install, Credits…). */
+  extraItems?: () => Array<{ icon: string; title: string; subtitle: string; action: () => void }>;
 }
 
 type MenuView = 'main' | 'controls' | 'codex' | 'settings' | 'achievements';
@@ -290,6 +292,12 @@ export class PauseMenu {
         action: () => this.ctx.exitToMain(),
       },
     ];
+
+    const extras = this.ctx.extraItems?.() ?? [];
+    if (extras.length) {
+      // Keep Resume/Guide first and Save/Exit last; folded bar actions sit before saves.
+      items.splice(6, 0, ...extras);
+    }
 
     items.forEach((item) => {
       const btn = document.createElement('button');

@@ -7128,3 +7128,326 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
   border-color: #8a6b3a;
   color: #ffd88a;
 }
+
+/* ==========================================================================
+   Compact phone HUD (Wild Rift pass) — body.hud-compact is set by
+   src/ui/mobile-hud.ts. Desktop (>= 1024x700) never receives the class.
+   ========================================================================== */
+
+/* --- Top bar: 34px — Gold/Foes, [Q] Quests, Save & Exit, ☰ --- */
+body.hud-compact .bar {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: calc(3px + env(safe-area-inset-top))
+    calc(4px + env(safe-area-inset-right)) 3px
+    calc(4px + env(safe-area-inset-left));
+}
+body.hud-compact .bar > button {
+  flex: 0 0 auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 7px;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+body.hud-compact #hint,
+body.hud-compact #btn-controls,
+body.hud-compact #btn-missions,
+body.hud-compact #btn-saves,
+body.hud-compact #btn-install,
+body.hud-compact #btn-credits {
+  display: none !important;
+}
+body.hud-compact #stats {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.95;
+}
+body.hud-compact #btn-save-exit {
+  min-height: 26px;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+body.hud-compact .bar-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 30px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--gold, #e4bf80);
+}
+body:not(.hud-compact) .bar-menu-btn {
+  display: none !important;
+}
+
+/* --- Bottom HUD: <= 78px — orbs 96px art, 38px belt, one ⋯ button --- */
+body.hud-compact .gothic-hud {
+  padding: 0 4px calc(2px + env(safe-area-inset-bottom));
+  align-items: flex-end;
+}
+body.hud-compact .globe-container {
+  width: 68px;
+  height: 68px;
+}
+body.hud-compact .globe-orb {
+  width: 56px;
+  height: 56px;
+}
+/* globe-container 68 + mount inset 14 each side = 96px of art */
+body.hud-compact .globe-mount {
+  inset: -14px;
+}
+body.hud-compact .globe-text {
+  font-size: 9px;
+}
+body.hud-compact .globe-label {
+  font-size: 7px;
+  padding: 0 5px;
+  bottom: -3px;
+  letter-spacing: 0.06em;
+}
+body.hud-compact .hud-left {
+  gap: 2px;
+}
+body.hud-compact .hero-decal {
+  margin-bottom: 4px;
+}
+body.hud-compact .hero-portrait-frame {
+  width: 40px;
+  height: 40px;
+}
+body.hud-compact .hero-name-plate {
+  display: none;
+}
+body.hud-compact .hud-center {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin: 0 2px;
+  padding: 3px 6px 4px;
+}
+body.hud-compact .hud-center-top {
+  gap: 6px;
+}
+body.hud-compact .belt-container {
+  gap: 3px;
+}
+body.hud-compact .belt-slot {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+}
+body.hud-compact .belt-key {
+  font-size: 8px;
+}
+body.hud-compact .belt-count {
+  font-size: 9px;
+}
+body.hud-compact .skill-slot {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+}
+body.hud-compact .skill-mouse-tag,
+body.hud-compact .skill-hotkey {
+  font-size: 7px;
+}
+body.hud-compact .skill-icon {
+  font-size: 12px;
+}
+
+/* The nine utility buttons fold into one ⋯ toggle; open state is a 3x3 grid above. */
+body.hud-compact .utility-buttons {
+  display: none;
+}
+body.hud-compact .utility-buttons.is-open {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-auto-rows: 44px;
+  gap: 4px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  padding: 6px;
+  background: linear-gradient(160deg, rgba(36, 46, 54, 0.97), rgba(16, 22, 28, 0.98));
+  border: 1px solid #6b532d;
+  border-radius: 8px;
+  box-shadow:
+    0 -6px 22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(228, 191, 128, 0.28);
+  z-index: 12;
+}
+body.hud-compact .utility-buttons.is-open .hud-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+}
+body.hud-compact .utility-buttons.is-open .btn-name {
+  font-size: 9px;
+}
+body.hud-compact .utility-buttons.is-open .btn-hotkey {
+  font-size: 8px;
+}
+body.hud-compact .hud-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--gold, #e4bf80);
+}
+body:not(.hud-compact) .hud-more-btn {
+  display: none !important;
+}
+
+/* --- Quest tracker: one-line pill on compact (tap to expand, tap to fold) --- */
+body.hud-compact .gothic-hud-tracker,
+body.hud-compact #objectives {
+  top: var(--hud-top, 48px);
+  left: calc(4px + env(safe-area-inset-left));
+  font-size: 10px;
+}
+body.hud-compact .gothic-hud-tracker.collapsed,
+body.hud-compact #objectives.collapsed {
+  padding: 2px 8px;
+  max-width: calc(
+    100vw - 124px - env(safe-area-inset-left) - env(safe-area-inset-right)
+  );
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.hud-compact .gothic-hud-tracker.expanded,
+body.hud-compact #objectives.expanded {
+  left: calc(4px + env(safe-area-inset-left));
+  max-width: min(
+    300px,
+    calc(100vw - 124px - env(safe-area-inset-left) - env(safe-area-inset-right))
+  );
+  max-height: calc(100dvh - var(--hud-top, 48px) - 96px);
+  overflow-y: auto;
+  font-size: 10.5px;
+}
+
+/* --- Squad bar: one 36px row, collapsed by default on compact --- */
+body.hud-compact .squad-bar {
+  top: calc(var(--hud-top, 48px) + 6px);
+  gap: 2px;
+}
+body.hud-compact .squad-bar .squad-bar-toggle {
+  min-width: 40px;
+  min-height: 36px;
+  height: 36px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+}
+body.hud-compact .squad-bar .squad-member {
+  min-width: 40px;
+  width: 40px;
+  min-height: 36px;
+  height: 36px;
+  padding: 2px;
+  gap: 1px;
+}
+body.hud-compact .squad-bar .squad-portrait-wrap {
+  width: 30px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+body.hud-compact .squad-bar .squad-bar-track {
+  height: 3px;
+}
+body.hud-compact .squad-bar.is-collapsed .squad-tactics-bar {
+  display: none;
+}
+body.hud-compact .squad-bar .squad-tactic-btn {
+  min-height: 36px;
+}
+
+/* --- Dialogue on short phones: small portrait, scrolling body, pinned Next, full width --- */
+@media (max-height: 500px) {
+  .gothic-dialogue-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+  .gothic-dialogue-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    flex-direction: row;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 0;
+  }
+  .gothic-portrait-wrapper {
+    flex: 0 0 clamp(84px, 20vw, 140px);
+    width: clamp(84px, 20vw, 140px);
+    height: 45%;
+    min-height: 0;
+    max-height: 45%;
+    align-self: center;
+  }
+  .gothic-dialogue-content {
+    height: 100%;
+    min-height: 0;
+  }
+  .gothic-nameplate {
+    margin-bottom: 2px;
+    padding-bottom: 2px;
+  }
+  .speaker-name {
+    font-size: 14px;
+  }
+  .gothic-dialogue-body {
+    margin: 2px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .gothic-dialogue-footer {
+    margin-top: 0;
+    padding-top: 4px;
+  }
+  .gothic-continue-btn {
+    min-height: 34px;
+    padding: 5px 12px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: portrait) {
+  .gothic-dialogue-frame {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gothic-portrait-wrapper {
+    flex: 0 0 45%;
+    width: 100%;
+    height: 45%;
+    max-height: 45%;
+  }
+}

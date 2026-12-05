@@ -430,10 +430,16 @@ export class SquadBar {
   }
 
   setCompact(compact: boolean, mobileLandscape = this.mobileLandscape): void {
+    const enteringCompact = compact && !this.compact;
     this.compact = compact;
     this.mobileLandscape = mobileLandscape;
     this.el.classList.toggle('is-compact', compact);
     this.el.classList.toggle('is-mobile-landscape', mobileLandscape);
+    // Phones start folded so the strip is one thin row; the toggle still opens it.
+    if (enteringCompact) {
+      this.collapsed = true;
+      this.applyCollapsedState();
+    }
   }
 
   /** Apply responsive layout classes from viewport dimensions (1080p, 720p, mobile landscape). */
