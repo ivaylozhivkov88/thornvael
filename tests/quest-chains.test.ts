@@ -47,7 +47,14 @@ describe('unlocks_after chains', () => {
   });
 
   it('offers only the chain roots before anything is completed', () => {
-    expect(roots.sort()).toEqual(['sq49-rusted-toll-chain', 'sq59-two-pence-short']);
+    // sq62–sq65 are the signature quests of the four opening zones (outskirts,
+    // willows, ford, granary) and chain in that order (A-13), so only the first
+    // one is a root. Everything else must stay locked until its gate is met.
+    expect(roots.sort()).toEqual([
+      'sq49-rusted-toll-chain',
+      'sq59-two-pence-short',
+      'sq62-kiln-row-reliquary',
+    ]);
 
     const a = adapterWith([]);
     for (const q of defs) {

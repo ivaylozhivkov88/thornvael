@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292077893,
+ "total": 292101692,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9205,7 +9205,7 @@
   },
   {
    "path": "data/content/enemy-barks.json",
-   "size": 23681
+   "size": 24602
   },
   {
    "path": "data/content/factions.json",
@@ -9273,11 +9273,11 @@
   },
   {
    "path": "data/content/lore-books.json",
-   "size": 36632
+   "size": 39318
   },
   {
    "path": "data/content/map-locations-2.json",
-   "size": 11960
+   "size": 13306
   },
   {
    "path": "data/content/map-locations-3.json",
@@ -9341,7 +9341,7 @@
   },
   {
    "path": "data/content/npc-dialogues.json",
-   "size": 125721
+   "size": 131136
   },
   {
    "path": "data/content/npc-reactions.json",
@@ -9369,7 +9369,7 @@
   },
   {
    "path": "data/content/random-events.json",
-   "size": 41090
+   "size": 43998
   },
   {
    "path": "data/content/rare-name-parts.json",
@@ -9389,7 +9389,7 @@
   },
   {
    "path": "data/content/side-quests-3.json",
-   "size": 55284
+   "size": 65351
   },
   {
    "path": "data/content/side-quests-4.json",
@@ -9445,7 +9445,7 @@
   },
   {
    "path": "data/content/uniques-3.json",
-   "size": 21134
+   "size": 21590
   },
   {
    "path": "data/content/uniques-act1-chronicle.json",
