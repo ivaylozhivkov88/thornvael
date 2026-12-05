@@ -20,6 +20,7 @@ import {
   type ExtendedMonsterArt,
   type HeroWeaponVisual,
   HERO_ARMOUR_TINTS,
+  heroArtForClassVariant,
 } from './sprites/units';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
@@ -537,10 +538,7 @@ export class Renderer {
   }
 
   private resolveHeroArtId(sim: Sim): UnitArt {
-    if (sim.hero?.cls === 1) return 'mage';
-    if (sim.hero?.cls === 2) return 'archer';
-    if (sim.hero?.cls === 3) return 'necromancer';
-    return 'hero';
+    return heroArtForClassVariant(sim.hero?.cls, 'hero-warrior-mixamo');
   }
 
   private resolveCoreArtId(sim: Sim, i: number): UnitArt | undefined {

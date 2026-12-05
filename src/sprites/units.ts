@@ -206,6 +206,17 @@ async function pixels(url: string, timeoutMs = DEFAULT_LOAD_TIMEOUT_MS): Promise
   return ctx.getImageData(0, 0, cv.width, cv.height);
 }
 
+/** Pre-rendered frames carry a faint alpha skirt and a soft interior from the 3D render's
+ * antialiasing and downsampling; at sprite scale that reads as a see-through figure. Force the
+ * body opaque and trim the near-transparent fringe, keeping a one-pixel ramp for the outline. */
+function solidAlpha(data: Uint8ClampedArray): void {
+  for (let p = 3; p < data.length; p += 4) {
+    const a = data[p];
+    if (!a) continue;
+    data[p] = a < 24 ? 0 : a >= 128 ? 255 : Math.round(((a - 24) * 255) / 104);
+  }
+}
+
 export class UnitAtlas {
   private readonly frames = new Map<string, readonly Texture[]>();
   readonly cell: readonly [number, number];
@@ -265,6 +276,7 @@ export class UnitAtlas {
     tmp.height = h;
     const tmpCtx = tmp.getContext('2d')!;
     splitMask(color.data, mask.data).forEach((data, layer) => {
+      solidAlpha(data);
       tmpCtx.putImageData(new ImageData(new Uint8ClampedArray(data), w, h), 0, 0);
       ctx.drawImage(tmp, 0, 0, w, h, (layer % 2) * qw, Math.floor(layer / 2) * qh, qw, qh);
     });
@@ -282,8 +294,13 @@ export class UnitAtlas {
     if (errors.length) throw new Error(`Unit atlas ${unit}: ${errors.join('; ')}`);
     if (sheet.meta.thornvael!.unit !== unit) throw new Error(`Wrong unit atlas: ${unit}`);
     const { w, h } = sheet.meta.size;
-    // Cap composite 4-quadrant GPU texture at 2048x2048 (16 MB instead of 64 MB).
-    const texScale = Math.min(1, 2048 / Math.max(1, w * 2, h * 2));
+    // Cap composite 4-quadrant GPU texture at 2048x2048 (16 MB). The hero is the one sheet the
+    // player stares at, drawn near 90 px on a desktop, so a halved composite (48 px cells) reads
+    // soft and see-through; keep it at source resolution there. A coarse pointer draws it near
+    // 1:1 at 48 px, so phones keep the small texture.
+    const coarse = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
+    const keepSource = unit.startsWith('hero') && !coarse;
+    const texScale = keepSource ? 1 : Math.min(1, 2048 / Math.max(1, w * 2, h * 2));
     const colorUrl = base + sheet.meta.image;
     const maskUrl = base + sheet.meta.thornvael!.mask;
     const cv = await UnitAtlas.buildCompositeCanvas(colorUrl, maskUrl, w, h, texScale, timeoutMs);
