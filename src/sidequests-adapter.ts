@@ -19,6 +19,17 @@ export interface TalkOutcome {
   rewards: GrantedStepReward[];
   /** Set when the NPC waits for a decision; answer with `choose`. */
   options: string[] | null;
+  /** True when this conversation handed out a new quest (the offer is the accept). */
+  offer?: boolean;
+}
+
+/** An escort step that is being walked right now: the NPC trails the hero. */
+export interface PendingEscort {
+  questId: string;
+  ref: string;
+  target: string;
+  giver: string;
+  title: string;
 }
 
 export interface TakenQuest {
@@ -55,6 +66,8 @@ export class SteppedQuestAdapter {
   private onAdvance?: (results: AdvanceStepResult[]) => void;
   /** Escort quests the hero has carried into the field; only these may complete. */
   private readonly armedEscorts = new Set<string>();
+  /** Escorts that fell behind: the NPC went back to the giver and must be picked up again. */
+  private readonly resetEscorts = new Set<string>();
 
   constructor(defs: readonly SteppedQuestDef[], saved?: unknown, options?: { isUnlocked?: (def: SteppedQuestDef) => boolean }) {
     // Entries without steps are not playable yet (later acts); they are never offered.
@@ -69,17 +82,47 @@ export class SteppedQuestAdapter {
   }
 
   getPendingEscortTargets(): string[] {
-    const refs: string[] = [];
+    return this.getPendingEscorts().map((e) => e.ref);
+  }
+
+  /** Every escort step being walked, with the giver and title the tracker needs. */
+  getPendingEscorts(): PendingEscort[] {
+    const out: PendingEscort[] = [];
     for (const qid of this.questIds) {
       const prog = this.state.quests[qid];
       const def = this.state.defs[qid];
       if (!prog || !def || prog.completed || !prog.currentStepId) continue;
+      if (this.resetEscorts.has(qid)) continue;
       const step = Array.isArray(def.steps) ? def.steps.find((s) => s.id === prog.currentStepId) : undefined;
       if (!step || step.trigger.type !== 'escort_safe') continue;
       if (step.trigger.requires_step && !prog.completedStepIds.includes(step.trigger.requires_step)) continue;
-      refs.push(step.trigger.ref);
+      out.push({
+        questId: qid,
+        ref: step.trigger.ref,
+        target: step.target,
+        giver: def.giver ?? '',
+        title: def.title,
+      });
     }
-    return refs;
+    return out;
+  }
+
+  /** True while the escort for this quest has to be picked up from the giver again. */
+  isEscortReset(questId: string): boolean {
+    return this.resetEscorts.has(questId);
+  }
+
+  /**
+   * The hero ran too far and the escorted one fell behind (C-09). Only the step
+   * resets: the quest stays taken, the NPC waits at the giver, and talking to
+   * them again re-arms the walk. Returns false when no escort is in progress.
+   */
+  resetEscortStep(questId: string): boolean {
+    const step = this.currentStep(questId);
+    if (!step || step.trigger.type !== 'escort_safe' || this.resetEscorts.has(questId)) return false;
+    this.armedEscorts.delete(questId);
+    this.resetEscorts.add(questId);
+    return true;
   }
 
   /**
@@ -89,6 +132,7 @@ export class SteppedQuestAdapter {
    */
   onLeaveSafeZone(): void {
     for (const qid of this.questIds) {
+      if (this.resetEscorts.has(qid)) continue;
       if (this.currentStep(qid)?.trigger.type === 'escort_safe') this.armedEscorts.add(qid);
     }
   }
@@ -123,6 +167,19 @@ export class SteppedQuestAdapter {
 
   /** One conversation: turns in, reminds, or hands out at most one quest. */
   talk(npcId: string, npcName: (id: string) => string = titleCase): TalkOutcome | null {
+    // A failed escort waits at the giver: this conversation picks them up again.
+    for (const qid of this.resetEscorts) {
+      const step = this.currentStep(qid);
+      if (!step || step.trigger.type !== 'escort_safe' || this.state.defs[qid].giver !== npcId) continue;
+      this.resetEscorts.delete(qid);
+      return {
+        questId: qid,
+        title: this.state.defs[qid].title,
+        text: `${npcName(step.target)} fell behind on the road and waits here to set out again.`,
+        rewards: [],
+        options: null,
+      };
+    }
     const waiting = this.activeIds().find((q) => this.waitsFor(q, npcId));
     if (waiting) {
       const step = this.currentStep(waiting)!;
@@ -137,7 +194,7 @@ export class SteppedQuestAdapter {
     advanceQuestStep(this.state, next, { type: 'talk_npc', ref: npcId });
     if (!this.isTaken(next)) return null;
     const def = this.state.defs[next];
-    return this.outcome(next, def.briefing ?? def.steps[0].journal, [], null);
+    return { ...this.outcome(next, def.briefing ?? def.steps[0].journal, [], null), offer: true };
   }
 
   /** Answers a choice step; turns the quest in at once if the same NPC takes the result. */
@@ -266,7 +323,10 @@ export class SteppedQuestAdapter {
       const tally = need > 1 ? ` (${n}/${need})` : '';
       return `Recover: ${step.target}${tally}${family ? ` (hunt another ${titleCase(family)})` : ''}`;
     }
-    if (type === 'escort_safe') return `Report back to ${npcName(this.state.defs[questId].giver ?? '')}`;
+    if (type === 'escort_safe') {
+      if (this.resetEscorts.has(questId)) return `Collect ${npcName(step.target)} from ${npcName(this.state.defs[questId].giver ?? '')}`;
+      return `Report back to ${npcName(this.state.defs[questId].giver ?? '')}`;
+    }
     return `Speak with ${npcName(ref)}`;
   }
 
@@ -343,6 +403,7 @@ export class SteppedQuestAdapter {
     const questId = this.armedEscortQuestFor(targetRef);
     if (!questId) return [];
     this.armedEscorts.delete(questId);
+    this.resetEscorts.delete(questId);
     return this.dispatch({ type: 'escort_safe', ref: targetRef });
   }
 

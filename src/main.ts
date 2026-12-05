@@ -93,7 +93,7 @@ import { createInputController } from "./input-controller";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
 import { getSave, restoreSaveCampaign } from "./savedb";
 import { SaveUi } from "./saveui";
-import { TownUi } from "./townui";
+import { TownUi, type ShopTrade } from "./townui";
 import {
   Role,
   ROLE_COUNT,
@@ -203,6 +203,9 @@ import {
   type RawSnapshot,
 } from "./playtest/bridge";
 import { telemetry } from "./playtest/telemetry";
+import { DamageAggregator, type DamageBucket } from "./playtest/damage-aggregator";
+import { damageTakenEvent, questTalkEvents, shopTradeEvents } from "./playtest/game-events";
+import { EscortTether, escortTrackerSuffix } from "./escort-tether";
 import type { VictoryScreenContext } from "./victory-screen";
 import {
   FP,
@@ -1311,6 +1314,33 @@ try {
 const tips = new Tips(tipStore);
 
 let lastHeroHp = 0;
+/** Bursts of hero damage collapse into one telemetry line per source per 250 ms (U-03). */
+const heroDamage = new DamageAggregator();
+function heroDamageSource(): string {
+  const hx = sim.x[0] / FP;
+  const hy = sim.y[0] / FP;
+  let best = Number.POSITIVE_INFINITY;
+  let source = "hazard";
+  for (let i = 1; i < sim.count; i++) {
+    if (sim.team[i] !== 1 || (sim.cb.hp[i] ?? 0) <= 0) continue;
+    const d = Math.hypot(hx - sim.x[i] / FP, hy - sim.y[i] / FP);
+    if (d > 6 || d >= best) continue;
+    best = d;
+    source = DEFS[sim.cb.kind[i]]?.ranged ? "missile" : "melee";
+  }
+  return source;
+}
+function emitHeroDamage(buckets: DamageBucket[]): void {
+  if (!telemetry.enabled) return;
+  for (const b of buckets) {
+    const line = damageTakenEvent(b, {
+      zone: loadedMission?.doc.name,
+      x: sim.x[0] / FP,
+      y: sim.y[0] / FP,
+    });
+    telemetry.event(line.kind, line.fields);
+  }
+}
 let victoryBarked = false;
 let lastFoes = 0;
 let lastHeroLevel = 0;
@@ -1358,6 +1388,10 @@ function updateGothicHud(): void {
         });
       }
     }
+  }
+  if (telemetry.enabled && lastHeroHp > 0 && hp < lastHeroHp) {
+    const now = performance.now();
+    emitHeroDamage(heroDamage.add(lastHeroHp - hp, heroDamageSource(), now));
   }
   lastHeroHp = hp;
   const hl = sim.hero?.level ?? 0;
@@ -2566,13 +2600,34 @@ const missionUi = loadedMission
           } catch {}
           toast(`🧭 Marching to: ${label}`);
         },
-        takenQuests: () => steppedQuests.takenQuests(npcName),
+        takenQuests: () =>
+          steppedQuests.takenQuests(npcName).map((q) => {
+            const tether = escortTethers.get(q.id);
+            if (!tether) return q;
+            const suffix = escortTrackerSuffix({ phase: tether.currentPhase, distance: tether.distance });
+            if (!suffix) return q;
+            return { ...q, task: q.task ? `${q.task} · ${suffix}` : suffix };
+          }),
       },
       missionContent,
     )
   : null;
 
 // --- towns: tap a building to walk there and go in, tap a person to talk ---
+/** One telemetry line per item of a settled trade (U-03); no per-frame noise. */
+function emitShopTrade(trade: ShopTrade): void {
+  if (!telemetry.enabled) return;
+  const zone = sim.towns[trade.town]?.def.name ?? loadedMission?.doc.name;
+  for (const line of shopTradeEvents({
+    buys: trade.buys,
+    sells: trade.sells,
+    zone,
+    x: sim.x[0] / FP,
+    y: sim.y[0] / FP,
+  }))
+    telemetry.event(line.kind, line.fields);
+}
+
 const townUi = new TownUi({
   sim: () => sim,
   pause: (on) => (userPause = on || outcome !== null),
@@ -2592,6 +2647,7 @@ const townUi = new TownUi({
       telemetry.event("shop_open", { zone: sim.towns[0]?.def.name });
   },
   onShopLeave: cancelShopEntry,
+  onTrade: (trade) => emitShopTrade(trade),
   completedMissions: () => crec?.progress.completed ?? [],
   hubId: () => (isTownNode ? (campaignId ?? undefined) : undefined),
   dialogueFlags: () => crec?.progress.flags ?? {},
@@ -2663,12 +2719,18 @@ function refreshMarks(): void {
 
 function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
   if (telemetry.enabled) {
-    const hasOptions = Boolean(talk.options && talk.options.length > 0);
-    telemetry.event(hasOptions ? "quest_offer" : "quest_step", {
+    for (const line of questTalkEvents({
       npc: npcId,
       quest: talk.questId,
-      detail: talk.title,
-    });
+      title: talk.title,
+      offer: talk.offer,
+      options: talk.options?.length ?? 0,
+      completed: steppedQuests.isCompleted(talk.questId),
+      x: sim.x[0] / FP,
+      y: sim.y[0] / FP,
+      zone: sim.towns[0]?.def.name ?? loadedMission?.doc.name,
+    }))
+      telemetry.event(line.kind, line.fields);
   }
   let gold = 0;
   let xp = 0;
@@ -3372,7 +3434,13 @@ function heroEvents(startIdx: number): void {
         `${verbs[e.el]}: ${e.el === 3 && d.spell >= 0 ? SPELLS[d.spell].name : d.name}`,
       );
       if (telemetry.enabled && (e.el === 0 || e.el === 1)) {
-        telemetry.event(e.el === 0 ? "loot" : "equip", { detail: d.name });
+        telemetry.event(e.el === 0 ? "loot" : "equip", {
+          value: e.v,
+          detail: `${d.name} · ${d.rarity}`,
+          zone: loadedMission?.doc.name,
+          x: sim.x[0] / FP,
+          y: sim.y[0] / FP,
+        });
       }
       if (e.el === 0 && d.rarity !== "normal" && d.rarity !== "magic") {
         const rb = heroBark("loot_rare", 8000);
@@ -4426,6 +4494,11 @@ function playtestBuyItems(slots: number[]): ActionOutcome {
   townCommand(sim, { type: "town", op: "deal", town, list: clean, list2: [] });
   const cost = Math.max(0, before - (sim.cb.gold[0] ?? 0));
   if (cost <= 0) return { ok: false, reason: "refused" };
+  const bought = clean
+    .map((k) => sim.town.stock[town]?.[k] ?? -1)
+    .filter((id) => id >= 0)
+    .map((id) => ({ id, price: priceOf(id) }));
+  emitShopTrade({ town, buys: bought, sells: [], goldDelta: -cost });
   return { ok: true, cost, id: sim.town.stock[town]?.[clean[0]] };
 }
 
@@ -4442,9 +4515,9 @@ function playtestSellItems(slots: number[]): ActionOutcome {
   const before = sim.cb.gold[0] ?? 0;
   townCommand(sim, { type: "town", op: "deal", town, list: [], list2: ids });
   const got = Math.max(0, (sim.cb.gold[0] ?? 0) - before);
-  return got > 0
-    ? { ok: true, cost: got, name: `${ids.length} item(s)` }
-    : { ok: false, reason: "refused" };
+  if (got <= 0) return { ok: false, reason: "refused" };
+  emitShopTrade({ town, buys: [], sells: ids.map((id) => ({ id, price: sellPrice(id) })), goldDelta: got });
+  return { ok: true, cost: got, name: `${ids.length} item(s)` };
 }
 
 /** Shared by the real-time loop and bounded paused-only browser diagnostics. */
@@ -5232,24 +5305,7 @@ function checkEscortSafety(): void {
   if (!heroPresent || !alive(0)) return;
   const pendingEscorts = steppedQuests.getPendingEscortTargets();
   if (pendingEscorts.length === 0) return;
-  const hx = Math.floor(sim.x[0] / FP);
-  const hy = Math.floor(sim.y[0] / FP);
-  const regs = loadedMission?.doc.regions ?? [];
-  const reg = regs.length > 0 ? regionAtTile(regs, hx, hy) : undefined;
-  const inSafeRegion =
-    isTownNode ||
-    Boolean(
-      reg &&
-      (reg.zone === "town" ||
-        reg.zone?.startsWith("town") ||
-        reg.name === "post"),
-    ) ||
-    Boolean(
-      loadedMission?.doc.waypoints?.some(
-        (w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5,
-      ),
-    );
-  if (!inSafeRegion) {
+  if (!inEscortSafeRegion()) {
     // The escorted NPC is out in the field with the hero; arriving will count.
     steppedQuests.onLeaveSafeZone();
     return;
@@ -5258,9 +5314,66 @@ function checkEscortSafety(): void {
     steppedQuests.onEscortSafe(ref);
   }
 }
+
+/** True in towns, safe regions and waypoint camps: the escort tether pauses there. */
+function inEscortSafeRegion(): boolean {
+  if (isTownNode || sim.town.inside >= 0) return true;
+  const hx = Math.floor(sim.x[0] / FP);
+  const hy = Math.floor(sim.y[0] / FP);
+  const regs = loadedMission?.doc.regions ?? [];
+  const reg = regs.length > 0 ? regionAtTile(regs, hx, hy) : undefined;
+  if (reg && (reg.zone === "town" || reg.zone?.startsWith("town") || reg.name === "post")) return true;
+  return Boolean(loadedMission?.doc.waypoints?.some((w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5));
+}
+
+// --- escorted one's leash (C-09): the NPC trails the hero and can be left behind ---
+const escortTethers = new Map<string, EscortTether>();
+let escortTetherAt = 0;
+
+function updateEscortTether(now: number): void {
+  if (!heroPresent || !alive(0)) return;
+  const pending = steppedQuests.getPendingEscorts();
+  if (pending.length === 0) {
+    if (escortTethers.size > 0) escortTethers.clear();
+    return;
+  }
+  const live = new Set(pending.map((p) => p.questId));
+  for (const qid of [...escortTethers.keys()]) if (!live.has(qid)) escortTethers.delete(qid);
+
+  const dt = escortTetherAt > 0 ? now - escortTetherAt : 0;
+  escortTetherAt = now;
+  const hero = { x: sim.x[0] / FP, y: sim.y[0] / FP };
+  // Towns, safe regions, dialogue and open sheets pause the leash: the NPC is at your side.
+  const paused = isAnyModalOpen() || userPause || inEscortSafeRegion();
+  for (const p of pending) {
+    let tether = escortTethers.get(p.questId);
+    if (!tether) {
+      tether = new EscortTether();
+      tether.place(hero);
+      escortTethers.set(p.questId, tether);
+    }
+    const res = tether.update(dt, hero, paused);
+    if (res.behindStarted) toast("The escorted one falls behind");
+    if (!res.failed) continue;
+    if (steppedQuests.resetEscortStep(p.questId)) {
+      toast(`${npcName(p.target)} falls behind and turns back to ${npcName(p.giver)}`);
+      if (telemetry.enabled)
+        telemetry.event("escort_failed", {
+          quest: p.questId,
+          zone: loadedMission?.doc.name,
+          detail: p.target,
+          x: hero.x,
+          y: hero.y,
+        });
+      refreshMarks();
+    }
+    escortTethers.delete(p.questId);
+  }
+}
 function frame(): void {
   const now = performance.now();
   if (telemetry.enabled) {
+    emitHeroDamage(heroDamage.flush(now));
     const inside = sim.town.inside >= 0;
     if (inside !== telemetryInTown) {
       telemetryInTown = inside;
@@ -5330,6 +5443,7 @@ function frame(): void {
     lastRegionCheck = now;
     checkEscortSafety();
   }
+  updateEscortTether(now);
   if (
     heroPresent &&
     alive(0) &&
