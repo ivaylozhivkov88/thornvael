@@ -102,6 +102,10 @@ export interface PlaytestSnapshot {
   mercs?: MercOffer[];
   inventory?: InventoryEntry[];
   shop?: ShopShelfEntry[];
+  /** True when an active mercenary already fills the party's one slot. */
+  activeMerc?: boolean;
+  /** Item bags lying near the hero (read-only, so a driver can walk over them). */
+  loot?: LootNear[];
 }
 
 export interface RawSnapshot {
@@ -113,6 +117,15 @@ export interface RawSnapshot {
   mercs?: MercOffer[];
   inventory?: InventoryEntry[];
   shop?: ShopShelfEntry[];
+  activeMerc?: boolean;
+  loot?: LootNear[];
+}
+
+/** One dropped item bag within reach of the hero, in tiles. */
+export interface LootNear {
+  x: number;
+  y: number;
+  dist: number;
 }
 
 export interface BotInput {
@@ -215,6 +228,8 @@ export function buildSnapshot(
       ? { inventory: raw.inventory.map((i) => ({ ...i })) }
       : {}),
     ...(raw.shop ? { shop: raw.shop.map((s) => ({ ...s })) } : {}),
+    ...(raw.activeMerc !== undefined ? { activeMerc: raw.activeMerc } : {}),
+    ...(raw.loot ? { loot: raw.loot.map((l) => ({ ...l })) } : {}),
   };
 }
 
@@ -234,6 +249,20 @@ export interface PlaytestProbeUnit {
   hidden: boolean;
   group: number;
   dist: number;
+}
+
+/**
+ * A zone's whole garrison, not just what a radius around the hero can see. The
+ * driver uses `living` instead of a proximity filter so a far pack does not
+ * read as a cleared zone (run 6, D8).
+ */
+export interface PlaytestZonePopulation {
+  /** Living hostiles inside the zone (or of the zone's group). */
+  living: number;
+  /** Living hostiles still dormant/phased out. */
+  hidden: number;
+  /** Authored units in the zone, dead or alive (0 when only a group was given). */
+  total: number;
 }
 
 export interface ActionOutcome {
@@ -258,6 +287,8 @@ export interface PlaytestActionHandlers {
   hireMerc?: (index: number) => ActionOutcome;
   buyItems?: (slots: number[]) => ActionOutcome;
   sellItems?: (slots: number[]) => ActionOutcome;
+  /** Walk to and pick up the nearest dropped item bag. */
+  pickupLoot?: (radius?: number) => ActionOutcome;
 }
 
 export interface PlaytestBridgeHandlers extends PlaytestActionHandlers {
@@ -265,6 +296,11 @@ export interface PlaytestBridgeHandlers extends PlaytestActionHandlers {
   onAct: (keys: Partial<BotInput> | undefined) => void;
   /** Read-only scan of every live unit of a hostile team near the hero. */
   onProbe?: (radius: number) => PlaytestProbeUnit[];
+  /** Read-only garrison count for the zone the hero stands in. */
+  onZonePopulation?: (
+    zoneId: string | undefined,
+    group: number,
+  ) => PlaytestZonePopulation;
   /**
    * Click-to-move equivalent: queue a real move order for the hero (the engine
    * paths around props). Same mechanism the WASD bits use; no teleport.
@@ -287,6 +323,7 @@ const ACTIONS = [
   "hireMerc",
   "buyItems",
   "sellItems",
+  "pickupLoot",
 ] as const;
 
 function failed(reason: string): ActionOutcome {
@@ -327,6 +364,8 @@ export function installPlaytestBridge(
   api.act = handlers.onAct;
   if (handlers.onMoveTo) api.moveTo = handlers.onMoveTo;
   if (handlers.onProbe) api.probe = handlers.onProbe;
+  if (handlers.onZonePopulation)
+    api.zonePopulation = handlers.onZonePopulation;
   const caps: ActionCapabilities = {
     skills: false,
     spells: false,

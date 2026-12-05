@@ -288,6 +288,30 @@ function readProbe(page, radius = 28) {
   ).catch(() => null);
 }
 
+/**
+ * The zone's whole garrison as the game counts it, so a far pack is not
+ * mistaken for a cleared zone. Falls back to null on an older build.
+ */
+function readZonePopulation(page, zoneId, group) {
+  if (!zoneId) return null;
+  return withTimeout(
+    page
+      .evaluate(
+        ([z, g]) => {
+          try {
+            return window.__playtest?.zonePopulation?.(z, g) ?? null;
+          } catch {
+            return null;
+          }
+        },
+        [zoneId, group],
+      )
+      .catch(() => null),
+    6000,
+    "zonePopulation",
+  ).catch(() => null);
+}
+
 async function event(page, kind, fields = {}) {
   try {
     await withTimeout(
@@ -652,7 +676,7 @@ async function readManaRatio(page) {
 async function hireMercTown(page, log, budget = 200) {
   if (!TAVERN_SPOT) return { hired: false, price: 0, softlock: false };
   const before = await readSnapshot(page);
-  if (!before?.hero || (before.hero.gold ?? 0) < 120) {
+  if (!before?.hero || (before.hero.gold ?? 0) < 120 || before.activeMerc) {
     return { hired: false, price: 0, softlock: false };
   }
   const goldBefore = before.hero.gold;
@@ -698,7 +722,9 @@ async function hireMercTown(page, log, budget = 200) {
   await sleep(250);
   const hireButton = page
     .locator(".tavern-controls button")
-    .filter({ hasText: /^Hire$/ })
+    // The label and its price share one button ("Hire" + <small>60</small>),
+    // so an exact /^Hire$/ never matched and the hire looked "missing" (D5).
+    .filter({ hasText: /^Hire\b/i })
     .first();
   const clicked = await click(page, hireButton, 2000);
   await sleep(500);
@@ -860,6 +886,7 @@ async function main() {
   let lastMercAt = 0;
   let mercTries = 0;
   let lastTradeAt = 0;
+  let lastLootAt = 0;
   const caps = { skills: false, spells: false, hire: false, buy: false, sell: false };
   Object.assign(caps, await readCapabilities(page));
 
@@ -958,7 +985,138 @@ async function main() {
   };
 
   const endAt = Date.now() + args.minutes * 60_000;
-  let blindTicks = 0;
+  // Last-known loop context, so a sample can be taken before an early `continue`
+  // (town job, prompt) that used to skip the trace block entirely (run 6, D7).
+  const traceCtx = {
+    now: Date.now(),
+    hero: null,
+    zoneId: null,
+    mode: "boot",
+    intent: "boot",
+    objective: null,
+    decision: null,
+    target: null,
+  };
+  const sampleTrace = async (patch = {}) => {
+    Object.assign(traceCtx, patch);
+    const now = traceCtx.now;
+    const hero = traceCtx.hero;
+    const zoneId = traceCtx.zoneId;
+    const mode = traceCtx.mode;
+    const intent = traceCtx.intent;
+    const objective = traceCtx.objective;
+    const decision = traceCtx.decision;
+    const target = traceCtx.target;
+    if (!hero) return;
+    if (now >= nextProbe) {
+      nextProbe = now + 20_000;
+      // The zone's own group, so a per-zone population count means something.
+      const zoneGroup =
+        zoneList.find((zone) => zone.id === zoneId)?.group ?? null;
+      const units = await readProbe(page, zoneId === "town" ? 28 : 200);
+      const hiddenNear = Array.isArray(units)
+        ? units.filter((u) => u.dist <= 28 && u.hidden)
+        : [];
+      const shownNear = Array.isArray(units)
+        ? units.filter((u) => u.dist <= 28 && !u.hidden)
+        : [];
+      if (hiddenNear.length > 0) {
+        const nearest = hiddenNear[0];
+        await event(page, "hidden_foes", {
+          zone: zoneId ?? undefined,
+          x: nearest.x,
+          y: nearest.y,
+          value: hiddenNear.length,
+          detail: `${hiddenNear.length} dormant foe(s) within 28t, nearest ${nearest.dist}t (group ${nearest.group}, hp ${nearest.hp}); ${shownNear.length} shown`,
+        });
+      }
+      if (zoneGroup) {
+        // The zone's real garrison comes from the game, not a 200-tile radius
+        // (D8); `shownNear` stays the local view.
+        const pop = await readZonePopulation(page, zoneId, zoneGroup);
+        const living =
+          pop && Number.isFinite(Number(pop.living))
+            ? Number(pop.living)
+            : Array.isArray(units)
+              ? units.filter((u) => u.group === zoneGroup).length
+              : 0;
+        zoneLiving = living;
+        traceFoes.push(living);
+        if (args.debug) {
+          log(
+            `  zone-foes ${zoneId} group=${zoneGroup} living=${living} shownNear=${shownNear.length} hiddenNear=${hiddenNear.length} garrison=${pop?.total ?? "?"} dormantInZone=${pop?.hidden ?? "?"}`,
+          );
+        }
+      }
+      if (args.debug && Array.isArray(units)) {
+        log(
+          `  probe zone=${zoneId ?? "-"} shown=${shownNear.length} hidden=${hiddenNear.length} near=${units
+            .filter((u) => u.dist <= 28)
+            .slice(0, 5)
+            .map((u) => `${u.hidden ? "H" : "V"}${u.group}@${u.x},${u.y}`)
+            .join(" ")}`,
+        );
+      }
+    }
+    if (now >= nextTrace) {
+      nextTrace = now + 60_000;
+      trace.push({
+        minute: Math.round((now - stats.startAt) / 6000) / 10,
+        zone: zoneId,
+        mode,
+        hp: `${Math.round(hero.hp)}/${Math.round(hero.maxHp)}`,
+        gold: hero.gold,
+        level: hero.level,
+        potions: hero.potions,
+        kills: stats.kills,
+        questsAccepted: stats.questsAccepted.size,
+        questsCompleted: stats.questsCompleted.size,
+        target: objective?.label ?? null,
+        reason: decision?.reason ?? mode,
+        intent,
+        why: target?.why ?? null,
+        kit: decision?.skill?.id ?? decision?.spell?.name ?? null,
+        spellsCast: stats.spellsCast,
+        skillUses: stats.skillUses,
+      });
+      // A live trace, so a run can be watched (and a stall caught) while it is still going.
+      // events.json and run.json are only written when the run ends.
+      try {
+        writeFileSync(
+          join(args.out, "live.json"),
+          JSON.stringify(
+            {
+              at: new Date(now).toISOString(),
+              minute: Math.round((now - stats.startAt) / 6000) / 10,
+              zone: zoneId,
+              mode,
+              hero: { x: Math.round(hero.x), y: Math.round(hero.y) },
+              hp: `${Math.round(hero.hp)}/${Math.round(hero.maxHp)}`,
+              gold: hero.gold,
+              level: hero.level,
+              kills: stats.kills,
+              target: objective?.label ?? null,
+              reason: decision?.reason ?? mode,
+              intent,
+              why: target?.why ?? null,
+              trace,
+            },
+            null,
+            2,
+          ),
+          "utf8",
+        );
+      } catch {
+        // the live file is a convenience, never a reason to stop the run
+      }
+    }
+    if (args.debug && now >= nextDebug) {
+      nextDebug = now + 2000;
+      log(
+        `  dbg zone=${zoneId ?? "null"} mode=${mode} hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${Math.round(hero.hp)}/${Math.round(hero.maxHp)} pot=${hero.potions} gold=${hero.gold} reason=${decision?.reason ?? mode} target=${objective?.label ?? "-"} tags=${[...clearedTags].join(",")}`,
+      );
+    }
+  };
   while (Date.now() < endAt) {
     const snapshot = await readSnapshot(page);
     if (!snapshot?.hero) {
@@ -1129,6 +1287,9 @@ async function main() {
         log(`  ! ${snapshot.scene} modal never cleared; ending the run to keep the data`);
         break;
       }
+      // Sample before the early continue: a modal stall is exactly a moment the
+      // trace must not go blind on (D7).
+      await sampleTrace({ now, hero, zoneId });
       continue;
     }
     modalFrames = 0;
@@ -1209,6 +1370,7 @@ async function main() {
         stats.mercsHired === 0 &&
         mercTries < 3 &&
         !shopTrip &&
+        !snapshot.activeMerc &&
         (hero.gold ?? 0) >= 160 &&
         now - lastMercAt > 45_000
       ) {
@@ -1218,7 +1380,7 @@ async function main() {
           const pick = chooseMercHire({
             gold: hero.gold ?? 0,
             mercs: snapshot.mercs,
-            activeMerc: false,
+            activeMerc: Boolean(snapshot.activeMerc),
           });
           const result = pick
             ? await action(page, "hireMerc", [pick.index])
@@ -1328,6 +1490,9 @@ async function main() {
               await page.keyboard.press("1").catch(() => {});
             }
             await setKeys({ ...result.keys, interact: true });
+            // A persistent talk loop never reaches the tail trace block: take
+            // the sample here so a stalled town job is still recorded (D7).
+            await sampleTrace({ now, hero, zoneId, mode, objective, target });
             await sleep(450);
             continue;
           }
@@ -1667,6 +1832,27 @@ async function main() {
     const ignoredNow = new Set(
       [...ignoredFoes].filter(([, until]) => until > now).map(([key]) => key),
     );
+    // Bags a kill leaves behind are only worth anything once collected, and the
+    // game's `loot` event fires on the pick-up, not the kill (run 6: 0 in 57
+    // kills because the bot never picked anything up, D6). Walk to the nearest
+    // bag when no pack is on top of the hero, then send the real pickup order.
+    const bag =
+      Array.isArray(snapshot.loot) && snapshot.loot.length > 0
+        ? snapshot.loot[0]
+        : null;
+    const foeOnTop = Array.isArray(snapshot.enemies)
+      ? snapshot.enemies.some((e) => e.dist <= 6)
+      : false;
+    if (bag && zoneId !== "town" && !foeOnTop) {
+      if (bag.dist <= 1.6) {
+        if (now - lastLootAt > 900) {
+          lastLootAt = now;
+          await action(page, "pickupLoot", [8]);
+        }
+      } else {
+        objective = { x: bag.x, y: bag.y, label: "loot" };
+      }
+    }
     const view = {
       ...snapshot,
       enemies: (snapshot.enemies ?? []).filter(
@@ -1696,6 +1882,7 @@ async function main() {
     const decision = decide({ ...view, objective }, kitCtx);
     if (decision.reason === "prompt") {
       await setKeys(decision.keys);
+      await sampleTrace({ now, hero, zoneId, mode, intent, objective, decision, target });
       await sleep(300);
       continue;
     }
@@ -1837,105 +2024,16 @@ async function main() {
       fightSince = 0;
     }
 
-    // ----------------------------------------------------------------- trace
-    if (now >= nextProbe) {
-      nextProbe = now + 20_000;
-      // The zone's own group, so a per-zone population count means something.
-      const zoneGroup =
-        zoneList.find((zone) => zone.id === zoneId)?.group ?? null;
-      const units = await readProbe(page, zoneId === "town" ? 28 : 200);
-      if (Array.isArray(units)) {
-        const hiddenNear = units.filter((u) => u.dist <= 28 && u.hidden);
-        const shownNear = units.filter((u) => u.dist <= 28 && !u.hidden);
-        if (hiddenNear.length > 0) {
-          const nearest = hiddenNear[0];
-          await event(page, "hidden_foes", {
-            zone: zoneId ?? undefined,
-            x: nearest.x,
-            y: nearest.y,
-            value: hiddenNear.length,
-            detail: `${hiddenNear.length} dormant foe(s) within 28t, nearest ${nearest.dist}t (group ${nearest.group}, hp ${nearest.hp}); ${shownNear.length} shown`,
-          });
-        }
-        if (zoneGroup) {
-          const living = units.filter((u) => u.group === zoneGroup).length;
-          zoneLiving = living;
-          traceFoes.push(living);
-          if (args.debug) {
-            log(
-              `  zone-foes ${zoneId} group=${zoneGroup} living=${living} shownNear=${shownNear.length} hiddenNear=${hiddenNear.length}`,
-            );
-          }
-        }
-        if (args.debug) {
-          log(
-            `  probe zone=${zoneId ?? "-"} shown=${shownNear.length} hidden=${hiddenNear.length} near=${units
-              .filter((u) => u.dist <= 28)
-              .slice(0, 5)
-              .map((u) => `${u.hidden ? "H" : "V"}${u.group}@${u.x},${u.y}`)
-              .join(" ")}`,
-          );
-        }
-      }
-    }
-    if (now >= nextTrace) {
-      nextTrace = now + 60_000;
-      trace.push({
-        minute: Math.round((now - stats.startAt) / 6000) / 10,
-        zone: zoneId,
-        mode,
-        hp: `${Math.round(hero.hp)}/${Math.round(hero.maxHp)}`,
-        gold: hero.gold,
-        level: hero.level,
-        potions: hero.potions,
-        kills: stats.kills,
-        questsAccepted: stats.questsAccepted.size,
-        questsCompleted: stats.questsCompleted.size,
-        target: objective?.label ?? null,
-        reason: decision.reason,
-        intent,
-        why: target?.why ?? null,
-        kit: decision.skill?.id ?? decision.spell?.name ?? null,
-        spellsCast: stats.spellsCast,
-        skillUses: stats.skillUses,
-      });
-      // A live trace, so a run can be watched (and a stall caught) while it is still going.
-      // events.json and run.json are only written when the run ends.
-      try {
-        writeFileSync(
-          join(args.out, "live.json"),
-          JSON.stringify(
-            {
-              at: new Date(now).toISOString(),
-              minute: Math.round((now - stats.startAt) / 6000) / 10,
-              zone: zoneId,
-              mode,
-              hero: { x: Math.round(hero.x), y: Math.round(hero.y) },
-              hp: `${Math.round(hero.hp)}/${Math.round(hero.maxHp)}`,
-              gold: hero.gold,
-              level: hero.level,
-              kills: stats.kills,
-              target: objective?.label ?? null,
-              reason: decision.reason,
-              intent,
-              why: target?.why ?? null,
-              trace,
-            },
-            null,
-            2,
-          ),
-          "utf8",
-        );
-      } catch {
-        // the live file is a convenience, never a reason to stop the run
-      }
-    }
-    if (args.debug && now >= nextDebug) {
-      nextDebug = now + 2000;
-      log(
-        `  dbg zone=${zoneId ?? "null"} mode=${mode} hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${Math.round(hero.hp)}/${Math.round(hero.maxHp)} pot=${hero.potions} gold=${hero.gold} reason=${decision.reason} target=${objective?.label ?? "-"} tags=${[...clearedTags].join(",")}`,
-      );
-    }
+    await sampleTrace({
+      now,
+      hero,
+      zoneId,
+      mode,
+      intent,
+      objective,
+      decision,
+      target,
+    });
     await sleep(90);
   }
 
