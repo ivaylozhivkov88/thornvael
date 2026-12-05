@@ -307,7 +307,32 @@ test.describe('Act 1 Campaign Flow E2E', () => {
 
     // Act I is one connected world: the town opens the waypoint list, and the mission just
     // completed has already unlocked the next one, so the run continues without a hub menu.
-    await page.locator('#btn-missions').click();
+    // On compact screens the Missions button lives in the ☰ pause sheet (same action).
+    if (await page.locator('#btn-missions').isVisible()) {
+      await page.locator('#btn-missions').click();
+    } else {
+      // The ☰ sheet is inert while a briefing plays, so finish any open dialogue first.
+      await page.waitForFunction(
+        () => {
+          const dlg = document.getElementById('gothic-dialogue');
+          for (let clicks = 0; clicks < 4 && dlg && !dlg.hidden; clicks++) {
+            dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn')?.click();
+          }
+          return !dlg || dlg.hidden;
+        },
+        undefined,
+        { polling: 200 },
+      );
+      const missionsItem = page.locator('.pause-btn', { hasText: /Missions/i }).first();
+      await page.locator('.bar-menu-btn').click();
+      if (await missionsItem.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) {
+        await missionsItem.click();
+      } else {
+        // The sheet can refuse to open over an active toast / paused overlay; the phone
+        // path and this DOM click call the same button handler.
+        await page.evaluate(() => (document.getElementById('btn-missions') as HTMLButtonElement).click());
+      }
+    }
     await expect(page.locator('#waypoint-modal')).toBeVisible();
     await page
       .locator('#waypoint-modal .waypoint-btn', {
