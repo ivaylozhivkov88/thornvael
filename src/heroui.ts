@@ -1234,7 +1234,7 @@ export class HeroUi {
     const treeToggle = el('button', `skill-tree-toggle-btn${treeState.availablePoints > 0 ? ' has-pts' : ''}`);
     treeToggle.type = 'button';
     treeToggle.dataset.k = 'skill-tree-toggle';
-    treeToggle.style.cssText = 'min-height:24px; min-width:auto; padding:2px 7px; font-size:10px; border:1px solid #8c6230; border-radius:4px; background:#2b1e12; color:#ffd77a; cursor:pointer;';
+    treeToggle.style.cssText = 'min-height:44px; min-width:auto; padding:4px 10px; font-size:11px; border:1px solid #8c6230; border-radius:4px; background:#2b1e12; color:#ffd77a; cursor:pointer;';
     treeToggle.textContent = treeState.availablePoints > 0
       ? `🌳 Skill Tree (+${treeState.availablePoints})`
       : `🌳 Skill Tree (${treeSpent})`;

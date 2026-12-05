@@ -16,7 +16,10 @@ export interface MobileHudOptions {
   onCompactChange?: (compact: boolean) => void;
 }
 
-const COMPACT_QUERY = '(max-width: 900px), (max-height: 500px)';
+// Phone-only: a narrow desktop window keeps the full HUD (mouse targets are precise).
+// The compact Wild-Rift HUD is for touch devices, where the corner controls need the space.
+const COMPACT_QUERY =
+  '(pointer: coarse) and ((max-width: 900px) or (max-height: 500px))';
 
 export function initMobileHud(opts: MobileHudOptions): () => void {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -49,6 +52,7 @@ export function initMobileHud(opts: MobileHudOptions): () => void {
   if (hudCenter && utility) {
     const setGridOpen = (open: boolean): void => {
       utility.classList.toggle('is-open', open);
+      document.body.classList.toggle('hud-menu-open', open);
       if (moreBtn) {
         moreBtn.setAttribute('aria-expanded', String(open));
         moreBtn.textContent = open ? '✕' : '⋯';

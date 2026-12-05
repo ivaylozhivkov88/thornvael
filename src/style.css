@@ -144,6 +144,11 @@ button:active {
     font-size: 16px;
     pointer-events: none;
   }
+  /* The rotate hint does not take pointer events, so the floating stick would
+     still grab touches in portrait; park it until the phone is turned. */
+  .virtual-stick-container {
+    visibility: hidden;
+  }
 }
 .tools {
   position: fixed;
@@ -5531,6 +5536,21 @@ button:disabled,
 body:has(.sheet:not([hidden])) .virtual-stick-container {
   visibility: hidden;
 }
+/* An open sheet owns the screen: the floating HUD (tracker, squad chip, portrait,
+   minimap) must not paint over its cells or header. */
+body:has(.sheet:not([hidden]))
+  :is(
+    #objectives,
+    .gothic-hud-tracker,
+    .squad-bar,
+    #minimap,
+    #btn-minimap-toggle,
+    #btn-alt,
+    #toast,
+    .hud-left
+  ) {
+  visibility: hidden;
+}
 /* Wild-Rift sizing: a thumb-sized ring, floating to wherever the thumb lands. */
 .virtual-stick-container {
   position: fixed;
@@ -7188,13 +7208,23 @@ body.hud-compact .bar-menu-btn {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  min-width: 30px;
+  min-width: 44px;
   height: 26px;
   min-height: 26px;
   padding: 0 8px;
   font-size: 15px;
   line-height: 1;
   color: var(--gold, #e4bf80);
+}
+/* The 26px top bar keeps its slim look, but every compact bar button gets a
+   >=44px tall touch area (a pseudo-element does not change the layout). */
+body.hud-compact .bar > button {
+  position: relative;
+}
+body.hud-compact .bar > button::after {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
 }
 body:not(.hud-compact) .bar-menu-btn {
   display: none !important;
@@ -7211,7 +7241,7 @@ body.hud-compact .gothic-hud {
 body.hud-compact .hud-left {
   position: fixed;
   left: calc(6px + env(safe-area-inset-left));
-  top: calc(var(--hud-top, 48px) + 24px);
+  top: calc(var(--hud-top, 48px) + 2px);
   width: auto;
   height: auto;
   gap: 0;
@@ -7337,8 +7367,8 @@ body.hud-compact .hero-decal {
   margin-bottom: 4px;
 }
 body.hud-compact .hero-portrait-frame {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
 }
 body.hud-compact .hero-name-plate {
   display: none;
@@ -7358,10 +7388,10 @@ body.hud-compact .belt-container {
   gap: 3px;
 }
 body.hud-compact .belt-slot {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  min-height: 38px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
 }
 body.hud-compact .belt-key {
   font-size: 8px;
@@ -7370,10 +7400,10 @@ body.hud-compact .belt-count {
   font-size: 9px;
 }
 body.hud-compact .skill-slot {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  min-height: 38px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
 }
 body.hud-compact .skill-mouse-tag,
 body.hud-compact .skill-hotkey {
@@ -7421,10 +7451,10 @@ body.hud-compact .hud-more-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  min-height: 38px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   font-size: 18px;
   line-height: 1;
@@ -7434,18 +7464,21 @@ body:not(.hud-compact) .hud-more-btn {
   display: none !important;
 }
 
-/* --- Quest tracker: one-line pill on compact (tap to expand, tap to fold) --- */
+/* --- Quest tracker: one-line pill under the minimap (tap to expand, tap to fold).
+   Anchored to the right so it never covers the portrait / squad chip in the top-left. --- */
 body.hud-compact .gothic-hud-tracker,
 body.hud-compact #objectives {
-  top: var(--hud-top, 48px);
-  left: calc(4px + env(safe-area-inset-left));
+  top: calc(var(--minimap-bottom, 160px) + 2px);
+  left: auto !important;
+  right: calc(8px + env(safe-area-inset-right)) !important;
   font-size: 10px;
 }
 body.hud-compact .gothic-hud-tracker.collapsed,
 body.hud-compact #objectives.collapsed {
   padding: 2px 8px;
   max-width: calc(
-    100vw - 124px - env(safe-area-inset-left) - env(safe-area-inset-right)
+    100vw - clamp(140px, 18vw, 200px) - 24px - env(safe-area-inset-left) -
+      env(safe-area-inset-right)
   );
   overflow: hidden;
   text-overflow: ellipsis;
@@ -7453,40 +7486,42 @@ body.hud-compact #objectives.collapsed {
 }
 body.hud-compact .gothic-hud-tracker.expanded,
 body.hud-compact #objectives.expanded {
-  left: calc(4px + env(safe-area-inset-left));
+  left: auto !important;
+  right: calc(8px + env(safe-area-inset-right)) !important;
   max-width: min(
-    300px,
-    calc(100vw - 124px - env(safe-area-inset-left) - env(safe-area-inset-right))
+    320px,
+    calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))
   );
-  max-height: calc(100dvh - var(--hud-top, 48px) - 96px);
+  max-height: calc(100dvh - var(--minimap-bottom, 160px) - 72px);
   overflow-y: auto;
   font-size: 10.5px;
 }
 
-/* --- Squad bar: one 36px row, collapsed by default on compact --- */
+/* --- Squad bar: a 44px chip beside the portrait, collapsed by default on compact --- */
 body.hud-compact .squad-bar {
-  top: calc(var(--hud-top, 48px) + 6px);
+  top: calc(var(--hud-top, 48px) + 2px);
+  left: calc(56px + env(safe-area-inset-left));
   gap: 2px;
 }
 body.hud-compact .squad-bar .squad-bar-toggle {
-  min-width: 40px;
-  min-height: 36px;
-  height: 36px;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
   padding: 2px 8px;
   font-size: 10.5px;
 }
 body.hud-compact .squad-bar .squad-member {
-  min-width: 40px;
-  width: 40px;
-  min-height: 36px;
-  height: 36px;
+  min-width: 44px;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
   padding: 2px;
   gap: 1px;
 }
 body.hud-compact .squad-bar .squad-portrait-wrap {
-  width: 30px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 34px;
+  height: 26px;
+  flex: 0 0 26px;
 }
 body.hud-compact .squad-bar .squad-bar-track {
   height: 3px;
@@ -7495,7 +7530,12 @@ body.hud-compact .squad-bar.is-collapsed .squad-tactics-bar {
   display: none;
 }
 body.hud-compact .squad-bar .squad-tactic-btn {
-  min-height: 36px;
+  min-height: 44px;
+}
+/* The ⋯ grid is a popup over the play area; fold the tracker so it cannot poke
+   out from behind the panel. */
+body.hud-menu-open :is(#objectives, .gothic-hud-tracker) {
+  visibility: hidden;
 }
 
 /* --- Dialogue on short phones: small portrait, scrolling body, pinned Next, full width --- */
