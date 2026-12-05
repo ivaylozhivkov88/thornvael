@@ -25,9 +25,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
 const option = (key, fallback) => {
   const idx = args.indexOf(key);
-  return idx >= 0 && idx + 1 < args.length
-    ? Number.parseFloat(args[idx + 1])
-    : fallback;
+  return idx >= 0 && idx + 1 < args.length ? Number.parseFloat(args[idx + 1]) : fallback;
 };
 
 const UNITS = Math.max(4, Math.round(option('--units', 120)));

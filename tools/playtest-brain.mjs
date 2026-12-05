@@ -13,7 +13,7 @@
  *  - stall reporting.
  */
 
-export const KEYS = ["up", "down", "left", "right", "attack", "interact"];
+export const KEYS = ['up', 'down', 'left', 'right', 'attack', 'interact'];
 
 export function emptyKeys() {
   return {
@@ -57,18 +57,13 @@ export const MERC_RESERVE_GOLD = 60;
 export function zoneIndex(zones) {
   const index = new Map();
   for (const zone of zones ?? []) {
-    if (zone && typeof zone.id === "string") index.set(zone.id, zone);
+    if (zone && typeof zone.id === 'string') index.set(zone.id, zone);
   }
   return index;
 }
 
 function inside(zone, point) {
-  return (
-    point.x >= zone.x &&
-    point.x < zone.x + zone.w &&
-    point.y >= zone.y &&
-    point.y < zone.y + zone.h
-  );
+  return point.x >= zone.x && point.x < zone.x + zone.w && point.y >= zone.y && point.y < zone.y + zone.h;
 }
 
 function distanceToZone(zone, point) {
@@ -87,13 +82,7 @@ function distanceToZone(zone, point) {
  * `previousId` keeps the zone the hero came from until they are clearly inside
  * the next one, which stops the town/road/wilderness decision from oscillating.
  */
-export function resolveZone(
-  zones,
-  point,
-  reportedId = null,
-  previousId = null,
-  tolerance = 16,
-) {
+export function resolveZone(zones, point, reportedId = null, previousId = null, tolerance = 16) {
   if (!point) return null;
   const index = zones instanceof Map ? zones : zoneIndex(zones);
   if (reportedId && index.has(reportedId)) {
@@ -157,7 +146,7 @@ function centreOf(zone) {
 
 /** Campaign tag of a zone id: `m01-outskirts` -> `m01`. */
 export function zoneTag(zoneId) {
-  return /^(m\d{2})/.exec(String(zoneId ?? ""))?.[1] ?? null;
+  return /^(m\d{2})/.exec(String(zoneId ?? ''))?.[1] ?? null;
 }
 
 /**
@@ -209,14 +198,11 @@ function lookup(collection, key) {
  * @returns {{zoneId: string, route: string[] | null, kind: string, why: string} | null}
  */
 export function nextZoneTarget(input) {
-  const index =
-    input?.zones instanceof Map ? input.zones : zoneIndex(input?.zones);
+  const index = input?.zones instanceof Map ? input.zones : zoneIndex(input?.zones);
   if (index.size === 0) return null;
-  const fromId =
-    input?.fromId && index.has(input.fromId) ? input.fromId : null;
+  const fromId = input?.fromId && index.has(input.fromId) ? input.fromId : null;
   const cleared = new Set(input?.cleared ?? []);
-  const garrison = (id) =>
-    Number(lookup(input?.garrisonByZone, id) ?? 0);
+  const garrison = (id) => Number(lookup(input?.garrisonByZone, id) ?? 0);
   const supply = (id, family) => {
     const total = Number(lookup(lookup(input?.familyByZone, id), family) ?? 0);
     const dead = Number(lookup(lookup(input?.slainByFamily, id), family) ?? 0);
@@ -268,38 +254,34 @@ export function nextZoneTarget(input) {
     .filter(
       (need) =>
         need &&
-        typeof need.family === "string" &&
+        typeof need.family === 'string' &&
         Number.isFinite(Number(need.remaining)) &&
         Number(need.remaining) > 0,
     )
     .sort((a, b) => Number(b.remaining) - Number(a.remaining));
-  const maxHops = Number.isFinite(input?.maxQuestHops)
-    ? Number(input.maxQuestHops)
-    : 3;
+  const maxHops = Number.isFinite(input?.maxQuestHops) ? Number(input.maxQuestHops) : 3;
   const ids = [...index.keys()];
   for (const need of needs) {
     const total = ids.reduce((sum, id) => sum + supply(id, need.family), 0);
     if (total <= 0) continue;
     if (fromId && supply(fromId, need.family) > 0) {
-      return result(fromId, "quest", `quest:${need.family}@${fromId}`);
+      return result(fromId, 'quest', `quest:${need.family}@${fromId}`);
     }
-    const options = ids.filter(
-      (id) => id !== fromId && supply(id, need.family) > 0 && hops(id) <= maxHops,
-    );
+    const options = ids.filter((id) => id !== fromId && supply(id, need.family) > 0 && hops(id) <= maxHops);
     const best = nearest(options);
-    if (best) return result(best, "quest", `quest:${need.family}→${best}`);
+    if (best) return result(best, 'quest', `quest:${need.family}→${best}`);
   }
 
   // 2. Campaign work: the nearest zone still holding foes and not yet taken.
   const open = ids.filter((id) => !cleared.has(id) && garrison(id) > 0);
   if (fromId && open.includes(fromId)) {
-    return result(fromId, "campaign", `clear:${fromId}`);
+    return result(fromId, 'campaign', `clear:${fromId}`);
   }
   const best = nearest(open);
-  if (best) return result(best, "campaign", `clear:${best}`);
+  if (best) return result(best, 'campaign', `clear:${best}`);
 
   // 3. Nothing left to take: stay and farm respawns instead of walking away.
-  if (fromId) return result(fromId, "respawn", `hold:${fromId}`);
+  if (fromId) return result(fromId, 'respawn', `hold:${fromId}`);
   return null;
 }
 
@@ -349,10 +331,7 @@ export function routeLegs(zones, route) {
 export function trimLegs(legs, hero, arrive = 1.8) {
   if (!hero || !Array.isArray(legs)) return [];
   let start = 0;
-  while (
-    start < legs.length &&
-    Math.hypot(legs[start].x - hero.x, legs[start].y - hero.y) < arrive
-  ) {
+  while (start < legs.length && Math.hypot(legs[start].x - hero.x, legs[start].y - hero.y) < arrive) {
     start += 1;
   }
   return legs.slice(start);
@@ -362,8 +341,7 @@ export function trimLegs(legs, hero, arrive = 1.8) {
  *  Walk mode is only for tiny corrections inside attack range. */
 export function shouldPath(objective, hero, arrive = ARRIVE_RANGE) {
   if (!objective || !hero) return false;
-  if (!Number.isFinite(objective.x) || !Number.isFinite(objective.y))
-    return false;
+  if (!Number.isFinite(objective.x) || !Number.isFinite(objective.y)) return false;
   return Math.hypot(objective.x - hero.x, objective.y - hero.y) > arrive;
 }
 
@@ -378,16 +356,12 @@ export function sweepPoints(zone, step = 20, offset = 0) {
   const rows = Math.max(1, Math.ceil((zone.h - shift) / step));
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
-      const x =
-        zone.x +
-        Math.min(zone.w - 1, shift + (col + 0.5) * ((zone.w - shift) / cols));
-      const y =
-        zone.y +
-        Math.min(zone.h - 1, shift + (row + 0.5) * ((zone.h - shift) / rows));
+      const x = zone.x + Math.min(zone.w - 1, shift + (col + 0.5) * ((zone.w - shift) / cols));
+      const y = zone.y + Math.min(zone.h - 1, shift + (row + 0.5) * ((zone.h - shift) / rows));
       points.push({
         x,
         y,
-        label: `sweep:${zone.id}:${col},${row}${shift ? `+${shift}` : ""}`,
+        label: `sweep:${zone.id}:${col},${row}${shift ? `+${shift}` : ''}`,
       });
     }
   }
@@ -411,7 +385,7 @@ export function packCentroids(units) {
     if (!unit || !Number.isFinite(unit?.x) || !Number.isFinite(unit?.y)) {
       continue;
     }
-    if (typeof unit.hp === "number" && unit.hp <= 0) continue;
+    if (typeof unit.hp === 'number' && unit.hp <= 0) continue;
     const key = unit.group ?? unit.pack;
     if (key === undefined || key === null) continue;
     const acc = groups.get(key) ?? { x: 0, y: 0, count: 0 };
@@ -460,9 +434,7 @@ export function zoneSweep(zone, anchors = [], step = 20, livePacks = [], offset 
   };
   for (const anchor of anchors ?? []) {
     if (!Number.isFinite(anchor?.x) || !Number.isFinite(anchor?.y)) continue;
-    const near = packs.some(
-      (p) => Math.hypot(p.x - anchor.x, p.y - anchor.y) < cleanup,
-    );
+    const near = packs.some((p) => Math.hypot(p.x - anchor.x, p.y - anchor.y) < cleanup);
     if (near) continue;
     packs.push({
       x: anchor.x,
@@ -482,8 +454,7 @@ export function zoneSweep(zone, anchors = [], step = 20, livePacks = [], offset 
     );
   }
   const grid = sweepPoints(zone, step, offset).filter(
-    (point) =>
-      !packs.some((p) => Math.hypot(p.x - point.x, p.y - point.y) < cleanup),
+    (point) => !packs.some((p) => Math.hypot(p.x - point.x, p.y - point.y) < cleanup),
   );
   return [...packs, ...grid];
 }
@@ -522,25 +493,15 @@ export function questKillWants(quest) {
   const wanted = new Map();
   const add = (family, count) => {
     if (!family) return;
-    wanted.set(
-      family,
-      (wanted.get(family) ?? 0) + Math.max(1, Number(count) || 1),
-    );
+    wanted.set(family, (wanted.get(family) ?? 0) + Math.max(1, Number(count) || 1));
   };
   const objective = quest?.objective;
-  if (
-    objective &&
-    (objective.type === "kill" || objective.type === "collect") &&
-    objective.target
-  ) {
+  if (objective && (objective.type === 'kill' || objective.type === 'collect') && objective.target) {
     add(objective.target, objective.count ?? 1);
   }
   for (const step of Array.isArray(quest?.steps) ? quest.steps : []) {
     const kind = step?.kind ?? step?.trigger?.type;
-    const killStep =
-      kind === "kill" ||
-      kind === "collect" ||
-      step?.trigger?.type === "kill_count";
+    const killStep = kind === 'kill' || kind === 'collect' || step?.trigger?.type === 'kill_count';
     if (!killStep) continue;
     add(step.target ?? step.trigger?.ref, step.count ?? step.trigger?.count ?? 1);
   }
@@ -603,10 +564,7 @@ export function questPlan(input) {
   const accepted = input?.accepted ?? {};
   const completed = new Set(input?.completed ?? []);
   const kills = input?.kills ?? {};
-  const unlocked =
-    input?.unlocked instanceof Set
-      ? input.unlocked
-      : new Set(input?.unlocked ?? []);
+  const unlocked = input?.unlocked instanceof Set ? input.unlocked : new Set(input?.unlocked ?? []);
   const done = (quest) => completed.has(quest.id);
   const npcOf = (quest) => npcs[quest.giver] ?? null;
   // A quest states its kill work either as a flat `objective` or, for the
@@ -637,7 +595,7 @@ export function questPlan(input) {
           x: npc.x,
           y: npc.y,
           name: npc.name ?? quest.giver,
-          kind: "turnin",
+          kind: 'turnin',
         });
       }
       continue;
@@ -650,7 +608,7 @@ export function questPlan(input) {
       x: npc.x,
       y: npc.y,
       name: npc.name ?? quest.giver,
-      kind: "accept",
+      kind: 'accept',
     });
   }
   const rank = { turnin: 0, accept: 1 };
@@ -681,37 +639,33 @@ export function chooseSkill(input) {
   const enemies = Array.isArray(input?.enemies) ? input.enemies : [];
   const nearest = enemies[0] ?? null;
   if (!nearest || !Number.isFinite(nearest.x)) return null;
-  const dist = Number.isFinite(nearest.dist)
-    ? nearest.dist
-    : Math.hypot(nearest.x - hero.x, nearest.y - hero.y);
+  const dist = Number.isFinite(nearest.dist) ? nearest.dist : Math.hypot(nearest.x - hero.x, nearest.y - hero.y);
   const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
   const mana = Number(hero.mana ?? 0);
   const crowd = enemies.filter(
-    (foe) =>
-      Number.isFinite(foe.x) &&
-      Math.hypot(foe.x - hero.x, foe.y - hero.y) <= 3.5,
+    (foe) => Number.isFinite(foe.x) && Math.hypot(foe.x - hero.x, foe.y - hero.y) <= 3.5,
   ).length;
 
   for (const skill of skills) {
     if (!skill || skill.ready === false) continue;
     if (Number(skill.cost ?? 0) > mana) continue;
     const range = Number.isFinite(skill.range) ? Number(skill.range) : 0;
-    const kind = String(skill.kind ?? "damage");
-    if (kind === "defence") {
+    const kind = String(skill.kind ?? 'damage');
+    if (kind === 'defence') {
       // A shield/ward is wasted on a healthy hero; take it when the pack is on
       // top of them or health is already slipping.
       if (hpRatio > 0.75 && crowd < 2) continue;
-    } else if (kind === "escape") {
+    } else if (kind === 'escape') {
       if (hpRatio > 0.3) continue;
-    } else if (kind === "self") {
+    } else if (kind === 'self') {
       if (hpRatio > 0.75) continue;
     } else if (range > 0 && dist > range) {
       continue;
     }
     return {
       index: Number(skill.index ?? 0),
-      id: String(skill.id ?? "skill"),
-      why: `skill:${skill.id ?? "skill"}@${dist.toFixed(1)}`,
+      id: String(skill.id ?? 'skill'),
+      why: `skill:${skill.id ?? 'skill'}@${dist.toFixed(1)}`,
     };
   }
   return null;
@@ -748,46 +702,35 @@ export function chooseSpell(input) {
       : Math.hypot(nearest.x - hero.x, nearest.y - hero.y)
     : Number.POSITIVE_INFINITY;
   const crowd = nearest
-    ? enemies.filter(
-        (foe) =>
-          Number.isFinite(foe.x) &&
-          Math.hypot(foe.x - nearest.x, foe.y - nearest.y) <= 3.5,
-      ).length
+    ? enemies.filter((foe) => Number.isFinite(foe.x) && Math.hypot(foe.x - nearest.x, foe.y - nearest.y) <= 3.5).length
     : 0;
 
   // A heal beats a bolt: the hero casts it on themselves, the game's Ally
   // targeting picks the lowest-health friend.
   if (hpRatio < HEAL_AT) {
-    const heal = spells.find(
-      (sp) => sp && sp.heal && Number(sp.cost) + reserve <= mana,
-    );
+    const heal = spells.find((sp) => sp && sp.heal && Number(sp.cost) + reserve <= mana);
     if (heal)
       return {
         id: Number(heal.id),
-        name: String(heal.name ?? "heal"),
-        why: `heal:${heal.name ?? "heal"}@${Math.round(hpRatio * 100)}%`,
+        name: String(heal.name ?? 'heal'),
+        why: `heal:${heal.name ?? 'heal'}@${Math.round(hpRatio * 100)}%`,
       };
   }
 
   if (!nearest || !Number.isFinite(dist) || dist < SPELL_MIN_RANGE) return null;
   const usable = spells.filter(
     (sp) =>
-      sp &&
-      !sp.heal &&
-      Number(sp.cost) + reserve <= mana &&
-      (Number(sp.reach) <= 0 || dist <= Number(sp.reach) + 0.5),
+      sp && !sp.heal && Number(sp.cost) + reserve <= mana && (Number(sp.reach) <= 0 || dist <= Number(sp.reach) + 0.5),
   );
   if (usable.length === 0) return null;
   const aoeWanted = crowd >= 2 || nearest.elite === true;
   const aoe = usable.filter((sp) => sp.tk === 2 || sp.tk === 3);
   const pool = aoeWanted && aoe.length > 0 ? aoe : usable;
-  const best = pool.reduce((pick, sp) =>
-    Number(sp.cost) < Number(pick.cost) ? sp : pick,
-  );
+  const best = pool.reduce((pick, sp) => (Number(sp.cost) < Number(pick.cost) ? sp : pick));
   return {
     id: Number(best.id),
-    name: String(best.name ?? "spell"),
-    why: `spell:${best.name ?? "spell"}@${dist.toFixed(1)}`,
+    name: String(best.name ?? 'spell'),
+    why: `spell:${best.name ?? 'spell'}@${dist.toFixed(1)}`,
   };
 }
 
@@ -814,11 +757,7 @@ export function chooseMercHire(input) {
   const offers = (Array.isArray(input?.mercs) ? input.mercs : [])
     .filter(
       (m) =>
-        m &&
-        !m.hired &&
-        Number.isFinite(Number(m.price)) &&
-        Number(m.price) >= 0 &&
-        Number(m.price) + reserve <= gold,
+        m && !m.hired && Number.isFinite(Number(m.price)) && Number(m.price) >= 0 && Number(m.price) + reserve <= gold,
     )
     .sort((a, b) => Number(a.price) - Number(b.price));
   const best = offers[0];
@@ -826,8 +765,8 @@ export function chooseMercHire(input) {
   return {
     index: Number(best.index ?? 0),
     price: Number(best.price),
-    name: String(best.name ?? "merc"),
-    why: `hire:${best.name ?? "merc"}@${best.price}g`,
+    name: String(best.name ?? 'merc'),
+    why: `hire:${best.name ?? 'merc'}@${best.price}g`,
   };
 }
 
@@ -840,9 +779,7 @@ export function chooseMercHire(input) {
  */
 export function chooseSale(input) {
   const items = Array.isArray(input?.items) ? input.items : [];
-  const sell = items.filter(
-    (item) => item && !item.keep && Number.isFinite(Number(item.slot)),
-  );
+  const sell = items.filter((item) => item && !item.keep && Number.isFinite(Number(item.slot)));
   if (sell.length === 0) return null;
   const total = sell.reduce((sum, item) => sum + Number(item.price ?? 0), 0);
   return {
@@ -879,15 +816,15 @@ export function choosePurchase(input) {
   const picks = [];
   for (const offer of offers) {
     if (!offer || !Number.isFinite(Number(offer.price))) continue;
-    const kind = String(offer.kind ?? "");
-    const left = kind === "heal" ? want.heal : kind === "mana" ? want.mana : 0;
+    const kind = String(offer.kind ?? '');
+    const left = kind === 'heal' ? want.heal : kind === 'mana' ? want.mana : 0;
     if (left <= 0) continue;
     const price = Number(offer.price);
     if (price <= 0 || price > budget) continue;
     const count = Math.min(left, Math.floor(budget / price));
     for (let i = 0; i < count; i++) picks.push(Number(offer.slot));
     budget -= count * price;
-    if (kind === "heal") want.heal -= count;
+    if (kind === 'heal') want.heal -= count;
     else want.mana -= count;
   }
   if (picks.length === 0) return null;
@@ -900,7 +837,6 @@ export function choosePurchase(input) {
     why: `buy:${picks.length}`,
   };
 }
-
 
 /**
  * Combat / travel / retreat decision for one tick.
@@ -920,7 +856,7 @@ export function decide(snap, ctx = {}) {
     return {
       keys,
       drink: false,
-      reason: "no-hero",
+      reason: 'no-hero',
       distance: null,
       retreat: false,
       skill: null,
@@ -932,7 +868,7 @@ export function decide(snap, ctx = {}) {
     return {
       keys,
       drink: false,
-      reason: "prompt",
+      reason: 'prompt',
       distance: null,
       retreat: false,
       skill: null,
@@ -943,33 +879,29 @@ export function decide(snap, ctx = {}) {
   const hero = snap.hero;
   const enemies = Array.isArray(snap.enemies) ? snap.enemies : [];
   const objective = ctx.objective ?? snap.objective ?? null;
-  const nearest =
-    enemies.find((e) => Number.isFinite(e.x) && Number.isFinite(e.y)) ?? null;
+  const nearest = enemies.find((e) => Number.isFinite(e.x) && Number.isFinite(e.y)) ?? null;
   const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
   const drink = hpRatio < LOW_HP && (hero.potions ?? 0) > 0;
-  const danger = nearest
-    ? Math.hypot(nearest.x - hero.x, nearest.y - hero.y)
-    : Number.POSITIVE_INFINITY;
+  const danger = nearest ? Math.hypot(nearest.x - hero.x, nearest.y - hero.y) : Number.POSITIVE_INFINITY;
 
   // Retreat beats everything: at critical health, or told to fall back (low
   // supply / a boss is too strong). No "only if a foe is close" test here -
   // half-turning back is how a walker gets stuck between two goals.
-  const mustFlee =
-    (hpRatio <= CRITICAL_HP && ctx.safe !== true) || ctx.retreat === true;
+  const mustFlee = (hpRatio <= CRITICAL_HP && ctx.safe !== true) || ctx.retreat === true;
   if (mustFlee) {
     const to = ctx.retreatTo;
     if (to && Number.isFinite(to.x) && Number.isFinite(to.y)) {
       const distance = moveToward(keys, hero, to.x, to.y, 0.9);
-      return { keys, drink, reason: "retreat", distance, retreat: true, skill: null, spell: null };
+      return { keys, drink, reason: 'retreat', distance, retreat: true, skill: null, spell: null };
     }
     if (nearest) {
       // No exit known: walk away from the threat instead of into it.
       const awayX = hero.x - (nearest.x - hero.x);
       const awayY = hero.y - (nearest.y - hero.y);
       const distance = moveToward(keys, hero, awayX, awayY, 0.2);
-      return { keys, drink, reason: "retreat", distance, retreat: true, skill: null, spell: null };
+      return { keys, drink, reason: 'retreat', distance, retreat: true, skill: null, spell: null };
     }
-    return { keys, drink, reason: "retreat", distance: null, retreat: true, skill: null, spell: null };
+    return { keys, drink, reason: 'retreat', distance: null, retreat: true, skill: null, spell: null };
   }
 
   // A hero on the way somewhere does not stop for distant foes: walking into
@@ -977,15 +909,9 @@ export function decide(snap, ctx = {}) {
   // foe that is nearly on top of them starts a fight; once the hero is at the
   // objective, everything nearby is fair game.
   const objectiveFar =
-    objective !== null &&
-    Number.isFinite(objective?.x) &&
-    Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
+    objective !== null && Number.isFinite(objective?.x) && Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
   const engageRange =
-    objective === null || objective === undefined
-      ? IDLE_HUNT_RANGE
-      : objectiveFar
-        ? ROAD_ENGAGE_RANGE
-        : ENGAGE_RANGE;
+    objective === null || objective === undefined ? IDLE_HUNT_RANGE : objectiveFar ? ROAD_ENGAGE_RANGE : ENGAGE_RANGE;
   // Skills and spells are only worth the mana once the hero is actually
   // engaging: casting on the road burns a mage's pool before the pack arrives.
   const kit =
@@ -1010,11 +936,7 @@ export function decide(snap, ctx = {}) {
     spell: kit.spell,
   });
   const crowd = nearest
-    ? enemies.filter(
-        (e) =>
-          Number.isFinite(e.x) &&
-          Math.hypot(e.x - hero.x, e.y - hero.y) <= CROWD_RANGE,
-      )
+    ? enemies.filter((e) => Number.isFinite(e.x) && Math.hypot(e.x - hero.x, e.y - hero.y) <= CROWD_RANGE)
     : [];
   // Surrounded and hurt: back out of the pack while still swinging at whatever
   // is in reach. Standing still and trading with three or more foes at once is
@@ -1022,18 +944,12 @@ export function decide(snap, ctx = {}) {
   if (nearest && crowd.length >= 3 && hpRatio < 0.55) {
     const cx = crowd.reduce((sum, e) => sum + e.x, 0) / crowd.length;
     const cy = crowd.reduce((sum, e) => sum + e.y, 0) / crowd.length;
-    const distance = moveToward(
-      keys,
-      hero,
-      hero.x * 2 - cx,
-      hero.y * 2 - cy,
-      0.4,
-    );
+    const distance = moveToward(keys, hero, hero.x * 2 - cx, hero.y * 2 - cy, 0.4);
     if (danger <= ATTACK_RANGE) keys.attack = true;
     return reply({
       keys,
       drink,
-      reason: "kite",
+      reason: 'kite',
       distance,
       retreat: false,
     });
@@ -1046,34 +962,30 @@ export function decide(snap, ctx = {}) {
     return reply({
       keys,
       drink,
-      reason: "fight",
+      reason: 'fight',
       distance: danger,
       retreat: false,
     });
   }
-  if (
-    objective &&
-    Number.isFinite(objective.x) &&
-    Number.isFinite(objective.y)
-  ) {
+  if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
     const distance = moveToward(keys, hero, objective.x, objective.y);
     if (distance <= ARRIVE_RANGE && objective.interact) {
       keys.interact = true;
       return reply({
         keys,
         drink,
-        reason: "arrive",
+        reason: 'arrive',
         distance,
         retreat: false,
       });
     }
-    return reply({ keys, drink, reason: "objective", distance, retreat: false });
+    return reply({ keys, drink, reason: 'objective', distance, retreat: false });
   }
 
   return reply({
     keys,
     drink,
-    reason: "idle",
+    reason: 'idle',
     distance: null,
     retreat: false,
   });
@@ -1097,10 +1009,10 @@ export function stallReport(input) {
   const stalledMs = Number(input?.stalledMs ?? 0);
   const limit = Number(input?.limitMs ?? 60_000);
   if (!Number.isFinite(stalledMs) || stalledMs < limit) return null;
-  const where = input?.zone ?? input?.target ?? "world";
-  const suffix = input?.zone && input?.target ? ` (${input.target})` : "";
+  const where = input?.zone ?? input?.target ?? 'world';
+  const suffix = input?.zone && input?.target ? ` (${input.target})` : '';
   return {
-    kind: "stuck",
+    kind: 'stuck',
     detail: `no progress for ${Math.round(stalledMs / 1000)}s in ${where}${suffix}`,
     value: Math.round(stalledMs / 1000),
     zone: input?.zone ?? undefined,
@@ -1111,7 +1023,7 @@ export function stallReport(input) {
 export function navFailure(input) {
   const tries = Number(input?.tries ?? 0);
   if (!Number.isFinite(tries) || tries < Number(input?.limit ?? 3)) return null;
-  const target = input?.target ?? "unknown";
+  const target = input?.target ?? 'unknown';
   return {
     kind: `nav_failed:${target}`,
     detail: `${tries} attempts without reaching ${target}`,
@@ -1131,8 +1043,8 @@ export const TOWN_PANEL_CLOSE_INTERVAL_MS = 300;
  */
 export function townPanelClosed(snapshot) {
   if (!snapshot) return false;
-  if (snapshot.scene === "town") return false;
-  if (snapshot.prompt?.title === "town") return false;
+  if (snapshot.scene === 'town') return false;
+  if (snapshot.prompt?.title === 'town') return false;
   return true;
 }
 
@@ -1149,7 +1061,7 @@ export async function closeTownPanel(deps) {
     pressEscape = async () => {},
     emit = async () => {},
     log = () => {},
-    purpose = "town panel",
+    purpose = 'town panel',
     polls = TOWN_PANEL_CLOSE_POLLS,
     intervalMs = TOWN_PANEL_CLOSE_INTERVAL_MS,
     sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
@@ -1167,8 +1079,8 @@ export async function closeTownPanel(deps) {
     }
   }
 
-  await emit("softlock", {
-    zone: "town",
+  await emit('softlock', {
+    zone: 'town',
     detail: `${purpose} stayed open after Exit and Esc`,
   });
   log(`  \u26d4 softlock: ${purpose} stayed open after Exit and Esc`);

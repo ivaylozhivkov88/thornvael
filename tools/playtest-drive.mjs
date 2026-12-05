@@ -16,10 +16,10 @@
  * documented `__playtest.snapshot/act/moveTo/event` helpers plus real DOM clicks
  * and key presses.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from '@playwright/test';
 import {
   chooseMercHire,
   chooseSale,
@@ -42,61 +42,58 @@ import {
   zoneRoute,
   zoneSweep,
   zoneTag,
-} from "./playtest-brain.mjs";
+} from './playtest-brain.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(HERE, "..");
-const HERO_NAME = "Botrick";
+const ROOT = resolve(HERE, '..');
+const HERO_NAME = 'Botrick';
 
 function parseArgs(argv) {
   const out = {
-    url: "http://localhost:5173",
+    url: 'http://localhost:5173',
     minutes: 15,
-    out: join(ROOT, ".planning", "playtest"),
+    out: join(ROOT, '.planning', 'playtest'),
     headful: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const next = () => argv[++i];
-    if (arg === "--url") out.url = String(next());
-    else if (arg === "--minutes")
-      out.minutes = Math.max(0.2, Number(next()) || 15);
-    else if (arg === "--out") out.out = resolve(String(next()));
-    else if (arg === "--headful") out.headful = true;
-    else if (arg === "--debug") out.debug = true;
-    else if (arg === "--help" || arg === "-h") out.help = true;
+    if (arg === '--url') out.url = String(next());
+    else if (arg === '--minutes') out.minutes = Math.max(0.2, Number(next()) || 15);
+    else if (arg === '--out') out.out = resolve(String(next()));
+    else if (arg === '--headful') out.headful = true;
+    else if (arg === '--debug') out.debug = true;
+    else if (arg === '--help' || arg === '-h') out.help = true;
   }
   return out;
 }
 
 function readJson(rel, fallback) {
   try {
-    return JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
+    return JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
   } catch (err) {
     console.warn(`Could not read ${rel}: ${err.message}`);
     return fallback;
   }
 }
 
-const world = readJson("src/worlds/act1-world.map.json", {
+const world = readJson('src/worlds/act1-world.map.json', {
   zones: [],
   towns: [],
 });
-const campaign = readJson("public/data/campaign.json", {
+const campaign = readJson('public/data/campaign.json', {
   nodes: [],
-  start: "",
+  start: '',
 });
 const quests = [
-  ...readJson("public/data/content/side-quests.json", []),
-  ...readJson("public/data/content/side-quests-2.json", []),
-  ...readJson("public/data/content/side-quests-3.json", []),
-  ...readJson("public/data/content/side-quests-4.json", []),
-].filter((quest) => quest && typeof quest.id === "string");
+  ...readJson('public/data/content/side-quests.json', []),
+  ...readJson('public/data/content/side-quests-2.json', []),
+  ...readJson('public/data/content/side-quests-3.json', []),
+  ...readJson('public/data/content/side-quests-4.json', []),
+].filter((quest) => quest && typeof quest.id === 'string');
 const zones = zoneIndex(world.zones ?? []);
 const zoneList = [...zones.values()];
-const act1Nodes = (campaign.nodes ?? []).filter(
-  (node) => node.kind === "mission" && (node.act ?? 1) === 1,
-);
+const act1Nodes = (campaign.nodes ?? []).filter((node) => node.kind === 'mission' && (node.act ?? 1) === 1);
 /** Every Act I quest begins with a talk step to its giver, so talking to a
  * giver is the game's own "quest started" signal (no heuristic needed). */
 const questByGiver = new Map();
@@ -108,12 +105,11 @@ const townNpcs = {};
 const townCentre = {};
 for (const town of world.towns ?? []) {
   for (const npc of town.npcs ?? []) {
-    if (npc.id)
-      townNpcs[npc.id] = { x: npc.x + 0.5, y: npc.y + 0.5, name: npc.name };
+    if (npc.id) townNpcs[npc.id] = { x: npc.x + 0.5, y: npc.y + 0.5, name: npc.name };
   }
   townCentre[town.name] = town;
 }
-const TOWN = zones.get("town") ?? null;
+const TOWN = zones.get('town') ?? null;
 /**
  * Enemies actually standing in each zone. The map's own `units` field is stale
  * in places (m01-outskirts declares 3 while 14 stand there), so the garrison is
@@ -127,7 +123,7 @@ for (const unit of world.units ?? []) {
   if (!zone) continue;
   garrisonByZone.set(zone.id, (garrisonByZone.get(zone.id) ?? 0) + 1);
   const families = familyByZone.get(zone.id) ?? new Map();
-  const family = String(unit.family ?? "unknown");
+  const family = String(unit.family ?? 'unknown');
   families.set(family, (families.get(family) ?? 0) + 1);
   familyByZone.set(zone.id, families);
 }
@@ -164,8 +160,8 @@ const TAVERN_SPOT = (() => {
  * targeting kind. Only public data, the same file the game loads.
  */
 const SPELL_TARGETS = { foe: 0, ally: 1, ground: 2, multi: 3, self: 4, corpse: 5 };
-const SPELLS = (readJson("public/data/spells.json", { spells: [] }).spells ?? [])
-  .filter((spell) => spell && typeof spell.name === "string")
+const SPELLS = (readJson('public/data/spells.json', { spells: [] }).spells ?? [])
+  .filter((spell) => spell && typeof spell.name === 'string')
   .map((spell, id) => ({
     id,
     name: spell.name,
@@ -182,11 +178,10 @@ const spellById = new Map(SPELLS.map((spell) => [spell.id, spell]));
  * the defensive/utility cast. The game refuses what is on cooldown.
  */
 const GUESSED_SKILLS = [
-  { index: 0, id: "skill-0", ready: true, range: 2.5, cost: 0, kind: "damage" },
-  { index: 1, id: "skill-1", ready: true, range: 7, cost: 0, kind: "damage" },
-  { index: 2, id: "skill-2", ready: true, range: 0, cost: 0, kind: "defence" },
+  { index: 0, id: 'skill-0', ready: true, range: 2.5, cost: 0, kind: 'damage' },
+  { index: 1, id: 'skill-1', ready: true, range: 7, cost: 0, kind: 'damage' },
+  { index: 2, id: 'skill-2', ready: true, range: 0, cost: 0, kind: 'defence' },
 ];
-
 
 const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
 
@@ -197,18 +192,12 @@ const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
  * decide *which* to take; the game decides whether it is unlocked.
  */
 const WAYPOINTS = Array.isArray(world.waypoints) ? world.waypoints : [];
-const TOWN_WP = WAYPOINTS.find((w) => w.id === "wp-town") ?? null;
+const TOWN_WP = WAYPOINTS.find((w) => w.id === 'wp-town') ?? null;
 function waypointInZone(zoneId) {
   const zone = zones.get(zoneId);
   if (!zone) return null;
   return (
-    WAYPOINTS.find(
-      (w) =>
-        w.x >= zone.x &&
-        w.x < zone.x + zone.w &&
-        w.y >= zone.y &&
-        w.y < zone.y + zone.h,
-    ) ?? null
+    WAYPOINTS.find((w) => w.x >= zone.x && w.x < zone.x + zone.w && w.y >= zone.y && w.y < zone.y + zone.h) ?? null
   );
 }
 
@@ -226,7 +215,7 @@ for (const unit of world.units ?? []) {
   packAnchors.set(zone.id, list);
 }
 
-const nodeTag = (nodeId) => /^(m\d{2})/.exec(String(nodeId ?? ""))?.[1] ?? null;
+const nodeTag = (nodeId) => /^(m\d{2})/.exec(String(nodeId ?? ''))?.[1] ?? null;
 
 /**
  * A point on a ring inside the zone, so a finished sweep keeps walking instead
@@ -238,14 +227,8 @@ function patrolPoint(zone, seq) {
   const angle = seq * 2.399963229728653;
   const rx = Math.max(2, zone.w * 0.28);
   const ry = Math.max(2, zone.h * 0.28);
-  const x = Math.min(
-    zone.x + zone.w - 1,
-    Math.max(zone.x + 0.5, zone.x + zone.w / 2 + Math.cos(angle) * rx),
-  );
-  const y = Math.min(
-    zone.y + zone.h - 1,
-    Math.max(zone.y + 0.5, zone.y + zone.h / 2 + Math.sin(angle) * ry),
-  );
+  const x = Math.min(zone.x + zone.w - 1, Math.max(zone.x + 0.5, zone.x + zone.w / 2 + Math.cos(angle) * rx));
+  const y = Math.min(zone.y + zone.h - 1, Math.max(zone.y + 0.5, zone.y + zone.h / 2 + Math.sin(angle) * ry));
   return { x, y, label: `patrol:${zone.id}:${seq}` };
 }
 
@@ -259,9 +242,7 @@ function mergeLivePacks(points, zoneId, packs) {
   let added = 0;
   for (const pack of packs) {
     if (pack.zone !== zoneId) continue;
-    const near = points.some(
-      (point) => Math.hypot(point.x - pack.x, point.y - pack.y) < 4,
-    );
+    const near = points.some((point) => Math.hypot(point.x - pack.x, point.y - pack.y) < 4);
     if (near) continue;
     points.unshift({
       x: pack.x,
@@ -296,7 +277,7 @@ function readSnapshot(page) {
       })
       .catch(() => null),
     8000,
-    "snapshot",
+    'snapshot',
   ).catch(() => null);
 }
 
@@ -305,15 +286,15 @@ function readEvents(page) {
     page
       .evaluate(() => {
         try {
-          return window.__playtest?.export?.() ?? "[]";
+          return window.__playtest?.export?.() ?? '[]';
         } catch {
-          return "[]";
+          return '[]';
         }
       })
-      .catch(() => "[]"),
+      .catch(() => '[]'),
     12_000,
-    "export",
-  ).catch(() => "[]");
+    'export',
+  ).catch(() => '[]');
 }
 
 /**
@@ -332,7 +313,7 @@ function readProbe(page, radius = 28) {
       }, radius)
       .catch(() => null),
     6000,
-    "probe",
+    'probe',
   ).catch(() => null);
 }
 
@@ -356,17 +337,14 @@ function readZonePopulation(page, zoneId, group) {
       )
       .catch(() => null),
     6000,
-    "zonePopulation",
+    'zonePopulation',
   ).catch(() => null);
 }
 
 async function event(page, kind, fields = {}) {
   try {
     await withTimeout(
-      page.evaluate(
-        ([k, f]) => window.__playtest?.event?.(k, f),
-        [kind, fields],
-      ),
+      page.evaluate(([k, f]) => window.__playtest?.event?.(k, f), [kind, fields]),
       6000,
       `event:${kind}`,
     );
@@ -387,7 +365,7 @@ async function click(_page, locator, timeout = 2000) {
         return true;
       })(),
       timeout + 5000,
-      "click",
+      'click',
     );
   } catch {
     return false;
@@ -401,18 +379,18 @@ async function click(_page, locator, timeout = 2000) {
  * about which ones the hero has discovered.
  */
 async function waypointTravel(page, x, y, maxDistance = 120) {
-  const opener = page.getByRole("button", { name: /^waypoints$/i });
+  const opener = page.getByRole('button', { name: /^waypoints$/i });
   if (!(await click(page, opener, 2500))) return false;
   let options = [];
   for (let i = 0; i < 24; i++) {
-    options = await page.locator(".waypoint-btn").all();
+    options = await page.locator('.waypoint-btn').all();
     if (options.length > 0) break;
     await sleep(125);
   }
   let best = null;
   let bestDist = Number.POSITIVE_INFINITY;
   for (const option of options) {
-    const text = (await option.textContent().catch(() => "")) ?? "";
+    const text = (await option.textContent().catch(() => '')) ?? '';
     const coords = /Fast-Travel\s*\((-?\d+),\s*(-?\d+)\)/.exec(text);
     if (!coords) continue; // campaign-node rows carry no coordinates
     const dist = Math.hypot(Number(coords[1]) - x, Number(coords[2]) - y);
@@ -422,10 +400,10 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
     }
   }
   if (!best || bestDist > maxDistance) {
-    await click(page, page.locator(".waypoint-close-btn"), 1500);
+    await click(page, page.locator('.waypoint-close-btn'), 1500);
     return false;
   }
-  const label = ((await best.textContent()) ?? "").replace(/\s+/g, " ").trim();
+  const label = ((await best.textContent()) ?? '').replace(/\s+/g, ' ').trim();
   await best.click({ timeout: 3000 }).catch(() => {});
   await sleep(1500);
   console.log(`  ⚡ waypoint: ${label.slice(0, 60)}`);
@@ -433,7 +411,7 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
 }
 async function startCampaign(page, base, log) {
   const hub = `${base}/?menu=hub&playtest=1`;
-  await page.goto(hub, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.goto(hub, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.waitForTimeout(1500);
   for (let i = 0; i < 40; i++) {
     if (await page.locator('[data-testid="btn-single-player"]').count()) break;
@@ -441,48 +419,43 @@ async function startCampaign(page, base, log) {
   }
   const single =
     (await click(page, page.locator('[data-testid="btn-single-player"]'))) ||
-    (await click(page, page.getByRole("button", { name: /single player/i })));
+    (await click(page, page.getByRole('button', { name: /single player/i })));
   if (!single) {
-    log("  ⚠ could not find Single Player; assuming the world is already open");
+    log('  ⚠ could not find Single Player; assuming the world is already open');
   }
   await page.waitForTimeout(1000);
 
   // First run: name view. Later runs: hero list with its own Create button.
   for (let i = 0; i < 12; i++) {
-    if (await page.locator("input.sh-input").count()) break;
-    if (
-      await click(page, page.getByRole("button", { name: /create new hero/i }))
-    ) {
+    if (await page.locator('input.sh-input').count()) break;
+    if (await click(page, page.getByRole('button', { name: /create new hero/i }))) {
       await page.waitForTimeout(900);
       continue;
     }
     await page.waitForTimeout(500);
   }
-  const nameInput = page.locator("input.sh-input").first();
+  const nameInput = page.locator('input.sh-input').first();
   if (await nameInput.count()) {
     await nameInput.fill(HERO_NAME).catch(() => {});
-    await click(page, page.getByRole("button", { name: /^next$/i }));
+    await click(page, page.getByRole('button', { name: /^next$/i }));
   }
   await page.waitForTimeout(1200);
 
-  const begin = page.getByRole("button", { name: /begin campaign/i });
+  const begin = page.getByRole('button', { name: /begin campaign/i });
   for (let i = 0; i < 30; i++) {
     if (await begin.count()) break;
     await page.waitForTimeout(500);
   }
   const started = await click(page, begin, 5000);
-  if (!started)
-    log("  ⚠ BEGIN CAMPAIGN not found; continuing on the current page");
+  if (!started) log('  ⚠ BEGIN CAMPAIGN not found; continuing on the current page');
 
   // The intro slideshow runs before the mission URL appears. Skip it the way a
   // player can, then wait for the real navigation.
   const deadline = Date.now() + 45_000;
   while (Date.now() < deadline) {
     if (/[?&]mission=/.test(page.url())) break;
-    if (
-      !(await click(page, page.getByRole("button", { name: /skip/i }), 1200))
-    ) {
-      await page.keyboard.press("Escape").catch(() => {});
+    if (!(await click(page, page.getByRole('button', { name: /skip/i }), 1200))) {
+      await page.keyboard.press('Escape').catch(() => {});
     }
     await page.waitForTimeout(900);
   }
@@ -493,9 +466,9 @@ async function startCampaign(page, base, log) {
   // read-only bridge is available (same campaign record, same saved hero).
   if (!/[?&]playtest=1/.test(page.url())) {
     const url = new URL(page.url());
-    url.searchParams.set("playtest", "1");
+    url.searchParams.set('playtest', '1');
     await page.goto(url.toString(), {
-      waitUntil: "domcontentloaded",
+      waitUntil: 'domcontentloaded',
       timeout: 60_000,
     });
   }
@@ -507,27 +480,20 @@ async function startCampaign(page, base, log) {
   let introClicks = 0;
   for (let i = 0; i < 90; i++) {
     const snap = await readSnapshot(page);
-    const next = page
-      .getByRole("button", { name: /^(next|continue|begin|advance)/i })
-      .first();
-    const nextVisible =
-      (await next.count()) > 0 && (await next.isVisible().catch(() => false));
+    const next = page.getByRole('button', { name: /^(next|continue|begin|advance)/i }).first();
+    const nextVisible = (await next.count()) > 0 && (await next.isVisible().catch(() => false));
     if (snap?.hero && !nextVisible) return true;
     if (nextVisible) {
       await next.click({ timeout: 1200 }).catch(() => {});
       introClicks += 1;
     } else if (!snap?.hero) {
-      await page.keyboard.press("Space").catch(() => {});
+      await page.keyboard.press('Space').catch(() => {});
     }
     if (introClicks > 0 && introClicks % 10 === 0 && i % 10 === 0) {
       const buttons = await page
-        .locator("button:visible")
-        .evaluateAll((els) =>
-          els.map((e) => (e.textContent || "").trim().slice(0, 24)),
-        );
-      log(
-        `  intro ${introClicks}: ${page.url().slice(0, 110)} buttons=${JSON.stringify(buttons.slice(-4))}`,
-      );
+        .locator('button:visible')
+        .evaluateAll((els) => els.map((e) => (e.textContent || '').trim().slice(0, 24)));
+      log(`  intro ${introClicks}: ${page.url().slice(0, 110)} buttons=${JSON.stringify(buttons.slice(-4))}`);
     }
     await page.waitForTimeout(350);
   }
@@ -549,8 +515,8 @@ async function closeTownPanelOrFail(page, log, purpose) {
   const panel = page.locator('[data-testid="town-panel"]');
   return closeTownPanel({
     readSnapshot: () => readSnapshot(page),
-    clickExit: () => click(page, panel.getByRole("button", { name: /^exit$/i }), 1500),
-    pressEscape: () => page.keyboard.press("Escape").catch(() => {}),
+    clickExit: () => click(page, panel.getByRole('button', { name: /^exit$/i }), 1500),
+    pressEscape: () => page.keyboard.press('Escape').catch(() => {}),
     emit: (kind, fields) => event(page, kind, fields),
     log,
     purpose,
@@ -575,11 +541,7 @@ async function restock(page, log, sellSlots = []) {
   for (const spot of spots) {
     await moveTo(page, spot.x, spot.y);
     await sleep(1400);
-    for (
-      let i = 0;
-      i < 8 && !(await panel.isVisible().catch(() => false));
-      i++
-    ) {
+    for (let i = 0; i < 8 && !(await panel.isVisible().catch(() => false)); i++) {
       await act(page, { interact: true });
       await sleep(450);
       await act(page, {});
@@ -588,7 +550,7 @@ async function restock(page, log, sellSlots = []) {
     if (await panel.isVisible().catch(() => false)) break;
   }
   if (!(await panel.isVisible().catch(() => false))) {
-    log("  ⚠ shop panel did not open");
+    log('  ⚠ shop panel did not open');
     return empty;
   }
 
@@ -596,7 +558,7 @@ async function restock(page, log, sellSlots = []) {
   let sold = 0;
   let soldGold = 0;
   if (sellSlots.length > 0) {
-    const result = await action(page, "sellItems", [sellSlots]);
+    const result = await action(page, 'sellItems', [sellSlots]);
     if (result?.ok) {
       sold = Number(result.name ? 1 : (result.value ?? sellSlots.length));
       soldGold = Number(result.cost ?? 0);
@@ -604,9 +566,7 @@ async function restock(page, log, sellSlots = []) {
     }
   }
 
-  const draught = panel
-    .getByRole("button", { name: /healing draught/i })
-    .first();
+  const draught = panel.getByRole('button', { name: /healing draught/i }).first();
   let picked = 0;
   for (let i = 0; i < 4; i++) {
     if ((await draught.count()) === 0) break;
@@ -615,29 +575,20 @@ async function restock(page, log, sellSlots = []) {
     await sleep(150);
   }
   if (picked === 0) {
-    const closed = await closeTownPanelOrFail(page, log, "shop panel");
+    const closed = await closeTownPanelOrFail(page, log, 'shop panel');
     return { gained: 0, spent: 0, sold, soldGold, softlock: !closed };
   }
-  const dealt = await click(
-    page,
-    panel.getByRole("button", { name: /confirm deal/i }),
-    2000,
-  );
+  const dealt = await click(page, panel.getByRole('button', { name: /confirm deal/i }), 2000);
   await sleep(400);
-  const closed = await closeTownPanelOrFail(page, log, "shop panel");
+  const closed = await closeTownPanelOrFail(page, log, 'shop panel');
   if (!closed) return { gained: 0, spent: 0, sold, soldGold, softlock: true };
   await sleep(400);
 
   const after = await readSnapshot(page);
-  const gained = Math.max(
-    0,
-    (after?.hero?.potions ?? potionsBefore) - potionsBefore,
-  );
+  const gained = Math.max(0, (after?.hero?.potions ?? potionsBefore) - potionsBefore);
   const spent = Math.max(0, goldBefore - (after?.hero?.gold ?? goldBefore));
   if (gained > 0 || spent > 0) {
-    log(
-      `  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? "ok" : "failed"})`,
-    );
+    log(`  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? 'ok' : 'failed'})`);
   }
   return { gained, spent, sold, soldGold };
 }
@@ -646,7 +597,7 @@ async function act(page, keys) {
   await withTimeout(
     page.evaluate((k) => window.__playtest?.act?.(k), keys),
     8000,
-    "act",
+    'act',
   ).catch(() => {});
 }
 
@@ -654,7 +605,7 @@ async function moveTo(page, x, y) {
   await withTimeout(
     page.evaluate(([px, py]) => window.__playtest?.moveTo?.(px, py), [x, y]),
     12_000,
-    "moveTo",
+    'moveTo',
   ).catch(() => {});
 }
 
@@ -671,7 +622,7 @@ async function readCapabilities(page) {
         }
       }),
       4000,
-      "capabilities",
+      'capabilities',
     ).catch(() => null)) ?? empty
   );
 }
@@ -683,7 +634,7 @@ async function action(page, name, args = []) {
       ([n, a]) => {
         const api = window.__playtest;
         const fn = api?.[n];
-        if (typeof fn !== "function") return null;
+        if (typeof fn !== 'function') return null;
         try {
           return fn(...a);
         } catch (err) {
@@ -703,12 +654,10 @@ async function action(page, name, args = []) {
  */
 async function readManaRatio(page) {
   const text = await withTimeout(
-    page
-      .evaluate(() => document.getElementById("globe-mana-text")?.textContent ?? "")
-      .catch(() => ""),
+    page.evaluate(() => document.getElementById('globe-mana-text')?.textContent ?? '').catch(() => ''),
     3000,
-    "mana",
-  ).catch(() => "");
+    'mana',
+  ).catch(() => '');
   const m = /^\s*(\d+)\s*\/\s*(\d+)/.exec(String(text));
   if (!m) return null;
   const cur = Number(m[1]);
@@ -733,7 +682,11 @@ async function hireMercTown(page, log, budget = 200) {
   await sleep(1400);
   for (
     let i = 0;
-    i < 8 && !(await page.locator(".merc-panel").isVisible().catch(() => false));
+    i < 8 &&
+    !(await page
+      .locator('.merc-panel')
+      .isVisible()
+      .catch(() => false));
     i++
   ) {
     await act(page, { interact: true });
@@ -741,18 +694,18 @@ async function hireMercTown(page, log, budget = 200) {
     await act(page, {});
     await sleep(700);
   }
-  const board = page.locator(".merc-panel");
+  const board = page.locator('.merc-panel');
   if (!(await board.isVisible().catch(() => false))) {
-    log("  ⚠ tavern board did not open");
+    log('  ⚠ tavern board did not open');
     return { hired: false, price: 0, softlock: false };
   }
 
   // Choose the cheapest affordable offer, the same choice the brain makes.
-  const offers = await board.locator(".items button").all();
+  const offers = await board.locator('.items button').all();
   let chosen = null;
   let chosenPrice = Number.POSITIVE_INFINITY;
   for (const offer of offers) {
-    const text = (await offer.textContent().catch(() => "")) ?? "";
+    const text = (await offer.textContent().catch(() => '')) ?? '';
     const salary = /Hire:\s*(\d+)/i.exec(text);
     if (!salary) continue;
     const price = Number(salary[1]);
@@ -762,21 +715,21 @@ async function hireMercTown(page, log, budget = 200) {
     }
   }
   if (!chosen) {
-    const closed = await closeTownPanelOrFail(page, log, "tavern panel");
-    log("  ⚠ no affordable mercenary on the board");
+    const closed = await closeTownPanelOrFail(page, log, 'tavern panel');
+    log('  ⚠ no affordable mercenary on the board');
     return { hired: false, price: 0, softlock: !closed };
   }
   await chosen.click({ timeout: 2000 }).catch(() => {});
   await sleep(250);
   const hireButton = page
-    .locator(".tavern-controls button")
+    .locator('.tavern-controls button')
     // The label and its price share one button ("Hire" + <small>60</small>),
     // so an exact /^Hire$/ never matched and the hire looked "missing" (D5).
     .filter({ hasText: /^Hire\b/i })
     .first();
   const clicked = await click(page, hireButton, 2000);
   await sleep(500);
-  const closed = await closeTownPanelOrFail(page, log, "tavern panel");
+  const closed = await closeTownPanelOrFail(page, log, 'tavern panel');
   if (!closed) return { hired: false, price: 0, softlock: true };
   await sleep(300);
 
@@ -786,37 +739,28 @@ async function hireMercTown(page, log, budget = 200) {
   log(
     hired
       ? `  ⚔ mercenary hired for ${spent} gold`
-      : `  ⚠ mercenary hire failed (button ${clicked ? "clicked" : "missing"})`,
+      : `  ⚠ mercenary hire failed (button ${clicked ? 'clicked' : 'missing'})`,
   );
   return { hired, price: spent, softlock: false };
 }
 
-
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log(
-      "Usage: node tools/playtest-drive.mjs [--url URL] [--minutes N] [--out DIR] [--headful] [--debug]",
-    );
+    console.log('Usage: node tools/playtest-drive.mjs [--url URL] [--minutes N] [--out DIR] [--headful] [--debug]');
     return;
   }
-  const base = args.url.replace(/\/+$/, "");
-  const shoots = join(args.out, "shoots");
+  const base = args.url.replace(/\/+$/, '');
+  const shoots = join(args.out, 'shoots');
   mkdirSync(shoots, { recursive: true });
   const log = (line) => console.log(line);
 
   let shootIndex = 0;
   const shoot = async (page, reason) => {
     shootIndex += 1;
-    const name = `${String(shootIndex).padStart(2, "0")}-${reason
-      .replace(/[^a-z0-9-]+/gi, "-")
-      .toLowerCase()}.png`;
+    const name = `${String(shootIndex).padStart(2, '0')}-${reason.replace(/[^a-z0-9-]+/gi, '-').toLowerCase()}.png`;
     try {
-      await withTimeout(
-        page.screenshot({ path: join(shoots, name) }),
-        15_000,
-        "screenshot",
-      );
+      await withTimeout(page.screenshot({ path: join(shoots, name) }), 15_000, 'screenshot');
     } catch {}
   };
 
@@ -825,7 +769,7 @@ async function main() {
     viewport: { width: 1280, height: 800 },
   });
   const page = await context.newPage();
-  page.on("pageerror", (err) => {
+  page.on('pageerror', (err) => {
     if (args.debug) log(`  pageerror: ${String(err).slice(0, 160)}`);
   });
 
@@ -837,13 +781,13 @@ async function main() {
     log(`  start failed: ${err.message}`);
   }
   if (!ready) {
-    await shoot(page, "start-failed");
+    await shoot(page, 'start-failed');
     await browser.close();
-    console.error("The bot could not reach a playable campaign page.");
+    console.error('The bot could not reach a playable campaign page.');
     process.exitCode = 1;
     return;
   }
-  await shoot(page, "session-start");
+  await shoot(page, 'session-start');
 
   const stats = {
     zonesVisited: new Set(),
@@ -915,10 +859,10 @@ async function main() {
   let modalFrames = 0;
   let goalSince = Date.now();
   let goalBest = Number.POSITIVE_INFINITY;
-  let lastGoalKey = "";
+  let lastGoalKey = '';
   let lastPos = null;
-  let lastKeys = "";
-  let lastMoveKey = "";
+  let lastKeys = '';
+  let lastMoveKey = '';
   let lastMoveAt = 0;
   let nextDebug = 0;
   let nextTrace = 0;
@@ -988,14 +932,8 @@ async function main() {
     const base = questKillBaseline.get(id);
     if (!base) return stats.killsByFamily;
     const out = {};
-    for (const family of new Set([
-      ...Object.keys(base),
-      ...Object.keys(stats.killsByFamily),
-    ])) {
-      out[family] = Math.max(
-        0,
-        (stats.killsByFamily[family] ?? 0) - (base[family] ?? 0),
-      );
+    for (const family of new Set([...Object.keys(base), ...Object.keys(stats.killsByFamily)])) {
+      out[family] = Math.max(0, (stats.killsByFamily[family] ?? 0) - (base[family] ?? 0));
     }
     return out;
   };
@@ -1014,7 +952,7 @@ async function main() {
   const zoneTargetFor = (fromId, at, allowHold = true) => {
     const hold = allowHold && fromId && at < travelHoldUntil ? fromId : null;
     const pick = hold
-      ? { zoneId: hold, kind: "hold", why: `hold:${hold}` }
+      ? { zoneId: hold, kind: 'hold', why: `hold:${hold}` }
       : nextZoneTarget({
           zones,
           fromId,
@@ -1030,10 +968,7 @@ async function main() {
     const zone = zones.get(pick.zoneId) ?? null;
     if (!zone) return null;
     const route =
-      pick.route ??
-      (fromId && fromId !== pick.zoneId
-        ? zoneRoute(zones, fromId, pick.zoneId)
-        : [pick.zoneId]);
+      pick.route ?? (fromId && fromId !== pick.zoneId ? zoneRoute(zones, fromId, pick.zoneId) : [pick.zoneId]);
     return { zone, route, kind: pick.kind, why: pick.why };
   };
 
@@ -1044,8 +979,8 @@ async function main() {
     now: Date.now(),
     hero: null,
     zoneId: null,
-    mode: "boot",
-    intent: "boot",
+    mode: 'boot',
+    intent: 'boot',
     objective: null,
     decision: null,
     target: null,
@@ -1064,15 +999,10 @@ async function main() {
     if (now >= nextProbe) {
       nextProbe = now + 20_000;
       // The zone's own group, so a per-zone population count means something.
-      const zoneGroup =
-        zoneList.find((zone) => zone.id === zoneId)?.group ?? null;
-      const units = await readProbe(page, zoneId === "town" ? 28 : 200);
-      const hiddenNear = Array.isArray(units)
-        ? units.filter((u) => u.dist <= 28 && u.hidden)
-        : [];
-      const shownNear = Array.isArray(units)
-        ? units.filter((u) => u.dist <= 28 && !u.hidden)
-        : [];
+      const zoneGroup = zoneList.find((zone) => zone.id === zoneId)?.group ?? null;
+      const units = await readProbe(page, zoneId === 'town' ? 28 : 200);
+      const hiddenNear = Array.isArray(units) ? units.filter((u) => u.dist <= 28 && u.hidden) : [];
+      const shownNear = Array.isArray(units) ? units.filter((u) => u.dist <= 28 && !u.hidden) : [];
       // D4: a probe is truth about where packs stand, dormant ones included.
       // Fold it into one centroid per group so the sweep can walk to the pack
       // itself instead of hoping a coarse grid square lands on it.
@@ -1086,7 +1016,7 @@ async function main() {
       }
       if (hiddenNear.length > 0) {
         const nearest = hiddenNear[0];
-        await event(page, "hidden_foes", {
+        await event(page, 'hidden_foes', {
           zone: zoneId ?? undefined,
           x: nearest.x,
           y: nearest.y,
@@ -1108,17 +1038,17 @@ async function main() {
         traceFoes.push(living);
         if (args.debug) {
           log(
-            `  zone-foes ${zoneId} group=${zoneGroup} living=${living} shownNear=${shownNear.length} hiddenNear=${hiddenNear.length} garrison=${pop?.total ?? "?"} dormantInZone=${pop?.hidden ?? "?"}`,
+            `  zone-foes ${zoneId} group=${zoneGroup} living=${living} shownNear=${shownNear.length} hiddenNear=${hiddenNear.length} garrison=${pop?.total ?? '?'} dormantInZone=${pop?.hidden ?? '?'}`,
           );
         }
       }
       if (args.debug && Array.isArray(units)) {
         log(
-          `  probe zone=${zoneId ?? "-"} shown=${shownNear.length} hidden=${hiddenNear.length} near=${units
+          `  probe zone=${zoneId ?? '-'} shown=${shownNear.length} hidden=${hiddenNear.length} near=${units
             .filter((u) => u.dist <= 28)
             .slice(0, 5)
-            .map((u) => `${u.hidden ? "H" : "V"}${u.group}@${u.x},${u.y}`)
-            .join(" ")}`,
+            .map((u) => `${u.hidden ? 'H' : 'V'}${u.group}@${u.x},${u.y}`)
+            .join(' ')}`,
         );
       }
     }
@@ -1147,7 +1077,7 @@ async function main() {
       // events.json and run.json are only written when the run ends.
       try {
         writeFileSync(
-          join(args.out, "live.json"),
+          join(args.out, 'live.json'),
           JSON.stringify(
             {
               at: new Date(now).toISOString(),
@@ -1168,7 +1098,7 @@ async function main() {
             null,
             2,
           ),
-          "utf8",
+          'utf8',
         );
       } catch {
         // the live file is a convenience, never a reason to stop the run
@@ -1177,7 +1107,7 @@ async function main() {
     if (args.debug && now >= nextDebug) {
       nextDebug = now + 2000;
       log(
-        `  dbg zone=${zoneId ?? "null"} mode=${mode} hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${Math.round(hero.hp)}/${Math.round(hero.maxHp)} pot=${hero.potions} gold=${hero.gold} reason=${decision?.reason ?? mode} target=${objective?.label ?? "-"} tags=${[...clearedTags].join(",")}`,
+        `  dbg zone=${zoneId ?? 'null'} mode=${mode} hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${Math.round(hero.hp)}/${Math.round(hero.maxHp)} pot=${hero.potions} gold=${hero.gold} reason=${decision?.reason ?? mode} target=${objective?.label ?? '-'} tags=${[...clearedTags].join(',')}`,
       );
     }
   };
@@ -1188,8 +1118,8 @@ async function main() {
       // dead reads in a row end the run with a recorded reason.
       blindTicks += 1;
       if (blindTicks >= 5) {
-        log("  ⚠ the game page stopped answering; ending the run");
-        stats.ending = "page_unresponsive";
+        log('  ⚠ the game page stopped answering; ending the run');
+        stats.ending = 'page_unresponsive';
         break;
       }
       await sleep(700);
@@ -1210,7 +1140,7 @@ async function main() {
         events = JSON.parse(exported);
       } catch {}
       for (const ev of events.slice(eventCursor)) {
-        if (ev.kind === "kill") {
+        if (ev.kind === 'kill') {
           stats.kills += 1;
           // Kill events carry exact coordinates, not a zone. Attributing them
           // spatially is what makes the per-zone garrison count work at all:
@@ -1220,42 +1150,42 @@ async function main() {
             stats.killsByZone[fell.id] = (stats.killsByZone[fell.id] ?? 0) + 1;
           }
           goalSince = now; // kills are progress even when the hero stands still
-          const family = ev.family ?? ev.detail ?? "unknown";
+          const family = ev.family ?? ev.detail ?? 'unknown';
           stats.killsByFamily[family] = (stats.killsByFamily[family] ?? 0) + 1;
           if (fell) {
             const families = stats.killsByZoneFamily[fell.id] ?? {};
             families[family] = (families[family] ?? 0) + 1;
             stats.killsByZoneFamily[fell.id] = families;
           }
-        } else if (ev.kind === "hero_down") {
+        } else if (ev.kind === 'hero_down') {
           stats.deaths += 1;
           deathPending = true;
-          await shoot(page, "death");
-        } else if (ev.kind === "quest_offer") {
+          await shoot(page, 'death');
+        } else if (ev.kind === 'quest_offer') {
           if (ev.quest) stats.questsOffered.add(ev.quest);
-          if (!stalledMilestones.has("first-quest")) {
-            stalledMilestones.add("first-quest");
-            await shoot(page, "first-quest");
+          if (!stalledMilestones.has('first-quest')) {
+            stalledMilestones.add('first-quest');
+            await shoot(page, 'first-quest');
           }
-        } else if (ev.kind === "talk") {
+        } else if (ev.kind === 'talk') {
           // Act I quests start on the first step, which is a talk with the
           // giver: the game's talk event is the acceptance signal.
           const started = ev.npc ? questByGiver.get(ev.npc) : null;
           if (started) noteQuestAccepted(started);
-        } else if (ev.kind === "quest_step" && ev.quest) {
+        } else if (ev.kind === 'quest_step' && ev.quest) {
           // The first step transition is the real acceptance: bank the family
           // totals here so only later kills count toward the quest (run 6, D2).
           noteQuestAccepted(ev.quest);
-        } else if (ev.kind === "quest_complete" && ev.quest) {
+        } else if (ev.kind === 'quest_complete' && ev.quest) {
           stats.questsCompleted.add(ev.quest);
           await shoot(page, `quest-complete-${ev.quest}`);
-        } else if (ev.kind === "level_up") {
+        } else if (ev.kind === 'level_up') {
           stats.level = ev.value ?? stats.level;
           await shoot(page, `level-${stats.level}`);
-        } else if (ev.kind === "boss_start") {
+        } else if (ev.kind === 'boss_start') {
           stats.bossAttempts += 1;
-          await shoot(page, "boss-start");
-        } else if (ev.kind === "zone_clear" && ev.zone) {
+          await shoot(page, 'boss-start');
+        } else if (ev.kind === 'zone_clear' && ev.zone) {
           const tag = nodeTag(ev.zone);
           if (tag) {
             // The game only fires this when every zone in the node's group has
@@ -1263,9 +1193,7 @@ async function main() {
             for (const id of zonesByTag.get(tag) ?? []) {
               clearedZones.add(id);
             }
-            const completed = markZoneCleared(
-              zonesByTag.get(tag)?.[0] ?? ev.zone,
-            );
+            const completed = markZoneCleared(zonesByTag.get(tag)?.[0] ?? ev.zone);
             if (completed) {
               sweep = [];
               sweepVisited = new Set();
@@ -1275,40 +1203,33 @@ async function main() {
             }
           }
           if (!unlockedNodes.has(ev.zone)) unlockedNodes.add(ev.zone);
-        } else if (ev.kind === "zone_enter" && ev.zone) {
+        } else if (ev.kind === 'zone_enter' && ev.zone) {
           stats.zonesVisited.add(ev.zone);
-        } else if (ev.kind === "act_transition") {
-          await shoot(page, "act1-transition");
-        } else if (ev.kind === "shop_open" && !stalledMilestones.has("shop")) {
-          stalledMilestones.add("shop");
-          await shoot(page, "shop-open");
+        } else if (ev.kind === 'act_transition') {
+          await shoot(page, 'act1-transition');
+        } else if (ev.kind === 'shop_open' && !stalledMilestones.has('shop')) {
+          stalledMilestones.add('shop');
+          await shoot(page, 'shop-open');
         }
       }
       eventCursor = events.length;
     }
 
     // ------------------------------------------------------- death / respawn
-    const zoneId = resolveZone(
-      zones,
-      hero,
-      snapshot.zone?.id ?? null,
-      lastZone,
-    );
+    const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone);
     const zone = zoneId ? zones.get(zoneId) : null;
-    const moved = lastPos
-      ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y)
-      : 0;
+    const moved = lastPos ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y) : 0;
     lastPos = { x: hero.x, y: hero.y };
-    if (deathPending && zoneId === "town") {
+    if (deathPending && zoneId === 'town') {
       deathPending = false;
       pendingReturn = true;
-      await event(page, "death_return_town", {
-        zone: "town",
+      await event(page, 'death_return_town', {
+        zone: 'town',
         x: Math.round(hero.x),
         y: Math.round(hero.y),
-        detail: "respawned at the tavern door",
+        detail: 'respawned at the tavern door',
       });
-      log("  ☠ respawned in town; heading back out");
+      log('  ☠ respawned in town; heading back out');
     }
     if (moved > 40) {
       // A large jump is either the death return or a campaign teleport. Both are
@@ -1317,37 +1238,28 @@ async function main() {
       goalSince = now;
       goalBest = Infinity;
       if (!deathPending) {
-        await event(page, "position_jump", {
+        await event(page, 'position_jump', {
           zone: zoneId ?? undefined,
           detail: `moved ${Math.round(moved)} tiles`,
         });
       }
     }
     if (zoneId !== lastZone) lastZone = zoneId;
-    if (snapshot.scene === "defeat" || snapshot.scene === "victory") {
+    if (snapshot.scene === 'defeat' || snapshot.scene === 'victory') {
       // Endless retries here once cost a whole run 53 silent minutes: the modal never
       // cleared, so nothing was recorded and nothing was reported. Count the tries and
       // end the run with the data intact instead of looping forever.
       modalFrames += 1;
-      const retried = await click(
-        page,
-        page.getByRole("button", { name: /retry|continue/i }),
-        2500,
-      );
-      if (!retried)
-        await click(
-          page,
-          page.getByRole("button", { name: /return|world map|leave/i }),
-          2500,
-        );
+      const retried = await click(page, page.getByRole('button', { name: /retry|continue/i }), 2500);
+      if (!retried) await click(page, page.getByRole('button', { name: /return|world map|leave/i }), 2500);
       await sleep(1200);
       if (modalFrames >= 8) {
         stats.ending = `${snapshot.scene}_modal_unhandled`;
-        await event(page, "error", {
+        await event(page, 'error', {
           zone: zoneId ?? undefined,
           detail: `${snapshot.scene} modal did not clear after ${modalFrames} tries`,
         });
-        await shoot(page, "modal-unhandled");
+        await shoot(page, 'modal-unhandled');
         log(`  ! ${snapshot.scene} modal never cleared; ending the run to keep the data`);
         break;
       }
@@ -1363,10 +1275,10 @@ async function main() {
     let retreatTo = null;
     let target = null;
     let ctx = {};
-    let mode = "clear";
+    let mode = 'clear';
 
-    if (zoneId === "town") {
-      mode = "town";
+    if (zoneId === 'town') {
+      mode = 'town';
       supplyTrip = false;
       // Town is friendly ground: a low bar is no reason to "flee", it is a
       // reason to drink or to buy draughts.
@@ -1378,43 +1290,36 @@ async function main() {
       const wantsDraughts = (hero.potions ?? 0) < 5 && canBuy;
       const emptyBelt = (hero.potions ?? 0) === 0 && canBuy;
       let shopTrip = false;
-      if (
-        wantsDraughts &&
-        shops.d < 2.2 &&
-        now > shopDisabledUntil &&
-        now - lastShopAt > 20_000
-      ) {
+      if (wantsDraughts && shops.d < 2.2 && now > shopDisabledUntil && now - lastShopAt > 20_000) {
         lastShopAt = now;
-        const sale =
-          caps.sell && now - lastTradeAt > 30_000
-            ? chooseSale({ items: snapshot.inventory ?? [] })
-            : null;
+        const sale = caps.sell && now - lastTradeAt > 30_000 ? chooseSale({ items: snapshot.inventory ?? [] }) : null;
         lastTradeAt = now;
-        const bought = await withTimeout(
-          restock(page, log, sale?.slots ?? []),
-          45_000,
-          "restock",
-        ).catch(() => ({ gained: 0, spent: 0, sold: 0, soldGold: 0 }));
+        const bought = await withTimeout(restock(page, log, sale?.slots ?? []), 45_000, 'restock').catch(() => ({
+          gained: 0,
+          spent: 0,
+          sold: 0,
+          soldGold: 0,
+        }));
         stats.restocks += bought.gained ?? 0;
         if (bought.sold > 0) {
           stats.shopSells += bought.sold;
-          await event(page, "shop_sell", {
-            zone: "town",
+          await event(page, 'shop_sell', {
+            zone: 'town',
             value: bought.soldGold,
             detail: `${bought.sold} junk stack(s) sold for ${bought.soldGold} gold`,
           });
         }
         if (bought.gained > 0) {
           stats.shopBuys += bought.gained;
-          await event(page, "shop_buy", {
-            zone: "town",
+          await event(page, 'shop_buy', {
+            zone: 'town',
             value: bought.spent,
             detail: `Healing Draught x${bought.gained} for ${bought.spent} gold`,
           });
         }
         if (bought.gained > 0) {
           supplyTrip = false;
-          await shoot(page, "restocked");
+          await shoot(page, 'restocked');
         } else {
           // The shelf refused (panel missing, no stock). Retry soon, not in
           // three minutes: a hurt hero with an empty belt depends on it.
@@ -1423,8 +1328,8 @@ async function main() {
         if (bought.softlock) {
           // A panel that survives Exit and Esc blocks everything else; end the
           // run honestly instead of walking into a modal for forty minutes.
-          stats.ending = "softlock";
-          log("  ⛔ ending the run: shop panel softlocked");
+          stats.ending = 'softlock';
+          log('  ⛔ ending the run: shop panel softlocked');
           break;
         }
       }
@@ -1446,35 +1351,32 @@ async function main() {
             mercs: snapshot.mercs,
             activeMerc: Boolean(snapshot.activeMerc),
           });
-          const result = pick
-            ? await action(page, "hireMerc", [pick.index])
-            : null;
+          const result = pick ? await action(page, 'hireMerc', [pick.index]) : null;
           if (result?.ok) {
             stats.mercsHired += 1;
-            await event(page, "merc_hired", {
-              zone: "town",
+            await event(page, 'merc_hired', {
+              zone: 'town',
               value: result.cost ?? pick?.price ?? 0,
-              detail: result.name ?? pick?.name ?? "mercenary",
+              detail: result.name ?? pick?.name ?? 'mercenary',
             });
           }
         } else {
-          const hired = await withTimeout(
-            hireMercTown(page, log),
-            40_000,
-            "hire",
-          ).catch(() => ({ hired: false, price: 0 }));
+          const hired = await withTimeout(hireMercTown(page, log), 40_000, 'hire').catch(() => ({
+            hired: false,
+            price: 0,
+          }));
           if (hired.hired) {
             stats.mercsHired += 1;
-            await event(page, "merc_hired", {
-              zone: "town",
+            await event(page, 'merc_hired', {
+              zone: 'town',
               value: hired.price,
-              detail: "tavern hire",
+              detail: 'tavern hire',
             });
-            await shoot(page, "merc-hired");
+            await shoot(page, 'merc-hired');
           }
           if (hired.softlock) {
-            stats.ending = "softlock";
-            log("  ⛔ ending the run: tavern panel softlocked");
+            stats.ending = 'softlock';
+            log('  ⛔ ending the run: tavern panel softlocked');
             break;
           }
         }
@@ -1485,32 +1387,21 @@ async function main() {
       const allJobs = shopTrip
         ? []
         : questPlan({
-            quests: questsSinceAccept().filter(
-              (quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id),
-            ),
+            quests: questsSinceAccept().filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
             npcs: townNpcs,
-            accepted: Object.fromEntries(
-              [...stats.questsAccepted].map((id) => [id, true]),
-            ),
+            accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
             completed: [...stats.questsCompleted],
             kills: stats.killsByFamily,
-            unlocked: new Set(
-              act1Nodes
-                .map((node) => node.id)
-                .filter((id) => clearedTags.has(nodeTag(id))),
-            ),
+            unlocked: new Set(act1Nodes.map((node) => node.id).filter((id) => clearedTags.has(nodeTag(id)))),
           });
       // A full town tour is 17 walk-ups; the quests are secondary to clearing
       // the campaign nodes, so a visit takes a handful of accepts and leaves.
       // Turn-ins are always taken (they are the point of doing them).
-      const jobs =
-        townAcceptsThisVisit >= TOWN_ACCEPT_LIMIT
-          ? allJobs.filter((job) => job.kind === "turnin")
-          : allJobs;
+      const jobs = townAcceptsThisVisit >= TOWN_ACCEPT_LIMIT ? allJobs.filter((job) => job.kind === 'turnin') : allJobs;
       const job = jobs[0] ?? null;
       if (shopTrip) {
-        objective = { x: shops.x, y: shops.y, label: "shop" };
-        mode = "shop";
+        objective = { x: shops.x, y: shops.y, label: 'shop' };
+        mode = 'shop';
       } else if (job) {
         // Stand one tile south of the giver, the way the game's own tap moves
         // the hero: walking onto an NPC's tile never "arrives", which used to
@@ -1524,23 +1415,20 @@ async function main() {
         if (distance <= 2.6) {
           // In reach: confirm the panel, then keep pressing interact so the
           // dialogue advances and the first choice is taken (accept / hand in).
-          const result = decide(
-            { ...snapshot, objective: { ...objective, interact: true } },
-            { safe: true },
-          );
-          if (result.reason === "arrive" || result.reason === "prompt") {
+          const result = decide({ ...snapshot, objective: { ...objective, interact: true } }, { safe: true });
+          if (result.reason === 'arrive' || result.reason === 'prompt') {
             if (townJob !== job.questId) {
               townJob = job.questId;
               townJobTries = 0;
 
-              if (job.kind === "accept") townAcceptsThisVisit += 1;
+              if (job.kind === 'accept') townAcceptsThisVisit += 1;
             }
             townJobTries += 1;
             if (townJobTries > 14) {
               questBlocked.add(job.questId);
               await event(page, `quest_blocked:${job.questId}`, {
                 detail: `no dialogue progress with ${job.name}`,
-                zone: "town",
+                zone: 'town',
                 quest: job.questId,
               });
               log(`  ⚠ quest blocked: ${job.questId}`);
@@ -1551,7 +1439,7 @@ async function main() {
             // choice click emits quest_step/quest_complete); nothing is assumed.
             if (result.drink && now - drinkAt > 1600) {
               drinkAt = now;
-              await page.keyboard.press("1").catch(() => {});
+              await page.keyboard.press('1').catch(() => {});
             }
             await setKeys({ ...result.keys, interact: true });
             // A persistent talk loop never reaches the tail trace block: take
@@ -1563,16 +1451,13 @@ async function main() {
         } else {
           townJob = null;
           townJobTries = 0;
-          mode = "travel-town";
+          mode = 'travel-town';
         }
       } else {
-        target = zoneTargetFor("town", now, false);
+        target = zoneTargetFor('town', now, false);
         const route = target?.route ?? null;
         const destination = route ? route[route.length - 1] : null;
-        const wp =
-          destination && destination !== "town"
-            ? waypointInZone(destination)
-            : null;
+        const wp = destination && destination !== 'town' ? waypointInZone(destination) : null;
         // The way back out is the same shortcut in reverse: warp straight to the
         // zone being cleared instead of re-walking the whole act.
         let warped = false;
@@ -1580,8 +1465,8 @@ async function main() {
           lastWaypointAt = now;
           warped = await waypointTravel(page, wp.x, wp.y);
           if (warped) {
-            await event(page, "waypoint_travel", {
-              zone: "town",
+            await event(page, 'waypoint_travel', {
+              zone: 'town',
               detail: `depart to ${destination}`,
             });
             lastZone = null;
@@ -1597,23 +1482,23 @@ async function main() {
             const legs = trimLegs(routeLegs(zones, route), hero);
             if (legs[0]) objective = { ...legs[0] };
           } else if (TOWN) {
-            const door = TOWN.doors?.find((d) => d.to.startsWith("m01"));
+            const door = TOWN.doors?.find((d) => d.to.startsWith('m01'));
             if (door)
               objective = {
                 x: door.x + 0.5,
                 y: door.y + 0.5,
-                label: "town-exit",
+                label: 'town-exit',
               };
           }
         }
-        mode = "travel";
+        mode = 'travel';
       }
     }
 
     // ---------------------------------------------------------- wilderness
-    if (zoneId !== "town") townAcceptsThisVisit = 0;
+    if (zoneId !== 'town') townAcceptsThisVisit = 0;
     let intent = mode;
-    if (zoneId && zoneId !== "town") {
+    if (zoneId && zoneId !== 'town') {
       // A march that burns three minutes without a single kill is a loop, not
       // travel. Park on the zone under the hero's feet and clear it, instead of
       // re-picking the same far destination and walking the ring forever.
@@ -1632,7 +1517,7 @@ async function main() {
         sweepVisited = new Set();
         sweepZoneId = null;
         goalSince = now;
-        await event(page, "travel_stall", {
+        await event(page, 'travel_stall', {
           zone: zoneId,
           detail: `${Math.round(TRAVEL_STALL_MS / 1000)}s of travel with no kill; clearing where we stand`,
         });
@@ -1645,24 +1530,20 @@ async function main() {
       // spans six zones and clearing the outskirts does not clear the ford.
       const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
       const slainHere = stats.killsByZone[zoneId] ?? 0;
-      if (
-        garrison > 0 &&
-        !clearedZones.has(zoneId) &&
-        slainHere >= Math.max(4, Math.ceil(garrison * 0.8))
-      ) {
+      if (garrison > 0 && !clearedZones.has(zoneId) && slainHere >= Math.max(4, Math.ceil(garrison * 0.8))) {
         const completedTag = markZoneCleared(zoneId);
         travelHoldUntil = 0;
         sweep = [];
         sweepVisited = new Set();
         sweepZoneId = null;
-        await event(page, "zone_clear_local", {
+        await event(page, 'zone_clear_local', {
           zone: zoneId,
           detail: `${slainHere}/${garrison} of the garrison slain`,
         });
         await shoot(page, `zone-clear-${zoneId}`);
         log(`  ✔ ${zoneId} taken at ${slainHere}/${garrison}`);
         if (completedTag) {
-          await event(page, "zone_group_clear", {
+          await event(page, 'zone_group_clear', {
             zone: zoneId,
             detail: `campaign node ${completedTag} secured`,
           });
@@ -1671,7 +1552,7 @@ async function main() {
       target = zoneTargetFor(zoneId, now);
       const inTarget = target && target.zone.id === zoneId;
       if (inTarget) {
-        mode = "clear";
+        mode = 'clear';
 
         const sweepZone = zone ?? target.zone;
         if (sweep.length === 0 || sweepZoneId !== zoneId) {
@@ -1679,21 +1560,14 @@ async function main() {
           // Live centroids measured from the probe are added as pack points
           // too, so a grid square is never the only chance of meeting a pack.
           const live = livePacks.filter((pack) => pack.zone === zoneId);
-          sweep = zoneSweep(
-            sweepZone,
-            packAnchors.get(zoneId) ?? [],
-            20,
-            live,
-          );
+          sweep = zoneSweep(sweepZone, packAnchors.get(zoneId) ?? [], 20, live);
           sweepVisited = new Set();
           sweepZoneId = zoneId;
           sweepPass = 0;
           sweepExhaustedZone = null;
           if (args.debug) {
             const packs = sweep.filter((point) => point.priority).length;
-            log(
-              `  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points, ${live.length} live pack(s)`,
-            );
+            log(`  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points, ${live.length} live pack(s)`);
           }
         } else {
           // A pack surfaced by the probe since the sweep was built: walk it
@@ -1705,9 +1579,7 @@ async function main() {
         }
         const nearest = snapshot.enemies[0];
         const foesNear = (point, radius) =>
-          snapshot.enemies.some(
-            (foe) => Math.hypot(foe.x - point.x, foe.y - point.y) < radius,
-          );
+          snapshot.enemies.some((foe) => Math.hypot(foe.x - point.x, foe.y - point.y) < radius);
         for (const point of sweep) {
           // Stand on a point before calling it done. Marking from 2.5 tiles
           // away skipped dormant packs the hero walked past, so the sweep
@@ -1729,15 +1601,9 @@ async function main() {
             sweepPass += 1;
             const firstCount = sweep.length;
             const live = livePacks.filter((pack) => pack.zone === zoneId);
-            sweep = zoneSweep(
-              sweepZone,
-              packAnchors.get(zoneId) ?? [],
-              20,
-              live,
-              10,
-            );
+            sweep = zoneSweep(sweepZone, packAnchors.get(zoneId) ?? [], 20, live, 10);
             sweepVisited = new Set();
-            await event(page, "sweep_exhausted", {
+            await event(page, 'sweep_exhausted', {
               zone: zoneId,
               value: sweepPass,
               detail: `first grid finished at ${firstCount} points; second pass offset by half a step`,
@@ -1751,7 +1617,7 @@ async function main() {
             objective = patrolPoint(sweepZone, seq);
             if (sweepExhaustedZone !== zoneId) {
               sweepExhaustedZone = zoneId;
-              await event(page, "sweep_exhausted", {
+              await event(page, 'sweep_exhausted', {
                 zone: zoneId,
                 value: 2,
                 detail: `both grid passes finished at ${sweep.length} points; patrolling instead of standing still`,
@@ -1766,11 +1632,11 @@ async function main() {
           objective = {
             x: nearest.x,
             y: nearest.y,
-            label: `foe:${nearest.family || "foe"}`,
+            label: `foe:${nearest.family || 'foe'}`,
           };
         }
       } else if (target?.route) {
-        mode = "travel";
+        mode = 'travel';
         const destination = target.route[target.route.length - 1];
         const wp = waypointInZone(destination);
         let warped = false;
@@ -1780,7 +1646,7 @@ async function main() {
           lastWaypointAt = now;
           warped = await waypointTravel(page, wp.x, wp.y);
           if (warped) {
-            await event(page, "waypoint_travel", {
+            await event(page, 'waypoint_travel', {
               zone: zoneId ?? undefined,
               detail: `travel to ${destination}`,
             });
@@ -1797,14 +1663,14 @@ async function main() {
           objective = legs[0] ?? null;
         }
       } else {
-        mode = "no-route";
+        mode = 'no-route';
       }
-      if (mode === "travel" && target) {
-        intent = `travel:${zoneId ?? "?"}→${target.zone.id}`;
-      } else if (mode === "clear") {
+      if (mode === 'travel' && target) {
+        intent = `travel:${zoneId ?? '?'}→${target.zone.id}`;
+      } else if (mode === 'clear') {
         intent = `clear:${zoneId}`;
-      } else if (mode === "no-route") {
-        intent = `no-route:${zoneId ?? "?"}`;
+      } else if (mode === 'no-route') {
+        intent = `no-route:${zoneId ?? '?'}`;
       }
 
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
@@ -1812,8 +1678,7 @@ async function main() {
       // Refill only when the belt is empty and health is starting to sag; a
       // healthy hero with an empty belt keeps clearing instead of walking home.
       // A nearly-secured zone is worth one more push before the walk to town.
-      const zoneNearlyDone =
-        zoneLiving !== null && zoneLiving <= 8 && hpRatio >= 0.3;
+      const zoneNearlyDone = zoneLiving !== null && zoneLiving <= 8 && hpRatio >= 0.3;
       if (
         !supplyTrip &&
         !zoneNearlyDone &&
@@ -1825,7 +1690,7 @@ async function main() {
         supplyTrip = true;
       }
       if (hpRatio < 0.2 || supplyTrip) {
-        const toTown = zoneRoute(zones, zoneId, "town");
+        const toTown = zoneRoute(zones, zoneId, 'town');
         const hops = toTown ? toTown.length : 0;
         // Six zones of walking home and back is most of a run. When the act has
         // a waypoint unlocked near town, that is the walk a player would skip.
@@ -1834,7 +1699,7 @@ async function main() {
           lastWaypointAt = now;
           warped = await waypointTravel(page, TOWN_WP.x, TOWN_WP.y);
           if (warped) {
-            await event(page, "waypoint_travel", {
+            await event(page, 'waypoint_travel', {
               zone: zoneId ?? undefined,
               detail: `retreat from ${zoneId} to Thornwick`,
             });
@@ -1852,18 +1717,18 @@ async function main() {
             const legs = trimLegs(routeLegs(zones, toTown), hero);
             retreatTo = legs[0] ?? null;
           }
-          if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: "away" };
+          if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: 'away' };
           ctx = { retreat: true, retreatTo };
         }
-        mode = supplyTrip ? "supply" : "retreat";
+        mode = supplyTrip ? 'supply' : 'retreat';
         target = null;
-        intent = supplyTrip ? "supply" : `retreat:${zoneId}`;
+        intent = supplyTrip ? 'supply' : `retreat:${zoneId}`;
       }
     }
 
     // Travel bookkeeping: three minutes on the road without a kill flips the
     // next tick into clearing the zone the hero is standing in.
-    if (mode === "travel") {
+    if (mode === 'travel') {
       if (!travelSince) {
         travelSince = now;
         travelKillsAtStart = stats.kills;
@@ -1876,7 +1741,7 @@ async function main() {
     // Progress is measured against the current goal, not raw movement: pacing
     // back and forth in the gate road is not progress.
     const goal = ctx.retreat ? retreatTo : objective;
-    const goalKey = `${mode}:${goal?.label ?? "-"}`;
+    const goalKey = `${mode}:${goal?.label ?? '-'}`;
     const goalDist = goal ? Math.hypot(goal.x - hero.x, goal.y - hero.y) : null;
     if (goalKey !== lastGoalKey) {
       lastGoalKey = goalKey;
@@ -1901,12 +1766,10 @@ async function main() {
           value: report.value,
           zone: report.zone,
         });
-        await shoot(page, "stuck");
+        await shoot(page, 'stuck');
         // Drop the unreachable sweep target and try the next one.
         if (objective?.label && sweep.length) {
-          sweepVisited.add(
-            `${objective.x.toFixed(1)},${objective.y.toFixed(1)}`,
-          );
+          sweepVisited.add(`${objective.x.toFixed(1)},${objective.y.toFixed(1)}`);
         } else {
           sweep = [];
           sweepVisited = new Set();
@@ -1944,48 +1807,33 @@ async function main() {
 
     // ------------------------------------------------------------------- act
     const foeKey = (foe) => `${Math.round(foe.x / 3)},${Math.round(foe.y / 3)}`;
-    const ignoredNow = new Set(
-      [...ignoredFoes].filter(([, until]) => until > now).map(([key]) => key),
-    );
+    const ignoredNow = new Set([...ignoredFoes].filter(([, until]) => until > now).map(([key]) => key));
     // Bags a kill leaves behind are only worth anything once collected, and the
     // game's `loot` event fires on the pick-up, not the kill (run 6: 0 in 57
     // kills because the bot never picked anything up, D6). Walk to the nearest
     // bag when no pack is on top of the hero, then send the real pickup order.
-    const bag =
-      Array.isArray(snapshot.loot) && snapshot.loot.length > 0
-        ? snapshot.loot[0]
-        : null;
-    const foeOnTop = Array.isArray(snapshot.enemies)
-      ? snapshot.enemies.some((e) => e.dist <= 6)
-      : false;
-    if (bag && zoneId !== "town" && !foeOnTop) {
+    const bag = Array.isArray(snapshot.loot) && snapshot.loot.length > 0 ? snapshot.loot[0] : null;
+    const foeOnTop = Array.isArray(snapshot.enemies) ? snapshot.enemies.some((e) => e.dist <= 6) : false;
+    if (bag && zoneId !== 'town' && !foeOnTop) {
       if (bag.dist <= 1.6) {
         if (now - lastLootAt > 900) {
           lastLootAt = now;
-          await action(page, "pickupLoot", [8]);
+          await action(page, 'pickupLoot', [8]);
         }
       } else {
-        objective = { x: bag.x, y: bag.y, label: "loot" };
+        objective = { x: bag.x, y: bag.y, label: 'loot' };
       }
     }
     const view = {
       ...snapshot,
-      enemies: (snapshot.enemies ?? []).filter(
-        (foe) => !ignoredNow.has(foeKey(foe)),
-      ),
+      enemies: (snapshot.enemies ?? []).filter((foe) => !ignoredNow.has(foeKey(foe))),
     };
     // Kit data the build may expose; without it the brain simply returns no
     // skill/spell, never a guess that burns mana.
     const skillStates =
-      Array.isArray(hero.skills) && hero.skills.length > 0
-        ? hero.skills
-        : caps.skills
-          ? GUESSED_SKILLS
-          : [];
+      Array.isArray(hero.skills) && hero.skills.length > 0 ? hero.skills : caps.skills ? GUESSED_SKILLS : [];
     const knownSpells = (Array.isArray(hero.knownSpells) ? hero.knownSpells : [])
-      .map((entry) =>
-        typeof entry === "number" ? spellById.get(entry) : entry,
-      )
+      .map((entry) => (typeof entry === 'number' ? spellById.get(entry) : entry))
       .filter((spell) => spell && Number.isFinite(spell.id));
     const kitCtx = {
       ...ctx,
@@ -1995,7 +1843,7 @@ async function main() {
       manaReserve: Math.max(0, Math.round((hero.mana ?? 0) * 0.1)),
     };
     const decision = decide({ ...view, objective }, kitCtx);
-    if (decision.reason === "prompt") {
+    if (decision.reason === 'prompt') {
       await setKeys(decision.keys);
       await sampleTrace({ now, hero, zoneId, mode, intent, objective, decision, target });
       await sleep(300);
@@ -2015,11 +1863,9 @@ async function main() {
       } else {
         await setKeys(decide({ ...snapshot, objective: retreatTo }, ctx).keys);
       }
-    } else if (decision.reason === "fight") {
+    } else if (decision.reason === 'fight') {
       const foe = snapshot.enemies?.[0] ?? null;
-      const foeDist = foe
-        ? Math.hypot(foe.x - hero.x, foe.y - hero.y)
-        : Infinity;
+      const foeDist = foe ? Math.hypot(foe.x - hero.x, foe.y - hero.y) : Infinity;
       if (foe && foeDist > 2.2) {
         // Path to the foe instead of pushing into a wall: the engine walks
         // around houses and water, and the facing follows the movement.
@@ -2032,14 +1878,14 @@ async function main() {
         }
       } else {
         if (lastMoveKey) {
-          lastMoveKey = "";
+          lastMoveKey = '';
           await act(page, {});
         }
         await setKeys(decision.keys);
       }
-    } else if (decision.reason === "arrive") {
+    } else if (decision.reason === 'arrive') {
       if (lastMoveKey) {
-        lastMoveKey = "";
+        lastMoveKey = '';
         await act(page, {});
       }
       await setKeys(decision.keys);
@@ -2057,38 +1903,28 @@ async function main() {
 
     if (decision.drink && now - drinkAt > 1600) {
       drinkAt = now;
-      await page.keyboard.press("1").catch(() => {});
+      await page.keyboard.press('1').catch(() => {});
     }
 
     // ---- class kit: skills first (no mana cost surprises), then a spell.
-    if (
-      decision.skill &&
-      caps.skills &&
-      decision.reason !== "retreat" &&
-      now - lastSkillAt > 2200
-    ) {
+    if (decision.skill && caps.skills && decision.reason !== 'retreat' && now - lastSkillAt > 2200) {
       lastSkillAt = now;
-      const result = await action(page, "useSkill", [decision.skill.index]);
+      const result = await action(page, 'useSkill', [decision.skill.index]);
       if (result?.ok) {
         stats.skillUses += 1;
-        await event(page, "skill_used", {
+        await event(page, 'skill_used', {
           zone: zoneId ?? undefined,
           value: decision.skill.index,
           detail: result.name ?? decision.skill.id,
         });
       }
     }
-    if (
-      decision.spell &&
-      caps.spells &&
-      decision.reason !== "retreat" &&
-      now - lastSpellAt > 2500
-    ) {
+    if (decision.spell && caps.spells && decision.reason !== 'retreat' && now - lastSpellAt > 2500) {
       lastSpellAt = now;
-      const result = await action(page, "castSpell", [decision.spell.id]);
+      const result = await action(page, 'castSpell', [decision.spell.id]);
       if (result?.ok) {
         stats.spellsCast += 1;
-        await event(page, "spell_cast", {
+        await event(page, 'spell_cast', {
           zone: zoneId ?? undefined,
           value: decision.spell.id,
           detail: decision.spell.name,
@@ -2097,40 +1933,34 @@ async function main() {
     }
     // A mage who forgot the mana draught is a mage with no kit. Belt slot 2 is
     // the mana draught, the same "2" a player presses; only when a fight is on.
-    if (
-      (decision.reason === "fight" || decision.reason === "kite") &&
-      now - lastManaDrinkAt > 9000
-    ) {
+    if ((decision.reason === 'fight' || decision.reason === 'kite') && now - lastManaDrinkAt > 9000) {
       lastManaDrinkAt = now;
       const ratio = await readManaRatio(page);
       if (ratio !== null && ratio < 0.3) {
-        await page.keyboard.press("2").catch(() => {});
+        await page.keyboard.press('2').catch(() => {});
         stats.manaDrinks += 1;
-        await event(page, "mana_drink", {
+        await event(page, 'mana_drink', {
           zone: zoneId ?? undefined,
           value: Math.round(ratio * 100),
-          detail: "mana draught",
+          detail: 'mana draught',
         });
       }
     }
 
     // A foe that cannot be reached (behind a wall, across water) must not hold
     // the bot forever: blacklist its patch for a while and keep sweeping.
-    if (decision.reason === "fight" && view.enemies.length > 0) {
+    if (decision.reason === 'fight' && view.enemies.length > 0) {
       const foe = view.enemies[0];
       if (!fightSince) {
         fightSince = now;
         fightPos = { x: hero.x, y: hero.y };
-      } else if (
-        now - fightSince > 12_000 &&
-        Math.hypot(hero.x - fightPos.x, hero.y - fightPos.y) < 2.5
-      ) {
+      } else if (now - fightSince > 12_000 && Math.hypot(hero.x - fightPos.x, hero.y - fightPos.y) < 2.5) {
         ignoredFoes.set(foeKey(foe), now + 45_000);
-        await event(page, `nav_failed:${foe.family || "foe"}`, {
+        await event(page, `nav_failed:${foe.family || 'foe'}`, {
           zone: zoneId ?? undefined,
           x: Math.round(foe.x),
           y: Math.round(foe.y),
-          detail: "fight made no progress for 12s",
+          detail: 'fight made no progress for 12s',
         });
         fightSince = now;
         fightPos = { x: hero.x, y: hero.y };
@@ -2159,9 +1989,9 @@ async function main() {
   } catch {
     // keep the raw text; the report tool treats it as data
   }
-  writeFileSync(join(args.out, "events.json"), exported, "utf8");
+  writeFileSync(join(args.out, 'events.json'), exported, 'utf8');
   writeFileSync(
-    join(args.out, "run.json"),
+    join(args.out, 'run.json'),
     JSON.stringify(
       {
         url: base,
@@ -2190,33 +2020,31 @@ async function main() {
         bossAttempts: stats.bossAttempts,
         level: stats.level,
         gold: stats.gold,
-        ending: stats.ending ?? "time",
+        ending: stats.ending ?? 'time',
         trace,
         zoneFoeCounts: traceFoes,
       },
       null,
       2,
     ),
-    "utf8",
+    'utf8',
   );
-  await shoot(page, "final");
+  await shoot(page, 'final');
   await browser.close();
 
-  console.log("");
+  console.log('');
   console.log(`Played ${args.minutes} min wall clock.`);
   console.log(
-    `Zones cleared: ${clearedTags.size}/11 (${[...clearedTags].join(", ") || "none"}) | visited: ${stats.zonesVisited.size}`,
+    `Zones cleared: ${clearedTags.size}/11 (${[...clearedTags].join(', ') || 'none'}) | visited: ${stats.zonesVisited.size}`,
   );
   console.log(
     `Quests: ${stats.questsAccepted.size} accepted, ${stats.questsCompleted.size} completed | kills: ${stats.kills} | deaths: ${stats.deaths} | stalls: ${stats.stalls} | boss starts: ${stats.bossAttempts}`,
   );
   console.log(`Level ${stats.level}, gold ${stats.gold}`);
-  console.log(
-    `Wrote ${join(args.out, "events.json")} and run.json (+${shootIndex} screenshots)`,
-  );
+  console.log(`Wrote ${join(args.out, 'events.json')} and run.json (+${shootIndex} screenshots)`);
 }
 
 main().catch((err) => {
-  console.error("playtest-drive stopped:", err?.message ?? err);
+  console.error('playtest-drive stopped:', err?.message ?? err);
   process.exitCode = 0;
 });
