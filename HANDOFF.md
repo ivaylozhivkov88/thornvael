@@ -149,6 +149,8 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - [ ] Open: Marlow/Edda/Dunstan portraits, 16-dir villager unit art (Blender off-limits), doll layers for new items, voice clips for new NPC lines, hi-res Vaelen portraits.
 
 ## Входящи задачи
+- [ ] 2026-12-05 · **Единна опашка** за всички планове → `.planning/MASTER-QUEUE.md` (блокери → Акт I → останалото); изпълнява се оттам, старите планове са само детайл · висок
+- [ ] 2026-12-05 · Run 5: ботът зацикли в `travel` след 13-ата мин (0 нови зони, 0 куеста) — U-01/U-02 в `MASTER-QUEUE.md` · висок
 - [ ] 2026-12-02 · Rendering upgrade (.planning/RENDER-UPGRADE-PLAN.md): стъпка 1 (vignette + гладък fog) готова в render.ts; следват 2 сенки/AO, 3 преходи, 4 декали+клътър, 5 Y-sort (high/medium) · висок
 - [ ] 2026-12-04 · Реален playthrough на Акт 1 по `.planning/ACT1-PLAYTHROUGH-PLAN.md` (герой → NPC → куести → финал → Акт 2) · висок
 - [ ] 2026-12-04 · C-25: `src/story-complete.ts` е мъртъв код (696 реда) — да се свърже или изтрие · среден
