@@ -798,5 +798,53 @@
   "female": true,
   "requires": "m41_completed",
   "line": "Walk your cold path if you must, sister, so long as every bound soul is released when the ash settles."
+ },
+ {
+  "id": "react-101-smith-war-f-act1",
+  "npc_kind": "smith",
+  "class": "warrior",
+  "female": true,
+  "requires": "act_1_started",
+  "line": "That war-maul wants its haft trued, lass, and I want it done before curfew shuts the gate on honest work."
+ },
+ {
+  "id": "react-102-guard-arc-m-act1",
+  "npc_kind": "guard",
+  "class": "archer",
+  "female": false,
+  "requires": "act_1_started",
+  "line": "You nock quicker than the wall-watch, bowman. Keep your quiver full and your eyes off the tollhouse ledgers."
+ },
+ {
+  "id": "react-103-merchant-mag-m-act1",
+  "npc_kind": "merchant",
+  "class": "mage",
+  "female": false,
+  "requires": "act_1_started",
+  "line": "Scorched cuffs mark a caster. Light my stall brazier cheap and I'll not report the singe on my awning."
+ },
+ {
+  "id": "react-104-ferryman-war-m-act1",
+  "npc_kind": "ferryman",
+  "class": "warrior",
+  "female": false,
+  "requires": "act_1_started",
+  "line": "Plate like yours will tip my punt at the weir. Sit amidships and keep your sword-hand off the gunwale."
+ },
+ {
+  "id": "react-105-priest-nec-m-act1",
+  "npc_kind": "priest",
+  "class": "necromancer",
+  "female": false,
+  "requires": "act_1_started",
+  "line": "Your pale servants may walk the palisade, but keep them from the temple steps while the ford-dead are named."
+ },
+ {
+  "id": "react-106-innkeeper-arc-m-act1",
+  "npc_kind": "innkeeper",
+  "class": "archer",
+  "female": false,
+  "requires": "act_1_started",
+  "line": "Hunters who pay in coin drink by the hearth; those who pay in pelts drink by the door, bowman."
  }
 ]

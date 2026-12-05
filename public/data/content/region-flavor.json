@@ -23,12 +23,16 @@
   "weather_lines": [
    "Grey sleet hisses against charcoal braziers.",
    "Thick morning fog clings to shingled eaves.",
-   "Chill wind rattles shuttered merchant stalls."
+   "Chill wind rattles shuttered merchant stalls.",
+   "Cold mist beads on the gate iron and drips onto the toll slate.",
+   "Sleet ticks against the palisade like a clerk's tally-sticks."
   ],
   "ambient_sounds_text": [
    "Whetstones scrape along notched levy spears.",
    "Muffled voices bargain behind barred doors.",
-   "Watch-boots thump across wet plank walkways."
+   "Watch-boots thump across wet plank walkways.",
+   "A bell-rope creaks as the curfew watch tests its knot.",
+   "Somewhere past the wall, a refugee cart axle grinds on wet stone."
   ]
  },
  {

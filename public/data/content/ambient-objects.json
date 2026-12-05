@@ -718,5 +718,41 @@
   "kind": "chest",
   "act": 4,
   "text": "Gilded imperial treasury chest beside the Colonnade throne, locked with three interlocking star-iron wards."
+ },
+ {
+  "id": "amb-a1-sign-06",
+  "kind": "sign",
+  "act": 1,
+  "text": "Leaning gate-plank: 'By bailiff's order, no ford-refugee passes the palisade without a parish token and a named sponsor.'"
+ },
+ {
+  "id": "amb-a1-statue-06",
+  "kind": "statue",
+  "act": 1,
+  "text": "Pitted bronze toll-keeper on the gate plinth, scales in one hand, a padlocked ledger-box at his feet."
+ },
+ {
+  "id": "amb-a1-chest-06",
+  "kind": "chest",
+  "act": 1,
+  "text": "Bailiff's audit strongbox behind the tollhouse counter, stamped with three wax seals and one freshly broken."
+ },
+ {
+  "id": "amb-a1-gravestone-06",
+  "kind": "gravestone",
+  "act": 1,
+  "text": "Row of flat river-stones behind the temple wall, each scratched with a ford-parish name and no date."
+ },
+ {
+  "id": "amb-a1-altar-06",
+  "kind": "altar",
+  "act": 1,
+  "text": "Wayside altar at the curfew bell-post, heaped with tallow stubs and a tally-stick notched for every soul let through."
+ },
+ {
+  "id": "amb-a1-coffin-06",
+  "kind": "coffin",
+  "act": 1,
+  "text": "Plain elm coffin on trestles by the gate, its lid chalked: 'FORD-UNCLAIMED — HOLD FOR AUDIT.'"
  }
 ]

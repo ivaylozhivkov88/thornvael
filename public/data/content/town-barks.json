@@ -982,5 +982,45 @@
     "npc": "npc-vaelen-arcanist",
     "kind": "mage",
     "line": "Even copper wire hums when the southern wind turns warm."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "crowd",
+    "line": "Ford-folk crowd the tollhouse steps at night; the clerk counts them twice and feeds them once."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "guard",
+    "line": "Curfew rings at second bell. After that the weir path answers to Garrick, not to me."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "merchant",
+    "line": "Toll's doubled at the outer gate again—Hobb's nails cost less than the stamp they put on the cart."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "child",
+    "line": "Marta says the burned granary still smells of porridge. I dare you to touch the black rafters before the bell."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "drunk",
+    "line": "Bailiff's audit found forty bushels missing... *hic*... found them in his own cellar, they say."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "priest",
+    "line": "We pray for the ford-refugees by name, though half those names never reached the parish roll."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "smith",
+    "line": "Garrick wants every pike re-hafted before the bailiff rides out, as if iron grew on the weir stones."
+  },
+  {
+    "town": "town-thornwick",
+    "kind": "beggar",
+    "line": "They cleared us off the gate steps for the audit. Fine lodging now—one plank above the tollhouse drain."
   }
 ]

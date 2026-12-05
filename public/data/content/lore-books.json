@@ -478,5 +478,13 @@
   "act": 4,
   "text": "Copied from the meteoric-iron valve sunk beside the Threshold Nave: 'Seven seals bleed the mountain's wrath into the deep sea. Break one, and rivers boil; break three, and ash blots out the sun; break all seven, and the Crown of Order becomes a collar of living fire.' Faint heat still rises through the valve's bronze rim. Damp soot blurs the final line. Damp soot blurs the final line. Damp soot blurs the final line.",
   "found_in": "loc-threshold-nave"
+ },
+ {
+  "id": "book-thornwick-gate-ledger",
+  "title": "Gate Ledger, Second Watch",
+  "author": "Gate-Clerk Pell",
+  "act": 1,
+  "text": "Gate ledger, second watch, eighth year of the bailiff's audit. Admitted through the north postern: eleven ford-refugees, six bearing parish tokens, five held at the tollhouse until a sponsor is named. Turned back: two drovers without mint stamps and one peddler carrying unsealed salt. Tolls collected this watch: four silver pence and nine copper, with one clipped coin set aside for inspection. Remitted to the tollhouse chest: four pence and nine copper. By my hand, Gate-Clerk Pell. In a second ink: the chest holds two pence less than this ledger claims. The missing remittance is entered nowhere, and no one will say who carried the key at compline.",
+  "found_in": "town-thornwick"
  }
 ]
