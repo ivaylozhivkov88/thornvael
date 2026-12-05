@@ -1,4 +1,4 @@
-import type { CampaignNode } from './campaign';
+import { nodeForZone, type Campaign, type CampaignNode } from './campaign';
 import { bakeBlocked, type MapObject } from './map';
 import { type MapDoc, rleDecode } from './mapdoc';
 
@@ -140,4 +140,71 @@ function nearestWalkable(doc: MapDoc, zone: WorldZone, startX: number, startY: n
 /** Zone ids in a world that have a monster group (the campaign mission zones). */
 export function missionZoneIds(doc: MapDoc): string[] {
   return (doc.zones ?? []).filter((z) => z.group !== 0).map((z) => z.id);
+}
+
+/**
+ * One unit as zone clearance sees it. `x`/`y` are the unit's *spawn* tile: a foe stays part of the
+ * zone it was placed in even while it chases the hero across a border. `hidden` marks phased-out
+ * (dormant) units, which are not part of the live garrison yet.
+ */
+export interface ZoneFoe {
+  x: number;
+  y: number;
+  team?: number;
+  alive: boolean;
+  hidden?: boolean;
+}
+
+/** Spawn tile inside the zone rectangle. */
+export const tileInZone = (zone: WorldZone, x: number, y: number): boolean =>
+  x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h;
+
+/** The visible hostile units a zone owns, dead or alive (dead ones still count, so a wipe reads as cleared). */
+export function zoneGarrison(zone: WorldZone, foes: readonly ZoneFoe[]): ZoneFoe[] {
+  return foes.filter((f) => (f.team ?? 1) === 1 && !f.hidden && tileInZone(zone, f.x, f.y));
+}
+
+/**
+ * Zones whose garrison is present and fully dead. A zone only clears when it *had* visible foes:
+ * an unexplored zone (every unit still dormant) or the town never counts as cleared.
+ */
+export function clearedZoneIds(
+  zones: readonly WorldZone[],
+  foes: readonly ZoneFoe[],
+): string[] {
+  const cleared: string[] = [];
+  for (const zone of zones) {
+    if (!zone.group) continue;
+    const garrison = zoneGarrison(zone, foes);
+    if (garrison.length > 0 && garrison.every((f) => !f.alive)) cleared.push(zone.id);
+  }
+  return cleared;
+}
+
+/**
+ * Mission nodes whose every zone in the world has been cleared. Act I's opening node owns six
+ * zones (`m01-outskirts` … `m01-warcamp`); m02–m11 own one each. A node completes only after its
+ * *last* zone falls, which is what opens the next node.
+ */
+export function clearedNodeIds(
+  campaign: Campaign,
+  zones: readonly WorldZone[],
+  cleared: readonly string[],
+): string[] {
+  const done = new Set(cleared);
+  const zonesByNode = new Map<string, string[]>();
+  for (const zone of zones) {
+    if (!zone.group) continue;
+    const node = nodeForZone(campaign, zone.id);
+    if (!node) continue;
+    const ids = zonesByNode.get(node.id) ?? [];
+    ids.push(zone.id);
+    zonesByNode.set(node.id, ids);
+  }
+  return campaign.nodes
+    .filter((n) => {
+      const ids = zonesByNode.get(n.id);
+      return Boolean(ids?.length) && ids!.every((id) => done.has(id));
+    })
+    .map((n) => n.id);
 }

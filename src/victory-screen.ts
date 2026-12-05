@@ -14,6 +14,8 @@ export interface VictoryScreenContext {
   sim: Sim;
   campaign: Campaign | null;
   campaignId: string | null;
+  /** The node the result really belongs to (the zone under the hero on a stitched act world). */
+  resolvedNodeId?: string | null;
   crec: CampaignRecord | null;
   army: () => [number, number];
   onClearOutcomeForFreeRoam: () => void;
@@ -39,7 +41,10 @@ function getVictoryModal(): HTMLElement {
 
 export function showVictoryScreen(ctx: VictoryScreenContext, winText?: string): void {
   const { sim, campaign, campaignId, crec, army } = ctx;
-  const currentNode: CampaignNode | null = campaign && campaignId ? nodeOf(campaign, campaignId) : null;
+  // On a stitched act world the page keeps the launch id (m01) while the hero walks every zone;
+  // the resolved node is the one the win belongs to, so the copy and the transition match it.
+  const resultNodeId = ctx.resolvedNodeId ?? campaignId;
+  const currentNode: CampaignNode | null = campaign && resultNodeId ? nodeOf(campaign, resultNodeId) : null;
   const copy = victoryCopy(currentNode);
   const modal = getVictoryModal();
   modal.replaceChildren();
@@ -180,7 +185,7 @@ export function showVictoryScreen(ctx: VictoryScreenContext, winText?: string): 
   const actionsBar = document.createElement('div');
   actionsBar.className = 'victory-actions-bar';
 
-  const hasEndingCutscene = Boolean(campaignId && endingForCompletedNode(campaignId));  if (hasEndingCutscene && readPreferences().music) {
+  const hasEndingCutscene = Boolean(resultNodeId && endingForCompletedNode(resultNodeId));  if (hasEndingCutscene && readPreferences().music) {
     if (campaignId === 'm45-crown-of-order') playEndingMusic('crown');
     else if (campaignId === 'm46-ember-reckoning') playEndingMusic('ember');
   }

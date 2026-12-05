@@ -86,7 +86,7 @@ import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { type CampaignRecord } from "./flow";
 import { ensureConnectedWorldExits } from "./connected-world";
-import { spawnTileForNode } from "./world-zones";
+import { clearedNodeIds, clearedZoneIds, spawnTileForNode, type ZoneFoe } from "./world-zones";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
@@ -3879,6 +3879,13 @@ function victoryCtx(): VictoryScreenContext {
     sim,
     campaign,
     campaignId,
+    resolvedNodeId: (() => {
+      const zoneId = currentZoneId();
+      const zoneNode = campaign && zoneId ? nodeForZone(campaign, zoneId) : null;
+      return zoneNode && crec?.progress.unlocked.includes(zoneNode.id)
+        ? zoneNode.id
+        : campaignId;
+    })(),
     crec,
     army,
     onClearOutcomeForFreeRoam: () => {
@@ -4784,37 +4791,55 @@ function questKills(): void {
   syncClearedZones();
 }
 /**
- * Campaign nodes whose connected-world zone has no living foe left. The world map is one
- * continuous mission, so this is what "the mission that was won" means for m01..m11.
+ * The stitched world's units as zone clearance sees them: spawn tile, team, whether the unit is
+ * still standing and whether it is phased out (dormant, not part of the live garrison yet).
  */
-function clearedWorldNodes(): string[] {
+function worldFoes(): ZoneFoe[] {
+  const doc = loadedMission?.doc;
+  if (!doc) return [];
+  return doc.units.map((u, i) => ({
+    x: u.x,
+    y: u.y,
+    team: u.team,
+    alive: i < sim.count && sim.cb.hp[i] > 0,
+    // A unit the sim never created (and a dormant one) is not part of the live garrison.
+    hidden: i >= sim.count || sim.hidden[i] === 1,
+  }));
+}
+
+/** Campaign nodes whose connected-world zone has no living foe left. */
+function clearedWorldNodes(zonesWithFoes: readonly string[]): string[] {
   const doc = loadedMission?.doc;
   if (!campaign || !doc?.zones?.length) return [];
-  const out: string[] = [];
-  for (const zone of doc.zones) {
-    if (!zone.group) continue;
-    const node = nodeForZone(campaign, zone.id);
-    if (!node) continue;
-    let foes = 0;
-    let standing = 0;
-    for (let i = 0; i < doc.units.length && i < sim.count; i++) {
-      const u = doc.units[i];
-      if (u.group !== zone.group || u.team === 0) continue;
-      foes++;
-      if (sim.cb.hp[i] > 0) standing++;
-    }
-    if (foes > 0 && standing === 0) out.push(node.id);
-  }
-  return out;
+  return clearedNodeIds(campaign, doc.zones, zonesWithFoes);
 }
+
+let zoneSeeded = false;
+const announcedZones = new Set<string>();
 
 /** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
 function syncClearedZones(): void {
-  if (!campaign || !crec || !loadedMission?.doc.zones?.length || outcome)
-    return;
-  const cleared = clearedWorldNodes();
-  if (cleared.length === 0) return;
-  const res = completeClearedZones(campaign, crec.progress, cleared);
+  const doc = loadedMission?.doc;
+  if (!campaign || !crec || !doc?.zones?.length || outcome) return;
+  const cleared = clearedZoneIds(doc.zones, worldFoes());
+  // A loaded save starts with its already-cleared zones; only announce what falls during this run.
+  if (!zoneSeeded) {
+    zoneSeeded = true;
+    for (const id of cleared) announcedZones.add(id);
+  }
+  for (const id of cleared) {
+    if (announcedZones.has(id)) continue;
+    announcedZones.add(id);
+    const zone = doc.zones.find((z) => z.id === id);
+    const name = zone?.name ?? id;
+    toast(`Zone cleared: ${name}`);
+    if (telemetry.enabled) {
+      telemetry.event("zone_clear", { zone: id, detail: name });
+    }
+  }
+  const nodes = clearedWorldNodes(cleared);
+  if (nodes.length === 0) return;
+  const res = completeClearedZones(campaign, crec.progress, nodes);
   if (!res.changed) return;
   crec.progress = res.progress;
   if (crec.carry) crec.carry.progress = res.progress;
@@ -5015,6 +5040,21 @@ function frame(): void {
       Math.floor(sim.y[0] / FP),
     );
     if (arrival) showZoneBanner(arrival);
+    // The record's `node` is what Save & Exit, the hub and a result screen read. On the continuous
+    // world it must follow the zone the hero stands in, not stay on the node the page launched with.
+    if (campaign && crec && !outcome) {
+      const zoneId = currentZoneId();
+      const zoneNode = zoneId ? nodeForZone(campaign, zoneId) : null;
+      if (
+        zoneNode &&
+        crec.progress.unlocked.includes(zoneNode.id) &&
+        crec.progress.node !== zoneNode.id
+      ) {
+        crec.progress.node = zoneNode.id;
+        if (crec.carry) crec.carry.progress = crec.progress;
+        void saveRecord();
+      }
+    }
     if (
       !manualQuestGoal &&
       loadedMission?.doc.zones &&

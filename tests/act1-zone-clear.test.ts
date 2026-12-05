@@ -1,0 +1,234 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  ACT1_CLEARED_FLAG,
+  actMissionNodes,
+  actProgress,
+  completeClearedZones,
+  parseCampaign,
+} from '../src/campaign';
+import { afterMission, newRecord, saveAndExitRecord, type CampaignRecord } from '../src/flow';
+import { clearedNodeIds, clearedZoneIds, tileInZone, type ZoneFoe } from '../src/world-zones';
+
+/**
+ * A-06 / A-07: Act I is one continuous world, so a mission is won zone by zone. A zone is cleared
+ * when its garrison is dead; the node completes only after its *last* zone falls. The finale (m11,
+ * Morvessa) raises `act1-cleared` and opens Act II. Nothing of this may fire on a defeat or a leave.
+ */
+
+const campaign = parseCampaign(
+  JSON.parse(readFileSync(new URL('../public/data/campaign.json', import.meta.url), 'utf8')),
+);
+
+interface WorldZone {
+  id: string;
+  name: string;
+  group: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const world = JSON.parse(
+  readFileSync(new URL('../src/worlds/act1-world.map.json', import.meta.url), 'utf8'),
+) as {
+  zones: WorldZone[];
+  units: { x: number; y: number; team: number; group?: number; dormant?: boolean; family?: string }[];
+};
+
+const zones = world.zones;
+const zoneOf = (id: string): WorldZone => {
+  const z = zones.find((v) => v.id === id);
+  if (!z) throw new Error(`act1-world has no zone ${id}`);
+  return z;
+};
+
+/** Every unit as the live world would hold it: dormant ones are phased out until their group is revealed. */
+function worldFoes(): ZoneFoe[] {
+  return world.units.map((u) => ({
+    x: u.x,
+    y: u.y,
+    team: u.team,
+    alive: true,
+    hidden: Boolean(u.dormant),
+  }));
+}
+
+/** `phaseInGroup`: entering a zone reveals its garrison group. */
+function reveal(foes: ZoneFoe[], zoneId: string): void {
+  const group = zoneOf(zoneId).group;
+  world.units.forEach((u, i) => {
+    if (u.group === group) foes[i].hidden = false;
+  });
+}
+
+/** Kills every hostile standing in the zone rectangle (spawn tile membership, like the runtime). */
+function wipe(foes: ZoneFoe[], zoneId: string): void {
+  const zone = zoneOf(zoneId);
+  world.units.forEach((u, i) => {
+    if (u.team !== 0 && tileInZone(zone, u.x, u.y)) foes[i].alive = false;
+  });
+}
+
+/** Clears a zone the way the runtime sees it: phase its group in, then kill the garrison. */
+function clearZone(foes: ZoneFoe[], zoneId: string): void {
+  reveal(foes, zoneId);
+  wipe(foes, zoneId);
+}
+
+/** Applies whatever nodes are fully cleared to a real record (the main.ts sync path, pure part). */
+function applyCleared(rec: CampaignRecord, foes: ZoneFoe[]): CampaignRecord {
+  const cleared = clearedZoneIds(zones, foes);
+  const nodes = clearedNodeIds(campaign, zones, cleared);
+  const res = completeClearedZones(campaign, rec.progress, nodes);
+  return res.changed ? { ...rec, progress: res.progress } : rec;
+}
+
+const m01Zones = zones.filter((z) => z.id.startsWith('m01-')).map((z) => z.id);
+const last = { text: '', up: 3, size: 4, gold: 0 };
+const hero = { cls: 0, female: false };
+
+describe('A-06 zone clearance works per zone, not per world', () => {
+  it('clears the zone whose garrison died, and nothing else', () => {
+    const foes = worldFoes();
+    reveal(foes, 'm01-outskirts');
+    wipe(foes, 'm01-outskirts');
+
+    const cleared = clearedZoneIds(zones, foes);
+    expect(cleared).toEqual(['m01-outskirts']);
+    // The rest of the world — and even the other five m01 zones — are untouched.
+    expect(clearedNodeIds(campaign, zones, cleared)).toEqual([]);
+
+    const rec = applyCleared(newRecord(campaign, hero, 1), foes);
+    expect(rec.progress.completed).toEqual([]);
+    expect(actProgress(campaign, rec.progress, 1)).toEqual({ done: 0, total: 11 });
+    expect(rec.progress.unlocked).not.toContain('m02-whispers-in-the-fen');
+  });
+
+  it('does not clear an unexplored zone whose garrison is still phased out', () => {
+    const foes = worldFoes();
+    // Nothing revealed: no zone has a live garrison yet, so no zone reads as cleared.
+    expect(clearedZoneIds(zones, foes)).toEqual([]);
+    // The town never counts as a mission zone.
+    expect(zones.find((z) => z.id === 'town')?.group).toBe(0);
+  });
+
+  it('completes m01 only after its sixth and last zone falls, then opens m02', () => {
+    let rec = newRecord(campaign, hero, 1);
+    const foes = worldFoes();
+
+    for (const zoneId of m01Zones.slice(0, -1)) {
+      clearZone(foes, zoneId);
+      rec = applyCleared(rec, foes);
+      expect(rec.progress.completed, `after ${zoneId}`).toEqual([]);
+      expect(rec.progress.unlocked).not.toContain('m02-whispers-in-the-fen');
+    }
+
+    clearZone(foes, m01Zones[m01Zones.length - 1]);
+    rec = applyCleared(rec, foes);
+    expect(rec.progress.completed).toEqual(['m01-blood-at-the-ford']);
+    expect(rec.progress.unlocked).toContain('m02-whispers-in-the-fen');
+  });
+
+  it('opens the next mission as soon as the previous mission node completes', () => {
+    let rec = newRecord(campaign, hero, 1);
+    const foes = worldFoes();
+    for (const zoneId of m01Zones) clearZone(foes, zoneId);
+    rec = applyCleared(rec, foes);
+
+    expect(rec.progress.unlocked).toContain('m02-whispers-in-the-fen');
+    clearZone(foes, 'm02');
+    rec = applyCleared(rec, foes);
+    expect(rec.progress.completed).toContain('m02-whispers-in-the-fen');
+    expect(rec.progress.unlocked).toContain('m03-nightfall-at-ravenwatch');
+  });
+
+  it('holds a cleared zone until the campaign chain opens its node', () => {
+    const foes = worldFoes();
+    clearZone(foes, 'm05');
+    const cleared = clearedZoneIds(zones, foes);
+    expect(cleared).toContain('m05');
+    const rec = applyCleared(newRecord(campaign, hero, 1), foes);
+    expect(rec.progress.completed).toEqual([]);
+  });
+});
+
+describe('A-07 the m11 finale raises act1-cleared only when Morvessa falls', () => {
+  const act1 = actMissionNodes(campaign, 1);
+
+  /** Wins m01–m10 through the zone path, revealing and wiping each mission zone in order. */
+  function clearThroughM10(): { rec: CampaignRecord; foes: ZoneFoe[] } {
+    let rec = newRecord(campaign, hero, 1);
+    const foes = worldFoes();
+    for (const node of act1.slice(0, 10)) {
+      const nodeZones = zones.filter((z) => z.group !== 0 && z.id.startsWith(node.id.slice(0, 3)));
+      for (const zone of nodeZones) clearZone(foes, zone.id);
+      rec = applyCleared(rec, foes);
+      expect(rec.progress.completed, node.id).toContain(node.id);
+    }
+    return { rec, foes };
+  }
+
+  it('m11 does not clear while Morvessa still stands', () => {
+    const { rec, foes } = clearThroughM10();
+    expect(rec.progress.unlocked).toContain('m11-ashbrook-retreat');
+    expect(rec.progress.flags?.[ACT1_CLEARED_FLAG]).toBeUndefined();
+
+    reveal(foes, 'm11');
+    wipe(foes, 'm11');
+    const morvessa = world.units.findIndex((u) => u.group === 1017 && u.family === 'morvessa');
+    expect(morvessa).toBeGreaterThanOrEqual(0);
+    foes[morvessa].alive = true; // the Widow survives her escort
+
+    expect(clearedZoneIds(zones, foes)).not.toContain('m11');
+    const stillOpen = applyCleared(rec, foes);
+    expect(stillOpen.progress.completed).not.toContain('m11-ashbrook-retreat');
+    expect(stillOpen.progress.flags?.[ACT1_CLEARED_FLAG]).toBeUndefined();
+    expect(stillOpen.progress.unlocked).not.toContain('m12-redmarsh-border');
+    expect(stillOpen.progress.unlocked).not.toContain('town-redmarsh');
+  });
+
+  it('killing Morvessa clears m11, raises act1-cleared and opens Act II', () => {
+    const { rec, foes } = clearThroughM10();
+    reveal(foes, 'm11');
+    wipe(foes, 'm11');
+
+    const won = applyCleared(rec, foes);
+    expect(won.progress.completed).toContain('m11-ashbrook-retreat');
+    expect(actProgress(campaign, won.progress, 1)).toEqual({ done: 11, total: 11 });
+    expect(won.progress.flags?.[ACT1_CLEARED_FLAG]).toBe(true);
+    expect(won.progress.unlocked).toContain('m12-redmarsh-border');
+    expect(won.progress.unlocked).toContain('town-redmarsh');
+  });
+
+  it('the victory result path records m11 for the same record', () => {
+    const { rec, foes } = clearThroughM10();
+    reveal(foes, 'm11');
+    wipe(foes, 'm11');
+    const zoneCleared = applyCleared(rec, foes);
+    const after = afterMission(campaign, zoneCleared, 'm11-ashbrook-retreat', true, null, last);
+    expect(after.progress.completed.filter((id) => id === 'm11-ashbrook-retreat')).toHaveLength(1);
+    expect(after.progress.flags?.[ACT1_CLEARED_FLAG]).toBe(true);
+    expect(after.progress.unlocked).toContain('m12-redmarsh-border');
+  });
+
+  it('a premature defeat or a Save & Exit never raises act1-cleared', () => {
+    const { rec, foes } = clearThroughM10();
+    reveal(foes, 'm11');
+    wipe(foes, 'm11');
+    const morvessa = world.units.findIndex((u) => u.group === 1017 && u.family === 'morvessa');
+    foes[morvessa].alive = true;
+
+    // The hero dies in m11: afterMission(false) keeps the record untouched.
+    const lost = afterMission(campaign, rec, 'm11-ashbrook-retreat', false, null, last);
+    expect(lost.progress.completed).not.toContain('m11-ashbrook-retreat');
+    expect(lost.progress.flags?.[ACT1_CLEARED_FLAG]).toBeUndefined();
+
+    // Save & Exit from m11 goes to town with the same completed list.
+    const exited = saveAndExitRecord(campaign, rec, null);
+    expect(exited.progress.completed).not.toContain('m11-ashbrook-retreat');
+    expect(exited.progress.flags?.[ACT1_CLEARED_FLAG]).toBeUndefined();
+    expect(exited.progress.unlocked).not.toContain('m12-redmarsh-border');
+  });
+});

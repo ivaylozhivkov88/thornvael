@@ -1,4 +1,4 @@
-import { actOf, nodeOf, resolvedMissionNode, townNodeForAct, townSeed, type Campaign } from './campaign';
+import { ACT1_CLEARED_FLAG, actOf, nodeOf, resolvedMissionNode, townNodeForAct, townSeed, type Campaign } from './campaign';
 import { writeRecord } from './campaignstore';
 import { extractCarryover } from './carryover';
 import { ascendCharacterToNewGamePlus, type Character } from './characters';
@@ -314,7 +314,16 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     ctx.suppressAutosave?.();
     await persistRecord(crec);
     await deleteSave(AUTO).catch(() => undefined);
-    if (canGoTown && townNode) {
+    // The Act I finale hands the player back to the hub, which now shows Act II (G7) instead of
+    // dropping them into Thornwick with no sign of what just changed.
+    const act1Finale =
+      win &&
+      actOf(currentNode) === 1 &&
+      finishedNodeId.startsWith('m11') &&
+      crec.progress.flags?.[ACT1_CLEARED_FLAG] === true;
+    if (act1Finale) {
+      location.assign('./?menu=hub');
+    } else if (canGoTown && townNode) {
       location.assign(withCharParam(nodeUrl(townNode)));
     } else {
       location.assign('./?menu=map');
