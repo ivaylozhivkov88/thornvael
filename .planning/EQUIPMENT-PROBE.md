@@ -4,10 +4,11 @@ A throwaway visual test, not a shipped system. It answers one question: **if we 
 Quaternius armour and weapons onto the existing Mixamo knight, does it hold up at sprite
 size?** Everything below is measured from the renders next to this file.
 
-- Sheets: [`contact.png`](probe-outfits/contact.png) (8 variants × 4 turns, 192 px tiles),
-  [`scale.png`](probe-outfits/scale.png) (helmet3 at 192 / 96 / 48 px), individual frames
-  `probe-outfits/variant-<name>-<view>.png`, raw numbers in
-  `probe-outfits/probe-manifest.json`.
+- Sheets: `C:\Users\SD\AppData\Local\Temp\opencode\outfit-probe\contact.png` (8 variants × 4 turns, 192 px tiles),
+  `scale.png` (helmet3 at 192 / 96 / 48 px), individual frames
+  `variant-<name>-<view>.png`, raw numbers in
+  `probe-manifest.json`. (Kept out of the repo: probe output, not shipped art — `check:repo`
+  requires a provenance entry for every tracked image.)
 - Renderer: `tools/probe-outfits.py` (new, this branch), sheet builder `tools/probe-sheet.py`.
 - Settings: Blender 5.2 EEVEE, 96 px cell rendered at 2x (192 px), 20 samples,
   sun 5.2 / rim 3.2 / ambient 0.36, 30° elevation, idle frame 1, ground-anchored at 0.85×cell.
