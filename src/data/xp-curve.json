@@ -1,0 +1,6 @@
+{
+  "_comment": "XP needed to go from level N to N+1 (index 0 = level 1). Levels 2-5 are tuned ~20% cheaper than the 100*l^1.8 formula so Act I reaches L4 inside the first three zones; the saved XP is added back at level 6->7, so the cumulative totals for level 7, 8 and 9 (and every level >= 11, via the formula) are unchanged and the Act I XP budget still holds.",
+  "levels": [80, 278, 578, 970, 1811, 2991, 3320, 4222, 5219, 6309],
+  "base": 100,
+  "exponent": 1.8
+}
