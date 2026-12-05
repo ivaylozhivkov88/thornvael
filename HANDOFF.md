@@ -74,6 +74,9 @@ Detailed in [.planning/MASTER-CAMPAIGN-ACTS-HARMONIZATION-PLAN.md](file:///d:/RO
 - **Git Protocol**: Clean commits, rebase before push, no `git add -A`.
 
 ## Incoming Tasks
+- [ ] 2026-12-05 · **Run 7 playtest** — след сливането на A-10/A-11 и A-13: трябва да минат G1 (куестове) и G2 (зони) с новите фиксове; G3 = m11/Morvessa. · high
+- [ ] 2026-12-05 · **A-12 `fps_stall`** — run 6: 36 замръзвания, макс 567 ms (`.planning/PLAYTEST-RUN6.md` D9). · high
+- [ ] 2026-12-05 · **D4/D5/D6 от run 6** — сляпо петно в `m01-ford` (~9 мин), наемане (`merc_hired` = 0) и продажба (`shop_sell` = 0) в бота. · medium
 - [ ] 2026-12-04 · **Стартов комплект (ново правило от потребителя):** при нов герой винаги 0 злато, само оръжие (обикновено, произволно за класа), 3 Health + 3 Mana отвари, без други предмети — за всеки клас и пол, независимо от трудността. Днес `src/sim/hero.ts:466-492` дава фиксирано оръжие + броня + отвари според трудността. Задача B1-10 в `.planning/ATOMIC-TASKS.md`. · high
 - [x] 2026-11-25 · Minimap showed sleeping (hidden) enemies; zones wake dynamically (tested: tsc clean, act1-world wake test). · high
 - [x] 2026-11-25 · Hero/mage/archer sprites face movement direction (verified atlas directions, check:atlases; unpublished). · high
@@ -293,3 +296,9 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 **Нови gate тестове:** `quest-content-gate` (demand ≤ supply), `audio-cues`, `voice-coverage`, `act1-xp`, `act1-progress`, `act2-unlock`, `campaign-deeds`, `cutscene-scripts`, `town-dialogue-nodes`, `act1-epilogue`, `redmarsh-town-npcs`.
 **Забележка:** при паралелни пълни suite-ове тежките map тестове понякога таймаутват (натоварване, не дефект) — пускай ги сами за потвърждение.
 **Следва:** реален playthrough на Акт 1, после C-25 и етапи C/D. `src/render.ts` (сенки стъпка 2) остава с изрично одобрение.
+
+## Handoff 2026-12-05 — Акт I затваряне, ден 2 (mobile HUD + run 6 + 6 задачи)
+**Днес в `main`:** U-01…U-04 (ботът вече не зацикля в `travel`, връща се в изчистени зони за брой), A-01/A-02/A-05/A-06/A-07 (кампания), бот с пълния kit (`ce32c93`), отряд max **1** наемник + self-heal на стари сейвове (`0499443`), телефонен HUD по модела на Wild Rift (`a5f931d`, `0b0eb25`, `9e54596` — покритие на екрана 68% → 17.6%), куест вериги `unlocks_after` + градски флагове в m03 barks (`8680e28`), ескорт с 12 плочки / 8 s грация и пълна телеметрия (`b100b7e`), Run 6 P0 фиксове (`4fc4268`).
+**Run 6 (45 мин, скриптов playtest):** G5 транзит PASS (10%), 0 смъртни случая, 0 конзолни грешки, 48 умения; G1/G2/G3 FAIL — причината бяха три дефекта, сега поправени в играта: убийства отпреди приемане се броят в куеста; `zone_clear` не горя, защото гарнизонът на зоната включваше чужди юнити; шоп панелът не се затваряше (54% от run-а замразен).
+**Документи:** `.planning/PLAYTEST-RUN6.md`, `.planning/RUN6-FIXES.md`, `.planning/A03-A14-RESULT.md`, `.planning/A04-U03-RESULT.md`, `.planning/A10-A11-RESULT.md`, `.planning/A13-RESULT.md`, редът в `.planning/MASTER-QUEUE.md`.
+**Капан:** агент, който инсталира липсващи пакети в споделения `node_modules`, трие `.bin` шимовете → `npx vitest` не се намира; лек фикс е `npm rebuild`.
