@@ -2976,7 +2976,7 @@
     "id": "dlg-fenwick-quest-before",
     "npc": "npc-fenwick-ferryman",
     "node": "quest_before",
-    "text": "'The river keeps what it takes. If you find a dry crossing, I will mark it on the ledger myself.'",
+    "text": "'The ferry is seized for the audit, and the north postern closes at second bell. Mother Tilda and her ford-folk cleared the gate steps with the rest of us. See them past the stakes and I will owe you a crossing.'",
     "choices": [
       {
         "label": "Accept the task.",
@@ -2987,25 +2987,29 @@
         "label": "Ask about something else first.",
         "next": "dlg-fenwick-greeting-neutral"
       }
-    ]
+    ],
+    "quest_id": "sq61-see-them-past-the-stakes",
+    "quest_state": "before"
   },
   {
     "id": "dlg-fenwick-quest-during",
     "npc": "npc-fenwick-ferryman",
     "node": "quest_during",
-    "text": "'The river keeps what it takes. If you find a dry crossing, I will mark it on the ledger myself.'",
+    "text": "'Second bell is not a suggestion. Walk them to the weir waypoint and see the postern shut behind them—my punt stays chained to the audit pier until the clerk says otherwise.'",
     "choices": [
       {
         "label": "Return to the field.",
         "next": "end"
       }
-    ]
+    ],
+    "quest_id": "sq61-see-them-past-the-stakes",
+    "quest_state": "during"
   },
   {
     "id": "dlg-fenwick-quest-after",
     "npc": "npc-fenwick-ferryman",
     "node": "quest_after",
-    "text": "'The river keeps what it takes. If you find a dry crossing, I will mark it on the ledger myself.'",
+    "text": "'Past the stakes and none lost to the fence-lines. The next crossing is yours, and the toll-keeper can argue with the weir about it.'",
     "choices": [
       {
         "label": "Ask about another matter.",
@@ -3015,7 +3019,9 @@
         "label": "Farewell.",
         "next": "end"
       }
-    ]
+    ],
+    "quest_id": "sq61-see-them-past-the-stakes",
+    "quest_state": "after"
   },
   {
     "id": "dlg-marlow-greeting-low",
@@ -3843,6 +3849,305 @@
     "node": "greeting",
     "text": "Archivist Orla presses a brass paperweight onto a scorched survey scroll. 'Three First-Empire seals anchor the caldera floor. Break them in order, or the ridge collapses.'",
     "choices": [
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-entry-act-1-2",
+    "npc": "field-border-peddler",
+    "node": "entry_act_1_2",
+    "text": "Peddler Merrin sits on his wicker pack beside the north postern, counting nine coppers into three piles and scowling at all of them. 'The clerk kept my salt for the audit. The hounds kept the rest. Two pence short, he says, as if I ate them.'",
+    "choices": [
+      {
+        "label": "Ask about the tollhouse strongbox.",
+        "next": "dlg-peddler-greeting-neutral"
+      },
+      {
+        "label": "Leave him to his counting.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-greeting-neutral",
+    "npc": "field-border-peddler",
+    "node": "greeting_neutral",
+    "requires_reputation": "neutral",
+    "text": "Merrin taps a split lid-board against his knee. 'Four pence and nine copper went into that chest. Four and seven came out. I sold salt, not arithmetic.'",
+    "choices": [
+      {
+        "label": "Ask what the hounds scattered.",
+        "next": "dlg-peddler-topic-hounds"
+      },
+      {
+        "label": "Ask why the salt was seized.",
+        "next": "dlg-peddler-topic-salt"
+      },
+      {
+        "label": "Ask about current work.",
+        "next": "dlg-peddler-quest-before"
+      },
+      {
+        "label": "Step away.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-topic-hounds",
+    "npc": "field-border-peddler",
+    "node": "topic_hounds",
+    "text": "'Briar hounds came through the tollhouse door like they had a warrant. My strongbox broke on the step and the pack swallowed whatever rolled. They say the same pack still holds the outer road.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-peddler-greeting-neutral"
+      },
+      {
+        "label": "Take your leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-topic-salt",
+    "npc": "field-border-peddler",
+    "node": "topic_salt",
+    "text": "'Unsealed salt, the gate ledger says. Unsealed because the seal was in the strongbox the hounds broke. The bailiff's audit does not much care for the order of things.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-peddler-greeting-neutral"
+      },
+      {
+        "label": "Take your leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-quest-before",
+    "npc": "field-border-peddler",
+    "node": "quest_before",
+    "quest_id": "sq59-two-pence-short",
+    "quest_state": "before",
+    "text": "'Six of those hounds still run the outer road. Put them down and bring back whatever coin they swallowed. The clerk says the chest is two pence short, and I would rather it was not my neck that squares it.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_peddler_quest_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-peddler-greeting-neutral"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-quest-during",
+    "npc": "field-border-peddler",
+    "node": "quest_during",
+    "quest_id": "sq59-two-pence-short",
+    "quest_state": "during",
+    "text": "'The pack dens in the willow sink and the burned granary. Six hounds, and mind the one with the split ear—it took my thumb-nail and the toll stamp both.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peddler-quest-after",
+    "npc": "field-border-peddler",
+    "node": "quest_after",
+    "quest_id": "sq59-two-pence-short",
+    "quest_state": "after",
+    "text": "'Two pence, counted twice, and not a copper more. Whether the chest sees it or the ford-folk see it, the ledger will say it was settled by your hand.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-peddler-greeting-neutral"
+      },
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-entry-act-1-2",
+    "npc": "field-ravenwatch-runner",
+    "node": "entry_act_1_2",
+    "text": "Runner Talia stands at the muster post with a dispatch tube she has not dared fill. 'Garrick wants every pike re-hafted before the bailiff rides out. Hobb wants ninety gold for the strapping. I have neither the coin nor the courage to go back empty-handed.'",
+    "choices": [
+      {
+        "label": "Ask about the pike order.",
+        "next": "dlg-runner-greeting-neutral"
+      },
+      {
+        "label": "Leave her to the muster.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-greeting-neutral",
+    "npc": "field-ravenwatch-runner",
+    "node": "greeting_neutral",
+    "requires_reputation": "neutral",
+    "text": "Talia shifts her weight off the bandaged calf. 'The muster tally says forty pikes need hafts. The smith's tally says iron does not grow on the weir stones. Both tallies are correct, which is the trouble.'",
+    "choices": [
+      {
+        "label": "Ask about Hobb's price.",
+        "next": "dlg-runner-topic-hobb"
+      },
+      {
+        "label": "Ask about Garrick's order.",
+        "next": "dlg-runner-topic-garrick"
+      },
+      {
+        "label": "Ask about current work.",
+        "next": "dlg-runner-quest-before"
+      },
+      {
+        "label": "Step away.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-topic-hobb",
+    "npc": "field-ravenwatch-runner",
+    "node": "topic_hobb",
+    "text": "'Ninety gold, or the bailiff's stock, or nothing. Hobb says it plain, and he does not say it twice.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-runner-greeting-neutral"
+      },
+      {
+        "label": "Take your leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-topic-garrick",
+    "npc": "field-ravenwatch-runner",
+    "node": "topic_garrick",
+    "text": "'Every pike re-hafted before the bailiff rides out. Garrick counts pikes the way the clerk counts pence—twice, and then again when nobody is looking.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-runner-greeting-neutral"
+      },
+      {
+        "label": "Take your leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-quest-before",
+    "npc": "field-ravenwatch-runner",
+    "node": "quest_before",
+    "quest_id": "sq60-iron-for-the-muster",
+    "quest_state": "before",
+    "text": "'Take the order to Hobb and settle his price. I cannot go back to the muster empty-handed, and I will not be the runner who lost the bailiff's iron.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_runner_quest_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-runner-greeting-neutral"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-quest-during",
+    "npc": "field-ravenwatch-runner",
+    "node": "quest_during",
+    "quest_id": "sq60-iron-for-the-muster",
+    "quest_state": "during",
+    "text": "'Hobb will not move off his ninety. Whatever you promise him, get it in his book before the second bell, or the muster marches with bare shafts.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-runner-quest-after",
+    "npc": "field-ravenwatch-runner",
+    "node": "quest_after",
+    "quest_id": "sq60-iron-for-the-muster",
+    "quest_state": "after",
+    "text": "'The muster has its answer. Garrick will have his pikes, and the bailiff can ride out counting something besides missing bushels.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-runner-greeting-neutral"
+      },
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hobb-muster-before",
+    "npc": "npc-hobb-smith",
+    "node": "quest_before",
+    "quest_id": "sq60-iron-for-the-muster",
+    "quest_state": "before",
+    "text": "'Iron does not grow on the weir stones, and ninety gold buys the strapping Garrick wants. Pay it, break open the bailiff's audit store, or promise me first pick of the next salvage. I am not particular which, so long as it is in my book.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_hobb_muster_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-hobb-greeting-neutral"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hobb-muster-during",
+    "npc": "npc-hobb-smith",
+    "node": "quest_during",
+    "quest_id": "sq60-iron-for-the-muster",
+    "quest_state": "during",
+    "text": "'Garrick's pikes and the bailiff's audit are the same problem wearing two coats. Pick your price and get out of my forge.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hobb-muster-after",
+    "npc": "npc-hobb-smith",
+    "node": "quest_after",
+    "quest_id": "sq60-iron-for-the-muster",
+    "quest_state": "after",
+    "text": "'The strapping is cut and the strapping is paid for, one way or another. Tell the runner the forge keeps its books straight, even when the bailiff does not.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-hobb-greeting-neutral"
+      },
       {
         "label": "Farewell.",
         "next": "end"

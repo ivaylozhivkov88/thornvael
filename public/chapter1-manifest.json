@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292050619,
+ "total": 292077042,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9105,7 +9105,7 @@
   },
   {
    "path": "data/content/ambient-objects.json",
-   "size": 22163
+   "size": 23285
   },
   {
    "path": "data/content/base-items.json",
@@ -9273,7 +9273,7 @@
   },
   {
    "path": "data/content/lore-books.json",
-   "size": 35804
+   "size": 36632
   },
   {
    "path": "data/content/map-locations-2.json",
@@ -9341,11 +9341,11 @@
   },
   {
    "path": "data/content/npc-dialogues.json",
-   "size": 115529
+   "size": 125554
   },
   {
    "path": "data/content/npc-reactions.json",
-   "size": 26613
+   "size": 28170
   },
   {
    "path": "data/content/npcs.json",
@@ -9365,7 +9365,7 @@
   },
   {
    "path": "data/content/quest-specs.json",
-   "size": 22918
+   "size": 23483
   },
   {
    "path": "data/content/random-events.json",
@@ -9377,7 +9377,7 @@
   },
   {
    "path": "data/content/region-flavor.json",
-   "size": 21940
+   "size": 22211
   },
   {
    "path": "data/content/salvage-lines.json",
@@ -9389,7 +9389,7 @@
   },
   {
    "path": "data/content/side-quests-3.json",
-   "size": 44446
+   "size": 54599
   },
   {
    "path": "data/content/side-quests-4.json",
@@ -9429,7 +9429,7 @@
   },
   {
    "path": "data/content/town-barks.json",
-   "size": 27934
+   "size": 29320
   },
   {
    "path": "data/content/tutorial.json",
@@ -9445,7 +9445,7 @@
   },
   {
    "path": "data/content/uniques-3.json",
-   "size": 20618
+   "size": 21134
   },
   {
    "path": "data/content/uniques-act1-chronicle.json",

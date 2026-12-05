@@ -23,8 +23,8 @@ describe('SteppedQuestAdapter (Task 4)', () => {
   const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
   const act1Quests = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter(isAct1Quest);
 
-  it('drives all 10 Act 1 quests to completion via adapter dispatchers', () => {
-    expect(act1Quests).toHaveLength(10);
+  it('drives all 13 Act 1 quests to completion via adapter dispatchers', () => {
+    expect(act1Quests).toHaveLength(13);
 
     for (const q of act1Quests) {
       const adapter = new SteppedQuestAdapter([q]);
@@ -145,6 +145,9 @@ describe('SteppedQuestAdapter Act I offers (B1-09)', () => {
     expect(adapter.talk('npc-marta-alchemist')?.questId).toBe('sq56-green-slag-cullets');
     expect(adapter.talk('npc-hobb-smith')?.questId).toBe('sq57-turnip-ditch-relics');
     expect(adapter.talk('field-ford-tollkeeper')?.questId).toBe('sq58-weir-pike-heads');
+    expect(adapter.talk('field-border-peddler')?.questId).toBe('sq59-two-pence-short');
+    expect(adapter.talk('field-ravenwatch-runner')?.questId).toBe('sq60-iron-for-the-muster');
+    expect(adapter.talk('npc-fenwick-ferryman')?.questId).toBe('sq61-see-them-past-the-stakes');
   });
 });
 

@@ -1439,6 +1439,42 @@
     }
    ],
    "reward_bonus": 22
+  },
+  {
+   "id": "sq59-two-pence-short",
+   "mission": "m01",
+   "objectives": [
+    {
+     "type": "kill_family",
+     "args": {
+      "family": "briar-hound",
+      "count": 6
+     }
+    }
+   ],
+   "reward_bonus": 10
+  },
+  {
+   "id": "sq60-iron-for-the-muster",
+   "mission": "m01",
+   "objectives": [
+    {
+     "type": "win_mission",
+     "args": {}
+    }
+   ],
+   "reward_bonus": 10
+  },
+  {
+   "id": "sq61-see-them-past-the-stakes",
+   "mission": "m01",
+   "objectives": [
+    {
+     "type": "win_mission",
+     "args": {}
+    }
+   ],
+   "reward_bonus": 10
   }
  ]
 }

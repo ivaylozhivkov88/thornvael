@@ -86,8 +86,8 @@ const QUESTS_WITHOUT_DIALOGUE = new Set([
 ]);
 
 describe('Quest content gate — Act I', () => {
-  it('covers all 10 Act I quests', () => {
-    expect(quests).toHaveLength(10);
+  it('covers all 13 Act I quests', () => {
+    expect(quests).toHaveLength(13);
   });
 
   it('every kill step names a monster that exists in the Act I world, with enough of them', () => {

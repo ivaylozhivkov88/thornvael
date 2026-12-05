@@ -1223,5 +1223,304 @@
     },
     "accept_line": "Let the seals hear the old oaths one final time before we force the threshold doors.",
     "complete_line": "The ash holds steady on the obsidian—whatever awaits behind those doors knows we are here."
+  },
+  {
+    "id": "sq59-two-pence-short",
+    "act": 1,
+    "title": "Two Pence Short",
+    "giver": "field-border-peddler",
+    "summary": "Peddler Merrin's salt was seized at the north postern and his strongbox scattered when the briar hounds broke the tollhouse door. The chest came up two pence short, and the bailiff will hang someone for it.",
+    "objectives": [
+      "Put down six briar hounds from the pack that broke the tollhouse door",
+      "Decide what becomes of the peddler's scattered coin"
+    ],
+    "reward": {
+      "xp": 180,
+      "gold": 60,
+      "item": "uniq-tollkeeper-bill"
+    },
+    "accept_line": "Six hounds scattered my strongbox and the gate clerk kept my salt for the audit. Put them down, and whatever coin they swallowed comes back with you.",
+    "complete_line": "Two pence, counted twice. The ledger says four and nine; the chest says four and seven. Whoever held the key at compline had better hope the audit closes clean.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-border-peddler",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-border-peddler"
+        },
+        "journal": "Peddler Merrin wants the briar hounds that broke the tollhouse door put down and his scattered coin recovered.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "briar-hound",
+        "trigger": {
+          "type": "kill_count",
+          "ref": "briar-hound",
+          "requires_step": "step-1"
+        },
+        "journal": "Put down six briar hounds from the pack that broke the tollhouse door.",
+        "next": "step-3",
+        "count": 6
+      },
+      {
+        "id": "step-3",
+        "kind": "choice",
+        "target": "field-border-peddler",
+        "trigger": {
+          "type": "dialogue_choice",
+          "ref": "field-border-peddler",
+          "requires_step": "step-2"
+        },
+        "journal": "Stand over Merrin's scattered purse and decide where the two pence go.",
+        "next": [
+          "step-4a",
+          "step-4b",
+          "step-4c"
+        ],
+        "options": [
+          "Hand the purse to Garrick for the toll chest",
+          "Give it to the ford-refugees on the gate steps",
+          "Keep it"
+        ]
+      },
+      {
+        "id": "step-4a",
+        "kind": "talk",
+        "target": "field-border-peddler",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-border-peddler",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the purse to Garrick; the gate ledger closes two pence to the good and the audit finds nothing to hang.",
+        "next": null,
+        "reward": {
+          "gold": 60,
+          "xp": 180,
+          "item": "uniq-tollkeeper-bill",
+          "flag": "flag_toll_restored"
+        }
+      },
+      {
+        "id": "step-4b",
+        "kind": "talk",
+        "target": "field-border-peddler",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-border-peddler",
+          "requires_step": "step-3"
+        },
+        "journal": "Gave the purse to the ford-refugees the audit cleared off the gate steps, and took no coin for it.",
+        "next": null,
+        "reward": {
+          "gold": 0,
+          "xp": 300,
+          "item": "uniq-tollkeeper-bill",
+          "flag": "flag_refugees_paid"
+        }
+      },
+      {
+        "id": "step-4c",
+        "kind": "talk",
+        "target": "field-border-peddler",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-border-peddler",
+          "requires_step": "step-3"
+        },
+        "journal": "Kept the purse; the tollhouse door stays shut and the bailiff's audit will remember whose hand closed it.",
+        "next": null,
+        "reward": {
+          "gold": 140,
+          "xp": 180,
+          "item": "uniq-tollkeeper-bill",
+          "flag": "flag_toll_kept"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq60-iron-for-the-muster",
+    "act": 1,
+    "title": "Iron for the Muster",
+    "giver": "field-ravenwatch-runner",
+    "summary": "Garrick wants every pike re-hafted before the bailiff rides out. Hobb says iron does not grow on the weir stones, and Runner Talia is caught between the two of them.",
+    "objectives": [
+      "Take Garrick's pike order to Master Hobb",
+      "Settle Hobb's price for the strapping",
+      "Carry the answer back to Runner Talia"
+    ],
+    "reward": {
+      "xp": 200,
+      "gold": 80,
+      "item": "uniq-alder-bridge-pike"
+    },
+    "accept_line": "Garrick wants every pike re-hafted before the bailiff rides out, and Hobb will not hand over an ounce of strapping without a price. I cannot go back to the muster empty-handed.",
+    "complete_line": "The muster has its answer, and the pikes will be re-hafted before the bailiff's outriders reach the gate. Whatever it cost, it is in the ledger now.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-ravenwatch-runner",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ravenwatch-runner"
+        },
+        "journal": "Runner Talia cannot face the muster until Hobb's iron price is settled.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "talk",
+        "target": "npc-hobb-smith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-hobb-smith",
+          "requires_step": "step-1"
+        },
+        "journal": "Took Garrick's pike order to Master Hobb, who named his price for the strapping.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "choice",
+        "target": "npc-hobb-smith",
+        "trigger": {
+          "type": "dialogue_choice",
+          "ref": "npc-hobb-smith",
+          "requires_step": "step-2"
+        },
+        "journal": "Weigh Hobb's price against the bailiff's stock and decide how the muster gets its iron.",
+        "next": [
+          "step-4a",
+          "step-4b",
+          "step-4c"
+        ],
+        "options": [
+          "Pay Hobb his ninety gold",
+          "Break open the bailiff's audit store",
+          "Promise Hobb first pick of the next salvage"
+        ]
+      },
+      {
+        "id": "step-4a",
+        "kind": "talk",
+        "target": "field-ravenwatch-runner",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ravenwatch-runner",
+          "requires_step": "step-3"
+        },
+        "journal": "Paid Hobb his ninety gold; the strapping goes to the muster and his shop prices ease for the rest of the act.",
+        "next": null,
+        "reward": {
+          "gold": 80,
+          "xp": 200,
+          "item": "uniq-alder-bridge-pike",
+          "flag": "flag_hobb_paid"
+        }
+      },
+      {
+        "id": "step-4b",
+        "kind": "talk",
+        "target": "field-ravenwatch-runner",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ravenwatch-runner",
+          "requires_step": "step-3"
+        },
+        "journal": "Broke the bailiff's audit store for the iron; the muster is armed, and the audit will know your face.",
+        "next": null,
+        "reward": {
+          "gold": 80,
+          "xp": 200,
+          "item": "uniq-alder-bridge-pike",
+          "flag": "flag_bailiff_robbed"
+        }
+      },
+      {
+        "id": "step-4c",
+        "kind": "talk",
+        "target": "field-ravenwatch-runner",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ravenwatch-runner",
+          "requires_step": "step-3"
+        },
+        "journal": "Promised Hobb first pick of the next salvage; the muster gets its iron now, and the debt is entered in his book.",
+        "next": null,
+        "reward": {
+          "gold": 80,
+          "xp": 200,
+          "item": "uniq-alder-bridge-pike",
+          "flag": "flag_hobb_favour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq61-see-them-past-the-stakes",
+    "act": 1,
+    "title": "See Them Past the Stakes",
+    "giver": "npc-fenwick-ferryman",
+    "summary": "The ferry is seized for the bailiff's audit, so the ford-refugee family must walk. Fenwick will not leave his punt; he asks you to see Mother Tilda and her people to the weir.",
+    "objectives": [
+      "Take Fenwick's word at the north postern",
+      "Escort Mother Tilda past the stakes to a safe waypoint",
+      "Report back to Fenwick"
+    ],
+    "reward": {
+      "xp": 240,
+      "gold": 70,
+      "flag": "flag_ferry_rights"
+    },
+    "accept_line": "The ferry is seized for the audit and the north postern closes at second bell. Mother Tilda is a fair guide and no soldier. See them past the stakes, and the next crossing is mine to give.",
+    "complete_line": "They are past the stakes and the postern is shut behind them. The next crossing is yours, and I will not trouble you for the toll.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-fenwick-ferryman",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-fenwick-ferryman"
+        },
+        "journal": "Fenwick asks you to see Mother Tilda's ford-refugees past the stakes before the north postern closes.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "escort",
+        "target": "field-ford-herbalist",
+        "trigger": {
+          "type": "escort_safe",
+          "ref": "field-ford-herbalist",
+          "requires_step": "step-1"
+        },
+        "journal": "Brought Mother Tilda and the ford-refugees past the stakes to the weir.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-fenwick-ferryman",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-fenwick-ferryman",
+          "requires_step": "step-2"
+        },
+        "journal": "Reported the ford-refugees safe past the stakes; Fenwick owes you a free crossing.",
+        "next": null,
+        "reward": {
+          "gold": 70,
+          "xp": 240,
+          "flag": "flag_ferry_rights"
+        }
+      }
+    ]
   }
 ]

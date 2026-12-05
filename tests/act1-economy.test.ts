@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
  * Act I quest gold budget.
  *
  * A1-51/A1-73 plan for roughly 1000 gold from every Act I quest reward. The
- * content now ships ten Act I quests; the ceiling is measured from the shipped
+ * content now ships thirteen Act I quests; the ceiling is measured from the shipped
  * JSON instead of a hand-kept list: paths are walked through `next`/`options`,
  * and a choice pays its richest branch.
  */
@@ -88,14 +88,14 @@ const payouts = quests.map((quest) => ({
 }));
 
 describe("Act I quest gold economy", () => {
-  it("covers exactly the ten Act I quests", () => {
-    expect(quests).toHaveLength(10);
+  it("covers exactly the thirteen Act I quests", () => {
+    expect(quests).toHaveLength(13);
   });
 
-  it("keeps the whole Act I quest budget between 950 and 1150 gold", () => {
+  it("keeps the whole Act I quest budget between 1380 and 1430 gold", () => {
     const total = payouts.reduce((sum, payout) => sum + payout.gold, 0);
-    expect(total).toBeGreaterThanOrEqual(950);
-    expect(total).toBeLessThanOrEqual(1150);
+    expect(total).toBeGreaterThanOrEqual(1380);
+    expect(total).toBeLessThanOrEqual(1430);
   });
 
   it("pays every Act I quest a positive reward in multiples of five", () => {

@@ -43,6 +43,9 @@ const ACT1_IDS = [
   'sq56-green-slag-cullets',
   'sq57-turnip-ditch-relics',
   'sq58-weir-pike-heads',
+  'sq59-two-pence-short',
+  'sq60-iron-for-the-muster',
+  'sq61-see-them-past-the-stakes',
 ];
 const ALLOWED_TRIGGERS = new Set(['talk_npc', 'kill_count', 'collect_item', 'escort_safe', 'dialogue_choice']);
 
@@ -71,7 +74,7 @@ describe('Act 1 Quest Steps & Completability', () => {
     ...fieldNpcs.filter((n) => n.act === 1).map((n) => n.id),
   ]);
 
-  it('covers exactly the ten Act 1 quests with 3-6 steps each', () => {
+  it('covers exactly the thirteen Act 1 quests with 3-6 steps each', () => {
     expect(act1Quests.map((q) => q.id).sort()).toEqual(ACT1_IDS);
     for (const q of act1Quests) {
       expect(Array.isArray(q.steps), `${q.id} missing steps[]`).toBe(true);

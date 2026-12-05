@@ -306,7 +306,7 @@ describe('live Holy Grail status helper', () => {
 
     const summary = getGrailSummary(idx.entries, snap);
     expect(summary.discoveredCount).toBeGreaterThanOrEqual(3);
-    expect(summary.tomes.uniques.total).toBe(134);
+    expect(summary.tomes.uniques.total).toBe(135);
     expect(summary.tomes.uniques.discovered).toBe(1);
     expect(summary.tomes.sets.total).toBe(28);
   });
