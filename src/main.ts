@@ -6178,6 +6178,8 @@ if (telemetry.enabled) {
 initMobileHud({
   onOpenMenu: () => togglePauseMenu(),
   onCompactChange: (compact) => {
+    // Phones start with the squad strip folded to one thin row (tap the chip to open).
+    if (compact) squadBar.setCollapsed(true);
     if (compact && missionUi && !missionUi.isObjectivesCollapsed) {
       missionUi.toggleObjectives();
     }
