@@ -194,10 +194,19 @@ const cumXp = (level: number): number => {
 const shippedFormula = (level: number): number =>
   Array.from({ length: level - 1 }, (_, i) => Math.floor(100 * Math.pow(i + 1, 1.8))).reduce((a, b) => a + b, 0);
 
+// Mirrors `zoneGarrison` in `src/world-zones.ts`: a zone owns only the units of its own
+// group, so the dormant tutorial pack sharing m01-outskirts' rectangle is not its garrison.
+// Named elite packs (A-13) carry their own group, so they are optional and never gate a clear.
 const zoneFoes = (id: string) => {
   const z = WORLD.zones.find((v) => v.id === id)!;
   return WORLD.units.filter(
-    (u) => u.team === 1 && u.x >= z.x && u.x < z.x + z.w && u.y >= z.y && u.y < z.y + z.h,
+    (u) =>
+      u.team === 1 &&
+      u.group === z.group &&
+      u.x >= z.x &&
+      u.x < z.x + z.w &&
+      u.y >= z.y &&
+      u.y < z.y + z.h,
   );
 };
 

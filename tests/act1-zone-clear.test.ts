@@ -200,6 +200,34 @@ describe('run 6 D3: a zone clears on its own garrison, not on foreign packs shar
   });
 });
 
+describe('A-13 elite packs are optional: they never gate a zone clear', () => {
+  const eliteZones = ['m01-outskirts', 'm01-willows', 'm01-ford', 'm01-granary'];
+
+  it.each(eliteZones)('%s: the named elite pack carries its own group', (zoneId) => {
+    const zone = zoneOf(zoneId);
+    const elitePack = world.units.filter(
+      (u) =>
+        u.team === 1 &&
+        tileInZone(zone, u.x, u.y) &&
+        u.group !== undefined &&
+        u.group !== zone.group &&
+        u.group !== 2,
+    );
+    expect(elitePack).toHaveLength(4);
+    expect(new Set(elitePack.map((u) => u.group)).size).toBe(1);
+  });
+
+  it.each(eliteZones)('%s clears with the elite pack still alive', (zoneId) => {
+    const foes = worldFoes();
+    const zone = zoneOf(zoneId);
+    reveal(foes, zoneId);
+    world.units.forEach((u, i) => {
+      if (u.team !== 0 && tileInZone(zone, u.x, u.y) && u.group === zone.group) foes[i].alive = false;
+    });
+    expect(clearedZoneIds([zone], foes)).toEqual([zoneId]);
+  });
+});
+
 describe('A-07 the m11 finale raises act1-cleared only when Morvessa falls', () => {
   const act1 = actMissionNodes(campaign, 1);
 
