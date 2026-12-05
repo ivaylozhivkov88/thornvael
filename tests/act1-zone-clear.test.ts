@@ -50,6 +50,7 @@ function worldFoes(): ZoneFoe[] {
     x: u.x,
     y: u.y,
     team: u.team,
+    group: u.group,
     alive: true,
     hidden: Boolean(u.dormant),
   }));
@@ -151,6 +152,51 @@ describe('A-06 zone clearance works per zone, not per world', () => {
     expect(cleared).toContain('m05');
     const rec = applyCleared(newRecord(campaign, hero, 1), foes);
     expect(rec.progress.completed).toEqual([]);
+  });
+});
+
+describe('run 6 D3: a zone clears on its own garrison, not on foreign packs sharing its box', () => {
+  const zone = { id: 'm-test', name: 'Test', group: 1002, x: 0, y: 0, w: 40, h: 40 };
+
+  it('clears when its living spatial garrison is dead even if a hidden or out-of-box unit lives', () => {
+    const foes: ZoneFoe[] = [
+      { x: 10, y: 10, team: 1, group: 1002, alive: false },
+      { x: 11, y: 10, team: 1, group: 1002, alive: false },
+      // Dormant neighbour pack inside the box: not part of the live garrison.
+      { x: 20, y: 20, team: 1, group: 2, alive: true, hidden: true },
+      // A live hostile outside the rectangle.
+      { x: 100, y: 100, team: 1, group: 1002, alive: true },
+    ];
+    expect(clearedZoneIds([zone], foes)).toEqual(['m-test']);
+  });
+
+  it('does not clear while one garrison unit inside the box still lives', () => {
+    const foes: ZoneFoe[] = [
+      { x: 10, y: 10, team: 1, group: 1002, alive: false },
+      { x: 11, y: 10, team: 1, group: 1002, alive: true },
+    ];
+    expect(clearedZoneIds([zone], foes)).toEqual([]);
+  });
+
+  it('ignores a living foreign-group pack phased in inside the box (the m01-outskirts blocker)', () => {
+    const foes: ZoneFoe[] = [
+      { x: 10, y: 10, team: 1, group: 1002, alive: false },
+      { x: 20, y: 20, team: 1, group: 2, alive: true },
+      { x: 21, y: 20, team: 1, group: 2, alive: true },
+    ];
+    expect(clearedZoneIds([zone], foes)).toEqual(['m-test']);
+
+    // Sanity: with the foreign pack gone the spatial answer is the same, so the
+    // group rule only removes intruders, never adds well-wishers.
+    expect(clearedZoneIds([zone], foes.slice(0, 1))).toEqual(['m-test']);
+  });
+
+  it('still refuses to clear an unrevealed zone whose own group is dormant', () => {
+    const foes: ZoneFoe[] = [
+      { x: 10, y: 10, team: 1, group: 1002, alive: true, hidden: true },
+      { x: 20, y: 20, team: 1, group: 2, alive: false },
+    ];
+    expect(clearedZoneIds([zone], foes)).toEqual([]);
   });
 });
 

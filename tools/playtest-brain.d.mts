@@ -155,6 +155,8 @@ export interface QuestDef {
   id: string;
   giver: string;
   unlocks_after?: string;
+  /** Kills per family banked since this quest was accepted (run 6, D2). */
+  killsSince?: Record<string, number>;
   objective?: { type: string; target?: string; count?: number };
   steps?: Array<{
     id?: string;
@@ -301,3 +303,23 @@ export declare function navFailure(input: {
   target?: string;
   zone?: string;
 }): { kind: string; detail: string; value: number; zone?: string } | null;
+
+export declare const TOWN_PANEL_CLOSE_POLLS: number;
+export declare const TOWN_PANEL_CLOSE_INTERVAL_MS: number;
+
+export declare function townPanelClosed(
+  snapshot: { scene?: string; prompt?: { open?: boolean; title?: string } } | null | undefined,
+): boolean;
+
+export declare function closeTownPanel(deps: {
+  readSnapshot: () => Promise<{ scene?: string; prompt?: { open?: boolean; title?: string } } | null>;
+  clickExit?: () => Promise<unknown>;
+  pressEscape?: () => Promise<unknown>;
+  emit?: (kind: string, fields?: Record<string, unknown>) => Promise<unknown>;
+  log?: (line: string) => void;
+  purpose?: string;
+  polls?: number;
+  intervalMs?: number;
+  sleep?: (ms: number) => Promise<unknown>;
+}): Promise<boolean>;
+

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  closeTownPanel,
   decide,
   emptyKeys,
   navFailure,
@@ -10,6 +11,7 @@ import {
   shouldPath,
   stallReport,
   sweepPoints,
+  townPanelClosed,
   trimLegs,
   zoneRoute,
   zoneSweep,
@@ -469,5 +471,90 @@ describe("stall reporting", () => {
     const event = navFailure({ tries: 3, target: "door:a→b", zone: "a" });
     expect(event?.kind).toBe("nav_failed:door:a→b");
     expect(event?.value).toBe(3);
+  });
+});
+
+describe("town panel close or fail (run 6 D1)", () => {
+  it("reads the game's own signals and only calls a panel closed when it is gone", () => {
+    expect(townPanelClosed(null)).toBe(false);
+    expect(townPanelClosed({ scene: "town" })).toBe(false);
+    expect(townPanelClosed({ scene: "world", prompt: { title: "town" } })).toBe(false);
+    expect(townPanelClosed({ scene: "world", prompt: { open: false } })).toBe(true);
+    expect(townPanelClosed({ scene: "world", prompt: { open: false, title: "shop" } })).toBe(
+      true,
+    );
+  });
+
+  it("does nothing when the panel is already closed", async () => {
+    let clicks = 0;
+    let escapes = 0;
+    const closed = await closeTownPanel({
+      readSnapshot: async () => ({ scene: "world", prompt: { open: false } }),
+      clickExit: async () => {
+        clicks += 1;
+      },
+      pressEscape: async () => {
+        escapes += 1;
+      },
+      sleep: async () => {},
+    });
+    expect(closed).toBe(true);
+    expect(clicks).toBe(0);
+    expect(escapes).toBe(0);
+  });
+
+  it("confirms Exit closed the shop before the next action", async () => {
+    let open = true;
+    let clicks = 0;
+    const closed = await closeTownPanel({
+      readSnapshot: async () => ({ scene: open ? "town" : "world" }),
+      clickExit: async () => {
+        clicks += 1;
+        open = false;
+      },
+      sleep: async () => {},
+      polls: 3,
+    });
+    expect(closed).toBe(true);
+    expect(clicks).toBe(1);
+  });
+
+  it("retries once with Escape when Exit is ignored", async () => {
+    let open = true;
+    let clicks = 0;
+    let escapes = 0;
+    const closed = await closeTownPanel({
+      readSnapshot: async () => ({ scene: open ? "town" : "world" }),
+      clickExit: async () => {
+        clicks += 1;
+      },
+      pressEscape: async () => {
+        escapes += 1;
+        open = false;
+      },
+      sleep: async () => {},
+      polls: 2,
+    });
+    expect(closed).toBe(true);
+    expect(clicks).toBe(1);
+    expect(escapes).toBe(1);
+  });
+
+  it("emits softlock and fails the trip when the panel survives both attempts", async () => {
+    const events: Array<{ kind: string; fields?: Record<string, unknown> }> = [];
+    const closed = await closeTownPanel({
+      readSnapshot: async () => ({ scene: "town" }),
+      clickExit: async () => {},
+      pressEscape: async () => {},
+      emit: async (kind, fields) => events.push({ kind, fields }),
+      sleep: async () => {},
+      polls: 2,
+      purpose: "shop panel",
+    });
+    expect(closed).toBe(false);
+    expect(events).toHaveLength(1);
+    expect(events[0].kind).toBe("softlock");
+    expect(events[0].fields?.detail).toContain("shop panel");
+    expect(events[0].fields?.zone).toBe("town");
   });
 });

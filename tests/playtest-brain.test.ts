@@ -9,6 +9,7 @@ import {
   emptyKeys,
   nextZoneTarget,
   questKillNeeds,
+  questPlan,
   travelStalled,
 } from "../tools/playtest-brain.mjs";
 
@@ -244,6 +245,47 @@ describe("zone targeting", () => {
       kills: { "briar-hound": 9 },
     });
     expect(needs).toEqual([{ family: "briar-hound", remaining: 3 }]);
+  });
+
+  it("counts quest kills from the accept baseline, not lifetime totals", () => {
+    const quest = {
+      id: "sq49-rusted-toll-chain",
+      giver: "joren",
+      steps: [
+        { kind: "kill", target: "briar-hound", count: 12 },
+        { kind: "talk", target: "joren" },
+      ],
+    };
+    const npcs = { joren: { x: 10, y: 10, name: "Joren" } };
+
+    // 27 lifetime kills, none of them after the accept: still not ready.
+    const needs = questKillNeeds({
+      quests: [{ ...quest, killsSince: { "briar-hound": 0 } }],
+      accepted: { "sq49-rusted-toll-chain": true },
+      kills: { "briar-hound": 27 },
+    });
+    expect(needs).toEqual([{ family: "briar-hound", remaining: 12 }]);
+
+    const jobs = questPlan({
+      quests: [{ ...quest, killsSince: { "briar-hound": 0 } }],
+      npcs,
+      accepted: { "sq49-rusted-toll-chain": true },
+      completed: [],
+      kills: { "briar-hound": 27 },
+      unlocked: [],
+    });
+    expect(jobs.some((job) => job.kind === "turnin")).toBe(false);
+
+    // Twelve kills since the accept do make it turn-in ready.
+    const ready = questPlan({
+      quests: [{ ...quest, killsSince: { "briar-hound": 12 } }],
+      npcs,
+      accepted: { "sq49-rusted-toll-chain": true },
+      completed: [],
+      kills: { "briar-hound": 27 },
+      unlocked: [],
+    });
+    expect(ready.some((job) => job.kind === "turnin")).toBe(true);
   });
 
   it("breaks a travel loop after the budget without a kill", () => {
