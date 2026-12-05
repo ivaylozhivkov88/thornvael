@@ -165,6 +165,7 @@ export function initMobileHud(opts: MobileHudOptions): () => void {
   else mql.addListener(onChange);
 
   return () => {
+    stopVitals?.();
     if (typeof mql.removeEventListener === 'function') mql.removeEventListener('change', onChange);
     else mql.removeListener(onChange);
   };

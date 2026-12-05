@@ -22,10 +22,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import {
   chooseMercHire,
-  choosePurchase,
   chooseSale,
-  chooseSkill,
-  chooseSpell,
   decide,
   navFailure,
   nextSweepPoint,
@@ -306,7 +303,7 @@ async function event(page, kind, fields = {}) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** One real click; true when something was clicked. Never blocks the run. */
-async function click(page, locator, timeout = 2000) {
+async function click(_page, locator, timeout = 2000) {
   try {
     return await withTimeout(
       (async () => {
