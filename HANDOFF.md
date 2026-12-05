@@ -75,7 +75,7 @@ Detailed in [.planning/MASTER-CAMPAIGN-ACTS-HARMONIZATION-PLAN.md](file:///d:/RO
 
 ## Incoming Tasks
 - [ ] 2026-12-05 · **ПЪРВА задача след Акт I: картата е „постна“** — празни площи, малко декор/POI по пътя. Да се напълни светът (декор, руини, лагери, пещери, трупове, огньове, знаци, пътеки), без да се пипа навигацията и без да пада FPS. · high
-- [ ] 2026-12-05 · **Спрайтове и модели** — сега героите/враговете са „дървени“. Цел: обемни фигури като в класическите ARPG от 2000-те (предварително рендирани 3D модели → 2D атласи с 8 посоки), не истинско 3D в движение. Нужни: Blender модели + rig + render pipeline, атласи по посоки, съществуващият `check:atlases` gate. · high
+- [ ] 2026-12-05 · **Спрайтове и модели** — сега героите/враговете са „дървени“. Цел: обемни фигури като в класическите ARPG от 2000-те (предварително рендирани 3D модели → 2D атласи с 16 посоки), не истинско 3D в движение. Асети на диска (CC0, Quaternius): `D:\thornvael-assets\quaternius\{rpg-characters,animated-knight,bestiary,medieval-village}`; Blender 5.2 на `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. Започнато: `tools/render-sprites.py` + `tools/pack-atlas.mjs` + един герой (клон `feat/render-sprites`). · high
 - [ ] 2026-12-05 · **Run 7 playtest** — след сливането на A-10/A-11 и A-13: трябва да минат G1 (куестове) и G2 (зони) с новите фиксове; G3 = m11/Morvessa. · high
 - [ ] 2026-12-05 · **A-12 `fps_stall`** — run 6: 36 замръзвания, макс 567 ms (`.planning/PLAYTEST-RUN6.md` D9). · high
 - [ ] 2026-12-05 · **D4/D5/D6 от run 6** — сляпо петно в `m01-ford` (~9 мин), наемане (`merc_hired` = 0) и продажба (`shop_sell` = 0) в бота. · medium
