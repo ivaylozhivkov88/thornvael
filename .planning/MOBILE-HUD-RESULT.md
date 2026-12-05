@@ -112,3 +112,22 @@ buttons exist with `display: none` (`☰`, `⋯`). No other DOM/style change rea
 - Hero portrait decal stays on compact (40px) because it doubles as the stats shortcut; could be folded
   into `☰` later if the portrait strip still feels heavy on very short phones.
 - Balance, mercenary cap and `extractSquadMembers` untouched.
+
+## Pass 2 (player feedback, 2026-12-05)
+
+Applied after the first pass, from the player's notes:
+
+- **Health next to mana**: the two 96px globes are replaced on compact by a 262x12 strip
+  (HP | MP) above the belt, fed by `#compact-vitals` in `src/ui/mobile-hud.ts` from the
+  existing `#liquid-health` / `#liquid-mana` heights and `.globe-text` numbers.
+- **Portrait up**: `.hud-left` is pinned under the quest pill at the top-left (6, 72) on
+  phones; the bottom-left corner is now empty.
+- **Joystick down**: the real bottom-left corner (`bottom: 8px`), as in Wild Rift.
+- **ALT removed on phones**: `#btn-alt` is hidden under `body.hud-compact`; the same
+  action is already the `ALT Loot` entry in the `...` grid.
+- **Tutorial toast**: small 2-line card under the top bar (max 300px wide, 10px text)
+  instead of a 390x40 block in the middle of the battlefield.
+- Bottom row centred; belt cluster is the only thing left in the frame.
+
+Coverage after pass 2: 780x360 **17.6%**, 844x390 **15.7%**, 360x780 **11.4%**
+(desktop 1366x650 unchanged at 25.5%). Screenshots: `hud-v4-land.png`.

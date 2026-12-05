@@ -6956,13 +6956,13 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
   text-overflow: ellipsis;
 }
 
-/* Short phone landscape: the stick keeps its thumb size (Wild Rift), only the anchor
-   drops closer to the corner so it clears the hero portrait and the squad chip. */
+/* Short phone landscape: the stick keeps its thumb size (Wild Rift) and now sits in
+   the bottom-left corner, where the corner globes and portrait used to be. */
 @media (max-height: 500px) and (orientation: landscape) {
   .virtual-stick-container {
     width: 120px;
     height: 120px;
-    bottom: calc(96px + env(safe-area-inset-bottom));
+    bottom: calc(8px + env(safe-area-inset-bottom));
     left: calc(10px + env(safe-area-inset-left));
   }
   .virtual-stick-ring {
@@ -6973,6 +6973,12 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
     width: 52px;
     height: 52px;
   }
+}
+/* Compact HUD: the bottom-left corner is free (no globes, no portrait), so the
+   stick rests at the true bottom of the screen. */
+body.hud-compact .virtual-stick-container {
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  left: calc(10px + env(safe-area-inset-left));
 }
 
 /* --- Waypoint travel modal (connected world fast travel) --- */
@@ -7198,10 +7204,114 @@ body:not(.hud-compact) .bar-menu-btn {
 body.hud-compact .gothic-hud {
   padding: 0 4px calc(2px + env(safe-area-inset-bottom));
   align-items: flex-end;
+  justify-content: center;
+}
+/* The two 96px globes fold into one health+mana strip above the belt, so both
+   bottom corners stay free for the joystick. The strip is fed by mobile-hud.ts. */
+body.hud-compact .hud-left {
+  position: fixed;
+  left: calc(6px + env(safe-area-inset-left));
+  top: calc(var(--hud-top, 48px) + 24px);
+  width: auto;
+  height: auto;
+  gap: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+body.hud-compact .hud-left .hero-decal {
+  pointer-events: auto;
+}
+body.hud-compact .hud-left .globe-container {
+  display: none;
+}
+body.hud-compact .hud-right {
+  display: none;
+}
+/* ALT lives in the ⋯ grid already; the standalone copy is redundant on phones. */
+body.hud-compact #btn-alt {
+  display: none;
+}
+body.hud-compact .compact-vitals {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  width: 262px;
+  pointer-events: none;
+}
+body:not(.hud-compact) .compact-vitals {
+  display: none;
+}
+body.hud-compact .compact-vitals .vital {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(8, 12, 16, 0.78);
+  border: 1px solid rgba(107, 83, 45, 0.9);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+body.hud-compact .compact-vitals .vital i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transition: width 0.18s linear;
+}
+body.hud-compact .compact-vitals .vital-hp i {
+  background: linear-gradient(180deg, #c8392c, #7d1a12);
+}
+body.hud-compact .compact-vitals .vital-mana i {
+  background: linear-gradient(180deg, #3a72c9, #173a73);
+}
+body.hud-compact .compact-vitals b {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.75);
+}
+body.hud-compact .compact-vitals span {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  font-weight: 600;
+  color: #f3e6c8;
+  text-shadow: 0 1px 1px #000;
 }
 body.hud-compact .globe-container {
   width: 68px;
   height: 68px;
+}
+/* Tutorial / pickup messages: a small strip under the top bar instead of a big
+   card over the battlefield (it used to cover ~30% of the play area). */
+body.hud-compact #toast {
+  top: calc(var(--hud-top, 48px) + 24px);
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  max-width: min(38vw, 300px);
+  padding: 3px 8px;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+  border-radius: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.hud-compact #toast button {
+  font-size: 10px;
+  padding: 1px 6px;
+  margin-left: 4px;
 }
 body.hud-compact .globe-orb {
   width: 56px;

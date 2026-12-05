@@ -84,7 +84,66 @@ export function initMobileHud(opts: MobileHudOptions): () => void {
     });
   }
 
-  // 3) body.hud-compact toggle + one-shot compact transition hook.
+  // 3) Slim hp + mana bars for the compact HUD: the two 96px globes become one
+  // horizontal strip (health next to mana) that sits above the belt, so the corners
+  // of the screen stay free for the joystick and the map.
+  let stopVitals: (() => void) | null = null;
+  if (hudCenter) {
+    const hpLiquid = document.getElementById('liquid-health');
+    const manaLiquid = document.getElementById('liquid-mana');
+    const hpText = document.querySelector<HTMLElement>('#globe-health .globe-text');
+    const manaText = document.querySelector<HTMLElement>('#globe-mana .globe-text');
+    if (hpLiquid && manaLiquid) {
+      const strip = document.createElement('div');
+      strip.id = 'compact-vitals';
+      strip.className = 'compact-vitals';
+
+      const makeBar = (cls: string, label: string, textEl: HTMLElement | null) => {
+        const row = document.createElement('div');
+        row.className = `vital ${cls}`;
+        const fill = document.createElement('i');
+        const name = document.createElement('b');
+        name.textContent = label;
+        const num = document.createElement('span');
+        num.textContent = textEl?.textContent?.trim() ?? '';
+        row.append(fill, name, num);
+        strip.append(row);
+        return { fill, num };
+      };
+
+      const hpBar = makeBar('vital-hp', 'HP', hpText);
+      const manaBar = makeBar('vital-mana', 'MP', manaText);
+      hudCenter.prepend(strip);
+
+      const pct = (liquid: HTMLElement): number => {
+        const raw = parseFloat(liquid.style.height || liquid.style.width || '100');
+        return Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 100;
+      };
+      const copy = (from: HTMLElement | null, to: HTMLElement): void => {
+        const text = from?.textContent?.trim();
+        if (text && text !== to.textContent) to.textContent = text;
+      };
+
+      let last = 0;
+      let raf = 0;
+      const tick = (now: number): void => {
+        raf = requestAnimationFrame(tick);
+        if (!body.classList.contains('hud-compact') || now - last < 200) return;
+        last = now;
+        hpBar.fill.style.width = `${pct(hpLiquid)}%`;
+        manaBar.fill.style.width = `${pct(manaLiquid)}%`;
+        copy(hpText, hpBar.num);
+        copy(manaText, manaBar.num);
+      };
+      raf = requestAnimationFrame(tick);
+      stopVitals = () => {
+        cancelAnimationFrame(raf);
+        strip.remove();
+      };
+    }
+  }
+
+  // 4) body.hud-compact toggle + one-shot compact transition hook.
   const mql = window.matchMedia(COMPACT_QUERY);
   let wasCompact = false;
 
