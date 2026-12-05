@@ -135,6 +135,10 @@
     </main>
     <script>
       (() => {
+        // Fallback: същите правоъгълници от src/worlds/act1-world.map.json, за да
+        // работи страницата и през preview/dist, където src/ не се сервира.
+        const FALLBACK_ZONES = [{"id":"town","name":"Thornwick","x":0,"y":0,"w":56,"h":44,"source":"thornwick-market"},{"id":"m01-outskirts","name":"Thornwick Outskirts","x":66,"y":0,"w":157,"h":142,"source":"blood-at-the-ford"},{"id":"m01-willows","name":"The Whispering Willows & Marshes","x":233,"y":0,"w":217,"h":267,"source":"blood-at-the-ford"},{"id":"m01-ford","name":"The Broad River Crossing","x":460,"y":0,"w":127,"h":387,"source":"blood-at-the-ford"},{"id":"m01-granary","name":"The Burned Granary & Ruined Farmsteads","x":597,"y":0,"w":247,"h":172,"source":"blood-at-the-ford"},{"id":"m01-bluff","name":"The High Bluff Ridge","x":587,"y":397,"w":257,"h":147,"source":"blood-at-the-ford"},{"id":"m01-warcamp","name":"Warlord Grok'tar's War-Camp","x":360,"y":397,"w":217,"h":127,"source":"blood-at-the-ford"},{"id":"m02","name":"Whispers in the Fen","x":270,"y":397,"w":80,"h":56,"source":"whispers-in-the-fen"},{"id":"m03","name":"Nightfall at Ravenwatch","x":188,"y":397,"w":72,"h":56,"source":"nightfall-at-ravenwatch"},{"id":"m04","name":"The Sunken Sanctum","x":114,"y":397,"w":64,"h":64,"source":"the-sunken-sanctum"},{"id":"m05","name":"Lantern Passage","x":40,"y":397,"w":64,"h":64,"source":"m05-lantern-passage"},{"id":"m06","name":"Greywood Supply","x":40,"y":554,"w":64,"h":64,"source":"m06-greywood-supply"},{"id":"m07","name":"Split Vanguard","x":114,"y":554,"w":64,"h":64,"source":"m07-split-vanguard"},{"id":"m08","name":"Alder Bridge","x":188,"y":554,"w":64,"h":64,"source":"m08-alder-bridge"},{"id":"m09","name":"Ironhide Hunt","x":262,"y":554,"w":64,"h":64,"source":"m09-ironhide-hunt"},{"id":"m10","name":"Undervault Links","x":336,"y":554,"w":64,"h":64,"source":"m10-undervault-links"},{"id":"m11","name":"Ashbrook Retreat","x":410,"y":554,"w":96,"h":96,"source":"m11-ashbrook-retreat"}];
+
         const KIND_GROUPS = [
           { id: "fight", label: "Бой", color: "#c0564d", kinds: ["kill"] },
           { id: "quest", label: "Куест", color: "#6fb3c8", kinds: ["talk", "quest_offer", "quest_accept", "quest_step", "quest_complete"] },
@@ -148,6 +152,8 @@
           events: [],
           summary: null,
           map: null,
+          lastEventT: 0,
+          mapFallback: null,
           t: 0,
           maxT: 1,
           playing: false,
@@ -203,10 +209,13 @@
             if (!mapRes.ok) throw new Error(`HTTP ${mapRes.status}`);
             state.map = await mapRes.json();
           } catch (err) {
-            state.map = null;
-            showOverlay(`<b>Картата не е достъпна.</b><br />Отвори страницата през <code>npm run dev</code> (или preview), за да се зареди <code>src/worlds/act1-world.map.json</code>.<br /><span class="muted">${String(err.message || err)}</span>`);
+            state.map = { w: 844, h: 650, name: "Акт I — Границата", zones: FALLBACK_ZONES };
+            state.mapFallback = String(err.message || err);
           }
-          state.maxT = Math.max(1, state.events.length ? state.events[state.events.length - 1].t : 1);
+          const lastEventT = state.events.length ? state.events[state.events.length - 1].t : 1;
+          const runMs = Number(state.summary?.runDurationMs);
+          state.lastEventT = lastEventT;
+          state.maxT = Math.max(lastEventT, Number.isFinite(runMs) && runMs > 0 ? runMs : 0);
           slider.max = String(state.maxT);
           slider.value = String(state.maxT);
           state.t = state.maxT;
@@ -300,8 +309,12 @@
           statRow(tempoEl, "L5", mins(t.firstLevel5Min));
           statRow(tempoEl, "Първи бос", mins(t.firstBossMin));
           statRow(tempoEl, "Край на Акт I", mins(t.actOneEndMin));
-          statRow(tempoEl, "Смърти", String(s.deaths ?? 0));
+          statRow(tempoEl, "Смърти", String(s.deaths ?? s.final?.deaths ?? 0));
           statRow(tempoEl, "В град / поле", `${Math.round((s.timeInTownMs || 0) / 60000)} / ${Math.round((s.timeInFieldMs || 0) / 60000)} мин`);
+          if (s.playable) {
+            statRow(tempoEl, "Играемо", `${s.playable.untilMinute} / ${s.runMinutes} мин (${s.playable.percentOfRun}%)`);
+            statRow(tempoEl, "Тишина след смъртта", `${s.playable.silentMinutes} мин`);
+          }
         }
 
         function renderEconomy() {
@@ -315,9 +328,11 @@
           statRow(economyEl, "Похарчено", `-${s.gold.spent ?? 0}`);
           statRow(economyEl, "Остатък", String(s.gold.remaining ?? "—"));
           statRow(economyEl, "Убийства", String(s.kills?.total ?? 0));
-          statRow(economyEl, "Куести", String(s.quests?.completed ?? 0));
-          statRow(economyEl, "Отвари", String(s.potions ?? 0));
-          statRow(economyEl, "Застои", String(s.stuck ?? 0));
+          statRow(economyEl, "Куести", `${s.quests?.completed ?? 0} / ${s.quests?.accepted ?? 0} приети`);
+          statRow(economyEl, "Злато от куестове", String(s.gold.fromQuests ?? 0));
+          const pots = typeof s.potions === "object" ? s.potions?.atDeath : s.potions;
+          statRow(economyEl, "Отвари при смъртта", String(pots ?? "—"));
+          statRow(economyEl, "Застои (fps_stall)", `${s.performance?.stalls ?? s.stalls ?? 0} · ${s.performance?.stallMs ?? 0} ms`);
         }
 
         // --- drawing -------------------------------------------------------
@@ -450,9 +465,41 @@
           return 3;
         }
 
+        function posAt(t) {
+          let point = null;
+          for (const e of state.events) {
+            if (e.t > t) break;
+            if (Number.isFinite(Number(e.x)) && Number.isFinite(Number(e.y))) point = e;
+          }
+          return point;
+        }
+
+        function drawStar(sx, sy, r, color) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          for (let i = 0; i < 10; i += 1) {
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            const a = -Math.PI / 2 + (i * Math.PI) / 5;
+            const px = sx + Math.cos(a) * rad;
+            const py = sy + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+
         function drawMarkers() {
           for (const ev of state.events) {
             if (ev.t > state.t || !visible(ev)) continue;
+            if (ev.kind === "zone_clear") {
+              // zone_clear няма координати: слагаме звездата там, където е бил героят.
+              const p = posAt(ev.t);
+              if (!p) continue;
+              const [sx, sy] = toScreen(Number(p.x), Number(p.y));
+              drawStar(sx, sy, 7, "#e8c46a");
+              continue;
+            }
             if (!["kill", "talk", "quest_offer", "quest_accept", "quest_step", "quest_complete", "town_enter", "town_leave", "hero_down", "boss_start", "boss_end", "cutscene"].includes(ev.kind)) continue;
             const x = Number(ev.x);
             const y = Number(ev.y);
@@ -507,7 +554,23 @@
           drawHeat();
           drawRoute();
           drawMarkers();
-          clockEl.textContent = clock(state.t);
+          if (state.lastEventT && state.t > state.lastEventT + 1000) {
+            ctx.fillStyle = "rgba(120, 22, 18, 0.22)";
+            ctx.fillRect(0, 0, rect.width, rect.height);
+            const label = `СЛЕД ${clock(state.lastEventT)} НЯМА НИТО ЕДНО СЪБИТИЕ — ${clock(state.maxT - state.lastEventT)} ТИШИНА`;
+            ctx.font = '600 13px "Segoe UI", sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            const tw = ctx.measureText(label).width;
+            ctx.fillStyle = "rgba(24, 10, 8, 0.92)";
+            ctx.fillRect(rect.width / 2 - tw / 2 - 16, rect.height - 46, tw + 32, 30);
+            ctx.strokeStyle = "rgba(224, 75, 58, 0.65)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(rect.width / 2 - tw / 2 - 16, rect.height - 46, tw + 32, 30);
+            ctx.fillStyle = "rgba(246, 210, 200, 0.96)";
+            ctx.fillText(label, rect.width / 2, rect.height - 31);
+          }
+          clockEl.textContent = `${clock(state.t)} / ${clock(state.maxT)}`;
         }
 
         // --- interaction ---------------------------------------------------

@@ -122,6 +122,28 @@ const nearestShopSpot = (hero) =>
 
 const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
 
+/**
+ * Waypoints are the act's fast travel, the same button a player uses: the modal
+ * lists every unlocked one with its coordinates, so the walk there and back
+ * costs seconds instead of six zones. Only the shipped coordinates are used to
+ * decide *which* to take; the game decides whether it is unlocked.
+ */
+const WAYPOINTS = Array.isArray(world.waypoints) ? world.waypoints : [];
+const TOWN_WP = WAYPOINTS.find((w) => w.id === "wp-town") ?? null;
+function waypointInZone(zoneId) {
+  const zone = zones.get(zoneId);
+  if (!zone) return null;
+  return (
+    WAYPOINTS.find(
+      (w) =>
+        w.x >= zone.x &&
+        w.x < zone.x + zone.w &&
+        w.y >= zone.y &&
+        w.y < zone.y + zone.h,
+    ) ?? null
+  );
+}
+
 // Static pack coordinates from the shipped map: a walkthrough the player could
 // read. They only decide *where to walk first*; every foe still has to be found
 // and killed with real attacks, and a zone counts as cleared by the game, not
@@ -239,9 +261,42 @@ async function click(page, locator, timeout = 2000) {
 }
 
 /**
- * Menu -> hero -> campaign, with the shell's own controls. Returns true when a
- * playable mission page with a hero is up.
+ * Opens the in-game Waypoint Network and warps to the unlocked waypoint closest
+ * to (x, y). Returns true only when a waypoint button was actually clicked.
+ * The modal's own coordinates are parsed from its labels, so nothing is assumed
+ * about which ones the hero has discovered.
  */
+async function waypointTravel(page, x, y, maxDistance = 120) {
+  const opener = page.getByRole("button", { name: /^waypoints$/i });
+  if (!(await click(page, opener, 2500))) return false;
+  let options = [];
+  for (let i = 0; i < 24; i++) {
+    options = await page.locator(".waypoint-btn").all();
+    if (options.length > 0) break;
+    await sleep(125);
+  }
+  let best = null;
+  let bestDist = Number.POSITIVE_INFINITY;
+  for (const option of options) {
+    const text = (await option.textContent().catch(() => "")) ?? "";
+    const coords = /Fast-Travel\s*\((-?\d+),\s*(-?\d+)\)/.exec(text);
+    if (!coords) continue; // campaign-node rows carry no coordinates
+    const dist = Math.hypot(Number(coords[1]) - x, Number(coords[2]) - y);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = option;
+    }
+  }
+  if (!best || bestDist > maxDistance) {
+    await click(page, page.locator(".waypoint-close-btn"), 1500);
+    return false;
+  }
+  const label = ((await best.textContent()) ?? "").replace(/\s+/g, " ").trim();
+  await best.click({ timeout: 3000 }).catch(() => {});
+  await sleep(1500);
+  console.log(`  ⚡ waypoint: ${label.slice(0, 60)}`);
+  return true;
+}
 async function startCampaign(page, base, log) {
   const hub = `${base}/?menu=hub&playtest=1`;
   await page.goto(hub, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -528,6 +583,7 @@ async function main() {
   let nextDebug = 0;
   let nextTrace = 0;
   let nextProbe = 0;
+  let lastWaypointAt = 0;
   let drinkAt = 0;
   let lastShopAt = 0;
   let shopDisabledUntil = 0;
@@ -846,17 +902,44 @@ async function main() {
         }
       } else {
         const target = targetZoneFor("town");
-        if (target?.route) {
-          const legs = trimLegs(routeLegs(zones, target.route), hero);
-          if (legs[0]) objective = { ...legs[0] };
-        } else if (TOWN) {
-          const door = TOWN.doors?.find((d) => d.to.startsWith("m01"));
-          if (door)
-            objective = {
-              x: door.x + 0.5,
-              y: door.y + 0.5,
-              label: "town-exit",
-            };
+        const route = target?.route ?? null;
+        const destination = route ? route[route.length - 1] : null;
+        const wp =
+          destination && destination !== "town"
+            ? waypointInZone(destination)
+            : null;
+        // The way back out is the same shortcut in reverse: warp straight to the
+        // zone being cleared instead of re-walking the whole act.
+        let warped = false;
+        if (wp && route.length > 1 && now - lastWaypointAt > 25_000) {
+          lastWaypointAt = now;
+          warped = await waypointTravel(page, wp.x, wp.y);
+          if (warped) {
+            await event(page, "waypoint_travel", {
+              zone: "town",
+              detail: `depart to ${destination}`,
+            });
+            lastZone = null;
+            objective = null;
+            sweep = [];
+            sweepVisited = new Set();
+            goalSince = Date.now();
+            goalBest = Number.POSITIVE_INFINITY;
+          }
+        }
+        if (!warped) {
+          if (route) {
+            const legs = trimLegs(routeLegs(zones, route), hero);
+            if (legs[0]) objective = { ...legs[0] };
+          } else if (TOWN) {
+            const door = TOWN.doors?.find((d) => d.to.startsWith("m01"));
+            if (door)
+              objective = {
+                x: door.x + 0.5,
+                y: door.y + 0.5,
+                label: "town-exit",
+              };
+          }
         }
         mode = "travel";
       }
@@ -916,8 +999,31 @@ async function main() {
         }
       } else if (target?.route) {
         mode = "travel";
-        const legs = trimLegs(routeLegs(zones, target.route), hero);
-        objective = legs[0] ?? null;
+        const destination = target.route[target.route.length - 1];
+        const wp = waypointInZone(destination);
+        let warped = false;
+        // A long march through zones already visited is exactly what the
+        // waypoint network exists for; short hops stay on foot.
+        if (wp && target.route.length >= 3 && now - lastWaypointAt > 25_000) {
+          lastWaypointAt = now;
+          warped = await waypointTravel(page, wp.x, wp.y);
+          if (warped) {
+            await event(page, "waypoint_travel", {
+              zone: zoneId ?? undefined,
+              detail: `travel to ${destination}`,
+            });
+            lastZone = null;
+            objective = null;
+            sweep = [];
+            sweepVisited = new Set();
+            goalSince = Date.now();
+            goalBest = Number.POSITIVE_INFINITY;
+          }
+        }
+        if (!warped) {
+          const legs = trimLegs(routeLegs(zones, target.route), hero);
+          objective = legs[0] ?? null;
+        }
       } else {
         mode = "no-route";
       }
@@ -941,12 +1047,35 @@ async function main() {
       }
       if (hpRatio < 0.2 || supplyTrip) {
         const toTown = zoneRoute(zones, zoneId, "town");
-        if (toTown && toTown.length > 1) {
-          const legs = trimLegs(routeLegs(zones, toTown), hero);
-          retreatTo = legs[0] ?? null;
+        const hops = toTown ? toTown.length : 0;
+        // Six zones of walking home and back is most of a run. When the act has
+        // a waypoint unlocked near town, that is the walk a player would skip.
+        let warped = false;
+        if (hops > 1 && TOWN_WP && now - lastWaypointAt > 25_000) {
+          lastWaypointAt = now;
+          warped = await waypointTravel(page, TOWN_WP.x, TOWN_WP.y);
+          if (warped) {
+            await event(page, "waypoint_travel", {
+              zone: zoneId ?? undefined,
+              detail: `retreat from ${zoneId} to Thornwick`,
+            });
+            lastZone = null;
+            retreatTo = null;
+            objective = null;
+            sweep = [];
+            sweepVisited = new Set();
+            goalSince = Date.now();
+            goalBest = Number.POSITIVE_INFINITY;
+          }
         }
-        if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: "away" };
-        ctx = { retreat: true, retreatTo };
+        if (!warped) {
+          if (hops > 1) {
+            const legs = trimLegs(routeLegs(zones, toTown), hero);
+            retreatTo = legs[0] ?? null;
+          }
+          if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: "away" };
+          ctx = { retreat: true, retreatTo };
+        }
         mode = supplyTrip ? "supply" : "retreat";
       }
     }
