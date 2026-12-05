@@ -117,6 +117,7 @@ try {
   if (spot.unit !== art) throw new Error(`hero is drawing ${spot.unit}, expected ${art}`);
 
   await page.screenshot({ path: path.join(outDir, 'after-desktop.png') });
+  await page.screenshot({ path: path.join(outDir, 'ingame.png') });
 
   // unitScreen is in canvas pixels; scale to CSS pixels for the crop.
   const s = spot.rect.w / spot.canvas.w;

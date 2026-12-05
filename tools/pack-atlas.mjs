@@ -24,12 +24,14 @@ const CLIP_ORDER = ['stand', 'walk', 'attack', 'cast', 'hurt', 'die'];
 const COMBAT_ANIMS = { stand: 4, walk: 8, attack: 4, cast: 4, hurt: 2, die: 4 };
 
 function parseArgs(argv) {
-  const out = { in: '', out: 'public/sprites', unit: '' };
+  const out = { in: '', out: 'public/sprites', unit: '', neutralizeTeam: false, headGuard: true };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--in') out.in = argv[++i];
     else if (a === '--out') out.out = argv[++i];
     else if (a === '--unit') out.unit = argv[++i];
+    else if (a === '--neutralize-team') out.neutralizeTeam = true;
+    else if (a === '--no-head-guard') out.headGuard = false;
     else throw new Error(`unknown argument ${a}`);
   }
   if (!out.in) throw new Error('--in <render dir> is required');
@@ -38,19 +40,25 @@ function parseArgs(argv) {
 
 /** Material-ish classification of one rendered pixel into a palette role.
  * 0 = authored colour, 1 = team (red channel), 2 = armour tier (green), 3 = accent (blue).
- * The Warrior render is steel grey, olive leather and warm skin/gilding. Only *lit* pixels
- * join a tint layer: the runtime replaces a marked pixel with its own brightness times the
- * tint, so marking shadows would crush the pre-rendered lighting into a flat dark wash. */
+ *
+ * For the Mixamo knight (red hooded surcoat, gold trim, steel plate, bright sleeves) the colour
+ * of the *cloth* is what carries the team identity, so the team role is a saturated red hue —
+ * shadowed folds included — not "any warm pixel". Skin is excluded first (it is bright and
+ * greenish-warm) and gold trim is claimed by the accent role before the red test, so a face or
+ * a gilded edge is never repainted. Every other neutral, lit pixel is plate.
+ */
 function classify(r, g, b) {
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  // Skin and gilding keep their authored colour. Face pixels are the brightest warm pixels in
-  // the whole frame, so without this every head would be repainted by the accent layer.
+  // Skin keeps its authored colour (bright, greenish-warm, bright relative to blue).
   if (r >= 140 && r - b >= 45 && g >= b + 12 && g >= 0.55 * r) return 0;
-  if (max - min <= 26) return lum >= 0.46 ? 2 : 0; // lit plate, not the shadowed side
-  if (r >= 180 && g >= 135 && r - b >= 55) return 3; // gilding / bright warm trim
-  if (r >= b + 8 && lum >= 0.3 && lum <= 0.62) return 1; // lit cloth and leather
+  // Gilding / bright warm yellow trim.
+  if (r >= 120 && g >= 80 && r - b >= 55 && g - b >= 35) return 3;
+  // Saturated red cloth (the surcoat and hood), including the shadowed folds.
+  if (r >= 70 && r >= g + 30 && r >= b + 30) return 1;
+  if (max - min <= 28) return lum >= 0.4 ? 2 : 0; // lit plate, not the shadowed side
+  if (r >= b + 8 && lum >= 0.28 && lum <= 0.62) return 1; // warm leather / cloth fallback
   return 0;
 }
 
@@ -60,7 +68,7 @@ async function readFrame(path) {
   return { data, w: info.width, h: info.height };
 }
 
-function buildMask(frame) {
+function buildMask(frame, opts = {}) {
   const { data, w, h } = frame;
   const mask = Buffer.alloc(w * h * 4);
   const seen = [0, 0, 0, 0];
@@ -84,11 +92,20 @@ function buildMask(frame) {
     const o = p * 4;
     if (!data[o + 3]) continue;
     const x = p % w, y = (p - x) / w;
-    const role = isHead(x, y) ? 0 : classify(data[o], data[o + 1], data[o + 2]);
+    const role = opts.headGuard === false ? classify(data[o], data[o + 1], data[o + 2])
+      : isHead(x, y) ? 0 : classify(data[o], data[o + 1], data[o + 2]);
     seen[role]++;
     mask[o + 3] = 255;
-    if (role === 1) mask[o] = 255;
-    else if (role === 2) mask[o + 1] = 255;
+    if (role === 1) {
+      mask[o] = 255;
+      // A tint layer multiplies the source colour by the team tint at runtime. Red cloth under
+      // a navy tint turns to mud, so the source pixel is neutralised to its own luminance: the
+      // painted folds survive and the runtime palette supplies the hue.
+      if (opts.neutralizeTeam) {
+        const v = Math.min(255, Math.round((0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2]) * 1.05));
+        data[o] = v; data[o + 1] = v; data[o + 2] = v;
+      }
+    } else if (role === 2) mask[o + 1] = 255;
     else if (role === 3) mask[o + 2] = 255;
   }
   // Every frame must carry a tinted pixel or the palette split has nothing to do. When the
@@ -112,7 +129,7 @@ function buildMask(frame) {
     mask[o + 3] = 255;
     seen[role]++;
   }
-  return mask;
+  return { mask, seen };
 }
 
 async function main() {
@@ -146,6 +163,7 @@ async function main() {
   const frames = {};
   const animations = Object.fromEntries(CLIP_ORDER.map((c) => [c, []]));
   const hashes = new Map();
+  const roleTotals = [0, 0, 0, 0];
   let border = 0;
 
   for (let i = 0; i < order.length; i++) {
@@ -153,7 +171,8 @@ async function main() {
     const file = `frame_${clip}_${String(d).padStart(2, '0')}_${String(n).padStart(2, '0')}.png`;
     const frame = await readFrame(join(inDir, file));
     if (frame.w !== cell || frame.h !== cell) throw new Error(`${file}: ${frame.w}x${frame.h}, expected ${cell}`);
-    const built = buildMask(frame);
+    const { mask: built, seen } = buildMask(frame, { neutralizeTeam: args.neutralizeTeam, headGuard: args.headGuard });
+    for (let k = 0; k < 4; k++) roleTotals[k] += seen[k];
     const x = (i % cols) * cell;
     const y = Math.floor(i / cols) * cell;
     for (let row = 0; row < cell; row++) {
@@ -218,6 +237,9 @@ async function main() {
   console.log(`packed ${order.length} frames (${cell}px cells) into ${atlasPx}x${atlasPx}: ` +
     `${unit}.png ${kb(colorPng)}, ${unit}-mask.png ${kb(maskPng)}, ${unit}.json ${kb(readFileSync(join(outDir, `${unit}.json`)))}`);
   console.log(`columns ${cols}, used rows ${Math.ceil(order.length / cols)}, scale ${manifest.fit?.px_per_unit?.toFixed(3)} px/unit`);
+  const total = roleTotals.reduce((a, b) => a + b, 0);
+  console.log(`roles: authored ${(100 * roleTotals[0] / total).toFixed(1)}% team ${(100 * roleTotals[1] / total).toFixed(1)}% ` +
+    `armour ${(100 * roleTotals[2] / total).toFixed(1)}% accent ${(100 * roleTotals[3] / total).toFixed(1)}%`);
 }
 
 main().catch((err) => {
