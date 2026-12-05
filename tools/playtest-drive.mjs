@@ -24,15 +24,20 @@ import {
   decide,
   navFailure,
   nextSweepPoint,
+  nextZoneTarget,
+  questKillNeeds,
   questPlan,
   resolveZone,
   routeLegs,
   shouldPath,
   stallReport,
+  travelStalled,
   trimLegs,
+  zoneAt,
   zoneIndex,
   zoneRoute,
   zoneSweep,
+  zoneTag,
 } from "./playtest-brain.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -111,17 +116,16 @@ const TOWN = zones.get("town") ?? null;
  * counted from the units themselves.
  */
 const garrisonByZone = new Map();
+const familyByZone = new Map(); // zoneId -> Map(family -> static count)
 for (const unit of world.units ?? []) {
   if (unit.team === 0) continue;
-  const zone = zoneList.find(
-    (z) =>
-      unit.x >= z.x &&
-      unit.x < z.x + z.w &&
-      unit.y >= z.y &&
-      unit.y < z.y + z.h,
-  );
+  const zone = zoneAt(zoneList, unit);
   if (!zone) continue;
   garrisonByZone.set(zone.id, (garrisonByZone.get(zone.id) ?? 0) + 1);
+  const families = familyByZone.get(zone.id) ?? new Map();
+  const family = String(unit.family ?? "unknown");
+  families.set(family, (families.get(family) ?? 0) + 1);
+  familyByZone.set(zone.id, families);
 }
 /** Shop counters the town UI opens from; the road north of each has no NPC. */
 const SHOP_SPOTS = [
@@ -169,19 +173,14 @@ function waypointInZone(zoneId) {
 const packAnchors = new Map();
 for (const unit of world.units ?? []) {
   if (unit.team === 0) continue;
-  const zone = zoneList.find((candidate) => candidate.group === unit.group);
+  const zone = zoneAt(zoneList, unit);
   if (!zone) continue;
   const list = packAnchors.get(zone.id) ?? [];
   list.push({ x: unit.x + 0.5, y: unit.y + 0.5 });
   packAnchors.set(zone.id, list);
 }
 
-const tagOf = (zoneId) => /^(m\d{2})/.exec(String(zoneId ?? ""))?.[1] ?? null;
 const nodeTag = (nodeId) => /^(m\d{2})/.exec(String(nodeId ?? ""))?.[1] ?? null;
-
-function representativeZone(tag) {
-  return zoneList.find((zone) => tagOf(zone.id) === tag) ?? null;
-}
 
 /** Reject instead of waiting forever: an unattended run must never hang. */
 function withTimeout(promise, ms, label) {
@@ -570,6 +569,7 @@ async function main() {
     kills: 0,
     killsByFamily: {},
     killsByZone: {},
+    killsByZoneFamily: {},
     questsOffered: new Set(),
     questsAccepted: new Set(),
     questsCompleted: new Set(),
@@ -582,11 +582,44 @@ async function main() {
     startAt: Date.now(),
   };
   const clearedTags = new Set();
+  const clearedZones = new Set();
   const unlockedNodes = new Set([campaign.start]);
   const trace = [];
   const traceFoes = [];
   let zoneLiving = null;
   const stalledMilestones = new Set();
+
+  // Campaign tags group several map zones (m01 spans outskirts -> warcamp). A
+  // node only counts as taken when every zone in its group is, which is also
+  // what the game's own `zone_clear` means. `markZoneCleared` derives the tag.
+  const zonesByTag = new Map();
+  for (const zone of zoneList) {
+    const tag = zoneTag(zone.id);
+    if (!tag) continue;
+    const list = zonesByTag.get(tag) ?? [];
+    list.push(zone.id);
+    zonesByTag.set(tag, list);
+  }
+  const markZoneCleared = (zoneId) => {
+    if (!zoneId) return null;
+    clearedZones.add(zoneId);
+    const tag = zoneTag(zoneId);
+    if (!tag || clearedTags.has(tag)) return null;
+    const group = zonesByTag.get(tag) ?? [];
+    if (group.length > 0 && group.every((id) => clearedZones.has(id))) {
+      clearedTags.add(tag);
+      stats.zonesCleared.add(tag);
+      return tag;
+    }
+    return null;
+  };
+
+  let travelSince = 0;
+  let travelKillsAtStart = 0;
+  let travelHoldUntil = 0;
+  const TRAVEL_STALL_MS = 180_000;
+  const TRAVEL_HOLD_MS = 120_000;
+  const QUEST_MAX_HOPS = 2;
 
   let eventCursor = 0;
   let nextEventPoll = 0;
@@ -616,6 +649,7 @@ async function main() {
 
   let sweep = [];
   let sweepVisited = new Set();
+  let sweepZoneId = null;
   let navTries = 0;
   let navTriesAt = 0;
   let deathPending = false;
@@ -631,18 +665,45 @@ async function main() {
     await act(page, keys);
   };
 
-  const currentTargetTag = () =>
-    act1Nodes
-      .map((node) => nodeTag(node.id))
-      .find((tag) => tag && !clearedTags.has(tag)) ?? null;
+  const questNeeds = () =>
+    questKillNeeds({
+      quests,
+      accepted: stats.questsAccepted,
+      completed: [...stats.questsCompleted],
+      blocked: [...questBlocked],
+      kills: stats.killsByFamily,
+    });
 
-  const targetZoneFor = (fromId) => {
-    const tag = currentTargetTag();
-    if (!tag) return null;
-    const wanted = representativeZone(tag);
-    if (!wanted) return null;
-    const route = zoneRoute(zones, fromId, wanted.id);
-    return { zone: wanted, route };
+  /**
+   * Concrete zone to work on, plus the route from where the hero stands.
+   * A stalled march parks the walker on the zone it is standing in for a
+   * couple of minutes (`travelHoldUntil`), so the fallback is a real clear,
+   * not a re-pick of the same unreachable destination on the next tick.
+   */
+  const zoneTargetFor = (fromId, at, allowHold = true) => {
+    const hold = allowHold && fromId && at < travelHoldUntil ? fromId : null;
+    const pick = hold
+      ? { zoneId: hold, kind: "hold", why: `hold:${hold}` }
+      : nextZoneTarget({
+          zones,
+          fromId,
+          cleared: clearedZones,
+          garrisonByZone,
+          slainByZone: stats.killsByZone,
+          familyByZone,
+          slainByFamily: stats.killsByZoneFamily,
+          needs: questNeeds(),
+          maxQuestHops: QUEST_MAX_HOPS,
+        });
+    if (!pick?.zoneId) return null;
+    const zone = zones.get(pick.zoneId) ?? null;
+    if (!zone) return null;
+    const route =
+      pick.route ??
+      (fromId && fromId !== pick.zoneId
+        ? zoneRoute(zones, fromId, pick.zoneId)
+        : [pick.zoneId]);
+    return { zone, route, kind: pick.kind, why: pick.why };
   };
 
   const endAt = Date.now() + args.minutes * 60_000;
@@ -678,12 +739,21 @@ async function main() {
       for (const ev of events.slice(eventCursor)) {
         if (ev.kind === "kill") {
           stats.kills += 1;
-          if (ev.zone) {
-            stats.killsByZone[ev.zone] = (stats.killsByZone[ev.zone] ?? 0) + 1;
+          // Kill events carry exact coordinates, not a zone. Attributing them
+          // spatially is what makes the per-zone garrison count work at all:
+          // the old `ev.zone` check never matched, so `slainHere` stayed 0.
+          const fell = zoneAt(zones, ev);
+          if (fell) {
+            stats.killsByZone[fell.id] = (stats.killsByZone[fell.id] ?? 0) + 1;
           }
           goalSince = now; // kills are progress even when the hero stands still
           const family = ev.family ?? ev.detail ?? "unknown";
           stats.killsByFamily[family] = (stats.killsByFamily[family] ?? 0) + 1;
+          if (fell) {
+            const families = stats.killsByZoneFamily[fell.id] ?? {};
+            families[family] = (families[family] ?? 0) + 1;
+            stats.killsByZoneFamily[fell.id] = families;
+          }
         } else if (ev.kind === "hero_down") {
           stats.deaths += 1;
           deathPending = true;
@@ -711,11 +781,21 @@ async function main() {
         } else if (ev.kind === "zone_clear" && ev.zone) {
           const tag = nodeTag(ev.zone);
           if (tag) {
-            clearedTags.add(tag);
-            stats.zonesCleared.add(tag);
-            sweep = [];
-            sweepVisited = new Set();
-            await shoot(page, `zone-clear-${tag}`);
+            // The game only fires this when every zone in the node's group has
+            // no living foe left, so the whole group is taken.
+            for (const id of zonesByTag.get(tag) ?? []) {
+              clearedZones.add(id);
+            }
+            const completed = markZoneCleared(
+              zonesByTag.get(tag)?.[0] ?? ev.zone,
+            );
+            if (completed) {
+              sweep = [];
+              sweepVisited = new Set();
+              sweepZoneId = null;
+              travelHoldUntil = 0;
+              await shoot(page, `zone-clear-${tag}`);
+            }
           }
           if (!unlockedNodes.has(ev.zone)) unlockedNodes.add(ev.zone);
         } else if (ev.kind === "zone_enter" && ev.zone) {
@@ -801,6 +881,7 @@ async function main() {
     // ----------------------------------------------------------- town actions
     let objective = null;
     let retreatTo = null;
+    let target = null;
     let ctx = {};
     let mode = "clear";
 
@@ -923,7 +1004,7 @@ async function main() {
           mode = "travel-town";
         }
       } else {
-        const target = targetZoneFor("town");
+        target = zoneTargetFor("town", now, false);
         const route = target?.route ?? null;
         const destination = route ? route[route.length - 1] : null;
         const wp =
@@ -969,35 +1050,68 @@ async function main() {
 
     // ---------------------------------------------------------- wilderness
     if (zoneId !== "town") townAcceptsThisVisit = 0;
+    let intent = mode;
     if (zoneId && zoneId !== "town") {
+      // A march that burns three minutes without a single kill is a loop, not
+      // travel. Park on the zone under the hero's feet and clear it, instead of
+      // re-picking the same far destination and walking the ring forever.
+      if (
+        travelSince &&
+        travelStalled({
+          travelMs: now - travelSince,
+          kills: stats.kills,
+          killsAtStart: travelKillsAtStart,
+          limitMs: TRAVEL_STALL_MS,
+        })
+      ) {
+        travelHoldUntil = now + TRAVEL_HOLD_MS;
+        travelSince = 0;
+        sweep = [];
+        sweepVisited = new Set();
+        sweepZoneId = null;
+        goalSince = now;
+        await event(page, "travel_stall", {
+          zone: zoneId,
+          detail: `${Math.round(TRAVEL_STALL_MS / 1000)}s of travel with no kill; clearing where we stand`,
+        });
+        log(`  ⏱ travel stalled at ${zoneId}; clearing here instead`);
+      }
       // A zone is taken once 80% of its garrison lies dead. A 45-minute run
       // cannot chase the last respawning stragglers across 150 tiles, and a
       // player would not either: the packs, the roads and the boss are what the
-      // region is about.
+      // region is about. This is per zone id, not per campaign tag: the m01 tag
+      // spans six zones and clearing the outskirts does not clear the ford.
       const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
       const slainHere = stats.killsByZone[zoneId] ?? 0;
-      const zoneTag = nodeTag(zoneId);
       if (
-        zoneTag &&
         garrison > 0 &&
-        !clearedTags.has(zoneTag) &&
+        !clearedZones.has(zoneId) &&
         slainHere >= Math.max(4, Math.ceil(garrison * 0.8))
       ) {
-        clearedTags.add(zoneTag);
-        stats.zonesCleared.add(zoneTag);
+        const completedTag = markZoneCleared(zoneId);
+        travelHoldUntil = 0;
+        sweep = [];
+        sweepVisited = new Set();
+        sweepZoneId = null;
         await event(page, "zone_clear_local", {
           zone: zoneId,
           detail: `${slainHere}/${garrison} of the garrison slain`,
         });
-        await shoot(page, `zone-clear-${zoneTag}`);
+        await shoot(page, `zone-clear-${zoneId}`);
         log(`  ✔ ${zoneId} taken at ${slainHere}/${garrison}`);
+        if (completedTag) {
+          await event(page, "zone_group_clear", {
+            zone: zoneId,
+            detail: `campaign node ${completedTag} secured`,
+          });
+        }
       }
-      const target = targetZoneFor(zoneId);
+      target = zoneTargetFor(zoneId, now);
       const inTarget = target && target.zone.id === zoneId;
       if (inTarget) {
         mode = "clear";
 
-        if (sweep.length === 0 || sweep[0]?.x === undefined) {
+        if (sweep.length === 0 || sweepZoneId !== zoneId) {
           // Known packs first, then a coarse grid for respawned stragglers.
           sweep = zoneSweep(
             zone ?? target.zone,
@@ -1005,6 +1119,7 @@ async function main() {
             20,
           );
           sweepVisited = new Set();
+          sweepZoneId = zoneId;
           if (args.debug) {
             const packs = sweep.filter((point) => point.priority).length;
             log(
@@ -1071,6 +1186,13 @@ async function main() {
       } else {
         mode = "no-route";
       }
+      if (mode === "travel" && target) {
+        intent = `travel:${zoneId ?? "?"}→${target.zone.id}`;
+      } else if (mode === "clear") {
+        intent = `clear:${zoneId}`;
+      } else if (mode === "no-route") {
+        intent = `no-route:${zoneId ?? "?"}`;
+      }
 
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
       const outOfPotions = (hero.potions ?? 0) <= 0;
@@ -1121,7 +1243,20 @@ async function main() {
           ctx = { retreat: true, retreatTo };
         }
         mode = supplyTrip ? "supply" : "retreat";
+        target = null;
+        intent = supplyTrip ? "supply" : `retreat:${zoneId}`;
       }
+    }
+
+    // Travel bookkeeping: three minutes on the road without a kill flips the
+    // next tick into clearing the zone the hero is standing in.
+    if (mode === "travel") {
+      if (!travelSince) {
+        travelSince = now;
+        travelKillsAtStart = stats.kills;
+      }
+    } else {
+      travelSince = 0;
     }
 
     // ------------------------------------------------------------------ stuck
@@ -1351,6 +1486,8 @@ async function main() {
         questsCompleted: stats.questsCompleted.size,
         target: objective?.label ?? null,
         reason: decision.reason,
+        intent,
+        why: target?.why ?? null,
       });
       // A live trace, so a run can be watched (and a stall caught) while it is still going.
       // events.json and run.json are only written when the run ends.
@@ -1370,6 +1507,8 @@ async function main() {
               kills: stats.kills,
               target: objective?.label ?? null,
               reason: decision.reason,
+              intent,
+              why: target?.why ?? null,
               trace,
             },
             null,
@@ -1408,8 +1547,11 @@ async function main() {
         zonesVisited: [...stats.zonesVisited],
         zonesCleared: [...stats.zonesCleared],
         tagsCleared: [...clearedTags],
+        zonesTaken: [...clearedZones],
         kills: stats.kills,
         killsByFamily: stats.killsByFamily,
+        killsByZone: stats.killsByZone,
+        killsByZoneFamily: stats.killsByZoneFamily,
         questsOffered: [...stats.questsOffered],
         questsAccepted: [...stats.questsAccepted],
         questsCompleted: [...stats.questsCompleted],

@@ -149,6 +149,167 @@ function centreOf(zone) {
   };
 }
 
+/** Campaign tag of a zone id: `m01-outskirts` -> `m01`. */
+export function zoneTag(zoneId) {
+  return /^(m\d{2})/.exec(String(zoneId ?? ""))?.[1] ?? null;
+}
+
+/**
+ * Zone that strictly contains the point, or null in the gaps between zones.
+ * Unlike `resolveZone` this never snaps to a neighbour: a kill event carries
+ * exact coordinates and must be attributed to the ground it happened on.
+ */
+export function zoneAt(zones, point) {
+  if (!point) return null;
+  const index = zones instanceof Map ? zones : zoneIndex(zones);
+  for (const zone of index.values()) if (inside(zone, point)) return zone;
+  return null;
+}
+
+function lookup(collection, key) {
+  if (!collection) return undefined;
+  if (collection instanceof Map) return collection.get(key);
+  return collection[key];
+}
+
+/**
+ * Which zone the walker should work on next.
+ *
+ * The old driver picked one zone per campaign tag (`m01` -> the first zone in
+ * the map) and walked at it forever, so the act's six m01 zones were "cleared"
+ * by taking the outskirts and every later target sat at the far end of the
+ * ring. This picks a concrete zone instead, in this order:
+ *
+ *  1. an active quest's kill family, if this zone still fields it or a zone
+ *     within `maxQuestHops` does (a quest asking for 12 briar-hounds when the
+ *     outskirts only hold 9 moves to the willows next door, not across the act);
+ *  2. the nearest zone not yet taken;
+ *  3. the current zone, to farm respawns once everything is taken.
+ *
+ * Every result carries a `why` string, so the trace can say *why* this leg was
+ * chosen instead of logging twenty identical gate labels.
+ *
+ * @param {{
+ *   zones: Array<object> | Map<string, object>,
+ *   fromId: string | null,
+ *   cleared: Iterable<string>,
+ *   garrisonByZone: Map<string, number> | Record<string, number>,
+ *   slainByZone: Record<string, number>,
+ *   familyByZone: Map<string, Map<string, number>> | Record<string, Record<string, number>>,
+ *   slainByFamily: Record<string, Record<string, number>>,
+ *   needs?: Array<{family: string, remaining: number, questId?: string}>,
+ *   maxQuestHops?: number,
+ * }} input
+ * @returns {{zoneId: string, route: string[] | null, kind: string, why: string} | null}
+ */
+export function nextZoneTarget(input) {
+  const index =
+    input?.zones instanceof Map ? input.zones : zoneIndex(input?.zones);
+  if (index.size === 0) return null;
+  const fromId =
+    input?.fromId && index.has(input.fromId) ? input.fromId : null;
+  const cleared = new Set(input?.cleared ?? []);
+  const garrison = (id) =>
+    Number(lookup(input?.garrisonByZone, id) ?? 0);
+  const supply = (id, family) => {
+    const total = Number(lookup(lookup(input?.familyByZone, id), family) ?? 0);
+    const dead = Number(lookup(lookup(input?.slainByFamily, id), family) ?? 0);
+    return Math.max(0, total - dead);
+  };
+  const routeOf = (id) => {
+    if (!fromId) return null;
+    if (id === fromId) return [fromId];
+    return zoneRoute(index, fromId, id);
+  };
+  const hops = (id) => {
+    const route = routeOf(id);
+    return route ? route.length - 1 : Number.POSITIVE_INFINITY;
+  };
+  const centre = (id) => {
+    const zone = index.get(id);
+    return { x: zone.x + zone.w / 2, y: zone.y + zone.h / 2 };
+  };
+  const origin = fromId ? centre(fromId) : null;
+  const nearest = (ids) => {
+    let best = null;
+    let bestHops = Number.POSITIVE_INFINITY;
+    let bestDistance = Number.POSITIVE_INFINITY;
+    for (const id of ids) {
+      const h = hops(id);
+      if (!Number.isFinite(h)) continue;
+      const c = centre(id);
+      const d = origin ? Math.hypot(c.x - origin.x, c.y - origin.y) : 0;
+      if (h < bestHops || (h === bestHops && d < bestDistance)) {
+        best = id;
+        bestHops = h;
+        bestDistance = d;
+      }
+    }
+    return best;
+  };
+  const result = (zoneId, kind, why) => ({
+    zoneId,
+    route: routeOf(zoneId),
+    kind,
+    why,
+  });
+
+  // 1. Quest work. A need the current zone can still supply keeps the walker
+  //    here; a need only a nearby zone can supply sends it exactly one hop,
+  //    not back across the whole act. A family with no supply anywhere left is
+  //    dropped instead of being chased in a circle.
+  const needs = (Array.isArray(input?.needs) ? input.needs : [])
+    .filter(
+      (need) =>
+        need &&
+        typeof need.family === "string" &&
+        Number.isFinite(Number(need.remaining)) &&
+        Number(need.remaining) > 0,
+    )
+    .sort((a, b) => Number(b.remaining) - Number(a.remaining));
+  const maxHops = Number.isFinite(input?.maxQuestHops)
+    ? Number(input.maxQuestHops)
+    : 3;
+  const ids = [...index.keys()];
+  for (const need of needs) {
+    const total = ids.reduce((sum, id) => sum + supply(id, need.family), 0);
+    if (total <= 0) continue;
+    if (fromId && supply(fromId, need.family) > 0) {
+      return result(fromId, "quest", `quest:${need.family}@${fromId}`);
+    }
+    const options = ids.filter(
+      (id) => id !== fromId && supply(id, need.family) > 0 && hops(id) <= maxHops,
+    );
+    const best = nearest(options);
+    if (best) return result(best, "quest", `quest:${need.family}→${best}`);
+  }
+
+  // 2. Campaign work: the nearest zone still holding foes and not yet taken.
+  const open = ids.filter((id) => !cleared.has(id) && garrison(id) > 0);
+  if (fromId && open.includes(fromId)) {
+    return result(fromId, "campaign", `clear:${fromId}`);
+  }
+  const best = nearest(open);
+  if (best) return result(best, "campaign", `clear:${best}`);
+
+  // 3. Nothing left to take: stay and farm respawns instead of walking away.
+  if (fromId) return result(fromId, "respawn", `hold:${fromId}`);
+  return null;
+}
+
+/**
+ * Travel that has burned its budget without a single kill is a loop, not a
+ * march: the caller must fall back to clearing the zone it is standing in.
+ */
+export function travelStalled(input) {
+  const ms = Number(input?.travelMs ?? 0);
+  const limit = Number(input?.limitMs ?? 180_000);
+  const kills = Number(input?.kills ?? 0);
+  const before = Number(input?.killsAtStart ?? 0);
+  if (!Number.isFinite(ms) || !Number.isFinite(limit) || ms < limit) return false;
+  return kills <= before;
+}
+
 /**
  * Walk targets for a zone route. Each hop aims at the gate the *destination*
  * zone keeps for the zone behind it, so the leg always lies ahead on the road
@@ -274,6 +435,71 @@ export function nextSweepPoint(points, hero, visited) {
 }
 
 /**
+ * Kill work a quest still asks for, as `family -> count`.
+ * A quest states this either as a flat `objective` or, for the shipped Act I
+ * content, as `steps` with `kill_count` triggers. Reading only `objective`
+ * left every step-based quest forever "not ready", so the bot collected 49
+ * kills and never turned sq49 in.
+ */
+export function questKillWants(quest) {
+  const wanted = new Map();
+  const add = (family, count) => {
+    if (!family) return;
+    wanted.set(
+      family,
+      (wanted.get(family) ?? 0) + Math.max(1, Number(count) || 1),
+    );
+  };
+  const objective = quest?.objective;
+  if (
+    objective &&
+    (objective.type === "kill" || objective.type === "collect") &&
+    objective.target
+  ) {
+    add(objective.target, objective.count ?? 1);
+  }
+  for (const step of Array.isArray(quest?.steps) ? quest.steps : []) {
+    const kind = step?.kind ?? step?.trigger?.type;
+    const killStep =
+      kind === "kill" ||
+      kind === "collect" ||
+      step?.trigger?.type === "kill_count";
+    if (!killStep) continue;
+    add(step.target ?? step.trigger?.ref, step.count ?? step.trigger?.count ?? 1);
+  }
+  return wanted;
+}
+
+/**
+ * Kill families still outstanding for accepted, unfinished quests.
+ * `remaining` is what the next zone plan has to supply.
+ */
+export function questKillNeeds(input) {
+  const quests = Array.isArray(input?.quests) ? input.quests : [];
+  const accepted =
+    input?.accepted instanceof Set
+      ? input.accepted
+      : new Set(Object.keys(input?.accepted ?? {}).filter((id) => input.accepted[id]));
+  const completed = new Set(input?.completed ?? []);
+  const blocked = new Set(input?.blocked ?? []);
+  const kills = input?.kills ?? {};
+  const totals = new Map();
+  for (const quest of quests) {
+    if (!quest || completed.has(quest.id) || blocked.has(quest.id)) continue;
+    if (!accepted.has(quest.id)) continue;
+    for (const [family, count] of questKillWants(quest)) {
+      totals.set(family, (totals.get(family) ?? 0) + count);
+    }
+  }
+  return [...totals]
+    .map(([family, count]) => ({
+      family,
+      remaining: count - (kills[family] ?? 0),
+    }))
+    .filter((need) => need.remaining > 0);
+}
+
+/**
  * What the quest log wants next, in the order a player would do it:
  * turn-ins for finished objectives first, then accepts for unlocked quests.
  *
@@ -298,14 +524,17 @@ export function questPlan(input) {
       : new Set(input?.unlocked ?? []);
   const done = (quest) => completed.has(quest.id);
   const npcOf = (quest) => npcs[quest.giver] ?? null;
+  // A quest states its kill work either as a flat `objective` or, for the
+  // shipped Act I content, as `steps` with `kill_count` triggers.
+  const wantedKills = (quest) => questKillWants(quest);
   const ready = (quest) => {
-    const objective = quest.objective;
-    if (!objective) return false;
-    const target = objective.target ?? "";
-    const count = Number(objective.count ?? 1);
-    if (!target) return false;
+    const wanted = wantedKills(quest);
+    if (wanted.size === 0) return false;
     // `kill` and `collect` objectives both advance from the family counter.
-    return (kills[target] ?? 0) >= count;
+    for (const [family, count] of wanted) {
+      if ((kills[family] ?? 0) < count) return false;
+    }
+    return true;
   };
 
   const jobs = [];

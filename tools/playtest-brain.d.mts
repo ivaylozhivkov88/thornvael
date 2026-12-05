@@ -74,6 +74,56 @@ export declare function routeLegs(
   zones: Zone[] | Map<string, Zone>,
   route: string[] | null,
 ): Point[];
+export declare function zoneTag(zoneId: string | null | undefined): string | null;
+
+export declare function zoneAt(
+  zones: Zone[] | Map<string, Zone>,
+  point: { x: number; y: number } | null | undefined,
+): Zone | null;
+
+export interface ZoneTargetNeed {
+  family: string;
+  remaining: number;
+  questId?: string;
+}
+
+export interface ZoneTarget {
+  zoneId: string;
+  route: string[] | null;
+  kind: "quest" | "campaign" | "respawn";
+  why: string;
+}
+
+export declare function nextZoneTarget(input: {
+  zones: Zone[] | Map<string, Zone>;
+  fromId: string | null;
+  cleared?: Iterable<string>;
+  garrisonByZone?: Map<string, number> | Record<string, number>;
+  slainByZone?: Record<string, number>;
+  familyByZone?:
+    | Map<string, Map<string, number>>
+    | Record<string, Record<string, number>>;
+  slainByFamily?: Record<string, Record<string, number>>;
+  needs?: ZoneTargetNeed[];
+  maxQuestHops?: number;
+}): ZoneTarget | null;
+
+export declare function travelStalled(input: {
+  travelMs: number;
+  limitMs?: number;
+  kills?: number;
+  killsAtStart?: number;
+}): boolean;
+
+export declare function questKillWants(quest: QuestDef): Map<string, number>;
+
+export declare function questKillNeeds(input: {
+  quests: QuestDef[];
+  accepted: Record<string, boolean> | Set<string>;
+  completed?: string[];
+  blocked?: string[];
+  kills?: Record<string, number>;
+}): ZoneTargetNeed[];
 
 export declare function trimLegs(
   legs: Point[] | null,
@@ -106,6 +156,13 @@ export interface QuestDef {
   giver: string;
   unlocks_after?: string;
   objective?: { type: string; target?: string; count?: number };
+  steps?: Array<{
+    id?: string;
+    kind?: string;
+    target?: string;
+    count?: number;
+    trigger?: { type?: string; ref?: string; count?: number };
+  }>;
 }
 
 export interface QuestJob extends Point {
