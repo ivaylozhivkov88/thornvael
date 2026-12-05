@@ -112,6 +112,28 @@ export function nodeForZone(c: Campaign, zoneId: string): CampaignNode | null {
 
 export const isOpen = (p: CampaignProgress, id: string): boolean => p.unlocked.includes(id);
 
+/**
+ * The campaign node a mission victory belongs to. Acts I–IV are single continuous worlds, so the page
+ * keeps the node it was launched with (usually m01) while the hero walks across every zone; the zone
+ * the hero stands in names the real node. A zone that is not open yet (walked into out of order) is
+ * ignored so the victory falls back to the launch node instead of throwing.
+ */
+export function resolvedMissionNode(
+  c: Campaign,
+  p: CampaignProgress,
+  zoneId: string | null | undefined,
+  fallbackId: string,
+): string {
+  const zoneNode = zoneId ? nodeForZone(c, zoneId) : null;
+  if (zoneNode && isOpen(p, zoneNode.id)) return zoneNode.id;
+  try {
+    nodeOf(c, fallbackId);
+    return fallbackId;
+  } catch {
+    return zoneNode?.id ?? fallbackId;
+  }
+}
+
 /** A won mission: mark it done and open what it unlocks. Returns a new progress object. */
 export function completeNode(c: Campaign, p: CampaignProgress, id: string, branch?: number): CampaignProgress {
   const n = nodeOf(c, id);

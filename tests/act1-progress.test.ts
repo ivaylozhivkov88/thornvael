@@ -9,6 +9,7 @@ import {
   nodeOf,
   newProgress,
   parseCampaign,
+  resolvedMissionNode,
   type CampaignProgress,
 } from '../src/campaign';
 import { afterMission, canEnter, hubActForRecord, newRecord, parseRecord, type CampaignRecord } from '../src/flow';
@@ -146,7 +147,6 @@ describe('Act I completion is recorded per zone (B1-04)', () => {
 
 describe('Act II unlocks when Act I is cleared (B1-03)', () => {
   const maps = new Set(campaign.nodes.map((n) => n.map));
-
   it('m12 is closed before the Act I chain and open after m11', () => {
     let rec = newRecord(campaign, hero, 1);
     expect(canEnter(rec, 'm12-redmarsh-border', maps, campaign)).toBe(false);
@@ -170,5 +170,52 @@ describe('Act II unlocks when Act I is cleared (B1-03)', () => {
     let rec = clearAct1();
     rec = { ...rec, progress: { ...rec.progress, node: 'town-thornwick' } };
     expect(hubActForRecord(campaign, rec)).toBe(2);
+  });
+});
+
+describe('a victory is recorded for the zone the hero stands in (A-05)', () => {
+  // Act I is one continuous world: the page keeps `campaign=m01…` while the hero walks every zone.
+  // The zone under the hero must name the node, or a win in m11 is filed as a win in m01.
+  const world = JSON.parse(readFileSync(new URL('../src/worlds/act1-world.map.json', import.meta.url), 'utf8')) as {
+    zones: { id: string }[];
+  };
+  const zoneForNode = (nodeId: string): string => {
+    const zone = world.zones.find((z) => nodeForZone(campaign, z.id)?.id === nodeId);
+    if (!zone) throw new Error(`act1-world has no zone for ${nodeId}`);
+    return zone.id;
+  };
+
+  it('a win in the m11 zone completes m11 and opens m12', () => {
+    let rec = newRecord(campaign, hero, 1);
+    for (const node of act1.slice(0, 10)) rec = afterWin(rec, node.id);
+    expect(rec.progress.unlocked).toContain('m11-ashbrook-retreat');
+
+    // The launch id is still m01; the hero is standing in the m11 zone.
+    const id = resolvedMissionNode(campaign, rec.progress, zoneForNode('m11-ashbrook-retreat'), 'm01-blood-at-the-ford');
+    expect(id).toBe('m11-ashbrook-retreat');
+
+    rec = afterWin(rec, id);
+    expect(rec.progress.completed).toContain('m11-ashbrook-retreat');
+    expect(rec.progress.unlocked).toContain('m12-redmarsh-border');
+    expect(rec.progress.unlocked).toContain('town-redmarsh');
+    expect(rec.progress.flags?.[ACT1_CLEARED_FLAG]).toBe(true);
+  });
+
+  it('a win in the m01 zone does not open Act II', () => {
+    const rec = newRecord(campaign, hero, 1);
+    const id = resolvedMissionNode(campaign, rec.progress, zoneForNode('m01-blood-at-the-ford'), 'm01-blood-at-the-ford');
+    expect(id).toBe('m01-blood-at-the-ford');
+
+    const won = afterWin(rec, id);
+    expect(won.progress.completed).toEqual(['m01-blood-at-the-ford']);
+    expect(won.progress.unlocked).not.toContain('m12-redmarsh-border');
+  });
+
+  it('a zone the chain has not opened yet falls back to the launch node', () => {
+    const rec = newRecord(campaign, hero, 1);
+    const id = resolvedMissionNode(campaign, rec.progress, zoneForNode('m11-ashbrook-retreat'), 'm01-blood-at-the-ford');
+    expect(id).toBe('m01-blood-at-the-ford');
+    // The hub town region is not a mission zone either: the fallback stands.
+    expect(resolvedMissionNode(campaign, rec.progress, 'town', 'm01-blood-at-the-ford')).toBe('m01-blood-at-the-ford');
   });
 });

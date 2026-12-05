@@ -1,4 +1,4 @@
-import { actOf, nodeOf, townNodeForAct, townSeed, type Campaign } from './campaign';
+import { actOf, nodeOf, resolvedMissionNode, townNodeForAct, townSeed, type Campaign } from './campaign';
 import { writeRecord } from './campaignstore';
 import { extractCarryover } from './carryover';
 import { ascendCharacterToNewGamePlus, type Character } from './characters';
@@ -131,6 +131,21 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     }
   }
 
+  /**
+   * The connected-world zone the hero currently stands in, if the map is a stitched world.
+   * These worlds keep every node on one page, so the launch `campaign` id never changes.
+   */
+  function zoneAtHero(): string | null {
+    const sim = ctx.getSim();
+    const zones = ctx.getLoadedMission()?.doc.zones;
+    if (!sim.hero || !zones?.length) return null;
+    const hid = sim.hero.id;
+    const hx = Math.floor(sim.x[hid] / FP);
+    const hy = Math.floor(sim.y[hid] / FP);
+    const zone = zones.find((z) => hx >= z.x && hx < z.x + z.w && hy >= z.y && hy < z.y + z.h);
+    return zone?.id ?? null;
+  }
+
   function triggerWaypointTravel(): void {
     const campaign = ctx.getCampaign();
     const crec = ctx.getCrec();
@@ -258,10 +273,14 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     const campaignId = ctx.getCampaignId()!;
     const crec0 = ctx.getCrec()!;
     const sim = ctx.getSim();
+    // The continuous worlds launch once and the hero walks across every zone, so the page's
+    // `campaign` id stays at the start node (m01). The zone the hero stands in is the node the
+    // victory really belongs to — that is what completeNode must mark and what unlocks Act II.
+    const finishedNodeId = resolvedMissionNode(campaign, crec0.progress, zoneAtHero(), campaignId);
     const [up, size] = ctx.army();
     const carry = win && sim.hero ? extractCarryover(sim, crec0.progress, townSeed(1, crec0.progress.townVisits), ctx.getSlots()) : null;
     if (carry?.upkeep) ctx.toast(`${S.touch.upkeep}: -${carry.upkeep} ${S.gold}`);
-    const hasEndingCutscene = Boolean(win && endingForCompletedNode(campaignId));
+    const hasEndingCutscene = Boolean(win && endingForCompletedNode(finishedNodeId));
     if (win) await ctx.persistChar(true, hasEndingCutscene ? crec0.progress.difficulty : undefined).catch(() => false);
     const branch = sim.script?.st.sv[0] ?? 0;
     const lastResult: { text: string; up: number; size: number; gold: number; branch?: number } = {
@@ -271,8 +290,8 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       gold: sim.cb.gold[0],
       ...(branch ? { branch } : {}),
     };
-    let crec = afterMission(campaign, crec0, campaignId, win, carry, lastResult);
-    const currentNode = nodeOf(campaign, campaignId);
+    let crec = afterMission(campaign, crec0, finishedNodeId, win, carry, lastResult);
+    const currentNode = nodeOf(campaign, finishedNodeId);
     const activeChar = ctx.getActiveChar();
     if (hasEndingCutscene && activeChar) {
       const promoted = ascendCharacterToNewGamePlus(activeChar, crec.progress.difficulty);
