@@ -34,6 +34,27 @@ export const UNIT_SPEED = Math.round((3.2 * FP) / TICKS_PER_SECOND); // 3.2 tile
 export const UNIT_RADIUS = UNIT_BODY_RADIUS; // 0.3 tile; two units never rest closer than 2 radii
 const VISION_DAY = 8;
 const VISION_NIGHT = 6;
+/**
+ * Per-row half-width of the vision disc, indexed by dy + VISION_MAX.
+ * `updateFog` runs every 5 ticks over every team-0 unit, so the per-row sqrt
+ * used to dominate it; the table is tiny (2 * VISION_DAY + 1) and identical.
+ */
+const VISION_MAX = VISION_DAY;
+const VISION_ROW_HALF: Int32Array[] = [];
+for (let dy = -VISION_MAX; dy <= VISION_MAX; dy++) {
+  const row = new Int32Array(2 * VISION_MAX + 1);
+  for (let r = VISION_NIGHT; r <= VISION_DAY; r++) {
+    const rem = r * r + r - dy * dy;
+    let half = 0;
+    if (rem > 0) {
+      half = Math.floor(Math.sqrt(rem));
+      while ((half + 1) * (half + 1) <= rem) half++;
+      while (half * half > rem) half--;
+    }
+    row[r - VISION_NIGHT] = half;
+  }
+  VISION_ROW_HALF.push(row);
+}
 const STUCK_REPATH = 25; // ticks of no progress before a unit asks for a new path
 const STUCK_GIVE_UP = 200; // 8 seconds of no progress after all repaths
 const PATHS_PER_TICK = 3; // time-slice: at most this many A* searches during unit steering
@@ -1212,7 +1233,6 @@ export class Sim {
     visible.fill(0);
     const stamp = this.fogVersion + 1;
     const r = this.daylight > 120 ? VISION_DAY : VISION_NIGHT;
-    const r2 = r * r + r;
     const hp = this.cb.hp;
     const team = this.team;
     for (let i = 0; i < this.count; i++) {
@@ -1225,11 +1245,10 @@ export class Sim {
       fogSeen[ui] = stamp;
       const dyMin = Math.max(-r, -uy);
       const dyMax = Math.min(r, h - 1 - uy);
+      const rowHalf = VISION_ROW_HALF;
+      const halfIdx = r - VISION_NIGHT;
       for (let dy = dyMin; dy <= dyMax; dy++) {
-        const rem = r2 - dy * dy;
-        let maxDx = Math.floor(Math.sqrt(rem));
-        if ((maxDx + 1) * (maxDx + 1) <= rem) maxDx++;
-        while (maxDx * maxDx > rem) maxDx--;
+        const maxDx = rowHalf[dy + VISION_MAX][halfIdx];
         const x0 = Math.max(0, ux - maxDx);
         const x1 = Math.min(w - 1, ux + maxDx);
         let idx = (uy + dy) * w + x0;

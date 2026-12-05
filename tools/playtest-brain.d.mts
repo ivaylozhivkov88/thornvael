@@ -137,12 +137,38 @@ export declare function shouldPath(
   arrive?: number,
 ): boolean;
 
-export declare function sweepPoints(zone: Zone | null, step?: number): Point[];
+export declare function sweepPoints(
+  zone: Zone | null,
+  step?: number,
+  offset?: number,
+): Point[];
+
+/** One live pack, folded from the probe units that share a `group`/`pack`. */
+export interface PackCentroid {
+  x: number;
+  y: number;
+  group: unknown;
+  count: number;
+}
+
+export declare function packCentroids(
+  units:
+    | Array<{
+        x: number;
+        y: number;
+        hp?: number;
+        group?: unknown;
+        pack?: unknown;
+      }>
+    | null,
+): PackCentroid[];
 
 export declare function zoneSweep(
   zone: Zone | null,
   anchors?: Array<{ x: number; y: number }>,
   step?: number,
+  livePacks?: Array<{ x: number; y: number; count?: number }>,
+  offset?: number,
 ): Point[];
 
 export declare function nextSweepPoint(
