@@ -21,6 +21,11 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import {
+  chooseMercHire,
+  choosePurchase,
+  chooseSale,
+  chooseSkill,
+  chooseSpell,
   decide,
   navFailure,
   nextSweepPoint,
@@ -141,6 +146,48 @@ const nearestShopSpot = (hero) =>
     },
     { ...SHOP_SPOTS[0], d: Number.POSITIVE_INFINITY },
   );
+
+/**
+ * The tavern the game's own town def points at (`tavern` is a House index).
+ * The counter is opened from the road north of the building, the same trick the
+ * shop spots use: no NPC is within talk reach there, so interact opens the
+ * building instead of starting a dialogue.
+ */
+const HOUSES = (world.objects ?? []).filter((o) => o.kind === 1);
+const TOWN_DEF = world.towns?.[0] ?? null;
+const TAVERN_SPOT = (() => {
+  const house = HOUSES[TOWN_DEF?.tavern ?? -1];
+  return house ? { x: house.x + 1.5, y: house.y - 2.5 } : null;
+})();
+
+/**
+ * Spell table for the driver: ids are array indices, `tk` is the game's
+ * targeting kind. Only public data, the same file the game loads.
+ */
+const SPELL_TARGETS = { foe: 0, ally: 1, ground: 2, multi: 3, self: 4, corpse: 5 };
+const SPELLS = (readJson("public/data/spells.json", { spells: [] }).spells ?? [])
+  .filter((spell) => spell && typeof spell.name === "string")
+  .map((spell, id) => ({
+    id,
+    name: spell.name,
+    cost: Number(spell.cost) || 0,
+    reach: Number(spell.reach) || 0,
+    tk: SPELL_TARGETS[spell.target] ?? 0,
+    heal: Boolean(spell.heal),
+  }));
+const spellById = new Map(SPELLS.map((spell) => [spell.id, spell]));
+
+/**
+ * Coarse skill slots, used only when the build does not expose the hero's own
+ * skill state: slot 0 is the short-range hit, slot 1 the mid-range one, slot 2
+ * the defensive/utility cast. The game refuses what is on cooldown.
+ */
+const GUESSED_SKILLS = [
+  { index: 0, id: "skill-0", ready: true, range: 2.5, cost: 0, kind: "damage" },
+  { index: 1, id: "skill-1", ready: true, range: 7, cost: 0, kind: "damage" },
+  { index: 2, id: "skill-2", ready: true, range: 0, cost: 0, kind: "defence" },
+];
+
 
 const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
 
@@ -429,9 +476,10 @@ async function startCampaign(page, base, log) {
  * buildings, so the panel is opened from the road north of the shop where no
  * NPC is within talk reach. Returns how many draughts the hero actually gained.
  */
-async function restock(page, log) {
+async function restock(page, log, sellSlots = []) {
   const before = await readSnapshot(page);
-  if (!before?.hero || (before.hero.gold ?? 0) < 40) return 0;
+  const empty = { gained: 0, spent: 0, sold: 0, soldGold: 0 };
+  if (!before?.hero || (before.hero.gold ?? 0) < 40) return empty;
   const goldBefore = before.hero.gold ?? 0;
   const potionsBefore = before.hero.potions ?? 0;
 
@@ -454,7 +502,19 @@ async function restock(page, log) {
   }
   if (!(await panel.isVisible().catch(() => false))) {
     log("  ⚠ shop panel did not open");
-    return 0;
+    return empty;
+  }
+
+  // Sell the junk first: the purse that funds the draughts is the point.
+  let sold = 0;
+  let soldGold = 0;
+  if (sellSlots.length > 0) {
+    const result = await action(page, "sellItems", [sellSlots]);
+    if (result?.ok) {
+      sold = Number(result.name ? 1 : (result.value ?? sellSlots.length));
+      soldGold = Number(result.cost ?? 0);
+      log(`  💰 sold ${sold} item(s) for ${soldGold} gold`);
+    }
   }
 
   const draught = panel
@@ -469,7 +529,7 @@ async function restock(page, log) {
   }
   if (picked === 0) {
     await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
-    return 0;
+    return { gained: 0, spent: 0, sold, soldGold };
   }
   const dealt = await click(
     page,
@@ -491,7 +551,7 @@ async function restock(page, log) {
       `  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? "ok" : "failed"})`,
     );
   }
-  return gained;
+  return { gained, spent, sold, soldGold };
 }
 
 async function act(page, keys) {
@@ -509,6 +569,138 @@ async function moveTo(page, x, y) {
     "moveTo",
   ).catch(() => {});
 }
+
+/** Which optional bridge actions this build wired (all false on an old build). */
+async function readCapabilities(page) {
+  const empty = { skills: false, spells: false, hire: false, buy: false, sell: false };
+  return (
+    (await withTimeout(
+      page.evaluate(() => {
+        try {
+          return window.__playtest?.capabilities?.() ?? null;
+        } catch {
+          return null;
+        }
+      }),
+      4000,
+      "capabilities",
+    ).catch(() => null)) ?? empty
+  );
+}
+
+/** Call one gameplay action on the bridge; null when the build has no such action. */
+async function action(page, name, args = []) {
+  return withTimeout(
+    page.evaluate(
+      ([n, a]) => {
+        const api = window.__playtest;
+        const fn = api?.[n];
+        if (typeof fn !== "function") return null;
+        try {
+          return fn(...a);
+        } catch (err) {
+          return { ok: false, reason: String(err).slice(0, 120) };
+        }
+      },
+      [name, args],
+    ),
+    8000,
+    `action:${name}`,
+  ).catch(() => null);
+}
+
+/**
+ * Mana as the HUD reports it (the snapshot predates a `manaMax` field). Reading
+ * the globe text is the same number the player sees, not a game-state poke.
+ */
+async function readManaRatio(page) {
+  const text = await withTimeout(
+    page
+      .evaluate(() => document.getElementById("globe-mana-text")?.textContent ?? "")
+      .catch(() => ""),
+    3000,
+    "mana",
+  ).catch(() => "");
+  const m = /^\s*(\d+)\s*\/\s*(\d+)/.exec(String(text));
+  if (!m) return null;
+  const cur = Number(m[1]);
+  const max = Number(m[2]);
+  return max > 0 ? cur / max : null;
+}
+
+/**
+ * Hire one mercenary at the tavern counter: walk to the road north of the
+ * building, interact, click the offer that says "Hire: <price>" and then the
+ * hire button. Returns { hired, price } from the real gold difference.
+ */
+async function hireMercTown(page, log, budget = 200) {
+  if (!TAVERN_SPOT) return { hired: false, price: 0 };
+  const before = await readSnapshot(page);
+  if (!before?.hero || (before.hero.gold ?? 0) < 120) {
+    return { hired: false, price: 0 };
+  }
+  const goldBefore = before.hero.gold;
+
+  const panel = page.locator('[data-testid="town-panel"]');
+  await moveTo(page, TAVERN_SPOT.x, TAVERN_SPOT.y);
+  await sleep(1400);
+  for (
+    let i = 0;
+    i < 8 && !(await page.locator(".merc-panel").isVisible().catch(() => false));
+    i++
+  ) {
+    await act(page, { interact: true });
+    await sleep(450);
+    await act(page, {});
+    await sleep(700);
+  }
+  const board = page.locator(".merc-panel");
+  if (!(await board.isVisible().catch(() => false))) {
+    log("  ⚠ tavern board did not open");
+    return { hired: false, price: 0 };
+  }
+
+  // Choose the cheapest affordable offer, the same choice the brain makes.
+  const offers = await board.locator(".items button").all();
+  let chosen = null;
+  let chosenPrice = Number.POSITIVE_INFINITY;
+  for (const offer of offers) {
+    const text = (await offer.textContent().catch(() => "")) ?? "";
+    const salary = /Hire:\s*(\d+)/i.exec(text);
+    if (!salary) continue;
+    const price = Number(salary[1]);
+    if (price < chosenPrice && price <= budget) {
+      chosen = offer;
+      chosenPrice = price;
+    }
+  }
+  if (!chosen) {
+    await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
+    log("  ⚠ no affordable mercenary on the board");
+    return { hired: false, price: 0 };
+  }
+  await chosen.click({ timeout: 2000 }).catch(() => {});
+  await sleep(250);
+  const hireButton = page
+    .locator(".tavern-controls button")
+    .filter({ hasText: /^Hire$/ })
+    .first();
+  const clicked = await click(page, hireButton, 2000);
+  await sleep(500);
+  await click(page, panel.getByRole("button", { name: /^exit$/i }), 1500);
+  await sleep(700);
+
+  const after = await readSnapshot(page);
+  const spent = Math.max(0, goldBefore - (after?.hero?.gold ?? goldBefore));
+  const hired = spent > 0;
+  log(
+    hired
+      ? `  ⚔ mercenary hired for ${spent} gold`
+      : `  ⚠ mercenary hire failed (button ${clicked ? "clicked" : "missing"})`,
+  );
+  return { hired, price: spent };
+}
+
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
@@ -576,6 +768,12 @@ async function main() {
     deaths: 0,
     stalls: 0,
     restocks: 0,
+    shopBuys: 0,
+    shopSells: 0,
+    mercsHired: 0,
+    skillUses: 0,
+    spellsCast: 0,
+    manaDrinks: 0,
     gold: 0,
     level: 1,
     bossAttempts: 0,
@@ -640,6 +838,14 @@ async function main() {
   let lastShopAt = 0;
   let shopDisabledUntil = 0;
   let supplyTrip = false;
+  let lastSkillAt = 0;
+  let lastSpellAt = 0;
+  let lastManaDrinkAt = 0;
+  let lastMercAt = 0;
+  let mercTries = 0;
+  let lastTradeAt = 0;
+  const caps = { skills: false, spells: false, hire: false, buy: false, sell: false };
+  Object.assign(caps, await readCapabilities(page));
 
   let townJob = null;
   let townJobTries = 0;
@@ -905,19 +1111,85 @@ async function main() {
         now - lastShopAt > 20_000
       ) {
         lastShopAt = now;
+        const sale =
+          caps.sell && now - lastTradeAt > 30_000
+            ? chooseSale({ items: snapshot.inventory ?? [] })
+            : null;
+        lastTradeAt = now;
         const bought = await withTimeout(
-          restock(page, log),
+          restock(page, log, sale?.slots ?? []),
           45_000,
           "restock",
-        ).catch(() => 0);
-        stats.restocks += bought;
-        if (bought > 0) {
+        ).catch(() => ({ gained: 0, spent: 0, sold: 0, soldGold: 0 }));
+        stats.restocks += bought.gained ?? 0;
+        if (bought.sold > 0) {
+          stats.shopSells += bought.sold;
+          await event(page, "shop_sell", {
+            zone: "town",
+            value: bought.soldGold,
+            detail: `${bought.sold} junk stack(s) sold for ${bought.soldGold} gold`,
+          });
+        }
+        if (bought.gained > 0) {
+          stats.shopBuys += bought.gained;
+          await event(page, "shop_buy", {
+            zone: "town",
+            value: bought.spent,
+            detail: `Healing Draught x${bought.gained} for ${bought.spent} gold`,
+          });
+        }
+        if (bought.gained > 0) {
           supplyTrip = false;
           await shoot(page, "restocked");
         } else {
           // The shelf refused (panel missing, no stock). Retry soon, not in
           // three minutes: a hurt hero with an empty belt depends on it.
           shopDisabledUntil = now + 60_000;
+        }
+      }
+      // One mercenary is the whole allowance; hire before the town tour so the
+      // new sword walks out with the hero instead of idling at the tavern.
+      if (
+        stats.mercsHired === 0 &&
+        mercTries < 3 &&
+        !shopTrip &&
+        (hero.gold ?? 0) >= 160 &&
+        now - lastMercAt > 45_000
+      ) {
+        lastMercAt = now;
+        mercTries += 1;
+        if (caps.hire && Array.isArray(snapshot.mercs)) {
+          const pick = chooseMercHire({
+            gold: hero.gold ?? 0,
+            mercs: snapshot.mercs,
+            activeMerc: false,
+          });
+          const result = pick
+            ? await action(page, "hireMerc", [pick.index])
+            : null;
+          if (result?.ok) {
+            stats.mercsHired += 1;
+            await event(page, "merc_hired", {
+              zone: "town",
+              value: result.cost ?? pick?.price ?? 0,
+              detail: result.name ?? pick?.name ?? "mercenary",
+            });
+          }
+        } else {
+          const hired = await withTimeout(
+            hireMercTown(page, log),
+            40_000,
+            "hire",
+          ).catch(() => ({ hired: false, price: 0 }));
+          if (hired.hired) {
+            stats.mercsHired += 1;
+            await event(page, "merc_hired", {
+              zone: "town",
+              value: hired.price,
+              detail: "tavern hire",
+            });
+            await shoot(page, "merc-hired");
+          }
         }
       }
       // Walking to the counter is a real objective, so the hero does not sit at
@@ -1340,7 +1612,27 @@ async function main() {
         (foe) => !ignoredNow.has(foeKey(foe)),
       ),
     };
-    const decision = decide({ ...view, objective }, ctx);
+    // Kit data the build may expose; without it the brain simply returns no
+    // skill/spell, never a guess that burns mana.
+    const skillStates =
+      Array.isArray(hero.skills) && hero.skills.length > 0
+        ? hero.skills
+        : caps.skills
+          ? GUESSED_SKILLS
+          : [];
+    const knownSpells = (Array.isArray(hero.knownSpells) ? hero.knownSpells : [])
+      .map((entry) =>
+        typeof entry === "number" ? spellById.get(entry) : entry,
+      )
+      .filter((spell) => spell && Number.isFinite(spell.id));
+    const kitCtx = {
+      ...ctx,
+      skills: skillStates,
+      spells: knownSpells,
+      // Hold a little mana back for the next pack rather than emptying the pool.
+      manaReserve: Math.max(0, Math.round((hero.mana ?? 0) * 0.1)),
+    };
+    const decision = decide({ ...view, objective }, kitCtx);
     if (decision.reason === "prompt") {
       await setKeys(decision.keys);
       await sleep(300);
@@ -1403,6 +1695,60 @@ async function main() {
     if (decision.drink && now - drinkAt > 1600) {
       drinkAt = now;
       await page.keyboard.press("1").catch(() => {});
+    }
+
+    // ---- class kit: skills first (no mana cost surprises), then a spell.
+    if (
+      decision.skill &&
+      caps.skills &&
+      decision.reason !== "retreat" &&
+      now - lastSkillAt > 2200
+    ) {
+      lastSkillAt = now;
+      const result = await action(page, "useSkill", [decision.skill.index]);
+      if (result?.ok) {
+        stats.skillUses += 1;
+        await event(page, "skill_used", {
+          zone: zoneId ?? undefined,
+          value: decision.skill.index,
+          detail: result.name ?? decision.skill.id,
+        });
+      }
+    }
+    if (
+      decision.spell &&
+      caps.spells &&
+      decision.reason !== "retreat" &&
+      now - lastSpellAt > 2500
+    ) {
+      lastSpellAt = now;
+      const result = await action(page, "castSpell", [decision.spell.id]);
+      if (result?.ok) {
+        stats.spellsCast += 1;
+        await event(page, "spell_cast", {
+          zone: zoneId ?? undefined,
+          value: decision.spell.id,
+          detail: decision.spell.name,
+        });
+      }
+    }
+    // A mage who forgot the mana draught is a mage with no kit. Belt slot 2 is
+    // the mana draught, the same "2" a player presses; only when a fight is on.
+    if (
+      (decision.reason === "fight" || decision.reason === "kite") &&
+      now - lastManaDrinkAt > 9000
+    ) {
+      lastManaDrinkAt = now;
+      const ratio = await readManaRatio(page);
+      if (ratio !== null && ratio < 0.3) {
+        await page.keyboard.press("2").catch(() => {});
+        stats.manaDrinks += 1;
+        await event(page, "mana_drink", {
+          zone: zoneId ?? undefined,
+          value: Math.round(ratio * 100),
+          detail: "mana draught",
+        });
+      }
     }
 
     // A foe that cannot be reached (behind a wall, across water) must not hold
@@ -1488,6 +1834,9 @@ async function main() {
         reason: decision.reason,
         intent,
         why: target?.why ?? null,
+        kit: decision.skill?.id ?? decision.spell?.name ?? null,
+        spellsCast: stats.spellsCast,
+        skillUses: stats.skillUses,
       });
       // A live trace, so a run can be watched (and a stall caught) while it is still going.
       // events.json and run.json are only written when the run ends.
@@ -1558,6 +1907,12 @@ async function main() {
         deaths: stats.deaths,
         stalls: stats.stalls,
         restocks: stats.restocks,
+        shopBuys: stats.shopBuys,
+        shopSells: stats.shopSells,
+        mercsHired: stats.mercsHired,
+        skillUses: stats.skillUses,
+        spellsCast: stats.spellsCast,
+        manaDrinks: stats.manaDrinks,
         bossAttempts: stats.bossAttempts,
         level: stats.level,
         gold: stats.gold,

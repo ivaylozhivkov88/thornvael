@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  chooseMercHire,
+  choosePurchase,
+  chooseSale,
+  chooseSkill,
+  chooseSpell,
   decide,
   emptyKeys,
   nextZoneTarget,
@@ -251,5 +256,229 @@ describe("zone targeting", () => {
     expect(
       travelStalled({ travelMs: 60_000, kills: 4, killsAtStart: 4 }),
     ).toBe(false);
+  });
+});
+
+describe("class kit", () => {
+  const hero = { x: 10, y: 10, hp: 60, maxHp: 100, mana: 40 };
+  const skills = [
+    {
+      index: 0,
+      id: "whirlwind",
+      ready: true,
+      range: 2.5,
+      cost: 15,
+      kind: "damage" as const,
+    },
+    {
+      index: 1,
+      id: "shield_charge",
+      ready: true,
+      range: 7,
+      cost: 12,
+      kind: "damage" as const,
+    },
+    {
+      index: 2,
+      id: "iron_bulwark",
+      ready: true,
+      range: 0,
+      cost: 20,
+      kind: "defence" as const,
+    },
+  ];
+
+  it("uses the short skill when the foe is in melee reach", () => {
+    const out = chooseSkill({
+      hero,
+      enemies: [{ x: 12, y: 10, hp: 20, dist: 2 }],
+      skills,
+    });
+    expect(out?.index).toBe(0);
+    expect(out?.why).toContain("whirlwind");
+  });
+
+  it("uses the reach skill for a foe just outside the swing", () => {
+    const out = chooseSkill({
+      hero,
+      enemies: [{ x: 15, y: 10, hp: 20, dist: 5 }],
+      skills,
+    });
+    expect(out?.index).toBe(1);
+  });
+
+  it("holds a defensive skill until the hero is actually hurt", () => {
+    const healthy = chooseSkill({
+      hero: { ...hero, hp: 90 },
+      enemies: [{ x: 11, y: 10, hp: 20, dist: 1 }],
+      skills: [skills[2]],
+    });
+    expect(healthy).toBeNull();
+    const hurt = chooseSkill({
+      hero: { ...hero, hp: 30 },
+      enemies: [{ x: 11, y: 10, hp: 20, dist: 1 }],
+      skills: [skills[2]],
+    });
+    expect(hurt?.index).toBe(2);
+  });
+
+  it("skips skills on cooldown and skills the mana cannot pay for", () => {
+    expect(
+      chooseSkill({
+        hero,
+        enemies: [{ x: 11, y: 10, hp: 20, dist: 1 }],
+        skills: [{ ...skills[0], ready: false }],
+      }),
+    ).toBeNull();
+    expect(
+      chooseSkill({
+        hero: { ...hero, mana: 5 },
+        enemies: [{ x: 11, y: 10, hp: 20, dist: 1 }],
+        skills: [skills[0]],
+      }),
+    ).toBeNull();
+  });
+});
+
+describe("spells", () => {
+  const hero = { x: 10, y: 10, hp: 80, maxHp: 100, mana: 60 };
+  const spells = [
+    { id: 0, name: "Fire Bolt", cost: 8, reach: 7, tk: 0 },
+    { id: 1, name: "Fireball", cost: 14, reach: 8, tk: 2 },
+    { id: 7, name: "Healing", cost: 10, reach: 7, tk: 1, heal: true },
+  ];
+
+  it("heals the hero before throwing a bolt", () => {
+    const out = chooseSpell({
+      hero: { ...hero, hp: 30 },
+      enemies: [{ x: 14, y: 10, hp: 30, dist: 4 }],
+      spells,
+    });
+    expect(out?.id).toBe(7);
+    expect(out?.why).toContain("heal");
+  });
+
+  it("casts the cheapest bolt that reaches the foe", () => {
+    const out = chooseSpell({
+      hero,
+      enemies: [{ x: 15, y: 10, hp: 30, dist: 5 }],
+      spells,
+    });
+    expect(out?.id).toBe(0);
+  });
+
+  it("prefers an area spell against a crowd or an elite", () => {
+    const crowd = chooseSpell({
+      hero,
+      enemies: [
+        { x: 15, y: 10, hp: 30, dist: 5 },
+        { x: 15.5, y: 10.5, hp: 30, dist: 5.1 },
+      ],
+      spells,
+    });
+    expect(crowd?.id).toBe(1);
+    const elite = chooseSpell({
+      hero,
+      enemies: [{ x: 15, y: 10, hp: 300, dist: 5, elite: true }],
+      spells,
+    });
+    expect(elite?.id).toBe(1);
+  });
+
+  it("does not cast without mana, out of range, or into a melee swing", () => {
+    expect(
+      chooseSpell({
+        hero: { ...hero, mana: 4 },
+        enemies: [{ x: 15, y: 10, hp: 30, dist: 5 }],
+        spells,
+      }),
+    ).toBeNull();
+    expect(
+      chooseSpell({
+        hero,
+        enemies: [{ x: 20, y: 10, hp: 30, dist: 10 }],
+        spells,
+      }),
+    ).toBeNull();
+    expect(
+      chooseSpell({
+        hero,
+        enemies: [{ x: 11, y: 10, hp: 30, dist: 1 }],
+        spells,
+      }),
+    ).toBeNull();
+  });
+
+  it("decide carries the kit decision when the input exposes it", () => {
+    const out = decide(
+      {
+        hero: { x: 10, y: 10, hp: 90, maxHp: 100, potions: 2, mana: 40 },
+        enemies: [{ x: 14, y: 10, hp: 30, family: "gnoll", dist: 4 }],
+        prompt: { open: false },
+      },
+      {
+        skills: [
+          { index: 1, id: "shield_charge", ready: true, range: 7, cost: 12 },
+        ],
+        spells: [{ id: 0, name: "Fire Bolt", cost: 8, reach: 7, tk: 0 }],
+      },
+    );
+    expect(out.reason).toBe("fight");
+    expect(out.skill?.index).toBe(1);
+    expect(out.spell?.id).toBe(0);
+  });
+
+  it("decide leaves the kit empty when the build exposes nothing", () => {
+    const out = decide({
+      hero: { x: 10, y: 10, hp: 90, maxHp: 100, potions: 2 },
+      enemies: [{ x: 14, y: 10, hp: 30, family: "gnoll", dist: 4 }],
+      prompt: { open: false },
+    });
+    expect(out.skill).toBeNull();
+    expect(out.spell).toBeNull();
+  });
+});
+
+describe("mercenaries", () => {
+  const mercs = [
+    { index: 0, price: 60, name: "Levyman" },
+    { index: 1, price: 60, name: "Poacher" },
+    { index: 3, price: 140, name: "Lantern Novice" },
+  ];
+
+  it("hires the cheapest offer that leaves the purse alive", () => {
+    const out = chooseMercHire({ gold: 200, mercs });
+    expect(out?.index).toBe(0);
+    expect(out?.price).toBe(60);
+  });
+
+  it("never hires with another merc already walking or with too little gold", () => {
+    expect(chooseMercHire({ gold: 500, mercs, activeMerc: true })).toBeNull();
+    expect(chooseMercHire({ gold: 90, mercs, reserveGold: 60 })).toBeNull();
+  });
+});
+
+describe("shop plan", () => {
+  it("sells the junk and keeps the upgrades", () => {
+    const out = chooseSale({
+      items: [
+        { slot: 0, id: 1, price: 12 },
+        { slot: 1, id: 2, price: 30, keep: true },
+        { slot: 2, id: 3, price: 5 },
+      ],
+    });
+    expect(out?.slots).toEqual([0, 2]);
+    expect(out?.total).toBe(17);
+  });
+
+  it("buys draughts within the budget and leaves the reserve", () => {
+    const out = choosePurchase({
+      gold: 100,
+      needs: { heal: 4, mana: 0 },
+      offers: [{ slot: 0, name: "Healing Draught", price: 25, kind: "heal" }],
+      reserveGold: 20,
+    });
+    expect(out?.slots).toEqual([0, 0, 0]);
+    expect(out?.total).toBe(75);
   });
 });

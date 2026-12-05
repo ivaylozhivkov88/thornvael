@@ -189,6 +189,24 @@ export declare function decide(
     retreat?: boolean;
     /** Town and other friendly ground: critical health is not a reason to flee. */
     safe?: boolean;
+    /** Class skills (hotkey order) and known spells, when the build exposes them. */
+    skills?: Array<{
+      index: number;
+      id: string;
+      ready?: boolean;
+      range?: number;
+      cost?: number;
+      kind?: "damage" | "defence" | "escape" | "self";
+    }>;
+    spells?: Array<{
+      id: number;
+      name: string;
+      cost: number;
+      reach: number;
+      tk: number;
+      heal?: boolean;
+    }>;
+    manaReserve?: number;
   },
 ): {
   keys: BotKeys;
@@ -196,7 +214,79 @@ export declare function decide(
   reason: string;
   distance: number | null;
   retreat: boolean;
+  skill: { index: number; id: string; why: string } | null;
+  spell: { id: number; name: string; why: string } | null;
 };
+
+export declare function chooseSkill(input: {
+  hero: { x: number; y: number; hp: number; maxHp: number; mana: number } | null;
+  enemies?: Array<{ x: number; y: number; hp: number; dist?: number }>;
+  skills?: Array<{
+    index: number;
+    id: string;
+    ready?: boolean;
+    range?: number;
+    cost?: number;
+    kind?: "damage" | "defence" | "escape" | "self";
+  }>;
+}): { index: number; id: string; why: string } | null;
+
+export declare function chooseSpell(input: {
+  hero: { x: number; y: number; hp: number; maxHp: number; mana: number } | null;
+  enemies?: Array<{
+    x: number;
+    y: number;
+    hp: number;
+    dist?: number;
+    elite?: boolean;
+  }>;
+  spells?: Array<{
+    id: number;
+    name: string;
+    cost: number;
+    reach: number;
+    tk: number;
+    heal?: boolean;
+  }>;
+  manaReserve?: number;
+}): { id: number; name: string; why: string } | null;
+
+export declare function chooseMercHire(input: {
+  gold: number;
+  mercs?: Array<{
+    index: number;
+    price: number;
+    name?: string;
+    hired?: boolean;
+  }>;
+  activeMerc?: boolean;
+  reserveGold?: number;
+  maxMercs?: number;
+}): { index: number; price: number; name: string; why: string } | null;
+
+export declare function chooseSale(input: {
+  items?: Array<{
+    slot: number;
+    id: number;
+    name?: string;
+    price?: number;
+    keep?: boolean;
+  }>;
+}): { slots: number[]; total: number; why: string } | null;
+
+export declare function choosePurchase(input: {
+  gold: number;
+  needs?: { heal?: number; mana?: number };
+  offers?: Array<{
+    slot: number;
+    name: string;
+    price: number;
+    kind?: string;
+  }>;
+  reserveGold?: number;
+}): { slots: number[]; total: number; why: string } | null;
+
+export declare const MERC_RESERVE_GOLD: number;
 
 export declare function stallReport(input: {
   stalledMs: number;

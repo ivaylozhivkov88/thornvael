@@ -46,6 +46,12 @@ const ROAD_ENGAGE_RANGE = 2.5;
  * is too close to sweep past and too far to swing at, so it stands there.
  */
 const IDLE_HUNT_RANGE = 16;
+/** A spell this close is not worth mana: the swing lands first. */
+const SPELL_MIN_RANGE = 2.2;
+/** Heal spells are only worth the mana below this health fraction. */
+const HEAL_AT = 0.55;
+/** Keep this much gold back when hiring, so a draught run is still possible. */
+export const MERC_RESERVE_GOLD = 60;
 
 /** Zones as an array of `{id,x,y,w,h,doors:[{to,x,y}]}` -> id -> zone. */
 export function zoneIndex(zones) {
@@ -572,6 +578,250 @@ export function questPlan(input) {
 }
 
 /**
+ * Class skill to press this tick, or null.
+ *
+ * The class kits are three skills each (warrior Q/W/E, mage, archer, necro).
+ * A skill is worth using when it is off cooldown, the hero can pay its mana and
+ * the situation matches: damage skills when the nearest foe is inside their
+ * reach, defensive/self skills only when the hero is actually under pressure.
+ * `index` is the slot the game's own `triggerHeroSkill` takes.
+ *
+ * @param {{
+ *   hero: {x:number,y:number,hp:number,maxHp:number,mana:number}|null,
+ *   enemies?: Array<{x:number,y:number,hp:number,dist?:number}>,
+ *   skills?: Array<{index:number,id:string,ready?:boolean,range?:number,cost?:number,kind?:string}>,
+ * }} input
+ * @returns {{index:number,id:string,why:string}|null}
+ */
+export function chooseSkill(input) {
+  const hero = input?.hero;
+  const skills = Array.isArray(input?.skills) ? input.skills : [];
+  if (!hero || skills.length === 0) return null;
+  const enemies = Array.isArray(input?.enemies) ? input.enemies : [];
+  const nearest = enemies[0] ?? null;
+  if (!nearest || !Number.isFinite(nearest.x)) return null;
+  const dist = Number.isFinite(nearest.dist)
+    ? nearest.dist
+    : Math.hypot(nearest.x - hero.x, nearest.y - hero.y);
+  const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
+  const mana = Number(hero.mana ?? 0);
+  const crowd = enemies.filter(
+    (foe) =>
+      Number.isFinite(foe.x) &&
+      Math.hypot(foe.x - hero.x, foe.y - hero.y) <= 3.5,
+  ).length;
+
+  for (const skill of skills) {
+    if (!skill || skill.ready === false) continue;
+    if (Number(skill.cost ?? 0) > mana) continue;
+    const range = Number.isFinite(skill.range) ? Number(skill.range) : 0;
+    const kind = String(skill.kind ?? "damage");
+    if (kind === "defence") {
+      // A shield/ward is wasted on a healthy hero; take it when the pack is on
+      // top of them or health is already slipping.
+      if (hpRatio > 0.75 && crowd < 2) continue;
+    } else if (kind === "escape") {
+      if (hpRatio > 0.3) continue;
+    } else if (kind === "self") {
+      if (hpRatio > 0.75) continue;
+    } else if (range > 0 && dist > range) {
+      continue;
+    }
+    return {
+      index: Number(skill.index ?? 0),
+      id: String(skill.id ?? "skill"),
+      why: `skill:${skill.id ?? "skill"}@${dist.toFixed(1)}`,
+    };
+  }
+  return null;
+}
+
+/**
+ * Spell to cast at the current foe (or at the hero, for a heal), or null.
+ *
+ * Only spells the hero actually knows are passed in. A spell is cast when the
+ * mana is there, the reach covers the foe and the swing would not do the job
+ * first. AoE (ground / multi) is preferred against two or more foes and
+ * elites; otherwise the cheapest single-target bolt wins.
+ *
+ * @param {{
+ *   hero: {x:number,y:number,hp:number,maxHp:number,mana:number}|null,
+ *   enemies?: Array<{x:number,y:number,hp:number,dist?:number,elite?:boolean}>,
+ *   spells?: Array<{id:number,name:string,cost:number,reach:number,tk:number,heal?:boolean}>,
+ *   manaReserve?: number,
+ * }} input
+ * @returns {{id:number,name:string,why:string}|null}
+ */
+export function chooseSpell(input) {
+  const hero = input?.hero;
+  const spells = Array.isArray(input?.spells) ? input.spells : [];
+  if (!hero || spells.length === 0) return null;
+  const mana = Number(hero.mana ?? 0);
+  const reserve = Math.max(0, Number(input?.manaReserve ?? 0));
+  const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
+  const enemies = Array.isArray(input?.enemies) ? input.enemies : [];
+  const nearest = enemies[0] ?? null;
+  const dist = nearest
+    ? Number.isFinite(nearest.dist)
+      ? nearest.dist
+      : Math.hypot(nearest.x - hero.x, nearest.y - hero.y)
+    : Number.POSITIVE_INFINITY;
+  const crowd = nearest
+    ? enemies.filter(
+        (foe) =>
+          Number.isFinite(foe.x) &&
+          Math.hypot(foe.x - nearest.x, foe.y - nearest.y) <= 3.5,
+      ).length
+    : 0;
+
+  // A heal beats a bolt: the hero casts it on themselves, the game's Ally
+  // targeting picks the lowest-health friend.
+  if (hpRatio < HEAL_AT) {
+    const heal = spells.find(
+      (sp) => sp && sp.heal && Number(sp.cost) + reserve <= mana,
+    );
+    if (heal)
+      return {
+        id: Number(heal.id),
+        name: String(heal.name ?? "heal"),
+        why: `heal:${heal.name ?? "heal"}@${Math.round(hpRatio * 100)}%`,
+      };
+  }
+
+  if (!nearest || !Number.isFinite(dist) || dist < SPELL_MIN_RANGE) return null;
+  const usable = spells.filter(
+    (sp) =>
+      sp &&
+      !sp.heal &&
+      Number(sp.cost) + reserve <= mana &&
+      (Number(sp.reach) <= 0 || dist <= Number(sp.reach) + 0.5),
+  );
+  if (usable.length === 0) return null;
+  const aoeWanted = crowd >= 2 || nearest.elite === true;
+  const aoe = usable.filter((sp) => sp.tk === 2 || sp.tk === 3);
+  const pool = aoeWanted && aoe.length > 0 ? aoe : usable;
+  const best = pool.reduce((pick, sp) =>
+    Number(sp.cost) < Number(pick.cost) ? sp : pick,
+  );
+  return {
+    id: Number(best.id),
+    name: String(best.name ?? "spell"),
+    why: `spell:${best.name ?? "spell"}@${dist.toFixed(1)}`,
+  };
+}
+
+/**
+ * Mercenary worth hiring in town, or null. The game allows one at a time; a
+ * cut of the purse is kept back so the hero can still restock draughts.
+ *
+ * @param {{
+ *   gold: number,
+ *   mercs?: Array<{index:number,price:number,name?:string,hired?:boolean}>,
+ *   activeMerc?: boolean,
+ *   reserveGold?: number,
+ *   maxMercs?: number,
+ * }} input
+ * @returns {{index:number,price:number,name:string,why:string}|null}
+ */
+export function chooseMercHire(input) {
+  if (input?.activeMerc) return null;
+  const max = Math.max(0, Number(input?.maxMercs ?? 1));
+  if (max <= 0) return null;
+  const gold = Number(input?.gold ?? 0);
+  if (!Number.isFinite(gold)) return null;
+  const reserve = Math.max(0, Number(input?.reserveGold ?? MERC_RESERVE_GOLD));
+  const offers = (Array.isArray(input?.mercs) ? input.mercs : [])
+    .filter(
+      (m) =>
+        m &&
+        !m.hired &&
+        Number.isFinite(Number(m.price)) &&
+        Number(m.price) >= 0 &&
+        Number(m.price) + reserve <= gold,
+    )
+    .sort((a, b) => Number(a.price) - Number(b.price));
+  const best = offers[0];
+  if (!best) return null;
+  return {
+    index: Number(best.index ?? 0),
+    price: Number(best.price),
+    name: String(best.name ?? "merc"),
+    why: `hire:${best.name ?? "merc"}@${best.price}g`,
+  };
+}
+
+/**
+ * Loot worth selling: anything the caller did not flag `keep`. The caller
+ * decides what is an upgrade; the brain only refuses to sell the good stuff.
+ *
+ * @param {{items?: Array<{slot:number,id:number,name?:string,price?:number,keep?:boolean}>}} input
+ * @returns {{slots:number[],total:number,why:string}|null}
+ */
+export function chooseSale(input) {
+  const items = Array.isArray(input?.items) ? input.items : [];
+  const sell = items.filter(
+    (item) => item && !item.keep && Number.isFinite(Number(item.slot)),
+  );
+  if (sell.length === 0) return null;
+  const total = sell.reduce((sum, item) => sum + Number(item.price ?? 0), 0);
+  return {
+    slots: sell.map((item) => Number(item.slot)),
+    total,
+    why: `sell:${sell.length}@${total}g`,
+  };
+}
+
+/**
+ * What to buy at the counter: draughts first, then a mana draught when the
+ * hero actually casts. Prices are the shelf's, so the caller passes what the
+ * snapshot says; nothing is bought when the purse would not survive it.
+ *
+ * @param {{
+ *   gold: number,
+ *   needs?: {heal?:number,mana?:number},
+ *   offers?: Array<{slot:number,name:string,price:number,kind?:string}>,
+ *   reserveGold?: number,
+ * }} input
+ * @returns {{slots:number[],total:number,why:string}|null}
+ */
+export function choosePurchase(input) {
+  const needs = input?.needs ?? {};
+  const offers = Array.isArray(input?.offers) ? input.offers : [];
+  const gold = Number(input?.gold ?? 0);
+  const reserve = Math.max(0, Number(input?.reserveGold ?? 0));
+  let budget = gold - reserve;
+  if (!Number.isFinite(budget) || budget <= 0) return null;
+  const want = {
+    heal: Math.max(0, Number(needs.heal ?? 0)),
+    mana: Math.max(0, Number(needs.mana ?? 0)),
+  };
+  const picks = [];
+  for (const offer of offers) {
+    if (!offer || !Number.isFinite(Number(offer.price))) continue;
+    const kind = String(offer.kind ?? "");
+    const left = kind === "heal" ? want.heal : kind === "mana" ? want.mana : 0;
+    if (left <= 0) continue;
+    const price = Number(offer.price);
+    if (price <= 0 || price > budget) continue;
+    const count = Math.min(left, Math.floor(budget / price));
+    for (let i = 0; i < count; i++) picks.push(Number(offer.slot));
+    budget -= count * price;
+    if (kind === "heal") want.heal -= count;
+    else want.mana -= count;
+  }
+  if (picks.length === 0) return null;
+  return {
+    slots: picks,
+    total: picks.reduce((sum, slot) => {
+      const offer = offers.find((o) => Number(o.slot) === slot);
+      return sum + Number(offer?.price ?? 0);
+    }, 0),
+    why: `buy:${picks.length}`,
+  };
+}
+
+
+/**
  * Combat / travel / retreat decision for one tick.
  *
  * @param {{
@@ -592,6 +842,8 @@ export function decide(snap, ctx = {}) {
       reason: "no-hero",
       distance: null,
       retreat: false,
+      skill: null,
+      spell: null,
     };
   }
   if (snap.prompt && snap.prompt.open) {
@@ -602,6 +854,8 @@ export function decide(snap, ctx = {}) {
       reason: "prompt",
       distance: null,
       retreat: false,
+      skill: null,
+      spell: null,
     };
   }
 
@@ -625,16 +879,16 @@ export function decide(snap, ctx = {}) {
     const to = ctx.retreatTo;
     if (to && Number.isFinite(to.x) && Number.isFinite(to.y)) {
       const distance = moveToward(keys, hero, to.x, to.y, 0.9);
-      return { keys, drink, reason: "retreat", distance, retreat: true };
+      return { keys, drink, reason: "retreat", distance, retreat: true, skill: null, spell: null };
     }
     if (nearest) {
       // No exit known: walk away from the threat instead of into it.
       const awayX = hero.x - (nearest.x - hero.x);
       const awayY = hero.y - (nearest.y - hero.y);
       const distance = moveToward(keys, hero, awayX, awayY, 0.2);
-      return { keys, drink, reason: "retreat", distance, retreat: true };
+      return { keys, drink, reason: "retreat", distance, retreat: true, skill: null, spell: null };
     }
-    return { keys, drink, reason: "retreat", distance: null, retreat: true };
+    return { keys, drink, reason: "retreat", distance: null, retreat: true, skill: null, spell: null };
   }
 
   // A hero on the way somewhere does not stop for distant foes: walking into
@@ -651,6 +905,29 @@ export function decide(snap, ctx = {}) {
       : objectiveFar
         ? ROAD_ENGAGE_RANGE
         : ENGAGE_RANGE;
+  // Skills and spells are only worth the mana once the hero is actually
+  // engaging: casting on the road burns a mage's pool before the pack arrives.
+  const kit =
+    nearest && danger <= engageRange
+      ? {
+          skill: chooseSkill({
+            hero,
+            enemies,
+            skills: Array.isArray(ctx.skills) ? ctx.skills : [],
+          }),
+          spell: chooseSpell({
+            hero,
+            enemies,
+            spells: Array.isArray(ctx.spells) ? ctx.spells : [],
+            manaReserve: ctx.manaReserve,
+          }),
+        }
+      : { skill: null, spell: null };
+  const reply = (fields) => ({
+    ...fields,
+    skill: kit.skill,
+    spell: kit.spell,
+  });
   const crowd = nearest
     ? enemies.filter(
         (e) =>
@@ -672,14 +949,26 @@ export function decide(snap, ctx = {}) {
       0.4,
     );
     if (danger <= ATTACK_RANGE) keys.attack = true;
-    return { keys, drink, reason: "kite", distance, retreat: false };
+    return reply({
+      keys,
+      drink,
+      reason: "kite",
+      distance,
+      retreat: false,
+    });
   }
 
   if (danger <= engageRange) {
     const stop = danger <= 1.5 ? 0 : 0.8;
     moveToward(keys, hero, nearest.x, nearest.y, stop);
     if (danger <= ATTACK_RANGE) keys.attack = true;
-    return { keys, drink, reason: "fight", distance: danger, retreat: false };
+    return reply({
+      keys,
+      drink,
+      reason: "fight",
+      distance: danger,
+      retreat: false,
+    });
   }
   if (
     objective &&
@@ -689,12 +978,24 @@ export function decide(snap, ctx = {}) {
     const distance = moveToward(keys, hero, objective.x, objective.y);
     if (distance <= ARRIVE_RANGE && objective.interact) {
       keys.interact = true;
-      return { keys, drink, reason: "arrive", distance, retreat: false };
+      return reply({
+        keys,
+        drink,
+        reason: "arrive",
+        distance,
+        retreat: false,
+      });
     }
-    return { keys, drink, reason: "objective", distance, retreat: false };
+    return reply({ keys, drink, reason: "objective", distance, retreat: false });
   }
 
-  return { keys, drink, reason: "idle", distance: null, retreat: false };
+  return reply({
+    keys,
+    drink,
+    reason: "idle",
+    distance: null,
+    retreat: false,
+  });
 }
 
 function moveToward(keys, hero, x, y, deadzone = 0.8) {

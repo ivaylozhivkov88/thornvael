@@ -20,6 +20,63 @@ export interface SnapshotHero {
   xp: number;
   gold: number;
   potions: number;
+  /** Optional extras a newer build may expose; the bot degrades without them. */
+  manaMax?: number;
+  manaPotions?: number;
+  /** Class index (0 warrior, 1 mage, 2 archer, 3 necromancer). */
+  cls?: number;
+  /** Skills in hotkey order, with cooldown/mana state. */
+  skills?: SkillState[];
+  /** Spell ids the hero knows, with the data needed to choose one. */
+  knownSpells?: SpellState[];
+}
+
+/** One class skill as the driver sees it (`index` is the game's slot). */
+export interface SkillState {
+  index: number;
+  id: string;
+  name?: string;
+  ready?: boolean;
+  range?: number;
+  cost?: number;
+  kind?: "damage" | "defence" | "escape" | "self";
+}
+
+/** One known spell, enough to decide reach/cost/targeting. */
+export interface SpellState {
+  id: number;
+  name: string;
+  cost: number;
+  reach: number;
+  /** `Tk` targeting kind: 0 foe, 1 ally, 2 ground, 3 multi, 4 self, 5 corpse. */
+  tk: number;
+  heal?: boolean;
+}
+
+/** A mercenary on the tavern board. */
+export interface MercOffer {
+  index: number;
+  price: number;
+  name?: string;
+  hired?: boolean;
+}
+
+/** One inventory stack the shop screen could sell. */
+export interface InventoryEntry {
+  slot: number;
+  id: number;
+  name?: string;
+  price?: number;
+  keep?: boolean;
+}
+
+/** One shelf slot the shop screen could buy. */
+export interface ShopShelfEntry {
+  slot: number;
+  id: number;
+  name?: string;
+  price: number;
+  kind?: "heal" | "mana" | "gear";
 }
 
 export interface SnapshotEnemy {
@@ -41,6 +98,10 @@ export interface PlaytestSnapshot {
   scene: string;
   enemies: SnapshotEnemy[];
   prompt: SnapshotPrompt;
+  /** Town offers/inventory, when the build exposes them. */
+  mercs?: MercOffer[];
+  inventory?: InventoryEntry[];
+  shop?: ShopShelfEntry[];
 }
 
 export interface RawSnapshot {
@@ -49,6 +110,9 @@ export interface RawSnapshot {
   scene: string;
   enemies: Array<{ x: number; y: number; hp: number; family: string }>;
   prompt: SnapshotPrompt;
+  mercs?: MercOffer[];
+  inventory?: InventoryEntry[];
+  shop?: ShopShelfEntry[];
 }
 
 export interface BotInput {
@@ -146,6 +210,11 @@ export function buildSnapshot(
       raw.prompt.title === undefined
         ? { open: raw.prompt.open }
         : { ...raw.prompt },
+    ...(raw.mercs ? { mercs: raw.mercs.map((m) => ({ ...m })) } : {}),
+    ...(raw.inventory
+      ? { inventory: raw.inventory.map((i) => ({ ...i })) }
+      : {}),
+    ...(raw.shop ? { shop: raw.shop.map((s) => ({ ...s })) } : {}),
   };
 }
 
@@ -167,7 +236,31 @@ export interface PlaytestProbeUnit {
   dist: number;
 }
 
-export interface PlaytestBridgeHandlers {
+export interface ActionOutcome {
+  ok: boolean;
+  /** Machine-readable refusal (`mana`, `cooldown`, `gold`, `busy`, ...). */
+  reason?: string;
+  /** Gold the action actually moved, for telemetry. */
+  cost?: number;
+  /** Item / spell / merc id the action touched. */
+  id?: number;
+  name?: string;
+}
+
+/**
+ * Optional game-side actions for the scripted player. Each one queues the same
+ * order a real click/keypress would; none of them writes sim state directly.
+ * The driver only calls what `capabilities()` advertises.
+ */
+export interface PlaytestActionHandlers {
+  useSkill?: (index: number) => ActionOutcome;
+  castSpell?: (id: number, target?: number) => ActionOutcome;
+  hireMerc?: (index: number) => ActionOutcome;
+  buyItems?: (slots: number[]) => ActionOutcome;
+  sellItems?: (slots: number[]) => ActionOutcome;
+}
+
+export interface PlaytestBridgeHandlers extends PlaytestActionHandlers {
   readSnapshot: () => PlaytestSnapshot;
   onAct: (keys: Partial<BotInput> | undefined) => void;
   /** Read-only scan of every live unit of a hostile team near the hero. */
@@ -177,6 +270,44 @@ export interface PlaytestBridgeHandlers {
    * paths around props). Same mechanism the WASD bits use; no teleport.
    */
   onMoveTo?: (x: number, y: number) => void;
+}
+
+/** Which optional actions this build wired. Absent means "not available". */
+export interface ActionCapabilities {
+  skills: boolean;
+  spells: boolean;
+  hire: boolean;
+  buy: boolean;
+  sell: boolean;
+}
+
+const ACTIONS = [
+  "useSkill",
+  "castSpell",
+  "hireMerc",
+  "buyItems",
+  "sellItems",
+] as const;
+
+function failed(reason: string): ActionOutcome {
+  return { ok: false, reason };
+}
+
+/** Wrap one handler so a page-side throw becomes a plain refusal. */
+function guard<Args extends unknown[]>(
+  fn: ((...args: Args) => ActionOutcome) | undefined,
+): ((...args: Args) => ActionOutcome) | undefined {
+  if (typeof fn !== "function") return undefined;
+  return (...args: Args) => {
+    try {
+      const outcome = fn(...args);
+      if (!outcome || typeof outcome !== "object") return failed("empty");
+      return outcome;
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      return failed(reason.slice(0, 120) || "error");
+    }
+  };
 }
 
 /**
@@ -196,4 +327,27 @@ export function installPlaytestBridge(
   api.act = handlers.onAct;
   if (handlers.onMoveTo) api.moveTo = handlers.onMoveTo;
   if (handlers.onProbe) api.probe = handlers.onProbe;
+  const caps: ActionCapabilities = {
+    skills: false,
+    spells: false,
+    hire: false,
+    buy: false,
+    sell: false,
+  };
+  for (const name of ACTIONS) {
+    // The five actions take different arguments; the page-side caller is the
+    // one that knows which shape it is passing.
+    const fn = handlers[name] as
+      | ((...args: unknown[]) => ActionOutcome)
+      | undefined;
+    const handler = guard(fn);
+    if (!handler) continue;
+    api[name] = handler;
+    if (name === "useSkill") caps.skills = true;
+    else if (name === "castSpell") caps.spells = true;
+    else if (name === "hireMerc") caps.hire = true;
+    else if (name === "buyItems") caps.buy = true;
+    else if (name === "sellItems") caps.sell = true;
+  }
+  api.capabilities = () => ({ ...caps });
 }

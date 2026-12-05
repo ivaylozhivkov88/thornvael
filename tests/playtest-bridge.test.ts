@@ -193,3 +193,69 @@ describe("installPlaytestBridge", () => {
     expect(api.moveTo).toBeUndefined();
   });
 });
+
+describe("playtest bridge actions", () => {
+  it("registers the optional gameplay actions and reports capabilities", () => {
+    const api: Record<string, unknown> = {};
+    vi.stubGlobal("__playtest", api);
+    const skills: number[] = [];
+    installPlaytestBridge(
+      {
+        readSnapshot: () => buildSnapshot(raw()),
+        onAct: () => undefined,
+        useSkill: (index) => {
+          skills.push(index);
+          return { ok: true, name: "whirlwind" };
+        },
+        castSpell: () => ({ ok: true, id: 0 }),
+        hireMerc: () => ({ ok: true, cost: 60 }),
+      },
+      true,
+    );
+    const capabilities = api.capabilities as () => Record<string, boolean>;
+    expect(capabilities()).toEqual({
+      skills: true,
+      spells: true,
+      hire: true,
+      buy: false,
+      sell: false,
+    });
+    expect((api.useSkill as (i: number) => unknown)(2)).toEqual({
+      ok: true,
+      name: "whirlwind",
+    });
+    expect(skills).toEqual([2]);
+  });
+
+  it("turns a throwing action into a plain refusal instead of breaking the page", () => {
+    const api: Record<string, unknown> = {};
+    vi.stubGlobal("__playtest", api);
+    installPlaytestBridge(
+      {
+        readSnapshot: () => buildSnapshot(raw()),
+        onAct: () => undefined,
+        sellItems: () => {
+          throw new Error("shop closed");
+        },
+      },
+      true,
+    );
+    expect((api.sellItems as (s: number[]) => unknown)([0])).toEqual({
+      ok: false,
+      reason: "shop closed",
+    });
+  });
+
+  it("passes optional town lists through the snapshot", () => {
+    const snap = buildSnapshot(
+      raw({
+        mercs: [{ index: 0, price: 60, name: "Levyman" }],
+        inventory: [{ slot: 1, id: 4, name: "Rusted Blade", price: 6 }],
+      }),
+    );
+    expect(snap.mercs).toEqual([{ index: 0, price: 60, name: "Levyman" }]);
+    expect(snap.inventory).toEqual([
+      { slot: 1, id: 4, name: "Rusted Blade", price: 6 },
+    ]);
+  });
+});

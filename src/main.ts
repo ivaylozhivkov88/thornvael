@@ -93,7 +93,14 @@ import { resumeSave, type SaveFile, type SaveState } from "./save";
 import { getSave, restoreSaveCampaign } from "./savedb";
 import { SaveUi } from "./saveui";
 import { TownUi } from "./townui";
-import { ROLE_COUNT, Tfx } from "./sim/town";
+import {
+  Role,
+  ROLE_COUNT,
+  Tfx,
+  priceOf,
+  sellPrice,
+  townCommand,
+} from "./sim/town";
 import { MissionUi, showMissionMenu } from "./missionui";
 import { Minimap } from "./minimap";
 import { AutomapOverlay } from "./automap";
@@ -110,6 +117,7 @@ import {
 } from "./sim/bot";
 import { DEFS, Kind, lootPos, nearestLoot } from "./sim/combat";
 import { dir16 } from "./sim/path";
+import { mercPrice } from "./sim/difficulty";
 import { D2InteractionController } from "./sim/movement";
 import {
   evaluateAutoCast,
@@ -130,8 +138,9 @@ import {
   createHero,
   heroKnowsSpell,
   type HeroSkillId,
+  type HeroState,
 } from "./sim/hero";
-import { Cls, getItemDef, itemId, itemText, Slot } from "./sim/items";
+import { Cls, Ik, getItemDef, itemId, itemText, Slot } from "./sim/items";
 import {
   checkWaypointTouch,
   checkZoneExitTouch,
@@ -186,9 +195,11 @@ import {
   buildSnapshot,
   applyAct,
   installPlaytestBridge,
+  type ActionOutcome,
   type BotInput,
   type PlaytestProbeUnit,
   type PlaytestSnapshot,
+  type RawSnapshot,
 } from "./playtest/bridge";
 import { telemetry } from "./playtest/telemetry";
 import type { VictoryScreenContext } from "./victory-screen";
@@ -594,6 +605,29 @@ const SKILL_ICONS: Record<
   grave_chill: { icon: "💀", name: "Grave Chill", key: "Q" },
   quicklime_cloud: { icon: "☠️", name: "Quicklime Cloud", key: "W" },
   bone_splinter: { icon: "🦴", name: "Bone Splinter", key: "E" },
+};
+
+/**
+ * Cost, reach and role of each class skill, mirroring the gates inside
+ * `executeHeroSkill` (src/sim/hero.ts). The scripted player aims by these;
+ * the sim still re-checks cooldown and mana, so a stale value costs a wasted call, nothing more.
+ */
+const SKILL_META: Record<
+  HeroSkillId,
+  { cost: number; range: number; kind: "damage" | "defence" | "escape" }
+> = {
+  whirlwind: { cost: 15, range: 2.5, kind: "damage" },
+  shield_charge: { cost: 12, range: 7.0, kind: "damage" },
+  iron_bulwark: { cost: 20, range: 0, kind: "defence" },
+  chain_lightning: { cost: 22, range: 7.0, kind: "damage" },
+  frost_nova: { cost: 20, range: 3.5, kind: "damage" },
+  teleport: { cost: 25, range: 7.0, kind: "escape" },
+  barbed_volley: { cost: 13, range: 8.5, kind: "damage" },
+  weir_snares: { cost: 16, range: 8.0, kind: "damage" },
+  gale_pin: { cost: 20, range: 9.0, kind: "damage" },
+  grave_chill: { cost: 14, range: 3.0, kind: "damage" },
+  quicklime_cloud: { cost: 18, range: 8.0, kind: "damage" },
+  bone_splinter: { cost: 22, range: 8.0, kind: "damage" },
 };
 
 function getHeroSkills(): HeroSkillId[] {
@@ -4063,6 +4097,34 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
           xp: Math.round(hero.xp ?? 0),
           gold: Math.round(sim.cb.gold[0] ?? 0),
           potions: belt?.heal.count ?? 0,
+          manaMax: Math.round(sim.cb.manaMax[hero.id] ?? 0),
+          manaPotions: belt?.mana.count ?? 0,
+          cls: hero.cls,
+          skills: getHeroSkills().map((id, index) => ({
+            index,
+            id,
+            name: SKILL_ICONS[id].name,
+            ready:
+              (hero.skillCd?.[id] ?? 0) <= 0 &&
+              (sim.cb.mana[hero.id] ?? 0) >= SKILL_META[id].cost,
+            range: SKILL_META[id].range,
+            cost: SKILL_META[id].cost,
+            kind: SKILL_META[id].kind,
+          })),
+          knownSpells: SPELLS.flatMap((sp, id) =>
+            heroKnowsSpell(hero, id)
+              ? [
+                  {
+                    id,
+                    name: sp.name,
+                    cost: sp.cost,
+                    reach: sp.reach,
+                    tk: sp.tk,
+                    heal: sp.heal,
+                  },
+                ]
+              : [],
+          ),
         }
       : null,
     zone: zoneId && zoneName ? { id: zoneId, name: zoneName } : null,
@@ -4072,7 +4134,49 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
       open: isAnyModalOpen(),
       ...(playtestPromptTitle() ? { title: playtestPromptTitle() } : {}),
     },
+    ...(playtestTownIndex() >= 0 ? playtestTownOffers(hero) : {}),
   });
+}
+
+/**
+ * Mercenary board, pack and (when the shop panel is open) the shelf, as the scripted
+ * player reads them. Town-only, so a wilderness snapshot stays exactly as before.
+ */
+function playtestTownOffers(hero: HeroState | null): Partial<RawSnapshot> {
+  const town = playtestTownIndex();
+  if (town < 0) return {};
+  const shopOpen =
+    sim.town.inside === town * ROLE_COUNT + Role.Shop;
+  return {
+    mercs: (sim.towns[town]?.def.mercs ?? []).map((m, index) => ({
+      index,
+      price: mercPrice(sim, m.price),
+      name: DEFS[sim.cb.kind[m.unit]]?.name ?? "Mercenary",
+      hired: sim.hidden[m.unit] === 0 && sim.cb.hp[m.unit] > 0,
+    })),
+    inventory: (hero?.inv ?? []).map((stack, slot) => ({
+      slot,
+      id: stack.item,
+      name: getItemDef(stack.item)?.name ?? `item ${stack.item}`,
+      price: sellPrice(stack.item),
+      // Keep the first two stacks (the belt's heal/mana draughts); the brain may override.
+      keep: slot < 2 || getItemDef(stack.item)?.kind === Ik.Potion,
+    })),
+    ...(shopOpen
+      ? {
+          shop: (sim.town.stock[town] ?? []).flatMap((id, slot) => {
+            if (id < 0) return [];
+            const name = getItemDef(id)?.name ?? "";
+            const kind = /Mana/i.test(name)
+              ? ("mana" as const)
+              : /Healing|Potion/i.test(name)
+                ? ("heal" as const)
+                : ("gear" as const);
+            return [{ slot, id, name, price: priceOf(id), kind }];
+          }),
+        }
+      : {}),
+  };
 }
 
 /**
@@ -4143,6 +4247,138 @@ function playtestInteract(): void {
 }
 
 let botInteractLatch = false;
+
+// --- scripted-player actions: the same orders a click or keypress would queue ---
+
+/** Nearest live foe within `range` tiles, or the hero's own tile when there is none. */
+function playtestNearestFoe(range: number): {
+  x: number;
+  y: number;
+  target?: number;
+} {
+  const h = sim.hero;
+  if (!h) return { x: 0, y: 0 };
+  let best = -1;
+  let bestD = range > 0 ? range * FP : 0;
+  for (let i = 0; i < sim.count; i++) {
+    if (i === h.id || sim.team[i] === 0 || sim.cb.hp[i] <= 0 || sim.hidden[i])
+      continue;
+    const d = Math.hypot(sim.x[i] - sim.x[h.id], sim.y[i] - sim.y[h.id]);
+    if (best < 0 || d <= bestD) {
+      bestD = d;
+      best = i;
+    }
+  }
+  if (best < 0) return { x: sim.x[h.id] / FP, y: sim.y[h.id] / FP };
+  return { x: sim.x[best] / FP, y: sim.y[best] / FP, target: best };
+}
+
+function playtestUseSkill(index: number): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  const skills = getHeroSkills();
+  if (!Number.isInteger(index) || index < 0 || index >= skills.length)
+    return { ok: false, reason: "slot" };
+  const skill = skills[index];
+  const meta = SKILL_META[skill];
+  if ((h.skillCd?.[skill] ?? 0) > 0) return { ok: false, reason: "cooldown" };
+  if ((sim.cb.mana[h.id] ?? 0) < meta.cost) return { ok: false, reason: "mana" };
+  const aim = playtestNearestFoe(meta.range);
+  queue({
+    type: "hero",
+    op: "skill",
+    skill,
+    x: aim.x,
+    y: aim.y,
+    target: aim.target,
+  });
+  activeRmbSkill = skill;
+  activeRmbSpell = null;
+  updateActiveSkillUI();
+  return {
+    ok: true,
+    id: index,
+    name: SKILL_ICONS[skill].name,
+    cost: meta.cost,
+  };
+}
+
+function playtestCastSpell(sid: number): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  if (!Number.isInteger(sid) || sid < 0 || sid >= SPELLS.length)
+    return { ok: false, reason: "spell" };
+  const sp = SPELLS[sid];
+  if (!heroKnowsSpell(h, sid)) return { ok: false, reason: "unknown" };
+  if ((sim.cb.mana[h.id] ?? 0) < sp.cost)
+    return { ok: false, reason: "mana" };
+  // castSpellById aims exactly as the Cast button: self, lowest-HP ally, or nearest foe.
+  castSpellById(sid);
+  return { ok: true, id: sid, name: sp.name, cost: sp.cost };
+}
+
+/** The town whose panel is open, or -1 outside town. */
+function playtestTownIndex(): number {
+  const inside = sim.town.inside ?? -1;
+  return inside >= 0 ? Math.floor(inside / ROLE_COUNT) : -1;
+}
+
+function playtestHireMerc(index: number): ActionOutcome {
+  const town = playtestTownIndex();
+  if (town < 0) return { ok: false, reason: "no-town" };
+  // The tavern is the only place that takes a hire order; the shop school would silently drop it.
+  if (sim.town.inside !== town * ROLE_COUNT + Role.Tavern)
+    return { ok: false, reason: "no-tavern" };
+  const offer = sim.towns[town]?.def.mercs?.[index];
+  if (!offer) return { ok: false, reason: "offer" };
+  const fee = mercPrice(sim, offer.price);
+  if ((sim.cb.gold[0] ?? 0) < fee) return { ok: false, reason: "gold" };
+  if (sim.hidden[offer.unit] === 0 && sim.cb.hp[offer.unit] > 0)
+    return { ok: false, reason: "hired" };
+  townCommand(sim, { type: "town", op: "hire", town, v: index });
+  // The sim refuses a second mercenary or a missing purse without a throw, so read the result.
+  if (sim.hidden[offer.unit] !== 0 || sim.cb.hp[offer.unit] <= 0)
+    return { ok: false, reason: "refused" };
+  return {
+    ok: true,
+    id: index,
+    name: DEFS[sim.cb.kind[offer.unit]]?.name,
+    cost: fee,
+  };
+}
+
+function playtestBuyItems(slots: number[]): ActionOutcome {
+  const town = playtestTownIndex();
+  if (town < 0 || sim.town.inside !== town * ROLE_COUNT + Role.Shop)
+    return { ok: false, reason: "no-shop" };
+  const clean = (Array.isArray(slots) ? slots : []).filter(
+    (k) => Number.isInteger(k) && (sim.town.stock[town]?.[k] ?? -1) >= 0,
+  );
+  if (clean.length === 0) return { ok: false, reason: "empty" };
+  const before = sim.cb.gold[0] ?? 0;
+  townCommand(sim, { type: "town", op: "deal", town, list: clean, list2: [] });
+  const cost = Math.max(0, before - (sim.cb.gold[0] ?? 0));
+  if (cost <= 0) return { ok: false, reason: "refused" };
+  return { ok: true, cost, id: sim.town.stock[town]?.[clean[0]] };
+}
+
+function playtestSellItems(slots: number[]): ActionOutcome {
+  const town = playtestTownIndex();
+  const h = sim.hero;
+  if (town < 0 || !h || sim.town.inside !== town * ROLE_COUNT + Role.Shop)
+    return { ok: false, reason: "no-shop" };
+  // `list2` takes item ids; the bot speaks pack slots.
+  const ids = (Array.isArray(slots) ? slots : [])
+    .map((slot) => h.inv[slot]?.item)
+    .filter((id): id is number => Number.isInteger(id));
+  if (ids.length === 0) return { ok: false, reason: "empty" };
+  const before = sim.cb.gold[0] ?? 0;
+  townCommand(sim, { type: "town", op: "deal", town, list: [], list2: ids });
+  const got = Math.max(0, (sim.cb.gold[0] ?? 0) - before);
+  return got > 0
+    ? { ok: true, cost: got, name: `${ids.length} item(s)` }
+    : { ok: false, reason: "refused" };
+}
 
 /** Shared by the real-time loop and bounded paused-only browser diagnostics. */
 function advanceStep(): void {
@@ -5829,6 +6065,11 @@ if (telemetry.enabled) {
       queue({ type: "move", ids: [0], x, y });
     },
     onProbe: (radius: number) => readPlaytestProbe(radius),
+    useSkill: (index: number) => playtestUseSkill(index),
+    castSpell: (id: number) => playtestCastSpell(id),
+    hireMerc: (index: number) => playtestHireMerc(index),
+    buyItems: (slots: number[]) => playtestBuyItems(slots),
+    sellItems: (slots: number[]) => playtestSellItems(slots),
   });
 }
 
