@@ -24,8 +24,24 @@ export interface MusicTrackEntry {
   readonly biome?: string;
 }
 
+/**
+ * The owner's main theme ("The Anvil's Last Chord" by empolo). The shipped file is a
+ * pre-normalised 66.000 s seamless loop, so the loop points cover the whole file.
+ * Media Session metadata lives here too so the title screen and the lock screen never drift.
+ */
+export const MAIN_THEME = {
+  id: 'music_main_theme',
+  title: "The Anvil's Last Chord",
+  artist: 'empolo',
+  album: 'Thornvael',
+  durationSec: 66,
+  loopStartSec: 0,
+  loopEndSec: 66,
+} as const;
+
 export const MUSIC_MENU = {
   mainMenu: 'music_main_menu',
+  mainTheme: MAIN_THEME.id,
   charSelect: 'music_char_select',
 } as const;
 
@@ -105,6 +121,7 @@ export const WAVE2_MUSIC_TRACKS: readonly MusicTrackEntry[] = [
 ];
 
 export const ALL_MUSIC_TRACKS: readonly MusicTrackEntry[] = [
+  { id: MUSIC_MENU.mainTheme, category: 'menu', loop: true },
   { id: MUSIC_MENU.mainMenu, category: 'menu', loop: true },
   { id: MUSIC_MENU.charSelect, category: 'char_select', loop: true },
 

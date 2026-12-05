@@ -81,6 +81,9 @@ export default defineConfig({
           'townart/portraits/merc-*.jpg',
         ],
         globIgnores: [
+          // Audio is never precached: iOS refuses byte-range media from Cache Storage and
+          // every track would bloat the install. Tracks stream from the network (sw.ts).
+          'audio/**',
           'editor.html',
           'wiki.html',
           'assets/editor*',

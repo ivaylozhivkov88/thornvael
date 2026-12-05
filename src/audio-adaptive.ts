@@ -257,6 +257,11 @@ export class AdaptiveAudioDirector {
     return this.paused;
   }
 
+  /** True while a crossfade (including the first-track fade-in) still has gain left to ramp. */
+  isFading(): boolean {
+    return this.fadeProgress < 1;
+  }
+
   getCurrentTrackId(): string | null {
     return this.currentTrackId;
   }
@@ -332,11 +337,16 @@ export class AdaptiveAudioDirector {
     return () => doc.removeEventListener('visibilitychange', onVis);
   }
 
+  /**
+   * Title screen: the owner's main theme (66.000 s seamless loop) instead of the old synth bed.
+   * `fadeIn` ramps a cold start over fadeDurationMs instead of snapping to full volume; every
+   * other track keeps its previous instant start so existing mixes are untouched.
+   */
   setMenu(nowMs = 0): void {
     this.mode = 'menu';
     this.skirmishBiome = null;
     this.specialTrackId = null;
-    this.crossfadeTo(MUSIC_MENU.mainMenu, true, nowMs);
+    this.crossfadeTo(MUSIC_MENU.mainTheme, true, nowMs, true);
   }
 
   setCharSelect(nowMs = 0): void {
@@ -528,7 +538,7 @@ export class AdaptiveAudioDirector {
     };
   }
 
-  private crossfadeTo(trackId: string, loop: boolean, nowMs: number): void {
+  private crossfadeTo(trackId: string, loop: boolean, nowMs: number, fadeIn = false): void {
     if (this.currentTrackId === trackId && this.currentHandle) {
       this.currentHandle.loop = loop;
       if (this.paused) {
@@ -555,7 +565,8 @@ export class AdaptiveAudioDirector {
     const handle = this.factory(url, loop);
     this.currentHandle = handle;
     this.fadeStartMs = nowMs;
-    this.fadeProgress = this.outgoingHandle ? 0 : 1;
+    // A replaced track always fades; a cold start only when the caller asks (title theme).
+    this.fadeProgress = this.outgoingHandle || fadeIn ? 0 : 1;
     this.applyTrackVolumes();
     try {
       void Promise.resolve(handle.play()).catch(() => undefined);

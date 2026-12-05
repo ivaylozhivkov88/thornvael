@@ -51,6 +51,24 @@ registerRoute(
   }),
 );
 
+// The owner's main theme: network-first, never added to the install precache and never written
+// into the runtime audio cache. WebKit refuses to serve byte-range media out of Cache Storage,
+// so Range requests go straight to the network. A non-Range request (Safari's probe, a prefetch)
+// falls back to the chapter cache copy the player already downloaded for offline play, if any.
+registerRoute(
+  ({ url }) => url.pathname.endsWith('/audio/music_main_theme.m4a'),
+  async ({ request }) => {
+    if (request.headers.has('range')) return fetch(request);
+    try {
+      return await fetch(request);
+    } catch {
+      const hit = await caches.match(request.url);
+      if (hit) return hit;
+      return new Response(null, { status: 503, statusText: 'Offline' });
+    }
+  },
+);
+
 // Sounds are not precached: they come from the chapter cache (see offline.ts) or runtime cache, else the network.
 // Return a clean 503 offline response instead of rejecting inside respondWith (prevents WebKit "Load failed" errors).
 registerRoute(

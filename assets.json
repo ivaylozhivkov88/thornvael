@@ -1969,6 +1969,12 @@
       "note": "Procedurally synthesized from Gemini pack 6a recipe"
     },
     {
+      "path": "public/audio/music_main_theme.m4a",
+      "license": "own",
+      "source": "Owner-composed theme by empolo; trimmed to a 66 s seamless loop and loudness-normalised with FFmpeg",
+      "note": "Title-screen main theme, AAC 48 kHz mono ~130 kbps, 1.0 MiB"
+    },
+    {
       "path": "public/audio/music_stinger_low_hp.m4a",
       "license": "own",
       "source": "tools/synth-pack6a-music.py",

@@ -179,7 +179,7 @@ describe('Wave 2 Audio Assets & Catalog Provenance', () => {
       MUSIC_ENDINGS.crown,
       MUSIC_ENDINGS.ember,
     ]);
-    expect(ALL_CATALOG_MUSIC_TRACKS.length).toBe(43);
+    expect(ALL_CATALOG_MUSIC_TRACKS.length).toBe(44);
   });
 
   it('verifies all 20 Wave 2 assets are registered in assets.json with license own', () => {
