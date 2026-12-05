@@ -1479,5 +1479,104 @@
     }
    }
   ]
+ },
+ {
+  "id": "evt-outskirts-kiln-row",
+  "act": 1,
+  "zone": "m01-outskirts",
+  "trigger": "ruin",
+  "text": "A collapsed charcoal kiln leans into the bramble, its firebox still faintly warm. Charred clay tags and a scatter of mason's tools lie half-buried in the cinders.",
+  "choices": [
+   {
+    "label": "Sift the cinders for salvage.",
+    "outcome": "You recover a scorched leather glove and a few coins from a dead kiln-hand's pouch.",
+    "effect": {
+     "gold": 35,
+     "item": "Leather Gloves"
+    }
+   },
+   {
+    "label": "Read the clay tags aloud to the cairn-pilgrim.",
+    "outcome": "The names of the old Compact masons steady your company on the road.",
+    "effect": {
+     "xp": 70,
+     "flag": "flag_evt_kiln_tags_read"
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt-willows-sunk-chapel",
+  "act": 1,
+  "zone": "m01-willows",
+  "trigger": "shrine",
+  "text": "A drowned chapel's bell-frame breaks the fen surface, its green-stained bell still hanging. Fat marsh candles gutter on the flooded altar steps though no hand has lit them.",
+  "choices": [
+   {
+    "label": "Light a candle and bow to the drowned bell.",
+    "outcome": "A hush settles over the reeds, and your wounds smart less than before.",
+    "effect": {
+     "xp": 75,
+     "hp": 12
+    }
+   },
+   {
+    "label": "Pry the bronze clapper from the bell.",
+    "outcome": "The clapper comes free with a shriek of wet metal; something in the water clicks its teeth.",
+    "effect": {
+     "gold": 45,
+     "hp": -8
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt-ford-levy-barge",
+  "act": 1,
+  "zone": "m01-ford",
+  "trigger": "camp",
+  "text": "A salt-levy barge lies wedged on the gravel bar, half its barrels split and crusted white. A locked toll-box is still lashed to the deck.",
+  "choices": [
+   {
+    "label": "Haul the dry cargo ashore for the ferrymen.",
+    "outcome": "The ferrymen share clean water and a healing draught from the preserved crates.",
+    "effect": {
+     "xp": 80,
+     "item": "Healing Draught"
+    }
+   },
+   {
+    "label": "Break the toll-box open.",
+    "outcome": "The lock gives easily; the coins inside are cold and slightly damp.",
+    "effect": {
+     "gold": 55,
+     "hp": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt-granary-sealed-cache",
+  "act": 1,
+  "zone": "m01-granary",
+  "trigger": "ruin",
+  "text": "Under a fallen granary beam sits a tar-sealed grain cache, untouched by the fire. Someone has scratched a tally of hungry families into the lid.",
+  "choices": [
+   {
+    "label": "Open the cache for the farmstead refugees.",
+    "outcome": "The word spreads before nightfall; the farmsteads will remember your banner.",
+    "effect": {
+     "xp": 90,
+     "flag": "flag_evt_granary_cache_shared"
+    }
+   },
+   {
+    "label": "Sell the grain to the first cart headed south.",
+    "outcome": "The cart-master pays in worn silver and asks no questions.",
+    "effect": {
+     "gold": 65
+    }
+   }
+  ]
  }
 ]

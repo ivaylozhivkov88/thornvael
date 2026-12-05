@@ -733,5 +733,20 @@
   "flavor": "A gate-clerk's signet flattened into a thumb-ring and stamped with the curfew bell.",
   "inspect": "Worn by the night warden of Thornwick's north postern, who rang the second bell over the ford-refugees and logged every name he let inside. The bailiff's audit never accounted for it.",
   "act": 1
+ },
+ {
+  "id": "uniq-granary-tithe-seal",
+  "name": "Tithe-Vault Signet",
+  "base": "Ring of Valor",
+  "class": "warrior",
+  "tier": 1,
+  "stats": {
+   "armor": 5,
+   "hp": 18,
+   "accuracy": 6
+  },
+  "flavor": "A heavy brass signet worn smooth by a bailiff who counted grain before he counted lives.",
+  "inspect": "Pried from the wax-sealed tithe vault beneath the burned granary, still stamped with the Border Mint's worn sheaf-and-hammer.",
+  "act": 1
  }
 ]

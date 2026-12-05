@@ -318,5 +318,41 @@
   "region_hint": "centre",
   "blurb": "Geometric obsidian hall dominated by twin doors of pale silver and weeping fire.",
   "discovered_line": "Headless statues stand silent vigil beside the cooling Anchor Seals."
+ },
+ {
+  "id": "loc-outskirts-kiln-row",
+  "name": "The Kiln Row",
+  "act": 1,
+  "zone": "m01-outskirts",
+  "region_hint": "northeast",
+  "blurb": "A terrace of collapsed charcoal kilns where Thornwick's masons once fired lime for the town wall.",
+  "discovered_line": "Charred clay tags still bear the names of the masons who fed the kilns."
+ },
+ {
+  "id": "loc-willows-sunk-chapel",
+  "name": "The Sunk Chapel",
+  "act": 1,
+  "zone": "m01-willows",
+  "region_hint": "deep marsh",
+  "blurb": "A willow-choked chapel whose bell-frame leans out of the black water.",
+  "discovered_line": "Green marsh-light pools in the flooded nave, and the bell rope disappears straight down."
+ },
+ {
+  "id": "loc-ford-levy-barge",
+  "name": "The Levy Barge Wreck",
+  "act": 1,
+  "zone": "m01-ford",
+  "region_hint": "river crossing",
+  "blurb": "A salt-levy barge wedged on the Alder gravel bar since the spring flood.",
+  "discovered_line": "Split barrels of brine and a locked toll-box are still lashed to the deck."
+ },
+ {
+  "id": "loc-granary-tithe-vault",
+  "name": "The Tithe Vault",
+  "act": 1,
+  "zone": "m01-granary",
+  "region_hint": "north field",
+  "blurb": "A stone-faced grain vault beneath the burned granary, sealed with bailiff's wax.",
+  "discovered_line": "The wax seals are unbroken, though the farmsteads around it have been picked clean."
  }
 ]

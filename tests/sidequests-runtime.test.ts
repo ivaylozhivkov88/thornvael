@@ -32,8 +32,8 @@ const allQuests = questFiles.flatMap((f) => loadJson<SteppedQuestDef[]>(f));
 const act1Quests = allQuests.filter(isAct1Quest);
 
 describe('Stepped Side-Quest Runtime (Act 1)', () => {
-  it('loads all 13 Act 1 stepped quests', () => {
-    expect(act1Quests).toHaveLength(13);
+  it('loads all 17 Act 1 stepped quests', () => {
+    expect(act1Quests).toHaveLength(17);
     for (const q of act1Quests) {
       expect(Array.isArray(q.steps)).toBe(true);
       expect(q.steps.length).toBeGreaterThanOrEqual(3);

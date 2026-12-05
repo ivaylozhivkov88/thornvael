@@ -27,7 +27,7 @@ describe('quest validator', () => {
       .flatMap((f) => load<{ id: string; act?: number; steps?: unknown[] }[]>(f));
     const act1 = all.filter((q) => q.act === 1);
     const stepped = act1.filter((q) => Array.isArray(q.steps) && q.steps.length > 0);
-    expect(stepped.length).toBe(13);
+    expect(stepped.length).toBe(17);
     for (const q of stepped) expect(validateQuest(q as never), q.id).toEqual([]);
   });
 });

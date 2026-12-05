@@ -4153,5 +4153,193 @@
         "next": "end"
       }
     ]
+  },
+  {
+    "id": "dlg-cairn-pilgrim-quest-before",
+    "npc": "field-cairn-pilgrim",
+    "node": "quest_before",
+    "quest_id": "sq62-kiln-row-reliquary",
+    "quest_state": "before",
+    "text": "'The kiln row took a good mason the year the bailiffs came. Bring me his bone rings and stone charm, and I will fit you for the thicket cap he left behind.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_cairn-pilgrim_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-cairn-pilgrim-quest-during",
+    "npc": "field-cairn-pilgrim",
+    "node": "quest_during",
+    "quest_id": "sq62-kiln-row-reliquary",
+    "quest_state": "during",
+    "text": "'Mind the collapsed firebox; the cinders still hold heat. Two bone rings and the charm, nothing more.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-cairn-pilgrim-quest-after",
+    "npc": "field-cairn-pilgrim",
+    "node": "quest_after",
+    "quest_id": "sq62-kiln-row-reliquary",
+    "quest_state": "after",
+    "text": "'Bone and stone, just as the old rite asks. He kept the Compact better than the town that starved him.'",
+    "choices": [
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peatcutter-quest-before",
+    "npc": "field-fen-peatcutter",
+    "node": "quest_before",
+    "quest_id": "sq63-peat-cut-hounds",
+    "quest_state": "before",
+    "text": "'Six hounds at least, denned where the peat is soft. Clear the plank-walks and my husband's willow bow is yours.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_peatcutter_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peatcutter-quest-during",
+    "npc": "field-fen-peatcutter",
+    "node": "quest_during",
+    "quest_id": "sq63-peat-cut-hounds",
+    "quest_state": "during",
+    "text": "'Keep to the high planks and watch the reeds. They run in threes and come at the knee first.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-peatcutter-quest-after",
+    "npc": "field-fen-peatcutter",
+    "node": "quest_after",
+    "quest_id": "sq63-peat-cut-hounds",
+    "quest_state": "after",
+    "text": "'The planks are quiet again. Take the bow; the fen pays what it owes, slowly.'",
+    "choices": [
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-herbalist-quest-before",
+    "npc": "field-ford-herbalist",
+    "node": "quest_before",
+    "quest_id": "sq64-pilgrim-past-the-ford",
+    "quest_state": "before",
+    "text": "'The pilgrim walks slower than the river rises. See him past the stakes and I will give you the waders I keep for the drowned months.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_herbalist_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-herbalist-quest-during",
+    "npc": "field-ford-herbalist",
+    "node": "quest_during",
+    "quest_id": "sq64-pilgrim-past-the-ford",
+    "quest_state": "during",
+    "text": "'Do not let him stop on the gravel bar. The water comes up under a man's boots without a sound.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-herbalist-quest-after",
+    "npc": "field-ford-herbalist",
+    "node": "quest_after",
+    "quest_id": "sq64-pilgrim-past-the-ford",
+    "quest_state": "after",
+    "text": "'He is across, then. Good. The greaves are triple-greased; the ford will not claim you while you wear them.'",
+    "choices": [
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-durn-quest-before",
+    "npc": "field-foreman-durn",
+    "node": "quest_before",
+    "quest_id": "sq65-tithe-vault-seals",
+    "quest_state": "before",
+    "text": "'The vault is whole and the seals are the bailiff's. Break them and the farmsteads eat; keep them and the clerks eat. You decide.'",
+    "choices": [
+      {
+        "label": "Accept the task.",
+        "next": "end",
+        "sets_flag": "flag_durn_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-durn-quest-during",
+    "npc": "field-foreman-durn",
+    "node": "quest_during",
+    "quest_id": "sq65-tithe-vault-seals",
+    "quest_state": "during",
+    "text": "'The wax is old but the lock is sound. Whatever we do, we do it before the bailiff's riders come.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-durn-quest-after",
+    "npc": "field-foreman-durn",
+    "node": "quest_after",
+    "quest_id": "sq65-tithe-vault-seals",
+    "quest_state": "after",
+    "text": "'The vault is settled now. Take the signet; it opened the seals, and it should answer to a hand that chose.'",
+    "choices": [
+      {
+        "label": "Farewell.",
+        "next": "end"
+      }
+    ]
   }
 ]

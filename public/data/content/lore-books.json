@@ -486,5 +486,37 @@
   "act": 1,
   "text": "Gate ledger, second watch, eighth year of the bailiff's audit. Admitted through the north postern: eleven ford-refugees, six bearing parish tokens, five held at the tollhouse until a sponsor is named. Turned back: two drovers without mint stamps and one peddler carrying unsealed salt. Tolls collected this watch: four silver pence and nine copper, with one clipped coin set aside for inspection. Remitted to the tollhouse chest: four pence and nine copper. By my hand, Gate-Clerk Pell. In a second ink: the chest holds two pence less than this ledger claims. The missing remittance is entered nowhere, and no one will say who carried the key at compline.",
   "found_in": "town-thornwick"
+ },
+ {
+  "id": "book-outskirts-kiln-tally",
+  "title": "Kiln-Row Tally Stick",
+  "author": "Mason-Overseer Brannoc",
+  "act": 1,
+  "text": "Notched in oak and rubbed with soot, this tally records every firing of the Thornwick lime kilns from the last thaw to the night the riders stopped coming. Thirty-one batches of wall-lime, nine of mortar, and one late firing marked only with a crossed hammer. Beside that last notch someone has scratched: 'Sealed the kiln mouth with the mason inside, as the bailiff ordered. May the Compact forgive us the lime we owe.' The stick ends there, the rest of its length split away by fire.",
+  "found_in": "m01-outskirts"
+ },
+ {
+  "id": "book-willows-chapel-litany",
+  "title": "Litany of the Drowned Bell",
+  "author": "Chapel-Warden Sela",
+  "act": 1,
+  "text": "A waterproofed psalter page, copied in a careful hand: 'When the fen rises past the third step, ring not the bell, for the bell calls the water and the water calls the dead.' Below the litany, in fresher ink: 'We rang it anyway when the raiders came. The nave filled in the time it takes to say a prayer. I write this from the bell-frame, where the water has not yet reached. If you find this, do not answer a voice that knows your baptismal name.' The page smells of peat and cold iron.",
+  "found_in": "m01-willows"
+ },
+ {
+  "id": "book-ford-barge-manifest",
+  "title": "Salt-Levy Barge Manifest",
+  "author": "Clerk Oswin's predecessor",
+  "act": 1,
+  "text": "The manifest lists forty-two barrels of brine, six crates of stamped brass tokens, and one locked toll-box bound for the Border Mint. Every line is countersigned but the last, where the ink trails off mid-word: '...and the river has risen two cubits since noon. If the barge breaks, the box must not reach the mint, for the dies inside would stamp a fortune for whoever holds them.' A later hand has added a single line: 'The barge broke at the gravel bar. We are still looking for the box.'",
+  "found_in": "m01-ford"
+ },
+ {
+  "id": "book-granary-vault-seal",
+  "title": "Tithe-Vault Sealing Writ",
+  "author": "Bailiff's assay clerk",
+  "act": 1,
+  "text": "A stiffened writ under cracked wax: 'By order of the Salt Tithe, the granary vault is sealed against the farmsteads until the arrears of the northern parishes are paid in full. The grain within is not charity; it is surety. Any hand that breaks these seals answers to the bailiff, and any parish that shelters such a hand forfeits its seed-corn for three winters.' Beneath the seal, smaller and hurried: 'They burned the granary around us to hide what they took. The vault still stands. I do not know who will be left to open it.'",
+  "found_in": "m01-granary"
  }
 ]
