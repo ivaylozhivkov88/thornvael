@@ -33,8 +33,8 @@ describe('quests are taken and turned in by talking', () => {
     expect(taken.rewards).toEqual([]);
     expect(a.takenQuests()).toHaveLength(1);
     expect(a.npcMark(GARRICK)).toBeNull();
-    a.onKillFamily('ruin-mite', 8);
-    a.onCollectItem('Ring of the Scribe', 4);
+    a.onKillFamily('briar-hound', 8);
+    a.onCollectItem('Ring of the Scribe', 1);
     expect(a.npcMark(GARRICK)).toBe('?');
     const done = a.talk(GARRICK)!;
     const terminal = defs
@@ -62,7 +62,7 @@ describe('quests are taken and turned in by talking', () => {
   it('a quest taken after its foes died does not get stuck', () => {
     const a = new SteppedQuestAdapter(defs);
     a.talk('field-bridge-tinker');
-    a.onFamilyCleared('cinder-shaman');
+    a.onFamilyCleared('mire-wisp');
     expect(a.npcMark('field-bridge-tinker')).toBe('?');
     expect(a.talk('field-bridge-tinker')!.rewards.length).toBeGreaterThan(0);
   });

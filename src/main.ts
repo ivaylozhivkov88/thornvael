@@ -126,6 +126,7 @@ import {
   SKILL_MAX,
   SKILL_NAMES,
   WHY_TEXT,
+  addItem,
   createHero,
   heroKnowsSpell,
   type HeroSkillId,
@@ -4705,6 +4706,25 @@ const steppedDeadUnits = new Set<number>();
 const steppedInvCounts = new Map<string, number>();
 let steppedInvInit = false;
 let steppedSeeded = false;
+
+/**
+ * Quest collect steps are deterministic: once the kill step in front of one is
+ * done the item is owed and is handed over here, never rolled from loot tables.
+ */
+function settleQuestCollects(): void {
+  const resolution = steppedQuests.resolvePendingCollects();
+  if (resolution.results.length === 0) return;
+  if (sim.hero) {
+    for (const grant of resolution.grants) {
+      const id = itemId(grant.ref);
+      if (id < 0) continue;
+      for (let i = 0; i < grant.count; i++) addItem(sim.hero, id);
+    }
+  }
+  grantSteppedQuestRewards(sim, resolution.results, toast);
+  refreshMarks();
+}
+
 /** Counts each foe death once; units already dead on the first look (a loaded save) don't count. */
 function questKills(): void {
   let changed = false;
@@ -4750,6 +4770,7 @@ function questKills(): void {
     }
   }
   if (stepResults.length > 0) grantSteppedQuestRewards(sim, stepResults, toast);
+  settleQuestCollects();
   if (telemetry.enabled) {
     for (const res of stepResults) {
       telemetry.event(res.completedQuest ? "quest_complete" : "quest_step", {

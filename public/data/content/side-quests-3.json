@@ -125,18 +125,18 @@
     "act": 1,
     "title": "The Cellar Tally Books",
     "giver": "npc-garrick-captain",
-    "summary": "Ravenwatch cellar holds four vellum muster-rolls proving which levies were paid. Ruin-mites have burrowed into the stacks, and the rolls rot with every rain.",
+    "summary": "Ravenwatch cellar holds four vellum muster-rolls proving which levies were paid. A briar-hound pack broke through the postern and nested in the stacks, scattering the scribe's signet ring that seals the rolls.",
     "objectives": [
-      "Clear the ruin-mites from the Ravenwatch cellar",
-      "Recover 4 vellum muster-rolls",
-      "Return the rolls to Garrick"
+      "Clear the briar hounds from the Ravenwatch cellar",
+      "Recover the scribe's signet ring",
+      "Return it to Garrick"
     ],
     "reward": {
       "xp": 275,
       "gold": 100,
       "item": "uniq-leaden-parish-amulet"
     },
-    "accept_line": "Ravenwatch cellar, four muster-rolls, and a nest of ruin-mites between them. Bring the rolls back dry.",
+    "accept_line": "Ravenwatch cellar, four muster-rolls, and a hound pack between them. Bring back the scribe's ring so I can seal them.",
     "complete_line": "With the rolls in hand I can prove which levies were paid and which were robbed. Ravenwatch buyers will deal straight with you now.",
     "steps": [
       {
@@ -153,28 +153,28 @@
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "ruin-mite",
+        "target": "briar-hound",
         "trigger": {
           "type": "kill_count",
-          "ref": "ruin-mite",
+          "ref": "briar-hound",
           "requires_step": "step-1"
         },
-        "journal": "Cleared the ruin-mite nest from the Ravenwatch cellar stair.",
+        "journal": "Broke the briar-hound pack nested in the Ravenwatch cellar.",
         "next": "step-3",
         "count": 8
       },
       {
         "id": "step-3",
         "kind": "fetch",
-        "target": "Vellum Muster-Roll",
+        "target": "Ring of the Scribe",
         "trigger": {
           "type": "collect_item",
           "ref": "Ring of the Scribe",
           "requires_step": "step-2"
         },
-        "journal": "Recovered four vellum muster-rolls from the flooded Ravenwatch cellar.",
+        "journal": "Recovered the scribe's signet ring from the ransacked cellar stacks.",
         "next": "step-4",
-        "count": 4
+        "count": 1
       },
       {
         "id": "step-4",
@@ -185,7 +185,7 @@
           "ref": "npc-garrick-captain",
           "requires_step": "step-3"
         },
-        "journal": "Delivered the muster-rolls to Garrick and closed the pay-fraud ledger.",
+        "journal": "Delivered the muster-rolls and the scribe's ring to Garrick and closed the pay-fraud ledger.",
         "next": null,
         "reward": {
           "gold": 100,
@@ -200,9 +200,9 @@
     "act": 1,
     "title": "Tallow for the Lantern Pass",
     "giver": "field-bridge-tinker",
-    "summary": "Cinder shamans have seized the lantern stores and the pass goes dark by dusk. Break the shamans and relight the posts before the night column marches.",
+    "summary": "Mire-wisps have swarmed the lantern stores and the pass goes dark by dusk. Break the wisps and relight the posts before the night column marches.",
     "objectives": [
-      "Slay 3 cinder shamans at the lantern posts",
+      "Scatter 3 mire-wisps from the lantern posts",
       "Report to Tinker Pip"
     ],
     "reward": {
@@ -210,7 +210,7 @@
       "gold": 105,
       "item": "uniq-tallow-candle-focus"
     },
-    "accept_line": "Three shamans hold the lantern posts. Put them down and the pass can be lit again.",
+    "accept_line": "Three mire-wisps smother the lantern posts. Put them down and the pass can be lit again.",
     "complete_line": "The lanterns burn clean again, and Pip sells his lamp-oil a copper cheaper to anyone carrying your mark.",
     "steps": [
       {
@@ -221,19 +221,19 @@
           "type": "talk_npc",
           "ref": "field-bridge-tinker"
         },
-        "journal": "Tinker Pip needs the cinder shamans cleared so the lantern posts can be relit.",
+        "journal": "Tinker Pip needs the mire-wisps cleared so the lantern posts can be relit.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "cinder-shaman",
+        "target": "mire-wisp",
         "trigger": {
           "type": "kill_count",
-          "ref": "cinder-shaman",
+          "ref": "mire-wisp",
           "requires_step": "step-1"
         },
-        "journal": "Killed three cinder shamans holding the lantern posts.",
+        "journal": "Scattered three mire-wisps smothering the lantern posts.",
         "next": "step-3",
         "count": 3
       },
@@ -263,7 +263,7 @@
     "giver": "field-greywood-sawyer",
     "summary": "Sawyer Dobb found the mill ledger that proves who bought the Greywood timber. Thorn-boars guard the cut, and the ledger can be burned or sold to the Salt-Tithe.",
     "objectives": [
-      "Clear 8 thorn-boars from the Greywood cut",
+      "Clear 3 thorn-boars from the Greywood cut",
       "Decide what to do with the mill ledger"
     ],
     "reward": {
@@ -294,9 +294,9 @@
           "ref": "thorn-boar",
           "requires_step": "step-1"
         },
-        "journal": "Cleared eight thorn-boars from the Greywood timber cut.",
+        "journal": "Cleared three thorn-boars from the Greywood timber cut.",
         "next": "step-3",
-        "count": 8
+        "count": 3
       },
       {
         "id": "step-3",
@@ -477,21 +477,21 @@
   {
     "id": "sq56-green-slag-cullets",
     "act": 1,
-    "title": "Green Slag Cullets",
+    "title": "The Kiln Ember",
     "giver": "npc-marta-alchemist",
-    "summary": "The vitrified kilns below the sunken sanctum still glaze with green slag. Marta needs six clean cullets, but flintbacks nest in the hot rubble.",
+    "summary": "The vitrified kilns below the sunken sanctum still glaze with green slag. Marta needs the ember charm baked into the kiln altar, but cinder-shamans have claimed the hot rubble.",
     "objectives": [
-      "Clear the flintbacks from the vitrified kilns",
-      "Recover 6 green slag cullets",
-      "Return the cullets to Marta"
+      "Clear the cinder-shamans from the vitrified kilns",
+      "Recover the ember charm",
+      "Return the charm to Marta"
     ],
     "reward": {
       "xp": 315,
       "gold": 120,
       "item": "uniq-tallow-candle-focus"
     },
-    "accept_line": "Six green cullets, no cracks. The flintbacks will argue; bring a stout arm.",
-    "complete_line": "Ground fine, this slag stretches every ward-charm twice as far. The sanctum buyers will hear of it.",
+    "accept_line": "The shamans keep an ember charm in the kiln altar. Bring it back unbroken and I can stretch the ward-salts through the winter.",
+    "complete_line": "Baked hard and still warm. Ground fine, this ember stretches every ward-charm twice as far. The sanctum buyers will hear of it.",
     "steps": [
       {
         "id": "step-1",
@@ -501,34 +501,34 @@
           "type": "talk_npc",
           "ref": "npc-marta-alchemist"
         },
-        "journal": "Marta needs green slag cullets from the vitrified kilns below the sunken sanctum.",
+        "journal": "Marta needs the ember charm from the vitrified kilns below the sunken sanctum.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "flintback",
+        "target": "cinder-shaman",
         "trigger": {
           "type": "kill_count",
-          "ref": "flintback",
+          "ref": "cinder-shaman",
           "requires_step": "step-1"
         },
-        "journal": "Drove the flintbacks out of the hot kiln rubble.",
+        "journal": "Drove the cinder-shamans out of the hot kiln rubble.",
         "next": "step-3",
-        "count": 6
+        "count": 3
       },
       {
         "id": "step-3",
         "kind": "fetch",
-        "target": "Green Silica Slag Chunk",
+        "target": "Ember Charm",
         "trigger": {
           "type": "collect_item",
-          "ref": "Stone Charm",
+          "ref": "Ember Charm",
           "requires_step": "step-2"
         },
-        "journal": "Pried six clean green slag cullets out of the vitrified kilns.",
+        "journal": "Took the ember charm from the kiln altar.",
         "next": "step-4",
-        "count": 6
+        "count": 1
       },
       {
         "id": "step-4",
@@ -539,7 +539,7 @@
           "ref": "npc-marta-alchemist",
           "requires_step": "step-3"
         },
-        "journal": "Delivered the slag cullets to Marta and took the ward-salt commission.",
+        "journal": "Delivered the kiln ember to Marta and took the ward-salt commission.",
         "next": null,
         "reward": {
           "gold": 120,
@@ -554,9 +554,9 @@
     "act": 1,
     "title": "Turnip-Ditch Pay-Disks",
     "giver": "npc-hobb-smith",
-    "summary": "Gloom-stags have trampled the turnip ditch and scattered the stamped pay-disks of the field crew. Put down three of the beasts and decide whether the crew sees its pay.",
+    "summary": "Rootbound have overrun the turnip ditch and scattered the stamped pay-disks of the field crew. Put down three of the brutes and decide whether the crew sees its pay.",
     "objectives": [
-      "Slay 3 gloom-stags in the turnip ditch",
+      "Slay 3 rootbound in the turnip ditch",
       "Choose what to do with the pay-disks"
     ],
     "reward": {
@@ -564,7 +564,7 @@
       "gold": 135,
       "flag": "pay-disks-kept"
     },
-    "accept_line": "Three gloom-stags in the turnip ditch, and the crew pay scattered in the mud. Bring the disks to me.",
+    "accept_line": "Three rootbound in the turnip ditch, and the crew pay scattered in the mud. Bring the disks to me.",
     "complete_line": "The disks are stamped and counted. Whether the crew sees the silver or you do, the smith will remember.",
     "steps": [
       {
@@ -575,19 +575,19 @@
           "type": "talk_npc",
           "ref": "npc-hobb-smith"
         },
-        "journal": "Hobb needs the turnip-ditch gloom-stags put down and the scattered pay-disks gathered.",
+        "journal": "Hobb needs the turnip-ditch rootbound put down and the scattered pay-disks gathered.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "gloom-stag",
+        "target": "rootbound",
         "trigger": {
           "type": "kill_count",
-          "ref": "gloom-stag",
+          "ref": "rootbound",
           "requires_step": "step-1"
         },
-        "journal": "Killed three gloom-stags trampling the turnip ditch.",
+        "journal": "Killed three rootbound trampling the turnip ditch.",
         "next": "step-3",
         "count": 3
       },
@@ -651,9 +651,9 @@
     "act": 1,
     "title": "Weir Pike-Heads",
     "giver": "field-ford-tollkeeper",
-    "summary": "Rootbound have rooted through the old weir and scattered the pike-heads of the ford guard. Clear two of them and salvage the iron before the current carries it off.",
+    "summary": "Bog-leeches have bloated in the shallows of the old weir and dragged the pike-heads of the ford guard into the mud. Clear two of them and salvage the iron before the current carries it off.",
     "objectives": [
-      "Slay 2 rootbound at the weir",
+      "Slay 2 bog-leeches at the weir",
       "Report to Clerk Oswin"
     ],
     "reward": {
@@ -661,7 +661,7 @@
       "gold": 125,
       "item": "uniq-bram-axle-shield"
     },
-    "accept_line": "Two rootbound at the weir. Pull the pike-heads out of the shallows before high water.",
+    "accept_line": "Two bog-leeches at the weir. Pull the pike-heads out of the shallows before high water.",
     "complete_line": "The pike-heads are oiled and stacked, and the ford guard owes you a free crossing for a season.",
     "steps": [
       {
@@ -678,13 +678,13 @@
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "rootbound",
+        "target": "bog-leech",
         "trigger": {
           "type": "kill_count",
-          "ref": "rootbound",
+          "ref": "bog-leech",
           "requires_step": "step-1"
         },
-        "journal": "Killed two rootbound tearing at the old weir stones.",
+        "journal": "Killed two bog-leeches wallowing in the weir shallows.",
         "next": "step-3",
         "count": 2
       },

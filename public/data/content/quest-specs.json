@@ -589,8 +589,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "ruin-mite",
-      "count": 12
+      "family": "briar-hound",
+      "count": 8
      }
     }
    ],
@@ -603,7 +603,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "cinder-shaman",
+      "family": "mire-wisp",
       "count": 3
      }
     }
@@ -618,7 +618,7 @@
      "type": "kill_family",
      "args": {
       "family": "thorn-boar",
-      "count": 8
+      "count": 3
      }
     }
    ],
@@ -659,8 +659,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "flintback",
-      "count": 12
+      "family": "cinder-shaman",
+      "count": 3
      }
     }
    ],
@@ -673,7 +673,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "gloom-stag",
+      "family": "rootbound",
       "count": 3
      }
     }
@@ -687,7 +687,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "rootbound",
+      "family": "bog-leech",
       "count": 2
      }
     }

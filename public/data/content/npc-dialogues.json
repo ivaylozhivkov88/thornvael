@@ -2396,7 +2396,7 @@
     "node": "quest_before",
     "quest_id": "sq57-turnip-ditch-relics",
     "quest_state": "before",
-    "text": "'Gloom-stags have been trampling the turnip ditch and scattering the stamped pay-disks. Put three of the brutes down and bring back what the field hands lost.'",
+    "text": "'Rootbound have been overrunning the turnip ditch and scattering the stamped pay-disks. Put three of the brutes down and bring back what the field hands lost.'",
     "choices": [
       {
         "label": "Accept the task.",
@@ -2598,7 +2598,7 @@
     "node": "quest_before",
     "quest_id": "sq56-green-slag-cullets",
     "quest_state": "before",
-    "text": "'The vitrified kilns below the sunken sanctum still glaze over with green slag. Bring me six clean cullets and I can stretch the ward-salts through the winter.'",
+    "text": "'The vitrified kilns below the sunken sanctum still bake the old ember charm. Cinder-shamans have claimed the hot rubble—drive them off and bring the charm back and I can stretch the ward-salts through the winter.'",
     "choices": [
       {
         "label": "Accept the task.",
@@ -2617,7 +2617,7 @@
     "node": "quest_during",
     "quest_id": "sq56-green-slag-cullets",
     "quest_state": "during",
-    "text": "'Mind the flintbacks—they nest in the hot slag. Six clean cullets, no cracked pieces.'",
+    "text": "'Mind the cinder-shamans—they tend the hot slag like a hearth. Bring the ember charm back unbroken.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -2631,7 +2631,7 @@
     "node": "quest_after",
     "quest_id": "sq56-green-slag-cullets",
     "quest_state": "after",
-    "text": "'Ground fine, this slag stretches every ward-charm twice as far. The sanctum buyers will hear of it.'",
+    "text": "'Ground fine, this ember stretches every ward-charm twice as far. The sanctum buyers will hear of it.'",
     "choices": [
       {
         "label": "Ask about another matter.",
@@ -2800,7 +2800,7 @@
     "node": "quest_before",
     "quest_id": "sq51-cellar-tally-books",
     "quest_state": "before",
-    "text": "'Runner Talia reached Ravenwatch ahead of the raiders. Clear the ruin-mites from the cellar and bring back four vellum muster-rolls before the damp rots them.'",
+    "text": "'Runner Talia reached Ravenwatch ahead of the raiders. The hound pack broke into the cellar and scattered the scribe's ring. Put the pack down and bring the ring and the four vellum muster-rolls back before the damp rots them.'",
     "choices": [
       {
         "label": "Accept the task.",
@@ -2819,7 +2819,7 @@
     "node": "quest_during",
     "quest_id": "sq51-cellar-tally-books",
     "quest_state": "during",
-    "text": "'The muster-rolls are stacked behind the collapsed cellar stair. Kill the mites, then carry the rolls out dry.'",
+    "text": "'The muster-rolls are stacked behind the collapsed cellar stair. Kill the hounds, find the scribe's ring, then carry the rolls out dry.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -3726,7 +3726,7 @@
     "node": "quest_before",
     "quest_id": "sq56-green-slag-cullets",
     "quest_state": "before",
-    "text": "'If you pass the vitrified kilns, bring back six green silica slag chunks—and watch for Flintbacks drawn to the static hum.'",
+    "text": "'If you pass the vitrified kilns, bring back the ember charm from the altar—and watch for Cinder-shamans tending the static hum.'",
     "choices": [
       {
         "label": "Accept the task.",
@@ -3745,7 +3745,7 @@
     "node": "quest_during",
     "quest_id": "sq56-green-slag-cullets",
     "quest_state": "during",
-    "text": "'Do not store the green slag beside iron potions; the residual charge spoils alchemical glass.'",
+    "text": "'Do not store the ember charm beside iron potions; the residual charge spoils alchemical glass.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -3759,7 +3759,7 @@
     "node": "quest_after",
     "quest_id": "sq56-green-slag-cullets",
     "quest_state": "after",
-    "text": "'Look at the fracture lines inside these cullets. This was no accidental kiln fire—someone was tuning a conduit.'",
+    "text": "'Look at the fracture lines inside that charm. This was no accidental kiln fire—someone was tuning a conduit.'",
     "choices": [
       {
         "label": "Ask about another matter.",

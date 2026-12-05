@@ -30,6 +30,19 @@ export interface TakenQuest {
   completed: boolean;
 }
 
+/** A collect_item step the hero is standing on: the quest item is owed, not rolled. */
+export interface PendingCollect {
+  questId: string;
+  stepId: string;
+  ref: string;
+  count: number;
+}
+
+export interface CollectResolution {
+  grants: { ref: string; count: number }[];
+  results: AdvanceStepResult[];
+}
+
 const titleCase = (ref: string): string => ref.replace(/(^|-)([a-z])/g, (_m, d, c) => (d ? ' ' : '') + c.toUpperCase());
 
 /**
@@ -160,9 +173,14 @@ export class SteppedQuestAdapter {
         if (!this.unlocked(this.state.defs[qid])) continue;
         const step = this.currentStep(qid);
         if (!step || this.huntFamily(qid) !== family) continue;
-        const { type, ref } = step.trigger;
-        if (type !== 'kill_count' && type !== 'collect_item') continue;
-        const res = advanceQuestStep(this.state, qid, { type, ref, count: step.count ?? 1 });
+        // Collect steps are settled by `resolvePendingCollects` so the item is
+        // actually granted; clearing the family must only close the kill step.
+        if (step.trigger.type !== 'kill_count') continue;
+        const res = advanceQuestStep(this.state, qid, {
+          type: step.trigger.type,
+          ref: step.trigger.ref,
+          count: step.count ?? 1,
+        });
         if (res.advanced) out.push(res);
       }
     }
@@ -279,6 +297,42 @@ export class SteppedQuestAdapter {
 
   onCollectItem(itemRef: string, count = 1): AdvanceStepResult[] {
     return this.dispatch({ type: 'collect_item', ref: itemRef, count });
+  }
+
+  /**
+   * Collect steps never wait on a lucky loot roll. Once the kill step in front
+   * of one is done, the quest registers the item and its full count here; the
+   * caller grants it with `addItem` and `resolvePendingCollects` closes the step.
+   */
+  getPendingCollects(): PendingCollect[] {
+    const out: PendingCollect[] = [];
+    for (const qid of this.activeIds()) {
+      if (!this.unlocked(this.state.defs[qid])) continue;
+      const step = this.currentStep(qid);
+      if (!step || step.trigger.type !== 'collect_item') continue;
+      const need = step.count ?? 1;
+      const have = this.state.quests[qid].stepCounts[step.id] ?? 0;
+      if (have >= need) continue;
+      out.push({ questId: qid, stepId: step.id, ref: step.trigger.ref, count: need - have });
+    }
+    return out;
+  }
+
+  /** Advances every collect step the hero is owed and reports the items to hand over. */
+  resolvePendingCollects(): CollectResolution {
+    const grants: { ref: string; count: number }[] = [];
+    const results: AdvanceStepResult[] = [];
+    for (const pending of this.getPendingCollects()) {
+      const res = advanceQuestStep(this.state, pending.questId, {
+        type: 'collect_item',
+        ref: pending.ref,
+        count: pending.count,
+      });
+      if (!res.advanced) continue;
+      grants.push({ ref: pending.ref, count: pending.count });
+      results.push(res);
+    }
+    return { grants, results };
   }
 
   onKillFamily(family: string, count = 1): AdvanceStepResult[] {

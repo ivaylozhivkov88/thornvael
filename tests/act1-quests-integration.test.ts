@@ -123,10 +123,10 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
       grantSteppedQuestRewards(sim, res, (m) => toasts.push(m));
     });
 
-    // sq51: talk, kill 8 ruin-mites, collect 4 muster-rolls, report.
+    // sq51: talk, kill 8 briar hounds, recover the scribe's ring, report.
     adapter.onTalkNpc('npc-garrick-captain');
-    adapter.onKillFamily('ruin-mite', 8);
-    adapter.onCollectItem('Ring of the Scribe', 4);
+    adapter.onKillFamily('briar-hound', 8);
+    adapter.onCollectItem('Ring of the Scribe', 1);
     adapter.onTalkNpc('npc-garrick-captain');
 
     expect(adapter.isCompleted('sq51-cellar-tally-books')).toBe(true);

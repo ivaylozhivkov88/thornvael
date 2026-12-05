@@ -125,8 +125,8 @@ describe('SteppedQuestAdapter Act I offers (B1-09)', () => {
     expect(adapter.talk(GARRICK)?.questId).toBe('sq51-cellar-tally-books');
     expect(adapter.npcMark(GARRICK)).toBeNull();
 
-    adapter.onKillFamily('ruin-mite', 8);
-    adapter.onCollectItem('Ring of the Scribe', 4);
+    adapter.onKillFamily('briar-hound', 8);
+    adapter.onCollectItem('Ring of the Scribe', 1);
     adapter.onTalkNpc(GARRICK);
     expect(adapter.isCompleted('sq51-cellar-tally-books')).toBe(true);
 
@@ -148,6 +148,58 @@ describe('SteppedQuestAdapter Act I offers (B1-09)', () => {
     expect(adapter.talk('field-border-peddler')?.questId).toBe('sq59-two-pence-short');
     expect(adapter.talk('field-ravenwatch-runner')?.questId).toBe('sq60-iron-for-the-muster');
     expect(adapter.talk('npc-fenwick-ferryman')?.questId).toBe('sq61-see-them-past-the-stakes');
+  });
+});
+
+describe('SteppedQuestAdapter guaranteed quest collects (Q2)', () => {
+  const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
+  const act1 = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter(isAct1Quest);
+  const itemNames = new Set(
+    JSON.parse(readFileSync(resolve(__dirname, '..', 'public', 'data', 'items.json'), 'utf8')).items.map(
+      (i: { name: string }) => i.name,
+    ),
+  );
+
+  it('queues sq51 ring on the kill step and closes the fetch without any loot roll', () => {
+    const q = act1.find((d) => d.id === 'sq51-cellar-tally-books')!;
+    const adapter = new SteppedQuestAdapter([q]);
+    adapter.onTalkNpc('npc-garrick-captain');
+    expect(adapter.getPendingCollects()).toEqual([]);
+
+    adapter.onKillFamily('briar-hound', 8);
+    const pending = adapter.getPendingCollects();
+    expect(pending).toEqual([
+      { questId: 'sq51-cellar-tally-books', stepId: 'step-3', ref: 'Ring of the Scribe', count: 1 },
+    ]);
+    expect(itemNames.has('Ring of the Scribe')).toBe(true);
+
+    const res = adapter.resolvePendingCollects();
+    expect(res.grants).toEqual([{ ref: 'Ring of the Scribe', count: 1 }]);
+    expect(adapter.getState().quests[q.id].currentStepId).toBe('step-4');
+    expect(adapter.getPendingCollects()).toEqual([]);
+  });
+
+  it('queues sq56 ember charm on the kill step, not at the mercy of rollLoot', () => {
+    const q = act1.find((d) => d.id === 'sq56-green-slag-cullets')!;
+    const adapter = new SteppedQuestAdapter([q]);
+    adapter.onTalkNpc('npc-marta-alchemist');
+    adapter.onKillFamily('cinder-shaman', 3);
+
+    expect(adapter.getPendingCollects()).toEqual([
+      { questId: 'sq56-green-slag-cullets', stepId: 'step-3', ref: 'Ember Charm', count: 1 },
+    ]);
+    expect(itemNames.has('Ember Charm')).toBe(true);
+    expect(adapter.resolvePendingCollects().grants).toEqual([{ ref: 'Ember Charm', count: 1 }]);
+    expect(adapter.getState().quests[q.id].currentStepId).toBe('step-4');
+  });
+
+  it('clearing the family only closes the kill step, never the fetch without the item', () => {
+    const q = act1.find((d) => d.id === 'sq51-cellar-tally-books')!;
+    const adapter = new SteppedQuestAdapter([q]);
+    adapter.onTalkNpc('npc-garrick-captain');
+    adapter.onFamilyCleared('briar-hound');
+    expect(adapter.getState().quests[q.id].currentStepId).toBe('step-3');
+    expect(adapter.getPendingCollects()).toHaveLength(1);
   });
 });
 
