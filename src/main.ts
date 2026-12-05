@@ -83,6 +83,7 @@ import {
 import { mergeQuestFlags, setFlag } from "./campaign-flags";
 import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
 import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
+import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { type CampaignRecord } from "./flow";
 import { ensureConnectedWorldExits } from "./connected-world";
@@ -548,12 +549,16 @@ const prevY = sim.y.slice();
 const STEP_MS = 1000 / TICKS_PER_SECOND;
 /** Your army: units on team 0 that are on the map (mercenaries still waiting in a tavern are hidden). */
 function army(): [number, number] {
+  const heroId = sim.hero?.id ?? -1;
   let size = 0;
   let up = 0;
-  for (let i = 0; i < sim.count; i++) {
-    if (sim.team[i] !== 0 || sim.hidden[i]) continue;
+  for (const id of capMercs(partyMercIds(sim, true), MERC_CAP)) {
     size++;
-    if (sim.cb.hp[i] > 0) up++;
+    if (sim.cb.hp[id] > 0) up++;
+  }
+  if (heroId >= 0 && sim.team[heroId] === 0 && !sim.hidden[heroId]) {
+    size++;
+    if (sim.cb.hp[heroId] > 0) up++;
   }
   return [up, size];
 }
@@ -2251,13 +2256,7 @@ function refreshQuick(): void {
 let squadStance: SquadStance = "guard";
 
 function squadAllyIds(): number[] {
-  const heroId = sim.hero?.id ?? -1;
-  const allies: number[] = [];
-  for (let i = 0; i < sim.count; i++) {
-    if (i !== heroId && sim.team[i] === 0 && !sim.hidden[i] && alive(i))
-      allies.push(i);
-  }
-  return allies;
+  return capMercs(partyMercIds(sim), MERC_CAP);
 }
 
 function applySquadStance(stance: SquadStance): void {
@@ -2332,6 +2331,7 @@ const squadBar = new SquadBar(document.body, {
 });
 function refreshPortraits(): void {
   const { members, totalCount } = extractSquadMembers(sim, selected, {
+    maxMercs: MERC_CAP,
     getMercInfo: (id) => {
       const k = sim.cb.kind[id];
       const hint =

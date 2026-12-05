@@ -1,6 +1,7 @@
 import { migrateFlags, raisedDeedLines } from './campaign-flags';
 import { actOf, actProgress, completeNode, newProgress, nextSessionSeed, nodeOf, townNodeForAct, visitTown, type Campaign, type CampaignNode, type CampaignProgress } from './campaign';
 import type { CarryoverState } from './carryover';
+import { MERC_CAP } from './party';
 
 /** Pure screen-flow rules of the campaign shell: what the record holds and how it changes between screens. No browser access. */
 export interface HeroPick {
@@ -35,7 +36,12 @@ export function newRecord(c: Campaign, pick: HeroPick, difficulty: number): Camp
 export function parseRecord(raw: unknown): CampaignRecord | null {
   const r = raw as CampaignRecord | null;
   if (!r || r.v !== 1 || !r.progress || !Array.isArray(r.progress.unlocked) || !r.hero) return null;
-  return { ...r, progress: migrateFlags(r.progress) };
+  const progress = migrateFlags(r.progress);
+  // Heal old records: the tavern keeps one mercenary, so extras that slipped in are not carried on.
+  if (r.carry && Array.isArray(r.carry.mercs) && r.carry.mercs.length > MERC_CAP) {
+    return { ...r, progress, carry: { ...r.carry, mercs: r.carry.mercs.slice(0, MERC_CAP) } };
+  }
+  return { ...r, progress };
 }
 
 /**

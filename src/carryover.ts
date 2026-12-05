@@ -1,4 +1,5 @@
 import type { CampaignProgress } from './campaign';
+import { partyMercIds } from './party';
 import { Ord } from './sim/combat';
 import { FP, type Sim } from './sim/sim';
 import { cloneHero, recalc, type HeroState } from './sim/hero';
@@ -32,8 +33,7 @@ export function extractCarryover(sim: Sim, progress: CampaignProgress, shopSeed:
   const upkeep = Math.min(sim.cb.gold[0], upkeepFee(h.hits, h.eq));
   h.hits = [0, 0, 0, 0];
   const mercs: Merc[] = [];
-  for (let j = 0; j < sim.count; j++) {
-    if (j === h.id || sim.team[j] !== 0 || sim.hidden[j] || sim.cb.hp[j] <= 0) continue;
+  for (const j of partyMercIds(sim)) {
     mercs.push({ kind: sim.cb.kind[j], hpPct: Math.max(1, Math.floor((sim.cb.hp[j] * 100) / Math.max(1, sim.cb.hpMax[j]))) });
   }
   for (const overflow of sim.town.reserveMercs ?? []) {

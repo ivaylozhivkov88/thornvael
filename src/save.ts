@@ -1,6 +1,7 @@
 import type { CarryoverState } from './carryover';
 import type { Campaign, CampaignProgress } from './campaign';
 import { parseRecord, type CampaignRecord } from './flow';
+import { MERC_CAP } from './party';
 import { loadDoc, type MapDoc } from './mapdoc';
 import { createMission, type MissionGame } from './mission-runtime';
 import type { MonsterAiExtra } from './sim/bot';
@@ -80,7 +81,10 @@ export function campaignSnapshot(raw: unknown): CampaignRecord {
       || (h.hits !== undefined && (!integers(h.hits) || h.hits.length !== 4))
       || (co.slots !== undefined && !integers(co.slots)) || (co.upkeep !== undefined && !uint(co.upkeep))) return bad();
   }
-  return structuredClone(r);
+  const out = structuredClone(r);
+  // Heal old saves: the tavern keeps one mercenary, so extras are not carried into the next mission.
+  if (out.carry && out.carry.mercs.length > MERC_CAP) out.carry.mercs = out.carry.mercs.slice(0, MERC_CAP);
+  return out;
 }
 
 /** A legacy node/carryover is not proof of identity. Never consult the device's current record. */

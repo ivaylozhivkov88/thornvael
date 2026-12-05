@@ -1,3 +1,4 @@
+import { capMercs, partyMercIds } from '../party';
 import { DEFS, Kind } from '../sim/combat';
 import type { Sim } from '../sim/sim';
 import { St } from '../sim/spelldata';
@@ -72,6 +73,8 @@ export interface SquadBarOptions {
 export interface ExtractSquadOptions {
   baseUrl?: string;
   maxMembers?: number;
+  /** Hide party mercenaries beyond this many (the campaign keeps a cap of one). */
+  maxMercs?: number;
   includeFallen?: boolean;
   getMercInfo?: (unitId: number) => { id: string; name: string } | null;
   getMercVeterancy?: (unitId: number) => {
@@ -205,11 +208,18 @@ export function extractSquadMembers(
   const heroId = sim.hero?.id ?? -1;
   const ids: number[] = [];
 
-  for (let i = 0; i < sim.count; i++) {
-    if (sim.team[i] !== 0 || sim.hidden[i]) continue;
-    const isAlive = sim.cb.hp[i] > 0;
-    if (!isAlive && !opts.includeFallen) continue;
+  for (const i of partyMercIds(sim, opts.includeFallen)) {
     ids.push(i);
+  }
+  if (heroId >= 0 && !sim.hidden[heroId] && sim.team[heroId] === 0
+    && (opts.includeFallen || sim.cb.hp[heroId] > 0)) {
+    ids.unshift(heroId);
+  }
+  if (opts.maxMercs !== undefined) {
+    const hero = ids[0] === heroId ? [heroId] : [];
+    const mercs = ids.filter((id) => id !== heroId);
+    ids.length = 0;
+    ids.push(...hero, ...capMercs(mercs, opts.maxMercs));
   }
 
   ids.sort((a, b) => {
