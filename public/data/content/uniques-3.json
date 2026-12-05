@@ -11,7 +11,8 @@
    "block_pct": 5
   },
   "flavor": "Notched along the spine from parrying river-raider boarding axes.",
-  "inspect": "Carried by the last sergeant who held the southern pier of Alder Bridge until the spring flood washed away his garrison's pay-chest."
+  "inspect": "Carried by the last sergeant who held the southern pier of Alder Bridge until the spring flood washed away his garrison's pay-chest.",
+  "act": 1
  },
  {
   "id": "uniq-mill-wheel-shield",
@@ -25,7 +26,8 @@
    "hp": 18
   },
   "flavor": "Swollen oak boards banded with an iron wagon-tire.",
-  "inspect": "Hammered together by a Thornwick miller who defended his granary door against six starving deserters with nothing else in hand."
+  "inspect": "Hammered together by a Thornwick miller who defended his granary door against six starving deserters with nothing else in hand.",
+  "act": 1
  },
  {
   "id": "uniq-ford-wader-greaves",
@@ -39,7 +41,8 @@
    "cold_res": 10
   },
   "flavor": "Triple-greased hide that sheds cold creek-water like duck feathers.",
-  "inspect": "Worn by border scouts who spent three winters mapping every gravel bar between Thornwick and the upper fens."
+  "inspect": "Worn by border scouts who spent three winters mapping every gravel bar between Thornwick and the upper fens.",
+  "act": 1
  },
  {
   "id": "uniq-willow-snare-bow",
@@ -53,7 +56,8 @@
    "accuracy": 9
   },
   "flavor": "Twisted sinew cord rubbed with beeswax against morning mist.",
-  "inspect": "Recovered from a hollow willow trunk where an outlawed forester hid his fletching tools from the baron's bailiffs."
+  "inspect": "Recovered from a hollow willow trunk where an outlawed forester hid his fletching tools from the baron's bailiffs.",
+  "act": 1
  },
  {
   "id": "uniq-briar-stalker-hood",
@@ -67,7 +71,8 @@
    "accuracy": 7
   },
   "flavor": "Stitched from briar-hound hide so thick even blackthorns slide off.",
-  "inspect": "Tailored by a border trapper who crawled belly-flat through half a league of brambles to scout a brigand camp."
+  "inspect": "Tailored by a border trapper who crawled belly-flat through half a league of brambles to scout a brigand camp.",
+  "act": 1
  },
  {
   "id": "uniq-ferryman-gloves",
@@ -81,7 +86,8 @@
    "accuracy": 10
   },
   "flavor": "Calloused river-hide molded to the exact curve of a bow-stave.",
-  "inspect": "Originally worn by an Alder Ford ferryman who kept a shortbow dry beneath his floorboards for river pirates."
+  "inspect": "Originally worn by an Alder Ford ferryman who kept a shortbow dry beneath his floorboards for river pirates.",
+  "act": 1
  },
  {
   "id": "uniq-hedge-clerk-rod",
@@ -95,7 +101,8 @@
    "cast_speed": 6
   },
   "flavor": "Carved with imperial survey notches that glow faintly near ley-water.",
-  "inspect": "Left behind by an academy cartographer who went mad trying to measure the shifting banks of the Redwater."
+  "inspect": "Left behind by an academy cartographer who went mad trying to measure the shifting banks of the Redwater.",
+  "act": 1
  },
  {
   "id": "uniq-tallow-candle-focus",
@@ -109,7 +116,8 @@
    "fire_res": 12
   },
   "flavor": "Bubbled river-sand glass that refracts a single spark into three.",
-  "inspect": "Salvaged from the melted stained-glass window of a roadside shrine torched during the first border tax riots."
+  "inspect": "Salvaged from the melted stained-glass window of a roadside shrine torched during the first border tax riots.",
+  "act": 1
  },
  {
   "id": "uniq-peat-smoke-cowl",
@@ -123,7 +131,8 @@
    "spell_crit": 5
   },
   "flavor": "Wide felt brim stiffened with river-clay and old candle wax.",
-  "inspect": "Belonged to an itinerant hedge-mage who taught farmboys their letters in exchange for dry barn-lofts and cider."
+  "inspect": "Belonged to an itinerant hedge-mage who taught farmboys their letters in exchange for dry barn-lofts and cider.",
+  "act": 1
  },
  {
   "id": "uniq-creek-bone-wand",
@@ -137,7 +146,8 @@
    "mana": 18
   },
   "flavor": "Peeled river-willow bound with yellowed catgut and fish-vertebrae.",
-  "inspect": "Used by a Thornwick bone-grinder to coax drowned livestock out of deep mudholes before they spoiled the wells."
+  "inspect": "Used by a Thornwick bone-grinder to coax drowned livestock out of deep mudholes before they spoiled the wells.",
+  "act": 1
  },
  {
   "id": "uniq-pauper-burial-robe",
@@ -151,7 +161,8 @@
    "poison_res": 14
   },
   "flavor": "Hemmed with coarse hemp twine and dusted permanently with quicklime.",
-  "inspect": "Worn by a border parish sexton who buried forty skirmish dead in a single night and swore half of them whispered back."
+  "inspect": "Worn by a border parish sexton who buried forty skirmish dead in a single night and swore half of them whispered back.",
+  "act": 1
  },
  {
   "id": "uniq-knuckle-dice-ring",
@@ -165,7 +176,8 @@
    "spell_dmg": 6
   },
   "flavor": "Whittled from a sheep's knucklebone found beneath the Crooked Willow.",
-  "inspect": "Passed among border deserters as a lucky charm until every man who wore it ended up back at the same crossroads."
+  "inspect": "Passed among border deserters as a lucky charm until every man who wore it ended up back at the same crossroads.",
+  "act": 1
  },
  {
   "id": "uniq-bog-iron-cleaver",
@@ -179,7 +191,8 @@
    "hp": 35
   },
   "flavor": "Pitted dark iron that holds a vicious, jagged edge in wet peat.",
-  "inspect": "Forged from bog-ore dredged out of Redmarsh trenches to chop through submerged timber barricades during the fen rebellion."
+  "inspect": "Forged from bog-ore dredged out of Redmarsh trenches to chop through submerged timber barricades during the fen rebellion.",
+  "act": 2
  },
  {
   "id": "uniq-sunken-warden-plate",
@@ -193,7 +206,8 @@
    "poison_res": 20
   },
   "flavor": "Every iron link boiled in pine-pitch to keep the black rot out.",
-  "inspect": "Stripped from a sunken sentinel whose drowned corpse still stood upright at his post three seasons after the garrison fell."
+  "inspect": "Stripped from a sunken sentinel whose drowned corpse still stood upright at his post three seasons after the garrison fell.",
+  "act": 2
  },
  {
   "id": "uniq-peat-trench-shield",
@@ -207,7 +221,8 @@
    "poison_res": 15
   },
   "flavor": "Slotted near the top so a pikeman can thrust without raising his chin.",
-  "inspect": "Carried by Redmarsh plank-guards who held narrow log causeways against swarms of fever-maddened marsh heretics."
+  "inspect": "Carried by Redmarsh plank-guards who held narrow log causeways against swarms of fever-maddened marsh heretics.",
+  "act": 2
  },
  {
   "id": "uniq-reed-whistle-bow",
@@ -221,7 +236,8 @@
    "armor_pen": 6
   },
   "flavor": "Laminated horn limbs wrapped in mottled plague-toad skin.",
-  "inspect": "Favored by fenland guides who hunted bloated bog-beasts from flat-bottomed punts in thick morning fog."
+  "inspect": "Favored by fenland guides who hunted bloated bog-beasts from flat-bottomed punts in thick morning fog.",
+  "act": 2
  },
  {
   "id": "uniq-leech-hunter-boots",
@@ -235,7 +251,8 @@
    "poison_res": 18
   },
   "flavor": "Soles pegged with bog-oak spikes that bite cleanly into slick peat.",
-  "inspect": "Cured in bitter willow-tanning liquor so swamp leeches drop off the leather before reaching the laces."
+  "inspect": "Cured in bitter willow-tanning liquor so swamp leeches drop off the leather before reaching the laces.",
+  "act": 2
  },
  {
   "id": "uniq-bog-fog-mask",
@@ -249,7 +266,8 @@
    "crit_pct": 8
   },
   "flavor": "Fine horsehair mesh sewn across the mouth to filter foul marsh-gas.",
-  "inspect": "Worn by Redmarsh bounty hunters tracking heretic preachers through stagnant pools where a deep breath burns the throat."
+  "inspect": "Worn by Redmarsh bounty hunters tracking heretic preachers through stagnant pools where a deep breath burns the throat.",
+  "act": 2
  },
  {
   "id": "uniq-wisp-lantern-staff",
@@ -263,7 +281,8 @@
    "cold_res": 18
   },
   "flavor": "A rusted iron cage at the tip traps a pale, shivering marsh-flame.",
-  "inspect": "Crafted by an exiled scholar who spent seven years bottling swamp-gas spirits until one agreed to burn without fuel."
+  "inspect": "Crafted by an exiled scholar who spent seven years bottling swamp-gas spirits until one agreed to burn without fuel.",
+  "act": 2
  },
  {
   "id": "uniq-quartz-fen-focus",
@@ -277,7 +296,8 @@
    "mana_regen": 7
   },
   "flavor": "Cloudy river-quartz veined with threads of tarnished bog-copper.",
-  "inspect": "Dredged from the cellar of a sunken abbey where monks once tried to distill clean drinking water from toxic mire."
+  "inspect": "Dredged from the cellar of a sunken abbey where monks once tried to distill clean drinking water from toxic mire.",
+  "act": 2
  },
  {
   "id": "uniq-wormwood-robe",
@@ -291,7 +311,8 @@
    "poison_res": 22
   },
   "flavor": "Stitched with dried wormwood pockets that rattle with every step.",
-  "inspect": "Worn by Redmarsh fever-doctors who walked the quarantine trenches long after the parish priests fled north."
+  "inspect": "Worn by Redmarsh fever-doctors who walked the quarantine trenches long after the parish priests fled north.",
+  "act": 2
  },
  {
   "id": "uniq-peat-marrow-wand",
@@ -305,7 +326,8 @@
    "mana": 34
   },
   "flavor": "Blackened bog-yew inlaid with a sliver of cracked bronze bell-metal.",
-  "inspect": "When tapped against wet stone, it emits a muffled underwater chime that calls half-rotted corpses out of the silt."
+  "inspect": "When tapped against wet stone, it emits a muffled underwater chime that calls half-rotted corpses out of the silt.",
+  "act": 2
  },
  {
   "id": "uniq-bog-mummy-wraps",
@@ -319,7 +341,8 @@
    "cast_speed": 9
   },
   "flavor": "Linen strips pickled dark brown by centuries beneath acidic peat.",
-  "inspect": "Unwound from a remarkably preserved bog-corpse whose fingers still twitched whenever thunder rolled over Redmarsh."
+  "inspect": "Unwound from a remarkably preserved bog-corpse whose fingers still twitched whenever thunder rolled over Redmarsh.",
+  "act": 2
  },
  {
   "id": "uniq-carrion-talisman",
@@ -333,7 +356,8 @@
    "spell_dmg": 11
   },
   "flavor": "Tarnished green bronze enclosing a tiny skull carved from marsh-chalk.",
-  "inspect": "Found clutched inside the jaw of a giant plague-toad slain outside the Redmarsh stockade."
+  "inspect": "Found clutched inside the jaw of a giant plague-toad slain outside the Redmarsh stockade.",
+  "act": 2
  },
  {
   "id": "uniq-anchor-chain-flail",
@@ -347,7 +371,8 @@
    "hp": 60
   },
   "flavor": "Forged from a snapped harbor-boom link studded with shipwright spikes.",
-  "inspect": "Wielded by an Ironcamp dock-captain who smashed through three corsair boarding shields before his own galley sank beneath him."
+  "inspect": "Wielded by an Ironcamp dock-captain who smashed through three corsair boarding shields before his own galley sank beneath him.",
+  "act": 3
  },
  {
   "id": "uniq-reef-plate-cuirass",
@@ -361,7 +386,8 @@
    "cold_res": 24
   },
   "flavor": "Overlapping whale-oiled plates riveted onto thick seal-hide.",
-  "inspect": "Built for coastal marines who fought knee-deep in freezing surf without letting rust lock their shoulder joints."
+  "inspect": "Built for coastal marines who fought knee-deep in freezing surf without letting rust lock their shoulder joints.",
+  "act": 3
  },
  {
   "id": "uniq-gale-wall-kite",
@@ -375,7 +401,8 @@
    "lightning_res": 20
   },
   "flavor": "Curved steel face hammered with the emblem of a storm-lashed lighthouse.",
-  "inspect": "Stood upright on the Ironcamp sea-wall through twelve winters of pirate broadsides and winter squalls."
+  "inspect": "Stood upright on the Ironcamp sea-wall through twelve winters of pirate broadsides and winter squalls.",
+  "act": 3
  },
  {
   "id": "uniq-corsair-wind-bow",
@@ -389,7 +416,8 @@
    "accuracy": 18
   },
   "flavor": "Backed with cured shark-skin that refuses to stretch in wet sea-fog.",
-  "inspect": "Taken from a mutinous crow's-nest marksman who could pick off a helmsman across eighty paces of pitching swell."
+  "inspect": "Taken from a mutinous crow's-nest marksman who could pick off a helmsman across eighty paces of pitching swell.",
+  "act": 3
  },
  {
   "id": "uniq-cliff-talon-grips",
@@ -403,7 +431,8 @@
    "dodge_pct": 14
   },
   "flavor": "Striped with brass strips salvaged from a sunken royal pay-frigate.",
-  "inspect": "Worn by cliff-scavengers who climbed wet basalt chimneys with quivers strapped tight against the gale."
+  "inspect": "Worn by cliff-scavengers who climbed wet basalt chimneys with quivers strapped tight against the gale.",
+  "act": 3
  },
  {
   "id": "uniq-salt-spray-striders",
@@ -417,7 +446,8 @@
    "cold_res": 22
   },
   "flavor": "Braided hemp soles stitched over oiled calfskin for wet kelp-rocks.",
-  "inspect": "Favored by coastal smugglers who outran royal dragoons across razor-sharp tidal reefs at low water."
+  "inspect": "Favored by coastal smugglers who outran royal dragoons across razor-sharp tidal reefs at low water.",
+  "act": 3
  },
  {
   "id": "uniq-storm-beacon-staff",
@@ -431,7 +461,8 @@
    "lightning_res": 26
   },
   "flavor": "Charred driftwood spiral-carved with copper lightning-conductors.",
-  "inspect": "Stood atop the Ironcamp cliff-tower during a winter tempest, drinking three lightning strikes without splitting."
+  "inspect": "Stood atop the Ironcamp cliff-tower during a winter tempest, drinking three lightning strikes without splitting.",
+  "act": 3
  },
  {
   "id": "uniq-brine-mirror-focus",
@@ -445,7 +476,8 @@
    "mana_regen": 11
   },
   "flavor": "Hollow sea-glass orb half-filled with swirling, phosphorescent brine.",
-  "inspect": "Used by coastal navigators to read hidden shoals through thick fog until the tide-cultists stole it for darker auguries."
+  "inspect": "Used by coastal navigators to read hidden shoals through thick fog until the tide-cultists stole it for darker auguries.",
+  "act": 3
  },
  {
   "id": "uniq-abyssal-velvet-robe",
@@ -459,7 +491,8 @@
    "cold_res": 25
   },
   "flavor": "Salt-stiffened indigo velvet embroidered with silver wave-knots.",
-  "inspect": "Recovered from the locked cabin of a drowned academy envoy bound for the southern provinces."
+  "inspect": "Recovered from the locked cabin of a drowned academy envoy bound for the southern provinces.",
+  "act": 3
  },
  {
   "id": "uniq-whalebone-siphon",
@@ -473,7 +506,8 @@
    "mana": 54
   },
   "flavor": "Polished sea-amber capped with a shard of fossilized leviathan tooth.",
-  "inspect": "Hums like a distant foghorn whenever drowned sailors rise from the surf to answer its call."
+  "inspect": "Hums like a distant foghorn whenever drowned sailors rise from the surf to answer its call.",
+  "act": 3
  },
  {
   "id": "uniq-barnacle-skull-cowl",
@@ -487,7 +521,8 @@
    "spell_crit": 12
   },
   "flavor": "Gray sailcloth weighted at the hem with salt-pitted lead net-sinkers.",
-  "inspect": "Worn by the hermit who tended the Iron Coast cliff-niches, keeping the restless sea-dead from wandering into town."
+  "inspect": "Worn by the hermit who tended the Iron Coast cliff-niches, keeping the restless sea-dead from wandering into town.",
+  "act": 3
  },
  {
   "id": "uniq-drowned-gold-signet",
@@ -501,7 +536,8 @@
    "cast_speed": 12
   },
   "flavor": "Corroded sea-gold stamped with a broken oar and a chained skull.",
-  "inspect": "Cut from the swollen finger of a slaver captain whose drowned crew still rowed his shattered hull beneath the waves."
+  "inspect": "Cut from the swollen finger of a slaver captain whose drowned crew still rowed his shattered hull beneath the waves.",
+  "act": 3
  },
  {
   "id": "uniq-cinder-throne-greatsword",
@@ -515,7 +551,8 @@
    "fire_res": 30
   },
   "flavor": "Wave-bladed steel quenched in boiling oil and blackened by brazier-soot.",
-  "inspect": "Borne by the commander of the inner citadel guard who executed three rebel lords on the steps of the Cinder Throne."
+  "inspect": "Borne by the commander of the inner citadel guard who executed three rebel lords on the steps of the Cinder Throne.",
+  "act": 4
  },
  {
   "id": "uniq-slag-forged-plate",
@@ -529,7 +566,8 @@
    "fire_res": 32
   },
   "flavor": "Fluted dark steel layered with mica plates to deflect crown-fire.",
-  "inspect": "Hammered in the royal gunpowder foundries for the Sovereign's personal bodyguard during the final purge of the capital."
+  "inspect": "Hammered in the royal gunpowder foundries for the Sovereign's personal bodyguard during the final purge of the capital.",
+  "act": 4
  },
  {
   "id": "uniq-sovereign-aegis",
@@ -543,7 +581,8 @@
    "hp": 85
   },
   "flavor": "Heavy bronze-rimmed tower face scarred by molten slag splashes.",
-  "inspect": "Held the inner viaduct gate for six days against siege-mortars before its bearer finally succumbed to smoke inhalation."
+  "inspect": "Held the inner viaduct gate for six days against siege-mortars before its bearer finally succumbed to smoke inhalation.",
+  "act": 4
  },
  {
   "id": "uniq-obsidian-greatbow",
@@ -557,7 +596,8 @@
    "armor_pen": 18
   },
   "flavor": "Steel-backed limbs inlaid with razor-sharp splinters of volcanic glass.",
-  "inspect": "Drawn only by the Sovereign's parapet marksmen, capable of punching bodkin arrows clean through knightly breastplates."
+  "inspect": "Drawn only by the Sovereign's parapet marksmen, capable of punching bodkin arrows clean through knightly breastplates.",
+  "act": 4
  },
  {
   "id": "uniq-ash-wind-mask",
@@ -571,7 +611,8 @@
    "accuracy": 24
   },
   "flavor": "Smoked-glass eye-lenses set into blackened, soot-proofed leather.",
-  "inspect": "Allowed royal hunters to track fugitives through blinding ash-storms without shedding a single tear."
+  "inspect": "Allowed royal hunters to track fugitives through blinding ash-storms without shedding a single tear.",
+  "act": 4
  },
  {
   "id": "uniq-cinder-stalker-gloves",
@@ -585,7 +626,8 @@
    "dodge_pct": 18
   },
   "flavor": "Supple salamander-hide palms that never blister on hot iron rungs.",
-  "inspect": "Stolen from the royal armory by a disgraced scout who scaled the burning viaducts to smuggle out his family."
+  "inspect": "Stolen from the royal armory by a disgraced scout who scaled the burning viaducts to smuggle out his family.",
+  "act": 4
  },
  {
   "id": "uniq-star-forge-staff",
@@ -599,7 +641,8 @@
    "spell_crit": 17
   },
   "flavor": "Crowned with a perpetually glowing coal from the First King's hearth.",
-  "inspect": "Carried by the court archmage who channeled crown-fire across the capital walls until his own robes caught ablaze."
+  "inspect": "Carried by the court archmage who channeled crown-fire across the capital walls until his own robes caught ablaze.",
+  "act": 4
  },
  {
   "id": "uniq-cosmos-ember-lens",
@@ -613,7 +656,8 @@
    "fire_res": 28
   },
   "flavor": "Cast from the melted bronze of Oakhaven's great cathedral bell.",
-  "inspect": "Still vibrates with a low, mournful hum whenever destructive magic is gathered within ten paces."
+  "inspect": "Still vibrates with a low, mournful hum whenever destructive magic is gathered within ten paces.",
+  "act": 4
  },
  {
   "id": "uniq-archmage-cinder-robe",
@@ -627,7 +671,8 @@
    "fire_res": 30
   },
   "flavor": "Ashen silk woven with fine gold thread that refuses to scorch.",
-  "inspect": "Found folded neatly beside an empty throne in the high spire, untouched by the soot burying the rest of the hall."
+  "inspect": "Found folded neatly beside an empty throne in the high spire, untouched by the soot burying the rest of the hall.",
+  "act": 4
  },
  {
   "id": "uniq-chancellery-siphon-wand",
@@ -641,7 +686,8 @@
    "mana": 78
   },
   "flavor": "Charred bone shaft capped with a vial of compressed chancellery soot.",
-  "inspect": "Binds the restless shades of condemned prisoners whose names were burned in the Sovereign's final purge."
+  "inspect": "Binds the restless shades of condemned prisoners whose names were burned in the Sovereign's final purge.",
+  "act": 4
  },
  {
   "id": "uniq-crown-ossuary-diadem",
@@ -655,7 +701,8 @@
    "cast_speed": 16
   },
   "flavor": "Blackened iron circlet set with dull, heat-cracked bloodstones.",
-  "inspect": "Worn by the royal necromancer tasked with raising fallen pyre-knights back onto the battlements during the siege."
+  "inspect": "Worn by the royal necromancer tasked with raising fallen pyre-knights back onto the battlements during the siege.",
+  "act": 4
  },
  {
   "id": "uniq-sovereign-pyre-medallion",
@@ -669,6 +716,22 @@
    "minion_hp": 45
   },
   "flavor": "A heavy slab of vitrified slag pulsing with trapped, dying warmth.",
-  "inspect": "Chiseled from the base of the royal hearth where generations of kings burned their enemies' banners."
+  "inspect": "Chiseled from the base of the royal hearth where generations of kings burned their enemies' banners.",
+  "act": 4
+ },
+ {
+  "id": "uniq-thornwick-curfew-seal",
+  "name": "Second-Bell Curfew Seal",
+  "base": "Copper Band",
+  "class": "warrior",
+  "tier": 1,
+  "stats": {
+   "dmg": 9,
+   "armor": 4,
+   "block_pct": 5
+  },
+  "flavor": "A gate-clerk's signet flattened into a thumb-ring and stamped with the curfew bell.",
+  "inspect": "Worn by the night warden of Thornwick's north postern, who rang the second bell over the ford-refugees and logged every name he let inside. The bailiff's audit never accounted for it.",
+  "act": 1
  }
 ]

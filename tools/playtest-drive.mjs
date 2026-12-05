@@ -105,6 +105,24 @@ for (const town of world.towns ?? []) {
   townCentre[town.name] = town;
 }
 const TOWN = zones.get("town") ?? null;
+/**
+ * Enemies actually standing in each zone. The map's own `units` field is stale
+ * in places (m01-outskirts declares 3 while 14 stand there), so the garrison is
+ * counted from the units themselves.
+ */
+const garrisonByZone = new Map();
+for (const unit of world.units ?? []) {
+  if (unit.team === 0) continue;
+  const zone = zoneList.find(
+    (z) =>
+      unit.x >= z.x &&
+      unit.x < z.x + z.w &&
+      unit.y >= z.y &&
+      unit.y < z.y + z.h,
+  );
+  if (!zone) continue;
+  garrisonByZone.set(zone.id, (garrisonByZone.get(zone.id) ?? 0) + 1);
+}
 /** Shop counters the town UI opens from; the road north of each has no NPC. */
 const SHOP_SPOTS = [
   { x: 16.5, y: 5.5 },
@@ -551,6 +569,7 @@ async function main() {
     zonesCleared: new Set(),
     kills: 0,
     killsByFamily: {},
+    killsByZone: {},
     questsOffered: new Set(),
     questsAccepted: new Set(),
     questsCompleted: new Set(),
@@ -659,6 +678,9 @@ async function main() {
       for (const ev of events.slice(eventCursor)) {
         if (ev.kind === "kill") {
           stats.kills += 1;
+          if (ev.zone) {
+            stats.killsByZone[ev.zone] = (stats.killsByZone[ev.zone] ?? 0) + 1;
+          }
           goalSince = now; // kills are progress even when the hero stands still
           const family = ev.family ?? ev.detail ?? "unknown";
           stats.killsByFamily[family] = (stats.killsByFamily[family] ?? 0) + 1;
@@ -948,6 +970,28 @@ async function main() {
     // ---------------------------------------------------------- wilderness
     if (zoneId !== "town") townAcceptsThisVisit = 0;
     if (zoneId && zoneId !== "town") {
+      // A zone is taken once 80% of its garrison lies dead. A 45-minute run
+      // cannot chase the last respawning stragglers across 150 tiles, and a
+      // player would not either: the packs, the roads and the boss are what the
+      // region is about.
+      const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
+      const slainHere = stats.killsByZone[zoneId] ?? 0;
+      const zoneTag = nodeTag(zoneId);
+      if (
+        zoneTag &&
+        garrison > 0 &&
+        !clearedTags.has(zoneTag) &&
+        slainHere >= Math.max(4, Math.ceil(garrison * 0.8))
+      ) {
+        clearedTags.add(zoneTag);
+        stats.zonesCleared.add(zoneTag);
+        await event(page, "zone_clear_local", {
+          zone: zoneId,
+          detail: `${slainHere}/${garrison} of the garrison slain`,
+        });
+        await shoot(page, `zone-clear-${zoneTag}`);
+        log(`  ✔ ${zoneId} taken at ${slainHere}/${garrison}`);
+      }
       const target = targetZoneFor(zoneId);
       const inTarget = target && target.zone.id === zoneId;
       if (inTarget) {

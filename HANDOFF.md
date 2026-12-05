@@ -156,6 +156,12 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - [ ] 2026-12-05 · Run 2 (45 мин, `2f3795c`): 0 смъртни случая, но пак **1/11 зони и 0/2 куеста**. Две решения за дизайн, чакат „да“: (а) `m01-warcamp` е 35 юнита, 17 от които gloom-stag в 4×4 плочки до пътя — L4 герой губи 75 HP за под минута (и в двата run-а, на едно и също място); (б) ботът прави 12 restock-а = ~13 мин ходене до града и обратно. Пълни числа: `.planning/PLAYTEST-DEFECTS-2026-12-05.md` · висок
 - [x] 2026-12-04 · Playtest bot: `m01-outskirts` не се чисти — 3-те guard юнита (group 1002, dormant, 189/81, 193/83, 191/85) никога не се появяват в `__playtest.snapshot()`, макар зоната да дава XP+80 при влизане; да се провери дали `phaseInGroup`/`enter-m01-outskirts` реално ги отключва в билда · висок — **проверено: играта е наред** (временен harness: при влизане тригерът пуска 3-те юнита, `hidden = 0`, +80 XP). Проблемът беше в бота: при враг на 10–12 плочки `decide()` стоеше в `idle`, а `inFight` (≤12) блокираше и stall детекцията → 12 от 15 мин неподвижен. Оправено в `e2a5bab` (sweep цел до 16 плочки, `IDLE_HUNT_RANGE`, `probe()` с `hidden`), smoke след fix: 62 убийства, 5 зони, `zone_clear` Blood at the Ford, 0 stall
 
+- [ ] 2026-12-05 · Обогатяване: mid-fight barks — half_enemies_dead покрива 2/46 мисии, low_morale 19/46 · P2
+- [ ] 2026-12-05 · Обогатяване: по 1 signature куест + 1 random event + 1 elite + 1 lore find на регион в Акт I · P2
+- [ ] 2026-12-05 · Обогатяване: 96/134 униката без поле act; нужни са 30–40 act-1 униката по клас · P2
+- [ ] 2026-12-05 · Обогатяване: 7 NPC с по 1 диалогов ред (Aldric, Elowen, Toren, Vance, Veyra, Elda, Orla) · P3
+- [ ] 2026-12-05 · Обогатяване: актове II–IV нямат steps в куестовете (само objectives) — унифицирай схемата · P3
+
 ## Handoff 2026-12-03 — BAD икони + wiki deploy
 **Свършено (комити в `codex/release-plan`, пушнати в main):** `f13788f` BAD икони скрити в играта и wiki, одобрени `sh-*` икони като резерва · `2eb68a4` assets.json provenance за 796 Kokoro клипа + `sh-*` · `7cc0364` wiki: пропуснати безименни achievements (0 placeholders, 2378 записа) · `b4f3f32` `chapter1-manifest.json` размери = комитнатите портрети · `29f7b59` terrain: scenery scaled + тест.
 **Deploy:** `build` (check:repo + unit тестове) ЗЕЛЕН. Run `46920917541` първоначално имаше 44 e2e failures и пропуснат deploy; първопричината е описана и поправена в handoff секцията по-долу. Живият wiki не е обновен от този run. CI Biome има 2× `useButtonType` в `tools/review-act1.html` (не е причина за e2e провала).

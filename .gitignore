@@ -56,6 +56,8 @@ tools/build-act1-world.mjs
 # Playtest runs (screenshots, events.json, run.json) are local evidence only
 .planning/playtest/
 /.planning/playtest2/
+/.planning/playtest3/
+/.planning/playtest3b/
 .planning/MASTER-REMEDIATION-AND-UPGRADE-PLAN.md
 .publish-wt/
 

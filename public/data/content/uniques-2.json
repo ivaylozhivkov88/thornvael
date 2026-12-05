@@ -11,7 +11,8 @@
    "accuracy": 8
   },
   "flavor": "Silent draw wrapped in oiled otter-pelt.",
-  "inspect": "Stripped from a border poacher who fed three Thornwick taverns on crown venison before the bridge wardens caught him."
+  "inspect": "Stripped from a border poacher who fed three Thornwick taverns on crown venison before the bridge wardens caught him.",
+  "act": 1
  },
  {
   "id": "uniq-tollkeeper-prod",
@@ -25,7 +26,8 @@
    "reach": 1
   },
   "flavor": "Horn-tipped limbs notched for bridge-post distance markers.",
-  "inspect": "Issued to Redmarsh toll-marksmen who collected tariffs from forty paces across the dry salt-beds."
+  "inspect": "Issued to Redmarsh toll-marksmen who collected tariffs from forty paces across the dry salt-beds.",
+  "act": 2
  },
  {
   "id": "uniq-bracken-stalker-bow",
@@ -39,7 +41,8 @@
    "atk_speed_pct": 10
   },
   "flavor": "Sinew-backed limbs lacquered against coastal squalls.",
-  "inspect": "Carried by Fen-Warden Hale through forty dust storms without a single warped nock or snapped string."
+  "inspect": "Carried by Fen-Warden Hale through forty dust storms without a single warped nock or snapped string.",
+  "act": 3
  },
  {
   "id": "uniq-harbor-winch-arbalest",
@@ -53,7 +56,8 @@
    "crit_dmg_pct": 25
   },
   "flavor": "Steel prod stamped with Oakhaven's customs anchor.",
-  "inspect": "Spanned with a belt-hook to punch iron quarrels clean through smuggler hull-planks at low tide."
+  "inspect": "Spanned with a belt-hook to punch iron quarrels clean through smuggler hull-planks at low tide.",
+  "act": 4
  },
  {
   "id": "uniq-caldera-gale-bow",
@@ -67,7 +71,8 @@
    "reach": 2
   },
   "flavor": "Six-foot stave whose string hums in volcanic updrafts.",
-  "inspect": "Strung with braided wire from the shattered beacons; arrows loosed from it scream like falling slag."
+  "inspect": "Strung with braided wire from the shattered beacons; arrows loosed from it scream like falling slag.",
+  "act": 4
  },
  {
   "id": "uniq-peat-cowl",
@@ -81,7 +86,8 @@
    "poison_res": 15
   },
   "flavor": "Dyed in bog-tannin to vanish against wet reeds.",
-  "inspect": "Worn by Fenwick's night-runners who poled contraband past border pickets without rippling the water."
+  "inspect": "Worn by Fenwick's night-runners who poled contraband past border pickets without rippling the water.",
+  "act": 2
  },
  {
   "id": "uniq-viper-scale-jerkin",
@@ -95,7 +101,8 @@
    "dex": 4
   },
   "flavor": "Cured cobra-hide riveted with tarnished brass studs.",
-  "inspect": "Stitched by Redmarsh skinners; viper venom beads harmlessly off its overlapping scales."
+  "inspect": "Stitched by Redmarsh skinners; viper venom beads harmlessly off its overlapping scales.",
+  "act": 2
  },
  {
   "id": "uniq-gorse-brigandine",
@@ -109,7 +116,8 @@
    "move_speed_pct": 8
   },
   "flavor": "Crimson canvas lined with spring-steel lames.",
-  "inspect": "Favored by outriders who needed arrow-proof ribs without sacrificing speed on loose scree."
+  "inspect": "Favored by outriders who needed arrow-proof ribs without sacrificing speed on loose scree.",
+  "act": 3
  },
  {
   "id": "uniq-drake-wing-cloak",
@@ -123,7 +131,8 @@
    "evasion_pct": 10
   },
   "flavor": "Pebbled redglass hide that sheds sparks like rain.",
-  "inspect": "Cut from a fallen drake on the Iron Coast cliffs; smells faintly of sulfur and wet ash."
+  "inspect": "Cut from a fallen drake on the Iron Coast cliffs; smells faintly of sulfur and wet ash.",
+  "act": 4
  },
  {
   "id": "uniq-wyrm-stalker-mail",
@@ -137,7 +146,8 @@
    "dex": 7
   },
   "flavor": "Iridescent scales bound with dried wyrm-sinew.",
-  "inspect": "As light as boiled leather yet capable of turning aside a Dread Knight's halberd."
+  "inspect": "As light as boiled leather yet capable of turning aside a Dread Knight's halberd.",
+  "act": 4
  },
  {
   "id": "uniq-bog-treads",
@@ -151,7 +161,8 @@
    "evasion_pct": 6
   },
   "flavor": "Soft elkhide soles that leave no print in wet clay.",
-  "inspect": "Laced crosswise by Greywood trappers who stalked wolves across thin winter ice."
+  "inspect": "Laced crosswise by Greywood trappers who stalked wolves across thin winter ice.",
+  "act": 2
  },
  {
   "id": "uniq-gale-striders",
@@ -165,7 +176,8 @@
    "dex": 5
   },
   "flavor": "Wing-stamped boots light as dried gull feathers.",
-  "inspect": "Enchanted in Oakhaven for dispatch runners outpacing coastal cavalry along narrow sea-cliffs."
+  "inspect": "Enchanted in Oakhaven for dispatch runners outpacing coastal cavalry along narrow sea-cliffs.",
+  "act": 4
  },
  {
   "id": "uniq-string-slap-bracer",
@@ -179,7 +191,8 @@
    "atk_speed_pct": 8
   },
   "flavor": "Grooved ox-horn guard polished smooth by bowstrings.",
-  "inspect": "Prevents string-slap during rapid volleys in freezing Border Fords sleet."
+  "inspect": "Prevents string-slap during rapid volleys in freezing Border Fords sleet.",
+  "act": 2
  },
  {
   "id": "uniq-night-blade-grips",
@@ -193,7 +206,8 @@
    "crit_dmg_pct": 20
   },
   "flavor": "Pitch-dark kidskin with lead-weighted knuckles.",
-  "inspect": "Issued to Baron Vane's night-scouts for scaling wet stone walls without a sound."
+  "inspect": "Issued to Baron Vane's night-scouts for scaling wet stone walls without a sound.",
+  "act": 4
  },
  {
   "id": "uniq-glass-eye-mask",
@@ -207,7 +221,8 @@
    "crit_pct": 9
   },
   "flavor": "Steeped ebon hide fitted with a smoked-quartz monocle.",
-  "inspect": "Cuts desert salt-glare and volcanic ash haze, letting marksmen pick visor slits at max range."
+  "inspect": "Cuts desert salt-glare and volcanic ash haze, letting marksmen pick visor slits at max range.",
+  "act": 4
  },
  {
   "id": "uniq-quarry-dusk-dirk",
@@ -221,7 +236,8 @@
    "armor_pen": 8
   },
   "flavor": "Narrow off-hand blade built for finishing pinned foes.",
-  "inspect": "Carried by Redmarsh archers when sand-raiders get past the snares into arm's reach."
+  "inspect": "Carried by Redmarsh archers when sand-raiders get past the snares into arm's reach.",
+  "act": 3
  },
  {
   "id": "uniq-parish-probate-wand",
@@ -235,7 +251,8 @@
    "lifesteal_pct": 3
   },
   "flavor": "Notched with forty-seven unpaid pauper-liens.",
-  "inspect": "Whittled from a churchyard willow; still smells of damp tallow and wet ink."
+  "inspect": "Whittled from a churchyard willow; still smells of damp tallow and wet ink.",
+  "act": 1
  },
  {
   "id": "uniq-salt-yew-rod",
@@ -249,7 +266,8 @@
    "mana_regen": 1.2
   },
   "flavor": "Graveyard heartwood rubbed with sea-salt and ash.",
-  "inspect": "Used by coastal scriptorium clerks to witness sailors' dying vows over open water."
+  "inspect": "Used by coastal scriptorium clerks to witness sailors' dying vows over open water.",
+  "act": 2
  },
  {
   "id": "uniq-amber-debt-wand",
@@ -263,7 +281,8 @@
    "mana": 35
   },
   "flavor": "A preserved bog-beetle gleams inside the resin knob.",
-  "inspect": "Binds lingering spirits to their unfinished contracts until every hour of labor is repaid."
+  "inspect": "Binds lingering spirits to their unfinished contracts until every hour of labor is repaid.",
+  "act": 3
  },
  {
   "id": "uniq-ossuary-siphon",
@@ -277,7 +296,8 @@
    "int": 6
   },
   "flavor": "Hexagonal quartz darkened by decades of incense soot.",
-  "inspect": "Draws residual vigor from fallen combatants to mend fractured bone servants."
+  "inspect": "Draws residual vigor from fallen combatants to mend fractured bone servants.",
+  "act": 4
  },
  {
   "id": "uniq-first-watch-archon",
@@ -291,7 +311,8 @@
    "minion_dmg_pct": 25
   },
   "flavor": "Inlaid with tarnished brass rings stamped with watch-numbers.",
-  "inspect": "Carried by the First Watch arbiter who cataloged the frozen oaths beneath the Threshold."
+  "inspect": "Carried by the First Watch arbiter who cataloged the frozen oaths beneath the Threshold.",
+  "act": 4
  },
  {
   "id": "uniq-abbey-censer-staff",
@@ -305,7 +326,8 @@
    "poison_res": 15
   },
   "flavor": "Charred at the tip from swinging iron censers.",
-  "inspect": "Balanced for long marches along muddy border roads where unmarked graves outnumber milestones."
+  "inspect": "Balanced for long marches along muddy border roads where unmarked graves outnumber milestones.",
+  "act": 2
  },
  {
   "id": "uniq-pale-gallows-staff",
@@ -319,7 +341,8 @@
    "max_hp": 75
   },
   "flavor": "Coiled roots that tighten near spilled blood.",
-  "inspect": "Cut from the Night Orchards above Oakhaven; murmurs the names of unburied soldiers."
+  "inspect": "Cut from the Night Orchards above Oakhaven; murmurs the names of unburied soldiers.",
+  "act": 4
  },
  {
   "id": "uniq-mortuary-cassock",
@@ -333,7 +356,8 @@
    "poison_res": 12
   },
   "flavor": "Threadbare black wool patched with grey linen.",
-  "inspect": "Worn by Thornwick's lower-parish clerks during winter plague tallies."
+  "inspect": "Worn by Thornwick's lower-parish clerks during winter plague tallies.",
+  "act": 1
  },
  {
   "id": "uniq-copper-stole-robe",
@@ -347,7 +371,8 @@
    "mana_regen": 1.4
   },
   "flavor": "Loomed with fine copper threads to shed static.",
-  "inspect": "Keeps mortuary scribes safe when auditing wardstone ruins during Redmarsh squalls."
+  "inspect": "Keeps mortuary scribes safe when auditing wardstone ruins during Redmarsh squalls.",
+  "act": 2
  },
  {
   "id": "uniq-embalmer-shroud",
@@ -361,7 +386,8 @@
    "minion_hp_pct": 15
   },
   "flavor": "Treated with funerary pitch to repel rot and vermin.",
-  "inspect": "Taken from a Third-Dynasty crypt gallery where embalmers guarded rows of sealed jars."
+  "inspect": "Taken from a Third-Dynasty crypt gallery where embalmers guarded rows of sealed jars.",
+  "act": 3
  },
  {
   "id": "uniq-velvet-arbiter-mantle",
@@ -375,7 +401,8 @@
    "int": 6
   },
   "flavor": "Heavy burgundy pile trimmed with ash-grey fur.",
-  "inspect": "Worn by inheritance judges of the old pale who cross-examined dead testators in court."
+  "inspect": "Worn by inheritance judges of the old pale who cross-examined dead testators in court.",
+  "act": 4
  },
  {
   "id": "uniq-star-testament-robe",
@@ -389,7 +416,8 @@
    "mana": 70
   },
   "flavor": "Stitched with silver thread tracing forgotten constellations.",
-  "inspect": "Arrows seem to hesitate before striking cloth woven for the Threshold's silent keepers."
+  "inspect": "Arrows seem to hesitate before striking cloth woven for the Threshold's silent keepers.",
+  "act": 4
  },
  {
   "id": "uniq-ink-stained-wimple",
@@ -403,7 +431,8 @@
    "mana_regen": 1.6
   },
   "flavor": "Folded ash-linen hood smelling of gall-ink and sage.",
-  "inspect": "Muffles battlefield clamor so the wearer can hear quiet debts spoken from the dust."
+  "inspect": "Muffles battlefield clamor so the wearer can hear quiet debts spoken from the dust.",
+  "act": 3
  },
  {
   "id": "uniq-apothecary-scale-focus",
@@ -417,7 +446,8 @@
    "lifesteal_pct": 3
   },
   "flavor": "Tarnished balance-pans suspended from a quartz beam.",
-  "inspect": "Weighs every ounce of borrowed sinew against the blood owed in return."
+  "inspect": "Weighs every ounce of borrowed sinew against the blood owed in return.",
+  "act": 2
  },
  {
   "id": "uniq-drowned-mirror",
@@ -431,7 +461,8 @@
    "int": 5
   },
   "flavor": "Bone-framed silver disc corroded by harbor brine.",
-  "inspect": "Reflects lingering spirits trapped along the Iron Coast reefs."
+  "inspect": "Reflects lingering spirits trapped along the Iron Coast reefs.",
+  "act": 4
  },
  {
   "id": "uniq-knuckle-tally-ring",
@@ -445,7 +476,8 @@
    "cold_res": 10
   },
   "flavor": "Carved from a yellow knuckle-bone stamped with a tax-mark.",
-  "inspect": "Grows ice-cold whenever an enemy attempts to flee an unsettled contract."
+  "inspect": "Grows ice-cold whenever an enemy attempts to flee an unsettled contract.",
+  "act": 1
  },
  {
   "id": "uniq-alder-gate-cleaver",
@@ -459,7 +491,8 @@
    "str": 4
   },
   "flavor": "Notched edge ground bright on river flagstones.",
-  "inspect": "Held the eastern abutment of Alder Bridge through three waves of gnoll shield-breakers."
+  "inspect": "Held the eastern abutment of Alder Bridge through three waves of gnoll shield-breakers.",
+  "act": 2
  },
  {
   "id": "uniq-quarry-breaker-maul",
@@ -473,7 +506,8 @@
    "str": 5
   },
   "flavor": "Iron-banded ash haft wedged with quarry steel.",
-  "inspect": "Used by freed Deep Quarry miners to crack the kneecaps of stone sentinels."
+  "inspect": "Used by freed Deep Quarry miners to crack the kneecaps of stone sentinels.",
+  "act": 3
  },
  {
   "id": "uniq-vanguard-flamberge",
@@ -487,7 +521,8 @@
    "max_hp": 45
   },
   "flavor": "Undulating blade darkened with forge-soot.",
-  "inspect": "Vibrates violently against parrying pikes, tearing shields out of numb hands."
+  "inspect": "Vibrates violently against parrying pikes, tearing shields out of numb hands.",
+  "act": 3
  },
  {
   "id": "uniq-ironheart-executioner",
@@ -501,7 +536,8 @@
    "armor_pen": 11
   },
   "flavor": "Square-tipped greatsword stamped with dry-well tallies.",
-  "inspect": "Carried by Ironheart's gate-warden who starved a valley to guard empty silt."
+  "inspect": "Carried by Ironheart's gate-warden who starved a valley to guard empty silt.",
+  "act": 4
  },
  {
   "id": "uniq-ashkarath-zweihander",
@@ -515,7 +551,8 @@
    "fire_res": 25
   },
   "flavor": "Six feet of meteoric iron weeping banked ember.",
-  "inspect": "Forged in Ironcamp's floor-fissures to cleave through Dread Knight plate."
+  "inspect": "Forged in Ironcamp's floor-fissures to cleave through Dread Knight plate.",
+  "act": 4
  },
  {
   "id": "uniq-ravenwatch-pavise",
@@ -529,7 +566,8 @@
    "max_hp": 70
   },
   "flavor": "Scorched oak planks bolted to meteoric slag.",
-  "inspect": "Stopped forty arbalest bolts in a single morning without splitting a single iron strap."
+  "inspect": "Stopped forty arbalest bolts in a single morning without splitting a single iron strap.",
+  "act": 4
  },
  {
   "id": "uniq-ironcamp-gothic",
@@ -543,7 +581,8 @@
    "vit": 8
   },
   "flavor": "Rippled black steel quenched in volcanic brine.",
-  "inspect": "Turns a veteran infantryman into a walking redoubt at the cost of every copper in his purse."
+  "inspect": "Turns a veteran infantryman into a walking redoubt at the cost of every copper in his purse.",
+  "act": 4
  },
  {
   "id": "uniq-rowan-basinet",
@@ -557,7 +596,8 @@
    "fire_res": 20
   },
   "flavor": "Dented nasal bar scarred by demonic catapult shrapnel.",
-  "inspect": "Kept Captain Rowan breathing when the eastern curtain wall buckled under siege."
+  "inspect": "Kept Captain Rowan breathing when the eastern curtain wall buckled under siege.",
+  "act": 4
  },
  {
   "id": "uniq-collegium-ash-staff",
@@ -571,7 +611,8 @@
    "mana_regen": 1.8
   },
   "flavor": "Inlaid glyphs copied from corrupted plumbing diagrams.",
-  "inspect": "Proves that state liturgy and basic thermodynamics obey the exact same pressure laws."
+  "inspect": "Proves that state liturgy and basic thermodynamics obey the exact same pressure laws.",
+  "act": 3
  },
  {
   "id": "uniq-mint-assayer-staff",
@@ -585,7 +626,8 @@
    "crit_pct": 8
   },
   "flavor": "Ashwood shaft wound tight with galvanic copper wire.",
-  "inspect": "Originally calibrated to test silver coins for clipping; works even better on plate armor."
+  "inspect": "Originally calibrated to test silver coins for clipping; works even better on plate armor.",
+  "act": 4
  },
  {
   "id": "uniq-wardstone-quartz",
@@ -599,7 +641,8 @@
    "int": 4
   },
   "flavor": "Milky crystal core humming at teeth-rattling pitch.",
-  "inspect": "Chipped from a Redmarsh climate wardstone before the blood-chanters cracked it open."
+  "inspect": "Chipped from a Redmarsh climate wardstone before the blood-chanters cracked it open.",
+  "act": 2
  },
  {
   "id": "uniq-astral-nav-sphere",
@@ -613,7 +656,8 @@
    "mana_regen": 1.5
   },
   "flavor": "Salt-corroded brass rings turning toward southern straits.",
-  "inspect": "Salvaged from Vesperion's burning flagship; points unerringly toward volcanic ley-vents."
+  "inspect": "Salvaged from Vesperion's burning flagship; points unerringly toward volcanic ley-vents.",
+  "act": 3
  },
  {
   "id": "uniq-cosmos-caldera-eye",
@@ -627,7 +671,8 @@
    "mana": 80
   },
   "flavor": "Slit-pupiled gem floating inside blackened gold.",
-  "inspect": "Reveals the pressure valves binding Crown and Ember before the final seal breaks."
+  "inspect": "Reveals the pressure valves binding Crown and Ember before the final seal breaks.",
+  "act": 4
  },
  {
   "id": "uniq-oakhaven-wire-hat",
@@ -641,7 +686,8 @@
    "int": 6
   },
   "flavor": "Midnight felt lined with copper grounding wire.",
-  "inspect": "Prevents static backfire when channeling Chain Lightning in coastal rainstorms."
+  "inspect": "Prevents static backfire when channeling Chain Lightning in coastal rainstorms.",
+  "act": 4
  },
  {
   "id": "uniq-conclave-diadem",
@@ -655,7 +701,8 @@
    "mana_regen": 2.4
   },
   "flavor": "Interlocking silver crescents cradling a cold diamond.",
-  "inspect": "Settles icy clarity behind the eyes even when ash-storms blot out the sky."
+  "inspect": "Settles icy clarity behind the eyes even when ash-storms blot out the sky.",
+  "act": 4
  },
  {
   "id": "uniq-galvanic-channelers",
@@ -669,6 +716,7 @@
    "mana": 30
   },
   "flavor": "Crimson gloves stitched with grounded brass eyelets.",
-  "inspect": "Keeps finger-joints from blistering when venting high-voltage arcs at close quarters."
+  "inspect": "Keeps finger-joints from blistering when venting high-voltage arcs at close quarters.",
+  "act": 3
  }
 ]

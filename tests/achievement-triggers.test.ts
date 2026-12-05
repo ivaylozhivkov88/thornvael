@@ -17,13 +17,40 @@ describe('achievement trigger loader guard', () => {
     expect(isSupportedAchievementTrigger(kills)).toBe(true);
   });
 
-  it('rejects codex and quest records mixed into the later trigger batch', () => {
-    const records = JSON.parse(readFileSync(resolve(CONTENT, 'achievement-triggers-2.json'), 'utf8')) as unknown[];
-    const codexEntry = records.find((entry) => idOf(entry) === 'cdx-m25');
-    const questEntry = records.find((entry) => idOf(entry) === 'sq-m07-frozen-survey');
+  it('rejects codex and quest records', () => {
+    // Synthetic shapes copied from the generated batches: a codex entry has no
+    // `type`/`args`, and a quest has objectives instead of a trigger payload.
+    const codexEntry = {
+      id: 'cdx-synthetic-place',
+      category: 'place',
+      title: 'A Synthetic Place',
+      body: 'Body text.',
+      unlock_hint: 'Inspect the fixture.',
+      act: 2,
+      mission: 'm00',
+    };
+    const questEntry = {
+      id: 'sq-synthetic-quest',
+      mission: 'm00',
+      act: 2,
+      title: 'A Synthetic Quest',
+      giver: 'Fixture Giver',
+      summary: 'Summary text.',
+      objectives: ['Do the fixture'],
+      reward: { xp: 10, gold: 5 },
+      accept_line: 'Accept.',
+      complete_line: 'Complete.',
+    };
 
     expect(isSupportedAchievementTrigger(codexEntry)).toBe(false);
     expect(isSupportedAchievementTrigger(questEntry)).toBe(false);
     expect(isSupportedAchievementTrigger({ id: 'broken', type: 'hero_level' })).toBe(false);
+  });
+
+  it('keeps only real triggers in the later trigger batch', () => {
+    const records = JSON.parse(readFileSync(resolve(CONTENT, 'achievement-triggers-2.json'), 'utf8')) as unknown[];
+
+    expect(records.length).toBeGreaterThan(0);
+    expect(records.filter((entry) => !isSupportedAchievementTrigger(entry))).toEqual([]);
   });
 });
