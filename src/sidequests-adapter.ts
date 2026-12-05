@@ -223,13 +223,19 @@ export class SteppedQuestAdapter {
   }
 
   /**
-   * `unlocks_after` names either another quest (its completion opens this one)
-   * or an external key such as a campaign mission node, resolved by the caller.
+   * `unlocks_after` names either another quest in this pack (its completion opens
+   * this one) or an external key such as a campaign mission node, resolved by the
+   * caller's `isUnlocked`. An explicit caller gate stays authoritative, so a
+   * caller that says "everything is open" is not overruled by a quest-id chain:
+   * this keeps sandbox/test adapters working while the game's own gate
+   * (`progress.completed`, which holds campaign node ids) enforces the chain.
    */
   private unlocked(def: SteppedQuestDef): boolean {
     const after = def.unlocks_after;
     if (!after) return true;
-    if (this.state.defs[after]) return this.state.quests[after]?.completed === true;
+    if (this.state.defs[after]) {
+      return this.state.quests[after]?.completed === true || this.isUnlocked(def);
+    }
     return this.isUnlocked(def);
   }
 

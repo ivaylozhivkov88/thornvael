@@ -62,6 +62,7 @@
   },
   {
     "id": "sq50-peat-spade-salvage",
+    "unlocks_after": "sq49-rusted-toll-chain",
     "act": 1,
     "title": "Silt and Sorrow",
     "giver": "field-willow-deserter",
@@ -122,6 +123,7 @@
   },
   {
     "id": "sq51-cellar-tally-books",
+    "unlocks_after": "m02-whispers-in-the-fen",
     "act": 1,
     "title": "The Cellar Tally Books",
     "giver": "npc-garrick-captain",
@@ -197,6 +199,7 @@
   },
   {
     "id": "sq52-tallow-for-lantern-pass",
+    "unlocks_after": "m04-the-sunken-sanctum",
     "act": 1,
     "title": "Tallow for the Lantern Pass",
     "giver": "field-bridge-tinker",
@@ -258,6 +261,7 @@
   },
   {
     "id": "sq53-crosscut-blades",
+    "unlocks_after": "m05-lantern-passage",
     "act": 1,
     "title": "The Greywood Mill Ledger",
     "giver": "field-greywood-sawyer",
@@ -355,6 +359,7 @@
   },
   {
     "id": "sq54-sleet-cairn-oil",
+    "unlocks_after": "m06-greywood-supply",
     "act": 1,
     "title": "The Sleet Cairn Theodolite",
     "giver": "field-surveyor-hal",
@@ -415,6 +420,7 @@
   },
   {
     "id": "sq55-chalk-bluff-stakes",
+    "unlocks_after": "m07-split-vanguard",
     "act": 1,
     "title": "Chalk-Bluff Stakes",
     "giver": "field-alder-ferryman",
@@ -476,6 +482,7 @@
   },
   {
     "id": "sq56-green-slag-cullets",
+    "unlocks_after": "m03-nightfall-at-ravenwatch",
     "act": 1,
     "title": "The Kiln Ember",
     "giver": "npc-marta-alchemist",
@@ -551,6 +558,7 @@
   },
   {
     "id": "sq57-turnip-ditch-relics",
+    "unlocks_after": "m08-alder-bridge",
     "act": 1,
     "title": "Turnip-Ditch Pay-Disks",
     "giver": "npc-hobb-smith",
@@ -648,6 +656,7 @@
   },
   {
     "id": "sq58-weir-pike-heads",
+    "unlocks_after": "sq50-peat-spade-salvage",
     "act": 1,
     "title": "Weir Pike-Heads",
     "giver": "field-ford-tollkeeper",
@@ -1345,6 +1354,7 @@
   },
   {
     "id": "sq60-iron-for-the-muster",
+    "unlocks_after": "sq59-two-pence-short",
     "act": 1,
     "title": "Iron for the Muster",
     "giver": "field-ravenwatch-runner",
@@ -1464,6 +1474,7 @@
   },
   {
     "id": "sq61-see-them-past-the-stakes",
+    "unlocks_after": "sq60-iron-for-the-muster",
     "act": 1,
     "title": "See Them Past the Stakes",
     "giver": "npc-fenwick-ferryman",
