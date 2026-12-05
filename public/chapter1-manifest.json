@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292101692,
+ "total": 293173793,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -458,6 +458,10 @@
   {
    "path": "audio/music_main_menu.m4a",
    "size": 215465
+  },
+  {
+   "path": "audio/music_main_theme.m4a",
+   "size": 1072101
   },
   {
    "path": "audio/music_skirmish_crypt.m4a",

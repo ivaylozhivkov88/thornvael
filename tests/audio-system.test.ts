@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import {
   ALL_MUSIC_TRACKS,
   DIALOGUE_VOICE_CLIPS,
+  MAIN_THEME,
+  MUSIC_MENU,
   SFX_AMBIENT_WEATHER,
   SFX_FOOTSTEPS,
   SFX_LOOT_RARITY,
@@ -43,13 +45,25 @@ function assertAudioFileExists(id: string): void {
 
 describe('audio catalog integrity', () => {
   it('verifies every music track in ALL_MUSIC_TRACKS exists on disk and is < 3 MiB', () => {
-    expect(ALL_MUSIC_TRACKS.length).toBe(41);
+    expect(ALL_MUSIC_TRACKS.length).toBe(42);
     const ids = new Set<string>();
     for (const track of ALL_MUSIC_TRACKS) {
       expect(ids.has(track.id), `Duplicate music track id: ${track.id}`).toBe(false);
       ids.add(track.id);
       assertAudioFileExists(track.id);
     }
+  });
+
+  it('ships the owner main theme as the looping title track with Media Session metadata', () => {
+    const entry = ALL_MUSIC_TRACKS.find((t) => t.id === MUSIC_MENU.mainTheme);
+    expect(entry, 'main theme must be in the catalog').toBeDefined();
+    expect(entry?.category).toBe('menu');
+    expect(entry?.loop).toBe(true);
+    expect(MAIN_THEME.loopStartSec).toBe(0);
+    expect(MAIN_THEME.loopEndSec).toBe(MAIN_THEME.durationSec);
+    expect(MAIN_THEME.title).toBe("The Anvil's Last Chord");
+    expect(MAIN_THEME.artist).toBe('empolo');
+    assertAudioFileExists(MUSIC_MENU.mainTheme);
   });
 
   it('verifies all UI, footstep, monster, spell, loot, and weather SFX exist on disk', () => {

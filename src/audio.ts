@@ -17,7 +17,9 @@ import {
   getMonsterDeathSfx,
   getMonsterHitSfx,
   getNpcBarkSfx,
+  MAIN_THEME,
 } from './audio-catalog';
+import { clearMediaSession, installMediaSession } from './media-session';
 
 /**
  * Web Audio engine: one context, four buses (sfx, ui, music, ambience), a voice limit and pan by screen position.
@@ -261,8 +263,42 @@ function syncMasterGain(): void {
 }
 
 function syncMusicBusGain(): void {
+  syncMediaSession();
   if (!musicBus || !ctx || ctx.state === 'closed') return;
   musicBus.gain.setValueAtTime(0.32 * director.getEffectiveMusicVolume(), ctx.currentTime);
+}
+
+let mediaSessionTrackId: string | null | undefined;
+
+/**
+ * Keeps the OS media card in step with what the director is actually playing.
+ * Only the owner's main theme publishes metadata; every other track clears the card so a
+ * battle or boss track never shows up as "The Anvil's Last Chord".
+ */
+function syncMediaSession(): void {
+  const id = director.getCurrentTrackId();
+  if (id === mediaSessionTrackId) return;
+  mediaSessionTrackId = id;
+  if (id !== MAIN_THEME.id) {
+    clearMediaSession();
+    return;
+  }
+  installMediaSession(
+    {
+      title: MAIN_THEME.title,
+      artist: MAIN_THEME.artist,
+      album: MAIN_THEME.album,
+      artwork: [{ src: `${base()}icons/icon-512.png`, sizes: '512x512', type: 'image/png' }],
+    },
+    {
+      // Lock-screen buttons go through the same gate as the shell: no play before a gesture.
+      play: () => {
+        if (ctx && ctx.state !== 'closed') setMainMenuMusic();
+        else unlock();
+      },
+      pause: () => setMusic(false, 'town'),
+    },
+  );
 }
 
 function silentWavUrl(): string {
@@ -1424,12 +1460,13 @@ function clearStopMusicTimer(): void {
 
 function scheduleCrossfadeTick(): void {
   clearCrossfadeTimer();
-  if (!director.getOutgoingHandle()) return;
+  // A first-track fade-in has no outgoing handle, so `isFading()` keeps the tick chain alive.
+  if (!director.getOutgoingHandle() && !director.isFading()) return;
   crossfadeTimer = setTimeout(() => {
     crossfadeTimer = null;
-    const snap = director.tick(Date.now());
+    director.tick(Date.now());
     syncMusicBusGain();
-    if (snap && snap.progress < 1 && director.getOutgoingHandle()) {
+    if (director.isFading() || director.getOutgoingHandle()) {
       scheduleCrossfadeTick();
     }
   }, 100);
@@ -1490,6 +1527,8 @@ export function setMusic(on: boolean, mode: MusicMode = musicMode): void {
   if (!on) {
     clearCrossfadeTimer();
     clearStopMusicTimer();
+    mediaSessionTrackId = null;
+    clearMediaSession();
     rampHandleGainTo(director.getActiveHandle(), 0, 0.6);
     rampHandleGainTo(director.getOutgoingHandle(), 0, 0.6);
     stopMusicTimer = setTimeout(() => {
