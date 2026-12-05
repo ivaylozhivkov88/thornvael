@@ -131,3 +131,48 @@ Applied after the first pass, from the player's notes:
 
 Coverage after pass 2: 780x360 **17.6%**, 844x390 **15.7%**, 360x780 **11.4%**
 (desktop 1366x650 unchanged at 25.5%). Screenshots: `hud-v4-land.png`.
+
+## Pass 3 — phone-landscape audit and fixes (2026-12-05)
+
+Branch `feat/mobile-hud` from `abfc0e7`, worktree `C:\Users\SD\AppData\Local\Temp\opencode\tv-hud`.
+Evidence: `C:\Users\SD\AppData\Local\Temp\opencode\tv-hud-evidence\shots\` (`*-hud.png` = before, `*-final-*.png` = after).
+Layout/interaction only: `src/render.ts` untouched, no gameplay changes, no new dependencies, tests not modified.
+Viewports: 812×375, 667×375, 740×360 (touch landscape), 375×667 (portrait sanity), 1530×800 (desktop regression).
+
+### Defects fixed
+
+1. **Portrait covered by the squad chip** — `.hud-left` sat at `--hud-top + 24px` (y72–112) while the collapsed squad bar occupied y54–90. Portrait is now pinned at `--hud-top + 2px` with a 44px frame. (`812x375-hud.png` → `812x375-final-hud.png`)
+2. **Squad bar unusable on phone** — compact rules forced a 36px toggle and `display:none` members; `hud-layout` failed at 900×450 and 844×390 ("element is not visible"). Squad bar now sits right of the portrait (x56) as a 44×44 "Squad" toggle; expanding it gives 44×44 members and 44px tactics buttons (`667x375-squad-expanded.png`).
+3. **Quest tracker over the top-left cluster** — it sat at `--hud-top`, on top of the portrait/squad chip, and its collapsed width ignored the real minimap width (140–146px); expanded it ran under the bottom HUD and joystick. Now anchored under the minimap, right-aligned, collapsed width = viewport − minimap − safe insets, expanded capped to `100dvh − --minimap-bottom − 72px` with internal scroll. (`667x375-tracker-expanded.png`, `812x375-tracker-expanded.png`)
+4. **Tracker pill painted over an open sheet** — at 667×375 it covered the inventory's top-left cell. Any open `.sheet` now hides the floating HUD: tracker, squad bar, portrait, minimap, `[+/-]`, ALT. (`667x375-sheets-inv.png` → `667x375-sheet2-inv.png`, `667x375-final-shop.png`)
+5. **Toast over the Character Stats header** — `#toast` is part of the same sheet-open hide rule. (`667x375-sheet2-stats.png` → `667x375-final-stats.png`)
+6. **Sub-44px touch targets** — `⋯` 38px, belt 38px, skills 38px, squad toggle 36px, 26px top-bar row, Character Stats "Skill Tree" 24px. All are 44px now (the slim bar row gets a ≥44px `::after` hit area; `src/heroui.ts` inline style raised to 44px).
+7. **Tracker poked out from behind the `⋯` grid** — `body.hud-menu-open` is set with the grid and hides the tracker while it is open.
+8. **Compact HUD applied to narrow desktop windows** — at 900×450 / 844×390 with a mouse the full squad bar and ALT disappeared (the two `hud-layout` failures). `COMPACT_QUERY` now requires `(pointer: coarse)`; desktop keeps the full HUD.
+9. **No ALT on the phone HUD** — confirmed `body.hud-compact #btn-alt { display: none }`; desktop keeps the working button.
+10. **Joystick live under the portrait "rotate" hint** — the hint is `pointer-events:none`, so the stick still took touches. Hidden in portrait on coarse pointers. (`375x667-final-portrait.png`)
+
+### Deliberate non-changes
+
+- **Internal panel scroll** (shop shelf/pack, tavern merc/quest, Character Stats body) stays. At 740×360 the stats body is 263px for 543px of content; the spec requires reachability, not one screen. No sheet/page scroll and no clipped unreachable control remains (`docH == viewport` at every size; overwindow sheet buttons are inside scroll boxes only).
+- Minimap kept at 140–146px on phones; it is hidden only while a sheet is open.
+- Portrait stays a "rotate" screen; no portrait HUD was designed.
+- Top bar keeps its 26/34px look — only the hit area grew. Sheets/town styling untouched.
+- `squad-controls.spec.ts` "≥4 squad members" fails identically on unmodified `HEAD` (2 members at boot) — pre-existing data/flow issue, verified by stashing, not touched.
+
+### Desktop regression (1530×800)
+
+`1530x800-final-hud.png`: no overlaps between `.hud-left`, `.squad-bar`, `#objectives`, `#minimap`, `.hud-center`, `.bar`; body is not `hud-compact`; `#btn-alt` visible at 64×44; full squad bar (152×186) and tracker unchanged; `scrollHeight == 800`. `hud-layout` 1366×768 passes, including desktop ALT and squad-member clicks.
+
+### Verification
+
+- `npx tsc --noEmit` clean; `npx tsc --noEmit -p tsconfig.sw.json` clean.
+- `e2e/hud-layout.spec.ts` **3 passed** (was 1 passed / 2 failed); `e2e/town-fidelity.spec.ts` **8 passed**; `e2e/hero-presentation.spec.ts` **2 passed**; `e2e/keyboard.spec.ts` **12 passed**.
+- `e2e/squad-controls.spec.ts` 7 passed, 1 pre-existing failure, 1 flake that passes on rerun and on baseline.
+- Biome 2.6.8 lint: **0 errors** (356 pre-existing warnings, 100 infos). `npm run check:repo` passed (4942 files).
+- Geometry probes (`hud2.json`, `sheet2.json`, `final.txt`): zero HUD overlaps at all four sizes, no document scroll, no sheet button under 44px.
+
+### Files changed
+
+`src/style.css`, `src/ui/mobile-hud.ts`, `src/heroui.ts` (skill-tree toggle inline style only).
+
