@@ -1,4 +1,5 @@
 import { isBlockedAt } from "../map";
+import XP_CURVE from "../data/xp-curve.json";
 import {
   allocateSkill,
   computePassiveBonuses,
@@ -659,7 +660,7 @@ export function startState(
     hits: [0, 0, 0, 0],
     level: 1,
     xp: 0,
-    xpNext: 100,
+    xpNext: xpNeededForLevel(1),
     statPoints: 0,
     skillPoints: 0,
     skillCd: {},
@@ -897,7 +898,9 @@ export function dropBag(sim: Sim, item: number): boolean {
 }
 
 export function xpNeededForLevel(level: number): number {
-  return Math.floor(100 * Math.pow(level, 1.8));
+  const row = XP_CURVE.levels[level - 1];
+  if (row !== undefined) return row;
+  return Math.floor(XP_CURVE.base * Math.pow(level, XP_CURVE.exponent));
 }
 
 export function addHeroXp(sim: Sim, amount: number): boolean {

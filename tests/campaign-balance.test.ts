@@ -1,10 +1,15 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { Sim } from '../src/sim/sim';
-import { createHero, derive, dropLoot, } from '../src/sim/hero';
+import { createHero, derive, dropLoot, addHeroXp, xpNeededForLevel } from '../src/sim/hero';
 import { Kind } from '../src/sim/combat';
 import { Slot, Ik, ITEMS, getItemDef, } from '../src/sim/items';
 import { rollStock, gambleCost, newTownState } from '../src/sim/town';
 import { extractCarryover, applyCarryover } from '../src/carryover';
+import { loadDoc } from '../src/mapdoc';
+import { createMission } from '../src/mission';
+import { TICKS_PER_SECOND } from '../src/sim/sim';
 import type { GameMap } from '../src/map';
 
 function field(w: number, h: number): GameMap {
@@ -166,3 +171,154 @@ describe('Campaign & Skirmish Comprehensive Balance Sweep', () => {
     }
   });
 });
+
+const WORLD = JSON.parse(readFileSync(resolve(__dirname, '../src/worlds/act1-world.map.json'), 'utf8')) as {
+  zones: { id: string; group: number; x: number; y: number; w: number; h: number; units: number }[];
+  units: {
+    kind: number;
+    team: number;
+    group?: number;
+    pack?: number;
+    family?: string;
+    x: number;
+    y: number;
+  }[];
+};
+
+const cumXp = (level: number): number => {
+  let total = 0;
+  for (let l = 1; l < level; l++) total += xpNeededForLevel(l);
+  return total;
+};
+
+const shippedFormula = (level: number): number =>
+  Array.from({ length: level - 1 }, (_, i) => Math.floor(100 * Math.pow(i + 1, 1.8))).reduce((a, b) => a + b, 0);
+
+const zoneFoes = (id: string) => {
+  const z = WORLD.zones.find((v) => v.id === id)!;
+  return WORLD.units.filter(
+    (u) => u.team === 1 && u.x >= z.x && u.x < z.x + z.w && u.y >= z.y && u.y < z.y + z.h,
+  );
+};
+
+const stags = () => WORLD.units.filter((u) => u.team === 1 && u.group === 1007 && u.family === 'gloom-stag');
+
+describe('A-11 Act I tempo curve', () => {
+  it('brings level 4 inside the first ~940 XP (was 1170) without moving the late act', () => {
+    expect(xpNeededForLevel(1)).toBe(80);
+    expect(xpNeededForLevel(2)).toBe(278);
+    expect(xpNeededForLevel(3)).toBe(578);
+    expect(xpNeededForLevel(4)).toBe(970);
+    expect(cumXp(4)).toBe(936);
+    expect(cumXp(4)).toBeLessThan(1000);
+    // Levels 2-5 are ~20% cheaper than the shipped formula; the XP is paid back at 6->7,
+    // so the Act I end-level budget (levels 7, 8 and 9) is bit-for-bit unchanged.
+    for (let level = 1; level <= 4; level++) {
+      expect(xpNeededForLevel(level)).toBeLessThan(shippedFormula(level + 1) - shippedFormula(level));
+    }
+    expect(xpNeededForLevel(5)).toBe(shippedFormula(6) - shippedFormula(5));
+    for (const level of [7, 8, 9]) expect(cumXp(level)).toBe(shippedFormula(level));
+  });
+
+  it('caps every m01 pack at eight bodies and keeps the six zone garrisons lean', () => {
+    const ids = ['m01-outskirts', 'm01-willows', 'm01-ford', 'm01-granary', 'm01-bluff', 'm01-warcamp'];
+    const packs = new Map<string, number>();
+    for (const id of ids) {
+      const z = WORLD.zones.find((v) => v.id === id)!;
+      expect(z.units, `${id} metadata`).toBe(zoneFoes(id).length);
+      // Packed units wake together; loose singles and the warcamp boss group are
+      // individual pulls and are not governed by the pack cap.
+      for (const u of zoneFoes(id)) {
+        if (u.group !== z.group || !u.pack) continue;
+        const key = `${id}/${u.pack}`;
+        packs.set(key, (packs.get(key) ?? 0) + 1);
+      }
+    }
+    const over = [...packs].filter(([, n]) => n > 8);
+    expect(over).toEqual([]);
+    expect(zoneFoes('m01-bluff').length).toBeLessThanOrEqual(40);
+    const total = ids.reduce((s, id) => s + zoneFoes(id).length, 0);
+    expect(total).toBeLessThanOrEqual(135);
+  });
+});
+
+describe('A-10 the warcamp is four pickets, not a wall', () => {
+  it('keeps all seventeen gloom-stags in four packs of four or five, spaced 20+ tiles apart', () => {
+    const packs = new Map<number, { x: number; y: number }[]>();
+    for (const u of stags()) packs.set(u.pack!, [...(packs.get(u.pack!) ?? []), u]);
+    expect(stags()).toHaveLength(17);
+    expect(packs.size).toBe(4);
+    const centres = [...packs.values()].map((list) => ({
+      x: list.reduce((s, u) => s + u.x, 0) / list.length,
+      y: list.reduce((s, u) => s + u.y, 0) / list.length,
+    }));
+    for (const list of packs.values()) {
+      expect(list.length).toBeGreaterThanOrEqual(4);
+      expect(list.length).toBeLessThanOrEqual(5);
+    }
+    for (let i = 0; i < centres.length; i++) {
+      for (let j = i + 1; j < centres.length; j++) {
+        expect(Math.hypot(centres[i].x - centres[j].x, centres[i].y - centres[j].y)).toBeGreaterThanOrEqual(20);
+      }
+    }
+  });
+
+  it('leaves the bluff->m02 lane clear: no gloom-stag within seven tiles of it', () => {
+    // Straight walk from the bluff doorway (562,460) to the m02 door (360,424).
+    for (let t = 0; t <= 1; t += 0.01) {
+      const x = 562 - 202 * t;
+      const y = 460 - 36 * t;
+      for (const u of stags()) expect(Math.hypot(u.x - x, u.y - y)).toBeGreaterThanOrEqual(7);
+    }
+  });
+
+  it('lets a level-4 starting hero pull the nearest picket and retreat alive', () => {
+    const g = createMission(loadDoc(WORLD), 1);
+    const sim = g.sim;
+    createHero(sim, 0, 0, false, 1);
+    addHeroXp(sim, cumXp(4));
+    sim.cb.hp[0] = sim.cb.hpMax[0];
+    expect(sim.hero!.level).toBe(4);
+    const hpMax = sim.cb.hpMax[0];
+
+    // Start on the bluff doorway (562,460), walk onto the first picket (520,470),
+    // then run back the way the hero came.
+    sim.place(0, 562, 460);
+    let maxEngaged = 0;
+    let tickedDown = 0;
+    let contactTick = -1;
+    let retreatTick = -1;
+    let maxTickDrop = 0;
+    let prevHp = sim.cb.hp[0];
+    for (let t = 0; t < TICKS_PER_SECOND * 70; t++) {
+      const engaged = stags().filter((u) => sim.cb.tgt[WORLD.units.indexOf(u)] === 0).length;
+      if (engaged > 0 && contactTick < 0) contactTick = t;
+      if (contactTick >= 0 && retreatTick < 0 && t - contactTick >= TICKS_PER_SECOND * 3) retreatTick = t;
+      maxEngaged = Math.max(maxEngaged, engaged);
+      // Walk in, trade blows for three seconds, then fall back to the doorway.
+      const cmd =
+        retreatTick >= 0
+          ? [{ type: 'move' as const, ids: [0], x: 562, y: 460 }]
+          : contactTick >= 0
+            ? []
+            : [{ type: 'move' as const, ids: [0], x: 520, y: 470 }];
+      sim.step([...cmd, ...g.ai.commands(sim)]);
+      maxTickDrop = Math.max(maxTickDrop, prevHp - sim.cb.hp[0]);
+      prevHp = sim.cb.hp[0];
+      if (sim.cb.hp[0] < hpMax) tickedDown++;
+      if (retreatTick >= 0 && t === retreatTick + TICKS_PER_SECOND * 20) {
+        // 20 s after the retreat began the hero is still standing.
+        expect(sim.cb.hp[0]).toBeGreaterThan(0);
+      }
+      if (sim.cb.hp[0] <= 0) break;
+    }
+    expect(retreatTick).toBeGreaterThanOrEqual(0); // the picket was pulled and left
+    expect(sim.cb.hp[0]).toBeGreaterThan(0);
+    expect(tickedDown).toBeGreaterThan(0); // damage landed, the test is not vacuous
+    expect(maxEngaged).toBeLessThanOrEqual(6); // one picket, never the old wall of 17
+    // No warcamp foe can remove a fresh L4 hero's whole pool in one tick.
+    expect(maxTickDrop).toBeGreaterThan(0);
+    expect(maxTickDrop).toBeLessThan(hpMax);
+  });
+});
+
