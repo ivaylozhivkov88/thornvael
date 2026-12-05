@@ -81,6 +81,7 @@ export class VirtualStick {
       this.centerY = rect.top + rect.height / 2;
       // compact (phone landscape) sticks are smaller: keep the thumb inside the base
       this.radius = Math.max(16, Math.min(this.maxRadius, rect.width / 2 - 4));
+      this.root.classList.add('is-dragging');
       this.updatePosition(clientX, clientY);
     };
 
@@ -96,6 +97,8 @@ export class VirtualStick {
       this.vecX = 0;
       this.vecY = 0;
       this.thumb.style.transform = 'translate(0px, 0px)';
+      this.root.classList.remove('is-dragging');
+      this.resetHome();
     };
 
     this.base.addEventListener('pointerdown', (e) => {
@@ -109,24 +112,61 @@ export class VirtualStick {
       handleDown(e.clientX, e.clientY, e.pointerId);
     });
 
-    this.base.addEventListener('pointermove', (e) => {
-      if (this.pointerId === e.pointerId) {
+    // Wild-Rift style floating origin: a press anywhere over the left half of the map
+    // moves the ring under the thumb and starts the drag, so the player never has to
+    // aim at a fixed circle. Captured on `window` so the press never reaches the map.
+    if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+    window.addEventListener(
+      'pointerdown',
+      (e: PointerEvent) => {
+        if (!this.enabled || this.active) return;
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('.virtual-stick-container, button, a, input, .gothic-hud, .bar, .squad-bar, .gothic-dialogue-overlay, .sheet, dialog, .pause-menu, .town-ui, .waypoint-modal-backdrop')) return;
+        if (e.clientX > window.innerWidth * 0.45 || e.clientY < window.innerHeight * 0.35) return;
+        this.placeAt(e.clientX, e.clientY);
+        e.preventDefault();
+        e.stopPropagation();
+        handleDown(e.clientX, e.clientY, e.pointerId);
+      },
+      { capture: true },
+    );
+
+    window.addEventListener(
+      'pointermove',
+      (e: PointerEvent) => {
+        if (this.pointerId !== e.pointerId) return;
         e.preventDefault();
         e.stopPropagation();
         handleMove(e.clientX, e.clientY);
-      }
-    });
+      },
+      { capture: true },
+    );
 
     const endHandler = (e: PointerEvent) => {
-      if (this.pointerId === e.pointerId) {
-        e.preventDefault();
-        e.stopPropagation();
-        handleUp();
-      }
+      if (this.pointerId !== e.pointerId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      handleUp();
     };
+    window.addEventListener('pointerup', endHandler, { capture: true });
+    window.addEventListener('pointercancel', endHandler, { capture: true });
+  }
 
-    this.base.addEventListener('pointerup', endHandler);
-    this.base.addEventListener('pointercancel', endHandler);
+  /** Show the ring with its centre under the thumb (clamped to the viewport). */
+  private placeAt(clientX: number, clientY: number): void {
+    const half = (this.root.offsetWidth || 132) / 2;
+    const x = Math.max(half + 4, Math.min(window.innerWidth - half - 4, clientX));
+    const y = Math.max(half + 4, Math.min(window.innerHeight - half - 4, clientY));
+    this.root.style.left = `${Math.round(x - half)}px`;
+    this.root.style.top = `${Math.round(y - half)}px`;
+    this.root.style.bottom = 'auto';
+  }
+
+  /** Return the ring to its idle anchor after the drag ends. */
+  private resetHome(): void {
+    this.root.style.left = '';
+    this.root.style.top = '';
+    this.root.style.bottom = '';
   }
 
   private updatePosition(clientX: number, clientY: number): void {

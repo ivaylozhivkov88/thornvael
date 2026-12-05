@@ -5531,17 +5531,23 @@ button:disabled,
 body:has(.sheet:not([hidden])) .virtual-stick-container {
   visibility: hidden;
 }
+/* Wild-Rift sizing: a thumb-sized ring, floating to wherever the thumb lands. */
 .virtual-stick-container {
   position: fixed;
-  bottom: calc(136px + env(safe-area-inset-bottom));
-  left: calc(12px + env(safe-area-inset-left));
-  width: 120px;
-  height: 120px;
+  bottom: calc(126px + env(safe-area-inset-bottom));
+  left: calc(14px + env(safe-area-inset-left));
+  width: 132px;
+  height: 132px;
   z-index: 25;
   pointer-events: auto;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  opacity: 0.82;
+  transition: opacity 0.15s ease-out;
+}
+.virtual-stick-container.is-dragging {
+  opacity: 1;
 }
 .virtual-stick-base {
   width: 100%;
@@ -5565,15 +5571,15 @@ body:has(.sheet:not([hidden])) .virtual-stick-container {
 }
 .virtual-stick-ring {
   position: absolute;
-  width: 70px;
-  height: 70px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   border: 1px dashed rgba(212, 175, 55, 0.25);
   pointer-events: none;
 }
 .virtual-stick-thumb {
-  width: 50px;
-  height: 50px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 35%,
@@ -6950,20 +6956,22 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
   text-overflow: ellipsis;
 }
 
-/* Short phone landscape: smaller stick that clears the squad bar and the hero portrait. */
+/* Short phone landscape: the stick keeps its thumb size (Wild Rift), only the anchor
+   drops closer to the corner so it clears the hero portrait and the squad chip. */
 @media (max-height: 500px) and (orientation: landscape) {
   .virtual-stick-container {
-    width: 64px;
-    height: 64px;
-    bottom: calc(88px + env(safe-area-inset-bottom));
+    width: 120px;
+    height: 120px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    left: calc(10px + env(safe-area-inset-left));
   }
   .virtual-stick-ring {
-    width: 40px;
-    height: 40px;
+    width: 84px;
+    height: 84px;
   }
   .virtual-stick-thumb {
-    width: 32px;
-    height: 32px;
+    width: 52px;
+    height: 52px;
   }
 }
 
