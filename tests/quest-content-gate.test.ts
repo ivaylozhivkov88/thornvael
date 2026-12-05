@@ -77,26 +77,17 @@ const UNPLACED_GIVERS = new Set<string>([]);
 
 /** Act I quests with no `quest_id` dialogue node bound to them yet (C-12). */
 const QUESTS_WITHOUT_DIALOGUE = new Set([
-  'sq-m07-frozen-survey',
-  'sq-m10-dwarven-paychest',
-  'sq03-broken-picket',
-  'sq06-glass-in-the-thicket',
-  'sq25-weir-eel-traps',
-  'sq26-cold-hearth-coal',
-  'sq27-rue-for-the-grey-itch',
   'sq49-rusted-toll-chain',
   'sq50-peat-spade-salvage',
-  'sq51-cellar-tally-books',
   'sq52-tallow-for-lantern-pass',
   'sq54-sleet-cairn-oil',
   'sq55-chalk-bluff-stakes',
-  'sq57-turnip-ditch-relics',
   'sq58-weir-pike-heads',
 ]);
 
 describe('Quest content gate — Act I', () => {
-  it('covers all 22 Act I quests', () => {
-    expect(quests).toHaveLength(22);
+  it('covers all 10 Act I quests', () => {
+    expect(quests).toHaveLength(10);
   });
 
   it('every kill step names a monster that exists in the Act I world, with enough of them', () => {
@@ -165,9 +156,8 @@ describe('Quest content gate — Act I', () => {
   });
 
   it('spreads the bluff fire families into the later zones as well', () => {
-    // sq06 unlocks after m09 and sq26 after m03, while m01-bluff is cleared before m02; a single
-    // bluff-only brood can therefore never satisfy them. Keep cinderlings, shamans and glasswings
-    // in at least two later zones as content grows.
+    // The bluff brood is cleared early, so later missions need their own cinderlings,
+    // shamans and glasswings. Keep all three in at least two later zones as content grows.
     const groupsOf = (family: string): Set<number> =>
       new Set(world.units.filter((u) => u.family === family && u.group !== undefined).map((u) => u.group!));
     for (const family of ['cinderling', 'cinder-shaman', 'glasswing']) {

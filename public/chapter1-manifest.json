@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 292145625,
+ "total": 292050619,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -9061,7 +9061,7 @@
   },
   {
    "path": "data/content/achievement-triggers-2.json",
-   "size": 68870
+   "size": 14031
   },
   {
    "path": "data/content/achievement-triggers.json",
@@ -9341,7 +9341,7 @@
   },
   {
    "path": "data/content/npc-dialogues.json",
-   "size": 118789
+   "size": 115529
   },
   {
    "path": "data/content/npc-reactions.json",
@@ -9365,7 +9365,7 @@
   },
   {
    "path": "data/content/quest-specs.json",
-   "size": 25885
+   "size": 22918
   },
   {
    "path": "data/content/random-events.json",
@@ -9385,19 +9385,19 @@
   },
   {
    "path": "data/content/side-quests-2.json",
-   "size": 28213
+   "size": 17482
   },
   {
    "path": "data/content/side-quests-3.json",
-   "size": 44916
+   "size": 44446
   },
   {
    "path": "data/content/side-quests-4.json",
-   "size": 21870
+   "size": 16763
   },
   {
    "path": "data/content/side-quests.json",
-   "size": 41364
+   "size": 22580
   },
   {
    "path": "data/content/skill-data.json",
@@ -9441,11 +9441,11 @@
   },
   {
    "path": "data/content/uniques-2.json",
-   "size": 17995
+   "size": 18571
   },
   {
    "path": "data/content/uniques-3.json",
-   "size": 20042
+   "size": 20618
   },
   {
    "path": "data/content/uniques-act1-chronicle.json",
