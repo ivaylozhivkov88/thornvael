@@ -148,8 +148,9 @@ describe("C-12 npc-dialogues.json in the town dialogue UI", () => {
     expect(speakers).toEqual([]);
   });
 
-  it("reaches all 236 dialogue nodes from the roots the UI exposes", () => {
-    expect(nodes).toHaveLength(236);
+  it("reaches all 248 dialogue nodes from the roots the UI exposes", () => {
+    // A-13 added twelve hand-over nodes for sq62-sq65.
+    expect(nodes).toHaveLength(248);
     const reached = reachableDialogueNodeIds(nodes);
     const unreached = nodes.filter((n) => !reached.has(n.id)).map((n) => n.id);
     expect(unreached).toEqual([]);
