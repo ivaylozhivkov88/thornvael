@@ -105,9 +105,9 @@ describe("C-12 npc-dialogues.json in the town dialogue UI", () => {
   it("drives the existing quest adapter from a quest_* node", () => {
     const defs: SteppedQuestDef[] = [
       {
-        id: "sq01-tollhouse-audit",
+        id: "sq51-cellar-tally-books",
         giver: GARRICK.id,
-        title: "The Tollhouse Audit",
+        title: "The Cellar Tally Books",
         steps: [
           {
             id: "step-1",
@@ -136,7 +136,7 @@ describe("C-12 npc-dialogues.json in the town dialogue UI", () => {
       choiceIndex: 0,
       hooks: { onQuestTalk: (id) => adapter.onTalkNpc(id) },
     });
-    expect(adapter.isTaken("sq01-tollhouse-audit")).toBe(true);
+    expect(adapter.isTaken("sq51-cellar-tally-books")).toBe(true);
   });
 
   it("leaves an NPC without a node tree on the hardcoded fallback path", () => {

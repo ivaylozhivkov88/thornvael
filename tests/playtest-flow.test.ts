@@ -201,15 +201,15 @@ describe("routing", () => {
 describe("quest accept / turn-in", () => {
   const quests = [
     {
-      id: "sq01",
+      id: "sq-test-a",
       giver: "npc-garrick-captain",
       unlocks_after: "m01-blood-at-the-ford",
       objective: { type: "kill", target: "briar-hound", count: 12 },
     },
     {
-      id: "sq03",
+      id: "sq-test-b",
       giver: "npc-garrick-captain",
-      unlocks_after: "sq01-tollhouse-audit",
+      unlocks_after: "sq-test-a",
       objective: { type: "kill", target: "thorn-boar", count: 10 },
     },
   ];
@@ -229,7 +229,7 @@ describe("quest accept / turn-in", () => {
     const jobs = questPlan(base);
     expect(jobs).toHaveLength(1);
     expect(jobs[0]).toMatchObject({
-      questId: "sq01",
+      questId: "sq-test-a",
       npcId: "npc-garrick-captain",
       x: 15,
       y: 13,
@@ -245,19 +245,19 @@ describe("quest accept / turn-in", () => {
   it("turns in a finished objective before accepting anything else", () => {
     const jobs = questPlan({
       ...base,
-      accepted: { sq01: true },
+      accepted: { "sq-test-a": true },
       kills: { "briar-hound": 12 },
-      unlocked: ["m01-blood-at-the-ford", "sq01-tollhouse-audit"],
+      unlocked: ["m01-blood-at-the-ford", "sq-test-a"],
     });
     expect(jobs.map((job) => job.kind)).toEqual(["turnin", "accept"]);
-    expect(jobs[0].questId).toBe("sq01");
-    expect(jobs[1].questId).toBe("sq03");
+    expect(jobs[0].questId).toBe("sq-test-a");
+    expect(jobs[1].questId).toBe("sq-test-b");
   });
 
   it("waits on an accepted quest with an unfinished objective", () => {
     const jobs = questPlan({
       ...base,
-      accepted: { sq01: true },
+      accepted: { "sq-test-a": true },
       kills: { "briar-hound": 3 },
     });
     expect(jobs).toEqual([]);
@@ -266,7 +266,7 @@ describe("quest accept / turn-in", () => {
   it("never repeats a completed quest and skips unknown givers", () => {
     const jobs = questPlan({
       ...base,
-      completed: ["sq01"],
+      completed: ["sq-test-a"],
       quests: [quests[0], { ...quests[1], id: "sq99", giver: "npc-missing" }],
       accepted: {},
     });

@@ -5,10 +5,10 @@ import { describe, expect, it } from "vitest";
 /**
  * Act I quest gold budget.
  *
- * A1-51/A1-73 plan for roughly 1000 gold from every Act I quest reward. The content
- * files grew from six quests to twenty-two, so the ceiling is measured from the shipped
- * JSON instead of a hand-kept list: paths are walked through `next`/`options`, and a
- * choice pays its richest branch.
+ * A1-51/A1-73 plan for roughly 1000 gold from every Act I quest reward. The
+ * content now ships ten Act I quests; the ceiling is measured from the shipped
+ * JSON instead of a hand-kept list: paths are walked through `next`/`options`,
+ * and a choice pays its richest branch.
  */
 
 interface Step {
@@ -85,11 +85,13 @@ const payouts = quests.map((quest) => ({
   id: quest.id,
   steps: quest.steps?.length ?? 0,
   gold: maxQuestGold(quest),
-  isFinale:
-    /^sq-m10\b/.test(quest.id) || /^m10\b/.test(quest.unlocks_after ?? ""),
 }));
 
 describe("Act I quest gold economy", () => {
+  it("covers exactly the ten Act I quests", () => {
+    expect(quests).toHaveLength(10);
+  });
+
   it("keeps the whole Act I quest budget between 950 and 1150 gold", () => {
     const total = payouts.reduce((sum, payout) => sum + payout.gold, 0);
     expect(total).toBeGreaterThanOrEqual(950);
@@ -106,19 +108,22 @@ describe("Act I quest gold economy", () => {
     }
   });
 
-  it("pays the long six-step chains more than the short three-step errands", () => {
-    const long = payouts.filter((p) => p.steps === 6).map((p) => p.gold);
-    const short = payouts.filter((p) => p.steps === 3).map((p) => p.gold);
-    expect(long.length).toBeGreaterThan(0);
-    expect(short.length).toBeGreaterThan(0);
-    expect(Math.min(...long)).toBeGreaterThan(Math.max(...short));
+  it("pays the mercenary branch richer than the honest branch, so the choice has weight", () => {
+    for (const id of ["sq53-crosscut-blades", "sq57-turnip-ditch-relics"]) {
+      const quest = quests.find((q) => q.id === id)!;
+      const choice = quest.steps!.find((s) => Array.isArray(s.next))!;
+      const branch = (stepId: string) =>
+        maxQuestGold({ ...quest, steps: quest.steps!.filter((s) => s.id === stepId) } as Quest);
+      const honest = branch((choice.next as string[])[0]);
+      const rich = branch((choice.next as string[])[1]);
+      expect(honest, `${id} honest branch`).toBeGreaterThan(0);
+      expect(rich, `${id} choice should reward the risky branch more`).toBeGreaterThan(honest);
+    }
   });
 
-  it("makes the Act I finale the richest single payout", () => {
-    const finale = payouts.filter((p) => p.isFinale);
-    expect(finale.length).toBeGreaterThan(0);
+  it("keeps every single quest payout at or below 150 gold", () => {
     const richest = Math.max(...payouts.map((p) => p.gold));
-    for (const payout of finale) expect(payout.gold).toBe(richest);
+    expect(richest).toBeLessThanOrEqual(150);
   });
 
   it("adds no scripted gold in the Act I world beyond the opening purse", () => {

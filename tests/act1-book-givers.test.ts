@@ -54,15 +54,15 @@ const UNPLACED_GIVERS = new Set<string>([]);
 const worldGivers = new Set((world.towns[0]?.npcs ?? []).map((n) => n.id).filter((id): id is string => Boolean(id)));
 const giverIds = [...new Set(quests.map((q) => q.giver))];
 
-/** The seven givers the readiness audit (2026-12-04) found missing from the stitched world. */
+/** Field givers the readiness audit (2026-12-04) found missing from the stitched world. */
 const PREVIOUSLY_MISSING = [
   'sq49-rusted-toll-chain',
   'sq50-peat-spade-salvage',
   'sq52-tallow-for-lantern-pass',
   'sq53-crosscut-blades',
   'sq54-sleet-cairn-oil',
-  'sq-m07-frozen-survey',
-  'sq-m10-dwarven-paychest',
+  'sq55-chalk-bluff-stakes',
+  'sq58-weir-pike-heads',
 ].map((id) => quests.find((q) => q.id === id)!);
 
 describe('Act I givers stand in the played world', () => {

@@ -32,6 +32,19 @@ interface SideQuest {
 }
 
 const CONTENT_DIR = resolve(__dirname, '..', 'public', 'data', 'content');
+const ACT1_IDS = [
+  'sq49-rusted-toll-chain',
+  'sq50-peat-spade-salvage',
+  'sq51-cellar-tally-books',
+  'sq52-tallow-for-lantern-pass',
+  'sq53-crosscut-blades',
+  'sq54-sleet-cairn-oil',
+  'sq55-chalk-bluff-stakes',
+  'sq56-green-slag-cullets',
+  'sq57-turnip-ditch-relics',
+  'sq58-weir-pike-heads',
+];
+const ALLOWED_TRIGGERS = new Set(['talk_npc', 'kill_count', 'collect_item', 'escort_safe', 'dialogue_choice']);
 
 function loadJson<T>(name: string): T {
   return JSON.parse(readFileSync(resolve(CONTENT_DIR, name), 'utf8')) as T;
@@ -58,13 +71,24 @@ describe('Act 1 Quest Steps & Completability', () => {
     ...fieldNpcs.filter((n) => n.act === 1).map((n) => n.id),
   ]);
 
-  it('covers all 22 Act 1 quests with 3-6 steps each', () => {
-    expect(act1Quests.length).toBe(22);
+  it('covers exactly the ten Act 1 quests with 3-6 steps each', () => {
+    expect(act1Quests.map((q) => q.id).sort()).toEqual(ACT1_IDS);
     for (const q of act1Quests) {
       expect(Array.isArray(q.steps), `${q.id} missing steps[]`).toBe(true);
       expect(q.steps!.length, `${q.id} steps length`).toBeGreaterThanOrEqual(3);
       expect(q.steps!.length, `${q.id} steps length`).toBeLessThanOrEqual(6);
     }
+  });
+
+  it('uses only the five implemented trigger types, and all of them across Act 1', () => {
+    const triggers = new Set<string>();
+    for (const q of act1Quests) {
+      for (const s of q.steps ?? []) {
+        expect(ALLOWED_TRIGGERS.has(s.trigger.type), `${q.id}.${s.id} trigger ${s.trigger.type}`).toBe(true);
+        triggers.add(s.trigger.type);
+      }
+    }
+    expect(triggers).toEqual(new Set(['talk_npc', 'kill_count', 'collect_item', 'escort_safe', 'dialogue_choice']));
   });
 
   it('uses all 5 canonical step kinds across Act 1 quests', () => {

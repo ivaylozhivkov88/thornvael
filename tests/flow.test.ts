@@ -68,7 +68,9 @@ describe('campaign screen flow', () => {
 });
 
 describe('quest progress', () => {
-  const defs = JSON.parse(readFileSync('public/data/content/side-quests.json', 'utf8')) as SteppedQuestDef[];
+  const defs = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']
+    .flatMap((f) => JSON.parse(readFileSync(`public/data/content/${f}`, 'utf8')) as SteppedQuestDef[])
+    .filter((q) => q.act === 1);
 
   it('survives Save and Exit through the campaign record', () => {
     const quests = new SteppedQuestAdapter(defs);

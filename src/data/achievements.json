@@ -254,11 +254,11 @@
   {
     "id": "ach-act1-quests",
     "name": "Thornwick Champion",
-    "description": "Complete 10 Act 1 side quests.",
+    "description": "Complete 5 Act 1 side quests.",
     "condition": {
       "metric": "act1_quests_done",
       "op": ">=",
-      "target": 10
+      "target": 5
     },
     "hidden": false,
     "category": "quests"
@@ -266,11 +266,11 @@
   {
     "id": "ach-act1-all-quests",
     "name": "Quartermaster of Thornwick",
-    "description": "Complete all 22 Act 1 side quests.",
+    "description": "Complete all 10 Act 1 side quests.",
     "condition": {
       "metric": "act1_quests_done",
       "op": ">=",
-      "target": 22
+      "target": 10
     },
     "hidden": false,
     "category": "quests"

@@ -23,8 +23,8 @@ describe('SteppedQuestAdapter (Task 4)', () => {
   const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
   const act1Quests = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter(isAct1Quest);
 
-  it('drives all 22 Act 1 quests to completion via adapter dispatchers', () => {
-    expect(act1Quests).toHaveLength(22);
+  it('drives all 10 Act 1 quests to completion via adapter dispatchers', () => {
+    expect(act1Quests).toHaveLength(10);
 
     for (const q of act1Quests) {
       const adapter = new SteppedQuestAdapter([q]);
@@ -113,43 +113,38 @@ describe('SteppedQuestAdapter offer chain', () => {
   });
 });
 
-describe('SteppedQuestAdapter sequential town unlocks (B1-09)', () => {
+describe('SteppedQuestAdapter Act I offers (B1-09)', () => {
   const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
-  const act1 = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter((q) => q.town === 'town-thornwick');
+  const act1 = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter((q) => q.act === 1);
   const GARRICK = 'npc-garrick-captain';
-  const MARTA = 'npc-marta-alchemist';
 
-  it('offers only the entry quest and reveals its dependants once it is finished', () => {
-    const completed = new Set(['m01-blood-at-the-ford']);
-    const adapter = new SteppedQuestAdapter(act1, undefined, {
-      isUnlocked: (d) => !d.unlocks_after || completed.has(d.unlocks_after),
-    });
+  it('offers the giver quest once and does not re-offer it after completion', () => {
+    const adapter = new SteppedQuestAdapter(act1);
 
     expect(adapter.npcMark(GARRICK)).toBe('!');
-    expect(adapter.talk(GARRICK)?.questId).toBe('sq01-tollhouse-audit');
+    expect(adapter.talk(GARRICK)?.questId).toBe('sq51-cellar-tally-books');
     expect(adapter.npcMark(GARRICK)).toBeNull();
 
-    adapter.onKillFamily('briar-hound', 12);
-    adapter.onCollectItem('Iron Shield', 1);
-    adapter.onDialogueChoice(GARRICK, 0);
+    adapter.onKillFamily('ruin-mite', 8);
+    adapter.onCollectItem('Ring of the Scribe', 4);
     adapter.onTalkNpc(GARRICK);
-    expect(adapter.isCompleted('sq01-tollhouse-audit')).toBe(true);
+    expect(adapter.isCompleted('sq51-cellar-tally-books')).toBe(true);
 
-    expect(adapter.npcMark(GARRICK)).toBe('!');
-    expect(adapter.talk(GARRICK)?.questId).toBe('sq03-broken-picket');
+    expect(adapter.npcMark(GARRICK)).toBeNull();
+    expect(adapter.talk(GARRICK)).toBeNull();
   });
 
-  it('keeps a mission-gated quest hidden until its mission node completes', () => {
-    const completed = new Set(['m01-blood-at-the-ford']);
-    const adapter = new SteppedQuestAdapter(act1, undefined, {
-      isUnlocked: (d) => !d.unlocks_after || completed.has(d.unlocks_after),
-    });
-    expect(adapter.npcMark(MARTA)).toBeNull();
-    expect(adapter.talk(MARTA)).toBeNull();
-
-    completed.add('m02-whispers-in-the-fen');
-    expect(adapter.npcMark(MARTA)).toBe('!');
-    expect(adapter.talk(MARTA)?.questId).toBe('sq02-bile-of-the-fen');
+  it('offers the other givers only their own untaken quest', () => {
+    const adapter = new SteppedQuestAdapter(act1);
+    expect(adapter.talk('field-ashbrook-watchman')?.questId).toBe('sq49-rusted-toll-chain');
+    expect(adapter.talk('field-willow-deserter')?.questId).toBe('sq50-peat-spade-salvage');
+    expect(adapter.talk('field-bridge-tinker')?.questId).toBe('sq52-tallow-for-lantern-pass');
+    expect(adapter.talk('field-greywood-sawyer')?.questId).toBe('sq53-crosscut-blades');
+    expect(adapter.talk('field-surveyor-hal')?.questId).toBe('sq54-sleet-cairn-oil');
+    expect(adapter.talk('field-alder-ferryman')?.questId).toBe('sq55-chalk-bluff-stakes');
+    expect(adapter.talk('npc-marta-alchemist')?.questId).toBe('sq56-green-slag-cullets');
+    expect(adapter.talk('npc-hobb-smith')?.questId).toBe('sq57-turnip-ditch-relics');
+    expect(adapter.talk('field-ford-tollkeeper')?.questId).toBe('sq58-weir-pike-heads');
   });
 });
 

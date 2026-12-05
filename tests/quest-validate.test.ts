@@ -25,8 +25,9 @@ describe('quest validator', () => {
   it('every Act I stepped quest passes; later acts reported pending', () => {
     const all = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']
       .flatMap((f) => load<{ id: string; act?: number; steps?: unknown[] }[]>(f));
-    const stepped = all.filter((q) => Array.isArray(q.steps) && q.steps.length > 0);
-    expect(stepped.length).toBeGreaterThanOrEqual(22);
+    const act1 = all.filter((q) => q.act === 1);
+    const stepped = act1.filter((q) => Array.isArray(q.steps) && q.steps.length > 0);
+    expect(stepped.length).toBe(10);
     for (const q of stepped) expect(validateQuest(q as never), q.id).toEqual([]);
   });
 });

@@ -1,102 +1,6 @@
 {
  "quest_specs": [
   {
-   "id": "sq01-tollhouse-audit",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "briar-hound",
-      "count": 6
-     }
-    },
-    {
-     "type": "hold_gold",
-     "args": {
-      "amount": 500
-     }
-    }
-   ],
-   "reward_bonus": 5
-  },
-  {
-   "id": "sq02-bile-of-the-fen",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "mire-wisp",
-      "count": 8
-     }
-    }
-   ],
-   "reward_bonus": 4
-  },
-  {
-   "id": "sq03-broken-picket",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "ruin-mite",
-      "count": 10
-     }
-    }
-   ],
-   "reward_bonus": 5
-  },
-  {
-   "id": "sq04-night-cargo",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "cinderling",
-      "count": 8
-     }
-    },
-    {
-     "type": "hold_gold",
-     "args": {
-      "amount": 800
-     }
-    }
-   ],
-   "reward_bonus": 8
-  },
-  {
-   "id": "sq05-the-quartermasters-ledger",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "thorn-boar",
-      "count": 6
-     }
-    }
-   ],
-   "reward_bonus": 3
-  },
-  {
-   "id": "sq06-glass-in-the-thicket",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "glasswing",
-      "count": 8
-     }
-    }
-   ],
-   "reward_bonus": 6
-  },
-  {
    "id": "sq07-the-canyon-audit",
    "mission": "any",
    "objectives": [
@@ -370,62 +274,6 @@
     }
    ],
    "reward_bonus": 20
-  },
-  {
-   "id": "sq25-weir-eel-traps",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "rootbound",
-      "count": 6
-     }
-    }
-   ],
-   "reward_bonus": 5
-  },
-  {
-   "id": "sq26-cold-hearth-coal",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "flintback",
-      "count": 8
-     }
-    }
-   ],
-   "reward_bonus": 5
-  },
-  {
-   "id": "sq27-rue-for-the-grey-itch",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "gloom-stag",
-      "count": 5
-     }
-    }
-   ],
-   "reward_bonus": 6
-  },
-  {
-   "id": "sq28-broken-axle-on-alder-road",
-   "mission": "any",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "quill-fiend",
-      "count": 8
-     }
-    }
-   ],
-   "reward_bonus": 6
   },
   {
    "id": "sq29-salt-crust-beacons",
@@ -714,7 +562,7 @@
      "type": "kill_family",
      "args": {
       "family": "briar-hound",
-      "count": 8
+      "count": 12
      }
     }
    ],
@@ -722,13 +570,13 @@
   },
   {
    "id": "sq50-peat-spade-salvage",
-   "mission": "m02",
+   "mission": "m01",
    "objectives": [
     {
      "type": "kill_family",
      "args": {
       "family": "mire-wisp",
-      "count": 10
+      "count": 6
      }
     }
    ],
@@ -755,8 +603,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "cinderling",
-      "count": 8
+      "family": "cinder-shaman",
+      "count": 3
      }
     }
    ],
@@ -784,7 +632,7 @@
      "type": "kill_family",
      "args": {
       "family": "glasswing",
-      "count": 8
+      "count": 6
      }
     }
    ],
@@ -798,7 +646,7 @@
      "type": "kill_family",
      "args": {
       "family": "quill-fiend",
-      "count": 10
+      "count": 8
      }
     }
    ],
@@ -806,13 +654,13 @@
   },
   {
    "id": "sq56-green-slag-cullets",
-   "mission": "m09",
+   "mission": "m04",
    "objectives": [
     {
      "type": "kill_family",
      "args": {
       "family": "flintback",
-      "count": 8
+      "count": 12
      }
     }
    ],
@@ -820,13 +668,13 @@
   },
   {
    "id": "sq57-turnip-ditch-relics",
-   "mission": "m11",
+   "mission": "m09",
    "objectives": [
     {
      "type": "kill_family",
      "args": {
       "family": "gloom-stag",
-      "count": 6
+      "count": 3
      }
     }
    ],
@@ -840,7 +688,7 @@
      "type": "kill_family",
      "args": {
       "family": "rootbound",
-      "count": 6
+      "count": 2
      }
     }
    ],
@@ -1265,46 +1113,6 @@
     }
    ],
    "reward_bonus": 20
-  },
-  {
-   "id": "sq-m07-frozen-survey",
-   "mission": "m07",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "glasswing",
-      "count": 8
-     }
-    },
-    {
-     "type": "hold_gold",
-     "args": {
-      "amount": 600
-     }
-    }
-   ],
-   "reward_bonus": 12
-  },
-  {
-   "id": "sq-m10-dwarven-paychest",
-   "mission": "m10",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "pale-burrower",
-      "count": 10
-     }
-    },
-    {
-     "type": "hold_gold",
-     "args": {
-      "amount": 900
-     }
-    }
-   ],
-   "reward_bonus": 13
   },
   {
    "id": "sq-m25-aquifer-valves",

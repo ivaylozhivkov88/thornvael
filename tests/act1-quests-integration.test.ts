@@ -31,12 +31,15 @@ function isAct1Quest(q: RawQuest): boolean {
 }
 
 describe('Act 1 SteppedQuestAdapter integration', () => {
-  it('drives all 22 Act 1 quests to completion through adapter hooks and survives save migration', () => {
-    const raw = JSON.parse(
-      readFileSync(resolve(__dirname, '..', 'public', 'data', 'content', 'side-quests.json'), 'utf8'),
-    ) as RawQuest[];
-    const act1 = raw.filter(isAct1Quest);
-    expect(act1.length).toBeGreaterThanOrEqual(6);
+  it('drives all 10 Act 1 quests to completion through adapter hooks and survives save migration', () => {
+    const all: RawQuest[] = [];
+    for (const f of ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']) {
+      all.push(...(JSON.parse(
+        readFileSync(resolve(__dirname, '..', 'public', 'data', 'content', f), 'utf8'),
+      ) as RawQuest[]));
+    }
+    const act1 = all.filter(isAct1Quest);
+    expect(act1).toHaveLength(10);
 
     const adapter = new SteppedQuestAdapter(act1);
     for (const q of act1) {
@@ -86,7 +89,7 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
     expect(migrated.state.steppedQuests).toEqual(saved);
   });
 
-  it('loads all 22 Act 1 stepped quests across all 4 files and grants gold, XP, and unique item rewards', () => {
+  it('loads all 10 Act 1 stepped quests across all 4 files and grants gold, XP, and unique item rewards', () => {
     const allDefs: RawQuest[] = [];
     for (const f of ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json']) {
       const chunk = JSON.parse(
@@ -95,7 +98,7 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
       allDefs.push(...chunk);
     }
     const act1Defs = allDefs.filter((q) => q.act === 1);
-    expect(act1Defs).toHaveLength(22);
+    expect(act1Defs).toHaveLength(10);
 
     const w = 16;
     const h = 16;
@@ -120,41 +123,29 @@ describe('Act 1 SteppedQuestAdapter integration', () => {
       grantSteppedQuestRewards(sim, res, (m) => toasts.push(m));
     });
 
+    // sq51: talk, kill 8 ruin-mites, collect 4 muster-rolls, report.
     adapter.onTalkNpc('npc-garrick-captain');
-    adapter.onKillFamily('briar-hound', 12);
-    adapter.onCollectItem('Iron Shield', 1); // the strongbox ref now resolves to a real item id
-    adapter.onDialogueChoice('npc-garrick-captain', 0);
+    adapter.onKillFamily('ruin-mite', 8);
+    adapter.onCollectItem('Ring of the Scribe', 4);
     adapter.onTalkNpc('npc-garrick-captain');
 
-    expect(adapter.isCompleted('sq01-tollhouse-audit')).toBe(true);
-    // The first strongbox branch pays the shipped reward exactly; deriving it from the
-    // data keeps the check honest as the Act I economy is rebalanced (A1-51/P2-7).
-    const branchGold =
-      allDefs.find((q) => q.id === 'sq01-tollhouse-audit')?.steps.find((s) => s.id === 'step-5a')?.reward
-        ?.gold ?? 0;
-    expect(branchGold).toBeGreaterThan(0);
-    expect(sim.cb.gold[0] ?? 0).toBe(startGold + branchGold);
+    expect(adapter.isCompleted('sq51-cellar-tally-books')).toBe(true);
+    const terminal = allDefs
+      .find((q) => q.id === 'sq51-cellar-tally-books')!
+      .steps.find((s) => s.id === 'step-4')!;
+    expect(terminal.reward?.gold).toBeGreaterThan(0);
+    expect(sim.cb.gold[0] ?? 0).toBe(startGold + (terminal.reward?.gold ?? 0));
     expect(sim.hero!.xp ?? 0).toBeGreaterThan(startXp);
     expect(sim.hero!.inv.filter((s) => s.item >= 0 && s.n > 0).length).toBeGreaterThan(startItems);
     expect(toasts.some((t) => t.includes('Quest Reward'))).toBe(true);
 
-    // Unlock order: sq01 opens sq03, and the next conversation hands out sq28.
-    adapter.onTalkNpc('npc-garrick-captain');
-    adapter.onTalkNpc('npc-garrick-captain');
-
-    // Escort hook progresses sq03-broken-picket and sq28-broken-axle-on-alder-road
-    expect(adapter.getPendingEscortTargets()).toContain('field-border-peddler');
-    // Standing in town is not an escort: the hero has to carry them out and back.
-    expect(adapter.onEscortSafe('field-border-peddler')).toEqual([]);
-    adapter.onLeaveSafeZone();
-    adapter.onEscortSafe('field-border-peddler');
-    adapter.onKillFamily('thorn-boar', 10);
-    expect(adapter.getPendingEscortTargets()).toContain('field-ravenwatch-runner');
-    adapter.onLeaveSafeZone();
-    adapter.onEscortSafe('field-ravenwatch-runner');
-    adapter.onTalkNpc('npc-garrick-captain');
-    expect(adapter.isCompleted('sq03-broken-picket')).toBe(true);
-    expect(adapter.isCompleted('sq28-broken-axle-on-alder-road')).toBe(true);
+    // Hard lock: the other givers still hold their own quests, unstarted.
+    expect(adapter.isCompleted('sq49-rusted-toll-chain')).toBe(false);
+    expect(adapter.npcMark('field-ashbrook-watchman')).toBe('!');
+    adapter.onTalkNpc('field-ashbrook-watchman');
+    adapter.onKillFamily('briar-hound', 12);
+    adapter.onTalkNpc('field-ashbrook-watchman');
+    expect(adapter.isCompleted('sq49-rusted-toll-chain')).toBe(true);
   });
 
   it('keeps Thornwick free of enemy units, routes town-thornwick to the continuous world, prevents m01 skip, and places Morvessa in m11', () => {

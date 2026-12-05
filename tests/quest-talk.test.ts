@@ -6,11 +6,16 @@ import type { SteppedQuestDef } from '../src/sidequests';
 import { SteppedQuestAdapter } from '../src/sidequests-adapter';
 import { Sim } from '../src/sim/sim';
 
-const all = JSON.parse(
-  readFileSync(resolve(__dirname, '..', 'public', 'data', 'content', 'side-quests.json'), 'utf8'),
-) as SteppedQuestDef[];
-const defs = all.filter((q) => q.steps?.length);
+const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
+const all = files.flatMap(
+  (f) =>
+    JSON.parse(
+      readFileSync(resolve(__dirname, '..', 'public', 'data', 'content', f), 'utf8'),
+    ) as SteppedQuestDef[],
+);
+const defs = all.filter((q) => q.act === 1 && q.steps?.length);
 const GARRICK = 'npc-garrick-captain';
+const SAWYER = 'field-greywood-sawyer';
 
 describe('quests are taken and turned in by talking', () => {
   it('nothing is taken before a conversation, even if foes die', () => {
@@ -21,34 +26,45 @@ describe('quests are taken and turned in by talking', () => {
     expect(a.onFamilyCleared('briar-hound')).toEqual([]);
   });
 
-  it('take, hunt, recover, choose and get paid once', () => {
+  it('take, hunt, recover and get paid once', () => {
     const a = new SteppedQuestAdapter(defs);
     const taken = a.talk(GARRICK)!;
+    expect(taken.questId).toBe('sq51-cellar-tally-books');
     expect(taken.rewards).toEqual([]);
     expect(a.takenQuests()).toHaveLength(1);
     expect(a.npcMark(GARRICK)).toBeNull();
-    for (let i = 0; i < 12; i++) a.onFoeKilled('briar-hound');
-    a.onFoeKilled('briar-hound'); // recovers the strongbox
+    a.onKillFamily('ruin-mite', 8);
+    a.onCollectItem('Ring of the Scribe', 4);
     expect(a.npcMark(GARRICK)).toBe('?');
-    const ask = a.talk(GARRICK)!;
-    expect(ask.options).toHaveLength(2);
-    const done = a.choose(ask.questId, GARRICK, 0)!;
-    const strongbox = defs
-      .find((q) => q.id === 'sq01-tollhouse-audit')!
-      .steps.find((s) => s.id === 'step-5a')!;
+    const done = a.talk(GARRICK)!;
+    const terminal = defs
+      .find((q) => q.id === 'sq51-cellar-tally-books')!
+      .steps.find((s) => s.id === 'step-4')!;
     expect(done.rewards).toEqual([
-      expect.objectContaining({ gold: strongbox.reward?.gold, xp: strongbox.reward?.xp }),
+      expect.objectContaining({ gold: terminal.reward?.gold, xp: terminal.reward?.xp }),
     ]);
     expect(a.takenQuests()[0].completed).toBe(true);
-    expect(a.talk(GARRICK)!.questId).toBe('sq03-broken-picket'); // the next one, offered separately
+    expect(a.talk(GARRICK)).toBeNull(); // no further quest is chained on Garrick
+  });
+
+  it('offers a visible choice and pays the picked branch', () => {
+    const a = new SteppedQuestAdapter(defs);
+    a.talk(SAWYER);
+    a.onKillFamily('thorn-boar', 8);
+    const ask = a.talk(SAWYER)!;
+    expect(ask.questId).toBe('sq53-crosscut-blades');
+    expect(ask.options).toHaveLength(2);
+    const done = a.choose(ask.questId, SAWYER, 1)!;
+    expect(done.rewards.length).toBeGreaterThan(0);
+    expect(a.takenQuests()[0].completed).toBe(true);
   });
 
   it('a quest taken after its foes died does not get stuck', () => {
     const a = new SteppedQuestAdapter(defs);
-    a.talk('npc-fenwick-ferryman');
-    a.onFamilyCleared('flintback');
-    expect(a.npcMark('npc-fenwick-ferryman')).toBe('?');
-    expect(a.talk('npc-fenwick-ferryman')!.rewards.length).toBeGreaterThan(0);
+    a.talk('field-bridge-tinker');
+    a.onFamilyCleared('cinder-shaman');
+    expect(a.npcMark('field-bridge-tinker')).toBe('?');
+    expect(a.talk('field-bridge-tinker')!.rewards.length).toBeGreaterThan(0);
   });
 
   it('the first act world holds each giver and enough foes for every quest', () => {

@@ -3,238 +3,19 @@
     "id": "sq49-rusted-toll-chain",
     "act": 1,
     "title": "The Rusted Toll-Chain",
-    "giver": "field-ford-tollkeeper",
-    "summary": "Gnoll raiders dragged the heavy iron ferry-chain into the shallows below the Old Border Mint, halving river crossings. Haul the chain links back before high water.",
-    "objectives": [
-      "Clear the Briar Hounds scavenging near loc-border-mint-ruin",
-      "Recover 3 Heavy Toll-Chain Links from the river mud",
-      "Return the chain links to Clerk Oswin"
-    ],
-    "reward": {
-      "xp": 170,
-      "gold": 25
-    },
-    "accept_line": "That iron took three smiths a winter to forge; drag it out before the mud swallows it.",
-    "complete_line": "Greased and riveted—the ferry runs again, though my ledger will never recover.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-ford-tollkeeper",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-ford-tollkeeper"
-        },
-        "journal": "Clerk Oswin needs the heavy iron ferry-chain dragged back from the shallows below the ruined Border Mint.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "briar-hound",
-        "count": 6,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "briar-hound",
-          "requires_step": "step-1"
-        },
-        "journal": "Drove off the Briar Hounds scavenging near the Border Mint ruins.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "fetch",
-        "target": "Heavy Toll-Chain Link",
-        "count": 3,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Chain Mail",
-          "requires_step": "step-2"
-        },
-        "journal": "Pulled three forged iron chain links out of the river silt.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
-        "kind": "talk",
-        "target": "field-ford-tollkeeper",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-ford-tollkeeper",
-          "requires_step": "step-3"
-        },
-        "journal": "Returned the iron links to Clerk Oswin so the ford ferry can winch across again.",
-        "next": null,
-        "reward": {
-          "xp": 170,
-          "gold": 25
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq50-peat-spade-salvage",
-    "act": 1,
-    "title": "Sunken Peat-Spades",
-    "giver": "field-fen-peatcutter",
-    "summary": "Bog-gas flares drove Mara's cutters from the southern hollow, leaving five iron-shod spades behind. Extinguish the Mire Wisps and retrieve the tools.",
-    "objectives": [
-      "Disperse 6 Mire Wisps in loc-willow-sink",
-      "Collect 5 Iron-Shod Peat Spades"
-    ],
-    "reward": {
-      "xp": 190,
-      "gold": 25
-    },
-    "accept_line": "Without dry peat, Thornwick's ovens go cold by Newmoon. Watch where you plant your boots.",
-    "complete_line": "Not a bend in the blades. My crew goes back to cutting at first light.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-fen-peatcutter",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-fen-peatcutter"
-        },
-        "journal": "Peat-Cutter Mara's crew dropped five iron-shod spades when Mire Wisps rose out of Willow Sink.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "mire-wisp",
-        "count": 6,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "mire-wisp",
-          "requires_step": "step-1"
-        },
-        "journal": "Dispersed six Mire Wisps flickering over Willow Sink.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "fetch",
-        "target": "Iron-Shod Peat Spade",
-        "count": 5,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Woodcutter Handaxe",
-          "requires_step": "step-2"
-        },
-        "journal": "Recovered all five iron-shod spades from the sunken peat banks.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
-        "kind": "talk",
-        "target": "field-fen-peatcutter",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-fen-peatcutter",
-          "requires_step": "step-3"
-        },
-        "journal": "Handed the spades back to Peat-Cutter Mara so Thornwick's turf fires stay lit.",
-        "next": null,
-        "reward": {
-          "xp": 190,
-          "gold": 25
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq51-cellar-tally-books",
-    "act": 1,
-    "title": "Mildewed Muster-Rolls",
-    "giver": "npc-garrick-captain",
-    "summary": "Ruin Mites are chewing through the old levy-rolls stored in Ravenwatch's guard-cellar. Exterminate the nest and save the surviving muster ledgers.",
-    "objectives": [
-      "Slay 10 Ruin Mites inside loc-ravenwatch-cellar",
-      "Recover 4 Vellum Muster-Rolls",
-      "Deliver the rolls to Captain Garrick"
-    ],
-    "reward": {
-      "xp": 205,
-      "gold": 30,
-      "item": "uniq-bram-axle-shield"
-    },
-    "accept_line": "Half the border families owe widow-silver on those pages. Do not let beetles eat their names.",
-    "complete_line": "Ink's smeared, yet the seals hold. At least the dead will be paid properly.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-garrick-captain",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-garrick-captain"
-        },
-        "journal": "Garrick needs four vellum muster-rolls pulled from the flooded cellar beneath Ravenwatch Keep.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "ruin-mite",
-        "count": 10,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "ruin-mite",
-          "requires_step": "step-1"
-        },
-        "journal": "Exterminated ten Ruin Mites chewing through the Ravenwatch cellar racks.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "fetch",
-        "target": "Vellum Muster-Roll",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Ring of the Scribe",
-          "requires_step": "step-2"
-        },
-        "journal": "Salvaged four mildewed vellum muster-rolls from the upper shelves.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
-        "kind": "talk",
-        "target": "npc-garrick-captain",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-garrick-captain",
-          "requires_step": "step-3"
-        },
-        "journal": "Delivered the muster-rolls to Sergeant Garrick, proving the border rosters were padded.",
-        "next": null,
-        "reward": {
-          "xp": 205,
-          "gold": 30,
-          "item": "uniq-bram-axle-shield"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq52-tallow-for-lantern-pass",
-    "act": 1,
-    "title": "Tallow for the Third Post",
     "giver": "field-ashbrook-watchman",
-    "summary": "The limestone beacon along Lantern Passage burned dry after Cinder Shamans fouled its oil-cistern. Carry fresh tallow-casks up the switchback and relight the cage.",
+    "summary": "Briar hounds have overrun the Thornwick outskirts and cut the watch off from the toll-road. Clear twelve of the pack and report back so the gate patrol can be re-supplied.",
     "objectives": [
-      "Eliminate the Cinder Shaman near loc-hermit-lamp-post",
-      "Refill and ignite the Third Lantern Post"
+      "Clear 12 briar hounds from the Thornwick outskirts",
+      "Report to Watchman Joren"
     ],
     "reward": {
-      "xp": 230,
-      "gold": 30
+      "xp": 250,
+      "gold": 80,
+      "item": "uniq-customs-wardens-seal"
     },
-    "accept_line": "Without that high flame, night patrols walk blind straight off the slate ledge.",
-    "complete_line": "Saw the blue spark catch from the gatehouse. Good work keeping the pass lit.",
+    "accept_line": "Twelve hounds have the outer road. Thin them before they reach the gate.",
+    "complete_line": "The outer road is quiet again, and the toll-chain is back on the winch. The ford ferry will run cheaper for a season.",
     "steps": [
       {
         "id": "step-1",
@@ -244,214 +25,119 @@
           "type": "talk_npc",
           "ref": "field-ashbrook-watchman"
         },
-        "journal": "Watchman Joren needs the Third Lantern Post re-lit before night-fog swallows the Ashbrook pass.",
+        "journal": "Watchman Joren needs the briar-hound pack broken before the outer toll-road can reopen.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "cinder-shaman",
-        "count": 1,
+        "target": "briar-hound",
         "trigger": {
           "type": "kill_count",
-          "ref": "cinder-shaman",
+          "ref": "briar-hound",
           "requires_step": "step-1"
         },
-        "journal": "Struck down the Cinder Shaman snuffing out the pass beacons.",
-        "next": "step-3"
+        "journal": "Broke twelve briar hounds along the Thornwick outskirts.",
+        "next": "step-3",
+        "count": 12
       },
       {
         "id": "step-3",
-        "kind": "fetch",
-        "target": "Sealed Tallow Cask",
-        "count": 1,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Life Charm",
-          "requires_step": "step-2"
-        },
-        "journal": "Refilled and ignited the Third Lantern Post with clean tallow.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
         "kind": "talk",
         "target": "field-ashbrook-watchman",
         "trigger": {
           "type": "talk_npc",
           "ref": "field-ashbrook-watchman",
-          "requires_step": "step-3"
-        },
-        "journal": "Reported the lit beacon to Watchman Joren.",
-        "next": null,
-        "reward": {
-          "xp": 230,
-          "gold": 30
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq53-crosscut-blades",
-    "act": 1,
-    "title": "Teeth of the Greywood Mill",
-    "giver": "field-greywood-sawyer",
-    "summary": "Thorn Boars rooted up the timber yard outside Greywood Water-Mill, scattering Dobb's tempered crosscut blades. Drive off the beasts and gather the steel.",
-    "objectives": [
-      "Kill 5 Thorn Boars around loc-greywood-sawmill",
-      "Retrieve 3 Tempered Crosscut Blades"
-    ],
-    "reward": {
-      "xp": 250,
-      "gold": 35
-    },
-    "accept_line": "Those sows tusked straight through two-inch ash planks. Mind your shins in the sawdust.",
-    "complete_line": "Not a chip on the teeth. We'll have palisade stakes stacked by sundown.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-greywood-sawyer",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-greywood-sawyer"
-        },
-        "journal": "Sawyer Dobb asked me to clear Thorn Boars out of Greywood Sawmill and recover three tempered crosscut blades.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "thorn-boar",
-        "count": 5,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "thorn-boar",
-          "requires_step": "step-1"
-        },
-        "journal": "Cleared five Thorn Boars rooting around the Greywood millrace.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "fetch",
-        "target": "Tempered Crosscut Blade",
-        "count": 3,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Steel Sword",
           "requires_step": "step-2"
         },
-        "journal": "Retrieved three tempered steel crosscut blades from the timber shed.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
-        "kind": "talk",
-        "target": "field-greywood-sawyer",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-greywood-sawyer",
-          "requires_step": "step-3"
-        },
-        "journal": "Returned the saw blades to Sawyer Dobb so the palisade timber cut can resume.",
+        "journal": "Reported the cleared road to Watchman Joren and collected the gate bounty.",
         "next": null,
         "reward": {
+          "gold": 80,
           "xp": 250,
-          "gold": 35
+          "item": "uniq-customs-wardens-seal"
         }
       }
     ]
   },
   {
-    "id": "sq54-sleet-cairn-oil",
+    "id": "sq50-peat-spade-salvage",
     "act": 1,
-    "title": "Pitch for the Craghorn Cairns",
-    "giver": "field-ravenwatch-runner",
-    "summary": "Early sleet blinded the watershed ridge above Ravenwatch, leaving scouts stranded in the pass. Haul pine-pitch barrels to relight the twin weather-cairns.",
+    "title": "Silt and Sorrow",
+    "giver": "field-willow-deserter",
+    "summary": "Corporal Vane will guide you through the willow sink to recover a drowned pay-cart, but he will only go if you bring him back alive.",
     "objectives": [
-      "Reach loc-craghorn-saddle",
-      "Slay 4 Glasswings circling the ridge",
-      "Ignite both Craghorn Weather-Cairns"
+      "Escort Corporal Vane through the willow sink and back",
+      "Report to Corporal Vane"
     ],
     "reward": {
-      "xp": 270,
-      "gold": 40
+      "xp": 265,
+      "gold": 90,
+      "item": "uniq-alder-flatbow"
     },
-    "accept_line": "If the ridge beacons stay dark, our northern pickets freeze before dawn.",
-    "complete_line": "Two orange plumes against the sleet—every runner in the valley can steer by them now.",
+    "accept_line": "I know the safe tussocks. Keep the hounds off me and I will walk you both out.",
+    "complete_line": "Vane is alive and the pay-cart is logged. He marked the willow causeway on the militia map, so the m03 patrols march dry now.",
     "steps": [
       {
         "id": "step-1",
         "kind": "talk",
-        "target": "field-ravenwatch-runner",
+        "target": "field-willow-deserter",
         "trigger": {
           "type": "talk_npc",
-          "ref": "field-ravenwatch-runner"
+          "ref": "field-willow-deserter"
         },
-        "journal": "Runner Talia needs the two Craghorn Weather-Cairns lit with pitch oil to guide stragglers through the sleet.",
+        "journal": "Corporal Vane agreed to guide the willow causeway if he is brought back alive.",
         "next": "step-2"
       },
       {
         "id": "step-2",
-        "kind": "kill",
-        "target": "glasswing",
-        "count": 4,
+        "kind": "escort",
+        "target": "field-willow-deserter",
         "trigger": {
-          "type": "kill_count",
-          "ref": "glasswing",
+          "type": "escort_safe",
+          "ref": "field-willow-deserter",
           "requires_step": "step-1"
         },
-        "journal": "Cleared four Glasswings circling the Craghorn ridge.",
+        "journal": "Brought Corporal Vane through the willow sink and back to the Thornwick road.",
         "next": "step-3"
       },
       {
         "id": "step-3",
-        "kind": "fetch",
-        "target": "Craghorn Pitch Flask",
-        "count": 2,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Scroll of Ignite",
-          "requires_step": "step-2"
-        },
-        "journal": "Ignited both Craghorn Weather-Cairns; orange smoke rose above the sleet line.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
         "kind": "talk",
-        "target": "field-ravenwatch-runner",
+        "target": "field-willow-deserter",
         "trigger": {
           "type": "talk_npc",
-          "ref": "field-ravenwatch-runner",
-          "requires_step": "step-3"
+          "ref": "field-willow-deserter",
+          "requires_step": "step-2"
         },
-        "journal": "Reported the lit cairns to Runner Talia.",
+        "journal": "Vane paid the salvage share and marked the safe causeway on the militia map.",
         "next": null,
         "reward": {
-          "xp": 270,
-          "gold": 40
+          "gold": 90,
+          "xp": 265,
+          "item": "uniq-alder-flatbow"
         }
       }
     ]
   },
   {
-    "id": "sq55-chalk-bluff-stakes",
+    "id": "sq51-cellar-tally-books",
     "act": 1,
-    "title": "Stakes on Alder Bluff",
+    "title": "The Cellar Tally Books",
     "giver": "npc-garrick-captain",
-    "summary": "Quill Fiends nested in the white-clay gullies above Alder Bridge, sniping baggage mules from cover. Clear the ridge and plant sharpened ash stakes.",
+    "summary": "Ravenwatch cellar holds four vellum muster-rolls proving which levies were paid. Ruin-mites have burrowed into the stacks, and the rolls rot with every rain.",
     "objectives": [
-      "Slay 8 Quill Fiends at loc-alder-bluff",
-      "Place 4 Sharpened Ash Stakes along the embankment"
+      "Clear the ruin-mites from the Ravenwatch cellar",
+      "Recover 4 vellum muster-rolls",
+      "Return the rolls to Garrick"
     ],
     "reward": {
-      "xp": 290,
-      "gold": 40
+      "xp": 275,
+      "gold": 100,
+      "item": "uniq-leaden-parish-amulet"
     },
-    "accept_line": "My archers can't trade shots uphill against bone-spitters. Sweep that bluff clean.",
-    "complete_line": "Stakes are set and the clay is quiet. Wagons can cross without hugging their shields.",
+    "accept_line": "Ravenwatch cellar, four muster-rolls, and a nest of ruin-mites between them. Bring the rolls back dry.",
+    "complete_line": "With the rolls in hand I can prove which levies were paid and which were robbed. Ravenwatch buyers will deal straight with you now.",
     "steps": [
       {
         "id": "step-1",
@@ -461,34 +147,34 @@
           "type": "talk_npc",
           "ref": "npc-garrick-captain"
         },
-        "journal": "Garrick ordered sharpened ash stakes planted along Alder Bluff to break any flank rush.",
+        "journal": "Garrick needs the Ravenwatch muster-rolls recovered before the cellar rots them.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
-        "target": "quill-fiend",
-        "count": 8,
+        "target": "ruin-mite",
         "trigger": {
           "type": "kill_count",
-          "ref": "quill-fiend",
+          "ref": "ruin-mite",
           "requires_step": "step-1"
         },
-        "journal": "Drove eight Quill Fiends off the chalk embankment at Alder Bluff.",
-        "next": "step-3"
+        "journal": "Cleared the ruin-mite nest from the Ravenwatch cellar stair.",
+        "next": "step-3",
+        "count": 8
       },
       {
         "id": "step-3",
         "kind": "fetch",
-        "target": "Sharpened Ash Stake",
-        "count": 4,
+        "target": "Vellum Muster-Roll",
         "trigger": {
           "type": "collect_item",
-          "ref": "Ash Shortbow",
+          "ref": "Ring of the Scribe",
           "requires_step": "step-2"
         },
-        "journal": "Hammered four sharpened ash stakes deep into the bluff embankment.",
-        "next": "step-4"
+        "journal": "Recovered four vellum muster-rolls from the flooded Ravenwatch cellar.",
+        "next": "step-4",
+        "count": 4
       },
       {
         "id": "step-4",
@@ -499,11 +185,291 @@
           "ref": "npc-garrick-captain",
           "requires_step": "step-3"
         },
-        "journal": "Confirmed the Alder Bluff stakes are set with Sergeant Garrick.",
+        "journal": "Delivered the muster-rolls to Garrick and closed the pay-fraud ledger.",
         "next": null,
         "reward": {
+          "gold": 100,
+          "xp": 275,
+          "item": "uniq-leaden-parish-amulet"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq52-tallow-for-lantern-pass",
+    "act": 1,
+    "title": "Tallow for the Lantern Pass",
+    "giver": "field-bridge-tinker",
+    "summary": "Cinder shamans have seized the lantern stores and the pass goes dark by dusk. Break the shamans and relight the posts before the night column marches.",
+    "objectives": [
+      "Slay 3 cinder shamans at the lantern posts",
+      "Report to Tinker Pip"
+    ],
+    "reward": {
+      "xp": 285,
+      "gold": 105,
+      "item": "uniq-tallow-candle-focus"
+    },
+    "accept_line": "Three shamans hold the lantern posts. Put them down and the pass can be lit again.",
+    "complete_line": "The lanterns burn clean again, and Pip sells his lamp-oil a copper cheaper to anyone carrying your mark.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-bridge-tinker",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-bridge-tinker"
+        },
+        "journal": "Tinker Pip needs the cinder shamans cleared so the lantern posts can be relit.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "cinder-shaman",
+        "trigger": {
+          "type": "kill_count",
+          "ref": "cinder-shaman",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed three cinder shamans holding the lantern posts.",
+        "next": "step-3",
+        "count": 3
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-bridge-tinker",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-bridge-tinker",
+          "requires_step": "step-2"
+        },
+        "journal": "Helped Tinker Pip relight the lantern pass and collected the oil-money.",
+        "next": null,
+        "reward": {
+          "gold": 105,
+          "xp": 285,
+          "item": "uniq-tallow-candle-focus"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq53-crosscut-blades",
+    "act": 1,
+    "title": "The Greywood Mill Ledger",
+    "giver": "field-greywood-sawyer",
+    "summary": "Sawyer Dobb found the mill ledger that proves who bought the Greywood timber. Thorn-boars guard the cut, and the ledger can be burned or sold to the Salt-Tithe.",
+    "objectives": [
+      "Clear 8 thorn-boars from the Greywood cut",
+      "Decide what to do with the mill ledger"
+    ],
+    "reward": {
+      "xp": 290,
+      "gold": 135,
+      "flag": "greywood-ledger-sold"
+    },
+    "accept_line": "The ledger is under the cut timber. Burn it or sell it, but clear the boars first.",
+    "complete_line": "The ledger is settled. Greywood remembers, and m09 timber prices will answer for what you chose.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-greywood-sawyer",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-greywood-sawyer"
+        },
+        "journal": "Sawyer Dobb wants the mill ledger settled and the Greywood cut cleared of boars.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "thorn-boar",
+        "trigger": {
+          "type": "kill_count",
+          "ref": "thorn-boar",
+          "requires_step": "step-1"
+        },
+        "journal": "Cleared eight thorn-boars from the Greywood timber cut.",
+        "next": "step-3",
+        "count": 8
+      },
+      {
+        "id": "step-3",
+        "kind": "choice",
+        "target": "field-greywood-sawyer",
+        "trigger": {
+          "type": "dialogue_choice",
+          "ref": "field-greywood-sawyer",
+          "requires_step": "step-2"
+        },
+        "journal": "Stand over the mill ledger with Sawyer Dobb and decide its fate.",
+        "next": [
+          "step-4a",
+          "step-4b"
+        ],
+        "options": [
+          "Burn the ledger",
+          "Sell the ledger to the Salt-Tithe"
+        ]
+      },
+      {
+        "id": "step-4a",
+        "kind": "talk",
+        "target": "field-greywood-sawyer",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-greywood-sawyer",
+          "requires_step": "step-3"
+        },
+        "journal": "Burned the mill ledger with Sawyer Dobb so the old debts cannot be called in.",
+        "next": null,
+        "reward": {
+          "gold": 80,
           "xp": 290,
-          "gold": 40
+          "flag": "greywood-ledger-burned"
+        }
+      },
+      {
+        "id": "step-4b",
+        "kind": "talk",
+        "target": "field-greywood-sawyer",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-greywood-sawyer",
+          "requires_step": "step-3"
+        },
+        "journal": "Sold the mill ledger to the Salt-Tithe and split the silver with Sawyer Dobb.",
+        "next": null,
+        "reward": {
+          "gold": 135,
+          "xp": 290,
+          "flag": "greywood-ledger-sold"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq54-sleet-cairn-oil",
+    "act": 1,
+    "title": "The Sleet Cairn Theodolite",
+    "giver": "field-surveyor-hal",
+    "summary": "Surveyor Hal’s brass theodolite is still on the sleet cairn, and the gorge is filling with glasswings. Walk him down the ridge and bring the readings back.",
+    "objectives": [
+      "Escort Surveyor Hal down the sleet-cairn gorge",
+      "Report to Surveyor Hal"
+    ],
+    "reward": {
+      "xp": 300,
+      "gold": 110,
+      "item": "uniq-copper-grounding-ring"
+    },
+    "accept_line": "The theodolite is up on the cairn. Keep the glasswings off me and I can carry it down.",
+    "complete_line": "The readings are dry and the road-map is honest. Hal will charge m07 travellers a fairer toll for your trouble.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-surveyor-hal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-surveyor-hal"
+        },
+        "journal": "Surveyor Hal needs an escort down the sleet-cairn gorge to recover his theodolite.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "escort",
+        "target": "field-surveyor-hal",
+        "trigger": {
+          "type": "escort_safe",
+          "ref": "field-surveyor-hal",
+          "requires_step": "step-1"
+        },
+        "journal": "Brought Surveyor Hal and the brass theodolite down the sleet-cairn gorge alive.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-surveyor-hal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-surveyor-hal",
+          "requires_step": "step-2"
+        },
+        "journal": "Hal logged the theodolite readings and paid for the safe descent.",
+        "next": null,
+        "reward": {
+          "gold": 110,
+          "xp": 300,
+          "item": "uniq-copper-grounding-ring"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq55-chalk-bluff-stakes",
+    "act": 1,
+    "title": "Chalk-Bluff Stakes",
+    "giver": "field-alder-ferryman",
+    "summary": "Quill fiends have driven the bridge crews off the chalk bluff. Clear eight of them and plant the crossing stakes so Alder Bridge can be sounded again.",
+    "objectives": [
+      "Slay 8 quill fiends on the chalk bluff",
+      "Report to Ferryman Garren"
+    ],
+    "reward": {
+      "xp": 310,
+      "gold": 115,
+      "item": "uniq-flintbound-cuirass"
+    },
+    "accept_line": "Eight quill fiends on the bluff. Clear them and I will plant the crossing stakes myself.",
+    "complete_line": "The stakes are set and the crossing is sounded. Garren waves your party across Alder Bridge without a toll.",
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-alder-ferryman",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-alder-ferryman"
+        },
+        "journal": "Ferryman Garren needs the chalk bluff cleared before the crossing stakes can be planted.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "quill-fiend",
+        "trigger": {
+          "type": "kill_count",
+          "ref": "quill-fiend",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed eight quill fiends on the chalk bluff.",
+        "next": "step-3",
+        "count": 8
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-alder-ferryman",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-alder-ferryman",
+          "requires_step": "step-2"
+        },
+        "journal": "Planted the Alder Bridge stakes with Garren and collected the crossing bounty.",
+        "next": null,
+        "reward": {
+          "gold": 115,
+          "xp": 310,
+          "item": "uniq-flintbound-cuirass"
         }
       }
     ]
@@ -513,19 +479,19 @@
     "act": 1,
     "title": "Green Slag Cullets",
     "giver": "npc-marta-alchemist",
-    "summary": "Widow Marta needs chunks of vitrified green silica from the old quarry kilns to grind into eye-salve powder, though Flintbacks sleep among the cold furnaces.",
+    "summary": "The vitrified kilns below the sunken sanctum still glaze with green slag. Marta needs six clean cullets, but flintbacks nest in the hot rubble.",
     "objectives": [
-      "Gather 6 Green Silica Slag Chunks from loc-vitrified-kilns",
-      "Defeat 3 Flintbacks guarding the slag heaps",
-      "Bring the slag chunks to Widow Marta"
+      "Clear the flintbacks from the vitrified kilns",
+      "Recover 6 green slag cullets",
+      "Return the cullets to Marta"
     ],
     "reward": {
       "xp": 315,
-      "gold": 45,
+      "gold": 120,
       "item": "uniq-tallow-candle-focus"
     },
-    "accept_line": "Crushed kiln-glass clears bog-film from sentry eyes better than boiled alum.",
-    "complete_line": "Clean, bubble-free glass. Give my mortar an hour and the pickets will see clearly again.",
+    "accept_line": "Six green cullets, no cracks. The flintbacks will argue; bring a stout arm.",
+    "complete_line": "Ground fine, this slag stretches every ward-charm twice as far. The sanctum buyers will hear of it.",
     "steps": [
       {
         "id": "step-1",
@@ -535,34 +501,34 @@
           "type": "talk_npc",
           "ref": "npc-marta-alchemist"
         },
-        "journal": "Widow Marta wants six chunks of green vitrified kiln-slag from the old bell-smelting pits.",
+        "journal": "Marta needs green slag cullets from the vitrified kilns below the sunken sanctum.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
         "target": "flintback",
-        "count": 3,
         "trigger": {
           "type": "kill_count",
           "ref": "flintback",
           "requires_step": "step-1"
         },
-        "journal": "Defeated three Flintbacks guarding the vitrified slag heaps.",
-        "next": "step-3"
+        "journal": "Drove the flintbacks out of the hot kiln rubble.",
+        "next": "step-3",
+        "count": 6
       },
       {
         "id": "step-3",
         "kind": "fetch",
         "target": "Green Silica Slag Chunk",
-        "count": 6,
         "trigger": {
           "type": "collect_item",
           "ref": "Stone Charm",
           "requires_step": "step-2"
         },
-        "journal": "Collected six glassy chunks of green kiln-slag.",
-        "next": "step-4"
+        "journal": "Pried six clean green slag cullets out of the vitrified kilns.",
+        "next": "step-4",
+        "count": 6
       },
       {
         "id": "step-4",
@@ -573,11 +539,11 @@
           "ref": "npc-marta-alchemist",
           "requires_step": "step-3"
         },
-        "journal": "Delivered the green slag cullets to Widow Marta for her mortar.",
+        "journal": "Delivered the slag cullets to Marta and took the ward-salt commission.",
         "next": null,
         "reward": {
+          "gold": 120,
           "xp": 315,
-          "gold": 45,
           "item": "uniq-tallow-candle-focus"
         }
       }
@@ -586,19 +552,20 @@
   {
     "id": "sq57-turnip-ditch-relics",
     "act": 1,
-    "title": "Dog-Tags in the Turnip Rows",
+    "title": "Turnip-Ditch Pay-Disks",
     "giver": "npc-hobb-smith",
-    "summary": "After the Ashbrook skirmish, dozens of fallen militiamen were buried hastily in the south ditch with their stamped brass pay-disks. Recover the disks before Gloom Stags desecrate the cairns.",
+    "summary": "Gloom-stags have trampled the turnip ditch and scattered the stamped pay-disks of the field crew. Put down three of the beasts and decide whether the crew sees its pay.",
     "objectives": [
-      "Drive off 3 Gloom Stags prowling loc-ashbrook-turnip-field",
-      "Collect 7 Stamped Brass Pay-Disks"
+      "Slay 3 gloom-stags in the turnip ditch",
+      "Choose what to do with the pay-disks"
     ],
     "reward": {
-      "xp": 330,
-      "gold": 45
+      "xp": 320,
+      "gold": 135,
+      "flag": "pay-disks-kept"
     },
-    "accept_line": "Hobb stamped every one of those disks on his own anvil. Their mothers deserve the metal back.",
-    "complete_line": "Seven names accounted for. I'll polish the mud off before the widow-bell rings.",
+    "accept_line": "Three gloom-stags in the turnip ditch, and the crew pay scattered in the mud. Bring the disks to me.",
+    "complete_line": "The disks are stamped and counted. Whether the crew sees the silver or you do, the smith will remember.",
     "steps": [
       {
         "id": "step-1",
@@ -608,37 +575,43 @@
           "type": "talk_npc",
           "ref": "npc-hobb-smith"
         },
-        "journal": "Master Hobb asked me to recover stamped brass pay-disks from the Ashbrook turnip ditches so families can claim death-tally coin.",
+        "journal": "Hobb needs the turnip-ditch gloom-stags put down and the scattered pay-disks gathered.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
         "target": "gloom-stag",
-        "count": 3,
         "trigger": {
           "type": "kill_count",
           "ref": "gloom-stag",
           "requires_step": "step-1"
         },
-        "journal": "Drove three Gloom Stags out of the Ashbrook turnip rows.",
-        "next": "step-3"
+        "journal": "Killed three gloom-stags trampling the turnip ditch.",
+        "next": "step-3",
+        "count": 3
       },
       {
         "id": "step-3",
-        "kind": "fetch",
-        "target": "Stamped Brass Pay-Disk",
-        "count": 7,
+        "kind": "choice",
+        "target": "npc-hobb-smith",
         "trigger": {
-          "type": "collect_item",
-          "ref": "Bronze Locket",
+          "type": "dialogue_choice",
+          "ref": "npc-hobb-smith",
           "requires_step": "step-2"
         },
-        "journal": "Collected seven mud-caked brass pay-disks from the furrows.",
-        "next": "step-4"
+        "journal": "Weigh the recovered pay-disks with Hobb and decide who receives them.",
+        "next": [
+          "step-4a",
+          "step-4b"
+        ],
+        "options": [
+          "Return the pay-disks to the crew",
+          "Keep the pay-disks"
+        ]
       },
       {
-        "id": "step-4",
+        "id": "step-4a",
         "kind": "talk",
         "target": "npc-hobb-smith",
         "trigger": {
@@ -646,11 +619,29 @@
           "ref": "npc-hobb-smith",
           "requires_step": "step-3"
         },
-        "journal": "Turned the seven pay-disks over to Master Hobb for the garrison ledger.",
+        "journal": "Returned the pay-disks to the field crew and took Hobb’s honest fee.",
         "next": null,
         "reward": {
-          "xp": 330,
-          "gold": 45
+          "gold": 90,
+          "xp": 320,
+          "flag": "pay-disks-returned"
+        }
+      },
+      {
+        "id": "step-4b",
+        "kind": "talk",
+        "target": "npc-hobb-smith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-hobb-smith",
+          "requires_step": "step-3"
+        },
+        "journal": "Kept the pay-disks and paid Hobb to stamp them clean.",
+        "next": null,
+        "reward": {
+          "gold": 135,
+          "xp": 320,
+          "flag": "pay-disks-kept"
         }
       }
     ]
@@ -658,71 +649,60 @@
   {
     "id": "sq58-weir-pike-heads",
     "act": 1,
-    "title": "Bent Pikes of the Sunken Ford",
-    "giver": "npc-hobb-smith",
-    "summary": "Rootbound hulks snapped half the garrison's boar-spears during the last ford patrol. Recover the broken steel heads from the creek bed so Hobb can re-weld them.",
+    "title": "Weir Pike-Heads",
+    "giver": "field-ford-tollkeeper",
+    "summary": "Rootbound have rooted through the old weir and scattered the pike-heads of the ford guard. Clear two of them and salvage the iron before the current carries it off.",
     "objectives": [
-      "Destroy 2 Rootbound lurking near loc-thornwick-weir",
-      "Salvage 6 Snapped Pike-Heads"
+      "Slay 2 rootbound at the weir",
+      "Report to Clerk Oswin"
     ],
     "reward": {
-      "xp": 350,
-      "gold": 50
+      "xp": 330,
+      "gold": 125,
+      "item": "uniq-bram-axle-shield"
     },
-    "accept_line": "Good border steel costs three silver a pound; I won't leave it rusting under trout.",
-    "complete_line": "Bent, not cracked. Give me bellows-time till midnight and you'll have fresh points.",
+    "accept_line": "Two rootbound at the weir. Pull the pike-heads out of the shallows before high water.",
+    "complete_line": "The pike-heads are oiled and stacked, and the ford guard owes you a free crossing for a season.",
     "steps": [
       {
         "id": "step-1",
         "kind": "talk",
-        "target": "npc-hobb-smith",
+        "target": "field-ford-tollkeeper",
         "trigger": {
           "type": "talk_npc",
-          "ref": "npc-hobb-smith"
+          "ref": "field-ford-tollkeeper"
         },
-        "journal": "Master Hobb is short on bar-iron and wants six snapped pike-heads salvaged from Thornwick Weir.",
+        "journal": "Clerk Oswin needs the weir cleared and the ford guard pike-heads salvaged.",
         "next": "step-2"
       },
       {
         "id": "step-2",
         "kind": "kill",
         "target": "rootbound",
-        "count": 2,
         "trigger": {
           "type": "kill_count",
           "ref": "rootbound",
           "requires_step": "step-1"
         },
-        "journal": "Destroyed two Rootbound lurking among the weir pilings.",
-        "next": "step-3"
+        "journal": "Killed two rootbound tearing at the old weir stones.",
+        "next": "step-3",
+        "count": 2
       },
       {
         "id": "step-3",
-        "kind": "fetch",
-        "target": "Snapped Pike-Head",
-        "count": 6,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "Iron Sword",
-          "requires_step": "step-2"
-        },
-        "journal": "Pulled six bent iron pike-heads out of the tangled driftwood.",
-        "next": "step-4"
-      },
-      {
-        "id": "step-4",
         "kind": "talk",
-        "target": "npc-hobb-smith",
+        "target": "field-ford-tollkeeper",
         "trigger": {
           "type": "talk_npc",
-          "ref": "npc-hobb-smith",
-          "requires_step": "step-3"
+          "ref": "field-ford-tollkeeper",
+          "requires_step": "step-2"
         },
-        "journal": "Delivered the scrap steel to Master Hobb's anvil.",
+        "journal": "Returned the salvaged pike-heads to Clerk Oswin and collected the ford bounty.",
         "next": null,
         "reward": {
-          "xp": 350,
-          "gold": 50
+          "gold": 125,
+          "xp": 330,
+          "item": "uniq-bram-axle-shield"
         }
       }
     ]

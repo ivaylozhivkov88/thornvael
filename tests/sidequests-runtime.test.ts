@@ -32,8 +32,8 @@ const allQuests = questFiles.flatMap((f) => loadJson<SteppedQuestDef[]>(f));
 const act1Quests = allQuests.filter(isAct1Quest);
 
 describe('Stepped Side-Quest Runtime (Act 1)', () => {
-  it('loads all 22 Act 1 stepped quests', () => {
-    expect(act1Quests).toHaveLength(22);
+  it('loads all 10 Act 1 stepped quests', () => {
+    expect(act1Quests).toHaveLength(10);
     for (const q of act1Quests) {
       expect(Array.isArray(q.steps)).toBe(true);
       expect(q.steps.length).toBeGreaterThanOrEqual(3);
@@ -124,12 +124,12 @@ describe('Stepped Side-Quest Runtime (Act 1)', () => {
   });
 
   it('supports mid-quest serializeQuestSave / deserializeQuestSave without losing or duplicating progress', () => {
-    const q = act1Quests.find((item) => item.id === 'sq01-tollhouse-audit')!;
+    const q = act1Quests.find((item) => item.id === 'sq49-rusted-toll-chain')!;
     expect(q).toBeDefined();
 
     const state1 = createQuestRuntimeState(act1Quests);
     // Advance step-1 (talk_npc)
-    const r1 = advanceQuestStep(state1, q.id, { type: 'talk_npc', ref: 'npc-garrick-captain' });
+    const r1 = advanceQuestStep(state1, q.id, { type: 'talk_npc', ref: 'field-ashbrook-watchman' });
     expect(r1.advanced).toBe(true);
     // Partial progress on step-2 (kill_count 5 of 12)
     const r2a = advanceQuestStep(state1, q.id, { type: 'kill_count', ref: 'briar-hound', count: 5 });
@@ -151,30 +151,15 @@ describe('Stepped Side-Quest Runtime (Act 1)', () => {
     expect(r2b.advanced).toBe(true);
     expect(state2.quests[q.id].currentStepId).toBe('step-3');
 
-    // Step-3 collect_item (target ref stays a real item id — C-07)
-    const fetchRef = q.steps.find((s) => s.id === 'step-3')!.trigger.ref;
-    const r3 = advanceQuestStep(state2, q.id, { type: 'collect_item', ref: fetchRef });
+    // Step-3 is the report-to-giver talk that pays the reward.
+    const r3 = advanceQuestStep(state2, q.id, {
+      type: 'talk_npc',
+      ref: 'field-ashbrook-watchman',
+    });
     expect(r3.advanced).toBe(true);
-    expect(state2.quests[q.id].currentStepId).toBe('step-4');
-
-    // Step-4 dialogue_choice (branch 1 -> step-5b)
-    const r4 = advanceQuestStep(state2, q.id, {
-      type: 'dialogue_choice',
-      ref: 'npc-garrick-captain',
-      choiceIndex: 1,
-    });
-    expect(r4.advanced).toBe(true);
-    expect(state2.quests[q.id].currentStepId).toBe('step-5b');
-
-    // Complete step-5b
-    const step5b = q.steps.find((s) => s.id === 'step-5b')!;
-    const r5 = advanceQuestStep(state2, q.id, {
-      type: step5b.trigger.type,
-      ref: step5b.trigger.ref,
-    });
-    expect(r5.advanced).toBe(true);
-    expect(r5.completedQuest).toBe(true);
-    expect(state2.quests[q.id].claimedRewards).toEqual(['step-5b']);
+    expect(r3.completedQuest).toBe(true);
+    expect(r3.grantedReward?.gold).toBe(q.steps[2].reward?.gold);
+    expect(state2.quests[q.id].claimedRewards).toEqual(['step-3']);
   });
 
   it('migrates legacy v1 quest saves to v2', () => {
