@@ -4,7 +4,7 @@ import { animationFrame, palette, sheetDirection, splitMask } from './palette';
 import type { AnimationPose } from './combat-animation';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
 
-export const UNIT_ART = ['hero', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
+export const UNIT_ART = ['hero', 'hero-warrior', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
   'briar-hound', 'thorn-boar', 'flintback', 'mire-wisp', 'cinder-shaman', 'quill-fiend', 'necromancer'] as const;
 /** Monster family -> dedicated body art (families without an entry use their sim kind's art). */
 export const FAMILY_ART: Readonly<Record<string, (typeof UNIT_ART)[number]>> = {
@@ -68,6 +68,19 @@ export const HERO_ARMOUR_TINTS = [
   0x5a7d9a, // Tier 5: Astral Meteorite Steel (deep celestial shaded cobalt)
 ] as const;
 export const HEROIC_UNIT_SCALE = 1.35;
+/** Hero body art per class index (0 warrior, 1 mage, 2 archer, 3 necromancer).
+ *  The warrior uses the pre-rendered 3D turnaround produced by tools/render-sprites.py;
+ *  every other class keeps the hand-authored sheet it shipped with. */
+export const HERO_CLASS_ART: Readonly<Record<number, UnitArt>> = {
+  0: 'hero-warrior',
+  1: 'mage',
+  2: 'archer',
+  3: 'necromancer',
+};
+/** Atlas id for a hero class index; unknown classes fall back to the warrior render. */
+export function heroArtForClass(cls: number | undefined): UnitArt {
+  return HERO_CLASS_ART[cls ?? 0] ?? HERO_CLASS_ART[0]!;
+}
 
 export interface BossSpriteContract {
   contract: number;

@@ -4,4 +4,8 @@ Nothing from third parties is shipped as an asset yet. All icons and graphics ar
 
 Software dependencies (build-time only, not part of the shipped assets): Vite, TypeScript, vite-plugin-pwa and Workbox, Vitest. All are MIT or Apache-2.0 licensed.
 
+## Build-time source rigs (not shipped)
+
+The pre-rendered Warrior hero atlas (`public/sprites/hero-warrior.*`) is produced by `tools/render-sprites.py` from the **Quaternius RPG Characters** pack (CC0, https://quaternius.com). Only the rendered PNGs are shipped; the glTF model, textures and rig are not redistributed with the game, and the source path lives outside this repository.
+
 Every future asset must appear in `assets.json` with license `own`, `CC0` or `OFL-1.1`, and any non-own asset must also be listed here with its author and source. CI (`npm run check:repo`) enforces this.

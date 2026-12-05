@@ -16,6 +16,7 @@ playwright-report/
 __pycache__/
 *.pyc
 tools/.mesh-out/
+tools/.render/
 tools/.canva-sheets/
 tools/dns-proxy.py
 tools/kokoro/*.onnx

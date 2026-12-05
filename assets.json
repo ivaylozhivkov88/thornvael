@@ -212,6 +212,24 @@
       "note": "Original hero sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
     },
     {
+      "path": "public/sprites/hero-warrior.png",
+      "license": "own",
+      "source": "tools/render-sprites.py + tools/pack-atlas.mjs",
+      "note": "Headless Blender turnaround of the CC0 Quaternius Warrior rig (model not redistributed), 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; mask regions classified from the render."
+    },
+    {
+      "path": "public/sprites/hero-warrior-mask.png",
+      "license": "own",
+      "source": "tools/render-sprites.py + tools/pack-atlas.mjs",
+      "note": "Headless Blender turnaround of the CC0 Quaternius Warrior rig (model not redistributed), 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; mask regions classified from the render."
+    },
+    {
+      "path": "public/sprites/hero-warrior.json",
+      "license": "own",
+      "source": "tools/render-sprites.py + tools/pack-atlas.mjs",
+      "note": "Headless Blender turnaround of the CC0 Quaternius Warrior rig (model not redistributed), 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; mask regions classified from the render."
+    },
+    {
       "path": "public/sprites/archer.png",
       "license": "own",
       "source": "tools/sheet-build.py + Canva sheet",

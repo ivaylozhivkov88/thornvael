@@ -91,6 +91,25 @@ describe('rendered hero atlas', () => {
     const sheet = JSON.parse(readFileSync('public/sprites/hero.json', 'utf8')) as UnitSheet;
     expect(checkSheet(sheet)).toEqual([]);
   });
+  it('routes the warrior class to the pre-rendered 3D atlas', async () => {
+    const { HERO_CLASS_ART, heroArtForClass, UNIT_ART } = await import('../src/sprites/units');
+    expect(heroArtForClass(0)).toBe('hero-warrior');
+    expect(heroArtForClass(undefined)).toBe('hero-warrior');
+    expect(heroArtForClass(1)).toBe('mage');
+    expect(heroArtForClass(2)).toBe('archer');
+    expect(heroArtForClass(3)).toBe('necromancer');
+    expect(heroArtForClass(99)).toBe('hero-warrior');
+    // the pipeline output ships as a first-class unit, so it is validated and budgeted like any other
+    expect((UNIT_ART as readonly string[]).includes('hero-warrior')).toBe(true);
+    expect(Object.values(HERO_CLASS_ART).every((id) => (UNIT_ART as readonly string[]).includes(id))).toBe(true);
+  });
+  it('ships the pre-rendered warrior atlas as a complete combat sheet', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sheet = JSON.parse(readFileSync('public/sprites/hero-warrior.json', 'utf8')) as UnitSheet;
+    expect(checkSheet(sheet)).toEqual([]);
+    expect(checkCombatSheet(sheet)).toEqual([]);
+    expect(Object.keys(sheet.frames)).toHaveLength(416);
+  });
 });
 
 describe('atlas CI gate', () => {
