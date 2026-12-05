@@ -42,6 +42,14 @@ import {
  * paused while one is open; every action is a town command applied at once with sim.now.
  */
 
+/** One settled shop deal, as the tracker and telemetry see it. */
+export interface ShopTrade {
+  town: number;
+  buys: { id: number; price: number }[];
+  sells: { id: number; price: number }[];
+  goldDelta: number;
+}
+
 export interface TownUiCtx {
   sim: () => Sim;
   pause: (on: boolean) => void;
@@ -52,6 +60,8 @@ export interface TownUiCtx {
   onOpen: () => void;
   onShopEnter: () => void;
   onShopLeave: () => void;
+  /** Optional: one settled trade, for telemetry (`shop_buy` / `shop_sell`). */
+  onTrade?: (trade: ShopTrade) => void;
   /** Optional completed mission IDs for dynamic living-hub evolution headers. */
   completedMissions?: () => readonly string[];
   /** Optional campaign hub node ID override (e.g. 'town-thornwick'). */
@@ -733,8 +743,17 @@ export class TownUi {
       this.hideCardTooltip();
       const t = this.tradeBalance(sim);
       const g0 = sim.cb.gold[0];
+      const trade: ShopTrade = {
+        town: this.town,
+        buys: this.buys.map((k) => ({ id: shelf[k], price: priceOf(shelf[k]) })),
+        sells: this.sells.map((slot) => ({ id: h.inv[slot].item, price: sellPrice(h.inv[slot].item) })),
+        goldDelta: 0,
+      };
       sim.now({ type: 'town', op: 'deal', town: this.town, list: [...this.buys], list2: this.sells.map((slot) => h.inv[slot].item) });
       const ok = sim.cb.gold[0] - g0 === t.bal;
+      trade.goldDelta = sim.cb.gold[0] - g0;
+      // One trade line per settled deal, never per rendered frame.
+      if (trade.goldDelta !== 0) this.ctx.onTrade?.(trade);
       this.setMood(ok ? 5 : sim.cb.gold[0] !== g0 ? 6 : 2);
       if (sim.cb.gold[0] !== g0) { playTraderBark('blacksmith', 'buy'); play(t.bal < 0 ? 'ui_trade_buy' : 'ui_trade_sell', 5); }
       // Sales always settle first, so pack indices are stale; unfilled one-off shelf items stay in the tray.

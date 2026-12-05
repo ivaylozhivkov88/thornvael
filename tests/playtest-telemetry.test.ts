@@ -8,6 +8,8 @@ import {
   playtestFlagEnabled,
   stickyPlaytestFlag,
 } from "../src/playtest/telemetry";
+import { DamageAggregator } from "../src/playtest/damage-aggregator";
+import { damageTakenEvent, questTalkEvents, shopTradeEvents } from "../src/playtest/game-events";
 
 function memoryStorage(
   onWrite?: (value: string) => void,
@@ -276,5 +278,107 @@ describe("enabled telemetry", () => {
     const kinds = t.exportEvents().map((e) => e.kind);
     expect(kinds).toEqual(["error", "error"]);
     expect(t.exportEvents()[0].detail).toContain("boom");
+  });
+});
+
+/** A headless "sim": records the game facts the mapper turned into telemetry. */
+function fakeSim() {
+  const c = clock();
+  const t = new Telemetry({ enabled: true, now: c.now, storage: null, install: false });
+  const emit = (lines: ReturnType<typeof questTalkEvents>): void => {
+    for (const line of lines) t.event(line.kind, line.fields);
+  };
+  return { c, t, emit };
+}
+
+describe("game telemetry from real actions (U-03)", () => {
+  it("records one quest offer and one accept for a single hand-over", () => {
+    const sim = fakeSim();
+    sim.emit(
+      questTalkEvents({
+        npc: "npc-garrick-captain",
+        quest: "sq51-cellar-tally-books",
+        title: "A Cellar Tally",
+        offer: true,
+        zone: "Thornwick",
+        x: 14.5,
+        y: 12.5,
+      }),
+    );
+    const kinds = sim.t.exportEvents().map((e) => e.kind);
+    expect(kinds).toEqual(["quest_offer", "quest_accept"]);
+    expect(kinds.filter((k) => k === "quest_offer")).toHaveLength(1);
+    expect(kinds.filter((k) => k === "quest_accept")).toHaveLength(1);
+    expect(sim.t.exportEvents()[0]).toMatchObject({
+      quest: "sq51-cellar-tally-books",
+      npc: "npc-garrick-captain",
+      zone: "Thornwick",
+    });
+
+    // A reminder on the next visit is a step, not a second offer.
+    sim.emit(
+      questTalkEvents({
+        npc: "npc-garrick-captain",
+        quest: "sq51-cellar-tally-books",
+        title: "A Cellar Tally",
+      }),
+    );
+    expect(sim.t.exportEvents().map((e) => e.kind)).toEqual([
+      "quest_offer",
+      "quest_accept",
+      "quest_step",
+    ]);
+  });
+
+  it("records one shop_buy and one shop_sell per settled trade, never per frame", () => {
+    const sim = fakeSim();
+    sim.emit(
+      shopTradeEvents({
+        buys: [{ id: 12, price: 40 }],
+        sells: [{ id: 7, price: 9 }],
+        zone: "Thornwick",
+        x: 10,
+        y: 11,
+      }),
+    );
+    const events = sim.t.exportEvents();
+    expect(events.map((e) => e.kind)).toEqual(["shop_buy", "shop_sell"]);
+    expect(events[0].value).toBe(40);
+    expect(events[0].detail).toContain("item=12");
+    expect(events[1].value).toBe(9);
+    expect(events[1].detail).toContain("item=7");
+  });
+
+  it("aggregates hero damage per source window into one damage_taken line", () => {
+    const agg = new DamageAggregator();
+    const emitted = [];
+    // Three hits from the same wolf inside 250 ms.
+    emitted.push(...agg.add(12, "melee", 1_000));
+    emitted.push(...agg.add(8, "melee", 1_120));
+    emitted.push(...agg.add(10, "melee", 1_240));
+    expect(emitted).toHaveLength(0);
+    emitted.push(...agg.flush(1_260));
+    expect(emitted).toHaveLength(1);
+    expect(emitted[0]).toMatchObject({ amount: 30, hits: 3, source: "melee" });
+
+    // A different source keeps its own window.
+    emitted.push(...agg.add(5, "hazard", 1_270));
+    emitted.push(...agg.flush(1_600));
+    expect(emitted).toHaveLength(2);
+    expect(emitted[1]).toMatchObject({ amount: 5, hits: 1, source: "hazard" });
+
+    // A hit after the window closes reports the old bucket and opens a new one.
+    emitted.push(...agg.add(7, "melee", 1_900));
+    emitted.push(...agg.flush(2_200));
+    expect(emitted.map((b) => b.amount)).toEqual([30, 5, 7]);
+    expect(emitted.every((b) => b.hits === (b.amount === 30 ? 3 : 1))).toBe(true);
+  });
+
+  it("maps an aggregated hit to exactly one damage_taken payload", () => {
+    const sim = fakeSim();
+    sim.emit([damageTakenEvent({ amount: 30, hits: 3, source: "melee", firstAt: 0 }, { zone: "m03", x: 4, y: 5 })]);
+    const events = sim.t.exportEvents();
+    expect(events.map((e) => e.kind)).toEqual(["damage_taken"]);
+    expect(events[0]).toMatchObject({ value: 30, detail: "melee x3", zone: "m03", x: 4, y: 5 });
   });
 });
