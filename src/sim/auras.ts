@@ -396,47 +396,101 @@ export function getUnitActiveAuras(sim: Sim, unitId: number): AuraId[] {
 }
 
 /**
+ * Cheap, allocation-free aura membership test: does `unitId` radiate `auraId`?
+ * Mirrors `getUnitActiveAuras` (hero aura, direct boss mods and the legacy
+ * mod-to-aura aliases) without building a Set/Array. Called from the strike
+ * path, where allocating an array per scanned unit used to dominate a fight.
+ */
+export function unitHasAura(sim: Sim, unitId: number, auraId: AuraId): boolean {
+  if (unitId < 0 || unitId >= sim.count || sim.cb.hp[unitId] <= 0 || sim.hidden[unitId]) {
+    return false;
+  }
+  if (sim.hero?.id === unitId && sim.hero.activeAura === auraId) return true;
+  const mods = sim.cb.bossMods[unitId];
+  if (!mods || mods.length === 0) return false;
+  if (mods.includes(auraId)) return true;
+  switch (auraId) {
+    case 'might':
+      return mods.includes('extra_strong');
+    case 'holy_fire':
+      return mods.includes('fire_enchanted');
+    case 'holy_freeze':
+      return mods.includes('cold_enchanted');
+    case 'holy_shock':
+      return mods.includes('lightning_enchanted');
+    case 'blessed_aim':
+      return mods.includes('blessed_aura') && !mods.includes('concentration');
+    case 'defiance':
+      return mods.includes('stone_skin');
+    case 'vigor':
+      return mods.includes('extra_fast');
+    default:
+      return false;
+  }
+}
+
+/**
+ * One entry per aura: the units radiating it this sim tick.
+ *
+ * `strike` asks about thorns, conviction and salvation on every hit, and each
+ * query used to rescan a 9-tile neighbourhood and allocate an array per
+ * scanned unit. A fight lands many hits per tick, so the bearer lists are
+ * built at most once per tick and only the distance check runs per strike.
+ */
+interface AuraBearerCache {
+  tick: number;
+  lists: Map<AuraId, number[]>;
+}
+const auraBearerCache = new WeakMap<Sim, AuraBearerCache>();
+
+function auraBearers(sim: Sim, auraId: AuraId): number[] {
+  let cache = auraBearerCache.get(sim);
+  if (!cache || cache.tick !== sim.tick) {
+    cache = { tick: sim.tick, lists: new Map() };
+    auraBearerCache.set(sim, cache);
+  }
+  const cached = cache.lists.get(auraId);
+  if (cached) return cached;
+  const list: number[] = [];
+  for (let i = 0; i < sim.count; i++) {
+    if (sim.cb.hp[i] > 0 && !sim.hidden[i] && unitHasAura(sim, i, auraId)) list.push(i);
+  }
+  cache.lists.set(auraId, list);
+  return list;
+}
+
+/** True when a same-team bearer of `auraId` stands within `radiusTiles` of the unit. */
+function nearTeamAura(sim: Sim, unitId: number, auraId: AuraId, radiusTiles: number): boolean {
+  const uTeam = sim.team[unitId];
+  const ux = sim.x[unitId];
+  const uy = sim.y[unitId];
+  const r2 = (radiusTiles * FP) ** 2;
+  for (const b of auraBearers(sim, auraId)) {
+    if (sim.team[b] !== uTeam) continue;
+    const dx = sim.x[b] - ux;
+    const dy = sim.y[b] - uy;
+    if (dx * dx + dy * dy <= r2) return true;
+  }
+  return false;
+}
+
+/**
  * Checks if a unit is currently affected by Conviction from an enemy aura bearer.
  */
 export function isUnitUnderConviction(sim: Sim, unitId: number): boolean {
   if (unitId < 0 || unitId >= sim.count || sim.cb.hp[unitId] <= 0 || sim.hidden[unitId]) {
     return false;
   }
-  sim.ensureGrid();
   const uTeam = sim.team[unitId];
   const ux = sim.x[unitId];
   const uy = sim.y[unitId];
-  const rTiles = AURA_DEFINITIONS.conviction.radiusTiles;
-  const r2 = (rTiles * FP) ** 2;
-  const { w, h } = sim.map;
-  const cs = sim.cellStart;
-  const ce = sim.cellEnd;
-  const ci = sim.cellItems;
-  const rc = sim.spatialHash.rowCount;
-  const cx = Math.max(0, Math.min(w - 1, ux >> 8));
-  const cy = Math.max(0, Math.min(h - 1, uy >> 8));
-  const tr = Math.ceil(rTiles);
-  const gy0 = Math.max(0, cy - tr);
-  const gy1 = Math.min(h - 1, cy + tr);
-  const gx0 = Math.max(0, cx - tr);
-  const gx1 = Math.min(w - 1, cx + tr);
-
-  for (let gy = gy0; gy <= gy1; gy++) {
-    if (rc[gy] === 0) continue;
-    const row = gy * w;
-    for (let gx = gx0; gx <= gx1; gx++) {
-      const c = row + gx;
-      const end = ce[c];
-      for (let q = cs[c]; q < end; q++) {
-        const b = ci[q];
-        if (sim.team[b] === uTeam || sim.peace[(sim.team[b] & 3) * 4 + (uTeam & 3)]) continue;
-        const auras = getUnitActiveAuras(sim, b);
-        if (auras.length === 0 || !auras.includes('conviction')) continue;
-        const dx = sim.x[b] - ux;
-        const dy = sim.y[b] - uy;
-        if (dx * dx + dy * dy <= r2) return true;
-      }
-    }
+  const r2 = (AURA_DEFINITIONS.conviction.radiusTiles * FP) ** 2;
+  for (const b of auraBearers(sim, 'conviction')) {
+    const bt = sim.team[b];
+    if (bt === uTeam || sim.peace[(bt & 3) * 4 + (uTeam & 3)]) continue;
+    const dx = sim.x[b] - ux;
+    const dy = sim.y[b] - uy;
+    if (dx * dx + dy * dy <= r2) return true;
   }
   return false;
 }
@@ -444,43 +498,7 @@ export function isUnitUnderConviction(sim: Sim, unitId: number): boolean {
 /** Returns the elemental resistance bonus granted by any nearby friendly Salvation aura bearer. */
 export function getSalvationResistBonus(sim: Sim, unitId: number): number {
   if (unitId < 0 || unitId >= sim.count || sim.cb.hp[unitId] <= 0 || sim.hidden[unitId]) return 0;
-  sim.ensureGrid();
-  const uTeam = sim.team[unitId];
-  const ux = sim.x[unitId];
-  const uy = sim.y[unitId];
-  const rTiles = AURA_DEFINITIONS.salvation.radiusTiles;
-  const r2 = (rTiles * FP) ** 2;
-  const { w, h } = sim.map;
-  const cs = sim.cellStart;
-  const ce = sim.cellEnd;
-  const ci = sim.cellItems;
-  const rc = sim.spatialHash.rowCount;
-  const cx = Math.max(0, Math.min(w - 1, ux >> 8));
-  const cy = Math.max(0, Math.min(h - 1, uy >> 8));
-  const tr = Math.ceil(rTiles);
-  const gy0 = Math.max(0, cy - tr);
-  const gy1 = Math.min(h - 1, cy + tr);
-  const gx0 = Math.max(0, cx - tr);
-  const gx1 = Math.min(w - 1, cx + tr);
-
-  for (let gy = gy0; gy <= gy1; gy++) {
-    if (rc[gy] === 0) continue;
-    const row = gy * w;
-    for (let gx = gx0; gx <= gx1; gx++) {
-      const c = row + gx;
-      const end = ce[c];
-      for (let q = cs[c]; q < end; q++) {
-        const b = ci[q];
-        if (sim.team[b] !== uTeam) continue;
-        const auras = getUnitActiveAuras(sim, b);
-        if (auras.length === 0 || !auras.includes('salvation')) continue;
-        const dx = sim.x[b] - ux;
-        const dy = sim.y[b] - uy;
-        if (dx * dx + dy * dy <= r2) return 35;
-      }
-    }
-  }
-  return 0;
+  return nearTeamAura(sim, unitId, 'salvation', AURA_DEFINITIONS.salvation.radiusTiles) ? 35 : 0;
 }
 
 /**
@@ -490,43 +508,7 @@ export function isUnitUnderThorns(sim: Sim, unitId: number): boolean {
   if (unitId < 0 || unitId >= sim.count || sim.cb.hp[unitId] <= 0 || sim.hidden[unitId]) {
     return false;
   }
-  sim.ensureGrid();
-  const uTeam = sim.team[unitId];
-  const ux = sim.x[unitId];
-  const uy = sim.y[unitId];
-  const rTiles = AURA_DEFINITIONS.thorns.radiusTiles;
-  const r2 = (rTiles * FP) ** 2;
-  const { w, h } = sim.map;
-  const cs = sim.cellStart;
-  const ce = sim.cellEnd;
-  const ci = sim.cellItems;
-  const rc = sim.spatialHash.rowCount;
-  const cx = Math.max(0, Math.min(w - 1, ux >> 8));
-  const cy = Math.max(0, Math.min(h - 1, uy >> 8));
-  const tr = Math.ceil(rTiles);
-  const gy0 = Math.max(0, cy - tr);
-  const gy1 = Math.min(h - 1, cy + tr);
-  const gx0 = Math.max(0, cx - tr);
-  const gx1 = Math.min(w - 1, cx + tr);
-
-  for (let gy = gy0; gy <= gy1; gy++) {
-    if (rc[gy] === 0) continue;
-    const row = gy * w;
-    for (let gx = gx0; gx <= gx1; gx++) {
-      const c = row + gx;
-      const end = ce[c];
-      for (let q = cs[c]; q < end; q++) {
-        const b = ci[q];
-        if (sim.team[b] !== uTeam) continue;
-        const auras = getUnitActiveAuras(sim, b);
-        if (auras.length === 0 || !auras.includes('thorns')) continue;
-        const dx = sim.x[b] - ux;
-        const dy = sim.y[b] - uy;
-        if (dx * dx + dy * dy <= r2) return true;
-      }
-    }
-  }
-  return false;
+  return nearTeamAura(sim, unitId, 'thorns', AURA_DEFINITIONS.thorns.radiusTiles);
 }
 
 /**

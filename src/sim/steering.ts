@@ -581,10 +581,13 @@ export function separateUnits(sim: Sim, ctx: SteeringContext): void {
     const yi = y[i];
     const cx = Math.min(w - 1, Math.max(0, xi >> 8));
     const cy = Math.min(h - 1, Math.max(0, yi >> 8));
-    const gy0 = Math.max(0, cy - 1);
-    const gy1 = Math.min(h - 1, cy + 1);
-    const gx0 = Math.max(0, cx - 1);
-    const gx1 = Math.min(w - 1, cx + 1);
+    // MIN_SEPARATION_DIST is 0.6 tile, so the pair circle around a unit only
+    // reaches the 1-2 one-tile grid cells its min/max coordinates fall in.
+    // Scanning the old 3x3 block walked up to 9 cells for the same answer.
+    const gy0 = Math.max(0, (yi - MIN_SEPARATION_DIST) >> 8);
+    const gy1 = Math.min(h - 1, (yi + MIN_SEPARATION_DIST) >> 8);
+    const gx0 = Math.max(0, (xi - MIN_SEPARATION_DIST) >> 8);
+    const gx1 = Math.min(w - 1, (xi + MIN_SEPARATION_DIST) >> 8);
     const mi = moving[i] !== 0;
     const holdI = !mi && (ord[i] === Ord.Hold || ord[i] === Ord.Still);
     const massI = masses[i] || 100;

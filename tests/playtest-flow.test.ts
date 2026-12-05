@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   closeTownPanel,
@@ -5,6 +6,7 @@ import {
   emptyKeys,
   navFailure,
   nextSweepPoint,
+  packCentroids,
   questPlan,
   resolveZone,
   routeLegs,
@@ -197,6 +199,109 @@ describe("routing", () => {
       packs.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
     );
     expect(nextSweepPoint(points, at, allPacks)?.priority).toBeFalsy();
+  });
+});
+
+describe("pack-centred sweeps (D4)", () => {
+  type XY = { x: number; y: number };
+
+  /** The sweep point closest to `target`, with its distance. */
+  const closest = (points: XY[], target: XY) => {
+    let best = Number.POSITIVE_INFINITY;
+    for (const point of points) {
+      best = Math.min(best, Math.hypot(point.x - target.x, point.y - target.y));
+    }
+    return best;
+  };
+
+  it("adds a corner pack the regular grid steps over", () => {
+    const zone = { id: "m01-corner", x: 0, y: 0, w: 120, h: 120 };
+    // 20-tile lattice: the nearest square centre to the corner is (110, 110),
+    // 11.3 tiles away, so a grid-only sweep never walks to this pack.
+    const gridOnly = zoneSweep(zone, [], 20);
+    expect(closest(gridOnly, { x: 118, y: 118 })).toBeGreaterThan(9);
+
+    const live = packCentroids([
+      { x: 117, y: 117, group: 6203 },
+      { x: 118, y: 118, group: 6203 },
+      { x: 119, y: 119, group: 6203 },
+    ]);
+    expect(live).toHaveLength(1);
+    const points = zoneSweep(zone, [], 20, live);
+    expect(closest(points, { x: 118, y: 118 })).toBeLessThanOrEqual(1.5);
+    const first = nextSweepPoint(points, { x: 0, y: 0 }, new Set());
+    expect(first?.priority).toBe(true);
+    expect(Math.hypot(first!.x - 118, first!.y - 118)).toBeLessThanOrEqual(1.5);
+  });
+
+  it("counts dormant packs and ignores the dead", () => {
+    const centroids = packCentroids([
+      { x: 10, y: 10, group: 7 }, // dormant probe units carry no hp
+      { x: 12, y: 10, group: 7, hp: 5 },
+      { x: 40, y: 40, group: 8, hp: 0 }, // corpse
+      { x: 50, y: 50, pack: 9, hp: 3 }, // older maps expose `pack` only
+      { x: 60, y: 60 }, // no pack identity at all
+    ]);
+    expect(centroids.map((c) => c.group).sort()).toEqual([7, 9]);
+    expect(centroids.find((c) => c.group === 7)?.x).toBeCloseTo(11, 5);
+  });
+
+  it("covers every m01 pack centroid from the real map", () => {
+    const world = JSON.parse(
+      readFileSync(new URL("../src/worlds/act1-world.map.json", import.meta.url), "utf8"),
+    ) as {
+      zones?: Array<{ id: string; x: number; y: number; w: number; h: number }>;
+      units?: Array<{
+        team?: number;
+        x: number;
+        y: number;
+        group?: unknown;
+        pack?: unknown;
+      }>;
+    };
+    const m01 = (world.zones ?? []).filter((zone) =>
+      String(zone.id).startsWith("m01"),
+    );
+    expect(m01.length).toBeGreaterThan(0);
+    let packsSeen = 0;
+    let gridMissed = 0;
+
+    for (const zone of m01) {
+      const inside = (world.units ?? []).filter(
+        (unit) =>
+          unit.team !== 0 &&
+          unit.x >= zone.x &&
+          unit.x < zone.x + zone.w &&
+          unit.y >= zone.y &&
+          unit.y < zone.y + zone.h,
+      );
+      const live = packCentroids(
+        inside.map((unit) => ({
+          x: unit.x + 0.5,
+          y: unit.y + 0.5,
+          group: unit.group ?? unit.pack,
+        })),
+      );
+      packsSeen += live.length;
+      const gridOnly = sweepPoints(zone, 20);
+      for (const pack of live) {
+        // Prove the gap the live centroids close: at least one shipped pack is
+        // more than 8 tiles from every square centre of the coarse grid.
+        if (closest(gridOnly, pack) > 8) gridMissed += 1;
+      }
+      // No static anchors here: the sweep has to find the pack from the live
+      // probe centroids alone, which is what the driver feeds it.
+      const sweep = zoneSweep(zone, [], 20, live);
+      for (const pack of live) {
+        expect(
+          closest(sweep, pack),
+          `${zone.id} pack ${String(pack.group)} at ${pack.x},${pack.y}`,
+        ).toBeLessThanOrEqual(8);
+      }
+    }
+
+    expect(packsSeen).toBeGreaterThan(m01.length);
+    expect(gridMissed).toBeGreaterThan(0);
   });
 });
 

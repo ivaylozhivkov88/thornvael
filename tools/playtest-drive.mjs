@@ -28,6 +28,7 @@ import {
   navFailure,
   nextSweepPoint,
   nextZoneTarget,
+  packCentroids,
   questKillNeeds,
   questPlan,
   resolveZone,
@@ -226,6 +227,53 @@ for (const unit of world.units ?? []) {
 }
 
 const nodeTag = (nodeId) => /^(m\d{2})/.exec(String(nodeId ?? ""))?.[1] ?? null;
+
+/**
+ * A point on a ring inside the zone, so a finished sweep keeps walking instead
+ * of standing still. The golden angle spreads consecutive points evenly, and
+ * the index changes on a coarse clock so the goal is stable long enough to
+ * reach it.
+ */
+function patrolPoint(zone, seq) {
+  const angle = seq * 2.399963229728653;
+  const rx = Math.max(2, zone.w * 0.28);
+  const ry = Math.max(2, zone.h * 0.28);
+  const x = Math.min(
+    zone.x + zone.w - 1,
+    Math.max(zone.x + 0.5, zone.x + zone.w / 2 + Math.cos(angle) * rx),
+  );
+  const y = Math.min(
+    zone.y + zone.h - 1,
+    Math.max(zone.y + 0.5, zone.y + zone.h / 2 + Math.sin(angle) * ry),
+  );
+  return { x, y, label: `patrol:${zone.id}:${seq}` };
+}
+
+/**
+ * Inject live pack centroids the current sweep does not cover yet, so a pack
+ * that was dormant when the sweep was built is walked to as soon as it is
+ * seen. Points already within 4 tiles of a centroid count as covering it.
+ */
+function mergeLivePacks(points, zoneId, packs) {
+  if (!Array.isArray(points) || !packs?.length) return 0;
+  let added = 0;
+  for (const pack of packs) {
+    if (pack.zone !== zoneId) continue;
+    const near = points.some(
+      (point) => Math.hypot(point.x - pack.x, point.y - pack.y) < 4,
+    );
+    if (near) continue;
+    points.unshift({
+      x: pack.x,
+      y: pack.y,
+      label: `pack:${zoneId}`,
+      priority: true,
+      live: true,
+    });
+    added += 1;
+  }
+  return added;
+}
 
 /** Reject instead of waiting forever: an unattended run must never hang. */
 function withTimeout(promise, ms, label) {
@@ -899,6 +947,11 @@ async function main() {
   let sweep = [];
   let sweepVisited = new Set();
   let sweepZoneId = null;
+  let sweepPass = 0;
+  /** Zone whose sweep is finished; keeps `sweep_exhausted` to one event. */
+  let sweepExhaustedZone = null;
+  /** Live pack centroids from the last probe, tagged with the zone they sit in. */
+  let livePacks = [];
   let navTries = 0;
   let navTriesAt = 0;
   let deathPending = false;
@@ -1020,6 +1073,17 @@ async function main() {
       const shownNear = Array.isArray(units)
         ? units.filter((u) => u.dist <= 28 && !u.hidden)
         : [];
+      // D4: a probe is truth about where packs stand, dormant ones included.
+      // Fold it into one centroid per group so the sweep can walk to the pack
+      // itself instead of hoping a coarse grid square lands on it.
+      if (Array.isArray(units)) {
+        livePacks = packCentroids(units)
+          .map((pack) => {
+            const at = zoneAt(zoneList, pack);
+            return at ? { ...pack, zone: at.id } : null;
+          })
+          .filter((pack) => pack !== null);
+      }
       if (hiddenNear.length > 0) {
         const nearest = hiddenNear[0];
         await event(page, "hidden_foes", {
@@ -1609,20 +1673,34 @@ async function main() {
       if (inTarget) {
         mode = "clear";
 
+        const sweepZone = zone ?? target.zone;
         if (sweep.length === 0 || sweepZoneId !== zoneId) {
           // Known packs first, then a coarse grid for respawned stragglers.
+          // Live centroids measured from the probe are added as pack points
+          // too, so a grid square is never the only chance of meeting a pack.
+          const live = livePacks.filter((pack) => pack.zone === zoneId);
           sweep = zoneSweep(
-            zone ?? target.zone,
+            sweepZone,
             packAnchors.get(zoneId) ?? [],
             20,
+            live,
           );
           sweepVisited = new Set();
           sweepZoneId = zoneId;
+          sweepPass = 0;
+          sweepExhaustedZone = null;
           if (args.debug) {
             const packs = sweep.filter((point) => point.priority).length;
             log(
-              `  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points`,
+              `  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points, ${live.length} live pack(s)`,
             );
+          }
+        } else {
+          // A pack surfaced by the probe since the sweep was built: walk it
+          // down now rather than after the rest of the grid.
+          const added = mergeLivePacks(sweep, zoneId, livePacks);
+          if (added && args.debug) {
+            log(`  dbg sweep ${zoneId}: +${added} live pack(s)`);
           }
         }
         const nearest = snapshot.enemies[0];
@@ -1642,8 +1720,45 @@ async function main() {
         }
         if (!nearest || nearest.dist > 16) {
           const point = nextSweepPoint(sweep, hero, sweepVisited);
-          if (point) objective = { ...point };
-          else objective = null;
+          if (point) {
+            objective = { ...point };
+          } else if (sweepPass < 1) {
+            // The grid is bounded: when the first pass is stood on end to end,
+            // take a second pass offset by half a step, which lands in the
+            // middle of the squares the first pass only skirted.
+            sweepPass += 1;
+            const firstCount = sweep.length;
+            const live = livePacks.filter((pack) => pack.zone === zoneId);
+            sweep = zoneSweep(
+              sweepZone,
+              packAnchors.get(zoneId) ?? [],
+              20,
+              live,
+              10,
+            );
+            sweepVisited = new Set();
+            await event(page, "sweep_exhausted", {
+              zone: zoneId,
+              value: sweepPass,
+              detail: `first grid finished at ${firstCount} points; second pass offset by half a step`,
+            });
+            const next = nextSweepPoint(sweep, hero, sweepVisited);
+            objective = next ? { ...next } : patrolPoint(sweepZone, 0);
+          } else {
+            // Both passes done and still nothing to fight: keep moving on a
+            // patrol ring instead of freezing on a null objective (D4).
+            const seq = Math.floor(now / 8000);
+            objective = patrolPoint(sweepZone, seq);
+            if (sweepExhaustedZone !== zoneId) {
+              sweepExhaustedZone = zoneId;
+              await event(page, "sweep_exhausted", {
+                zone: zoneId,
+                value: 2,
+                detail: `both grid passes finished at ${sweep.length} points; patrolling instead of standing still`,
+              });
+              if (args.debug) log(`  dbg sweep ${zoneId}: exhausted, patrolling`);
+            }
+          }
         } else {
           // A shown foe this close is the sweep's next order: walk it down.
           // Leaving the objective unset here used to leave the walker "idle"

@@ -367,36 +367,97 @@ export function shouldPath(objective, hero, arrive = ARRIVE_RANGE) {
   return Math.hypot(objective.x - hero.x, objective.y - hero.y) > arrive;
 }
 
-/** Sweep grid for clearing a zone: points every `step` tiles, clipped inside. */
-export function sweepPoints(zone, step = 20) {
+/** Sweep grid for clearing a zone: points every `step` tiles, clipped inside.
+ *  `offset` shifts the whole lattice (0..step) so a second pass lands between
+ *  the first pass's points instead of on top of them. */
+export function sweepPoints(zone, step = 20, offset = 0) {
   if (!zone) return [];
   const points = [];
-  const cols = Math.max(1, Math.ceil(zone.w / step));
-  const rows = Math.max(1, Math.ceil(zone.h / step));
+  const shift = Math.max(0, Math.min(step - 1, Number(offset) || 0));
+  const cols = Math.max(1, Math.ceil((zone.w - shift) / step));
+  const rows = Math.max(1, Math.ceil((zone.h - shift) / step));
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
-      const x = zone.x + Math.min(zone.w - 1, (col + 0.5) * (zone.w / cols));
-      const y = zone.y + Math.min(zone.h - 1, (row + 0.5) * (zone.h / rows));
-      points.push({ x, y, label: `sweep:${zone.id}:${col},${row}` });
+      const x =
+        zone.x +
+        Math.min(zone.w - 1, shift + (col + 0.5) * ((zone.w - shift) / cols));
+      const y =
+        zone.y +
+        Math.min(zone.h - 1, shift + (row + 0.5) * ((zone.h - shift) / rows));
+      points.push({
+        x,
+        y,
+        label: `sweep:${zone.id}:${col},${row}${shift ? `+${shift}` : ""}`,
+      });
     }
   }
   return points;
 }
 
 /**
+ * Live pack centroids from a probe: every living unit that belongs to a
+ * `group` (or `pack`) is folded into one point per group, so a sweeping bot
+ * walks to where packs actually stand instead of hoping a coarse grid lands
+ * near them. Hidden (dormant) units count: they are exactly the packs a grid
+ * pass walks past.
+ *
+ * @param {Array<{x:number,y:number,hp?:number,group?:unknown,pack?:unknown}>} units
+ * @returns {Array<{x:number,y:number,group:unknown,count:number}>}
+ */
+export function packCentroids(units) {
+  if (!Array.isArray(units)) return [];
+  const groups = new Map();
+  for (const unit of units) {
+    if (!unit || !Number.isFinite(unit?.x) || !Number.isFinite(unit?.y)) {
+      continue;
+    }
+    if (typeof unit.hp === "number" && unit.hp <= 0) continue;
+    const key = unit.group ?? unit.pack;
+    if (key === undefined || key === null) continue;
+    const acc = groups.get(key) ?? { x: 0, y: 0, count: 0 };
+    acc.x += unit.x;
+    acc.y += unit.y;
+    acc.count += 1;
+    groups.set(key, acc);
+  }
+  const out = [];
+  for (const [group, acc] of groups) {
+    if (acc.count <= 0) continue;
+    out.push({
+      x: Math.round((acc.x / acc.count) * 10) / 10,
+      y: Math.round((acc.y / acc.count) * 10) / 10,
+      group,
+      count: acc.count,
+    });
+  }
+  return out;
+}
+
+/**
  * Clear order for a zone: the known monster packs first (that is where the
  * zone's own units stand), then a coarse grid for anything the packs missed.
  * Anchors are static map content, the same coordinates a player would learn,
- * and never replace actually finding and killing the foes.
+ * and never replace actually finding and killing the foes. `livePacks` are
+ * centroids measured from the running game (`packCentroids`), injected as
+ * extra priority points so a pack the grid steps over is still walked to.
  *
  * @param {{id:string,x:number,y:number,w:number,h:number}} zone
  * @param {Array<{x:number,y:number}>} anchors
  * @param {number} step
+ * @param {Array<{x:number,y:number,count?:number}>} livePacks
+ * @param {number} offset lattice shift for a second pass
  */
-export function zoneSweep(zone, anchors = [], step = 20) {
+export function zoneSweep(zone, anchors = [], step = 20, livePacks = [], offset = 0) {
   if (!zone) return [];
   const cleanup = 9; // a grid point this close to a pack adds nothing
+  const packMerge = 4; // two descriptions of the same pack must not both stay
   const packs = [];
+  const addPack = (x, y, extra) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const near = packs.some((p) => Math.hypot(p.x - x, p.y - y) < packMerge);
+    if (near) return;
+    packs.push({ x, y, label: `pack:${zone.id}`, priority: true, ...extra });
+  };
   for (const anchor of anchors ?? []) {
     if (!Number.isFinite(anchor?.x) || !Number.isFinite(anchor?.y)) continue;
     const near = packs.some(
@@ -410,7 +471,17 @@ export function zoneSweep(zone, anchors = [], step = 20) {
       priority: true,
     });
   }
-  const grid = sweepPoints(zone, step).filter(
+  for (const live of livePacks ?? []) {
+    if (!Number.isFinite(live?.x) || !Number.isFinite(live?.y)) continue;
+    // A pack straddling the zone edge still belongs to the fight: clamp its
+    // centroid inside the zone instead of dropping it.
+    addPack(
+      Math.min(zone.x + zone.w - 0.5, Math.max(zone.x + 0.5, live.x)),
+      Math.min(zone.y + zone.h - 0.5, Math.max(zone.y + 0.5, live.y)),
+      Number.isFinite(live.count) ? { count: live.count } : undefined,
+    );
+  }
+  const grid = sweepPoints(zone, step, offset).filter(
     (point) =>
       !packs.some((p) => Math.hypot(p.x - point.x, p.y - point.y) < cleanup),
   );
