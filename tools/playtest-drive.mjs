@@ -989,6 +989,8 @@ async function main() {
   };
 
   const endAt = Date.now() + args.minutes * 60_000;
+  /** Consecutive snapshots with no hero; five end the run instead of hanging. */
+  let blindTicks = 0;
   // Last-known loop context, so a sample can be taken before an early `continue`
   // (town job, prompt) that used to skip the trace block entirely (run 6, D7).
   const traceCtx = {
