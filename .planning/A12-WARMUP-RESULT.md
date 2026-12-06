@@ -127,6 +127,18 @@ per-frame allocations are gone without changing the public contract or any
 test. This is a small, steady win; it is not what causes the multi-hundred-ms
 stalls.
 
+## Commits
+
+- `ee2f570` perf(render): warm up combat programs and atlas uploads while loading
+- `bc3b522` test(render): cover the A-12 GPU warm-up upload path
+- `b93c7a6` tools(perf): Playwright stall probe with GPU program/texture hooks
+- `644d999` style(tools): format the A-12 stall probe
+- `dd09411` perf(render): reuse camera-chain buffers in the draw loop
+- `d9df0fb` docs(planning): restore A-12 result line structure
+
+Measurement/doc commits between these (`2b6b55e`, `9272db3`, `0cb8c0c`) are
+already in the branch history; the final doc commit is `HEAD`.
+
 ## Verification
 
 - `npx tsc --noEmit` — clean; `npx tsc --noEmit -p tsconfig.sw.json` — clean.
