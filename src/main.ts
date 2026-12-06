@@ -98,6 +98,7 @@ import {
   Role,
   ROLE_COUNT,
   Tfx,
+  itemRarity,
   priceOf,
   sellPrice,
   townCommand,
@@ -187,7 +188,7 @@ import {
   bossLine,
   setMercAct,
 } from "./missioncontent";
-import { sqTrack, sqFinish } from "./sidequests";
+import { sqTrack, sqFinish, type AdvanceStepResult } from "./sidequests";
 import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, Tk, maskHas } from "./sim/spelldata";
 import { validTarget } from "./sim/spells";
@@ -241,6 +242,7 @@ import { ConfirmDialog } from "./ui/confirm-dialog";
 import { createSaveExitConfirmer } from "./ui/save-exit-confirm";
 import { CameraController } from "./camera";
 import { LootOverlayManager } from "./loot-overlay";
+import { DropLog, itemUseAt } from "./ui/drop-log";
 import {
   HudController,
   getBeltPotions as getBeltPotionsHelper,
@@ -1167,6 +1169,8 @@ const {
 
 // --- classic ARPG Style Ground Loot Overlay ---
 const lootOverlay = new LootOverlayManager();
+// RB-04: plain-text pickup/gold/quest stack in the bottom-left (no panel).
+const dropLog = new DropLog();
 let altMobileToggle = false;
 
 function ensureLootOverlay(): HTMLElement {
@@ -3429,7 +3433,10 @@ function heroEvents(startIdx: number): void {
   let touched = false;
   for (let idx = startIdx; idx < sim.cb.fx.length; idx++) {
     const e = sim.cb.fx[idx];
-    if (e.type === 14) {
+    if (e.type === 3) {
+      // Gold picked up from a sack (or vacuumed in) — `v` is the amount.
+      dropLog.pushGold(e.v);
+    } else if (e.type === 14) {
       const d = getItemDef(e.v);
       if (!d) continue;
       const verbs = [
@@ -3440,9 +3447,15 @@ function heroEvents(startIdx: number): void {
         S.hero.dropped,
         S.hero.unequipped,
       ];
-      toast(
-        `${verbs[e.el]}: ${e.el === 3 && d.spell >= 0 ? SPELLS[d.spell].name : d.name}`,
-      );
+      if (e.el === 0) {
+        // RB-04 takes over the pickup line; the centre toast would repeat it.
+        dropLog.pushItem(d.name, itemRarity(d), itemUseAt(d));
+        if (!dropLog.enabled) toast(`${verbs[e.el]}: ${d.name}`);
+      } else {
+        toast(
+          `${verbs[e.el]}: ${e.el === 3 && d.spell >= 0 ? SPELLS[d.spell].name : d.name}`,
+        );
+      }
       if (telemetry.enabled && (e.el === 0 || e.el === 1)) {
         telemetry.event(e.el === 0 ? "loot" : "equip", {
           value: e.v,
@@ -5493,10 +5506,24 @@ let steppedQuests = new SteppedQuestAdapter(
   [],
   resumed?.save.state.steppedQuests,
 );
-steppedQuests.setOnAdvance((res) => {
+/** One drop-log row for an advanced quest step: title — journal line. */
+function questLogLine(questId: string): string | null {
+  const title = steppedQuests.getState().defs[questId]?.title;
+  const journal = steppedQuests.getJournal(questId);
+  const step = journal.length > 0 ? journal[journal.length - 1] : "";
+  const text = [title, step].filter(Boolean).join(" — ");
+  return text || null;
+}
+function onQuestAdvance(res: readonly AdvanceStepResult[]): void {
   grantSteppedQuestRewards(sim, res, toast);
+  for (const result of res) {
+    if (!result.advanced || !result.questId) continue;
+    const line = questLogLine(result.questId);
+    if (line) dropLog.pushQuest(line);
+  }
   refreshMarks();
-});
+}
+steppedQuests.setOnAdvance(onQuestAdvance);
 void Promise.all(
   [
     "side-quests.json",
@@ -5528,10 +5555,7 @@ void Promise.all(
         },
       );
       questsLoaded = true;
-      steppedQuests.setOnAdvance((res) => {
-        grantSteppedQuestRewards(sim, res, toast);
-        refreshMarks();
-      });
+      steppedQuests.setOnAdvance(onQuestAdvance);
       townUi.setSteppedQuests(steppedQuests);
       refreshMarks();
     }
@@ -5951,6 +5975,7 @@ function frame(): void {
     automap.draw(sim, map, renderer);
   }
   updateLootOverlay(now);
+  dropLog.update(now);
   if (now - lastMini >= 125) {
     lastMini = now;
     minimap.draw(sim, renderer.viewTiles(), selected);
@@ -6410,6 +6435,7 @@ void renderer
     installDebugBridge({
       sim,
       queue,
+      dropLog,
       selected: () => [...selected],
       unitScreen: (i: number) => renderer.unitScreen(i),
       unitArt: (i: number) => renderer.unitArt(i),
