@@ -78,6 +78,8 @@ const FIELDS: (keyof EventFields)[] = [
   "npc",
   "quest",
   "family",
+  "unitKind",
+  "rank",
   "value",
   "detail",
 ];
