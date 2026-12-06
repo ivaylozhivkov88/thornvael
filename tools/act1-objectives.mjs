@@ -65,10 +65,15 @@ for (const [zoneId, [kind, label, extra]] of Object.entries(OBJECTIVES)) {
     // rank split and CombatState; the quest drop is spawned on its death by the clear rule.
     unit.tier = Math.max(2, unit.tier ?? 1);
     unit.bossMods = ['extra_strong', 'magic_resistant'];
+    // The zone's objective must be a live, attackable foe from the first tick. Authored zone units
+    // start dormant and are phased in by an entry trigger; a marked objective that is still dormant
+    // while the zone reads as „empty“ leaves the bot standing on an invisible elite (probe 1).
+    unit.dormant = false;
   } else if (extra.su) {
     unit.family = extra.su;
     unit.vip = true;
     unit.bossMods = undefined;
+    unit.dormant = false;
   }
   zone.objective = objective;
 }

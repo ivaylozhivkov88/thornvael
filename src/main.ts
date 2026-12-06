@@ -4505,6 +4505,8 @@ function playtestObjectives(): Array<{
   unitX?: number;
   unitY?: number;
   unitAlive?: boolean;
+  unitHp?: number;
+  unitHidden?: boolean;
   su?: string;
 }> {
   const doc = loadedMission?.doc;
@@ -4527,6 +4529,8 @@ function playtestObjectives(): Array<{
       entry.unit = o.unit;
       const alive = o.unit < sim.count && sim.cb.hp[o.unit] > 0;
       entry.unitAlive = alive;
+      entry.unitHp = o.unit < sim.count ? Math.round(sim.cb.hp[o.unit]) : 0;
+      entry.unitHidden = o.unit >= sim.count || sim.hidden[o.unit] === 1;
       const unit = doc.units[o.unit];
       entry.unitX = alive ? sim.x[o.unit] / FP : unit?.x;
       entry.unitY = alive ? sim.y[o.unit] / FP : unit?.y;

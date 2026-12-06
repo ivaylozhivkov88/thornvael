@@ -143,6 +143,9 @@ export interface SnapshotObjective {
   unitX?: number;
   unitY?: number;
   unitAlive?: boolean;
+  /** Live HP and phase state of the marked unit (diagnostics). */
+  unitHp?: number;
+  unitHidden?: boolean;
   /** Super-Unique id for an `su` objective. */
   su?: string;
 }

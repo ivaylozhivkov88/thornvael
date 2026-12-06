@@ -79524,7 +79524,7 @@
       "group": 1002,
       "pack": 2010,
       "tier": 2,
-      "dormant": true,
+      "dormant": false,
       "family": "quill-fiend",
       "bossMods": [
         "extra_strong",
@@ -79923,7 +79923,7 @@
       "y": 221,
       "group": 1004,
       "pack": 4031,
-      "dormant": true,
+      "dormant": false,
       "tier": 2,
       "family": "mire-wisp",
       "bossMods": [
@@ -80104,7 +80104,7 @@
       "group": 1006,
       "pack": 6013,
       "tier": 1,
-      "dormant": true,
+      "dormant": false,
       "family": "bramblefist-oakhulk",
       "vip": true
     },
@@ -80885,7 +80885,7 @@
         "extra_strong",
         "magic_resistant"
       ],
-      "dormant": true,
+      "dormant": false,
       "family": "hollow-knight",
       "tier": 2
     },
@@ -81304,7 +81304,7 @@
       "pack": 12003,
       "tier": 2,
       "family": "pyre-chanter-malgath",
-      "dormant": true,
+      "dormant": false,
       "vip": true
     },
     {
@@ -81449,7 +81449,7 @@
         "extra_strong",
         "magic_resistant"
       ],
-      "dormant": true
+      "dormant": false
     },
     {
       "kind": 6,
@@ -81647,7 +81647,7 @@
       "pack": 15001,
       "tier": 2,
       "family": "krag-ironhide",
-      "dormant": true,
+      "dormant": false,
       "vip": true
     },
     {

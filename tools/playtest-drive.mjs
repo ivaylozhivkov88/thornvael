@@ -1086,6 +1086,48 @@ async function main() {
     return null;
   };
 
+  /** Objective row for a zone from the live snapshot (bridge `objectives`). */
+  const objectiveFor = (snap, zoneId) =>
+    (Array.isArray(snap?.objectives) ? snap.objectives : []).find((o) => o.zone === zoneId) ?? null;
+
+  /** Objective already met as the driver can see it: item in the bag, or the marked unit dead. */
+  const objectiveMet = (o) => {
+    if (!o) return null;
+    if (o.kind === 'fetch' || o.kind === 'take') return o.itemHeld === true;
+    return o.unitAlive === false;
+  };
+
+  /**
+   * Deterministic local threat in radius 12: an ordinary foe counts 1, a champion/elite 3, a
+   * Super-Unique or boss 8. Only what the hero can see, so the number matches the fight at hand.
+   */
+  const localThreat = (snap, radius = 12) => {
+    let threat = 0;
+    for (const foe of Array.isArray(snap?.enemies) ? snap.enemies : []) {
+      if (foe.dist > radius) continue;
+      const rank = foe.rank ?? 'normal';
+      threat += rank === 'superUnique' || rank === 'boss' ? 8 : rank === 'champion' || rank === 'elite' ? 3 : 1;
+    }
+    return threat;
+  };
+
+  /**
+   * One strategy for the authored objective, in the owner's priority order:
+   * grab-and-run (nothing in the way: fetch the item, fight nothing), fight-then-take (a fight this
+   * hero wins), retreat-and-return (too hurt to fight, back off first), kite (hurt but potions
+   * left), skip-for-now (cannot be done at this strength).
+   */
+  const chooseStrategy = ({ met, threat, hpRatio, potions }) => {
+    if (met !== false) return null;
+    if (threat === 0) return 'grab-and-run';
+    if (threat <= 12 && (hpRatio >= 0.5 || potions > 0)) return 'fight-then-take';
+    if (hpRatio < 0.4 && threat > 12) return 'retreat-and-return';
+    if (potions > 0) return 'kite';
+    return 'skip-for-now';
+  };
+  /** Last strategy logged per zone, so a steady fight does not spam the event log. */
+  const lastStrategy = new Map();
+
   let travelSince = 0;
   let travelKillsAtStart = 0;
   let travelHoldUntil = 0;
@@ -1288,6 +1330,8 @@ async function main() {
     decision: null,
     target: null,
   };
+  /** Latest snapshot, so the trace/debug can see foes and bags without threading it through. */
+  let liveSnap = null;
   const sampleTrace = async (patch = {}) => {
     Object.assign(traceCtx, patch);
     const now = traceCtx.now;
@@ -1433,10 +1477,27 @@ async function main() {
       log(
         `  dbg zone=${zoneId ?? 'null'} mode=${mode} hero=${hero.x.toFixed(1)},${hero.y.toFixed(1)} hp=${Math.round(hero.hp)}/${Math.round(hero.maxHp)} pot=${hero.potions} gold=${hero.gold} reason=${decision?.reason ?? mode} target=${objective?.label ?? '-'} tags=${[...clearedTags].join(',')}`,
       );
+      const foes = (liveSnap?.enemies ?? []).slice(0, 3);
+      if (foes.length > 0) {
+        log(
+          `  dbg foes ${foes
+            .map((foe) => `${foe.family}:${foe.rank ?? '?'}@${foe.x.toFixed(1)},${foe.y.toFixed(1)} d=${foe.dist}`)
+            .join(' ')}`,
+        );
+      }
+      const bags = (liveSnap?.loot ?? []).slice(0, 4);
+      if (bags.length > 0) {
+        log(
+          `  dbg bags ${bags
+            .map((b) => `@${Math.round(b.x)},${Math.round(b.y)} d=${Number(b.dist).toFixed(1)}`)
+            .join(' ')}`,
+        );
+      }
     }
   };
   while (Date.now() < endAt) {
     const snapshot = await readSnapshot(page);
+    liveSnap = snapshot;
     if (!snapshot?.hero) {
       // A zone door (or a waypoint to another campaign node) reloads the whole
       // page; a fresh 844x650 world can take a minute to build. A page that is
@@ -1978,6 +2039,10 @@ async function main() {
       const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
       const slainHere = stats.killsByZone[zoneId] ?? 0;
       const live = zoneLivingFor === zoneId && typeof zoneLiving === 'number' ? zoneLiving : null;
+      // The authored objective decides a clear now, not the garrison: a fetch zone may be finished
+      // with zero kills and a Super-Unique zone with its named foe dead while the pack lives on.
+      const objectiveNow = objectiveFor(snapshot, zoneId);
+      const objectiveDone = objectiveMet(objectiveNow);
       // One zone must not swallow the whole short run, but a 20-unit authored
       // garrison needs more than six minutes of honest fighting. Scale the cap
       // from the authored count (90 s + 30 s per defender, 3-15 min).
@@ -2001,8 +2066,9 @@ async function main() {
         });
         log(`  ⏭ ${zoneId} left after ${capMin} min with ${live ?? '?'} foes alive`);
       }
-      const locallyCleared =
-        live !== null
+      const locallyCleared = objectiveNow
+        ? objectiveDone === true
+        : live !== null
           ? live === 0
           : garrison > 0 && slainHere >= Math.min(garrison, Math.max(4, Math.ceil(garrison * 0.8)));
       if (!clearedZones.has(zoneId) && locallyCleared) {
@@ -2013,13 +2079,16 @@ async function main() {
         sweepZoneId = null;
         await event(page, 'zone_clear_local', {
           zone: zoneId,
-          detail:
-            live !== null
+          detail: objectiveNow
+            ? `${objectiveNow.kind} objective met after ${slainHere} kills`
+            : live !== null
               ? `${slainHere} kills; no live garrison of group ${zone?.group ?? '?'} left`
               : `${slainHere}/${garrison} of the authored garrison slain`,
         });
         await shoot(page, `zone-clear-${zoneId}`);
-        log(`  ✔ ${zoneId} taken${live !== null ? ' (game garrison empty)' : ''} after ${slainHere} kills`);
+        log(
+          `  ✔ ${zoneId} taken (${objectiveNow ? `${objectiveNow.kind} objective` : 'garrison empty'}) after ${slainHere} kills`,
+        );
         if (completedTag) {
           await event(page, 'zone_group_clear', {
             zone: zoneId,
@@ -2032,8 +2101,65 @@ async function main() {
       if (inTarget) {
         mode = 'clear';
 
+        // The authored objective is the goal, not the whole garrison: one fetch item, one marked
+        // elite, one named Super-Unique or the boss. Pick a strategy, walk the objective down and let
+        // the game's own clear rule fire.
+        const obj = objectiveNow;
+        const met = objectiveDone;
+        const hpNow = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
+        const threat = localThreat(snapshot);
+        const potions = hero.potions ?? 0;
+        const strategy = obj ? chooseStrategy({ met, threat, hpRatio: hpNow, potions }) : null;
+        if (obj && strategy && lastStrategy.get(zoneId) !== strategy) {
+          lastStrategy.set(zoneId, strategy);
+          await event(page, 'objective_strategy', {
+            zone: zoneId,
+            value: threat,
+            detail: `${strategy} — threat ${threat}, hp ${Math.round(hpNow * 100)}%, ${potions} potion(s)`,
+          });
+          log(
+            `  🎯 ${zoneId}: ${strategy} (threat ${threat}, hp ${Math.round(hpNow * 100)}%)` +
+              (obj.unit !== undefined
+                ? ` | unit ${obj.unit} alive=${obj.unitAlive} hp=${obj.unitHp} hidden=${obj.unitHidden}`
+                : ''),
+          );
+        }
+        let objectiveGoal = null;
+        if (obj && met === false) {
+          if (obj.kind === 'fetch' && Number.isFinite(obj.x) && Number.isFinite(obj.y)) {
+            objectiveGoal = { x: obj.x, y: obj.y, label: `objective:${zoneId}` };
+          } else if (Number.isFinite(obj.unitX) && Number.isFinite(obj.unitY)) {
+            objectiveGoal = { x: obj.unitX, y: obj.unitY, label: `objective:${zoneId}` };
+          }
+        }
+        if (objectiveGoal && strategy === 'retreat-and-return') {
+          // Too hurt for the fight at the objective: pull back out of the threat radius first, so
+          // the return is a real reset instead of walking into the same pack at 20% health.
+          const dx = hero.x - objectiveGoal.x;
+          const dy = hero.y - objectiveGoal.y;
+          const len = Math.hypot(dx, dy) || 1;
+          retreatTo = { x: hero.x + (dx / len) * 14, y: hero.y + (dy / len) * 14, label: 'objective-away' };
+          ctx = { retreat: true, retreatTo };
+          mode = 'retreat';
+          objectiveGoal = null;
+        } else if (objectiveGoal && strategy === 'skip-for-now') {
+          // Not doable at this strength in a short run: leave it for later instead of dying here.
+          abandonedZones.add(zoneId);
+          objectiveGoal = null;
+          sweep = [];
+          sweepVisited = new Set();
+          sweepZoneId = null;
+          await event(page, 'objective_skipped', {
+            zone: zoneId,
+            value: threat,
+            detail: `skip-for-now at threat ${threat}, hp ${Math.round(hpNow * 100)}%`,
+          });
+          log(`  ⏭ ${zoneId}: objective skipped for now (threat ${threat})`);
+        }
+        if (objectiveGoal) objective = objectiveGoal;
+
         const sweepZone = zone ?? target.zone;
-        if (sweep.length === 0 || sweepZoneId !== zoneId) {
+        if (!objectiveGoal && (sweep.length === 0 || sweepZoneId !== zoneId)) {
           // Known packs first, then a coarse grid for respawned stragglers.
           // Design C: only the zone's authored garrison gates the clear, and
           // those are exactly the static anchors. Live centroids include the
@@ -2075,7 +2201,9 @@ async function main() {
           if (point.priority && foesNear(point, 8)) continue;
           sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
         }
-        if (!nearest || nearest.dist > 16) {
+        if (objectiveGoal) {
+          // The authored objective owns the goal: no grid sweep on top of it.
+        } else if (!nearest || nearest.dist > 16) {
           const point = nextSweepPoint(sweep, hero, sweepVisited);
           if (point) {
             objective = { ...point };
