@@ -92,6 +92,18 @@ for (const f of files.filter((x) => /\.(html|css|ts|webmanifest)$/.test(x))) {
 }
 
 errors.push(...checkAtlasFiles());
+
+// REPO-06: every tracked tool script must parse. A tool that throws a ReferenceError
+// halfway through a 45-minute playtest looks exactly like a game regression (run 7's
+// undeclared `blindTicks`), so syntax is checked before anything measures with it.
+for (const f of files.filter((x) => x.startsWith('tools/') && /\.(mjs|js)$/.test(x))) {
+  try {
+    execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' });
+  } catch (e) {
+    fail(`${f}: does not parse (${String(e.stderr || e.message).split('\n')[0].trim()})`);
+  }
+}
+
 if (errors.length) {
   console.error('Repo check FAILED:\n' + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);
