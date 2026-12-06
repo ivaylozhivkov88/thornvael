@@ -164,6 +164,7 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - [ ] Open: Marlow/Edda/Dunstan portraits, 16-dir villager unit art (Blender off-limits), doll layers for new items, voice clips for new NPC lines, hi-res Vaelen portraits.
 
 ## Входящи задачи
+- [ ] 2026-12-06 · Шлемове по tier (`.planning/MASTER-QUEUE.md` RB-09) — стъпка 1 готова в клон `helmet-models`: `tools/gen-helmets.py` строи 3 процедурни шлема (kettle / great / horned) върху `mixamorig:Head`; остава стъпка 2 — слой в атласа + `artbudget` + избор на форма по item · висок
 - [ ] 2026-12-05 · **Единна опашка** за всички планове → `.planning/MASTER-QUEUE.md` (блокери → Акт I → останалото); изпълнява се оттам, старите планове са само детайл · висок
 - [ ] 2026-12-05 · Run 5: ботът зацикли в `travel` след 13-ата мин (0 нови зони, 0 куеста) — U-01/U-02 в `MASTER-QUEUE.md` · висок
 - [ ] 2026-12-02 · Rendering upgrade (.planning/RENDER-UPGRADE-PLAN.md): стъпка 1 (vignette + гладък fog) готова в render.ts; следват 2 сенки/AO, 3 преходи, 4 декали+клътър, 5 Y-sort (high/medium) · висок
