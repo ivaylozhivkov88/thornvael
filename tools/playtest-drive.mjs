@@ -939,6 +939,17 @@ async function main() {
   let lastHubTripAt = 0;
 
   const questBlocked = new Set();
+  /**
+   * A turn-in the NPC will not take is not a broken quest: the work is simply
+   * not done yet. Probe 14 believed sq49 was ready after 7 of its 12 hounds
+   * (the accept baseline landed before the first kill batch), banned the quest,
+   * and never came back after the willows supplied the rest. Remember the
+   * family tally at the attempt and only offer that turn-in again after another
+   * kill; a genuinely broken giver is still reported once per stall budget.
+   */
+  const turninDeferred = new Map();
+  const killsGrewSince = (snapshot) =>
+    Object.entries(stats.killsByFamily).some(([family, n]) => n > (snapshot[family] ?? 0));
 
   let sweep = [];
   let sweepVisited = new Set();
@@ -1008,8 +1019,8 @@ async function main() {
       killsSince: killsSinceAccept(quest.id),
     }));
   /** Accept and turn-in jobs the hub NPCs are waiting for right now. */
-  const questJobs = () =>
-    questPlan({
+  const questJobs = () => {
+    const jobs = questPlan({
       quests: questsSinceAccept().filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
       npcs: townNpcs,
       accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
@@ -1017,6 +1028,17 @@ async function main() {
       kills: stats.killsByFamily,
       unlocked: new Set(act1Nodes.map((node) => node.id).filter((id) => clearedTags.has(nodeTag(id)))),
     });
+    return jobs.filter((job) => {
+      if (job.kind !== 'turnin') return true;
+      const seen = turninDeferred.get(job.questId);
+      if (seen === undefined) return true;
+      // The NPC refused once at this tally; walking back without another kill
+      // would repeat the same wasted visit.
+      if (!killsGrewSince(seen)) return false;
+      turninDeferred.delete(job.questId);
+      return true;
+    });
+  };
 
   /**
    * Concrete zone to work on, plus the route from where the hero stands.
@@ -1542,13 +1564,30 @@ async function main() {
             }
             townJobTries += 1;
             if (townJobTries > 14) {
-              questBlocked.add(job.questId);
-              await event(page, `quest_blocked:${job.questId}`, {
-                detail: `no dialogue progress with ${job.name}`,
-                zone: 'town',
-                quest: job.questId,
-              });
-              log(`  ⚠ quest blocked: ${job.questId}`);
+              if (job.kind === 'turnin') {
+                // Not accepted, but not a dead quest either: log what the NPC
+                // actually said and come back only once more work is done.
+                turninDeferred.set(job.questId, { ...stats.killsByFamily });
+                const said = await page
+                  .locator('#panel-body')
+                  .innerText({ timeout: 800 })
+                  .then((text) => text.replace(/\s+/g, ' ').trim().slice(0, 160))
+                  .catch(() => '');
+                await event(page, `turnin_deferred:${job.questId}`, {
+                  detail: said || `no dialogue progress with ${job.name}`,
+                  zone: 'town',
+                  quest: job.questId,
+                });
+                log(`  ⏳ turn-in deferred: ${job.questId} (${said || 'no panel text'})`);
+              } else {
+                questBlocked.add(job.questId);
+                await event(page, `quest_blocked:${job.questId}`, {
+                  detail: `no dialogue progress with ${job.name}`,
+                  zone: 'town',
+                  quest: job.questId,
+                });
+                log(`  ⚠ quest blocked: ${job.questId}`);
+              }
               townJob = null;
               townJobTries = 0;
             }

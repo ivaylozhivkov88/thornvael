@@ -231,3 +231,66 @@ live record at that node"). Commit `853d353`.
 - `npm run typecheck`, `node tools/check-repo.mjs` — clean.
 - Biome lint on touched files: no new warnings (8 pre-existing
   `useOptionalChain` warnings on untouched lines).
+
+## 6f. Probe 14 (15 min): the run that proved the loop
+
+Same dist as the A-06 proof (`853d353`), driver at `b35fa3d`. Numbers:
+
+| Metric | Value |
+| --- | --- |
+| Zones cleared | 1/11 (`m01`) — `m01-outskirts` secured at 3:04 |
+| Zones visited | 3 (`m01-outskirts`, `town`, `m01-willows`) |
+| Kills | 85 (outskirts 30, willows 55), 0 deaths |
+| Quests | 3 accepted, 1 completed (`sq59`), offers `sq49`, `sq59` |
+| Boss packs awake | `6201`, `6202` (both optional, phase-in worked) |
+| Zone seconds | outskirts 275, town 166, willows 460 |
+| Level / gold | 5 / 2140, ending `time` |
+
+`m01-outskirts` cleared only on the second pass. The first pass killed the
+scattered ambience at the west edge; after the sweep-priority fix the bot walked
+the authored anchors by the willows gate and the game fired `zone_clear`.
+
+The town still reported a stuck turn-in, but for the right reason: `sq49` needs
+twelve briar hounds **after** the accept, and at 3:04 the game was at 7/12. The
+driver's own tally said ready, so it spent 15 interacts on a repeat task panel
+and then banned the quest forever. The fix is in the driver, not the game:
+a refused turn-in is deferred until another kill lands (`turninDeferred`), the
+refusal records the panel's own task text (`turnin_deferred:<quest>` event), and
+the quest is retried on the next visit instead of being dropped. The game's
+`steppedQuests` itself is covered by an isolated twelve-kill turn-in check that
+completes `sq49`, so no product change was needed.
+
+## 6f2. Run 15 (20 min): the deferral is real, the pace is the wall
+
+With the deferral in place the same 20-minute run completed **both** early
+quests (`sq59`, `sq49`) - the first run to finish `sq49` - but cleared no zone:
+
+| Metric | Value |
+| --- | --- |
+| Zones cleared | 0/11; `m01-outskirts` left at its 4-minute cap with 3 garrison units alive |
+| Zones visited | 3 |
+| Kills | 20 (all `briar-hound`), 0 deaths |
+| Quests | 2 accepted, 2 completed (`sq59`, `sq49`) |
+| Boss packs awake | `6201`, `6202` |
+| Zone seconds | outskirts 225, town 174, willows 17 |
+| Ending | `page_unresponsive` (the 20-minute budget expired during a door reload) |
+
+Two things dominate a 20-minute budget: the town loop (2.9 min for turn-ins and
+offers) and the per-zone fight length (outskirts 225 s for 20 kills). Design C
+counts all 11 m01 zones, so `m02` needs roughly an hour of honest combat at this
+pace - it is not a 20-minute target. The bot also left `m01-outskirts` at the
+cap with three live garrison units, the same west-edge pack probe 13 dropped as
+unreachable; that is the next driver-tuning item, not a game defect (probe 14
+killed the same pack on its second visit and the game fired `zone_clear`).
+
+
+## 6g. What Act I still needs for m03…m11
+
+A-06 (m02 → m03 walkable, gated, reciprocal arrival) is proven live. The
+remaining Act I work is content scale, not boot: the campaign is 11 mission
+nodes, and the bot's 15-minute budget only reaches the second zone. Per-node
+plays require (a) the node's briefing pages to be dismissed (driver does now),
+(b) the outgoing door to unlock only after the node's mission completes, and
+(c) each node's garrison to be reachable from its arrival door. The last is
+unverified for m03…m11 - only m01's 17 zones have been walked.
+
