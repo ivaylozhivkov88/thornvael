@@ -169,3 +169,31 @@ $b = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 node tools/pack-atlas.mjs --in tools/.render/hero-warrior-mixamo --unit hero-warrior-mixamo --neutralize-team --no-head-guard
 node tools/art-sheet.mjs
 ```
+
+## 11. Paladin pass (2026-12-06)
+
+The shipped atlas is now rendered from **Paladin J Nordstrom** instead of *Knight D Pelegrini*
+(907a189). Two pipeline fixes came out of it:
+
+- **Bone namespace.** nim-v2 clips key `mixamorig2:` while the character rigs use
+  `mixamorig:`, so ind_action() bound the action to a rig with no matching channels and
+  every clip rendered as a T-pose. etarget_action_bones() re-points each f-curve by the name
+  after the last colon, only when the match is unambiguous (520 channels per clip).
+- **Palette luminance.** The palette pass maps a masked pixel to `max(r,g,b) x tint`, so the
+  first pass (mean 60 vs 118 for the shipped knight) collapsed into a flat silhouette.
+  Final lighting: `--sun 9 --rim 5 --ambient 0.9 --exposure 0.3` (mean 74.5).
+  Metallic was left as authored: lowering it did not move the palette result.
+
+Reproduce:
+
+```powershell
+& <blender> -b -P tools/render-mixamo.py -- `
+  --character "D:\thornvael-assets\mixamo\characters\paladin\Paladin J Nordstrom.fbx" `
+  --anims "stand=...\idle\Idle.fbx,walk=...\walk\Walking.fbx,attack=...\attack\Sword And Shield Slash.fbx,cast=...\cast\Standing 2H Magic Attack 04.fbx,hurt=...\hurt\Standing React Small From Front 02.fbx,die=...\die\Falling Back Death.fbx" `
+  --weapon "sword=...\Warrior_Sword.fbx|mixamorig:RightHand|0.26|stand,walk,attack,hurt,die|-0.2,-0.48,-0.85" `
+  --weapon "staff=...\Wizard_Staff.fbx|mixamorig:RightHand|0.62|cast|0,-0.12,0.99" `
+  --out tools/.render/hero-warrior-mixamo --cell 96 --scale 2 --dirs 16 --frames "attack=1,8,38,46" `
+  --samples 20 --sun 9 --rim 5 --ambient 0.9 --exposure 0.3 --unit hero-warrior-mixamo
+node tools/pack-atlas.mjs --in tools/.render/hero-warrior-mixamo --unit hero-warrior-mixamo --neutralize-team --no-head-guard
+node tools/art-sheet.mjs --out $env:TEMP\paladin-sheet
+```
