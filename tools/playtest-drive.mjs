@@ -48,6 +48,8 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const HERO_NAME = 'Botrick';
+/** Optional m01 boss packs: separate groups that phase in on zone entry. */
+const BOSS_GROUPS = [6201, 6202, 6203, 6204];
 
 function parseArgs(argv) {
   const out = {
@@ -213,6 +215,10 @@ for (const unit of world.units ?? []) {
   if (unit.team === 0) continue;
   const zone = zoneAt(zoneList, unit);
   if (!zone) continue;
+  // Only the zone's own garrison. Another group sharing the box (a boss pack, a
+  // foreign patrol) is optional and used to lure the bot to a fight the clear
+  // does not need.
+  if (zone.group && unit.group !== zone.group) continue;
   const list = packAnchors.get(zone.id) ?? [];
   list.push({ x: unit.x + 0.5, y: unit.y + 0.5 });
   packAnchors.set(zone.id, list);
@@ -325,7 +331,7 @@ function readProbe(page, radius = 28) {
  * mistaken for a cleared zone. Falls back to null on an older build.
  */
 function readZonePopulation(page, zoneId, group) {
-  if (!zoneId) return null;
+  if (!zoneId && !group) return null;
   return withTimeout(
     page
       .evaluate(
@@ -818,6 +824,8 @@ async function main() {
   };
   const clearedTags = new Set();
   const clearedZones = new Set();
+  /** Boss pack groups seen alive on the field (phase-in fired). */
+  const bossGroupsSeen = new Set();
   /** Zones left unfinished at the per-zone time cap: skip them without tagging. */
   const abandonedZones = new Set();
   /** Time spent per zone (town trips do not reset the clock). */
@@ -1063,6 +1071,16 @@ async function main() {
         zoneLiving = living;
         zoneLivingFor = zoneId;
         traceFoes.push(living);
+        // Boss packs are separate optional groups (6201-6204). A living unit of
+        // one means the phase-in trigger fired and the pack is on the field, even
+        // if the bot never picks a fight with it.
+        for (const g of BOSS_GROUPS) {
+          const boss = await readZonePopulation(page, null, g);
+          if (boss && Number(boss.living) > 0) {
+            bossGroupsSeen.add(g);
+            if (args.debug) log(`  boss pack ${g} awake: ${boss.living} living, ${boss.hidden} dormant`);
+          }
+        }
         if (args.debug) {
           log(
             `  zone-foes ${zoneId} group=${zoneGroup} living=${living} shownNear=${shownNear.length} hiddenNear=${hiddenNear.length} garrison=${pop?.total ?? '?'} dormantInZone=${pop?.hidden ?? '?'}`,
@@ -1556,13 +1574,14 @@ async function main() {
       const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
       const slainHere = stats.killsByZone[zoneId] ?? 0;
       const live = zoneLivingFor === zoneId && typeof zoneLiving === 'number' ? zoneLiving : null;
-      // Spend at most six minutes in one zone. A short run must still see the
-      // next zone and the town loop, so an unfinished zone is skipped (and
-      // reported) rather than swallowing the whole budget.
+      // One zone must not swallow the whole short run, but a 20-unit authored
+      // garrison needs more than six minutes of honest fighting. Scale the cap
+      // from the authored count (90 s + 30 s per defender, 3-15 min).
+      const zoneCapMs = Math.min(15 * 60_000, Math.max(3 * 60_000, 90_000 + 30_000 * garrison));
       if (
         !clearedZones.has(zoneId) &&
         !abandonedZones.has(zoneId) &&
-        (zoneMsByZone.get(zoneId) ?? 0) > 6 * 60_000 &&
+        (zoneMsByZone.get(zoneId) ?? 0) > zoneCapMs &&
         live !== 0
       ) {
         abandonedZones.add(zoneId);
@@ -1570,12 +1589,13 @@ async function main() {
         sweep = [];
         sweepVisited = new Set();
         sweepZoneId = null;
+        const capMin = Math.round(zoneCapMs / 60_000);
         await event(page, 'zone_incomplete', {
           zone: zoneId,
           value: live,
-          detail: `${slainHere} kills; ${live ?? '?'} live foes left at the 6-minute cap`,
+          detail: `${slainHere} kills; ${live ?? '?'} live foes left at the ${capMin}-minute cap`,
         });
-        log(`  ⏭ ${zoneId} left after 6 min with ${live ?? '?'} foes alive`);
+        log(`  ⏭ ${zoneId} left after ${capMin} min with ${live ?? '?'} foes alive`);
       }
       const locallyCleared =
         live !== null
@@ -1815,11 +1835,18 @@ async function main() {
     const inFight = snapshot.enemies.some((foe) => foe.dist <= 12);
     // A sweep point behind water or a cliff never moves the hero: waiting the
     // full 45 s stall on each one burned 24 minutes in the ford (run 7). Drop
-    // it after 18 s without getting 1.5 tiles closer and try the next point.
+    // it after 12 s without getting 1.5 tiles closer and try the next point.
+    // Drop its neighbours too: one strip of water used to cost 18 s per point
+    // (run 10: 43 drops, 13 minutes).
     const sweepGoal = typeof goal?.label === 'string' && /^(?:sweep|pack):/.test(goal.label);
-    if (!inFight && sweepGoal && now - goalSince > 18_000) {
+    if (!inFight && sweepGoal && now - goalSince > 12_000) {
       if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
         sweepVisited.add(`${objective.x.toFixed(1)},${objective.y.toFixed(1)}`);
+        for (const point of sweep) {
+          if (Math.hypot(point.x - objective.x, point.y - objective.y) <= 6) {
+            sweepVisited.add(`${point.x.toFixed(1)},${point.y.toFixed(1)}`);
+          }
+        }
       }
       await event(page, 'sweep_unreachable', {
         zone: zoneId ?? undefined,
@@ -2062,6 +2089,11 @@ async function main() {
   }
 
   await setKeys({});
+  // Flush the clock of the zone the run ended in; the per-zone map is otherwise
+  // only written when the hero leaves a zone.
+  if (zoneClockId) {
+    zoneMsByZone.set(zoneClockId, (zoneMsByZone.get(zoneClockId) ?? 0) + (Date.now() - zoneClockAt));
+  }
   const exported = await readEvents(page);
   try {
     JSON.parse(exported);
@@ -2097,6 +2129,10 @@ async function main() {
         spellsCast: stats.spellsCast,
         manaDrinks: stats.manaDrinks,
         bossAttempts: stats.bossAttempts,
+        bossGroupsSeen: [...bossGroupsSeen],
+        zoneSeconds: Object.fromEntries(
+          [...zoneMsByZone].map(([id, ms]) => [id, Math.round(ms / 1000)]),
+        ),
         level: stats.level,
         gold: stats.gold,
         ending: stats.ending ?? 'time',
@@ -2118,6 +2154,11 @@ async function main() {
   );
   console.log(
     `Quests: ${stats.questsAccepted.size} accepted, ${stats.questsCompleted.size} completed | kills: ${stats.kills} | deaths: ${stats.deaths} | stalls: ${stats.stalls} | boss starts: ${stats.bossAttempts}`,
+  );
+  console.log(
+    `Boss packs awake: ${[...bossGroupsSeen].join(', ') || 'none'} | zone time: ${[...zoneMsByZone]
+      .map(([id, ms]) => `${id} ${Math.round(ms / 6000) / 10}min`)
+      .join(', ') || 'none'}`,
   );
   console.log(`Level ${stats.level}, gold ${stats.gold}`);
   console.log(`Wrote ${join(args.out, 'events.json')} and run.json (+${shootIndex} screenshots)`);
