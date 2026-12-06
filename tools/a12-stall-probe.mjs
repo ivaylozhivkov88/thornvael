@@ -17,7 +17,8 @@ import { chromium } from 'playwright';
 const args = new Map();
 for (let i = 2; i < process.argv.length; i++) {
   const a = process.argv[i];
-  if (a.startsWith('--')) args.set(a.slice(2), process.argv[i + 1]?.startsWith('--') ? true : process.argv[++i] ?? true);
+  if (a.startsWith('--'))
+    args.set(a.slice(2), process.argv[i + 1]?.startsWith('--') ? true : (process.argv[++i] ?? true));
 }
 const minutes = Number(args.get('minutes') ?? 4);
 const url = String(args.get('url') ?? process.env.A12_URL ?? 'http://127.0.0.1:5199/thornvael/?battle&playtest=1');
@@ -75,7 +76,8 @@ const INIT = (cfg) => {
   const wrapCtor = (name) => {
     const C = window[name];
     if (!C) return;
-    const { createProgram, linkProgram, getProgramParameter, getExtension, compileShader, texImage2D, useProgram } = C.prototype;
+    const { createProgram, linkProgram, getProgramParameter, getExtension, compileShader, texImage2D, useProgram } =
+      C.prototype;
     C.prototype.createProgram = function () {
       const p = createProgram.call(this);
       const stack = (new Error().stack || '').split('\n').slice(2, 6).join(' | ');
@@ -160,7 +162,10 @@ function summarizeProfile(profile) {
     const key = `${name} @ ${url.split('/').pop()}`;
     self.set(key, (self.get(key) ?? 0) + (dt[i] ?? 0) / 1000);
   }
-  return [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([fn, ms]) => ({ fn, ms: Math.round(ms) }));
+  return [...self.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 25)
+    .map(([fn, ms]) => ({ fn, ms: Math.round(ms) }));
 }
 
 const browser = await chromium.launch({
@@ -173,10 +178,12 @@ await page.addInitScript(INIT, { quality });
 const renderErrors = [];
 page.on('console', (m) => {
   const text = m.text();
-  if (text.includes('[a12]') || text.includes('[quality]')) console.log(`[console ${Math.round(Date.now() - t0)}] ${text}`);
-  // A GPU-process reset makes Pixi fail shader compilation; those runs are not
-  // comparable (software fallback draws nothing), so flag them for a retry.
-  if (/Could not initialize shader|context may be lost|WebGL context lost/i.test(text)) renderErrors.push(text.slice(0, 160));
+  if (text.includes('[a12]') || text.includes('[quality]'))
+    console.log(`[console ${Math.round(Date.now() - t0)}] ${text}`);
+  // A GPU-process reset makes Pixi fail shader compilation, and a failed atlas
+  // fetch changes the load profile; those runs are not comparable, so flag them.
+  if (/Could not initialize shader|context may be lost|WebGL context lost|Core atlas fallback/i.test(text))
+    renderErrors.push(text.slice(0, 160));
 });
 const cdp = await page.context().newCDPSession(page);
 await cdp.send('Profiler.enable');
