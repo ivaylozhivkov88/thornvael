@@ -152,7 +152,11 @@ export function initMobileHud(opts: MobileHudOptions): () => void {
   let wasCompact = false;
 
   const apply = (): void => {
-    const compact = mql.matches;
+    // `(pointer: coarse)` alone is not proof of a phone: headless Chromium (CI, Playwright)
+    // reports a coarse pointer while having no touch points, which collapsed the desktop HUD
+    // at 900x450 and hid `.squad-member.is-hero` behind `hidden`. Real phones report touch.
+    const touch = (navigator.maxTouchPoints ?? 0) > 0;
+    const compact = mql.matches && touch;
     body.classList.toggle('hud-compact', compact);
     if (compact === wasCompact) return;
     if (!compact) closeGrid();
