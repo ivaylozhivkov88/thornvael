@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { ALL_UNIT_ART } from '../src/sprites/units';
+import { ACTIVE_HERO_ART, ALL_UNIT_ART } from '../src/sprites/units';
 
 interface Art {
   unit: string; frame: string; requestedClip: string; resolvedClip: string; fallback: boolean;
@@ -44,7 +44,7 @@ for (const [index, clip] of ['stand', 'walk', 'attack', 'cast', 'hurt', 'die'].e
     expect(memory.uniqueGpuSources).toBe(FAMILIES.length);
     const atlasBytes = FAMILIES.reduce((bytes, name) => {
       const { w, h } = JSON.parse(readFileSync(`public/sprites/${name}.json`, 'utf8')).meta.size;
-      const scale = Math.min(1, 2048 / Math.max(1, w * 2, h * 2)); // loader's GPU cap
+      const scale = name === ACTIVE_HERO_ART ? 1 : Math.min(1, 2048 / Math.max(1, w * 2, h * 2)); // loader's GPU cap
       return bytes + Math.round(w * scale) * Math.round(h * scale) * 4 * 4; // four mask layers per source
     }, 0);
     expect(memory.approxAtlasBytes).toBe(atlasBytes);

@@ -6,6 +6,17 @@ const CLIPS = ['stand', 'walk', 'attack', 'cast', 'hurt', 'die'] as const;
 const COUNTS = [4, 8, 4, 4, 2, 4];
 const PERIODS = [10, 3, 2, 2, 3, 3];
 
+/** A preview atlas can outlive the renderer's VRAM entry: the LRU manager destroys
+ *  sources the simulation does not draw, but the preview still shows them. During
+ *  `destroy` the canvas is still intact, so swap in a fresh source synchronously;
+ *  if the CPU backing is already gone, show a 1x1 stand-in and reload from the
+ *  sprite URLs in the background. */
+function resurrect(atlas: UnitAtlas): void {
+  if (atlas.rebindFromCanvas()) return;
+  atlas.adoptBlankSource();
+  void atlas.reacquireSource().catch(() => {});
+}
+
 /** Opt-in art inspection inside the game (?art=1). Uses the actual shared GPU
  * sources and UnitSprite path. Changes presentation only, never simulation state.
  */
@@ -24,6 +35,10 @@ export class ArtPreview {
     this.units = atlases.map((atlas, i) => {
       const unit = new UnitSprite(atlas);
       unit.position.set(50 + i * 100, 150); unit.scale.set(1.6);
+      // The VRAM manager evicts atlases the game does not draw. The preview does
+      // draw them, so keep it alive across an eviction instead of binding a source
+      // whose style/resource were already released.
+      atlas.source.source.on('destroy', () => resurrect(atlas));
       this.layer.addChild(unit);
       return unit;
     });
