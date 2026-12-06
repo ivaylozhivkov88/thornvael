@@ -360,8 +360,8 @@ async function main() {
     <div class="uniques" id="uniques"></div>
     <p class="note">
       Only uniques at or below the selected enemy's tier can drop. Tier parity
-      (monster level = item level) is assumed for the odds above; item tier shifts the
-      divisor upward as the table's classic item-level term does.
+      (monster level = item level) is assumed for the odds above; a higher monster level than the
+      item level lowers the divisor and improves the odds.
     </p>
   </section>
 </main>
