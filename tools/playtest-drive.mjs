@@ -419,22 +419,18 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
   return true;
 }
 /**
- * The Act I briefing is a Warden Hale dialogue modal over the live world: the
- * hero exists behind it, so the boot ladder's `snap.hero` check can return
- * before the overlay renders, and after that every interact (quest givers,
- * doors that need a click) is swallowed by it. It is a *scene*, so its button
- * reads "Next" on every page but the very last ("Begin the mission") - keying
- * on that label left the overlay up for the whole run after a door reload
- * (run 12). Detect the speaker instead, and click the modal's own continue
- * button; quest dialogues belong to the talk loop.
+ * Opening narration is a gothic dialogue overlay over the live world: the hero
+ * exists behind it, so the boot ladder's `snap.hero` check can return before it
+ * renders, and after that every interact (quest givers, doors) is swallowed.
+ * The Act I opening is a *cutscene*: Warden Hale's briefing, then the narrator
+ * and half the town (run 12 got stuck on the narrator page because only the
+ * "begin the mission" label was matched). Any such page is pure text with a
+ * single continue button - choices use the quest panel, so leave those alone.
  */
 async function dismissBriefing(page) {
   const overlay = page.locator('.gothic-dialogue-overlay:visible').first();
   if (!(await overlay.count().catch(() => 0))) return false;
-  const speaker = ((await overlay.locator('.speaker-name').first().textContent().catch(() => '')) ?? '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!/warden hale/i.test(speaker)) return false;
+  if (await overlay.locator('button.commander-choice-btn:visible').count().catch(() => 0)) return false;
   const next = overlay.locator('button.gothic-continue-btn:visible').first();
   if (!(await next.count().catch(() => 0))) return false;
   // One click finishes the typewriter, the next turns the page; the caller
@@ -929,6 +925,9 @@ async function main() {
   let mercTries = 0;
   let lastTradeAt = 0;
   let lastLootAt = 0;
+  /** Bag key -> failed pickup count; bags that never vanish are abandoned. */
+  const bagTries = new Map();
+  const skippedBags = new Set();
   const caps = { skills: false, spells: false, hire: false, buy: false, sell: false };
   Object.assign(caps, await readCapabilities(page));
 
@@ -962,6 +961,19 @@ async function main() {
     if (sig === lastKeys) return;
     lastKeys = sig;
     await act(page, keys);
+  };
+
+  /**
+   * Interact is edge-triggered in the game (the latch needs to see the bit drop
+   * for one tick), but `setKeys` de-dupes identical frames, so a held interact
+   * fired exactly once. Release for a tick, then press: accepts, turn-ins and
+   * dialogue pages then advance steadily (probe 13: every town quest blocked).
+   */
+  const pressInteract = async (keys) => {
+    await act(page, {});
+    lastKeys = '';
+    await sleep(140);
+    await setKeys({ ...keys, interact: true });
   };
 
   const questNeeds = () =>
@@ -1546,7 +1558,7 @@ async function main() {
               drinkAt = now;
               await page.keyboard.press('1').catch(() => {});
             }
-            await setKeys({ ...result.keys, interact: true });
+            await pressInteract(result.keys);
             // A persistent talk loop never reaches the tail trace block: take
             // the sample here so a stalled town job is still recorded (D7).
             await sampleTrace({ now, hero, zoneId, mode, objective, target });
@@ -1640,7 +1652,7 @@ async function main() {
       // One zone must not swallow the whole short run, but a 20-unit authored
       // garrison needs more than six minutes of honest fighting. Scale the cap
       // from the authored count (90 s + 30 s per defender, 3-15 min).
-      const zoneCapMs = Math.min(15 * 60_000, Math.max(3 * 60_000, 90_000 + 30_000 * garrison));
+      const zoneCapMs = Math.min(15 * 60_000, Math.max(4 * 60_000, 90_000 + 30_000 * garrison));
       if (
         !clearedZones.has(zoneId) &&
         !abandonedZones.has(zoneId) &&
@@ -1694,10 +1706,16 @@ async function main() {
         const sweepZone = zone ?? target.zone;
         if (sweep.length === 0 || sweepZoneId !== zoneId) {
           // Known packs first, then a coarse grid for respawned stragglers.
-          // Live centroids measured from the probe are added as pack points
-          // too, so a grid square is never the only chance of meeting a pack.
-          const live = livePacks.filter((pack) => pack.zone === zoneId);
-          sweep = zoneSweep(sweepZone, packAnchors.get(zoneId) ?? [], 20, live);
+          // Design C: only the zone's authored garrison gates the clear, and
+          // those are exactly the static anchors. Live centroids include the
+          // scattered ambience, which is optional - injecting it as priority
+          // sent the bot 120 tiles away from the camp it had to clear (probe 13:
+          // 3 min of briar-hounds at the zone's west edge while the garrison
+          // stood by the willows gate). Live packs are used only in a zone with
+          // no authored anchors at all.
+          const anchors = packAnchors.get(zoneId) ?? [];
+          const live = anchors.length ? [] : livePacks.filter((pack) => pack.zone === zoneId);
+          sweep = zoneSweep(sweepZone, anchors, 20, live);
           sweepVisited = new Set();
           sweepZoneId = zoneId;
           sweepPass = 0;
@@ -1706,9 +1724,10 @@ async function main() {
             const packs = sweep.filter((point) => point.priority).length;
             log(`  dbg sweep ${zoneId}: ${packs} pack(s), ${sweep.length} points, ${live.length} live pack(s)`);
           }
-        } else {
+        } else if ((packAnchors.get(zoneId) ?? []).length === 0) {
           // A pack surfaced by the probe since the sweep was built: walk it
-          // down now rather than after the rest of the grid.
+          // down now rather than after the rest of the grid. Skipped for an
+          // authored zone, where the static anchors already cover the garrison.
           const added = mergeLivePacks(sweep, zoneId, livePacks);
           if (added && args.debug) {
             log(`  dbg sweep ${zoneId}: +${added} live pack(s)`);
@@ -1737,8 +1756,9 @@ async function main() {
             // middle of the squares the first pass only skirted.
             sweepPass += 1;
             const firstCount = sweep.length;
-            const live = livePacks.filter((pack) => pack.zone === zoneId);
-            sweep = zoneSweep(sweepZone, packAnchors.get(zoneId) ?? [], 20, live, 10);
+            const anchors = packAnchors.get(zoneId) ?? [];
+            const live = anchors.length ? [] : livePacks.filter((pack) => pack.zone === zoneId);
+            sweep = zoneSweep(sweepZone, anchors, 20, live, 10);
             sweepVisited = new Set();
             await event(page, 'sweep_exhausted', {
               zone: zoneId,
@@ -1984,14 +2004,27 @@ async function main() {
     // While travelling, only a bag right on the road is worth a detour: chasing
     // one far behind turned a marsh crossing into a two-minute back-and-forth
     // (probe 10: hero paced 318,100 between a bag and the ford gate).
-    const bag = Array.isArray(snapshot.loot) && snapshot.loot.length > 0 ? snapshot.loot[0] : null;
+    const bagList = Array.isArray(snapshot.loot) ? snapshot.loot : [];
+    const bagKeyOf = (b) => `${Math.round(b.x)},${Math.round(b.y)}`;
+    const bag = bagList.find((b) => !skippedBags.has(bagKeyOf(b))) ?? null;
     const foeOnTop = Array.isArray(snapshot.enemies) ? snapshot.enemies.some((e) => e.dist <= 6) : false;
-    const bagOndetour = !bag || mode !== 'travel' || bag.dist <= 6;
+    // A bag lying behind a wall never disappears: the hero shuffles onto it,
+    // the pickup order does nothing, and the same bag yanks it back off the
+    // road for the rest of the zone (probe 13: 2 min at 73,36). Give up on a
+    // bag after a few failed pickups and walk on.
+    const bagOndetour = !bag || mode !== 'travel' || bag.dist <= 2.5;
     if (bag && zoneId !== 'town' && !foeOnTop && bagOndetour) {
       if (bag.dist <= 1.6) {
         if (now - lastLootAt > 900) {
           lastLootAt = now;
-          await action(page, 'pickupLoot', [8]);
+          await action(page, 'pickupLoot', [4]);
+          const key = bagKeyOf(bag);
+          const tries = (bagTries.get(key) ?? 0) + 1;
+          bagTries.set(key, tries);
+          if (tries >= 4) {
+            skippedBags.add(key);
+            if (args.debug) log(`  dbg skip loot ${key} after ${tries} pickups`);
+          }
         }
       } else {
         objective = { x: bag.x, y: bag.y, label: 'loot' };
@@ -2017,7 +2050,7 @@ async function main() {
     };
     const decision = decide({ ...view, objective }, kitCtx);
     if (decision.reason === 'prompt') {
-      await setKeys(decision.keys);
+      await pressInteract(decision.keys);
       await sampleTrace({ now, hero, zoneId, mode, intent, objective, decision, target });
       await sleep(300);
       continue;

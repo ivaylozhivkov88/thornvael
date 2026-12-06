@@ -96,17 +96,135 @@ arrival point, so a door arrival cannot bounce straight back.
 Tests: `tests/act1-world-exits.test.ts`, and the existing `d2-loop` exit test
 still passes for maps without zones.
 
+### 5b. The empty `exits: []` shadow (found live)
 
+`act1-world.map.json` ships `"exits": []` because its roads are authored as zone
+doors. `main.ts` read `doc.exits ?? ensureConnectedWorldExits(...)`, and an empty
+array is not nullish, so the map-level exit list was always empty and the door
+exits never existed. `activeWorldExits` (`src/connected-world.ts`) treats an
+empty authored list as unauthored; `main.ts` calls it. Commit `1703645`.
+
+Live proof (`tools/verify-m02-m03.mjs`, port 5221, fresh `dist`):
+
+| Seeded m02 state | Walk to door (270,424) | Result |
+| --- | --- | --- |
+| m02 not completed | reached, min distance 0 | toast "Complete the current mission to unlock Nightfall at Ravenwatch."; stays on `campaign=m02` (`gated: true`) |
+| m02 completed | reached, min distance 2 | "Travelling to adjacent zone: Road to Nightfall at Ravenwatch"; URL becomes `campaign=m03-nightfall-at-ravenwatch&spawnX=259&spawnY=424` (`navigatedToM03: true`) |
+
+So A-06 is closed: m02 has a walkable forward exit, it gates on progress, and the
+arrival lands on m03's reciprocal door.
+
+## 5c. Run 8 (10 min, earlier baseline)
 
 - Quests: **3 accepted, 2 completed** (was 0/0/0); `sq49` and `sq59` offered,
   accepted and turned in; `sq65` accepted. Hub trips work.
 - Boss packs: phase-in triggers fired, but the bot never attacked a boss
   (`boss starts: 0`) — optional content, and it prioritised quests/zones.
-- Zones: `m01-outskirts` reached 21 kills of ~67 living own-group foes in the
-  time spent there; 0 game `zone_clear`. Not a logic failure — short run, real
-  garrison, driver used to give up at 3. Fixed in `25948f2`.
+- Zones: `m01-outskirts` reached 21 kills of ~67 living own-group foes; 0 game
+  `zone_clear` (the old driver counted only the authored 3 and gave up). Fixed
+  in `25948f2`.
 - 7 `sweep_unreachable`, 0 stalls, 0 deaths.
 
+## 6. Run 10 (20 min, design C, before the door fix)
+
+`m01-outskirts` 19 kills, `m01-willows` 5; 24 kills total, 0 deaths. Quests:
+2 offered (`sq49`, `sq59`), 3 accepted (`sq65` from a second visit), 1 completed
+(`sq59`). 0 zones cleared, 0 boss starts. Three town/waypoint hops.
+
+Two driver problems showed up in the events:
+
+- 43 `sweep_unreachable` events, mostly grid points behind water; at 18 s each
+  that is ~13 minutes of a 20-minute run spent standing still.
+- The flat 6-minute zone cap abandoned `m01-willows` with 16 of its 21 authored
+  defenders alive, so a legitimately large zone could never be cleared in a
+  short run.
+
+Fixed in `b6a14ad`: cap = 90 s + 30 s per authored defender (3–15 min), a failed
+sweep point drops its 6-tile cluster, pack anchors only come from the zone's own
+group, and `run.json` now records `bossGroupsSeen` and per-zone seconds.
+
+## 6b. Run 11 and the door-load hang
+
+Run 11 (20 min, first run with the door exits) cleared nothing: 15 kills, 1 quest
+accepted, 1 boss pack awake. It ended with `page_unresponsive` right after a zone
+door reload ("the game page stopped answering"). The door itself was fine; the
+driver treated a fresh page (loading screen, then the living world) as a dead
+page after five `snapshot()` reads without a hero.
+
+`playtest-drive.mjs` now waits while the loading screen is up, and it clicks the
+Act briefing's own "Begin the mission" button after a reload. That also explains
+runs 6b/6c: the Warden Hale briefing renders *over* the live hero, so the boot
+ladder (`hero exists` → return) left it up for the whole run and every quest
+giver's interact was swallowed (`no dialogue progress` for 15 tries). Only the
+briefing button is clicked now - a quest dialogue's Continue/Next belongs to the
+talk loop. Commit `78ee05f`.
+
+## 6c. Probe 10 (10 min, after the door/briefing fixes)
+
+- Zones: **`m01-outskirts` cleared** (`zone_clear` at 3:23 of the run); visited
+  outskirts, town, willows. 87 kills (79 + 8), 0 deaths.
+- Quests: 2 offered, 2 accepted (`sq49`, `sq59`), 1 completed (`sq59`).
+- Boss packs: `6201` and `6202` phased in and stayed optional; 0 boss starts.
+- Time: outskirts 3.8 min, town 2.6 min, willows 3.6 min.
+- Ending: time.
+
+Two town turn-ins still failed with "no dialogue progress" (`sq49` at Joren,
+`sq62` at Aldous) - the giver was reached but the panel never opened; fetch/kill
+quest completion worked. Open, not yet reproduced in isolation.
+
+The bot then crossed into `m01-willows` and paced 318,100 for ~1.5 minutes,
+alternating between a loot bag and the ford gate. Fixed in `78ee05f`: while
+travelling, only a bag within 6 tiles is worth a detour.
+
+## 6d. Run 12 (20 min) and probe 13 (12 min): two driver-only regressions
+
+Run 12 played 20 minutes but spent 17 of them behind an overlay. The Act I
+opening is a *cutscene*: Warden Hale's briefing, then the narrator and the town
+NPCs (`public/data/content/cutscenes.json`, `cs-act1-start`). The driver clicked
+only a button labelled "Begin the mission", but every cutscene page except the
+last says **Next** (`src/missionui.ts:1656`), so after the first zone-door reload
+the narrator page stayed up and swallowed every input. Numbers captured: 1 zone
+cleared (`m01`), 1 accepted/1 completed (`sq59`), 23 kills, ending
+`page_unresponsive` on the "Chronicle of Thornvael" page.
+
+Probe 13 (12 min, after a speaker-based dismissal) exposed three more driver
+bugs, all fixed in `tools/playtest-drive.mjs`:
+
+- The cue must not be the speaker name either - the cutscene continues past
+  Warden Hale. Any gothic dialogue page *without choices* is narrative: click its
+  own continue button, leave choice panels to the talk loop.
+- Interact is edge-triggered in the game (`botInput.interact` needs to drop for
+  a tick, `src/main.ts:4754`), but the driver's `setKeys` de-dupes identical
+  frames, so a held interact fired exactly once. Every town quest blocked that
+  run (`sq49`, `sq59`, `sq62`, "no dialogue progress"), because the hero arrived
+  and then stood still. `pressInteract` now releases for a tick before pressing.
+- A loot bag can be permanently unpickable ("Too heavy to carry." in the final
+  screenshot): the bag keeps re-pulling the walker off the road. Bags are now
+  abandoned after four failed pickups and a travelling detour needs the bag
+  within 2.5 tiles.
+- Zone sweep priority came from live pack centroids, which include the scattered
+  ambience Design C makes optional. The bot spent its 3-minute cap killing
+  briar-hounds at the zone's west edge while the authored garrison stood at
+  (189-193, 81-85) by the willows gate. Priority points now come from the
+  authored anchors only; a zone with no authored anchors still uses live packs.
+- The zone cap's floor rose to 4 minutes so a Design-C clear (3-5 min design
+  target) is no longer cut just under the line.
+
+Probe 13 numbers (before those five fixes): 0/11 cleared, 1 accepted/0 completed,
+15 kills, `m01-outskirts` 5.1 min / town 0.8 min, 0 deaths, ending
+`page_unresponsive`.
+
+## 6e. A node link with no save (product bug)
+
+Opening `?mission=act1-world&campaign=<node>` without a `thornvael/saves`
+IndexedDB record used to leave `campaign = null` (`src/main.ts:485`): the world
+still looked right, but `activeWorldExits` returned `[]` and every quest was
+dead - no error, no toast. A bare node link now starts a fresh record at the
+linked node (`freshRecordAt`, `src/flow.ts`) using the URL's `?hero=` pick, and
+persists it. Covered by `tests/flow.test.ts` ("a node link with no save starts a
+live record at that node"). Commit `853d353`.
+
+## 7. Verification
 
 - `npx vitest run` targeted: `act1-zone-clear`, `act1-quest-offers`,
   `playtest-flow`, plus quest/adapter/playtest suites — all green.
