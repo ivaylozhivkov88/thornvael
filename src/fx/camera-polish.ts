@@ -309,11 +309,20 @@ export class CameraPolishSystem {
 
   /** Combined non-destructive screen offset (world.position shift) for recoil + intro pan. */
   getTotalOffset(): { x: number; y: number } {
-    if (this.config.reducedMotion) return { x: 0, y: 0 };
-    return {
-      x: this.recoilX + this.introOffsetX,
-      y: this.recoilY + this.introOffsetY,
-    };
+    const out = { x: 0, y: 0 };
+    this.readTotalOffset(out);
+    return out;
+  }
+
+  /** Allocation-free variant of {@link getTotalOffset}: writes into a caller-owned object. */
+  readTotalOffset(out: { x: number; y: number }): void {
+    if (this.config.reducedMotion) {
+      out.x = 0;
+      out.y = 0;
+      return;
+    }
+    out.x = this.recoilX + this.introOffsetX;
+    out.y = this.recoilY + this.introOffsetY;
   }
 
   update(dtMs: number): void {

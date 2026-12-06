@@ -308,8 +308,17 @@ export class HitFeedbackSystem {
     this.trauma = Math.min(1.0, this.trauma + Math.max(0, amount));
   }
 
+  /** Allocation-free variant of {@link getShake}: writes into a caller-owned vector. */
+  readShake(out: ShakeVector): void {
+    out.x = this.shakeX;
+    out.y = this.shakeY;
+    out.trauma = this.trauma;
+  }
+
   getShake(): ShakeVector {
-    return { x: this.shakeX, y: this.shakeY, trauma: this.trauma };
+    const out: ShakeVector = { x: 0, y: 0, trauma: 0 };
+    this.readShake(out);
+    return out;
   }
 
   /** Trigger a white-flash timer on a struck unit sprite. */

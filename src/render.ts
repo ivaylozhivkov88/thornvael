@@ -1,4 +1,4 @@
-import { Application, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
+import { Application, Container, Graphics, Particle, ParticleContainer, Sprite, Text, Texture } from 'pixi.js';
 import { OverheadNameplateLayer } from './nameplate';
 import { Terrain, TILE, type GameMap } from './map';
 import type { AdventureObjectDef, WaypointDef } from './mapdoc';
@@ -50,7 +50,7 @@ import { VfxSystem } from './vfx';
 import { CombatFeelSystem } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
 import { isReducedMotionActive } from './atmosphere';
-import { FxEngine, type WeatherKind } from './fx';
+import { FxEngine, type ShakeVector, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
 import { LightingPass, SHRINE_COLORS } from './render/lighting-pass';
@@ -360,6 +360,11 @@ export class Renderer {
   private contextLost = false;
   private contextTarget: EventTarget | null = null;
   private fallbackUnitTex?: Texture;
+  // Reused per-frame outputs for the camera shake chain (A-12): the getters
+  // allocate a fresh object each call and run on every rendered frame.
+  private readonly rumbleVec: [number, number] = [0, 0];
+  private readonly shakeVec: ShakeVector = { x: 0, y: 0, trauma: 0 };
+  private readonly camOffset = { x: 0, y: 0 };
 
   private readonly onContextLost = (event: Event): void => {
     event.preventDefault();
@@ -1080,6 +1085,78 @@ export class Renderer {
     this.centerOn(sim.x[0] / FP, sim.y[0] / FP);
     this.updateChunks();
     this.setQuality(this.quality);
+    await this.warmupCombatPipeline();
+  }
+
+  /**
+   * A-12: Pixi compiles a shader program on the first draw that needs it and
+   * uploads atlas textures on first bind, so the first combat frame used to pay
+   * the shader compile plus the 2048² atlas uploads *during the fight* (CDP
+   * profile of `?battle&playtest=1`). Drawing the fully assembled stage once
+   * here spends that cost while the loading screen still covers the canvas. The
+   * temp nodes only exist to reach the pipelines the first frame may not touch
+   * yet (text, textured/rounded graphics, additively blended sprites, particles).
+   *
+   * Known gap: Pixi builds a second `batch-vertex` program when a render group's
+   * batcher picks a different `maxTextures` than the first; that duplicate can
+   * still compile on the first frame of a group it has not seen. It is one small
+   * compile, not the multi-hundred-ms upload, so it is left to Pixi.
+   */
+  private async warmupCombatPipeline(): Promise<void> {
+    // Low-tier phones already pay for one frame at a time; an extra full-stage
+    // draw costs more RAM/time there than the hitch it removes.
+    if (this.quality === 0 || !this.app?.renderer) return;
+    await this.warmupGpuUploads();
+    const layer = new Container();
+    layer.eventMode = 'none';
+    const g = new Graphics();
+    g.rect(0, 0, 2, 2).fill(0xffffff);
+    g.moveTo(0, 0).lineTo(2, 2).stroke({ color: 0xffffff, width: 1 });
+    const label = new Text({ text: 'A12', style: { fontFamily: 'Georgia, serif', fontSize: 8, fill: 0xffffff } });
+    const glow = new Sprite(Texture.WHITE);
+    glow.blendMode = 'add';
+    // Combat VFX render through a ParticleContainer, which has its own shader
+    // program; without a particle here it still compiled on the first hit.
+    let particles: ParticleContainer | null = null;
+    try {
+      particles = new ParticleContainer({ dynamicProperties: { position: true, scale: true, color: true, uvs: true } });
+      particles.addParticle(new Particle({ texture: Texture.WHITE }));
+    } catch {
+      particles = null;
+    }
+    layer.addChild(g, label, new Sprite(Texture.WHITE), glow);
+    if (particles) layer.addChild(particles);
+    layer.alpha = 0.001;
+    this.app.stage.addChild(layer);
+    try {
+      this.app.render();
+    } finally {
+      this.app.stage.removeChild(layer);
+      layer.destroy({ children: true });
+    }
+  }
+
+  /**
+   * A-12: uploads every texture the assembled stage already references, plus the
+   * extra atlases that are only bound on their first mid-fight draw (2048² unit
+   * sheets used to upload inside the fight). Safe to call without a GL context.
+   */
+  private async warmupGpuUploads(): Promise<void> {
+    const renderer = this.app?.renderer;
+    if (this.quality === 0 || !renderer) return;
+    try {
+      await renderer.prepare?.upload(this.app.stage);
+    } catch {
+      // prepare is optional; the render below still compiles the programs
+    }
+    for (const packed of Object.values(this.extraAtlases ?? {})) {
+      if (!packed) continue;
+      try {
+        renderer.texture.initSource(packed.baseTexture.source);
+      } catch {
+        // a missing source just uploads on first use as before
+      }
+    }
   }
 
   /** 0 Low, 1 Medium, 2 High: resolution, lighting, hit-point bars and floating numbers. */
@@ -1624,10 +1701,18 @@ export class Renderer {
     this.fxEngine.update(dtMs);
     this.fxEngine.regionGrade.setDaylight(sim.daylight);
 
-    const [rx, ry] = this.vfx?.rumbleOffset() ?? [0, 0];
+    if (this.vfx) this.vfx.readRumbleOffset(this.rumbleVec);
+    else {
+      this.rumbleVec[0] = 0;
+      this.rumbleVec[1] = 0;
+    }
+    const rx = this.rumbleVec[0];
+    const ry = this.rumbleVec[1];
     this.feel?.update(dtMs / 1000, now, this.camX, this.camY, this.zoom);
-    const fxShake = this.fxEngine.hitFeedback.getShake();
-    const camPolish = this.fxEngine.cameraPolish.getTotalOffset();
+    this.fxEngine.hitFeedback.readShake(this.shakeVec);
+    this.fxEngine.cameraPolish.readTotalOffset(this.camOffset);
+    const fxShake = this.shakeVec;
+    const camPolish = this.camOffset;
     this.world.scale.set(this.zoom);
     this.world.position.set(
       -this.camX + rx + (this.feel?.shakeX ?? 0) + fxShake.x * 0.5 + camPolish.x,

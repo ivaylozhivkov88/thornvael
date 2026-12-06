@@ -2117,11 +2117,21 @@ export class VfxSystem {
 
   /** Query active camera rumble jitter (in world pixels) */
   rumbleOffset(): [number, number] {
-    if (this.cameraRumble <= 0) return [0, 0];
-    const rx = (Math.random() - 0.5) * this.cameraRumble * 2;
-    const ry = (Math.random() - 0.5) * this.cameraRumble * 2;
+    const out: [number, number] = [0, 0];
+    this.readRumbleOffset(out);
+    return out;
+  }
+
+  /** Allocation-free variant of {@link rumbleOffset}: writes into a caller-owned pair. */
+  readRumbleOffset(out: [number, number]): void {
+    if (this.cameraRumble <= 0) {
+      out[0] = 0;
+      out[1] = 0;
+      return;
+    }
+    out[0] = (Math.random() - 0.5) * this.cameraRumble * 2;
+    out[1] = (Math.random() - 0.5) * this.cameraRumble * 2;
     this.cameraRumble = Math.max(0, this.cameraRumble - 0.4);
-    return [rx, ry];
   }
 
   /** True if unit has active Iron Skin */
