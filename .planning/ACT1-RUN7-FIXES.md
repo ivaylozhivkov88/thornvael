@@ -33,11 +33,9 @@ live count reaches zero (authored 80 % remains only as a fallback for old
 builds). A 6-minute per-zone cap emits `zone_incomplete` and moves on, so a
 short run still visits the next zone and the town.
 
-`scatterFoes` is not optional ambience for clearance: the scattered packs carry
-the zone's group, and `phaseInGroup(1002)` wakes all of them on entry. A big
-m01 zone therefore holds ~60+ living foes (e.g. outskirts 67 at entry), which is
-the documented `FOES_PER_1000 = 3` density (A1-53). Clearing a whole zone is
-~15–20 minutes of fighting for the bot; m01's six zones are a long act.
+`scatterFoes` gave the scattered packs the zone's group, so `phaseInGroup(1002)`
+woke all of them on entry and a big m01 zone held ~60+ living foes. That made a
+zone a 15–20 minute grind for the bot. **Superseded by design C (section 4).**
 
 ## 3. Quest offers: gating is by design, driver now visits town
 
@@ -61,7 +59,44 @@ through the existing retreat-to-town path.
 turn-ins. All three now call the callback, like `settleSatisfiedCountStep`
 already did.
 
-## Run 8 (10 min, port 5220, `.planning/playtest/act1-run8`)
+## 4. Design C — scattered ambience never gates a zone clear
+
+Decision (user, 2026-12-06): a zone clears on its **authored garrison**; the
+scattered ambience packs do not block it. Reasons: the zone is "clear the camp /
+objective", not "kill 40 wanderers"; m01 becomes ~3–5 min per zone instead of
+15–20, matching a 45-minute Act I; it is what `zoneGarrison`/A-13 already meant;
+and the old "16/19 is unreachable" driver bug disappears.
+
+- `scatterFoes` marks every added unit `scattered: true` (`src/scatter.ts`).
+- `zoneGarrison` ignores `scattered` units (`src/world-zones.ts`) — they still
+  drop loot/XP and still count for kill quests.
+- `readPlaytestZonePopulation` now calls `zoneGarrison` itself (`src/main.ts`),
+  so game clear, HUD tag, "Zone cleared" toast, campaign node progress and the
+  bot all read the same function. The driver no longer keeps its own garrison
+  rule.
+- Boss packs stay optional: foreign group, never in the garrison.
+
+Tests: `tests/act1-zone-clear.test.ts` (3 authored + 40 scatter → cleared at 3;
+3 authored, 1 alive → not cleared; living boss never gates) and
+`tests/scatter.test.ts` (only added packs are marked scattered).
+
+## 5. A-06 — walk the authored zone doors
+
+Act I is one stitched page. `ensureConnectedWorldExits` used to synthesise exits
+at the map border (`x=2`, `x=w-3`), which on an 844×650 page sit inside no zone
+and outside every road, so no mission had a walkable way forward.
+
+Now, when the map has zones with doors, every authored door becomes an exit at
+its own tile, targeting the neighbouring zone's campaign node and arriving on
+the reciprocal door (`src/connected-world.ts`). Campaign gating is unchanged:
+the m03 door refuses until m02 is completed. Because the arrival tile *is* the
+back door, `main.ts` keeps exits asleep until the hero steps three tiles off the
+arrival point, so a door arrival cannot bounce straight back.
+
+Tests: `tests/act1-world-exits.test.ts`, and the existing `d2-loop` exit test
+still passes for maps without zones.
+
+
 
 - Quests: **3 accepted, 2 completed** (was 0/0/0); `sq49` and `sq59` offered,
   accepted and turned in; `sq65` accepted. Hub trips work.
