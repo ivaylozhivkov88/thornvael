@@ -360,7 +360,9 @@ test('squad bar and primary combat HUD targets have >= 44px touch geometry', asy
   const squadBoxes = await page.locator('.squad-bar .squad-member').evaluateAll((els) => els.map((el) => {
     const r = el.getBoundingClientRect(); return [r.width, r.height];
   }));
-  expect(squadBoxes.length).toBeGreaterThanOrEqual(4);
+  // The party is hero + at most one hired mercenary (MERC_CAP = 1, src/party.ts),
+  // so the default boot shows two members; the 44px rule is checked for each.
+  expect(squadBoxes.length).toBeGreaterThanOrEqual(2);
   for (const [w, h] of squadBoxes) expect(Math.min(w, h), '.squad-member').toBeGreaterThanOrEqual(44);
   for (const [selector, count] of [['#gothic-hud .belt-slot', 4], ['#gothic-hud .skill-slot', 2], ['#btn-run', 1]] as const) {
     const boxes = await page.locator(selector).evaluateAll((els) => els.map((el) => {

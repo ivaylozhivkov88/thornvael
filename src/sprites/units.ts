@@ -95,6 +95,10 @@ export function heroArtForClassVariant(cls: number | undefined, variant: HeroArt
   const map = variant === 'hero-warrior-mixamo' ? HERO_CLASS_ART_MIXAMO : HERO_CLASS_ART;
   return map[cls ?? 0] ?? map[0] ?? HERO_CLASS_ART[0]!;
 }
+/** The hero sheet the game actually draws, kept at source resolution on fine pointers.
+ *  The other hero* sheets are legacy/preview art; they take the 2048 GPU cap so three
+ *  4096x4096 composites are never resident at once (192 MB -> 64 MB). */
+export const ACTIVE_HERO_ART: UnitArt = heroArtForClassVariant(0, 'hero-warrior-mixamo');
 
 export interface BossSpriteContract {
   contract: number;
@@ -299,7 +303,9 @@ export class UnitAtlas {
     // soft and see-through; keep it at source resolution there. A coarse pointer draws it near
     // 1:1 at 48 px, so phones keep the small texture.
     const coarse = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
-    const keepSource = unit.startsWith('hero') && !coarse;
+    // Only the live hero sheet keeps source resolution; legacy/preview hero sheets
+    // take the cap so a single preview cannot pin three 4096^2 textures at once.
+    const keepSource = unit === ACTIVE_HERO_ART && !coarse;
     const texScale = keepSource ? 1 : Math.min(1, 2048 / Math.max(1, w * 2, h * 2));
     const colorUrl = base + sheet.meta.image;
     const maskUrl = base + sheet.meta.thornvael!.mask;
