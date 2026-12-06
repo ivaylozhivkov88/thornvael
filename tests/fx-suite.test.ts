@@ -175,27 +175,27 @@ describe('A1 — HitFeedbackSystem', () => {
 });
 
 describe('RB-05 — Riteborn damage numbers', () => {
-  it('sizes the cap to 20% of the sprite height and crits to 1.3x', () => {
-    expect(damageNumberCapPx()).toBe(19); // 96 px unit -> ~19 px cap
-    expect(damageNumberCapPx(48)).toBe(10);
-    expect(damageNumberCapPx(144)).toBe(29);
+  it('sizes the cap to 10% of the sprite height and crits to 1.3x', () => {
+    expect(damageNumberCapPx()).toBe(10); // 96 px unit -> ~10 px cap
+    expect(damageNumberCapPx(48)).toBe(8);
+    expect(damageNumberCapPx(144)).toBe(14);
 
     const normal = resolveDamageNumberStyle();
     const crit = resolveDamageNumberStyle({ isCrit: true });
-    expect(normal.capPx).toBe(19);
-    expect(crit.capPx).toBe(Math.round(19 * DAMAGE_NUMBER.critScale));
-    expect(normal.stackOffsetPx).toBe(25); // 1.3 x cap
+    expect(normal.capPx).toBe(10);
+    expect(crit.capPx).toBe(Math.round(10 * DAMAGE_NUMBER.critScale));
+    expect(normal.stackOffsetPx).toBe(13); // 1.3 x cap
     expect(normal.lifeMs).toBeGreaterThanOrEqual(1000);
     expect(normal.lifeMs).toBeLessThanOrEqual(1300);
     expect(crit.lifeMs).toBeGreaterThanOrEqual(1000);
     expect(crit.lifeMs).toBeLessThanOrEqual(1300);
   });
 
-  it('uses the warm cream fill, a 2 px dark outline, and a golden halo only on crit', () => {
+  it('uses the warm cream fill, a 1 px dark outline, and a golden halo only on crit', () => {
     const normal = resolveDamageNumberStyle();
     expect(normal.fill).toBe(DAMAGE_FILL_MID);
     expect(normal.outlineColor).toBe(0x1d0c00);
-    expect(normal.outlineWidth).toBe(2);
+    expect(normal.outlineWidth).toBe(1);
     expect(normal.halo).toBe(false);
 
     const crit = resolveDamageNumberStyle({ isCrit: true });
@@ -257,15 +257,15 @@ describe('RB-05 — Riteborn damage numbers', () => {
     expect(stack.allocate('enemy-1', 19, 5000).offsetY).toBe(0);
   });
 
-  it('rises ~40 px ease-out over the life and fades only in the last 30%', () => {
+  it('rises ~22 px ease-out over the life and fades only in the last 30%', () => {
     const start = evaluateDamageNumberCurve(0, false);
     const mid = evaluateDamageNumberCurve(0.5, false);
     const end = evaluateDamageNumberCurve(1, false);
     expect(start.offsetY).toBe(0);
     expect(start.alpha).toBe(1);
     expect(mid.offsetY).toBeLessThan(0);
-    expect(Math.abs(end.offsetY)).toBeGreaterThanOrEqual(39);
-    expect(Math.abs(end.offsetY)).toBeLessThanOrEqual(41);
+    expect(Math.abs(end.offsetY)).toBeGreaterThanOrEqual(21);
+    expect(Math.abs(end.offsetY)).toBeLessThanOrEqual(23);
 
     expect(evaluateDamageNumberCurve(0.69, false).alpha).toBe(1);
     expect(evaluateDamageNumberCurve(0.85, false).alpha).toBeLessThan(1);

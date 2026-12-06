@@ -46,29 +46,29 @@ export interface FloaterCurveSample {
  * All sizes are screen-space CSS pixels at zoom 1.
  */
 export const DAMAGE_NUMBER = {
-  /** Cap height is ~20% of the struck sprite's height. */
-  capRatio: 0.2,
+  /** Cap height is ~10% of the struck sprite's height (the owner asked for half). */
+  capRatio: 0.1,
   baseSpriteHeight: 96,
   /** Crits are 1.3x the normal cap. */
   critScale: 1.3,
   /** Vertical step between stacked numbers = 1.3x the normal cap. */
   stackRatio: 1.3,
   outlineColor: 0x1d0c00,
-  outlineWidth: 2,
+  outlineWidth: 1,
   /** Warm cream ramp, top -> bottom of the glyph (the sprite tint uses the midpoint). */
   fillTop: 0xffdc8d,
   fillBottom: 0xfff8c9,
   haloColor: 0xf0d48c,
-  haloWidth: 2,
+  haloWidth: 1,
   minLifeMs: 1000,
   maxLifeMs: 1300,
   /** Rise over the whole lifetime, ease-out. */
-  risePx: 40,
+  risePx: 22,
   /** Number stays fully opaque for the first 70% of its life, then fades. */
   fadeStart: 0.7,
   /** Brief ease-out slide when a fresh number claims a stack slot. */
   stackSlideMs: 120,
-  stackSlidePx: 8,
+  stackSlidePx: 4,
   maxConcurrent: 8,
   maxConcurrentLow: 4,
   /** Status labels ("miss", "+12 gold") are not damage numbers: keep them compact. */
@@ -81,7 +81,7 @@ export const DAMAGE_FILL_MID = 0xffeaab;
 /** Scale a damage-number cap to a struck unit, clamped to sane pixel sizes. */
 export function damageNumberCapPx(spriteHeightPx: number = DAMAGE_NUMBER.baseSpriteHeight): number {
   const raw = spriteHeightPx * DAMAGE_NUMBER.capRatio;
-  return Math.round(Math.max(10, Math.min(64, raw)));
+  return Math.round(Math.max(8, Math.min(40, raw)));
 }
 
 /** Mix a colour toward white; used for the light school variant of a hit. */

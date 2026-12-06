@@ -66,9 +66,9 @@ describe('CombatFeelSystem (Milestone 1)', () => {
     feel.addDamageFloater('12', 100, 100, 0xffffff, false, false, 1000);
     feel.addDamageFloater('34', 100, 100, 0xffffff, false, false, 1010);
     const [first, second] = feel.inspectFloaters();
-    expect(first.capPx).toBe(19);
+    expect(first.capPx).toBe(10);
     expect(first.offsetY).toBe(0);
-    expect(second.offsetY).toBe(-25);
+    expect(second.offsetY).toBe(-13);
     expect(first.lifeMs).toBeGreaterThanOrEqual(1000);
     expect(first.lifeMs).toBeLessThanOrEqual(1300);
 
