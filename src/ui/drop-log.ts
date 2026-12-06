@@ -3,26 +3,31 @@
  *
  * A bottom-left stack of at most four text rows. No panel or background: a 1 px
  * dark shadow carries the glyphs over the battlefield. The newest row sits at the
- * bottom and the oldest falls off the top. Rows hold full brightness, then fade
- * and are removed after ~7 s.
+ * bottom and the oldest falls off the top. Rows hold full brightness for 4 s,
+ * then fade and are removed by 5.5 s.
  *
  * Measured shape (`.planning/RITEBORN-SPEC.md` §3): 4 rows, 24 px pitch, cap 14,
- * `·` bullet, long lines clipped at the playfield edge.
+ * `·` bullet, long lines clipped at the playfield edge. Typeset as background
+ * copy rather than a heading: the HUD runs on a different scale than the 608 px
+ * capture the spec was measured on, so 15 px/20 px medium with no caps fits.
  *
  * Rarity colour comes only from `src/fx/cursor-target.ts` (`RARITY_COLORS`); this
- * module never keeps a second per-rarity palette. Gold borrows the classic rare
- * gold tone and quest rows use the measured quest lilac.
+ * module never keeps a second per-rarity palette. Gold is deliberately meta grey
+ * so it never outshines an item drop; quest rows use the measured quest lilac.
  */
 
 import type { ItemRarity } from '../sim/town';
 import { RARITY_COLORS } from '../fx/cursor-target';
 
 export const DROP_LOG_MAX_ROWS = 4;
-export const DROP_LOG_ROW_LIFETIME_MS = 7000;
+export const DROP_LOG_ROW_LIFETIME_MS = 5500;
 export const DROP_LOG_FADE_MS = 1500;
 
 /** Measured quest-row colour (`#C8C0F8`). Not a rarity, so it lives here. */
 export const DROP_LOG_QUEST_COLOR = 0xc8c0f8;
+
+/** Meta grey (`#A39FAA`) — gold is plumbing, not loot, so it stays quiet. */
+export const DROP_LOG_GOLD_COLOR = 0xa39faa;
 
 export type DropLogKind = 'item' | 'gold' | 'quest';
 
@@ -165,7 +170,7 @@ export class DropLog {
 
   pushGold(amount: number): void {
     if (amount <= 0) return;
-    this.push('gold', goldLine(amount), rarityColor('rare'));
+    this.push('gold', goldLine(amount), DROP_LOG_GOLD_COLOR);
   }
 
   pushQuest(text: string): void {
@@ -183,6 +188,9 @@ export class DropLog {
     const node = document.createElement('div');
     node.className = 'drop-log__row';
     node.dataset.kind = kind;
+    // Full line in the tooltip: the row clips to the HUD width, the title keeps
+    // the whole name one hover away.
+    node.title = row.text;
     const bullet = document.createElement('span');
     bullet.className = 'drop-log__bullet';
     bullet.textContent = '·';

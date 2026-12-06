@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { RARITY_COLORS } from '../src/fx/cursor-target';
 import {
   DROP_LOG_FADE_MS,
+  DROP_LOG_GOLD_COLOR,
   DROP_LOG_MAX_ROWS,
   DROP_LOG_QUEST_COLOR,
   DROP_LOG_ROW_LIFETIME_MS,
@@ -48,8 +49,16 @@ describe('drop log stack', () => {
   it('keeps gold and quest rows outside the rarity palette', () => {
     expect(goldLine(142)).toBe('142 gold');
     expect(goldLine(-3)).toBe('0 gold');
+    // Gold is meta grey, never the rare yellow, so a drop stays the brightest row.
+    expect(DROP_LOG_GOLD_COLOR).toBe(0xa39faa);
+    expect(DROP_LOG_GOLD_COLOR).not.toBe(RARITY_COLORS.rare);
     expect(DROP_LOG_QUEST_COLOR).not.toBe(RARITY_COLORS.rare);
     expect(DROP_LOG_QUEST_COLOR).not.toBe(RARITY_COLORS.unique);
+  });
+
+  it('holds full brightness for 4 s and is gone by 5.5 s', () => {
+    expect(DROP_LOG_ROW_LIFETIME_MS).toBe(5500);
+    expect(DROP_LOG_FADE_MS).toBe(1500);
   });
 });
 
