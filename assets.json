@@ -23765,6 +23765,60 @@
       "license": "own",
       "source": "User-supplied generated item artwork",
       "note": "Original green-screen source supplied on 2026-12-03; processed output is public/itemicons/tvitem-wormwood-filter-cowl.png."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-kettle.png",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural kettle helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-kettle-mask.png",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural kettle helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-kettle.json",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural kettle helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-great.png",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural great helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-great-mask.png",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural great helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-great.json",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural great helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-horned.png",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural horned helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-horned-mask.png",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural horned helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/sprites/helmets/helmet-horned.json",
+      "license": "own",
+      "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
+      "note": "Procedural horned helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
     }
   ],
   "townart/portrait-necromancer.png": {

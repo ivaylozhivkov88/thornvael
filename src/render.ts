@@ -24,6 +24,7 @@ import {
   heroArtForClassVariant,
 } from './sprites/units';
 import { getSuperUniqueById } from './sim/super-uniques';
+import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
 import { DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS, runWithPool } from './sprites/load-pool';
 import { ArtPreview } from './sprites/preview';
@@ -1511,6 +1512,13 @@ export class Renderer {
         approxAtlasBytes += source.pixelWidth * source.pixelHeight * 4;
       }
     }
+    for (const atlas of HelmetAtlas.loaded()) {
+      const source = atlas.source.source;
+      if (!sources.has(source.uid)) {
+        sources.add(source.uid);
+        approxAtlasBytes += source.pixelWidth * source.pixelHeight * 4;
+      }
+    }
     return {
       loadedFamilies: [
         ...this.loadedAtlases.map((a) => a.unit),
@@ -1975,6 +1983,10 @@ export class Renderer {
         const armorId = isHero && sim.hero ? sim.hero.eq[Slot.Armor] : -1;
         const weaponDef = weaponId >= 0 ? getItemDef(weaponId) : undefined;
         const armorDef = armorId >= 0 ? getItemDef(armorId) : undefined;
+        const helmId = isHero && sim.hero ? sim.hero.eq[Slot.Helm] : -1;
+        const helmDef = helmId >= 0 ? getItemDef(helmId) : undefined;
+        const helmetForm = helmetFormForItem(helmDef);
+        const helmetTint = helmetForm ? equipmentArmourTint(helmDef, getHeroArmorVisualTier(helmDef)) ?? 0 : 0;
         const weaponVisual = isHero ? getHeroWeaponVisual(weaponDef) : 'sword';
         const armorTier = isHero ? getHeroArmorVisualTier(armorDef) : 1;
         // Armour colour follows the equipped piece; the tier tint is only a fallback.
@@ -1982,6 +1994,7 @@ export class Renderer {
         const armourTint = armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armorTier))] ?? 0x71797e);
         this.animation?.sample(sim, i, this.pose);
         const stone = !!(mask & (1 << St.Stone));
+        s.setHelmet(helmetForm, helmetTint);
         s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;

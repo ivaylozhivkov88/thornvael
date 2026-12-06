@@ -155,6 +155,14 @@ def parse_args():
     ap.add_argument("--unit", default="")
     ap.add_argument("--only", default="")
     ap.add_argument("--measure-only", action="store_true")
+    ap.add_argument("--hide-baked-head", action="store_true",
+                    help="drop the character's own download helmet (the mesh weighted to the Head "
+                         "bone) from the framing fit and from the render, so equipment is swappable")
+    ap.add_argument("--helmet", default="",
+                    help="kettle|great|horned: render only that procedural helmet (built by "
+                         "tools/gen-helmets.py) through the body's pose and framing, cropped to its head box")
+    ap.add_argument("--crop-margin", type=int, default=4,
+                    help="extra pixels around the --helmet head box (covers the per-direction nudge)")
     return ap.parse_args(argv)
 
 
@@ -349,6 +357,103 @@ def build_light(scene, sun_energy, rim_energy, ambient):
     fill.rotation_euler = Vector((0.7, 0.25, -0.45)).normalized().to_track_quat("-Z", "Y").to_euler()
 
 
+def helmet_lib():
+    """The procedural helmet builders live in tools/gen-helmets.py; load them without
+    running its main(). It already loads this file the same way, so the dependency is
+    one-way at call time (no import cycle)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen-helmets.py")
+    src = open(path, encoding="utf-8").read()
+    cut = src.find("\ndef main()")
+    if cut < 0:
+        raise SystemExit("gen-helmets.py: cannot find def main()")
+    ns = {"__name__": "gen_helmets_lib", "__file__": path}
+    exec(compile(src[:cut], path, "exec"), ns)
+    return ns
+
+
+def build_helmet(name, arm, meshes, scene):
+    """Attach one procedural helmet to the head bone in the current (rest) pose.
+
+    Returns (object, ref) where ref is the measured head box in bone-local centimetres.
+    The character's own baked helmet is hidden: equipment must be swappable, and a second
+    shell under the layer would read as a double rim.
+    """
+    H = helmet_lib()
+    pb, Mw, inv, ref, baked = H["head_ref"](arm, meshes, scene)
+    if baked is not None:
+        baked.hide_render = True
+        meshes[:] = [m for m in meshes if m is not baked]
+    steel = steel_material("helm-steel", (0.240, 0.258, 0.292), 1.0, 0.38)
+    dark = steel_material("helm-dark", (0.035, 0.038, 0.045), 0.55, 0.68)
+    if name == "great":
+        obj = H["build_great"](scene, ref, steel, dark)
+    elif name == "kettle":
+        obj = H["build_kettle"](scene, ref, steel)
+    elif name == "horned":
+        obj = H["build_horned"](scene, ref, steel)
+    else:
+        raise SystemExit("unknown --helmet %r (kettle|great|horned)" % name)
+    H["sharpen"](obj)
+    H["attach"](obj, arm, pb, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))
+    obj.hide_render = True
+    return obj, ref, baked
+
+
+def helmet_crop(arm, obj, clips, order, clip_scale, cell, elev, dirs, yaw_offset, clamp_margin, pad,
+                ext, dir_offset, clip_offsets, fit_order):
+    """Fixed head box in 96-cell pixel coordinates, unioned over every frame and direction.
+
+    This must mirror the render loop exactly: same clip scale, same per-frame/per-direction
+    nudge (dir_offset for fitted clips, the ramped tail for cast/die) and the same margin
+    clamp. Otherwise a nudged frame lands outside the shipped crop and loses a horn tip.
+    """
+    x0 = y0 = 1e18
+    x1 = y1 = -1e18
+    for clip in order:
+        c = clips[clip]
+        bind_action(arm, c["action"])
+        s = clip_scale[clip]
+        tail = clip_offsets[clip][-1]
+        for i, f in enumerate(c["frames"]):
+            bpy.context.scene.frame_set(f)
+            bpy.context.view_layer.update()
+            pts = projected_points([obj], elev, dirs, yaw_offset)
+            t = i / (len(c["frames"]) - 1) if len(c["frames"]) > 1 else 1.0
+            for d in range(dirs):
+                if clip in fit_order:
+                    dx, dy = dir_offset[clip][d]
+                else:
+                    dx, dy = tail[d]
+                    dx, dy = dx * t, dy * t
+                bx0, bx1, by0, by1 = ext[clip]["per_frame"][i][d]
+                # same expression as main()'s frame_px(); x_center is 0 by contract
+                bx0, bx1 = cell / 2.0 + bx0 * s, cell / 2.0 + bx1 * s
+                by0, by1 = 0.85 * cell - by1 * s, 0.85 * cell - by0 * s
+                bx0, bx1, by0, by1 = bx0 + dx, bx1 + dx, by0 + dy, by1 + dy
+                if bx0 < clamp_margin:
+                    dx += clamp_margin - bx0
+                elif bx1 > cell - clamp_margin:
+                    dx += cell - clamp_margin - bx1
+                if by0 < clamp_margin:
+                    dy += clamp_margin - by0
+                elif by1 > cell - clamp_margin:
+                    dy += cell - clamp_margin - by1
+                xs = cell / 2.0 + pts[d, :, 0] * s + dx
+                ys = 0.85 * cell - pts[d, :, 1] * s + dy
+                x0 = min(x0, float(xs.min())); x1 = max(x1, float(xs.max()))
+                y0 = min(y0, float(ys.min())); y1 = max(y1, float(ys.max()))
+    ox = int(math.floor(x0 - pad))
+    oy = int(math.floor(y0 - pad))
+    w = int(math.ceil(x1 + pad)) - ox
+    h = int(math.ceil(y1 + pad)) - oy
+    w = max(8, int(math.ceil(w / 8.0)) * 8)
+    h = max(8, int(math.ceil(h / 8.0)) * 8)
+    w, h = min(w, cell), min(h, cell)
+    ox = max(0, min(ox, cell - w))
+    oy = max(0, min(oy, cell - h))
+    return ox, oy, w, h
+
+
 def steel_material(name, base, metallic=0.9, roughness=0.3):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -419,6 +524,17 @@ def main():
     args = parse_args()
     t_start = time.time()
     arm, char_meshes = load_character(args.character)
+    sc = bpy.context.scene
+    helm_obj = None
+    if args.helmet or args.hide_baked_head:
+        if args.helmet:
+            helm_obj, _head_ref, _baked = build_helmet(args.helmet, arm, char_meshes, sc)
+        else:
+            _lib = helmet_lib()
+            _pb, _Mw, _inv, _ref, _baked = _lib["head_ref"](arm, char_meshes, sc)
+            if _baked is not None:
+                _baked.hide_render = True
+                char_meshes = [m for m in char_meshes if m is not _baked]
     char_names = {o.name for o in char_meshes}
     report = {"source": os.path.basename(args.character), "cell": args.cell, "scale": args.scale,
               "dirs": args.dirs, "elevation": args.elev, "anims": {}, "frames": [], "weapons": {},
@@ -669,6 +785,16 @@ def main():
     out_dir = os.path.abspath(args.out)
     os.makedirs(out_dir, exist_ok=True)
 
+    # ---- helmet layer: a fixed head box, unioned over every frame and direction, so the
+    # shipped sheet is a crop of the same cell the body uses (same pose, same offsets).
+    head_box = None
+    if helm_obj is not None:
+        head_box = helmet_crop(arm, helm_obj, clips, order, clip_scale, cell, args.elev, args.dirs,
+                               args.yaw_offset, args.margin, args.crop_margin,
+                               ext, dir_offset, clip_offsets, fit_order)
+        print("[render] helmet %s head box x=%d y=%d %dx%d px of %d"
+              % (args.helmet, head_box[0], head_box[1], head_box[2], head_box[3], cell), flush=True)
+
     t_render = time.time()
     rendered = 0
     total_frames = sum(len(clips[c]["frames"]) * args.dirs for c in order)
@@ -676,6 +802,11 @@ def main():
         c = clips[clip]
         bind_action(arm, c["action"])
         visible_for(clip)
+        if helm_obj is not None:
+            # body and weapons stay in the frame measurement but never in the pixels
+            for o in char_meshes + weapon_objs:
+                o.hide_render = True
+            helm_obj.hide_render = False
         clip_entry = {"action": c["action"].name, "count": len(c["frames"]), "source_frames": c["frames"],
                       "source_range": [round(v, 2) for v in c["range"]],
                       "px_per_unit": round(clip_scale[clip], 4),
@@ -714,6 +845,10 @@ def main():
                 r.filepath = hires
                 bpy.ops.render.render(write_still=True)
                 rgba = read_png_rgba(hires)
+                if head_box is not None:
+                    ox, oy, hw, hh = head_box
+                    s = args.scale
+                    rgba = rgba[oy * s:(oy + hh) * s, ox * s:(ox + hw) * s]
                 if args.scale > 1:
                     rgba = downsample(rgba, args.scale)
                 name = "frame_%s_%02d_%02d.png" % (clip, d, i)
@@ -730,6 +865,10 @@ def main():
 
     elapsed = time.time() - t_start
     report.update({"unit": args.unit, "fit": fit, "frames_rendered": rendered,
+                   "helmet": args.helmet or None,
+                   "helmet_cell": [head_box[2], head_box[3]] if head_box else None,
+                   "helmet_crop": [head_box[0], head_box[1]] if head_box else None,
+                   "hero_cell": cell,
                    "settings": {"cell": args.cell, "scale": args.scale, "dirs": args.dirs,
                                 "elev": args.elev, "margin": args.margin, "yaw_offset": args.yaw_offset,
                                 "sun": args.sun, "rim": args.rim, "ambient": args.ambient,

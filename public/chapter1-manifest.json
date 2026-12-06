@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 296404002,
+ "total": 297168981,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -12740,6 +12740,42 @@
    "size": 1315148
   },
   {
+   "path": "sprites/helmets/helmet-great-mask.png",
+   "size": 7976
+  },
+  {
+   "path": "sprites/helmets/helmet-great.json",
+   "size": 110333
+  },
+  {
+   "path": "sprites/helmets/helmet-great.png",
+   "size": 146315
+  },
+  {
+   "path": "sprites/helmets/helmet-horned-mask.png",
+   "size": 10653
+  },
+  {
+   "path": "sprites/helmets/helmet-horned.json",
+   "size": 111580
+  },
+  {
+   "path": "sprites/helmets/helmet-horned.png",
+   "size": 129304
+  },
+  {
+   "path": "sprites/helmets/helmet-kettle-mask.png",
+   "size": 6658
+  },
+  {
+   "path": "sprites/helmets/helmet-kettle.json",
+   "size": 111584
+  },
+  {
+   "path": "sprites/helmets/helmet-kettle.png",
+   "size": 109239
+  },
+  {
    "path": "sprites/hero-mask.png",
    "size": 82558
   },
@@ -12749,7 +12785,7 @@
   },
   {
    "path": "sprites/hero-warrior-mixamo-mask.png",
-   "size": 137560
+   "size": 144788
   },
   {
    "path": "sprites/hero-warrior-mixamo.json",
@@ -12757,7 +12793,7 @@
   },
   {
    "path": "sprites/hero-warrior-mixamo.png",
-   "size": 1634191
+   "size": 1648300
   },
   {
    "path": "sprites/hero-warrior.json",

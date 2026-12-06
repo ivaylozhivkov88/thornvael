@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { checkCombatSheet } from '../src/sprites/contract.ts';
+import { checkCombatSheet, checkSheet, frameName } from '../src/sprites/contract.ts';
 
 export function decodePng(bytes) {
   if (!bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) throw Error('invalid PNG signature');
@@ -39,8 +39,73 @@ export function decodePng(bytes) {
   return { w, h, pixels };
 }
 
-export function checkAtlasFiles(root = 'public/sprites', provenance = 'assets.json') {
-  const errors = [], seen = new Set();
+const HELMET_CLIPS = { stand: 4, walk: 8, attack: 4, cast: 4, hurt: 2, die: 4 };
+const HELMET_FORMS = ['kettle', 'great', 'horned'];
+
+/** Equipment helmet layers live in a subdirectory: each is a crop of the body cell, not a
+ *  full 48/96px combat cell, so they keep the generic v1 contract plus their own rules. */
+export function checkHelmetAtlasFiles(root = 'public/sprites', provenance = 'assets.json') {
+  const errors = [];
+  const dir = `${root}/helmets`;
+  let files;
+  try { files = readdirSync(dir); } catch { return errors; }
+  const manifest = JSON.parse(readFileSync(provenance, 'utf8')).assets;
+  const seen = new Set();
+  const jsonFiles = files.filter((f) => f.endsWith('.json'));
+  for (const name of jsonFiles) {
+    try {
+      const sheet = JSON.parse(readFileSync(`${dir}/${name}`, 'utf8'));
+      const issues = checkSheet(sheet);
+      if (issues.length) throw Error(issues.join('; '));
+      const meta = sheet.meta, t = meta.thornvael;
+      if (name !== `${t.unit}.json`) throw Error('filename does not match unit id');
+      if (!/^helmet-[a-z]+$/.test(t.unit)) throw Error(`unit ${t.unit} is not helmet-<form>`);
+      if (Object.keys(t.anims).length !== Object.keys(HELMET_CLIPS).length) throw Error('helmet layer requires exactly six clips');
+      for (const [clip, count] of Object.entries(HELMET_CLIPS))
+        if (t.anims[clip] !== count) throw Error(`helmet layer requires ${clip}=${count}`);
+      if (!sheet.animations) throw Error('helmet layer requires animation sequences');
+      for (const [clip, count] of Object.entries(HELMET_CLIPS)) {
+        const list = sheet.animations[clip];
+        const want = Array.from({ length: 16 * count }, (_, i) => frameName(t.unit, clip, Math.floor(i / count), i % count));
+        if (!Array.isArray(list) || list.length !== want.length || list.some((n, i) => n !== want[i]))
+          throw Error(`animation ${clip} has incorrect frame sequence`);
+      }
+      const [cw, ch] = t.cell;
+      if (cw > 48 || ch > 48) throw Error(`helmet crop ${cw}x${ch} is larger than 48px`);
+      if (!t.offsets || typeof t.offsets !== 'object') throw Error('helmet layer needs per-frame body-cell offsets');
+      if (t.heroCell !== 96) throw Error('helmet layer is registered against the 96px hero cell');
+      for (const [key, at] of Object.entries(t.offsets)) {
+        if (!Array.isArray(at) || at.length !== 2 || !at.every(Number.isSafeInteger))
+          throw Error(`${key}: invalid helmet offset`);
+        if (at[0] < 0 || at[1] < 0 || at[0] + cw > t.heroCell || at[1] + ch > t.heroCell)
+          throw Error(`${key}: helmet offset lies outside the body cell`);
+        if (!sheet.frames[key]) throw Error(`${key}: offset has no frame`);
+      }
+      for (const key of Object.keys(sheet.frames)) if (!t.offsets[key]) throw Error(`${key}: missing helmet offset`);
+      if (meta.size.w > 2048 || meta.size.h > 2048) throw Error('helmet atlas exceeds 2048px');
+      for (const file of [name, meta.image, t.mask]) {
+        if (!files.includes(file)) throw Error(`missing exact-case file ${file}`);
+        seen.add(file);
+        const entry = manifest.find((a) => a.path === `${dir}/${file}`);
+        if (!entry || entry.license !== 'own' || !entry.source || !entry.note) throw Error(`missing generated-art provenance: ${file}`);
+      }
+      const color = decodePng(readFileSync(`${dir}/${meta.image}`));
+      if (color.w !== meta.size.w || color.h !== meta.size.h) throw Error('PNG dimensions differ from metadata');
+      for (const [key, { frame: r }] of Object.entries(sheet.frames)) {
+        let opaque = 0;
+        for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
+          if (color.pixels[(y * color.w + x) * 4 + 3]) opaque++;
+        }
+        if (!opaque) throw Error(`${key}: empty helmet frame`);
+      }
+    } catch (error) { errors.push(`${dir}/${name}: ${error.message}`); }
+  }
+  for (const file of files.filter((f) => f.endsWith('.png'))) if (!seen.has(file)) errors.push(`${dir}/${file}: orphan helmet image`);
+  for (const form of HELMET_FORMS) if (!jsonFiles.includes(`helmet-${form}.json`)) errors.push(`${dir}: missing helmet form ${form}`);
+  return errors;
+}
+
+export function checkAtlasFiles(root = 'public/sprites', provenance = 'assets.json') {  const errors = [], seen = new Set();
   const manifest = JSON.parse(readFileSync(provenance, 'utf8')).assets;
   const files = readdirSync(root);
   for (const name of files.filter((f) => f.endsWith('.json'))) {
@@ -98,6 +163,7 @@ export function checkAtlasFiles(root = 'public/sprites', provenance = 'assets.js
   }
   for (const unit of ['hero', 'archer', 'golem']) if (!files.includes(`${unit}.json`)) errors.push(`missing required unit ${unit}`);
   for (const file of files.filter((f) => f.endsWith('.png'))) if (!seen.has(file)) errors.push(`orphan atlas image ${file}`);
+  errors.push(...checkHelmetAtlasFiles(root, provenance));
   return errors;
 }
 

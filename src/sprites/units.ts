@@ -3,6 +3,7 @@ import { checkSheet, frameName, type UnitSheet } from './contract';
 import { animationFrame, palette, sheetDirection, splitMask } from './palette';
 import type { AnimationPose } from './combat-animation';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
+import { HelmetSprite, type HelmetForm } from './helmets';
 
 export const UNIT_ART = ['hero', 'hero-warrior', 'hero-warrior-mixamo', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
   'briar-hound', 'thorn-boar', 'flintback', 'mire-wisp', 'cinder-shaman', 'quill-fiend', 'necromancer'] as const;
@@ -482,6 +483,9 @@ export class UnitSprite extends Container {
   private unresolved = false;
   weaponType: HeroWeaponVisual = 'sword';
   armorTier = 0;
+  private helmetSprite: HelmetSprite | null = null;
+  private helmetForm: HelmetForm | null = null;
+  private helmetTint = 0;
 
   constructor(readonly atlas: UnitAtlas, readonly bossDef?: BossSpriteDef, readonly heroicScale = 1) {
     super();
@@ -492,6 +496,25 @@ export class UnitSprite extends Container {
       s.scale.set((64 / atlas.cell[0]) * invTexScale * scaleMul, (64 / atlas.cell[1]) * invTexScale * scaleMul);
       this.addChild(s);
     }
+  }
+
+  /** Attach (or clear) the drawn helmet. Called once per hero per drawn frame. */
+  setHelmet(form: HelmetForm | null, tint = 0): void {
+    this.helmetForm = form;
+    this.helmetTint = tint;
+    if (!form) {
+      if (this.helmetSprite) {
+        this.helmetSprite.setHelmet(null, 0);
+        this.helmetSprite.visible = false;
+      }
+      return;
+    }
+    if (!this.helmetSprite) {
+      const scaleMul = this.bossDef ? this.bossDef.scale : this.heroicScale;
+      this.helmetSprite = new HelmetSprite(this.atlas.cell, this.atlas.texScale, scaleMul);
+      this.addChild(this.helmetSprite);
+    }
+    this.helmetSprite.setHelmet(form, tint);
   }
 
   update(
@@ -567,6 +590,11 @@ export class UnitSprite extends Container {
       }
       this.paletteKey = pk;
     }
+
+    if (this.helmetSprite && this.helmetForm) {
+      const helmetTint = stone ? 0x8a8a8a : effectiveTint > 0 ? effectiveTint : (this.helmetTint || 0xffffff);
+      this.helmetSprite.update(this.resolvedClip, dir, n, helmetTint);
+    }
   }
 
   /** Read-only diagnostics for browser regression tests and the art budget spike. */
@@ -587,6 +615,7 @@ export class UnitSprite extends Container {
       weaponType: this.weaponType,
       armorTier: this.armorTier,
       heroicScale: this.heroicScale,
+      helmet: this.helmetSprite?.inspect() ?? null,
     };
   }
 }

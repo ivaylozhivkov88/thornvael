@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ANIMS, COMBAT_ANIMS, DIRECTIONS, checkSheet, checkCombatSheet, frameName, type UnitSheet } from '../src/sprites/contract';
 import { animationFrame, palette, sheetDirection, splitMask } from '../src/sprites/palette';
+import { HERO_CLASS_ART, heroArtForClass, UNIT_ART } from '../src/sprites/units';
 import { execFileSync } from 'node:child_process';
 
 function goodSheet(): UnitSheet {
@@ -91,8 +92,7 @@ describe('rendered hero atlas', () => {
     const sheet = JSON.parse(readFileSync('public/sprites/hero.json', 'utf8')) as UnitSheet;
     expect(checkSheet(sheet)).toEqual([]);
   });
-  it('routes the warrior class to the pre-rendered 3D atlas', async () => {
-    const { HERO_CLASS_ART, heroArtForClass, UNIT_ART } = await import('../src/sprites/units');
+  it('routes the warrior class to the pre-rendered 3D atlas', () => {
     expect(heroArtForClass(0)).toBe('hero-warrior');
     expect(heroArtForClass(undefined)).toBe('hero-warrior');
     expect(heroArtForClass(1)).toBe('mage');
