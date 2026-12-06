@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 296341279,
+ "total": 296404002,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -12749,7 +12749,7 @@
   },
   {
    "path": "sprites/hero-warrior-mixamo-mask.png",
-   "size": 169066
+   "size": 137560
   },
   {
    "path": "sprites/hero-warrior-mixamo.json",
@@ -12757,7 +12757,7 @@
   },
   {
    "path": "sprites/hero-warrior-mixamo.png",
-   "size": 1539962
+   "size": 1634191
   },
   {
    "path": "sprites/hero-warrior.json",
