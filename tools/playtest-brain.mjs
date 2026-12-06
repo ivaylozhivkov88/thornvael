@@ -150,6 +150,37 @@ export function zoneTag(zoneId) {
 }
 
 /**
+ * Authored garrison per zone: hostile units that belong to the zone's own
+ * group and stand inside its rectangle.
+ *
+ * This mirrors the game's `zoneGarrison` (`src/world-zones.ts`): foreign packs
+ * that share a rectangle (the tutorial wolves in the outskirts, the boss packs
+ * 6201-6204) are not part of the zone's garrison. Counting them made a zone
+ * look impossible to clear — `m01-ford` read as 19 units (15 garrison + 4
+ * dormant bosses), so the 80 % rule demanded 16 kills from 15 authored units.
+ *
+ * @param {Array<{x:number,y:number,team?:number,group?:number}>} units
+ * @param {Array<object>|Map<string,object>} zones
+ * @returns {Map<string, number>}
+ */
+export function authoredGarrisonByZone(units, zones) {
+  const index = zones instanceof Map ? zones : zoneIndex(zones);
+  const counts = new Map();
+  for (const unit of units ?? []) {
+    if (!unit || (unit.team ?? 1) === 0) continue;
+    for (const zone of index.values()) {
+      if (!zone.group) continue;
+      if (zone.group !== unit.group) continue;
+      if (unit.x < zone.x || unit.x >= zone.x + zone.w) continue;
+      if (unit.y < zone.y || unit.y >= zone.y + zone.h) continue;
+      counts.set(zone.id, (counts.get(zone.id) ?? 0) + 1);
+      break;
+    }
+  }
+  return counts;
+}
+
+/**
  * Zone that strictly contains the point, or null in the gaps between zones.
  * Unlike `resolveZone` this never snaps to a neighbour: a kill event carries
  * exact coordinates and must be attributed to the ground it happened on.

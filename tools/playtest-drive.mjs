@@ -21,6 +21,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import {
+  authoredGarrisonByZone,
   chooseMercHire,
   chooseSale,
   closeTownPanel,
@@ -112,16 +113,18 @@ for (const town of world.towns ?? []) {
 const TOWN = zones.get('town') ?? null;
 /**
  * Enemies actually standing in each zone. The map's own `units` field is stale
- * in places (m01-outskirts declares 3 while 14 stand there), so the garrison is
- * counted from the units themselves.
+ * in places, so the garrison is counted from the units themselves — but only
+ * the zone's own group, the same rule the game's `zoneGarrison` uses. Foreign
+ * packs sharing the box (the tutorial wolves, the boss packs 6201-6204) made a
+ * zone's 80 % threshold unreachable (`m01-ford`: 16 kills from 15 authored
+ * units once the 4 dormant bosses were counted).
  */
-const garrisonByZone = new Map();
+const garrisonByZone = authoredGarrisonByZone(world.units ?? [], zones);
 const familyByZone = new Map(); // zoneId -> Map(family -> static count)
 for (const unit of world.units ?? []) {
   if (unit.team === 0) continue;
   const zone = zoneAt(zoneList, unit);
   if (!zone) continue;
-  garrisonByZone.set(zone.id, (garrisonByZone.get(zone.id) ?? 0) + 1);
   const families = familyByZone.get(zone.id) ?? new Map();
   const family = String(unit.family ?? 'unknown');
   families.set(family, (families.get(family) ?? 0) + 1);
@@ -885,6 +888,9 @@ async function main() {
   let townJob = null;
   let townJobTries = 0;
   let townAcceptsThisVisit = 0;
+  /** The first hub visit is a timer, not a health check: run 7 never went to town in 45 min. */
+  let hubTripDue = true;
+  let lastHubTripAt = 0;
 
   const questBlocked = new Set();
 
@@ -942,6 +948,16 @@ async function main() {
       ...quest,
       killsSince: killsSinceAccept(quest.id),
     }));
+  /** Accept and turn-in jobs the hub NPCs are waiting for right now. */
+  const questJobs = () =>
+    questPlan({
+      quests: questsSinceAccept().filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
+      npcs: townNpcs,
+      accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
+      completed: [...stats.questsCompleted],
+      kills: stats.killsByFamily,
+      unlocked: new Set(act1Nodes.map((node) => node.id).filter((id) => clearedTags.has(nodeTag(id)))),
+    });
 
   /**
    * Concrete zone to work on, plus the route from where the hero stands.
@@ -1384,16 +1400,10 @@ async function main() {
       // Walking to the counter is a real objective, so the hero does not sit at
       // 8 HP beside a quest giver because the shop is "handled" elsewhere.
       if (emptyBelt && townHpRatio < 0.6 && shops.d >= 2.2) shopTrip = true;
-      const allJobs = shopTrip
-        ? []
-        : questPlan({
-            quests: questsSinceAccept().filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
-            npcs: townNpcs,
-            accepted: Object.fromEntries([...stats.questsAccepted].map((id) => [id, true])),
-            completed: [...stats.questsCompleted],
-            kills: stats.killsByFamily,
-            unlocked: new Set(act1Nodes.map((node) => node.id).filter((id) => clearedTags.has(nodeTag(id)))),
-          });
+      const allJobs = shopTrip ? [] : questJobs();
+      // The hub has done its job once a quest is taken or it has nothing left
+      // to offer; until then the timer keeps sending the bot back (G1).
+      if (stats.questsAccepted.size > 0 || (allJobs.length === 0 && !shopTrip)) hubTripDue = false;
       // A full town tour is 17 walk-ups; the quests are secondary to clearing
       // the campaign nodes, so a visit takes a handful of accepts and leaves.
       // Turn-ins are always taken (they are the point of doing them).
@@ -1530,7 +1540,11 @@ async function main() {
       // spans six zones and clearing the outskirts does not clear the ford.
       const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
       const slainHere = stats.killsByZone[zoneId] ?? 0;
-      if (garrison > 0 && !clearedZones.has(zoneId) && slainHere >= Math.max(4, Math.ceil(garrison * 0.8))) {
+      // Never ask for more kills than the zone has authored units: a 3-unit
+      // zone cannot supply the 4-kill floor (m01-outskirts reads 3 own-group
+      // units, so the old rule was impossible there too).
+      const clearAt = Math.min(garrison, Math.max(4, Math.ceil(garrison * 0.8)));
+      if (garrison > 0 && !clearedZones.has(zoneId) && slainHere >= clearAt) {
         const completedTag = markZoneCleared(zoneId);
         travelHoldUntil = 0;
         sweep = [];
@@ -1673,6 +1687,13 @@ async function main() {
         intent = `no-route:${zoneId ?? '?'}`;
       }
 
+      // Quest work lives in town: the first hub visit is on a timer and a
+      // finished objective pulls the bot back to hand it in. Run 7 offered and
+      // completed zero quests because the only town trigger was low health.
+      const turnInReady = questJobs().some((job) => job.kind === 'turnin');
+      const needFirstHub = hubTripDue && now - stats.startAt > 20_000;
+      const questTrip = (turnInReady || needFirstHub) && now - lastHubTripAt > 90_000;
+      if (questTrip) lastHubTripAt = now;
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
       const outOfPotions = (hero.potions ?? 0) <= 0;
       // Refill only when the belt is empty and health is starting to sag; a
@@ -1689,7 +1710,7 @@ async function main() {
       ) {
         supplyTrip = true;
       }
-      if (hpRatio < 0.2 || supplyTrip) {
+      if (hpRatio < 0.2 || supplyTrip || questTrip) {
         const toTown = zoneRoute(zones, zoneId, 'town');
         const hops = toTown ? toTown.length : 0;
         // Six zones of walking home and back is most of a run. When the act has
@@ -1720,9 +1741,9 @@ async function main() {
           if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: 'away' };
           ctx = { retreat: true, retreatTo };
         }
-        mode = supplyTrip ? 'supply' : 'retreat';
+        mode = questTrip ? 'quest' : supplyTrip ? 'supply' : 'retreat';
         target = null;
-        intent = supplyTrip ? 'supply' : `retreat:${zoneId}`;
+        intent = questTrip ? `quest:${zoneId}` : supplyTrip ? 'supply' : `retreat:${zoneId}`;
       }
     }
 
@@ -1752,6 +1773,24 @@ async function main() {
       goalSince = now;
     }
     const inFight = snapshot.enemies.some((foe) => foe.dist <= 12);
+    // A sweep point behind water or a cliff never moves the hero: waiting the
+    // full 45 s stall on each one burned 24 minutes in the ford (run 7). Drop
+    // it after 18 s without getting 1.5 tiles closer and try the next point.
+    const sweepGoal = typeof goal?.label === 'string' && /^(?:sweep|pack):/.test(goal.label);
+    if (!inFight && sweepGoal && now - goalSince > 18_000) {
+      if (objective && Number.isFinite(objective.x) && Number.isFinite(objective.y)) {
+        sweepVisited.add(`${objective.x.toFixed(1)},${objective.y.toFixed(1)}`);
+      }
+      await event(page, 'sweep_unreachable', {
+        zone: zoneId ?? undefined,
+        value: Math.round((now - goalSince) / 1000),
+        detail: `${goal.label} made no progress; dropped from the sweep`,
+      });
+      goalSince = now;
+      goalBest = Number.POSITIVE_INFINITY;
+      lastGoalKey = '';
+      if (args.debug) log(`  dbg sweep: dropped ${goal.label} as unreachable`);
+    }
     if (!inFight && now - goalSince > 45_000) {
       const report = stallReport({
         stalledMs: now - goalSince,
