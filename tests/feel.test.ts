@@ -59,4 +59,42 @@ describe('CombatFeelSystem (Milestone 1)', () => {
     feel.update(0.05, 1050, 0, 0, 1);
     expect(feel.isFrozen(1030)).toBe(true);
   });
+
+  it('uses Riteborn sizes, stacks overlapping hits, and reuses pooled text objects', () => {
+    const feel = new CombatFeelSystem(32, 32, 'high');
+
+    feel.addDamageFloater('12', 100, 100, 0xffffff, false, false, 1000);
+    feel.addDamageFloater('34', 100, 100, 0xffffff, false, false, 1010);
+    const [first, second] = feel.inspectFloaters();
+    expect(first.capPx).toBe(19);
+    expect(first.offsetY).toBe(0);
+    expect(second.offsetY).toBe(-25);
+    expect(first.lifeMs).toBeGreaterThanOrEqual(1000);
+    expect(first.lifeMs).toBeLessThanOrEqual(1300);
+
+    // Warm the pool to the concurrency cap first, then keep hitting hard:
+    // no new BitmapText objects should be allocated after that.
+    for (let i = 0; i < 8; i++) feel.addDamageFloater(String(40 + i), 100, 100, 0xffffff, false, false, 1020 + i);
+    const createdAfterWarmup = feel.createdFloaterCount;
+    for (let i = 0; i < 40; i++) {
+      feel.addDamageFloater(String(5 + i), 100, 100, 0xffffff, false, false, 1100 + i * 10);
+      feel.update(0.016, 1120 + i * 10, 0, 0, 1);
+    }
+    expect(feel.createdFloaterCount).toBe(createdAfterWarmup);
+    expect(feel.activeFloaterCount).toBeLessThanOrEqual(8);
+
+    // After the lifetime window everything is returned to the pool for reuse.
+    feel.update(2, 4000, 0, 0, 1);
+    expect(feel.activeFloaterCount).toBe(0);
+    expect(feel.pooledFloaterCount).toBeGreaterThanOrEqual(8);
+  });
+
+  it('drops the halo and lowers the concurrency cap on low quality', () => {
+    const feel = new CombatFeelSystem(32, 32, 'low');
+    feel.addDamageFloater('99!', 50, 50, 0xffd700, true, false, 1000);
+    expect(feel.inspectFloaters()[0].halo).toBe(false);
+
+    for (let i = 0; i < 6; i++) feel.addDamageFloater(String(10 + i), 50, 50, 0xffffff, false, false, 1010 + i);
+    expect(feel.inspectFloaters().length).toBeLessThanOrEqual(4);
+  });
 });

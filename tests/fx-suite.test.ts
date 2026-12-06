@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DAMAGE_FILL_MID,
+  DAMAGE_NUMBER,
+  DamageNumberStack,
   FX_PRESETS,
   FxEngine,
   FxPool,
@@ -7,9 +10,13 @@ import {
   SPELL_SCHOOL_PALETTES,
   beamAlphaAt,
   createFxConfig,
+  damageNumberCapPx,
+  evaluateDamageNumberCurve,
   getDeathArchetype,
   getHitMaterialForFamily,
   getSpellSchoolPalette,
+  lightenColor,
+  resolveDamageNumberStyle,
   resolveFootstepSurface,
 } from '../src/fx';
 
@@ -164,6 +171,106 @@ describe('A1 — HitFeedbackSystem', () => {
     engine.setReducedMotion(true);
     const rmPop = engine.hitFeedback.evaluateFloaterCurve(0.18, true);
     expect(rmPop.scale).toBe(1);
+  });
+});
+
+describe('RB-05 — Riteborn damage numbers', () => {
+  it('sizes the cap to 20% of the sprite height and crits to 1.3x', () => {
+    expect(damageNumberCapPx()).toBe(19); // 96 px unit -> ~19 px cap
+    expect(damageNumberCapPx(48)).toBe(10);
+    expect(damageNumberCapPx(144)).toBe(29);
+
+    const normal = resolveDamageNumberStyle();
+    const crit = resolveDamageNumberStyle({ isCrit: true });
+    expect(normal.capPx).toBe(19);
+    expect(crit.capPx).toBe(Math.round(19 * DAMAGE_NUMBER.critScale));
+    expect(normal.stackOffsetPx).toBe(25); // 1.3 x cap
+    expect(normal.lifeMs).toBeGreaterThanOrEqual(1000);
+    expect(normal.lifeMs).toBeLessThanOrEqual(1300);
+    expect(crit.lifeMs).toBeGreaterThanOrEqual(1000);
+    expect(crit.lifeMs).toBeLessThanOrEqual(1300);
+  });
+
+  it('uses the warm cream fill, a 2 px dark outline, and a golden halo only on crit', () => {
+    const normal = resolveDamageNumberStyle();
+    expect(normal.fill).toBe(DAMAGE_FILL_MID);
+    expect(normal.outlineColor).toBe(0x1d0c00);
+    expect(normal.outlineWidth).toBe(2);
+    expect(normal.halo).toBe(false);
+
+    const crit = resolveDamageNumberStyle({ isCrit: true });
+    expect(crit.halo).toBe(true);
+    expect(crit.fill).toBe(normal.fill);
+    expect(crit.haloColor).toBe(0xf0d48c);
+
+    const lowCrit = resolveDamageNumberStyle({ isCrit: true, quality: 'low' });
+    expect(lowCrit.halo).toBe(false);
+    expect(lowCrit.maxConcurrent).toBe(DAMAGE_NUMBER.maxConcurrentLow);
+  });
+
+  it('tints school hits with a light variant of the school primary, never darker than the outline', () => {
+    const fire = resolveDamageNumberStyle({ school: 'fire' });
+    expect(fire.fill).toBe(lightenColor(SPELL_SCHOOL_PALETTES.fire.primary));
+    expect(fire.fill).not.toBe(SPELL_SCHOOL_PALETTES.fire.primary);
+
+    const luminance = (c: number) => ((c >> 16) & 0xff) * 0.299 + ((c >> 8) & 0xff) * 0.587 + (c & 0xff) * 0.114;
+    for (const school of Object.keys(SPELL_SCHOOL_PALETTES) as (keyof typeof SPELL_SCHOOL_PALETTES)[]) {
+      const style = resolveDamageNumberStyle({ school });
+      expect(luminance(style.fill)).toBeGreaterThan(luminance(style.outlineColor));
+      expect(luminance(style.fill)).toBeGreaterThan(160);
+    }
+  });
+
+  it('stacks overlapping hits one 1.3x-cap step higher and evicts the oldest at the cap', () => {
+    const stack = new DamageNumberStack();
+    const a = stack.allocate('enemy-7', 19, 1000);
+    const b = stack.allocate('enemy-7', 19, 1050);
+    const c = stack.allocate('enemy-7', 19, 1100);
+    expect(a.offsetY).toBe(0);
+    expect(b.offsetY).toBe(-25);
+    expect(c.offsetY).toBe(-50);
+    expect(stack.activeCount('enemy-7', 1100)).toBe(3);
+
+    // A different target gets its own column.
+    expect(stack.allocate('enemy-8', 19, 1100).offsetY).toBe(0);
+  });
+
+  it('reserves each number its own height so mixed crit/normal stacks never overlap', () => {
+    const stack = new DamageNumberStack();
+    const normal = stack.allocate('enemy-9', 19, 1000);
+    const crit = stack.allocate('enemy-9', 25, 1010);
+    const normalAgain = stack.allocate('enemy-9', 19, 1020);
+    expect(normal.offsetY).toBe(0);
+    expect(crit.offsetY).toBe(-25); // clears the 19 px normal
+    expect(normalAgain.offsetY).toBe(-25 - Math.round(25 * DAMAGE_NUMBER.stackRatio));
+  });
+
+  it('caps simultaneous numbers and evicts the oldest, recycling slots after expiry', () => {
+    const stack = new DamageNumberStack();
+    const placed = [];
+    for (let i = 0; i < 9; i++) placed.push(stack.allocate('enemy-1', 19, 1000 + i));
+    expect(placed[8].evictedId).toBe(placed[0].id);
+    expect(stack.activeCount('enemy-1', 1010)).toBeLessThanOrEqual(DAMAGE_NUMBER.maxConcurrent);
+    expect(placed[8].slot).toBe(DAMAGE_NUMBER.maxConcurrent - 1);
+
+    // Once the lifetime window passes, old slots free up again.
+    expect(stack.allocate('enemy-1', 19, 5000).offsetY).toBe(0);
+  });
+
+  it('rises ~40 px ease-out over the life and fades only in the last 30%', () => {
+    const start = evaluateDamageNumberCurve(0, false);
+    const mid = evaluateDamageNumberCurve(0.5, false);
+    const end = evaluateDamageNumberCurve(1, false);
+    expect(start.offsetY).toBe(0);
+    expect(start.alpha).toBe(1);
+    expect(mid.offsetY).toBeLessThan(0);
+    expect(Math.abs(end.offsetY)).toBeGreaterThanOrEqual(39);
+    expect(Math.abs(end.offsetY)).toBeLessThanOrEqual(41);
+
+    expect(evaluateDamageNumberCurve(0.69, false).alpha).toBe(1);
+    expect(evaluateDamageNumberCurve(0.85, false).alpha).toBeLessThan(1);
+    expect(evaluateDamageNumberCurve(0.85, false).alpha).toBeGreaterThan(0);
+    expect(evaluateDamageNumberCurve(1, false).alpha).toBe(0);
   });
 });
 

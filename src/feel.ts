@@ -1,6 +1,15 @@
 import { BitmapText, Container, Graphics, TextStyle } from 'pixi.js';
 import type { Sim } from './sim/sim';
 import { renderVanguardAura, renderUnitAuras } from './auras';
+import { type FxQuality, detectLowEndDevice } from './fx/config';
+import type { SpellSchool } from './fx/spell-vfx';
+import {
+  DAMAGE_NUMBER,
+  DamageNumberStack,
+  type DamageNumberStyle,
+  evaluateDamageNumberCurve,
+  resolveDamageNumberStyle,
+} from './fx/hit-feedback';
 
 export { renderVanguardAura, renderUnitAuras };
 
@@ -30,21 +39,55 @@ export interface DamageFloater {
   born: number;
   lifeMs: number;
   sprite: BitmapText;
+  halo?: BitmapText;
   kind: FloaterKind;
+  /** Riteborn-style stack column + slot, so overlapping hits never collide. */
+  stackKey: string;
+  stackId: number;
+  offsetY: number;
+  slideFromY: number;
+  slideAt: number;
+  risePx: number;
+  fadeStart: number;
+  animated: boolean;
 }
 
 const BOSS_FAMILIES = new Set(['boss', 'super_unique', 'champion', 'groktar', 'ashkarath']);
 const SKELETON_FAMILIES = new Set(['skeleton', 'undead_warrior', 'bone_guard', 'ossuary']);
 const CASTER_FAMILIES = new Set(['caster', 'necromancer', 'shaman', 'cultist', 'wraith', 'spectre']);
 
-type FloaterKind = 0 | 1 | 2; // normal, hero, crit
+type FloaterKind = 0 | 1 | 2; // 0 normal damage, 1 status copy, 2 crit
 
-/** One white bitmap font per kind; colour comes from tint, so no re-rasterising per hit. */
+/**
+ * One white bitmap font per kind; colour comes from tint, so no re-rasterising per hit.
+ * Sizes follow RITEBORN-SPEC §4: 19 px cap for a 96 px unit, 25 px for crits.
+ */
 const FLOATER_STYLES: TextStyle[] = [
-  new TextStyle({ fontFamily: 'Georgia, serif', fontSize: 13, fontWeight: '700', fill: 0xffffff, stroke: { color: 0x000000, width: 3 } }),
-  new TextStyle({ fontFamily: 'Georgia, serif', fontSize: 15, fontWeight: '900', fill: 0xffffff, stroke: { color: 0x200000, width: 3 } }),
-  new TextStyle({ fontFamily: 'Georgia, serif', fontSize: 18, fontWeight: '900', fill: 0xffffff, stroke: { color: 0x000000, width: 4 } }),
+  new TextStyle({
+    fontFamily: 'Georgia, serif',
+    fontSize: 19,
+    fontWeight: '700',
+    fill: 0xffffff,
+    stroke: { color: DAMAGE_NUMBER.outlineColor, width: DAMAGE_NUMBER.outlineWidth },
+  }),
+  new TextStyle({
+    fontFamily: 'Georgia, serif',
+    fontSize: 13,
+    fontWeight: '700',
+    fill: 0xffffff,
+    stroke: { color: 0x000000, width: 3 },
+  }),
+  new TextStyle({
+    fontFamily: 'Georgia, serif',
+    fontSize: 25,
+    fontWeight: '900',
+    fill: 0xffffff,
+    stroke: { color: DAMAGE_NUMBER.outlineColor, width: DAMAGE_NUMBER.outlineWidth },
+  }),
 ];
+
+/** Status copy plus gold/`miss` labels — small, untinted by the damage palette. */
+const FLOATER_KIND_STATUS: FloaterKind = 1;
 
 export interface GroundSplatter {
   x: number;
@@ -167,10 +210,53 @@ export class CombatFeelSystem {
   private bubbles: StatusBubble[] = [];
   private floaters: DamageFloater[] = [];
   private textPool: BitmapText[][] = [[], [], []];
+  private haloPool: BitmapText[] = [];
+  private readonly stack = new DamageNumberStack();
+  private floaterCreatedCount = 0;
+  private quality: FxQuality;
+  private reducedMotion = false;
 
-  constructor(private readonly mapW: number, private readonly mapH: number) {
+  constructor(private readonly mapW: number, private readonly mapH: number, quality?: FxQuality) {
+    this.quality = quality ?? (detectLowEndDevice() ? 'low' : 'high');
     this.auraGraphics.blendMode = 'add';
     this.slashGraphics.blendMode = 'add';
+  }
+
+  /** Match the damage-number budget to the renderer's quality tier (low = fewer, no halo). */
+  setQuality(quality: FxQuality): void {
+    this.quality = quality;
+  }
+
+  /** Flatten the rise/pop curves for reduced-motion users. */
+  setReducedMotion(reducedMotion: boolean): void {
+    this.reducedMotion = reducedMotion;
+  }
+
+  /** Live numbers on screen (test/diagnostics). */
+  get activeFloaterCount(): number {
+    return this.floaters.length;
+  }
+
+  /** Text instances ever created; stops growing once the pool is warm. */
+  get createdFloaterCount(): number {
+    return this.floaterCreatedCount;
+  }
+
+  /** Idle Text objects available for reuse. */
+  get pooledFloaterCount(): number {
+    return this.textPool.reduce((sum, pool) => sum + pool.length, 0) + this.haloPool.length;
+  }
+
+  /** Snapshot of live numbers for tests and the debug overlay. */
+  inspectFloaters(): Array<{ text: string; capPx: number; offsetY: number; lifeMs: number; halo: boolean; scale: number }> {
+    return this.floaters.map((f) => ({
+      text: f.text,
+      capPx: f.fontSize,
+      offsetY: f.offsetY,
+      lifeMs: f.lifeMs,
+      halo: Boolean(f.halo),
+      scale: f.scale,
+    }));
   }
 
   /** Trigger screen shake. Trauma 0.0 to 1.0 (clamped). */
@@ -296,48 +382,120 @@ export class CombatFeelSystem {
     color: number,
     isCrit: boolean,
     isHero: boolean,
-    now: number
+    now: number,
+    school?: SpellSchool | number,
   ): void {
     if (this.floaters.length > 50) return;
 
-    const kind: FloaterKind = isCrit ? 2 : isHero ? 1 : 0;
-    let t = this.textPool[kind].pop();
-    if (!t) {
-      t = new BitmapText({ text, style: FLOATER_STYLES[kind] });
-      t.anchor.set(0.5, 1);
-    } else {
-      t.text = text;
-    }
-    t.tint = color;
+    const isStatus = !/^\d+!?$/.test(text);
+    const style: DamageNumberStyle = resolveDamageNumberStyle({
+      isCrit,
+      isStatus,
+      school: isStatus ? null : school,
+      quality: this.quality,
+      reducedMotion: this.reducedMotion,
+    });
+    const kind: FloaterKind = isStatus ? FLOATER_KIND_STATUS : isCrit ? 2 : 0;
+    const stackKey = `${Math.round(x / 16)}:${Math.round(y / 16)}`;
 
-    t.visible = true;
-    t.alpha = 1.0;
-    t.scale.set(isCrit ? 1.4 : 1.0);
+    let stackId = 0;
+    let offsetY = 0;
+    let slideFromY = 0;
+    if (!isStatus) {
+      const placement = this.stack.allocate(stackKey, style.capPx, now, style.maxConcurrent, style.lifeMs);
+      if (placement.evictedId !== undefined) this.recycleStackFloater(placement.evictedId);
+      stackId = placement.id;
+      offsetY = placement.offsetY;
+      slideFromY = placement.slideFromY;
+    }
+
+    const t = this.acquireText(kind, text);
+    t.tint = isStatus ? color : style.fill;
+
+    let halo: BitmapText | undefined;
+    if (style.halo) {
+      halo = this.haloPool.pop();
+      if (!halo) {
+        halo = new BitmapText({ text, style: FLOATER_STYLES[2] });
+        halo.anchor.set(0.5, 1);
+        this.floaterCreatedCount++;
+      } else {
+        halo.text = text;
+      }
+      halo.tint = style.haloColor;
+      halo.alpha = 0.55;
+      halo.visible = true;
+      this.floaterContainer.addChild(halo);
+    }
+
     this.floaterContainer.addChild(t);
 
     this.floaters.push({
       text,
       color,
-      fontSize: isCrit ? 18 : isHero ? 15 : 13,
+      fontSize: style.capPx,
       isCrit,
       isHero,
       x,
       y,
-      vy: isCrit ? -45 : -30,
-      scale: isCrit ? 1.4 : 1.0,
+      vy: 0,
+      scale: 1,
       alpha: 1.0,
       born: now,
-      lifeMs: isCrit ? 1100 : 800,
+      lifeMs: style.lifeMs,
       sprite: t,
+      halo,
       kind,
+      stackKey,
+      stackId,
+      offsetY,
+      slideFromY,
+      slideAt: now,
+      risePx: style.risePx,
+      fadeStart: style.fadeStart,
+      animated: style.animated,
     });
 
-    if (isCrit) {
+    if (isCrit && !isStatus) {
       this.addTrauma(0.35);
       this.triggerHitStop(45, now);
     } else if (isHero) {
       this.addTrauma(0.2);
     }
+  }
+
+  private acquireText(kind: FloaterKind, text: string): BitmapText {
+    let t = this.textPool[kind].pop();
+    if (!t) {
+      t = new BitmapText({ text, style: FLOATER_STYLES[kind] });
+      t.anchor.set(0.5, 1);
+      this.floaterCreatedCount++;
+    } else {
+      t.text = text;
+    }
+    t.visible = true;
+    t.alpha = 1.0;
+    t.scale.set(1);
+    return t;
+  }
+
+  /** Drop an evicted number straight back into the pool (stack overflow). */
+  private recycleStackFloater(stackId: number): void {
+    const index = this.floaters.findIndex((f) => f.stackId === stackId);
+    if (index >= 0) this.releaseFloater(index);
+  }
+
+  private releaseFloater(index: number): void {
+    const f = this.floaters[index];
+    this.floaterContainer.removeChild(f.sprite);
+    f.sprite.visible = false;
+    this.textPool[f.kind].push(f.sprite);
+    if (f.halo) {
+      this.floaterContainer.removeChild(f.halo);
+      f.halo.visible = false;
+      this.haloPool.push(f.halo);
+    }
+    this.floaters.splice(index, 1);
   }
 
   /** Spawn ground corpse decal that gently fades out over ~10-15 seconds */
@@ -798,26 +956,35 @@ export class CombatFeelSystem {
       const f = this.floaters[i];
       const age = (now - f.born) / f.lifeMs;
       if (age >= 1) {
-        this.floaterContainer.removeChild(f.sprite);
-        f.sprite.visible = false;
-        this.textPool[f.kind].push(f.sprite);
-        this.floaters.splice(i, 1);
+        this.releaseFloater(i);
         continue;
       }
 
-      // Pop down scale from initial crit burst
-      if (f.isCrit && f.scale > 1.0) {
-        f.scale = Math.max(1.0, f.scale - dt * 2.5);
-        f.sprite.scale.set(f.scale);
-      }
+      // Ease the fresh number into its stack slot (brief ease-out slide).
+      const slideK = Math.min(1, (now - f.slideAt) / DAMAGE_NUMBER.stackSlideMs);
+      const slideEase = 1 - (1 - slideK) * (1 - slideK);
+      const slotY = f.slideFromY + (f.offsetY - f.slideFromY) * slideEase;
 
-      f.y += f.vy * dt;
-      f.alpha = age > 0.6 ? 1 - (age - 0.6) / 0.4 : 1.0;
+      const curve = evaluateDamageNumberCurve(age, f.isCrit, {
+        risePx: f.risePx,
+        fadeStart: f.fadeStart,
+        animated: f.animated,
+      });
+      f.scale = curve.scale;
+      f.alpha = curve.alpha;
+      f.sprite.scale.set(curve.scale);
       f.sprite.alpha = f.alpha;
 
       const sx = f.x * zoom - camX;
-      const sy = f.y * zoom - camY;
+      const sy = (f.y + slotY) * zoom - camY;
       f.sprite.position.set(Math.round(sx), Math.round(sy));
+
+      if (f.halo) {
+        // 1-2 px golden halo: same glyph, a touch larger and warmer, behind the fill.
+        f.halo.scale.set(curve.scale * 1.08);
+        f.halo.alpha = f.alpha * 0.55;
+        f.halo.position.set(Math.round(sx), Math.round(sy));
+      }
     }
   }
 
@@ -838,5 +1005,7 @@ export class CombatFeelSystem {
     this.bubbles = [];
     this.floaters = [];
     this.textPool = [[], [], []];
+    this.haloPool = [];
+    this.stack.clear();
   }
 }
