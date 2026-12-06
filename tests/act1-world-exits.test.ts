@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseCampaign } from '../src/campaign';
-import { ensureConnectedWorldExits } from '../src/connected-world';
+import { activeWorldExits, ensureConnectedWorldExits } from '../src/connected-world';
 import { loadDoc } from '../src/mapdoc';
 
 /**
@@ -48,6 +48,16 @@ describe('A-06 stitched act world exits', () => {
   it('does not override an authored exits list', () => {
     const authored = [{ ...exits[0], targetMap: 'custom' }];
     expect(ensureConnectedWorldExits({ ...world, exits: authored }, campaign, 'm02-whispers-in-the-fen')).toBe(
+      authored,
+    );
+  });
+
+  it('treats an empty authored exits list as unauthored (act1-world ships exits: [])', () => {
+    expect(world.exits).toEqual([]);
+    expect(activeWorldExits(world, campaign, 'm02-whispers-in-the-fen')).toEqual(exits);
+    // A non-empty authored list still wins.
+    const authored = [{ ...exits[0], targetMap: 'custom' }];
+    expect(activeWorldExits({ ...world, exits: authored }, campaign, 'm02-whispers-in-the-fen')).toBe(
       authored,
     );
   });

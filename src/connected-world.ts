@@ -96,6 +96,21 @@ export function ensureConnectedWorldExits(
 }
 
 /**
+ * The exits a page really has. An authored list wins, but an empty one must not
+ * shadow the doors: `act1-world` ships `exits: []` because its roads are authored
+ * as zone doors, and `doc.exits ?? helper` silently used that empty array (A-06:
+ * m02 had no walkable way forward even though the m02 -> m03 door existed).
+ */
+export function activeWorldExits(
+  doc: MapDoc,
+  campaign: Campaign | null,
+  campaignId: string | null,
+): ZoneExitDef[] {
+  if (doc.exits && doc.exits.length > 0) return doc.exits;
+  return ensureConnectedWorldExits(doc, campaign, campaignId);
+}
+
+/**
  * Roads of a stitched act world: every authored zone door becomes an exit at its own
  * tile, targeting the neighbouring zone's campaign node. Arrival is the reciprocal door
  * (the hero stands where the road meets the next zone); `main.ts` keeps exits asleep

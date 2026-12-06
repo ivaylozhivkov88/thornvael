@@ -86,7 +86,7 @@ import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { type CampaignRecord } from "./flow";
-import { ensureConnectedWorldExits } from "./connected-world";
+import { activeWorldExits } from "./connected-world";
 import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneGarrison, type ZoneFoe } from "./world-zones";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
@@ -5119,9 +5119,7 @@ function advanceStep(): void {
         if (!isConnectedWorld) triggerWaypointTravel();
       }
     }
-    const allExits =
-      loadedMission.doc.exits ??
-      ensureConnectedWorldExits(loadedMission.doc, campaign, campaignId);
+    const allExits = activeWorldExits(loadedMission.doc, campaign, campaignId);
     if (allExits.length > 0) {
       const heroId = sim.hero.id;
       if (!exitArmed && exitArmAt) {
