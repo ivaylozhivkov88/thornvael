@@ -6,6 +6,7 @@ import type { AnimationPose } from '../src/sprites/combat-animation';
 import { CombatAnimation } from '../src/sprites/combat-animation';
 import { Renderer } from '../src/render';
 import { FxEngine } from '../src/fx';
+import { CombatFeelSystem } from '../src/feel';
 import { Sim } from '../src/sim/sim';
 import { Kind } from '../src/sim/combat';
 
@@ -43,6 +44,9 @@ describe('UnitSprite combat clip dispatch', () => {
       // and stubbing its subsystems piecemeal just re-breaks on every new FX call.
       vfx: null, rumbleVec: [0, 0], shakeVec: { x: 0, y: 0, trauma: 0 }, camOffset: { x: 0, y: 0 },
       fxEngine: new FxEngine(),
+      // The legacy feel layer owns the floater pool and takes quality/reducedMotion
+      // every frame; use the real one for the same reason as the FX engine.
+      feel: new CombatFeelSystem(16, 16),
       updateFog: () => undefined, updateLight: () => undefined, runFx: () => undefined,
     }) as Renderer;
     const view = { selected: new Set<number>(), hover: { id: 0, ok: true }, aim: null, box: null, ping: null };
