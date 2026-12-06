@@ -190,6 +190,37 @@ def action_fcurves(act):
         yield fc
 
 
+def retarget_action_bones(arm, act):
+    """Re-point an action's channels at the character's bones.
+
+    Mixamo exports do not agree on the bone namespace: the shipped anim clips key
+    `mixamorig2:` while the character rigs are plain `mixamorig:`, so binding the action
+    silently leaves the rig in its T-pose. Match by the name after the last ':' instead
+    of hard-coding a prefix, and only when the match is unambiguous.
+    """
+    names = {pb.name for pb in arm.pose.bones}
+    by_suffix = {}
+    for n in names:
+        by_suffix.setdefault(n.rsplit(":", 1)[-1], []).append(n)
+    remapped = 0
+    for fc in action_fcurves(act):
+        dp = fc.data_path
+        head = 'pose.bones["'
+        if not dp.startswith(head):
+            continue
+        bone = dp[len(head):dp.index('"]', len(head))]
+        if bone in names:
+            continue
+        candidates = by_suffix.get(bone.rsplit(":", 1)[-1], [])
+        if len(candidates) != 1:
+            continue
+        fc.data_path = dp.replace('pose.bones["%s"]' % bone, 'pose.bones["%s"]' % candidates[0], 1)
+        remapped += 1
+    if remapped:
+        print("[render] remapped %d f-curves onto the character rig" % remapped)
+    return remapped
+
+
 def bind_action(arm, act):
     if arm.animation_data is None:
         arm.animation_data_create()
@@ -415,6 +446,7 @@ def main():
         if act is None:
             raise SystemExit("no action in %s" % path)
         act.name = clip
+        retarget_action_bones(arm, act)
         for o in new:
             bpy.data.objects.remove(o, do_unlink=True)
         travel = strip_hip_travel(arm, act)
