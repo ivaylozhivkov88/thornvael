@@ -6,6 +6,7 @@ import { ITEMS } from './sim/items';
 import { SPELLS } from './sim/spelldata';
 import { getSuperUniqueById } from './sim/super-uniques';
 import type { TownDef } from './sim/town';
+import type { ZoneObjective } from './zone-objectives';
 import {
   actionDef,
   checkDef,
@@ -75,6 +76,8 @@ export interface UnitDef {
   tier?: number; // monster palette tier (1 to 5)
   family?: string; // monster catalog family id
   bossMods?: string[]; // composable boss modifiers (classic ARPG super-unique style)
+  /** Added by `scatterFoes`: ambience, not part of the zone's authored garrison. */
+  scattered?: boolean;
 }
 export interface Region {
   name: string;
@@ -115,7 +118,18 @@ export interface MapDoc {
   /** Seamless boundary exits / gates connecting to adjacent zones. */
   exits?: ZoneExitDef[];
   /** Stitched act maps: the areas in campaign order; `group` is the unit group living there (0 = town). */
-  zones?: { id: string; name: string; group: number; x: number; y: number; w: number; h: number; doors?: { to: string; x: number; y: number }[] }[];
+  zones?: {
+    id: string;
+    name: string;
+    group: number;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    doors?: { to: string; x: number; y: number }[];
+    /** What the zone asks for before it counts as cleared (Design C / ZONE-OBJECTIVES). */
+    objective?: ZoneObjective;
+  }[];
   /** HoMM III style adventure objects (watermill, magic well, creature bank). */
   adventureObjects?: AdventureObjectDef[];
 }

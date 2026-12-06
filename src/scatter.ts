@@ -119,7 +119,7 @@ export function scatterFoes(doc: MapDoc, sessionSeed: number, difficulty: number
       pack++;
       if (first) nearTown.add(pack);
       for (const [x, y] of at) {
-        const u: Unit = { kind: base.kind, team: base.team, x, y, group: z.group, pack, dormant: true };
+        const u: Unit = { kind: base.kind, team: base.team, x, y, group: z.group, pack, dormant: true, scattered: true };
         if (base.tier !== undefined) u.tier = base.tier;
         if (base.family) u.family = base.family;
         out.units.push(u);

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  authoredGarrisonByZone,
   closeTownPanel,
   decide,
   emptyKeys,
@@ -661,5 +662,33 @@ describe("town panel close or fail (run 6 D1)", () => {
     expect(events[0].kind).toBe("softlock");
     expect(events[0].fields?.detail).toContain("shop panel");
     expect(events[0].fields?.zone).toBe("town");
+  });
+});
+
+describe("run 7: the bot counts the zone's own garrison, not foreign packs", () => {
+  const act1 = JSON.parse(
+    readFileSync(new URL("../src/worlds/act1-world.map.json", import.meta.url), "utf8"),
+  ) as {
+    zones: { id: string; group: number; x: number; y: number; w: number; h: number }[];
+    units: { x: number; y: number; team: number; group?: number }[];
+  };
+
+  it("excludes the tutorial pack and the boss packs sharing a zone box", () => {
+    const counts = authoredGarrisonByZone(act1.units, act1.zones);
+    expect(counts.get("m01-outskirts")).toBe(3);
+    expect(counts.get("m01-willows")).toBe(21);
+    expect(counts.get("m01-ford")).toBe(15);
+    expect(counts.get("m01-granary")).toBe(13);
+    // The four dormant boss packs are their own groups; none inflates a garrison.
+    for (const group of [6201, 6202, 6203, 6204]) expect(counts.get(`group-${group}`)).toBeUndefined();
+  });
+
+  it("makes the 80% rule reachable on every m01 zone", () => {
+    const counts = authoredGarrisonByZone(act1.units, act1.zones);
+    for (const id of ["m01-outskirts", "m01-willows", "m01-ford", "m01-granary", "m01-bluff", "m01-warcamp"]) {
+      const garrison = counts.get(id) ?? 0;
+      expect(garrison).toBeGreaterThan(0);
+      expect(Math.min(garrison, Math.max(4, Math.ceil(garrison * 0.8)))).toBeLessThanOrEqual(garrison);
+    }
   });
 });

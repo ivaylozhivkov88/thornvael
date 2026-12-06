@@ -81,6 +81,12 @@ export declare function zoneAt(
   point: { x: number; y: number } | null | undefined,
 ): Zone | null;
 
+/** Authored hostile units per zone that belong to the zone's own `group`. */
+export declare function authoredGarrisonByZone(
+  units: Array<{ x: number; y: number; team?: number; group?: number }>,
+  zones: Zone[] | Map<string, Zone>,
+): Map<string, number>;
+
 export interface ZoneTargetNeed {
   family: string;
   remaining: number;

@@ -105,18 +105,18 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
     });
 
     it('calculates divisor and chance adjustment properly with MF', () => {
-      const baseDiv = QUALITY_BASE_DIVISORS.unique; // 2000
+      const baseDiv = QUALITY_BASE_DIVISORS.unique; // 400
       const div = calculateQualityDivisor(baseDiv, 3, 3, 40, 0, 1);
-      expect(div).toBe(2000);
+      expect(div).toBe(400);
 
-      // With 0 MF: chance = (2000 * 1000) / 1000 = 2000
+      // With 0 MF: chance = (400 * 1000) / 1000 = 400 -> one success in 400
       const chanceNoMF = calculateQualityChance(div, 0);
-      expect(chanceNoMF).toBe(2000);
+      expect(chanceNoMF).toBe(400);
 
-      // With 100 MF on Unique: effMF = 71 -> (2000 * 1000) / (1000 + 710) = 2000000 / 1710 = 1169
+      // With 100 MF on Unique: effMF = 71 -> (400 * 1000) / (1000 + 710) = 400000 / 1710 = 233
       const effMF = calculateEffectiveMF(100, 'unique');
       const chanceWithMF = calculateQualityChance(div, effMF);
-      expect(chanceWithMF).toBe(1169);
+      expect(chanceWithMF).toBe(233);
       expect(chanceWithMF).toBeLessThan(chanceNoMF); // Higher chance of rolling success
     });
   });
@@ -216,36 +216,47 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
       const sim = createTestWorld(1, [
         { kind: Kind.Gnoll, bossMods: [] }, // regular trash
         { kind: Kind.Gnoll, bossMods: ['extra_fast'] }, // champion (1 mod)
-        { kind: Kind.Golem, bossMods: ['fire_enchanted', 'stone_skin'] }, // boss (2 mods)
+        { kind: Kind.Golem, bossMods: ['fire_enchanted', 'stone_skin'] }, // elite (2 mods)
+        { kind: Kind.Golem, bossMods: ['boss'] }, // authored boss
       ]);
 
       expect(getMonsterRank(sim, 1)).toBe('normal');
       expect(getMonsterRank(sim, 2)).toBe('champion');
-      expect(getMonsterRank(sim, 3)).toBe('boss');
+      expect(getMonsterRank(sim, 3)).toBe('elite');
+      expect(getMonsterRank(sim, 4)).toBe('boss');
     });
 
-    it('gives bosses 3 picks, champions 2 picks, and normal mobs 1 pick', () => {
-      // Seed that ensures drops on normal mob
+    it('honours the classic guaranteed drops per rank', () => {
       const sim = createTestWorld(1, [
-        { kind: Kind.Gnoll, bossMods: [] },
-        { kind: Kind.Gnoll, bossMods: ['cold_enchanted'] },
-        { kind: Kind.Golem, bossMods: ['blessed_aura', 'spectral_hit'] },
+        { kind: Kind.Gnoll, bossMods: [] }, // normal
+        { kind: Kind.Gnoll, bossMods: ['cold_enchanted'] }, // champion
+        { kind: Kind.Golem, bossMods: ['blessed_aura', 'spectral_hit'] }, // elite
+        { kind: Kind.Golem, bossMods: ['boss'] }, // boss
       ]);
+      const bags = () => sim.cb.bI.filter((b) => b > 0).length;
+      const gold = () => sim.cb.sG.filter((g) => g > 0).length;
 
-      // Normal foe death
+      // Normal foe death: at most one bag, no guarantees.
       dropLoot(sim, 1);
-      const bagsAfterNormal = sim.cb.bI.filter((b) => b > 0).length;
-      expect(bagsAfterNormal).toBeLessThanOrEqual(1);
+      const afterNormal = bags();
+      expect(afterNormal).toBeLessThanOrEqual(1);
+      expect(gold()).toBe(0);
 
-      // Champion foe death (zero NoDrop, 2 picks)
+      // Champion: 2 item picks + 2 potions (bags) and an always-dropped gold pile.
       dropLoot(sim, 2);
-      const bagsAfterChampion = sim.cb.bI.filter((b) => b > 0).length;
-      expect(bagsAfterChampion).toBe(bagsAfterNormal + 2);
+      expect(bags() - afterNormal).toBe(4);
+      expect(gold()).toBe(1);
+      const afterChampion = bags();
 
-      // Boss foe death (zero NoDrop, 3 picks)
+      // Elite: 1 item + 4 potions, no gold.
       dropLoot(sim, 3);
-      const bagsAfterBoss = sim.cb.bI.filter((b) => b > 0).length;
-      expect(bagsAfterBoss).toBe(bagsAfterChampion + 3);
+      expect(bags() - afterChampion).toBe(5);
+      const afterElite = bags();
+
+      // Boss: 2 items + 4 potions, capped at six drops.
+      dropLoot(sim, 4);
+      expect(bags() - afterElite).toBe(6);
+      expect(bags() - afterElite).toBeLessThanOrEqual(6);
     });
 
     it('grants positive quality bias to champions and bosses', () => {
@@ -260,7 +271,7 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
 
     it('places multiple drops with non-overlapping offsets', () => {
       const sim = createTestWorld(1, [
-        { kind: Kind.Golem, bossMods: ['fire_enchanted', 'stone_skin'] },
+        { kind: Kind.Golem, bossMods: ['boss'] },
       ]);
 
       dropLoot(sim, 1);
@@ -268,12 +279,13 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
       for (let i = 0; i < sim.cb.bI.length; i++) {
         if (sim.cb.bI[i] > 0) droppedIndices.push(i);
       }
-      expect(droppedIndices.length).toBe(3);
+      // Two items + four guaranteed potions, the classic six-drop cap.
+      expect(droppedIndices.length).toBe(6);
 
       // Verify bags have distinct positions
       const positions = droppedIndices.map((i) => `${sim.cb.bX[i]},${sim.cb.bY[i]}`);
       const uniquePositions = new Set(positions);
-      expect(uniquePositions.size).toBe(3);
+      expect(uniquePositions.size).toBe(6);
     });
 
     // Run 6 recorded 0 `loot` events in 57 kills, which read as "nothing ever
@@ -334,20 +346,23 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
       dropLoot(simNormal, 1);
       dropLoot(simHard, 1);
 
-      // On Easy, all dropped items should be tier <= 2 (tier locked)
-      for (let i = 0; i < 3; i++) {
-        const itemIdVal = simEasy.cb.bI[i] - 1;
-        if (itemIdVal >= 0 && ITEMS[itemIdVal]) {
-          expect(ITEMS[itemIdVal].tier).toBeLessThanOrEqual(2);
+      const gearBags = (sim: Sim): number[] => {
+        const out: number[] = [];
+        for (let i = 0; i < sim.cb.bI.length; i++) {
+          const id = sim.cb.bI[i] - 1;
+          if (id >= 0 && ITEMS[id]?.kind === Ik.Gear) out.push(id);
         }
+        return out;
+      };
+
+      // On Easy, all dropped gear should be tier <= 2 (tier locked)
+      for (const itemIdVal of gearBags(simEasy)) {
+        expect(ITEMS[itemIdVal].tier).toBeLessThanOrEqual(2);
       }
 
-      // On Hard, drops are guaranteed +1 tier boost on champions/bosses (tier at least 3)
-      for (let i = 0; i < 3; i++) {
-        const itemIdVal = simHard.cb.bI[i] - 1;
-        if (itemIdVal >= 0 && ITEMS[itemIdVal]) {
-          expect(ITEMS[itemIdVal].tier).toBeGreaterThanOrEqual(3);
-        }
+      // On Hard, drops are guaranteed +1 tier boost on elites/bosses (tier at least 3)
+      for (const itemIdVal of gearBags(simHard)) {
+        expect(ITEMS[itemIdVal].tier).toBeGreaterThanOrEqual(3);
       }
     });
 

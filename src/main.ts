@@ -87,9 +87,10 @@ import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
 import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
-import { type CampaignRecord } from "./flow";
-import { ensureConnectedWorldExits } from "./connected-world";
-import { clearedNodeIds, clearedZoneIds, spawnTileForNode, type ZoneFoe } from "./world-zones";
+import { CLASS_KEYS, DIFFICULTY_KEYS, freshRecordAt, type CampaignRecord } from "./flow";
+import { activeWorldExits } from "./connected-world";
+import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneGarrison, type ZoneFoe } from "./world-zones";
+import { type ZoneObjective, type ZoneObjectiveState } from "./zone-objectives";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
@@ -135,6 +136,7 @@ import { HeroUi } from "./heroui";
 import { staminaMax } from "./sim/mechanics";
 import { jsonUnique } from "./sim/affixes";
 import {
+  MAX_SPELL_RANK,
   SKILL_MAX,
   SKILL_NAMES,
   WHY_TEXT,
@@ -142,16 +144,24 @@ import {
   addItem,
   createHero,
   heroKnowsSpell,
+  getMonsterRank,
+  spawnBagAt,
+  spellPrereqMet,
+  spellRankOf,
   type HeroSkillId,
   type HeroState,
 } from "./sim/hero";
 import { Cls, Ik, getItemDef, itemId, itemText, Slot } from "./sim/items";
+import { itemScore } from "./playtest/shopper";
+import { canAllocateSkill, createSkillTreeState } from "./skills/engine";
+import { getSkillNode, getSkillTreeForClass } from "./skills/trees";
+import type { SkillClass } from "./skills/types";
 import {
   checkWaypointTouch,
   checkZoneExitTouch,
   ADVENTURE_OBJECT_KINDS,
 } from "./sim/script";
-import { getSuperUniqueForUnit } from "./sim/super-uniques";
+import { getSuperUniqueForUnit, spawnSuperUniqueInPack } from "./sim/super-uniques";
 import { loadGameData } from "./loaddata";
 import { loadHeroVoices, heroBark } from "./herovoice";
 import {
@@ -484,6 +494,21 @@ if (campaignId && loadedMission) {
     crec = resumed
       ? await restoreSaveCampaign(resumed.save, campaign)
       : await readRecord();
+    if (!crec && !resumed) {
+      // A bare node link (shared URL, bookmark) has no IndexedDB record. Dropping
+      // the campaign here used to leave a pretty but dead world: no roads, no
+      // quests, no error. Start a fresh record at the link's node instead.
+      const [cls, sex, diff] = (params.get("hero") ?? "warrior,m,medium")
+        .split(",")
+        .map((s) => s.trim().toLowerCase());
+      const heroCls = CLASS_KEYS.indexOf(cls as (typeof CLASS_KEYS)[number]);
+      const heroDiff = DIFFICULTY_KEYS.indexOf(diff as (typeof DIFFICULTY_KEYS)[number]);
+      crec = freshRecordAt(campaign, campaignId, {
+        cls: heroCls < 0 ? 0 : heroCls,
+        female: sex === "f" || sex === "female",
+      }, heroDiff < 0 ? 1 : heroDiff);
+      await writeRecord(crec).catch(() => {});
+    }
     if (!crec) campaign = null;
     if (resumed && !crec) missionError = S.save.legacyCampaign;
   } catch (e) {
@@ -553,6 +578,9 @@ if (crowd || stress) {
 }
 sim.cb.recordFx = true;
 sim.updateFog();
+// Authored zone objectives: a fetch item must exist before the first clear check, and a `su`
+// zone keeps its named encounter even if the map only names the family.
+authorZoneObjectives();
 const combatMode = scenario !== null;
 const ai =
   scenario && !battle ? (missionAi ?? new MonsterAi(scenario.packs)) : null;
@@ -4211,12 +4239,54 @@ function playtestPromptTitle(): string | undefined {
   return undefined;
 }
 
+/** Class-tree view for the driver: what can be ranked right now. */
+function playtestClassSkills(hero: HeroState): {
+  availablePoints: number;
+  options: Array<{
+    id: string;
+    name?: string;
+    rank: number;
+    maxRank: number;
+    canRank: boolean;
+    tier?: number;
+  }>;
+} {
+  const cls = (["warrior", "mage", "archer", "necromancer"] as const)[hero.cls] ?? "warrior";
+  const tree = getSkillTreeForClass(cls as SkillClass);
+  const base = createSkillTreeState(
+    cls as SkillClass,
+    hero.level ?? 1,
+    hero.classSkills ?? {},
+  );
+  const state = {
+    ...base,
+    availablePoints: hero.skillPoints ?? base.availablePoints,
+  };
+  return {
+    availablePoints: state.availablePoints,
+    options: tree.map((node) => ({
+      id: node.id,
+      name: node.name,
+      rank: state.ranks[node.id] ?? 0,
+      maxRank: node.maxRank,
+      canRank: canAllocateSkill(state, node.id).ok,
+      tier: node.tier,
+    })),
+  };
+}
+
 /** Read-only view of the game for the scripted player. */
 function readPlaytestSnapshot(): PlaytestSnapshot {
   const hero = sim.hero;
   const belt = hero ? getBeltPotions() : null;
-  const enemies: Array<{ x: number; y: number; hp: number; family: string }> =
-    [];
+  const enemies: Array<{
+    x: number;
+    y: number;
+    hp: number;
+    family: string;
+    rank?: "normal" | "champion" | "elite" | "superUnique" | "boss";
+    tier?: number;
+  }> = [];
   if (hero) {
     for (let i = 0; i < sim.count; i++) {
       if (
@@ -4226,11 +4296,24 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
         sim.hidden[i]
       )
         continue;
+      const su = getSuperUniqueForUnit(sim, i);
+      const mods = sim.cb.bossMods[i] ?? [];
+      const rank = su
+        ? ("superUnique" as const)
+        : mods.includes("boss")
+          ? ("boss" as const)
+          : mods.length >= 2
+            ? ("elite" as const)
+            : mods.length === 1
+              ? ("champion" as const)
+              : ("normal" as const);
       enemies.push({
         x: sim.x[i] / FP,
         y: sim.y[i] / FP,
         hp: sim.cb.hp[i],
         family: sim.cb.family[i] || "",
+        rank,
+        tier: sim.cb.tier[i],
       });
     }
   }
@@ -4261,6 +4344,21 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
           manaMax: Math.round(sim.cb.manaMax[hero.id] ?? 0),
           manaPotions: belt?.mana.count ?? 0,
           cls: hero.cls,
+          statPoints: hero.statPoints ?? 0,
+          skillPoints: hero.skillPoints ?? 0,
+          equipped: hero.eq.flatMap((id, slot) =>
+            id >= 0
+              ? [
+                  {
+                    slot,
+                    id,
+                    name: getItemDef(id)?.name ?? `item ${id}`,
+                    score: Math.round(itemScore(getItemDef(id)) * 10) / 10,
+                  },
+                ]
+              : [],
+          ),
+          classSkills: playtestClassSkills(hero),
           skills: getHeroSkills().map((id, index) => ({
             index,
             id,
@@ -4282,6 +4380,12 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
                     reach: sp.reach,
                     tk: sp.tk,
                     heal: sp.heal,
+                    rank: spellRankOf(hero, id),
+                    maxRank: MAX_SPELL_RANK,
+                    canRank:
+                      (hero.skillPoints ?? 0) > 0 &&
+                      spellRankOf(hero, id) < MAX_SPELL_RANK &&
+                      spellPrereqMet(hero, id),
                   },
                 ]
               : [],
@@ -4297,6 +4401,7 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
     },
     ...(playtestTownIndex() >= 0 ? playtestTownOffers(hero) : {}),
     ...(hero ? { loot: playtestNearbyLoot() } : {}),
+    ...(playtestObjectives().length ? { objectives: playtestObjectives() } : {}),
   });
 }
 
@@ -4331,13 +4436,31 @@ function playtestTownOffers(hero: HeroState | null): Partial<RawSnapshot> {
       ? {
           shop: (sim.town.stock[town] ?? []).flatMap((id, slot) => {
             if (id < 0) return [];
-            const name = getItemDef(id)?.name ?? "";
+            const def = getItemDef(id);
+            const name = def?.name ?? "";
+            const gearSlot = def?.slot;
             const kind = /Mana/i.test(name)
               ? ("mana" as const)
               : /Healing|Potion/i.test(name)
                 ? ("heal" as const)
                 : ("gear" as const);
-            return [{ slot, id, name, price: priceOf(id), kind }];
+            const gear =
+              kind === "gear" && gearSlot !== undefined && gearSlot >= 0;
+            return [
+              {
+                slot,
+                id,
+                name,
+                price: priceOf(id),
+                kind,
+                ...(gear
+                  ? {
+                      eqSlot: gearSlot,
+                      score: Math.round(itemScore(def) * 10) / 10,
+                    }
+                  : {}),
+              },
+            ];
           }),
         }
       : {}),
@@ -4367,6 +4490,58 @@ function playtestNearbyLoot(radius = 7): Array<{ x: number; y: number; dist: num
     });
   }
   out.sort((a, b) => a.dist - b.dist);
+  return out;
+}
+
+/**
+ * Authored zone objectives for the scripted player: what each zone actually asks for, where the
+ * fetch item lies (or where the marked unit stands) and whether the hero already carries the item.
+ */
+function playtestObjectives(): Array<{
+  zone: string;
+  kind: "fetch" | "take" | "su" | "boss";
+  label: string;
+  item?: number;
+  itemHeld?: boolean;
+  x?: number;
+  y?: number;
+  unit?: number;
+  unitX?: number;
+  unitY?: number;
+  unitAlive?: boolean;
+  unitHp?: number;
+  unitHidden?: boolean;
+  su?: string;
+}> {
+  const doc = loadedMission?.doc;
+  if (!doc) return [];
+  const out: ReturnType<typeof playtestObjectives> = [];
+  for (const zone of doc.zones ?? []) {
+    const o = zone.objective;
+    if (!o) continue;
+    const id = objectiveItemId(o);
+    const entry: (typeof out)[number] = { zone: zone.id, kind: o.kind, label: o.label };
+    if (id >= 0) {
+      entry.item = id;
+      entry.itemHeld = heroCarriesQuestItem(id);
+    }
+    if (o.kind === "fetch") {
+      entry.x = o.x ?? zone.x + zone.w / 2;
+      entry.y = o.y ?? zone.y + zone.h / 2;
+    }
+    if (o.unit !== undefined) {
+      entry.unit = o.unit;
+      const alive = o.unit < sim.count && sim.cb.hp[o.unit] > 0;
+      entry.unitAlive = alive;
+      entry.unitHp = o.unit < sim.count ? Math.round(sim.cb.hp[o.unit]) : 0;
+      entry.unitHidden = o.unit >= sim.count || sim.hidden[o.unit] === 1;
+      const unit = doc.units[o.unit];
+      entry.unitX = alive ? sim.x[o.unit] / FP : unit?.x;
+      entry.unitY = alive ? sim.y[o.unit] / FP : unit?.y;
+    }
+    if (o.su) entry.su = o.su;
+    out.push(entry);
+  }
   return out;
 }
 
@@ -4404,6 +4579,9 @@ function readPlaytestProbe(radius = 30): PlaytestProbeUnit[] {
  * Zone garrison as the game knows it, independent of the hero's proximity: the
  * zone's own rectangle in a stitched act world (so respawned units count too),
  * else the zone's authored group. Keeps `living` honest at a zone edge (D8).
+ *
+ * Uses `zoneGarrison` itself, so the playtest counts exactly what the clear
+ * condition counts (own group, authored units, not scattered ambience).
  */
 function readPlaytestZonePopulation(
   zoneId: string | undefined,
@@ -4411,31 +4589,17 @@ function readPlaytestZonePopulation(
 ): PlaytestZonePopulation {
   const doc = loadedMission?.doc;
   const zone = zoneId ? doc?.zones?.find((z) => z.id === zoneId) : undefined;
+  const foeList = worldFoes();
+  const garrison = zone
+    ? zoneGarrison(zone, foeList)
+    : foeList.filter((f) => f.team === 1 && group > 0 && f.group === group);
   let living = 0;
   let hidden = 0;
-  let total = 0;
-  for (let i = 0; i < sim.count; i++) {
-    if (sim.team[i] === 0) continue;
-    const u = doc?.units?.[i];
-    let inZone: boolean;
-    if (zone) {
-      // Authored position is stable: a unit that wandered out is still the
-      // zone's garrison, and a straggler from elsewhere is not counted (D8).
-      const x = u?.x ?? Math.floor(sim.x[i] / FP);
-      const y = u?.y ?? Math.floor(sim.y[i] / FP);
-      inZone = x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h;
-    } else if (group > 0) {
-      inZone = (u?.group ?? 0) === group;
-    } else {
-      continue;
-    }
-    if (!inZone) continue;
-    total += 1;
-    if (sim.cb.hp[i] <= 0) continue;
-    living += 1;
-    if (sim.hidden[i] === 1) hidden += 1;
+  for (const f of garrison) {
+    if (f.hidden) hidden += 1;
+    else if (f.alive) living += 1;
   }
-  return { living, hidden, total };
+  return { living, hidden, total: garrison.length };
 }
 
 /** The `interact` bit: confirm what is open, else talk/enter the nearest town thing. */
@@ -4663,6 +4827,59 @@ function playtestPickupLoot(radius = 7): ActionOutcome {
   if (code < 0) return { ok: false, reason: "empty" };
   orderPickupLoot(code);
   return { ok: true, id: code };
+}
+
+/** Spend one unspent attribute point (0 Body, 1 Agility, 2 Mind, 3 Spirit). */
+function playtestSpendStat(attr: number): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  if (!Number.isInteger(attr) || attr < 0 || attr >= 4)
+    return { ok: false, reason: "attr" };
+  if ((h.statPoints ?? 0) <= 0) return { ok: false, reason: "points" };
+  queue({ type: "hero", op: "stat", attr });
+  return { ok: true, id: attr, name: ATTR_LABELS[attr] };
+}
+const ATTR_LABELS = ["Body", "Agility", "Mind", "Spirit"] as const;
+
+/** Spend one class-skill point on a tree node, if the tree allows it. */
+function playtestRankClassSkill(skillId: string): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  if (typeof skillId !== "string" || !getSkillNode(skillId))
+    return { ok: false, reason: "skill" };
+  if ((h.skillPoints ?? 0) <= 0) return { ok: false, reason: "points" };
+  const tree = playtestClassSkills(h);
+  const option = tree.options.find((o) => o.id === skillId);
+  if (!option) return { ok: false, reason: "class" };
+  if (!option.canRank) return { ok: false, reason: "locked" };
+  queue({ type: "hero", op: "class_skill", skillId });
+  return { ok: true, name: getSkillNode(skillId)?.name };
+}
+
+/** Spend one skill point raising a known spell's rank. */
+function playtestRankSpell(id: number): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  if (!Number.isInteger(id) || id < 0 || id >= SPELLS.length)
+    return { ok: false, reason: "spell" };
+  if (!heroKnowsSpell(h, id)) return { ok: false, reason: "unknown" };
+  if ((h.skillPoints ?? 0) <= 0) return { ok: false, reason: "points" };
+  if (spellRankOf(h, id) >= MAX_SPELL_RANK) return { ok: false, reason: "max" };
+  if (!spellPrereqMet(h, id)) return { ok: false, reason: "prereq" };
+  queue({ type: "hero", op: "rank", spell: id });
+  return { ok: true, id, name: SPELLS[id].name };
+}
+
+/** Equip the pack copy of `itemId` — the order the Hero screen sends. */
+function playtestEquipItem(itemId: number): ActionOutcome {
+  const h = sim.hero;
+  if (!h || !alive(h.id)) return { ok: false, reason: "dead" };
+  const def = getItemDef(itemId);
+  if (!def || def.kind !== Ik.Gear) return { ok: false, reason: "item" };
+  if (!h.inv.some((stack) => stack.item === itemId))
+    return { ok: false, reason: "not-carried" };
+  queue({ type: "hero", op: "equip", item: itemId });
+  return { ok: true, id: itemId, name: def.name };
 }
 
 /** Shared by the real-time loop and bounded paused-only browser diagnostics. */
@@ -5133,10 +5350,15 @@ function advanceStep(): void {
         if (!isConnectedWorld) triggerWaypointTravel();
       }
     }
-    const allExits =
-      loadedMission.doc.exits ??
-      ensureConnectedWorldExits(loadedMission.doc, campaign, campaignId);
+    const allExits = activeWorldExits(loadedMission.doc, campaign, campaignId);
     if (allExits.length > 0) {
+      const heroId = sim.hero.id;
+      if (!exitArmed && exitArmAt) {
+        const dx = sim.x[heroId] / FP - exitArmAt.x;
+        const dy = sim.y[heroId] / FP - exitArmAt.y;
+        if (Math.hypot(dx, dy) > 3) exitArmed = true;
+      }
+      if (!exitArmed) return;
       const exit = checkZoneExitTouch(sim, allExits);
       if (exit) {
         void transitionToZone(exit);
@@ -5362,6 +5584,8 @@ function settleQuestCollects(): void {
 
 /** Counts each foe death once; units already dead on the first look (a loaded save) don't count. */
 function questKills(): void {
+  // A `take` elite's quest item is spawned the tick it dies; a `fetch` item already lies in its zone.
+  stepZoneObjectives();
   let changed = false;
   const stepResults = [];
   const families = new Map<string, boolean>(); // family -> any still alive
@@ -5380,6 +5604,7 @@ function questKills(): void {
           // Generic packs carry no family id, so record the kind too: without it a
           // report cannot tell gnolls from hounds and every quest kill reads "unknown".
           unitKind: sim.cb.kind[i],
+          rank: getMonsterRank(sim, i),
           value: sim.cb.tier[i],
           x: sim.x[i] / FP,
           y: sim.y[i] / FP,
@@ -5433,11 +5658,104 @@ function worldFoes(): ZoneFoe[] {
     alive: i < sim.count && sim.cb.hp[i] > 0,
     // A unit the sim never created (and a dormant one) is not part of the live garrison.
     hidden: i >= sim.count || sim.hidden[i] === 1,
+    scattered: u.scattered === true,
   }));
 }
 
-/** Campaign nodes whose connected-world zone has no living foe left. */
-function clearedWorldNodes(zonesWithFoes: readonly string[]): string[] {
+/** Resolve an objective's quest item to a catalog id (authored rows may carry the name). */
+function objectiveItemId(objective: ZoneObjective): number {
+  if (typeof objective.item === "number") return objective.item;
+  if (typeof objective.item === "string") return itemId(objective.item);
+  return -1;
+}
+
+function heroCarriesQuestItem(id: number): boolean {
+  const hero = sim.hero;
+  return Boolean(hero && id >= 0 && hero.inv.some((s) => s.item === id));
+}
+
+/** Whether a bag on the ground already holds this item (spawn exactly once). */
+function bagHoldsItem(id: number): boolean {
+  if (id < 0) return false;
+  for (let b = 0; b < sim.cb.bI.length; b++) if (sim.cb.bI[b] === id + 1) return true;
+  return false;
+}
+
+/**
+ * Authored setup once the sim exists: a `fetch` item lies in its zone, and a `su` zone's marked unit
+ * becomes the real named Super-Unique encounter (same function the dynamic respawn uses).
+ */
+function authorZoneObjectives(): void {
+  const doc = loadedMission?.doc;
+  if (!doc) return;
+  for (const zone of doc.zones ?? []) {
+    const o = zone.objective;
+    if (!o) continue;
+    if (o.kind === "su" && o.su && o.unit !== undefined) {
+      if (o.unit < sim.count && sim.cb.hp[o.unit] > 0) {
+        spawnSuperUniqueInPack(sim, [o.unit], o.su);
+      }
+    }
+    if (o.kind === "fetch") {
+      const id = objectiveItemId(o);
+      if (id < 0) continue;
+      if (!heroCarriesQuestItem(id) && !bagHoldsItem(id)) {
+        spawnBagAt(
+          sim,
+          id,
+          o.x ?? zone.x + zone.w / 2,
+          o.y ?? zone.y + zone.h / 2,
+        );
+      }
+    }
+  }
+}
+
+/** Drop a `take` elite's quest item where it fell, once. Runs every quest tick. */
+function stepZoneObjectives(): void {
+  const doc = loadedMission?.doc;
+  const hero = sim.hero;
+  if (!doc || !hero) return;
+  for (const zone of doc.zones ?? []) {
+    const o = zone.objective;
+    if (!o || o.kind !== "take" || o.unit === undefined) continue;
+    const id = objectiveItemId(o);
+    const unit = doc.units[o.unit];
+    if (id < 0 || !unit) continue;
+    const alive = o.unit < sim.count && sim.cb.hp[o.unit] > 0;
+    if (alive || heroCarriesQuestItem(id) || bagHoldsItem(id)) continue;
+    spawnBagAt(sim, id, unit.x, unit.y);
+    if (telemetry.enabled) {
+      telemetry.event("objective_drop", {
+        zone: zone.id,
+        detail: `${unit.family ?? "elite"} dropped the objective item`,
+      });
+    }
+  }
+}
+
+/** Live objective facts for the clear rule: which item is carried, which marked unit still stands. */
+function zoneObjectiveStates(): Map<string, ZoneObjectiveState> {
+  const out = new Map<string, ZoneObjectiveState>();
+  const doc = loadedMission?.doc;
+  if (!doc) return out;
+  for (const zone of doc.zones ?? []) {
+    const o = zone.objective;
+    if (!o) continue;
+    const id = objectiveItemId(o);
+    out.set(zone.id, {
+      kind: o.kind,
+      itemHeld: id >= 0 ? heroCarriesQuestItem(id) : undefined,
+      unitAlive:
+        o.unit !== undefined
+          ? o.unit < sim.count && sim.cb.hp[o.unit] > 0
+          : undefined,
+    });
+  }
+  return out;
+}
+
+/** Campaign nodes whose connected-world zone has no living foe left. */function clearedWorldNodes(zonesWithFoes: readonly string[]): string[] {
   const doc = loadedMission?.doc;
   if (!campaign || !doc?.zones?.length) return [];
   return clearedNodeIds(campaign, doc.zones, zonesWithFoes);
@@ -5446,11 +5764,19 @@ function clearedWorldNodes(zonesWithFoes: readonly string[]): string[] {
 let zoneSeeded = false;
 const announcedZones = new Set<string>();
 
+/**
+ * Zone exits stay asleep until the hero steps off the tile they arrived on. A door
+ * arrival is the reciprocal door of the next zone, so an armed exit there would send
+ * the hero straight back (bounce loop).
+ */
+let exitArmed = true;
+let exitArmAt: { x: number; y: number } | null = null;
+
 /** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
 function syncClearedZones(): void {
   const doc = loadedMission?.doc;
   if (!campaign || !crec || !doc?.zones?.length || outcome) return;
-  const cleared = clearedZoneIds(doc.zones, worldFoes());
+  const cleared = clearedZoneIds(doc.zones, worldFoes(), zoneObjectiveStates());
   // A loaded save starts with its already-cleared zones; only announce what falls during this run.
   if (!zoneSeeded) {
     zoneSeeded = true;
@@ -6319,6 +6645,10 @@ function startHero(): void {
       const hid = sim.hero?.id ?? 0;
       sim.x[hid] = sim.tx[hid] = sim.cb.px[hid] = (spawn.x + 0.5) * FP;
       sim.y[hid] = sim.ty[hid] = sim.cb.py[hid] = (spawn.y + 0.5) * FP;
+      // Arriving on a road tile is not walking through it: keep exits asleep until
+      // the hero steps clear, or a door-arrival would bounce straight back.
+      exitArmed = false;
+      exitArmAt = { x: spawn.x + 0.5, y: spawn.y + 0.5 };
       let placed = 0;
       for (let u = 0; u < sim.count; u++) {
         if (
@@ -6576,6 +6906,10 @@ if (telemetry.enabled) {
     buyItems: (slots: number[]) => playtestBuyItems(slots),
     sellItems: (slots: number[]) => playtestSellItems(slots),
     pickupLoot: (radius?: number) => playtestPickupLoot(radius),
+    spendStat: (attr: number) => playtestSpendStat(attr),
+    rankClassSkill: (skillId: string) => playtestRankClassSkill(skillId),
+    rankSpell: (id: number) => playtestRankSpell(id),
+    equipItem: (id: number) => playtestEquipItem(id),
   });
 }
 

@@ -4,6 +4,7 @@ import { loadDoc, migrate, validate } from '../src/mapdoc';
 import { createMission } from '../src/mission';
 import { Kind, } from '../src/sim/combat';
 import { createHero, dropLoot } from '../src/sim/hero';
+import { getItemDef } from '../src/sim/items';
 import { ALL_UNIT_ART, bossSpriteDef, isBossArt } from '../src/sprites/units';
 import { BOSS_SIGNATURE_ABILITIES } from '../src/monster-info';
 
@@ -63,7 +64,7 @@ describe('Milestone 3: Complete Act Final Boss Lairs & Visual Encounters', () =>
     expect(ik.summary).toContain('Red Lightning');
   });
 
-  it('verifies guaranteed high-tier unique/set loot drops and 5-item shower on boss death', () => {
+  it('verifies guaranteed high-tier unique/set loot drops and the six-drop boss shower', () => {
     for (const lair of BOSS_LAIRS) {
       const loaded = loadDoc(lair.raw);
       const game = createMission(loaded, 42);
@@ -76,12 +77,19 @@ describe('Milestone 3: Complete Act Final Boss Lairs & Visual Encounters', () =>
       game.sim.cb.hp[bossIdx] = 0;
       dropLoot(game.sim, bossIdx);
 
-      // Count dropped loot bags
+      // Classic treasure-class shower: four potions plus two rolled items, and
+      // never more than the six-drop cap.
       let bagCount = 0;
+      let potions = 0;
       for (let b = 0; b < game.sim.cb.bI.length; b++) {
-        if (game.sim.cb.bI[b] > 0) bagCount++;
+        if (game.sim.cb.bI[b] > 0) {
+          bagCount++;
+          const def = game.sim.getItemDef(game.sim.cb.bI[b] - 1) ?? getItemDef(game.sim.cb.bI[b] - 1);
+          if (def?.name === 'Greater Healing Potion') potions++;
+        }
       }
-      expect(bagCount).toBe(5); // 5-item shower for act bosses
+      expect(bagCount).toBe(6);
+      expect(potions).toBe(4);
     }
   });
 

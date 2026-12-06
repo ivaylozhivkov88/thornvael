@@ -71,18 +71,27 @@ describe('Campaign & Skirmish Comprehensive Balance Sweep', () => {
     sim.cb.hp[1] = 0;
     dropLoot(sim, 1);
 
-    // Boss drops 3 loot bags (+ optional 60% Hard-difficulty Key/Sigil drop)
+    // Boss shower under the classic treasure classes: two rolled items plus up to
+    // four potions, with the occasional Hard-difficulty sigil taking one of those
+    // slots. Never more than the six-drop cap.
     let bagCount = 0;
+    let gearItems = 0;
+    let nonPotions = 0;
     for (let b = 0; b < sim.cb.bI.length; b++) {
       if (sim.cb.bI[b] > 0) {
         bagCount++;
         const itemId = sim.cb.bI[b] - 1;
         const def = sim.getItemDef(itemId);
         expect(def).toBeDefined();
+        if (def?.name !== 'Greater Healing Potion') nonPotions++;
+        if (def && def.kind === Ik.Gear) gearItems++;
       }
     }
+    // Two rolled picks land here; a relic roll may swap one of them for a rune or gem.
+    expect(nonPotions).toBeGreaterThanOrEqual(2);
+    expect(gearItems).toBeGreaterThanOrEqual(1);
     expect(bagCount).toBeGreaterThanOrEqual(3);
-    expect(bagCount).toBeLessThanOrEqual(4);
+    expect(bagCount).toBeLessThanOrEqual(6);
   });
 
   it('verifies campaign carryover preserves full progression and equipped gear', () => {

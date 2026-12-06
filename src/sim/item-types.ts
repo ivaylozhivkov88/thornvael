@@ -70,6 +70,8 @@ export interface ItemDef {
   unidentified?: boolean;
   trueName?: string;
   lore?: string;
+  /** Quest item: never sold, never dropped (zone objectives carry it). */
+  keep?: boolean;
 }
 
 export type GemType = 'ruby' | 'sapphire' | 'topaz' | 'emerald' | 'skull';

@@ -28,11 +28,30 @@ const keyItem = (name: string, lore: string): ItemDef => ({
   name, kind: Ik.Key, slot: -1, tier: 5, w: 1, cls: CLS_BOTH, need: 0, needv: 0, min: 0, max: 0, acc: 0, cover: 0, def: 0, abs: 0,
   res: [0, 0, 0, 0, 0], attr: [0, 0, 0, 0], hp: 0, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1, rarity: 'unique', lore,
 });
+/** Zone-objective trophy: no stats, never sold or dropped, kept in the pack like a quest item. */
+const questItem = (name: string, lore: string): ItemDef => ({
+  ...keyItem(name, lore),
+  rarity: 'normal',
+  keep: true,
+});
 const KEY_ITEMS: readonly ItemDef[] = [
   keyItem(SIGIL_NAMES[0], 'A disc of cold ash that still remembers a fire.'),
   keyItem(SIGIL_NAMES[1], 'Hollow in the middle. Something used to sit there.'),
   keyItem(SIGIL_NAMES[2], 'Wet to the touch, though it has never been near water.'),
   keyItem(WRIT_NAME, 'Use it to open the way to the Pinnacle Vault. Do not bring anything you want back.'),
+  // Act I zone objectives (`.planning/ZONE-OBJECTIVES.md`). Order is append-only: special item ids
+  // are their index, so inserting in the middle would renumber every later key item.
+  questItem('Ford Ledger', 'The raider payroll, still damp with river water. Reeve Marlow wants the names in it.'),
+  questItem('Drowned Reliquary', 'A swollen casket of bone and silver, humming under the willows.'),
+  questItem('River Seal', 'The ward-stone that keeps the ford from swallowing the road.'),
+  questItem('Granary Strongbox', 'The strongbox that should have fed Thornwick through the winter.'),
+  questItem('Fen Lantern', 'A lantern that burns without oil, and points the way through the mire.'),
+  questItem('Ravenwatch Key', 'Cold iron, raven-stamped: the key to the watchtower gate.'),
+  questItem('Sunken Signet', 'A signet ring worn by something that no longer needs a name.'),
+  questItem('Lantern Passage Scroll', 'A route through the lantern tunnels, drawn by a hand that shook.'),
+  questItem('Split Orders', 'Vanguard orders, torn in two and meant to be burned.'),
+  questItem('Alder Bridge Ward', 'The carved ward that held the bridge against the fen.'),
+  questItem('Undervault Seal', 'The seal on the last door beneath Ashbrook.'),
 ];
 
 export const SPECIAL_ITEMS: readonly ItemDef[] = [

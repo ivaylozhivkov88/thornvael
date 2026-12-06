@@ -79523,9 +79523,13 @@
       "y": 85,
       "group": 1002,
       "pack": 2010,
-      "tier": 1,
-      "dormant": true,
-      "family": "quill-fiend"
+      "tier": 2,
+      "dormant": false,
+      "family": "quill-fiend",
+      "bossMods": [
+        "extra_strong",
+        "magic_resistant"
+      ]
     },
     {
       "kind": 4,
@@ -79919,9 +79923,13 @@
       "y": 221,
       "group": 1004,
       "pack": 4031,
-      "dormant": true,
-      "tier": 1,
-      "family": "mire-wisp"
+      "dormant": false,
+      "tier": 2,
+      "family": "mire-wisp",
+      "bossMods": [
+        "extra_strong",
+        "magic_resistant"
+      ]
     },
     {
       "kind": 4,
@@ -80096,8 +80104,9 @@
       "group": 1006,
       "pack": 6013,
       "tier": 1,
-      "dormant": true,
-      "family": "quill-fiend"
+      "dormant": false,
+      "family": "bramblefist-oakhulk",
+      "vip": true
     },
     {
       "kind": 5,
@@ -80873,10 +80882,12 @@
       "group": 1009,
       "pack": 9013,
       "bossMods": [
-        "stone_skin"
+        "extra_strong",
+        "magic_resistant"
       ],
       "dormant": true,
-      "family": "hollow-knight"
+      "family": "hollow-knight",
+      "tier": 2
     },
     {
       "kind": 4,
@@ -81292,12 +81303,9 @@
       "group": 1012,
       "pack": 12003,
       "tier": 2,
-      "family": "flintback",
-      "bossMods": [
-        "stone_skin",
-        "fire_enchanted"
-      ],
-      "dormant": true
+      "family": "pyre-chanter-malgath",
+      "dormant": false,
+      "vip": true
     },
     {
       "kind": 4,
@@ -81438,9 +81446,10 @@
       "tier": 2,
       "family": "flintback",
       "bossMods": [
-        "stone_skin"
+        "extra_strong",
+        "magic_resistant"
       ],
-      "dormant": true
+      "dormant": false
     },
     {
       "kind": 6,
@@ -84230,6 +84239,12 @@
         {
           "k": "phaseInGroup",
           "a": [
+            6201
+          ]
+        },
+        {
+          "k": "phaseInGroup",
+          "a": [
             1002
           ]
         },
@@ -84271,6 +84286,12 @@
         {
           "k": "phaseInGroup",
           "a": [
+            6202
+          ]
+        },
+        {
+          "k": "phaseInGroup",
+          "a": [
             1003
           ]
         }
@@ -84305,6 +84326,12 @@
         {
           "k": "phaseInGroup",
           "a": [
+            6203
+          ]
+        },
+        {
+          "k": "phaseInGroup",
+          "a": [
             1004
           ]
         }
@@ -84336,6 +84363,12 @@
         }
       ],
       "acts": [
+        {
+          "k": "phaseInGroup",
+          "a": [
+            6204
+          ]
+        },
         {
           "k": "phaseInGroup",
           "a": [
@@ -85559,7 +85592,13 @@
           "x": 222,
           "y": 70
         }
-      ]
+      ],
+      "objective": {
+        "kind": "take",
+        "label": "Slay Briar Matron and take the Ford Ledger",
+        "item": "Ford Ledger",
+        "unit": 36
+      }
     },
     {
       "id": "m01-willows",
@@ -85582,7 +85621,14 @@
           "x": 449,
           "y": 133
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Recover the Drowned Reliquary",
+        "item": "Drowned Reliquary",
+        "x": 331,
+        "y": 198
+      }
     },
     {
       "id": "m01-ford",
@@ -85605,7 +85651,13 @@
           "x": 586,
           "y": 85
         }
-      ]
+      ],
+      "objective": {
+        "kind": "take",
+        "label": "Slay the Ford Warden and take the River Seal",
+        "item": "River Seal",
+        "unit": 72
+      }
     },
     {
       "id": "m01-granary",
@@ -85628,7 +85680,14 @@
           "x": 720,
           "y": 171
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Open the Granary Strongbox",
+        "item": "Granary Strongbox",
+        "x": 680,
+        "y": 103
+      }
     },
     {
       "id": "m01-bluff",
@@ -85651,7 +85710,13 @@
           "x": 587,
           "y": 460
         }
-      ]
+      ],
+      "objective": {
+        "kind": "su",
+        "label": "Slay Thornmaw the Ironroot",
+        "unit": 88,
+        "su": "bramblefist-oakhulk"
+      }
     },
     {
       "id": "m01-warcamp",
@@ -85674,7 +85739,12 @@
           "x": 360,
           "y": 424
         }
-      ]
+      ],
+      "objective": {
+        "kind": "boss",
+        "label": "Slay Warlord Grok’tar",
+        "unit": 105
+      }
     },
     {
       "id": "m02",
@@ -85697,7 +85767,14 @@
           "x": 270,
           "y": 424
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Take the Fen Lantern",
+        "item": "Fen Lantern",
+        "x": 320,
+        "y": 401
+      }
     },
     {
       "id": "m03",
@@ -85720,7 +85797,13 @@
           "x": 188,
           "y": 424
         }
-      ]
+      ],
+      "objective": {
+        "kind": "take",
+        "label": "Slay the Bell-Warden and take the Ravenwatch Key",
+        "item": "Ravenwatch Key",
+        "unit": 165
+      }
     },
     {
       "id": "m04",
@@ -85743,7 +85826,14 @@
           "x": 135,
           "y": 428
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Take the Sunken Signet",
+        "item": "Sunken Signet",
+        "x": 140,
+        "y": 430
+      }
     },
     {
       "id": "m05",
@@ -85766,7 +85856,14 @@
           "x": 54,
           "y": 453
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Take the Lantern Passage Scroll",
+        "item": "Lantern Passage Scroll",
+        "x": 58,
+        "y": 437
+      }
     },
     {
       "id": "m06",
@@ -85789,7 +85886,13 @@
           "x": 103,
           "y": 585
         }
-      ]
+      ],
+      "objective": {
+        "kind": "su",
+        "label": "Slay Malgath, Chanter of the Pyre",
+        "unit": 205,
+        "su": "pyre-chanter-malgath"
+      }
     },
     {
       "id": "m07",
@@ -85812,7 +85915,13 @@
           "x": 177,
           "y": 575
         }
-      ]
+      ],
+      "objective": {
+        "kind": "take",
+        "label": "Slay the Vanguard Captain and take the Split Orders",
+        "item": "Split Orders",
+        "unit": 218
+      }
     },
     {
       "id": "m08",
@@ -85835,7 +85944,14 @@
           "x": 251,
           "y": 585
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Take the Alder Bridge Ward",
+        "item": "Alder Bridge Ward",
+        "x": 228,
+        "y": 583
+      }
     },
     {
       "id": "m09",
@@ -85858,7 +85974,13 @@
           "x": 325,
           "y": 585
         }
-      ]
+      ],
+      "objective": {
+        "kind": "boss",
+        "label": "Slay Krag Ironhide",
+        "unit": 237,
+        "su": "krag-ironhide"
+      }
     },
     {
       "id": "m10",
@@ -85881,7 +86003,14 @@
           "x": 394,
           "y": 585
         }
-      ]
+      ],
+      "objective": {
+        "kind": "fetch",
+        "label": "Take the Undervault Seal",
+        "item": "Undervault Seal",
+        "x": 357,
+        "y": 582
+      }
     },
     {
       "id": "m11",
@@ -85899,7 +86028,12 @@
           "x": 414,
           "y": 585
         }
-      ]
+      ],
+      "objective": {
+        "kind": "boss",
+        "label": "Slay Morvessa, the Widow of Ashbrook",
+        "unit": 286
+      }
     }
   ]
 }

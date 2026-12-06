@@ -219,6 +219,9 @@ describe("playtest bridge actions", () => {
       hire: true,
       buy: false,
       sell: false,
+      stats: false,
+      skillTree: false,
+      equip: false,
     });
     expect((api.useSkill as (i: number) => unknown)(2)).toEqual({
       ok: true,
