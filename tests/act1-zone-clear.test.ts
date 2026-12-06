@@ -35,6 +35,7 @@ const world = JSON.parse(
 ) as {
   zones: WorldZone[];
   units: { x: number; y: number; team: number; group?: number; dormant?: boolean; family?: string }[];
+  triggers: { id: string; acts: { k: string; a: number[] }[] }[];
 };
 
 const zones = world.zones;
@@ -225,6 +226,51 @@ describe('A-13 elite packs are optional: they never gate a zone clear', () => {
       if (u.team !== 0 && tileInZone(zone, u.x, u.y) && u.group === zone.group) foes[i].alive = false;
     });
     expect(clearedZoneIds([zone], foes)).toEqual([zoneId]);
+  });
+});
+
+describe('run 7 N2: every Act I boss pack is revealed by a zone-entry trigger', () => {
+  const bossGroups = new Set(
+    world.units
+      .map((u) => u.group ?? 0)
+      .filter((g) => g >= 6201 && g < 6300),
+  );
+  const phasedBy = new Map<number, string>();
+  for (const trigger of world.triggers) {
+    for (const act of trigger.acts) {
+      if (act.k === 'phaseInGroup') phasedBy.set(act.a[0], trigger.id);
+    }
+  }
+
+  it('covers all four named packs (outskirts, willows, ford, granary)', () => {
+    expect([...bossGroups].sort((a, b) => a - b)).toEqual([6201, 6202, 6203, 6204]);
+    for (const group of bossGroups) {
+      expect(phasedBy.get(group), `group ${group} has no phaseInGroup trigger`).toBeTruthy();
+    }
+  });
+
+  it.each([...bossGroups].sort((a, b) => a - b))('group %i stands inside the zone its trigger reveals', (group) => {
+    const trigger = phasedBy.get(group);
+    expect(trigger).toBeTruthy();
+    const members = world.units.filter((u) => u.group === group);
+    expect(members.length).toBe(4);
+    const zonesHolding = zones.filter((z) => members.every((u) => tileInZone(z, u.x, u.y)));
+    expect(zonesHolding).toHaveLength(1);
+    // The trigger is the entry trigger of that zone.
+    expect(trigger).toBe(`enter-${zonesHolding[0].id}`);
+  });
+
+  it('the ford is clearable at 80% from authored units: 12 of 15, bosses not required', () => {
+    const zone = zoneOf('m01-ford');
+    const authored = world.units.filter((u) => u.team !== 0 && u.group === zone.group);
+    expect(authored).toHaveLength(15);
+    expect(Math.ceil(authored.length * 0.8)).toBe(12);
+    // With the boss pack revealed, the zone holds 19 killable units, so even a
+    // 16/19 rule is reachable; the boss stays optional for the zone clear.
+    const revealable = world.units.filter(
+      (u) => u.team !== 0 && tileInZone(zone, u.x, u.y) && phasedBy.has(u.group ?? 0),
+    );
+    expect(revealable).toHaveLength(19);
   });
 });
 
