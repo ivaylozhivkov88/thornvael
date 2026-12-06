@@ -471,6 +471,23 @@ async function startCampaign(page, base, log) {
   }
   await page.waitForTimeout(1200);
 
+  // The owner's spec for the long run: a warrior on the game's middle
+  // difficulty (Easy / Normal / Hard / Hell, so Normal is the one). The creator
+  // already defaults to Warrior + Normal, but click both so a future default
+  // cannot silently turn an end-to-end run into a mage on Easy.
+  const warrior = page.locator('button.sh-select-cls.warrior');
+  if (await warrior.count().catch(() => 0)) {
+    await click(page, warrior);
+    await page.waitForTimeout(250);
+    log('  hero: warrior');
+  }
+  const normal = page.locator('.sh-diff-buttons').getByRole('button', { name: /^normal$/i });
+  if (await normal.count().catch(() => 0)) {
+    await click(page, normal);
+    await page.waitForTimeout(250);
+    log('  difficulty: Normal');
+  }
+
   const begin = page.getByRole('button', { name: /begin campaign/i });
   for (let i = 0; i < 30; i++) {
     if (await begin.count()) break;
@@ -866,6 +883,29 @@ async function main() {
   /** Zone the last `zoneLiving` reading belongs to (guards a stale value on zone change). */
   let zoneLivingFor = null;
   const stalledMilestones = new Set();
+  /**
+   * Mission timeline for the end-to-end report: which campaign node was on the
+   * page and when. A zone door reloads the page with the next node's URL, so the
+   * URL is the only place the game says which mission is being played.
+   */
+  const missions = [];
+  let missionKey = null;
+  const noteMission = (url) => {
+    // The stitched act world keeps `mission=act1-world` for the whole act; the
+    // campaign node is the `campaign=` parameter, and that is what a door
+    // changes. Record both so the report can name the mission the hero played.
+    const campaign = /[?&]campaign=([^&]+)/.exec(url)?.[1] ?? null;
+    const mission = /[?&]mission=([^&]+)/.exec(url)?.[1] ?? null;
+    const node = campaign ?? mission;
+    if (!node || node === missionKey) return;
+    missionKey = node;
+    const atMin = Math.round((Date.now() - stats.startAt) / 6000) / 10;
+    missions.push({ node, campaign, mission, atMin, atMs: Date.now() - stats.startAt });
+    log(`  ▶ campaign node ${node} at ${atMin} min`);
+  };
+  noteMission(page.url());
+  /** Last moment something moved: a kill, a zone, a quest, a level. */
+  let lastProgressAt = Date.now();
 
   // Campaign tags group several map zones (m01 spans outskirts -> warcamp). A
   // node only counts as taken when every zone in its group is, which is also
@@ -900,6 +940,8 @@ async function main() {
   const QUEST_MAX_HOPS = 2;
 
   let eventCursor = 0;
+  /** Every event ever polled this run, so a door reload cannot erase the log. */
+  const allEvents = [];
   let nextEventPoll = 0;
   let lastZone = null;
   let modalFrames = 0;
@@ -1203,6 +1245,16 @@ async function main() {
               reason: decision?.reason ?? mode,
               intent,
               why: target?.why ?? null,
+              mission: missionKey,
+              missions,
+              // The tail of the run log, so a stall report names the last event
+              // even after a door reload wiped the page's own buffer.
+              recentEvents: allEvents.slice(-25).map((ev) => ({
+                t: ev.t ?? null,
+                kind: ev.kind ?? null,
+                zone: ev.zone ?? null,
+                quest: ev.quest ?? null,
+              })),
               trace,
             },
             null,
@@ -1260,6 +1312,7 @@ async function main() {
     }
     blindTicks = 0;
     const now = Date.now();
+    noteMission(page.url());
     const hero = snapshot.hero;
     stats.gold = hero.gold ?? stats.gold;
     stats.level = hero.level ?? stats.level;
@@ -1281,7 +1334,14 @@ async function main() {
       try {
         events = JSON.parse(exported);
       } catch {}
-      for (const ev of events.slice(eventCursor)) {
+      // A zone door reloads the page, which clears the game's telemetry buffer:
+      // the cursor must fall back to the start of the new buffer, and the events
+      // seen before the reload have to be kept here or the run's log is empty
+      // (run 15 ended after a reload and wrote `[]`).
+      if (events.length < eventCursor) eventCursor = 0;
+      const fresh = events.slice(eventCursor);
+      allEvents.push(...fresh);
+      for (const ev of fresh) {
         if (ev.kind === 'kill') {
           stats.kills += 1;
           // Kill events carry exact coordinates, not a zone. Attributing them
@@ -1292,6 +1352,7 @@ async function main() {
             stats.killsByZone[fell.id] = (stats.killsByZone[fell.id] ?? 0) + 1;
           }
           goalSince = now; // kills are progress even when the hero stands still
+          lastProgressAt = now;
           const family = ev.family ?? ev.detail ?? 'unknown';
           stats.killsByFamily[family] = (stats.killsByFamily[family] ?? 0) + 1;
           if (fell) {
@@ -1320,14 +1381,18 @@ async function main() {
           noteQuestAccepted(ev.quest);
         } else if (ev.kind === 'quest_complete' && ev.quest) {
           stats.questsCompleted.add(ev.quest);
+          lastProgressAt = now;
           await shoot(page, `quest-complete-${ev.quest}`);
         } else if (ev.kind === 'level_up') {
           stats.level = ev.value ?? stats.level;
+          lastProgressAt = now;
           await shoot(page, `level-${stats.level}`);
         } else if (ev.kind === 'boss_start') {
           stats.bossAttempts += 1;
+          lastProgressAt = now;
           await shoot(page, 'boss-start');
         } else if (ev.kind === 'zone_clear' && ev.zone) {
+          lastProgressAt = now;
           const tag = nodeTag(ev.zone);
           if (tag) {
             // The game only fires this when every zone in the node's group has
@@ -1347,6 +1412,7 @@ async function main() {
           if (!unlockedNodes.has(ev.zone)) unlockedNodes.add(ev.zone);
         } else if (ev.kind === 'zone_enter' && ev.zone) {
           stats.zonesVisited.add(ev.zone);
+          lastProgressAt = now;
         } else if (ev.kind === 'act_transition') {
           await shoot(page, 'act1-transition');
         } else if (ev.kind === 'shop_open' && !stalledMilestones.has('shop')) {
@@ -1365,6 +1431,21 @@ async function main() {
     zoneClockAt = now;
     const moved = lastPos ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y) : 0;
     lastPos = { x: hero.x, y: hero.y };
+    // A run that has neither killed, cleared, levelled nor changed zone for ten
+    // minutes is leaning on a wall, not playing. The owner asked for the state
+    // and the cause instead of two hours of the same frame: dump, then stop.
+    if (now - lastProgressAt > 10 * 60_000) {
+      stats.ending = 'stuck';
+      await event(page, 'stuck', {
+        zone: zoneId,
+        x: Math.round(hero.x),
+        y: Math.round(hero.y),
+        detail: `no kill, clear, level or zone change for 10 min (${traceCtx.mode} in ${zoneId ?? '?'})`,
+      });
+      await shoot(page, 'stuck');
+      log(`  ⛔ stuck: 10 min without progress in ${zoneId ?? '?'} (${traceCtx.mode}); state in live.json`);
+      break;
+    }
     if (deathPending && zoneId === 'town') {
       deathPending = false;
       pendingReturn = true;
@@ -1874,7 +1955,17 @@ async function main() {
       // completed zero quests because the only town trigger was low health.
       const turnInReady = questJobs().some((job) => job.kind === 'turnin');
       const needFirstHub = hubTripDue && now - stats.startAt > 20_000;
-      const questTrip = (turnInReady || needFirstHub) && now - lastHubTripAt > 90_000;
+      // A ready turn-in is worth a walk home, but not in the first minutes of a
+      // fresh zone: run 15 entered the willows, saw a finished sq49 and warped
+      // out after 17 s, then spent the next four minutes walking back down the
+      // same road. Players hand in on the way out, so hold the trip while the
+      // zone in hand still has a real garrison standing.
+      const zoneBarelyTouched =
+        zoneLivingFor === zoneId &&
+        (zoneLiving ?? 0) > 8 &&
+        (zoneMsByZone.get(zoneId) ?? 0) < 6 * 60_000;
+      const questTrip =
+        (needFirstHub || (turnInReady && !zoneBarelyTouched)) && now - lastHubTripAt > 90_000;
       if (questTrip) lastHubTripAt = now;
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
       const outOfPotions = (hero.potions ?? 0) <= 0;
@@ -2233,13 +2324,50 @@ async function main() {
   if (zoneClockId) {
     zoneMsByZone.set(zoneClockId, (zoneMsByZone.get(zoneClockId) ?? 0) + (Date.now() - zoneClockAt));
   }
-  const exported = await readEvents(page);
+  // Did the run end on a win? A won mission sets `outcome`, which the snapshot
+  // reports as its scene. On a win the owner also wants to know whether Act II
+  // actually opens, which the hub states in its own words.
+  const victory = {};
   try {
-    JSON.parse(exported);
+    const finalSnap = await readSnapshot(page);
+    if (finalSnap?.scene === 'win') {
+      stats.ending = 'victory';
+      await shoot(page, 'victory');
+      const overlay = page.locator('.gothic-victory-overlay');
+      victory.mission = missionKey;
+      victory.title = (await overlay.locator('.victory-title').first().innerText({ timeout: 2000 }).catch(() => '')).trim();
+      victory.aftermath = (
+        await overlay.locator('.aftermath-text').first().innerText({ timeout: 2000 }).catch(() => '')
+      )
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 400);
+      victory.buttons = (await overlay.locator('button:visible').allInnerTexts().catch(() => []))
+        .map((label) => label.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+      // Leave the victory page the way a player does, then ask the hub whether
+      // the act is closed: the shell prints "Act II is unlocked" there.
+      const leave = overlay.locator('button.btn-victory-primary').first();
+      if (await leave.count().catch(() => 0)) {
+        await click(page, leave, 3000);
+        await page.waitForTimeout(2500);
+      }
+      await page.goto(`${base}/?menu=hub`, { waitUntil: 'domcontentloaded', timeout: 60_000 }).catch(() => {});
+      await page.waitForTimeout(2500);
+      await shoot(page, 'hub-after-victory');
+      victory.hubNote = (await page.locator('.note').first().innerText({ timeout: 2500 }).catch(() => ''))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 400);
+      victory.act2Open = /Act II is unlocked/i.test(victory.hubNote);
+    }
   } catch {
-    // keep the raw text; the report tool treats it as data
+    // A failed look at the victory page is not a reason to lose the run report.
   }
-  writeFileSync(join(args.out, 'events.json'), exported, 'utf8');
+  writeFileSync(join(args.out, 'victory.json'), JSON.stringify(victory, null, 2), 'utf8');
+  // The page's buffer is not the run's log: it is wiped by every door reload, and
+  // it is unreadable when the page has stopped answering. Write what was polled.
+  writeFileSync(join(args.out, 'events.json'), JSON.stringify(allEvents, null, 1), 'utf8');
   writeFileSync(
     join(args.out, 'run.json'),
     JSON.stringify(
@@ -2275,6 +2403,8 @@ async function main() {
         level: stats.level,
         gold: stats.gold,
         ending: stats.ending ?? 'time',
+        missions,
+        victory,
         trace,
         zoneFoeCounts: traceFoes,
       },
