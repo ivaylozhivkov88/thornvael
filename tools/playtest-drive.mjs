@@ -419,19 +419,27 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
   return true;
 }
 /**
- * The Act I briefing ("Warden Hale ... Begin the mission") is a modal over the
- * live world: the hero exists behind it, so the boot ladder's `snap.hero` check
- * can return before the overlay renders, and after that every interact (quest
- * givers, doors that need a click) is swallowed by the briefing. Click only
- * that button - a quest dialogue also has Continue/Next, and those belong to
- * the talk loop.
+ * The Act I briefing is a Warden Hale dialogue modal over the live world: the
+ * hero exists behind it, so the boot ladder's `snap.hero` check can return
+ * before the overlay renders, and after that every interact (quest givers,
+ * doors that need a click) is swallowed by it. It is a *scene*, so its button
+ * reads "Next" on every page but the very last ("Begin the mission") - keying
+ * on that label left the overlay up for the whole run after a door reload
+ * (run 12). Detect the speaker instead, and click the modal's own continue
+ * button; quest dialogues belong to the talk loop.
  */
 async function dismissBriefing(page) {
-  const begin = page.locator('button:visible', { hasText: /begin the mission/i }).first();
-  if (!(await begin.count().catch(() => 0))) return false;
-  if (!(await begin.isVisible().catch(() => false))) return false;
-  await begin.click({ timeout: 1500 }).catch(() => {});
-  await page.keyboard.press('Space').catch(() => {});
+  const overlay = page.locator('.gothic-dialogue-overlay:visible').first();
+  if (!(await overlay.count().catch(() => 0))) return false;
+  const speaker = ((await overlay.locator('.speaker-name').first().textContent().catch(() => '')) ?? '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!/warden hale/i.test(speaker)) return false;
+  const next = overlay.locator('button.gothic-continue-btn:visible').first();
+  if (!(await next.count().catch(() => 0))) return false;
+  // One click finishes the typewriter, the next turns the page; the caller
+  // loops, so a single click per tick is enough.
+  await next.click({ timeout: 1500 }).catch(() => {});
   return true;
 }
 
