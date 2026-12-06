@@ -6,7 +6,7 @@
  * The TypeScript sim is loaded through Vite's SSR loader (no extra dependency, works offline),
  * so the percentages in the document are the ones the game actually rolls.
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { RANKS, RANK_LABELS, TRASH_DROP_CHANCE, rankOdds } from './drop-model.mjs';
 
@@ -42,6 +42,16 @@ async function main() {
     const { Kind } = await server.ssrLoadModule('/src/sim/combat.ts');
     const su = await server.ssrLoadModule('/src/sim/super-uniques.ts');
     const items = await server.ssrLoadModule('/src/sim/items.ts');
+    const { installData } = await server.ssrLoadModule('/src/sim/data.ts');
+
+    // The sim expects the real item table installed before it can resolve drop ids.
+    const readJson = (name) =>
+      JSON.parse(readFileSync(`public/data/${name}.json`, 'utf8'));
+    installData({
+      items: readJson('items'),
+      spells: readJson('spells'),
+      monsters: readJson('monsters'),
+    });
 
     /** One enemy setup per rank; `target` is the corpse we roll. */
     function makeSim(rank, seed) {
@@ -145,7 +155,7 @@ async function main() {
     lines.push('## How to read this');
     lines.push('');
     lines.push(
-      `- **Ordinary / minion** have a ${pct(1 - TRASH_DROP_CHANCE / 100, 1)} no-drop chance (37.5% drop rate), the classic TC1 at Normal.`,
+      `- **Ordinary / minion** reference rows use a 37.5% drop chance (62.5% NoDrop), the classic TC1 at Normal. Authored families carry their own NoDrop (20–85% drop chance); the wiki calculator shows each family's live value.`,
     );
     lines.push(
       '- **Champion / elite / Super-Unique / boss** never drop nothing: their treasure class always rolls.',
@@ -182,6 +192,14 @@ async function main() {
     lines.push('Measured by calling the real `dropLoot()` on a live `Sim`:');
     lines.push('');
     lines.push(
+      '- **Item bags** exclude potions; **potions** include both the guaranteed rank potions and random potion rolls from item picks.',
+    );
+    lines.push(
+      '- **Magic** includes the champion/boss relic roll that turns a normal pick into a rune or gem, so it reads higher than the pre-roll quality odds above.',
+    );
+    lines.push('');
+    lines.push('');
+    lines.push(
       '| Rank | Nothing | Item bags/kill | Potions/kill | Gold piles/kill | Max drops | Unique | Set | Rare | Magic | Normal |',
     );
     lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
@@ -200,7 +218,7 @@ async function main() {
     lines.push('');
     const trash = measured.normal;
     lines.push(
-      `- Ordinary monsters: nothing ${pct(trash.zero / trash.kills, 2)} (target 62.5% no-drop), ${num(trash.itemBags / trash.kills)} items and ${num(trash.potions / trash.kills)} potions per kill.`,
+      `- Ordinary monsters: nothing ${pct(trash.zero / trash.kills, 2)} (37.5% model reference is 62.5% NoDrop; live families vary), ${num(trash.itemBags / trash.kills)} items and ${num(trash.potions / trash.kills)} potions per kill.`,
     );
     for (const rank of ['champion', 'elite', 'superUnique', 'boss']) {
       const c = measured[rank];

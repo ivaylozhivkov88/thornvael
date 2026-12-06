@@ -5,7 +5,7 @@
 
 ## How to read this
 
-- **Ordinary / minion** have a 62.5% no-drop chance (37.5% drop rate), the classic TC1 at Normal.
+- **Ordinary / minion** reference rows use a 37.5% drop chance (62.5% NoDrop), the classic TC1 at Normal. Authored families carry their own NoDrop (20–85% drop chance); the wiki calculator shows each family's live value.
 - **Champion / elite / Super-Unique / boss** never drop nothing: their treasure class always rolls.
 - Quality is a second roll (unique → set → rare → magic), so the quality columns are conditional on a drop and add up with **Nothing** to 100%.
 - Magic Find uses the classic diminishing returns: unique factor 250, set 500, rare 600, magic uncapped.
@@ -71,22 +71,26 @@
 
 Measured by calling the real `dropLoot()` on a live `Sim`:
 
+- **Item bags** exclude potions; **potions** include both the guaranteed rank potions and random potion rolls from item picks.
+- **Magic** includes the champion/boss relic roll that turns a normal pick into a rune or gem, so it reads higher than the pre-roll quality odds above.
+
+
 | Rank | Nothing | Item bags/kill | Potions/kill | Gold piles/kill | Max drops | Unique | Set | Rare | Magic | Normal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| normal | 70.04% | 0.300 | 0.000 | 0.000 | 1 | 0.000% | 0.000% | 0.00% | 0.00% | 100.00% |
-| minion | 65.21% | 0.348 | 0.000 | 0.000 | 1 | 0.000% | 0.000% | 0.00% | 0.00% | 100.00% |
-| champion | 0.00% | 2.000 | 2.000 | 1.000 | 5 | 0.000% | 0.000% | 0.00% | 65.10% | 34.90% |
-| elite | 0.00% | 1.000 | 4.000 | 0.000 | 5 | 0.000% | 0.000% | 0.00% | 0.00% | 100.00% |
-| superUnique | 0.00% | 2.000 | 4.000 | 0.000 | 6 | 0.000% | 0.000% | 0.00% | 0.00% | 100.00% |
-| boss | 0.00% | 2.000 | 4.000 | 0.000 | 6 | 0.000% | 0.000% | 0.00% | 65.06% | 34.94% |
+| normal | 69.93% | 0.226 | 0.075 | 0.000 | 1 | 0.177% | 0.523% | 0.88% | 2.66% | 95.77% |
+| minion | 65.18% | 0.260 | 0.089 | 0.000 | 1 | 0.189% | 0.405% | 0.78% | 1.88% | 96.74% |
+| champion | 0.00% | 1.827 | 2.173 | 1.000 | 5 | 0.162% | 0.447% | 0.70% | 70.94% | 27.75% |
+| elite | 0.00% | 0.748 | 4.252 | 0.000 | 5 | 0.212% | 0.723% | 0.98% | 2.71% | 95.38% |
+| superUnique | 0.00% | 1.500 | 4.500 | 0.000 | 6 | 0.253% | 0.812% | 1.28% | 3.35% | 94.30% |
+| boss | 0.00% | 1.829 | 4.171 | 0.000 | 6 | 0.202% | 0.808% | 1.20% | 80.60% | 17.19% |
 
 ## Acceptance checks
 
-- Ordinary monsters: nothing 70.04% (target 62.5% no-drop), 0.300 items and 0.000 potions per kill.
-- Champion: never nothing, 2.00 potions/kill, max 5 drops (cap 6).
-- Elite (unique monster): never nothing, 4.00 potions/kill, max 5 drops (cap 6).
-- Super-Unique: never nothing, 4.00 potions/kill, max 6 drops (cap 6).
-- Act boss: never nothing, 4.00 potions/kill, max 6 drops (cap 6).
+- Ordinary monsters: nothing 69.93% (37.5% model reference is 62.5% NoDrop; live families vary), 0.226 items and 0.075 potions per kill.
+- Champion: never nothing, 2.17 potions/kill, max 5 drops (cap 6).
+- Elite (unique monster): never nothing, 4.25 potions/kill, max 5 drops (cap 6).
+- Super-Unique: never nothing, 4.50 potions/kill, max 6 drops (cap 6).
+- Act boss: never nothing, 4.17 potions/kill, max 6 drops (cap 6).
 
 ---
 
