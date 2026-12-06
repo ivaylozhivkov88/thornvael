@@ -1,0 +1,539 @@
+{
+  "url": "http://127.0.0.1:5202/thornvael/?battle&playtest=1",
+  "minutes": 1,
+  "elapsedMs": 40061,
+  "firstFrameAt": 62,
+  "gameplayStartAt": 5489,
+  "texImage2D": 38,
+  "texUploads": [
+    {
+      "at": 2044,
+      "w": 1,
+      "h": 1,
+      "ms": 0
+    },
+    {
+      "at": 4638,
+      "w": 512,
+      "h": 512,
+      "ms": 5
+    },
+    {
+      "at": 4643,
+      "w": 256,
+      "h": 256,
+      "ms": 1
+    },
+    {
+      "at": 4644,
+      "w": 512,
+      "h": 512,
+      "ms": 4
+    },
+    {
+      "at": 4648,
+      "w": 512,
+      "h": 512,
+      "ms": 5
+    },
+    {
+      "at": 4654,
+      "w": 1024,
+      "h": 512,
+      "ms": 10
+    },
+    {
+      "at": 4665,
+      "w": 1024,
+      "h": 512,
+      "ms": 12
+    },
+    {
+      "at": 4725,
+      "w": 16,
+      "h": 16,
+      "ms": 0
+    },
+    {
+      "at": 4781,
+      "w": 512,
+      "h": 512,
+      "ms": 7
+    },
+    {
+      "at": 4789,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4791,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4793,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4795,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4798,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4800,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4802,
+      "w": 512,
+      "h": 512,
+      "ms": 3
+    },
+    {
+      "at": 4805,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 4808,
+      "w": 256,
+      "h": 192,
+      "ms": 0
+    },
+    {
+      "at": 4809,
+      "w": 384,
+      "h": 216,
+      "ms": 1
+    },
+    {
+      "at": 4809,
+      "w": 384,
+      "h": 216,
+      "ms": 0
+    },
+    {
+      "at": 4810,
+      "w": 256,
+      "h": 144,
+      "ms": 0
+    },
+    {
+      "at": 4810,
+      "w": 1,
+      "h": 1,
+      "ms": 0
+    },
+    {
+      "at": 5047,
+      "w": 256,
+      "h": 32,
+      "ms": 2
+    },
+    {
+      "at": 5050,
+      "w": 256,
+      "h": 32,
+      "ms": 0
+    },
+    {
+      "at": 5101,
+      "w": 2048,
+      "h": 2048,
+      "ms": 0
+    },
+    {
+      "at": 5101,
+      "w": 2048,
+      "h": 2048,
+      "ms": 0
+    },
+    {
+      "at": 5101,
+      "w": 2048,
+      "h": 2048,
+      "ms": 0
+    },
+    {
+      "at": 6100,
+      "w": 2048,
+      "h": 2048,
+      "ms": 0
+    },
+    {
+      "at": 6238,
+      "w": 2048,
+      "h": 2048,
+      "ms": 0
+    },
+    {
+      "at": 6240,
+      "w": 256,
+      "h": 256,
+      "ms": 0
+    },
+    {
+      "at": 6662,
+      "w": 512,
+      "h": 512,
+      "ms": 3
+    },
+    {
+      "at": 6749,
+      "w": 512,
+      "h": 512,
+      "ms": 2
+    },
+    {
+      "at": 7446,
+      "w": 512,
+      "h": 512,
+      "ms": 1
+    },
+    {
+      "at": 7648,
+      "w": 512,
+      "h": 512,
+      "ms": 1
+    },
+    {
+      "at": 8149,
+      "w": 512,
+      "h": 512,
+      "ms": 1
+    },
+    {
+      "at": 12477,
+      "w": 512,
+      "h": 512,
+      "ms": 3
+    },
+    {
+      "at": 12480,
+      "w": 512,
+      "h": 512,
+      "ms": 4
+    },
+    {
+      "at": 12484,
+      "w": 512,
+      "h": 512,
+      "ms": 3
+    }
+  ],
+  "frames": 1794,
+  "longFrameCount": 6,
+  "longFrameMs": 3700,
+  "longFrames": [
+    {
+      "t": 1712,
+      "ms": 1017
+    },
+    {
+      "t": 2629,
+      "ms": 233
+    },
+    {
+      "t": 4012,
+      "ms": 417
+    },
+    {
+      "t": 4512,
+      "ms": 500
+    },
+    {
+      "t": 5395,
+      "ms": 883
+    },
+    {
+      "t": 6045,
+      "ms": 650
+    }
+  ],
+  "telemetryStalls": [
+    {
+      "t": 1133,
+      "ms": 1017
+    },
+    {
+      "t": 3782,
+      "ms": 417
+    },
+    {
+      "t": 4788,
+      "ms": 883
+    }
+  ],
+  "telemetryStallCount": 3,
+  "telemetryStallMaxMs": 1017,
+  "programsTotal": 3,
+  "programsAfterGameplayStart": 0,
+  "programDetail": [
+    {
+      "at": 4730,
+      "name": "batch-vertex",
+      "firstUse": {
+        "at": 4778,
+        "stack": "    at GlShaderSystem._setProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24107:12) |     at GlShaderSystem.bind (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24065:8) |     at GlBatchAdaptor.start (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:20864:19) |     at _BatcherPipe.execute (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:698:18) |     at executeInstructions (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:1100:38) |     at RenderGroupSystem.render (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:1480:3)"
+      },
+      "usedBeforeGameplay": true,
+      "stack": "    at generateProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24013:26) |     at GlShaderSystem._createProgramData (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24119:32) |     at GlShaderSystem._getProgramData (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24115:54) |     at GlShaderSystem._setProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24106:28)",
+      "frag": "#define SHADER_NAME batch-vertex #ifdef GL_ES // This checks if it is WebGL1 #define in attribute "
+    },
+    {
+      "at": 4813,
+      "name": "pixi-program-vertex",
+      "firstUse": {
+        "at": 4967,
+        "stack": "    at GlShaderSystem._setProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24107:12) |     at GlShaderSystem.bind (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24065:8) |     at GlParticleContainerAdaptor.execute (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:33912:19) |     at GlParticleContainerPipe.execute (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:33874:16) |     at executeInstructions (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:1100:38) |     at RenderGroupSystem.render (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:1480:3)"
+      },
+      "usedBeforeGameplay": true,
+      "stack": "    at generateProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24013:26) |     at GlShaderSystem._createProgramData (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24119:32) |     at GlShaderSystem._getProgramData (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24115:54) |     at GlShaderSystem._setProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24106:28)",
+      "frag": "#define SHADER_NAME pixi-program-vertex #ifdef GL_ES // This checks if it is WebGL1 #define in attribu"
+    },
+    {
+      "at": 5057,
+      "name": "graphics-vertex",
+      "firstUse": {
+        "at": 5099,
+        "stack": "    at GlShaderSystem._setProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24107:12) |     at GlShaderSystem.bind (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24065:8) |     at GlGraphicsAdaptor.execute (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:25607:19) |     at GraphicsPipe.execute (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:12719:17) |     at executeInstructions (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:1100:38) |     at RenderGroupSystem.render (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/RenderTargetSystem-Bbq2ZBUu.js?v=43aece91:1480:3)"
+      },
+      "usedBeforeGameplay": true,
+      "stack": "    at generateProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24013:26) |     at GlShaderSystem._createProgramData (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24119:32) |     at GlShaderSystem._getProgramData (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24115:54) |     at GlShaderSystem._setProgram (http://127.0.0.1:5202/thornvael/node_modules/.vite/deps/pixi__js.js?v=d6fe246e:24106:28)",
+      "frag": "#define SHADER_NAME graphics-vertex #ifdef GL_ES // This checks if it is WebGL1 #define in attribute "
+    }
+  ],
+  "programTimes": [
+    4730,
+    4813,
+    5057
+  ],
+  "links": 6,
+  "getProgramParameter": 12,
+  "getExtension": 18,
+  "topSelfA": [
+    {
+      "fn": "(program) @ ",
+      "ms": 1889
+    },
+    {
+      "fn": "buildLine @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 1310
+    },
+    {
+      "fn": "(idle) @ ",
+      "ms": 945
+    },
+    {
+      "fn": "readWebglRenderer @ device-tier.ts",
+      "ms": 862
+    },
+    {
+      "fn": "pixels @ units.ts",
+      "ms": 844
+    },
+    {
+      "fn": "(anonymous) @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 624
+    },
+    {
+      "fn": "build @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 502
+    },
+    {
+      "fn": "mix @ sim.ts",
+      "ms": 502
+    },
+    {
+      "fn": "(garbage collector) @ ",
+      "ms": 494
+    },
+    {
+      "fn": "(anonymous) @ units.ts",
+      "ms": 428
+    },
+    {
+      "fn": "packAttributes @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 354
+    },
+    {
+      "fn": "buildSimpleUvs @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 347
+    },
+    {
+      "fn": "packIndex @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 343
+    },
+    {
+      "fn": "solidAlpha @ units.ts",
+      "ms": 341
+    },
+    {
+      "fn": "bufferSubData @ ",
+      "ms": 300
+    },
+    {
+      "fn": "draw @ render.ts",
+      "ms": 271
+    },
+    {
+      "fn": "splitMask @ palette.ts",
+      "ms": 247
+    },
+    {
+      "fn": "getProgramParameter @ ",
+      "ms": 242
+    },
+    {
+      "fn": "break @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 236
+    },
+    {
+      "fn": "toStrokeStyle @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 232
+    },
+    {
+      "fn": "addShapePathToGeometryData @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 218
+    },
+    {
+      "fn": "updateTransformAndChildren @ RenderTargetSystem-Bbq2ZBUu.js?v=43aece91",
+      "ms": 170
+    },
+    {
+      "fn": "buildPath @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 153
+    },
+    {
+      "fn": "frame @ main.ts",
+      "ms": 151
+    },
+    {
+      "fn": "collectRenderablesSimple @ Filter-lIwsZsUd.js?v=43aece91",
+      "ms": 141
+    }
+  ],
+  "topSelfB": [
+    {
+      "fn": "(program) @ ",
+      "ms": 2409
+    },
+    {
+      "fn": "(idle) @ ",
+      "ms": 1792
+    },
+    {
+      "fn": "buildLine @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 1474
+    },
+    {
+      "fn": "mix @ sim.ts",
+      "ms": 1015
+    },
+    {
+      "fn": "(anonymous) @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 994
+    },
+    {
+      "fn": "build @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 722
+    },
+    {
+      "fn": "(garbage collector) @ ",
+      "ms": 524
+    },
+    {
+      "fn": "packIndex @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 493
+    },
+    {
+      "fn": "packAttributes @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 482
+    },
+    {
+      "fn": "bufferSubData @ ",
+      "ms": 430
+    },
+    {
+      "fn": "buildSimpleUvs @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 393
+    },
+    {
+      "fn": "addShapePathToGeometryData @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 378
+    },
+    {
+      "fn": "break @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 368
+    },
+    {
+      "fn": "updateTransformAndChildren @ RenderTargetSystem-Bbq2ZBUu.js?v=43aece91",
+      "ms": 345
+    },
+    {
+      "fn": "toStrokeStyle @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 336
+    },
+    {
+      "fn": "draw @ render.ts",
+      "ms": 316
+    },
+    {
+      "fn": "triangulate @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 272
+    },
+    {
+      "fn": "buildPath @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 264
+    },
+    {
+      "fn": "collectRenderablesSimple @ Filter-lIwsZsUd.js?v=43aece91",
+      "ms": 250
+    },
+    {
+      "fn": "appendFrom @ CanvasPool-OdU6C32i.js?v=43aece91",
+      "ms": 242
+    },
+    {
+      "fn": "buildContextBatches @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 237
+    },
+    {
+      "fn": "packQuadAttributes @ GCManagedHash-D1fWYv2y.js?v=43aece91",
+      "ms": 187
+    },
+    {
+      "fn": "return @ CanvasPool-OdU6C32i.js?v=43aece91",
+      "ms": 152
+    },
+    {
+      "fn": "_callContextMethod @ pixi__js.js?v=d6fe246e",
+      "ms": 152
+    },
+    {
+      "fn": "get shapePath @ GraphicsContext-C_1Tiswp.js?v=43aece91",
+      "ms": 150
+    }
+  ],
+  "eventKinds": {
+    "fps_stall": 3,
+    "kill": 6,
+    "save": 1
+  },
+  "renderErrors": [],
+  "invalid": false
+}
