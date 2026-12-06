@@ -5,6 +5,7 @@ import { UnitAtlas, UnitSprite } from '../src/sprites/units';
 import type { AnimationPose } from '../src/sprites/combat-animation';
 import { CombatAnimation } from '../src/sprites/combat-animation';
 import { Renderer } from '../src/render';
+import { FxEngine } from '../src/fx';
 import { Sim } from '../src/sim/sim';
 import { Kind } from '../src/sim/combat';
 
@@ -36,6 +37,12 @@ describe('UnitSprite combat clip dispatch', () => {
       map, world, rings, shots, overlay, sprites: [unit], bursts: [], quality: 0, fogTick: 0,
       zoom: 1, camX: 0, camY: 0, app: { render: vi.fn(), screen: { width: 512, height: 512 } },
       animation: new CombatAnimation(sim), pose: pose('stand', 0),
+      // draw() reads the camera rumble and the FX camera offsets; the real
+      // constructor allocates these, an Object.create stub has to supply them.
+      // The FX engine is the real one: it is plain data/systems with no Pixi stage,
+      // and stubbing its subsystems piecemeal just re-breaks on every new FX call.
+      vfx: null, rumbleVec: [0, 0], shakeVec: { x: 0, y: 0, trauma: 0 }, camOffset: { x: 0, y: 0 },
+      fxEngine: new FxEngine(),
       updateFog: () => undefined, updateLight: () => undefined, runFx: () => undefined,
     }) as Renderer;
     const view = { selected: new Set<number>(), hover: { id: 0, ok: true }, aim: null, box: null, ping: null };

@@ -956,9 +956,14 @@ describe('Act I final boss (Morvessa) balance probe', () => {
     );
     lines.push('');
 
-    const outDir = resolve(ROOT, '.planning');
-    mkdirSync(outDir, { recursive: true });
-    writeFileSync(resolve(outDir, 'BOSS-TUNING-2026-12-04.md'), `${lines.join('\n')}\n`, 'utf8');
+    // Opt-in only: the probe is deterministic in shape but its exact percentages
+    // drift with engine tweaks, so a plain `vitest run` must not rewrite the
+    // committed report. Regenerate with BOSS_PROBE_WRITE=1.
+    if (process.env.BOSS_PROBE_WRITE === '1') {
+      const outDir = resolve(ROOT, '.planning');
+      mkdirSync(outDir, { recursive: true });
+      writeFileSync(resolve(outDir, 'BOSS-TUNING-2026-12-04.md'), `${lines.join('\n')}\n`, 'utf8');
+    }
 
     // Print the compact table so a CI log carries the headline numbers.
     const printed = grid

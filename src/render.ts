@@ -50,7 +50,7 @@ import { VfxSystem } from './vfx';
 import { CombatFeelSystem } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
 import { isReducedMotionActive } from './atmosphere';
-import { FxEngine, type ShakeVector, type WeatherKind } from './fx';
+import { FxEngine, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
 import { LightingPass, SHRINE_COLORS } from './render/lighting-pass';
@@ -140,6 +140,17 @@ const DIR_COS = Array.from({ length: 16 }, (_, k) => Math.cos((k * Math.PI) / 8)
 const DIR_SIN = Array.from({ length: 16 }, (_, k) => Math.sin((k * Math.PI) / 8));
 const TEAM_TINT = [0x7ab8ff, 0xff6a5a];
 const HERO_TINT = 0xffd86a;
+/**
+ * Damage kinds on a hit event (`el`) mapped to the school palette the floating
+ * number and its ground decal share: 1 fire, 2 water, 3 air, 4 earth, 5 astral.
+ */
+const HIT_SCHOOL_BY_ELEMENT: Readonly<Record<number, SpellSchool | undefined>> = {
+  1: 'fire',
+  2: 'frost',
+  3: 'air',
+  4: 'earth',
+  5: 'arcane',
+};
 /** Tint and size per unit kind; monsters are told apart by colour and size until the art pipeline arrives. */
 const KIND_LOOK: Record<number, { tint?: number; scale: number }> = {
   [Kind.Warrior]: { scale: 1.35 },
@@ -1254,7 +1265,16 @@ export class Renderer {
           const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
           const isCrit = e.v >= 18 || e.el > 0;
           const floaterColor = isHero ? 0xff4444 : isCrit ? 0xffd700 : 0xf5f5f5;
-          this.feel.addDamageFloater(String(e.v) + (isCrit ? '!' : ''), wx, wy, floaterColor, isCrit, isHero, now);
+          this.feel.addDamageFloater(
+            String(e.v) + (isCrit ? '!' : ''),
+            wx,
+            wy,
+            floaterColor,
+            isCrit,
+            isHero,
+            now,
+            HIT_SCHOOL_BY_ELEMENT[e.el],
+          );
 
           let dirX = 1;
           let dirY = 0;
@@ -1691,6 +1711,11 @@ export class Renderer {
     if (this.fxEngine.getConfig().reducedMotion !== reducedMotion) {
       this.fxEngine.setReducedMotion(reducedMotion);
     }
+    // The legacy feel layer owns the floater pool that draws the numbers, so it
+    // needs the same two switches (RB-05: low quality caps concurrency, reduced
+    // motion flattens the rise) instead of only detecting them in its constructor.
+    this.feel.setQuality(wantFxQuality);
+    this.feel.setReducedMotion(reducedMotion);
 
     this.runFx(sim, now);
     this.fxEngine.update(dtMs);
