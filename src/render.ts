@@ -730,13 +730,7 @@ export class Renderer {
       (this.artStress && atlases.length > 0
         ? atlases[i % atlases.length]
         : kind === Kind.Hero
-          ? sim.hero?.cls === 1
-            ? this.atlasByArt.get('mage')
-            : sim.hero?.cls === 2
-              ? this.atlasByArt.get('archer')
-              : sim.hero?.cls === 3
-                ? this.atlasByArt.get('necromancer')
-                : this.atlasByArt.get('hero')
+          ? this.atlasByArt.get(this.resolveHeroArtId(sim))
           : kind === Kind.Archer
             ? this.atlasByArt.get('archer')
             : kind === Kind.Golem
