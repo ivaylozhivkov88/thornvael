@@ -1685,6 +1685,64 @@ body.town-open
   top: calc(var(--hud-top) + 44px + env(safe-area-inset-top));
 }
 
+/* RB-04 drop log: bottom-left text stack, no panel. Background copy, not a
+   heading — 15/20 px medium, no caps, one 1 px shadow instead of a 4-way
+   contour. Rows clip with an ellipsis inside the HUD width and carry the full
+   line in `title`. */
+#drop-log {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left));
+  bottom: calc(var(--hud-bottom) + 72px + env(safe-area-inset-bottom));
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(440px, 46vw);
+  pointer-events: none;
+  font-family: var(
+    --font-base,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 1px #000;
+}
+#drop-log .drop-log__row {
+  display: flex;
+  align-items: baseline;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  /* Only the glyph strip is hit-testable, so `title` can be hovered without
+     eating clicks aimed at the battlefield behind the container. */
+  pointer-events: auto;
+}
+#drop-log .drop-log__bullet {
+  flex: 0 0 auto;
+  margin-right: 1.2em;
+  color: inherit;
+}
+#drop-log .drop-log__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Compact phones use the bottom-left for the virtual stick and show pickups in
+   the top toast strip, so the text log folds away there (RB-04 §position). */
+body.hud-compact #drop-log {
+  display: none;
+}
+
 /* The same materials carry through the shell, shop and existing sheets. */
 .sheet,
 #panel,
