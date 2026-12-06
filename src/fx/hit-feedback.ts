@@ -7,8 +7,9 @@
  * - Crit "pop" floating number curve
  */
 
-import { type FxConfig, scaleEmitCount } from './config';
+import { type FxConfig, type FxQuality, scaleEmitCount } from './config';
 import { FxPool } from './pool';
+import { type SpellSchool, getSpellSchoolPalette } from './spell-vfx';
 
 export type HitParticleMaterial = 'blood' | 'bone' | 'ash' | 'spark' | 'ichor' | 'ectoplasm';
 
@@ -37,6 +38,252 @@ export interface FloaterCurveSample {
   scale: number;
   offsetY: number;
   alpha: number;
+}
+
+/**
+ * Damage-number language measured from the Riteborn reference (RITEBORN-SPEC §4)
+ * and re-tuned for Thornvael's 96 px unit cell + our own school palette.
+ * All sizes are screen-space CSS pixels at zoom 1.
+ */
+export const DAMAGE_NUMBER = {
+  /** Cap height is ~20% of the struck sprite's height. */
+  capRatio: 0.2,
+  baseSpriteHeight: 96,
+  /** Crits are 1.3x the normal cap. */
+  critScale: 1.3,
+  /** Vertical step between stacked numbers = 1.3x the normal cap. */
+  stackRatio: 1.3,
+  outlineColor: 0x1d0c00,
+  outlineWidth: 2,
+  /** Warm cream ramp, top -> bottom of the glyph (the sprite tint uses the midpoint). */
+  fillTop: 0xffdc8d,
+  fillBottom: 0xfff8c9,
+  haloColor: 0xf0d48c,
+  haloWidth: 2,
+  minLifeMs: 1000,
+  maxLifeMs: 1300,
+  /** Rise over the whole lifetime, ease-out. */
+  risePx: 40,
+  /** Number stays fully opaque for the first 70% of its life, then fades. */
+  fadeStart: 0.7,
+  /** Brief ease-out slide when a fresh number claims a stack slot. */
+  stackSlideMs: 120,
+  stackSlidePx: 8,
+  maxConcurrent: 8,
+  maxConcurrentLow: 4,
+  /** Status labels ("miss", "+12 gold") are not damage numbers: keep them compact. */
+  statusScale: 0.68,
+} as const;
+
+/** Midpoint of the warm fill ramp; BitmapText tints cannot hold a vertical gradient. */
+export const DAMAGE_FILL_MID = 0xffeaab;
+
+/** Scale a damage-number cap to a struck unit, clamped to sane pixel sizes. */
+export function damageNumberCapPx(spriteHeightPx: number = DAMAGE_NUMBER.baseSpriteHeight): number {
+  const raw = spriteHeightPx * DAMAGE_NUMBER.capRatio;
+  return Math.round(Math.max(10, Math.min(64, raw)));
+}
+
+/** Mix a colour toward white; used for the light school variant of a hit. */
+export function lightenColor(color: number, amount = 0.55): number {
+  const k = Math.max(0, Math.min(1, amount));
+  const r = (color >> 16) & 0xff;
+  const g = (color >> 8) & 0xff;
+  const b = color & 0xff;
+  const mix = (c: number) => Math.round(c + (255 - c) * k);
+  return (mix(r) << 16) | (mix(g) << 8) | mix(b);
+}
+
+export interface DamageNumberStyleOptions {
+  spriteHeightPx?: number;
+  isCrit?: boolean;
+  /** Spell school carried by the hit; picks the *light* variant of its primary. */
+  school?: SpellSchool | number | null;
+  /** Status copy (miss / gold / buff) keeps its own colour and stays small. */
+  isStatus?: boolean;
+  quality?: FxQuality;
+  reducedMotion?: boolean;
+}
+
+export interface DamageNumberStyle {
+  capPx: number;
+  fill: number;
+  outlineColor: number;
+  outlineWidth: number;
+  halo: boolean;
+  haloColor: number;
+  haloWidth: number;
+  lifeMs: number;
+  risePx: number;
+  fadeStart: number;
+  stackOffsetPx: number;
+  maxConcurrent: number;
+  animated: boolean;
+  isStatus: boolean;
+}
+
+/**
+ * Resolve the complete visual contract for one damage number.
+ * Normal hits are warm cream; school hits use the light variant of the school's
+ * primary (always brighter than the dark outline); crits get a larger cap plus
+ * a golden halo but keep the same fill, exactly as in the reference.
+ */
+export function resolveDamageNumberStyle(opts: DamageNumberStyleOptions = {}): DamageNumberStyle {
+  const isStatus = Boolean(opts.isStatus);
+  const isCrit = Boolean(opts.isCrit) && !isStatus;
+  const baseCap = damageNumberCapPx(opts.spriteHeightPx ?? DAMAGE_NUMBER.baseSpriteHeight);
+  const capPx = isStatus
+    ? Math.max(10, Math.round(baseCap * DAMAGE_NUMBER.statusScale))
+    : Math.round(baseCap * (isCrit ? DAMAGE_NUMBER.critScale : 1));
+
+  let fill = DAMAGE_FILL_MID;
+  if (opts.school !== undefined && opts.school !== null) {
+    // The school's own primary, lightened so it always reads brighter than the outline.
+    fill = lightenColor(getSpellSchoolPalette(opts.school).primary);
+  }
+
+  const animated = !opts.reducedMotion;
+  return {
+    capPx,
+    fill,
+    outlineColor: DAMAGE_NUMBER.outlineColor,
+    outlineWidth: DAMAGE_NUMBER.outlineWidth,
+    halo: isCrit && !isStatus && opts.quality !== 'low' && animated,
+    haloColor: DAMAGE_NUMBER.haloColor,
+    haloWidth: DAMAGE_NUMBER.haloWidth,
+    lifeMs: isStatus ? 900 : isCrit ? 1250 : 1100,
+    risePx: isStatus ? 26 : DAMAGE_NUMBER.risePx,
+    fadeStart: DAMAGE_NUMBER.fadeStart,
+    stackOffsetPx: Math.round(capPx * DAMAGE_NUMBER.stackRatio),
+    maxConcurrent:
+      opts.quality === 'low' || opts.reducedMotion
+        ? DAMAGE_NUMBER.maxConcurrentLow
+        : DAMAGE_NUMBER.maxConcurrent,
+    animated,
+    isStatus,
+  };
+}
+
+/** Placement produced by {@link DamageNumberStack.allocate}. */
+export interface DamageStackPlacement {
+  id: number;
+  slot: number;
+  /** Vertical offset in screen pixels (negative = up). */
+  offsetY: number;
+  /** Where the slide starts (a few px below/above the final offset). */
+  slideFromY: number;
+  /** Previously live number evicted to make room, if any. */
+  evictedId?: number;
+}
+
+interface StackEntry {
+  id: number;
+  at: number;
+  /** Height this entry reserves in the column (1.3x its own cap). */
+  step: number;
+}
+
+/**
+ * Per-target column of damage numbers. A fresh hit claims the next free slot,
+ * one 1.3x-cap step higher; the oldest number is evicted past the cap.
+ * Entries expire on their own after the lifetime window so slots are recycled.
+ */
+export class DamageNumberStack {
+  private readonly columns = new Map<string, StackEntry[]>();
+  private nextId = 1;
+
+  allocate(
+    key: string,
+    capPx: number,
+    now: number,
+    maxConcurrent: number = DAMAGE_NUMBER.maxConcurrent,
+    lifeMs: number = DAMAGE_NUMBER.maxLifeMs,
+  ): DamageStackPlacement {
+    let column = this.columns.get(key);
+    if (!column) {
+      column = [];
+      this.columns.set(key, column);
+    }
+    for (let i = column.length - 1; i >= 0; i--) {
+      if (now - column[i].at > lifeMs) column.splice(i, 1);
+    }
+
+    let evictedId: number | undefined;
+    if (column.length >= Math.max(1, maxConcurrent)) {
+      evictedId = column.shift()?.id;
+    }
+
+    const slot = column.length;
+    const id = this.nextId++;
+    const step = Math.round(capPx * DAMAGE_NUMBER.stackRatio);
+    // Reserve the full height of every number already in the column so a small
+    // normal hit above a large crit (or vice versa) can never overlap.
+    let offsetY = 0;
+    for (const entry of column) offsetY -= entry.step;
+    column.push({ id, at: now, step });
+    return {
+      id,
+      slot,
+      offsetY,
+      slideFromY: offsetY + DAMAGE_NUMBER.stackSlidePx,
+      evictedId,
+    };
+  }
+
+  /** Live (unexpired) numbers in a column. */
+  activeCount(key: string, now = 0, lifeMs = DAMAGE_NUMBER.maxLifeMs): number {
+    const column = this.columns.get(key);
+    if (!column) return 0;
+    let live = 0;
+    for (const entry of column) if (now - entry.at <= lifeMs) live++;
+    return live;
+  }
+
+  clear(): void {
+    this.columns.clear();
+    this.nextId = 1;
+  }
+}
+
+/**
+ * Shared timing curve for a floating number: ease-out rise over the whole life
+ * and an alpha fade across the last 30% (`fadeStart`).
+ */
+export function evaluateDamageNumberCurve(
+  progress: number,
+  isCrit: boolean,
+  opts: { risePx?: number; fadeStart?: number; animated?: boolean } = {},
+): FloaterCurveSample {
+  const t = Math.max(0, Math.min(1, progress));
+  const fadeStart = opts.fadeStart ?? DAMAGE_NUMBER.fadeStart;
+  const risePx = opts.risePx ?? DAMAGE_NUMBER.risePx;
+  const animated = opts.animated ?? true;
+
+  let alpha = 1;
+  if (t > fadeStart) alpha = Math.max(0, 1 - (t - fadeStart) / Math.max(0.01, 1 - fadeStart));
+
+  const remaining = 1 - t;
+  const easeOut = 1 - remaining * remaining * remaining;
+  const offsetY = easeOut === 0 ? 0 : -risePx * easeOut;
+
+  if (!animated) {
+    return { scale: 1, offsetY, alpha };
+  }
+
+  if (!isCrit) {
+    return { scale: 1, offsetY, alpha };
+  }
+
+  // Crit pop: rapid overshoot to 1.55 in the first 18%, settle to 1.05 by 42%.
+  let scale = 1.05;
+  if (t < 0.18) {
+    const k = t / 0.18;
+    scale = 0.8 + 0.75 * Math.sin((k * Math.PI) / 2);
+  } else if (t < 0.42) {
+    const k = (t - 0.18) / 0.24;
+    scale = 1.55 - 0.5 * k;
+  }
+  return { scale, offsetY, alpha };
 }
 
 export interface HitEventInput {
@@ -414,34 +661,11 @@ export class HitFeedbackSystem {
    * @param isCrit whether hit was a critical strike
    */
   evaluateFloaterCurve(progress: number, isCrit: boolean): FloaterCurveSample {
-    const t = Math.max(0, Math.min(1, progress));
-    const alpha = t < 0.7 ? 1 : 1 - (t - 0.7) / 0.3;
-
-    if (!isCrit || this.config.reducedMotion) {
-      return {
-        scale: 1,
-        offsetY: -t * 26,
-        alpha,
-      };
-    }
-
-    // Crit pop: rapid overshoot to 1.55 in first 18%, settle to 1.05 by 40%
-    let scale = 1.0;
-    if (t < 0.18) {
-      const k = t / 0.18;
-      scale = 0.8 + 0.75 * Math.sin((k * Math.PI) / 2);
-    } else if (t < 0.42) {
-      const k = (t - 0.18) / 0.24;
-      scale = 1.55 - 0.5 * k;
-    } else {
-      scale = 1.05;
-    }
-
-    return {
-      scale,
-      offsetY: -t * 36 - (t < 0.2 ? Math.sin((t / 0.2) * Math.PI) * 6 : 0),
-      alpha,
-    };
+    return evaluateDamageNumberCurve(progress, isCrit && !this.config.reducedMotion, {
+      risePx: DAMAGE_NUMBER.risePx,
+      fadeStart: DAMAGE_NUMBER.fadeStart,
+      animated: !this.config.reducedMotion,
+    });
   }
 
   /** Advance shake, flash timers, and particles by dtMs. */
