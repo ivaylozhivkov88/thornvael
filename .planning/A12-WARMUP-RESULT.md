@@ -57,14 +57,16 @@ Baseline = `git stash push -- src/`, run, `git stash pop`. After = this branch.
 |------|---------|-----------|---------------------|--------------------|------------------------------|------------|----------------|
 | base 1 | 2 | 16 262 ms | 8 (9 234 ms) | 2 (267, 350) | 1 | 33 | 14 (11 501 ms) |
 | base 2 | 2 | 5 943 ms | 4 (3 050 ms) | 0 | 1 | 33 | 8 (4 117 ms) |
-| warm 1 (final6) | 2 | 7 224 ms | 4 (3 467 ms) | 10 (4 182 ms) | 0 | 39 | 37 (14 333 ms) |
-| warm 2 (final7) | 2 | 5 130 ms | 3 (2 366 ms) | 0 | 0 | 39 | 6 (3 433 ms) |
+| warm 1 | 2 | 7 161 ms | 4 (3 633 ms) | 1 (300) | 0 | 39 | 10 (5 183 ms) |
+| warm 2 | 2 | 5 398 ms | 3 (2 217 ms) | 0 | 0 | 39 | 9 (3 933 ms) |
 
-Earlier warm runs in the same configuration (before the `ParticleContainer`
-was added to the temp layer) reproduced `programsAfterGameplayStart = 0` too,
-while every baseline run created at least one program after gameplay started
-(baseline runs also showed up to 3: `batch-vertex` variant 2, `graphics-vertex-2`,
-`pixi-program-vertex`).
+Runs are discarded (and retried) when the page lost its GL context, reloaded
+under HMR, or logged an atlas fetch fallback — all of which happened while
+measuring and produced pages that never reached gameplay. Earlier warm runs in
+the same configuration (before the `ParticleContainer` was added to the temp
+layer) also showed `programsAfterGameplayStart = 0`, while every baseline run
+created at least one program after gameplay started (baseline runs also showed
+up to 3: `batch-vertex` variant 2, `graphics-vertex-2`, `pixi-program-vertex`).
 
 ### What the numbers do and do not show
 
@@ -74,10 +76,13 @@ while every baseline run created at least one program after gameplay started
   the warm-up instead of on first mid-fight bind).
 - **Not repeatable:** the `fps_stall` counts. On this GPU each program compile is
   only ~30–100 ms and the multi-hundred-ms stalls sit around asset/atlas load,
-  which host contention dominates (warm 1 above shows ~2× the GC time of the
-  other runs and is an outlier on a loaded machine; base and warm runs on a quiet
-  machine are indistinguishable: base 2 vs warm 2 both have zero post-start
-  stalls). A stall *reduction* cannot be claimed from these numbers.
+  which host contention dominates. The clean pairs differ by one event at most
+  (2 and 0 vs 1 and 0 post-start stalls; worst post-start stall 617 ms → 300 ms),
+  which is within noise at n = 2. A stall *reduction* cannot be claimed from
+  these numbers.
+- **Cost:** loading is longer by roughly 0.3–1.5 s on High quality (a later
+  gameplay start; the quiet pairs 5.9 s → 5.4 s and 16.3 s → 7.2 s, the slow
+  baseline being the noisiest run of the set), spent behind the loading screen.
 - **Cost:** loading is longer by roughly 0.3–1.5 s on High quality (visible as a
   later gameplay start), spent behind the loading screen.
 
