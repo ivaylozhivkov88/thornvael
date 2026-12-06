@@ -202,7 +202,10 @@ export class SteppedQuestAdapter {
     }
     const next = this.offer(npcId);
     if (!next) return null;
-    advanceQuestStep(this.state, next, { type: 'talk_npc', ref: npcId });
+    const accepted = advanceQuestStep(this.state, next, { type: 'talk_npc', ref: npcId });
+    // The accept is a real step advance: report it so main.ts grants the step
+    // reward and writes the drop-log row, exactly like kills and turn-ins.
+    if (accepted.advanced) this.onAdvance?.([accepted]);
     if (!this.isTaken(next)) return null;
     const def = this.state.defs[next];
     return { ...this.outcome(next, def.briefing ?? def.steps[0].journal, [], null), offer: true };
@@ -214,6 +217,7 @@ export class SteppedQuestAdapter {
     if (!step || step.trigger.type !== 'dialogue_choice' || step.trigger.ref !== npcId) return null;
     const res = advanceQuestStep(this.state, questId, { type: 'dialogue_choice', ref: npcId, choiceIndex });
     if (!res.advanced) return null;
+    this.onAdvance?.([res]);
     const after = this.currentStep(questId);
     if (after?.trigger.type === 'talk_npc' && after.trigger.ref === npcId) return this.turnIn(questId, npcId);
     const rest = this.task(questId, (id) => titleCase(id.replace(/^npc-/, '')));
@@ -364,6 +368,7 @@ export class SteppedQuestAdapter {
       if (!step || step.trigger.type !== type) return;
       const res = advanceQuestStep(this.state, questId, { type, ref });
       if (!res.advanced) return;
+      this.onAdvance?.([res]);
       text = step.journal;
       if (res.grantedReward) rewards.push(res.grantedReward);
     };
