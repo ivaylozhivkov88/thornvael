@@ -5,6 +5,7 @@ import {
   FxPool,
   RARITY_COLORS,
   SPELL_SCHOOL_PALETTES,
+  beamAlphaAt,
   createFxConfig,
   getDeathArchetype,
   getHitMaterialForFamily,
@@ -308,5 +309,92 @@ describe('A10 — LootDropSystem', () => {
     expect(engine.lootDrop.isRarityVisible('magic')).toBe(false);
     expect(engine.lootDrop.isRarityVisible('rare')).toBe(true);
     expect(engine.lootDrop.isRarityVisible('unique')).toBe(true);
+  });
+});
+
+describe('RB-01 - loot beam art pass', () => {
+  it('defaults the beam ramp to magic+ without touching the drop filter', () => {
+    const engine = new FxEngine({ quality: 'high', reducedMotion: false });
+    expect(engine.lootDrop.getBeamFilter()).toBe('magic+');
+    expect(engine.lootDrop.getFilter()).toBe('all');
+    expect(engine.lootDrop.isRarityVisible('normal')).toBe(true);
+    expect(engine.lootDrop.isBeamVisible('normal')).toBe(false);
+    expect(engine.lootDrop.isBeamVisible('magic')).toBe(true);
+    engine.lootDrop.spawnDrop('n1', 0, 0, 'normal');
+    engine.lootDrop.spawnDrop('m1', 10, 10, 'magic');
+    expect(engine.lootDrop.getBeam('n1')).toBeUndefined();
+    expect(engine.lootDrop.getBeam('m1')).toBeDefined();
+  });
+
+  it('caps simultaneous beams at 12 and evicts by rarity priority', () => {
+    const engine = new FxEngine({ quality: 'high', reducedMotion: false });
+    for (let i = 0; i < 12; i++) engine.lootDrop.spawnDrop(`r${i}`, i, 0, 'rare');
+    expect(engine.lootDrop.beams.activeCount).toBe(12);
+
+    engine.lootDrop.spawnDrop('magic', 0, 20, 'magic');
+    expect(engine.lootDrop.beams.activeCount).toBe(12);
+    expect(engine.lootDrop.getBeam('magic')).toBeUndefined();
+
+    engine.lootDrop.spawnDrop('unique', 20, 20, 'unique');
+    expect(engine.lootDrop.beams.activeCount).toBe(12);
+    expect(engine.lootDrop.getBeam('unique')).toBeDefined();
+    let rareCount = 0;
+    engine.lootDrop.beams.forEachActive((b) => {
+      if (b.rarity === 'rare') rareCount++;
+    });
+    expect(rareCount).toBe(11);
+  });
+
+  it('uses ~2.2x unit height, thin core and wide halo with a ground fade', () => {
+    const engine = new FxEngine({ quality: 'high', reducedMotion: false });
+    engine.lootDrop.spawnDrop('r1', 100, 100, 'rare');
+    const beam = engine.lootDrop.getBeam('r1');
+    expect(beam).toBeDefined();
+    if (!beam) return;
+    expect(beam.height).toBeCloseTo(64 * 2.2, 3);
+    expect(beam.height / 64).toBeGreaterThanOrEqual(2.0);
+    expect(beam.height / 64).toBeLessThanOrEqual(2.4);
+    expect(beam.coreWidth).toBe(2);
+    expect(beam.haloWidth).toBeGreaterThanOrEqual(6);
+    expect(beam.haloWidth).toBeLessThanOrEqual(7);
+    expect(beam.spotWidth).toBe(14);
+    expect(beam.spotHeight).toBe(6);
+    expect(beamAlphaAt(beam, 0)).toBe(1);
+    expect(beamAlphaAt(beam, 0.5)).toBeCloseTo(0.5, 5);
+    expect(beamAlphaAt(beam, 1)).toBe(0);
+  });
+
+  it('pulses only unique beams within +/-15% brightness', () => {
+    const engine = new FxEngine({ quality: 'high', reducedMotion: false });
+    engine.lootDrop.spawnDrop('u1', 0, 0, 'unique');
+    engine.lootDrop.spawnDrop('r1', 10, 0, 'rare');
+    const unique = engine.lootDrop.getBeam('u1');
+    const rare = engine.lootDrop.getBeam('r1');
+    expect(unique?.brightness).toBe(1);
+    if (!unique || !rare) return;
+    let min = Number.POSITIVE_INFINITY;
+    let max = Number.NEGATIVE_INFINITY;
+    for (let i = 0; i < 80; i++) {
+      engine.update(50);
+      min = Math.min(min, unique.brightness);
+      max = Math.max(max, unique.brightness);
+      expect(rare.brightness).toBe(1);
+    }
+    expect(min).toBeGreaterThanOrEqual(0.85 - 1e-6);
+    expect(max).toBeLessThanOrEqual(1.15 + 1e-6);
+    expect(max - min).toBeGreaterThan(0.2);
+  });
+
+  it('drops halo, ground spot, pulse and caps at 6 beams on low quality', () => {
+    const engine = new FxEngine({ quality: 'low', reducedMotion: false });
+    for (let i = 0; i < 8; i++) engine.lootDrop.spawnDrop(`u${i}`, i, 0, 'unique');
+    expect(engine.lootDrop.beams.activeCount).toBe(6);
+    const beam = engine.lootDrop.getBeam('u0');
+    expect(beam).toBeDefined();
+    if (!beam) return;
+    expect(beam.haloWidth).toBe(0);
+    expect(beam.spotAlpha).toBe(0);
+    engine.update(120);
+    expect(beam.brightness).toBe(1);
   });
 });

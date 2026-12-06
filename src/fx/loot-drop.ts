@@ -1,17 +1,23 @@
 /**
  * A10 — Loot Drop Feel:
  * - Parabolic bounce arc solver for dropped loot (with gravity & restitution)
- * - Rarity-colored vertical light beam for rare / unique / set drops (capped)
+ * - Rarity-colored vertical light beam for magic / rare / set / unique drops (capped)
  * - Rarity ping event trigger
  * - Loot filter toggle ('all' | 'magic+' | 'rare+' | 'unique+')
+ *
+ * RB-01 art pass: beam geometry follows the reference (thin bright core, soft
+ * wider halo, ground spot, ~2.2x unit height, vertical alpha 1.0 -> 0) while the
+ * palette stays RARITY_COLORS — the single colour source shared with the HUD.
  */
 
 import type { ItemRarity } from '../sim/town';
-import { type FxConfig } from './config';
+import type { FxConfig } from './config';
 import { RARITY_COLORS } from './cursor-target';
 import { FxPool } from './pool';
 
 export type LootFilterMode = 'all' | 'magic+' | 'rare+' | 'unique+';
+
+export type BeamRarity = 'magic' | 'rare' | 'set' | 'unique';
 
 const FILTER_ORDER: readonly LootFilterMode[] = ['all', 'magic+', 'rare+', 'unique+'];
 const RARITY_RANK: Readonly<Record<ItemRarity, number>> = {
@@ -20,6 +26,30 @@ const RARITY_RANK: Readonly<Record<ItemRarity, number>> = {
   rare: 2,
   set: 3,
   unique: 4,
+};
+
+/**
+ * Every unit atlas is normalised to a 64 px cell at draw time
+ * (`UnitSprite` uses `64 / atlas.cell`), so 2.2x the unit height is 2.2 * 64.
+ * The reference 608x1080 render uses a 96 px cell, i.e. the same 2.0-2.4x ratio.
+ */
+export const BEAM_UNIT_PX = 64;
+export const BEAM_HEIGHT_RATIO = 2.2;
+export const BEAM_CORE_WIDTH = 2;
+export const BEAM_HALO_WIDTH = 6.5;
+export const BEAM_SPOT_WIDTH = 14;
+export const BEAM_SPOT_HEIGHT = 6;
+export const BEAM_SPOT_ALPHA = 0.35;
+export const BEAM_CAP_HIGH = 12;
+export const BEAM_CAP_LOW = 6;
+export const BEAM_PULSE_PERIOD_S = 0.7;
+export const BEAM_PULSE_AMPLITUDE = 0.15;
+
+const BEAM_HEIGHT_RATIO_BY_RARITY: Readonly<Record<BeamRarity, number>> = {
+  magic: 2.0,
+  rare: BEAM_HEIGHT_RATIO,
+  set: 2.3,
+  unique: 2.4,
 };
 
 export interface LootArcDrop {
@@ -41,11 +71,28 @@ export interface LootBeam {
   x: number;
   y: number;
   color: number;
+  /** Height in screen px (see BEAM_HEIGHT_RATIO). */
   height: number;
-  width: number;
-  alpha: number;
+  /** Thin bright core width at the ground, px. */
+  coreWidth: number;
+  /** Soft halo width at the ground, px. 0 disables the halo (low quality). */
+  haloWidth: number;
+  /** Alpha at the ground (fades linearly to 0 at `height`). */
+  groundAlpha: number;
+  /** Pulse multiplier: 1 for static beams, 0.85..1.15 for unique. */
+  brightness: number;
   pulsePhase: number;
-  rarity: 'rare' | 'set' | 'unique';
+  /** Ground spot ellipse; 0 alpha disables it (low quality). */
+  spotWidth: number;
+  spotHeight: number;
+  spotAlpha: number;
+  rarity: BeamRarity;
+}
+
+/** Vertical alpha ramp: 1.0 at the ground (t=0) fading to 0 at the tip (t=1). */
+export function beamAlphaAt(beam: LootBeam, t: number): number {
+  const clamped = t <= 0 ? 0 : Math.min(t, 1);
+  return Math.max(0, Math.min(1, beam.groundAlpha * (1 - clamped) * beam.brightness));
 }
 
 export interface LootPingEvent {
@@ -62,10 +109,15 @@ function createBeam(): LootBeam {
     x: 0,
     y: 0,
     color: RARITY_COLORS.rare,
-    height: 96,
-    width: 10,
-    alpha: 0.75,
+    height: BEAM_UNIT_PX * BEAM_HEIGHT_RATIO,
+    coreWidth: BEAM_CORE_WIDTH,
+    haloWidth: BEAM_HALO_WIDTH,
+    groundAlpha: 1,
+    brightness: 1,
     pulsePhase: 0,
+    spotWidth: BEAM_SPOT_WIDTH,
+    spotHeight: BEAM_SPOT_HEIGHT,
+    spotAlpha: BEAM_SPOT_ALPHA,
     rarity: 'rare',
   };
 }
@@ -75,10 +127,15 @@ function resetBeam(b: LootBeam): void {
   b.x = 0;
   b.y = 0;
   b.color = RARITY_COLORS.rare;
-  b.height = 96;
-  b.width = 10;
-  b.alpha = 0.75;
+  b.height = BEAM_UNIT_PX * BEAM_HEIGHT_RATIO;
+  b.coreWidth = BEAM_CORE_WIDTH;
+  b.haloWidth = BEAM_HALO_WIDTH;
+  b.groundAlpha = 1;
+  b.brightness = 1;
   b.pulsePhase = 0;
+  b.spotWidth = BEAM_SPOT_WIDTH;
+  b.spotHeight = BEAM_SPOT_HEIGHT;
+  b.spotAlpha = BEAM_SPOT_ALPHA;
   b.rarity = 'rare';
 }
 
@@ -87,15 +144,32 @@ export class LootDropSystem {
   private readonly drops = new Map<string, LootArcDrop>();
   private readonly pendingPings: LootPingEvent[] = [];
   private filterMode: LootFilterMode = 'all';
+  /** Beams are cosmetic, so their default visibility ramp starts at magic. */
+  private beamFilterMode: LootFilterMode = 'magic+';
   private rngState = 0x243f6a88;
 
   constructor(private config: FxConfig) {
-    this.beams = new FxPool<LootBeam>(24, createBeam, resetBeam, config.maxBeams);
+    // Pool capacity is the hard ceiling; the rarity-aware cap is enforced in spawnBeam.
+    this.beams = new FxPool<LootBeam>(24, createBeam, resetBeam, 24);
   }
 
   setConfig(config: FxConfig): void {
     this.config = config;
-    this.beams.setCap(config.maxBeams);
+    const low = config.quality === 'low';
+    // Swap halo/spot detail in place so a live quality change takes effect.
+    this.beams.forEachActive((b) => {
+      b.haloWidth = low ? 0 : BEAM_HALO_WIDTH;
+      b.spotWidth = low ? 0 : BEAM_SPOT_WIDTH;
+      b.spotHeight = low ? 0 : BEAM_SPOT_HEIGHT;
+      b.spotAlpha = low ? 0 : BEAM_SPOT_ALPHA;
+      if (low) b.brightness = 1;
+    });
+    // Drop beams down to the new budget, weakest rarity first.
+    while (this.beams.activeCount > this.beamCap()) {
+      const weakest = this.findWeakestBeam();
+      if (!weakest) break;
+      this.beams.releaseItem(weakest);
+    }
   }
 
   getFilter(): LootFilterMode {
@@ -104,6 +178,15 @@ export class LootDropSystem {
 
   setFilter(mode: LootFilterMode): void {
     this.filterMode = mode;
+  }
+
+  /** Filter used only for drawing the vertical beams (default: 'magic+'). */
+  getBeamFilter(): LootFilterMode {
+    return this.beamFilterMode;
+  }
+
+  setBeamFilter(mode: LootFilterMode): void {
+    this.beamFilterMode = mode;
   }
 
   /** Cycle through loot filter modes or toggle between 'all' and a target mode. */
@@ -119,23 +202,17 @@ export class LootDropSystem {
 
   /** Check whether an item of given rarity passes the active loot filter. */
   isRarityVisible(rarity: ItemRarity): boolean {
-    const rank = RARITY_RANK[rarity];
-    switch (this.filterMode) {
-      case 'magic+':
-        return rank >= RARITY_RANK.magic;
-      case 'rare+':
-        return rank >= RARITY_RANK.rare;
-      case 'unique+':
-        return rank >= RARITY_RANK.set; // set & unique
-      case 'all':
-      default:
-        return true;
-    }
+    return passesFilter(this.filterMode, rarity);
+  }
+
+  /** Check whether a beam of given rarity should be drawn under the beam filter. */
+  isBeamVisible(rarity: ItemRarity): boolean {
+    return passesFilter(this.beamFilterMode, rarity);
   }
 
   /**
    * Spawn a loot drop with an initial parabolic arc.
-   * Emits a vertical light beam immediately for rare/set/unique, and triggers a ping event.
+   * Emits a vertical light beam for magic and above, and triggers a ping event.
    */
   spawnDrop(
     id: string,
@@ -161,8 +238,8 @@ export class LootDropSystem {
     };
     this.drops.set(id, drop);
 
-    if (rarity === 'rare' || rarity === 'set' || rarity === 'unique') {
-      this.spawnBeam(id, x, y, rarity);
+    if (RARITY_RANK[rarity] >= RARITY_RANK.magic) {
+      this.spawnBeam(id, x, y, rarity as BeamRarity);
     }
 
     if (rarity !== 'normal') {
@@ -179,18 +256,62 @@ export class LootDropSystem {
     return drop;
   }
 
-  private spawnBeam(id: string, x: number, y: number, rarity: 'rare' | 'set' | 'unique'): void {
+  private beamCap(): number {
+    const budget = this.config.quality === 'low' ? BEAM_CAP_LOW : BEAM_CAP_HIGH;
+    return Math.max(0, Math.min(budget, this.config.maxBeams));
+  }
+
+  private findWeakestBeam(): LootBeam | null {
+    let weakest: LootBeam | null = null;
+    let weakestRank = Number.MAX_SAFE_INTEGER;
+    this.beams.forEachActive((b) => {
+      const rank = RARITY_RANK[b.rarity];
+      // Ties: evict the first found (oldest slot order keeps it stable).
+      if (rank < weakestRank) {
+        weakestRank = rank;
+        weakest = b;
+      }
+    });
+    return weakest;
+  }
+
+  private spawnBeam(id: string, x: number, y: number, rarity: BeamRarity): void {
+    const rank = RARITY_RANK[rarity];
+    const cap = this.beamCap();
+    if (cap <= 0) return;
+
+    if (this.beams.activeCount >= cap) {
+      const weakest = this.findWeakestBeam();
+      if (!weakest || RARITY_RANK[weakest.rarity] >= rank) return;
+      this.beams.releaseItem(weakest);
+    }
+
     const beam = this.beams.acquire();
     if (!beam) return;
+    const low = this.config.quality === 'low';
     beam.id = id;
     beam.x = x;
     beam.y = y;
     beam.rarity = rarity;
     beam.color = RARITY_COLORS[rarity];
-    beam.height = rarity === 'unique' ? 128 : rarity === 'set' ? 114 : 88;
-    beam.width = rarity === 'unique' ? 12 : 9;
-    beam.alpha = rarity === 'unique' ? 0.88 : 0.72;
+    beam.height = BEAM_UNIT_PX * BEAM_HEIGHT_RATIO_BY_RARITY[rarity];
+    beam.coreWidth = BEAM_CORE_WIDTH;
+    beam.haloWidth = low ? 0 : BEAM_HALO_WIDTH;
+    beam.groundAlpha = 1;
+    beam.brightness = 1;
     beam.pulsePhase = 0;
+    beam.spotWidth = low ? 0 : BEAM_SPOT_WIDTH;
+    beam.spotHeight = low ? 0 : BEAM_SPOT_HEIGHT;
+    beam.spotAlpha = low ? 0 : BEAM_SPOT_ALPHA;
+  }
+
+  /** Look up the beam spawned for a drop id (used by the renderer). */
+  getBeam(id: string): LootBeam | undefined {
+    let found: LootBeam | undefined;
+    this.beams.forEachActive((b) => {
+      if (b.id === id) found = b;
+    });
+    return found;
   }
 
   getDrop(id: string): LootArcDrop | undefined {
@@ -236,21 +357,30 @@ export class LootDropSystem {
           drop.settled = true;
         }
       }
-
-      // Keep beam anchored to the drop's ground position
-      this.beams.forEachActive((b) => {
-        if (b.id === drop.id) {
-          b.x = drop.x;
-          b.y = drop.y;
-        }
-      });
     }
+
+    // Keep beams anchored to their drop's ground position (one pass, no per-drop closure).
+    this.beams.forEachActive((b) => {
+      const drop = this.drops.get(b.id);
+      if (drop) {
+        b.x = drop.x;
+        b.y = drop.y;
+      }
+    });
+
+    const pulseEnabled =
+      this.config.quality !== 'low' && !this.config.reducedMotion && dt > 0;
+    const pulseStep = (Math.PI * 2 * dt) / BEAM_PULSE_PERIOD_S;
 
     this.beams.updateEach((b) => {
       if (!this.drops.has(b.id)) return false;
-      b.pulsePhase += dt * 4.2;
-      const base = b.rarity === 'unique' ? 0.85 : 0.7;
-      b.alpha = this.config.reducedMotion ? base : base + Math.sin(b.pulsePhase) * 0.14;
+      if (pulseEnabled && b.rarity === 'unique') {
+        b.pulsePhase += pulseStep;
+        b.brightness = 1 + Math.sin(b.pulsePhase) * BEAM_PULSE_AMPLITUDE;
+      } else {
+        b.pulsePhase = 0;
+        b.brightness = 1;
+      }
       return true;
     });
   }
@@ -266,5 +396,19 @@ export class LootDropSystem {
     t = Math.imul(t ^ (t >>> 15), t | 1);
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+}
+
+function passesFilter(mode: LootFilterMode, rarity: ItemRarity): boolean {
+  const rank = RARITY_RANK[rarity];
+  switch (mode) {
+    case 'magic+':
+      return rank >= RARITY_RANK.magic;
+    case 'rare+':
+      return rank >= RARITY_RANK.rare;
+    case 'unique+':
+      return rank >= RARITY_RANK.set; // set & unique
+    default:
+      return true;
   }
 }

@@ -1,5 +1,6 @@
 import { type Graphics, type Sprite } from 'pixi.js';
 import { type FxEngine, type SpellGroundDecal } from '../fx';
+import { beamAlphaAt } from '../fx/loot-drop';
 import { ObjectKind, PropKind, Terrain, TILE, type GameMap } from '../map';
 import { type OverheadNameplateLayer } from '../nameplate';
 import { getItemDef } from '../sim/items';
@@ -11,13 +12,6 @@ import { type VfxSystem } from '../vfx';
 
 export const ELEM_COLOR = [0xffffff, 0xff9a3a, 0x6ac8ff, 0xd8f0ff, 0xb59a6a, 0xd48aff];
 export const BUFF_COLOR = 0x7affa0;
-
-export const LOOT_BEAM_COLORS: Readonly<Record<string, { outer: number; inner: number; height: number }>> = {
-  magic: { outer: 0x4a9eff, inner: 0xa8d4ff, height: 28 },
-  rare: { outer: 0xe6c840, inner: 0xfff3a8, height: 42 },
-  set: { outer: 0x00ff7f, inner: 0xb9f6ca, height: 155 },
-  unique: { outer: 0xff9a1f, inner: 0xffe0a0, height: 180 },
-};
 
 export type FamilyOrnament =
   | 'spines'
@@ -178,66 +172,41 @@ export function renderLootAndShrines(
     const by = arc && !arc.settled ? arc.y : groundY;
     const liftZ = arc ? Math.max(0, arc.z * 0.42) : 0;
     const bagY = by - liftZ;
-    const beam = fxEngine.lootDrop.isRarityVisible(rarity) ? LOOT_BEAM_COLORS[rarity] : undefined;
+    const fxBeam = fxEngine.lootDrop.getBeam(lootKey);
+    // Beams are cosmetic and gated by their own ramp (default magic+); the bag
+    // itself always draws so the player can still pick the item up.
+    const beam = fxBeam && fxEngine.lootDrop.isBeamVisible(fxBeam.rarity) ? fxBeam : undefined;
 
     const shadowScale = Math.max(0.55, 1 - liftZ * 0.025);
     r.ellipse(bx, by + 2, 7 * shadowScale, 3 * shadowScale).fill({ color: 0x000000, alpha: 0.35 * shadowScale });
     if (beam) {
-      const h = beam.height;
-      const pulse = 0.85 + 0.15 * Math.sin(sim.tick * 0.15 + n);
-      const isLegendary = rarity === 'unique' || rarity === 'set';
-
+      // Bright thin core, vertical alpha ramp 1.0 -> 0 over ~2.2x unit height.
+      // Halo + ground spot are drawn additively in renderFxEngineWorldLayers.
+      const baseY = beam.y - 4;
+      const bands = 16;
+      for (let i = 0; i < bands; i++) {
+        const t0 = i / bands;
+        const t1 = (i + 1) / bands;
+        const a = beamAlphaAt(beam, t0);
+        if (a <= 0.02) break;
+        const w0 = beam.coreWidth * 0.5 * (1 + 0.25 * t0);
+        const w1 = beam.coreWidth * 0.5 * (1 + 0.25 * t1);
+        const y0 = baseY - beam.height * t0;
+        const y1 = baseY - beam.height * t1;
+        r.moveTo(beam.x - w0, y0)
+          .lineTo(beam.x + w0, y0)
+          .lineTo(beam.x + w1, y1)
+          .lineTo(beam.x - w1, y1)
+          .closePath()
+          .fill({ color: beam.color, alpha: a });
+      }
+      const isLegendary = beam.rarity === 'unique' || beam.rarity === 'set';
       if (isLegendary) {
-        r.moveTo(bx - 6, by - 6)
-          .lineTo(bx - 2, by - 6 - h)
-          .lineTo(bx + 2, by - 6 - h)
-          .lineTo(bx + 6, by - 6)
-          .closePath()
-          .fill({ color: beam.outer, alpha: 0.3 * pulse });
-        r.moveTo(bx - 3, by - 6)
-          .lineTo(bx - 1, by - 6 - h)
-          .lineTo(bx + 1, by - 6 - h)
-          .lineTo(bx + 3, by - 6)
-          .closePath()
-          .fill({ color: beam.outer, alpha: 0.58 * pulse });
-        r.moveTo(bx - 1.2, by - 6)
-          .lineTo(bx - 0.5, by - 6 - h)
-          .lineTo(bx + 0.5, by - 6 - h)
-          .lineTo(bx + 1.2, by - 6)
-          .closePath()
-          .fill({ color: beam.inner, alpha: 0.88 * pulse });
-        r.ellipse(bx, by + 2, 12 * pulse, 6 * pulse).stroke({ color: beam.outer, width: 1.5, alpha: 0.8 * pulse });
-        r.ellipse(bx, by + 2, 6 * pulse, 3 * pulse).stroke({ color: beam.inner, width: 1.0, alpha: 0.9 * pulse });
-
-        const sparklePeriod = 36;
-        for (let sp = 0; sp < 4; sp++) {
-          const sPhase = (sim.tick * 1.5 + n * 11 + sp * 9) % sparklePeriod;
-          const sT = sPhase / sparklePeriod;
-          const sy = by - 6 - sT * h;
-          const sx = bx + Math.sin(sT * Math.PI * 4 + n + sp) * 2.5;
-          const sAlpha = Math.sin(sT * Math.PI) * 0.9 * pulse;
-          r.circle(sx, sy, 1.2).fill({ color: 0xffffff, alpha: sAlpha });
-          r.circle(sx, sy, 2.4).stroke({ color: beam.inner, width: 0.8, alpha: sAlpha * 0.7 });
-        }
-
-        r.roundRect(bx - 6, bagY - 9, 12, 10, 3).fill(0x283850).stroke({ color: beam.outer, width: 1.8, alpha: 0.95 });
-        r.rect(bx - 2, bagY - 6, 4, 3).fill(beam.inner);
+        r.roundRect(bx - 6, bagY - 9, 12, 10, 3).fill(0x283850).stroke({ color: beam.color, width: 1.8, alpha: 0.95 });
+        r.rect(bx - 2, bagY - 6, 4, 3).fill(beam.color);
       } else {
-        r.moveTo(bx - 3.5, by - 6)
-          .lineTo(bx - 1, by - 6 - h)
-          .lineTo(bx + 1, by - 6 - h)
-          .lineTo(bx + 3.5, by - 6)
-          .closePath()
-          .fill({ color: beam.outer, alpha: 0.3 * pulse });
-        r.moveTo(bx - 1.5, by - 6)
-          .lineTo(bx - 0.5, by - 6 - h)
-          .lineTo(bx + 0.5, by - 6 - h)
-          .lineTo(bx + 1.5, by - 6)
-          .closePath()
-          .fill({ color: beam.inner, alpha: 0.65 * pulse });
-        r.ellipse(bx, by + 2, 9 * pulse, 4.5 * pulse).stroke({ color: beam.outer, width: 1.5, alpha: 0.7 * pulse });
-        r.roundRect(bx - 6, bagY - 9, 12, 10, 3).fill(0x283850).stroke({ color: beam.outer, width: 1.5, alpha: 0.9 });
-        r.rect(bx - 2, bagY - 6, 4, 3).fill(beam.inner);
+        r.roundRect(bx - 6, bagY - 9, 12, 10, 3).fill(0x283850).stroke({ color: beam.color, width: 1.5, alpha: 0.9 });
+        r.rect(bx - 2, bagY - 6, 4, 3).fill(beam.color);
       }
     } else {
       r.roundRect(bx - 6, bagY - 9, 12, 10, 3).fill(0x3c5a8c).stroke({ color: 0x1a2a48, width: 1 });
@@ -1260,7 +1229,33 @@ export function renderFxEngineWorldLayers(
   fxEngine.spellVfx.groundDecals.forEachActive((d) => drawSpellSilhouetteRise(fw, d));
 
   fxEngine.lootDrop.beams.forEachActive((beam) => {
-    if (!fxEngine.lootDrop.isRarityVisible(beam.rarity)) return;
-    fa.ellipse(beam.x, beam.y, beam.width * 1.4, beam.width * 0.6).fill({ color: beam.color, alpha: beam.alpha * 0.22 });
+    if (!fxEngine.lootDrop.isBeamVisible(beam.rarity)) return;
+    // Ground spot: ~14x6, same rarity colour, soft.
+    if (beam.spotAlpha > 0) {
+      fa.ellipse(beam.x, beam.y - 2, beam.spotWidth * 0.5, beam.spotHeight * 0.5).fill({
+        color: beam.color,
+        alpha: beam.spotAlpha * beam.brightness,
+      });
+    }
+    // Soft halo: wider than the core, tapering to nothing at the tip.
+    if (beam.haloWidth <= 0) return;
+    const baseY = beam.y - 4;
+    const bands = 12;
+    for (let i = 0; i < bands; i++) {
+      const t0 = i / bands;
+      const t1 = (i + 1) / bands;
+      const a = beamAlphaAt(beam, t0);
+      if (a <= 0.02) break;
+      const w0 = beam.haloWidth * 0.5 * (1 + 0.2 * t0);
+      const w1 = beam.haloWidth * 0.5 * (1 + 0.35 * t1);
+      const y0 = baseY - beam.height * t0;
+      const y1 = baseY - beam.height * t1;
+      fa.moveTo(beam.x - w0, y0)
+        .lineTo(beam.x + w0, y0)
+        .lineTo(beam.x + w1, y1)
+        .lineTo(beam.x - w1, y1)
+        .closePath()
+        .fill({ color: beam.color, alpha: a * 0.38 });
+    }
   });
 }
