@@ -14,6 +14,18 @@ type GameWindow = { __game: HeroGame };
 const helm = itemData.items.findIndex((item) => item.name === 'Leather Cap');
 const shield = itemData.items.findIndex((item) => item.name === 'Wooden Buckler');
 
+/** Open the hero sheet. On the compact HUD the utility buttons (including
+ *  #btn-inv) fold behind the "more" chip, so open that first; the button and its
+ *  assertions are unchanged. */
+async function openInventory(page: Page) {
+  const more = page.locator('.hud-more-btn');
+  if (await more.isVisible().catch(() => false)) {
+    await more.click();
+    await expect(page.locator('.utility-buttons.is-open')).toBeVisible();
+  }
+  await page.locator('#btn-inv').click();
+}
+
 async function setup(page: Page) {
   await page.goto('/thornvael/?hero=warrior,m,medium');
   await page.waitForFunction(() => (window as unknown as GameWindow).__game);
@@ -23,7 +35,7 @@ async function setup(page: Page) {
     const { sim } = (window as unknown as GameWindow).__game;
     sim.hero!.inv.unshift({ item: helm, n: 1 }, { item: shield, n: 1 });
   }, { helm, shield });
-  await page.locator('#btn-inv').click();
+  await openInventory(page);
 }
 
 const snapshot = (page: Page) => page.evaluate(() => {
@@ -67,7 +79,7 @@ test('mouse equip and keyboard fallback use one guarded command after a paused r
   await expect(page.getByRole('status').filter({ hasText: 'Equipment order queued.' })).toBeVisible();
   await expect(page.locator('.hero-figure [data-layer="2"]')).toHaveCount(before.eq[Slot.Helm] < 0 ? 0 : 1);
   await control(page, 'close-inv').click();
-  await page.locator('#btn-inv').click();
+  await openInventory(page);
   await control(page, 'inv0').press('Enter');
   await expect(control(page, 'act-use')).toBeDisabled();
   expect(await snapshot(page)).toEqual(before);

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
 import type { Renderer } from '../src/render';
-import { ALL_UNIT_ART } from '../src/sprites/units';
+import { ACTIVE_HERO_ART, ALL_UNIT_ART } from '../src/sprites/units';
 
 type Metrics = ReturnType<Renderer['artMetrics']>;
 interface BudgetGame {
@@ -41,7 +41,9 @@ test('desktop budget: 300 real animated units, shared atlas sources, bounded tim
     families: expectedFamilies, layersPerArtSprite: 4 });
   const atlasBytes = FAMILIES.reduce((bytes, name) => {
     const { w, h } = JSON.parse(readFileSync(`public/sprites/${name}.json`, 'utf8')).meta.size;
-    const scale = Math.min(1, 2048 / Math.max(1, w * 2, h * 2)); // loader's GPU cap
+    // Mirror the loader: only the live hero sheet keeps source resolution on a fine
+    // pointer; every other atlas (including the legacy hero sheets) takes the 2048 cap.
+    const scale = name === ACTIVE_HERO_ART ? 1 : Math.min(1, 2048 / Math.max(1, w * 2, h * 2));
       return bytes + Math.round(w * scale) * Math.round(h * scale) * 4 * 4; // four mask layers per source
   }, 0);
   expect(initial.art.approxAtlasBytes).toBe(atlasBytes);

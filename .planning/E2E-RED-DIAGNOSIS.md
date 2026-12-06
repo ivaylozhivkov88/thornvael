@@ -263,23 +263,40 @@ Desktop варианта (1180x820) остава както е (там `#btn-ins
 Pause sheet-ът е скалиран с `matrix(0.9852)` за 390px височина, затова геометрията се мери
 като логически `min-height` (44px), не като трансформиран bounding box (43.35px).
 
-### 7.4 Забележка за art-preview под fine pointer (среда, не регрес)
+### 7.4 Art-preview под fine pointer — приложено правило и остатъчен проблем
 
-При локален headless на Windows `(pointer: fine)` е true, затова `UnitAtlas.load`
-(`src/sprites/units.ts:302`) пази hero-атласите в source resolution: meta 2048² → композитен
-canvas **4096×4096**. Три hero-атласа (`hero`, `hero-warrior`, `hero-warrior-mixamo`) дават
-~192 MB GPU текстури; при ограничена headless памет `Texture.from(cv)` остава с null source и
-`ArtPreview` (`src/sprites/preview.ts:26`) гърми при рендер с
-`Cannot read properties of null (reading 'addressModeU')`. Това засяга само debug пътищата
-`?art=1` / `?crowd`; нормалният gameplay зарежда само `heroArtId` и работи.
+**Приложено (по одобрение на собственика):** `src/sprites/units.ts` вече пази source
+resolution само за листа, който играта реално рисува —
+`ACTIVE_HERO_ART = heroArtForClassVariant(0, 'hero-warrior-mixamo')`, дефиниран до
+`HERO_CLASS_ART_MIXAMO`. Legacy листовете `hero` и `hero-warrior` минават през стария cap
+≤2048². Печалба: 128 MB (три 4096² композита → един), с нулева визуална разлика.
+`e2e/artbudget.spec.ts` смята по същото правило (един hero лист на пълна резолюция), без да
+вдига тавана; `artbudget` минава (44.2 s, точно изчислените байтове). `src/render.ts` не е
+пипан.
 
-Проверено: същият `art.spec:13` с `hasTouch: true` (coarse → hero half-res, както е на Linux
-CI runner-а) минава за 21.6 s. Тоест на CI този OOM не се проявява; локалният default config
-(fine) го проявява. Ако собственикът иска `?art=1` да е стабилен и на fine pointer с малка GPU
-памет, решението е в `src/sprites/units.ts` (напр. cap на hero композита до 2048² или source-res
-само за активния hero), но това е извън обхвата на текущата задача.
+**Остатъчен проблем (докладван, не резан):** при `(pointer: fine)` `?art=1` все още гърми с
+`Cannot read properties of null (reading 'addressModeU')` при първия render в
+`warmupCombatPipeline()`. Изолирах причината до preview-то, не до играта:
 
-### 7.5 Пълен `npm run e2e` (CI=1, 75 теста) — резултат
+- `?crowd` (същите 20 core атласа, всички заредени) стартира без грешка.
+- `?hero=warrior,m,medium&art=1` гърми само когато `ArtPreview` държи в stage достатъчно
+  обединени текстури. С временен `pn=N` параметър (само за диагностика, не е в комита):
+  `pn=1…11` стартира, `pn=12` гърми. Дванадесетият атлас е `flintback` — нормален лист,
+  същият метаданни/размер като съседите, тоест не е конкретен повреден атлас.
+- Ако изключа source-res изцяло (`keepSource=false`, временно), `pn=56` стартира — значи
+  проблемът е комбинацията „един 4096² източник + още ~11 листа, bind-нати наведнъж“, а не
+  логиката на единичния атлас.
+- `pn`-прагът при coarse (hasTouch) не се достига: там и 20-те атласа (≈320 MB) стартират,
+  защото няма 4096² източник. Затова CI с touch/coarse минава, а fine pointer — не.
+
+Заключение: `ArtPreview` товари и bind-ва всички core атласи в един stage наведнъж; при
+fine pointer това води до провален GPU upload (Pixi `prepare.upload` е с погълната грешка),
+после render-ът bind-ва полу-инициализиран source и гърми. Играта никога не прави това.
+Затова не режа повече качество — нужно е решение в preview-то (напр. да не държи всички
+атласи в един контейнер/един upload, или да се ограничи preview-то до избран набор), ако
+собственикът иска `?art=1` стабилен и на fine pointer.
+
+### 7.5 Пълен `npm run e2e` (CI=1, 75 теста) — изходно състояние (преди A/B)
 
 Kоманда: `CI=1 PW_PORT=4185 npm run e2e` (default `playwright.config.ts`, viewport 900x450,
 `(pointer: fine)`), върху `main` @ `3a4b913` + тестовите промени от `5da869b`.
@@ -322,9 +339,11 @@ source resolution при `!coarse`: meta 2048² → композитен canvas 
 
 Същият конфликт „дизайн срещу assertion“ като `android-install`, но тук тестовете не отварят
 „⋯“ грида. Проверено: `.hud-more-btn` отваря `.utility-buttons.is-open`, `#btn-inv` става
-44×44 и hero sheet-ът се отваря — реалният път работи. **Иска одобрение** за същия подход:
-преди `#btn-inv` действие да се отвори „⋯“ гридът (без връщане на скрити бутони и без махане
-на assertion-и). Не е приложено.
+44×44 и hero sheet-ът се отваря — реалният път работи. **Приложено** по одобрение: преди
+`#btn-inv` действие се отваря „⋯“ гридът (без връщане на скрити бутони и без махане на
+assertion-и). `big-pass-journey.spec.ts` отваря `.hud-more-btn` изрично; `hero-equipment.spec.ts`
+има `openInventory()` helper, който цъка `.hud-more-btn` само ако е видим (compact), после
+`#btn-inv`.
 
 #### Диагностична бележка
 
@@ -332,4 +351,28 @@ source resolution при `!coarse`: meta 2048² → композитен canvas 
 `combat-animation:33/:65` падат заради virtual-stick overlay, който при touch прихваща pointer
 events — артефакт на емулацията, не на кода. Затова числата по-горе са от реалния
 `npm run e2e`; coarse се ползва само точково за клъстер A.
+
+### 7.6 Пълен `npm run e2e` след A + B (CI=1, 75 теста) — резултат
+
+`CI=1 PW_PORT=4185 npm run e2e`, същият default config (fine pointer), върху `main` @ `3a4b913`
++ A (`units.ts`, `artbudget`) + B (`big-pass`, `hero-equipment`).
+**66 passed / 9 failed, 39.9 min** (преди: 61/14).
+
+Поправено спрямо изходното състояние:
+- `artbudget:17` — минава (44.2 s), байтовете вече отговарят на едно-hero-source правилото.
+- `big-pass-journey:133` mobile — минава (8.0 s) през „⋯“ грида.
+- `hero-equipment` finger ×3 — минават през `openInventory()`.
+- `art.spec:56`, `squad-controls` 44px, `android-install` — остават зелени.
+
+Остават 9, всичките от клъстер A (единствена причина):
+`art.spec:13`, `art.spec:70`, `combat-animation:99`, `combat-art` ×6 — `?art=1` под fine pointer
+гърми при preview-то (виж §7.4 за доказателството, че е ArtPreview-специфично: `?crowd` със
+същите атласи работи; праг `pn=11` OK / `pn=12` crash; без source-res `pn=56` работи; при
+coarse 20-те атласа работят). Не са регресии от A/B и не се дължат на `src/render.ts`.
+
+Следваща стъпка (чака решение): поправка в `ArtPreview` — например preview-ът да не bind-ва
+всички core атласи в един stage/един upload (отделен render group/контейнер на модел, или
+собствен набор от текстури), вместо да се реже още качество на hero арта.
+
+
 

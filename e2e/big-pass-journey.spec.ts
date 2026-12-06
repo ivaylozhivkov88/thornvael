@@ -138,6 +138,9 @@ test.describe('Thornvael Full E2E Journey (Desktop + Mobile)', () => {
 
     await page.goto('/thornvael/?hero=warrior,m,medium');
     await page.waitForFunction(() => Boolean((window as any).__game?.sim));
+    // The compact HUD folds utility buttons behind the "more" chip; open it first.
+    await page.locator('.hud-more-btn').click();
+    await expect(page.locator('.utility-buttons.is-open')).toBeVisible();
     const invBtn = page.locator('#btn-inv');
     await expect(invBtn).toBeVisible();
     await invBtn.tap();
