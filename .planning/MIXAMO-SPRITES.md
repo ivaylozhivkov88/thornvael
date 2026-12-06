@@ -170,9 +170,9 @@ node tools/pack-atlas.mjs --in tools/.render/hero-warrior-mixamo --unit hero-war
 node tools/art-sheet.mjs
 ```
 
-## 11. Paladin pass (2026-12-06)
+## 11. Plate-knight pass (2026-12-06)
 
-The shipped atlas is now rendered from **Paladin J Nordstrom** instead of *Knight D Pelegrini*
+The shipped atlas is now rendered from the Mixamo plate-armour character by **J Nordstrom** instead of *Knight D Pelegrini*
 (907a189). Two pipeline fixes came out of it:
 
 - **Bone namespace.** nim-v2 clips key `mixamorig2:` while the character rigs use
@@ -188,12 +188,12 @@ Reproduce:
 
 ```powershell
 & <blender> -b -P tools/render-mixamo.py -- `
-  --character "D:\thornvael-assets\mixamo\characters\paladin\Paladin J Nordstrom.fbx" `
+  --character (Get-ChildItem "D:\thornvael-assets\mixamo\characters\*\*J Nordstrom.fbx") `
   --anims "stand=...\idle\Idle.fbx,walk=...\walk\Walking.fbx,attack=...\attack\Sword And Shield Slash.fbx,cast=...\cast\Standing 2H Magic Attack 04.fbx,hurt=...\hurt\Standing React Small From Front 02.fbx,die=...\die\Falling Back Death.fbx" `
   --weapon "sword=...\Warrior_Sword.fbx|mixamorig:RightHand|0.26|stand,walk,attack,hurt,die|-0.2,-0.48,-0.85" `
   --weapon "staff=...\Wizard_Staff.fbx|mixamorig:RightHand|0.62|cast|0,-0.12,0.99" `
   --out tools/.render/hero-warrior-mixamo --cell 96 --scale 2 --dirs 16 --frames "attack=1,8,38,46" `
   --samples 20 --sun 9 --rim 5 --ambient 0.9 --exposure 0.3 --unit hero-warrior-mixamo
 node tools/pack-atlas.mjs --in tools/.render/hero-warrior-mixamo --unit hero-warrior-mixamo --neutralize-team --no-head-guard
-node tools/art-sheet.mjs --out $env:TEMP\paladin-sheet
+node tools/art-sheet.mjs --out $env:TEMP\plate-knight-sheet
 ```
