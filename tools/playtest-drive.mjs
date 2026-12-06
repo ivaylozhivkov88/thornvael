@@ -418,6 +418,23 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
   console.log(`  ⚡ waypoint: ${label.slice(0, 60)}`);
   return true;
 }
+/**
+ * The Act I briefing ("Warden Hale ... Begin the mission") is a modal over the
+ * live world: the hero exists behind it, so the boot ladder's `snap.hero` check
+ * can return before the overlay renders, and after that every interact (quest
+ * givers, doors that need a click) is swallowed by the briefing. Click only
+ * that button - a quest dialogue also has Continue/Next, and those belong to
+ * the talk loop.
+ */
+async function dismissBriefing(page) {
+  const begin = page.locator('button:visible', { hasText: /begin the mission/i }).first();
+  if (!(await begin.count().catch(() => 0))) return false;
+  if (!(await begin.isVisible().catch(() => false))) return false;
+  await begin.click({ timeout: 1500 }).catch(() => {});
+  await page.keyboard.press('Space').catch(() => {});
+  return true;
+}
+
 async function startCampaign(page, base, log) {
   const hub = `${base}/?menu=hub&playtest=1`;
   await page.goto(hub, { waitUntil: 'domcontentloaded', timeout: 60_000 });
@@ -491,7 +508,13 @@ async function startCampaign(page, base, log) {
     const snap = await readSnapshot(page);
     const next = page.getByRole('button', { name: /^(next|continue|begin|advance)/i }).first();
     const nextVisible = (await next.count()) > 0 && (await next.isVisible().catch(() => false));
-    if (snap?.hero && !nextVisible) return true;
+    if (snap?.hero && !nextVisible) {
+      // The briefing renders a beat after the world does; it sits over the
+      // hero, so a plain `hero exists` return leaves it up for the whole run.
+      await page.waitForTimeout(900);
+      if (await dismissBriefing(page)) await page.waitForTimeout(700);
+      return true;
+    }
     if (nextVisible) {
       await next.click({ timeout: 1200 }).catch(() => {});
       introClicks += 1;
@@ -1159,6 +1182,29 @@ async function main() {
   while (Date.now() < endAt) {
     const snapshot = await readSnapshot(page);
     if (!snapshot?.hero) {
+      // A zone door (or a waypoint to another campaign node) reloads the whole
+      // page; a fresh 844x650 world can take a minute to build. A page that is
+      // visibly loading is not dead, so give it the same budget as a real load
+      // (run 11 ended on the loading screen after a legal m01 -> town door).
+      const loading = await page
+        .evaluate(
+          () =>
+            document.readyState !== 'complete' ||
+            Boolean(document.querySelector('.tv-loading-screen, .loading-screen, #loading-screen')),
+        )
+        .catch(() => false);
+      if (loading) {
+        blindTicks = 0;
+        await sleep(1000);
+        continue;
+      }
+      // While a mission briefing is up the page can answer but expose no hero;
+      // click the briefing like a player instead of calling the page dead.
+      if (await dismissBriefing(page)) {
+        blindTicks = 0;
+        await sleep(600);
+        continue;
+      }
       // A page that stops answering must not become an infinite wait: five
       // dead reads in a row end the run with a recorded reason.
       blindTicks += 1;
@@ -1175,6 +1221,15 @@ async function main() {
     const hero = snapshot.hero;
     stats.gold = hero.gold ?? stats.gold;
     stats.level = hero.level ?? stats.level;
+
+    // A zone door reloads the page and lands on the neighbouring campaign node,
+    // whose mission briefing blocks input until "Begin the mission" is clicked.
+    // A quest dialogue also has Continue/Next buttons, so only the briefing's
+    // own button is clicked here; the talk loop owns the conversation.
+    if (await dismissBriefing(page)) {
+      await sleep(600);
+      continue;
+    }
 
     // ------------------------------------------------------------- telemetry
     if (now >= nextEventPoll) {
@@ -1918,9 +1973,13 @@ async function main() {
     // game's `loot` event fires on the pick-up, not the kill (run 6: 0 in 57
     // kills because the bot never picked anything up, D6). Walk to the nearest
     // bag when no pack is on top of the hero, then send the real pickup order.
+    // While travelling, only a bag right on the road is worth a detour: chasing
+    // one far behind turned a marsh crossing into a two-minute back-and-forth
+    // (probe 10: hero paced 318,100 between a bag and the ford gate).
     const bag = Array.isArray(snapshot.loot) && snapshot.loot.length > 0 ? snapshot.loot[0] : null;
     const foeOnTop = Array.isArray(snapshot.enemies) ? snapshot.enemies.some((e) => e.dist <= 6) : false;
-    if (bag && zoneId !== 'town' && !foeOnTop) {
+    const bagOndetour = !bag || mode !== 'travel' || bag.dist <= 6;
+    if (bag && zoneId !== 'town' && !foeOnTop && bagOndetour) {
       if (bag.dist <= 1.6) {
         if (now - lastLootAt > 900) {
           lastLootAt = now;
