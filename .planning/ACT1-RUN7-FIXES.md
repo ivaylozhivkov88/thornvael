@@ -23,20 +23,21 @@ Zone clear stays `zoneGarrison`-based: only the zone's own group counts.
 
 ## 2. Driver counts the zone's own garrison
 
-`tools/playtest-brain.mjs` gains `authoredGarrisonByZone(units, zones)` — the
-same rule as the game: hostile unit, inside the zone rectangle, and
-`unit.group === zone.group`. The driver's local-clear heuristic previously
-counted every team-1 unit in the rectangle, so `m01-ford` read 19 (15 authored
-garrison + 4 dormant bosses) and demanded 16 kills from 15 units — impossible.
+**Run 8 correction.** The game's clearance is correct and unit-tested, but the
+driver's originality was wrong: calling a zone "taken" at 80 % of the *authored*
+units (3 for `m01-outskirts`) made it walk away while ~63 scattered same-group
+foes were still alive. The game only clears a zone when every own-group unit is
+dead, so the bot never let a clear happen. `readPlaytestZonePopulation` now
+reports own-group, non-dormant units, and the driver takes a zone only when that
+live count reaches zero (authored 80 % remains only as a fallback for old
+builds). A 6-minute per-zone cap emits `zone_incomplete` and moves on, so a
+short run still visits the next zone and the town.
 
-The 80 % rule is now `min(garrison, max(4, ceil(garrison * 0.8)))`, so a
-3-unit zone (`m01-outskirts`) is never asked for 4 kills. `scatterFoes` still
-adds extra units to each group at session start, so the game's true clearance
-is larger; the driver figure is an explicit playtest approximation, documented
-in the test.
-
-Sweeps also drop a pack goal after 18 s without 1.5 tiles of progress and emit
-`sweep_unreachable`, so one walled-off pack can no longer stall a zone.
+`scatterFoes` is not optional ambience for clearance: the scattered packs carry
+the zone's group, and `phaseInGroup(1002)` wakes all of them on entry. A big
+m01 zone therefore holds ~60+ living foes (e.g. outskirts 67 at entry), which is
+the documented `FOES_PER_1000 = 3` density (A1-53). Clearing a whole zone is
+~15–20 minutes of fighting for the bot; m01's six zones are a long act.
 
 ## 3. Quest offers: gating is by design, driver now visits town
 
@@ -60,7 +61,17 @@ through the existing retreat-to-town path.
 turn-ins. All three now call the callback, like `settleSatisfiedCountStep`
 already did.
 
-## Verification
+## Run 8 (10 min, port 5220, `.planning/playtest/act1-run8`)
+
+- Quests: **3 accepted, 2 completed** (was 0/0/0); `sq49` and `sq59` offered,
+  accepted and turned in; `sq65` accepted. Hub trips work.
+- Boss packs: phase-in triggers fired, but the bot never attacked a boss
+  (`boss starts: 0`) — optional content, and it prioritised quests/zones.
+- Zones: `m01-outskirts` reached 21 kills of ~67 living own-group foes in the
+  time spent there; 0 game `zone_clear`. Not a logic failure — short run, real
+  garrison, driver used to give up at 3. Fixed in `25948f2`.
+- 7 `sweep_unreachable`, 0 stalls, 0 deaths.
+
 
 - `npx vitest run` targeted: `act1-zone-clear`, `act1-quest-offers`,
   `playtest-flow`, plus quest/adapter/playtest suites — all green.
