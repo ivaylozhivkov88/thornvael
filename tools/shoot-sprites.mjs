@@ -27,6 +27,7 @@ const outDir = path.resolve(opt('out', path.join(process.env.TEMP || '.', 'openc
 const unit = opt('unit', 'hero-warrior'); // packed atlas on disk
 const art = opt('art', 'hero'); // atlas id the game asks for
 const mission = opt('mission', 'market');
+const campaign = opt('campaign', '');
 const port = Number(opt('port', '5199'));
 const plain = args.includes('--plain'); // stock art, no interception: A/B against the candidate
 mkdirSync(outDir, { recursive: true });
@@ -81,7 +82,22 @@ async function boot(page, url) {
   const cont = page.getByRole('button', { name: /^Continue \[/ });
   await cont.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
   for (let i = 0; i < 4 && (await cont.isVisible().catch(() => false)); i++) await cont.click();
-  await page.waitForTimeout(1200);
+  // Campaign missions open with a chain of intro dialogues; walk them until gameplay starts.
+  const next = page.getByRole('button', { name: /^Next\b/ });
+  for (let i = 0; i < 24; i++) {
+    if (await next.isVisible().catch(() => false)) {
+      await next.click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(350);
+      continue;
+    }
+    if (await begin.isVisible().catch(() => false)) {
+      await begin.click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(350);
+      continue;
+    }
+    break;
+  }
+  await page.waitForTimeout(1600);
 }
 
 try {
@@ -96,7 +112,7 @@ try {
     await page.route(`**/sprites/${art}-mask.png`, (r) => r.fulfill({ body: mask, contentType: 'image/png' }));
   }
 
-  const url = `${base}?mission=${encodeURIComponent(mission)}&hero=warrior,m,medium`;
+  const url = `${base}?mission=${encodeURIComponent(mission)}${campaign ? `&campaign=${encodeURIComponent(campaign)}` : ''}&hero=warrior,m,medium`;
   await boot(page, url);
 
   // Where is the hero, and which frame is it drawing?
@@ -106,7 +122,7 @@ try {
     const rect = canvas.getBoundingClientRect();
     for (let i = 0; i < g.sim.count; i++) {
       const art = g.unitArt(i);
-      if (art && String(art.frame).startsWith('hero/')) {
+      if (art && String(art.frame).startsWith(`${art}/`)) {
         const at = g.unitScreen(i);
         return at ? { x: at[0], y: at[1], frame: art.frame, unit: art.unit, rect: { x: rect.x, y: rect.y, w: rect.width, h: rect.height }, canvas: { w: canvas.width, h: canvas.height } } : null;
       }

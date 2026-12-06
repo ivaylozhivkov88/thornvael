@@ -233,19 +233,19 @@
       "path": "public/sprites/hero-warrior-mixamo.png",
       "license": "own",
       "source": "tools/render-mixamo.py + tools/pack-atlas.mjs",
-      "note": "Headless Blender turnaround of an Adobe Mixamo knight with six Mixamo clips (model and animations not redistributed), Quaternius sword/staff props, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; team mask classifies the red surcoat as cloth."
+      "note": "Headless Blender turnaround of the Adobe Mixamo 'Paladin J Nordstrom' plate-armour character with six Mixamo clips (model and animations not redistributed), Quaternius sword/staff props, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; mask classifies the plate as armour and the blue tabard as team cloth."
     },
     {
       "path": "public/sprites/hero-warrior-mixamo-mask.png",
       "license": "own",
       "source": "tools/render-mixamo.py + tools/pack-atlas.mjs",
-      "note": "Headless Blender turnaround of an Adobe Mixamo knight with six Mixamo clips (model and animations not redistributed), Quaternius sword/staff props, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; team mask classifies the red surcoat as cloth."
+      "note": "Headless Blender turnaround of the Adobe Mixamo 'Paladin J Nordstrom' plate-armour character with six Mixamo clips (model and animations not redistributed), Quaternius sword/staff props, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; mask classifies the plate as armour and the blue tabard as team cloth."
     },
     {
       "path": "public/sprites/hero-warrior-mixamo.json",
       "license": "own",
       "source": "tools/render-mixamo.py + tools/pack-atlas.mjs",
-      "note": "Headless Blender turnaround of an Adobe Mixamo knight with six Mixamo clips (model and animations not redistributed), Quaternius sword/staff props, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; team mask classifies the red surcoat as cloth."
+      "note": "Headless Blender turnaround of the Adobe Mixamo 'Paladin J Nordstrom' plate-armour character with six Mixamo clips (model and animations not redistributed), Quaternius sword/staff props, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4; mask classifies the plate as armour and the blue tabard as team cloth."
     },
     {
       "path": "public/sprites/archer.png",
