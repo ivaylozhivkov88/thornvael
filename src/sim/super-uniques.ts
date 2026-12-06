@@ -514,6 +514,14 @@ export function getSuperUniqueForUnit(sim: Sim, unitId: number): SuperUniqueDef 
   return famId ? SUPER_UNIQUE_MAP.get(famId) : undefined;
 }
 
+/** Retinue minions of a spawned Super-Unique, so loot can use the classic `minion` row. */
+const SIM_UNIT_MINIONS = new WeakMap<Sim, Set<number>>();
+
+/** Whether this unit is a Super-Unique's retinue minion (not the named leader). */
+export function isSuperUniqueMinion(sim: Sim, unitId: number): boolean {
+  return SIM_UNIT_MINIONS.get(sim)?.has(unitId) ?? false;
+}
+
 export function applyAffixStatBonuses(sim: Sim, u: number, mods: readonly string[]): void {
   const cb = sim.cb;
   const mo = u * MODN;
@@ -673,6 +681,15 @@ export function spawnSuperUniqueInPack(
       cb.known[mId] |= DEFS[def.retinue.kind].known || 1 << 0;
     }
     retinueIds.push(mId);
+  }
+
+  if (retinueIds.length > 0) {
+    let minions = SIM_UNIT_MINIONS.get(sim);
+    if (!minions) {
+      minions = new Set<number>();
+      SIM_UNIT_MINIONS.set(sim, minions);
+    }
+    for (const mId of retinueIds) minions.add(mId);
   }
 
   return { leaderId, retinueIds, def };

@@ -52,6 +52,11 @@ import { ALL_RUNES } from "./runes";
 import { KNOWN_HI, MAX_SPELLS, SPELLS, St, maskHas } from "./spelldata";
 import { addStatus, clearAllStatuses } from "./spells";
 import { FP, dir16, safeSlideTo } from "./path";
+import { spawnGoldPile } from "./loot";
+import {
+  getSuperUniqueForUnit,
+  isSuperUniqueMinion,
+} from "./super-uniques";
 import type { Sim } from "./sim";
 
 /** The hero: attributes, skills that grow with use, pack and equipment. All integer, all inside the sim, all changed through commands. */
@@ -1648,14 +1653,24 @@ export function pickBag(sim: Sim, b: number): void {
 }
 
 export type ItemQuality = "unique" | "set" | "rare" | "magic" | "normal";
-export type MonsterRank = "normal" | "champion" | "boss";
+/**
+ * Classic ARPG monster classes. `minion` is a Super-Unique's retinue; `elite` is the classic
+ * unique monster (two or more affixes); `superUnique` is the named encounter; `boss` is authored.
+ */
+export type MonsterRank =
+  | "normal"
+  | "minion"
+  | "champion"
+  | "elite"
+  | "superUnique"
+  | "boss";
 
-/** Quality roll base divisors inspired by classic ARPG ItemRatio.txt */
+/** D2 `ItemRatio.txt` Normal row base divisors: one success in `divisor` rolls. */
 export const QUALITY_BASE_DIVISORS = {
-  unique: 2000,
-  set: 1000,
-  rare: 400,
-  magic: 120,
+  unique: 400,
+  set: 160,
+  rare: 100,
+  magic: 34,
 } as const;
 
 export const QUALITY_FACTORS = {
@@ -1665,14 +1680,17 @@ export const QUALITY_FACTORS = {
   magic: 5,
 } as const;
 
-/** Quality bias (reduces divisor, increasing chance of higher quality drops) */
+/** Quality bias (reduces the divisor, increasing the chance of higher quality drops). */
 export const QUALITY_BIAS: Record<
   MonsterRank,
   Record<"unique" | "set" | "rare" | "magic", number>
 > = {
   normal: { unique: 0, set: 0, rare: 0, magic: 0 },
-  champion: { unique: 200, set: 150, rare: 80, magic: 30 },
-  boss: { unique: 500, set: 300, rare: 150, magic: 50 },
+  minion: { unique: 0, set: 0, rare: 0, magic: 0 },
+  champion: { unique: 60, set: 40, rare: 25, magic: 8 },
+  elite: { unique: 100, set: 70, rare: 40, magic: 12 },
+  superUnique: { unique: 120, set: 80, rare: 50, magic: 15 },
+  boss: { unique: 160, set: 100, rare: 60, magic: 20 },
 };
 
 /**
@@ -1708,8 +1726,9 @@ export function calculateQualityDivisor(
 }
 
 /**
- * Chance calculation:
+ * Chance denominator:
  * chance = Math.floor((div * 1000) / (1000 + effectiveMF * 10))
+ * The result is “one success in `chance` rolls”: a divisor of 400 is the classic 1-in-400.
  */
 export function calculateQualityChance(
   div: number,
@@ -1719,15 +1738,14 @@ export function calculateQualityChance(
 }
 
 /**
- * Quality roll check:
- * Success if rnd(chance) < 100.
+ * Quality roll check, D2 style: `rnd(chance) === 0` is the one success in `chance`.
  */
 export function rollQualitySuccess(
   chance: number,
   rnd: (n: number) => number,
 ): boolean {
-  if (chance <= 100) return true;
-  return rnd(chance) < 100;
+  if (chance <= 1) return true;
+  return rnd(chance) < 1;
 }
 
 /**
@@ -1749,10 +1767,14 @@ export function calculateNoDropRate(
 }
 
 export function getMonsterRank(sim: Sim, t: number): MonsterRank {
-  const bmods = sim.cb.bossMods[t];
-  if (bmods && (bmods.length >= 2 || bmods.includes("boss"))) return "boss";
-  if (bmods && (bmods.length === 1 || bmods.includes("champion")))
-    return "champion";
+  if (getSuperUniqueForUnit(sim, t)) return "superUnique";
+  const bmods = sim.cb.bossMods[t] ?? [];
+  if (bmods.includes("boss")) return "boss";
+  // The dynamic respawn tags champions with a literal `champion` mod alongside
+  // their affix, so that tag wins over the two-affix elite rule.
+  if (bmods.includes("champion") || bmods.length === 1) return "champion";
+  if (bmods.length >= 2) return "elite";
+  if (isSuperUniqueMinion(sim, t)) return "minion";
   return "normal";
 }
 
@@ -1935,6 +1957,26 @@ export function evaluateQualityHierarchy(
   };
 }
 
+/**
+ * Guaranteed drops per rank, borrowed from the classic treasure-class model:
+ * champions always leave 2 potions and a gold pile, elites 4 potions and an item,
+ * Super-Uniques 4 potions and two items, act bosses 4 potions and an item of magic quality.
+ */
+export const RANK_DROPS: Record<
+  MonsterRank,
+  { picks: number; potions: number; gold: number; minQuality?: ItemQuality }
+> = {
+  normal: { picks: 1, potions: 0, gold: 0 },
+  minion: { picks: 1, potions: 0, gold: 0 },
+  champion: { picks: 2, potions: 2, gold: 20 },
+  elite: { picks: 1, potions: 4, gold: 0 },
+  superUnique: { picks: 2, potions: 4, gold: 0 },
+  boss: { picks: 2, potions: 4, gold: 0, minQuality: "magic" },
+};
+
+/** Classic cap: never more than six item/potion/gold drops from one kill. */
+export const MAX_DROPS_PER_KILL = 6;
+
 /** A foe fell: maybe leave an item bag where it lay. Only games with a hero have item loot. */
 export function dropLoot(sim: Sim, t: number): void {
   if (sim.hero === null || sim.team[t] === 0) return;
@@ -1957,11 +1999,13 @@ export function dropLoot(sim: Sim, t: number): void {
 
   let picks = 1;
   if (isActBoss) {
-    picks = 5; // Prime Act Bosses shower 5 high-tier items
+    picks = 2; // guaranteed 4 potions + 2 items, capped at 6 drops
   } else if (rank === "boss") {
-    picks = 3;
-  } else if (rank === "champion") {
     picks = 2;
+  } else if (rank === "champion" || rank === "superUnique") {
+    picks = 2;
+  } else if (rank === "elite") {
+    picks = 1;
   } else {
     const rule = LOOT_RULES[sim.cb.kind[t]];
     if (!rule || rule[0] === 0) return;
@@ -1974,7 +2018,12 @@ export function dropLoot(sim: Sim, t: number): void {
   if (isActBoss) {
     lo = 4;
     hi = 5;
-  } else if (rank === "boss" || rank === "champion") {
+  } else if (
+    rank === "boss" ||
+    rank === "champion" ||
+    rank === "elite" ||
+    rank === "superUnique"
+  ) {
     if (diff === 0) {
       lo = Math.min(5, Math.max(1, monsterTier));
       hi = Math.min(5, Math.max(lo, monsterTier));
@@ -2001,7 +2050,36 @@ export function dropLoot(sim: Sim, t: number): void {
     [100, -50],
   ] as const;
 
+  let spawnedDrops = 0;
+  /** One bag at the next free sack slot, at a stable offset from the corpse. */
+  const placeBag = (item: number): boolean => {
+    if (spawnedDrops >= MAX_DROPS_PER_KILL) return false;
+    for (let b = 0; b < cb.bI.length; b++) {
+      if (cb.bI[b]) continue;
+      const off = offsets[spawnedDrops] ?? [60 + spawnedDrops * 20, -40];
+      cb.bX[b] = sim.x[t] + off[0];
+      cb.bY[b] = sim.y[t] + off[1];
+      cb.bI[b] = item + 1;
+      spawnedDrops += 1;
+      return true;
+    }
+    return false;
+  };
+  const placeGold = (amount: number): boolean => {
+    if (spawnedDrops >= MAX_DROPS_PER_KILL) return false;
+    const slot = spawnGoldPile(
+      sim,
+      Math.floor(sim.x[t] / FP),
+      Math.floor(sim.y[t] / FP),
+      amount,
+    );
+    if (slot < 0) return false;
+    spawnedDrops += 1;
+    return true;
+  };
+
   for (let pick = 0; pick < picks; pick++) {
+    if (spawnedDrops >= MAX_DROPS_PER_KILL) break;
     const baseItemId = rollLoot((n) => lootRng.int(n), lo, hi);
     let drop = evaluateQualityHierarchy(
       baseItemId,
@@ -2026,6 +2104,24 @@ export function dropLoot(sim: Sim, t: number): void {
           quality: "unique",
           itemId: regId >= 0 ? regId : baseItemId,
           itemDef: u,
+        };
+      }
+    }
+
+    // Act bosses promise an item of magic quality or better.
+    if (rank === "boss" && pick === 0 && drop.quality === "normal") {
+      const baseDef = getItemDef(baseItemId);
+      if (baseDef?.kind === Ik.Gear) {
+        drop = {
+          quality: "magic",
+          itemId: baseItemId,
+          itemDef: baseDef,
+          magicDef: rollMagicItem(
+            baseDef,
+            monsterTier,
+            (n) => lootRng.int(n),
+            "magic",
+          ),
         };
       }
     }
@@ -2082,30 +2178,38 @@ export function dropLoot(sim: Sim, t: number): void {
       }
     }
 
-    for (let b = 0; b < cb.bI.length; b++) {
-      if (cb.bI[b]) continue;
-      const off = offsets[pick] ?? [60 + pick * 20, -40];
-      cb.bX[b] = sim.x[t] + off[0];
-      cb.bY[b] = sim.y[t] + off[1];
-      cb.bI[b] = finalItemId + 1;
-      break;
-    }
+    if (!placeBag(finalItemId)) break;
   }
+
+  // Rank guarantees from the classic treasure classes: potions first, then a
+  // champion's gold pile. All of them count against the six-drop cap.
+  const spec = RANK_DROPS[rank];
+  const potionId = itemId("Greater Healing Potion");
+  for (
+    let p = 0;
+    p < spec.potions && potionId >= 0 && spawnedDrops < MAX_DROPS_PER_KILL;
+    p++
+  ) {
+    if (!placeBag(potionId)) break;
+  }
+  if (spec.gold > 0 && spawnedDrops < MAX_DROPS_PER_KILL) {
+    const amount = Math.max(
+      1,
+      Math.round((spec.gold + monsterTier * 8) * (1 + diff * 0.25)),
+    );
+    placeGold(amount);
+  }
+
   // Hard & Hell elites carry sigils for the endgame cube recipe.
   if (
     diff >= 2 &&
     rank !== "normal" &&
     !isPinnacle &&
+    spawnedDrops < MAX_DROPS_PER_KILL &&
     lootRng.int(100) < (rank === "boss" ? 60 : 20)
   ) {
     const kid = itemId(SIGIL_NAMES[lootRng.int(SIGIL_NAMES.length)]);
-    for (let b = 0; b < cb.bI.length; b++) {
-      if (cb.bI[b]) continue;
-      cb.bX[b] = sim.x[t] - 40;
-      cb.bY[b] = sim.y[t] - 20;
-      cb.bI[b] = kid + 1;
-      break;
-    }
+    placeBag(kid);
   }
 }
 
