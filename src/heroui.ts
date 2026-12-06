@@ -120,6 +120,62 @@ function formatBonusStats(b: SetBonus): string {
   return parts.join(', ');
 }
 
+export type AffixTone = 'plain' | 'magic' | 'mana';
+
+export interface AffixLine {
+  /** The stat name, kept separate from the value so it can be styled on its own. */
+  name: string;
+  /** The tabular number/sign that opens the sentence, e.g. "+12". */
+  value: string;
+  /** Optional quiet qualifier, e.g. "Physical" or the covered body parts. */
+  note?: string;
+  tone?: AffixTone;
+}
+
+/** Turn an item's existing fields into the sentences the card prints. No data is added or inferred. */
+export function itemAffixLines(d: ItemDef): AffixLine[] {
+  const lines: AffixLine[] = [];
+  if (d.max > 0) lines.push({ name: 'Blow Damage', value: `+${d.min}–${d.max}`, note: 'Physical' });
+  if (d.acc) lines.push({ name: 'Attack Rating', value: `+${d.acc}` });
+  if (d.cover && (d.def || d.abs)) {
+    const parts = PART_NAMES.filter((_, k) => (d.cover >> k) & 1).join(', ');
+    const note = parts ? `(${parts})` : undefined;
+    if (d.def) lines.push({ name: 'Defence', value: `+${d.def}`, note });
+    if (d.abs) lines.push({ name: 'Absorb', value: `+${d.abs}`, note });
+  }
+  d.res.forEach((v, n) => v && lines.push({ name: `Resist ${SCHOOL_NAMES[n]}`, value: `+${v}%`, tone: 'magic' }));
+  d.attr.forEach((v, n) => v && lines.push({ name: ATTR_NAMES[n], value: `+${v}` }));
+  if (d.hp) lines.push({ name: 'Life', value: `+${d.hp}` });
+  if (d.mana) lines.push({ name: 'Mana', value: `+${d.mana}`, tone: 'mana' });
+  if (d.pow) lines.push({ name: 'Spell Power', value: `+${d.pow}%`, tone: 'magic' });
+  if (d.heal) lines.push({ name: 'Life Restored', value: `${d.heal}` });
+  if (d.restore) lines.push({ name: 'Mana Restored', value: `${d.restore}`, tone: 'mana' });
+  if (d.grow) lines.push({ name: `${ATTR_NAMES[d.grow - 1]} (permanent)`, value: '+1' });
+  if (d.spell >= 0 && SPELLS[d.spell]) lines.push({ name: 'Teaches', value: SPELLS[d.spell].name, tone: 'magic' });
+  if (d.lifesteal) lines.push({ name: 'Life Steal', value: `+${d.lifesteal}%`, tone: 'mana' });
+  if (d.manasteal) lines.push({ name: 'Mana Steal', value: `+${d.manasteal}%`, tone: 'mana' });
+  if (d.crit) lines.push({ name: 'Critical Strike', value: `+${d.crit}%` });
+  if (d.mf) lines.push({ name: 'Magic Find', value: `+${d.mf}%` });
+  if (d.ias) lines.push({ name: 'Attack Speed', value: `+${d.ias}%` });
+  if (d.fcr) lines.push({ name: 'Faster Cast', value: `+${d.fcr}%`, tone: 'magic' });
+  if (d.fhr) lines.push({ name: 'Hit Recovery', value: `+${d.fhr}%` });
+  if (d.crushingBlow) lines.push({ name: 'Crushing Blow', value: `+${d.crushingBlow}%` });
+  if (d.deadlyStrike) lines.push({ name: 'Deadly Strike', value: `+${d.deadlyStrike}%` });
+  if (d.openWounds) lines.push({ name: 'Open Wounds', value: `+${d.openWounds}%` });
+  return lines;
+}
+
+/** The footer is an action, never an invented requirement: it names what a click does. */
+export function itemActionLabel(d: ItemDef): string {
+  if (d.kind === Ik.Gear) return 'Click to equip';
+  if (d.kind === Ik.Potion) return 'Click to use';
+  if (d.kind === Ik.Learn) return 'Click to study';
+  if (d.kind === Ik.Gem) return 'Click to socket';
+  if (d.kind === Ik.Identify) return 'Click to identify';
+  if (d.kind === Ik.Portal) return 'Click to open';
+  return 'Click to use';
+}
+
 export function formatItemTooltip(itemOrId: number | ItemDef, hero?: HeroState | null): string {
   const d = typeof itemOrId === 'number' ? getItemDef(itemOrId) : itemOrId;
   if (!d) return '';
@@ -127,21 +183,7 @@ export function formatItemTooltip(itemOrId: number | ItemDef, hero?: HeroState |
   const p: string[] = [];
   const kind = d.kind === Ik.Gear ? SLOT_NAMES[d.slot] : d.kind === Ik.Potion ? 'Potion' : d.w > 1 ? 'Tome' : 'Scroll';
   p.push(`${d.name} (${kind}, level ${d.tier}, weight ${d.w})`);
-  if (d.max > 0) p.push(`Blow damage +${d.min}-${d.max}`);
-  if (d.acc) p.push(`Hit +${d.acc}`);
-  if (d.cover && (d.def || d.abs)) {
-    const parts = PART_NAMES.filter((_, k) => (d.cover >> k) & 1).join(', ');
-    p.push(`Covers ${parts}: defence +${d.def}, absorb +${d.abs}`);
-  }
-  d.res.forEach((v, n) => v && p.push(`Resist ${SCHOOL_NAMES[n]} +${v}%`));
-  d.attr.forEach((v, n) => v && p.push(`${ATTR_NAMES[n]} +${v}`));
-  if (d.hp) p.push(`Hit points +${d.hp}`);
-  if (d.mana) p.push(`Mana +${d.mana}`);
-  if (d.pow) p.push(`Spell power +${d.pow}%`);
-  if (d.heal) p.push(`Heals ${d.heal}`);
-  if (d.restore) p.push(`Restores ${d.restore} mana`);
-  if (d.grow) p.push(`Raises ${ATTR_NAMES[d.grow - 1]} by 1 for good`);
-  if (d.spell >= 0 && SPELLS[d.spell]) p.push(`Teaches ${SPELLS[d.spell].name}`);
+  for (const a of itemAffixLines(d)) p.push(`${a.value} ${a.name}${a.note ? ` ${a.note}` : ''}`);
   if (d.needv > 0) p.push(`Needs ${ATTR_NAMES[d.need]} ${d.needv}`);
 
   // Class restriction
@@ -297,163 +339,70 @@ export function renderItemTooltipDom(itemOrId: number | ItemDef, hero?: HeroStat
   const rarity = isSet ? 'set' : (d.rarity ?? (d.tier >= 5 ? 'unique' : d.tier >= 4 ? 'rare' : d.tier >= 2 ? 'magic' : 'normal'));
   root.dataset.rarity = rarity;
 
-  // Header: Item Name with Rarity Class
+  // Sections are always appended in this fixed order, with one dotted rule between neighbours:
+  // head -> affixes -> flavour -> set -> comparison -> footer.
+  const sections: HTMLElement[] = [];
+  const section = (cls: string): HTMLElement => {
+    const s = document.createElement('div');
+    s.className = `item-card-section ${cls}`;
+    sections.push(s);
+    return s;
+  };
+
+  // 1. Header: name in the rarity colour, type/slot underneath.
+  const head = section('item-section-head');
   const title = document.createElement('div');
   title.className = `item-title rarity-${rarity}`;
   const titleBadge = createRarityBadgeEl(rarity);
   if (titleBadge) title.append(titleBadge, ' ', d.name);
   else title.textContent = d.name;
-  root.append(title);
+  head.append(title);
 
-  // Ornate Gold Filigree Divider
-  const divider = document.createElement('div');
-  divider.className = 'card-filigree-divider';
-  const gem = document.createElement('span');
-  gem.className = 'gem';
-  gem.textContent = '◆';
-  divider.append(gem);
-  root.append(divider);
-
-  // Subtitle: Kind, Tier, Weight
   const kind = d.kind === Ik.Gear ? SLOT_NAMES[d.slot] : d.kind === Ik.Potion ? 'Potion' : d.w > 1 ? 'Tome' : 'Scroll';
   const sub = document.createElement('div');
   sub.className = 'item-sub-meta';
-  sub.textContent = `${kind} · Level ${d.tier} · Weight ${d.w}`;
-  root.append(sub);
+  sub.textContent = `${kind} · Item Level ${d.tier} · Weight ${d.w}`;
+  head.append(sub);
 
-  // Requirements Section (Attributes & Class)
-  const reqsBox = document.createElement('div');
-  reqsBox.className = 'item-requirements-box';
-
-  if (d.needv > 0) {
-    const currentAttr = hero ? totals(hero)[d.need] : 0;
-    const met = !hero || currentAttr >= d.needv;
-    const reqLine = document.createElement('div');
-    reqLine.className = `item-req ${met ? 'req-met' : 'req-unmet'}`;
-    reqLine.textContent = `${met ? '✓' : '✗'} Requires ${ATTR_NAMES[d.need]} ${d.needv}${!met ? ` (Current: ${currentAttr})` : ''}`;
-    reqsBox.append(reqLine);
-  }
-
-  if (d.kind === Ik.Gear) {
-    const classReq = document.createElement('div');
-    if (d.cls === CLS_WARRIOR) {
-      const wrong = hero && hero.cls === Cls.Mage;
-      classReq.className = `item-class-req ${wrong ? 'req-unmet' : 'req-class-ok'}`;
-      classReq.textContent = wrong ? '⚠ Cannot equip: Warrior Only' : 'Warrior Only';
-      reqsBox.append(classReq);
-    } else if (d.cls === CLS_MAGE) {
-      const wrong = hero && hero.cls === Cls.Warrior;
-      classReq.className = `item-class-req ${wrong ? 'req-unmet' : 'req-class-ok'}`;
-      classReq.textContent = wrong ? '⚠ Cannot equip: Mage Only' : 'Mage Only';
-      reqsBox.append(classReq);
-    } else {
-      classReq.className = 'item-class-req req-class-all';
-      classReq.textContent = 'Warriors & Mages';
-      reqsBox.append(classReq);
+  // 2. Affixes as sentences: the tabular value leads, the stat name follows.
+  const affixes = itemAffixLines(d);
+  if (affixes.length > 0) {
+    const sec = section('item-section-affixes');
+    const list = document.createElement('div');
+    list.className = 'item-affix-list';
+    for (const a of affixes) {
+      const row = document.createElement('div');
+      row.className = `item-affix affix-${a.tone ?? 'plain'}`;
+      const value = document.createElement('span');
+      value.className = 'affix-value';
+      value.textContent = a.value;
+      const name = document.createElement('span');
+      name.className = 'affix-name';
+      name.textContent = a.name;
+      row.append(value, name);
+      if (a.note) {
+        const note = document.createElement('span');
+        note.className = 'affix-note';
+        note.textContent = a.note;
+        row.append(note);
+      }
+      list.append(row);
     }
+    sec.append(list);
   }
 
-  if (reqsBox.hasChildNodes()) {
-    root.append(reqsBox);
-  }
-
-  // Detailed Affixes & Stats List
-  const stats = document.createElement('div');
-  stats.className = 'item-stats-list';
-
-  if (d.max > 0) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row damage-row';
-    div.innerHTML = `<span class="stat-bullet">⚔</span> Blow Damage: <b class="stat-highlight">+${d.min}–${d.max} Physical</b>`;
-    stats.append(div);
-  }
-  if (d.acc) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row acc-row';
-    div.innerHTML = `<span class="stat-bullet">🎯</span> Attack Rating: <b class="stat-highlight">+${d.acc}</b>`;
-    stats.append(div);
-  }
-  if (d.cover && (d.def || d.abs)) {
-    const parts = PART_NAMES.filter((_, k) => (d.cover >> k) & 1).join(', ');
-    const div = document.createElement('div');
-    div.className = 'item-stat-row armor-row';
-    div.innerHTML = `<span class="stat-bullet">🛡</span> Armor (${parts}): <b class="stat-highlight">+${d.def} Def, +${d.abs} Absorb</b>`;
-    stats.append(div);
-  }
-  d.res.forEach((v, n) => {
-    if (v) {
-      const div = document.createElement('div');
-      div.className = `item-stat-row res-row res-${SCHOOL_NAMES[n]}`;
-      div.innerHTML = `<span class="stat-bullet">✦</span> Resist ${SCHOOL_NAMES[n]}: <b class="stat-highlight">+${v}%</b>`;
-      stats.append(div);
-    }
-  });
-  d.attr.forEach((v, n) => {
-    if (v) {
-      const div = document.createElement('div');
-      div.className = 'item-stat-row attr-row';
-      div.innerHTML = `<span class="stat-bullet">◈</span> +${v} to ${ATTR_NAMES[n]}`;
-      stats.append(div);
-    }
-  });
-  if (d.hp) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row hp-row';
-    div.innerHTML = `<span class="stat-bullet">❤️</span> +${d.hp} Life`;
-    stats.append(div);
-  }
-  if (d.mana) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row mana-row';
-    div.innerHTML = `<span class="stat-bullet">🔷</span> +${d.mana} Mana`;
-    stats.append(div);
-  }
-  if (d.pow) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row pow-row';
-    div.innerHTML = `<span class="stat-bullet">🔮</span> +${d.pow}% Spell Power`;
-    stats.append(div);
-  }
-  if (d.heal) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row heal-row';
-    div.innerHTML = `<span class="stat-bullet">🧪</span> Restores ${d.heal} Life`;
-    stats.append(div);
-  }
-  if (d.restore) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row restore-row';
-    div.innerHTML = `<span class="stat-bullet">🧪</span> Restores ${d.restore} Mana`;
-    stats.append(div);
-  }
-  if (d.grow) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row grow-row';
-    div.innerHTML = `<span class="stat-bullet">✨</span> Raises ${ATTR_NAMES[d.grow - 1]} permanently by +1`;
-    stats.append(div);
-  }
-  if (d.spell >= 0 && SPELLS[d.spell]) {
-    const div = document.createElement('div');
-    div.className = 'item-stat-row spell-row';
-    div.innerHTML = `<span class="stat-bullet">📜</span> Teaches ${SPELLS[d.spell].name}`;
-    stats.append(div);
-  }
-
-  if (stats.hasChildNodes()) {
-    root.append(stats);
-  }
-
+  // 3. Flavour text, quiet and italic.
   const fl = getItemFlavor(d.name);
   const loreText = fl?.flavor || getItemLore(typeof itemOrId === 'number' ? itemOrId : d.name);
   if (loreText) {
+    const sec = section('item-section-flavor');
     const f = document.createElement('div');
     f.className = 'item-flavor';
-    f.style.cssText = 'font-style:italic;opacity:.8;margin-top:8px;font-size:.9em;line-height:1.35';
     f.textContent = loreText;
-    root.append(f);
+    sec.append(f);
   }
 
-  // Set Info Section
+  // 4. Set Info Section
   const setDef = findSetByItemName(d.name);
   if (setDef) {
     const equippedNames = hero
@@ -461,8 +410,7 @@ export function renderItemTooltipDom(itemOrId: number | ItemDef, hero?: HeroStat
       : [];
     const equippedCount = setDef.pieces.filter((piece) => equippedNames.includes(piece.name)).length;
 
-    const setSection = document.createElement('div');
-    setSection.className = 'card-set-section';
+    const setSection = section('card-set-section');
 
     const setHeader = document.createElement('div');
     setHeader.className = 'set-name-header';
@@ -490,22 +438,18 @@ export function renderItemTooltipDom(itemOrId: number | ItemDef, hero?: HeroStat
       bonusesDiv.append(bDiv);
     }
     setSection.append(bonusesDiv);
-    root.append(setSection);
   }
 
-  // Equipped Comparison Section
+  // 5. Equipped Comparison Section (RB-03 owns the richer side-by-side card).
   if (d.kind === Ik.Gear && d.slot >= 0 && hero) {
     const eqId = hero.eq[d.slot];
     if (typeof itemOrId === 'number' && itemOrId === eqId) {
-      const badge = document.createElement('div');
-      badge.className = 'item-equipped-badge';
+      const badge = section('item-equipped-badge');
       badge.textContent = '✔ CURRENTLY EQUIPPED';
-      root.append(badge);
     } else if (eqId >= 0) {
       const eqDef = getItemDef(eqId);
       if (eqDef) {
-        const compSec = document.createElement('div');
-        compSec.className = 'card-comparison-section';
+        const compSec = section('card-comparison-section');
 
         const header = document.createElement('div');
         header.className = 'comparison-header';
@@ -588,19 +532,70 @@ export function renderItemTooltipDom(itemOrId: number | ItemDef, hero?: HeroStat
         }
 
         compSec.append(deltas);
-        root.append(compSec);
       }
     } else {
-      const emptyNotice = document.createElement('div');
-      emptyNotice.className = 'card-comparison-section empty-slot-notice';
-      emptyNotice.innerHTML = `<span class="empty-icon">✧</span> <span><b>Slot Empty:</b> All bonuses gained on equip.</span>`;
-      root.append(emptyNotice);
+      const emptyNotice = section('card-comparison-section empty-slot-notice');
+      const emptyIcon = document.createElement('span');
+      emptyIcon.className = 'empty-icon';
+      emptyIcon.textContent = '✧';
+      const emptyText = document.createElement('span');
+      const emptyLead = document.createElement('b');
+      emptyLead.textContent = 'Slot Empty:';
+      emptyText.append(emptyLead, ' All bonuses gained on equip.');
+      emptyNotice.append(emptyIcon, emptyText);
     }
   }
 
+  // 6. Footer: requirements in grey, then the action a click performs.
+  const footer = section('item-section-footer');
+  if (d.needv > 0) {
+    const currentAttr = hero ? totals(hero)[d.need] : 0;
+    const met = !hero || currentAttr >= d.needv;
+    const reqLine = document.createElement('div');
+    reqLine.className = `item-req ${met ? 'req-met' : 'req-unmet'}`;
+    reqLine.textContent = `${met ? '✓' : '✗'} Requires ${ATTR_NAMES[d.need]} ${d.needv}${!met ? ` (Current: ${currentAttr})` : ''}`;
+    footer.append(reqLine);
+  }
+
+  if (d.kind === Ik.Gear) {
+    const classReq = document.createElement('div');
+    if (d.cls === CLS_WARRIOR) {
+      const wrong = hero && hero.cls === Cls.Mage;
+      classReq.className = `item-class-req ${wrong ? 'req-unmet' : 'req-class-ok'}`;
+      classReq.textContent = wrong ? '⚠ Cannot equip: Warrior Only' : 'Warrior Only';
+      footer.append(classReq);
+    } else if (d.cls === CLS_MAGE) {
+      const wrong = hero && hero.cls === Cls.Warrior;
+      classReq.className = `item-class-req ${wrong ? 'req-unmet' : 'req-class-ok'}`;
+      classReq.textContent = wrong ? '⚠ Cannot equip: Mage Only' : 'Mage Only';
+      footer.append(classReq);
+    } else {
+      classReq.className = 'item-class-req req-class-all';
+      classReq.textContent = 'Warriors & Mages';
+      footer.append(classReq);
+    }
+  }
+
+  const equipped =
+    d.kind === Ik.Gear && typeof itemOrId === 'number' && hero ? hero.eq[d.slot] === itemOrId : false;
+  const action = document.createElement('div');
+  action.className = 'item-action';
+  action.textContent = equipped ? 'Currently equipped' : itemActionLabel(d);
+  footer.append(action);
+
+  sections.forEach((sec, i) => {
+    if (i > 0) {
+      const sep = document.createElement('div');
+      sep.className = 'item-card-sep';
+      sep.setAttribute('role', 'separator');
+      sep.setAttribute('aria-hidden', 'true');
+      root.append(sep);
+    }
+    root.append(sec);
+  });
+
   return root;
 }
-
 export class HeroUi {
   tab: Tab = 'pack';
   private sel: Sel | null = null;
