@@ -164,6 +164,7 @@ Gap list: `.planning/plan-14/art-gaps.md`. Nothing pushed.
 - [ ] Open: Marlow/Edda/Dunstan portraits, 16-dir villager unit art (Blender off-limits), doll layers for new items, voice clips for new NPC lines, hi-res Vaelen portraits.
 
 ## Входящи задачи
+- [ ] 2026-12-06 · Зона се отчита като „изчистена“, докато част от гарнизона ѝ още спи (скрит). Пример от дългия тест: `m01-outskirts` даде „taken after 15 kills“ при живи 3 хрътки (група 1002, 189/81, 193/83, 191/85), а после те се събудиха и пак се показват като живи в изчистена зона. Играчът вижда „зоната е чиста“ и после врагове зад гърба си. Решение: или спящите единици от авторския гарнизон да броят за изчистването, или да не се събуждат след него · среден
 - [ ] 2026-12-05 · **Единна опашка** за всички планове → `.planning/MASTER-QUEUE.md` (блокери → Акт I → останалото); изпълнява се оттам, старите планове са само детайл · висок
 - [ ] 2026-12-05 · Run 5: ботът зацикли в `travel` след 13-ата мин (0 нови зони, 0 куеста) — U-01/U-02 в `MASTER-QUEUE.md` · висок
 - [ ] 2026-12-02 · Rendering upgrade (.planning/RENDER-UPGRADE-PLAN.md): стъпка 1 (vignette + гладък fog) готова в render.ts; следват 2 сенки/AO, 3 преходи, 4 декали+клътър, 5 Y-sort (high/medium) · висок

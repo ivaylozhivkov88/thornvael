@@ -25,10 +25,38 @@ export interface SnapshotHero {
   manaPotions?: number;
   /** Class index (0 warrior, 1 mage, 2 archer, 3 necromancer). */
   cls?: number;
+  /** Unspent attribute and class-skill points. */
+  statPoints?: number;
+  skillPoints?: number;
+  /** Worn gear in slot order, with the same score the shelf uses. */
+  equipped?: EquippedItem[];
+  /** Class skill tree, when the build exposes it. */
+  classSkills?: {
+    availablePoints: number;
+    options: ClassSkillOption[];
+  };
   /** Skills in hotkey order, with cooldown/mana state. */
   skills?: SkillState[];
   /** Spell ids the hero knows, with the data needed to choose one. */
   knownSpells?: SpellState[];
+}
+
+/** One worn piece (slot 0..7 as in `SLOT_NAMES`). */
+export interface EquippedItem {
+  slot: number;
+  id: number;
+  name?: string;
+  score: number;
+}
+
+/** One class-tree node as the driver sees it. */
+export interface ClassSkillOption {
+  id: string;
+  name?: string;
+  rank: number;
+  maxRank: number;
+  canRank: boolean;
+  tier?: number;
 }
 
 /** One class skill as the driver sees it (`index` is the game's slot). */
@@ -51,6 +79,10 @@ export interface SpellState {
   /** `Tk` targeting kind: 0 foe, 1 ally, 2 ground, 3 multi, 4 self, 5 corpse. */
   tk: number;
   heal?: boolean;
+  /** Current rank and whether another rank can be bought. */
+  rank?: number;
+  maxRank?: number;
+  canRank?: boolean;
 }
 
 /** A mercenary on the tavern board. */
@@ -77,6 +109,10 @@ export interface ShopShelfEntry {
   name?: string;
   price: number;
   kind?: "heal" | "mana" | "gear";
+  /** Equipment slot (0..7) for gear; absent for consumables. */
+  eqSlot?: number;
+  /** `itemScore` of the item definition (the same scale as `equipped`). */
+  score?: number;
 }
 
 export interface SnapshotEnemy {
@@ -85,6 +121,30 @@ export interface SnapshotEnemy {
   hp: number;
   family: string;
   dist: number;
+  /** Rolled class, when the build reports it (champions/elites never gate a zone clear). */
+  rank?: "normal" | "champion" | "elite" | "superUnique" | "boss";
+  tier?: number;
+}
+
+/** One authored zone objective as the driver sees it. */
+export interface SnapshotObjective {
+  zone: string;
+  kind: "fetch" | "take" | "su" | "boss";
+  label: string;
+  /** Quest item id (fetch/take). */
+  item?: number;
+  /** Whether the hero already carries the quest item. */
+  itemHeld?: boolean;
+  /** Where the fetch item lies, in tiles. */
+  x?: number;
+  y?: number;
+  /** Marked unit index (take/su/boss) and its live position/state. */
+  unit?: number;
+  unitX?: number;
+  unitY?: number;
+  unitAlive?: boolean;
+  /** Super-Unique id for an `su` objective. */
+  su?: string;
 }
 
 export interface SnapshotPrompt {
@@ -106,19 +166,29 @@ export interface PlaytestSnapshot {
   activeMerc?: boolean;
   /** Item bags lying near the hero (read-only, so a driver can walk over them). */
   loot?: LootNear[];
+  /** Authored objectives, so the driver knows what actually clears a zone. */
+  objectives?: SnapshotObjective[];
 }
 
 export interface RawSnapshot {
   hero: SnapshotHero | null;
   zone: { id: string; name: string } | null;
   scene: string;
-  enemies: Array<{ x: number; y: number; hp: number; family: string }>;
+  enemies: Array<{
+    x: number;
+    y: number;
+    hp: number;
+    family: string;
+    rank?: "normal" | "champion" | "elite" | "superUnique" | "boss";
+    tier?: number;
+  }>;
   prompt: SnapshotPrompt;
   mercs?: MercOffer[];
   inventory?: InventoryEntry[];
   shop?: ShopShelfEntry[];
   activeMerc?: boolean;
   loot?: LootNear[];
+  objectives?: SnapshotObjective[];
 }
 
 /** One dropped item bag within reach of the hero, in tiles. */
@@ -210,6 +280,8 @@ export function buildSnapshot(
         hp: Math.max(0, Math.round(foe.hp)),
         family: foe.family,
         dist: round1(dist),
+        ...(foe.rank ? { rank: foe.rank } : {}),
+        ...(foe.tier ? { tier: foe.tier } : {}),
       });
     }
     enemies.sort((a, b) => a.dist - b.dist);
@@ -230,6 +302,9 @@ export function buildSnapshot(
     ...(raw.shop ? { shop: raw.shop.map((s) => ({ ...s })) } : {}),
     ...(raw.activeMerc !== undefined ? { activeMerc: raw.activeMerc } : {}),
     ...(raw.loot ? { loot: raw.loot.map((l) => ({ ...l })) } : {}),
+    ...(raw.objectives
+      ? { objectives: raw.objectives.map((o) => ({ ...o })) }
+      : {}),
   };
 }
 
@@ -289,6 +364,14 @@ export interface PlaytestActionHandlers {
   sellItems?: (slots: number[]) => ActionOutcome;
   /** Walk to and pick up the nearest dropped item bag. */
   pickupLoot?: (radius?: number) => ActionOutcome;
+  /** Spend one attribute point (`attr` 0..3: Body, Agility, Mind, Spirit). */
+  spendStat?: (attr: number) => ActionOutcome;
+  /** Spend one class-skill point on tree node `skillId`. */
+  rankClassSkill?: (skillId: string) => ActionOutcome;
+  /** Spend one skill point on a known spell's rank. */
+  rankSpell?: (id: number) => ActionOutcome;
+  /** Equip the pack's copy of `itemId` (the same order the Hero screen sends). */
+  equipItem?: (itemId: number) => ActionOutcome;
 }
 
 export interface PlaytestBridgeHandlers extends PlaytestActionHandlers {
@@ -315,6 +398,12 @@ export interface ActionCapabilities {
   hire: boolean;
   buy: boolean;
   sell: boolean;
+  /** Attribute points can be spent. */
+  stats: boolean;
+  /** Class-tree / spell ranks can be bought. */
+  skillTree: boolean;
+  /** Pack items can be equipped. */
+  equip: boolean;
 }
 
 const ACTIONS = [
@@ -324,6 +413,10 @@ const ACTIONS = [
   "buyItems",
   "sellItems",
   "pickupLoot",
+  "spendStat",
+  "rankClassSkill",
+  "rankSpell",
+  "equipItem",
 ] as const;
 
 function failed(reason: string): ActionOutcome {
@@ -372,9 +465,12 @@ export function installPlaytestBridge(
     hire: false,
     buy: false,
     sell: false,
+    stats: false,
+    skillTree: false,
+    equip: false,
   };
   for (const name of ACTIONS) {
-    // The five actions take different arguments; the page-side caller is the
+    // The actions take different arguments; the page-side caller is the
     // one that knows which shape it is passing.
     const fn = handlers[name] as
       | ((...args: unknown[]) => ActionOutcome)
@@ -387,6 +483,10 @@ export function installPlaytestBridge(
     else if (name === "hireMerc") caps.hire = true;
     else if (name === "buyItems") caps.buy = true;
     else if (name === "sellItems") caps.sell = true;
+    else if (name === "spendStat") caps.stats = true;
+    else if (name === "rankClassSkill" || name === "rankSpell")
+      caps.skillTree = true;
+    else if (name === "equipItem") caps.equip = true;
   }
   api.capabilities = () => ({ ...caps });
 }

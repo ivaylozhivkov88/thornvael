@@ -9,6 +9,7 @@ import {
 } from '../src/campaign';
 import { afterMission, newRecord, saveAndExitRecord, type CampaignRecord } from '../src/flow';
 import { clearedNodeIds, clearedZoneIds, tileInZone, zoneGarrison, type ZoneFoe } from '../src/world-zones';
+import type { ZoneObjectiveState } from '../src/zone-objectives';
 
 /**
  * A-06 / A-07: Act I is one continuous world, so a mission is won zone by zone. A zone is cleared
@@ -28,6 +29,7 @@ interface WorldZone {
   y: number;
   w: number;
   h: number;
+  objective?: { kind: 'fetch' | 'take' | 'su' | 'boss'; label: string; item?: number | string; unit?: number };
 }
 
 const world = JSON.parse(
@@ -73,15 +75,46 @@ function wipe(foes: ZoneFoe[], zoneId: string): void {
   });
 }
 
-/** Clears a zone the way the runtime sees it: phase its group in, then kill the garrison. */
+/** Zones whose objective the test has „played“ for one foe list (fetch item picked up, take drop collected). */
+const doneByRun = new WeakMap<ZoneFoe[], Set<string>>();
+function doneObjectives(foes: ZoneFoe[]): Set<string> {
+  let set = doneByRun.get(foes);
+  if (!set) {
+    set = new Set<string>();
+    doneByRun.set(foes, set);
+  }
+  return set;
+}
+
+/**
+ * Objective states the way `main.ts` reports them: the hero carries an objective's item once the
+ * test has played that zone, and the marked unit's life comes from the foe list.
+ */
+function objectiveStates(foes: ZoneFoe[]): Map<string, ZoneObjectiveState> {
+  const done = doneObjectives(foes);
+  const map = new Map<string, ZoneObjectiveState>();
+  for (const zone of zones) {
+    const o = zone.objective;
+    if (!o) continue;
+    map.set(zone.id, {
+      kind: o.kind,
+      itemHeld: done.has(zone.id),
+      unitAlive: o.unit !== undefined ? foes[o.unit]?.alive : undefined,
+    });
+  }
+  return map;
+}
+
+/** Clears a zone the way the runtime sees it: phase its group in, then play its objective. */
 function clearZone(foes: ZoneFoe[], zoneId: string): void {
   reveal(foes, zoneId);
   wipe(foes, zoneId);
+  doneObjectives(foes).add(zoneId);
 }
 
 /** Applies whatever nodes are fully cleared to a real record (the main.ts sync path, pure part). */
 function applyCleared(rec: CampaignRecord, foes: ZoneFoe[]): CampaignRecord {
-  const cleared = clearedZoneIds(zones, foes);
+  const cleared = clearedZoneIds(zones, foes, objectiveStates(foes));
   const nodes = clearedNodeIds(campaign, zones, cleared);
   const res = completeClearedZones(campaign, rec.progress, nodes);
   return res.changed ? { ...rec, progress: res.progress } : rec;
@@ -94,10 +127,9 @@ const hero = { cls: 0, female: false };
 describe('A-06 zone clearance works per zone, not per world', () => {
   it('clears the zone whose garrison died, and nothing else', () => {
     const foes = worldFoes();
-    reveal(foes, 'm01-outskirts');
-    wipe(foes, 'm01-outskirts');
+    clearZone(foes, 'm01-outskirts');
 
-    const cleared = clearedZoneIds(zones, foes);
+    const cleared = clearedZoneIds(zones, foes, objectiveStates(foes));
     expect(cleared).toEqual(['m01-outskirts']);
     // The rest of the world — and even the other five m01 zones — are untouched.
     expect(clearedNodeIds(campaign, zones, cleared)).toEqual([]);
@@ -110,8 +142,8 @@ describe('A-06 zone clearance works per zone, not per world', () => {
 
   it('does not clear an unexplored zone whose garrison is still phased out', () => {
     const foes = worldFoes();
-    // Nothing revealed: no zone has a live garrison yet, so no zone reads as cleared.
-    expect(clearedZoneIds(zones, foes)).toEqual([]);
+    // Nothing revealed: no zone has met its objective yet, so no zone reads as cleared.
+    expect(clearedZoneIds(zones, foes, objectiveStates(foes))).toEqual([]);
     // The town never counts as a mission zone.
     expect(zones.find((z) => z.id === 'town')?.group).toBe(0);
   });
@@ -149,7 +181,7 @@ describe('A-06 zone clearance works per zone, not per world', () => {
   it('holds a cleared zone until the campaign chain opens its node', () => {
     const foes = worldFoes();
     clearZone(foes, 'm05');
-    const cleared = clearedZoneIds(zones, foes);
+    const cleared = clearedZoneIds(zones, foes, objectiveStates(foes));
     expect(cleared).toContain('m05');
     const rec = applyCleared(newRecord(campaign, hero, 1), foes);
     expect(rec.progress.completed).toEqual([]);
@@ -264,7 +296,8 @@ describe('A-13 elite packs are optional: they never gate a zone clear', () => {
     world.units.forEach((u, i) => {
       if (u.team !== 0 && tileInZone(zone, u.x, u.y) && u.group === zone.group) foes[i].alive = false;
     });
-    expect(clearedZoneIds([zone], foes)).toEqual([zoneId]);
+    doneObjectives(foes).add(zoneId);
+    expect(clearedZoneIds([zone], foes, objectiveStates(foes))).toEqual([zoneId]);
   });
 });
 
@@ -340,7 +373,7 @@ describe('A-07 the m11 finale raises act1-cleared only when Morvessa falls', () 
     expect(morvessa).toBeGreaterThanOrEqual(0);
     foes[morvessa].alive = true; // the Widow survives her escort
 
-    expect(clearedZoneIds(zones, foes)).not.toContain('m11');
+    expect(clearedZoneIds(zones, foes, objectiveStates(foes))).not.toContain('m11');
     const stillOpen = applyCleared(rec, foes);
     expect(stillOpen.progress.completed).not.toContain('m11-ashbrook-retreat');
     expect(stillOpen.progress.flags?.[ACT1_CLEARED_FLAG]).toBeUndefined();

@@ -897,6 +897,19 @@ export function dropBag(sim: Sim, item: number): boolean {
   return false;
 }
 
+/** Place an item bag on a map tile (in tiles), e.g. an authored quest item lying in a zone. */
+export function spawnBagAt(sim: Sim, item: number, x: number, y: number): boolean {
+  const cb = sim.cb;
+  for (let b = 0; b < cb.bI.length; b++) {
+    if (cb.bI[b]) continue;
+    cb.bX[b] = Math.round(x * FP);
+    cb.bY[b] = Math.round(y * FP);
+    cb.bI[b] = item + 1;
+    return true;
+  }
+  return false;
+}
+
 export function xpNeededForLevel(level: number): number {
   const row = XP_CURVE.levels[level - 1];
   if (row !== undefined) return row;
@@ -1531,7 +1544,7 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
       return;
     }
     case "drop": {
-      if (cmd.item === undefined || !takeItem(h, cmd.item)) {
+      if (cmd.item === undefined || getItemDef(cmd.item)?.keep === true || !takeItem(h, cmd.item)) {
         refuse(sim, Why.None);
         return;
       }

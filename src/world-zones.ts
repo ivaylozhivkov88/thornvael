@@ -1,6 +1,7 @@
 import { nodeForZone, type Campaign, type CampaignNode } from './campaign';
 import { bakeBlocked, type MapObject } from './map';
 import { type MapDoc, rleDecode } from './mapdoc';
+import { objectiveComplete, type ZoneObjectiveState } from './zone-objectives';
 
 /**
  * The stitched act worlds (`act<act>-world`) hold one zone per campaign node: a single town zone
@@ -188,16 +189,23 @@ export function zoneGarrison(zone: WorldZone, foes: readonly ZoneFoe[]): ZoneFoe
 }
 
 /**
- * Zones whose garrison is present and fully dead. A zone only clears when it *had* visible foes:
- * an unexplored zone (every unit still dormant) or the town never counts as cleared.
+ * Zones whose objective is done (Design C). A zone with an authored objective clears when that
+ * objective is met — never when its garrison is dead. Zones without an objective (town, legacy maps)
+ * keep the garrison rule: they clear only when they *had* visible foes and every one is dead.
  */
 export function clearedZoneIds(
   zones: readonly WorldZone[],
   foes: readonly ZoneFoe[],
+  objectives?: ReadonlyMap<string, ZoneObjectiveState>,
 ): string[] {
   const cleared: string[] = [];
   for (const zone of zones) {
     if (!zone.group) continue;
+    if (zone.objective) {
+      const state = objectives?.get(zone.id);
+      if (state && objectiveComplete(zone.objective, state)) cleared.push(zone.id);
+      continue;
+    }
     const garrison = zoneGarrison(zone, foes);
     if (garrison.length > 0 && garrison.every((f) => !f.alive)) cleared.push(zone.id);
   }

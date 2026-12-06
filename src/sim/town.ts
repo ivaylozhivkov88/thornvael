@@ -785,7 +785,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       // Sales first, so their gold and pack room fund the purchases of the same deal.
       let got = 0;
       for (const id of sellList) {
-        if (id < 0 || !takeItem(h, id)) continue;
+        if (id < 0 || sim.getItemDef(id)?.keep === true || !takeItem(h, id)) continue;
         got += sellPrice(id);
         sim.destroyItemInstance(id);
       }
