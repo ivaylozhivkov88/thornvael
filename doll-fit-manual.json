@@ -1,0 +1,1354 @@
+{
+ "warrior-m|armor:Apothecary's Oilcloth": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.59,
+   "y": 19,
+   "w": 53.66,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Arbiter's Velvet Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.88,
+   "y": 19,
+   "w": 51.08,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Ashen Citadel Cuirass": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.47,
+   "y": 19,
+   "w": 51.89,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Barnacle-Crusted Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 9.18,
+   "y": 12.51,
+   "w": 87.28,
+   "h": 65.14,
+   "rot": 0,
+   "ox": 47.17,
+   "oy": 9.96
+  }
+ },
+ "warrior-m|armor:Bitumen-Sealed Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 26.17,
+   "y": 19,
+   "w": 48.5,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.86,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Cinder-Wing Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 10.68,
+   "y": 19,
+   "w": 79.49,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Deep-Current Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.59,
+   "y": 19,
+   "w": 53.66,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Gorse-Thorn Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 8.73,
+   "y": 14.31,
+   "w": 82.43,
+   "h": 61.52,
+   "rot": 0,
+   "ox": 50.49,
+   "oy": 7.62
+  }
+ },
+ "warrior-m|armor:Grounded Clerk's Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.45,
+   "y": 19,
+   "w": 53.93,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Lime-Ditch Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.73,
+   "y": 19,
+   "w": 53.39,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Pauper-Roll Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.34,
+   "y": 19,
+   "w": 52.17,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:pitch-steeped Winding Sheet": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 10,
+   "y": 14.61,
+   "w": 81.49,
+   "h": 60.81,
+   "rot": 0,
+   "ox": 49.51,
+   "oy": 7.23
+  }
+ },
+ "warrior-m|armor:Salt-Scoured Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 19.88,
+   "y": 19,
+   "w": 61.12,
+   "h": 51.9,
+   "rot": 0,
+   "ox": 49.86,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Salt-Viper Jerkin": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 16.93,
+   "y": 19,
+   "w": 66.97,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Shroud of Unpaid Vows": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.02,
+   "y": 19,
+   "w": 50.81,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Sovereign Wyrmscale": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 18.56,
+   "y": 19,
+   "w": 63.71,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.89,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Vestments of the Last Pyre": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.86,
+   "y": 19,
+   "w": 53.12,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-m|armor:Vok's Fissure-Plate": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 21.48,
+   "y": 19,
+   "w": 57.87,
+   "h": 51.91,
+   "rot": 0,
+   "ox": 49.88,
+   "oy": 0
+  }
+ },
+ "warrior-m|boots:Bren's Only Dry Boot": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 79.08,
+   "w": 39.34,
+   "h": 17.55,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Cliff-Runner Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 73.06,
+   "w": 39.34,
+   "h": 23.57,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Coal-Walker's Sabatons": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 73,
+   "w": 39.34,
+   "h": 23.63,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Fen-Wader Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 80.22,
+   "w": 39.34,
+   "h": 16.4,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Reef-Walker Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 80.22,
+   "w": 39.34,
+   "h": 16.4,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Sedge-Walker Treads": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 72.94,
+   "w": 39.34,
+   "h": 23.68,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Silt-Plodder Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 80.22,
+   "w": 39.34,
+   "h": 16.4,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-m|boots:Spurs of Tactical Withdrawal": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 30.2,
+   "y": 81.95,
+   "w": 39.34,
+   "h": 14.68,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|armor:Apothecary's Oilcloth": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.18,
+   "y": 18.88,
+   "w": 53.59,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Arbiter's Velvet Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.4,
+   "y": 18.88,
+   "w": 51.14,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Ashen Citadel Cuirass": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25,
+   "y": 18.88,
+   "w": 51.95,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Barnacle-Crusted Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 9.64,
+   "y": 14.77,
+   "w": 80.48,
+   "h": 60.06,
+   "rot": 0,
+   "ox": 51.27,
+   "oy": 6.84
+  }
+ },
+ "warrior-f|armor:Bitumen-Sealed Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.88,
+   "y": 18.88,
+   "w": 50.19,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.86,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Cinder-Wing Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 11.19,
+   "y": 18.88,
+   "w": 79.58,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Deep-Current Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.11,
+   "y": 18.88,
+   "w": 53.72,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Gorse-Thorn Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 6.12,
+   "y": 13.17,
+   "w": 85.09,
+   "h": 63.5,
+   "rot": 0,
+   "ox": 52.64,
+   "oy": 8.98
+  }
+ },
+ "warrior-f|armor:Grounded Clerk's Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.2,
+   "y": 18.88,
+   "w": 51.55,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Lime-Ditch Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.18,
+   "y": 18.88,
+   "w": 53.59,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Pauper-Roll Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.86,
+   "y": 18.88,
+   "w": 52.23,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:pitch-steeped Winding Sheet": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 7.17,
+   "y": 11.78,
+   "w": 86.96,
+   "h": 64.89,
+   "rot": 0,
+   "ox": 50.29,
+   "oy": 10.94
+  }
+ },
+ "warrior-f|armor:Salt-Scoured Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 18.75,
+   "y": 18.88,
+   "w": 64.49,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Salt-Viper Jerkin": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.47,
+   "y": 18.88,
+   "w": 51,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Shroud of Unpaid Vows": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.54,
+   "y": 18.88,
+   "w": 50.87,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Sovereign Wyrmscale": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 21.32,
+   "y": 18.88,
+   "w": 59.3,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.89,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Vestments of the Last Pyre": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.32,
+   "y": 18.88,
+   "w": 53.31,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "warrior-f|armor:Vok's Fissure-Plate": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 22.34,
+   "y": 18.88,
+   "w": 57.26,
+   "h": 51.97,
+   "rot": 0,
+   "ox": 49.88,
+   "oy": 0
+  }
+ },
+ "warrior-f|boots:Bren's Only Dry Boot": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 79.44,
+   "w": 39.08,
+   "h": 16.69,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Cliff-Runner Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 72.72,
+   "w": 39.08,
+   "h": 23.41,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Coal-Walker's Sabatons": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 72.66,
+   "w": 39.08,
+   "h": 23.47,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Fen-Wader Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 79.84,
+   "w": 39.08,
+   "h": 16.29,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Reef-Walker Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 79.84,
+   "w": 39.08,
+   "h": 16.29,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Sedge-Walker Treads": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 72.6,
+   "w": 39.08,
+   "h": 23.52,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Silt-Plodder Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 79.84,
+   "w": 39.08,
+   "h": 16.29,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "warrior-f|boots:Spurs of Tactical Withdrawal": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 31.71,
+   "y": 81.54,
+   "w": 39.08,
+   "h": 14.58,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|armor:Apothecary's Oilcloth": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.69,
+   "y": 18.38,
+   "w": 54.8,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Arbiter's Velvet Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.94,
+   "y": 18.38,
+   "w": 52.29,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Ashen Citadel Cuirass": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.53,
+   "y": 18.38,
+   "w": 53.13,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Barnacle-Crusted Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 6.64,
+   "y": 13.72,
+   "w": 84.01,
+   "h": 62.69,
+   "rot": 0,
+   "ox": 52.83,
+   "oy": 7.42
+  }
+ },
+ "mage-m|armor:Bitumen-Sealed Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.43,
+   "y": 18.38,
+   "w": 51.32,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.86,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Cinder-Wing Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 10.41,
+   "y": 18.38,
+   "w": 81.38,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Deep-Current Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.62,
+   "y": 18.38,
+   "w": 54.94,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Gorse-Thorn Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 5.39,
+   "y": 13.26,
+   "w": 85.58,
+   "h": 63.87,
+   "rot": 0,
+   "ox": 53.32,
+   "oy": 8.01
+  }
+ },
+ "mage-m|armor:Grounded Clerk's Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.81,
+   "y": 18.38,
+   "w": 52.57,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Lime-Ditch Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.76,
+   "y": 18.38,
+   "w": 54.66,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Pauper-Roll Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.39,
+   "y": 18.38,
+   "w": 53.41,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:pitch-steeped Winding Sheet": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 8.22,
+   "y": 14.03,
+   "w": 82.86,
+   "h": 61.84,
+   "rot": 0,
+   "ox": 51.66,
+   "oy": 7.03
+  }
+ },
+ "mage-m|armor:Salt-Scoured Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 21.19,
+   "y": 18.38,
+   "w": 59.85,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.85,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Salt-Viper Jerkin": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 27.8,
+   "y": 18.38,
+   "w": 46.59,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.85,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Shroud of Unpaid Vows": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.08,
+   "y": 18.38,
+   "w": 52.02,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Sovereign Wyrmscale": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.39,
+   "y": 18.38,
+   "w": 53.41,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Vestments of the Last Pyre": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.83,
+   "y": 18.38,
+   "w": 54.52,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|armor:Vok's Fissure-Plate": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.39,
+   "y": 18.38,
+   "w": 53.41,
+   "h": 53.14,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-m|boots:Bren's Only Dry Boot": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 81.85,
+   "w": 35.78,
+   "h": 15.28,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Cliff-Runner Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 75.69,
+   "w": 35.78,
+   "h": 21.43,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Coal-Walker's Sabatons": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 83.25,
+   "w": 35.78,
+   "h": 13.87,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Fen-Wader Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 82.21,
+   "w": 35.78,
+   "h": 14.91,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Reef-Walker Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 82.21,
+   "w": 35.78,
+   "h": 14.91,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Sedge-Walker Treads": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 75.59,
+   "w": 35.78,
+   "h": 21.54,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Silt-Plodder Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 82.21,
+   "w": 35.78,
+   "h": 14.91,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-m|boots:Spurs of Tactical Withdrawal": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 32.48,
+   "y": 83.78,
+   "w": 35.78,
+   "h": 13.35,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|armor:Apothecary's Oilcloth": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.28,
+   "y": 21.25,
+   "w": 51.81,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Arbiter's Velvet Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.52,
+   "y": 21.25,
+   "w": 49.32,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Ashen Citadel Cuirass": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.13,
+   "y": 21.25,
+   "w": 50.11,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Barnacle-Crusted Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 10.18,
+   "y": 17.9,
+   "w": 76.59,
+   "h": 57.15,
+   "rot": 0,
+   "ox": 52.15,
+   "oy": 5.86
+  }
+ },
+ "mage-f|armor:Bitumen-Sealed Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 26.31,
+   "y": 21.25,
+   "w": 47.75,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.86,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Cinder-Wing Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 11.81,
+   "y": 21.25,
+   "w": 76.76,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Deep-Current Mantle": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.28,
+   "y": 21.25,
+   "w": 51.81,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Gorse-Thorn Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 7.46,
+   "y": 15.37,
+   "w": 82.27,
+   "h": 61.39,
+   "rot": 0,
+   "ox": 51.86,
+   "oy": 9.57
+  }
+ },
+ "mage-f|armor:Grounded Clerk's Habit": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.39,
+   "y": 21.25,
+   "w": 49.58,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Lime-Ditch Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.34,
+   "y": 21.25,
+   "w": 51.68,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Pauper-Roll Cassock": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25,
+   "y": 21.25,
+   "w": 50.37,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:pitch-steeped Winding Sheet": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 9.14,
+   "y": 16.2,
+   "w": 80.53,
+   "h": 60.1,
+   "rot": 0,
+   "ox": 50.88,
+   "oy": 8.4
+  }
+ },
+ "mage-f|armor:Salt-Scoured Brigandine": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 21.48,
+   "y": 21.25,
+   "w": 57.48,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.82,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Salt-Viper Jerkin": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 23.29,
+   "y": 21.25,
+   "w": 53.78,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.88,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Shroud of Unpaid Vows": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.65,
+   "y": 21.25,
+   "w": 49.06,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Sovereign Wyrmscale": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.19,
+   "y": 21.25,
+   "w": 49.98,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Vestments of the Last Pyre": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 24.47,
+   "y": 21.25,
+   "w": 51.42,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.87,
+   "oy": 0
+  }
+ },
+ "mage-f|armor:Vok's Fissure-Plate": {
+  "limit": true,
+  "reason": "the armour art is painted on a display dummy with the sleeves held out; the breastplate, belt and pauldrons are fitted to the torso, and the painted sleeve ends hang beside the arms instead of following them (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 25.92,
+   "y": 21.25,
+   "w": 48.54,
+   "h": 50.12,
+   "rot": 0,
+   "ox": 49.86,
+   "oy": 0
+  }
+ },
+ "mage-f|boots:Bren's Only Dry Boot": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 83.8,
+   "w": 30.62,
+   "h": 13.07,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Cliff-Runner Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 78.49,
+   "w": 30.62,
+   "h": 18.39,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Coal-Walker's Sabatons": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 78.45,
+   "w": 30.62,
+   "h": 18.43,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Fen-Wader Striders": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 84.11,
+   "w": 30.62,
+   "h": 12.76,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Reef-Walker Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 84.11,
+   "w": 30.62,
+   "h": 12.76,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Sedge-Walker Treads": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 78.45,
+   "w": 30.62,
+   "h": 18.43,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Silt-Plodder Boots": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 84.11,
+   "w": 30.62,
+   "h": 12.76,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ },
+ "mage-f|boots:Spurs of Tactical Withdrawal": {
+  "limit": true,
+  "reason": "item boots are a displayed product pair: the shafts are far apart and the soles nearly touch, so a front-facing pair cannot follow a turned-out bare foot; the pair is centred on both feet with its soles on the ground line, but a strip of the inner foot stays visible (best attainable values, not a failure: the numeric rule passes)",
+  "value": {
+   "x": 36.52,
+   "y": 85.45,
+   "w": 30.62,
+   "h": 11.42,
+   "rot": 0,
+   "ox": 49.9,
+   "oy": 100
+  }
+ }
+}

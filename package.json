@@ -18,7 +18,9 @@
     "wiki:minimaps": "node tools/make-wiki-minimaps.mjs",
     "validate": "node tools/validate-all.mjs",
     "check:lore": "node tools/check-lore.mjs",
-    "curve": "node tools/mission-curve.mjs"
+    "curve": "node tools/mission-curve.mjs",
+    "check:doll": "node tools/check-doll-fit.mjs",
+    "check": "npm run typecheck && npm run check:repo && npm run check:atlases && npm run check:doll"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

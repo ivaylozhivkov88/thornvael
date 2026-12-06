@@ -1,0 +1,732 @@
+{
+ "generatedBy": "tools/check-doll-fit.mjs",
+ "figures": 8,
+ "checked": 1000,
+ "exempt": 144,
+ "passed": 1000,
+ "failed": 0,
+ "byRule": {},
+ "failures": [],
+ "exemptions": [
+  {
+   "figure": "warrior-m",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "shield",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "weapon-bow",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "weapon-axe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "weapon-mace",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "weapon-spear",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-m",
+   "key": "weapon-dagger",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "shield",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "weapon-bow",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "weapon-axe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "weapon-mace",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "weapon-spear",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "warrior-f",
+   "key": "weapon-dagger",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-m",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "mage-f",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "shield",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "weapon-bow",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "weapon-axe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "weapon-mace",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "weapon-spear",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-m",
+   "key": "weapon-dagger",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "shield",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "weapon-bow",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "weapon-axe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "weapon-mace",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "weapon-spear",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "archer-f",
+   "key": "weapon-dagger",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-m",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "gloves-l",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "gloves-r",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "offhand-mage-focus",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "offhand-mage-mirror",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "offhand-mage-orb",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "offhand-mage-tome",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "shield-buckler",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "shield-kite",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "shield-targe",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "shield-tower",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "armor",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "helm",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "boots",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "gloves",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  },
+  {
+   "figure": "necromancer-f",
+   "key": "weapon",
+   "reason": "legacy base-set art (hand-authored for its body, kept at its original box)"
+  }
+ ]
+}

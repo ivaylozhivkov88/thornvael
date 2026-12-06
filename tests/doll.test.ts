@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dollSet, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
+import { buildDoll, dollSet, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
 
 describe('painted figure looks', () => {
   it('picks a weapon layer by item family for warriors', () => {
@@ -62,6 +62,40 @@ describe('painted figure looks', () => {
       const srcs = (doll.querySelectorAll('.doll-layer') as Array<ReturnType<typeof makeEl>>).map((el) => el.src);
       expect(srcs.some((s) => s.includes('gloves--bowyers-horn-bracer-l--warrior-m.png'))).toBe(true);
       expect(srcs.some((s) => s.includes('gloves--bowyers-horn-bracer-r--warrior-m.png'))).toBe(true);
+    } finally {
+      (globalThis as unknown as { document: unknown }).document = prevDoc;
+    }
+  });
+
+  it('gives every layer an explicit rotation and pivot point', () => {
+    const sets = [dollSet(0, false)!, dollSet(0, true)!, dollSet(1, false)!, dollSet(1, true)!];
+    const missing: string[] = [];
+    for (const set of sets) {
+      for (const [key, layer] of Object.entries(set.layers)) {
+        if (typeof layer.rot !== 'number') missing.push(`${set.base}:${key} has no rot`);
+        if (typeof layer.ox !== 'number' || typeof layer.oy !== 'number') missing.push(`${set.base}:${key} has no pivot`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('applies rotation and pivot to the layer style', () => {
+    const prevDoc = globalThis.document;
+    const created: Array<{ className: string; style: { cssText: string } }> = [];
+    const makeEl = () => {
+      const el = { className: '', style: { cssText: '' }, dataset: {}, children: [] as unknown[], append() {}, querySelectorAll: () => [] };
+      created.push(el);
+      return el;
+    };
+    (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
+    try {
+      const warM = dollSet(0, false)!;
+      const key = Object.keys(warM.layers).find((k) => k.startsWith('weapon:') && warM.layers[k].rot);
+      expect(key).toBeDefined();
+      buildDoll(warM, [key!], '/');
+      const styled = created.filter((el) => el.className === 'doll-layer' && el.style.cssText.includes('rotate'));
+      expect(styled.length).toBeGreaterThan(0);
+      expect(styled[0].style.cssText).toContain('transform-origin:');
     } finally {
       (globalThis as unknown as { document: unknown }).document = prevDoc;
     }
