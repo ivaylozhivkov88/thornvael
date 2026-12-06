@@ -278,19 +278,79 @@ quests (`sq59`, `sq49`) - the first run to finish `sq49` - but cleared no zone:
 Two things dominate a 20-minute budget: the town loop (2.9 min for turn-ins and
 offers) and the per-zone fight length (outskirts 225 s for 20 kills). Design C
 counts all 11 m01 zones, so `m02` needs roughly an hour of honest combat at this
-pace - it is not a 20-minute target. The bot also left `m01-outskirts` at the
+pace - it is not a 20-minute target. (Corrected after the map audit below: `m01`
+is **six** zones with 124 authored defenders, not eleven - the eleven is the
+number of Act I mission nodes.) The bot also left `m01-outskirts` at the
 cap with three live garrison units, the same west-edge pack probe 13 dropped as
 unreachable; that is the next driver-tuning item, not a game defect (probe 14
 killed the same pack on its second visit and the game fired `zone_clear`).
 
+Two driver defects came out of run 15 as well, both fixed before run 16:
 
-## 6g. What Act I still needs for m03…m11
+- `events.json` was `[]`. Every zone door reloads the page and the game's
+  telemetry buffer is per page load, so the final export only saw the buffer of
+  the last load; when the page also stopped answering there was nothing at all.
+  The driver now accumulates every polled event and writes that list, so the
+  run log survives reloads.
+- A ready turn-in pulled the bot out of a zone it had just entered: it reached
+  the willows at 14:00, saw `sq49` finished, warped to town after 17 s, and then
+  spent four minutes walking back down the same road. The trip is now held while
+  the zone in hand still has more than eight live foes and less than six minutes
+  invested - a player hands in on the way out, not on the way in.
+
+
+## 6g. Act I by the numbers (map audit, 2026-12-06)
+
+The authored map is a single chain of doors, one mission node after another:
+`town → m01 (6 zones) → m02 → m03 → … → m11`, with reciprocal doors at every
+crossing. Per node, the authored (non-scattered) garrison and zones:
+
+| Node | Zones | Authored garrison | Bosses |
+| --- | --- | --- | --- |
+| m01 | 6 | 124 | 1 (`m01-warcamp`) |
+| m02 | 1 | 20 | 1 |
+| m03 | 1 | 25 | 1 |
+| m04 | 1 | 15 | 1 |
+| m05 | 1 | 13 | 1 |
+| m06 | 1 | 15 | 1 |
+| m07 | 1 | 14 | 1 |
+| m08 | 1 | 34 | 1 |
+| m09 | 1 | 61 | 1 |
+| m10 | 1 | 24 | 1 |
+| m11 | 1 | 36 | 2 |
+| **Act I** | **16** | **381** | **12** |
+
+At the bot's honest combat pace (about 5-6 kills a minute including walking),
+381 defenders is roughly **70-90 minutes of fighting** before town trips, door
+reloads and briefings. That is what the 120-minute end-to-end run measures.
+
+Static door coverage is now a test (`tests/act1-node-exits.test.ts`): every
+consecutive mission pair is joined, every door targets a real node, and every
+door has a reciprocal door, so no door lands the hero in a one-way pocket.
+
+## 6h. Run 16 (20 min) - a hung boot, not reproducible
+
+Run 16 never left `startCampaign`: 12 minutes with the last log line at
+`campaign url: …&hero=warrior,m,medium`, an idle renderer (no CPU over 6 s) and
+no `session-start` screenshot. It was killed and the same code re-booted
+cleanly in a 3-minute run (`boot-dbg`): warrior + Normal clicked explicitly,
+`▶ campaign node m01-blood-at-the-ford at 0 min`, 20 kills in 3 minutes, no
+error. Treat run 16 as an environmental hang (cold Vite preview + 4975-file
+dist on a loaded machine), recorded here so the numbers do not disappear.
+
+The 3-minute boot run also confirms the new driver pieces: the mission timeline
+reads the `campaign=` parameter (the stitched act keeps `mission=act1-world`),
+the hero URL is `hero=warrior,m,medium`, and run 15's empty `events.json` is now
+a populated list.
+
+## 6i. What Act I still needs (after the chain audit)
 
 A-06 (m02 → m03 walkable, gated, reciprocal arrival) is proven live. The
 remaining Act I work is content scale, not boot: the campaign is 11 mission
-nodes, and the bot's 15-minute budget only reaches the second zone. Per-node
+nodes, and the bot's 20-minute budget only reaches the second zone. Per-node
 plays require (a) the node's briefing pages to be dismissed (driver does now),
 (b) the outgoing door to unlock only after the node's mission completes, and
-(c) each node's garrison to be reachable from its arrival door. The last is
-unverified for m03…m11 - only m01's 17 zones have been walked.
+(c) each node's garrison to be reachable from its arrival door. Points (b) and
+(c) are unverified live for m03…m11 - only m01 has been walked - and that is
+what the 120-minute run exists to find out.
 
