@@ -1,5 +1,6 @@
 import type { Sim } from './sim/sim';
 import type { HeroState } from './sim/hero';
+import { heroHudLevel } from './hero-presentation';
 import { getItemDef, Ik } from './sim/items';
 import { SPELLS } from './sim/spelldata';
 import { S } from './strings';
@@ -215,8 +216,9 @@ export class HudController {
       }
       const heroLvl = document.getElementById('hud-hero-lvl');
       if (heroLvl) {
-        const lvl = Math.max(1, sim.hero.skill.reduce((a, b) => a + b, 0) - 2);
-        heroLvl.textContent = `Lvl ${lvl}`;
+        const { level, skillPoints } = heroHudLevel(sim.hero);
+        heroLvl.textContent = `Lvl ${level}`;
+        heroLvl.title = `${skillPoints} skill points`;
       }
       const heroName = document.getElementById('hud-hero-name');
       if (heroName) {

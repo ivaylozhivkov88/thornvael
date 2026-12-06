@@ -30,6 +30,21 @@ export function equipmentLayers(h: HeroState) {
   return layerOrder.filter((slot) => h.eq[slot] >= 0).map((slot) => ({ slot, name: SLOT_NAMES[slot], item: h.eq[slot] }));
 }
 
+/**
+ * What the HUD should print beside the portrait: the hero's real level, with
+ * the skill ranks kept separate. Summing the three skill tracks and subtracting
+ * two put a level-4 hero at "Lvl 6/7" (playtest run 7, N3).
+ */
+export function heroHudLevel(h: Pick<HeroState, 'level' | 'skill'>): {
+  level: number;
+  skillPoints: number;
+} {
+  return {
+    level: Math.max(1, Math.floor(h.level ?? 1)),
+    skillPoints: h.skill.reduce((sum, rank) => sum + rank, 0),
+  };
+}
+
 /** Read-only progress for the current level; capped skills have no next threshold. */
 export function skillProgress(h: Pick<HeroState, 'skill' | 'use'>, skill: number): { level: number; used: number; needed: number | null; remaining: number } {
   const level = h.skill[skill];
