@@ -4414,6 +4414,9 @@ function readPlaytestZonePopulation(
   for (let i = 0; i < sim.count; i++) {
     if (sim.team[i] === 0) continue;
     const u = doc?.units?.[i];
+    // A zone owns only units of its own group; foreign packs that share the
+    // rectangle (tutorial wolves, boss packs) are not its garrison.
+    if (zone && zone.group && u?.group !== undefined && u.group !== zone.group) continue;
     let inZone: boolean;
     if (zone) {
       // Authored position is stable: a unit that wandered out is still the
@@ -4429,8 +4432,13 @@ function readPlaytestZonePopulation(
     if (!inZone) continue;
     total += 1;
     if (sim.cb.hp[i] <= 0) continue;
+    // A dormant unit is not part of the live garrison yet, so it must not keep
+    // a cleared zone "alive" in the playtest's own count.
+    if (sim.hidden[i] === 1) {
+      hidden += 1;
+      continue;
+    }
     living += 1;
-    if (sim.hidden[i] === 1) hidden += 1;
   }
   return { living, hidden, total };
 }

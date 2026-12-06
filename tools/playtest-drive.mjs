@@ -818,10 +818,18 @@ async function main() {
   };
   const clearedTags = new Set();
   const clearedZones = new Set();
+  /** Zones left unfinished at the per-zone time cap: skip them without tagging. */
+  const abandonedZones = new Set();
+  /** Time spent per zone (town trips do not reset the clock). */
+  const zoneMsByZone = new Map();
+  let zoneClockAt = Date.now();
+  let zoneClockId = null;
   const unlockedNodes = new Set([campaign.start]);
   const trace = [];
   const traceFoes = [];
   let zoneLiving = null;
+  /** Zone the last `zoneLiving` reading belongs to (guards a stale value on zone change). */
+  let zoneLivingFor = null;
   const stalledMilestones = new Set();
 
   // Campaign tags group several map zones (m01 spans outskirts -> warcamp). A
@@ -972,7 +980,7 @@ async function main() {
       : nextZoneTarget({
           zones,
           fromId,
-          cleared: clearedZones,
+          cleared: abandonedZones.size ? new Set([...clearedZones, ...abandonedZones]) : clearedZones,
           garrisonByZone,
           slainByZone: stats.killsByZone,
           familyByZone,
@@ -1053,6 +1061,7 @@ async function main() {
               ? units.filter((u) => u.group === zoneGroup).length
               : 0;
         zoneLiving = living;
+        zoneLivingFor = zoneId;
         traceFoes.push(living);
         if (args.debug) {
           log(
@@ -1236,6 +1245,9 @@ async function main() {
     // ------------------------------------------------------- death / respawn
     const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone);
     const zone = zoneId ? zones.get(zoneId) : null;
+    if (zoneClockId) zoneMsByZone.set(zoneClockId, (zoneMsByZone.get(zoneClockId) ?? 0) + (now - zoneClockAt));
+    zoneClockId = zoneId;
+    zoneClockAt = now;
     const moved = lastPos ? Math.hypot(hero.x - lastPos.x, hero.y - lastPos.y) : 0;
     lastPos = { x: hero.x, y: hero.y };
     if (deathPending && zoneId === 'town') {
@@ -1535,18 +1547,41 @@ async function main() {
         });
         log(`  ⏱ travel stalled at ${zoneId}; clearing here instead`);
       }
-      // A zone is taken once 80% of its garrison lies dead. A 45-minute run
-      // cannot chase the last respawning stragglers across 150 tiles, and a
-      // player would not either: the packs, the roads and the boss are what the
-      // region is about. This is per zone id, not per campaign tag: the m01 tag
-      // spans six zones and clearing the outskirts does not clear the ford.
+      // A zone is taken when the game's own garrison for it is empty. The
+      // authored count ignores the scattered packs that share the zone group,
+      // so it used to call a 66-foe zone cleared after 3 kills and walk away
+      // before the game could fire `zone_clear`. Use the live own-group count
+      // when the bridge reports it; only fall back to the authored estimate on
+      // an older build.
       const garrison = garrisonByZone.get(zoneId) ?? Number(zone?.units ?? 0);
       const slainHere = stats.killsByZone[zoneId] ?? 0;
-      // Never ask for more kills than the zone has authored units: a 3-unit
-      // zone cannot supply the 4-kill floor (m01-outskirts reads 3 own-group
-      // units, so the old rule was impossible there too).
-      const clearAt = Math.min(garrison, Math.max(4, Math.ceil(garrison * 0.8)));
-      if (garrison > 0 && !clearedZones.has(zoneId) && slainHere >= clearAt) {
+      const live = zoneLivingFor === zoneId && typeof zoneLiving === 'number' ? zoneLiving : null;
+      // Spend at most six minutes in one zone. A short run must still see the
+      // next zone and the town loop, so an unfinished zone is skipped (and
+      // reported) rather than swallowing the whole budget.
+      if (
+        !clearedZones.has(zoneId) &&
+        !abandonedZones.has(zoneId) &&
+        (zoneMsByZone.get(zoneId) ?? 0) > 6 * 60_000 &&
+        live !== 0
+      ) {
+        abandonedZones.add(zoneId);
+        travelHoldUntil = 0;
+        sweep = [];
+        sweepVisited = new Set();
+        sweepZoneId = null;
+        await event(page, 'zone_incomplete', {
+          zone: zoneId,
+          value: live,
+          detail: `${slainHere} kills; ${live ?? '?'} live foes left at the 6-minute cap`,
+        });
+        log(`  ⏭ ${zoneId} left after 6 min with ${live ?? '?'} foes alive`);
+      }
+      const locallyCleared =
+        live !== null
+          ? live === 0
+          : garrison > 0 && slainHere >= Math.min(garrison, Math.max(4, Math.ceil(garrison * 0.8)));
+      if (!clearedZones.has(zoneId) && locallyCleared) {
         const completedTag = markZoneCleared(zoneId);
         travelHoldUntil = 0;
         sweep = [];
@@ -1554,10 +1589,13 @@ async function main() {
         sweepZoneId = null;
         await event(page, 'zone_clear_local', {
           zone: zoneId,
-          detail: `${slainHere}/${garrison} of the garrison slain`,
+          detail:
+            live !== null
+              ? `${slainHere} kills; no live garrison of group ${zone?.group ?? '?'} left`
+              : `${slainHere}/${garrison} of the authored garrison slain`,
         });
         await shoot(page, `zone-clear-${zoneId}`);
-        log(`  ✔ ${zoneId} taken at ${slainHere}/${garrison}`);
+        log(`  ✔ ${zoneId} taken${live !== null ? ' (game garrison empty)' : ''} after ${slainHere} kills`);
         if (completedTag) {
           await event(page, 'zone_group_clear', {
             zone: zoneId,
