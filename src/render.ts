@@ -50,7 +50,7 @@ import { VfxSystem } from './vfx';
 import { CombatFeelSystem } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
 import { isReducedMotionActive } from './atmosphere';
-import { FxEngine, type WeatherKind } from './fx';
+import { FxEngine, type ShakeVector, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
 import { LightingPass, SHRINE_COLORS } from './render/lighting-pass';
@@ -360,6 +360,11 @@ export class Renderer {
   private contextLost = false;
   private contextTarget: EventTarget | null = null;
   private fallbackUnitTex?: Texture;
+  // Reused per-frame outputs for the camera shake chain (A-12): the getters
+  // allocate a fresh object each call and run on every rendered frame.
+  private readonly rumbleVec: [number, number] = [0, 0];
+  private readonly shakeVec: ShakeVector = { x: 0, y: 0, trauma: 0 };
+  private readonly camOffset = { x: 0, y: 0 };
 
   private readonly onContextLost = (event: Event): void => {
     event.preventDefault();
@@ -1696,10 +1701,18 @@ export class Renderer {
     this.fxEngine.update(dtMs);
     this.fxEngine.regionGrade.setDaylight(sim.daylight);
 
-    const [rx, ry] = this.vfx?.rumbleOffset() ?? [0, 0];
+    if (this.vfx) this.vfx.readRumbleOffset(this.rumbleVec);
+    else {
+      this.rumbleVec[0] = 0;
+      this.rumbleVec[1] = 0;
+    }
+    const rx = this.rumbleVec[0];
+    const ry = this.rumbleVec[1];
     this.feel?.update(dtMs / 1000, now, this.camX, this.camY, this.zoom);
-    const fxShake = this.fxEngine.hitFeedback.getShake();
-    const camPolish = this.fxEngine.cameraPolish.getTotalOffset();
+    this.fxEngine.hitFeedback.readShake(this.shakeVec);
+    this.fxEngine.cameraPolish.readTotalOffset(this.camOffset);
+    const fxShake = this.shakeVec;
+    const camPolish = this.camOffset;
     this.world.scale.set(this.zoom);
     this.world.position.set(
       -this.camX + rx + (this.feel?.shakeX ?? 0) + fxShake.x * 0.5 + camPolish.x,

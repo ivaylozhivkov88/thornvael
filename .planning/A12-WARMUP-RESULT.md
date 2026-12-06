@@ -96,19 +96,27 @@ batcher is created early and this duplicate did not reappear after the
 `ParticleContainer` was added; if it does, it is one small compile, left to
 Pixi. Documented in the method comment.
 
-## Deliberately not done
+## Per-frame allocation on the camera chain
 
-Per-frame allocation removal in `draw()` (`vfx.rumbleOffset()`,
-`hitFeedback.getShake()`, `cameraPolish.getTotalOffset()`). Allocating three
-small objects per frame is negligible next to the stalls being chased, and
-returning a reused object changed the observable contract (`tests/fx-suite`
-held a reference to the returned vector). Reverted rather than weaken or
-rewrite tests for no measurable gain.
+`draw()` used to allocate three throwaway objects/arrays every frame:
+`vfx.rumbleOffset()`, `hitFeedback.getShake()` and
+`cameraPolish.getTotalOffset()`. Each class now also exposes an allocation-free
+reader (`readRumbleOffset(out)`, `readShake(out)`, `readTotalOffset(out)`) that
+writes into a renderer-owned buffer; the original getters keep returning fresh
+objects because `tests/fx-suite.test.ts` holds a reference across frames
+(`initialShake` must not mutate). The render loop uses the readers, so the
+per-frame allocations are gone without changing the public contract or any
+test. This is a small, steady win; it is not what causes the multi-hundred-ms
+stalls.
 
 ## Verification
 
 - `npx tsc --noEmit` — clean; `npx tsc --noEmit -p tsconfig.sw.json` — clean.
 - `npx --yes @biomejs/biome@2.6.8 lint` — 0 errors (warnings unchanged).
+- `npx --yes @biomejs/biome@2.6.8 check tests/render-warmup.test.ts tools/a12-stall-probe.mjs` — clean (warnings only).
+  `biome check src/render.ts` reports formatter/organize-imports drift that also
+  exists on the untouched base revision, so the file-level gate used here is
+  `biome lint` (0 errors) rather than a whole-file reformat inside this patch.
 - `npm run check:repo` — passed (4 959 files).
 - `npx vitest run tests/render-warmup.test.ts tests/render-webgl-context.test.ts
   tests/fx-suite.test.ts tests/fx-wave2.test.ts tests/feel.test.ts
