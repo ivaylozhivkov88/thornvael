@@ -1,5 +1,5 @@
 import { type Graphics, type Sprite } from 'pixi.js';
-import { type FxEngine } from '../fx';
+import { type FxEngine, type SpellGroundDecal } from '../fx';
 import { ObjectKind, PropKind, Terrain, TILE, type GameMap } from '../map';
 import { type OverheadNameplateLayer } from '../nameplate';
 import { getItemDef } from '../sim/items';
@@ -991,6 +991,215 @@ export function renderScreenOverlays(
   }
 }
 
+/**
+ * RB-06 — the flat part of a school silhouette. Drawn on the ground layer,
+ * under the figures, so a ring reads as something lying on the floor.
+ */
+export function drawSpellSilhouetteGround(g: Graphics, d: SpellGroundDecal): void {
+  const a = d.alpha;
+  if (a <= 0.01) return;
+  const r = d.size * d.spread;
+
+  switch (d.shape) {
+    case 'boneSpikes': {
+      g.ellipse(d.x, d.y, r * 0.55, r * 0.22).fill({ color: d.glowColor, alpha: a * 0.4 });
+      g.ellipse(d.x, d.y, r * 0.55, r * 0.22).stroke({ color: d.ringColor, width: 1.6, alpha: a * 0.55 });
+      break;
+    }
+    case 'echoRing': {
+      g.ellipse(d.x, d.y, r * 0.62, r * 0.3).fill({ color: d.glowColor, alpha: a * 0.55 });
+      g.ellipse(d.x, d.y, r * 0.62, r * 0.3).stroke({ color: d.color, width: 2.4, alpha: a * 0.9 });
+      g.ellipse(d.x, d.y, r * 0.82, r * 0.4).stroke({ color: d.ringColor, width: 1.2, alpha: a * 0.4 });
+      g.ellipse(d.x, d.y, r * 1.02, r * 0.5).stroke({ color: d.ringColor, width: 1, alpha: a * 0.22 });
+      break;
+    }
+    case 'concentric': {
+      for (let i = 0; i < 3; i++) {
+        const rr = r * (0.34 + i * 0.24);
+        const a0 = d.spin * (i % 2 === 0 ? 1 : -1) + i * 2.1;
+        g.arc(d.x, d.y, rr, a0, a0 + Math.PI * 1.55).stroke({
+          color: i % 2 === 0 ? d.ringColor : d.color,
+          width: 2,
+          alpha: a * (0.85 - i * 0.18),
+        });
+      }
+      g.circle(d.x, d.y, r * 0.12).fill({ color: d.coreColor, alpha: a * 0.9 });
+      break;
+    }
+    case 'iceNeedles': {
+      g.ellipse(d.x, d.y, r * 0.8, r * 0.34).fill({ color: d.color, alpha: a * 0.16 });
+      g.ellipse(d.x, d.y, r * 0.8, r * 0.34).stroke({ color: d.ringColor, width: 1.8, alpha: a * 0.6 });
+      break;
+    }
+    case 'emberRing': {
+      g.ellipse(d.x, d.y, r * 0.9, r * 0.42).fill({ color: d.glowColor, alpha: a * 0.28 });
+      g.ellipse(d.x, d.y, r * 0.9, r * 0.42).stroke({ color: d.color, width: 3, alpha: a * 0.9 });
+      g.ellipse(d.x, d.y, r * 0.5, r * 0.22).fill({ color: d.coreColor, alpha: a * 0.22 });
+      break;
+    }
+    case 'lightColumn': {
+      g.ellipse(d.x, d.y, r * 0.75, r * 0.3).fill({ color: d.ringColor, alpha: a * 0.3 });
+      g.ellipse(d.x, d.y, r * 0.75, r * 0.3).stroke({ color: d.coreColor, width: 2, alpha: a * 0.8 });
+      break;
+    }
+    case 'windArc': {
+      g.ellipse(d.x, d.y, r * 0.85, r * 0.3).stroke({ color: d.color, width: 1.4, alpha: a * 0.3 });
+      break;
+    }
+  }
+}
+
+/**
+ * The vertical half of the silhouette (spikes, columns, needles, sparks).
+ * Drawn above the figures so the shape is not buried under a unit.
+ */
+export function drawSpellSilhouetteRise(g: Graphics, d: SpellGroundDecal): void {
+  const a = d.alpha;
+  if (a <= 0.01) return;
+  const r = d.size;
+  const x = d.x;
+  const y = d.y;
+  const h = r * d.height * d.rise;
+
+  switch (d.shape) {
+    case 'boneSpikes': {
+      // White bone column growing straight out of the ground.
+      const w0 = r * 0.13;
+      const w1 = r * 0.07;
+      g.moveTo(x - w0, y)
+        .lineTo(x - w1, y - h)
+        .lineTo(x + w1, y - h)
+        .lineTo(x + w0, y)
+        .closePath()
+        .fill({ color: d.coreColor, alpha: a * 0.7 });
+      g.moveTo(x - w1, y - h)
+        .lineTo(x + w1, y - h)
+        .stroke({ color: d.ringColor, width: 1.6, alpha: a * 0.85 });
+      // Crown of stone/bone spikes fanning out of the base.
+      const n = Math.max(3, d.count);
+      for (let i = 0; i < n; i++) {
+        const f = n === 1 ? 0.5 : i / (n - 1);
+        const bx = x + (f - 0.5) * r * 1.1;
+        const lean = (f - 0.5) * r * 0.55;
+        const sh = h * (0.4 + 0.6 * Math.cos((f - 0.5) * Math.PI));
+        const half = r * 0.055;
+        g.moveTo(bx - half, y)
+          .lineTo(bx + half, y)
+          .lineTo(bx + lean, y - sh)
+          .closePath()
+          .fill({ color: i % 2 === 0 ? d.coreColor : d.ringColor, alpha: a * (i % 2 === 0 ? 0.8 : 0.5) });
+        g.moveTo(bx + half, y)
+          .lineTo(bx + lean, y - sh)
+          .stroke({ color: d.ringColor, width: 1, alpha: a * 0.7 });
+      }
+      break;
+    }
+    case 'echoRing': {
+      // Thin copies of the ring pushed outwards.
+      const n = Math.max(3, d.count);
+      for (let i = 0; i < n; i++) {
+        const ang = d.spin + (i / n) * Math.PI * 2;
+        const cos = Math.cos(ang);
+        const sin = Math.sin(ang);
+        const r0 = r * 0.7;
+        g.moveTo(x + cos * r0, y + sin * r0 * 0.5)
+          .lineTo(x + cos * r0 * 1.45, y + sin * r0 * 0.5)
+          .stroke({ color: d.ringColor, width: 1.4, alpha: a * 0.5 });
+      }
+      break;
+    }
+    case 'concentric': {
+      // Orbiting pulse beads on the outer ring.
+      const n = Math.max(3, d.count);
+      for (let i = 0; i < n; i++) {
+        const ang = d.spin + (i / n) * Math.PI * 2;
+        g.circle(x + Math.cos(ang) * r * d.spread, y + Math.sin(ang) * r * 0.5 * d.spread, 2.2).fill({
+          color: d.coreColor,
+          alpha: a * 0.9,
+        });
+      }
+      break;
+    }
+    case 'iceNeedles': {
+      // Needles stand in a circle; each is a thin white shard with a rim.
+      const n = Math.max(3, d.count);
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (i / n) * Math.PI * 2;
+        const bx = x + Math.cos(ang) * r * 0.66;
+        const by = y + Math.sin(ang) * r * 0.26;
+        const tipX = bx + Math.cos(ang) * r * 0.16;
+        const tipY = by - h * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(ang)));
+        g.moveTo(bx - 2.4, by)
+          .lineTo(bx + 2.4, by)
+          .lineTo(tipX, tipY)
+          .closePath()
+          .fill({ color: d.coreColor, alpha: a * 0.85 });
+        g.moveTo(bx + 2.4, by)
+          .lineTo(tipX, tipY)
+          .stroke({ color: d.ringColor, width: 1, alpha: a * 0.9 });
+      }
+      break;
+    }
+    case 'emberRing': {
+      // Sparks rising out of the ring.
+      const n = Math.max(3, d.count);
+      for (let i = 0; i < n; i++) {
+        const phase = (i + 1) / (n + 1);
+        const p = (d.t * 1.7 + phase) % 1;
+        const sx = x + Math.sin((phase + d.t) * Math.PI * 2 + i * 1.7) * r * 0.42 * (1 - p * 0.5);
+        const sy = y - p * h * 1.15;
+        const size = 1.9 * (1 - p * 0.55);
+        g.circle(sx, sy, size).fill({ color: d.coreColor, alpha: a * (1 - p) * 0.95 });
+      }
+      break;
+    }
+    case 'lightColumn': {
+      // Column of light, brightest in the middle.
+      const w0 = r * 0.2;
+      const w1 = r * 0.13;
+      g.moveTo(x - w0, y)
+        .lineTo(x - w1, y - h)
+        .lineTo(x + w1, y - h)
+        .lineTo(x + w0, y)
+        .closePath()
+        .fill({ color: d.coreColor, alpha: a * 0.5 });
+      g.moveTo(x - w0 * 0.4, y)
+        .lineTo(x - w1 * 0.4, y - h)
+        .lineTo(x + w1 * 0.4, y - h)
+        .lineTo(x + w0 * 0.4, y)
+        .closePath()
+        .fill({ color: d.coreColor, alpha: a * 0.85 });
+      // The arch over the column.
+      g.arc(x, y, r * 0.9 * d.spread, Math.PI, Math.PI * 2).stroke({
+        color: d.ringColor,
+        width: 3,
+        alpha: a * 0.65,
+      });
+      g.circle(x, y - h, 2.6).fill({ color: d.coreColor, alpha: a });
+      break;
+    }
+    case 'windArc': {
+      // Thin travelling wave / arc.
+      const n = Math.max(2, d.count);
+      for (let i = 0; i < n; i++) {
+        const rr = r * (0.5 + i * 0.24) * d.spread;
+        const offset = Math.sin(d.t * Math.PI * 2 + i * 1.7) * r * 0.2;
+        g.arc(x + offset, y - r * 0.1, rr, Math.PI * 1.05, Math.PI * 1.95).stroke({
+          color: d.color,
+          width: 2.4,
+          alpha: a * (0.55 - i * 0.12),
+        });
+        g.arc(x + offset, y - r * 0.1, rr * 0.97, Math.PI * 1.1, Math.PI * 1.9).stroke({
+          color: d.coreColor,
+          width: 1.2,
+          alpha: a * (0.85 - i * 0.15),
+        });
+      }
+      break;
+    }
+  }
+}
+
 export function renderFxEngineWorldLayers(
   fg: Graphics,
   fw: Graphics,
@@ -1000,6 +1209,9 @@ export function renderFxEngineWorldLayers(
   fg.clear();
   fw.clear();
   fa.clear();
+
+  // RB-06 — school silhouettes lie on the floor, under figures.
+  fxEngine.spellVfx.groundDecals.forEachActive((d) => drawSpellSilhouetteGround(fg, d));
 
   fxEngine.deathFx.decals.forEachActive((d) => {
     fg.ellipse(d.x, d.y, d.radius, d.radius * 0.55).fill({ color: d.color, alpha: d.alpha * 0.65 });
@@ -1043,6 +1255,9 @@ export function renderFxEngineWorldLayers(
     fa.ellipse(b.x, b.y, b.currentRadius, b.currentRadius * 0.6).fill({ color: b.color, alpha: b.alpha * 0.22 });
     fa.ellipse(b.x, b.y, b.currentRadius * 0.45, b.currentRadius * 0.28).fill({ color: b.coreColor, alpha: b.alpha * 0.35 });
   });
+
+  // RB-06 — the vertical half of each silhouette (spikes, columns, needles).
+  fxEngine.spellVfx.groundDecals.forEachActive((d) => drawSpellSilhouetteRise(fw, d));
 
   fxEngine.lootDrop.beams.forEachActive((beam) => {
     if (!fxEngine.lootDrop.isRarityVisible(beam.rarity)) return;
