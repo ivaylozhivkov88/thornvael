@@ -353,6 +353,25 @@ async function event(page, kind, fields = {}) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * Zone-event cards ("A Moment on the Road: …") are informational and cover the
+ * screen centre; left alone they eat every LMB attack for the whole visit
+ * (run 7, N1). Press Escape the way a player would, and only for that card so a
+ * quest dialogue is never skipped.
+ */
+async function dismissZoneEventPanel(page, snapshot) {
+  const title = snapshot?.prompt?.title ?? '';
+  if (!snapshot?.prompt?.open || !/^A Moment on the Road:/i.test(title)) return false;
+  await page.keyboard.press('Escape').catch(() => {});
+  await sleep(150);
+  const stillOpen = await page
+    .locator('#panel')
+    .isVisible()
+    .catch(() => false);
+  if (stillOpen) await click(page, page.locator('#panel-close'), 1200);
+  return true;
+}
+
 /** One real click; true when something was clicked. Never blocks the run. */
 async function click(_page, locator, timeout = 2000) {
   try {
@@ -1844,6 +1863,16 @@ async function main() {
     };
     const decision = decide({ ...view, objective }, kitCtx);
     if (decision.reason === 'prompt') {
+      if (await dismissZoneEventPanel(page, snapshot)) {
+        await setKeys({});
+        await event(page, 'zone_event_dismissed', {
+          zone: zoneId ?? undefined,
+          detail: snapshot.prompt?.title,
+        });
+        await sampleTrace({ now, hero, zoneId, mode, intent, objective, decision, target });
+        await sleep(250);
+        continue;
+      }
       await setKeys(decision.keys);
       await sampleTrace({ now, hero, zoneId, mode, intent, objective, decision, target });
       await sleep(300);

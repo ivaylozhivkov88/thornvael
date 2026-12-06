@@ -1,4 +1,6 @@
 import { loadDoc } from "./mapdoc";
+import { heroHudLevel } from "./hero-presentation";
+import { createPanelDismisser } from "./ui/panel-dismiss";
 import { registerWorker } from "./updategate";
 import { SteppedQuestAdapter, type TalkOutcome } from "./sidequests-adapter";
 import { grantSteppedQuestRewards } from "./sidequests-rewards";
@@ -5260,14 +5262,15 @@ function showZoneEvent(zoneId: string): void {
   const event: ZoneEvent | undefined = zoneContent.events.get(zoneId);
   if (!event) return;
   shownZoneEvents.add(zoneId);
-  openPanel(event.id.replace(/^evt-/, "A Moment on the Road: "), event.text);
+  const title = event.id.replace(/^evt-/, "A Moment on the Road: ");
+  openPanel(title, event.text, false, zoneId);
   for (const choice of event.choices ?? []) {
     const btn = document.createElement("button");
     btn.className = "tv-btn";
     btn.textContent = choice.label;
     btn.onclick = () => {
       if (choice.effect) applyZoneEventEffect(choice.effect);
-      openPanel(event.id.replace(/^evt-/, "A Moment on the Road: "), choice.outcome);
+      openPanel(title, choice.outcome, false, zoneId);
       if (telemetry.enabled) {
         telemetry.event("zone_event", { zone: zoneId, detail: event.id });
       }
@@ -5718,6 +5721,9 @@ function frame(): void {
     );
     if (arrival) {
       const zoneId = currentZoneId() ?? "";
+      // A zone-event card belongs to the zone it was opened in; walking out
+      // closes it instead of leaving a modal over the next fight.
+      panelDismisser.closeIfZoneChanged(zoneId);
       // City-quest flags (sq59–sq61) surface as text-only m03 barks on the
       // existing zone banner; each one plays once per run.
       const questFlags = {
@@ -6078,18 +6084,46 @@ onDiscovery((id) => {
   const item = getItemDef(id);
   if (item) toast(`✨ Codex: Discovered ${item.name}!`);
 });
-function openPanel(title: string, body: string, restart = false): void {
+function openPanel(
+  title: string,
+  body: string,
+  restart = false,
+  zoneEventZone: string | null = null,
+): void {
   $("panel-title").textContent = title;
   $("panel-body").textContent = body;
   $("panel-choices").replaceChildren();
   $("panel-restart").hidden = !restart;
   $("panel").hidden = false;
+  if (zoneEventZone) panelDismisser.openZonePanel(zoneEventZone);
+  else panelDismisser.clear();
 }
-$("panel-close").onclick = () => {
+const panelDismisser = createPanelDismisser($("panel"), () => {
   $("panel").hidden = true;
   stopDialogueVoice();
   setDialogueDucking(false);
-};
+});
+$("panel-close").onclick = () => panelDismisser.dismiss();
+// Capture phase so a zone card eats Escape before it reaches the pause menu,
+// and outside clicks reach the world (no stopPropagation) so an attack still
+// lands when the same click dismisses the card (N1).
+window.addEventListener(
+  "keydown",
+  (event) => {
+    if (panelDismisser.handleKeyDown(event)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },
+  true,
+);
+document.addEventListener(
+  "pointerdown",
+  (event) => {
+    panelDismisser.handlePointerDown(event);
+  },
+  true,
+);
 $("panel-restart").onclick = () => location.reload();
 $("btn-credits").onclick = () => openPanel(S.credits, S.creditsBody);
 
