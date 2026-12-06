@@ -564,6 +564,7 @@ export class Renderer {
   }
 
   private isCoreArtInUse(artId: UnitArt): boolean {
+    if (this.artPreview) return true;
     if (artId === this.heroArtId) return true;
     const atlas = this.atlasByArt.get(artId);
     if (!atlas) return false;

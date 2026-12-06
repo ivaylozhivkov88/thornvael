@@ -226,6 +226,7 @@ export class UnitAtlas {
   readonly cell: readonly [number, number];
   readonly animations: Readonly<Record<string, number>>;
   private backingCanvas: HTMLCanvasElement | null = null;
+  private blankCanvas: HTMLCanvasElement | null = null;
   private reloadMeta: { colorUrl: string; maskUrl: string; w: number; h: number } | null = null;
   /** Set once at least one visible UnitSprite using this atlas has been drawn in a render pass. */
   gpuUploaded = false;
@@ -338,6 +339,42 @@ export class UnitAtlas {
     src.resource = cv;
     src.update();
     this.backingCanvas = cv;
+  }
+
+  /** Rebuild a destroyed source from the retained canvas so a debug preview can keep
+   *  drawing it after the VRAM manager evicted it. Synchronous: safe inside destroy. */
+  rebindFromCanvas(): boolean {
+    const cv = this.backingCanvas;
+    if (!cv || cv.width === 0 || cv.height === 0) return false;
+    this.adoptTexture(Texture.from(cv, true));
+    return true;
+  }
+
+  /** Last-resort placeholder so a released source is never bound by a sprite. */
+  adoptBlankSource(): void {
+    if (!this.blankCanvas && typeof document !== 'undefined') {
+      const cv = document.createElement('canvas');
+      cv.width = 1;
+      cv.height = 1;
+      cv.getContext('2d')?.fillRect(0, 0, 1, 1);
+      this.blankCanvas = cv;
+    }
+    if (this.blankCanvas) this.adoptTexture(Texture.from(this.blankCanvas, true));
+  }
+
+  /** Rebuild a destroyed source from the sprite URLs when no canvas was retained. */
+  async reacquireSource(timeoutMs = DEFAULT_LOAD_TIMEOUT_MS): Promise<void> {
+    if (!this.reloadMeta) return;
+    const { colorUrl, maskUrl, w, h } = this.reloadMeta;
+    const cv = await UnitAtlas.buildCompositeCanvas(colorUrl, maskUrl, w, h, this.texScale, timeoutMs);
+    this.adoptTexture(Texture.from(cv, true));
+    this.backingCanvas = cv;
+  }
+
+  private adoptTexture(texture: Texture): void {
+    texture.source.scaleMode = 'linear';
+    (this as unknown as { source: Texture }).source = texture;
+    for (const list of this.frames.values()) for (const tex of list) tex.source = texture.source;
   }
 
   get(name: string): readonly Texture[] {

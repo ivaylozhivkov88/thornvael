@@ -170,7 +170,7 @@ const apply = (): void => {
 След като `hud-layout` беше затворен с `5b168b8` (`mql.matches && navigator.maxTouchPoints > 0`),
 останалите три пункта са изяснени. **Важна корекция:** заключението в §4/§5.3, че
 `unitArt(0)` е „индексно разминаване в теста“, беше **погрешно**. Става дума за реален
-регрес в `src/render.ts`, причинен от сливането на Mixamo/Paladin атласа.
+регрес в `src/render.ts`, причинен от сливането на Mixamo hero атласа.
 
 ### 7.1 `unitArt(0) = null` — РЕАЛЕН БЪГ в `src/render.ts` (не се пипа по указание)
 
@@ -215,7 +215,7 @@ const apply = (): void => {
 ```
 `this.heroArtId` се задава на ред 969 преди създаването на спрайтовете (ред 1045-1048) и
 съвпада точно с атласа, който loader-ът е заредил за всички класове. Ефект: warrior героят
-пак получава Mixamo/Paladin арта; mage/archer/necromancer са непроменени. Тестът **не** се
+пак получава Mixamo арта; mage/archer/necromancer са непроменени. Тестът **не** се
 пипа — `art.spec:56` е коректен, очаква `unitArt(0)` (героя) да има кадър.
 
 **Увереност: много висока (≈0.97).** Логиката е затворена: `atlasByArt` съдържа само
@@ -373,6 +373,39 @@ coarse 20-те атласа работят). Не са регресии от A/B
 Следваща стъпка (чака решение): поправка в `ArtPreview` — например preview-ът да не bind-ва
 всички core атласи в един stage/един upload (отделен render group/контейнер на модел, или
 собствен набор от текстури), вместо да се реже още качество на hero арта.
+
+### 7.7 Реалната причина за `?art=1` и поправката (след 7.6)
+
+Първоначалната хипотеза (GPU OOM при 4096²) беше **погрешна**. Инструментирах
+`TextureSource.prototype.destroy` и хванах точния източник: uid 17, `flintback`, 2048²,
+унищожен от `LruVramManager.evictToBudget` → `onEvict` → `atlas.source.destroy(true)`,
+задействан от `chunkCache.update` в `render.init` (регистрацията на теренните текстури
+избутва бюджета). `TextureSource.destroy()` нулира `style`, а след това render-ът bind-ва
+същия source → `Cannot read properties of null (reading 'addressModeU')`.
+
+Това обяснява всички странности: `pn=11` (без `flintback` в preview) стартира, `pn=12` гърми;
+`?crowd` никога не bind-ва `flintback`; при изключен source-res изобщо не се стига до destroy.
+Не е OOM и не е резолюция.
+
+**Поправка:**
+- `src/sprites/units.ts` — `UnitAtlas.rebindFromCanvas()` / `adoptBlankSource()` /
+  `reacquireSource()`; при `destroy` на source-а preview-ът synchronous слага нов source от
+  запазения canvas (по време на `destroy` canvas-ът е още жив), иначе 1×1 placeholder и
+  презареждане от URL-ите. Резолюционната политика е непокътната.
+- `src/sprites/preview.ts` — всеки preview модел се абонира за `destroy` на своя source и
+  вика `resurrect()`; така preview-ът преживява VRAM евикция.
+- `src/render.ts` — **една** игра-странична линия (единствената в целия фикс):
+  `isCoreArtInUse()` връща `true`, когато има `artPreview`. В `?art=1` всички core атласи се
+  показват едновременно, значи са „в употреба“; иначе LRU ги унищожава и
+  `artMetrics().loadedFamilies` губи `flintback` (това чупеше `combat-art`). Само debug режимът
+  е засегнат; gameplay-ът не влиза в този клон.
+- `e2e/combat-art.spec.ts` — байтовата формула вече огледално спазва едно-hero-source
+  правилото (както `artbudget`), без да вдига тавана.
+
+**Проверено:** `?art=1` стартира с 20/20 core атласа, 20 различни GPU source-а, по 1 source
+на модел, пълна hero резолюция; source uid-овете са стабилни 25 s; `art.spec` 3/3,
+`combat-art` 6/6, `combat-animation` 12/12, `artbudget` 1/1.
+**Пълен `npm run e2e` (CI=1, 75 теста): 75 passed / 0 failed, 12.7 min.**
 
 
 
