@@ -33,6 +33,20 @@ export function newRecord(c: Campaign, pick: HeroPick, difficulty: number): Camp
   return { v: 1, progress: newProgress(c, difficulty), hero: pick, carry: null, last: null };
 }
 
+/**
+ * A first record for a node opened by a bare link. A shared or hand-written
+ * `?mission=..&campaign=<node>` URL can arrive without an IndexedDB record;
+ * `main.ts` used to drop the campaign there, which quietly removed every road
+ * and quest (the world looked fine but had no exits). A new save starts at the
+ * link's node, which is the only node the player asked for.
+ */
+export function freshRecordAt(c: Campaign, id: string, pick: HeroPick, difficulty: number): CampaignRecord {
+  const rec = newRecord(c, pick, difficulty);
+  if (!rec.progress.unlocked.includes(id)) rec.progress.unlocked.push(id);
+  rec.progress.node = id;
+  return rec;
+}
+
 export function parseRecord(raw: unknown): CampaignRecord | null {
   const r = raw as CampaignRecord | null;
   if (!r || r.v !== 1 || !r.progress || !Array.isArray(r.progress.unlocked) || !r.hero) return null;

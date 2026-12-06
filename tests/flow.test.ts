@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseCampaign } from '../src/campaign';
 import type { CarryoverState } from '../src/carryover';
-import { afterMission, afterTown, canEnter, clearLast, heroParam, newRecord, nodeUrl, parseRecord, resumeCampaignUrl, saveAndExitRecord } from '../src/flow';
+import { afterMission, afterTown, canEnter, clearLast, freshRecordAt, heroParam, newRecord, nodeUrl, parseRecord, resumeCampaignUrl, saveAndExitRecord } from '../src/flow';
 import type { SteppedQuestDef } from '../src/sidequests';
 import { SteppedQuestAdapter } from '../src/sidequests-adapter';
 import { startState } from '../src/sim/hero';
@@ -19,6 +19,15 @@ describe('campaign screen flow', () => {
     expect(canEnter(rec, camp.start, maps, camp)).toBe(true);
     expect(canEnter(rec, 'town-thornwick', maps, camp)).toBe(false);
     expect(nodeUrl(camp.nodes[0])).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford');
+  });
+
+  it('a node link with no save starts a live record at that node', () => {
+    const rec = freshRecordAt(camp, 'm02-whispers-in-the-fen', { cls: 2, female: false }, 2);
+    expect(rec.progress.node).toBe('m02-whispers-in-the-fen');
+    expect(rec.progress.unlocked).toContain('m02-whispers-in-the-fen');
+    expect(rec.progress.unlocked).toContain(camp.start);
+    expect(rec.progress.difficulty).toBe(2);
+    expect(parseRecord(JSON.parse(JSON.stringify(rec)))).not.toBeNull();
   });
 
   it('a win opens the next nodes and keeps the hero; a node without a shipped map stays closed', () => {

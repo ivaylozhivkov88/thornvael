@@ -85,7 +85,7 @@ import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
 import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
-import { type CampaignRecord } from "./flow";
+import { CLASS_KEYS, DIFFICULTY_KEYS, freshRecordAt, type CampaignRecord } from "./flow";
 import { activeWorldExits } from "./connected-world";
 import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneGarrison, type ZoneFoe } from "./world-zones";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
@@ -482,6 +482,21 @@ if (campaignId && loadedMission) {
     crec = resumed
       ? await restoreSaveCampaign(resumed.save, campaign)
       : await readRecord();
+    if (!crec && !resumed) {
+      // A bare node link (shared URL, bookmark) has no IndexedDB record. Dropping
+      // the campaign here used to leave a pretty but dead world: no roads, no
+      // quests, no error. Start a fresh record at the link's node instead.
+      const [cls, sex, diff] = (params.get("hero") ?? "warrior,m,medium")
+        .split(",")
+        .map((s) => s.trim().toLowerCase());
+      const heroCls = CLASS_KEYS.indexOf(cls as (typeof CLASS_KEYS)[number]);
+      const heroDiff = DIFFICULTY_KEYS.indexOf(diff as (typeof DIFFICULTY_KEYS)[number]);
+      crec = freshRecordAt(campaign, campaignId, {
+        cls: heroCls < 0 ? 0 : heroCls,
+        female: sex === "f" || sex === "female",
+      }, heroDiff < 0 ? 1 : heroDiff);
+      await writeRecord(crec).catch(() => {});
+    }
     if (!crec) campaign = null;
     if (resumed && !crec) missionError = S.save.legacyCampaign;
   } catch (e) {
