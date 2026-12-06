@@ -44,6 +44,13 @@ describe('scatterFoes', () => {
     }
   });
 
+  it('marks every added pack as scattered ambience, never an authored garrison', () => {
+    const added = a.units.slice(doc.units.length);
+    expect(added.length).toBeGreaterThan(0);
+    expect(added.every((u) => u.scattered === true)).toBe(true);
+    expect(doc.units.every((u) => u.scattered === undefined)).toBe(true);
+  });
+
   it('runs identically from the same scattered map', () => {
     const run = () => {
       const g = createMission(loadDoc(a), 3);

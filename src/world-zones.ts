@@ -155,6 +155,8 @@ export interface ZoneFoe {
   group?: number;
   alive: boolean;
   hidden?: boolean;
+  /** Scattered ambience pack: same group, but not part of the authored garrison. */
+  scattered?: boolean;
 }
 
 /** Spawn tile inside the zone rectangle. */
@@ -169,12 +171,17 @@ export const tileInZone = (zone: WorldZone, x: number, y: number): boolean =>
  * tutorial pack next to its own group-1002 garrison. Counting purely by tile made that pack (once
  * phased in) keep the zone from ever clearing after its real garrison fell, so a unit that carries
  * a group belongs to the zone only when the groups match. Foes without a group stay spatial.
+ *
+ * Scattered ambience packs carry the zone group but are marked `scattered` by `scatterFoes`; they
+ * are landscape, not the camp the mission asks the player to clear. They stay killable for loot,
+ * XP and quests, but they never gate the clear.
  */
 export function zoneGarrison(zone: WorldZone, foes: readonly ZoneFoe[]): ZoneFoe[] {
   return foes.filter(
     (f) =>
       (f.team ?? 1) === 1 &&
       !f.hidden &&
+      !f.scattered &&
       tileInZone(zone, f.x, f.y) &&
       (f.group === undefined || !zone.group || f.group === zone.group),
   );

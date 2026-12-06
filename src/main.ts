@@ -87,7 +87,7 @@ import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { type CampaignRecord } from "./flow";
 import { ensureConnectedWorldExits } from "./connected-world";
-import { clearedNodeIds, clearedZoneIds, spawnTileForNode, type ZoneFoe } from "./world-zones";
+import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneGarrison, type ZoneFoe } from "./world-zones";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
@@ -4401,6 +4401,9 @@ function readPlaytestProbe(radius = 30): PlaytestProbeUnit[] {
  * Zone garrison as the game knows it, independent of the hero's proximity: the
  * zone's own rectangle in a stitched act world (so respawned units count too),
  * else the zone's authored group. Keeps `living` honest at a zone edge (D8).
+ *
+ * Uses `zoneGarrison` itself, so the playtest counts exactly what the clear
+ * condition counts (own group, authored units, not scattered ambience).
  */
 function readPlaytestZonePopulation(
   zoneId: string | undefined,
@@ -4408,39 +4411,17 @@ function readPlaytestZonePopulation(
 ): PlaytestZonePopulation {
   const doc = loadedMission?.doc;
   const zone = zoneId ? doc?.zones?.find((z) => z.id === zoneId) : undefined;
+  const foeList = worldFoes();
+  const garrison = zone
+    ? zoneGarrison(zone, foeList)
+    : foeList.filter((f) => f.team === 1 && group > 0 && f.group === group);
   let living = 0;
   let hidden = 0;
-  let total = 0;
-  for (let i = 0; i < sim.count; i++) {
-    if (sim.team[i] === 0) continue;
-    const u = doc?.units?.[i];
-    // A zone owns only units of its own group; foreign packs that share the
-    // rectangle (tutorial wolves, boss packs) are not its garrison.
-    if (zone && zone.group && u?.group !== undefined && u.group !== zone.group) continue;
-    let inZone: boolean;
-    if (zone) {
-      // Authored position is stable: a unit that wandered out is still the
-      // zone's garrison, and a straggler from elsewhere is not counted (D8).
-      const x = u?.x ?? Math.floor(sim.x[i] / FP);
-      const y = u?.y ?? Math.floor(sim.y[i] / FP);
-      inZone = x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h;
-    } else if (group > 0) {
-      inZone = (u?.group ?? 0) === group;
-    } else {
-      continue;
-    }
-    if (!inZone) continue;
-    total += 1;
-    if (sim.cb.hp[i] <= 0) continue;
-    // A dormant unit is not part of the live garrison yet, so it must not keep
-    // a cleared zone "alive" in the playtest's own count.
-    if (sim.hidden[i] === 1) {
-      hidden += 1;
-      continue;
-    }
-    living += 1;
+  for (const f of garrison) {
+    if (f.hidden) hidden += 1;
+    else if (f.alive) living += 1;
   }
-  return { living, hidden, total };
+  return { living, hidden, total: garrison.length };
 }
 
 /** The `interact` bit: confirm what is open, else talk/enter the nearest town thing. */
@@ -5437,6 +5418,7 @@ function worldFoes(): ZoneFoe[] {
     alive: i < sim.count && sim.cb.hp[i] > 0,
     // A unit the sim never created (and a dormant one) is not part of the live garrison.
     hidden: i >= sim.count || sim.hidden[i] === 1,
+    scattered: u.scattered === true,
   }));
 }
 

@@ -75,6 +75,8 @@ export interface UnitDef {
   tier?: number; // monster palette tier (1 to 5)
   family?: string; // monster catalog family id
   bossMods?: string[]; // composable boss modifiers (classic ARPG super-unique style)
+  /** Added by `scatterFoes`: ambience, not part of the zone's authored garrison. */
+  scattered?: boolean;
 }
 export interface Region {
   name: string;

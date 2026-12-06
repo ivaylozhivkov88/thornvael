@@ -8,7 +8,7 @@ import {
   parseCampaign,
 } from '../src/campaign';
 import { afterMission, newRecord, saveAndExitRecord, type CampaignRecord } from '../src/flow';
-import { clearedNodeIds, clearedZoneIds, tileInZone, type ZoneFoe } from '../src/world-zones';
+import { clearedNodeIds, clearedZoneIds, tileInZone, zoneGarrison, type ZoneFoe } from '../src/world-zones';
 
 /**
  * A-06 / A-07: Act I is one continuous world, so a mission is won zone by zone. A zone is cleared
@@ -198,6 +198,45 @@ describe('run 6 D3: a zone clears on its own garrison, not on foreign packs shar
       { x: 20, y: 20, team: 1, group: 2, alive: false },
     ];
     expect(clearedZoneIds([zone], foes)).toEqual([]);
+  });
+});
+
+describe('design C: scattered ambience never gates a zone clear', () => {
+  const zone = { id: 'm-test', name: 'Test', group: 1002, x: 0, y: 0, w: 60, h: 60 };
+  const authored = (x: number, alive = true): ZoneFoe => ({ x, y: 10, team: 1, group: 1002, alive });
+  const ambient = (x: number, alive = true): ZoneFoe => ({
+    x,
+    y: 20,
+    team: 1,
+    group: 1002,
+    alive,
+    scattered: true,
+  });
+  const boss = (x: number, alive = true): ZoneFoe => ({ x, y: 30, team: 1, group: 6201, alive });
+
+  it('clears on the 3 authored units even with 40 scattered foes still alive', () => {
+    const scattered = Array.from({ length: 40 }, (_, i) => ambient(i));
+    const foes = [authored(1), authored(2), authored(3), ...scattered];
+
+    // The live garrison is exactly the authored squad.
+    expect(zoneGarrison(zone, foes)).toHaveLength(3);
+    expect(clearedZoneIds([zone], foes)).toEqual([]);
+
+    for (const foe of foes.slice(0, 3)) foe.alive = false;
+    expect(clearedZoneIds([zone], foes)).toEqual(['m-test']);
+    // Ambience stays killable and alive; it simply does not matter.
+    expect(scattered.every((f) => f.alive)).toBe(true);
+  });
+
+  it('does not clear while one authored unit lives, whatever died around it', () => {
+    const foes = [authored(1, false), authored(2, false), authored(3), ambient(4, false)];
+    expect(clearedZoneIds([zone], foes)).toEqual([]);
+  });
+
+  it('never lets a living boss pack gate the clear', () => {
+    const foes = [authored(1, false), authored(2, false), authored(3, false), boss(10), boss(11)];
+    expect(zoneGarrison(zone, foes)).toHaveLength(3);
+    expect(clearedZoneIds([zone], foes)).toEqual(['m-test']);
   });
 });
 
