@@ -142,6 +142,7 @@ import {
   addItem,
   createHero,
   heroKnowsSpell,
+  getMonsterRank,
   spawnBagAt,
   spellPrereqMet,
   spellRankOf,
@@ -5599,6 +5600,7 @@ function questKills(): void {
           // Generic packs carry no family id, so record the kind too: without it a
           // report cannot tell gnolls from hounds and every quest kill reads "unknown".
           unitKind: sim.cb.kind[i],
+          rank: getMonsterRank(sim, i),
           value: sim.cb.tier[i],
           x: sim.x[i] / FP,
           y: sim.y[i] / FP,

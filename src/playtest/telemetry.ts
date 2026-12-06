@@ -18,6 +18,8 @@ export interface EventFields {
   family?: string;
   /** Monster kind index, for packs that carry no family id. */
   unitKind?: number;
+  /** Loot rank of a slain monster (`normal`, `champion`, `elite`, `superUnique`, `boss`, `minion`). */
+  rank?: string;
   value?: number;
   detail?: string;
 }
