@@ -20,6 +20,7 @@ import {
   type ExtendedMonsterArt,
   type HeroWeaponVisual,
   HERO_ARMOUR_TINTS,
+  equipmentArmourTint,
   heroArtForClassVariant,
 } from './sprites/units';
 import { getSuperUniqueById } from './sim/super-uniques';
@@ -774,6 +775,13 @@ export class Renderer {
       else if (boss?.signatureColor) s.tint = boss.signatureColor;
       else if (famVis) s.tint = famVis.auraColor;
       else s.tint = kind === Kind.Archer ? TEAM_TINT[1] : look.tint ?? TEAM_TINT[1];
+    } else if (kind === Kind.Hero && sim.hero) {
+      // Paint the freshly created hero sprite with the equipped armour before its first update.
+      const armorId = sim.hero.eq[Slot.Armor];
+      const armorDef = armorId >= 0 ? getItemDef(armorId) : undefined;
+      const tier = getHeroArmorVisualTier(armorDef);
+      s.layers[2].tint = equipmentArmourTint(armorDef, tier)
+        ?? (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, tier))] ?? 0x71797e);
     }
     return { sprite: s, baseTint: s.tint as number };
   }
@@ -1969,15 +1977,18 @@ export class Renderer {
         const armorDef = armorId >= 0 ? getItemDef(armorId) : undefined;
         const weaponVisual = isHero ? getHeroWeaponVisual(weaponDef) : 'sword';
         const armorTier = isHero ? getHeroArmorVisualTier(armorDef) : 1;
+        // Armour colour follows the equipped piece; the tier tint is only a fallback.
+        const armourItemTint = isHero ? equipmentArmourTint(armorDef, armorTier) ?? 0 : 0;
+        const armourTint = armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armorTier))] ?? 0x71797e);
         this.animation?.sample(sim, i, this.pose);
         const stone = !!(mask & (1 << St.Stone));
-        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual);
+        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;
           if (ch[0]) ch[0].tint = 0xffffff;
           if (isHero && sim.team[i] === 0) {
             ch[1].tint = 0x2563eb;
-            ch[2].tint = HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armorTier))] ?? 0x71797e;
+            ch[2].tint = armourTint;
             ch[3].tint = weaponVisual === 'staff' ? 0x70d8ff : weaponVisual === 'bow' ? 0x9be368 : 0xffd23d;
           } else {
             const famId = cb.family[i];

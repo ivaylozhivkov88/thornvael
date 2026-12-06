@@ -67,6 +67,92 @@ export const HERO_ARMOUR_TINTS = [
   0xb8923a, // Tier 4: Ornate Gilded Plate (ceremonial gold crest on dark steel)
   0x5a7d9a, // Tier 5: Astral Meteorite Steel (deep celestial shaded cobalt)
 ] as const;
+
+/** Minimal description of a worn armour piece used for its stable presentation colour. */
+export interface EquipmentPaletteInput {
+  name: string;
+  slot?: number;
+  tier?: number;
+  rarity?: string;
+  set?: string;
+  affixes?: readonly string[];
+}
+
+/** Deterministic 32-bit FNV-1a hash: the same text always yields the same number. */
+function stableHash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/** RGB integer -> [hue 0..360, saturation 0..1, lightness 0..1]. */
+function rgbToHsl(color: number): [number, number, number] {
+  const r = ((color >> 16) & 0xff) / 255;
+  const g = ((color >> 8) & 0xff) / 255;
+  const b = (color & 0xff) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h: number;
+  if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+  else if (max === g) h = (b - r) / d + 2;
+  else h = (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+
+/** HSL -> RGB integer, keeping the result inside the sRGB cube. */
+function hslToRgb(hue: number, sat: number, light: number): number {
+  const h = ((hue % 360) + 360) % 360 / 360;
+  if (sat === 0) {
+    const v = Math.round(light * 255);
+    return (v << 16) | (v << 8) | v;
+  }
+  const q = light < 0.5 ? light * (1 + sat) : light + sat - light * sat;
+  const p = 2 * light - q;
+  const channel = (t: number): number => {
+    let n = t;
+    if (n < 0) n += 1;
+    if (n > 1) n -= 1;
+    if (n < 1 / 6) return p + (q - p) * 6 * n;
+    if (n < 1 / 2) return q;
+    if (n < 2 / 3) return p + (q - p) * (2 / 3 - n) * 6;
+    return p;
+  };
+  const r = Math.round(channel(h + 1 / 3) * 255);
+  const g = Math.round(channel(h) * 255);
+  const b = Math.round(channel(h - 1 / 3) * 255);
+  return (r << 16) | (g << 8) | b;
+}
+
+/**
+ * Stable per-item armour colour. The item's identity (name, slot, rarity, set, affixes) is
+ * hashed once, so the same piece always paints the same tint across reloads and saves — no RNG.
+ * Hue is nudged ±30° around the tier's base tint and saturation/lightness are clamped to a
+ * muted range, so a piece still reads as its tier (steel, bronze, gilded, astral) while two
+ * pieces of the same tier stay distinguishable. Returns undefined when nothing is worn, which
+ * lets the caller fall back to the tier tint.
+ */
+export function equipmentArmourTint(item?: EquipmentPaletteInput | null, tier = 0): number | undefined {
+  if (!item) return undefined;
+  const t = Math.max(0, Math.min(HERO_ARMOUR_TINTS.length - 1, Math.floor(tier) || 0));
+  const [baseHue, baseSat, baseLight] = rgbToHsl(HERO_ARMOUR_TINTS[t]!);
+  const key = [
+    item.name,
+    item.slot ?? '',
+    item.rarity ?? '',
+    item.set ?? '',
+    (item.affixes ?? []).join(','),
+  ].join('|').toLowerCase();
+  const h = stableHash(key);
+  const hue = baseHue + ((h % 61) - 30);
+  // Independent bit slices keep hue and material variation from moving together.
+  const sat = Math.min(0.5, Math.max(0.2, baseSat + (((h >>> 8) % 17) - 8) / 100));
+  const light = Math.min(0.62, Math.max(0.34, baseLight + (((h >>> 16) % 13) - 6) / 100));
+  return hslToRgb(hue, sat, light);
+}
 export const HEROIC_UNIT_SCALE = 1.35;
 /** Hero body art per class index (0 warrior, 1 mage, 2 archer, 3 necromancer).
  *  The warrior uses the pre-rendered 3D turnaround produced by tools/render-sprites.py;
@@ -420,6 +506,7 @@ export class UnitSprite extends Container {
     statusTint = 0,
     isHero = false,
     weaponType: HeroWeaponVisual = 'sword',
+    armourItemTint = 0,
   ): void {
     this.weaponType = weaponType;
     this.armorTier = armour;
@@ -457,7 +544,7 @@ export class UnitSprite extends Container {
     }
 
     const effectiveTint = this.bossDef && statusTint === 0 ? this.bossDef.auraTint : statusTint;
-    const pk = `${team}:${armour}:${level}:${stone}:${effectiveTint}:${isHeroUnit}:${weaponType}`;
+    const pk = `${team}:${armour}:${level}:${stone}:${effectiveTint}:${isHeroUnit}:${weaponType}:${armourItemTint}`;
     if (pk !== this.paletteKey) {
       if (stone) {
         this.layers.forEach((l) => { l.tint = 0x8a8a8a; });
@@ -469,8 +556,8 @@ export class UnitSprite extends Container {
         this.layers[0].tint = 0xffffff;
         // layer 1: deep heraldic midnight navy mantle & crest
         this.layers[1].tint = 0x1e40af;
-        // layer 2: authentic shaded steel plate / armor tier (DO NOT use pure white 0xe8f0fc)
-        this.layers[2].tint = HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armour))] ?? 0x71797e;
+        // layer 2: the worn item's stable colour, or the tier tint when nothing is equipped
+        this.layers[2].tint = armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armour))] ?? 0x71797e);
         // layer 3: antique burnished gold accents, lion crest & pommel
         this.layers[3].tint = weaponType === 'staff' ? 0x67e8f9 : weaponType === 'bow' ? 0xa3e635 : 0xf59e0b;
       } else {
