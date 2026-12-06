@@ -1,6 +1,7 @@
 import type { MapDoc, ZoneExitDef } from "./mapdoc";
 import {
   actOf,
+  nodeForZone,
   nodeOf,
   townNodeForAct,
   type Campaign,
@@ -26,6 +27,13 @@ export function ensureConnectedWorldExits(
 
   try {
     const currentNode = nodeOf(campaign, campaignId);
+
+    // A stitched act world already authors the roads as zone doors on one page. The
+    // synthetic edge exits below would land outside every zone (m02 spans x 188..350
+    // of an 844-wide map), so the hero could never walk to them. Use the doors.
+    const doorExits = stitchedDoorExits(doc, campaign, actOf(currentNode));
+    if (doorExits.length > 0) return doorExits;
+
     const act = actOf(currentNode);
     const townNode = townNodeForAct(campaign, act);
     const w = doc.w;
@@ -85,6 +93,42 @@ export function ensureConnectedWorldExits(
   }
 
   return exits;
+}
+
+/**
+ * Roads of a stitched act world: every authored zone door becomes an exit at its own
+ * tile, targeting the neighbouring zone's campaign node. Arrival is the reciprocal door
+ * (the hero stands where the road meets the next zone); `main.ts` keeps exits asleep
+ * until the hero steps off that arrival tile, so walking through does not bounce back.
+ */
+function stitchedDoorExits(
+  doc: MapDoc,
+  campaign: Campaign,
+  act: 1 | 2 | 3 | 4,
+): ZoneExitDef[] {
+  const zones = doc.zones ?? [];
+  if (!zones.some((zone) => (zone.doors?.length ?? 0) > 0)) return [];
+  const byId = new Map(zones.map((zone) => [zone.id, zone]));
+  const town = townNodeForAct(campaign, act);
+  const out: ZoneExitDef[] = [];
+  for (const zone of zones) {
+    for (const door of zone.doors ?? []) {
+      const target = byId.get(door.to);
+      if (!target) continue;
+      const node = target.group === 0 ? town : nodeForZone(campaign, target.id);
+      const back = (target.doors ?? []).find((d) => d.to === zone.id);
+      out.push({
+        x: door.x,
+        y: door.y,
+        targetMap: node?.id ?? door.to,
+        targetX: back ? back.x : target.x + Math.floor(target.w / 2),
+        targetY: back ? back.y : target.y + Math.floor(target.h / 2),
+        label: `Road to ${target.name ?? door.to}`,
+        kind: "road",
+      });
+    }
+  }
+  return out;
 }
 
 export interface WorldWaypointOption {

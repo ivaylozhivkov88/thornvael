@@ -5123,6 +5123,13 @@ function advanceStep(): void {
       loadedMission.doc.exits ??
       ensureConnectedWorldExits(loadedMission.doc, campaign, campaignId);
     if (allExits.length > 0) {
+      const heroId = sim.hero.id;
+      if (!exitArmed && exitArmAt) {
+        const dx = sim.x[heroId] / FP - exitArmAt.x;
+        const dy = sim.y[heroId] / FP - exitArmAt.y;
+        if (Math.hypot(dx, dy) > 3) exitArmed = true;
+      }
+      if (!exitArmed) return;
       const exit = checkZoneExitTouch(sim, allExits);
       if (exit) {
         void transitionToZone(exit);
@@ -5431,6 +5438,14 @@ function clearedWorldNodes(zonesWithFoes: readonly string[]): string[] {
 
 let zoneSeeded = false;
 const announcedZones = new Set<string>();
+
+/**
+ * Zone exits stay asleep until the hero steps off the tile they arrived on. A door
+ * arrival is the reciprocal door of the next zone, so an armed exit there would send
+ * the hero straight back (bounce loop).
+ */
+let exitArmed = true;
+let exitArmAt: { x: number; y: number } | null = null;
 
 /** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
 function syncClearedZones(): void {
@@ -6274,6 +6289,10 @@ function startHero(): void {
       const hid = sim.hero?.id ?? 0;
       sim.x[hid] = sim.tx[hid] = sim.cb.px[hid] = (spawn.x + 0.5) * FP;
       sim.y[hid] = sim.ty[hid] = sim.cb.py[hid] = (spawn.y + 0.5) * FP;
+      // Arriving on a road tile is not walking through it: keep exits asleep until
+      // the hero steps clear, or a door-arrival would bounce straight back.
+      exitArmed = false;
+      exitArmAt = { x: spawn.x + 0.5, y: spawn.y + 0.5 };
       let placed = 0;
       for (let u = 0; u < sim.count; u++) {
         if (
