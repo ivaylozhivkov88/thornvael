@@ -354,3 +354,30 @@ plays require (a) the node's briefing pages to be dismissed (driver does now),
 (c) are unverified live for m03…m11 - only m01 has been walked - and that is
 what the 120-minute run exists to find out.
 
+
+## 6j. Economy: gear, equipping and point spending (2026-12-06)
+
+The driver used to buy only Healing Draughts. It now buys real gear, wears it
+and spends every level's points, through the same orders the Hero screen sends
+(hero stat, hero class_skill, hero rank, hero equip).
+
+- src/playtest/shopper.ts - one itemScore (average damage + defence +
+  absorption + resistances + hp/10 + mana/10 + attributes) used for both worn
+  gear and shelf stock, the 8%-and-150-gold rule (chooseGearUpgrade), the
+  class-attribute map and chooseClassSkill. Unit-tested in
+  	ests/playtest-shopper.test.ts.
+- Bridge: snapshot.hero now carries statPoints, skillPoints, quipped`n  and classSkills; gear shelf entries carry qSlot and score; new actions
+  spendStat, ankClassSkill, ankSpell, quipItem with matching
+  capabilities.
+- Driver: the town trip sells junk, then buys one affordable upgrade per slot
+  and equips it at once, then the draughts. Stat points go to Body (warrior),
+  Agility (archer) or Mind (mage/necromancer); skill points go to the class
+  tree, then to spell ranks. A gear trip back to town is planned when the last
+  town shelf had an affordable upgrade, at least one zone has been finished
+  since, and no foe is within 12 tiles - never mid-fight.
+
+Open design point (owner, 2026-12-06): only Act I quest 1 (the m01 cave) is
+meant to require clearing every enemy; the zone-clear rule elsewhere should not
+need a full sweep. The per-zone time cap is therefore unchanged (not raised)
+until the owner decides how clearing will be counted.
+

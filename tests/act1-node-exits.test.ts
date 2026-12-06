@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { nodeForZone, parseCampaign } from '../src/campaign';
-import { ensureConnectedWorldExits, townNodeForAct } from '../src/connected-world';
+import { ensureConnectedWorldExits } from '../src/connected-world';
 import { loadDoc } from '../src/mapdoc';
 
 /**
@@ -28,11 +28,12 @@ describe('Act I node-to-node doors', () => {
   });
 
   it('every mission node has a door to the next node', () => {
-    const act1 = [...nodes.values()].filter((node) => (node.act ?? 1) === 1 && node.kind === 'mission');
+    // Nodes are authored in play order; `order` is not part of CampaignNode.
+    const act1 = campaign.nodes.filter((node) => (node.act ?? 1) === 1 && node.kind === 'mission');
     const problems: string[] = [];
-    for (const node of act1) {
-      const next = act1.find((candidate) => candidate.order === node.order + 1);
-      if (!next) continue;
+    for (let i = 0; i < act1.length - 1; i++) {
+      const node = act1[i];
+      const next = act1[i + 1];
       const out = ensureConnectedWorldExits(world, campaign, node.id).filter((exit) => exit.targetMap === next.id);
       if (out.length === 0) problems.push(`${node.id} has no door to ${next.id}`);
     }

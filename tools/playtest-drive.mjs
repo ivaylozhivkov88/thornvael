@@ -430,7 +430,19 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
 async function dismissBriefing(page) {
   const overlay = page.locator('.gothic-dialogue-overlay:visible').first();
   if (!(await overlay.count().catch(() => 0))) return false;
-  if (await overlay.locator('button.commander-choice-btn:visible').count().catch(() => 0)) return false;
+  // A mission briefing can carry a tactical stance - three numbered choices on
+  // the same overlay as the "Begin the mission" button. The old rule refused
+  // every overlay with choices, on the theory that choices belong to the quest
+  // panel; the quest panel is `[data-testid="town-panel"]` and never uses this
+  // overlay, so refusing meant the 120-minute run sat on Warden Hale's briefing
+  // until the blind counter called the page dead. Take option one, which is a
+  // legal player decision (the briefing itself reports `WAR LOGIC - MEDIUM:
+  // SUCCESS`), and let the loop advance the rest.
+  const choice = overlay.locator('button.commander-choice-btn:visible').first();
+  if (await choice.count().catch(() => 0)) {
+    await choice.click({ timeout: 1500 }).catch(() => {});
+    return true;
+  }
   const next = overlay.locator('button.gothic-continue-btn:visible').first();
   if (!(await next.count().catch(() => 0))) return false;
   // One click finishes the typewriter, the next turns the page; the caller
@@ -577,14 +589,120 @@ async function closeTownPanelOrFail(page, log, purpose) {
 }
 
 /**
+ * Best affordable gear upgrade on the shelf, mirroring
+ * `src/playtest/shopper.ts` (the bridge sends the scores, both sides use the
+ * same 8 % rule and the same 150-gold reserve).
+ */
+function chooseGearUpgrade(shop, equipped, gold, reserve = 150, minGain = 0.08) {
+  if (!Array.isArray(shop) || !Array.isArray(equipped)) return null;
+  const worn = new Map(equipped.map((piece) => [piece.slot, Number(piece.score) || 0]));
+  let best = null;
+  for (const entry of shop) {
+    if (!entry || entry.kind !== 'gear') continue;
+    const eqSlot = entry.eqSlot;
+    if (!Number.isInteger(eqSlot) || eqSlot < 0) continue;
+    const score = Number(entry.score) || 0;
+    if (score <= 0) continue;
+    if ((gold ?? 0) - entry.price < reserve) continue;
+    const current = worn.get(eqSlot) ?? 0;
+    if (current > 0 && score < current * (1 + minGain)) continue;
+    if (score <= current) continue;
+    const gain = current > 0 ? score / current - 1 : Number.POSITIVE_INFINITY;
+    if (!best || score - current > best.score - (worn.get(best.eqSlot) ?? 0)) {
+      best = { ...entry, eqSlot, score, gain };
+    }
+  }
+  return best;
+}
+
+/** Attribute for the unspent points: Body (warrior), Agility (archer), Mind (casters). */
+function statAttrForClass(cls) {
+  if (cls === 2) return 1;
+  if (cls === 1 || cls === 3) return 2;
+  return 0;
+}
+
+/**
+ * Spend unspent attribute and class-skill points through the bridge (the same
+ * `hero stat` / `hero class_skill` orders the Hero screen sends). Stat points
+ * go to the class's main attribute; skill points go to the class tree, and to a
+ * known spell's rank once the tree has nothing left to buy.
+ */
+async function spendHeroPoints(page, hero, caps, stats, log) {
+  if (!hero) return;
+  if (caps.stats && (hero.statPoints ?? 0) > 0) {
+    const attr = statAttrForClass(hero.cls);
+    const budget = Math.min(hero.statPoints ?? 0, 10);
+    let spent = 0;
+    for (let i = 0; i < budget; i++) {
+      const result = await action(page, 'spendStat', [attr]);
+      if (!result?.ok) break;
+      spent += 1;
+    }
+    if (spent > 0) {
+      stats.statSpent += spent;
+      log(`  ✦ spent ${spent} stat point(s) on ${['Body', 'Agility', 'Mind', 'Spirit'][attr]}`);
+      await event(page, 'stat_spend', {
+        zone: undefined,
+        value: spent,
+        detail: `${['Body', 'Agility', 'Mind', 'Spirit'][attr]} +${spent}`,
+      });
+    }
+  }
+  if (caps.skillTree && (hero.skillPoints ?? 0) > 0) {
+    const options = (hero.classSkills?.options ?? []).filter((option) => option.canRank);
+    options.sort((a, b) => {
+      if ((b.rank ?? 0) !== (a.rank ?? 0)) return (b.rank ?? 0) - (a.rank ?? 0);
+      return (a.tier ?? 0) - (b.tier ?? 0);
+    });
+    const choice = options[0];
+    if (choice) {
+      const result = await action(page, 'rankClassSkill', [choice.id]);
+      if (result?.ok) {
+        stats.skillSpent += 1;
+        log(`  ✧ ranked class skill ${choice.name ?? choice.id} (rank ${(choice.rank ?? 0) + 1})`);
+        await event(page, 'skill_rank', {
+          zone: undefined,
+          detail: `${choice.name ?? choice.id} rank ${(choice.rank ?? 0) + 1}`,
+        });
+      }
+      return;
+    }
+    const spell = (hero.knownSpells ?? []).find((known) => known.canRank);
+    if (spell) {
+      const result = await action(page, 'rankSpell', [spell.id]);
+      if (result?.ok) {
+        stats.skillSpent += 1;
+        log(`  ✧ ranked spell ${spell.name} (rank ${(spell.rank ?? 0) + 1})`);
+        await event(page, 'skill_rank', {
+          zone: undefined,
+          detail: `${spell.name} rank ${(spell.rank ?? 0) + 1}`,
+        });
+      }
+    }
+  }
+}
+
+/**
  * Walk to the shop and open the town panel with the interact bit. The door
  * tile sits next to the town blacksmith, and interact prefers people over
  * buildings, so the panel is opened from the road north of the shop where no
- * NPC is within talk reach. Returns how many draughts the hero actually gained.
+ * NPC is within talk reach. Sells junk, buys one affordable gear upgrade per
+ * slot (and equips it at once), then the healing draughts. Returns what the
+ * purse and the pack actually changed by.
  */
-async function restock(page, log, sellSlots = []) {
+async function restock(page, log, sellSlots = [], buyDraughts = true) {
   const before = await readSnapshot(page);
-  const empty = { gained: 0, spent: 0, sold: 0, soldGold: 0, softlock: false };
+  const empty = {
+    gained: 0,
+    spent: 0,
+    sold: 0,
+    soldGold: 0,
+    softlock: false,
+    gearBought: [],
+    gearEquipped: [],
+    gearSpent: 0,
+  };
   if (!before?.hero || (before.hero.gold ?? 0) < 40) return empty;
   const goldBefore = before.hero.gold ?? 0;
   const potionsBefore = before.hero.potions ?? 0;
@@ -619,31 +737,62 @@ async function restock(page, log, sellSlots = []) {
     }
   }
 
-  const draught = panel.getByRole('button', { name: /healing draught/i }).first();
-  let picked = 0;
+  // Gear next: one real upgrade per slot, bought and worn immediately so the
+  // next fight uses it. The comparison is the bridge's own score, not a guess.
+  const gearBought = [];
+  const gearEquipped = [];
+  let gearSpent = 0;
   for (let i = 0; i < 4; i++) {
-    if ((await draught.count()) === 0) break;
-    if (!(await click(page, draught, 1500))) break;
-    picked += 1;
-    await sleep(150);
+    const shelf = await readSnapshot(page);
+    if (!shelf?.hero || !Array.isArray(shelf.hero.equipped) || !Array.isArray(shelf.shop)) break;
+    const pick = chooseGearUpgrade(shelf.shop, shelf.hero.equipped, shelf.hero.gold ?? 0);
+    if (!pick) break;
+    const bought = await action(page, 'buyItems', [[pick.slot]]);
+    if (!bought?.ok) {
+      log(`  ⚠ gear buy refused: ${pick.slotName} ${pick.name ?? pick.id} (${bought?.reason ?? 'no action'})`);
+      break;
+    }
+    gearBought.push(pick);
+    gearSpent += Number(bought.cost ?? pick.price ?? 0);
+    log(
+      `  ⚔ bought ${pick.slotName}: ${pick.name ?? pick.id} (score ${pick.score.toFixed(1)}, ${
+        Number.isFinite(pick.gain) ? `+${Math.round(pick.gain * 100)}%` : 'empty slot'
+      }) for ${bought.cost ?? pick.price} gold`,
+    );
+    await sleep(400);
+    const worn = await action(page, 'equipItem', [pick.id]);
+    if (worn?.ok) gearEquipped.push(pick);
+    else log(`  ⚠ equip refused: ${pick.name ?? pick.id} (${worn?.reason ?? 'no action'})`);
+    await sleep(350);
   }
-  if (picked === 0) {
-    const closed = await closeTownPanelOrFail(page, log, 'shop panel');
-    return { gained: 0, spent: 0, sold, soldGold, softlock: !closed };
+
+  let picked = 0;
+  if (buyDraughts) {
+    const draught = panel.getByRole('button', { name: /healing draught/i }).first();
+    for (let i = 0; i < 4; i++) {
+      if ((await draught.count()) === 0) break;
+      if (!(await click(page, draught, 1500))) break;
+      picked += 1;
+      await sleep(150);
+    }
+    if (picked > 0) {
+      await click(page, panel.getByRole('button', { name: /confirm deal/i }), 2000);
+      await sleep(400);
+    }
   }
-  const dealt = await click(page, panel.getByRole('button', { name: /confirm deal/i }), 2000);
-  await sleep(400);
   const closed = await closeTownPanelOrFail(page, log, 'shop panel');
-  if (!closed) return { gained: 0, spent: 0, sold, soldGold, softlock: true };
+  if (!closed) return { ...empty, sold, soldGold, gearBought, gearEquipped, gearSpent, softlock: true };
   await sleep(400);
 
   const after = await readSnapshot(page);
   const gained = Math.max(0, (after?.hero?.potions ?? potionsBefore) - potionsBefore);
   const spent = Math.max(0, goldBefore - (after?.hero?.gold ?? goldBefore));
-  if (gained > 0 || spent > 0) {
-    log(`  🧪 shop: +${gained} draught(s), -${spent} gold (deal ${dealt ? 'ok' : 'failed'})`);
+  if (gained > 0 || spent > 0 || gearBought.length > 0) {
+    log(
+      `  🧪 shop: +${gained} draught(s), ${gearBought.length} gear bought / ${gearEquipped.length} worn, -${spent} gold`,
+    );
   }
-  return { gained, spent, sold, soldGold };
+  return { gained, spent, sold, soldGold, gearBought, gearEquipped, gearSpent };
 }
 
 async function act(page, keys) {
@@ -857,6 +1006,11 @@ async function main() {
     restocks: 0,
     shopBuys: 0,
     shopSells: 0,
+    gearBought: 0,
+    gearEquipped: 0,
+    gearSpent: 0,
+    statSpent: 0,
+    skillSpent: 0,
     mercsHired: 0,
     skillUses: 0,
     spellsCast: 0,
@@ -959,6 +1113,12 @@ async function main() {
   let drinkAt = 0;
   let lastShopAt = 0;
   let shopDisabledUntil = 0;
+  /** Zones finished since the last town shopping trip (gear trips wait for one). */
+  let zonesSinceShop = 0;
+  let lastGearTripAt = 0;
+  /** Last shelf seen in town, so an upgrade need is known while out fighting. */
+  let townGearShelf = [];
+  let nextPointSpend = 0;
   let supplyTrip = false;
   let lastSkillAt = 0;
   let lastSpellAt = 0;
@@ -970,7 +1130,7 @@ async function main() {
   /** Bag key -> failed pickup count; bags that never vanish are abandoned. */
   const bagTries = new Map();
   const skippedBags = new Set();
-  const caps = { skills: false, spells: false, hire: false, buy: false, sell: false };
+  const caps = { skills: false, spells: false, hire: false, buy: false, sell: false, stats: false, skillTree: false, equip: false };
   Object.assign(caps, await readCapabilities(page));
 
   let townJob = null;
@@ -1114,6 +1274,8 @@ async function main() {
   const endAt = Date.now() + args.minutes * 60_000;
   /** Consecutive snapshots with no hero; five end the run instead of hanging. */
   let blindTicks = 0;
+  /** When the page first stopped showing a hero; a minute of that is a hang. */
+  let blindSince = 0;
   // Last-known loop context, so a sample can be taken before an early `continue`
   // (town job, prompt) that used to skip the trace block entirely (run 6, D7).
   const traceCtx = {
@@ -1280,14 +1442,18 @@ async function main() {
       // page; a fresh 844x650 world can take a minute to build. A page that is
       // visibly loading is not dead, so give it the same budget as a real load
       // (run 11 ended on the loading screen after a legal m01 -> town door).
+      // `evaluate` itself throws while the navigation is in flight, which is
+      // the strongest "loading" signal there is; the old code read that failure
+      // as "not loading" and five 700 ms ticks (3.5 s) killed the 120-minute run
+      // 88 seconds in, right after a waypoint.
       const loading = await page
         .evaluate(
           () =>
             document.readyState !== 'complete' ||
             Boolean(document.querySelector('.tv-loading-screen, .loading-screen, #loading-screen')),
         )
-        .catch(() => false);
-      if (loading) {
+        .catch(() => null);
+      if (loading !== false) {
         blindTicks = 0;
         await sleep(1000);
         continue;
@@ -1299,23 +1465,31 @@ async function main() {
         await sleep(600);
         continue;
       }
-      // A page that stops answering must not become an infinite wait: five
-      // dead reads in a row end the run with a recorded reason.
-      blindTicks += 1;
-      if (blindTicks >= 5) {
-        log('  ⚠ the game page stopped answering; ending the run');
+      // A page that answers but never shows a hero must not become an infinite
+      // wait. Time, not tick count: boot and a door reload both cost real
+      // seconds, and the first minute of a run is not a hang.
+      if (!blindSince) blindSince = Date.now();
+      if (Date.now() - blindSince > 90_000) {
+        log(`  ⚠ the game page has shown no hero for ${Math.round((Date.now() - blindSince) / 1000)}s; ending the run`);
         stats.ending = 'page_unresponsive';
         break;
       }
       await sleep(700);
       continue;
     }
+    blindSince = 0;
     blindTicks = 0;
     const now = Date.now();
     noteMission(page.url());
     const hero = snapshot.hero;
     stats.gold = hero.gold ?? stats.gold;
     stats.level = hero.level ?? stats.level;
+
+    // Unspent points are free power: spend them as soon as a level grants one.
+    if (now >= nextPointSpend) {
+      nextPointSpend = now + 3000;
+      await spendHeroPoints(page, hero, caps, stats, log);
+    }
 
     // A zone door reloads the page and lands on the neighbouring campaign node,
     // whose mission briefing blocks input until "Begin the mission" is clicked.
@@ -1393,6 +1567,7 @@ async function main() {
           await shoot(page, 'boss-start');
         } else if (ev.kind === 'zone_clear' && ev.zone) {
           lastProgressAt = now;
+          zonesSinceShop += 1;
           const tag = nodeTag(ev.zone);
           if (tag) {
             // The game only fires this when every zone in the node's group has
@@ -1515,16 +1690,25 @@ async function main() {
       const canBuy = (hero.gold ?? 0) >= 100;
       const wantsDraughts = (hero.potions ?? 0) < 5 && canBuy;
       const emptyBelt = (hero.potions ?? 0) === 0 && canBuy;
+      // Remember the shelf: outside town it is the only way to know whether a
+      // walk home would buy anything, without guessing at item tiers.
+      if (Array.isArray(snapshot.shop)) townGearShelf = snapshot.shop;
+      const gearPick = chooseGearUpgrade(snapshot.shop, hero.equipped, hero.gold ?? 0);
+      const wantsGear = Boolean(gearPick);
       let shopTrip = false;
-      if (wantsDraughts && shops.d < 2.2 && now > shopDisabledUntil && now - lastShopAt > 20_000) {
+      const shopGoal = wantsDraughts || wantsGear;
+      if (shopGoal && shops.d < 2.2 && now > shopDisabledUntil && now - lastShopAt > 20_000) {
         lastShopAt = now;
         const sale = caps.sell && now - lastTradeAt > 30_000 ? chooseSale({ items: snapshot.inventory ?? [] }) : null;
         lastTradeAt = now;
-        const bought = await withTimeout(restock(page, log, sale?.slots ?? []), 45_000, 'restock').catch(() => ({
+        const bought = await withTimeout(restock(page, log, sale?.slots ?? [], wantsDraughts), 60_000, 'restock').catch(() => ({
           gained: 0,
           spent: 0,
           sold: 0,
           soldGold: 0,
+          gearBought: [],
+          gearEquipped: [],
+          gearSpent: 0,
         }));
         stats.restocks += bought.gained ?? 0;
         if (bought.sold > 0) {
@@ -1543,9 +1727,32 @@ async function main() {
             detail: `Healing Draught x${bought.gained} for ${bought.spent} gold`,
           });
         }
-        if (bought.gained > 0) {
+        for (const gear of bought.gearBought ?? []) {
+          stats.gearBought += 1;
+          stats.gearSpent += Number(gear.price ?? 0);
+          await event(page, 'gear_buy', {
+            zone: 'town',
+            value: gear.price ?? 0,
+            detail: `${gear.slotName}: ${gear.name ?? gear.id} (score ${Number(gear.score ?? 0).toFixed(1)}${
+              Number.isFinite(gear.gain) ? `, +${Math.round(gear.gain * 100)}%` : ', empty slot'
+            })`,
+          });
+        }
+        for (const gear of bought.gearEquipped ?? []) {
+          stats.gearEquipped += 1;
+          await event(page, 'gear_equip', {
+            zone: 'town',
+            detail: `${gear.slotName}: ${gear.name ?? gear.id}`,
+          });
+        }
+        const didShop =
+          (bought.gained ?? 0) > 0 || (bought.gearBought?.length ?? 0) > 0 || (bought.sold ?? 0) > 0;
+        if (didShop) {
           supplyTrip = false;
-          await shoot(page, 'restocked');
+          zonesSinceShop = 0;
+          if ((bought.gained ?? 0) > 0 || (bought.gearBought?.length ?? 0) > 0) {
+            await shoot(page, 'restocked');
+          }
         } else {
           // The shelf refused (panel missing, no stock). Retry soon, not in
           // three minutes: a hurt hero with an empty belt depends on it.
@@ -1558,6 +1765,8 @@ async function main() {
           log('  ⛔ ending the run: shop panel softlocked');
           break;
         }
+      } else if (shopGoal && now > shopDisabledUntil) {
+        shopTrip = true;
       }
       // One mercenary is the whole allowance; hire before the town tour so the
       // new sword walks out with the hero instead of idling at the tavern.
@@ -1969,6 +2178,20 @@ async function main() {
       if (questTrip) lastHubTripAt = now;
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
       const outOfPotions = (hero.potions ?? 0) <= 0;
+      // A worthwhile upgrade known from the last town visit pulls the hero back
+      // to the shop, but only once the zone in hand is finished and no foe is
+      // close: shopping is never worth walking away from a fight mid-swing.
+      const nearFoe = (snapshot.enemies ?? []).some((foe) => foe.dist <= 12);
+      const zoneDone =
+        zoneLivingFor === zoneId && zoneLiving !== null && zoneLiving <= 1;
+      const gearWaiting = zonesSinceShop >= 1 && Boolean(chooseGearUpgrade(townGearShelf, hero.equipped, hero.gold ?? 0));
+      const gearTrip =
+        gearWaiting &&
+        zoneDone &&
+        !nearFoe &&
+        !supplyTrip &&
+        now - lastGearTripAt > 120_000;
+      if (gearTrip) lastGearTripAt = now;
       // Refill only when the belt is empty and health is starting to sag; a
       // healthy hero with an empty belt keeps clearing instead of walking home.
       // A nearly-secured zone is worth one more push before the walk to town.
@@ -1983,7 +2206,7 @@ async function main() {
       ) {
         supplyTrip = true;
       }
-      if (hpRatio < 0.2 || supplyTrip || questTrip) {
+      if (hpRatio < 0.2 || supplyTrip || questTrip || gearTrip) {
         const toTown = zoneRoute(zones, zoneId, 'town');
         const hops = toTown ? toTown.length : 0;
         // Six zones of walking home and back is most of a run. When the act has
@@ -2014,9 +2237,15 @@ async function main() {
           if (!retreatTo) retreatTo = { x: hero.x, y: hero.y - 6, label: 'away' };
           ctx = { retreat: true, retreatTo };
         }
-        mode = questTrip ? 'quest' : supplyTrip ? 'supply' : 'retreat';
+        mode = questTrip ? 'quest' : supplyTrip ? 'supply' : gearTrip ? 'gear' : 'retreat';
         target = null;
-        intent = questTrip ? `quest:${zoneId}` : supplyTrip ? 'supply' : `retreat:${zoneId}`;
+        intent = questTrip
+          ? `quest:${zoneId}`
+          : supplyTrip
+            ? 'supply'
+            : gearTrip
+              ? 'gear-upgrade'
+              : `retreat:${zoneId}`;
       }
     }
 
@@ -2391,6 +2620,11 @@ async function main() {
         restocks: stats.restocks,
         shopBuys: stats.shopBuys,
         shopSells: stats.shopSells,
+        gearBought: stats.gearBought,
+        gearEquipped: stats.gearEquipped,
+        gearSpent: stats.gearSpent,
+        statSpent: stats.statSpent,
+        skillSpent: stats.skillSpent,
         mercsHired: stats.mercsHired,
         skillUses: stats.skillUses,
         spellsCast: stats.spellsCast,
@@ -2417,7 +2651,10 @@ async function main() {
   await browser.close();
 
   console.log('');
-  console.log(`Played ${args.minutes} min wall clock.`);
+  // The budget is not the time played: a run can end early on a loss, a hang or
+  // a win, and a report that says "120 min" for an 88-second run misleads.
+  const playedMin = Math.round((Date.now() - stats.startAt) / 6000) / 10;
+  console.log(`Played ${playedMin} min of a ${args.minutes} min budget (${stats.ending ?? 'time'}).`);
   console.log(
     `Zones cleared: ${clearedTags.size}/11 (${[...clearedTags].join(', ') || 'none'}) | visited: ${stats.zonesVisited.size}`,
   );
@@ -2428,6 +2665,9 @@ async function main() {
     `Boss packs awake: ${[...bossGroupsSeen].join(', ') || 'none'} | zone time: ${[...zoneMsByZone]
       .map(([id, ms]) => `${id} ${Math.round(ms / 6000) / 10}min`)
       .join(', ') || 'none'}`,
+  );
+  console.log(
+    `Gear: ${stats.gearBought} bought / ${stats.gearEquipped} worn (${stats.gearSpent} gold) | points: ${stats.statSpent} stat, ${stats.skillSpent} skill`,
   );
   console.log(`Level ${stats.level}, gold ${stats.gold}`);
   console.log(`Wrote ${join(args.out, 'events.json')} and run.json (+${shootIndex} screenshots)`);
