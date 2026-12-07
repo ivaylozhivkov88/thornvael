@@ -24,8 +24,8 @@
  *   shield  content height by class         -> free forearm
  *   offhand content height by class         -> free palm
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { readArt, readJson, placeLayer, placeContentBox, contentBox, bboxW, bboxH, bboxCx, bboxCy, coverage, paintedAt, ALPHA, DOLL_DIR, frameOf, toCanvas } from './doll-geom.mjs';
+import { writeFileSync, existsSync } from 'node:fs';
+import { readArt, readJson, placeLayer, placeContentBox, contentBox, bboxW, bboxH, bboxCx, bboxCy, paintedAt, ALPHA, DOLL_DIR, frameOf, toCanvas } from './doll-geom.mjs';
 import sharp from 'sharp';
 import { join } from 'node:path';
 
@@ -64,19 +64,6 @@ function widestRowIn(a, lo, hi) {
   }
   return { y: by, width: best, span, frac: (by - bb.y0) / bboxH(bb) };
 }
-
-/** Painted span of one row. */
-function rowSpan(a, y) {
-  let x0 = -1, x1 = -1;
-  for (let x = a.bbox.x0; x <= a.bbox.x1; x++) {
-    if (a.alpha[y * a.w + x] < ALPHA) continue;
-    if (x0 < 0) x0 = x;
-    x1 = x;
-  }
-  return x0 < 0 ? null : { x0, x1 };
-}
-
-const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // ---------------------------------------------------------------- slot rules
 
@@ -384,7 +371,6 @@ async function fitBootHalf(a, p, canvas, side, split) {
   const artSide = side === 'left' ? 'right' : 'left';
   const range = artSide === 'left' ? [a.bbox.x0, split - 1] : [split, a.bbox.x1];
   const half = clipBbox(a, range[0], range[1]);
-  const leg = side === 'left' ? p.legs.leftCx : p.legs.rightCx;
   const legW = side === 'left' ? p.legs.leftW : p.legs.rightW;
   const ground = p.feet.bottom + 1;
   // A worn greave spans the wearer's knee to the floor: the height is dictated by the leg,
@@ -649,7 +635,8 @@ const SHIELD_CLASS = [
 ];
 
 function fitShield(a, p, canvas) {
-  const cls = (SHIELD_CLASS.find(([re]) => re.test(a.file)) ?? [, 0.42])[1];
+  const hit = SHIELD_CLASS.find(([re]) => re.test(a.file));
+  const cls = hit ? hit[1] : 0.42;
   const free = p.gripHand === 'left' ? p.handR : p.handL;
   const sign = p.gripHand === 'left' ? 1 : -1;
   const s = (cls * p.figure.h) / bboxH(a.bbox);
