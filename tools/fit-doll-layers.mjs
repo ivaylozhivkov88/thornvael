@@ -45,7 +45,7 @@ const MAGE_BODIES = new Set(['mage-m', 'mage-f']);
 /** Set when a derived art descriptor is added and src/doll-fit-art.json needs rewriting. */
 let artDirty = false;
 /** Layer file -> the authored source file it was derived from. */
-const baseArt = (f) => f.replace(/--(upright(-left)?|flip|torso)\.png$/, '.png');
+const baseArt = (f) => f.replace(/(--(upright(-left)?|flip|torso|chest|sleeve-[lr]|fit))+\.png$/, '.png');
 
 /** Widest painted row inside a vertical slice of a layer's own bbox, plus its width. */
 function widestRowIn(a, lo, hi) {
@@ -67,146 +67,400 @@ function widestRowIn(a, lo, hi) {
 
 // ---------------------------------------------------------------- slot rules
 
-function fitArmor(a, p, canvas, body) {
-  // The cuirass is painted with its sleeves spread wider than the base's arms, so matching
-  // the art's widest row (the sleeve cuffs) to the shoulder line shrinks the breastplate to
-  // a collar. Instead the art is matched by height: the collar row sits at the neck base and
-  // the skirt hem at the hips, which keeps the breastplate over the chest and belt and lets
-  // the painted sleeves lie on the upper arms.
-  // Mage collars are tall; a collar whose top row lands on the chin counts as covering the
-  // face, so on those bodies the cuirass is dropped a few pixels further below the neck base.
+/** The frame every armour piece is fitted in: the collar row under the chin, the hem at the
+ * hips. The trim and both sleeve bakes share it so the pieces stay in register. */
+function armorFrame(a, p, body) {
   const top = p.head.bottom + (MAGE_BODIES.has(body) ? 8 : 3);
-  const s = ((p.torso.hipY + 0.04 * p.figure.h) - top) / bboxH(a.bbox);
-  const P = { x: bboxCx(a.bbox), y: a.bbox.y0 };
-  const Q = { x: p.torso.centerX, y: top };
-  return placeLayer({ art: a, P, Q, sx: s, sy: s, rot: 0, canvas });
+  const s = ((p.torso.hipY + 0.04 * p.figure.h) - top) / Math.max(1, bboxH(a.bbox));
+  return { s, top, P: { x: bboxCx(a.bbox), y: a.bbox.y0 }, Q: { x: p.torso.centerX, y: top } };
 }
 
-/** The armor art is a display dummy with the sleeves held out, so on every body (the mage
- * figures stand with their arms out and the warriors stand with their arms down) the painted
- * sleeves hang beside the figure instead of on it. Rather than scale the breastplate down to
- * the sleeve cuffs, the painted arms are erased: in the band between the shoulder line and the
- * hip - exactly where the dummy's sleeves hang - only the run of paint around the torso's
- * centre line (and pieces chained to it across a hairline gap) is kept, and the torso column
- * outside the shoulder width is feathered away. Pauldrons sit above the shoulder line and the
- * skirt below the hip, so both survive untouched. The per-row run test also catches the thin
- * sleeve slivers left by a straight column cut, and a final pass drops any fragment too small
- * to be part of the garment (the severed arcs that used to float beside the hips).
- * Returns null when there is nothing to cut. */
-function trimArmorSides(a, p, body) {
-  const b = a.bbox;
-  const top = p.head.bottom + (MAGE_BODIES.has(body) ? 8 : 3);
-  const s = ((p.torso.hipY + 0.04 * p.figure.h) - top) / bboxH(b);
-  const P = { x: bboxCx(b), y: b.y0 };
-  const toCanvasX = (x) => p.torso.centerX + (x - P.x) * s;
-  const toCanvasY = (y) => top + (y - P.y) * s;
-  const half = 0.55 * p.torso.shoulderWidth;
-  const feather = 2.5;
-  const gapMax = 5;
-  const cx = bboxCx(b);
-  const alpha = new Uint8Array(a.alpha);
-  let removed = 0;
-  for (let y = b.y0; y <= b.y1; y++) {
-    const cy = toCanvasY(y);
-    if (cy < p.torso.shoulderY - 6 || cy > p.torso.hipY) continue;
-    const runs = [];
-    let start = -1;
-    for (let x = b.x0; x <= b.x1; x++) {
-      const on = alpha[y * a.w + x] >= ALPHA;
-      if (on && start < 0) start = x;
-      if (!on && start >= 0) { runs.push([start, x - 1]); start = -1; }
-    }
-    if (start >= 0) runs.push([start, b.x1]);
-    if (!runs.length) continue;
-    // The torso is the run under the centre line; anything within a few pixels of it is still
-    // body (trim, buckle), while the sleeve pieces sit beyond a visible gap.
-    const keep = new Set(runs.filter((r) => r[0] - gapMax <= cx && cx <= r[1] + gapMax));
-    if (!keep.size) {
-      for (let x = b.x0; x <= b.x1; x++) {
-        const q = y * a.w + x;
-        if (alpha[q]) { alpha[q] = 0; removed++; }
-      }
-      continue;
-    }
-    const gap = (r, q) => Math.max(0, q[0] - r[1] - 1, r[0] - q[1] - 1);
-    for (let grew = true; grew;) {
-      grew = false;
-      for (const r of runs) {
-        if (keep.has(r)) continue;
-        for (const k of keep) if (gap(r, k) <= gapMax) { keep.add(r); grew = true; break; }
-      }
-    }
-    for (const r of runs) {
-      for (let x = r[0]; x <= r[1]; x++) {
-        const q = y * a.w + x;
-        if (!alpha[q]) continue;
-        if (!keep.has(r)) { alpha[q] = 0; removed++; continue; }
-        const d = Math.abs(toCanvasX(x) - p.torso.centerX);
-        if (d <= half) continue;
-        const f = Math.max(0, 1 - (d - half) / feather);
-        if (f <= 0) { alpha[q] = 0; removed++; } else alpha[q] = Math.round(alpha[q] * f);
-      }
-    }
-  }
-  if (!removed) return null;
-  // A row cut can still leave a severed arc inside the band (the run was joined to the torso
-  // on one row and cut free on the next). Keep only pieces of garment size; leaf-sized debris
-  // is floating art, not cloth.
-  let total = 0;
-  for (let i = 0; i < alpha.length; i++) if (alpha[i] >= ALPHA) total++;
-  const floor = Math.max(12, 0.01 * total);
-  const seen = new Uint8Array(alpha.length);
-  for (let y = b.y0; y <= b.y1; y++) {
-    for (let x = b.x0; x <= b.x1; x++) {
-      const q0 = y * a.w + x;
-      if (seen[q0] || alpha[q0] < ALPHA) continue;
-      const st = [q0];
-      const cells = [];
-      seen[q0] = 1;
-      while (st.length) {
-        const q = st.pop();
-        cells.push(q);
-        const qx = q % a.w, qy = (q / a.w) | 0;
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            const nx = qx + dx, ny = qy + dy;
-            if (nx < b.x0 || ny < b.y0 || nx > b.x1 || ny > b.y1) continue;
-            const nq = ny * a.w + nx;
-            if (seen[nq] || alpha[nq] < ALPHA) continue;
-            seen[nq] = 1;
-            st.push(nq);
-          }
+/** Whole-painting fallback for an armour with no sleeves to split off. */
+function fitArmor(a, p, canvas, body) {
+  const f = armorFrame(a, p, body);
+  return placeLayer({ art: a, P: f.P, Q: f.Q, sx: f.s, sy: f.s, rot: 0, canvas });
+}
+
+/** Copy one alpha mask into a derived PNG next to its source and read it back. */
+async function derivedArt(source, alpha, name) {
+  const { data, info } = await sharp(join(DOLL_DIR, source)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let p = 0, i = 3; p < alpha.length; p++, i += 4) data[i] = alpha[p];
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).png().toFile(join(DOLL_DIR, name));
+  return readArt(name);
+}
+
+/** Distance from the torso centre line to the arm joint, as a fraction of shoulder width. */
+const SHOULDER_OUT = 0.41;
+
+/** 8-connected components of a boolean/alpha mask, each as a flat list of pixel indices. */
+function componentsOf(mask, w, h) {
+  const seen = new Uint8Array(mask.length);
+  const out = [];
+  for (let i = 0; i < mask.length; i++) {
+    if (seen[i] || !mask[i]) continue;
+    const st = [i];
+    seen[i] = 1;
+    const cells = [];
+    while (st.length) {
+      const q = st.pop();
+      cells.push(q);
+      const qx = q % w, qy = (q / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = qx + dx, ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const j = ny * w + nx;
+          if (seen[j] || !mask[j]) continue;
+          seen[j] = 1;
+          st.push(j);
         }
       }
-      if (cells.length < floor) {
-        for (const q of cells) { alpha[q] = 0; removed++; }
+    }
+    out.push(cells);
+  }
+  return out;
+}
+
+/** Drop painted islands smaller than `floor` pixels: leaf-sized debris beside the garment. */
+function dropDebris(alpha, w, h, floor) {
+  const seen = new Uint8Array(alpha.length);
+  for (let i = 0; i < alpha.length; i++) {
+    if (seen[i] || alpha[i] < ALPHA) continue;
+    const st = [i];
+    const cells = [];
+    seen[i] = 1;
+    while (st.length) {
+      const q = st.pop();
+      cells.push(q);
+      const qx = q % w, qy = (q / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = qx + dx, ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const nq = ny * w + nx;
+          if (seen[nq] || alpha[nq] < ALPHA) continue;
+          seen[nq] = 1;
+          st.push(nq);
+        }
+      }
+    }
+    if (cells.length < floor) for (const q of cells) alpha[q] = 0;
+  }
+  return alpha;
+}
+
+/** Drop islands that are a sliver of the garment: anything smaller than `floor` pixels or than
+ *  `rel` of the largest island. A cut can leave a strap tip or a resampled edge hanging clear
+ *  of the body, and a garment has one main sheet of cloth. */
+function pruneSmall(alpha, w, h, floor, rel) {
+  const mask = new Uint8Array(alpha.length);
+  for (let i = 0; i < alpha.length; i++) if (alpha[i] >= ALPHA) mask[i] = 1;
+  const comps = componentsOf(mask, w, h);
+  let big = 0;
+  for (const c of comps) if (c.length > big) big = c.length;
+  const keep = Math.max(floor, rel * big);
+  for (const c of comps) if (c.length < keep) for (const q of c) alpha[q] = 0;
+  return alpha;
+}
+
+/** Drop painted scraps that hang clear of the cloth by a hairline.
+ *
+ *  Scraps are often joined to the garment by a one-pixel stroke of paint, so they are not islands
+ *  yet - but once the art is scaled down to a figure the hairline goes and the scrap floats. The
+ *  cloth is therefore split by eroding one pixel, and any eroded group that is small is wiped
+ *  together with a two-pixel halo, which takes the hairline with it. */
+function pruneScraps(alpha, w, h, floor, rel) {
+  const strong = new Uint8Array(alpha.length);
+  const on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && alpha[y * w + x] >= ALPHA;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (on(x, y) && on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1)) strong[y * w + x] = 1;
+    }
+  }
+  const comps = componentsOf(strong, w, h);
+  let big = 0;
+  for (const c of comps) if (c.length > big) big = c.length;
+  const keep = Math.max(floor, rel * big);
+  for (const c of comps) {
+    if (c.length >= keep) continue;
+    for (const q of c) {
+      const qx = q % w, qy = (q / w) | 0;
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const nx = qx + dx, ny = qy + dy;
+          if (nx >= 0 && ny >= 0 && nx < w && ny < h) alpha[ny * w + nx] = 0;
+        }
       }
     }
   }
-  return removed ? { alpha, removed } : null;
+  return alpha;
 }
 
-/** Write the sleeve-trimmed armor next to its source as `<name>--torso.png` and return the
- * trimmed art, so the runtime draws exactly what was fitted. Regenerated on every run. */
-async function sleevelessArt(file, p, body) {
-  const source = baseArt(file);
-  const a = await readArt(source);
-  const cut = trimArmorSides(a, p, body);
-  if (!cut) return a;
-  const derived = source.replace(/\.png$/, '--torso.png');
-  const { data, info } = await sharp(join(DOLL_DIR, source)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let p = 0, i = 3; p < cut.alpha.length; p++, i += 4) data[i] = cut.alpha[p];
-  await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).png().toFile(join(DOLL_DIR, derived));
-  const trimmed = await readArt(derived);
-  if (trimmed.bbox.x1 < 0) {
-    // The art was nothing but sleeves: drawing an empty layer hides the item completely.
-    // Keep the source art and let the checker record the item for a person instead.
-    console.warn(`sleeveless: ${source} lost all its paint; keeping the source art`);
-    return a;
+/** Find one painted sleeve as a mask, with the axis it was painted on.
+ *
+ *  The display dummy's arms hang almost straight down with a slight outward tilt, so the
+ *  sleeve is the paint that lies outboard of the chest. The arm's line is taken from the
+ *  principal direction of that outboard paint, then a corridor along it is walked from the
+ *  shoulder to the cuff. The corridor is re-centred on the sleeve's own cloth before the final
+ *  cut, because the flare of a pauldron drags the principal line outboard and a cut made there
+ *  would leave half the sleeve on the chest. The piece above the widest slice (the pauldron)
+ *  stays on the chest.
+ *  Returns null when the painting has no sleeve that reads as its own limb. */
+function paintSleeve(a, side) {
+  const b = a.bbox;
+  const bw = bboxW(b), bh = bboxH(b);
+  const cx = bboxCx(b);
+  const outward = side === 'left' ? -1 : 1;
+  // The arm's paint, outboard of the chest.
+  const band = [];
+  let mxs = 0, mys = 0;
+  for (let y = Math.round(b.y0 + 0.28 * bh); y <= Math.round(b.y0 + 0.62 * bh); y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      if (a.alpha[y * a.w + x] < ALPHA) continue;
+      if ((x - cx) * outward < 0.30 * bw) continue;
+      band.push(x, y);
+      mxs += x;
+      mys += y;
+    }
   }
-  return trimmed;
+  const n = band.length / 2;
+  if (n < 0.01 * bw * bh) return null;
+  const C = { x: mxs / n, y: mys / n };
+  let sxx = 0, sxy = 0, syy = 0;
+  for (let i = 0; i < band.length; i += 2) {
+    const dx = band[i] - C.x, dy = band[i + 1] - C.y;
+    sxx += dx * dx;
+    sxy += dx * dy;
+    syy += dy * dy;
+  }
+  const theta = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+  let u = { x: Math.cos(theta), y: Math.sin(theta) };
+  if (u.y < 0) u = { x: -u.x, y: -u.y };
+  if (u.x * outward < 0) u = { x: -u.x, y: -u.y };
+  const v = { x: -u.y, y: u.x };
+  // The shoulder: the point of that line level with the top of the chest.
+  const A = { x: cx + outward * 0.24 * bw, y: b.y0 + 0.30 * bh };
+  const k = (A.x - C.x) * u.x + (A.y - C.y) * u.y;
+  const S = { x: C.x + u.x * k, y: C.y + u.y * k };
+  const at = (t, dv) => {
+    const x = Math.round(S.x + u.x * t + v.x * dv);
+    const y = Math.round(S.y + u.y * t + v.y * dv);
+    if (x < 0 || y < 0 || x >= a.w || y >= a.h) return false;
+    return a.alpha[y * a.w + x] >= ALPHA;
+  };
+  const span = (range) => {
+    let tFirst = -1, tLast = -1, gap = 0;
+    // A painted arm can be broken by a transparent seam where the plates part (an elbow
+    // showing between a rerebrace and a vambrace), so a short gap is walked through.
+    const gapMax = Math.round(0.045 * bh);
+    for (let t = 0; t <= 0.9 * bh; t++) {
+      let on = false;
+      for (let dv = -range; dv <= range && !on; dv++) on = at(t, dv);
+      if (!on) {
+        if (tFirst < 0) continue;
+        if (++gap > gapMax) break;
+        continue;
+      }
+      gap = 0;
+      if (tFirst < 0) tFirst = t;
+      tLast = t;
+    }
+    return { tFirst, tLast };
+  };
+  const core = Math.max(1, Math.round(0.04 * bw));
+  const { tFirst, tLast } = span(core);
+  if (tFirst < 0 || tLast - tFirst < 0.15 * bh) return null;
+  const tCut = tFirst + 0.30 * (tLast - tFirst);
+  // Centre the corridor on the sleeve's own cloth.
+  const halfV = 0.14 * bw;
+  let vC0 = 0;
+  const corridor = (x, y) => {
+    const px = x - S.x, py = y - S.y;
+    const t = px * u.x + py * u.y;
+    if (t < tCut || t > tLast) return false;
+    return Math.abs(px * v.x + py * v.y - vC0) <= 1.4 * halfV;
+  };
+  let sumV = 0, cnt = 0;
+  for (let t = tCut; t <= tLast; t++) {
+    for (let dv = -halfV; dv <= halfV; dv++) {
+      if (!at(t, dv)) continue;
+      sumV += dv;
+      cnt++;
+    }
+  }
+  vC0 = cnt ? sumV / cnt : 0;
+  // The sleeve is a whole piece of cloth: take every painted pixel joined to it inside the
+  // corridor, so the cut edge lands on the chest's seam instead of leaving a strap behind.
+  const region = new Uint8Array(a.alpha.length);
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      const q = y * a.w + x;
+      if (a.alpha[q] < ALPHA || !corridor(x, y)) continue;
+      region[q] = 1;
+    }
+  }
+  const seedQ = [];
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      const q = y * a.w + x;
+      if (!region[q]) continue;
+      const dv = (x - S.x) * v.x + (y - S.y) * v.y - vC0;
+      if (Math.abs(dv) > halfV) continue;
+      seedQ.push(q);
+    }
+  }
+  const comps = componentsOf(region, a.w, a.h);
+  const mask = new Uint8Array(a.alpha.length);
+  let painted = 0;
+  const seeds = new Set(seedQ);
+  for (const c of comps) {
+    if (!c.some((q) => seeds.has(q))) continue;
+    for (const q of c) mask[q] = a.alpha[q];
+    painted += c.length;
+  }
+  if (painted < 0.015 * bw * bh) return null;
+  const L = tLast - tCut;
+  // A sleeve is a tube of cloth: at least as long along the arm as it is wide. A cuirass with
+  // short pauldrons and no arms of its own only yields a shoulder cap - wider than it is long -
+  // and stretching that cap down the arm is what makes a stiff plate strip. Such a painting
+  // stays one piece.
+  let mnv = Infinity, mxv = -Infinity;
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      if (!mask[y * a.w + x]) continue;
+      const dv = (x - S.x) * v.x + (y - S.y) * v.y;
+      if (dv < mnv) mnv = dv;
+      if (dv > mxv) mxv = dv;
+    }
+  }
+  if (mxv - mnv > 1.35 * L) return null;
+  // A cut can leave a cap-sized piece; a sleeve has to reach down the arm to be worth moving.
+  if (L < 0.14 * bh) return null;
+  const vC = vC0;
+  const P = { x: S.x + u.x * tCut + v.x * vC, y: S.y + u.y * tCut + v.y * vC };
+  return { side, mask, P, u, L };
+}
+/** Bake one painted sleeve into a canvas-resolution PNG that hangs straight down from its
+ * shoulder end, stretched to the body's shoulder-to-wrist length.
+ *
+ *  The armour is painted on a display dummy whose arms are held out and drawn short, so the
+ *  sleeve can neither be dropped in as-is (it would float beside the body) nor uniformly
+ *  scaled (it would be half the body's arm). The sleeve is re-sampled along its own axis: the
+ *  cut edge becomes the top of the image, the painted cuff the bottom, and the pivot is the
+ *  top centre. The layer then only needs a rotation about that pivot. */
+async function bakeSleeve(raw, a, sleeve, p, canvas) {
+  const { side, mask, P, u, L } = sleeve;
+  const v = { x: -u.y, y: u.x };
+  const b = a.bbox;
+  const w = a.w;
+  const outward = side === 'left' ? -1 : 1;
+  const joint = { x: p.torso.centerX + outward * SHOULDER_OUT * p.torso.shoulderWidth, y: p.torso.shoulderY };
+  const hand = side === 'left' ? p.handL : p.handR;
+  const wrist = { x: hand.x, y: hand.wristY };
+  const Lc = Math.hypot(wrist.x - joint.x, wrist.y - joint.y);
+  let maxV = 0;
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      if (!mask[y * w + x]) continue;
+      const dv = (x - P.x) * v.x + (y - P.y) * v.y;
+      if (Math.abs(dv) > maxV) maxV = Math.abs(dv);
+    }
+  }
+  // The cloth is resampled to the body's own arm width - the painting's sleeve is drawn for a
+  // dummy whose arms are thicker than the figure's, and it must not spill over the chest.
+  const W = Math.ceil(1.3 * hand.w) + 2;
+  const vScale = (2 * maxV) / (W - 2);
+  const H = Math.ceil(Lc) + 1;
+  // Along the axis: source pixels per output pixel (the sleeve is stretched to Lc).
+  const aPerPx = L / Lc;
+  const ch = raw.info.channels;
+  const plane = new Uint8Array(W * H * 4);
+  const sample = (x, y, c) => {
+    if (x < b.x0 || y < b.y0 || x > b.x1 || y > b.y1) return 0;
+    return raw.data[(y * w + x) * ch + c];
+  };
+  const alphaAt = (x, y) => (x < 0 || y < 0 || x >= w || y >= a.h ? 0 : mask[y * w + x]);
+  const mix = (p00, p10, p01, p11, fx, fy) => (p00 * (1 - fx) + p10 * fx) * (1 - fy) + (p01 * (1 - fx) + p11 * fx) * fy;
+  for (let oy = 0; oy < H; oy++) {
+    for (let ox = 0; ox < W; ox++) {
+      const da = oy * aPerPx;
+      const dv = (ox - W / 2) * vScale;
+      const sx = P.x + u.x * da + v.x * dv;
+      const sy = P.y + u.y * da + v.y * dv;
+      const x0 = Math.floor(sx), y0 = Math.floor(sy);
+      const fx = sx - x0, fy = sy - y0;
+      // Alpha comes from the mask, so paint outside this sleeve samples as nothing.
+      const alpha = mix(alphaAt(x0, y0), alphaAt(x0 + 1, y0), alphaAt(x0, y0 + 1), alphaAt(x0 + 1, y0 + 1), fx, fy);
+      if (alpha < 8) continue;
+      const o = (oy * W + ox) * 4;
+      for (let c = 0; c < 3; c++) {
+        plane[o + c] = Math.round(mix(sample(x0, y0, c), sample(x0 + 1, y0, c), sample(x0, y0 + 1, c), sample(x0 + 1, y0 + 1, c), fx, fy));
+      }
+      plane[o + 3] = Math.round(alpha);
+    }
+  }
+  // A resampled edge can leave a one-pixel sliver hanging off the sleeve; keep only the cloth.
+  const planeAlpha = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) planeAlpha[i] = plane[i * 4 + 3];
+  pruneSmall(planeAlpha, W, H, 16, 0.02);
+  for (let i = 0; i < W * H; i++) if (!planeAlpha[i]) plane[i * 4 + 3] = 0;
+  // Crop to the painted content; the pivot is the top centre of the uncropped strip.
+  let x0 = W, x1 = -1, y0 = H, y1 = -1;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (plane[(y * W + x) * 4 + 3] < 8) continue;
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+  }
+  if (x1 < 0) return null;
+  const cw = x1 - x0 + 1, chh = y1 - y0 + 1;
+  const cropped = new Uint8Array(cw * chh * 4);
+  for (let y = 0; y < chh; y++) {
+    for (let x = 0; x < cw; x++) {
+      const src = ((y + y0) * W + x + x0) * 4, dst = (y * cw + x) * 4;
+      for (let c = 0; c < 4; c++) cropped[dst + c] = plane[src + c];
+    }
+  }
+  const name = `${baseArt(a.file).replace(/\.png$/, '')}--sleeve-${side[0]}.png`;
+  await sharp(cropped, { raw: { width: cw, height: chh, channels: 4 } }).png().toFile(join(DOLL_DIR, name));
+  const art = await readArt(name);
+  const pivot = { x: W / 2 - x0, y: -y0 };
+  // Positive CSS rotation turns the hanging strip clockwise onto the body's arm line.
+  const rot = Math.atan2(-(wrist.x - joint.x), wrist.y - joint.y) * 180 / Math.PI;
+  return { side, art, box: placeLayer({ art, P: pivot, Q: joint, sx: 1, sy: 1, rot, canvas }) };
 }
 
+/** Split an armour painting into breastplate + two sleeves.
+ *
+ *  Each sleeve is found as the painted limb (paintSleeve) and cut out of the chest alpha, so
+ *  the pauldrons, wing flares and skirt stay with the body while the sleeve follows the arm.
+ *  Written as `<name>--chest.png` and `<name>--sleeve-l/r.png`. Returns null when the painting
+ *  has no arms to split, in which case the whole painting is fitted as one box. */
+async function splitArmor(a, p, canvas, body) {
+  const sleeves = [paintSleeve(a, 'left'), paintSleeve(a, 'right')];
+  if (!sleeves[0] || !sleeves[1]) return null;
+  const chestAlpha = new Uint8Array(a.alpha);
+  for (const s of sleeves) for (let i = 0; i < chestAlpha.length; i++) if (s.mask[i]) chestAlpha[i] = 0;
+  dropDebris(chestAlpha, a.w, a.h, Math.max(24, 0.0008 * bboxW(a.bbox) * bboxH(a.bbox)));
+  pruneSmall(chestAlpha, a.w, a.h, 40, 0.02);
+  pruneScraps(chestAlpha, a.w, a.h, 40, 0.02);
+  const source = baseArt(a.file);
+  const chest = await derivedArt(source, chestAlpha, source.replace(/\.png$/, '--chest.png'));
+  const { data, info } = await sharp(join(DOLL_DIR, source)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const raw = { data, info };
+  const frame = armorFrame(a, p, body);
+  const pieces = [];
+  for (const s of sleeves) {
+    const piece = await bakeSleeve(raw, a, s, p, canvas);
+    if (piece) pieces.push(piece);
+  }
+  if (pieces.length < 2) return null;
+  const chestBox = placeLayer({ art: chest, P: frame.P, Q: frame.Q, sx: frame.s, sy: frame.s, rot: 0, canvas });
+  return { chest: { art: chest, box: chestBox }, pieces };
+}
 
 /** A lantern or censer is painted hanging from a hook just below the shaft's tip, so after the
  * staff is stood upright a bare length of shaft sticks up above it and the lantern reads as a
@@ -528,19 +782,27 @@ function fitHelm(a, p, canvas) {
   const d = art.helm[a.file] ?? { kind: 'full' };
   const head = p.head;
   const kind = HELM_KIND[d.kind] ?? HELM_KIND.full;
-  const s = kind.scale === 'height'
+  const byWidthOrHeight = kind.scale === 'height'
     ? (head.height * kind.mult) / bboxH(a.bbox)
     : (head.width * kind.mult) / bboxW(a.bbox);
+  // A width-matched hat/bucket helm with a square art box would otherwise be scaled up until
+  // it is taller than the head itself (the parapet helm came out 1.6x the head). Cap the
+  // painted height on every kind so no helm can outgrow the skull.
+  const capH = kind.scale === 'height' ? kind.mult : 1.30;
+  const s = Math.min(byWidthOrHeight, (head.height * capH) / bboxH(a.bbox));
   const P = { x: bboxCx(a.bbox), y: a.bbox.y0 };
   const Q = { x: head.centerX, y: head.top + kind.top * head.height };
   return placeLayer({ art: a, P, Q, sx: s, sy: s, rot: 0, canvas });
 }
 
 const WEAPON_FIT = {
-  sword: { len: 0.62, grip: 0.10, angle: 24 },
-  dagger: { len: 0.30, grip: 0.12, angle: 26 },
-  axe: { len: 0.44, grip: 0.14, angle: 28 },
-  mace: { len: 0.44, grip: 0.14, angle: 28 },
+  // `hang: true` means the blade points down from the gripping fist, the way a weapon is
+  // carried at rest: the pivot is the hand and the length is measured hand-to-tip downward.
+  // A hanging two-hander may not exceed the hand-to-ground distance.
+  sword: { len: 0.46, grip: 0.10, angle: 9, hang: true },
+  dagger: { len: 0.26, grip: 0.12, angle: 12, hang: true },
+  axe: { len: 0.36, grip: 0.12, angle: 13, hang: true },
+  mace: { len: 0.34, grip: 0.12, angle: 13, hang: true },
   staff: { len: 0.84, grip: 0.48, angle: 11 },
   spear: { len: 0.84, grip: 0.46, angle: 11 },
   bow: { len: 0.60, grip: 0.50, angle: 7 },
@@ -582,6 +844,7 @@ function fitWeapon(a, p, canvas, body) {
   const grip = tall ? 0.45 : head.grip;
   const P = { x: butt.x + (tip.x - butt.x) * grip, y: butt.y + (tip.y - butt.y) * grip };
   let rot = sign * head.angle - artTilt;
+  if (head.hang) rot = 180 - sign * head.angle - artTilt;
   let sx = targetLen / artLen;
   let sy = sx;
   if (tall) {
@@ -639,13 +902,25 @@ function fitShield(a, p, canvas) {
   const cls = hit ? hit[1] : 0.42;
   const free = p.gripHand === 'left' ? p.handR : p.handL;
   const sign = p.gripHand === 'left' ? 1 : -1;
-  const s = (cls * p.figure.h) / bboxH(a.bbox);
   const big = cls > 0.3;
-  const Q = {
-    x: free.x + sign * (big ? 0.025 : 0.01) * p.figure.w,
-    y: free.y - (big ? 0.09 : 0.0) * p.figure.h,
-  };
-  return placeContentBox({ art: a, rect: { x0: Q.x - bboxW(a.bbox) * s / 2, y0: Q.y - bboxH(a.bbox) * s / 2, x1: Q.x + bboxW(a.bbox) * s / 2, y1: Q.y + bboxH(a.bbox) * s / 2 }, rot: big ? sign * -4 : 0, canvas });
+  const rot = big ? sign * -4 : 0;
+  const y = free.y - (big ? 0.06 : 0) * p.figure.h;
+  // The shield hangs on the forearm: its inner edge overlaps the body side by a hand's width,
+  // the rest is outside the silhouette. Centring it on the hand buried the breastplate.
+  const overlap = Math.max(0.06 * p.figure.w, bboxW(a.bbox) * 0.06);
+  let out = null;
+  let q = null;
+  for (let i = 0; i < 90; i++) {
+    const s = (cls * p.figure.h) / bboxH(a.bbox) * Math.pow(0.985, i);
+    const halfW = (bboxW(a.bbox) * s) / 2;
+    // Slide it out from under the chest, but never so far that it leaves the forearm.
+    const shift = Math.min(halfW * 0.55, 0.34 * p.figure.w);
+    q = { x: free.x + sign * Math.max(shift, overlap), y };
+    out = placeContentBox({ art: a, rect: { x0: q.x - halfW, y0: q.y - (bboxH(a.bbox) * s) / 2, x1: q.x + halfW, y1: q.y + (bboxH(a.bbox) * s) / 2 }, rot, canvas });
+    const b = contentBox(out, a, canvas);
+    if (b.x0 >= 1 && b.x1 <= canvas.w - 1 && b.y0 >= 1 && b.y1 <= canvas.h - 1) break;
+  }
+  return out;
 }
 
 function fitOffhand(a, p, canvas) {
@@ -702,6 +977,9 @@ async function main() {
     const p = anchors[body];
     if (!p) continue;
     const canvas = p.canvas;
+    // Sleeve layers are derived, not authored: drop the previous pass and re-emit only the
+    // armours that split, so a changed painting cannot leave an orphan sleeve behind.
+    for (const key of Object.keys(entries)) if (/^armor-sleeve-[lr]:/.test(key)) delete entries[key];
     for (const [key, layer] of Object.entries(entries)) {
       // Split pair layers are recomputed from their own file, so fitting twice is the same
       // as fitting once (the pair key they came from no longer exists in the table).
@@ -741,11 +1019,41 @@ async function main() {
       // staffs keep their authored art and presentation angle, so any stale derived file from
       // an earlier pass is reset to its source.
       const tall = MAGE_BODIES.has(body) && (kind === 'staff' || kind === 'spear');
-      const weaponFile = rule === 'weapon' ? baseArt(layer.file) : layer.file;
-      const a0 = rule === 'weapon' && tall
+      // Armour is always fitted from its authored painting: the chest/sleeve files in the table
+      // are this tool's own output from the previous run.
+      const weaponFile = rule === 'weapon' || rule === 'armor' ? baseArt(layer.file) : layer.file;
+      const a = rule === 'weapon' && tall
         ? await uprightArt(weaponFile, p.gripHand === 'left')
         : await readArt(weaponFile);
-      const a = rule === 'armor' ? await sleevelessArt(layer.file, p, body) : a0;
+      if (rule === 'armor') {
+        const name = key.slice(key.indexOf(':') + 1);
+        const split = await splitArmor(a, p, canvas, body);
+        if (split) {
+          const chestOverride = manual[`${body}|${key}`];
+          const chestBox = chestOverride?.value && !chestOverride.limit ? { ...split.chest.box, ...chestOverride.value } : split.chest.box;
+          entries[key] = { file: split.chest.art.file, ...chestBox };
+          for (const piece of split.pieces) {
+            const skey = `armor-sleeve-${piece.side[0]}:${name}`;
+            const override = manual[`${body}|${skey}`];
+            entries[skey] = { file: piece.art.file, ...(override?.value && !override.limit ? { ...piece.box, ...override.value } : piece.box) };
+          }
+          fitted += 1 + split.pieces.length;
+          continue;
+        }
+        // An armour with nothing to split off. Its painting can still carry a scrap hanging
+        // clear of the cloth, which would float beside the body once the box is scaled down to
+        // a smaller figure, so the fallback is fitted from a scrap-free copy.
+        const cleanAlpha = new Uint8Array(a.alpha);
+        pruneSmall(cleanAlpha, a.w, a.h, 40, 0.02);
+        pruneScraps(cleanAlpha, a.w, a.h, 40, 0.02);
+        const cleanName = `${baseArt(a.file).replace(/\.png$/, '')}--fit.png`;
+        const cleanArt = await derivedArt(baseArt(a.file), cleanAlpha, cleanName);
+        a.file = cleanArt.file;
+        a.alpha = cleanArt.alpha;
+        a.bbox = cleanArt.bbox;
+        a.w = cleanArt.w;
+        a.h = cleanArt.h;
+      }
       let box = RULES[rule](a, p, canvas, key.split(':')[0], body);
       const override = manual[`${body}|${key}`];
       if (override?.value && !override.limit) box = { ...box, ...override.value };

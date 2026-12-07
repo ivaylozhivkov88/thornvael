@@ -8,12 +8,14 @@ import extraLayersJson from './doll-layers.json';
 export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; z?: number }
 interface DollSet { base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
-const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
+const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f', Record<string, DollLayer>>;
 
 const LAYER_ORDER: Readonly<Record<string, number>> = {
   back: 0,
   boots: 1,
   armor: 2,
+  'armor-sleeve-l': 2,
+  'armor-sleeve-r': 2,
   gloves: 3,
   'gloves-l': 3,
   'gloves-r': 3,
@@ -41,6 +43,8 @@ function withoutBaseShield(layers: Record<string, DollLayer>): Record<string, Do
 
 /** Non-sword warrior weapons are fitted like every other layer and live in doll-layers.json
  * alongside the rest; the runtime only reads that table. */
+/** One painted body per sex. Every class wears the same body and the same fitted equipment -
+ * the class only decides the portrait on the hero screen, as in the game it follows. */
 const SETS: Record<string, DollSet> = {
   'warrior-m': {
     base: 'warrior-m-base.jpg',
@@ -51,36 +55,28 @@ const SETS: Record<string, DollSet> = {
     layers: { ...EXTRA_LAYERS['warrior-f'] },
   },
   'mage-m': {
-    base: 'mage-m-base.jpg',
-    layers: { ...EXTRA_LAYERS['mage-m'] },
+    base: 'warrior-m-base.jpg',
+    layers: { ...EXTRA_LAYERS['warrior-m'] },
   },
   'mage-f': {
-    base: 'mage-f-base.jpg',
-    layers: { ...EXTRA_LAYERS['mage-f'] },
+    base: 'warrior-f-base.jpg',
+    layers: { ...EXTRA_LAYERS['warrior-f'] },
   },
   'archer-m': {
     base: 'warrior-m-base.jpg',
-    baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
-    layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-m']),
   },
   'archer-f': {
     base: 'warrior-f-base.jpg',
-    baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
-    layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-f']),
   },
   'necromancer-m': {
-    base: 'mage-m-base.jpg',
-    baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
-    layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
-    layers: { ...EXTRA_LAYERS['mage-m'] },
+    base: 'warrior-m-base.jpg',
+    layers: { ...EXTRA_LAYERS['warrior-m'] },
   },
   'necromancer-f': {
-    base: 'mage-f-base.jpg',
-    baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
-    layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
-    layers: { ...EXTRA_LAYERS['mage-f'] },
+    base: 'warrior-f-base.jpg',
+    layers: { ...EXTRA_LAYERS['warrior-f'] },
   },
 };
 
@@ -183,7 +179,21 @@ export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; 
       continue;
     }
     const key = lookFor(set, slot, def.tier ?? 1, def.name);
-    if (key) keys.push({ key, tier: def.tier ?? 1, filter: slot > 1 ? materialFilter(def.name) : '', slot });
+    if (key) {
+      const t = def.tier ?? 1;
+      const f = slot > 1 ? materialFilter(def.name) : '';
+      keys.push({ key, tier: t, filter: f, slot });
+      // An armour is painted as a breastplate plus two sleeves, each cut onto the body's own
+      // arm (tools/fit-doll-layers.mjs). The sleeves carry the chest item's name and are drawn
+      // just above it, below the gloves.
+      if (slot === 3 && key.startsWith('armor:')) {
+        const name = key.slice('armor:'.length);
+        for (const side of ['l', 'r']) {
+          const sk = `armor-sleeve-${side}:${name}`;
+          if (set.layers[sk]) keys.push({ key: sk, tier: t, filter: f, slot });
+        }
+      }
+    }
   }
   return buildDoll(set, keys, base);
 }
