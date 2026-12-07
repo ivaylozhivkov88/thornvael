@@ -25499,6 +25499,12 @@
    "license": "own",
    "source": "Own art, upscaled from public/itemicons/whispering-dirk-of-the-fen-strider.png",
    "note": "Painted dagger silhouette used for the dagger fallback category (256px)"
+  },
+  {
+   "path": "public/itemicons/tvitem-canva-dirk.png",
+   "license": "own",
+   "source": "Owner-generated art (Canva Magic Media), background removed and resized to 256px (prompt: .planning/review-act1/CANVA-PROMPTS.md)",
+   "note": "Flint stiletto dagger icon, used for the dagger fallback category and Flint Stiletto"
   }
  ],
  "townart/portrait-necromancer.png": {

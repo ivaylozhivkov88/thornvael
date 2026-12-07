@@ -32,7 +32,7 @@
 import { writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { readArt, readJson, frameOf, toCanvas, contentBox, bboxW, bboxH, paintedAt, ALPHA, DOLL_DIR } from './doll-geom.mjs';
+import { readArt, readJson, frameOf, toCanvas, contentBox, paintedAt, ALPHA, DOLL_DIR } from './doll-geom.mjs';
 
 const VERBOSE = process.argv.includes('--verbose');
 const anchors = readJson('src/doll-anchors.json').bodies;
@@ -286,8 +286,6 @@ function checkLayer(body, figure, key, layer, canvas, a, mask) {  const slot = s
 const results = [];
 const exempt = [];
 for (const [figure, body] of FIGURES) {
-  const p = anchors[body];
-  const canvas = p.canvas;
   for (const [key, layer] of Object.entries(layers[body])) {
     if (!isItem(key)) {
       exempt.push({ figure, key, reason: 'legacy base-set art (hand-authored for its body, kept at its original box)' });

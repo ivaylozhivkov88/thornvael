@@ -8,7 +8,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
-import { RANKS, RANK_LABELS, TRASH_DROP_CHANCE, rankOdds } from './drop-model.mjs';
+import { RANKS, RANK_LABELS, rankOdds } from './drop-model.mjs';
 
 const MF_STEPS = [0, 100, 300, 500];
 const KILLS = 100_000;

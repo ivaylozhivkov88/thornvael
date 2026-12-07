@@ -122,7 +122,6 @@ async function main() {
   const offsets = {};
   const animations = Object.fromEntries(CLIP_ORDER.map((c) => [c, []]));
   const hashes = new Map();
-  let edge = 0;
 
   let row = 0;
   for (const clip of CLIP_ORDER) {
@@ -146,10 +145,8 @@ async function main() {
             color[o + 1] = e.frame.data[s + 1];
             color[o + 2] = e.frame.data[s + 2];
             color[o + 3] = e.frame.data[s + 3];
-            const isEdge = c === 0 || r === 0 || c === cellW - 1 || r === cellH - 1;
             if (e.frame.data[s + 3]) {
-              if (isEdge) edge++;
-              mask[o] = 255; mask[o + 1] = 255; mask[o + 2] = 255; mask[o + 3] = 255;
+                      mask[o] = 255; mask[o + 1] = 255; mask[o + 2] = 255; mask[o + 3] = 255;
             }
           }
         }

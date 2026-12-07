@@ -73,13 +73,6 @@ const windows = missions.map((entry, index) => {
     tag: tagOf(entry.node),
   };
 });
-const bucketOf = (t) => {
-  for (let i = windows.length - 1; i >= 0; i--) {
-    if (t >= windows[i].from) return windows[i];
-  }
-  return null;
-};
-
 const rows = windows.map((window) => {
   const node = nodeForTag(window.tag);
   const inside = events.filter((ev) => Number(ev.t) >= window.from && Number(ev.t) < window.to);

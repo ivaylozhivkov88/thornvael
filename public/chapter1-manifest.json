@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 332426592,
+ "total": 332458487,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -12586,6 +12586,10 @@
   {
    "path": "itemicons/tvitem-boreal-frost-weavers-wand.png",
    "size": 28168
+  },
+  {
+   "path": "itemicons/tvitem-canva-dirk.png",
+   "size": 31895
   },
   {
    "path": "itemicons/tvitem-constellation-loomed-robe.png",

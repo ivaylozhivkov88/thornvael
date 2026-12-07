@@ -23,7 +23,6 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 const DIR = 'public/townart/doll';
-const files = JSON.parse(process.argv.includes('--list') ? '[]' : 'null'); // unused placeholder
 
 const argValue = (flag) => { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; };
 
@@ -164,7 +163,10 @@ const WEAPON_KIND = [
   [/staff|wand|rod|siphon|crozier|focus|beacon|witness|skin|whisper|seal|reed|bough|bough|marl|oak|edict/, 'staff'],
 ];
 
-const matchKind = (name, table, fallback) => (table.find(([re]) => re.test(name)) ?? [, fallback])[1];
+const matchKind = (name, table, fallback) => {
+  const hit = table.find(([re]) => re.test(name));
+  return hit ? hit[1] : fallback;
+};
 
 async function main() {
   const debug = argValue('--debug');

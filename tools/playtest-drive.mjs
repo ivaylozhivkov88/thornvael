@@ -198,14 +198,6 @@ const TOWN_ACCEPT_LIMIT = 4; // accepts per town visit before heading back out
  */
 const WAYPOINTS = Array.isArray(world.waypoints) ? world.waypoints : [];
 const TOWN_WP = WAYPOINTS.find((w) => w.id === 'wp-town') ?? null;
-function waypointInZone(zoneId) {
-  const zone = zones.get(zoneId);
-  if (!zone) return null;
-  return (
-    WAYPOINTS.find((w) => w.x >= zone.x && w.x < zone.x + zone.w && w.y >= zone.y && w.y < zone.y + zone.h) ?? null
-  );
-}
-
 // Static pack coordinates from the shipped map: a walkthrough the player could
 // read. They only decide *where to walk first*; every foe still has to be found
 // and killed with real attacks, and a zone counts as cleared by the game, not
@@ -1416,7 +1408,6 @@ async function main() {
 
   const endAt = Date.now() + args.minutes * 60_000;
   /** Consecutive snapshots with no hero; five end the run instead of hanging. */
-  let blindTicks = 0;
   /** When the page first stopped showing a hero; a minute of that is a hang. */
   let blindSince = 0;
   // Last-known loop context, so a sample can be taken before an early `continue`
@@ -1596,6 +1587,8 @@ async function main() {
       }
     }
   };
+  /** Goal of the previous iteration: the stuck dump names the hole before the new goal is chosen. */
+  let objective = null;
   while (Date.now() < endAt) {
     const snapshot = await readSnapshot(page);
     liveSnap = snapshot;
@@ -1919,7 +1912,7 @@ async function main() {
     modalFrames = 0;
 
     // ----------------------------------------------------------- town actions
-    let objective = null;
+    objective = null;
     let retreatTo = null;
     let target = null;
     let ctx = {};
