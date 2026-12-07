@@ -664,13 +664,26 @@ function fitShield(a, p, canvas) {
   const cls = hit ? hit[1] : 0.42;
   const free = p.gripHand === 'left' ? p.handR : p.handL;
   const sign = p.gripHand === 'left' ? 1 : -1;
-  const s = (cls * p.figure.h) / bboxH(a.bbox);
   const big = cls > 0.3;
-  const Q = {
-    x: free.x + sign * (big ? 0.025 : 0.01) * p.figure.w,
-    y: free.y - (big ? 0.09 : 0.0) * p.figure.h,
-  };
-  return placeContentBox({ art: a, rect: { x0: Q.x - bboxW(a.bbox) * s / 2, y0: Q.y - bboxH(a.bbox) * s / 2, x1: Q.x + bboxW(a.bbox) * s / 2, y1: Q.y + bboxH(a.bbox) * s / 2 }, rot: big ? sign * -4 : 0, canvas });
+  const w = bboxW(a.bbox), h = bboxH(a.bbox);
+  // A shield is carried at the side: its inner edge starts at the chest centre line, so the
+  // breastplate stays visible instead of being hidden behind a board laid across the body.
+  // The width left between that line and the frame caps the scale, and the middle of the
+  // shield is never pushed further from the fist than an arm's reach, so it still reads as
+  // held rather than floating beside the doll.
+  const chest = p.torso.centerX + sign * 0.05 * p.torso.shoulderWidth;
+  const limit = sign > 0 ? canvas.w - 2 : 2;
+  const room = Math.abs(limit - chest) / 1.05; // the 4 degree tilt widens the box
+  const s = Math.min((cls * p.figure.h) / h, room / w);
+  const centre = chest + (sign * w * s) / 2;
+  const y0 = free.y - (big ? 0.09 : 0) * p.figure.h - (h * s) / 2;
+  // Keep the middle of the shield within an arm's reach of the fist (measured radially, the
+  // lift included), so no shield drifts away from the hand that is supposed to hold it.
+  const reach = 0.42 * p.figure.w;
+  const dy = y0 + (h * s) / 2 - free.y;
+  const dx = Math.sqrt(Math.max(0, reach * reach - dy * dy));
+  const cx = sign > 0 ? Math.min(centre, free.x + dx) : Math.max(centre, free.x - dx);
+  return placeContentBox({ art: a, rect: { x0: cx - (w * s) / 2, y0, x1: cx + (w * s) / 2, y1: y0 + h * s }, rot: big ? sign * -4 : 0, canvas });
 }
 
 function fitOffhand(a, p, canvas) {
