@@ -127,8 +127,8 @@ function measure(img) {
   // four bases disagree badly, so the width is taken from the head and only the centre is
   // measured (from the arm's outer edge over the hand band).
   const handW = Math.round(0.42 * headW);
-  const bandLo = Math.round(top + 0.40 * figH);
-  const bandHi = Math.round(top + 0.76 * figH);
+  const bandLo = Math.round(top + 0.50 * figH);
+  const bandHi = Math.round(top + 0.70 * figH);
   // The hip's outer edges: the hand hangs beside them and reaches past them, so walking
   // up from the hips finds the fingertips at the first row that extends beyond them.
   let hipL = w, hipR = -1;
@@ -161,6 +161,23 @@ function measure(img) {
   }
   const handL = hand(-1);
   const handR = hand(1);
+  // Both hands hang at the same height on every base. When one side touches the hip and the
+  // silhouette cannot separate it (the fingertip search then walks down onto the thigh), the
+  // good hand is mirrored about the body's centre instead of keeping a hand at knee height.
+  {
+    const tol = Math.round(0.04 * figH);
+    const mirror = (h, axis) => ({
+      ...h,
+      x: r1(2 * axis - h.x),
+      left: Math.round(2 * axis - h.right),
+      right: Math.round(2 * axis - h.left),
+    });
+    const axis = (handL.x + handR.x) / 2;
+    if (Math.abs(handL.tipY - handR.tipY) > tol) {
+      if (handR.tipY > handL.tipY) Object.assign(handR, mirror(handL, axis));
+      else Object.assign(handL, mirror(handR, axis));
+    }
+  }
 
   // Feet: the lowest band of the silhouette is bare feet (every base is barefoot); its
   // union of runs gives the ground line and the outer span, and splitting the band at the

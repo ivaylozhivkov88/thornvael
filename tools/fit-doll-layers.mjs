@@ -82,6 +82,53 @@ function fitArmor(a, p, canvas, body) {
   return placeLayer({ art: a, P, Q, sx: s, sy: s, rot: 0, canvas });
 }
 
+/** Drop every painted island whose rows do not overlap the garment body's rows. The armour art
+ * is a painted display dummy: the collar can be severed above the garment and the dummy's
+ * trouser legs survive below the hem after the band trim, while the art's own bbox still spans
+ * them - which squashed the breastplate into a belt when the layer was fitted collar to hip.
+ * Mutates `alpha` and returns how many pixels went. */
+function dropOffBody(alpha, a, b) {
+  const seen = new Uint8Array(alpha.length);
+  const parts = [];
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      const q0 = y * a.w + x;
+      if (seen[q0] || alpha[q0] < ALPHA) continue;
+      const st = [q0];
+      const cells = [];
+      seen[q0] = 1;
+      let y0 = y, y1 = y;
+      while (st.length) {
+        const q = st.pop();
+        cells.push(q);
+        const qx = q % a.w, qy = (q / a.w) | 0;
+        if (qy < y0) y0 = qy;
+        if (qy > y1) y1 = qy;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = qx + dx, ny = qy + dy;
+            if (nx < b.x0 || ny < b.y0 || nx > b.x1 || ny > b.y1) continue;
+            const nq = ny * a.w + nx;
+            if (seen[nq] || alpha[nq] < ALPHA) continue;
+            seen[nq] = 1;
+            st.push(nq);
+          }
+        }
+      }
+      parts.push({ cells, y0, y1 });
+    }
+  }
+  if (parts.length < 2) return 0;
+  const main = parts.reduce((m, q) => (q.cells.length > m.cells.length ? q : m), parts[0]);
+  let gone = 0;
+  for (const q of parts) {
+    if (q === main) continue;
+    if (q.y1 >= main.y0 && q.y0 <= main.y1) continue;
+    for (const c of q.cells) { alpha[c] = 0; gone++; }
+  }
+  return gone;
+}
+
 /** The armor art is a display dummy with the sleeves held out, so on every body (the mage
  * figures stand with their arms out and the warriors stand with their arms down) the painted
  * sleeves hang beside the figure instead of on it. Rather than scale the breastplate down to
@@ -148,12 +195,18 @@ function trimArmorSides(a, p, body) {
       }
     }
   }
-  if (!removed) return null;
-  // A row cut can still leave a severed arc inside the band (the run was joined to the torso
-  // on one row and cut free on the next). Keep only pieces of garment size; leaf-sized debris
-  // is floating art, not cloth.
+  // A row cut can leave pieces that no longer belong to the garment: the arc of the collar
+  // above it and, below the hem, the display dummy's own trouser legs, which were painted into
+  // the art and only survive outside the trimmed band. Anything that sits entirely above or
+  // entirely below the garment body goes, plus leaf-sized debris; a belt or a pauldron painted
+  // as its own island still overlaps the body vertically and is kept.
   let total = 0;
   for (let i = 0; i < alpha.length; i++) if (alpha[i] >= ALPHA) total++;
+  if (!removed) {
+    const far = dropOffBody(alpha, a, b);
+    return far ? { alpha, removed: far } : null;
+  }
+  dropOffBody(alpha, a, b);
   const floor = Math.max(12, 0.01 * total);
   const seen = new Uint8Array(alpha.length);
   for (let y = b.y0; y <= b.y1; y++) {
@@ -396,28 +449,40 @@ async function fitBootHalf(a, p, canvas, side, split) {
     }
   }
   const baseSx = Math.max((legW * 1.06) / Math.max(1, shaft.width), (foot.width * 1.12) / Math.max(1, sole.width));
+  const halfBox = { x0: half.x0, y0: half.y0, x1: half.x1, y1: half.y1 };
+  /** Place at the given scale/tilt/nudge, then slide down so the sole sits on the ground. */
+  const place = (sx, syv, rot, dx, sink) => {
+    let cand = placeLayer({ art: a, P: { x: sole.centerX, y: half.y1 + 1 }, Q: { x: foot.centerX + dx, y: ground }, sx, sy: syv, rot, canvas });
+    // Rotating about the sole lifts one corner; slide it back so the lowest painted row sits on
+    // the ground line (a 2 px sink is allowed and hides the tips of bare toes).
+    const cb = contentBox({ ...cand, box: halfBox }, a, canvas);
+    const dy = ground - cb.y1 + sink;
+    cand = { ...cand, y: round2(cand.y + (dy / canvas.h) * 100) };
+    return { cand, box: contentBox({ ...cand, box: halfBox }, a, canvas) };
+  };
   let best = null;
   for (const cap of [1.15, 1.6]) {
   for (let rot = -14; rot <= 14; rot += 2) {
     for (let mul = 0.9; mul <= cap + 0.0001; mul += 0.05) {
+      // A turned-out foot under a front-facing boot has to be tilted, and the tilt lifts the
+      // cuff over the knee; a slightly shorter boot is the honest fix, so the height is part of
+      // the search instead of being fixed by the knee-to-floor distance alone.
+      for (const syMul of [1, 0.99, 0.98, 0.97, 0.96]) {
       for (let dx = -16; dx <= 16; dx += 2) {
         for (const sink of [0, 1, 2]) {
         const sx = baseSx * mul;
-        const P = { x: sole.centerX, y: half.y1 + 1 };
-        let cand = placeLayer({ art: a, P, Q: { x: foot.centerX + dx, y: ground }, sx, sy, rot, canvas });
-        // Rotating about the sole lifts one corner; slide it back so the lowest painted row
-        // sits on the ground line (a 2 px sink is allowed and hides the tips of bare toes).
-        const cb = contentBox({ ...cand, box: { x0: half.x0, y0: half.y0, x1: half.x1, y1: half.y1 } }, a, canvas);
-        const dy = ground - cb.y1 + sink;
-        cand = { ...cand, y: round2(cand.y + (dy / canvas.h) * 100) };
+        const { cand, box } = place(sx, sy * syMul, rot, dx, sink);
         if (cand.y < 0 || cand.y + cand.h > 100.5) continue;
-        const box = contentBox({ ...cand, box: { x0: half.x0, y0: half.y0, x1: half.x1, y1: half.y1 } }, a, canvas);
-        if (box.y0 < p.legs.kneeY - 1) continue;
+        // A cuff that still climbs over the knee is priced, not rejected: the check below fails
+        // it if the search leaves no option at all.
+        const above = Math.max(0, p.legs.kneeY - box.y0);
         let miss = 0;
         for (const q of pts) if (!paintedNear(a, cand, canvas, q)) miss++;
-        const score = miss * 1000 + Math.max(0, mul - 1) * 400 + Math.abs(rot) * 40 + Math.abs(dx) * 6;
+        const score = miss * 1000 + above * 20000 + Math.max(0, mul - 1) * 400
+          + (1 - syMul) * 3000 + Math.abs(rot) * 40 + Math.abs(dx) * 6;
         if (!best || score < best.score) best = { score, cand, miss };
         }
+      }
       }
     }
   }
