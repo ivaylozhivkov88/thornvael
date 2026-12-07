@@ -23819,6 +23819,402 @@
       "license": "own",
       "source": "tools/gen-helmets.py + tools/render-mixamo.py + tools/pack-helmet-atlas.mjs",
       "note": "Procedural horned helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
+    },
+    {
+      "path": "public/townart/doll/armor--apothecarys-oilcloth--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--apothecarys-oilcloth--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--arbiters-velvet-mantle--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--arbiters-velvet-mantle--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--ashen-citadel-cuirass--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--ashen-citadel-cuirass--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--barnacle-crusted-brigandine--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--barnacle-crusted-brigandine--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--bitumen-sealed-habit--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--bitumen-sealed-habit--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--cinder-wing-mantle--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--cinder-wing-mantle--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--deep-current-mantle--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--deep-current-mantle--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--deep-current-mantle--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--deep-current-mantle--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--gorse-thorn-brigandine--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--gorse-thorn-brigandine--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--grounded-clerks-habit--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--grounded-clerks-habit--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--lime-ditch-cassock--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--lime-ditch-cassock--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--pauper-roll-cassock--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--pauper-roll-cassock--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--salt-scoured-brigandine--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--salt-scoured-brigandine--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--salt-viper-jerkin--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--salt-viper-jerkin--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--shroud-of-unpaid-vows--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--shroud-of-unpaid-vows--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--sovereign-wyrmscale--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--sovereign-wyrmscale--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--vestments-of-the-last-pyre--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--vestments-of-the-last-pyre--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--voks-fissure-plate--mage-f--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--voks-fissure-plate--mage-f.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/armor--voks-fissure-plate--mage-m--torso.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/armor--voks-fissure-plate--mage-m.png",
+      "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--abbey-witness-staff--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--abbey-witness-staff.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--abbey-witness-staff--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--abbey-witness-staff.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--blind-beacon-rune-staff--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--blind-beacon-rune-staff.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--blind-beacon-rune-staff--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--blind-beacon-rune-staff.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--border-assessors-oak--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--border-assessors-oak.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--border-assessors-oak--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--border-assessors-oak.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--expelled-fellows-staff--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--expelled-fellows-staff.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--expelled-fellows-staff--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--expelled-fellows-staff.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--false-light-crozier--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--false-light-crozier.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--false-light-crozier--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--false-light-crozier.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--gallows-root-crozier--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--gallows-root-crozier.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--gallows-root-crozier--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--gallows-root-crozier.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--hollow-reed-of-vesperion--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--hollow-reed-of-vesperion.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--hollow-reed-of-vesperion--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--hollow-reed-of-vesperion.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--inquisitors-ash-siphon--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--inquisitors-ash-siphon.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--inquisitors-ash-siphon--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--inquisitors-ash-siphon.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--lightning-split-bough--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--lightning-split-bough.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--lightning-split-bough--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--lightning-split-bough.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--ossuary-siphon-rod--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--ossuary-siphon-rod.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--ossuary-siphon-rod--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--ossuary-siphon-rod.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--parish-probate-wand--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--parish-probate-wand.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--parish-probate-wand--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--parish-probate-wand.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--sovereigns-brazier-staff--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--sovereigns-brazier-staff.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--sovereigns-brazier-staff--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--sovereigns-brazier-staff.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--thornwick-mint-focus--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--thornwick-mint-focus.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--thornwick-mint-focus--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--thornwick-mint-focus.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--toll-tower-prod--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--toll-tower-prod.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--toll-tower-prod--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--toll-tower-prod.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--wardens-seal-wand--upright-left.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--wardens-seal-wand.png",
+      "note": "Baked upright and mirrored for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+    },
+    {
+      "path": "public/townart/doll/weapon--wardens-seal-wand--upright.png",
+      "license": "own",
+      "source": "Derived from public/townart/doll/weapon--wardens-seal-wand.png",
+      "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
     }
   ],
   "townart/portrait-necromancer.png": {

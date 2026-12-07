@@ -1,9 +1,9 @@
 {
  "generatedBy": "tools/check-doll-fit.mjs",
  "figures": 8,
- "checked": 1000,
+ "checked": 1064,
  "exempt": 144,
- "passed": 1000,
+ "passed": 1064,
  "failed": 0,
  "byRule": {},
  "failures": [],

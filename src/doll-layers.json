@@ -180,86 +180,6 @@
    "ox": 49.88,
    "oy": 0
   },
-  "boots:Bren's Only Dry Boot": {
-   "file": "boots--brens-only-dry-boot--warrior-m.png",
-   "x": 30.2,
-   "y": 79.08,
-   "w": 39.34,
-   "h": 17.55,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Cliff-Runner Striders": {
-   "file": "boots--cliff-runner-striders--warrior-m.png",
-   "x": 30.2,
-   "y": 73.06,
-   "w": 39.34,
-   "h": 23.57,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Coal-Walker's Sabatons": {
-   "file": "boots--coal-walkers-sabatons--warrior-m.png",
-   "x": 30.2,
-   "y": 73,
-   "w": 39.34,
-   "h": 23.63,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Fen-Wader Striders": {
-   "file": "boots--fen-wader-striders--warrior-m.png",
-   "x": 30.2,
-   "y": 80.22,
-   "w": 39.34,
-   "h": 16.4,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Reef-Walker Boots": {
-   "file": "boots--reef-walker-boots--warrior-m.png",
-   "x": 30.2,
-   "y": 80.22,
-   "w": 39.34,
-   "h": 16.4,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Sedge-Walker Treads": {
-   "file": "boots--sedge-walker-treads--warrior-m.png",
-   "x": 30.2,
-   "y": 72.94,
-   "w": 39.34,
-   "h": 23.68,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Silt-Plodder Boots": {
-   "file": "boots--silt-plodder-boots--warrior-m.png",
-   "x": 30.2,
-   "y": 80.22,
-   "w": 39.34,
-   "h": 16.4,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Spurs of Tactical Withdrawal": {
-   "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
-   "x": 30.2,
-   "y": 81.95,
-   "w": 39.34,
-   "h": 14.68,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
   "gloves-l:Ash-Runner Grips": {
    "file": "gloves--ash-runner-grips-l--warrior-m.png",
    "x": 30.44,
@@ -1459,6 +1379,326 @@
    "rot": 0,
    "ox": 50,
    "oy": 50
+  },
+  "boots-l:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--warrior-m.png",
+   "x": 1.76,
+   "y": 70.71,
+   "w": 51.35,
+   "h": 25.75,
+   "rot": 2,
+   "ox": 78.61,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 305
+   }
+  },
+  "boots-r:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--warrior-m.png",
+   "x": 48.33,
+   "y": 71,
+   "w": 51.35,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 21.19,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 305
+   }
+  },
+  "boots-l:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--warrior-m.png",
+   "x": 2.72,
+   "y": 70.71,
+   "w": 45.42,
+   "h": 25.75,
+   "rot": 2,
+   "ox": 75.68,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 410
+   }
+  },
+  "boots-r:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--warrior-m.png",
+   "x": 52.51,
+   "y": 71,
+   "w": 43.08,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 24.12,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 410
+   }
+  },
+  "boots-l:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--warrior-m.png",
+   "x": 3,
+   "y": 70.71,
+   "w": 45.38,
+   "h": 25.75,
+   "rot": 2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 411
+   }
+  },
+  "boots-r:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--warrior-m.png",
+   "x": 52.98,
+   "y": 71,
+   "w": 41.44,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 411
+   }
+  },
+  "boots-l:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--warrior-m.png",
+   "x": 6.98,
+   "y": 70.75,
+   "w": 42.03,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 77.25,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--warrior-m.png",
+   "x": 53.42,
+   "y": 71,
+   "w": 42.03,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 22.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--warrior-m.png",
+   "x": 6.94,
+   "y": 70.75,
+   "w": 42.03,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--warrior-m.png",
+   "x": 53.46,
+   "y": 71,
+   "w": 42.03,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--warrior-m.png",
+   "x": 2.95,
+   "y": 70.72,
+   "w": 45,
+   "h": 25.75,
+   "rot": 2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 412
+   }
+  },
+  "boots-r:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--warrior-m.png",
+   "x": 53.37,
+   "y": 71,
+   "w": 39.83,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 412
+   }
+  },
+  "boots-l:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--warrior-m.png",
+   "x": 6.98,
+   "y": 70.75,
+   "w": 42.03,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 77.25,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--warrior-m.png",
+   "x": 53.42,
+   "y": 71,
+   "w": 42.03,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 22.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
+   "x": 6.55,
+   "y": 70.75,
+   "w": 44.92,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 73.24,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 255
+   }
+  },
+  "boots-r:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
+   "x": 45.31,
+   "y": 71,
+   "w": 57.4,
+   "h": 25.75,
+   "rot": 0,
+   "ox": 26.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 255
+   }
   }
  },
  "warrior-f": {
@@ -1641,86 +1881,6 @@
    "rot": 0,
    "ox": 49.88,
    "oy": 0
-  },
-  "boots:Bren's Only Dry Boot": {
-   "file": "boots--brens-only-dry-boot--warrior-f.png",
-   "x": 31.71,
-   "y": 79.44,
-   "w": 39.08,
-   "h": 16.69,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Cliff-Runner Striders": {
-   "file": "boots--cliff-runner-striders--warrior-f.png",
-   "x": 31.71,
-   "y": 72.72,
-   "w": 39.08,
-   "h": 23.41,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Coal-Walker's Sabatons": {
-   "file": "boots--coal-walkers-sabatons--warrior-f.png",
-   "x": 31.71,
-   "y": 72.66,
-   "w": 39.08,
-   "h": 23.47,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Fen-Wader Striders": {
-   "file": "boots--fen-wader-striders--warrior-f.png",
-   "x": 31.71,
-   "y": 79.84,
-   "w": 39.08,
-   "h": 16.29,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Reef-Walker Boots": {
-   "file": "boots--reef-walker-boots--warrior-f.png",
-   "x": 31.71,
-   "y": 79.84,
-   "w": 39.08,
-   "h": 16.29,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Sedge-Walker Treads": {
-   "file": "boots--sedge-walker-treads--warrior-f.png",
-   "x": 31.71,
-   "y": 72.6,
-   "w": 39.08,
-   "h": 23.52,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Silt-Plodder Boots": {
-   "file": "boots--silt-plodder-boots--warrior-f.png",
-   "x": 31.71,
-   "y": 79.84,
-   "w": 39.08,
-   "h": 16.29,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Spurs of Tactical Withdrawal": {
-   "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
-   "x": 31.71,
-   "y": 81.54,
-   "w": 39.08,
-   "h": 14.58,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
   },
   "gloves-l:Ash-Runner Grips": {
    "file": "gloves--ash-runner-grips-l--warrior-f.png",
@@ -2921,305 +3081,547 @@
    "rot": 0,
    "ox": 50,
    "oy": 50
+  },
+  "boots-l:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--warrior-f.png",
+   "x": 8.81,
+   "y": 70.63,
+   "w": 41.26,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 292
+   }
+  },
+  "boots-r:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--warrior-f.png",
+   "x": 50.92,
+   "y": 70.88,
+   "w": 51.83,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 292
+   }
+  },
+  "boots-l:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--warrior-f.png",
+   "x": 7.55,
+   "y": 70.63,
+   "w": 41.26,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 75.68,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 410
+   }
+  },
+  "boots-r:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--warrior-f.png",
+   "x": 53.41,
+   "y": 70.88,
+   "w": 46.64,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 24.12,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 410
+   }
+  },
+  "boots-l:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--warrior-f.png",
+   "x": 1.49,
+   "y": 70.58,
+   "w": 47.81,
+   "h": 25.37,
+   "rot": 2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 411
+   }
+  },
+  "boots-r:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--warrior-f.png",
+   "x": 55.21,
+   "y": 70.88,
+   "w": 40.87,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 411
+   }
+  },
+  "boots-l:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--warrior-f.png",
+   "x": 5.86,
+   "y": 70.63,
+   "w": 44.29,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--warrior-f.png",
+   "x": 50.15,
+   "y": 70.76,
+   "w": 55.63,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--warrior-f.png",
+   "x": 5.86,
+   "y": 70.63,
+   "w": 44.29,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--warrior-f.png",
+   "x": 50.15,
+   "y": 70.76,
+   "w": 55.63,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--warrior-f.png",
+   "x": 6.6,
+   "y": 70.49,
+   "w": 41.96,
+   "h": 25.37,
+   "rot": 2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 412
+   }
+  },
+  "boots-r:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--warrior-f.png",
+   "x": 55.12,
+   "y": 70.88,
+   "w": 41.25,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 412
+   }
+  },
+  "boots-l:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--warrior-f.png",
+   "x": 5.91,
+   "y": 70.63,
+   "w": 44.29,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 77.25,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--warrior-f.png",
+   "x": 50.1,
+   "y": 70.88,
+   "w": 55.63,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 22.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
+   "x": 5.45,
+   "y": 70.63,
+   "w": 47.33,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 73.24,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 255
+   }
+  },
+  "boots-r:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
+   "x": 47.53,
+   "y": 70.88,
+   "w": 59.45,
+   "h": 25.37,
+   "rot": 0,
+   "ox": 26.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 255
+   }
   }
  },
  "mage-m": {
   "armor:Apothecary's Oilcloth": {
-   "file": "armor--apothecarys-oilcloth--mage-m.png",
-   "x": 23.69,
-   "y": 18.38,
-   "w": 54.8,
-   "h": 53.14,
+   "file": "armor--apothecarys-oilcloth--mage-m--torso.png",
+   "x": 24.01,
+   "y": 19,
+   "w": 54.15,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Arbiter's Velvet Mantle": {
-   "file": "armor--arbiters-velvet-mantle--mage-m.png",
-   "x": 24.94,
-   "y": 18.38,
-   "w": 52.29,
-   "h": 53.14,
+   "file": "armor--arbiters-velvet-mantle--mage-m--torso.png",
+   "x": 25.25,
+   "y": 19,
+   "w": 51.68,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Ashen Citadel Cuirass": {
-   "file": "armor--ashen-citadel-cuirass--mage-m.png",
-   "x": 24.53,
-   "y": 18.38,
-   "w": 53.13,
-   "h": 53.14,
+   "file": "armor--ashen-citadel-cuirass--mage-m--torso.png",
+   "x": 24.84,
+   "y": 19,
+   "w": 52.5,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Barnacle-Crusted Brigandine": {
-   "file": "armor--barnacle-crusted-brigandine--mage-m.png",
-   "x": 6.64,
-   "y": 13.72,
-   "w": 84.01,
-   "h": 62.69,
+   "file": "armor--barnacle-crusted-brigandine--mage-m--torso.png",
+   "x": 8.78,
+   "y": 14.4,
+   "w": 83.02,
+   "h": 61.95,
    "rot": 0,
-   "ox": 52.83,
+   "ox": 50.88,
    "oy": 7.42
   },
   "armor:Bitumen-Sealed Habit": {
-   "file": "armor--bitumen-sealed-habit--mage-m.png",
-   "x": 25.43,
-   "y": 18.38,
-   "w": 51.32,
-   "h": 53.14,
+   "file": "armor--bitumen-sealed-habit--mage-m--torso.png",
+   "x": 25.73,
+   "y": 19,
+   "w": 50.72,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.86,
    "oy": 0
   },
   "armor:Cinder-Wing Mantle": {
-   "file": "armor--cinder-wing-mantle--mage-m.png",
-   "x": 10.41,
-   "y": 18.38,
-   "w": 81.38,
-   "h": 53.14,
+   "file": "armor--cinder-wing-mantle--mage-m--torso.png",
+   "x": 10.89,
+   "y": 19,
+   "w": 80.42,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.9,
    "oy": 0
   },
   "armor:Deep-Current Mantle": {
-   "file": "armor--deep-current-mantle--mage-m.png",
-   "x": 23.62,
-   "y": 18.38,
-   "w": 54.94,
-   "h": 53.14,
+   "file": "armor--deep-current-mantle--mage-m--torso.png",
+   "x": 23.95,
+   "y": 19,
+   "w": 54.29,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Gorse-Thorn Brigandine": {
-   "file": "armor--gorse-thorn-brigandine--mage-m.png",
-   "x": 5.39,
-   "y": 13.26,
-   "w": 85.58,
-   "h": 63.87,
+   "file": "armor--gorse-thorn-brigandine--mage-m--torso.png",
+   "x": 8.98,
+   "y": 13.95,
+   "w": 84.58,
+   "h": 63.12,
    "rot": 0,
-   "ox": 53.32,
+   "ox": 49.71,
    "oy": 8.01
   },
   "armor:Grounded Clerk's Habit": {
-   "file": "armor--grounded-clerks-habit--mage-m.png",
-   "x": 24.81,
-   "y": 18.38,
-   "w": 52.57,
-   "h": 53.14,
+   "file": "armor--grounded-clerks-habit--mage-m--torso.png",
+   "x": 25.11,
+   "y": 19,
+   "w": 51.95,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Lime-Ditch Cassock": {
-   "file": "armor--lime-ditch-cassock--mage-m.png",
-   "x": 23.76,
-   "y": 18.38,
-   "w": 54.66,
-   "h": 53.14,
+   "file": "armor--lime-ditch-cassock--mage-m--torso.png",
+   "x": 24.08,
+   "y": 19,
+   "w": 54.02,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Pauper-Roll Cassock": {
-   "file": "armor--pauper-roll-cassock--mage-m.png",
-   "x": 24.39,
-   "y": 18.38,
-   "w": 53.41,
-   "h": 53.14,
+   "file": "armor--pauper-roll-cassock--mage-m--torso.png",
+   "x": 24.7,
+   "y": 19,
+   "w": 52.78,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:pitch-steeped Winding Sheet": {
-   "file": "armor--pitch-steeped-winding-sheet--mage-m.png",
-   "x": 8.22,
-   "y": 14.03,
-   "w": 82.86,
-   "h": 61.84,
+   "file": "armor--pitch-steeped-winding-sheet--mage-m--torso.png",
+   "x": 8.72,
+   "y": 14.7,
+   "w": 81.89,
+   "h": 61.11,
    "rot": 0,
    "ox": 51.66,
    "oy": 7.03
   },
   "armor:Salt-Scoured Brigandine": {
-   "file": "armor--salt-scoured-brigandine--mage-m.png",
-   "x": 21.19,
-   "y": 18.38,
-   "w": 59.85,
-   "h": 53.14,
+   "file": "armor--salt-scoured-brigandine--mage-m--torso.png",
+   "x": 21.54,
+   "y": 19,
+   "w": 59.15,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.85,
    "oy": 0
   },
   "armor:Salt-Viper Jerkin": {
-   "file": "armor--salt-viper-jerkin--mage-m.png",
-   "x": 27.8,
-   "y": 18.38,
-   "w": 46.59,
-   "h": 53.14,
+   "file": "armor--salt-viper-jerkin--mage-m--torso.png",
+   "x": 28.07,
+   "y": 19,
+   "w": 46.04,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.85,
    "oy": 0
   },
   "armor:Shroud of Unpaid Vows": {
-   "file": "armor--shroud-of-unpaid-vows--mage-m.png",
-   "x": 25.08,
-   "y": 18.38,
-   "w": 52.02,
-   "h": 53.14,
+   "file": "armor--shroud-of-unpaid-vows--mage-m--torso.png",
+   "x": 25.39,
+   "y": 19,
+   "w": 51.4,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Sovereign Wyrmscale": {
-   "file": "armor--sovereign-wyrmscale--mage-m.png",
-   "x": 24.39,
-   "y": 18.38,
-   "w": 53.41,
-   "h": 53.14,
+   "file": "armor--sovereign-wyrmscale--mage-m--torso.png",
+   "x": 24.7,
+   "y": 19,
+   "w": 52.78,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Vestments of the Last Pyre": {
-   "file": "armor--vestments-of-the-last-pyre--mage-m.png",
-   "x": 23.83,
-   "y": 18.38,
-   "w": 54.52,
-   "h": 53.14,
+   "file": "armor--vestments-of-the-last-pyre--mage-m--torso.png",
+   "x": 24.15,
+   "y": 19,
+   "w": 53.88,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Vok's Fissure-Plate": {
-   "file": "armor--voks-fissure-plate--mage-m.png",
-   "x": 24.39,
-   "y": 18.38,
-   "w": 53.41,
-   "h": 53.14,
+   "file": "armor--voks-fissure-plate--mage-m--torso.png",
+   "x": 24.7,
+   "y": 19,
+   "w": 52.78,
+   "h": 52.52,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
-  "boots:Bren's Only Dry Boot": {
-   "file": "boots--brens-only-dry-boot--mage-m.png",
-   "x": 32.48,
-   "y": 81.85,
-   "w": 35.78,
-   "h": 15.28,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Cliff-Runner Striders": {
-   "file": "boots--cliff-runner-striders--mage-m.png",
-   "x": 32.48,
-   "y": 75.69,
-   "w": 35.78,
-   "h": 21.43,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Coal-Walker's Sabatons": {
-   "file": "boots--coal-walkers-sabatons--mage-m.png",
-   "x": 32.48,
-   "y": 83.25,
-   "w": 35.78,
-   "h": 13.87,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Fen-Wader Striders": {
-   "file": "boots--fen-wader-striders--mage-m.png",
-   "x": 32.48,
-   "y": 82.21,
-   "w": 35.78,
-   "h": 14.91,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Reef-Walker Boots": {
-   "file": "boots--reef-walker-boots--mage-m.png",
-   "x": 32.48,
-   "y": 82.21,
-   "w": 35.78,
-   "h": 14.91,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Sedge-Walker Treads": {
-   "file": "boots--sedge-walker-treads--mage-m.png",
-   "x": 32.48,
-   "y": 75.59,
-   "w": 35.78,
-   "h": 21.54,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Silt-Plodder Boots": {
-   "file": "boots--silt-plodder-boots--mage-m.png",
-   "x": 32.48,
-   "y": 82.21,
-   "w": 35.78,
-   "h": 14.91,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Spurs of Tactical Withdrawal": {
-   "file": "boots--spurs-of-tactical-withdrawal--mage-m.png",
-   "x": 32.48,
-   "y": 83.78,
-   "w": 35.78,
-   "h": 13.35,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
   "gloves-l:Ash-Runner Grips": {
    "file": "gloves--ash-runner-grips-l--mage-m.png",
-   "x": 31.86,
-   "y": 49.09,
-   "w": 8.17,
-   "h": 10.54,
+   "x": 27.14,
+   "y": 48.06,
+   "w": 8.39,
+   "h": 10.83,
    "rot": 0,
    "ox": 49.83,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Ash-Runner Grips": {
    "file": "gloves--ash-runner-grips-r--mage-m.png",
-   "x": 58.7,
-   "y": 45.51,
-   "w": 9.43,
-   "h": 13.5,
+   "x": 57.15,
+   "y": 45.15,
+   "w": 9.69,
+   "h": 13.86,
    "rot": 0,
    "ox": 49.81,
    "oy": 49.9
   },
   "gloves-l:Bowyers' Horn Bracer": {
    "file": "gloves--bowyers-horn-bracer-l--mage-m.png",
-   "x": 32.41,
-   "y": 44.59,
-   "w": 7.07,
-   "h": 10.47,
+   "x": 28.96,
+   "y": 44.68,
+   "w": 4.74,
+   "h": 7.02,
    "rot": 0,
    "ox": 49.81,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Bowyers' Horn Bracer": {
    "file": "gloves--bowyers-horn-bracer-r--mage-m.png",
-   "x": 60.12,
-   "y": 44.22,
-   "w": 6.6,
-   "h": 10.2,
+   "x": 59.55,
+   "y": 44.29,
+   "w": 4.88,
+   "h": 7.55,
    "rot": 0,
    "ox": 49.8,
    "oy": 49.9
@@ -3246,100 +3648,105 @@
   },
   "gloves-l:Insulated Assay Gloves": {
    "file": "gloves--insulated-assay-gloves-l--mage-m.png",
-   "x": 32.22,
-   "y": 47.11,
-   "w": 7.44,
-   "h": 12.53,
+   "x": 27.52,
+   "y": 46.02,
+   "w": 7.65,
+   "h": 12.87,
    "rot": 0,
    "ox": 49.78,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Insulated Assay Gloves": {
    "file": "gloves--insulated-assay-gloves-r--mage-m.png",
-   "x": 59.48,
-   "y": 45.38,
-   "w": 7.88,
-   "h": 13.63,
+   "x": 57.95,
+   "y": 45.01,
+   "w": 8.1,
+   "h": 14,
    "rot": 0,
    "ox": 49.77,
    "oy": 49.9
   },
   "gloves-l:Punt-Pole Grips": {
    "file": "gloves--punt-pole-grips-l--mage-m.png",
-   "x": 31.83,
-   "y": 47.95,
-   "w": 8.23,
-   "h": 11.69,
+   "x": 27.11,
+   "y": 46.88,
+   "w": 8.45,
+   "h": 12.01,
    "rot": 0,
    "ox": 49.81,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Punt-Pole Grips": {
    "file": "gloves--punt-pole-grips-r--mage-m.png",
-   "x": 59.69,
-   "y": 47.92,
-   "w": 7.46,
-   "h": 11.09,
+   "x": 58.16,
+   "y": 47.62,
+   "w": 7.66,
+   "h": 11.39,
    "rot": 0,
    "ox": 49.81,
    "oy": 49.9
   },
   "gloves-l:Tannin-Stained Wraps": {
    "file": "gloves--tannin-stained-wraps-l--mage-m.png",
-   "x": 31.49,
-   "y": 44.59,
-   "w": 8.9,
-   "h": 10.47,
+   "x": 28.35,
+   "y": 44.68,
+   "w": 5.97,
+   "h": 7.02,
    "rot": 0,
    "ox": 49.85,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Tannin-Stained Wraps": {
    "file": "gloves--tannin-stained-wraps-r--mage-m.png",
-   "x": 59.98,
-   "y": 44.22,
-   "w": 6.86,
-   "h": 10.2,
+   "x": 59.45,
+   "y": 44.29,
+   "w": 5.08,
+   "h": 7.55,
    "rot": 0,
    "ox": 49.81,
    "oy": 49.9
   },
   "gloves-l:Vane's Whisper Grips": {
    "file": "gloves--vanes-whisper-grips-l--mage-m.png",
-   "x": 31.71,
-   "y": 48.09,
-   "w": 8.46,
-   "h": 11.55,
+   "x": 26.99,
+   "y": 47.03,
+   "w": 8.69,
+   "h": 11.86,
    "rot": 0,
    "ox": 49.82,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Vane's Whisper Grips": {
    "file": "gloves--vanes-whisper-grips-r--mage-m.png",
-   "x": 59.18,
-   "y": 47.46,
-   "w": 8.46,
-   "h": 11.55,
+   "x": 57.65,
+   "y": 47.15,
+   "w": 8.69,
+   "h": 11.86,
    "rot": 0,
    "ox": 49.82,
    "oy": 49.9
   },
   "gloves-l:Wreck-Diver's Bracers": {
    "file": "gloves--wreck-divers-bracers-l--mage-m.png",
-   "x": 33.05,
-   "y": 44.59,
-   "w": 5.78,
-   "h": 10.47,
+   "x": 29.39,
+   "y": 44.68,
+   "w": 3.88,
+   "h": 7.02,
    "rot": 0,
    "ox": 49.76,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-r:Wreck-Diver's Bracers": {
    "file": "gloves--wreck-divers-bracers-r--mage-m.png",
-   "x": 60.96,
-   "y": 44.22,
-   "w": 4.91,
-   "h": 10.2,
+   "x": 60.17,
+   "y": 44.29,
+   "w": 3.64,
+   "h": 7.55,
    "rot": 0,
    "ox": 49.73,
    "oy": 49.9
@@ -3486,8 +3893,8 @@
   },
   "offhand-mage:Black-Blockade Astrolabe": {
    "file": "offhand-mage--black-blockade-astrolabe.png",
-   "x": 53.92,
-   "y": 48.1,
+   "x": 52.5,
+   "y": 47.04,
    "w": 19.94,
    "h": 14.88,
    "rot": 0,
@@ -3496,8 +3903,8 @@
   },
   "offhand-mage:Bog-Crystal Lens": {
    "file": "offhand-mage--bog-crystal-lens.png",
-   "x": 57.26,
-   "y": 50.66,
+   "x": 55.84,
+   "y": 49.6,
    "w": 13.27,
    "h": 9.9,
    "rot": 0,
@@ -3506,8 +3913,8 @@
   },
   "offhand-mage:Brass Probate Scales": {
    "file": "offhand-mage--brass-probate-scales.png",
-   "x": 55.05,
-   "y": 48.98,
+   "x": 53.63,
+   "y": 47.92,
    "w": 17.57,
    "h": 13.11,
    "rot": 0,
@@ -3516,8 +3923,8 @@
   },
   "offhand-mage:Ditch-Chapel Prism": {
    "file": "offhand-mage--ditch-chapel-prism.png",
-   "x": 57.32,
-   "y": 50.49,
+   "x": 55.9,
+   "y": 49.43,
    "w": 13.75,
    "h": 10.26,
    "rot": 0,
@@ -3536,8 +3943,8 @@
   },
   "offhand-mage:Fossilized Lien Wand": {
    "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 56.96,
-   "y": 50.48,
+   "x": 55.54,
+   "y": 49.42,
    "w": 13.82,
    "h": 10.31,
    "rot": 0,
@@ -3546,8 +3953,8 @@
   },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
-   "x": 55.03,
-   "y": 49.53,
+   "x": 53.6,
+   "y": 48.47,
    "w": 17.73,
    "h": 13.23,
    "rot": 0,
@@ -3556,8 +3963,8 @@
   },
   "offhand-mage:Leviathan-Rib Focus": {
    "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 56.53,
-   "y": 50.12,
+   "x": 55.11,
+   "y": 49.05,
    "w": 14.62,
    "h": 10.91,
    "rot": 0,
@@ -3566,8 +3973,8 @@
   },
   "offhand-mage:Malrik's Margin-Notes": {
    "file": "offhand-mage--malriks-margin-notes.png",
-   "x": 56.2,
-   "y": 49.81,
+   "x": 54.77,
+   "y": 48.75,
    "w": 15.38,
    "h": 11.48,
    "rot": 0,
@@ -3586,8 +3993,8 @@
   },
   "offhand-mage:Molten-Bell Astrolabe": {
    "file": "offhand-mage--molten-bell-astrolabe.png",
-   "x": 54.83,
-   "y": 48.78,
+   "x": 53.41,
+   "y": 47.72,
    "w": 18.09,
    "h": 13.5,
    "rot": 0,
@@ -3606,8 +4013,8 @@
   },
   "offhand-mage:Ruptured Spire Lens": {
    "file": "offhand-mage--ruptured-spire-lens.png",
-   "x": 56.58,
-   "y": 50.09,
+   "x": 55.15,
+   "y": 49.03,
    "w": 14.62,
    "h": 10.91,
    "rot": 0,
@@ -3616,8 +4023,8 @@
   },
   "offhand-mage:Splinter of the Third Monolith": {
    "file": "offhand-mage--splinter-of-the-third-monolith.png",
-   "x": 57.37,
-   "y": 50.81,
+   "x": 55.95,
+   "y": 49.74,
    "w": 12.88,
    "h": 9.61,
    "rot": 0,
@@ -3626,8 +4033,8 @@
   },
   "offhand-mage:Threshold Keystone Eye": {
    "file": "offhand-mage--threshold-keystone-eye.png",
-   "x": 57.25,
-   "y": 50.64,
+   "x": 55.83,
+   "y": 49.58,
    "w": 13.27,
    "h": 9.9,
    "rot": 0,
@@ -3636,8 +4043,8 @@
   },
   "offhand-mage:Tide-Scryer's Sphere": {
    "file": "offhand-mage--tide-scryers-sphere.png",
-   "x": 56.66,
-   "y": 50.51,
+   "x": 55.23,
+   "y": 49.45,
    "w": 14.46,
    "h": 10.79,
    "rot": 0,
@@ -3646,8 +4053,8 @@
   },
   "offhand-mage:Tide-Witness Mirror": {
    "file": "offhand-mage--tide-witness-mirror.png",
-   "x": 55.03,
-   "y": 48.78,
+   "x": 53.6,
+   "y": 47.72,
    "w": 17.73,
    "h": 13.23,
    "rot": 0,
@@ -3666,8 +4073,8 @@
   },
   "shield:Boardwalk Pavise": {
    "file": "shield--boardwalk-pavise.png",
-   "x": 19.43,
-   "y": 14.7,
+   "x": 18.01,
+   "y": 13.64,
    "w": 89.91,
    "h": 67.09,
    "rot": -4,
@@ -3676,8 +4083,8 @@
   },
   "shield:Breakwater Kite Shield": {
    "file": "shield--breakwater-kite-shield.png",
-   "x": 32.75,
-   "y": 24.68,
+   "x": 31.32,
+   "y": 23.62,
    "w": 63.4,
    "h": 47.31,
    "rot": -4,
@@ -3696,8 +4103,8 @@
   },
   "shield:Cinder-Crown Bulwark": {
    "file": "shield--cinder-crown-bulwark.png",
-   "x": 25.72,
-   "y": 19.51,
+   "x": 24.29,
+   "y": 18.44,
    "w": 78.41,
    "h": 58.51,
    "rot": -4,
@@ -3706,8 +4113,8 @@
   },
   "shield:Garrick's Sluice-Lid": {
    "file": "shield--garricks-sluice-lid.png",
-   "x": 23.9,
-   "y": 18.27,
+   "x": 22.47,
+   "y": 17.21,
    "w": 81.13,
    "h": 60.54,
    "rot": -4,
@@ -3716,8 +4123,8 @@
   },
   "shield:Iron Wheel of Wagon Four": {
    "file": "shield--iron-wheel-of-wagon-four.png",
-   "x": 30.66,
-   "y": 23.23,
+   "x": 29.24,
+   "y": 22.17,
    "w": 67.58,
    "h": 50.43,
    "rot": -4,
@@ -3736,8 +4143,8 @@
   },
   "shield:Portcullis of the First Checkpoint": {
    "file": "shield--portcullis-of-the-first-checkpoint.png",
-   "x": 24.52,
-   "y": 19.3,
+   "x": 23.1,
+   "y": 18.24,
    "w": 78.04,
    "h": 58.24,
    "rot": -4,
@@ -3746,8 +4153,8 @@
   },
   "shield:Ravenwatch Bailey Pavise": {
    "file": "shield--ravenwatch-bailey-pavise.png",
-   "x": 27.81,
-   "y": 20.74,
+   "x": 26.39,
+   "y": 19.68,
    "w": 73.29,
    "h": 54.69,
    "rot": -4,
@@ -3756,8 +4163,8 @@
   },
   "shield:Splinter of the Bailey": {
    "file": "shield--splinter-of-the-bailey.png",
-   "x": 22.48,
-   "y": 16.79,
+   "x": 21.06,
+   "y": 15.73,
    "w": 84.47,
    "h": 63.04,
    "rot": -4,
@@ -3785,19 +4192,19 @@
    "oy": 50
   },
   "weapon:Abbey Witness Staff": {
-   "file": "weapon--abbey-witness-staff.png",
-   "x": -8.86,
-   "y": 20.95,
-   "w": 92.24,
-   "h": 68.83,
-   "rot": -58.5,
-   "ox": 48.56,
-   "oy": 52.47
+   "file": "weapon--abbey-witness-staff--upright-left.png",
+   "x": 10.99,
+   "y": 4.43,
+   "w": 30.39,
+   "h": 92.62,
+   "rot": -9.4,
+   "ox": 66.92,
+   "oy": 54.87
   },
   "weapon:Abdication": {
    "file": "weapon--abdication.png",
-   "x": 24.41,
-   "y": 6.28,
+   "x": 19.8,
+   "y": 4.47,
    "w": 22.93,
    "h": 56.53,
    "rot": -23.9,
@@ -3806,8 +4213,8 @@
   },
   "weapon:Alder-Bridge Watchman's Edge": {
    "file": "weapon--alder-bridge-watchmans-edge.png",
-   "x": 25.02,
-   "y": 17.84,
+   "x": 20.41,
+   "y": 16.02,
    "w": 63.35,
    "h": 47.28,
    "rot": -68.7,
@@ -3816,8 +4223,8 @@
   },
   "weapon:Alder-Gate Cleaver": {
    "file": "weapon--alder-gate-cleaver.png",
-   "x": 25.51,
-   "y": 27.4,
+   "x": 20.9,
+   "y": 25.59,
    "w": 51.36,
    "h": 38.33,
    "rot": -74.8,
@@ -3826,8 +4233,8 @@
   },
   "weapon:Ash-Draft Greatbow": {
    "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.14,
-   "y": 29.48,
+   "x": 25.54,
+   "y": 27.67,
    "w": 13.44,
    "h": 55.44,
    "rot": -6.9,
@@ -3836,8 +4243,8 @@
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
-   "x": 24.72,
-   "y": 27.83,
+   "x": 20.11,
+   "y": 26.02,
    "w": 50.39,
    "h": 37.6,
    "rot": -72.5,
@@ -3845,29 +4252,29 @@
    "oy": 77.73
   },
   "weapon:Blind-Beacon Rune Staff": {
-   "file": "weapon--blind-beacon-rune-staff.png",
-   "x": -7.7,
-   "y": 19.38,
-   "w": 94.46,
-   "h": 70.49,
-   "rot": -55.2,
-   "ox": 46.18,
-   "oy": 53.46
+   "file": "weapon--blind-beacon-rune-staff--upright-left.png",
+   "x": 19.49,
+   "y": 4.47,
+   "w": 24.56,
+   "h": 92.63,
+   "rot": -9.4,
+   "ox": 48.2,
+   "oy": 54.81
   },
   "weapon:Border-Assessor's Oak": {
-   "file": "weapon--border-assessors-oak.png",
-   "x": -7.12,
-   "y": 24.96,
-   "w": 86.15,
-   "h": 64.29,
-   "rot": -55.8,
-   "ox": 49.97,
-   "oy": 49.93
+   "file": "weapon--border-assessors-oak--upright-left.png",
+   "x": 25.57,
+   "y": 4.43,
+   "w": 11.5,
+   "h": 92.61,
+   "rot": -9.4,
+   "ox": 50,
+   "oy": 54.88
   },
   "weapon:Bracken Wind-Reader": {
    "file": "weapon--bracken-wind-reader.png",
-   "x": 30.06,
-   "y": 6.28,
+   "x": 25.45,
+   "y": 4.47,
    "w": 15.75,
    "h": 56.71,
    "rot": -24,
@@ -3876,8 +4283,8 @@
   },
   "weapon:Caldera Glass Greatbow": {
    "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.1,
-   "y": 29.65,
+   "x": 23.49,
+   "y": 27.84,
    "w": 18.2,
    "h": 54.88,
    "rot": -6.2,
@@ -3886,8 +4293,8 @@
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
-   "x": 26.34,
-   "y": 18.49,
+   "x": 21.74,
+   "y": 16.67,
    "w": 61.3,
    "h": 45.74,
    "rot": -68.7,
@@ -3896,8 +4303,8 @@
   },
   "weapon:Candle of the Sunken Sanctum": {
    "file": "weapon--candle-of-the-sunken-sanctum.png",
-   "x": 28.39,
-   "y": 6.28,
+   "x": 23.79,
+   "y": 4.47,
    "w": 15.03,
    "h": 56.98,
    "rot": -23.3,
@@ -3906,8 +4313,8 @@
   },
   "weapon:Dike-Breaker's Broadaxe": {
    "file": "weapon--dike-breakers-broadaxe.png",
-   "x": 26.22,
-   "y": 26.92,
+   "x": 21.61,
+   "y": 25.1,
    "w": 51.28,
    "h": 38.27,
    "rot": -76.8,
@@ -3916,8 +4323,8 @@
   },
   "weapon:Drowned-Bell Yew": {
    "file": "weapon--drowned-bell-yew.png",
-   "x": 3.72,
-   "y": 33.36,
+   "x": -0.88,
+   "y": 31.54,
    "w": 64.21,
    "h": 47.92,
    "rot": -52,
@@ -3926,8 +4333,8 @@
   },
   "weapon:Ember-Glass Windpiercer": {
    "file": "weapon--ember-glass-windpiercer.png",
-   "x": 6.05,
-   "y": 34.49,
+   "x": 1.44,
+   "y": 32.68,
    "w": 59.46,
    "h": 44.37,
    "rot": -50.1,
@@ -3935,29 +4342,29 @@
    "oy": 50.87
   },
   "weapon:Expelled Fellow's Staff": {
-   "file": "weapon--expelled-fellows-staff.png",
-   "x": -9.62,
-   "y": 21.58,
-   "w": 92.5,
-   "h": 69.03,
-   "rot": -54.2,
-   "ox": 49.25,
-   "oy": 51.4
+   "file": "weapon--expelled-fellows-staff--upright-left.png",
+   "x": 16.16,
+   "y": 4.48,
+   "w": 23.4,
+   "h": 92.65,
+   "rot": -9.4,
+   "ox": 64.81,
+   "oy": 54.8
   },
   "weapon:False-Light Crozier": {
-   "file": "weapon--false-light-crozier.png",
-   "x": -10.27,
-   "y": 19.29,
-   "w": 94.85,
-   "h": 70.79,
-   "rot": -58.2,
-   "ox": 48.71,
-   "oy": 53.36
+   "file": "weapon--false-light-crozier--upright-left.png",
+   "x": 5.92,
+   "y": 4.35,
+   "w": 41.62,
+   "h": 92.69,
+   "rot": -9.4,
+   "ox": 61.03,
+   "oy": 54.92
   },
   "weapon:Fen-Poacher's Yew": {
    "file": "weapon--fen-poachers-yew.png",
-   "x": 30.18,
-   "y": 29.73,
+   "x": 25.57,
+   "y": 27.92,
    "w": 13.2,
    "h": 54.88,
    "rot": -6.6,
@@ -3966,8 +4373,8 @@
   },
   "weapon:Gale-Rigging Composite": {
    "file": "weapon--gale-rigging-composite.png",
-   "x": 0.67,
-   "y": 32.91,
+   "x": -3.94,
+   "y": 31.1,
    "w": 67.77,
    "h": 50.57,
    "rot": -50,
@@ -3975,19 +4382,19 @@
    "oy": 47.75
   },
   "weapon:Gallows-Root Crozier": {
-   "file": "weapon--gallows-root-crozier.png",
-   "x": -9.84,
-   "y": 19.28,
-   "w": 95.69,
-   "h": 71.41,
-   "rot": -56.6,
-   "ox": 47.84,
-   "oy": 52.91
+   "file": "weapon--gallows-root-crozier--upright-left.png",
+   "x": 12.83,
+   "y": 4.32,
+   "w": 34.52,
+   "h": 92.83,
+   "rot": -9.4,
+   "ox": 53.57,
+   "oy": 54.86
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "weapon--gorrathuls-cistern-blade.png",
-   "x": 26.04,
-   "y": 17.77,
+   "x": 21.44,
+   "y": 15.96,
    "w": 62.64,
    "h": 46.74,
    "rot": -68.9,
@@ -3996,8 +4403,8 @@
   },
   "weapon:Harbor-Chain Morning Star": {
    "file": "weapon--harbor-chain-morning-star.png",
-   "x": 23.51,
-   "y": 26.6,
+   "x": 18.9,
+   "y": 24.79,
    "w": 53.28,
    "h": 39.76,
    "rot": -72.2,
@@ -4006,8 +4413,8 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 7.38,
-   "y": 37.99,
+   "x": 2.78,
+   "y": 36.17,
    "w": 66.45,
    "h": 43.27,
    "rot": 54.9,
@@ -4016,8 +4423,8 @@
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
-   "x": 30.28,
-   "y": 33.04,
+   "x": 25.68,
+   "y": 31.23,
    "w": 11.38,
    "h": 27.35,
    "rot": -26,
@@ -4025,19 +4432,19 @@
    "oy": 87.83
   },
   "weapon:Hollow Reed of Vesperion": {
-   "file": "weapon--hollow-reed-of-vesperion.png",
-   "x": -0.89,
-   "y": 28.44,
-   "w": 74.21,
-   "h": 55.68,
-   "rot": -56.4,
-   "ox": 49.61,
-   "oy": 51.4
+   "file": "weapon--hollow-reed-of-vesperion--upright-left.png",
+   "x": 24.18,
+   "y": 5.17,
+   "w": 15.71,
+   "h": 92.71,
+   "rot": -9.4,
+   "ox": 45.45,
+   "oy": 54.02
   },
   "weapon:Indenture Breaker": {
    "file": "weapon--indenture-breaker.png",
-   "x": 4.44,
-   "y": 28.2,
+   "x": -0.16,
+   "y": 26.38,
    "w": 36.02,
    "h": 33.77,
    "rot": 9.1,
@@ -4045,29 +4452,29 @@
    "oy": 85.48
   },
   "weapon:Inquisitor's Ash-Siphon": {
-   "file": "weapon--inquisitors-ash-siphon.png",
-   "x": 24.51,
-   "y": 17.31,
-   "w": 23.05,
-   "h": 76.59,
-   "rot": -10.9,
-   "ox": 49.53,
-   "oy": 51.9
+   "file": "weapon--inquisitors-ash-siphon--upright-left.png",
+   "x": 22.43,
+   "y": 43.41,
+   "w": 17.79,
+   "h": 23.68,
+   "rot": -9.4,
+   "ox": 50,
+   "oy": 50
   },
   "weapon:Lightning-Split Bough": {
-   "file": "weapon--lightning-split-bough.png",
-   "x": 27.06,
-   "y": 15.78,
-   "w": 17.33,
-   "h": 76.83,
-   "rot": -10.7,
-   "ox": 51.19,
-   "oy": 53.72
+   "file": "weapon--lightning-split-bough--upright-left.png",
+   "x": 25.97,
+   "y": 43.26,
+   "w": 10.71,
+   "h": 23.98,
+   "rot": -9.4,
+   "ox": 50,
+   "oy": 50
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "weapon--obsidian-dais-zweihander.png",
-   "x": 26.9,
-   "y": 19.1,
+   "x": 22.29,
+   "y": 17.29,
    "w": 59.89,
    "h": 44.7,
    "rot": -68.9,
@@ -4075,29 +4482,29 @@
    "oy": 84.94
   },
   "weapon:Ossuary Siphon Rod": {
-   "file": "weapon--ossuary-siphon-rod.png",
-   "x": -12.02,
-   "y": 20.33,
-   "w": 97.72,
-   "h": 72.92,
-   "rot": -55.7,
-   "ox": 49.07,
-   "oy": 50.37
+   "file": "weapon--ossuary-siphon-rod--upright-left.png",
+   "x": 23.43,
+   "y": 4.43,
+   "w": 15.79,
+   "h": 92.58,
+   "rot": -9.4,
+   "ox": 50,
+   "oy": 54.89
   },
   "weapon:Parish Probate Wand": {
-   "file": "weapon--parish-probate-wand.png",
-   "x": -2.43,
-   "y": 30.41,
-   "w": 78.26,
-   "h": 53.51,
-   "rot": -59.4,
-   "ox": 49.01,
-   "oy": 49.81
+   "file": "weapon--parish-probate-wand--upright-left.png",
+   "x": 22.48,
+   "y": 5.01,
+   "w": 17.69,
+   "h": 92.78,
+   "rot": -9.4,
+   "ox": 50,
+   "oy": 54.15
   },
   "weapon:Pyre-Marshal's Flamberge": {
    "file": "weapon--pyre-marshals-flamberge.png",
-   "x": 25.97,
-   "y": 18.56,
+   "x": 21.36,
+   "y": 16.75,
    "w": 61.3,
    "h": 45.74,
    "rot": -68.7,
@@ -4106,8 +4513,8 @@
   },
   "weapon:Quarryman's Grievance": {
    "file": "weapon--quarrymans-grievance.png",
-   "x": 29.73,
-   "y": 30.83,
+   "x": 25.12,
+   "y": 29.02,
    "w": 40.68,
    "h": 31.18,
    "rot": -72.5,
@@ -4116,8 +4523,8 @@
   },
   "weapon:Redrock Misericorde": {
    "file": "weapon--redrock-misericorde.png",
-   "x": 32.8,
-   "y": 39.74,
+   "x": 28.19,
+   "y": 37.93,
    "w": 26.43,
    "h": 19.72,
    "rot": -71,
@@ -4126,8 +4533,8 @@
   },
   "weapon:Saelen's Marrow-Needle": {
    "file": "weapon--saelens-marrow-needle.png",
-   "x": 32.92,
-   "y": 32.89,
+   "x": 28.31,
+   "y": 31.08,
    "w": 6.23,
    "h": 27.59,
    "rot": -26,
@@ -4136,8 +4543,8 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.75,
-   "y": 29.76,
+   "x": 26.15,
+   "y": 27.95,
    "w": 12.89,
    "h": 54.88,
    "rot": -6.9,
@@ -4146,8 +4553,8 @@
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
-   "x": 3.19,
-   "y": 33.2,
+   "x": -1.42,
+   "y": 31.38,
    "w": 64.92,
    "h": 48.45,
    "rot": -51.7,
@@ -4156,8 +4563,8 @@
   },
   "weapon:Sedge-Bank Recurve": {
    "file": "weapon--sedge-bank-recurve.png",
-   "x": 3.47,
-   "y": 33.32,
+   "x": -1.14,
+   "y": 31.51,
    "w": 64.88,
    "h": 48.42,
    "rot": -50.1,
@@ -4166,8 +4573,8 @@
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
-   "x": 23.53,
-   "y": 16.13,
+   "x": 18.93,
+   "y": 14.32,
    "w": 67.33,
    "h": 50.25,
    "rot": -68.6,
@@ -4176,8 +4583,8 @@
   },
   "weapon:Sluice-Master's Wrench": {
    "file": "weapon--sluice-masters-wrench.png",
-   "x": 30.13,
-   "y": 31.79,
+   "x": 25.52,
+   "y": 29.98,
    "w": 40.14,
    "h": 29.64,
    "rot": -72.4,
@@ -4185,19 +4592,19 @@
    "oy": 85.26
   },
   "weapon:Sovereign's Brazier Staff": {
-   "file": "weapon--sovereigns-brazier-staff.png",
-   "x": -8.31,
-   "y": 21.15,
-   "w": 92.81,
-   "h": 69.26,
-   "rot": -55.5,
-   "ox": 47.67,
-   "oy": 51.86
+   "file": "weapon--sovereigns-brazier-staff--upright-left.png",
+   "x": 14.48,
+   "y": 4.39,
+   "w": 34.13,
+   "h": 92.63,
+   "rot": -9.4,
+   "ox": 49.36,
+   "oy": 54.9
   },
   "weapon:Tax-Collector's Recurve": {
    "file": "weapon--tax-collectors-recurve.png",
-   "x": 28.01,
-   "y": 29.76,
+   "x": 23.4,
+   "y": 27.95,
    "w": 16.68,
    "h": 54.88,
    "rot": -6.9,
@@ -4205,69 +4612,69 @@
    "oy": 49.74
   },
   "weapon:Thornwick Mint Focus": {
-   "file": "weapon--thornwick-mint-focus.png",
-   "x": -6.2,
-   "y": 21.89,
-   "w": 90,
-   "h": 67.17,
-   "rot": -55.5,
-   "ox": 46.81,
-   "oy": 52.36
+   "file": "weapon--thornwick-mint-focus--upright-left.png",
+   "x": 9.71,
+   "y": 4.51,
+   "w": 43.64,
+   "h": 92.51,
+   "rot": -9.4,
+   "ox": 49.52,
+   "oy": 54.85
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.06,
-   "y": 16.87,
-   "w": 20.38,
-   "h": 77.24,
-   "rot": -10.6,
-   "ox": 38.61,
-   "oy": 52.03
+   "file": "weapon--toll-tower-prod--upright-left.png",
+   "x": 18.46,
+   "y": 41.81,
+   "w": 23.8,
+   "h": 26.88,
+   "rot": -9.4,
+   "ox": 54.05,
+   "oy": 50
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
-   "x": 1.77,
-   "y": 15.51,
-   "w": 38.9,
-   "h": 47.05,
+   "x": 1.78,
+   "y": 19.32,
+   "w": 33.64,
+   "h": 40.69,
    "rot": 0.3,
    "ox": 87.81,
    "oy": 88.31
   },
   "weapon:Tongs of the Cinderforge": {
    "file": "weapon--tongs-of-the-cinderforge.png",
-   "x": 21.41,
-   "y": 13.24,
-   "w": 28.97,
-   "h": 48.95,
+   "x": 18.76,
+   "y": 17.35,
+   "w": 25.05,
+   "h": 42.33,
    "rot": -23.2,
    "ox": 50.14,
    "oy": 89.53
   },
   "weapon:Turnkey of the North Gate": {
    "file": "weapon--turnkey-of-the-north-gate.png",
-   "x": -30.75,
-   "y": 37.59,
-   "w": 71.55,
-   "h": 31.93,
+   "x": -26.35,
+   "y": 38.41,
+   "w": 61.88,
+   "h": 27.61,
    "rot": 50,
    "ox": 93.2,
    "oy": 60.98
   },
   "weapon:Warden's Seal-Wand": {
-   "file": "weapon--wardens-seal-wand.png",
-   "x": -12.45,
-   "y": 21.41,
-   "w": 96.94,
-   "h": 72.34,
-   "rot": -56.2,
-   "ox": 49.91,
-   "oy": 49.28
+   "file": "weapon--wardens-seal-wand--upright-left.png",
+   "x": 19.17,
+   "y": 4.33,
+   "w": 20.44,
+   "h": 92.69,
+   "rot": -9.4,
+   "ox": 59.44,
+   "oy": 54.94
   },
   "weapon:Willow-Creek String": {
    "file": "weapon--willow-creek-string.png",
-   "x": 0.61,
-   "y": 29.92,
+   "x": -3.99,
+   "y": 28.11,
    "w": 69.26,
    "h": 51.68,
    "rot": -52.4,
@@ -4323,268 +4730,508 @@
    "rot": 0,
    "ox": 50,
    "oy": 50
+  },
+  "boots-l:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--mage-m.png",
+   "x": 10.96,
+   "y": 71.38,
+   "w": 39.86,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 292
+   }
+  },
+  "boots-r:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--mage-m.png",
+   "x": 48.28,
+   "y": 71.63,
+   "w": 50.93,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 292
+   }
+  },
+  "boots-l:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--mage-m.png",
+   "x": 8.53,
+   "y": 71.38,
+   "w": 41.85,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 75.68,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 410
+   }
+  },
+  "boots-r:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--mage-m.png",
+   "x": 51.09,
+   "y": 71.63,
+   "w": 45.84,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 24.12,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 410
+   }
+  },
+  "boots-l:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--mage-m.png",
+   "x": -32.45,
+   "y": 71.38,
+   "w": 98.7,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 265
+   }
+  },
+  "boots-r:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--mage-m.png",
+   "x": 41.19,
+   "y": 71.63,
+   "w": 70.94,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 265
+   }
+  },
+  "boots-l:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--mage-m.png",
+   "x": 8.11,
+   "y": 71.38,
+   "w": 42.79,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--mage-m.png",
+   "x": 52.53,
+   "y": 71.63,
+   "w": 42.79,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--mage-m.png",
+   "x": 8.11,
+   "y": 71.38,
+   "w": 42.79,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--mage-m.png",
+   "x": 52.53,
+   "y": 71.63,
+   "w": 42.79,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--mage-m.png",
+   "x": 7.66,
+   "y": 71.24,
+   "w": 42.45,
+   "h": 25.62,
+   "rot": 2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 412
+   }
+  },
+  "boots-r:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--mage-m.png",
+   "x": 52.45,
+   "y": 71.63,
+   "w": 40.54,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 412
+   }
+  },
+  "boots-l:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--mage-m.png",
+   "x": 8.16,
+   "y": 71.38,
+   "w": 42.79,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 77.25,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--mage-m.png",
+   "x": 52.49,
+   "y": 71.63,
+   "w": 42.79,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 22.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--mage-m.png",
+   "x": 7.72,
+   "y": 71.38,
+   "w": 45.72,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 73.24,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 255
+   }
+  },
+  "boots-r:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--mage-m.png",
+   "x": 44.95,
+   "y": 71.63,
+   "w": 58.42,
+   "h": 25.62,
+   "rot": 0,
+   "ox": 26.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 255
+   }
   }
  },
  "mage-f": {
   "armor:Apothecary's Oilcloth": {
-   "file": "armor--apothecarys-oilcloth--mage-f.png",
-   "x": 24.28,
-   "y": 21.25,
-   "w": 51.81,
-   "h": 50.12,
+   "file": "armor--apothecarys-oilcloth--mage-f--torso.png",
+   "x": 24.6,
+   "y": 21.88,
+   "w": 51.17,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Arbiter's Velvet Mantle": {
-   "file": "armor--arbiters-velvet-mantle--mage-f.png",
-   "x": 25.52,
-   "y": 21.25,
-   "w": 49.32,
-   "h": 50.12,
+   "file": "armor--arbiters-velvet-mantle--mage-f--torso.png",
+   "x": 25.83,
+   "y": 21.88,
+   "w": 48.71,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Ashen Citadel Cuirass": {
-   "file": "armor--ashen-citadel-cuirass--mage-f.png",
-   "x": 25.13,
-   "y": 21.25,
-   "w": 50.11,
-   "h": 50.12,
+   "file": "armor--ashen-citadel-cuirass--mage-f--torso.png",
+   "x": 25.44,
+   "y": 21.88,
+   "w": 49.48,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Barnacle-Crusted Brigandine": {
-   "file": "armor--barnacle-crusted-brigandine--mage-f.png",
-   "x": 10.18,
-   "y": 17.9,
-   "w": 76.59,
-   "h": 57.15,
+   "file": "armor--barnacle-crusted-brigandine--mage-f--torso.png",
+   "x": 12.38,
+   "y": 18.57,
+   "w": 75.63,
+   "h": 56.44,
    "rot": 0,
-   "ox": 52.15,
+   "ox": 49.9,
    "oy": 5.86
   },
   "armor:Bitumen-Sealed Habit": {
-   "file": "armor--bitumen-sealed-habit--mage-f.png",
-   "x": 26.31,
-   "y": 21.25,
-   "w": 47.75,
-   "h": 50.12,
+   "file": "armor--bitumen-sealed-habit--mage-f--torso.png",
+   "x": 26.61,
+   "y": 21.88,
+   "w": 47.15,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.86,
    "oy": 0
   },
   "armor:Cinder-Wing Mantle": {
-   "file": "armor--cinder-wing-mantle--mage-f.png",
-   "x": 11.81,
-   "y": 21.25,
-   "w": 76.76,
-   "h": 50.12,
+   "file": "armor--cinder-wing-mantle--mage-f--torso.png",
+   "x": 12.29,
+   "y": 21.88,
+   "w": 75.8,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.9,
    "oy": 0
   },
   "armor:Deep-Current Mantle": {
-   "file": "armor--deep-current-mantle--mage-f.png",
-   "x": 24.28,
-   "y": 21.25,
-   "w": 51.81,
-   "h": 50.12,
+   "file": "armor--deep-current-mantle--mage-f--torso.png",
+   "x": 24.6,
+   "y": 21.88,
+   "w": 51.17,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Gorse-Thorn Brigandine": {
-   "file": "armor--gorse-thorn-brigandine--mage-f.png",
-   "x": 7.46,
-   "y": 15.37,
-   "w": 82.27,
-   "h": 61.39,
+   "file": "armor--gorse-thorn-brigandine--mage-f--torso.png",
+   "x": 9.66,
+   "y": 16.07,
+   "w": 81.24,
+   "h": 60.63,
    "rot": 0,
-   "ox": 51.86,
+   "ox": 49.8,
    "oy": 9.57
   },
   "armor:Grounded Clerk's Habit": {
-   "file": "armor--grounded-clerks-habit--mage-f.png",
-   "x": 25.39,
-   "y": 21.25,
-   "w": 49.58,
-   "h": 50.12,
+   "file": "armor--grounded-clerks-habit--mage-f--torso.png",
+   "x": 25.7,
+   "y": 21.88,
+   "w": 48.97,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Lime-Ditch Cassock": {
-   "file": "armor--lime-ditch-cassock--mage-f.png",
-   "x": 24.34,
-   "y": 21.25,
-   "w": 51.68,
-   "h": 50.12,
+   "file": "armor--lime-ditch-cassock--mage-f--torso.png",
+   "x": 24.66,
+   "y": 21.88,
+   "w": 51.04,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Pauper-Roll Cassock": {
-   "file": "armor--pauper-roll-cassock--mage-f.png",
-   "x": 25,
-   "y": 21.25,
-   "w": 50.37,
-   "h": 50.12,
+   "file": "armor--pauper-roll-cassock--mage-f--torso.png",
+   "x": 25.31,
+   "y": 21.88,
+   "w": 49.74,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:pitch-steeped Winding Sheet": {
-   "file": "armor--pitch-steeped-winding-sheet--mage-f.png",
-   "x": 9.14,
-   "y": 16.2,
-   "w": 80.53,
-   "h": 60.1,
+   "file": "armor--pitch-steeped-winding-sheet--mage-f--torso.png",
+   "x": 9.65,
+   "y": 16.89,
+   "w": 79.53,
+   "h": 59.35,
    "rot": 0,
    "ox": 50.88,
    "oy": 8.4
   },
   "armor:Salt-Scoured Brigandine": {
-   "file": "armor--salt-scoured-brigandine--mage-f.png",
-   "x": 21.48,
-   "y": 21.25,
-   "w": 57.48,
-   "h": 50.12,
+   "file": "armor--salt-scoured-brigandine--mage-f--torso.png",
+   "x": 21.83,
+   "y": 21.88,
+   "w": 56.76,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.82,
    "oy": 0
   },
   "armor:Salt-Viper Jerkin": {
-   "file": "armor--salt-viper-jerkin--mage-f.png",
-   "x": 23.29,
-   "y": 21.25,
-   "w": 53.78,
-   "h": 50.12,
+   "file": "armor--salt-viper-jerkin--mage-f--torso.png",
+   "x": 23.63,
+   "y": 21.88,
+   "w": 53.11,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.88,
    "oy": 0
   },
   "armor:Shroud of Unpaid Vows": {
-   "file": "armor--shroud-of-unpaid-vows--mage-f.png",
-   "x": 25.65,
-   "y": 21.25,
-   "w": 49.06,
-   "h": 50.12,
+   "file": "armor--shroud-of-unpaid-vows--mage-f--torso.png",
+   "x": 25.96,
+   "y": 21.88,
+   "w": 48.45,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Sovereign Wyrmscale": {
-   "file": "armor--sovereign-wyrmscale--mage-f.png",
-   "x": 25.19,
-   "y": 21.25,
-   "w": 49.98,
-   "h": 50.12,
+   "file": "armor--sovereign-wyrmscale--mage-f--torso.png",
+   "x": 25.5,
+   "y": 21.88,
+   "w": 49.36,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Vestments of the Last Pyre": {
-   "file": "armor--vestments-of-the-last-pyre--mage-f.png",
-   "x": 24.47,
-   "y": 21.25,
-   "w": 51.42,
-   "h": 50.12,
+   "file": "armor--vestments-of-the-last-pyre--mage-f--torso.png",
+   "x": 24.79,
+   "y": 21.88,
+   "w": 50.78,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.87,
    "oy": 0
   },
   "armor:Vok's Fissure-Plate": {
-   "file": "armor--voks-fissure-plate--mage-f.png",
-   "x": 25.92,
-   "y": 21.25,
-   "w": 48.54,
-   "h": 50.12,
+   "file": "armor--voks-fissure-plate--mage-f--torso.png",
+   "x": 26.22,
+   "y": 21.88,
+   "w": 47.93,
+   "h": 49.5,
    "rot": 0,
    "ox": 49.86,
    "oy": 0
-  },
-  "boots:Bren's Only Dry Boot": {
-   "file": "boots--brens-only-dry-boot--mage-f.png",
-   "x": 36.52,
-   "y": 83.8,
-   "w": 30.62,
-   "h": 13.07,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Cliff-Runner Striders": {
-   "file": "boots--cliff-runner-striders--mage-f.png",
-   "x": 36.52,
-   "y": 78.49,
-   "w": 30.62,
-   "h": 18.39,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Coal-Walker's Sabatons": {
-   "file": "boots--coal-walkers-sabatons--mage-f.png",
-   "x": 36.52,
-   "y": 78.45,
-   "w": 30.62,
-   "h": 18.43,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Fen-Wader Striders": {
-   "file": "boots--fen-wader-striders--mage-f.png",
-   "x": 36.52,
-   "y": 84.11,
-   "w": 30.62,
-   "h": 12.76,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Reef-Walker Boots": {
-   "file": "boots--reef-walker-boots--mage-f.png",
-   "x": 36.52,
-   "y": 84.11,
-   "w": 30.62,
-   "h": 12.76,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Sedge-Walker Treads": {
-   "file": "boots--sedge-walker-treads--mage-f.png",
-   "x": 36.52,
-   "y": 78.45,
-   "w": 30.62,
-   "h": 18.43,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Silt-Plodder Boots": {
-   "file": "boots--silt-plodder-boots--mage-f.png",
-   "x": 36.52,
-   "y": 84.11,
-   "w": 30.62,
-   "h": 12.76,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
-  },
-  "boots:Spurs of Tactical Withdrawal": {
-   "file": "boots--spurs-of-tactical-withdrawal--mage-f.png",
-   "x": 36.52,
-   "y": 85.45,
-   "w": 30.62,
-   "h": 11.42,
-   "rot": 0,
-   "ox": 49.9,
-   "oy": 100
   },
   "gloves-l:Ash-Runner Grips": {
    "file": "gloves--ash-runner-grips-l--mage-f.png",
@@ -4604,7 +5251,8 @@
    "h": 13.19,
    "rot": 0,
    "ox": 49.83,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-l:Bowyers' Horn Bracer": {
    "file": "gloves--bowyers-horn-bracer-l--mage-f.png",
@@ -4624,7 +5272,8 @@
    "h": 7.29,
    "rot": 0,
    "ox": 49.8,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-l": {
    "file": "gloves--glove-l--mage-f.png",
@@ -4664,7 +5313,8 @@
    "h": 12.26,
    "rot": 0,
    "ox": 49.82,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-l:Punt-Pole Grips": {
    "file": "gloves--punt-pole-grips-l--mage-f.png",
@@ -4684,7 +5334,8 @@
    "h": 16.29,
    "rot": 0,
    "ox": 49.77,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-l:Tannin-Stained Wraps": {
    "file": "gloves--tannin-stained-wraps-l--mage-f.png",
@@ -4704,7 +5355,8 @@
    "h": 7.29,
    "rot": 0,
    "ox": 49.81,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-l:Vane's Whisper Grips": {
    "file": "gloves--vanes-whisper-grips-l--mage-f.png",
@@ -4724,7 +5376,8 @@
    "h": 13.73,
    "rot": 0,
    "ox": 49.82,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "gloves-l:Wreck-Diver's Bracers": {
    "file": "gloves--wreck-divers-bracers-l--mage-f.png",
@@ -4744,7 +5397,8 @@
    "h": 7.29,
    "rot": 0,
    "ox": 49.71,
-   "oy": 49.9
+   "oy": 49.9,
+   "z": 7
   },
   "helm:Assayer's Sight-Mask": {
    "file": "helm--assayers-sight-mask.png",
@@ -5187,14 +5841,14 @@
    "oy": 50
   },
   "weapon:Abbey Witness Staff": {
-   "file": "weapon--abbey-witness-staff.png",
-   "x": 19.28,
-   "y": 19.27,
-   "w": 91.73,
-   "h": 68.45,
-   "rot": -36.5,
-   "ox": 48.56,
-   "oy": 52.47
+   "file": "weapon--abbey-witness-staff--upright.png",
+   "x": 53.87,
+   "y": 3.66,
+   "w": 30.81,
+   "h": 93.91,
+   "rot": 14.8,
+   "ox": 32.31,
+   "oy": 54.87
   },
   "weapon:Abdication": {
    "file": "weapon--abdication.png",
@@ -5247,24 +5901,24 @@
    "oy": 77.73
   },
   "weapon:Blind-Beacon Rune Staff": {
-   "file": "weapon--blind-beacon-rune-staff.png",
-   "x": 20.43,
-   "y": 17.71,
-   "w": 93.94,
-   "h": 70.1,
-   "rot": -33.2,
-   "ox": 46.18,
-   "oy": 53.46
+   "file": "weapon--blind-beacon-rune-staff--upright.png",
+   "x": 51.14,
+   "y": 3.7,
+   "w": 24.9,
+   "h": 93.93,
+   "rot": 14.8,
+   "ox": 50.9,
+   "oy": 54.81
   },
   "weapon:Border-Assessor's Oak": {
-   "file": "weapon--border-assessors-oak.png",
-   "x": 21.01,
-   "y": 23.27,
-   "w": 85.67,
-   "h": 63.93,
-   "rot": -33.8,
-   "ox": 49.97,
-   "oy": 49.93
+   "file": "weapon--border-assessors-oak--upright.png",
+   "x": 58.19,
+   "y": 3.66,
+   "w": 11.66,
+   "h": 93.9,
+   "rot": 14.8,
+   "ox": 48.25,
+   "oy": 54.88
   },
   "weapon:Bracken Wind-Reader": {
    "file": "weapon--bracken-wind-reader.png",
@@ -5337,24 +5991,24 @@
    "oy": 50.87
   },
   "weapon:Expelled Fellow's Staff": {
-   "file": "weapon--expelled-fellows-staff.png",
-   "x": 18.52,
-   "y": 19.9,
-   "w": 91.99,
-   "h": 68.65,
-   "rot": -32.2,
-   "ox": 49.25,
-   "oy": 51.4
+   "file": "weapon--expelled-fellows-staff--upright.png",
+   "x": 55.69,
+   "y": 3.71,
+   "w": 23.73,
+   "h": 93.94,
+   "rot": 14.8,
+   "ox": 34.26,
+   "oy": 54.8
   },
   "weapon:False-Light Crozier": {
-   "file": "weapon--false-light-crozier.png",
-   "x": 17.87,
-   "y": 17.62,
-   "w": 94.33,
-   "h": 70.4,
-   "rot": -36.2,
-   "ox": 48.71,
-   "oy": 53.36
+   "file": "weapon--false-light-crozier--upright.png",
+   "x": 46.92,
+   "y": 3.57,
+   "w": 43.93,
+   "h": 93.98,
+   "rot": 14.8,
+   "ox": 38.46,
+   "oy": 54.92
   },
   "weapon:Fen-Poacher's Yew": {
    "file": "weapon--fen-poachers-yew.png",
@@ -5377,14 +6031,14 @@
    "oy": 47.75
   },
   "weapon:Gallows-Root Crozier": {
-   "file": "weapon--gallows-root-crozier.png",
-   "x": 18.3,
-   "y": 17.61,
-   "w": 95.16,
-   "h": 71.01,
-   "rot": -34.6,
-   "ox": 47.84,
-   "oy": 52.91
+   "file": "weapon--gallows-root-crozier--upright.png",
+   "x": 47.8,
+   "y": 3.55,
+   "w": 35,
+   "h": 94.12,
+   "rot": 14.8,
+   "ox": 45.78,
+   "oy": 54.86
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "weapon--gorrathuls-cistern-blade.png",
@@ -5427,14 +6081,14 @@
    "oy": 87.83
   },
   "weapon:Hollow Reed of Vesperion": {
-   "file": "weapon--hollow-reed-of-vesperion.png",
-   "x": 27.2,
-   "y": 26.73,
-   "w": 73.81,
-   "h": 55.37,
-   "rot": -34.4,
-   "ox": 49.61,
-   "oy": 51.4
+   "file": "weapon--hollow-reed-of-vesperion--upright.png",
+   "x": 55.61,
+   "y": 4.41,
+   "w": 15.93,
+   "h": 94,
+   "rot": 14.8,
+   "ox": 51.52,
+   "oy": 54.02
   },
   "weapon:Indenture Breaker": {
    "file": "weapon--indenture-breaker.png",
@@ -5447,24 +6101,24 @@
    "oy": 85.48
   },
   "weapon:Inquisitor's Ash-Siphon": {
-   "file": "weapon--inquisitors-ash-siphon.png",
-   "x": 52.46,
-   "y": 15.66,
-   "w": 22.93,
-   "h": 76.17,
-   "rot": 11.1,
-   "ox": 49.53,
-   "oy": 51.9
+   "file": "weapon--inquisitors-ash-siphon--upright.png",
+   "x": 55.04,
+   "y": 43.18,
+   "w": 18.04,
+   "h": 24.01,
+   "rot": 14.8,
+   "ox": 48.65,
+   "oy": 50
   },
   "weapon:Lightning-Split Bough": {
-   "file": "weapon--lightning-split-bough.png",
-   "x": 54.99,
-   "y": 14.14,
-   "w": 17.24,
-   "h": 76.41,
-   "rot": 11.3,
-   "ox": 51.19,
-   "oy": 53.72
+   "file": "weapon--lightning-split-bough--upright.png",
+   "x": 59.03,
+   "y": 43.03,
+   "w": 10.86,
+   "h": 24.31,
+   "rot": 14.8,
+   "ox": 44.12,
+   "oy": 50
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "weapon--obsidian-dais-zweihander.png",
@@ -5477,24 +6131,24 @@
    "oy": 84.94
   },
   "weapon:Ossuary Siphon Rod": {
-   "file": "weapon--ossuary-siphon-rod.png",
-   "x": 16.13,
-   "y": 18.66,
-   "w": 97.18,
-   "h": 72.52,
-   "rot": -33.7,
-   "ox": 49.07,
-   "oy": 50.37
+   "file": "weapon--ossuary-siphon-rod--upright.png",
+   "x": 56.04,
+   "y": 3.66,
+   "w": 16.01,
+   "h": 93.87,
+   "rot": 14.8,
+   "ox": 48.55,
+   "oy": 54.89
   },
   "weapon:Parish Probate Wand": {
-   "file": "weapon--parish-probate-wand.png",
-   "x": 25.67,
-   "y": 28.68,
-   "w": 77.83,
-   "h": 53.21,
-   "rot": -37.4,
-   "ox": 49.01,
-   "oy": 49.81
+   "file": "weapon--parish-probate-wand--upright.png",
+   "x": 55.35,
+   "y": 4.25,
+   "w": 17.94,
+   "h": 94.07,
+   "rot": 14.8,
+   "ox": 47.22,
+   "oy": 54.15
   },
   "weapon:Pyre-Marshal's Flamberge": {
    "file": "weapon--pyre-marshals-flamberge.png",
@@ -5587,14 +6241,14 @@
    "oy": 85.26
   },
   "weapon:Sovereign's Brazier Staff": {
-   "file": "weapon--sovereigns-brazier-staff.png",
-   "x": 19.82,
-   "y": 19.47,
-   "w": 92.3,
-   "h": 68.88,
-   "rot": -33.5,
-   "ox": 47.67,
-   "oy": 51.86
+   "file": "weapon--sovereigns-brazier-staff--upright.png",
+   "x": 46.52,
+   "y": 3.62,
+   "w": 34.61,
+   "h": 93.93,
+   "rot": 14.8,
+   "ox": 50,
+   "oy": 54.9
   },
   "weapon:Tax-Collector's Recurve": {
    "file": "weapon--tax-collectors-recurve.png",
@@ -5607,24 +6261,24 @@
    "oy": 49.74
   },
   "weapon:Thornwick Mint Focus": {
-   "file": "weapon--thornwick-mint-focus.png",
-   "x": 21.92,
-   "y": 20.21,
-   "w": 89.51,
-   "h": 66.8,
-   "rot": -33.5,
-   "ox": 46.81,
-   "oy": 52.36
+   "file": "weapon--thornwick-mint-focus--upright.png",
+   "x": 46.26,
+   "y": 3.74,
+   "w": 35.12,
+   "h": 93.8,
+   "rot": 14.8,
+   "ox": 50,
+   "oy": 54.85
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 55.99,
-   "y": 15.22,
-   "w": 20.27,
-   "h": 76.82,
-   "rot": 11.4,
-   "ox": 38.61,
-   "oy": 52.03
+   "file": "weapon--toll-tower-prod--upright.png",
+   "x": 53.38,
+   "y": 41.56,
+   "w": 24.13,
+   "h": 27.25,
+   "rot": 14.8,
+   "ox": 43.24,
+   "oy": 50
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -5657,14 +6311,14 @@
    "oy": 60.98
   },
   "weapon:Warden's Seal-Wand": {
-   "file": "weapon--wardens-seal-wand.png",
-   "x": 15.71,
-   "y": 19.73,
-   "w": 96.41,
-   "h": 71.94,
-   "rot": -34.2,
-   "ox": 49.91,
-   "oy": 49.28
+   "file": "weapon--wardens-seal-wand--upright.png",
+   "x": 55.65,
+   "y": 3.56,
+   "w": 20.72,
+   "h": 93.99,
+   "rot": 14.8,
+   "ox": 39.44,
+   "oy": 54.94
   },
   "weapon:Willow-Creek String": {
    "file": "weapon--willow-creek-string.png",
@@ -5725,6 +6379,326 @@
    "rot": 0,
    "ox": 50,
    "oy": 50
+  },
+  "boots-l:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--mage-f.png",
+   "x": 10.16,
+   "y": 71.5,
+   "w": 43.78,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 292
+   }
+  },
+  "boots-r:Bren's Only Dry Boot": {
+   "file": "boots--brens-only-dry-boot--mage-f.png",
+   "x": 51.41,
+   "y": 71.25,
+   "w": 31.22,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 292
+   }
+  },
+  "boots-l:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--mage-f.png",
+   "x": 11.99,
+   "y": 71.5,
+   "w": 39.71,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 75.68,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 411
+   }
+  },
+  "boots-r:Cliff-Runner Striders": {
+   "file": "boots--cliff-runner-striders--mage-f.png",
+   "x": 50.77,
+   "y": 71.25,
+   "w": 35.01,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 24.12,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 411
+   }
+  },
+  "boots-l:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--mage-f.png",
+   "x": 13.22,
+   "y": 71.29,
+   "w": 37.98,
+   "h": 25.5,
+   "rot": -2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 412
+   }
+  },
+  "boots-r:Coal-Walker's Sabatons": {
+   "file": "boots--coal-walkers-sabatons--mage-f.png",
+   "x": 50.67,
+   "y": 71.13,
+   "w": 39.89,
+   "h": 25.5,
+   "rot": -2,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 412
+   }
+  },
+  "boots-l:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--mage-f.png",
+   "x": 13.6,
+   "y": 71.5,
+   "w": 36.78,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Fen-Wader Striders": {
+   "file": "boots--fen-wader-striders--mage-f.png",
+   "x": 51.46,
+   "y": 71.25,
+   "w": 33.03,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--mage-f.png",
+   "x": 13.93,
+   "y": 71.5,
+   "w": 36.78,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 77.34,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Reef-Walker Boots": {
+   "file": "boots--reef-walker-boots--mage-f.png",
+   "x": 51.46,
+   "y": 71.25,
+   "w": 33.03,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 22.46,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--mage-f.png",
+   "x": 15.6,
+   "y": 71.31,
+   "w": 34.85,
+   "h": 25.5,
+   "rot": -2,
+   "ox": 75.88,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 412
+   }
+  },
+  "boots-r:Sedge-Walker Treads": {
+   "file": "boots--sedge-walker-treads--mage-f.png",
+   "x": 50.34,
+   "y": 71.13,
+   "w": 39.89,
+   "h": 25.5,
+   "rot": -2,
+   "ox": 23.93,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 412
+   }
+  },
+  "boots-l:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--mage-f.png",
+   "x": 13.97,
+   "y": 71.5,
+   "w": 36.78,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 77.25,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 285
+   }
+  },
+  "boots-r:Silt-Plodder Boots": {
+   "file": "boots--silt-plodder-boots--mage-f.png",
+   "x": 51.43,
+   "y": 71.25,
+   "w": 33.03,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 22.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 285
+   }
+  },
+  "boots-l:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--mage-f.png",
+   "x": 6.6,
+   "y": 71.5,
+   "w": 50.22,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 73.24,
+   "oy": 100,
+   "clip": [
+    45.12,
+    0
+   ],
+   "box": {
+    "x0": 281,
+    "y0": 0,
+    "x1": 511,
+    "y1": 255
+   }
+  },
+  "boots-r:Spurs of Tactical Withdrawal": {
+   "file": "boots--spurs-of-tactical-withdrawal--mage-f.png",
+   "x": 49.4,
+   "y": 71.25,
+   "w": 35.68,
+   "h": 25.5,
+   "rot": 0,
+   "ox": 26.56,
+   "oy": 100,
+   "clip": [
+    0,
+    54.88
+   ],
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 230,
+    "y1": 255
+   }
   }
  }
 }

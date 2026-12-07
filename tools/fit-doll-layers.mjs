@@ -25,7 +25,11 @@
  *   offhand content height by class         -> free palm
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { readArt, readJson, placeLayer, placeContentBox, contentBox, bboxW, bboxH, bboxCx, bboxCy, coverage, ALPHA } from './doll-geom.mjs';
+import { readArt, readJson, placeLayer, placeContentBox, contentBox, bboxW, bboxH, bboxCx, bboxCy, coverage, paintedAt, ALPHA, DOLL_DIR, frameOf, toCanvas } from './doll-geom.mjs';
+import sharp from 'sharp';
+import { join } from 'node:path';
+
+const round2 = (v) => Math.round(v * 100) / 100;
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -36,6 +40,12 @@ const art = readJson('src/doll-fit-art.json');
 const layers = readJson('src/doll-layers.json');
 const manual = existsSync('doll-fit-manual.json') ? readJson('doll-fit-manual.json') : {};
 const onlyBody = opt('--body');
+/** Bodies whose base art stands with the arms out (mage figure family: mage, necromancer). */
+const MAGE_BODIES = new Set(['mage-m', 'mage-f']);
+/** Set when a derived art descriptor is added and src/doll-fit-art.json needs rewriting. */
+let artDirty = false;
+/** Layer file -> the authored source file it was derived from. */
+const baseArt = (f) => f.replace(/--(upright(-left)?|flip|torso)\.png$/, '.png');
 
 /** Widest painted row inside a vertical slice of a layer's own bbox, plus its width. */
 function widestRowIn(a, lo, hi) {
@@ -70,37 +80,379 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // ---------------------------------------------------------------- slot rules
 
-function fitArmor(a, p, canvas) {
+function fitArmor(a, p, canvas, body) {
   // The cuirass is painted with its sleeves spread wider than the base's arms, so matching
   // the art's widest row (the sleeve cuffs) to the shoulder line shrinks the breastplate to
   // a collar. Instead the art is matched by height: the collar row sits at the neck base and
   // the skirt hem at the hips, which keeps the breastplate over the chest and belt and lets
   // the painted sleeves lie on the upper arms.
-  const top = p.head.bottom + 3;
+  // Mage collars are tall; a collar whose top row lands on the chin counts as covering the
+  // face, so on those bodies the cuirass is dropped a few pixels further below the neck base.
+  const top = p.head.bottom + (MAGE_BODIES.has(body) ? 8 : 3);
   const s = ((p.torso.hipY + 0.04 * p.figure.h) - top) / bboxH(a.bbox);
   const P = { x: bboxCx(a.bbox), y: a.bbox.y0 };
   const Q = { x: p.torso.centerX, y: top };
   return placeLayer({ art: a, P, Q, sx: s, sy: s, rot: 0, canvas });
 }
 
-function fitBoots(a, p, canvas) {
-  // Item boots are painted as a displayed pair, not as worn legs: their two shafts are
-  // spread across the pair's full width, but their soles nearly touch. So the pair's width
-  // is scaled to cover both feet, and the pair is tilted by the small angle between the
-  // two feet - one base foot is turned out and stands a little higher - so each sole meets
-  // its own foot instead of one boot floating and the other sinking.
-  const { footL: L, footR: R } = p.feet;
-  const footW = Math.max(L.width, R.width);
-  const pairW = R.centerX - L.centerX + footW * 1.26;
-  const s = pairW / bboxW(a.bbox);
-  // A pair of front-facing boots cannot follow a turned-out bare foot exactly; the pair is
-  // worn upright (no tilt, so the greaves stay vertical) and just wide/long enough that both
-  // feet sit inside a boot.
-  const rot = 0;
-  const P = { x: bboxCx(a.bbox), y: a.bbox.y1 + 1 };
-  const Q = { x: (L.centerX + R.centerX) / 2, y: p.feet.bottom + 2 };
-  return placeLayer({ art: a, P, Q, sx: s, sy: s, rot, canvas });
+/** Mage bodies stand with their arms out, so the sleeves painted on a display-dummy armor
+ * hang beside the figure instead of on it. Rather than scale the breastplate down to the
+ * sleeve cuffs, the painted arms are erased: in the band between the shoulder line and the
+ * hip - exactly where the dummy's sleeves hang - only the run of paint around the torso's
+ * centre line (and pieces chained to it across a hairline gap) is kept, and the torso column
+ * outside the shoulder width is feathered away. Pauldrons sit above the shoulder line and the
+ * skirt below the hip, so both survive untouched. The per-row run test also catches the thin
+ * sleeve slivers left by a straight column cut. Returns null when there is nothing to cut. */
+function trimArmorSides(a, p) {
+  const b = a.bbox;
+  const top = p.head.bottom + 8;
+  const s = ((p.torso.hipY + 0.04 * p.figure.h) - top) / bboxH(b);
+  const P = { x: bboxCx(b), y: b.y0 };
+  const toCanvasX = (x) => p.torso.centerX + (x - P.x) * s;
+  const toCanvasY = (y) => top + (y - P.y) * s;
+  const half = 0.55 * p.torso.shoulderWidth;
+  const feather = 2.5;
+  const gapMax = 5;
+  const cx = bboxCx(b);
+  const alpha = new Uint8Array(a.alpha);
+  let removed = 0;
+  for (let y = b.y0; y <= b.y1; y++) {
+    const cy = toCanvasY(y);
+    if (cy < p.torso.shoulderY - 6 || cy > p.torso.hipY) continue;
+    const runs = [];
+    let start = -1;
+    for (let x = b.x0; x <= b.x1; x++) {
+      const on = alpha[y * a.w + x] >= ALPHA;
+      if (on && start < 0) start = x;
+      if (!on && start >= 0) { runs.push([start, x - 1]); start = -1; }
+    }
+    if (start >= 0) runs.push([start, b.x1]);
+    if (!runs.length) continue;
+    // The torso is the run under the centre line; anything within a few pixels of it is still
+    // body (trim, buckle), while the sleeve pieces sit beyond a visible gap.
+    const keep = new Set(runs.filter((r) => r[0] - gapMax <= cx && cx <= r[1] + gapMax));
+    if (!keep.size) continue;
+    const gap = (r, q) => Math.max(0, q[0] - r[1] - 1, r[0] - q[1] - 1);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const r of runs) {
+        if (keep.has(r)) continue;
+        for (const k of keep) if (gap(r, k) <= gapMax) { keep.add(r); grew = true; break; }
+      }
+    }
+    for (const r of runs) {
+      for (let x = r[0]; x <= r[1]; x++) {
+        const q = y * a.w + x;
+        if (!alpha[q]) continue;
+        if (!keep.has(r)) { alpha[q] = 0; removed++; continue; }
+        const d = Math.abs(toCanvasX(x) - p.torso.centerX);
+        if (d <= half) continue;
+        const f = Math.max(0, 1 - (d - half) / feather);
+        if (f <= 0) { alpha[q] = 0; removed++; } else alpha[q] = Math.round(alpha[q] * f);
+      }
+    }
+  }
+  return removed ? { alpha, removed } : null;
 }
+
+/** Write the sleeve-trimmed armor next to its source as `<name>--torso.png` and return the
+ * trimmed art, so the runtime draws exactly what was fitted. Regenerated on every run. */
+async function sleevelessArt(file, p) {
+  const source = baseArt(file);
+  const a = await readArt(source);
+  const cut = trimArmorSides(a, p);
+  if (!cut) return a;
+  const derived = source.replace(/\.png$/, '--torso.png');
+  const { data, info } = await sharp(join(DOLL_DIR, source)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let p = 0, i = 3; p < cut.alpha.length; p++, i += 4) data[i] = cut.alpha[p];
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).png().toFile(join(DOLL_DIR, derived));
+  return readArt(derived);
+}
+
+
+/** A lantern or censer is painted hanging from a hook just below the shaft's tip, so after the
+ * staff is stood upright a bare length of shaft sticks up above it and the lantern reads as a
+ * separate object floating beside the staff. The hook is what holds it: cut the staff back to
+ * the ornament's top, so the ornament IS the head. Only a head ornament is cut (a censer slung
+ * at mid-shaft is left alone), and the descriptor length is shortened by the same amount so
+ * the fit still stands the visible head above the crown. Returns the cut in pixels (0 = none).
+ * Works on the upright buffer, where the staff axis is the vertical line x = cx. */
+function cutAboveOrnament(buf, S, cx) {
+  const A = 24;
+  const on = (x, y) => buf[(y * S + x) * 4 + 3] >= A;
+  let top = S, bottom = -1;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (on(x, y)) { if (y < top) top = y; if (y > bottom) bottom = y; }
+  const span = bottom - top;
+  if (span < 100) return 0;
+  // Shaft column, from the mid body where nothing but the shaft is painted.
+  const los = [], his = [];
+  for (let y = Math.round(top + 0.45 * span); y <= Math.round(top + 0.75 * span); y++) {
+    let x0 = -1, x1 = -1;
+    for (let k = 0; k <= 14 && x0 < 0; k++) for (const x of [Math.round(cx) - k, Math.round(cx) + k]) {
+      if (!on(x, y)) continue;
+      x0 = x; while (on(x0 - 1, y)) x0--; x1 = x; while (on(x1 + 1, y)) x1++;
+      break;
+    }
+    if (x0 >= 0) { los.push(x0); his.push(x1); }
+  }
+  if (los.length < 10) return 0;
+  los.sort((a, b) => a - b); his.sort((a, b) => a - b);
+  const L = los[los.length >> 1], R = his[his.length >> 1];
+  const w = R - L;
+  // Which side, if either, carries an ornament that hangs clear of the shaft in the head band?
+  const band = Math.round(top + 0.55 * span);
+  const side = { left: { n: 0, out: 0, y0: S, y1: -1 }, right: { n: 0, out: 0, y0: S, y1: -1 } };
+  for (let y = top; y <= band; y++) {
+    for (let x = 0; x < L - 3; x++) if (on(x, y)) { const o = side.left; o.n++; o.out = Math.max(o.out, cx - x); if (y < o.y0) o.y0 = y; if (y > o.y1) o.y1 = y; }
+    for (let x = R + 4; x < S; x++) if (on(x, y)) { const o = side.right; o.n++; o.out = Math.max(o.out, x - cx); if (y < o.y0) o.y0 = y; if (y > o.y1) o.y1 = y; }
+  }
+  const pick = side.right.out >= side.left.out + 8 ? side.right : side.left.out >= side.right.out + 8 ? side.left : null;
+  if (!pick || pick.n < 80) return 0;
+  // It has to be a hanging blob a good shaft-width away from the axis, near the top of the art.
+  if (pick.out < 1.5 * w + 6) return 0;
+  if (pick.y1 - pick.y0 > 0.45 * span) return 0;
+  const cut = pick.y0 - top;
+  if (cut < 16 || cut > 0.22 * span) return 0;
+  for (let y = 0; y < pick.y0; y++) for (let x = 0; x < S; x++) buf[(y * S + x) * 4 + 3] = 0;
+  return cut;
+}
+
+/** Bake a staff/spear art upright: rotate it so its measured axis is vertical, optionally
+ * mirror it so the ornament hangs away from the body, and crop to the painted bbox. The
+ * resulting image is narrow enough that the layer box can sit inside the canvas - rotating
+ * the long diagonal in CSS would push the element (and with it the tip) off the canvas
+ * before the rotation is applied. Writes `<name>--upright[-left].png` plus its descriptors. */
+async function uprightArt(file, mirror) {
+  const source = baseArt(file);
+  const d = art.weapon[source];
+  const a = await readArt(source);
+  const { data, info } = await sharp(join(DOLL_DIR, source)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const px = d.butt.x + (d.tip.x - d.butt.x) * 0.45;
+  const py = d.butt.y + (d.tip.y - d.butt.y) * 0.45;
+  const th = (-d.artTilt * Math.PI) / 180;
+  const cos = Math.cos(th), sin = Math.sin(th);
+  const S = Math.ceil(Math.abs(cos) * a.w + Math.abs(sin) * a.h) + 16;
+  const cx = S / 2, cy = S / 2;
+  const buf = new Uint8Array(S * S * 4);
+  const ch = info.channels;
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const dx = x - cx, dy = y - cy;
+      const sx = px + dx * cos + dy * sin;
+      const sy = py - dx * sin + dy * cos;
+      if (sx < 0 || sy < 0 || sx > a.w - 1 || sy > a.h - 1) continue;
+      const x0 = Math.floor(sx), y0 = Math.floor(sy);
+      const fx = sx - x0, fy = sy - y0;
+      const o = (y * S + x) * 4;
+      for (let c = 0; c < 4; c++) {
+        const p00 = data[(y0 * a.w + x0) * ch + c], p10 = data[(y0 * a.w + x0 + 1) * ch + c];
+        const p01 = data[((y0 + 1) * a.w + x0) * ch + c], p11 = data[((y0 + 1) * a.w + x0 + 1) * ch + c];
+        const top = p00 + (p10 - p00) * fx, bot = p01 + (p11 - p01) * fx;
+        buf[o + c] = Math.round(top + (bot - top) * fy);
+      }
+    }
+  }
+  // A head ornament becomes the staff's head; see cutAboveOrnament.
+  const cut = d.kind === 'staff' || d.kind === 'spear' ? cutAboveOrnament(buf, S, cx) : 0;
+  let bx0 = S, by0 = S, bx1 = -1, by1 = -1;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    if (buf[(y * S + x) * 4 + 3] > 8) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+  }
+  const pad = 2;
+  bx0 = Math.max(0, bx0 - pad); by0 = Math.max(0, by0 - pad);
+  bx1 = Math.min(S - 1, bx1 + pad); by1 = Math.min(S - 1, by1 + pad);
+  const w = bx1 - bx0 + 1, h = by1 - by0 + 1;
+  const cropped = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const s = ((y + by0) * S + x + bx0) * 4, o = (y * w + x) * 4;
+    for (let c = 0; c < 4; c++) cropped[o + c] = buf[s + c];
+  }
+  // Mirror after the rotation, so the shaft stays vertical and only the ornament swaps sides.
+  if (mirror) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < (w >> 1); x++) {
+      const a0 = (y * w + x) * 4, b0 = (y * w + w - 1 - x) * 4;
+      for (let c = 0; c < 4; c++) { const t = cropped[a0 + c]; cropped[a0 + c] = cropped[b0 + c]; cropped[b0 + c] = t; }
+    }
+  }
+  // The rotation maps the baked pivot to the centre of the S-space buffer, so the pivot in the
+  // cropped image is the centre minus the crop origin (mirrored with the art).
+  const rawGx = cx - bx0, rawGy = cy - by0;
+  const gx = mirror ? w - 1 - rawGx : rawGx;
+  const gy = rawGy;
+  const out = source.replace(/\.png$/, mirror ? '--upright-left.png' : '--upright.png');
+  await sharp(cropped, { raw: { width: w, height: h, channels: 4 } }).png().toFile(join(DOLL_DIR, out));
+  art.weapon[out] = {
+    w, h, bbox: { x0: 0, y0: 0, x1: w - 1, y1: h - 1 }, bw: w, bh: h, aspect: w / h,
+    kind: d.kind, len: d.len - cut, artTilt: 0, thickness: d.thickness,
+    // Shortening the head moves the grip up by 0.45 of the cut, so the visible tip stays
+    // 0.55 of the remaining length above the fist.
+    butt: { x: gx, y: gy + 0.45 * d.len }, tip: { x: gx, y: gy + 0.45 * d.len - (d.len - cut) },
+  };
+  artDirty = true;
+  return readArt(out);
+}
+
+/** The two boots of a displayed pair, split at the empty column between them. */
+function splitBootPair(a) {
+  const b = a.bbox;
+  const mid = Math.round((b.x0 + b.x1) / 2);
+  let split = mid, best = Infinity;
+  // Prefer the emptiest column in the middle half; the pair is painted with a visible gap
+  // between the two boots so this always lands on background.
+  for (let x = Math.round(b.x0 + 0.3 * (b.x1 - b.x0)); x <= Math.round(b.x0 + 0.7 * (b.x1 - b.x0)); x++) {
+    let n = 0;
+    for (let y = b.y0; y <= b.y1; y += 2) if (a.alpha[y * a.w + x] >= ALPHA) n++;
+    if (n < best) { best = n; split = x; }
+  }
+  return split;
+}
+
+/** Painted bbox of the art restricted to a source column range. */
+function clipBbox(a, x0, x1) {
+  let bx0 = Infinity, by0 = Infinity, bx1 = -1, by1 = -1;
+  for (let y = a.bbox.y0; y <= a.bbox.y1; y++) {
+    for (let x = Math.max(x0, a.bbox.x0); x <= Math.min(x1, a.bbox.x1); x++) {
+      if (a.alpha[y * a.w + x] < ALPHA) continue;
+      if (x < bx0) bx0 = x;
+      if (x > bx1) bx1 = x;
+      if (y < by0) by0 = y;
+      if (y > by1) by1 = y;
+    }
+  }
+  return { x0: bx0, y0: by0, x1: bx1, y1: by1 };
+}
+
+async function fitBootHalf(a, p, canvas, side, split) {
+  // The pair is a product photo: each boot is painted flat with its toe pointing away from
+  // the other. Worn, each boot keeps its own toe direction (the bases stand turned out) but
+  // must be centred on ITS foot, so the pair is split and each half is placed separately:
+  // sole on the ground line, greave top just below the knee measured from doll-anchors.
+  // The pair is painted toes-inward (each boot's sole reaches toward the other), while the
+  // bases stand toes-outward. Swapping the two halves puts each boot on the opposite foot,
+  // which is the same as mirroring it: the toe then points out over the bare foot it covers.
+  const artSide = side === 'left' ? 'right' : 'left';
+  const range = artSide === 'left' ? [a.bbox.x0, split - 1] : [split, a.bbox.x1];
+  const half = clipBbox(a, range[0], range[1]);
+  const leg = side === 'left' ? p.legs.leftCx : p.legs.rightCx;
+  const legW = side === 'left' ? p.legs.leftW : p.legs.rightW;
+  const ground = p.feet.bottom + 1;
+  // A worn greave spans the wearer's knee to the floor: the height is dictated by the leg,
+  // so the art is scaled vertically to exactly that distance and the sole lands on the
+  // ground line. Width is not the pair's own proportion (the painted pair is spread much
+  // wider than any base's stance), but the shin it covers.
+  const top = p.legs.kneeY + 2;
+  const sy = (ground - top) / (half.y1 - half.y0 + 1);
+  // Width: the sole has to cover the bare foot and the shaft has to cover the shin, and the
+  // art's own two centres differ in the right direction, so the larger of the two demands is
+  // used and the sole is pinned to the foot centre - which then puts the shaft over the shin.
+  const shaft = widestRowInClipped(a, half, 0.3, 0.5);
+  const sole = footBand(a, half, 0.88);
+  const foot = p.feet[side === 'left' ? 'footL' : 'footR'];
+  // The base feet are turned out, so a front-facing boot never lines up by construction:
+  // the placement (scale, small tilt, sideways nudge) is chosen by counting the bare-foot
+  // pixels it leaves visible, keeping the sole on the ground and the cuff below the knee.
+  const mask = await baseMask(p);
+  const pts = [];
+  for (let y = Math.max(p.feet.top, p.legs.kneeY); y <= p.feet.bottom; y++) {
+    for (let x = foot.left - 2; x <= foot.right + 2; x++) {
+      if (mask[y * canvas.w + x]) pts.push({ x, y });
+    }
+  }
+  const baseSx = Math.max((legW * 1.06) / Math.max(1, shaft.width), (foot.width * 1.12) / Math.max(1, sole.width));
+  let best = null;
+  for (const cap of [1.15, 1.6]) {
+  for (let rot = -14; rot <= 14; rot += 2) {
+    for (let mul = 0.9; mul <= cap + 0.0001; mul += 0.05) {
+      for (let dx = -16; dx <= 16; dx += 2) {
+        for (const sink of [0, 1, 2]) {
+        const sx = baseSx * mul;
+        const P = { x: sole.centerX, y: half.y1 + 1 };
+        let cand = placeLayer({ art: a, P, Q: { x: foot.centerX + dx, y: ground }, sx, sy, rot, canvas });
+        // Rotating about the sole lifts one corner; slide it back so the lowest painted row
+        // sits on the ground line (a 2 px sink is allowed and hides the tips of bare toes).
+        const cb = contentBox({ ...cand, box: { x0: half.x0, y0: half.y0, x1: half.x1, y1: half.y1 } }, a, canvas);
+        const dy = ground - cb.y1 + sink;
+        cand = { ...cand, y: round2(cand.y + (dy / canvas.h) * 100) };
+        if (cand.y < 0 || cand.y + cand.h > 100.5) continue;
+        const box = contentBox({ ...cand, box: { x0: half.x0, y0: half.y0, x1: half.x1, y1: half.y1 } }, a, canvas);
+        if (box.y0 < p.legs.kneeY - 1) continue;
+        let miss = 0;
+        for (const q of pts) if (!paintedNear(a, cand, canvas, q)) miss++;
+        const score = miss * 1000 + Math.max(0, mul - 1) * 400 + Math.abs(rot) * 40 + Math.abs(dx) * 6;
+        if (!best || score < best.score) best = { score, cand, miss };
+        }
+      }
+    }
+  }
+  if (best.miss <= 0.15 * pts.length) break;
+  best = null;
+  }
+  const out = best.cand;
+  return {
+    ...out,
+    clip: [Math.round((range[0] / a.w) * 10000) / 100, Math.round(((a.w - 1 - range[1]) / a.w) * 10000) / 100],
+    box: { x0: half.x0, y0: half.y0, x1: half.x1, y1: half.y1 },
+  };
+}
+
+/** True when the layer paints the canvas point or one of its 1px neighbours. */
+function paintedNear(a, box, canvas, q) {
+  for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    if (paintedAt(box, a, canvas, { x: q.x + dx, y: q.y + dy })) return true;
+  }
+  return false;
+}
+
+const MASK_CACHE = new Map();
+
+/** Which canvas pixels the painted base body covers, so a boot is measured against the foot
+ * it actually has to hide rather than a rectangle around it. */
+async function baseMask(p) {
+  if (MASK_CACHE.has(p.base)) return MASK_CACHE.get(p.base);
+  const { data, info } = await sharp(join(DOLL_DIR, p.base)).resize(p.canvas.w, p.canvas.h, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+  const ch = info.channels;
+  const bg = [data[0], data[1], data[2]];
+  const mask = new Uint8Array(info.width * info.height);
+  for (let i = 0; i < mask.length; i++) {
+    const o = i * ch;
+    const d = Math.abs(data[o] - bg[0]) + Math.abs(data[o + 1] - bg[1]) + Math.abs(data[o + 2] - bg[2]);
+    mask[i] = d > 70 ? 1 : 0;
+  }
+  MASK_CACHE.set(p.base, mask);
+  return mask;
+}
+
+/** Union of the painted columns in the bottom `from..1` slice of a clipped half: the sole,
+ * which is what has to sit on the foot (single rows at the very bottom are just a spike or
+ * the tip of the toe and would pull the centre off). */
+function footBand(a, box, from) {
+  const h = box.y1 - box.y0 + 1;
+  let x0 = a.w, x1 = -1;
+  for (let y = Math.round(box.y0 + from * h); y <= box.y1; y++) {
+    for (let x = box.x0; x <= box.x1; x++) {
+      if (a.alpha[y * a.w + x] < ALPHA) continue;
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+    }
+  }
+  return x1 < 0 ? { centerX: (box.x0 + box.x1) / 2, width: 0 } : { centerX: (x0 + x1) / 2, width: x1 - x0 + 1 };
+}
+
+/** Widest painted row band inside a clipped half of an art, as {centerX, width} in source px. */function widestRowInClipped(a, box, from, to) {
+  const h = box.y1 - box.y0 + 1;
+  let best = { centerX: (box.x0 + box.x1) / 2, width: 0 };
+  for (let y = Math.round(box.y0 + from * h); y <= Math.round(box.y0 + to * h); y++) {
+    let x0 = a.w, x1 = -1;
+    for (let x = box.x0; x <= box.x1; x++) {
+      if (a.alpha[y * a.w + x] < ALPHA) continue;
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+    }
+    if (x1 - x0 > best.width) best = { centerX: (x0 + x1) / 2, width: x1 - x0 + 1 };
+  }
+  return best;
+}
+
 
 function fitGloves(a, p, canvas, side) {
   const hand = side === 'left' ? p.handL : p.handR;
@@ -157,7 +509,25 @@ const WEAPON_FIT = {
   bow: { len: 0.60, grip: 0.50, angle: 7 },
 };
 
-function fitWeapon(a, p, canvas) {
+/** Painted samples of a placed layer that land on the head box, counted exactly like the
+ * checker does (source grid, 4 px step), so the fitter can narrow a staff until the ornament
+ * clears the face. */
+function faceOverlap(layer, a, p, canvas) {
+  const f = frameOf(layer, a, canvas);
+  const b = a.bbox;
+  const x0 = p.head.centerX - p.head.width / 2, x1 = p.head.centerX + p.head.width / 2;
+  let n = 0;
+  for (let y = b.y0; y <= b.y1; y += 4) {
+    for (let x = b.x0; x <= b.x1; x += 4) {
+      if (a.alpha[y * a.w + x] < ALPHA) continue;
+      const q = toCanvas(f, { x, y });
+      if (q.y >= p.head.top && q.y <= p.head.bottom && q.x >= x0 && q.x <= x1) n++;
+    }
+  }
+  return n;
+}
+
+function fitWeapon(a, p, canvas, body) {
   const d = art.weapon[a.file];
   const head = (d && WEAPON_FIT[d.kind]) || WEAPON_FIT.sword;
   // Fall back to a vertical axis through the bbox for art the measuring pass has not seen.
@@ -165,20 +535,56 @@ function fitWeapon(a, p, canvas) {
   const tip = d?.tip ?? { x: bboxCx(a.bbox), y: a.bbox.y0 };
   const artLen = d?.len ?? Math.hypot(tip.x - butt.x, tip.y - butt.y);
   const artTilt = d?.artTilt ?? 0;
-  const targetLen = head.len * p.figure.h;
   const hand = p.gripHand === 'left' ? p.handL : p.handR;
   const sign = p.gripHand === 'left' ? -1 : 1;
-  const P = { x: butt.x + (tip.x - butt.x) * head.grip, y: butt.y + (tip.y - butt.y) * head.grip };
-  const rot = sign * head.angle - artTilt;
-  // Keep the grip on the hand and shrink the weapon until no painted pixel leaves the
-  // canvas: a weapon that overflows is worse than one drawn at 80% length.
-  let s = targetLen / artLen;
-  let out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx: s, sy: s, rot, canvas });
-  for (let i = 0; i < 24; i++) {
+  // On the mage bodies a staff is held upright like a walking staff: gripped a little below
+  // its middle so the ornamented head clears the crown and the butt reaches the ground beside
+  // the foot. Warrior staffs keep the presentation angle they were approved with.
+  const tall = !!body && MAGE_BODIES.has(body) && (d?.kind === 'staff' || d?.kind === 'spear');
+  const targetLen = (tall ? 1.06 : head.len) * p.figure.h;
+  const grip = tall ? 0.45 : head.grip;
+  const P = { x: butt.x + (tip.x - butt.x) * grip, y: butt.y + (tip.y - butt.y) * grip };
+  let rot = sign * head.angle - artTilt;
+  let sx = targetLen / artLen;
+  let sy = sx;
+  if (tall) {
+    // The shaft is vertical, so it can be stretched along its length without getting wider:
+    // the ornament is raised above the crown by scaling sy only, which leaves the horizontal
+    // footprint alone. The outward lean is chosen to balance the canvas edge and the head -
+    // the wide croziers need every pixel of that gap.
+    const W = canvas.w;
+    const headL = p.head.centerX - p.head.width / 2;
+    const headR = p.head.centerX + p.head.width / 2;
+    const outward = p.gripHand === 'left' ? -1 : 1;
+    const room = p.gripHand === 'left' ? (2 * hand.x - headL) : (W - 2 * hand.x + headR);
+    const R = Math.asin(Math.max(0.03, Math.min(0.7, room / 728))) * (180 / Math.PI);
+    rot = outward * R - artTilt;
+    const along = (hand.y - (p.head.top - 4)) / Math.cos(R * (Math.PI / 180));
+    sy = along / (0.55 * artLen);
+    sx = sy;
+  }
+  let out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx, sy, rot, canvas });
+  for (let i = 0; i < 60; i++) {
     const b = contentBox(out, a, canvas);
-    if (b.x0 >= 1 && b.y0 >= 1 && b.x1 <= canvas.w - 1 && b.y1 <= canvas.h - 1) break;
-    s *= 0.93;
-    out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx: s, sy: s, rot, canvas });
+    const insideX = b.x0 >= 1 && b.x1 <= canvas.w - 1;
+    const insideY = b.y0 >= 1 && b.y1 <= canvas.h - 1;
+    if (insideX && insideY) break;
+    if (tall) {
+      if (!insideX) sx *= 0.99;
+      if (!insideY) sy *= 0.995;
+    } else {
+      sx *= 0.93;
+      sy = sx;
+    }
+    out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx, sy, rot, canvas });
+  }
+  // A wide staff ornament that still catches the cheek is narrowed about its axis; the shaft
+  // stays centred in the fist, so only the ornament shrinks.
+  if (tall) {
+    for (let i = 0; i < 80 && faceOverlap(out, a, p, canvas); i++) {
+      sx *= 0.99;
+      out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx, sy, rot, canvas });
+    }
   }
   return out;
 }
@@ -226,11 +632,10 @@ function fitBothGloves(a, p, canvas) {
 // ---------------------------------------------------------------- driver
 
 const RULES = {
-  armor: (a, p, c) => fitArmor(a, p, c),
-  boots: (a, p, c) => fitBoots(a, p, c),
+  armor: (a, p, c, key, body) => fitArmor(a, p, c, body),
   gloves: (a, p, c, key) => (key === 'gloves' ? fitBothGloves(a, p, c) : fitGloves(a, p, c, key.endsWith('-l') ? 'left' : 'right')),
   helm: (a, p, c) => fitHelm(a, p, c),
-  weapon: (a, p, c) => fitWeapon(a, p, c),
+  weapon: (a, p, c, key, body) => fitWeapon(a, p, c, body),
   shield: (a, p, c) => fitShield(a, p, c),
   'offhand-mage': (a, p, c) => fitOffhand(a, p, c),
 };
@@ -260,19 +665,58 @@ async function main() {
     if (!p) continue;
     const canvas = p.canvas;
     for (const [key, layer] of Object.entries(entries)) {
+      // Split pair layers are recomputed from their own file, so fitting twice is the same
+      // as fitting once (the pair key they came from no longer exists in the table).
+      if (/^boots-[lr]:/.test(key)) {
+        const a = await readArt(layer.file);
+        const side = key[6] === 'l' ? 'left' : 'right';
+        entries[key] = { file: layer.file, ...(await fitBootHalf(a, p, canvas, side, splitBootPair(a))) };
+        fitted++;
+        continue;
+      }
       const rule = ruleFor(key);
       if (!rule) {
         // Legacy boxes keep their authored x/y/w/h but still carry an explicit 0deg / 50%
         // pivot, so every layer in the table has the same shape.
-        entries[key] = { file: layer.file, x: layer.x, y: layer.y, w: layer.w, h: layer.h, rot: layer.rot ?? 0, ox: layer.ox ?? 50, oy: layer.oy ?? 50, ...(layer.full ? { full: true } : {}) };
+        entries[key] = { file: layer.file, x: layer.x, y: layer.y, w: layer.w, h: layer.h, rot: layer.rot ?? 0, ox: layer.ox ?? 50, oy: layer.oy ?? 50, ...(layer.full ? { full: true } : {}), ...(layer.clip ? { clip: layer.clip } : {}) };
         skipped++;
         continue;
       }
-      const a = await readArt(layer.file);
-      let box = RULES[rule](a, p, canvas, key.split(':')[0]);
+      if (rule === 'boots' && key.includes(':')) {
+        // Item boots are two independent worn pieces: emit one layer per foot and drop the
+        // old pair box. `boots-l:<item>` / `boots-r:<item>` are what the runtime draws.
+        const a = await readArt(layer.file);
+        const split = splitBootPair(a);
+        const name = key.slice(key.indexOf(':') + 1);
+        for (const side of ['left', 'right']) {
+          const box = await fitBootHalf(a, p, canvas, side, split);
+          entries[`boots-${side[0]}:${name}`] = { file: layer.file, ...box };
+          fitted++;
+        }
+        delete entries[key];
+        continue;
+      }
+      const kind = art.weapon[layer.file]?.kind
+        ?? art.weapon[baseArt(layer.file)]?.kind;
+      // On the mage bodies staffs are baked upright (and mirrored for a left-hand grip) so the
+      // layer box stays inside the canvas and the ornament hangs away from the body. Warrior
+      // staffs keep their authored art and presentation angle, so any stale derived file from
+      // an earlier pass is reset to its source.
+      const tall = MAGE_BODIES.has(body) && (kind === 'staff' || kind === 'spear');
+      const weaponFile = rule === 'weapon' ? baseArt(layer.file) : layer.file;
+      const a0 = rule === 'weapon' && tall
+        ? await uprightArt(weaponFile, p.gripHand === 'left')
+        : await readArt(weaponFile);
+      const a = rule === 'armor' && MAGE_BODIES.has(body) ? await sleevelessArt(layer.file, p) : a0;
+      let box = RULES[rule](a, p, canvas, key.split(':')[0], body);
       const override = manual[`${body}|${key}`];
       if (override?.value && !override.limit) box = { ...box, ...override.value };
-      entries[key] = { file: layer.file, ...box };
+      entries[key] = { file: a.file, ...box };
+      // On the mage bodies the staff is thick enough to hide the fist, so the gripping glove
+      // is raised above the weapon and the hand visibly wraps the shaft.
+      if (rule === 'gloves' && MAGE_BODIES.has(body) && key.startsWith(`gloves-${p.gripHand[0]}`)) {
+        entries[key].z = 7;
+      }
       fitted++;
     }
   }
@@ -282,6 +726,7 @@ async function main() {
     return;
   }
   writeFileSync('src/doll-layers.json', JSON.stringify(layers, null, 1) + '\n');
+  if (artDirty) writeFileSync('src/doll-fit-art.json', JSON.stringify(art, null, 1) + '\n');
   console.log(`fitted ${fitted} layers on ${Object.keys(layers).length} bodies (${skipped} non-equipment layers untouched)`);
 }
 

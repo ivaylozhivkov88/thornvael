@@ -141,11 +141,18 @@ export function toSource(f, c) {
   return { x: f.px + rx / f.sx, y: f.py + ry / f.sy };
 }
 
-/** Axis-aligned canvas box of the layer's painted content. */
+/** Axis-aligned canvas box of the layer's painted content. A layer that shows only part of
+ * its art (a boot cut out of a displayed pair) carries the visible part's source bbox in
+ * `box`, which is exact and cheaper than filtering the outline. */
 export function contentBox(layer, art, canvas) {
   const f = frameOf(layer, art, canvas);
   const pts = [];
-  for (const s of art.outline) pts.push(toCanvas(f, s));
+  if (layer.box) {
+    const b = layer.box;
+    for (const s of [{ x: b.x0, y: b.y0 }, { x: b.x1 + 1, y: b.y0 }, { x: b.x0, y: b.y1 + 1 }, { x: b.x1 + 1, y: b.y1 + 1 }]) pts.push(toCanvas(f, s));
+  } else {
+    for (const s of art.outline) pts.push(toCanvas(f, s));
+  }
   if (!pts.length) {
     const b = art.bbox;
     for (const s of [{ x: b.x0, y: b.y0 }, { x: b.x1 + 1, y: b.y0 }, { x: b.x0, y: b.y1 + 1 }, { x: b.x1 + 1, y: b.y1 + 1 }]) pts.push(toCanvas(f, s));
@@ -165,6 +172,10 @@ export function paintedAt(layer, art, canvas, p) {
   const s = toSource(frameOf(layer, art, canvas), p);
   const x = Math.round(s.x), y = Math.round(s.y);
   if (x < 0 || y < 0 || x >= art.w || y >= art.h) return false;
+  if (layer.clip) {
+    const left = (layer.clip[0] / 100) * art.w, right = art.w - (layer.clip[1] / 100) * art.w;
+    if (x < left || x > right) return false;
+  }
   return art.alpha[y * art.w + x] >= ALPHA;
 }
 

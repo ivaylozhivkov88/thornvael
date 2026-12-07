@@ -189,6 +189,27 @@ function measure(img) {
   const footSplit = [];
   for (let y = feetTop; y <= bottom; y++) footSplit.push(runs[y]);
 
+  // Legs. The silhouette has no landmark for the knee joint (the trouser fold varies per
+  // body), so the joint is placed by the standard standing proportion - 28.5% of stature
+  // above the floor - and stored here, where the boots are fitted against it instead of
+  // guessing from the foot band.
+  const ground = feetBottom + 1;
+  const stature = ground - top;
+  const kneeY = Math.round(ground - 0.285 * stature);
+  const ankleY = Math.round(ground - 0.07 * stature);
+  // The knee row is where a boot's shaft sits, so its per-leg extents give each shin's own
+  // centre and width: a boot is centred on the leg above it, not on the bare foot below it
+  // (one base foot is turned out, which would drag its boot outwards).
+  const knee = { left: { x0: w, x1: -1 }, right: { x0: w, x1: -1 } };
+  for (let y = kneeY - 2; y <= kneeY + 2; y++) {
+    for (const [x0, x1] of runs[y]) {
+      if (x1 - x0 < 6) continue;
+      const side = (x0 + x1) / 2 < torsoCx ? knee.left : knee.right;
+      if (x0 < side.x0) side.x0 = x0;
+      if (x1 > side.x1) side.x1 = x1;
+    }
+  }
+
   // Forearm angle from vertical, CSS clockwise degrees, shoulder -> palm.
   const deg = (sx, sy, hx, hy) => (Math.atan2(hx - sx, Math.max(1, hy - sy)) * 180) / Math.PI;
 
@@ -201,6 +222,11 @@ function measure(img) {
     neck: { y: neckY, width: neckW },
     torso: { centerX: r1(torsoCx), shoulderY, shoulderWidth: shoulderW, waistY, hipY },
     handL, handR,
+    legs: {
+      kneeY, ankleY, ground, stature,
+      leftCx: r1((knee.left.x0 + knee.left.x1) / 2), rightCx: r1((knee.right.x0 + knee.right.x1) / 2),
+      leftW: knee.left.x1 - knee.left.x0 + 1, rightW: knee.right.x1 - knee.right.x0 + 1,
+    },
     feet: {
       left: fLeft, right: fRight, bottom: feetBottom, top: feetTop,
       centerX: r1((fLeft + fRight) / 2), span: fRight - fLeft + 1, height: footH,

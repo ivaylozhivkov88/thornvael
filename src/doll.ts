@@ -5,7 +5,7 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number }
+export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; z?: number }
 interface DollSet { base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -25,7 +25,9 @@ const LAYER_ORDER: Readonly<Record<string, number>> = {
 };
 
 function layerOrderOf(key: string): number {
-  const slot = key.split(':')[0]!;
+  const raw = key.split(':')[0]!;
+  // A layer split into its two halves ('boots-l', 'gloves-r') sorts as its base slot.
+  const slot = /^(boots|gloves)-[lr]$/.test(raw) ? raw.replace(/-[lr]$/, '') : raw;
   return LAYER_ORDER[slot] ?? 6;
 }
 
@@ -132,6 +134,9 @@ export function lookFor(set: DollSet, slot: number, _tier: number, name?: string
   const k = SLOT_KEY[slot];
   if (!k) return null;
   if (name && set.layers[`${k}:${name}`]) return `${k}:${name}`;
+  // Item boots are fitted per foot and only exist as the two halves; the pair key is the
+  // logical name of the item, which wornDoll expands into 'boots-l:' and 'boots-r:'.
+  if (name && k === 'boots' && set.layers[`boots-l:${name}`] && set.layers[`boots-r:${name}`]) return `boots:${name}`;
   if (k === 'shield' && name) {
     if (set.layers[`offhand-mage:${name}`]) return `offhand-mage:${name}`;
     const n = name.toLowerCase();
@@ -170,6 +175,13 @@ export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; 
       keys.push({ key: `gloves-r:${def.name}`, tier: t, filter: f, slot });
       continue;
     }
+    // Item boots are fitted per foot, so the pair key never exists on its own.
+    if (slot === 4 && set.layers[`boots-l:${def.name}`] && set.layers[`boots-r:${def.name}`]) {
+      const t = def.tier ?? 1;
+      keys.push({ key: `boots-l:${def.name}`, tier: t, filter: '', slot });
+      keys.push({ key: `boots-r:${def.name}`, tier: t, filter: '', slot });
+      continue;
+    }
     const key = lookFor(set, slot, def.tier ?? 1, def.name);
     if (key) keys.push({ key, tier: def.tier ?? 1, filter: slot > 1 ? materialFilter(def.name) : '', slot });
   }
@@ -187,7 +199,10 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   const sorted = [...keys].sort((a, b) => {
     const ka = typeof a === 'string' ? a : a.key;
     const kb = typeof b === 'string' ? b : b.key;
-    return layerOrderOf(ka) - layerOrderOf(kb);
+    // A gripping glove can opt above the weapon (z) so the hand visibly wraps the shaft.
+    const oa = set.layers[ka]?.z ?? layerOrderOf(ka);
+    const ob = set.layers[kb]?.z ?? layerOrderOf(kb);
+    return oa - ob;
   });
   for (const e of sorted) {
     const k = typeof e === 'string' ? e : e.key;
@@ -205,7 +220,10 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
       : `left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;`;
     const rot = l.rot ?? 0;
     const spin = rot ? `transform:rotate(${rot}deg);transform-origin:${l.ox ?? 50}% ${l.oy ?? 50}%;` : '';
-    o.style.cssText = `${pos}${spin}background:transparent;border:none;box-shadow:none;outline:none;${filters ? `filter:${filters};` : ''}`;
+    // A boot pair is one painting used twice: each half is cut out with a clip so the two
+    // worn boots stay independent without duplicating the art file.
+    const cut = l.clip ? `clip-path:inset(0 ${l.clip[1]}% 0 ${l.clip[0]}%);` : '';
+    o.style.cssText = `${pos}${spin}${cut}background:transparent;border:none;box-shadow:none;outline:none;${filters ? `filter:${filters};` : ''}`;
     box.append(o);
   }
   return box;

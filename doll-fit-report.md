@@ -1,6 +1,6 @@
 # Paperdoll fit report
 
-1000 item layers checked on 8 figures: **1000 passed**, 0 failed, 144 legacy layers exempt.
+1064 item layers checked on 8 figures: **1064 passed**, 0 failed, 144 legacy layers exempt.
 
 | rule | failures |
 |---|---|
@@ -10,6 +10,7 @@
 | 4. weapon in the gripping hand | 0 |
 | 5. shield/offhand on the free side | 0 |
 | 6. inside canvas / nothing over the face | 0 |
+| 7. boot covers knee to floor with no gap | 0 |
 
 ## Exempt legacy layers
 
