@@ -1950,582 +1950,6 @@
    "note": "AI-generated painted art, 2026-11-13; style-only inspiration, no reference image used"
   },
   {
-   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--barnacle-crusted-brigandine--warrior-f--fit.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--barnacle-crusted-brigandine--warrior-m--fit.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--deep-current-mantle--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--deep-current-mantle--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--deep-current-mantle--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--deep-current-mantle--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--deep-current-mantle--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--deep-current-mantle--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--gorse-thorn-brigandine--warrior-f--fit.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--gorse-thorn-brigandine--warrior-m--fit.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-f--fit.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-m--fit.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-f--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-f--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-f--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-f.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-m--chest.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-m--sleeve-l.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
-   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-m--sleeve-r.png",
-   "license": "own",
-   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-m.png",
-   "note": "Armour cut into a chest plate and two sleeves by tools/fit-doll-layers.mjs"
-  },
-  {
    "path": "public/townart/doll/warrior-m-base.jpg",
    "license": "own",
    "source": "Gemini image generation (user subscription), original text prompt, resized with Pillow",
@@ -25453,6 +24877,222 @@
    "note": "Procedural horned helm overlay: tools/gen-helmets.py builds the mesh, tools/render-mixamo.py renders it through the plate knight posing and body-cell placement, tools/pack-helmet-atlas.mjs packs 16 directions x 26 frames as 24px tiles with per-frame body-cell offsets. Mask is a white silhouette placeholder, never sampled at runtime."
   },
   {
+   "path": "public/townart/doll/armor--apothecarys-oilcloth--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--apothecarys-oilcloth--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--arbiters-velvet-mantle--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--arbiters-velvet-mantle--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--ashen-citadel-cuirass--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--ashen-citadel-cuirass--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--barnacle-crusted-brigandine--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--barnacle-crusted-brigandine--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--bitumen-sealed-habit--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--bitumen-sealed-habit--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--cinder-wing-mantle--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--cinder-wing-mantle--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--deep-current-mantle--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--deep-current-mantle--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--deep-current-mantle--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--deep-current-mantle--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--gorse-thorn-brigandine--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--gorse-thorn-brigandine--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--grounded-clerks-habit--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--grounded-clerks-habit--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--lime-ditch-cassock--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--lime-ditch-cassock--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pauper-roll-cassock--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pauper-roll-cassock--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-scoured-brigandine--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-scoured-brigandine--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-viper-jerkin--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-viper-jerkin--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--sovereign-wyrmscale--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--sovereign-wyrmscale--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--voks-fissure-plate--mage-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--mage-f.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--voks-fissure-plate--mage-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--mage-m.png",
+   "note": "Sleeves trimmed off for the mage figure family by tools/fit-doll-layers.mjs"
+  },
+  {
    "path": "public/townart/doll/weapon--abbey-witness-staff--upright-left.png",
    "license": "own",
    "source": "Derived from public/townart/doll/weapon--abbey-witness-staff.png",
@@ -25631,6 +25271,222 @@
    "license": "own",
    "source": "Derived from public/townart/doll/weapon--wardens-seal-wand.png",
    "note": "Baked upright for a staff carried on a mage body by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--barnacle-crusted-brigandine--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--deep-current-mantle--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--gorse-thorn-brigandine--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-m--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-m.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--apothecarys-oilcloth--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--apothecarys-oilcloth--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--arbiters-velvet-mantle--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--arbiters-velvet-mantle--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--ashen-citadel-cuirass--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--ashen-citadel-cuirass--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--barnacle-crusted-brigandine--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--barnacle-crusted-brigandine--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--bitumen-sealed-habit--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--bitumen-sealed-habit--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--cinder-wing-mantle--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--cinder-wing-mantle--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--deep-current-mantle--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--deep-current-mantle--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--gorse-thorn-brigandine--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--gorse-thorn-brigandine--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--grounded-clerks-habit--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--grounded-clerks-habit--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--lime-ditch-cassock--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--lime-ditch-cassock--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pauper-roll-cassock--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pauper-roll-cassock--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--pitch-steeped-winding-sheet--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-scoured-brigandine--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-scoured-brigandine--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--salt-viper-jerkin--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--salt-viper-jerkin--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--shroud-of-unpaid-vows--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--sovereign-wyrmscale--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--sovereign-wyrmscale--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--vestments-of-the-last-pyre--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/townart/doll/armor--voks-fissure-plate--warrior-f--torso.png",
+   "license": "own",
+   "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-f.png",
+   "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
   },
   {
    "path": "public/audio/voices/cs_act1_start_02_npc_garrick_captain.m4a",

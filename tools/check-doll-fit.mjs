@@ -40,17 +40,16 @@ const layers = readJson('src/doll-layers.json');
 const art = readJson('src/doll-fit-art.json');
 const manual = existsSync('doll-fit-manual.json') ? readJson('doll-fit-manual.json') : {};
 
-/** The eight in-game figures and the base body each one reuses. One body per sex: the class is
- *  only the portrait on the hero screen, so every class wears the same painted figure. */
+/** The eight in-game figures and the base body each one reuses. */
 const FIGURES = [
   ['warrior-m', 'warrior-m'],
   ['warrior-f', 'warrior-f'],
-  ['mage-m', 'warrior-m'],
-  ['mage-f', 'warrior-f'],
+  ['mage-m', 'mage-m'],
+  ['mage-f', 'mage-f'],
   ['archer-m', 'warrior-m'],
   ['archer-f', 'warrior-f'],
-  ['necromancer-m', 'warrior-m'],
-  ['necromancer-f', 'warrior-f'],
+  ['necromancer-m', 'mage-m'],
+  ['necromancer-f', 'mage-f'],
 ];
 
 const slotOf = (key) => {
@@ -292,7 +291,6 @@ for (const [figure, body] of FIGURES) {
       exempt.push({ figure, key, reason: 'legacy base-set art (hand-authored for its body, kept at its original box)' });
       continue;
     }
-    const p = anchors[body];
     const a = await readArt(layer.file);
     results.push(checkLayer(body, figure, key, layer, p.canvas, a, await baseMask(p)));
   }

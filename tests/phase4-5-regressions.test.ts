@@ -381,23 +381,18 @@ describe('Phase 4/5 Pessimist Reviewer Fixes', () => {
     expect(ngGame.sim.hash()).toBe(expectedHash);
   });
 
-  it('shares the two warrior bodies across all classes and uses 100dvh on automap-canvas', () => {
-    const warriorM = dollSet(0, false)!;
-    const warriorF = dollSet(0, true)!;
+  it('provides dedicated Archer/Necromancer doll sets and uses 100dvh on automap-canvas', () => {
     const archerM = dollSet(2, false)!;
     const archerF = dollSet(2, true)!;
     const necroM = dollSet(3, false)!;
     const necroF = dollSet(3, true)!;
     expect(archerM.layers.shield).toBeUndefined();
     expect(archerF.layers.shield).toBeUndefined();
-    // One male and one female body for every class - no tinting to fake extra figures.
-    expect(archerM.base).toBe(warriorM.base);
-    expect(necroM.base).toBe(warriorM.base);
-    expect(archerF.base).toBe(warriorF.base);
-    expect(necroF.base).toBe(warriorF.base);
-    expect(archerM.baseFilter).toBeUndefined();
-    expect(necroM.baseFilter).toBeUndefined();
+    expect(archerM.baseFilter).toBeTruthy();
+    expect(necroM.baseFilter).toBeTruthy();
+    expect(archerM.baseFilter).not.toBe(necroM.baseFilter);
     expect(archerF.base).not.toBe(archerM.base);
+    expect(necroF.base).not.toBe(necroM.base);
 
     const styleCss = readFileSync(resolve(__dirname, '../src/style.css'), 'utf8');
     const automapMatch = /\.automap-canvas\s*\{[^}]*\}/s.exec(styleCss);
