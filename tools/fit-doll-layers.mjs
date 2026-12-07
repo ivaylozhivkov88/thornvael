@@ -536,13 +536,15 @@ function fitHelm(a, p, canvas) {
   return placeLayer({ art: a, P, Q, sx: s, sy: s, rot: 0, canvas });
 }
 
+/** `down` = degrees below the horizontal for melee carried at rest, tip into the lower-left
+ * corner (the RoM II idle). Weapons without `down` keep their upright presentation. */
 const WEAPON_FIT = {
-  sword: { len: 0.62, grip: 0.10, angle: 24 },
-  dagger: { len: 0.30, grip: 0.12, angle: 26 },
-  axe: { len: 0.44, grip: 0.14, angle: 28 },
-  mace: { len: 0.44, grip: 0.14, angle: 28 },
+  sword: { len: 0.50, grip: 0.12, down: 58 },
+  dagger: { len: 0.34, grip: 0.12, down: 55 },
+  axe: { len: 0.42, grip: 0.14, down: 52 },
+  mace: { len: 0.42, grip: 0.14, down: 52 },
+  spear: { len: 0.54, grip: 0.18, down: 60 },
   staff: { len: 0.84, grip: 0.48, angle: 11 },
-  spear: { len: 0.84, grip: 0.46, angle: 11 },
   bow: { len: 0.60, grip: 0.50, angle: 7 },
 };
 
@@ -574,14 +576,31 @@ function fitWeapon(a, p, canvas, body) {
   const artTilt = d?.artTilt ?? 0;
   const hand = p.gripHand === 'left' ? p.handL : p.handR;
   const sign = p.gripHand === 'left' ? -1 : 1;
+  // Melee hangs from the fist, tip down into the lower-left corner: the axis is turned past
+  // straight down by `down` degrees towards the left edge, which also flips the blade so the
+  // pommel ends up above the hand and the fist stays on the grip. A bow keeps its approved
+  // upright presentation and a mage's staff stays a walking staff.
+  const resting = head.down !== undefined;
   // On the mage bodies a staff is held upright like a walking staff: gripped a little below
   // its middle so the ornamented head clears the crown and the butt reaches the ground beside
   // the foot. Warrior staffs keep the presentation angle they were approved with.
-  const tall = !!body && MAGE_BODIES.has(body) && (d?.kind === 'staff' || d?.kind === 'spear');
-  const targetLen = (tall ? 1.06 : head.len) * p.figure.h;
+  const tall = !resting && !!body && MAGE_BODIES.has(body) && (d?.kind === 'staff' || d?.kind === 'spear');
   const grip = tall ? 0.45 : head.grip;
   const P = { x: butt.x + (tip.x - butt.x) * grip, y: butt.y + (tip.y - butt.y) * grip };
-  let rot = sign * head.angle - artTilt;
+  let rot;
+  let targetLen;
+  if (resting) {
+    // 270 deg clockwise from up is straight left; back off by `down` to aim at the corner.
+    rot = 270 - head.down - artTilt;
+    const th = (head.down * Math.PI) / 180;
+    // Longest blade that still stops inside the frame, so the clamp below never has to
+    // shorten a resting weapon to make it fit.
+    const room = Math.min(hand.x / Math.cos(th), (canvas.h - 6 - hand.y) / Math.sin(th));
+    targetLen = Math.min(head.len * p.figure.h, room);
+  } else {
+    rot = sign * head.angle - artTilt;
+    targetLen = (tall ? 1.06 : head.len) * p.figure.h;
+  }
   let sx = targetLen / artLen;
   let sy = sx;
   if (tall) {
@@ -600,27 +619,33 @@ function fitWeapon(a, p, canvas, body) {
     sy = along / (0.55 * artLen);
     sx = sy;
   }
-  let out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx, sy, rot, canvas });
+  const Q = { x: hand.x, y: hand.y };
+  let out = placeLayer({ art: a, P, Q, sx, sy, rot, canvas });
   for (let i = 0; i < 60; i++) {
     const b = contentBox(out, a, canvas);
     const insideX = b.x0 >= 1 && b.x1 <= canvas.w - 1;
     const insideY = b.y0 >= 1 && b.y1 <= canvas.h - 1;
     if (insideX && insideY) break;
-    if (tall) {
+    if (resting) {
+      // A resting blade that overhangs an edge is trimmed a hair at a time: sliding the whole
+      // weapon would pull the grip out of the fist, which is exactly what must not happen.
+      sx *= 0.99;
+      sy = sx;
+    } else if (tall) {
       if (!insideX) sx *= 0.99;
       if (!insideY) sy *= 0.995;
     } else {
       sx *= 0.93;
       sy = sx;
     }
-    out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx, sy, rot, canvas });
+    out = placeLayer({ art: a, P, Q, sx, sy, rot, canvas });
   }
   // A wide staff ornament that still catches the cheek is narrowed about its axis; the shaft
   // stays centred in the fist, so only the ornament shrinks.
   if (tall) {
     for (let i = 0; i < 80 && faceOverlap(out, a, p, canvas); i++) {
       sx *= 0.99;
-      out = placeLayer({ art: a, P, Q: { x: hand.x, y: hand.y }, sx, sy, rot, canvas });
+      out = placeLayer({ art: a, P, Q, sx, sy, rot, canvas });
     }
   }
   return out;

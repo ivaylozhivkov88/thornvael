@@ -263,7 +263,15 @@ function checkLayer(body, figure, key, layer, canvas, a, mask) {  const slot = s
     if (d2 > (twoHanded ? 3 : 6)) add(4, `grip ${Math.round(d2)} px from the ${p.gripHand} hand`);
     if (twoHanded) {
       const tip = toCanvas(f, d.tip);
-      if (tip.y > p.head.top + 2) add(4, `tip at ${Math.round(tip.y)} is not above the head (crown ${p.head.top})`);
+      // Two weapon stances are legal: presented upright (tip above the crown) and carried at
+      // rest with the tip down into the lower-left corner. Anything in between is a weapon
+      // hanging in the air.
+      if (tip.y > hand.y + 0.25 * p.figure.h) {
+        if (tip.x > hand.x) add(4, `resting tip at ${Math.round(tip.x)} is not left of the hand (${Math.round(hand.x)})`);
+        if (tip.y > p.feet.bottom - 4) add(4, `resting tip at ${Math.round(tip.y)} is below the feet (${p.feet.bottom})`);
+      } else if (tip.y > p.head.top + 2) {
+        add(4, `tip at ${Math.round(tip.y)} is neither above the head (crown ${p.head.top}) nor resting at the foot`);
+      }
     }
     if (!inCanvas) add(4, 'weapon leaves the canvas');
   }
@@ -292,6 +300,7 @@ for (const [figure, body] of FIGURES) {
       continue;
     }
     const a = await readArt(layer.file);
+    const p = anchors[body];
     results.push(checkLayer(body, figure, key, layer, p.canvas, a, await baseMask(p)));
   }
 }
