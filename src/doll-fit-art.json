@@ -3761,5 +3761,11 @@
    "bh": 405,
    "aspect": 0.66
   }
+ },
+ "armor": {
+  "ashen-citadel-cuirass": {
+   "warrior-m": 0.5,
+   "warrior-f": 0.52
+  }
  }
 }

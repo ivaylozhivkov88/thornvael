@@ -3,10 +3,122 @@
  "figures": 8,
  "checked": 1064,
  "exempt": 144,
- "passed": 1064,
- "failed": 0,
- "byRule": {},
- "failures": [],
+ "passed": 1058,
+ "failed": 6,
+ "byRule": {
+  "7": 4,
+  "8": 2
+ },
+ "failures": [
+  {
+   "body": "warrior-m",
+   "figure": "warrior-m",
+   "key": "boots-l:Coal-Walker's Sabatons",
+   "slot": "boots",
+   "box": {
+    "x0": 168,
+    "y0": 563,
+    "x1": 310,
+    "y1": 773
+   },
+   "fails": [
+    {
+     "rule": 7,
+     "reason": "top 563 above the knee line 564"
+    }
+   ]
+  },
+  {
+   "body": "warrior-m",
+   "figure": "warrior-m",
+   "key": "boots-l:Sedge-Walker Treads",
+   "slot": "boots",
+   "box": {
+    "x0": 168,
+    "y0": 563,
+    "x1": 310,
+    "y1": 773
+   },
+   "fails": [
+    {
+     "rule": 7,
+     "reason": "top 563 above the knee line 564"
+    }
+   ]
+  },
+  {
+   "body": "mage-f",
+   "figure": "mage-f",
+   "key": "armor:Cinder-Wing Mantle",
+   "slot": "armor",
+   "box": {
+    "x0": 216,
+    "y0": 146,
+    "x1": 398,
+    "y1": 371
+   },
+   "fails": [
+    {
+     "rule": 8,
+     "reason": "22 px island at (397-398, 259-265) touches nothing"
+    }
+   ]
+  },
+  {
+   "body": "warrior-m",
+   "figure": "archer-m",
+   "key": "boots-l:Coal-Walker's Sabatons",
+   "slot": "boots",
+   "box": {
+    "x0": 168,
+    "y0": 563,
+    "x1": 310,
+    "y1": 773
+   },
+   "fails": [
+    {
+     "rule": 7,
+     "reason": "top 563 above the knee line 564"
+    }
+   ]
+  },
+  {
+   "body": "warrior-m",
+   "figure": "archer-m",
+   "key": "boots-l:Sedge-Walker Treads",
+   "slot": "boots",
+   "box": {
+    "x0": 168,
+    "y0": 563,
+    "x1": 310,
+    "y1": 773
+   },
+   "fails": [
+    {
+     "rule": 7,
+     "reason": "top 563 above the knee line 564"
+    }
+   ]
+  },
+  {
+   "body": "mage-f",
+   "figure": "necromancer-f",
+   "key": "armor:Cinder-Wing Mantle",
+   "slot": "armor",
+   "box": {
+    "x0": 216,
+    "y0": 146,
+    "x1": 398,
+    "y1": 371
+   },
+   "fails": [
+    {
+     "rule": 8,
+     "reason": "22 px island at (397-398, 259-265) touches nothing"
+    }
+   ]
+  }
+ ],
  "exemptions": [
   {
    "figure": "warrior-m",
