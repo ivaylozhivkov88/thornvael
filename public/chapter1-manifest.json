@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 331599774,
+ "total": 331532799,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10233,7 +10233,7 @@
   },
   {
    "path": "itemicons/alder-flatbow.png",
-   "size": 17645
+   "size": 7040
   },
   {
    "path": "itemicons/alder-gate-cleaver.png",
@@ -10705,7 +10705,7 @@
   },
   {
    "path": "itemicons/copper-grounding-ring.png",
-   "size": 22859
+   "size": 24286
   },
   {
    "path": "itemicons/copper-plumb-amulet.png",
@@ -10769,7 +10769,7 @@
   },
   {
    "path": "itemicons/customs-wardens-seal.png",
-   "size": 26146
+   "size": 12358
   },
   {
    "path": "itemicons/deep-current-mantle.png",
@@ -10937,7 +10937,7 @@
   },
   {
    "path": "itemicons/flintbound-cuirass.png",
-   "size": 33688
+   "size": 26006
   },
   {
    "path": "itemicons/ford-picket-francisca.png",
@@ -11285,7 +11285,7 @@
   },
   {
    "path": "itemicons/leaden-parish-amulet.png",
-   "size": 24124
+   "size": 15193
   },
   {
    "path": "itemicons/leaden-parish-token.png",
@@ -11381,7 +11381,7 @@
   },
   {
    "path": "itemicons/mint-toll-ledger.png",
-   "size": 28468
+   "size": 24374
   },
   {
    "path": "itemicons/mire-watch-ring-mail.png",
@@ -11997,7 +11997,7 @@
   },
   {
    "path": "itemicons/sealed-courier-tube.png",
-   "size": 27078
+   "size": 15608
   },
   {
    "path": "itemicons/seawall-grip-bracers.png",
@@ -12085,7 +12085,7 @@
   },
   {
    "path": "itemicons/sh-ring.png",
-   "size": 22859
+   "size": 24286
   },
   {
    "path": "itemicons/sh-robe.png",
@@ -12909,7 +12909,7 @@
   },
   {
    "path": "itemicons/watchmans-arming-sword.png",
-   "size": 22575
+   "size": 9316
   },
   {
    "path": "itemicons/waxed-oilcloth-mantle.png",
