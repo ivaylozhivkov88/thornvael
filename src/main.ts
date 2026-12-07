@@ -4400,7 +4400,10 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
       ...(playtestPromptTitle() ? { title: playtestPromptTitle() } : {}),
     },
     ...(playtestTownIndex() >= 0 ? playtestTownOffers(hero) : {}),
-    ...(hero ? { loot: playtestNearbyLoot() } : {}),
+    // A `take` elite can die well away from its anchor and leave the prize there; a 7-tile
+    // scan hid that bag from the bot, which then stood at the corpse point until the run's
+    // ten-minute guard (run 4: Ford Warden dead, River Seal never picked up).
+    ...(hero ? { loot: playtestNearbyLoot(32) } : {}),
     ...(playtestObjectives().length ? { objectives: playtestObjectives() } : {}),
   });
 }

@@ -941,8 +941,19 @@ export function decide(snap, ctx = {}) {
   // objective, everything nearby is fair game.
   const objectiveFar =
     objective !== null && Number.isFinite(objective?.x) && Math.hypot(objective.x - hero.x, objective.y - hero.y) > 14;
-  const engageRange =
-    objective === null || objective === undefined ? IDLE_HUNT_RANGE : objectiveFar ? ROAD_ENGAGE_RANGE : ENGAGE_RANGE;
+  // An authored objective outranks trash: walk to it and only swing at what blocks the tile in
+  // front of the hero (or when the hero is hurt and needs the room). Run 4 killed 410 foes for
+  // five objectives because every pack on the road counted as "fair game" near the goal.
+  const objectiveLocked = typeof objective?.label === 'string' && objective.label.startsWith('objective:');
+  const engageRange = objectiveLocked
+    ? hpRatio < 0.4
+      ? ENGAGE_RANGE
+      : 2.2
+    : objective === null || objective === undefined
+      ? IDLE_HUNT_RANGE
+      : objectiveFar
+        ? ROAD_ENGAGE_RANGE
+        : ENGAGE_RANGE;
   // Skills and spells are only worth the mana once the hero is actually
   // engaging: casting on the road burns a mage's pool before the pack arrives.
   const kit =
