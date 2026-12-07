@@ -2,8 +2,10 @@ import { Cls, kitCls } from './sim/item-types';
 import extraLayersJson from './doll-layers.json';
 
 /** Paperdoll: painted overlay layers on a painted base body. Layers are cut from our own
- * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0). */
-export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean }
+ * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
+ * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
+ * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
+export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; z?: number }
 interface DollSet { base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -23,121 +25,62 @@ const LAYER_ORDER: Readonly<Record<string, number>> = {
 };
 
 function layerOrderOf(key: string): number {
-  const slot = key.split(':')[0]!;
+  const raw = key.split(':')[0]!;
+  // A layer split into its two halves ('boots-l', 'gloves-r') sorts as its base slot.
+  const slot = /^(boots|gloves)-[lr]$/.test(raw) ? raw.replace(/-[lr]$/, '') : raw;
   return LAYER_ORDER[slot] ?? 6;
 }
 
-/** Non-sword warrior weapons, painted by tools/gen-doll-weapons.py (shared by both warrior bodies). */
-const WARRIOR_WEAPONS: Record<string, DollLayer> = {
-  'weapon-bow': { file: 'warrior-weapon-bow.png', x: 26.13, y: 28.88, w: 10.05, h: 49.88 },
-  'weapon-axe': { file: 'warrior-weapon-axe.png', x: 10.55, y: 48.38, w: 30.49, h: 32.38 },
-  'weapon-mace': { file: 'warrior-weapon-mace.png', x: 15.75, y: 48.88, w: 24.62, h: 26.88 },
-  'weapon-spear': { file: 'warrior-weapon-spear.png', x: 22.95, y: 4.75, w: 23.45, h: 90.38 },
-  'weapon-dagger': { file: 'warrior-weapon-dagger.png', x: 26.3, y: 49.38, w: 13.07, h: 16.5 },
-};
+/** Archers carry no shield, so they reuse the warrior body and armour without the base-set
+ * shield layer that now lives in the same table. */
+function withoutBaseShield(layers: Record<string, DollLayer>): Record<string, DollLayer> {
+  const { shield, ...rest } = layers;
+  void shield;
+  return rest;
+}
 
+/** Non-sword warrior weapons are fitted like every other layer and live in doll-layers.json
+ * alongside the rest; the runtime only reads that table. */
 const SETS: Record<string, DollSet> = {
   'warrior-m': {
     base: 'warrior-m-base.jpg',
-    layers: {
-      ...EXTRA_LAYERS['warrior-m'],
-      'armor': { file: 'warrior-m-armor-plate.png', x: 33.54, y: 17.5, w: 36.1, h: 28.17 },
-      'shield': { file: 'warrior-m-shield-round.png', x: 54.52, y: 35.46, w: 24.33, h: 25.58 },
-      'boots': { file: 'warrior-m-boots-riveted.png', x: 30.86, y: 71.49, w: 35.21, h: 26.06 },
-      'weapon': { file: 'warrior-m-sword-long.png', x: 9.26, y: 46.81, w: 29.78, h: 37.45 },
-      'gloves': { file: 'warrior-m-gloves-gauntlet.png', x: 29.07, y: 44.19, w: 33.45, h: 14.07 },
-      'helm': { file: 'warrior-m-helm-plume.png', x: 40.96, y: 2.33, w: 26.06, h: 21.46 },
-      ...WARRIOR_WEAPONS,
-    },
+    layers: { ...EXTRA_LAYERS['warrior-m'] },
   },
   'warrior-f': {
     base: 'warrior-f-base.jpg',
-    layers: {
-      ...EXTRA_LAYERS['warrior-f'],
-      'armor': { file: 'warrior-f-armor-plate.png', x: 33.81, y: 16.44, w: 36.07, h: 39.96 },
-      'shield': { file: 'warrior-f-shield-round.png', x: 57.18, y: 34.57, w: 23.99, h: 26.08 },
-      'boots': { file: 'warrior-f-boots-riveted.png', x: 32.62, y: 71.32, w: 35.15, h: 25.79 },
-      'gloves': { file: 'warrior-f-gloves-gauntlet.png', x: 29.3, y: 40.5, w: 41.67, h: 19.54 },
-      'weapon': { file: 'warrior-f-sword-long.png', x: 18.82, y: 44.04, w: 19.76, h: 44.12 },
-      'helm': { file: 'warrior-f-helm-crest.png', x: 43.26, y: 1.91, w: 18.31, h: 19.06 },
-      ...WARRIOR_WEAPONS,
-    },
+    layers: { ...EXTRA_LAYERS['warrior-f'] },
   },
   'mage-m': {
     base: 'mage-m-base.jpg',
-    layers: {
-      ...EXTRA_LAYERS['mage-m'],
-      'armor': { file: 'mage-m-armor.png', x: 29.72, y: 17.65, w: 43.84, h: 66.14 },
-      'boots': { file: 'mage-m-boots-tall.png', x: 33.17, y: 81.1, w: 31.96, h: 16.51 },
-      'gloves': { file: 'mage-m-gloves-rune.png', x: 31.65, y: 48.29, w: 36.58, h: 12.35 },
-      'weapon': { file: 'mage-m-staff-crystal.png', x: 17.77, y: 8.6, w: 23.38, h: 85.56 },
-      'helm': { file: 'mage-m-helm-wizard.png', x: 33.19, y: 1.21, w: 33.72, h: 16.76 },
-    },
+    layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'mage-f': {
     base: 'mage-f-base.jpg',
-    layers: {
-      ...EXTRA_LAYERS['mage-f'],
-      'armor': { file: 'mage-f-armor.png', x: 30, y: 6.11, w: 39.88, h: 90.86 },
-      'helm': { file: 'mage-f-hat.png', x: 31.67, y: 2.19, w: 36.89, h: 16.63 },
-      'boots': { file: 'mage-f-boots.png', x: 35.8, y: 82.94, w: 31.78, h: 14.34 },
-      'gloves': { file: 'mage-f-gloves.png', x: 34.89, y: 47.5, w: 33.62, h: 11.7 },
-      'weapon': { file: 'mage-f-staff.png', x: 70.05, y: 6.27, w: 15.36, h: 87.91 },
-    },
+    layers: { ...EXTRA_LAYERS['mage-f'] },
   },
   'archer-m': {
     base: 'warrior-m-base.jpg',
     baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
     layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
-    layers: {
-      ...EXTRA_LAYERS['warrior-m'],
-      'armor': { file: 'warrior-m-armor-plate.png', x: 33.54, y: 17.5, w: 36.1, h: 28.17 },
-      'boots': { file: 'warrior-m-boots-riveted.png', x: 30.86, y: 71.49, w: 35.21, h: 26.06 },
-      'weapon': { file: 'warrior-m-sword-long.png', x: 9.26, y: 46.81, w: 29.78, h: 37.45 },
-      'gloves': { file: 'warrior-m-gloves-gauntlet.png', x: 29.07, y: 44.19, w: 33.45, h: 14.07 },
-      'helm': { file: 'warrior-m-helm-plume.png', x: 40.96, y: 2.33, w: 26.06, h: 21.46 },
-      ...WARRIOR_WEAPONS,
-    },
+    layers: withoutBaseShield(EXTRA_LAYERS['warrior-m']),
   },
   'archer-f': {
     base: 'warrior-f-base.jpg',
     baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
     layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
-    layers: {
-      ...EXTRA_LAYERS['warrior-f'],
-      'armor': { file: 'warrior-f-armor-plate.png', x: 33.81, y: 16.44, w: 36.07, h: 39.96 },
-      'boots': { file: 'warrior-f-boots-riveted.png', x: 32.62, y: 71.32, w: 35.15, h: 25.79 },
-      'gloves': { file: 'warrior-f-gloves-gauntlet.png', x: 29.3, y: 40.5, w: 41.67, h: 19.54 },
-      'weapon': { file: 'warrior-f-sword-long.png', x: 18.82, y: 44.04, w: 19.76, h: 44.12 },
-      'helm': { file: 'warrior-f-helm-crest.png', x: 43.26, y: 1.91, w: 18.31, h: 19.06 },
-      ...WARRIOR_WEAPONS,
-    },
+    layers: withoutBaseShield(EXTRA_LAYERS['warrior-f']),
   },
   'necromancer-m': {
     base: 'mage-m-base.jpg',
     baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
     layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
-    layers: {
-      ...EXTRA_LAYERS['mage-m'],
-      'armor': { file: 'mage-m-armor.png', x: 29.72, y: 17.65, w: 43.84, h: 66.14 },
-      'boots': { file: 'mage-m-boots-tall.png', x: 33.17, y: 81.1, w: 31.96, h: 16.51 },
-      'gloves': { file: 'mage-m-gloves-rune.png', x: 31.65, y: 48.29, w: 36.58, h: 12.35 },
-      'weapon': { file: 'mage-m-staff-crystal.png', x: 17.77, y: 8.6, w: 23.38, h: 85.56 },
-      'helm': { file: 'mage-m-helm-wizard.png', x: 33.19, y: 1.21, w: 33.72, h: 16.76 },
-    },
+    layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'necromancer-f': {
     base: 'mage-f-base.jpg',
     baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
     layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
-    layers: {
-      ...EXTRA_LAYERS['mage-f'],
-      'armor': { file: 'mage-f-armor.png', x: 30, y: 6.11, w: 39.88, h: 90.86 },
-      'helm': { file: 'mage-f-hat.png', x: 31.67, y: 2.19, w: 36.89, h: 16.63 },
-      'boots': { file: 'mage-f-boots.png', x: 35.8, y: 82.94, w: 31.78, h: 14.34 },
-      'gloves': { file: 'mage-f-gloves.png', x: 34.89, y: 47.5, w: 33.62, h: 11.7 },
-      'weapon': { file: 'mage-f-staff.png', x: 70.05, y: 6.27, w: 15.36, h: 87.91 },
-    },
+    layers: { ...EXTRA_LAYERS['mage-f'] },
   },
 };
 
@@ -191,6 +134,9 @@ export function lookFor(set: DollSet, slot: number, _tier: number, name?: string
   const k = SLOT_KEY[slot];
   if (!k) return null;
   if (name && set.layers[`${k}:${name}`]) return `${k}:${name}`;
+  // Item boots are fitted per foot and only exist as the two halves; the pair key is the
+  // logical name of the item, which wornDoll expands into 'boots-l:' and 'boots-r:'.
+  if (name && k === 'boots' && set.layers[`boots-l:${name}`] && set.layers[`boots-r:${name}`]) return `boots:${name}`;
   if (k === 'shield' && name) {
     if (set.layers[`offhand-mage:${name}`]) return `offhand-mage:${name}`;
     const n = name.toLowerCase();
@@ -229,6 +175,13 @@ export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; 
       keys.push({ key: `gloves-r:${def.name}`, tier: t, filter: f, slot });
       continue;
     }
+    // Item boots are fitted per foot, so the pair key never exists on its own.
+    if (slot === 4 && set.layers[`boots-l:${def.name}`] && set.layers[`boots-r:${def.name}`]) {
+      const t = def.tier ?? 1;
+      keys.push({ key: `boots-l:${def.name}`, tier: t, filter: '', slot });
+      keys.push({ key: `boots-r:${def.name}`, tier: t, filter: '', slot });
+      continue;
+    }
     const key = lookFor(set, slot, def.tier ?? 1, def.name);
     if (key) keys.push({ key, tier: def.tier ?? 1, filter: slot > 1 ? materialFilter(def.name) : '', slot });
   }
@@ -246,7 +199,10 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   const sorted = [...keys].sort((a, b) => {
     const ka = typeof a === 'string' ? a : a.key;
     const kb = typeof b === 'string' ? b : b.key;
-    return layerOrderOf(ka) - layerOrderOf(kb);
+    // A gripping glove can opt above the weapon (z) so the hand visibly wraps the shaft.
+    const oa = set.layers[ka]?.z ?? layerOrderOf(ka);
+    const ob = set.layers[kb]?.z ?? layerOrderOf(kb);
+    return oa - ob;
   });
   for (const e of sorted) {
     const k = typeof e === 'string' ? e : e.key;
@@ -262,7 +218,12 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     const pos = l.full || (l.x === 0 && l.y === 0 && l.w === 100 && l.h === 100)
       ? 'inset:0;width:100%;height:100%;'
       : `left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;`;
-    o.style.cssText = `${pos}background:transparent;border:none;box-shadow:none;outline:none;${filters ? `filter:${filters};` : ''}`;
+    const rot = l.rot ?? 0;
+    const spin = rot ? `transform:rotate(${rot}deg);transform-origin:${l.ox ?? 50}% ${l.oy ?? 50}%;` : '';
+    // A boot pair is one painting used twice: each half is cut out with a clip so the two
+    // worn boots stay independent without duplicating the art file.
+    const cut = l.clip ? `clip-path:inset(0 ${l.clip[1]}% 0 ${l.clip[0]}%);` : '';
+    o.style.cssText = `${pos}${spin}${cut}background:transparent;border:none;box-shadow:none;outline:none;${filters ? `filter:${filters};` : ''}`;
     box.append(o);
   }
   return box;
