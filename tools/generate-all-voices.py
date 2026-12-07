@@ -387,12 +387,6 @@ def collect_clips() -> tuple[
                 ln = str(line_obj.get('line', '')).strip()
                 if not ln:
                     continue
-                if act == 1 and timing == 'start' and idx == 1:
-                    continue
-                if act == 1 and timing == 'start' and idx == 2:
-                    continue
-                if act == 1 and timing == 'start' and idx == 3:
-                    continue
                 cid = f'cs_act{act}_{timing}_{idx:02d}_{slugify(sp)}'
                 add_clip(cid, ln, sp, f'Act {act} {timing} cutscene line {idx} ({sp})')
 

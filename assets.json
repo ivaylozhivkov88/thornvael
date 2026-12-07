@@ -2943,26 +2943,26 @@
   {
    "path": "public/audio/music_battle_act1.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Stakes by the Gate\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_battle_act2.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Between the Stakes\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_battle_act3.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Salt and Marrow\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_battle_act4.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"The Weight of Iron\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_battle_elite.m4a",
@@ -3009,56 +3009,56 @@
   {
    "path": "public/audio/music_explore_act1_fen.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Beneath the Black Water\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act1_fords.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"The Toll at the Border\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act2_canyon.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Iron in the Drizzle\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act2_marsh.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Riverbed Under Cold Rain\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act3_citadel.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"The Iron Bell Tolls\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act3_coast.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Timber and Tide\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act4_heartland.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"The Weight of Names\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act4_rampart.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Midnight at the Map Table\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_main_menu.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Ready for the Day\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_main_theme.m4a",
@@ -3081,8 +3081,8 @@
   {
    "path": "public/audio/music_town_oakhaven.m4a",
    "license": "own",
-   "source": "tools/synth-pack6a-music.py",
-   "note": "Procedurally synthesized from Gemini pack 6a recipe"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Before the Fleet Returns\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_town_redmarsh.m4a",
@@ -5397,26 +5397,26 @@
   {
    "path": "public/audio/music_explore_act1_kilns.m4a",
    "license": "own",
-   "source": "tools/audio-gen-music.py",
-   "note": "Synthesised loopable Act 1 Kilns exploration theme"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Beneath Black Stone\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act2_vaults.m4a",
    "license": "own",
-   "source": "tools/audio-gen-music.py",
-   "note": "Synthesised loopable Act 2 Vaults exploration theme"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Passage of the Silent\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act3_spit.m4a",
    "license": "own",
-   "source": "tools/audio-gen-music.py",
-   "note": "Synthesised loopable Act 3 Spit exploration theme"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Last Light at the Gate\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_explore_act4_caldera.m4a",
    "license": "own",
-   "source": "tools/audio-gen-music.py",
-   "note": "Synthesised loopable Act 4 Caldera exploration theme"
+   "source": "Owner-provided track, seamless-loop encode (tools/music-import.py)",
+   "note": "\"Cinder and Iron Oath\" - owner-provided theme, trimmed and wrap-crossfaded for looping"
   },
   {
    "path": "public/audio/music_skirmish_forest.m4a",
@@ -25487,6 +25487,12 @@
    "license": "own",
    "source": "Derived from public/townart/doll/armor--voks-fissure-plate--warrior-f.png",
    "note": "Sleeves trimmed off by tools/fit-doll-layers.mjs"
+  },
+  {
+   "path": "public/audio/voices/cs_act1_start_02_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Act 1 start cutscene line 2 (Garrick Captain)"
   }
  ],
  "townart/portrait-necromancer.png": {

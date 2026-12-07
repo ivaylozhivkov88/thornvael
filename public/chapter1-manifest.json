@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 297168981,
+ "total": 332382809,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -337,19 +337,19 @@
   },
   {
    "path": "audio/music_battle_act1.m4a",
-   "size": 182904
+   "size": 715712
   },
   {
    "path": "audio/music_battle_act2.m4a",
-   "size": 174785
+   "size": 589762
   },
   {
    "path": "audio/music_battle_act3.m4a",
-   "size": 225801
+   "size": 355172
   },
   {
    "path": "audio/music_battle_act4.m4a",
-   "size": 217610
+   "size": 1497641
   },
   {
    "path": "audio/music_battle_elite.m4a",
@@ -405,51 +405,51 @@
   },
   {
    "path": "audio/music_explore_act1_fen.m4a",
-   "size": 222641
+   "size": 767829
   },
   {
    "path": "audio/music_explore_act1_fords.m4a",
-   "size": 204731
+   "size": 725065
   },
   {
    "path": "audio/music_explore_act1_kilns.m4a",
-   "size": 388141
+   "size": 793484
   },
   {
    "path": "audio/music_explore_act2_canyon.m4a",
-   "size": 209924
+   "size": 714622
   },
   {
    "path": "audio/music_explore_act2_marsh.m4a",
-   "size": 195184
+   "size": 476483
   },
   {
    "path": "audio/music_explore_act2_vaults.m4a",
-   "size": 438990
+   "size": 377416
   },
   {
    "path": "audio/music_explore_act3_citadel.m4a",
-   "size": 228470
+   "size": 406739
   },
   {
    "path": "audio/music_explore_act3_coast.m4a",
-   "size": 190262
+   "size": 702692
   },
   {
    "path": "audio/music_explore_act3_spit.m4a",
-   "size": 375030
+   "size": 537082
   },
   {
    "path": "audio/music_explore_act4_caldera.m4a",
-   "size": 407856
+   "size": 2121052
   },
   {
    "path": "audio/music_explore_act4_heartland.m4a",
-   "size": 185171
+   "size": 710826
   },
   {
    "path": "audio/music_explore_act4_rampart.m4a",
-   "size": 198581
+   "size": 711335
   },
   {
    "path": "audio/music_explore.m4a",
@@ -457,7 +457,7 @@
   },
   {
    "path": "audio/music_main_menu.m4a",
-   "size": 215465
+   "size": 667124
   },
   {
    "path": "audio/music_main_theme.m4a",
@@ -493,7 +493,7 @@
   },
   {
    "path": "audio/music_town_oakhaven.m4a",
-   "size": 216135
+   "size": 707824
   },
   {
    "path": "audio/music_town_redmarsh.m4a",
@@ -2140,6 +2140,10 @@
    "size": 70081
   },
   {
+   "path": "audio/voices/bd_grok_tar_intro.m4a",
+   "size": 52364
+  },
+  {
    "path": "audio/voices/bd_high_tide_oracle_intro.m4a",
    "size": 73696
   },
@@ -2150,6 +2154,10 @@
   {
    "path": "audio/voices/bd_ironclad_leviathan_intro.m4a",
    "size": 67011
+  },
+  {
+   "path": "audio/voices/bd_krag_ironhide_intro.m4a",
+   "size": 46842
   },
   {
    "path": "audio/voices/bd_lady_selene_intro.m4a",
@@ -2166,6 +2174,10 @@
   {
    "path": "audio/voices/bd_matriarch_voss_intro.m4a",
    "size": 59313
+  },
+  {
+   "path": "audio/voices/bd_mordred_the_ashen_intro.m4a",
+   "size": 46060
   },
   {
    "path": "audio/voices/bd_morvessa_intro.m4a",
@@ -2186,6 +2198,10 @@
   {
    "path": "audio/voices/bd_the_peat_monolith_intro.m4a",
    "size": 65600
+  },
+  {
+   "path": "audio/voices/bd_velen_intro.m4a",
+   "size": 49465
   },
   {
    "path": "audio/voices/bd_vesperion_intro.m4a",
@@ -2308,6 +2324,30 @@
    "size": 34641
   },
   {
+   "path": "audio/voices/boss_grok_tar_pre_01_narrator.m4a",
+   "size": 48541
+  },
+  {
+   "path": "audio/voices/boss_grok_tar_pre_02_grok_tar.m4a",
+   "size": 33337
+  },
+  {
+   "path": "audio/voices/boss_grok_tar_pre_03_hero.m4a",
+   "size": 25668
+  },
+  {
+   "path": "audio/voices/boss_krag_ironhide_pre_01_narrator.m4a",
+   "size": 60233
+  },
+  {
+   "path": "audio/voices/boss_krag_ironhide_pre_02_krag_ironhide.m4a",
+   "size": 50290
+  },
+  {
+   "path": "audio/voices/boss_krag_ironhide_pre_03_hero.m4a",
+   "size": 27818
+  },
+  {
    "path": "audio/voices/boss_lord_captain_korvus_pre_01_narrator.m4a",
    "size": 74716
   },
@@ -2322,6 +2362,18 @@
   {
    "path": "audio/voices/boss_lord_captain_korvus_pre_04_hero.m4a",
    "size": 46957
+  },
+  {
+   "path": "audio/voices/boss_mordred_the_ashen_pre_01_narrator.m4a",
+   "size": 46697
+  },
+  {
+   "path": "audio/voices/boss_mordred_the_ashen_pre_02_mordred_the_ashen.m4a",
+   "size": 42786
+  },
+  {
+   "path": "audio/voices/boss_mordred_the_ashen_pre_03_hero.m4a",
+   "size": 24511
   },
   {
    "path": "audio/voices/boss_morvessa_pre_01_narrator.m4a",
@@ -2346,6 +2398,18 @@
   {
    "path": "audio/voices/boss_morvessa_pre_06_morvessa.m4a",
    "size": 41658
+  },
+  {
+   "path": "audio/voices/boss_velen_pre_01_narrator.m4a",
+   "size": 47654
+  },
+  {
+   "path": "audio/voices/boss_velen_pre_02_velen.m4a",
+   "size": 39551
+  },
+  {
+   "path": "audio/voices/boss_velen_pre_03_hero.m4a",
+   "size": 23642
   },
   {
    "path": "audio/voices/boss_vesperion_pre_01_narrator.m4a",
@@ -2410,6 +2474,10 @@
   {
    "path": "audio/voices/cs_act1_start_02_garrick.m4a",
    "size": 41517
+  },
+  {
+   "path": "audio/voices/cs_act1_start_02_npc_garrick_captain.m4a",
+   "size": 35935
   },
   {
    "path": "audio/voices/cs_act1_start_03_garrick.m4a",
@@ -5128,6 +5196,442 @@
    "size": 117671
   },
   {
+   "path": "audio/voices/map__act_i_the_border__body.m4a",
+   "size": 44330
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__msg_1.m4a",
+   "size": 151479
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_bellows.m4a",
+   "size": 31094
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_carter.m4a",
+   "size": 29939
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_cooper.m4a",
+   "size": 32504
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_fenwick.m4a",
+   "size": 40933
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_alder_ferryman.m4a",
+   "size": 46716
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_ashbrook_watchman.m4a",
+   "size": 32771
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_border_peddler.m4a",
+   "size": 40653
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_bridge_tinker.m4a",
+   "size": 43404
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_cairn_pilgrim.m4a",
+   "size": 30868
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_fen_peatcutter.m4a",
+   "size": 42940
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_ford_herbalist.m4a",
+   "size": 40385
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_ford_tollkeeper.m4a",
+   "size": 36706
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_foreman_durn.m4a",
+   "size": 44601
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_greywood_sawyer.m4a",
+   "size": 31869
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_ravenwatch_runner.m4a",
+   "size": 36346
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_surveyor_hal.m4a",
+   "size": 40862
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_field_willow_deserter.m4a",
+   "size": 39808
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_fisher.m4a",
+   "size": 30005
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_garrick.m4a",
+   "size": 52210
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_gate_e1.m4a",
+   "size": 29204
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_gate_e2.m4a",
+   "size": 27659
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_gate_n1.m4a",
+   "size": 26429
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_gate_n2.m4a",
+   "size": 27612
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_grave.m4a",
+   "size": 28424
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_hobb.m4a",
+   "size": 39283
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_hound.m4a",
+   "size": 42089
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_marta.m4a",
+   "size": 41538
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_miller.m4a",
+   "size": 88715
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_reeve.m4a",
+   "size": 96802
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_scribe.m4a",
+   "size": 33043
+  },
+  {
+   "path": "audio/voices/map__act_i_the_border__npc_tanner.m4a",
+   "size": 27976
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__body.m4a",
+   "size": 50194
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__msg_1.m4a",
+   "size": 149965
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_apprentice.m4a",
+   "size": 29332
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_bellows.m4a",
+   "size": 30979
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_bram.m4a",
+   "size": 33930
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_carter.m4a",
+   "size": 29106
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_cistern.m4a",
+   "size": 29038
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_cooper.m4a",
+   "size": 33284
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_drover.m4a",
+   "size": 25186
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_fisher.m4a",
+   "size": 30162
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_gate_e1.m4a",
+   "size": 32149
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_gate_e2.m4a",
+   "size": 27541
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_gate_n1.m4a",
+   "size": 29730
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_gate_n2.m4a",
+   "size": 26681
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_grave.m4a",
+   "size": 28869
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_handler.m4a",
+   "size": 28663
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_hound.m4a",
+   "size": 42234
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_miller.m4a",
+   "size": 88912
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_outrider.m4a",
+   "size": 24803
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_reeve.m4a",
+   "size": 96492
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_scribe.m4a",
+   "size": 32801
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_tanner.m4a",
+   "size": 27971
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_tull.m4a",
+   "size": 30230
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_zahra.m4a",
+   "size": 39622
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__body.m4a",
+   "size": 49979
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__msg_1.m4a",
+   "size": 151673
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_aldric.m4a",
+   "size": 35802
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_bellows.m4a",
+   "size": 30909
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_brecht.m4a",
+   "size": 29067
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_carter.m4a",
+   "size": 29080
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_cooper.m4a",
+   "size": 33296
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_elowen.m4a",
+   "size": 35066
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_fisher.m4a",
+   "size": 29982
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_gate_e1.m4a",
+   "size": 29225
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_gate_e2.m4a",
+   "size": 27647
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_gate_n1.m4a",
+   "size": 27628
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_gate_n2.m4a",
+   "size": 28869
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_grave.m4a",
+   "size": 28536
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_hound.m4a",
+   "size": 41849
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_lantern.m4a",
+   "size": 32583
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_miller.m4a",
+   "size": 88650
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_pier_e.m4a",
+   "size": 29302
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_pier_w.m4a",
+   "size": 31566
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_reeve.m4a",
+   "size": 97386
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_scribe.m4a",
+   "size": 31482
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_sera.m4a",
+   "size": 48138
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_shipwright.m4a",
+   "size": 29337
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_tanner.m4a",
+   "size": 27841
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_toren.m4a",
+   "size": 31802
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_ysolde.m4a",
+   "size": 30772
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__body.m4a",
+   "size": 48866
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__msg_1.m4a",
+   "size": 150891
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_bastion.m4a",
+   "size": 31530
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_bellows.m4a",
+   "size": 31120
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_carter.m4a",
+   "size": 29940
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_cistern.m4a",
+   "size": 30534
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_cooper.m4a",
+   "size": 32321
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_elda.m4a",
+   "size": 29751
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_fisher.m4a",
+   "size": 29992
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_gate_e1.m4a",
+   "size": 29076
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_gate_e2.m4a",
+   "size": 27839
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_gate_n1.m4a",
+   "size": 28015
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_gate_n2.m4a",
+   "size": 30837
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_gate_s1.m4a",
+   "size": 31212
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_gate_s2.m4a",
+   "size": 27527
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_grave.m4a",
+   "size": 28689
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_hound.m4a",
+   "size": 41993
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_mess.m4a",
+   "size": 34703
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_miller.m4a",
+   "size": 89070
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_orla.m4a",
+   "size": 35891
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_powder.m4a",
+   "size": 31050
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_reeve.m4a",
+   "size": 97584
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_scribe.m4a",
+   "size": 32982
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_tanner.m4a",
+   "size": 27881
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_vance.m4a",
+   "size": 32237
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_veyra.m4a",
+   "size": 38769
+  },
+  {
    "path": "audio/voices/map__alder_bridge__body.m4a",
    "size": 97039
   },
@@ -7632,6 +8136,58 @@
    "size": 34228
   },
   {
+   "path": "audio/voices/map__thornwick_market__npc_field_alder_ferryman.m4a",
+   "size": 46457
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_ashbrook_watchman.m4a",
+   "size": 32814
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_border_peddler.m4a",
+   "size": 40818
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_bridge_tinker.m4a",
+   "size": 44242
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_cairn_pilgrim.m4a",
+   "size": 30308
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_fen_peatcutter.m4a",
+   "size": 42816
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_ford_herbalist.m4a",
+   "size": 40334
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_ford_tollkeeper.m4a",
+   "size": 36652
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_foreman_durn.m4a",
+   "size": 44141
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_greywood_sawyer.m4a",
+   "size": 32470
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_ravenwatch_runner.m4a",
+   "size": 35966
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_surveyor_hal.m4a",
+   "size": 40792
+  },
+  {
+   "path": "audio/voices/map__thornwick_market__npc_field_willow_deserter.m4a",
+   "size": 40270
+  },
+  {
    "path": "audio/voices/map__thornwick_market__npc_fisher.m4a",
    "size": 36176
   },
@@ -8814,6 +9370,158 @@
   {
    "path": "audio/voices/mc_m46_ember_reckoning_intro_04_hero.m4a",
    "size": 44430
+  },
+  {
+   "path": "audio/voices/mcs_m01_blood_at_the_ford_intro_01_narrator.m4a",
+   "size": 43179
+  },
+  {
+   "path": "audio/voices/mcs_m01_blood_at_the_ford_intro_02_npc_garrick_captain.m4a",
+   "size": 44138
+  },
+  {
+   "path": "audio/voices/mcs_m01_blood_at_the_ford_intro_03_npc_fenwick_ferryman.m4a",
+   "size": 43583
+  },
+  {
+   "path": "audio/voices/mcs_m01_blood_at_the_ford_intro_04_hero.m4a",
+   "size": 35873
+  },
+  {
+   "path": "audio/voices/mcs_m01_blood_at_the_ford_intro_05_npc_hobb_smith.m4a",
+   "size": 35859
+  },
+  {
+   "path": "audio/voices/mcs_m01_blood_at_the_ford_intro_06_narrator.m4a",
+   "size": 34886
+  },
+  {
+   "path": "audio/voices/mcs_m04_the_sunken_sanctum_intro_01_narrator.m4a",
+   "size": 36370
+  },
+  {
+   "path": "audio/voices/mcs_m04_the_sunken_sanctum_intro_02_npc_marta_alchemist.m4a",
+   "size": 39935
+  },
+  {
+   "path": "audio/voices/mcs_m04_the_sunken_sanctum_intro_03_hero.m4a",
+   "size": 38661
+  },
+  {
+   "path": "audio/voices/mcs_m04_the_sunken_sanctum_intro_04_npc_garrick_captain.m4a",
+   "size": 40916
+  },
+  {
+   "path": "audio/voices/mcs_m04_the_sunken_sanctum_intro_05_npc_marta_alchemist.m4a",
+   "size": 40660
+  },
+  {
+   "path": "audio/voices/mcs_m04_the_sunken_sanctum_intro_06_narrator.m4a",
+   "size": 32726
+  },
+  {
+   "path": "audio/voices/mcs_m06_greywood_supply_intro_01_narrator.m4a",
+   "size": 40317
+  },
+  {
+   "path": "audio/voices/mcs_m06_greywood_supply_intro_02_npc_marta_alchemist.m4a",
+   "size": 45383
+  },
+  {
+   "path": "audio/voices/mcs_m06_greywood_supply_intro_03_hero.m4a",
+   "size": 30946
+  },
+  {
+   "path": "audio/voices/mcs_m06_greywood_supply_intro_04_npc_garrick_captain.m4a",
+   "size": 43950
+  },
+  {
+   "path": "audio/voices/mcs_m06_greywood_supply_intro_05_npc_hobb_smith.m4a",
+   "size": 35960
+  },
+  {
+   "path": "audio/voices/mcs_m06_greywood_supply_intro_06_narrator.m4a",
+   "size": 36339
+  },
+  {
+   "path": "audio/voices/mcs_m08_alder_bridge_intro_01_narrator.m4a",
+   "size": 35165
+  },
+  {
+   "path": "audio/voices/mcs_m08_alder_bridge_intro_02_npc_garrick_captain.m4a",
+   "size": 44464
+  },
+  {
+   "path": "audio/voices/mcs_m08_alder_bridge_intro_03_npc_hobb_smith.m4a",
+   "size": 37020
+  },
+  {
+   "path": "audio/voices/mcs_m08_alder_bridge_intro_04_hero.m4a",
+   "size": 34912
+  },
+  {
+   "path": "audio/voices/mcs_m08_alder_bridge_intro_05_npc_fenwick_ferryman.m4a",
+   "size": 34322
+  },
+  {
+   "path": "audio/voices/mcs_m08_alder_bridge_intro_06_narrator.m4a",
+   "size": 31316
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_01_narrator.m4a",
+   "size": 42043
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_02_npc_fenwick_ferryman.m4a",
+   "size": 45620
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_03_npc_marta_alchemist.m4a",
+   "size": 45659
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_04_npc_hobb_smith.m4a",
+   "size": 37238
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_05_hero.m4a",
+   "size": 34689
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_06_npc_garrick_captain.m4a",
+   "size": 40546
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_epilogue_07_narrator.m4a",
+   "size": 40231
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_01_narrator.m4a",
+   "size": 41321
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_02_npc_garrick_captain.m4a",
+   "size": 40579
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_03_hero.m4a",
+   "size": 37054
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_04_npc_hobb_smith.m4a",
+   "size": 40582
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_05_npc_marta_alchemist.m4a",
+   "size": 34529
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_06_hero.m4a",
+   "size": 36693
+  },
+  {
+   "path": "audio/voices/mcs_m11_ashbrook_retreat_intro_07_narrator.m4a",
+   "size": 31774
   },
   {
    "path": "audio/voices/mt_m01_blood_at_the_ford_briefing.m4a",
@@ -13188,288 +13896,576 @@
    "size": 221590
   },
   {
+   "path": "townart/doll/armor--apothecarys-oilcloth--mage-f--torso.png",
+   "size": 260055
+  },
+  {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-f.png",
    "size": 206194
+  },
+  {
+   "path": "townart/doll/armor--apothecarys-oilcloth--mage-m--torso.png",
+   "size": 252418
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-m.png",
    "size": 202854
   },
   {
+   "path": "townart/doll/armor--apothecarys-oilcloth--warrior-f--torso.png",
+   "size": 246438
+  },
+  {
    "path": "townart/doll/armor--apothecarys-oilcloth--warrior-f.png",
    "size": 200668
+  },
+  {
+   "path": "townart/doll/armor--apothecarys-oilcloth--warrior-m--torso.png",
+   "size": 252124
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--warrior-m.png",
    "size": 202226
   },
   {
+   "path": "townart/doll/armor--arbiters-velvet-mantle--mage-f--torso.png",
+   "size": 264896
+  },
+  {
    "path": "townart/doll/armor--arbiters-velvet-mantle--mage-f.png",
    "size": 223047
+  },
+  {
+   "path": "townart/doll/armor--arbiters-velvet-mantle--mage-m--torso.png",
+   "size": 258971
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--mage-m.png",
    "size": 221856
   },
   {
+   "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-f--torso.png",
+   "size": 253787
+  },
+  {
    "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-f.png",
    "size": 222355
+  },
+  {
+   "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-m--torso.png",
+   "size": 253672
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-m.png",
    "size": 222636
   },
   {
+   "path": "townart/doll/armor--ashen-citadel-cuirass--mage-f--torso.png",
+   "size": 262751
+  },
+  {
    "path": "townart/doll/armor--ashen-citadel-cuirass--mage-f.png",
    "size": 228389
+  },
+  {
+   "path": "townart/doll/armor--ashen-citadel-cuirass--mage-m--torso.png",
+   "size": 255414
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--mage-m.png",
    "size": 224520
   },
   {
+   "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-f--torso.png",
+   "size": 252878
+  },
+  {
    "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-f.png",
    "size": 226560
+  },
+  {
+   "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-m--torso.png",
+   "size": 251525
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-m.png",
    "size": 226325
   },
   {
+   "path": "townart/doll/armor--barnacle-crusted-brigandine--mage-f--torso.png",
+   "size": 240001
+  },
+  {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--mage-f.png",
    "size": 216319
+  },
+  {
+   "path": "townart/doll/armor--barnacle-crusted-brigandine--mage-m--torso.png",
+   "size": 203327
   },
   {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--mage-m.png",
    "size": 184322
   },
   {
+   "path": "townart/doll/armor--barnacle-crusted-brigandine--warrior-f--torso.png",
+   "size": 244776
+  },
+  {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--warrior-f.png",
    "size": 221358
+  },
+  {
+   "path": "townart/doll/armor--barnacle-crusted-brigandine--warrior-m--torso.png",
+   "size": 226696
   },
   {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--warrior-m.png",
    "size": 199941
   },
   {
+   "path": "townart/doll/armor--bitumen-sealed-habit--mage-f--torso.png",
+   "size": 194948
+  },
+  {
    "path": "townart/doll/armor--bitumen-sealed-habit--mage-f.png",
    "size": 173768
+  },
+  {
+   "path": "townart/doll/armor--bitumen-sealed-habit--mage-m--torso.png",
+   "size": 206998
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--mage-m.png",
    "size": 178977
   },
   {
+   "path": "townart/doll/armor--bitumen-sealed-habit--warrior-f--torso.png",
+   "size": 206951
+  },
+  {
    "path": "townart/doll/armor--bitumen-sealed-habit--warrior-f.png",
    "size": 177932
+  },
+  {
+   "path": "townart/doll/armor--bitumen-sealed-habit--warrior-m--torso.png",
+   "size": 204692
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--warrior-m.png",
    "size": 175273
   },
   {
+   "path": "townart/doll/armor--cinder-wing-mantle--mage-f--torso.png",
+   "size": 314138
+  },
+  {
    "path": "townart/doll/armor--cinder-wing-mantle--mage-f.png",
    "size": 260266
+  },
+  {
+   "path": "townart/doll/armor--cinder-wing-mantle--mage-m--torso.png",
+   "size": 306213
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--mage-m.png",
    "size": 257285
   },
   {
+   "path": "townart/doll/armor--cinder-wing-mantle--warrior-f--torso.png",
+   "size": 300316
+  },
+  {
    "path": "townart/doll/armor--cinder-wing-mantle--warrior-f.png",
    "size": 257434
+  },
+  {
+   "path": "townart/doll/armor--cinder-wing-mantle--warrior-m--torso.png",
+   "size": 300214
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--warrior-m.png",
    "size": 260500
   },
   {
+   "path": "townart/doll/armor--deep-current-mantle--mage-f--torso.png",
+   "size": 260099
+  },
+  {
    "path": "townart/doll/armor--deep-current-mantle--mage-f.png",
    "size": 218747
+  },
+  {
+   "path": "townart/doll/armor--deep-current-mantle--mage-m--torso.png",
+   "size": 258896
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--mage-m.png",
    "size": 220407
   },
   {
+   "path": "townart/doll/armor--deep-current-mantle--warrior-f--torso.png",
+   "size": 253674
+  },
+  {
    "path": "townart/doll/armor--deep-current-mantle--warrior-f.png",
    "size": 220412
+  },
+  {
+   "path": "townart/doll/armor--deep-current-mantle--warrior-m--torso.png",
+   "size": 258947
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--warrior-m.png",
    "size": 221967
   },
   {
+   "path": "townart/doll/armor--gorse-thorn-brigandine--mage-f--torso.png",
+   "size": 199168
+  },
+  {
    "path": "townart/doll/armor--gorse-thorn-brigandine--mage-f.png",
    "size": 181846
+  },
+  {
+   "path": "townart/doll/armor--gorse-thorn-brigandine--mage-m--torso.png",
+   "size": 222001
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--mage-m.png",
    "size": 202637
   },
   {
+   "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-f--torso.png",
+   "size": 224942
+  },
+  {
    "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-f.png",
    "size": 203018
+  },
+  {
+   "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-m--torso.png",
+   "size": 244163
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-m.png",
    "size": 219450
   },
   {
+   "path": "townart/doll/armor--grounded-clerks-habit--mage-f--torso.png",
+   "size": 218401
+  },
+  {
    "path": "townart/doll/armor--grounded-clerks-habit--mage-f.png",
    "size": 193851
+  },
+  {
+   "path": "townart/doll/armor--grounded-clerks-habit--mage-m--torso.png",
+   "size": 217422
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--mage-m.png",
    "size": 196635
   },
   {
+   "path": "townart/doll/armor--grounded-clerks-habit--warrior-f--torso.png",
+   "size": 224540
+  },
+  {
    "path": "townart/doll/armor--grounded-clerks-habit--warrior-f.png",
    "size": 201738
+  },
+  {
+   "path": "townart/doll/armor--grounded-clerks-habit--warrior-m--torso.png",
+   "size": 236225
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--warrior-m.png",
    "size": 211219
   },
   {
+   "path": "townart/doll/armor--lime-ditch-cassock--mage-f--torso.png",
+   "size": 232372
+  },
+  {
    "path": "townart/doll/armor--lime-ditch-cassock--mage-f.png",
    "size": 198700
+  },
+  {
+   "path": "townart/doll/armor--lime-ditch-cassock--mage-m--torso.png",
+   "size": 227113
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--mage-m.png",
    "size": 197250
   },
   {
+   "path": "townart/doll/armor--lime-ditch-cassock--warrior-f--torso.png",
+   "size": 221822
+  },
+  {
    "path": "townart/doll/armor--lime-ditch-cassock--warrior-f.png",
    "size": 194348
+  },
+  {
+   "path": "townart/doll/armor--lime-ditch-cassock--warrior-m--torso.png",
+   "size": 223058
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--warrior-m.png",
    "size": 193925
   },
   {
+   "path": "townart/doll/armor--pauper-roll-cassock--mage-f--torso.png",
+   "size": 264786
+  },
+  {
    "path": "townart/doll/armor--pauper-roll-cassock--mage-f.png",
    "size": 220531
+  },
+  {
+   "path": "townart/doll/armor--pauper-roll-cassock--mage-m--torso.png",
+   "size": 258182
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--mage-m.png",
    "size": 220681
   },
   {
+   "path": "townart/doll/armor--pauper-roll-cassock--warrior-f--torso.png",
+   "size": 252846
+  },
+  {
    "path": "townart/doll/armor--pauper-roll-cassock--warrior-f.png",
    "size": 219887
+  },
+  {
+   "path": "townart/doll/armor--pauper-roll-cassock--warrior-m--torso.png",
+   "size": 259101
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--warrior-m.png",
    "size": 226325
   },
   {
+   "path": "townart/doll/armor--pitch-steeped-winding-sheet--mage-f--torso.png",
+   "size": 148781
+  },
+  {
    "path": "townart/doll/armor--pitch-steeped-winding-sheet--mage-f.png",
    "size": 134988
+  },
+  {
+   "path": "townart/doll/armor--pitch-steeped-winding-sheet--mage-m--torso.png",
+   "size": 151190
   },
   {
    "path": "townart/doll/armor--pitch-steeped-winding-sheet--mage-m.png",
    "size": 138913
   },
   {
+   "path": "townart/doll/armor--pitch-steeped-winding-sheet--warrior-f--torso.png",
+   "size": 150588
+  },
+  {
    "path": "townart/doll/armor--pitch-steeped-winding-sheet--warrior-f.png",
    "size": 138297
+  },
+  {
+   "path": "townart/doll/armor--pitch-steeped-winding-sheet--warrior-m--torso.png",
+   "size": 153715
   },
   {
    "path": "townart/doll/armor--pitch-steeped-winding-sheet--warrior-m.png",
    "size": 134983
   },
   {
+   "path": "townart/doll/armor--salt-scoured-brigandine--mage-f--torso.png",
+   "size": 122655
+  },
+  {
    "path": "townart/doll/armor--salt-scoured-brigandine--mage-f.png",
    "size": 96041
+  },
+  {
+   "path": "townart/doll/armor--salt-scoured-brigandine--mage-m--torso.png",
+   "size": 168068
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--mage-m.png",
    "size": 130775
   },
   {
+   "path": "townart/doll/armor--salt-scoured-brigandine--warrior-f--torso.png",
+   "size": 192759
+  },
+  {
    "path": "townart/doll/armor--salt-scoured-brigandine--warrior-f.png",
    "size": 151223
+  },
+  {
+   "path": "townart/doll/armor--salt-scoured-brigandine--warrior-m--torso.png",
+   "size": 169927
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--warrior-m.png",
    "size": 139450
   },
   {
+   "path": "townart/doll/armor--salt-viper-jerkin--mage-f--torso.png",
+   "size": 233070
+  },
+  {
    "path": "townart/doll/armor--salt-viper-jerkin--mage-f.png",
    "size": 224769
+  },
+  {
+   "path": "townart/doll/armor--salt-viper-jerkin--mage-m--torso.png",
+   "size": 233294
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--mage-m.png",
    "size": 196331
   },
   {
+   "path": "townart/doll/armor--salt-viper-jerkin--warrior-f--torso.png",
+   "size": 239046
+  },
+  {
    "path": "townart/doll/armor--salt-viper-jerkin--warrior-f.png",
    "size": 228409
+  },
+  {
+   "path": "townart/doll/armor--salt-viper-jerkin--warrior-m--torso.png",
+   "size": 315067
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--warrior-m.png",
    "size": 278572
   },
   {
+   "path": "townart/doll/armor--shroud-of-unpaid-vows--mage-f--torso.png",
+   "size": 252385
+  },
+  {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--mage-f.png",
    "size": 201207
+  },
+  {
+   "path": "townart/doll/armor--shroud-of-unpaid-vows--mage-m--torso.png",
+   "size": 249136
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--mage-m.png",
    "size": 200441
   },
   {
+   "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-f--torso.png",
+   "size": 245151
+  },
+  {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-f.png",
    "size": 198333
+  },
+  {
+   "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-m--torso.png",
+   "size": 248297
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-m.png",
    "size": 200077
   },
   {
+   "path": "townart/doll/armor--sovereign-wyrmscale--mage-f--torso.png",
+   "size": 254900
+  },
+  {
    "path": "townart/doll/armor--sovereign-wyrmscale--mage-f.png",
    "size": 234240
+  },
+  {
+   "path": "townart/doll/armor--sovereign-wyrmscale--mage-m--torso.png",
+   "size": 246807
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--mage-m.png",
    "size": 231599
   },
   {
+   "path": "townart/doll/armor--sovereign-wyrmscale--warrior-f--torso.png",
+   "size": 295326
+  },
+  {
    "path": "townart/doll/armor--sovereign-wyrmscale--warrior-f.png",
    "size": 267699
+  },
+  {
+   "path": "townart/doll/armor--sovereign-wyrmscale--warrior-m--torso.png",
+   "size": 322222
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--warrior-m.png",
    "size": 292322
   },
   {
+   "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-f--torso.png",
+   "size": 247239
+  },
+  {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-f.png",
    "size": 209366
+  },
+  {
+   "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-m--torso.png",
+   "size": 245290
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-m.png",
    "size": 209864
   },
   {
+   "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-f--torso.png",
+   "size": 243117
+  },
+  {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-f.png",
    "size": 208775
+  },
+  {
+   "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-m--torso.png",
+   "size": 244949
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-m.png",
    "size": 209739
   },
   {
+   "path": "townart/doll/armor--voks-fissure-plate--mage-f--torso.png",
+   "size": 227336
+  },
+  {
    "path": "townart/doll/armor--voks-fissure-plate--mage-f.png",
    "size": 208136
+  },
+  {
+   "path": "townart/doll/armor--voks-fissure-plate--mage-m--torso.png",
+   "size": 251214
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--mage-m.png",
    "size": 222555
   },
   {
+   "path": "townart/doll/armor--voks-fissure-plate--warrior-f--torso.png",
+   "size": 267279
+  },
+  {
    "path": "townart/doll/armor--voks-fissure-plate--warrior-f.png",
    "size": 241212
+  },
+  {
+   "path": "townart/doll/armor--voks-fissure-plate--warrior-m--torso.png",
+   "size": 271763
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--warrior-m.png",
@@ -14160,6 +15156,14 @@
    "size": 23245
   },
   {
+   "path": "townart/doll/weapon--abbey-witness-staff--upright-left.png",
+   "size": 66687
+  },
+  {
+   "path": "townart/doll/weapon--abbey-witness-staff--upright.png",
+   "size": 66695
+  },
+  {
    "path": "townart/doll/weapon--abbey-witness-staff.png",
    "size": 65912
   },
@@ -14184,8 +15188,24 @@
    "size": 92903
   },
   {
+   "path": "townart/doll/weapon--blind-beacon-rune-staff--upright-left.png",
+   "size": 78182
+  },
+  {
+   "path": "townart/doll/weapon--blind-beacon-rune-staff--upright.png",
+   "size": 78116
+  },
+  {
    "path": "townart/doll/weapon--blind-beacon-rune-staff.png",
    "size": 75882
+  },
+  {
+   "path": "townart/doll/weapon--border-assessors-oak--upright-left.png",
+   "size": 66360
+  },
+  {
+   "path": "townart/doll/weapon--border-assessors-oak--upright.png",
+   "size": 66332
   },
   {
    "path": "townart/doll/weapon--border-assessors-oak.png",
@@ -14220,8 +15240,24 @@
    "size": 83745
   },
   {
+   "path": "townart/doll/weapon--expelled-fellows-staff--upright-left.png",
+   "size": 85751
+  },
+  {
+   "path": "townart/doll/weapon--expelled-fellows-staff--upright.png",
+   "size": 85792
+  },
+  {
    "path": "townart/doll/weapon--expelled-fellows-staff.png",
    "size": 78941
+  },
+  {
+   "path": "townart/doll/weapon--false-light-crozier--upright-left.png",
+   "size": 83019
+  },
+  {
+   "path": "townart/doll/weapon--false-light-crozier--upright.png",
+   "size": 83039
   },
   {
    "path": "townart/doll/weapon--false-light-crozier.png",
@@ -14234,6 +15270,14 @@
   {
    "path": "townart/doll/weapon--gale-rigging-composite.png",
    "size": 69558
+  },
+  {
+   "path": "townart/doll/weapon--gallows-root-crozier--upright-left.png",
+   "size": 65666
+  },
+  {
+   "path": "townart/doll/weapon--gallows-root-crozier--upright.png",
+   "size": 65589
   },
   {
    "path": "townart/doll/weapon--gallows-root-crozier.png",
@@ -14256,6 +15300,14 @@
    "size": 58934
   },
   {
+   "path": "townart/doll/weapon--hollow-reed-of-vesperion--upright-left.png",
+   "size": 15111
+  },
+  {
+   "path": "townart/doll/weapon--hollow-reed-of-vesperion--upright.png",
+   "size": 15204
+  },
+  {
    "path": "townart/doll/weapon--hollow-reed-of-vesperion.png",
    "size": 13986
   },
@@ -14264,8 +15316,24 @@
    "size": 23085
   },
   {
+   "path": "townart/doll/weapon--inquisitors-ash-siphon--upright-left.png",
+   "size": 17950
+  },
+  {
+   "path": "townart/doll/weapon--inquisitors-ash-siphon--upright.png",
+   "size": 17897
+  },
+  {
    "path": "townart/doll/weapon--inquisitors-ash-siphon.png",
    "size": 80830
+  },
+  {
+   "path": "townart/doll/weapon--lightning-split-bough--upright-left.png",
+   "size": 2635
+  },
+  {
+   "path": "townart/doll/weapon--lightning-split-bough--upright.png",
+   "size": 2633
   },
   {
    "path": "townart/doll/weapon--lightning-split-bough.png",
@@ -14276,8 +15344,24 @@
    "size": 82432
   },
   {
+   "path": "townart/doll/weapon--ossuary-siphon-rod--upright-left.png",
+   "size": 62577
+  },
+  {
+   "path": "townart/doll/weapon--ossuary-siphon-rod--upright.png",
+   "size": 62675
+  },
+  {
    "path": "townart/doll/weapon--ossuary-siphon-rod.png",
    "size": 56356
+  },
+  {
+   "path": "townart/doll/weapon--parish-probate-wand--upright-left.png",
+   "size": 17726
+  },
+  {
+   "path": "townart/doll/weapon--parish-probate-wand--upright.png",
+   "size": 17753
   },
   {
    "path": "townart/doll/weapon--parish-probate-wand.png",
@@ -14320,6 +15404,14 @@
    "size": 25266
   },
   {
+   "path": "townart/doll/weapon--sovereigns-brazier-staff--upright-left.png",
+   "size": 86202
+  },
+  {
+   "path": "townart/doll/weapon--sovereigns-brazier-staff--upright.png",
+   "size": 86038
+  },
+  {
    "path": "townart/doll/weapon--sovereigns-brazier-staff.png",
    "size": 80002
   },
@@ -14328,8 +15420,24 @@
    "size": 12699
   },
   {
+   "path": "townart/doll/weapon--thornwick-mint-focus--upright-left.png",
+   "size": 119358
+  },
+  {
+   "path": "townart/doll/weapon--thornwick-mint-focus--upright.png",
+   "size": 119353
+  },
+  {
    "path": "townart/doll/weapon--thornwick-mint-focus.png",
    "size": 104259
+  },
+  {
+   "path": "townart/doll/weapon--toll-tower-prod--upright-left.png",
+   "size": 4255
+  },
+  {
+   "path": "townart/doll/weapon--toll-tower-prod--upright.png",
+   "size": 4229
   },
   {
    "path": "townart/doll/weapon--toll-tower-prod.png",
@@ -14346,6 +15454,14 @@
   {
    "path": "townart/doll/weapon--turnkey-of-the-north-gate.png",
    "size": 28571
+  },
+  {
+   "path": "townart/doll/weapon--wardens-seal-wand--upright-left.png",
+   "size": 69268
+  },
+  {
+   "path": "townart/doll/weapon--wardens-seal-wand--upright.png",
+   "size": 69279
   },
   {
    "path": "townart/doll/weapon--wardens-seal-wand.png",
