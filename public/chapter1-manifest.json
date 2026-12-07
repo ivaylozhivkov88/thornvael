@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 332382809,
+ "total": 332426592,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -12694,6 +12694,10 @@
   {
    "path": "itemicons/tvitem-pre-schism-leyline-wand.png",
    "size": 29752
+  },
+  {
+   "path": "itemicons/tvitem-reaver-dirk.png",
+   "size": 43783
   },
   {
    "path": "itemicons/tvitem-redmarsh-reavers-claws.png",

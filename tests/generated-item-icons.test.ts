@@ -49,7 +49,7 @@ describe('generated item icon fallbacks', () => {
     for (const [category, filenames] of Object.entries(unrelated)) {
       for (const filename of filenames) expect((generated.byCategory as Record<string, string[]>)[category], `${category}: ${filename}`).not.toContain(filename);
     }
-    expect(generated.byCategory.dagger).toEqual(['tvitem-redmarsh-reavers-claws.png']);
+    expect(generated.byCategory.dagger).toEqual(['tvitem-reaver-dirk.png']);
     expect(generated.byCategory.spear).toEqual(['tvitem-galvanic-assaying-staff.png']);
     for (const files of Object.values(generated.byCategory)) {
       for (const file of files) expect(existsSync(`public/itemicons/${file}`), file).toBe(true);

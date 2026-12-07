@@ -173,7 +173,9 @@
       "tvitem-crown-forged-greatmaul.png",
       "tvitem-slag-quenched-warhammer.png"
     ],
-    "dagger": [],
+    "dagger": [
+      "tvitem-reaver-dirk.png"
+    ],
     "charm": [
       "tvitem-astral-sovereigns-eye.png",
       "tvitem-ember-weavers-focus.png",

@@ -25493,6 +25493,12 @@
    "license": "own",
    "source": "tools/generate-all-voices.py",
    "note": "Act 1 start cutscene line 2 (Garrick Captain)"
+  },
+  {
+   "path": "public/itemicons/tvitem-reaver-dirk.png",
+   "license": "own",
+   "source": "Own art, upscaled from public/itemicons/whispering-dirk-of-the-fen-strider.png",
+   "note": "Painted dagger silhouette used for the dagger fallback category (256px)"
   }
  ],
  "townart/portrait-necromancer.png": {
