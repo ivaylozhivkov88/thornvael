@@ -11,6 +11,7 @@
 | 5. shield/offhand on the free side | 0 |
 | 6. inside canvas / nothing over the face | 0 |
 | 7. boot covers knee to floor with no gap | 0 |
+| 8. no floating fragment (every island touches the body) | 0 |
 
 ## Exempt legacy layers
 

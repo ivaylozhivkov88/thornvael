@@ -95,17 +95,20 @@ function fitArmor(a, p, canvas, body) {
   return placeLayer({ art: a, P, Q, sx: s, sy: s, rot: 0, canvas });
 }
 
-/** Mage bodies stand with their arms out, so the sleeves painted on a display-dummy armor
- * hang beside the figure instead of on it. Rather than scale the breastplate down to the
- * sleeve cuffs, the painted arms are erased: in the band between the shoulder line and the
+/** The armor art is a display dummy with the sleeves held out, so on every body (the mage
+ * figures stand with their arms out and the warriors stand with their arms down) the painted
+ * sleeves hang beside the figure instead of on it. Rather than scale the breastplate down to
+ * the sleeve cuffs, the painted arms are erased: in the band between the shoulder line and the
  * hip - exactly where the dummy's sleeves hang - only the run of paint around the torso's
  * centre line (and pieces chained to it across a hairline gap) is kept, and the torso column
  * outside the shoulder width is feathered away. Pauldrons sit above the shoulder line and the
  * skirt below the hip, so both survive untouched. The per-row run test also catches the thin
- * sleeve slivers left by a straight column cut. Returns null when there is nothing to cut. */
-function trimArmorSides(a, p) {
+ * sleeve slivers left by a straight column cut, and a final pass drops any fragment too small
+ * to be part of the garment (the severed arcs that used to float beside the hips).
+ * Returns null when there is nothing to cut. */
+function trimArmorSides(a, p, body) {
   const b = a.bbox;
-  const top = p.head.bottom + 8;
+  const top = p.head.bottom + (MAGE_BODIES.has(body) ? 8 : 3);
   const s = ((p.torso.hipY + 0.04 * p.figure.h) - top) / bboxH(b);
   const P = { x: bboxCx(b), y: b.y0 };
   const toCanvasX = (x) => p.torso.centerX + (x - P.x) * s;
@@ -131,7 +134,13 @@ function trimArmorSides(a, p) {
     // The torso is the run under the centre line; anything within a few pixels of it is still
     // body (trim, buckle), while the sleeve pieces sit beyond a visible gap.
     const keep = new Set(runs.filter((r) => r[0] - gapMax <= cx && cx <= r[1] + gapMax));
-    if (!keep.size) continue;
+    if (!keep.size) {
+      for (let x = b.x0; x <= b.x1; x++) {
+        const q = y * a.w + x;
+        if (alpha[q]) { alpha[q] = 0; removed++; }
+      }
+      continue;
+    }
     const gap = (r, q) => Math.max(0, q[0] - r[1] - 1, r[0] - q[1] - 1);
     for (let grew = true; grew;) {
       grew = false;
@@ -152,21 +161,63 @@ function trimArmorSides(a, p) {
       }
     }
   }
+  if (!removed) return null;
+  // A row cut can still leave a severed arc inside the band (the run was joined to the torso
+  // on one row and cut free on the next). Keep only pieces of garment size; leaf-sized debris
+  // is floating art, not cloth.
+  let total = 0;
+  for (let i = 0; i < alpha.length; i++) if (alpha[i] >= ALPHA) total++;
+  const floor = Math.max(12, 0.01 * total);
+  const seen = new Uint8Array(alpha.length);
+  for (let y = b.y0; y <= b.y1; y++) {
+    for (let x = b.x0; x <= b.x1; x++) {
+      const q0 = y * a.w + x;
+      if (seen[q0] || alpha[q0] < ALPHA) continue;
+      const st = [q0];
+      const cells = [];
+      seen[q0] = 1;
+      while (st.length) {
+        const q = st.pop();
+        cells.push(q);
+        const qx = q % a.w, qy = (q / a.w) | 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = qx + dx, ny = qy + dy;
+            if (nx < b.x0 || ny < b.y0 || nx > b.x1 || ny > b.y1) continue;
+            const nq = ny * a.w + nx;
+            if (seen[nq] || alpha[nq] < ALPHA) continue;
+            seen[nq] = 1;
+            st.push(nq);
+          }
+        }
+      }
+      if (cells.length < floor) {
+        for (const q of cells) { alpha[q] = 0; removed++; }
+      }
+    }
+  }
   return removed ? { alpha, removed } : null;
 }
 
 /** Write the sleeve-trimmed armor next to its source as `<name>--torso.png` and return the
  * trimmed art, so the runtime draws exactly what was fitted. Regenerated on every run. */
-async function sleevelessArt(file, p) {
+async function sleevelessArt(file, p, body) {
   const source = baseArt(file);
   const a = await readArt(source);
-  const cut = trimArmorSides(a, p);
+  const cut = trimArmorSides(a, p, body);
   if (!cut) return a;
   const derived = source.replace(/\.png$/, '--torso.png');
   const { data, info } = await sharp(join(DOLL_DIR, source)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let p = 0, i = 3; p < cut.alpha.length; p++, i += 4) data[i] = cut.alpha[p];
   await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).png().toFile(join(DOLL_DIR, derived));
-  return readArt(derived);
+  const trimmed = await readArt(derived);
+  if (trimmed.bbox.x1 < 0) {
+    // The art was nothing but sleeves: drawing an empty layer hides the item completely.
+    // Keep the source art and let the checker record the item for a person instead.
+    console.warn(`sleeveless: ${source} lost all its paint; keeping the source art`);
+    return a;
+  }
+  return trimmed;
 }
 
 
@@ -707,7 +758,7 @@ async function main() {
       const a0 = rule === 'weapon' && tall
         ? await uprightArt(weaponFile, p.gripHand === 'left')
         : await readArt(weaponFile);
-      const a = rule === 'armor' && MAGE_BODIES.has(body) ? await sleevelessArt(layer.file, p) : a0;
+      const a = rule === 'armor' ? await sleevelessArt(layer.file, p, body) : a0;
       let box = RULES[rule](a, p, canvas, key.split(':')[0], body);
       const override = manual[`${body}|${key}`];
       if (override?.value && !override.limit) box = { ...box, ...override.value };

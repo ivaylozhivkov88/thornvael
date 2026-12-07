@@ -14,6 +14,10 @@
  *             content stays inside the canvas
  *   5 shield  (and mage offhand) on the free-hand side of the body and clear of the face
  *   6 all     painted content inside the canvas; nothing but a helm over the face
+ *   7 boots   the worn boot covers knee to floor with no gap
+ *   8 all     no floating fragment: every painted island of a worn item (8-connected, 12 px or
+ *             more) touches the painted body. Weapons are exempt: their detached prongs and
+ *             chain links are part of the weapon itself.
  *
  * Outputs
  *   doll-fit-report.json   machine-readable results for every layer x figure
@@ -85,9 +89,7 @@ function headRect(head) {
   return { x0: head.centerX - head.width / 2, x1: head.centerX + head.width / 2, y0: head.top, y1: head.bottom };
 }
 
-const MASKS = new Map();
-
-/** Which canvas pixels the painted base body covers. */
+const MASKS = new Map();/** Which canvas pixels the painted base body covers. */
 async function baseMask(p) {
   if (MASKS.has(p.base)) return MASKS.get(p.base);
   const { data, info } = await sharp(join(DOLL_DIR, p.base)).resize(p.canvas.w, p.canvas.h, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
@@ -120,6 +122,70 @@ function footCoverage(layer, a, canvas, p, mask, side) {
     }
   }
   return { total, miss };
+}
+
+/** Painted islands of a worn item that float free of the body. Every layer is a single cut-out
+ * garment, so any additional 8-connected blob of 12 px or more should still land on the painted
+ * body; one that does not is a leftover (usually a sleeve arc severed by the armour trim).
+ * Weapons are skipped: a flail's chain links and a staff's prongs are separate blobs by design. */
+function detachedIslands(layer, a, canvas, p, mask, slot) {
+  if (slot === 'weapon' || !mask) return [];
+  const w = a.w, h = a.h;
+  const clip = layer.clip ? [(layer.clip[0] / 100) * w, w - (layer.clip[1] / 100) * w] : null;
+  const paint = (x, y) => a.alpha[y * w + x] >= ALPHA && (!clip || (x >= clip[0] - 1 && x <= clip[1] + 1));
+  const lab = new Int32Array(w * h).fill(-1);
+  const comps = [];
+  for (let y = a.bbox.y0; y <= a.bbox.y1; y++) {
+    for (let x = a.bbox.x0; x <= a.bbox.x1; x++) {
+      if (lab[y * w + x] >= 0 || !paint(x, y)) continue;
+      const id = comps.length;
+      const cells = [];
+      const st = [[x, y]];
+      lab[y * w + x] = id;
+      while (st.length) {
+        const [cx, cy] = st.pop();
+        cells.push([cx, cy]);
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = cx + dx, ny = cy + dy;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            if (lab[ny * w + nx] >= 0 || !paint(nx, ny)) continue;
+            lab[ny * w + nx] = id;
+            st.push([nx, ny]);
+          }
+        }
+      }
+      comps.push(cells);
+    }
+  }
+  if (comps.length < 2) return [];
+  comps.sort((u, v) => v.length - u.length);
+  const f = frameOf(layer, a, canvas);
+  const out = [];
+  for (const c of comps.slice(1)) {
+    if (c.length < 12) continue;
+    let hit = false;
+    for (const [x, y] of c) {
+      const q = toCanvas(f, { x, y });
+      const qx = Math.round(q.x), qy = Math.round(q.y);
+      for (let dy = -2; dy <= 2 && !hit; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const xx = qx + dx, yy = qy + dy;
+          if (xx < 0 || yy < 0 || xx >= canvas.w || yy >= canvas.h) continue;
+          if (mask[yy * canvas.w + xx]) { hit = true; break; }
+        }
+      }
+      if (hit) break;
+    }
+    if (hit) continue;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of c) {
+      const q = toCanvas(f, { x, y });
+      x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y);
+    }
+    out.push(`${c.length} px island at (${Math.round(x0)}-${Math.round(x1)}, ${Math.round(y0)}-${Math.round(y1)}) touches nothing`);
+  }
+  return out;
 }
 
 function checkLayer(body, figure, key, layer, canvas, a, mask) {  const slot = slotOf(key);
@@ -211,6 +277,9 @@ function checkLayer(body, figure, key, layer, canvas, a, mask) {  const slot = s
     if (facePts.length) add(5, 'over the face');
   }
 
+  // A worn item is one cut-out: a second blob that lands on nothing is a severed piece.
+  for (const why of detachedIslands(layer, a, canvas, p, mask, slot)) add(8, why);
+
   return { body, figure, key, slot, box: Object.fromEntries(Object.entries(box).map(([k, v]) => [k, Math.round(v)])), fails };
 }
 
@@ -254,6 +323,7 @@ const ruleName = {
   5: 'shield/offhand on the free side',
   6: 'inside canvas / nothing over the face',
   7: 'boot covers knee to floor with no gap',
+  8: 'no floating fragment (every island touches the body)',
 };
 const md = [
   '# Paperdoll fit report',
@@ -286,14 +356,11 @@ for (const r of failures) {
   };
   added++;
 }
-// Some art cannot be fitted exactly whatever the rule: the display-dummy armour is painted with
-// the sleeves held out, which the warrior bodies (arms down) cannot wear, so the sleeve tubes
-// hang beside the arms. On the mage bodies the sleeves are cut off by the fitter, so the limit
-// only applies to the warriors. The best box is emitted and the limitation is recorded once per
-// body|item so nobody "fixes" it by brute force later.
-const KNOWN_LIMITS = [
-  ['armor', /^warrior-/, 'the armour art is painted on a display dummy with the sleeves held out; the warrior figure stands with its arms down, so the breastplate, belt and pauldrons are fitted to the torso and the painted sleeve tubes hang beside the arms'],
-];
+// Some art cannot be fitted exactly whatever the rule. The display-dummy armour sleeves used
+// to be listed here for the warrior bodies; the fitter now cuts the sleeves off every body, so
+// there is no known limitation left. The table stays so a future limit can be declared once per
+// body|item instead of being "fixed" by brute force.
+const KNOWN_LIMITS = [];
 for (const body of new Set(FIGURES.map(([, b]) => b))) {
   for (const [key, layer] of Object.entries(layers[body])) {
     const slot = key.split(':')[0];
@@ -308,6 +375,12 @@ for (const body of new Set(FIGURES.map(([, b]) => b))) {
     };
     added++;
   }
+}
+// Self-healing: an entry exists only while its layer still fails. A limitation that has been
+// solved by the art (like the warrior sleeves) disappears on the next run instead of lingering.
+const failing = new Set(failures.map((r) => `${r.body}|${r.key}`));
+for (const k of Object.keys(manualOut)) {
+  if (!failing.has(k) && !manualOut[k].limit) delete manualOut[k];
 }
 
 writeFileSync('doll-fit-manual.json', JSON.stringify(manualOut, null, 1) + '\n');

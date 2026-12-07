@@ -88,7 +88,8 @@ def expand(keys, table):
     return out
 
 
-def compose(body, keys, box_w=597, box_h=800, filter_spec=None, override=None):    anc = ANCH[body]
+def compose(body, keys, box_w=597, box_h=800, filter_spec=None, override=None):
+    anc = ANCH[body]
     BW, BH = anc['canvas']['w'], anc['canvas']['h']
     base = Image.open(os.path.join(DIR, anc['base'])).convert('RGBA').resize((BW, BH), Image.LANCZOS)
     base = css_filter(base, filter_spec)

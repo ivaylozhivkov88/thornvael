@@ -1,7 +1,7 @@
 {
  "warrior-m": {
   "armor:Apothecary's Oilcloth": {
-   "file": "armor--apothecarys-oilcloth--warrior-m.png",
+   "file": "armor--apothecarys-oilcloth--warrior-m--torso.png",
    "x": 23.59,
    "y": 19,
    "w": 53.66,
@@ -11,7 +11,7 @@
    "oy": 0
   },
   "armor:Arbiter's Velvet Mantle": {
-   "file": "armor--arbiters-velvet-mantle--warrior-m.png",
+   "file": "armor--arbiters-velvet-mantle--warrior-m--torso.png",
    "x": 24.88,
    "y": 19,
    "w": 51.08,
@@ -21,7 +21,7 @@
    "oy": 0
   },
   "armor:Ashen Citadel Cuirass": {
-   "file": "armor--ashen-citadel-cuirass--warrior-m.png",
+   "file": "armor--ashen-citadel-cuirass--warrior-m--torso.png",
    "x": 24.47,
    "y": 19,
    "w": 51.89,
@@ -31,17 +31,17 @@
    "oy": 0
   },
   "armor:Barnacle-Crusted Brigandine": {
-   "file": "armor--barnacle-crusted-brigandine--warrior-m.png",
-   "x": 9.18,
+   "file": "armor--barnacle-crusted-brigandine--warrior-m--torso.png",
+   "x": 7.48,
    "y": 12.51,
    "w": 87.28,
    "h": 65.14,
    "rot": 0,
-   "ox": 47.17,
+   "ox": 49.12,
    "oy": 9.96
   },
   "armor:Bitumen-Sealed Habit": {
-   "file": "armor--bitumen-sealed-habit--warrior-m.png",
+   "file": "armor--bitumen-sealed-habit--warrior-m--torso.png",
    "x": 26.17,
    "y": 19,
    "w": 48.5,
@@ -51,7 +51,7 @@
    "oy": 0
   },
   "armor:Cinder-Wing Mantle": {
-   "file": "armor--cinder-wing-mantle--warrior-m.png",
+   "file": "armor--cinder-wing-mantle--warrior-m--torso.png",
    "x": 10.68,
    "y": 19,
    "w": 79.49,
@@ -61,7 +61,7 @@
    "oy": 0
   },
   "armor:Deep-Current Mantle": {
-   "file": "armor--deep-current-mantle--warrior-m.png",
+   "file": "armor--deep-current-mantle--warrior-m--torso.png",
    "x": 23.59,
    "y": 19,
    "w": 53.66,
@@ -71,17 +71,17 @@
    "oy": 0
   },
   "armor:Gorse-Thorn Brigandine": {
-   "file": "armor--gorse-thorn-brigandine--warrior-m.png",
-   "x": 8.73,
+   "file": "armor--gorse-thorn-brigandine--warrior-m--torso.png",
+   "x": 9.13,
    "y": 14.31,
    "w": 82.43,
    "h": 61.52,
    "rot": 0,
-   "ox": 50.49,
+   "ox": 50,
    "oy": 7.62
   },
   "armor:Grounded Clerk's Habit": {
-   "file": "armor--grounded-clerks-habit--warrior-m.png",
+   "file": "armor--grounded-clerks-habit--warrior-m--torso.png",
    "x": 23.45,
    "y": 19,
    "w": 53.93,
@@ -91,7 +91,7 @@
    "oy": 0
   },
   "armor:Lime-Ditch Cassock": {
-   "file": "armor--lime-ditch-cassock--warrior-m.png",
+   "file": "armor--lime-ditch-cassock--warrior-m--torso.png",
    "x": 23.73,
    "y": 19,
    "w": 53.39,
@@ -101,7 +101,7 @@
    "oy": 0
   },
   "armor:Pauper-Roll Cassock": {
-   "file": "armor--pauper-roll-cassock--warrior-m.png",
+   "file": "armor--pauper-roll-cassock--warrior-m--torso.png",
    "x": 24.34,
    "y": 19,
    "w": 52.17,
@@ -111,7 +111,7 @@
    "oy": 0
   },
   "armor:pitch-steeped Winding Sheet": {
-   "file": "armor--pitch-steeped-winding-sheet--warrior-m.png",
+   "file": "armor--pitch-steeped-winding-sheet--warrior-m--torso.png",
    "x": 10,
    "y": 14.61,
    "w": 81.49,
@@ -121,17 +121,17 @@
    "oy": 7.23
   },
   "armor:Salt-Scoured Brigandine": {
-   "file": "armor--salt-scoured-brigandine--warrior-m.png",
-   "x": 19.88,
+   "file": "armor--salt-scoured-brigandine--warrior-m--torso.png",
+   "x": 19.79,
    "y": 19,
    "w": 61.12,
    "h": 51.9,
    "rot": 0,
-   "ox": 49.86,
+   "ox": 50,
    "oy": 0
   },
   "armor:Salt-Viper Jerkin": {
-   "file": "armor--salt-viper-jerkin--warrior-m.png",
+   "file": "armor--salt-viper-jerkin--warrior-m--torso.png",
    "x": 16.93,
    "y": 19,
    "w": 66.97,
@@ -141,7 +141,7 @@
    "oy": 0
   },
   "armor:Shroud of Unpaid Vows": {
-   "file": "armor--shroud-of-unpaid-vows--warrior-m.png",
+   "file": "armor--shroud-of-unpaid-vows--warrior-m--torso.png",
    "x": 25.02,
    "y": 19,
    "w": 50.81,
@@ -151,17 +151,17 @@
    "oy": 0
   },
   "armor:Sovereign Wyrmscale": {
-   "file": "armor--sovereign-wyrmscale--warrior-m.png",
-   "x": 18.56,
+   "file": "armor--sovereign-wyrmscale--warrior-m--torso.png",
+   "x": 18.63,
    "y": 19,
    "w": 63.71,
    "h": 51.91,
    "rot": 0,
-   "ox": 49.89,
+   "ox": 49.79,
    "oy": 0
   },
   "armor:Vestments of the Last Pyre": {
-   "file": "armor--vestments-of-the-last-pyre--warrior-m.png",
+   "file": "armor--vestments-of-the-last-pyre--warrior-m--torso.png",
    "x": 23.86,
    "y": 19,
    "w": 53.12,
@@ -171,13 +171,13 @@
    "oy": 0
   },
   "armor:Vok's Fissure-Plate": {
-   "file": "armor--voks-fissure-plate--warrior-m.png",
-   "x": 21.48,
+   "file": "armor--voks-fissure-plate--warrior-m--torso.png",
+   "x": 21.55,
    "y": 19,
    "w": 57.87,
    "h": 51.91,
    "rot": 0,
-   "ox": 49.88,
+   "ox": 49.77,
    "oy": 0
   },
   "gloves-l:Ash-Runner Grips": {
@@ -1703,7 +1703,7 @@
  },
  "warrior-f": {
   "armor:Apothecary's Oilcloth": {
-   "file": "armor--apothecarys-oilcloth--warrior-f.png",
+   "file": "armor--apothecarys-oilcloth--warrior-f--torso.png",
    "x": 24.18,
    "y": 18.88,
    "w": 53.59,
@@ -1713,7 +1713,7 @@
    "oy": 0
   },
   "armor:Arbiter's Velvet Mantle": {
-   "file": "armor--arbiters-velvet-mantle--warrior-f.png",
+   "file": "armor--arbiters-velvet-mantle--warrior-f--torso.png",
    "x": 25.4,
    "y": 18.88,
    "w": 51.14,
@@ -1723,7 +1723,7 @@
    "oy": 0
   },
   "armor:Ashen Citadel Cuirass": {
-   "file": "armor--ashen-citadel-cuirass--warrior-f.png",
+   "file": "armor--ashen-citadel-cuirass--warrior-f--torso.png",
    "x": 25,
    "y": 18.88,
    "w": 51.95,
@@ -1733,7 +1733,7 @@
    "oy": 0
   },
   "armor:Barnacle-Crusted Brigandine": {
-   "file": "armor--barnacle-crusted-brigandine--warrior-f.png",
+   "file": "armor--barnacle-crusted-brigandine--warrior-f--torso.png",
    "x": 9.64,
    "y": 14.77,
    "w": 80.48,
@@ -1743,7 +1743,7 @@
    "oy": 6.84
   },
   "armor:Bitumen-Sealed Habit": {
-   "file": "armor--bitumen-sealed-habit--warrior-f.png",
+   "file": "armor--bitumen-sealed-habit--warrior-f--torso.png",
    "x": 25.88,
    "y": 18.88,
    "w": 50.19,
@@ -1753,17 +1753,17 @@
    "oy": 0
   },
   "armor:Cinder-Wing Mantle": {
-   "file": "armor--cinder-wing-mantle--warrior-f.png",
-   "x": 11.19,
+   "file": "armor--cinder-wing-mantle--warrior-f--torso.png",
+   "x": 11.11,
    "y": 18.88,
    "w": 79.58,
    "h": 51.97,
    "rot": 0,
-   "ox": 49.9,
+   "ox": 50,
    "oy": 0
   },
   "armor:Deep-Current Mantle": {
-   "file": "armor--deep-current-mantle--warrior-f.png",
+   "file": "armor--deep-current-mantle--warrior-f--torso.png",
    "x": 24.11,
    "y": 18.88,
    "w": 53.72,
@@ -1773,7 +1773,7 @@
    "oy": 0
   },
   "armor:Gorse-Thorn Brigandine": {
-   "file": "armor--gorse-thorn-brigandine--warrior-f.png",
+   "file": "armor--gorse-thorn-brigandine--warrior-f--torso.png",
    "x": 6.12,
    "y": 13.17,
    "w": 85.09,
@@ -1783,7 +1783,7 @@
    "oy": 8.98
   },
   "armor:Grounded Clerk's Habit": {
-   "file": "armor--grounded-clerks-habit--warrior-f.png",
+   "file": "armor--grounded-clerks-habit--warrior-f--torso.png",
    "x": 25.2,
    "y": 18.88,
    "w": 51.55,
@@ -1793,7 +1793,7 @@
    "oy": 0
   },
   "armor:Lime-Ditch Cassock": {
-   "file": "armor--lime-ditch-cassock--warrior-f.png",
+   "file": "armor--lime-ditch-cassock--warrior-f--torso.png",
    "x": 24.18,
    "y": 18.88,
    "w": 53.59,
@@ -1803,7 +1803,7 @@
    "oy": 0
   },
   "armor:Pauper-Roll Cassock": {
-   "file": "armor--pauper-roll-cassock--warrior-f.png",
+   "file": "armor--pauper-roll-cassock--warrior-f--torso.png",
    "x": 24.86,
    "y": 18.88,
    "w": 52.23,
@@ -1813,17 +1813,17 @@
    "oy": 0
   },
   "armor:pitch-steeped Winding Sheet": {
-   "file": "armor--pitch-steeped-winding-sheet--warrior-f.png",
-   "x": 7.17,
+   "file": "armor--pitch-steeped-winding-sheet--warrior-f--torso.png",
+   "x": 7.6,
    "y": 11.78,
    "w": 86.96,
    "h": 64.89,
    "rot": 0,
-   "ox": 50.29,
+   "ox": 49.8,
    "oy": 10.94
   },
   "armor:Salt-Scoured Brigandine": {
-   "file": "armor--salt-scoured-brigandine--warrior-f.png",
+   "file": "armor--salt-scoured-brigandine--warrior-f--torso.png",
    "x": 18.75,
    "y": 18.88,
    "w": 64.49,
@@ -1833,7 +1833,7 @@
    "oy": 0
   },
   "armor:Salt-Viper Jerkin": {
-   "file": "armor--salt-viper-jerkin--warrior-f.png",
+   "file": "armor--salt-viper-jerkin--warrior-f--torso.png",
    "x": 25.47,
    "y": 18.88,
    "w": 51,
@@ -1843,7 +1843,7 @@
    "oy": 0
   },
   "armor:Shroud of Unpaid Vows": {
-   "file": "armor--shroud-of-unpaid-vows--warrior-f.png",
+   "file": "armor--shroud-of-unpaid-vows--warrior-f--torso.png",
    "x": 25.54,
    "y": 18.88,
    "w": 50.87,
@@ -1853,17 +1853,17 @@
    "oy": 0
   },
   "armor:Sovereign Wyrmscale": {
-   "file": "armor--sovereign-wyrmscale--warrior-f.png",
-   "x": 21.32,
+   "file": "armor--sovereign-wyrmscale--warrior-f--torso.png",
+   "x": 21.39,
    "y": 18.88,
    "w": 59.3,
    "h": 51.97,
    "rot": 0,
-   "ox": 49.89,
+   "ox": 49.77,
    "oy": 0
   },
   "armor:Vestments of the Last Pyre": {
-   "file": "armor--vestments-of-the-last-pyre--warrior-f.png",
+   "file": "armor--vestments-of-the-last-pyre--warrior-f--torso.png",
    "x": 24.32,
    "y": 18.88,
    "w": 53.31,
@@ -1873,13 +1873,13 @@
    "oy": 0
   },
   "armor:Vok's Fissure-Plate": {
-   "file": "armor--voks-fissure-plate--warrior-f.png",
-   "x": 22.34,
+   "file": "armor--voks-fissure-plate--warrior-f--torso.png",
+   "x": 22.28,
    "y": 18.88,
    "w": 57.26,
    "h": 51.97,
    "rot": 0,
-   "ox": 49.88,
+   "ox": 50,
    "oy": 0
   },
   "gloves-l:Ash-Runner Grips": {
@@ -3436,12 +3436,12 @@
   },
   "armor:Barnacle-Crusted Brigandine": {
    "file": "armor--barnacle-crusted-brigandine--mage-m--torso.png",
-   "x": 8.78,
+   "x": 7.16,
    "y": 14.4,
    "w": 83.02,
    "h": 61.95,
    "rot": 0,
-   "ox": 50.88,
+   "ox": 52.83,
    "oy": 7.42
   },
   "armor:Bitumen-Sealed Habit": {
@@ -3476,12 +3476,12 @@
   },
   "armor:Gorse-Thorn Brigandine": {
    "file": "armor--gorse-thorn-brigandine--mage-m--torso.png",
-   "x": 8.98,
+   "x": 5.92,
    "y": 13.95,
    "w": 84.58,
    "h": 63.12,
    "rot": 0,
-   "ox": 49.71,
+   "ox": 53.32,
    "oy": 8.01
   },
   "armor:Grounded Clerk's Habit": {
@@ -5085,12 +5085,12 @@
   },
   "armor:Barnacle-Crusted Brigandine": {
    "file": "armor--barnacle-crusted-brigandine--mage-f--torso.png",
-   "x": 12.38,
+   "x": 10.68,
    "y": 18.57,
    "w": 75.63,
    "h": 56.44,
    "rot": 0,
-   "ox": 49.9,
+   "ox": 52.15,
    "oy": 5.86
   },
   "armor:Bitumen-Sealed Habit": {
@@ -5125,12 +5125,12 @@
   },
   "armor:Gorse-Thorn Brigandine": {
    "file": "armor--gorse-thorn-brigandine--mage-f--torso.png",
-   "x": 9.66,
+   "x": 7.99,
    "y": 16.07,
    "w": 81.24,
    "h": 60.63,
    "rot": 0,
-   "ox": 49.8,
+   "ox": 51.86,
    "oy": 9.57
   },
   "armor:Grounded Clerk's Habit": {
