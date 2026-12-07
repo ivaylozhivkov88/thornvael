@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 331634628,
+ "total": 331599774,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -15065,7 +15065,7 @@
   },
   {
    "path": "townart/doll/shield--kite.png",
-   "size": 343013
+   "size": 308159
   },
   {
    "path": "townart/doll/shield--portcullis-of-the-first-checkpoint.png",
