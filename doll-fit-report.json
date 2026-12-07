@@ -13,18 +13,36 @@
   {
    "body": "warrior-m",
    "figure": "warrior-m",
+   "key": "armor:Cinder-Wing Mantle",
+   "slot": "armor",
+   "box": {
+    "x0": 214,
+    "y0": 150,
+    "x1": 405,
+    "y1": 382
+   },
+   "fails": [
+    {
+     "rule": 8,
+     "reason": "90 px island at (214-216, 263-275) touches nothing"
+    }
+   ]
+  },
+  {
+   "body": "warrior-m",
+   "figure": "warrior-m",
    "key": "boots-l:Coal-Walker's Sabatons",
    "slot": "boots",
    "box": {
-    "x0": 168,
-    "y0": 563,
-    "x1": 310,
-    "y1": 773
+    "x0": 173,
+    "y0": 555,
+    "x1": 327,
+    "y1": 765
    },
    "fails": [
     {
      "rule": 7,
-     "reason": "top 563 above the knee line 564"
+     "reason": "top 555 above the knee line 561"
     }
    ]
   },
@@ -34,33 +52,33 @@
    "key": "boots-l:Sedge-Walker Treads",
    "slot": "boots",
    "box": {
-    "x0": 168,
-    "y0": 563,
-    "x1": 310,
-    "y1": 773
+    "x0": 173,
+    "y0": 559,
+    "x1": 320,
+    "y1": 765
    },
    "fails": [
     {
      "rule": 7,
-     "reason": "top 563 above the knee line 564"
+     "reason": "top 559 above the knee line 561"
     }
    ]
   },
   {
-   "body": "mage-f",
-   "figure": "mage-f",
+   "body": "warrior-m",
+   "figure": "archer-m",
    "key": "armor:Cinder-Wing Mantle",
    "slot": "armor",
    "box": {
-    "x0": 216,
-    "y0": 146,
-    "x1": 398,
-    "y1": 371
+    "x0": 214,
+    "y0": 150,
+    "x1": 405,
+    "y1": 382
    },
    "fails": [
     {
      "rule": 8,
-     "reason": "22 px island at (397-398, 259-265) touches nothing"
+     "reason": "90 px island at (214-216, 263-275) touches nothing"
     }
    ]
   },
@@ -70,15 +88,15 @@
    "key": "boots-l:Coal-Walker's Sabatons",
    "slot": "boots",
    "box": {
-    "x0": 168,
-    "y0": 563,
-    "x1": 310,
-    "y1": 773
+    "x0": 173,
+    "y0": 555,
+    "x1": 327,
+    "y1": 765
    },
    "fails": [
     {
      "rule": 7,
-     "reason": "top 563 above the knee line 564"
+     "reason": "top 555 above the knee line 561"
     }
    ]
   },
@@ -88,33 +106,15 @@
    "key": "boots-l:Sedge-Walker Treads",
    "slot": "boots",
    "box": {
-    "x0": 168,
-    "y0": 563,
-    "x1": 310,
-    "y1": 773
+    "x0": 173,
+    "y0": 559,
+    "x1": 320,
+    "y1": 765
    },
    "fails": [
     {
      "rule": 7,
-     "reason": "top 563 above the knee line 564"
-    }
-   ]
-  },
-  {
-   "body": "mage-f",
-   "figure": "necromancer-f",
-   "key": "armor:Cinder-Wing Mantle",
-   "slot": "armor",
-   "box": {
-    "x0": 216,
-    "y0": 146,
-    "x1": 398,
-    "y1": 371
-   },
-   "fails": [
-    {
-     "rule": 8,
-     "reason": "22 px island at (397-398, 259-265) touches nothing"
+     "reason": "top 559 above the knee line 561"
     }
    ]
   }

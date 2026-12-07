@@ -17,12 +17,12 @@
 
 | figure | layer | rule | detail |
 |---|---|---|---|
-| warrior-m | boots-l:Coal-Walker's Sabatons | 7 | top 563 above the knee line 564 |
-| warrior-m | boots-l:Sedge-Walker Treads | 7 | top 563 above the knee line 564 |
-| mage-f | armor:Cinder-Wing Mantle | 8 | 22 px island at (397-398, 259-265) touches nothing |
-| archer-m | boots-l:Coal-Walker's Sabatons | 7 | top 563 above the knee line 564 |
-| archer-m | boots-l:Sedge-Walker Treads | 7 | top 563 above the knee line 564 |
-| necromancer-f | armor:Cinder-Wing Mantle | 8 | 22 px island at (397-398, 259-265) touches nothing |
+| warrior-m | armor:Cinder-Wing Mantle | 8 | 90 px island at (214-216, 263-275) touches nothing |
+| warrior-m | boots-l:Coal-Walker's Sabatons | 7 | top 555 above the knee line 561 |
+| warrior-m | boots-l:Sedge-Walker Treads | 7 | top 559 above the knee line 561 |
+| archer-m | armor:Cinder-Wing Mantle | 8 | 90 px island at (214-216, 263-275) touches nothing |
+| archer-m | boots-l:Coal-Walker's Sabatons | 7 | top 555 above the knee line 561 |
+| archer-m | boots-l:Sedge-Walker Treads | 7 | top 559 above the knee line 561 |
 
 ## Exempt legacy layers
 
