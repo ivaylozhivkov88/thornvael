@@ -4841,7 +4841,9 @@ button:disabled,
   right: auto !important;
   top: var(--hud-top, calc(56px + env(safe-area-inset-top)));
   transform: none !important;
-  z-index: 25;
+  /* Below .sheet (16): the quest tracker must never print over the Grimoire, the inventory
+     or the pause menu. It still sits above the world canvas. */
+  z-index: 12;
   user-select: none;
   -webkit-user-select: none;
   cursor: pointer;

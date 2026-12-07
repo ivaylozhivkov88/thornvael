@@ -2,6 +2,1062 @@
  "_comment": "Provenance manifest. Every binary file under public/ and src/ needs an entry. license must be one of own, CC0, OFL-1.1.",
  "assets": [
   {
+   "path": "public/audio/voices/bd_grok_tar_intro.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (bd_grok_tar_intro)"
+  },
+  {
+   "path": "public/audio/voices/bd_krag_ironhide_intro.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (bd_krag_ironhide_intro)"
+  },
+  {
+   "path": "public/audio/voices/bd_mordred_the_ashen_intro.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (bd_mordred_the_ashen_intro)"
+  },
+  {
+   "path": "public/audio/voices/bd_velen_intro.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (bd_velen_intro)"
+  },
+  {
+   "path": "public/audio/voices/boss_grok_tar_pre_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_grok_tar_pre_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/boss_grok_tar_pre_02_grok_tar.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_grok_tar_pre_02_grok_tar)"
+  },
+  {
+   "path": "public/audio/voices/boss_grok_tar_pre_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_grok_tar_pre_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/boss_krag_ironhide_pre_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_krag_ironhide_pre_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/boss_krag_ironhide_pre_02_krag_ironhide.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_krag_ironhide_pre_02_krag_ironhide)"
+  },
+  {
+   "path": "public/audio/voices/boss_krag_ironhide_pre_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_krag_ironhide_pre_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/boss_mordred_the_ashen_pre_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_mordred_the_ashen_pre_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/boss_mordred_the_ashen_pre_02_mordred_the_ashen.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_mordred_the_ashen_pre_02_mordred_the_ashen)"
+  },
+  {
+   "path": "public/audio/voices/boss_mordred_the_ashen_pre_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_mordred_the_ashen_pre_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/boss_velen_pre_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_velen_pre_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/boss_velen_pre_02_velen.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_velen_pre_02_velen)"
+  },
+  {
+   "path": "public/audio/voices/boss_velen_pre_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_velen_pre_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__body.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__body)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__msg_1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__msg_1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_bellows.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_bellows)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_carter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_carter)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_cooper.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_cooper)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_fenwick.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_fenwick)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_alder_ferryman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_alder_ferryman)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_ashbrook_watchman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_ashbrook_watchman)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_border_peddler.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_border_peddler)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_bridge_tinker.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_bridge_tinker)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_cairn_pilgrim.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_cairn_pilgrim)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_fen_peatcutter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_fen_peatcutter)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_ford_herbalist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_ford_herbalist)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_ford_tollkeeper.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_ford_tollkeeper)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_foreman_durn.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_foreman_durn)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_greywood_sawyer.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_greywood_sawyer)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_ravenwatch_runner.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_ravenwatch_runner)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_surveyor_hal.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_surveyor_hal)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_field_willow_deserter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_field_willow_deserter)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_fisher.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_fisher)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_garrick.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_garrick)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_gate_e1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_gate_e1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_gate_e2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_gate_e2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_gate_n1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_gate_n1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_gate_n2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_gate_n2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_grave.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_grave)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_hobb.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_hobb)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_hound.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_hound)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_marta.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_marta)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_miller.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_miller)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_reeve.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_reeve)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_scribe.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_scribe)"
+  },
+  {
+   "path": "public/audio/voices/map__act_i_the_border__npc_tanner.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_i_the_border__npc_tanner)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__body.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__body)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__msg_1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__msg_1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_apprentice.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_apprentice)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_bellows.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_bellows)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_bram.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_bram)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_carter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_carter)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_cistern.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_cistern)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_cooper.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_cooper)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_drover.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_drover)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_fisher.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_fisher)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_gate_e1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_gate_e1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_gate_e2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_gate_e2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_gate_n1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_gate_n1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_gate_n2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_gate_n2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_grave.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_grave)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_handler.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_handler)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_hound.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_hound)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_miller.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_miller)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_outrider.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_outrider)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_reeve.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_reeve)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_scribe.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_scribe)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_tanner.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_tanner)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_tull.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_tull)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_zahra.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_ii_into_the_redmarsh__npc_zahra)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__body.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__body)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__msg_1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__msg_1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_aldric.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_aldric)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_bellows.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_bellows)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_brecht.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_brecht)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_carter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_carter)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_cooper.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_cooper)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_elowen.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_elowen)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_fisher.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_fisher)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_gate_e1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_gate_e1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_gate_e2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_gate_e2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_gate_n1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_gate_n1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_gate_n2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_gate_n2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_grave.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_grave)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_hound.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_hound)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_lantern.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_lantern)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_miller.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_miller)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_pier_e.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_pier_e)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_pier_w.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_pier_w)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_reeve.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_reeve)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_scribe.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_scribe)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_sera.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_sera)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_shipwright.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_shipwright)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_tanner.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_tanner)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_toren.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_toren)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iii_the_iron_coast__npc_ysolde.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iii_the_iron_coast__npc_ysolde)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__body.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__body)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__msg_1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__msg_1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_bastion.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_bastion)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_bellows.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_bellows)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_carter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_carter)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_cistern.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_cistern)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_cooper.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_cooper)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_elda.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_elda)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_fisher.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_fisher)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_gate_e1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_gate_e1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_gate_e2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_gate_e2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_gate_n1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_gate_n1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_gate_n2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_gate_n2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_gate_s1.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_gate_s1)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_gate_s2.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_gate_s2)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_grave.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_grave)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_hound.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_hound)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_mess.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_mess)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_miller.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_miller)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_orla.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_orla)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_powder.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_powder)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_reeve.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_reeve)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_scribe.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_scribe)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_tanner.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_tanner)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_vance.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_vance)"
+  },
+  {
+   "path": "public/audio/voices/map__act_iv_crown_and_ember__npc_veyra.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__act_iv_crown_and_ember__npc_veyra)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_alder_ferryman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_alder_ferryman)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_ashbrook_watchman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_ashbrook_watchman)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_border_peddler.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_border_peddler)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_bridge_tinker.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_bridge_tinker)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_cairn_pilgrim.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_cairn_pilgrim)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_fen_peatcutter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_fen_peatcutter)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_ford_herbalist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_ford_herbalist)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_ford_tollkeeper.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_ford_tollkeeper)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_foreman_durn.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_foreman_durn)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_greywood_sawyer.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_greywood_sawyer)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_ravenwatch_runner.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_ravenwatch_runner)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_surveyor_hal.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_surveyor_hal)"
+  },
+  {
+   "path": "public/audio/voices/map__thornwick_market__npc_field_willow_deserter.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Mission briefing and dialogue line (map__thornwick_market__npc_field_willow_deserter)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m01_blood_at_the_ford_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m01_blood_at_the_ford_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m01_blood_at_the_ford_intro_02_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m01_blood_at_the_ford_intro_02_npc_garrick_captain)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m01_blood_at_the_ford_intro_03_npc_fenwick_ferryman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m01_blood_at_the_ford_intro_03_npc_fenwick_ferryman)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m01_blood_at_the_ford_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m01_blood_at_the_ford_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m01_blood_at_the_ford_intro_05_npc_hobb_smith.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m01_blood_at_the_ford_intro_05_npc_hobb_smith)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m01_blood_at_the_ford_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m01_blood_at_the_ford_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m04_the_sunken_sanctum_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m04_the_sunken_sanctum_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m04_the_sunken_sanctum_intro_02_npc_marta_alchemist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m04_the_sunken_sanctum_intro_02_npc_marta_alchemist)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m04_the_sunken_sanctum_intro_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m04_the_sunken_sanctum_intro_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m04_the_sunken_sanctum_intro_04_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m04_the_sunken_sanctum_intro_04_npc_garrick_captain)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m04_the_sunken_sanctum_intro_05_npc_marta_alchemist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m04_the_sunken_sanctum_intro_05_npc_marta_alchemist)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m04_the_sunken_sanctum_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m04_the_sunken_sanctum_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m06_greywood_supply_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m06_greywood_supply_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m06_greywood_supply_intro_02_npc_marta_alchemist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m06_greywood_supply_intro_02_npc_marta_alchemist)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m06_greywood_supply_intro_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m06_greywood_supply_intro_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m06_greywood_supply_intro_04_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m06_greywood_supply_intro_04_npc_garrick_captain)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m06_greywood_supply_intro_05_npc_hobb_smith.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m06_greywood_supply_intro_05_npc_hobb_smith)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m06_greywood_supply_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m06_greywood_supply_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m08_alder_bridge_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m08_alder_bridge_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m08_alder_bridge_intro_02_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m08_alder_bridge_intro_02_npc_garrick_captain)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m08_alder_bridge_intro_03_npc_hobb_smith.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m08_alder_bridge_intro_03_npc_hobb_smith)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m08_alder_bridge_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m08_alder_bridge_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m08_alder_bridge_intro_05_npc_fenwick_ferryman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m08_alder_bridge_intro_05_npc_fenwick_ferryman)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m08_alder_bridge_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m08_alder_bridge_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_02_npc_fenwick_ferryman.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_02_npc_fenwick_ferryman)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_03_npc_marta_alchemist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_03_npc_marta_alchemist)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_04_npc_hobb_smith.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_04_npc_hobb_smith)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_05_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_05_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_06_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_06_npc_garrick_captain)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_epilogue_07_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_epilogue_07_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_02_npc_garrick_captain.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_02_npc_garrick_captain)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_04_npc_hobb_smith.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_04_npc_hobb_smith)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_05_npc_marta_alchemist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_05_npc_marta_alchemist)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_06_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_06_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m11_ashbrook_retreat_intro_07_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Scripted mission briefing line (mcs_m11_ashbrook_retreat_intro_07_narrator)"
+  },
+  {
    "path": "docs/media/shot-town.png",
    "license": "own",
    "source": "Captured in-game with Playwright",

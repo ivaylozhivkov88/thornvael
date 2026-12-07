@@ -80,7 +80,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     ctx.suppressAutosave?.();
     await persistRecord(crec);
     await deleteSave(AUTO).catch(() => undefined);
-    location.assign(withCharParam(`${nodeUrl(targetNode)}&spawnX=${tp.x}&spawnY=${tp.y}&session=${crec.progress.sessionSeed ?? 1234567}`));
+    location.assign(withCharParam(`${nodeUrl(targetNode)}&spawnX=${tp.x}&spawnY=${tp.y}&resume=1&session=${crec.progress.sessionSeed ?? 1234567}`));
   }
 
   async function castTownPortal(): Promise<void> {
@@ -236,13 +236,13 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
         ctx.suppressAutosave?.();
         await persistRecord(crec);
         await deleteSave(AUTO).catch(() => undefined);
-        const url = withCharParam(`${nodeUrl(targetNode)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}&session=${crec.progress.sessionSeed ?? 1234567}`);
+        const url = withCharParam(`${nodeUrl(targetNode)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}&resume=1&session=${crec.progress.sessionSeed ?? 1234567}`);
         location.assign(url);
         return;
       }
     }
 
-    location.assign(`./?mission=${encodeURIComponent(exit.targetMap)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}`);
+    location.assign(`./?mission=${encodeURIComponent(exit.targetMap)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}&resume=1`);
   }
 
   async function saveAndExit(): Promise<void> {

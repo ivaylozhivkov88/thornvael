@@ -53,9 +53,12 @@ export class VirtualStick {
       // storage unavailable
     }
 
-    const isTouchDevice =
-      typeof window !== 'undefined' &&
-      ('ontouchstart' in window || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
+    // `'ontouchstart' in window` is true in every desktop Chrome, so it cannot be used to
+    // tell a phone from a mouse. Only a coarse pointer (or a touch screen with no hover)
+    // means the stick is actually needed; on a PC it would sit over the map unused.
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    const noHover = typeof matchMedia === 'function' && matchMedia('(hover: none)').matches;
+    const isTouchDevice = coarse || (noHover && (navigator.maxTouchPoints ?? 0) > 0);
 
     if (pref === 'off') {
       this.enabled = false;

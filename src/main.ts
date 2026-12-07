@@ -316,6 +316,8 @@ void loadLocationPlaques(import.meta.env.BASE_URL).catch(() => undefined);
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 let spellbookUi!: SpellbookUi;
 const params = initialParams;
+/** Zone-to-zone travel reloads the page, so the mission intro must not play a second time. */
+const seamlessEntry = params.has("resume");
 /** The persistent hero that plays this page (picked on the hero screen); null for a one-off hero. */
 const activeChar = params.has("char")
   ? await getCharacter(params.get("char")!)
@@ -6425,6 +6427,10 @@ function openPanel(
   $("panel-choices").replaceChildren();
   $("panel-restart").hidden = !restart;
   $("panel").hidden = false;
+  // The zone arrival banner sits in the same strip as the panel head, so it would print
+  // twice over the event text; the panel wins.
+  const zoneBanner = document.getElementById("zone-banner");
+  if (zoneBanner) zoneBanner.hidden = true;
   if (zoneEventZone) panelDismisser.openZonePanel(zoneEventZone);
   else panelDismisser.clear();
 }
@@ -6759,7 +6765,7 @@ void renderer
       for (const i of ui.selected) selected.add(i);
       userPause = false;
       lastAutosave = sim.tick;
-    } else if (missionUi) {
+    } else if (missionUi && !seamlessEntry) {
       userPause = true;
       missionUi.briefing(() =>
         heroPresent ? startHero() : (userPause = false),

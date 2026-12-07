@@ -332,8 +332,10 @@ def collect_clips() -> tuple[
         'Neural human speech dialogue line for Garrick Captain',
     )
 
-    # 2. All 79 campaign/skirmish map files (body, msg.*, npc.*)
-    for path in sorted(glob.glob(os.path.join(SRC_MISSIONS, '*.map.json'))):
+    # 2. All campaign/skirmish map files plus the four act worlds (body, msg.*, npc.*)
+    map_paths = sorted(glob.glob(os.path.join(SRC_MISSIONS, '*.map.json')))
+    map_paths += sorted(glob.glob(os.path.join(ROOT_DIR, 'src', 'worlds', '*.map.json')))
+    for path in map_paths:
         with open(path, encoding='utf-8') as f:
             doc = json.load(f)
         doc_name = str(doc.get('name') or os.path.basename(path).replace('.map.json', ''))
@@ -415,6 +417,25 @@ def collect_clips() -> tuple[
                     continue
                 cid = f'mc_{mslug}_intro_{idx:02d}_{slugify(sp)}'
                 add_clip(cid, ln, sp, f'Campaign intro dialogue for {mkey} line {idx} ({sp})')
+
+    # 4b. Mission-bound scripted briefings (`cutscene-scripts.json`). These are the lines the
+    #     in-game briefing screen actually shows, so they must be voiced even when they differ
+    #     from the `missions.json` intro_scene text.
+    scripts_path = os.path.join(CONTENT_DIR, 'cutscene-scripts.json')
+    if os.path.exists(scripts_path):
+        for script in json.load(open(scripts_path, encoding='utf-8')):
+            mission = str(script.get('mission') or '').strip()
+            if not mission:
+                continue
+            mslug = slugify(mission)
+            timing = str(script.get('timing') or 'intro').strip()
+            for idx, line_obj in enumerate(script.get('lines', []), start=1):
+                sp = str(line_obj.get('speaker', 'narrator'))
+                ln = str(line_obj.get('line', '')).strip()
+                if not ln:
+                    continue
+                cid = f'mcs_{mslug}_{timing}_{idx:02d}_{slugify(sp)}'
+                add_clip(cid, ln, sp, f'Scripted {timing} line {idx} ({sp}) for {mission}')
 
     bosses_path = os.path.join(CONTENT_DIR, 'bosses.json')
     if os.path.exists(bosses_path):

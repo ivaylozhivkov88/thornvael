@@ -429,6 +429,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
+  /* The pack grows when a slot opens; without a reserved gutter the scrollbar appears and
+     the whole sheet (doll included) jumps ~8 px to the left. */
+  scrollbar-gutter: stable;
 }
 /* item buttons keep touch-action: none (style.css) so a finger drag is not eaten by native scrolling */
 #sheet .hero-pack-grid,
