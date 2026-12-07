@@ -1260,8 +1260,46 @@ export class Renderer {
   private runFx(sim: Sim, now: number): void {
     const fx = sim.cb.fx;
     this.vfx?.observeFx(sim, now);
+    const k = TILE / FP;
+    // Damage numbers and combat labels are the player's core hit feedback, so
+    // they are created on every quality level. At Low the feel layer already
+    // runs a lean variant (fewer at once, no halo) — see resolveDamageNumberStyle.
+    // Only the heavy visual effects below stay behind the quality gate.
+    for (const e of fx) {
+      const tile = Math.floor(e.y / FP) * this.map.w + Math.floor(e.x / FP);
+      if (!sim.visible[tile]) continue;
+      const wx = e.x * k;
+      const wy = e.y * k - 22;
+      const sx = wx * this.zoom - this.camX;
+      const sy = wy * this.zoom - this.camY;
+      if (sx < -20 || sy < -20 || sx > this.viewW + 20 || sy > this.viewH + 20) continue;
+      if (e.type === 0) {
+        const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
+        const isCrit = e.v >= 18 || e.el > 0;
+        const floaterColor = isHero ? 0xff4444 : isCrit ? 0xffd700 : 0xf5f5f5;
+        this.feel.addDamageFloater(
+          String(e.v) + (isCrit ? '!' : ''),
+          wx,
+          wy,
+          floaterColor,
+          isCrit,
+          isHero,
+          now,
+          HIT_SCHOOL_BY_ELEMENT[e.el],
+        );
+      } else if (e.type === 1) this.feel.addDamageFloater('miss', wx, wy, 0xbbbbbb, false, false, now);
+      else if (e.type === 3) this.feel.addDamageFloater(`+${e.v} gold`, wx, wy, 0xffd84a, false, false, now);
+      else if (e.type === 4) this.feel.addDamageFloater('no mana', wx, wy, 0x6a8cff, false, false, now);
+      else if (e.type === 7 && e.v > 0) this.feel.addDamageFloater(`+${e.v}`, wx, wy, BUFF_COLOR, false, false, now);
+      else if (e.type === 8 && e.v < 16) this.feel.addDamageFloater(S.statuses[e.v], wx, wy, STATUS_COLORS[e.v], false, false, now);
+      else if (e.type === 11) this.feel.addDamageFloater('blocked', wx, wy, 0x70c8ff, false, false, now);
+      else if (e.type === 6) {
+        if (e.el >= 2 && e.el <= 10 && e.v >= 0 && e.v < SKILL_NAMES.length) {
+          this.feel.addDamageFloater(`${SKILL_NAMES[e.v]} ${e.el}`, wx, wy, 0xffd84a, false, false, now);
+        }
+      }
+    }
     if (this.quality > 0) {
-      const k = TILE / FP;
       for (const e of fx) {
         const tile = Math.floor(e.y / FP) * this.map.w + Math.floor(e.x / FP);
         if (!sim.visible[tile]) continue;
@@ -1273,18 +1311,6 @@ export class Renderer {
         if (e.type === 0) {
           const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
           const isCrit = e.v >= 18 || e.el > 0;
-          const floaterColor = isHero ? 0xff4444 : isCrit ? 0xffd700 : 0xf5f5f5;
-          this.feel.addDamageFloater(
-            String(e.v) + (isCrit ? '!' : ''),
-            wx,
-            wy,
-            floaterColor,
-            isCrit,
-            isHero,
-            now,
-            HIT_SCHOOL_BY_ELEMENT[e.el],
-          );
-
           let dirX = 1;
           let dirY = 0;
           let hitIdx = -1;
@@ -1341,18 +1367,7 @@ export class Renderer {
             unitId: hitIdx >= 0 ? hitIdx : undefined,
             family: hitIdx >= 0 ? sim.cb.family[hitIdx] : undefined,
           });
-        } else if (e.type === 1) this.feel.addDamageFloater('miss', wx, wy, 0xbbbbbb, false, false, now);
-        else if (e.type === 3) this.feel.addDamageFloater(`+${e.v} gold`, wx, wy, 0xffd84a, false, false, now);
-        else if (e.type === 4) this.feel.addDamageFloater('no mana', wx, wy, 0x6a8cff, false, false, now);
-        else if (e.type === 7 && e.v > 0) this.feel.addDamageFloater(`+${e.v}`, wx, wy, BUFF_COLOR, false, false, now);
-        else if (e.type === 8 && e.v < 16) this.feel.addDamageFloater(S.statuses[e.v], wx, wy, STATUS_COLORS[e.v], false, false, now);
-        else if (e.type === 11) this.feel.addDamageFloater('blocked', wx, wy, 0x70c8ff, false, false, now);
-        else if (e.type === 6) {
-          if (e.el >= 2 && e.el <= 10 && e.v >= 0 && e.v < SKILL_NAMES.length) {
-            this.feel.addDamageFloater(`${SKILL_NAMES[e.v]} ${e.el}`, wx, wy, 0xffd84a, false, false, now);
-          }
-        }
-        else if (e.type === 5) {
+        } else if (e.type === 5) {
           const radPx = Math.max(24, (e.v / 10) * TILE);
           if (!this.vfx?.isApexCast(this.lastCastSid)) this.burst(e.x * k, e.y * k, radPx, 480, ELEM_COLOR[e.el], true, now, e.el);
           this.fxEngine.spellVfx.emitGroundLightBurst(e.x * k, e.y * k, e.el, radPx * 0.95, 380);
