@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 332458487,
+ "total": 331634628,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -15741,27 +15741,27 @@
   },
   {
    "path": "townart/portrait-archer-f.png",
-   "size": 566251
+   "size": 516670
   },
   {
    "path": "townart/portrait-archer-m.png",
-   "size": 560516
+   "size": 632264
   },
   {
    "path": "townart/portrait-mage-f.png",
-   "size": 714207
+   "size": 550486
   },
   {
    "path": "townart/portrait-mage-m.png",
-   "size": 652998
+   "size": 573721
   },
   {
    "path": "townart/portrait-necromancer-f.png",
-   "size": 490225
+   "size": 485969
   },
   {
    "path": "townart/portrait-necromancer-m.png",
-   "size": 485508
+   "size": 503568
   },
   {
    "path": "townart/portrait-necromancer.png",
@@ -15769,11 +15769,11 @@
   },
   {
    "path": "townart/portrait-warrior-f.png",
-   "size": 921380
+   "size": 345750
   },
   {
    "path": "townart/portrait-warrior-m.png",
-   "size": 657109
+   "size": 615907
   },
   {
    "path": "townart/portraits/merc-alder-poacher.jpg",
