@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 331547177,
+ "total": 331996569,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -13905,7 +13905,7 @@
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-f--torso.png",
-   "size": 257215
+   "size": 262843
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-f.png",
@@ -13913,7 +13913,7 @@
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-m--torso.png",
-   "size": 249978
+   "size": 256102
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-m.png",
@@ -13921,7 +13921,7 @@
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--warrior-f--torso.png",
-   "size": 244082
+   "size": 249821
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--warrior-f.png",
@@ -13929,7 +13929,7 @@
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--warrior-m--torso.png",
-   "size": 249611
+   "size": 254623
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--warrior-m.png",
@@ -13937,7 +13937,7 @@
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--mage-f--torso.png",
-   "size": 263370
+   "size": 268136
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--mage-f.png",
@@ -13945,7 +13945,7 @@
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--mage-m--torso.png",
-   "size": 257304
+   "size": 260740
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--mage-m.png",
@@ -13953,7 +13953,7 @@
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-f--torso.png",
-   "size": 252187
+   "size": 256191
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-f.png",
@@ -13961,7 +13961,7 @@
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-m--torso.png",
-   "size": 251844
+   "size": 256037
   },
   {
    "path": "townart/doll/armor--arbiters-velvet-mantle--warrior-m.png",
@@ -13969,7 +13969,7 @@
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--mage-f--torso.png",
-   "size": 259390
+   "size": 265576
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--mage-f.png",
@@ -13977,7 +13977,7 @@
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--mage-m--torso.png",
-   "size": 252226
+   "size": 259201
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--mage-m.png",
@@ -13985,23 +13985,23 @@
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-f--torso.png",
-   "size": 250081
+   "size": 256906
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-f.png",
-   "size": 226560
+   "size": 356978
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-m--torso.png",
-   "size": 248233
+   "size": 255268
   },
   {
    "path": "townart/doll/armor--ashen-citadel-cuirass--warrior-m.png",
-   "size": 226325
+   "size": 404597
   },
   {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--mage-f--torso.png",
-   "size": 241555
+   "size": 237479
   },
   {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--mage-f.png",
@@ -14017,7 +14017,7 @@
   },
   {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--warrior-f--torso.png",
-   "size": 244442
+   "size": 241929
   },
   {
    "path": "townart/doll/armor--barnacle-crusted-brigandine--warrior-f.png",
@@ -14033,7 +14033,7 @@
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--mage-f--torso.png",
-   "size": 192350
+   "size": 199303
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--mage-f.png",
@@ -14041,7 +14041,7 @@
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--mage-m--torso.png",
-   "size": 204520
+   "size": 209035
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--mage-m.png",
@@ -14049,7 +14049,7 @@
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--warrior-f--torso.png",
-   "size": 204783
+   "size": 208958
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--warrior-f.png",
@@ -14057,7 +14057,7 @@
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--warrior-m--torso.png",
-   "size": 202498
+   "size": 206736
   },
   {
    "path": "townart/doll/armor--bitumen-sealed-habit--warrior-m.png",
@@ -14065,7 +14065,7 @@
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--mage-f--torso.png",
-   "size": 310168
+   "size": 319050
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--mage-f.png",
@@ -14073,7 +14073,7 @@
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--mage-m--torso.png",
-   "size": 303478
+   "size": 312508
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--mage-m.png",
@@ -14081,7 +14081,7 @@
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--warrior-f--torso.png",
-   "size": 297034
+   "size": 305961
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--warrior-f.png",
@@ -14089,7 +14089,7 @@
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--warrior-m--torso.png",
-   "size": 297332
+   "size": 305674
   },
   {
    "path": "townart/doll/armor--cinder-wing-mantle--warrior-m.png",
@@ -14097,7 +14097,7 @@
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--mage-f--torso.png",
-   "size": 257161
+   "size": 262403
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--mage-f.png",
@@ -14105,7 +14105,7 @@
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--mage-m--torso.png",
-   "size": 256372
+   "size": 261466
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--mage-m.png",
@@ -14113,7 +14113,7 @@
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--warrior-f--torso.png",
-   "size": 251150
+   "size": 256633
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--warrior-f.png",
@@ -14121,7 +14121,7 @@
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--warrior-m--torso.png",
-   "size": 256335
+   "size": 261914
   },
   {
    "path": "townart/doll/armor--deep-current-mantle--warrior-m.png",
@@ -14137,7 +14137,7 @@
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--mage-m--torso.png",
-   "size": 223251
+   "size": 220265
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--mage-m.png",
@@ -14145,7 +14145,7 @@
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-f--torso.png",
-   "size": 226070
+   "size": 221646
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-f.png",
@@ -14153,7 +14153,7 @@
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-m--torso.png",
-   "size": 243552
+   "size": 241436
   },
   {
    "path": "townart/doll/armor--gorse-thorn-brigandine--warrior-m.png",
@@ -14161,7 +14161,7 @@
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--mage-f--torso.png",
-   "size": 215770
+   "size": 220623
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--mage-f.png",
@@ -14169,7 +14169,7 @@
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--mage-m--torso.png",
-   "size": 215061
+   "size": 220068
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--mage-m.png",
@@ -14177,7 +14177,7 @@
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--warrior-f--torso.png",
-   "size": 222509
+   "size": 227271
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--warrior-f.png",
@@ -14185,7 +14185,7 @@
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--warrior-m--torso.png",
-   "size": 233759
+   "size": 237860
   },
   {
    "path": "townart/doll/armor--grounded-clerks-habit--warrior-m.png",
@@ -14193,7 +14193,7 @@
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--mage-f--torso.png",
-   "size": 229832
+   "size": 234687
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--mage-f.png",
@@ -14201,7 +14201,7 @@
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--mage-m--torso.png",
-   "size": 224866
+   "size": 228080
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--mage-m.png",
@@ -14209,7 +14209,7 @@
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--warrior-f--torso.png",
-   "size": 219980
+   "size": 223474
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--warrior-f.png",
@@ -14217,7 +14217,7 @@
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--warrior-m--torso.png",
-   "size": 220935
+   "size": 224483
   },
   {
    "path": "townart/doll/armor--lime-ditch-cassock--warrior-m.png",
@@ -14225,7 +14225,7 @@
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--mage-f--torso.png",
-   "size": 261003
+   "size": 265758
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--mage-f.png",
@@ -14233,7 +14233,7 @@
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--mage-m--torso.png",
-   "size": 254797
+   "size": 256799
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--mage-m.png",
@@ -14241,7 +14241,7 @@
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--warrior-f--torso.png",
-   "size": 249698
+   "size": 252887
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--warrior-f.png",
@@ -14249,7 +14249,7 @@
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--warrior-m--torso.png",
-   "size": 255740
+   "size": 259206
   },
   {
    "path": "townart/doll/armor--pauper-roll-cassock--warrior-m.png",
@@ -14289,7 +14289,7 @@
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--mage-f--torso.png",
-   "size": 121917
+   "size": 119688
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--mage-f.png",
@@ -14297,7 +14297,7 @@
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--mage-m--torso.png",
-   "size": 167428
+   "size": 166131
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--mage-m.png",
@@ -14305,7 +14305,7 @@
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--warrior-f--torso.png",
-   "size": 192019
+   "size": 191003
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--warrior-f.png",
@@ -14313,7 +14313,7 @@
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--warrior-m--torso.png",
-   "size": 169374
+   "size": 166593
   },
   {
    "path": "townart/doll/armor--salt-scoured-brigandine--warrior-m.png",
@@ -14321,7 +14321,7 @@
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--mage-f--torso.png",
-   "size": 229874
+   "size": 236103
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--mage-f.png",
@@ -14337,7 +14337,7 @@
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--warrior-f--torso.png",
-   "size": 236556
+   "size": 242851
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--warrior-f.png",
@@ -14345,7 +14345,7 @@
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--warrior-m--torso.png",
-   "size": 309238
+   "size": 320433
   },
   {
    "path": "townart/doll/armor--salt-viper-jerkin--warrior-m.png",
@@ -14353,7 +14353,7 @@
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--mage-f--torso.png",
-   "size": 249429
+   "size": 253967
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--mage-f.png",
@@ -14369,7 +14369,7 @@
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-f--torso.png",
-   "size": 242394
+   "size": 246902
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-f.png",
@@ -14377,7 +14377,7 @@
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-m--torso.png",
-   "size": 245588
+   "size": 250235
   },
   {
    "path": "townart/doll/armor--shroud-of-unpaid-vows--warrior-m.png",
@@ -14385,7 +14385,7 @@
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--mage-f--torso.png",
-   "size": 252384
+   "size": 258665
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--mage-f.png",
@@ -14393,7 +14393,7 @@
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--mage-m--torso.png",
-   "size": 244651
+   "size": 251233
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--mage-m.png",
@@ -14401,7 +14401,7 @@
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--warrior-f--torso.png",
-   "size": 293179
+   "size": 298445
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--warrior-f.png",
@@ -14409,7 +14409,7 @@
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--warrior-m--torso.png",
-   "size": 319000
+   "size": 325280
   },
   {
    "path": "townart/doll/armor--sovereign-wyrmscale--warrior-m.png",
@@ -14417,7 +14417,7 @@
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-f--torso.png",
-   "size": 244588
+   "size": 250773
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-f.png",
@@ -14425,7 +14425,7 @@
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-m--torso.png",
-   "size": 242856
+   "size": 247846
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--mage-m.png",
@@ -14433,7 +14433,7 @@
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-f--torso.png",
-   "size": 240814
+   "size": 246081
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-f.png",
@@ -14441,7 +14441,7 @@
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-m--torso.png",
-   "size": 242566
+   "size": 248082
   },
   {
    "path": "townart/doll/armor--vestments-of-the-last-pyre--warrior-m.png",
@@ -14449,7 +14449,7 @@
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--mage-f--torso.png",
-   "size": 224222
+   "size": 232025
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--mage-f.png",
@@ -14457,7 +14457,7 @@
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--mage-m--torso.png",
-   "size": 249178
+   "size": 255112
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--mage-m.png",
@@ -14465,7 +14465,7 @@
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--warrior-f--torso.png",
-   "size": 264629
+   "size": 271160
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--warrior-f.png",
@@ -14473,7 +14473,7 @@
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--warrior-m--torso.png",
-   "size": 269078
+   "size": 275605
   },
   {
    "path": "townart/doll/armor--voks-fissure-plate--warrior-m.png",
@@ -14925,7 +14925,7 @@
   },
   {
    "path": "townart/doll/mage-f-base.jpg",
-   "size": 73899
+   "size": 23934
   },
   {
    "path": "townart/doll/mage-f-boots.png",
@@ -14949,7 +14949,7 @@
   },
   {
    "path": "townart/doll/mage-m-base.jpg",
-   "size": 72975
+   "size": 34338
   },
   {
    "path": "townart/doll/mage-m-boots-tall.png",
@@ -15093,7 +15093,7 @@
   },
   {
    "path": "townart/doll/warrior-f-base.jpg",
-   "size": 74137
+   "size": 51295
   },
   {
    "path": "townart/doll/warrior-f-boots-riveted.png",
@@ -15121,7 +15121,7 @@
   },
   {
    "path": "townart/doll/warrior-m-base.jpg",
-   "size": 73763
+   "size": 49144
   },
   {
    "path": "townart/doll/warrior-m-boots-riveted.png",
