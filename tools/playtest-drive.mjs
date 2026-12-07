@@ -370,7 +370,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 async function dismissZoneEventPanel(page, snapshot) {
   const title = snapshot?.prompt?.title ?? '';
-  if (!snapshot?.prompt?.open || !/^A Moment on the Road:/i.test(title)) return false;
+  // The zone-event card blocks every click, but some builds do not report it in
+  // `prompt.open` — a run froze for four minutes at the objective with the card
+  // up. Read the real panel title from the DOM as well.
+  let label = title;
+  if (!/^A Moment on the Road:/i.test(label)) {
+    label = await page.locator('#panel-title').innerText({ timeout: 500 }).catch(() => '');
+  }
+  if (!/^A Moment on the Road:/i.test(label ?? '')) return false;
+  if (!(await page.locator('#panel').isVisible().catch(() => false))) return false;
   await page.keyboard.press('Escape').catch(() => {});
   await sleep(150);
   const stillOpen = await page
@@ -427,13 +435,35 @@ async function waypointTravel(page, x, y, maxDistance = 120) {
       best = option;
     }
   }
+  const modal = page.locator('.waypoint-modal-dialog');
+  const closeModal = async () => {
+    // The modal only lists unlocked waypoints; a modal left open swallows every key press and
+    // froze run 2 behind it for 30 minutes in the granary. Escape first, then the ✕, then Escape
+    // again, and only report the dialog gone when it really is.
+    await page.keyboard.press('Escape').catch(() => {});
+    await sleep(150);
+    if (await modal.isVisible().catch(() => false)) {
+      await click(page, page.locator('.waypoint-close-btn'), 1500);
+    }
+    if (await modal.isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await sleep(150);
+    }
+    return !(await modal.isVisible().catch(() => false));
+  };
   if (!best || bestDist > maxDistance) {
-    await click(page, page.locator('.waypoint-close-btn'), 1500);
+    await closeModal();
     return false;
   }
   const label = ((await best.textContent()) ?? '').replace(/\s+/g, ' ').trim();
   await best.click({ timeout: 3000 }).catch(() => {});
   await sleep(1500);
+  // A successful warp reloads the page, so the dialog disappears with it. If it is still here the
+  // click missed: close it instead of leaving the run blind.
+  if (await modal.isVisible().catch(() => false)) {
+    await closeModal();
+    return false;
+  }
   console.log(`  ⚡ waypoint: ${label.slice(0, 60)}`);
   return true;
 }
@@ -1045,6 +1075,26 @@ async function main() {
   const bossGroupsSeen = new Set();
   /** Zones left unfinished at the per-zone time cap: skip them without tagging. */
   const abandonedZones = new Set();
+  /**
+   * Objective lifecycle per zone, so the run says what happened instead of only
+   * how long the bot stood there: started / engaged the marked unit / picked the
+   * item / done / skipped (with the reason). One record per zone, written by the
+   * ticks below and copied into run.json.
+   */
+  const objectiveState = new Map();
+  const objectiveStateFor = (zoneId) => {
+    let state = objectiveState.get(zoneId);
+    if (!state) {
+      state = { started: false, engaged: false, picked: false, done: false, skipped: null, startedAt: 0, doneAt: 0 };
+      objectiveState.set(zoneId, state);
+    }
+    return state;
+  };
+  /** Fetch-prize stall detector: seconds standing on the objective point without the item. */
+  let fetchStallSince = 0;
+  let fetchStallLoggedFor = '';
+  /** Deaths attributed to the zone where the hero fell. */
+  const deathsByZone = new Map();
   /** Time spent per zone (town trips do not reset the clock). */
   const zoneMsByZone = new Map();
   let zoneClockAt = Date.now();
@@ -1109,10 +1159,12 @@ async function main() {
   const objectiveFor = (snap, zoneId) =>
     (Array.isArray(snap?.objectives) ? snap.objectives : []).find((o) => o.zone === zoneId) ?? null;
 
-  /** Objective already met as the driver can see it: item in the bag, or the marked unit dead. */
+  /** Objective already met as the driver can see it, matching `objectiveComplete` in the game. */
   const objectiveMet = (o) => {
     if (!o) return null;
-    if (o.kind === 'fetch' || o.kind === 'take') return o.itemHeld === true;
+    if (o.kind === 'fetch') return o.itemHeld === true;
+    // A `take` is only done when the elite is dead *and* its prize is in the bag.
+    if (o.kind === 'take') return o.unitAlive === false && o.itemHeld === true;
     return o.unitAlive === false;
   };
 
@@ -1134,15 +1186,21 @@ async function main() {
    * One strategy for the authored objective, in the owner's priority order:
    * grab-and-run (nothing in the way: fetch the item, fight nothing), fight-then-take (a fight this
    * hero wins), retreat-and-return (too hurt to fight, back off first), kite (hurt but potions
-   * left), skip-for-now (cannot be done at this strength).
+   * left). `skip-for-now` needs a recorded reason: a hero at a quarter health with an empty belt, or
+   * three deaths in the zone. Otherwise the marked objective stays the goal — leaving it because the
+   * pack is merely big is how Act I ended up unfinished.
    */
-  const chooseStrategy = ({ met, threat, hpRatio, potions }) => {
+  const chooseStrategy = ({ met, threat, hpRatio, potions, deaths = 0 }) => {
     if (met !== false) return null;
+    if (deaths >= 3) return 'skip-for-now';
+    if (hpRatio < 0.25 && potions === 0) return 'skip-for-now';
     if (threat === 0) return 'grab-and-run';
     if (threat <= 12 && (hpRatio >= 0.5 || potions > 0)) return 'fight-then-take';
-    if (hpRatio < 0.4 && threat > 12) return 'retreat-and-return';
+    if (hpRatio < 0.4 && threat > 12 && potions > 0) return 'retreat-and-return';
     if (potions > 0) return 'kite';
-    return 'skip-for-now';
+    // Out of potions at middling health against a big pack: still press the objective. The
+    // alternative is abandoning a zone the hero is strong enough to chip down.
+    return 'fight-then-take';
   };
   /** Last strategy logged per zone, so a steady fight does not spam the event log. */
   const lastStrategy = new Map();
@@ -1163,6 +1221,8 @@ async function main() {
   let goalSince = Date.now();
   let goalBest = Number.POSITIVE_INFINITY;
   let lastGoalKey = '';
+  /** The contiguous >5 s stall already written to telemetry, so one episode logs once. */
+  let slowLoggedFor = '';
   let lastPos = null;
   let lastKeys = '';
   let lastMoveKey = '';
@@ -1171,6 +1231,8 @@ async function main() {
   let nextTrace = 0;
   let nextProbe = 0;
   let lastWaypointAt = 0;
+  /** Times the 10-minute no-progress guard has recovered instead of ending the run. */
+  let stuckRecoveries = 0;
   let drinkAt = 0;
   let lastShopAt = 0;
   let shopDisabledUntil = 0;
@@ -1329,6 +1391,26 @@ async function main() {
     if (!zone) return null;
     const route =
       pick.route ?? (fromId && fromId !== pick.zoneId ? zoneRoute(zones, fromId, pick.zoneId) : [pick.zoneId]);
+    // The authored objective at the next door outranks a far quest target. Run 2 finished the
+    // granary and then aimed at m02, skipping m01-bluff and m01-warcamp; the run exists to finish
+    // each zone's own objective, so prefer a neighbouring zone that still has one open.
+    if (!hold && pick.zoneId !== fromId && fromId && fromId !== 'town' && liveSnap) {
+      const from = zones.get(fromId);
+      let nearest = null;
+      for (const door of from?.doors ?? []) {
+        if (!door.to || door.to === 'town' || door.to === fromId) continue;
+        if (clearedZones.has(door.to) || abandonedZones.has(door.to)) continue;
+        const next = zones.get(door.to);
+        const obj = next ? objectiveFor(liveSnap, next.id) : null;
+        if (!next || !obj || objectiveMet(obj) !== false) continue;
+        const doorRoute = zoneRoute(zones, fromId, next.id);
+        if (!doorRoute) continue;
+        if (!nearest || doorRoute.length < nearest.route.length) {
+          nearest = { zone: next, route: doorRoute, kind: 'objective-door', why: `objective:${next.id}` };
+        }
+      }
+      if (nearest) return nearest;
+    }
     return { zone, route, kind: pick.kind, why: pick.why };
   };
 
@@ -1579,6 +1661,24 @@ async function main() {
       await sleep(600);
       continue;
     }
+    // A road-event card is a modal for the input layer even when the snapshot's
+    // `prompt.open` misses it. Clear it before the driver decides what to do.
+    if (await dismissZoneEventPanel(page, snapshot)) {
+      await sleep(250);
+      continue;
+    }
+    // A waypoint dialog left open swallows every key press. The driver opens it itself when it
+    // hopes to warp to a zone whose waypoint is not unlocked, so make sure it never survives a
+    // tick (run 2 spent 30 minutes behind it in the granary).
+    if (await page.locator('.waypoint-modal-dialog').isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      await sleep(150);
+      if (await page.locator('.waypoint-modal-dialog').isVisible().catch(() => false)) {
+        await click(page, page.locator('.waypoint-close-btn'), 1200);
+      }
+      await sleep(150);
+      continue;
+    }
 
     // ------------------------------------------------------------- telemetry
     if (now >= nextEventPoll) {
@@ -1617,6 +1717,10 @@ async function main() {
         } else if (ev.kind === 'hero_down') {
           stats.deaths += 1;
           deathPending = true;
+          // Deaths are the explicit reason a zone may be skipped; the event has
+          // coordinates, so attribute the fall to the zone it happened in.
+          const diedAt = zoneAt(zones, ev);
+          if (diedAt) deathsByZone.set(diedAt.id, (deathsByZone.get(diedAt.id) ?? 0) + 1);
           await shoot(page, 'death');
         } else if (ev.kind === 'quest_offer') {
           if (ev.quest) stats.questsOffered.add(ev.quest);
@@ -1648,21 +1752,25 @@ async function main() {
         } else if (ev.kind === 'zone_clear' && ev.zone) {
           lastProgressAt = now;
           zonesSinceShop += 1;
-          const tag = nodeTag(ev.zone);
-          if (tag) {
-            // The game only fires this when every zone in the node's group has
-            // no living foe left, so the whole group is taken.
-            for (const id of zonesByTag.get(tag) ?? []) {
-              clearedZones.add(id);
+          // Two different events share this name: one per zone (`{zone: zoneId}`) and one per
+          // campaign node (`{zone: nodeId, value: done}`). Expanding every per-zone event over the
+          // node's whole group marked all six m01 zones cleared the moment outskirts fell, which
+          // let the bot walk past five live objectives (run 7 ended at minute 7.6).
+          if (typeof ev.value === 'number') {
+            const tag = nodeTag(ev.zone);
+            if (tag) {
+              for (const id of zonesByTag.get(tag) ?? []) clearedZones.add(id);
+              const completed = markZoneCleared(zonesByTag.get(tag)?.[0] ?? ev.zone);
+              if (completed) {
+                sweep = [];
+                sweepVisited = new Set();
+                sweepZoneId = null;
+                travelHoldUntil = 0;
+                await shoot(page, `zone-clear-${tag}`);
+              }
             }
-            const completed = markZoneCleared(zonesByTag.get(tag)?.[0] ?? ev.zone);
-            if (completed) {
-              sweep = [];
-              sweepVisited = new Set();
-              sweepZoneId = null;
-              travelHoldUntil = 0;
-              await shoot(page, `zone-clear-${tag}`);
-            }
+          } else {
+            markZoneCleared(ev.zone);
           }
           if (!unlockedNodes.has(ev.zone)) unlockedNodes.add(ev.zone);
         } else if (ev.kind === 'zone_enter' && ev.zone) {
@@ -1681,6 +1789,12 @@ async function main() {
     // ------------------------------------------------------- death / respawn
     const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone);
     const zone = zoneId ? zones.get(zoneId) : null;
+    // Loop-wide: the authored objective of the zone the hero stands in outranks quest trips,
+    // town shopping, and trash-loot detours (used well below the per-zone block).
+    const zoneObjectiveRow = zoneId && zoneId !== 'town' ? objectiveFor(snapshot, zoneId) : null;
+    const zoneObjectiveOpen = Boolean(
+      zoneObjectiveRow && objectiveMet(zoneObjectiveRow) === false && !abandonedZones.has(zoneId),
+    );
     if (zoneClockId) zoneMsByZone.set(zoneClockId, (zoneMsByZone.get(zoneClockId) ?? 0) + (now - zoneClockAt));
     zoneClockId = zoneId;
     zoneClockAt = now;
@@ -1690,16 +1804,69 @@ async function main() {
     // minutes is leaning on a wall, not playing. The owner asked for the state
     // and the cause instead of two hours of the same frame: dump, then stop.
     if (now - lastProgressAt > 10 * 60_000) {
-      stats.ending = 'stuck';
-      await event(page, 'stuck', {
+      stuckRecoveries += 1;
+      const second = stuckRecoveries >= 2;
+      // Name the hole with numbers: objective state, distance to its marker, nearest foe and
+      // any prize bag. "No progress" alone is what the owner rejected.
+      const stuckObj = objectiveFor(snapshot, zoneId);
+      const stuckBag = Array.isArray(snapshot.loot) && snapshot.loot.length ? snapshot.loot[0] : null;
+      const nearestFoe = Array.isArray(snapshot.enemies) && snapshot.enemies.length ? snapshot.enemies[0] : null;
+      const stuckGoal = objective;
+      const stuckDist = stuckGoal ? Math.hypot(stuckGoal.x - hero.x, stuckGoal.y - hero.y).toFixed(1) : '?';
+      const stuckWhy =
+        (stuckObj
+          ? `${stuckObj.kind} ${stuckObj.label}` +
+            (stuckObj.unit !== undefined ? ` unit ${stuckObj.unit} alive=${stuckObj.unitAlive} hp=${stuckObj.unitHp}` : '') +
+            (stuckObj.itemHeld !== undefined ? ` itemHeld=${stuckObj.itemHeld}` : '')
+          : 'no authored objective') +
+        `; ${stuckDist}t from ${stuckGoal?.label ?? '?'}` +
+        (nearestFoe ? `; nearest foe ${nearestFoe.dist}t` : '; no foe in range') +
+        (stuckBag ? `; bag ${stuckBag.dist}t` : '; no bag in range');
+      await event(page, 'stuck_recover', {
         zone: zoneId,
         x: Math.round(hero.x),
         y: Math.round(hero.y),
-        detail: `no kill, clear, level or zone change for 10 min (${traceCtx.mode} in ${zoneId ?? '?'})`,
+        value: stuckRecoveries,
+        detail: `no kill, clear, level or zone change for 10 min (${traceCtx.mode} in ${zoneId ?? '?'}); ` +
+          stuckWhy +
+          '; ' +
+          (second ? 'second strike — stopping' : 'recording a skip and warping home'),
       });
-      await shoot(page, 'stuck');
-      log(`  ⛔ stuck: 10 min without progress in ${zoneId ?? '?'} (${traceCtx.mode}); state in live.json`);
-      break;
+      await shoot(page, `stuck-${stuckRecoveries}`);
+      log(
+        `  ⚠ stuck recovery ${stuckRecoveries}: 10 min without progress in ${zoneId ?? '?'} (${traceCtx.mode})`,
+      );
+      // One recovery per run: abandon the zone with a recorded reason and reset the clocks. A
+      // second ten-minute hole means the run is not playing, so it stops there.
+      if (second) {
+        stats.ending = 'stuck';
+        break;
+      }
+      if (zoneId && zoneId !== 'town') {
+        const state = objectiveStateFor(zoneId);
+        const reason = `no progress for 10 min (${traceCtx.mode}); ${stuckWhy}`;
+        state.skipped = reason;
+        abandonedZones.add(zoneId);
+        await event(page, 'zone_skipped', {
+          zone: zoneId,
+          detail: `skip-for-now: ${reason} — objective left open`,
+        });
+      }
+      lastProgressAt = now;
+      travelSince = 0;
+      travelHoldUntil = 0;
+      sweep = [];
+      sweepVisited = new Set();
+      sweepZoneId = null;
+      goalSince = now;
+      goalBest = Number.POSITIVE_INFINITY;
+      lastGoalKey = '';
+      lastZone = null;
+      if (TOWN_WP) {
+        lastWaypointAt = 0;
+        await waypointTravel(page, TOWN_WP.x, TOWN_WP.y);
+      }
+      continue;
     }
     if (deathPending && zoneId === 'town') {
       deathPending = false;
@@ -1760,6 +1927,9 @@ async function main() {
 
     if (zoneId === 'town') {
       mode = 'town';
+      // A visit counts as the hub trip, whether or not a quest was taken: run 8 warped to town,
+      // came back, and immediately warped again because `questsAccepted` had not been polled yet.
+      hubTripDue = false;
       supplyTrip = false;
       // Town is friendly ground: a low bar is no reason to "flee", it is a
       // reason to drink or to buy draughts.
@@ -1770,13 +1940,20 @@ async function main() {
       const canBuy = (hero.gold ?? 0) >= 100;
       const wantsDraughts = (hero.potions ?? 0) < 5 && canBuy;
       const emptyBelt = (hero.potions ?? 0) === 0 && canBuy;
+      // A hub visit is capped: once the run has spent 90 seconds total in Thornwick, every visit
+      // is a walk-through. Accepts, the tour and optional shopping stop; only a potion run with an
+      // empty belt may still happen. Wall-clock `townSince` reset on page reloads (the door
+      // reloads town→zone), which let one visit run 8.6 minutes; the per-zone accumulator does
+      // not. Town ate 6.2–16 minutes of earlier 45-minute runs.
+      const townTimeUp = (zoneMsByZone.get('town') ?? 0) > 90_000;
+      const shopAllowed = !townTimeUp || emptyBelt;
       // Remember the shelf: outside town it is the only way to know whether a
       // walk home would buy anything, without guessing at item tiers.
       if (Array.isArray(snapshot.shop)) townGearShelf = snapshot.shop;
       const gearPick = chooseGearUpgrade(snapshot.shop, hero.equipped, hero.gold ?? 0);
       const wantsGear = Boolean(gearPick);
       let shopTrip = false;
-      const shopGoal = wantsDraughts || wantsGear;
+      const shopGoal = shopAllowed && (wantsDraughts || wantsGear);
       if (shopGoal && shops.d < 2.2 && now > shopDisabledUntil && now - lastShopAt > 20_000) {
         lastShopAt = now;
         const sale = caps.sell && now - lastTradeAt > 30_000 ? chooseSale({ items: snapshot.inventory ?? [] }) : null;
@@ -1899,7 +2076,8 @@ async function main() {
       // Walking to the counter is a real objective, so the hero does not sit at
       // 8 HP beside a quest giver because the shop is "handled" elsewhere.
       if (emptyBelt && townHpRatio < 0.6 && shops.d >= 2.2) shopTrip = true;
-      const allJobs = shopTrip ? [] : questJobs();
+      if (townTimeUp) hubTripDue = false;
+      const allJobs = shopTrip ? [] : townTimeUp ? [] : questJobs();
       // The hub has done its job once a quest is taken or it has nothing left
       // to offer; until then the timer keeps sending the bot back (G1).
       if (stats.questsAccepted.size > 0 || (allJobs.length === 0 && !shopTrip)) hubTripDue = false;
@@ -1982,40 +2160,27 @@ async function main() {
       } else {
         target = zoneTargetFor('town', now, false);
         const route = target?.route ?? null;
-        const destination = route ? route[route.length - 1] : null;
-        const wp = destination && destination !== 'town' ? waypointInZone(destination) : null;
-        // The way back out is the same shortcut in reverse: warp straight to the
-        // zone being cleared instead of re-walking the whole act.
-        let warped = false;
-        if (wp && route.length > 1 && now - lastWaypointAt > 25_000) {
-          lastWaypointAt = now;
-          warped = await waypointTravel(page, wp.x, wp.y);
-          if (warped) {
-            await event(page, 'waypoint_travel', {
-              zone: 'town',
-              detail: `depart to ${destination}`,
-            });
-            lastZone = null;
-            objective = null;
-            sweep = [];
-            sweepVisited = new Set();
-            goalSince = Date.now();
-            goalBest = Number.POSITIVE_INFINITY;
+        if (route) {
+          // Walk out of the town's own east gate. The route's first hop points at the *destination*
+          // zone's door to town (66,21), which lies outside Thornwick's 56-tile wall — steering at
+          // it pinned the hero at 46,15 and the old waypoint shortcut then warped it straight back
+          // into town (18 trips in run 3). The town door itself is at (55,21).
+          const hopTo = route[0] === 'town' ? route[1] : route[0];
+          const townDoor = (zones.get('town')?.doors ?? []).find((d) => d.to === hopTo);
+          const legs = trimLegs(routeLegs(zones, route), hero);
+          if (townDoor) {
+            objective = { x: townDoor.x + 0.5, y: townDoor.y + 0.5, label: `gate:town→${hopTo}` };
+          } else if (legs[0]) {
+            objective = { ...legs[0] };
           }
-        }
-        if (!warped) {
-          if (route) {
-            const legs = trimLegs(routeLegs(zones, route), hero);
-            if (legs[0]) objective = { ...legs[0] };
-          } else if (TOWN) {
-            const door = TOWN.doors?.find((d) => d.to.startsWith('m01'));
-            if (door)
-              objective = {
-                x: door.x + 0.5,
-                y: door.y + 0.5,
-                label: 'town-exit',
-              };
-          }
+        } else if (TOWN) {
+          const door = TOWN.doors?.find((d) => d.to.startsWith('m01'));
+          if (door)
+            objective = {
+              x: door.x + 0.5,
+              y: door.y + 0.5,
+              label: 'town-exit',
+            };
         }
         mode = 'travel';
       }
@@ -2062,10 +2227,92 @@ async function main() {
       // with zero kills and a Super-Unique zone with its named foe dead while the pack lives on.
       const objectiveNow = objectiveFor(snapshot, zoneId);
       const objectiveDone = objectiveMet(objectiveNow);
-      // One zone must not swallow the whole short run, but a 20-unit authored
-      // garrison needs more than six minutes of honest fighting. Scale the cap
-      // from the authored count (90 s + 30 s per defender, 3-15 min).
-      const zoneCapMs = Math.min(15 * 60_000, Math.max(4 * 60_000, 90_000 + 30_000 * garrison));
+      // Objective lifecycle: the run report must say started / engaged / picked / done / skipped
+      // for every zone, not just "left after N minutes".
+      if (objectiveNow && zoneId) {
+        const st = objectiveStateFor(zoneId);
+        const secret = objectiveNow.kind === 'fetch' || objectiveNow.kind === 'take';
+        if (secret && objectiveNow.itemHeld === true && !st.picked) {
+          st.picked = true;
+          await event(page, 'objective_item_picked', {
+            zone: zoneId,
+            value: objectiveNow.item,
+            detail: `picked up the ${objectiveNow.kind} item for ${zoneId}`,
+          });
+          log(`  🎒 ${zoneId}: objective item picked (${objectiveNow.label})`);
+        }
+        if (objectiveDone === false && !st.started) {
+          st.started = true;
+          st.startedAt = now;
+          await event(page, 'objective_started', {
+            zone: zoneId,
+            value: objectiveNow.unit ?? objectiveNow.item,
+            x: objectiveNow.unitX ?? objectiveNow.x,
+            y: objectiveNow.unitY ?? objectiveNow.y,
+            detail:
+              `${objectiveNow.kind}: ${objectiveNow.label}` +
+              (objectiveNow.unit !== undefined
+                ? ` — unit ${objectiveNow.unit}${objectiveNow.unitHidden ? ' (dormant)' : ''}`
+                : ''),
+          });
+          log(
+            `  🎯 ${zoneId}: objective started — ${objectiveNow.kind} ${objectiveNow.label}` +
+              (objectiveNow.unit !== undefined
+                ? ` @${Math.round(objectiveNow.unitX)},${Math.round(objectiveNow.unitY)}${objectiveNow.unitHidden ? ' dormant' : ''}`
+                : ` @${Math.round(objectiveNow.x ?? 0)},${Math.round(objectiveNow.y ?? 0)}`),
+          );
+        }
+        if (objectiveDone === true && !st.done) {
+          if (!st.started) {
+            st.started = true;
+            st.startedAt = now;
+          }
+          st.done = true;
+          st.doneAt = now;
+          await event(page, 'objective_done', {
+            zone: zoneId,
+            detail: `${objectiveNow.kind} objective met after ${Math.round((now - st.startedAt) / 1000)}s`,
+          });
+          log(`  🏁 ${zoneId}: objective done (${objectiveNow.kind})`);
+        }
+        // A fetch prize underfoot but not in the belt is a stall even though the goal distance is
+        // zero: run 9 stood exactly on the Drowned Reliquary for minutes and logged nothing,
+        // because the generic `goal_slow` only watches goals that still have a distance.
+        if (objectiveNow.kind === 'fetch' && objectiveNow.itemHeld !== true) {
+          const nearGoal =
+            Math.hypot(hero.x - (objectiveNow.x ?? 0), hero.y - (objectiveNow.y ?? 0)) <= 3;
+          if (nearGoal) {
+            if (fetchStallSince === 0) fetchStallSince = now;
+            const stallKey = `fetch:${zoneId}`;
+            const stallSecs = Math.round((now - fetchStallSince) / 1000);
+            if (stallSecs > 5 && fetchStallLoggedFor !== stallKey) {
+              fetchStallLoggedFor = stallKey;
+              const bagsNow = Array.isArray(snapshot.loot) ? snapshot.loot : [];
+              const nearBag = bagsNow.reduce((best, b) => (best && best.dist <= b.dist ? best : b), null);
+              await event(page, 'goal_slow', {
+                zone: zoneId,
+                value: stallSecs,
+                detail:
+                  `fetch prize "${objectiveNow.label}" not picked up for ${stallSecs}s at ${hero.x.toFixed(1)},${hero.y.toFixed(1)}` +
+                  `; itemHeld ${objectiveNow.itemHeld}; bag ${nearBag ? `${nearBag.dist}t` : 'none'}; hp ${Math.round((hero.maxHp > 0 ? hero.hp / hero.maxHp : 1) * 100)}%`,
+              });
+            }
+          } else {
+            fetchStallSince = 0;
+            fetchStallLoggedFor = '';
+          }
+        } else if (objectiveNow.itemHeld === true) {
+          fetchStallSince = 0;
+          fetchStallLoggedFor = '';
+        }
+      }
+      // A zone timer is only a loop guard. Leaving is the authored objective, or an explicit
+      // recorded skip. The old 90s+30s/defender cap quietly abandoned a take zone at 4 minutes,
+      // mid-walk, which is exactly how Act I stayed unfinished.
+      const ZONE_TIMEOUT_MS = 20 * 60_000;
+      const zoneCapMs = objectiveNow
+        ? ZONE_TIMEOUT_MS
+        : Math.min(15 * 60_000, Math.max(4 * 60_000, 90_000 + 30_000 * garrison));
       if (
         !clearedZones.has(zoneId) &&
         !abandonedZones.has(zoneId) &&
@@ -2078,12 +2325,26 @@ async function main() {
         sweepVisited = new Set();
         sweepZoneId = null;
         const capMin = Math.round(zoneCapMs / 60_000);
-        await event(page, 'zone_incomplete', {
-          zone: zoneId,
-          value: live,
-          detail: `${slainHere} kills; ${live ?? '?'} live foes left at the ${capMin}-minute cap`,
-        });
-        log(`  ⏭ ${zoneId} left after ${capMin} min with ${live ?? '?'} foes alive`);
+        if (objectiveNow) {
+          await event(page, 'zone_timeout', {
+            zone: zoneId,
+            value: Math.round((zoneMsByZone.get(zoneId) ?? 0) / 1000),
+            detail:
+              `${slainHere} kills, ${live ?? '?'} live foes; ${objectiveNow.kind} objective still open ` +
+              `(${objectiveNow.label}) at the ${capMin}-minute guard`,
+          });
+          log(
+            `  ⏱ ${zoneId}: zone_timeout after ${capMin} min — ${objectiveNow.kind} objective still open` +
+              (objectiveNow.unit !== undefined ? ` (unit ${objectiveNow.unit} alive=${objectiveNow.unitAlive} hp=${objectiveNow.unitHp})` : ''),
+          );
+        } else {
+          await event(page, 'zone_timeout', {
+            zone: zoneId,
+            value: live,
+            detail: `${slainHere} kills; ${live ?? '?'} live foes left at the ${capMin}-minute cap`,
+          });
+          log(`  ⏭ ${zoneId} left after ${capMin} min with ${live ?? '?'} foes alive`);
+        }
       }
       const locallyCleared = objectiveNow
         ? objectiveDone === true
@@ -2115,7 +2376,46 @@ async function main() {
           });
         }
       }
+      // Act I is a finite list: when every m01 zone's authored objective is settled (cleared, or
+      // explicitly skipped with a reason), there is nothing left to prove. Run 6 finished all five
+      // by minute 22 and then farmed respawned trash for 20 minutes at the warcamp→m02 door, which
+      // only opens from the campaign map. End cleanly instead of padding the kill count.
+      const actZones = [...zones.keys()].filter((id) => id.startsWith('m01-'));
+      const settled = actZones.filter((id) => {
+        // Cleared zones are not a safe signal here: a campaign-node clear event can legitimately
+        // cover the whole group. The per-zone objective lifecycle is the truth.
+        const st = objectiveState.get(id);
+        return Boolean(st && (st.done || st.skipped));
+      });
+      if (actZones.length > 0 && settled.length === actZones.length) {
+        stats.ending = 'objectives-complete';
+        await event(page, 'run_complete', {
+          zone: zoneId ?? undefined,
+          detail:
+            `all ${actZones.length} Act I objectives settled: ` +
+            `${actZones.filter((id) => objectiveState.get(id)?.done).length} done, ` +
+            `${actZones.filter((id) => objectiveState.get(id)?.skipped).length} skipped`,
+        });
+        log(`  🏆 all ${actZones.length} Act I objectives settled; ending the run`);
+        break;
+      }
       target = zoneTargetFor(zoneId, now);
+      // The authored objective is the only ticket out of a zone. While it is open and no skip has
+      // been recorded, a quest elsewhere or a distant shop must not pull the hero off it — run 2
+      // left m01-outskirts with the Briar Matron alive to chase a briar-hound quest.
+      // A zone already cleared this run is *not* open again just because a door reload rebuilt the
+      // page's sim: the route through it is a corridor, so keep walking instead of re-killing the
+      // same elite (run 5 re-cleared outskirts and ford on the way back from the bluff).
+      if (
+        zoneId &&
+        zone &&
+        objectiveNow &&
+        objectiveDone === false &&
+        !clearedZones.has(zoneId) &&
+        !abandonedZones.has(zoneId)
+      ) {
+        target = { zone, route: [zoneId], kind: 'objective', why: `objective:${zoneId}` };
+      }
       const inTarget = target && target.zone.id === zoneId;
       if (inTarget) {
         mode = 'clear';
@@ -2128,13 +2428,16 @@ async function main() {
         const hpNow = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
         const threat = localThreat(snapshot);
         const potions = hero.potions ?? 0;
-        const strategy = obj ? chooseStrategy({ met, threat, hpRatio: hpNow, potions }) : null;
+        const deathsHere = deathsByZone.get(zoneId) ?? 0;
+        const strategy = obj ? chooseStrategy({ met, threat, hpRatio: hpNow, potions, deaths: deathsHere }) : null;
         if (obj && strategy && lastStrategy.get(zoneId) !== strategy) {
           lastStrategy.set(zoneId, strategy);
           await event(page, 'objective_strategy', {
             zone: zoneId,
             value: threat,
-            detail: `${strategy} — threat ${threat}, hp ${Math.round(hpNow * 100)}%, ${potions} potion(s)`,
+            detail:
+              `${strategy} — threat ${threat}, hp ${Math.round(hpNow * 100)}%, ` +
+              `${potions} potion(s), ${deathsHere} death(s) here`,
           });
           log(
             `  🎯 ${zoneId}: ${strategy} (threat ${threat}, hp ${Math.round(hpNow * 100)}%)` +
@@ -2148,7 +2451,41 @@ async function main() {
           if (obj.kind === 'fetch' && Number.isFinite(obj.x) && Number.isFinite(obj.y)) {
             objectiveGoal = { x: obj.x, y: obj.y, label: `objective:${zoneId}` };
           } else if (Number.isFinite(obj.unitX) && Number.isFinite(obj.unitY)) {
-            objectiveGoal = { x: obj.unitX, y: obj.unitY, label: `objective:${zoneId}` };
+            // The marked unit: use its live position even while dormant — hidden units wake when
+            // the hero comes close, and `enemies[]` never lists them.
+            const dead = obj.unitAlive === false;
+            objectiveGoal = {
+              x: obj.unitX,
+              y: obj.unitY,
+              label: dead ? `objective:${zoneId}:loot` : `objective:${zoneId}`,
+            };
+            if (dead && Array.isArray(snapshot.loot) && snapshot.loot.length > 0) {
+              // `take` after the kill: the prize lies in a bag on the ground. Walk to the bag
+              // itself, not to the authored marker, when the game reports one.
+              const nearBag = snapshot.loot.reduce((best, b) => (best && best.dist <= b.dist ? best : b), null);
+              if (nearBag && Number.isFinite(nearBag.x) && Number.isFinite(nearBag.y)) {
+                objectiveGoal = { x: nearBag.x, y: nearBag.y, label: `objective:${zoneId}:loot` };
+              }
+            }
+          }
+        }
+        // The marked unit is engaged once the hero is in the same fight as it, not when the
+        // snapshot decides to display it.
+        if (obj && obj.unit !== undefined && met === false && objectiveGoal && obj.unitAlive !== false) {
+          const st = objectiveStateFor(zoneId);
+          const toUnit = Math.hypot(hero.x - objectiveGoal.x, hero.y - objectiveGoal.y);
+          if (!st.engaged && toUnit <= 12) {
+            st.engaged = true;
+            await event(page, 'objective_unit_engaged', {
+              zone: zoneId,
+              value: obj.unit,
+              x: Math.round(obj.unitX),
+              y: Math.round(obj.unitY),
+              detail:
+                `unit ${obj.unit} at ${toUnit.toFixed(1)}t, hp ${obj.unitHp}` +
+                (obj.unitHidden ? ' (still dormant)' : ''),
+            });
+            log(`  ⚔ ${zoneId}: engaged marked unit ${obj.unit} at ${toUnit.toFixed(1)}t (hp ${obj.unitHp})`);
           }
         }
         if (objectiveGoal && strategy === 'retreat-and-return') {
@@ -2162,18 +2499,26 @@ async function main() {
           mode = 'retreat';
           objectiveGoal = null;
         } else if (objectiveGoal && strategy === 'skip-for-now') {
-          // Not doable at this strength in a short run: leave it for later instead of dying here.
+          // Leaving an objective needs a recorded reason, not a timer.
+          const reason =
+            deathsHere >= 3
+              ? `${deathsHere} deaths in the zone`
+              : `hp ${Math.round(hpNow * 100)}% with no potions`;
+          const st = objectiveStateFor(zoneId);
+          st.skipped = reason;
           abandonedZones.add(zoneId);
           objectiveGoal = null;
           sweep = [];
           sweepVisited = new Set();
           sweepZoneId = null;
-          await event(page, 'objective_skipped', {
+          await event(page, 'zone_skipped', {
             zone: zoneId,
             value: threat,
-            detail: `skip-for-now at threat ${threat}, hp ${Math.round(hpNow * 100)}%`,
+            detail:
+              `skip-for-now: ${reason} — ${obj.kind} objective ${obj.label} left open` +
+              (obj.unit !== undefined ? ` (unit ${obj.unit} alive=${obj.unitAlive})` : ''),
           });
-          log(`  ⏭ ${zoneId}: objective skipped for now (threat ${threat})`);
+          log(`  ⏭ ${zoneId}: zone_skipped — ${reason}`);
         }
         if (objectiveGoal) objective = objectiveGoal;
 
@@ -2270,31 +2615,11 @@ async function main() {
         }
       } else if (target?.route) {
         mode = 'travel';
-        const destination = target.route[target.route.length - 1];
-        const wp = waypointInZone(destination);
-        let warped = false;
-        // A long march through zones already visited is exactly what the
-        // waypoint network exists for; short hops stay on foot.
-        if (wp && target.route.length >= 3 && now - lastWaypointAt > 25_000) {
-          lastWaypointAt = now;
-          warped = await waypointTravel(page, wp.x, wp.y);
-          if (warped) {
-            await event(page, 'waypoint_travel', {
-              zone: zoneId ?? undefined,
-              detail: `travel to ${destination}`,
-            });
-            lastZone = null;
-            objective = null;
-            sweep = [];
-            sweepVisited = new Set();
-            goalSince = Date.now();
-            goalBest = Number.POSITIVE_INFINITY;
-          }
-        }
-        if (!warped) {
-          const legs = trimLegs(routeLegs(zones, target.route), hero);
-          objective = legs[0] ?? null;
-        }
+        // Walk every zone hop. The network's entries are town hubs: clicking "Thornwick
+        // Outskirts" lands the hero back in Thornwick (run 3 looped 18 times through that door),
+        // so a zone destination is never a warp — only the trip home is.
+        const legs = trimLegs(routeLegs(zones, target.route), hero);
+        objective = legs[0] ?? null;
       } else {
         mode = 'no-route';
       }
@@ -2306,11 +2631,11 @@ async function main() {
         intent = `no-route:${zoneId ?? '?'}`;
       }
 
-      // Quest work lives in town: the first hub visit is on a timer and a
-      // finished objective pulls the bot back to hand it in. Run 7 offered and
-      // completed zero quests because the only town trigger was low health.
+      // Quest work lives in town, but never ahead of an open authored objective. Run 8 warped
+      // out of the outskirts twice in the first two minutes to accept/turn in quests and never
+      // killed the marked unit; the task is the zone's objective, not the quest log.
       const turnInReady = questJobs().some((job) => job.kind === 'turnin');
-      const needFirstHub = hubTripDue && now - stats.startAt > 20_000;
+      const needFirstHub = !zoneObjectiveOpen && hubTripDue && now - stats.startAt > 20_000;
       // A ready turn-in is worth a walk home, but not in the first minutes of a
       // fresh zone: run 15 entered the willows, saw a finished sq49 and warped
       // out after 17 s, then spent the next four minutes walking back down the
@@ -2321,7 +2646,9 @@ async function main() {
         (zoneLiving ?? 0) > 8 &&
         (zoneMsByZone.get(zoneId) ?? 0) < 6 * 60_000;
       const questTrip =
-        (needFirstHub || (turnInReady && !zoneBarelyTouched)) && now - lastHubTripAt > 90_000;
+        !zoneObjectiveOpen &&
+        (needFirstHub || (turnInReady && !zoneBarelyTouched)) &&
+        now - lastHubTripAt > 90_000;
       if (questTrip) lastHubTripAt = now;
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
       const outOfPotions = (hero.potions ?? 0) <= 0;
@@ -2333,6 +2660,7 @@ async function main() {
         zoneLivingFor === zoneId && zoneLiving !== null && zoneLiving <= 1;
       const gearWaiting = zonesSinceShop >= 1 && Boolean(chooseGearUpgrade(townGearShelf, hero.equipped, hero.gold ?? 0));
       const gearTrip =
+        !zoneObjectiveOpen &&
         gearWaiting &&
         zoneDone &&
         !nearFoe &&
@@ -2447,6 +2775,34 @@ async function main() {
       lastGoalKey = '';
       if (args.debug) log(`  dbg sweep: dropped ${goal.label} as unreachable`);
     }
+    // Every contiguous stall over five seconds records *why* in telemetry: where the hero
+    // stands against the goal, the nearest foe, the prize bag, health and mode. The owner asked
+    // for reasons, not "improved", and one line per episode keeps the event log readable.
+    if (goal && now - goalSince > 5_000) {
+      const slowKey = `${goalKey}@${Math.round(goalSince / 1000)}`;
+      if (slowLoggedFor !== slowKey) {
+        slowLoggedFor = slowKey;
+        const nearestFoe = Array.isArray(snapshot.enemies) && snapshot.enemies.length ? snapshot.enemies[0] : null;
+        const bags = Array.isArray(snapshot.loot) ? snapshot.loot : [];
+        const nearBag = bags.reduce((best, b) => (best && best.dist <= b.dist ? best : b), null);
+        const objNow = objectiveFor(snapshot, zoneId);
+        const slowSecs = Math.round((now - goalSince) / 1000);
+        await event(page, 'goal_slow', {
+          zone: zoneId ?? undefined,
+          value: slowSecs,
+          detail:
+            `${goal.label} no closer for ${slowSecs}s at ${hero.x.toFixed(1)},${hero.y.toFixed(1)}` +
+            (goalDist !== null ? ` (${goalDist.toFixed(1)}t to goal)` : '') +
+            `; mode ${mode}; hp ${Math.round((hero.maxHp > 0 ? hero.hp / hero.maxHp : 1) * 100)}%` +
+            (nearestFoe ? `; nearest foe ${nearestFoe.dist}t (${nearestFoe.rank ?? 'normal'})` : '; no foe within 20t') +
+            (nearBag ? `; bag ${nearBag.dist}t` : '') +
+            (inFight ? '; in fight' : '') +
+            (objNow?.unit !== undefined ? `; unit ${objNow.unit} alive=${objNow.unitAlive} hp=${objNow.unitHp}` : '') +
+            (objNow?.itemHeld ? '; item held' : ''),
+        });
+        if (args.debug) log(`  🐢 ${goal.label}: ${slowSecs}s without getting closer (mode ${mode})`);
+      }
+    }
     if (!inFight && now - goalSince > 45_000) {
       const report = stallReport({
         stalledMs: now - goalSince,
@@ -2468,6 +2824,16 @@ async function main() {
         } else {
           sweep = [];
           sweepVisited = new Set();
+        }
+        if (typeof goal?.label === 'string' && goal.label.startsWith('gate:')) {
+          // The road to the next zone is blocked (deep water, a cliff). Say so once; the next
+          // ticks re-aim at the gate, and the ten-minute guard is the last resort.
+          await event(page, 'gate_stall', {
+            zone: zoneId ?? undefined,
+            value: Math.round((now - goalSince) / 1000),
+            detail: `${goal.label} made no progress in ${Math.round((now - goalSince) / 1000)}s`,
+          });
+          log(`  ⏱ ${goal.label}: no progress for ${Math.round((now - goalSince) / 1000)}s`);
         }
         navTries += 1;
         if (goal?.label) {
@@ -2513,27 +2879,52 @@ async function main() {
     const bagList = Array.isArray(snapshot.loot) ? snapshot.loot : [];
     const bagKeyOf = (b) => `${Math.round(b.x)},${Math.round(b.y)}`;
     const bag = bagList.find((b) => !skippedBags.has(bagKeyOf(b))) ?? null;
+    // A bag that holds the authored objective is not optional loot: walk to it and pick it up,
+    // and do not give up on it after the usual four tries. That means a `take` drop (`:loot`
+    // label) *and* a `fetch` prize, which is just a bag authored at the objective point — run 9
+    // stood exactly on the Drowned Reliquary at 331,198 and ignored it because only `:loot`
+    // counted, so no trash-loot rule could ever release the zone.
+    const fetchRow = zoneId ? objectiveFor(snapshot, zoneId) : null;
+    const fetchGoal =
+      fetchRow && fetchRow.kind === 'fetch' && Number.isFinite(fetchRow.x) && Number.isFinite(fetchRow.y)
+        ? fetchRow
+        : null;
+    const bagIsFetchGoal = Boolean(
+      bag && fetchGoal && Math.hypot(bag.x - fetchGoal.x, bag.y - fetchGoal.y) <= 2.5,
+    );
+    const bagIsObjective =
+      bagIsFetchGoal || (typeof objective?.label === 'string' && objective.label.endsWith(':loot'));
     const foeOnTop = Array.isArray(snapshot.enemies) ? snapshot.enemies.some((e) => e.dist <= 6) : false;
     // A bag lying behind a wall never disappears: the hero shuffles onto it,
     // the pickup order does nothing, and the same bag yanks it back off the
     // road for the rest of the zone (probe 13: 2 min at 73,36). Give up on a
     // bag after a few failed pickups and walk on.
     const bagOndetour = !bag || mode !== 'travel' || bag.dist <= 2.5;
-    if (bag && zoneId !== 'town' && !foeOnTop && bagOndetour) {
-      if (bag.dist <= 1.6) {
+    // The authored prize is not optional and not afraid of a pack, but ordinary corpses are:
+    // while the zone's own objective is open, no detour for trash loot. Run 8 stood in a pile of
+    // bags at 131,45 and killed 111 respawning foes instead of walking to the marked unit.
+    if (
+      bag &&
+      zoneId !== 'town' &&
+      (bagIsObjective || (!zoneObjectiveOpen && !foeOnTop)) &&
+      bagOndetour
+    ) {
+      const reach = bagIsObjective ? 3.4 : 1.6;
+      if (bag.dist <= reach) {
         if (now - lastLootAt > 900) {
           lastLootAt = now;
-          await action(page, 'pickupLoot', [4]);
+          await action(page, 'pickupLoot', [bagIsObjective ? 5 : 4]);
           const key = bagKeyOf(bag);
           const tries = (bagTries.get(key) ?? 0) + 1;
           bagTries.set(key, tries);
-          if (tries >= 4) {
+          const limit = bagIsObjective ? 10 : 4;
+          if (tries >= limit) {
             skippedBags.add(key);
             if (args.debug) log(`  dbg skip loot ${key} after ${tries} pickups`);
           }
         }
       } else {
-        objective = { x: bag.x, y: bag.y, label: 'loot' };
+        objective = { x: bag.x, y: bag.y, label: bagIsObjective ? `objective:${zoneId}:loot` : 'loot' };
       }
     }
     const view = {
@@ -2790,6 +3181,20 @@ async function main() {
         manaDrinks: stats.manaDrinks,
         bossAttempts: stats.bossAttempts,
         bossGroupsSeen: [...bossGroupsSeen],
+        objectiveStates: Object.fromEntries(
+          [...objectiveState].map(([id, s]) => [
+            id,
+            {
+              started: s.started,
+              engaged: s.engaged,
+              picked: s.picked,
+              done: s.done,
+              skipped: s.skipped,
+              seconds: s.startedAt ? Math.round(((s.doneAt || Date.now()) - s.startedAt) / 1000) : null,
+            },
+          ]),
+        ),
+        deathsByZone: Object.fromEntries(deathsByZone),
         zoneSeconds: Object.fromEntries(
           [...zoneMsByZone].map(([id, ms]) => [id, Math.round(ms / 1000)]),
         ),
@@ -2828,6 +3233,11 @@ async function main() {
   console.log(
     `Gear: ${stats.gearBought} bought / ${stats.gearEquipped} worn (${stats.gearSpent} gold) | points: ${stats.statSpent} stat, ${stats.skillSpent} skill`,
   );
+  const objectiveLines = [...objectiveState].map(([id, s]) => {
+    const how = s.done ? (s.picked ? 'done+picked' : 'done') : s.skipped ? `skipped: ${s.skipped}` : 'open';
+    return `${id} ${how}${s.engaged ? ' (engaged)' : ''}`;
+  });
+  console.log(`Objectives: ${objectiveLines.join(' | ') || 'none'}`);
   console.log(`Level ${stats.level}, gold ${stats.gold}`);
   console.log(`Wrote ${join(args.out, 'events.json')} and run.json (+${shootIndex} screenshots)`);
 }
