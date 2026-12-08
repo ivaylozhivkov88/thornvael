@@ -49,6 +49,12 @@ export interface SuperUniqueDef {
   readonly summary: string;
   /** Placed by hand on a map (a story encounter), so it must never join random Act spawn pools. */
   readonly encounterOnly?: boolean;
+  /**
+   * Scales the tier palette's health once. A named encounter that has to be beatable at the
+   * level the zone is visited (Thornmaw at the High Bluff) sits under its palette; an early
+   * story boss that must stay a wall sits over it. Omitted means the palette value.
+   */
+  readonly hpMult?: number;
 }
 
 export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
@@ -125,6 +131,9 @@ export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
     mods: ['extra_strong', 'stone_skin', 'cursed'],
     retinue: { family: 'rootbound', count: 3, kind: K.Golem, tier: 3 },
     ai: 'juggernaut_tank',
+    // First Act I named hunt: the zone is reached at level 5-6, and the raw tier-5 ironbark
+    // wall (1010 hp) outlasts a full belt of draughts. Kept just under the belt's reach.
+    hpMult: 0.78,
     visual: { scale: 1.65, tint: 0x6b8e23, auraColor: 0x8fbc8f, crown: 'thorns' },
     signatureAbilities: [
       'Crushing Ironroot Slam: Massive telegraphed windup slam that shatters frontline armor.',
@@ -615,7 +624,7 @@ export function spawnSuperUniqueInPack(
   const cb = sim.cb;
   const baseFam = monsterFamilyById(def.family);
   const pal = monsterPaletteByTier(def.tier);
-  const hpMult = (pal?.hpMult ?? 2.25) * 1.45;
+  const hpMult = (pal?.hpMult ?? 2.25) * 1.45 * (def.hpMult ?? 1);
   const dmgMult = (pal?.dmgMult ?? 1.9) * 1.3;
 
   (cb.kind as Uint8Array)[leaderId] = def.kind;

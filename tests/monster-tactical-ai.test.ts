@@ -114,6 +114,30 @@ describe('Thornvael Super-Unique Monsters & Tactical Enemy AI', () => {
       }
     });
 
+    it('keeps Thornmaw below its raw tier wall so a level-5 belt can finish it', () => {
+      const spawn = (def: ReturnType<typeof getSuperUniqueById>) => {
+        const map = createTestMap();
+        const teams = [0, 1, 1, 1, 1];
+        const kinds = [Kind.Hero, Kind.Golem, Kind.Golem, Kind.Golem, Kind.Golem];
+        const sim = new Sim(map, 42, teams, { kinds, combat: true });
+        for (let i = 0; i < teams.length; i++) sim.place(i, 10 + i, 10);
+        const pack: Pack = { ids: [1, 2, 3, 4], x: 12, y: 10, hunting: true, calm: 0 };
+        const res = spawnSuperUniqueInPack(sim, pack, def ?? 'bramblefist-oakhulk');
+        expect(res).not.toBeNull();
+        return sim.cb.hpMax[1];
+      };
+
+      const thornmaw = getSuperUniqueById('bramblefist-oakhulk')!;
+      expect(thornmaw.hpMult).toBe(0.78);
+
+      const tuned = spawn(thornmaw);
+      // The raw tier-5 ironbark lands at 1010 hp, which outlasts the whole Act I draught belt.
+      const raw = spawn({ ...thornmaw, hpMult: undefined });
+      expect(raw).toBe(1010);
+      expect(tuned).toBeGreaterThan(770);
+      expect(tuned).toBeLessThan(810);
+    });
+
     it('spawns 1–2 Super-Uniques deterministically during applyDynamicSessionRespawn', () => {
       const map = createTestMap();
       const teams = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1];
