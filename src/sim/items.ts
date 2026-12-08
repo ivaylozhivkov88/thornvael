@@ -763,11 +763,27 @@ export function setItems(defs: readonly ItemDef[]): void {
   });
 }
 
+/**
+ * Weighted tier roll: low-tier (common) items are likelier than top-tier (rare)
+ * ones, but every tier in the range keeps a non-zero chance. Weight falls linearly
+ * from `hi - lo + 1` (lowest tier) down to `1` (the rarest, top tier).
+ */
+function rollLootTier(rnd: (n: number) => number, lo: number, hi: number): number {
+  let total = 0;
+  for (let t = lo; t <= hi; t++) total += hi - t + 1;
+  let r = rnd(total);
+  for (let t = lo; t <= hi; t++) {
+    r -= hi - t + 1;
+    if (r < 0) return t;
+  }
+  return hi;
+}
+
 /** Pick a loot item for a monster whose drops range over tiers lo..hi. `rnd(n)` returns an integer in 0..n-1. */
 export function rollLoot(rnd: (n: number) => number, lo: number, hi: number): number {
   const r = rnd(100);
   const cat = r < 55 ? 0 : r < 80 ? 1 : 2;
-  const tier = lo + rnd(hi - lo + 1);
+  const tier = rollLootTier(rnd, lo, hi);
   if (!POOL || !POOL[cat]) {
     POOL = [0, 1, 2, 3, 4, 5].map(() => [[], [], [], [], [], []]);
     ITEMS.forEach((d, id) => {
@@ -788,15 +804,20 @@ export function rollLoot(rnd: (n: number) => number, lo: number, hi: number): nu
   return pool[rnd(pool.length)];
 }
 
-/** Drop rules per unit kind (index into the combat table): [chance percent, lowest tier, highest tier]. */
+/**
+ * Drop rules per unit kind (index into the combat table): [chance percent, lowest tier, highest tier].
+ * Trash chances were cut by a quarter (RB-07 "fewer drops that matter"): the old table averaged
+ * 40% per normal kill, so a bag appeared every 2.5 foes and buried the rare rolls. Rare ranks are
+ * unaffected here — their drops are guaranteed picks in `dropLoot` and carry a quality floor.
+ */
 export const LOOT_RULES: readonly (readonly [number, number, number])[] = [
-  [20, 1, 2], // Warrior
-  [35, 1, 3], // Archer
+  [15, 1, 2], // Warrior
+  [26, 1, 3], // Archer
   [0, 1, 1], // Hero
-  [35, 2, 4], // Mage
-  [30, 1, 2], // Gnoll
-  [85, 3, 5], // Golem
-  [35, 2, 3], // Imp
+  [26, 2, 4], // Mage
+  [22, 1, 2], // Gnoll
+  [64, 3, 5], // Golem
+  [26, 2, 3], // Imp
 ];
 
 const SCHOOL_NAMES = ['fire', 'water', 'air', 'earth', 'astral'];

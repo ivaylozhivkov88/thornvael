@@ -1965,6 +1965,8 @@ export function evaluateQualityHierarchy(
  * Guaranteed drops per rank, borrowed from the classic treasure-class model:
  * champions always leave 2 potions and a gold pile, elites 4 potions and an item,
  * Super-Uniques 4 potions and two items, act bosses 4 potions and an item of magic quality.
+ * `minQuality` is the floor for the rank's first item pick (RB-07): a rare rank must
+ * leave something worth picking up, never a plain white item.
  */
 export const RANK_DROPS: Record<
   MonsterRank,
@@ -1972,10 +1974,19 @@ export const RANK_DROPS: Record<
 > = {
   normal: { picks: 1, potions: 0, gold: 0 },
   minion: { picks: 1, potions: 0, gold: 0 },
-  champion: { picks: 2, potions: 2, gold: 20 },
-  elite: { picks: 1, potions: 4, gold: 0 },
-  superUnique: { picks: 2, potions: 4, gold: 0 },
-  boss: { picks: 2, potions: 4, gold: 0, minQuality: "magic" },
+  champion: { picks: 2, potions: 2, gold: 20, minQuality: "magic" },
+  elite: { picks: 1, potions: 4, gold: 0, minQuality: "magic" },
+  superUnique: { picks: 2, potions: 4, gold: 0, minQuality: "rare" },
+  boss: { picks: 2, potions: 4, gold: 0, minQuality: "rare" },
+};
+
+/** Ordering used by the RB-07 quality floor: a drop may not land below its rank minimum. */
+const QUALITY_RANK: Record<ItemQuality, number> = {
+  normal: 0,
+  magic: 1,
+  rare: 2,
+  set: 3,
+  unique: 4,
 };
 
 /** Classic cap: never more than six item/potion/gold drops from one kill. */
@@ -2046,6 +2057,7 @@ export function dropLoot(sim: Sim, t: number): void {
   }
 
   const cb = sim.cb;
+  const spec = RANK_DROPS[rank];
   const offsets = [
     [60, -40],
     [40, -20],
@@ -2084,7 +2096,17 @@ export function dropLoot(sim: Sim, t: number): void {
 
   for (let pick = 0; pick < picks; pick++) {
     if (spawnedDrops >= MAX_DROPS_PER_KILL) break;
-    const baseItemId = rollLoot((n) => lootRng.int(n), lo, hi);
+    // The floor pick of a rare rank is always a gear roll (category 0), so the
+    // guaranteed quality goes to a wearable item rather than a scroll or potion.
+    const forceGear = pick === 0 && !!spec.minQuality;
+    let firstRoll = forceGear;
+    const baseItemId = rollLoot((n) => {
+      if (firstRoll) {
+        firstRoll = false;
+        return 0;
+      }
+      return lootRng.int(n);
+    }, lo, hi);
     let drop = evaluateQualityHierarchy(
       baseItemId,
       monsterTier,
@@ -2162,6 +2184,26 @@ export function dropLoot(sim: Sim, t: number): void {
       }
     }
 
+    // RB-07 quality floor: the first pick of a rare rank must land at or above
+    // its guaranteed minimum, so an elite never coughs up a plain white item.
+    // Rune/gem relic rolls replace `itemId`, stand on their own as valuable
+    // finds, and are left untouched so their supply does not shrink.
+    if (pick === 0 && spec.minQuality && drop.itemId === baseItemId) {
+      const baseDef = getItemDef(baseItemId);
+      if (
+        baseDef?.kind === Ik.Gear &&
+        QUALITY_RANK[drop.quality] < QUALITY_RANK[spec.minQuality]
+      ) {
+        const mode = spec.minQuality === "rare" ? "rare" : "magic";
+        drop = {
+          quality: mode,
+          itemId: baseItemId,
+          itemDef: baseDef,
+          magicDef: rollMagicItem(baseDef, baseDef.tier, (n) => lootRng.int(n), mode),
+        };
+      }
+    }
+
     let finalItemId = drop.itemId;
     if (
       (drop.quality === "magic" || drop.quality === "rare") &&
@@ -2196,7 +2238,6 @@ export function dropLoot(sim: Sim, t: number): void {
   // Rank guarantees from the classic treasure classes. Gold and the endgame sigil
   // come before the potions: potions are the filler that soaks up whatever room is
   // left under the six-drop cap, so a rare special drop is never crowded out.
-  const spec = RANK_DROPS[rank];
   if (spec.gold > 0 && spawnedDrops < MAX_DROPS_PER_KILL) {
     const amount = Math.max(
       1,

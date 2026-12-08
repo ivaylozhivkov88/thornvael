@@ -60,7 +60,11 @@ describe('item table', () => {
         expect(chance, `${name} source ${source}`).toBeGreaterThan(0);
         expect(lo).toBeLessThanOrEqual(tier);
         expect(hi).toBeGreaterThanOrEqual(tier);
-        const draws = [0, tier - lo, poolIndex];
+        // rollLoot weights the tier draw: lower tiers take the first (largest)
+        // slices of the weighted range, the top tier the last (smallest) one.
+        let tierDraw = 0;
+        for (let t = lo; t < tier; t++) tierDraw += hi - t + 1;
+        const draws = [0, tierDraw, poolIndex];
         let draw = 0;
         expect(rollLoot((n) => draws[draw++] % n, lo, hi), name).toBe(id);
       }
