@@ -1,6 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { clearedZoneIds, type ZoneFoe } from '../src/world-zones';
 import { objectiveComplete, objectiveLine, type ZoneObjective, type ZoneObjectiveState } from '../src/zone-objectives';
+
+const ROOT = resolve(__dirname, '..');
+const act2 = JSON.parse(readFileSync(resolve(ROOT, 'src', 'worlds', 'act2-world.map.json'), 'utf8')) as {
+  units: { x: number; y: number; group: number; family?: string; vip?: boolean; bossMods?: string[] }[];
+  zones: {
+    id: string;
+    name: string;
+    group: number;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    units: number;
+    objective?: ZoneObjective;
+  }[];
+};
+const itemNames = new Set(
+  (JSON.parse(readFileSync(resolve(ROOT, 'public', 'data', 'items.json'), 'utf8')) as { items: { name: string }[] })
+    .items.map((i) => i.name),
+);
+/** Town is the Act II hub: no garrison, so it never carries a clear objective. */
+const ACT2_MISSION_ZONES = ['m12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20', 'm21', 'm22', 'm23'] as const;
 
 const zone = (objective?: ZoneObjective) => ({
   id: 'm-test',
@@ -92,5 +116,82 @@ describe('objectiveLine', () => {
     expect(objectiveLine({ kind: 'fetch', label: 'Open the Granary Strongbox' })).toBe('Open the Granary Strongbox');
     expect(objectiveLine({ kind: 'take', label: '' })).toContain('elite');
     expect(objectiveLine(undefined)).toBeNull();
+  });
+});
+
+describe('Act II authored zone objectives', () => {
+  const zones = act2.zones;
+  const unitAt = (index: number) => act2.units[index];
+
+  it('ships 13 zones, and every mission zone m12–m23 carries an objective', () => {
+    expect(zones.length).toBe(13);
+    expect(zones.filter((z) => z.units > 0).length).toBe(12);
+    for (const id of ACT2_MISSION_ZONES) {
+      const zone = zones.find((z) => z.id === id);
+      expect(zone, `${id} exists`).toBeTruthy();
+      expect(zone?.objective, `${id} objective`).toBeTruthy();
+    }
+    // The town hub has no garrison, so nothing to clear there.
+    const town = zones.find((z) => z.id === 'town');
+    expect(town?.units).toBe(0);
+    expect(town?.objective).toBeUndefined();
+  });
+
+  it('marks a real elite of the zone’s own group for every take / su / boss objective', () => {
+    for (const zone of zones) {
+      const o = zone.objective;
+      if (!o || o.kind === 'fetch') continue;
+      expect(typeof o.unit, `${zone.id} unit index`).toBe('number');
+      const index = o.unit as number;
+      expect(Number.isInteger(index) && index >= 0 && index < act2.units.length, `${zone.id} unit in range`).toBe(
+        true,
+      );
+      const unit = unitAt(index);
+      expect(unit.group, `${zone.id} unit belongs to the zone group`).toBe(zone.group);
+      expect(unit.x >= zone.x && unit.x < zone.x + zone.w, `${zone.id} unit x inside zone`).toBe(true);
+      expect(unit.y >= zone.y && unit.y < zone.y + zone.h, `${zone.id} unit y inside zone`).toBe(true);
+      expect((unit.bossMods ?? []).length > 0, `${zone.id} unit is an elite`).toBe(true);
+      if (o.kind === 'take') {
+        expect(itemNames.has(String(o.item)), `${zone.id} take item resolves`).toBe(true);
+      }
+      expect(o.label.length, `${zone.id} label`).toBeGreaterThan(10);
+    }
+  });
+
+  it('keeps each elite target inside the zone it guards and never reuses a target', () => {
+    const used = new Set<number>();
+    for (const zone of zones) {
+      const o = zone.objective;
+      if (!o || o.kind === 'fetch' || o.unit === undefined) continue;
+      expect(used.has(o.unit), `${zone.id} reuses unit ${o.unit}`).toBe(false);
+      used.add(o.unit);
+    }
+    expect(used.size).toBe(12);
+  });
+
+  it('places any fetch objective inside its zone rectangle with a real item', () => {
+    for (const zone of zones) {
+      const o = zone.objective;
+      if (!o || o.kind !== 'fetch') continue;
+      expect(itemNames.has(String(o.item)), `${zone.id} fetch item resolves`).toBe(true);
+      expect(o.x! >= zone.x && o.x! < zone.x + zone.w, `${zone.id} fetch x inside zone`).toBe(true);
+      expect(o.y! >= zone.y && o.y! < zone.y + zone.h, `${zone.id} fetch y inside zone`).toBe(true);
+    }
+  });
+
+  it('completes the authored Act II objectives only when their condition is met', () => {
+    const take = zones.find((z) => z.id === 'm13')!.objective!;
+    expect(objectiveComplete(take, { kind: 'take', unitAlive: true, itemHeld: true })).toBe(false);
+    expect(objectiveComplete(take, { kind: 'take', unitAlive: false, itemHeld: false })).toBe(false);
+    expect(objectiveComplete(take, { kind: 'take', unitAlive: false, itemHeld: true })).toBe(true);
+
+    const boss = zones.find((z) => z.id === 'm23')!.objective!;
+    expect(boss.kind).toBe('boss');
+    expect(objectiveComplete(boss, { kind: 'boss', unitAlive: true })).toBe(false);
+    expect(objectiveComplete(boss, { kind: 'boss', unitAlive: false })).toBe(true);
+
+    const fetch: ZoneObjective = { kind: 'fetch', label: 'Take the Fen Lantern', item: 'Fen Lantern', x: 1, y: 1 };
+    expect(objectiveComplete(fetch, { kind: 'fetch', itemHeld: false })).toBe(false);
+    expect(objectiveComplete(fetch, { kind: 'fetch', itemHeld: true })).toBe(true);
   });
 });
