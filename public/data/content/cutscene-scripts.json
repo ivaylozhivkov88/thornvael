@@ -392,6 +392,204 @@
   "camera_notes": "Sweeping vertical pan up the jagged cliff switchbacks toward the looming iron sluice-gate."
  },
  {
+  "id": "cs-act2-redmarsh-landing",
+  "act": 2,
+  "mission": "m12-redmarsh-border",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Past the boundary obelisk the pines give out all at once; rust-red salt pans open beneath a sky the colour of a bruise."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "Riders on the pan-flats, three columns, no banners. They mean to cut us off from the causeway before we're off the rock."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "Water first—cover the barrels! One cracked cask and the forward camp drinks silt for a week."
+   },
+   {
+    "speaker": "hero",
+    "line": "Spear wall on the causeway, archers on the shelf. Let them come to the stone."
+   },
+   {
+    "speaker": "field-alkali-drover",
+    "line": "Mind the crust past the third cairn—it's a skin over black brine. Step through and you don't come up."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Salt dust blooms where hooves strike the pan as the first war-horns answer from the Redmarsh flats."
+   }
+  ],
+  "camera_notes": "Slow descent from the green tree-line into a wide rust-red pan as three rider columns converge on the causeway."
+ },
+ {
+  "id": "cs-act2-twin-passes-gauntlet",
+  "act": 2,
+  "mission": "m13-twin-passes",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Two wind-scoured notches split a wall of red granite, and every ledge above them bristles with sharpened stakes."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "Blinds on both crests. They'll loose the moment we show steel in the gap."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "The wagons won't fit the east notch—too narrow. Whatever we carry through, we carry on our backs."
+   },
+   {
+    "speaker": "hero",
+    "line": "Then we take the high ground first. No column marches under those arrow-slits."
+   },
+   {
+    "speaker": "npc-zahra-scholar",
+    "line": "The west trail is an old goat-track, but it's shaded—and a damp bowstring hates shade more than stone does."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Loose scree rattles down the pass as the vanguard starts the climb out of arrow-shot."
+   }
+  ],
+  "camera_notes": "Handheld follow-shot up the shaded west trail, framing both granite notches and their stake-lined ledges."
+ },
+ {
+  "id": "cs-act2-scattered-scouts",
+  "act": 2,
+  "mission": "m14-scattered-scouts",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "A copper haze swallows Bracken Basin; three signal flares gutter and die among the boulders like drowning candles."
+   },
+   {
+    "speaker": "field-ash-scout",
+    "line": "Vanguard's split in three, captain—last quivers, and the sand-clans are already circling the nearest pocket."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "They hunt in rings when the storm blows. Bleed one pocket dry, then walk to the next."
+   },
+   {
+    "speaker": "hero",
+    "line": "Nearest ring first. Keep the horns sounding so they hear us through the grit."
+   },
+   {
+    "speaker": "npc-tull-water-seller",
+    "line": "And don't run a straight line across open pan—you'll be a pincushion before the horn answers."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Grit scours the shields raw as the column breaks into a hard, blind run for the first ring."
+   }
+  ],
+  "camera_notes": "Chaotic wide shot through blowing copper dust, picking out the three dying flares between sandstone boulders."
+ },
+ {
+  "id": "cs-act2-highgate-palisade",
+  "act": 2,
+  "mission": "m15-outpost-palisade",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Twilight bleeds purple over Highgate Watch, where sun-cracked pine logs groan against the first desert gusts."
+   },
+   {
+    "speaker": "field-cistern-guard",
+    "line": "Warbands in the creek beds—scaling ladders and clay firepots. One spark and this dry timber goes up like straw."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "Sand buckets on every catwalk. Water's too dear to waste unless the gate itself catches."
+   },
+   {
+    "speaker": "hero",
+    "line": "Archers to the walkways. Shock troops sally out and smash the ladder teams before they plant them."
+   },
+   {
+    "speaker": "npc-sera-healer",
+    "line": "If the palisade burns, our wounded have nowhere to lie but open sand. Hold the line."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Firepots arc over the log wall and burst in gouts of blue flame as the first ladders bite the palisade."
+   }
+  ],
+  "camera_notes": "Low angle from inside the palisade: ladders rising over the log wall, firepots trailing sparks across the twilight."
+ },
+ {
+  "id": "cs-act2-wardstone-breach",
+  "act": 2,
+  "mission": "m16-wardstone-rupture",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Three quartz spires lean out of the plateau like broken teeth, weeping something black into the howling grit."
+   },
+   {
+    "speaker": "npc-zahra-scholar",
+    "line": "The wardstones hold our climate wards. Something with noble blood and no patience is cracking them open."
+   },
+   {
+    "speaker": "npc-marta-alchemist",
+    "line": "If all three split together, the sandstorm will strip flesh from bone across three provinces."
+   },
+   {
+    "speaker": "hero",
+    "line": "We break the circle first, then re-attune the quartz. Wet cloths over your faces—that dust turns lungs to cement."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "Her household guard is on the scree, captain—they fight like they've been paid in graves."
+   },
+   {
+    "speaker": "narrator",
+    "line": "The spires hum a single wavering note as the first iron wedge is driven into the ley-vein."
+   }
+  ],
+  "camera_notes": "Slow orbit around the three weeping spires, ending on the iron wedge biting into the glowing ley-vein."
+ },
+ {
+  "id": "cs-act2-mire-convoy-escort",
+  "act": 2,
+  "mission": "m17-mire-convoy",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Iron-rimmed wheels sink axle-deep in red mud while dragonflies the size of hawks stitch circles overhead."
+   },
+   {
+    "speaker": "npc-tull-water-seller",
+    "line": "Six wagons of bandages, arrows and clean water. Lose them and the forward camp starts drinking from the Bitter Well."
+   },
+   {
+    "speaker": "field-alkali-drover",
+    "line": "Mudbanks both sides are riddled with burrow-holes. Keep the pikes outboard or something comes up under the axles."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "Nobody chases stragglers. Nobody breaks formation for a dropped crate. The column moves, or it dies."
+   },
+   {
+    "speaker": "hero",
+    "line": "Screen both banks, pikes low, eyes on the burrows. Walk it home."
+   },
+   {
+    "speaker": "narrator",
+    "line": "The lead wagon lurches, finds stone, and the convoy grinds on through the sucking red shallows."
+   }
+  ],
+  "camera_notes": "Wheel-level tracking shot alongside the convoy, mud and burrow-holes sliding past on both banks."
+ },
+ {
   "id": "cs-act3-drydock-liberation",
   "act": 3,
   "lines": [

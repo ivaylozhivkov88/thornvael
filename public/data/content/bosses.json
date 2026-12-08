@@ -293,10 +293,138 @@
   "hero_reaction": "She had numbers for every sack of grain and none for the graves behind her.",
   "loot_flavor": "A heavy brass seal ring warm with residual hex-fire, stamped with the crest of the Border Mint."
  },
+ "lady-selene": {
+  "id": "lady-selene",
+  "title": "Warden of the Bleeding Wardstone",
+  "mission": "m16-wardstone-rupture",
+  "family": "witch-doctor",
+  "tier": 4,
+  "mods": [
+   "cold_enchanted",
+   "magic_resistant"
+  ],
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "The central quartz spire splits with the sound of a struck bell; black blood sheets down its facets and freezes before it reaches the sand."
+   },
+   {
+    "speaker": "lady-selene",
+    "line": "You are late, auditor. Three generations of my house were poured into these stones. Now they will drink yours."
+   },
+   {
+    "speaker": "hero",
+    "line": "Then the lease ends here, my lady. Step away from the wardstone."
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 66,
+    "line": "Rime take the causeway! Let them break their teeth on my spires!",
+    "taunt_barks": [
+     "The leylines answer me, not your little seal!",
+     "Freeze standing, border dog!",
+     "Every shard you shatter only feeds the storm!"
+    ]
+   },
+   {
+    "hp_pct": 33,
+    "line": "Then let the wardstone bleed with me—three provinces die before I kneel!",
+    "taunt_barks": [
+     "The quartz remembers every oath I broke!",
+     "Cold is patient. Cold is forever.",
+     "Come closer—my frost has teeth!"
+    ]
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "lady-selene",
+    "line": "My blood runs clear at last... let the stone keep its debt."
+   },
+   {
+    "speaker": "npc-zahra-scholar",
+    "line": "The fissures are closing! The wardstones are re-attuning—hold the circle, we are nearly there!"
+   },
+   {
+    "speaker": "narrator",
+    "line": "Selene's signet slips from her glove and rings once against the frozen blood, a noble house's seal stamped in red ice."
+   }
+  ],
+  "hero_reaction": "She sold a province's weather for a family name, and paid with both.",
+  "loot_flavor": "A wardstone shard cut into a signet, still cold enough to frost the parchment it seals."
+ },
+ "matriarch-voss": {
+  "id": "matriarch-voss",
+  "title": "Mother of the Rotting Hollow",
+  "mission": "m19-hexer-capture",
+  "family": "maggot-swarm",
+  "tier": 4,
+  "mods": [
+   "cursed",
+   "extra_fast"
+  ],
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "The hexer's hollow breathes: a floor of black leeches and warm bone-meal shifts underfoot, and somewhere in the dark a woman hums a lullaby to her brood."
+   },
+   {
+    "speaker": "matriarch-voss",
+    "line": "Forty seasons I fed this hollow, trespasser. Every curse you carried in here, I brewed in that pot."
+   },
+   {
+    "speaker": "hero",
+    "line": "Then we burn the pot, the hollow, and the lullaby."
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 60,
+    "line": "Children! The marrow-warm ones are here—come eat!",
+    "taunt_barks": [
+     "Breathe the green vapour, little trespasser!",
+     "My leeches know your ankles better than your boots do!",
+     "The bog will drink your curse down with mine!"
+    ]
+   },
+   {
+    "hp_pct": 25,
+    "line": "Even in death, my blood will poison every well in this wretched marsh!",
+    "taunt_barks": [
+     "Rot is patient—it has eaten better men!",
+     "Shatter my trinkets and choke on the vapour!",
+     "The hollow keeps its guests forever!"
+    ]
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "matriarch-voss",
+    "line": "My brews... spilled in the mud... the bog will drink my curse..."
+   },
+   {
+    "speaker": "npc-sera-healer",
+    "line": "Her venom-pots are cracking open—get the fire on them before the vapour spreads to the camp!"
+   },
+   {
+    "speaker": "narrator",
+    "line": "The leeches scatter from Voss's fallen shawl and burrow away into the warm, sour dark of the hollow."
+   }
+  ],
+  "hero_reaction": "She called them children. They were only ever hunger.",
+  "loot_flavor": "A bone trinket strung on leech-gut cord, still faintly warm and sticky with green vapour."
+ },
  "gorrathul": {
   "id": "gorrathul",
   "title": "Warden of the Forked Cisterns",
   "mission": "m23-fork-of-spears",
+  "family": "gorrathul",
+  "tier": 5,
+  "mods": [
+   "extra_strong",
+   "stone_skin"
+  ],
   "pre_fight": [
    {
     "speaker": "narrator",
