@@ -1169,6 +1169,7 @@
   font-family: inherit;
   font-size: clamp(12px, 1.4vw + 8px, 20px);
   line-height: 1.2;
+  text-align: center;
   overflow-wrap: anywhere;
 }
 
@@ -1203,18 +1204,20 @@
   color: #d48c3c;
 }
 
-.card-filigree-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 4px 0 6px;
+.relic-card .card-filigree-divider,
+.relic-card .item-divider {
+  display: block;
+  height: 2px;
+  margin: 16px 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, #686058 0 6px, transparent 6px 9px);
 }
-.card-filigree-divider::before,
-.card-filigree-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #8e6c35, transparent);
+.relic-card .card-filigree-divider .gem { display: none; }
+.relic-card .item-sub-meta { color: #a39faa; font-size: 1em; }
+.relic-card .item-affix { color: #a8a8f8; font-size: 1em; }
+.relic-card .item-affix .affix-value { color: #f8f8f8; }
+.relic-card .item-affix .affix-name { color: #f8e080; }
+.relic-card .item-footer { margin-top: 8px; color: #9890a0; font-size: 1em; }
 }
 .card-filigree-divider .gem {
   padding: 0 6px;
