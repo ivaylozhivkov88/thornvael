@@ -1542,6 +1542,7 @@
     "summary": "Brother Aldous has traced a Compact mason to the abandoned kiln row and wants the man's reliquary recovered before the brambles take it.",
     "objectives": [
       "Hear Brother Aldous at the north road",
+      "Clear the cinderlings out of the kiln row",
       "Recover two bone rings from the kiln row",
       "Find the mason's stone charm",
       "Return the reliquary to Brother Aldous"
@@ -1568,38 +1569,51 @@
       },
       {
         "id": "step-2",
+        "kind": "kill",
+        "target": "cinderling",
+        "trigger": {
+          "type": "kill_count",
+          "ref": "cinderling",
+          "requires_step": "step-1"
+        },
+        "journal": "Burned the cinderlings out of the collapsed kiln row.",
+        "next": "step-3",
+        "count": 6
+      },
+      {
+        "id": "step-3",
         "kind": "fetch",
         "target": "Bone Ring",
         "trigger": {
           "type": "collect_item",
           "ref": "Bone Ring",
-          "requires_step": "step-1"
+          "requires_step": "step-2"
         },
         "journal": "Sifted two bone rings from the cinders of the collapsed kiln.",
-        "next": "step-3",
+        "next": "step-4",
         "count": 2
       },
       {
-        "id": "step-3",
+        "id": "step-4",
         "kind": "fetch",
         "target": "Stone Charm",
         "trigger": {
           "type": "collect_item",
           "ref": "Stone Charm",
-          "requires_step": "step-2"
+          "requires_step": "step-3"
         },
         "journal": "Found the mason's stone charm wedged beneath the kiln lintel.",
-        "next": "step-4",
+        "next": "step-5",
         "count": 1
       },
       {
-        "id": "step-4",
+        "id": "step-5",
         "kind": "talk",
         "target": "field-cairn-pilgrim",
         "trigger": {
           "type": "talk_npc",
           "ref": "field-cairn-pilgrim",
-          "requires_step": "step-3"
+          "requires_step": "step-4"
         },
         "journal": "Returned the kiln-row reliquary to Brother Aldous and took the thicket cap as bounty.",
         "next": null,

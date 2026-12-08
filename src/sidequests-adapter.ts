@@ -57,6 +57,16 @@ export interface CollectResolution {
 const titleCase = (ref: string): string => ref.replace(/(^|-)([a-z])/g, (_m, d, c) => (d ? ' ' : '') + c.toUpperCase());
 
 /**
+ * Whether a hunt step stands in front of `stepId`. A recovery is owed only for work already
+ * done; without a cleared hunt the item has to be found in the field (never handed over free).
+ */
+function huntPrecedes(def: SteppedQuestDef, stepId: string): boolean {
+  const at = def.steps.findIndex((s) => s.id === stepId);
+  if (at <= 0) return false;
+  return def.steps.slice(0, at).some((s) => s.trigger.type === 'kill_count');
+}
+
+/**
  * Pure adapter over `src/sidequests.ts` stepped quest runtime for `main.ts` / `townui.ts` integration.
  */
 export class SteppedQuestAdapter {
@@ -415,6 +425,11 @@ export class SteppedQuestAdapter {
       if (!this.unlocked(this.state.defs[qid])) continue;
       const step = this.currentStep(qid);
       if (!step || step.trigger.type !== 'collect_item') continue;
+      // The item is owed only for a recovery behind a cleared hunt. A collect step with no
+      // kill step in front of it has nothing to be owed for, so it must be found in the
+      // field instead of being handed over the tick the quest is accepted (sq62).
+      const def = this.state.defs[qid];
+      if (!def || !huntPrecedes(def, step.id)) continue;
       const need = step.count ?? 1;
       const have = this.state.quests[qid].stepCounts[step.id] ?? 0;
       if (have >= need) continue;

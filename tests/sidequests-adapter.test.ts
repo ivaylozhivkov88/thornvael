@@ -201,6 +201,47 @@ describe('SteppedQuestAdapter guaranteed quest collects (Q2)', () => {
     expect(adapter.getState().quests[q.id].currentStepId).toBe('step-3');
     expect(adapter.getPendingCollects()).toHaveLength(1);
   });
+
+  it('never hands over the sq62 reliquary before the kiln row is cleared', () => {
+    const q = act1.find((d) => d.id === 'sq62-kiln-row-reliquary')!;
+    const adapter = new SteppedQuestAdapter([q]);
+    adapter.onTalkNpc('field-cairn-pilgrim');
+
+    // Accepting alone must not fill the pack: the hunt step stands first.
+    expect(adapter.getState().quests[q.id].currentStepId).toBe('step-2');
+    expect(adapter.getPendingCollects()).toEqual([]);
+    expect(adapter.resolvePendingCollects().grants).toEqual([]);
+
+    adapter.onKillFamily('cinderling', 6);
+    expect(adapter.resolvePendingCollects().grants).toEqual([{ ref: 'Bone Ring', count: 2 }]);
+    expect(adapter.getState().quests[q.id].currentStepId).toBe('step-4');
+    expect(adapter.resolvePendingCollects().grants).toEqual([{ ref: 'Stone Charm', count: 1 }]);
+    expect(adapter.getState().quests[q.id].currentStepId).toBe('step-5');
+  });
+
+  it('leaves a collect step with no hunt in front of it to the field pickup', () => {
+    const pick = quest('sq-pure-collect', 'npc-x', [
+      talk('npc-x', 'collect'),
+      {
+        id: 'collect',
+        kind: 'fetch',
+        target: 'Bone Ring',
+        count: 2,
+        trigger: { type: 'collect_item', ref: 'Bone Ring' },
+        journal: 'Picked the rings up myself',
+        next: null,
+      },
+    ]);
+    const adapter = new SteppedQuestAdapter([pick]);
+    adapter.onTalkNpc('npc-x');
+
+    expect(adapter.getPendingCollects()).toEqual([]);
+    expect(adapter.resolvePendingCollects().grants).toEqual([]);
+    expect(adapter.isCompleted(pick.id)).toBe(false);
+
+    adapter.onCollectItem('Bone Ring', 2);
+    expect(adapter.isCompleted(pick.id)).toBe(true);
+  });
 });
 
 describe('SteppedQuestAdapter fetch counting', () => {
