@@ -5,11 +5,11 @@
     "town": "town-redmarsh",
     "giver": "npc-bram-quartermaster",
     "title": "The Canyon Audit",
-    "briefing": "Three mule-trains of salted mutton and cold-iron arrowheads vanished between the Twin Passes and the marsh palisade. Bram suspects the drivers staged an ambush and sold the crates to desert nomads, though the canyon floor is crawling with Pale Burrowers. Escort Bram's bonded tally-clerk to the overturned wagons in the gorge so he can count the branding-irons on the dead mules.",
+    "briefing": "Three mule-trains of salted mutton and cold-iron arrowheads vanished between the Twin Passes and the marsh palisade. Bram suspects the drivers staged an ambush and sold the crates to desert nomads, and now a herd of Redmarsh gloom-stags has trampled the wreck where the branded tally-brass lies. Thin the herd and bring back the tally-clerk's seal-ring so Bram can close his ledger.",
     "objective": {
-      "type": "escort",
-      "target": "Bonded Tally-Clerk",
-      "count": 1
+      "type": "kill",
+      "target": "gloom-stag",
+      "count": 6
     },
     "reward": {
       "gold": 240,
@@ -17,7 +17,71 @@
       "item": "uniq-bram-axle-shield"
     },
     "twist": "Choice A (Report the drivers' desertion honestly to npc-bram-quartermaster): Bram hangs the surviving driver's brother; his shop stock expands with heavy bolts at -10% price, but in m20-deep-quarry 2 extra sand-raider mercs join the enemy side for revenge. Choice B (Falsify the audit and blame the burrowers): The driver's kin slips you 180 gold in hush-money, but npc-bram-quartermaster runs short on iron and removes all shield items from his store.",
-    "unlocks_after": "m13-twin-passes"
+    "unlocks_after": "m12-redmarsh-border",
+    "accept_line": "Every crate out there is stamped with my mark, and every missing tally is coin out of my own purse. The stags have churned the canyon floor to bog-mud. Put six of them down and dig the clerk's seal-ring out of the wreck, and I will make it worth your while.",
+    "complete_line": "The ring, unbroken, and the count matches the manifest. Whatever the drivers did, the ledger closes tonight. Take the axle-shield; it stopped a nomad spear or two in its day.",
+    "objectives": [
+      "Hear Quartermaster Bram at the Redmarsh palisade",
+      "Thin the gloom-stags trampling the canyon wreck",
+      "Recover the tally-clerk’s seal-ring from the wreck",
+      "Report the audit to Quartermaster Bram"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-bram-quartermaster",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-bram-quartermaster"
+        },
+        "journal": "Bram wants the tally-clerk’s seal-ring recovered from the wrecked mule-train in the canyon.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag",
+          "requires_step": "step-1"
+        },
+        "journal": "Put down six gloom-stags trampling the overturned wagons.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Ring of the Scribe",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Ring of the Scribe",
+          "requires_step": "step-2"
+        },
+        "journal": "Pried the tally-clerk’s seal-ring from beneath the wrecked axle.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-bram-quartermaster",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-bram-quartermaster",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the audit seal to Quartermaster Bram and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 240,
+          "xp": 420,
+          "item": "uniq-bram-axle-shield"
+        }
+      }
+    ]
   },
   {
     "id": "sq08-rubbings-in-blood",
@@ -45,10 +109,10 @@
     "town": "town-redmarsh",
     "giver": "npc-tull-water-seller",
     "title": "The Bitter Well",
-    "briefing": "Tull's stone cistern at the edge of the landing has turned thick and green, smelling of copper and boiled maggots. A pair of Lantern Eels burrowed up through the broken limestone filter-grate and are laying shock-eggs in the town's only sweet-water reserve. Kill the eels in the cistern vaults before Tull is forced to sell boiled bog-water at famine prices.",
+    "briefing": "Tull's stone cistern at the edge of the landing has turned thick and green, smelling of copper and boiled maggots. A swarm of glasswings has burrowed through the broken limestone filter-grate and is nesting in the town's only sweet-water reserve. Clear them out of the cistern vaults before Tull is forced to sell boiled bog-water at famine prices.",
     "objective": {
       "type": "kill",
-      "target": "lantern-eel",
+      "target": "glasswing",
       "count": 5
     },
     "reward": {
@@ -57,7 +121,71 @@
       "item": "uniq-alkali-canteen-amulet"
     },
     "twist": "Choice A (Clean the cistern grate and flush the eggs): npc-tull-water-seller lowers potion and flask prices in town-redmarsh by -20%, and in Act 3 npc-sera-healer in town-oakhaven receives clean water barrels, granting your party +15 max HP during m27-field-infirmary. Choice B (Harvest the intact shock-eggs for alchemical sale): Tull's water remains brackish, his prices rise by +20%, and 2 extra maggot-swarm packs appear in m21-lean-garrison, though you pocket +300 gold from lightning-salts.",
-    "unlocks_after": "m17-mire-convoy"
+    "unlocks_after": "m12-redmarsh-border",
+    "accept_line": "Smell that? Copper and rot, and it is coming out of my own cistern. Glasswings crawled through the broken grate and laid their filth in the sweet water. Kill five of the buzzing things and pull the storm-charm they nest around out of the filter, or this whole landing drinks bog-slime.",
+    "complete_line": "The charm whole and the grate swept clean. I will have the masons reset the limestone by dusk. Take the canteen-amulet; a charm that pulls lightning out of a well is worth more than water to a marching company.",
+    "objectives": [
+      "Hear Cask-Master Tull at the Redmarsh cistern",
+      "Clear the glasswings out of the cistern vaults",
+      "Recover the storm-charm from the broken filter",
+      "Bring the storm-charm back to Cask-Master Tull"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-tull-water-seller",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-tull-water-seller"
+        },
+        "journal": "Tull’s cistern is fouled by glasswings nesting in the broken filter-grate.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "glasswing",
+        "count": 5,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "glasswing",
+          "requires_step": "step-1"
+        },
+        "journal": "Cleared five glasswings out of the cistern vaults.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Storm Charm",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Storm Charm",
+          "requires_step": "step-2"
+        },
+        "journal": "Pulled the glasswing storm-charm out of the broken limestone filter.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-tull-water-seller",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-tull-water-seller",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the storm-charm to Cask-Master Tull and took the canteen-amulet as payment.",
+        "next": null,
+        "reward": {
+          "gold": 210,
+          "xp": 380,
+          "item": "uniq-alkali-canteen-amulet"
+        }
+      }
+    ]
   },
   {
     "id": "sq10-granary-smokers",

@@ -655,6 +655,22 @@
         "sets_flag": "flag_bram_bribed"
       },
       {
+        "label": "Ask about the canyon audit.",
+        "next": "dlg-bram-quest-before"
+      },
+      {
+        "label": "Give a progress report on the audit.",
+        "next": "dlg-bram-quest-during",
+        "requires_quest": "sq07-the-canyon-audit",
+        "quest_state": "active"
+      },
+      {
+        "label": "Discuss the closed audit.",
+        "next": "dlg-bram-quest-after",
+        "requires_quest": "sq07-the-canyon-audit",
+        "quest_state": "completed"
+      },
+      {
         "label": "Step out of the tent.",
         "next": "end"
       }
@@ -973,6 +989,22 @@
         "label": "Pay extra for a sealed skin of sweet-water.",
         "next": "dlg-tull-hidden-stash",
         "sets_flag": "flag_tull_bribed"
+      },
+      {
+        "label": "Ask about the fouled cistern.",
+        "next": "dlg-tull-quest-before"
+      },
+      {
+        "label": "Report on the cistern clearing.",
+        "next": "dlg-tull-quest-during",
+        "requires_quest": "sq09-the-bitter-well",
+        "quest_state": "active"
+      },
+      {
+        "label": "Talk about the cleared well.",
+        "next": "dlg-tull-quest-after",
+        "requires_quest": "sq09-the-bitter-well",
+        "quest_state": "completed"
       },
       {
         "label": "Move along.",
@@ -4338,6 +4370,108 @@
     "choices": [
       {
         "label": "Farewell.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-quest-before",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_before",
+    "quest_id": "sq07-the-canyon-audit",
+    "quest_state": "before",
+    "text": "'Three mule-trains gone and a herd of gloom-stags wallowing in the wreck. Thin six of the beasts and dig out the tally-clerk's seal-ring before the marsh swallows my ledger whole.'",
+    "choices": [
+      {
+        "label": "Accept the audit.",
+        "next": "end",
+        "sets_flag": "flag_bram_audit_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-bram-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-quest-during",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_during",
+    "quest_id": "sq07-the-canyon-audit",
+    "quest_state": "during",
+    "text": "'The stags gore anything that smells of salt. Cut down six, then bring me the seal-ring from under the wrecked axle. A count without the seal is just a rumor.'",
+    "choices": [
+      {
+        "label": "Return to the canyon.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-quest-after",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_after",
+    "quest_id": "sq07-the-canyon-audit",
+    "quest_state": "after",
+    "text": "'Seal and manifest agree, down to the last crate. Whatever the drivers sold, the quartermaster's books are honest again. The axle-shield is yours.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-bram-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-quest-before",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_before",
+    "quest_id": "sq09-the-bitter-well",
+    "quest_state": "before",
+    "text": "'Glasswings in my cistern, thick as flies on a dead mule. Five of them and their storm-charm out of the filter, or the whole landing drinks green water at famine prices.'",
+    "choices": [
+      {
+        "label": "Accept the cistern work.",
+        "next": "end",
+        "sets_flag": "flag_tull_well_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-tull-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-quest-during",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_during",
+    "quest_id": "sq09-the-bitter-well",
+    "quest_state": "during",
+    "text": "'Mind the vaults, the grate is half-collapsed and the wings spark when they are cornered. Five dead and the storm-charm in your hand, that is all I ask.'",
+    "choices": [
+      {
+        "label": "Go back to the cistern.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-quest-after",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_after",
+    "quest_id": "sq09-the-bitter-well",
+    "quest_state": "after",
+    "text": "'Sweet and cold again, and the masons swear the new grate will hold. Keep the canteen-amulet; it drinks lightning better than any well I have seen.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-tull-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
         "next": "end"
       }
     ]
