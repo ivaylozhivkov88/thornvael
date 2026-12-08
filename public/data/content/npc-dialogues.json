@@ -4475,5 +4475,598 @@
         "next": "end"
       }
     ]
+  },
+  {
+    "id": "dlg-hale-entry-act-2",
+    "npc": "field-warden-hale",
+    "node": "entry_act_2",
+    "text": "Warden Hale does not look up from his signal flags. 'Dust storms roll off the basin without warning — keep your horns close, or lose half your column to the fog.'",
+    "choices": [
+      {
+        "label": "Ask what the outpost needs.",
+        "next": "dlg-hale-beacons-quest-before"
+      },
+      {
+        "label": "Step back.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-entry-act-2",
+    "npc": "field-miner-tomas",
+    "node": "entry_act_2",
+    "text": "Miner Tomas leans on a quarry-pick worn bright at the haft, ironstone dust ground into every crease. 'Mind the lower galleries, Commander. The ceiling groans after every blast, and it has been groaning all week.'",
+    "choices": [
+      {
+        "label": "Ask what the quarry needs.",
+        "next": "dlg-tomas-timbers-quest-before"
+      },
+      {
+        "label": "Step back.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-rubbings-quest-before",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_before",
+    "quest_id": "sq08-rubbings-in-blood",
+    "quest_state": "before",
+    "text": "'Chalk glyphs, older than any crown you have sworn to, and cinderlings eating them one bite at a time. Six of the things and the ward-charm out of the tall stele. Touch nothing else.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_zahra_rubbings_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-zahra-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-rubbings-quest-during",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_during",
+    "quest_id": "sq08-rubbings-in-blood",
+    "quest_state": "during",
+    "text": "'The cinderlings come back the moment the hum rises. Six of them, then the charm out of the tall stele — the socket is above the water line, you will see it.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-rubbings-quest-after",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_after",
+    "quest_id": "sq08-rubbings-in-blood",
+    "quest_state": "after",
+    "text": "'The ward-charm reads clean. I have the cadence, and the steles can crumble for all I care now. Your shard-focus is cut from the same seam — keep it dry.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-zahra-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-smokers-quest-before",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_before",
+    "quest_id": "sq10-granary-smokers",
+    "quest_state": "before",
+    "text": "'Six crabs under my silo floors and the drowned clerk's tally-band out of the cellar. Smoke does not kill burrowers, it only makes them angry.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_bram_smokers_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-bram-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-smokers-quest-during",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_during",
+    "quest_id": "sq10-granary-smokers",
+    "quest_state": "during",
+    "text": "'Six crabs out of the foundations and the tally-band from the cellar. The floor joists are singing already; I can hear them from the yard.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-smokers-quest-after",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_after",
+    "quest_id": "sq10-granary-smokers",
+    "quest_state": "after",
+    "text": "'Count is tallied and the floors are shored. The granary will not feed anyone on smoke this winter. Your coin, as promised.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-bram-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-canopic-quest-before",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_before",
+    "quest_id": "sq11-canopic-tar",
+    "quest_state": "before",
+    "text": "'Glasswings nesting in the funerary pitch, cracking the seals one by one. Five of them and the stone seal-charm off the master jar. Break a jar and I will know.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_zahra_canopic_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-zahra-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-canopic-quest-during",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_during",
+    "quest_id": "sq11-canopic-tar",
+    "quest_state": "during",
+    "text": "'Five glasswings and the seal-charm. Do not crack a jar open in that gallery — the pitch fumes alone will put you on your back.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-canopic-quest-after",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_after",
+    "quest_id": "sq11-canopic-tar",
+    "quest_state": "after",
+    "text": "'Sealed pitch, sealed charm, and my crates will outlive us both. A fine day for the archive, if not for the embalmers.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-zahra-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-waterskins-quest-before",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_before",
+    "quest_id": "sq12-empty-waterskins",
+    "quest_state": "before",
+    "text": "'A herd of stags goring the brass water-wagons for one mouthful each. Six beasts, and the bronze locket off the lead wagon's valve-chain.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_tull_waterskins_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-tull-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-waterskins-quest-during",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_during",
+    "quest_id": "sq12-empty-waterskins",
+    "quest_state": "during",
+    "text": "'Six stags. They will not leave the tanks while there is water in them, so you will not have to hunt far.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-waterskins-quest-after",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_after",
+    "quest_id": "sq12-empty-waterskins",
+    "quest_state": "after",
+    "text": "'Locket and chain both sound. Whatever the column left behind, I have what I wanted from it. Mind your canteen on the way out.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-tull-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-beacons-quest-before",
+    "npc": "field-warden-hale",
+    "node": "quest_before",
+    "quest_id": "sq29-salt-crust-beacons",
+    "quest_state": "before",
+    "text": "'The stags chew the salt off my brazier legs and knock every tripod flat. Six of them, then the ember-charm out of the lead pan before the fog takes the causeway.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_hale_beacons_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-hale-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-beacons-quest-during",
+    "npc": "field-warden-hale",
+    "node": "quest_during",
+    "quest_id": "sq29-salt-crust-beacons",
+    "quest_state": "during",
+    "text": "'Six stags and the ember-charm. Mind the oil-pans — the lead brazier's pan is cracked and the charm sits right under the lip.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-beacons-quest-after",
+    "npc": "field-warden-hale",
+    "node": "quest_after",
+    "quest_id": "sq29-salt-crust-beacons",
+    "quest_state": "after",
+    "text": "'The braziers are lit and the causeway is marked for the night wagons. Another week of fog like this and I would have lost the road entirely.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-hale-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-chimes-quest-before",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_before",
+    "quest_id": "sq30-jawbone-wind-chimes",
+    "quest_state": "before",
+    "text": "'Bone flutes strung across the passes, and glasswings roosting in the marrow. Six of them off the ledges and the bone clapper-ring from the highest chime.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_zahra_chimes_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-zahra-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-chimes-quest-during",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_during",
+    "quest_id": "sq30-jawbone-wind-chimes",
+    "quest_state": "during",
+    "text": "'Six glasswings off the ledges and the bone ring from the top chime. Cut the cord, do not pull it; the whole ridge will ring.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-chimes-quest-after",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_after",
+    "quest_id": "sq30-jawbone-wind-chimes",
+    "quest_state": "after",
+    "text": "'The pass is quiet, and I have the cadence written down. Quiet passes make poor ballads but excellent footnotes.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-zahra-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-brine-quest-before",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_before",
+    "quest_id": "sq31-brine-barrel-reckoning",
+    "quest_state": "before",
+    "text": "'Three casks of sweet water and a herd of stags working them over like a nut. Six beasts, then the frost-charm out of the lead lid.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_tull_brine_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-tull-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-brine-quest-during",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_during",
+    "quest_id": "sq31-brine-barrel-reckoning",
+    "quest_state": "during",
+    "text": "'Six stags and the frost-charm out of the lead lid. If the casks are split, bring the charm anyway — water I can find, that charm I cannot.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-brine-quest-after",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_after",
+    "quest_id": "sq31-brine-barrel-reckoning",
+    "quest_state": "after",
+    "text": "'Cold, sweet, and the charm still humming. The basin stays my secret, and your purse stays heavy. Fair trade.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-tull-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-vinegar-quest-before",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_before",
+    "quest_id": "sq32-vinegar-for-highgate",
+    "quest_state": "before",
+    "text": "'Five glasswings off my vinegar cart and the receipt ring out of the clerk-box. Highgate will not take a carboy without the ring.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_bram_vinegar_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-bram-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-vinegar-quest-during",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_during",
+    "quest_id": "sq32-vinegar-for-highgate",
+    "quest_state": "during",
+    "text": "'Five glasswings and the receipt ring. The clerk-box is under the driver's bench, and the driver is not in a state to help you.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-vinegar-quest-after",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_after",
+    "quest_id": "sq32-vinegar-for-highgate",
+    "quest_state": "after",
+    "text": "'Four carboys and the receipt ring — Highgate will not dare dock my delivery now. Take your pay before I find another use for it.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-bram-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-quartz-quest-before",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_before",
+    "quest_id": "sq33-quartz-splinter-harvest",
+    "quest_state": "before",
+    "text": "'Glasswings grinding charged quartz to sand for the taste of the hum. Six of them, then the quartz-set surveyor's ring off the scree.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_zahra_quartz_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-zahra-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-quartz-quest-during",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_during",
+    "quest_id": "sq33-quartz-splinter-harvest",
+    "quest_state": "during",
+    "text": "'Six glasswings and the surveyor's ring. It hums louder the closer you get, so follow your teeth, not your eyes.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-quartz-quest-after",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_after",
+    "quest_id": "sq33-quartz-splinter-harvest",
+    "quest_state": "after",
+    "text": "'The alchemist has his splinters and the vanguard will have its salve. You have my thanks, which is worth less than silver but spends the same in my company.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-zahra-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-timbers-quest-before",
+    "npc": "field-miner-tomas",
+    "node": "quest_before",
+    "quest_id": "sq34-pit-prop-timbers",
+    "quest_state": "before",
+    "text": "'Five crabs chewing the shale props out from under the fault arch, and the shift-boss's life-charm still down in the fall. If the arch drops, thirty men stay buried.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_tomas_timbers_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-tomas-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-timbers-quest-during",
+    "npc": "field-miner-tomas",
+    "node": "quest_during",
+    "quest_id": "sq34-pit-prop-timbers",
+    "quest_state": "during",
+    "text": "'Five crabs and the life-charm. The arch groans after every blast, so do not linger under it longer than the work needs.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-timbers-quest-after",
+    "npc": "field-miner-tomas",
+    "node": "quest_after",
+    "quest_id": "sq34-pit-prop-timbers",
+    "quest_state": "after",
+    "text": "'Charm on the chalk marks, props under the arch, and the dead can be brought up proper. The shift will drink your name tonight.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-tomas-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-milestone-quest-before",
+    "npc": "field-warden-hale",
+    "node": "quest_before",
+    "quest_id": "sq35-milestone-dispatch",
+    "quest_state": "before",
+    "text": "'Raider cairns, salted to bait mules, and a herd of stags trampling them across the trails. Six beasts and the clay ward-token nailed to the last cairn.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_hale_milestone_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-hale-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-milestone-quest-during",
+    "npc": "field-warden-hale",
+    "node": "quest_during",
+    "quest_id": "sq35-milestone-dispatch",
+    "quest_state": "during",
+    "text": "'Six stags and the clay token. The cairns are salted, so the herd will keep circling back to the trails no matter how often you drive them off.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-milestone-quest-after",
+    "npc": "field-warden-hale",
+    "node": "quest_after",
+    "quest_id": "sq35-milestone-dispatch",
+    "quest_state": "after",
+    "text": "'Token in hand, false cairns down, and the baggage column on the right road. That is a week of supply trains saved.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-hale-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
   }
 ]

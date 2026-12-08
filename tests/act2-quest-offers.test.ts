@@ -45,12 +45,18 @@ const itemNames = new Set(
   read<{ items: { name: string }[] }>('public/data/items.json').items.map((i) => i.name),
 );
 
-const openAdapter = (): SteppedQuestAdapter =>
-  new SteppedQuestAdapter(act2Quests, undefined, { isUnlocked: () => true });
+const byId = new Map(act2Quests.map((q) => [q.id, q]));
+
+/** Wave 2a added the rest of Act II, so a pilot playthrough drives its own quest alone:
+ * a giver hands out one contract per conversation. */
+const openAdapter = (questId: string): SteppedQuestAdapter =>
+  new SteppedQuestAdapter([byId.get(questId)!], undefined, { isUnlocked: () => true });
 
 describe('Act II wave 1 — Redmarsh quest offers', () => {
-  it('ships exactly the two pilot quests with steps', () => {
-    expect(act2Quests.map((q) => q.id).sort()).toEqual(['sq07-the-canyon-audit', 'sq09-the-bitter-well']);
+  it('ships the two pilot quests with steps', () => {
+    const ids = act2Quests.map((q) => q.id);
+    expect(ids).toContain('sq07-the-canyon-audit');
+    expect(ids).toContain('sq09-the-bitter-well');
   });
 
   const cases = [
@@ -60,7 +66,7 @@ describe('Act II wave 1 — Redmarsh quest offers', () => {
 
   for (const c of cases) {
     it(`${c.quest}: offer, accept, hunt, recover, turn in`, () => {
-      const adapter = openAdapter();
+      const adapter = openAdapter(c.quest);
 
       expect(adapter.npcMark(c.giver)).toBe('!');
       const offer = adapter.talk(c.giver);
@@ -128,10 +134,11 @@ describe('Act II wave 1 — Redmarsh map wiring', () => {
     for (const id of ['npc-bram-quartermaster', 'npc-tull-water-seller', 'npc-zahra-scholar']) {
       expect(ids.has(id), `${id} missing from the act2 town`).toBe(true);
     }
-    // Ids stay kebab-case and unique, like Act I.
+    // Ids stay kebab-case and unique, like Act I: town NPCs are `npc-*`, the field
+    // givers stay in their `field-*` ids so their Act I kin keep the same naming.
     const all = world.towns[0].npcs.map((n) => n.id).filter((id): id is string => Boolean(id));
     expect(new Set(all).size).toBe(all.length);
-    for (const id of all) expect(id).toMatch(/^npc-[a-z0-9]+(?:-[a-z0-9]+)+$/);
+    for (const id of all) expect(id).toMatch(/^(npc|field)-[a-z0-9]+(?:-[a-z0-9]+)+$/);
   });
 
   it('gives m12 a real take objective on a unit that stands in its own group', () => {
@@ -154,7 +161,9 @@ describe('Act II wave 1 — Redmarsh map wiring', () => {
     const families = new Set(
       world.units.filter((u) => u.group === m12.group && u.family).map((u) => u.family as string),
     );
-    for (const q of act2Quests) {
+    // Wave 2a's quests hunt their own zones; this guard still covers the m12 pilots.
+    for (const id of ['sq07-the-canyon-audit', 'sq09-the-bitter-well']) {
+      const q = act2Quests.find((x) => x.id === id)!;
       for (const step of q.steps) {
         if (step.trigger.type === 'kill_count') {
           expect(families.has(step.trigger.ref), `${q.id} hunts ${step.trigger.ref}, not in m12`).toBe(true);

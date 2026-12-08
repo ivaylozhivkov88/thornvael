@@ -89,19 +89,83 @@
     "town": "town-redmarsh",
     "giver": "npc-zahra-scholar",
     "title": "Rubbings in Blood",
-    "briefing": "When the wardstone ruptured, the peat bog drained enough to expose three pre-dynastic boundary steles carved with marsh-binding glyphs. Zahra needs charcoal-and-tallow rubbings of the inscriptions before the rising mire-water and Spore Matrons dissolve the limestone. Reach the three sunken steles in the outer fen and hold the ground long enough to press the parchment.",
+    "briefing": "When the wardstone burst, the shock drained a peat cutting back to its chalk floor and left a row of pre-dynastic boundary steles standing in the open, still humming with marsh-binding glyphs. Zahra needs the ward-charm that anchors the tallest stele, but the hum has drawn a pack of cinderlings that are chewing the glyphs to chalk dust. Clear the cinderlings off the stones and bring her the charm before the wards are eaten smooth.",
     "objective": {
-      "type": "reach",
-      "target": "Sunken Boundary Steles",
-      "count": 3
+      "type": "kill",
+      "target": "cinderling",
+      "count": 6
     },
     "reward": {
       "gold": 280,
       "xp": 490,
       "item": "uniq-wardstone-shard-focus"
     },
-    "twist": "Choice A (Give all three rubbings to npc-zahra-scholar): She deciphers the marsh hexes, reducing enemy witch-doctor curse duration in m19-hexer-capture, and in Act 4 npc-elias-penitent in town-ironcamp recognizes her annotations and shares his secret dialogue early. Choice B (Burn the third stele's rubbing as demanded by a cornered witch-doctor in exchange for his fetish-cache): You receive +250 gold, but m19-hexer-capture spawns 1 additional spore-matron and Zahra calls you an illiterate grave-robber.",
-    "unlocks_after": "m16-wardstone-rupture"
+    "twist": "Choice A (Give Zahra the ward-charm intact): she reads the marsh-binding cadence, teaches your healer +10 poison resistance, and one glasswing pack is removed from m19-hexer-capture. Choice B (Sell the charm to a Salt-Scale broker for 220 gold): the steles crumble, one extra glasswing pack joins m19-hexer-capture, and Zahra stops sharing her translations with you.",
+    "unlocks_after": "m16-wardstone-rupture",
+    "accept_line": "'Chalk glyphs, older than any crown you have sworn to. The hum under them draws cinderlings the way a lamp draws moths, and they are eating my inscriptions one bite at a time. Kill six of the things and pull the ward-charm out of the tall stele's socket. Touch nothing else.'",
+    "complete_line": "'Whole, and cold to the hand — the cadence is intact. I can read the marsh-binding again. Take the shard-focus; it was cut from the same stone and it still remembers the ward.'",
+    "objectives": [
+      "Hear Chronicler Zahra at the Redmarsh palisade",
+      "Clear the cinderlings off the boundary steles",
+      "Take the ward-charm from the tall stele's socket",
+      "Bring the ward-charm back to Chronicler Zahra"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-zahra-scholar",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-zahra-scholar"
+        },
+        "journal": "Zahra wants the ward-charm out of the boundary steles before the cinderlings chew the glyphs away.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "cinderling",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "cinderling",
+          "requires_step": "step-1"
+        },
+        "journal": "Cleared six cinderlings off the drained boundary steles.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Ward Charm",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Ward Charm",
+          "requires_step": "step-2"
+        },
+        "journal": "Pulled the ward-charm from the tall stele's socket.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-zahra-scholar",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-zahra-scholar",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the ward-charm to Chronicler Zahra and took the shard-focus as payment.",
+        "next": null,
+        "reward": {
+          "gold": 280,
+          "xp": 490,
+          "item": "uniq-wardstone-shard-focus"
+        }
+      }
+    ]
   },
   {
     "id": "sq09-the-bitter-well",
@@ -193,19 +257,83 @@
     "town": "town-redmarsh",
     "giver": "npc-bram-quartermaster",
     "title": "Granary Smokers",
-    "briefing": "After the granary raid, half the barley silos are infested with Ruin Mites chewing through the foundation mortar. Bram's laborers set up peat-smoke braziers to suffocate the swarm in the lower vaults, but the smell of roasting chitin draws bog predators out of the reeds. Defend the four smoking braziers at the silo doors until the vaults are purged.",
+    "briefing": "Since the granary raid the barley silos stand half-empty and salt-crabs have burrowed up under their foundations, gnawing the mortar out from beneath the floors. Bram's crews are choking the lower vaults with peat smoke, but the smell of scorched chitin drags more crabs up the tunnels. Put six of them down before the silo floors drop, and pull the silo-clerk's copper tally-band out of the flooded cellar while you are down there.",
     "objective": {
-      "type": "defend",
-      "target": "m18-granary-raid",
-      "count": 4
+      "type": "kill",
+      "target": "salt-crab",
+      "count": 6
     },
     "reward": {
       "gold": 310,
       "xp": 540,
       "item": null
     },
-    "twist": "Choice A (Vent the silos early to save the trapped convict laborers coughing inside): Two laborers survive and join the garrison, removing 2 dune-lurker ambushes in m21-lean-garrison, but 30% of the grain spoils and Bram deducts 80 gold from your pay. Choice B (Keep the heavy iron doors barred until every mite is dead): You get the full 310 gold plus a 90 gold bonus, but npc-bram-quartermaster's dialogue turns grim as the town eats smoked grain that smells of dead prisoners.",
-    "unlocks_after": "m18-granary-raid"
+    "twist": "Choice A (Vent the silos early to drag the trapped laborers out): two hands survive and join the garrison, removing two glasswing packs from m21-lean-garrison, but a third of the barley spoils and Bram docks 80 gold. Choice B (Keep the iron doors barred until every crab is dead): you collect the full pay plus a 90 gold bonus, but Bram's mood turns grim as the town eats grain that smells of smoke and dead men.",
+    "unlocks_after": "m18-granary-raid",
+    "accept_line": "'Six crabs and the tally-band. The clerk drowned in his own cellar with the band on his wrist, and without it I cannot prove how much barley the raid took. Smoke does not kill the burrowers, it only makes them angry.'",
+    "complete_line": "'Band and count together, down to the last bushel. The floors will hold another winter. Here is your silver — and do not ask what went into the smoked grain.'",
+    "objectives": [
+      "Hear Quartermaster Bram at the Redmarsh granary",
+      "Clear the salt-crabs out of the silo foundations",
+      "Recover the silo-clerk's copper tally-band from the cellar",
+      "Report the granary count to Quartermaster Bram"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-bram-quartermaster",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-bram-quartermaster"
+        },
+        "journal": "Bram needs the burrowing salt-crabs cleared from under the granary floors.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "salt-crab",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "salt-crab",
+          "requires_step": "step-1"
+        },
+        "journal": "Cleared six salt-crabs out of the silo foundations.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Copper Band",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Copper Band",
+          "requires_step": "step-2"
+        },
+        "journal": "Recovered the drowned clerk's copper tally-band from the cellar.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-bram-quartermaster",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-bram-quartermaster",
+          "requires_step": "step-3"
+        },
+        "journal": "Reported the granary count to Quartermaster Bram and took the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 310,
+          "xp": 540,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq11-canopic-tar",
@@ -213,19 +341,83 @@
     "town": "town-redmarsh",
     "giver": "npc-zahra-scholar",
     "title": "Canopic Tar",
-    "briefing": "Deep quarry blasting broke into an older salt-brick burial gallery where Crypt Embalmers still tend rows of bitumen-sealed jars. Zahra wants four jars of unspoiled funerary pitch to seal her parchment crates against the marsh rot. Slay the embalmers guarding the lower gallery before they wake the rest of the alcoves.",
+    "briefing": "Deep-quarry blasting broke into a salt-brick burial gallery older than the outpost, and the bitumen-sealed jars still stand in rows along the alcoves. Glasswings have nested in the pitch and their hum is cracking the seals one by one. Zahra wants the stone seal-charm off the master jar before the gallery floods with brine. Kill five of the glasswings and bring the charm up.",
     "objective": {
       "type": "kill",
-      "target": "greater-mummy",
-      "count": 3
+      "target": "glasswing",
+      "count": 5
     },
     "reward": {
       "gold": 360,
       "xp": 630,
       "item": "uniq-embalmer-linen-robe"
     },
-    "twist": "Choice A (Deliver the sealed jars to npc-zahra-scholar): She preserves her treatise and teaches your mage/healer +10 poison_res permanently. Choice B (Crack the jars to loot the gold tongue-plates inside the viscera): You gain +220 gold, but breaking the seals releases necrotic fumes that cause 2 additional greater-mummy enemies to spawn in Act 3's m28-sunken-citadel.",
-    "unlocks_after": "m20-deep-quarry"
+    "twist": "Choice A (Deliver the sealed charm and the pitch to Zahra): she preserves her treatise and teaches your healer +10 poison resistance. Choice B (Crack the jars for the gold tongue-plates inside): you pocket 220 gold, but the released fumes draw two extra glasswing packs into m28-sunken-citadel.",
+    "unlocks_after": "m20-deep-quarry",
+    "accept_line": "'Those jars hold the last unspoiled funerary pitch in the marsh, and the glasswings are nesting in it like wasps in a rotten beam. Five of them, and the stone seal-charm off the master jar. Break a jar and I will know.'",
+    "complete_line": "'Seal and pitch both sound. I can close my crates against the rot for another season. The embalmer-linen robe is yours — it kept worse things than you out of the wet.'",
+    "objectives": [
+      "Hear Chronicler Zahra at the Redmarsh palisade",
+      "Clear the glasswings out of the burial gallery",
+      "Take the stone seal-charm from the master jar",
+      "Bring the seal-charm back to Chronicler Zahra"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-zahra-scholar",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-zahra-scholar"
+        },
+        "journal": "Zahra wants the seal-charm off the burial gallery’s master jar.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "glasswing",
+        "count": 5,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "glasswing",
+          "requires_step": "step-1"
+        },
+        "journal": "Cleared five glasswings out of the salt-brick gallery.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Stone Charm",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Stone Charm",
+          "requires_step": "step-2"
+        },
+        "journal": "Took the stone seal-charm off the master jar.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-zahra-scholar",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-zahra-scholar",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the seal-charm to Chronicler Zahra and claimed the robe.",
+        "next": null,
+        "reward": {
+          "gold": 360,
+          "xp": 630,
+          "item": "uniq-embalmer-linen-robe"
+        }
+      }
+    ]
   },
   {
     "id": "sq12-empty-waterskins",
@@ -233,10 +425,10 @@
     "town": "town-redmarsh",
     "giver": "npc-tull-water-seller",
     "title": "Empty Waterskins",
-    "briefing": "The fleeing column from the south ridges abandoned their brass water-wagons in the dry scrub when the Dune Beasts struck. Tull knows those brass tanks are worth more than the mules that pulled them, and he wants the copper valves stripped before Sand Raiders haul them off. Collect six stamped brass valves from the wrecked wagons along the ridge trail.",
+    "briefing": "The column fleeing the south ridges abandoned its brass water-wagons in the dry scrub when the gloom-stags came down to the flats. The stags scent sweet water and have been goring the tanks open one by one. Tull wants the lead wagon’s bronze locket, the one that hung on the valve-chain, before the whole train is trodden flat. Kill six of the stags and bring the locket back.",
     "objective": {
-      "type": "collect",
-      "target": "Stamped Brass Valve",
+      "type": "kill",
+      "target": "gloom-stag",
       "count": 6
     },
     "reward": {
@@ -244,8 +436,72 @@
       "xp": 680,
       "item": null
     },
-    "twist": "Choice A (Leave two full water-tanks intact for the stragglers hiding in the rocks): You return with fewer valves (-100 gold), but the surviving scouts mark enemy paths for you, removing 3 claw-viper ambushes in m23-fork-of-spears. Choice B (Drain every tank to strip all six valves quickly): Tull pays the full reward and offers a discount on mana flasks, but the stragglers die of thirst and rise as 3 hollow-knight enemies in m23-fork-of-spears.",
-    "unlocks_after": "m22-fleeing-column"
+    "twist": "Choice A (Leave two full tanks for the stragglers in the rocks): you return a hundred gold lighter in valves, but the survivors mark the enemy paths and three salt-crab packs are removed from m23-fork-of-spears. Choice B (Drain every tank to strip the lot quickly): Tull pays in full and cuts his flask prices, but the stragglers die of thirst and three extra gloom-stags join m23-fork-of-spears.",
+    "unlocks_after": "m22-fleeing-column",
+    "accept_line": "'Six stags or there will be no wagons left to strip. They smell the water through the brass, clever beasts, and they will smash every tank for one mouthful. The locket on the lead wagon's chain — that is the only thing I want from the wreck.'",
+    "complete_line": "'The locket, still on its chain. My mother's, if you must know, and worth more than the brass around it. Take your silver and mind the tanks on the way back; the herd will come round again.'",
+    "objectives": [
+      "Hear Cask-Master Tull at the Redmarsh cistern",
+      "Drive the gloom-stags off the wrecked water-wagons",
+      "Take the bronze locket from the lead wagon's valve-chain",
+      "Bring the locket back to Cask-Master Tull"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-tull-water-seller",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-tull-water-seller"
+        },
+        "journal": "Tull wants the locket off the abandoned water-wagons before the herd ruins them.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag",
+          "requires_step": "step-1"
+        },
+        "journal": "Drove six gloom-stags off the wrecked water-wagons.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Bronze Locket",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Bronze Locket",
+          "requires_step": "step-2"
+        },
+        "journal": "Took the bronze locket from the lead wagon's valve-chain.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-tull-water-seller",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-tull-water-seller",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the locket back to Cask-Master Tull and took the reckoning.",
+        "next": null,
+        "reward": {
+          "gold": 390,
+          "xp": 680,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq13-the-triage-wagon",
