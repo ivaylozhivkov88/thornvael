@@ -5,7 +5,7 @@ import { type SteppedQuestDef } from '../src/sidequests';
 import { SteppedQuestAdapter } from '../src/sidequests-adapter';
 
 /**
- * Act II, wave 2a: eleven stepped quests across m12–m22.
+ * Act II, waves 2a and 2b: every stepped quest across m12–m23.
  *
  * The wave-1 pilots (sq07/sq09) live in `act2-quest-offers.test.ts`. This file holds the
  * content gate for the rest: every hunt names a family that actually stands in the zone the
@@ -32,6 +32,20 @@ const WAVE_2A = [
   'sq33-quartz-splinter-harvest',
   'sq34-pit-prop-timbers',
   'sq35-milestone-dispatch',
+];
+
+/** Wave 2b closes out Act II: the last ten contracts, each on its own campaign node. */
+const WAVE_2B = [
+  'sq59-whale-rib-rawhide',
+  'sq60-sniper-blind-tallies',
+  'sq61-hoodoo-signal-mirrors',
+  'sq62-arroyo-firepot-oil',
+  'sq63-copper-horn-capacitors',
+  'sq64-bitter-well-skimming',
+  'sq65-redrock-silver-scales',
+  'sq66-megalith-cauldron-soot',
+  'sq67-quarry-chain-keys',
+  'sq68-milestone-glyph-chisels',
 ];
 
 interface Step {
@@ -90,7 +104,7 @@ interface DialogueNode {
 
 const allQuests = FILES.flatMap((f) => read<Quest[]>(`public/data/content/${f}`));
 const byId = new Map(allQuests.map((q) => [q.id, q]));
-const wave = WAVE_2A.map((id) => byId.get(id)!);
+const wave = [...WAVE_2A, ...WAVE_2B].map((id) => byId.get(id)!);
 const world = read<MapDoc>('src/worlds/act2-world.map.json');
 const itemNames = new Set(
   read<{ items: { name: string }[] }>('public/data/items.json').items.map((i) => i.name),
@@ -116,9 +130,9 @@ const familiesInZone = (zoneId: string): Map<string, number> => {
 const zoneOf = (q: Quest): string => (q.unlocks_after ?? '').split('-')[0];
 
 describe('Act II wave 2a — quest data', () => {
-  it('ships steps for the thirteen wave-2a quests and nothing else of Act II', () => {
+  it('ships steps for all twenty-three Act II quests and nothing else of Act II', () => {
     const stepped = allQuests.filter((q) => q.act === 2 && (q.steps?.length ?? 0) > 0).map((q) => q.id);
-    expect(stepped.sort()).toEqual([...WAVE_2A].sort());
+    expect(stepped.sort()).toEqual([...WAVE_2A, ...WAVE_2B].sort());
   });
 
   it('keeps every quest at four steps: talk, hunt, recover, report', () => {
@@ -158,6 +172,70 @@ describe('Act II wave 2a — quest data', () => {
       for (const line of q.objectives ?? []) expect(line.trim().length).toBeGreaterThan(10);
       expect((q.accept_line ?? '').trim().length, `${q.id} accept_line`).toBeGreaterThan(40);
       expect((q.complete_line ?? '').trim().length, `${q.id} complete_line`).toBeGreaterThan(40);
+    }
+  });
+});
+
+describe('Act II wave 2b — gating and giver chains', () => {
+  it('gates every wave-2b quest on its own Act II campaign node, never on m12', () => {
+    const gates = WAVE_2B.map((id) => byId.get(id)!.unlocks_after ?? '');
+    expect(new Set(gates).size).toBe(WAVE_2B.length);
+    expect(gates).not.toContain('m12-redmarsh-border');
+    for (const gate of gates) expect(gate, gate).toMatch(/^m(1[3-9]|2[0-3])-/);
+  });
+
+  it('covers every Act II zone between the waves', () => {
+    const zones = new Set(wave.map((q) => zoneOf(q)));
+    expect([...zones].sort()).toEqual([
+      'm12',
+      'm13',
+      'm14',
+      'm15',
+      'm16',
+      'm17',
+      'm18',
+      'm19',
+      'm20',
+      'm21',
+      'm22',
+      'm23',
+    ]);
+  });
+
+  it('keeps a later contract shut until its own zone mission is done', () => {
+    const completed = ['m12-redmarsh-border'];
+    const adapter = new SteppedQuestAdapter(wave as unknown as SteppedQuestDef[], undefined, {
+      isUnlocked: (d) => !d.unlocks_after || completed.includes(d.unlocks_after),
+    });
+    // Hale's m12 contract is open; sq59 (m15) and sq68 (m23) still wait.
+    expect(adapter.npcMark('field-warden-hale')).toBe('!');
+    expect(adapter.npcMark('field-cistern-guard')).toBeNull();
+    expect(adapter.npcMark('field-wardstone-surveyor')).toBeNull();
+
+    completed.push('m15-outpost-palisade');
+    expect(adapter.npcMark('field-cistern-guard')).toBeNull();
+  });
+
+  it('walks each giver’s contracts one at a time, in file order', () => {
+    const defs = wave.map((q) => q as unknown as SteppedQuestDef);
+    const adapter = new SteppedQuestAdapter(defs, undefined, { isUnlocked: () => true });
+    const givers = new Map<string, string[]>();
+    for (const q of wave) givers.set(q.giver, [...(givers.get(q.giver) ?? []), q.id]);
+
+    for (const [giver, ids] of givers) {
+      for (const id of ids) {
+        expect(adapter.npcMark(giver), `${giver} before ${id}`).toBe('!');
+        expect(adapter.talk(giver)?.questId, `${giver} should offer ${id}`).toBe(id);
+        // One contract per conversation: while it is open the giver hands out nothing new.
+        expect(adapter.talk(giver)?.offer, `${id} must not stack a second contract`).toBeFalsy();
+
+        const q = byId.get(id)!;
+        adapter.onKillFamily(q.steps[1].trigger.ref, q.steps[1].count ?? 1);
+        adapter.resolvePendingCollects();
+        expect(adapter.talk(giver)?.questId).toBe(id);
+        expect(adapter.isCompleted(id)).toBe(true);
+      }
+      expect(adapter.npcMark(giver), `${giver} has no more work`).toBeNull();
     }
   });
 });

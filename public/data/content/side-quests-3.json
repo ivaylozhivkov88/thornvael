@@ -719,175 +719,842 @@
   {
     "id": "sq59-whale-rib-rawhide",
     "act": 2,
-    "title": "Rawhide for the Jawbone Gate",
+    "town": "town-redmarsh",
     "giver": "field-warden-hale",
-    "summary": "Dry desert winds split the rawhide lashings binding Redmarsh's leviathan-bone gate. Harvest tough Dune Beast hides to re-lash the timbers before the next dust squall.",
-    "objectives": [
-      "Slay 4 Dune Beasts near loc-whale-rib-gate",
-      "Deliver 4 Thick Dune-Beast Hides to Warden Hale"
-    ],
-    "reward": {
-      "xp": 410,
-      "gold": 240
+    "title": "Rawhide for the Jawbone Gate",
+    "briefing": "The leviathan-bone gate at the Outpost Palisade hangs on rawhide lashings, and the dry wind has split them to the last strand. A herd of gloom-stags has been rubbing the salt off the gate-timbers and goring what rawhide remains; their leader has dragged the gate-captain's studded bracers into its nest. Hale needs the herd thinned and the bracers back before the next dust squall drops the gate across the road.",
+    "objective": {
+      "type": "kill",
+      "target": "gloom-stag",
+      "count": 5
     },
-    "accept_line": "Iron nails snap in alkali salt; soaked rawhide shrinks tighter than forge-bands.",
-    "complete_line": "Stretched wet and pegged tight. That gate will hold against a battering ram now."
+    "reward": {
+      "gold": 240,
+      "xp": 410,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m15-outpost-palisade",
+    "accept_line": "'Iron nails snap in this alkali salt, but soaked rawhide shrinks tighter than a forge-band. Five stags off the timbers, and the bracers their leader carries, and I can re-lash the gate before dark.'",
+    "complete_line": "'Stretched wet and pegged tight. That gate will hold against a battering ram now. The bracers go back on the captain's arms where they belong.'",
+    "objectives": [
+      "Hear Warden Hale at the Redmarsh outpost",
+      "Drive five gloom-stags off the palisade gate",
+      "Take the gate-captain's studded bracers from the stag nest",
+      "Bring the studded bracers back to Warden Hale"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-warden-hale",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-warden-hale"
+        },
+        "journal": "Hale needs the leviathan-bone gate re-lashed before the next dust squall.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 5,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag",
+          "requires_step": "step-1"
+        },
+        "journal": "Drove five gloom-stags off the gate-timbers and their salt-lick.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Studded Bracers",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Studded Bracers",
+          "requires_step": "step-2"
+        },
+        "journal": "Pulled the gate-captain's studded bracers out of the stag nest.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-warden-hale",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-warden-hale",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the studded bracers to Warden Hale and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 240,
+          "xp": 410,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq60-sniper-blind-tallies",
     "act": 2,
-    "title": "Ash from the East Blind",
+    "town": "town-redmarsh",
     "giver": "npc-zahra-scholar",
-    "summary": "Sand-clan spotters etched caravan schedules and tribal clan-marks into the sandstone lintel of the East Jawbone Blind. Make charcoal rubbings before wind scours the stone.",
-    "objectives": [
-      "Clear the Sand Raiders holding loc-jawbone-east-blind",
-      "Take 3 Charcoal Lintel Rubbings",
-      "Return the rubbings to Zahra"
-    ],
-    "reward": {
-      "xp": 435,
-      "gold": 255
+    "title": "Ash from the East Blind",
+    "briefing": "Sand-clan spotters cut caravan schedules and clan-marks into the sandstone lintel of the East Blind, and Zahra means to copy them before the wind scours the stone. A herd of gloom-stags has taken the blind for a wallow and gored half the carvings to rubble, and the last chronicler's recording cowl still hangs from its peg above them. Thin the herd and bring Zahra the cowl before the wallow grows any deeper.",
+    "objective": {
+      "type": "kill",
+      "target": "gloom-stag",
+      "count": 6
     },
-    "accept_line": "Every notch on that sandstone tells us which water-hole their warbands plan to hit next.",
-    "complete_line": "Remarkable—they track moon-tides alongside caravan weights. Now we know where to ambush them."
+    "reward": {
+      "gold": 255,
+      "xp": 435,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m14-scattered-scouts",
+    "accept_line": "'Every notch on that lintel tells us which water-hole their warbands mean to hit next. Six gloom-stags out of the blind, and the last chronicler's cowl with the tallies stitched in its lining.'",
+    "complete_line": "'The stitching matches what the stags left of the stone, notch for notch. Now we know their watering order, and their ambush will find us ready.'",
+    "objectives": [
+      "Hear Chronicler Zahra at the Redmarsh outpost",
+      "Drive six gloom-stags out of the East Blind",
+      "Recover the recording cowl from its peg on the lintel",
+      "Return the cowl to Chronicler Zahra"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-zahra-scholar",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-zahra-scholar"
+        },
+        "journal": "Zahra wants the sand-clan tallies copied off the East Blind before the wind erases them.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag",
+          "requires_step": "step-1"
+        },
+        "journal": "Drove six gloom-stags out of the wallow beneath the carved lintel.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Sage Cowl",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Sage Cowl",
+          "requires_step": "step-2"
+        },
+        "journal": "Took the last chronicler's recording cowl from its peg on the lintel.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-zahra-scholar",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-zahra-scholar",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the cowl to Chronicler Zahra and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 255,
+          "xp": 435,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq61-hoodoo-signal-mirrors",
     "act": 2,
-    "title": "Shattered Heliographs",
+    "town": "town-redmarsh",
     "giver": "field-alkali-drover",
-    "summary": "Raider scouts use polished bronze mirrors hidden in the Bracken Hoodoo Maze to flash ambush signals across the basin. Smash the mirror stands.",
-    "objectives": [
-      "Navigate loc-bracken-hoodoos and destroy 4 Bronze Heliograph Stands",
-      "Eliminate 6 Dune Lurkers nesting in the maze"
-    ],
-    "reward": {
-      "xp": 460,
-      "gold": 270
+    "title": "Shattered Heliographs",
+    "briefing": "Raider scouts worked polished bronze heliographs from the rocks of the Twin Passes, flashing ambush signals across the basin. A flock of glasswings has taken the mirror frames for nests and shattered every plate but one, and the drover's mules are still being picked off whenever a shard catches the sun. Break the flock and bring back the last whole signal-mirror so the drovers know the pass has gone blind to the raiders.",
+    "objective": {
+      "type": "kill",
+      "target": "glasswing",
+      "count": 6
     },
-    "accept_line": "Every time copper winks off those red pillars, an arrow finds one of my wheel-mules.",
-    "complete_line": "No more flashes in the grit. My drivers can finally breathe between dust squalls."
+    "reward": {
+      "gold": 270,
+      "xp": 460,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m13-twin-passes",
+    "accept_line": "'Every time copper winks off those red pillars, an arrow finds one of my wheel-mules. Six glasswings out of the frames, and the last unbroken mirror in your hand, and my drivers can breathe between squalls.'",
+    "complete_line": "'No more flashes in the grit. I will hang that mirror in the drovers' hall so every master knows the pass is quiet.'",
+    "objectives": [
+      "Hear Drover Yannic at the Redmarsh outpost",
+      "Break the glasswing flock in the Twin Passes",
+      "Take the last whole signal-mirror from the frames",
+      "Bring the signal-mirror back to Drover Yannic"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-alkali-drover",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-alkali-drover"
+        },
+        "journal": "Yannic wants the raider heliographs in the Twin Passes silenced.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "glasswing",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "glasswing",
+          "requires_step": "step-1"
+        },
+        "journal": "Broke six glasswings out of the bronze mirror frames.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Radiant Spell-Mirror",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Radiant Spell-Mirror",
+          "requires_step": "step-2"
+        },
+        "journal": "Took the one unbroken signal-mirror from the last frame.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-alkali-drover",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-alkali-drover",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the signal-mirror to Drover Yannic and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 270,
+          "xp": 460,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq62-arroyo-firepot-oil",
     "act": 2,
-    "title": "Unbroken Naphtha Jars",
+    "town": "town-redmarsh",
     "giver": "npc-bram-quartermaster",
-    "summary": "Unexploded clay firepots from the Highgate assault still lie half-buried in the dry arroyo. Recover the intact jars before Storm Kites spark the brush.",
-    "objectives": [
-      "Slay 5 Storm Kites above loc-highgate-creek",
-      "Recover 5 Intact Clay Firepots"
-    ],
-    "reward": {
-      "xp": 490,
-      "gold": 285,
-      "item": "item-naphtha-flask"
+    "title": "Unbroken Naphtha Jars",
+    "briefing": "Unexploded clay firepots from the Highgate assault lie half-buried in the granary yard, and Bram will not move a wagon past them. Salt-crabs have cracked three jars already to get at the salt crust, and naphtha is running into the chaff. Kill the crabs and fetch the fire-warden's iron gauntlets out of the cache before the least spark turns the granary into a kiln.",
+    "objective": {
+      "type": "kill",
+      "target": "salt-crab",
+      "count": 6
     },
-    "accept_line": "Handle the stoppers like eggshells—one dropped jar turns that gully into a kiln.",
-    "complete_line": "Five sealed pots, not a hairline crack. Highgate's wall-braziers are stocked for a month."
+    "reward": {
+      "gold": 285,
+      "xp": 490,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m18-granary-raid",
+    "accept_line": "'Handle the stoppers like eggshells—one dropped jar turns that yard into a kiln. Six salt-crabs off the jars, then the fire-warden's gauntlets out of the cache.'",
+    "complete_line": "'Every pot sealed but the three the crabs cracked, and the gauntlets still sound. The wagons roll at first light.'",
+    "objectives": [
+      "Hear Quartermaster Bram at the Redmarsh outpost",
+      "Kill six salt-crabs in the granary yard",
+      "Recover the fire-warden's iron gauntlets",
+      "Bring the gauntlets back to Quartermaster Bram"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-bram-quartermaster",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-bram-quartermaster"
+        },
+        "journal": "Bram needs the granary yard cleared of salt-crabs before the firepots are moved.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "salt-crab",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "salt-crab",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed six salt-crabs cracking the clay firepots for their salt.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Iron Gauntlets",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Iron Gauntlets",
+          "requires_step": "step-2"
+        },
+        "journal": "Pulled the fire-warden's iron gauntlets out of the supply cache.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-bram-quartermaster",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-bram-quartermaster",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the gauntlets to Quartermaster Bram and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 285,
+          "xp": 490,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq63-copper-horn-capacitors",
     "act": 2,
-    "title": "Leyden Horns of the Monolith",
+    "town": "town-redmarsh",
     "giver": "field-wardstone-surveyor",
-    "summary": "Dune Scarabs drawn to the Third Quartz Monolith have grown charged copper horns capable of grounding wild static. Harvest their forked horns for Surveyor Nira.",
-    "objectives": [
-      "Kill 8 Dune Scarabs around loc-third-wardstone",
-      "Collect 6 Forked Copper Beetle-Horns"
-    ],
-    "reward": {
-      "xp": 520,
-      "gold": 305
+    "title": "Leyden Horns of the Monolith",
+    "briefing": "Cinderlings drawn to the Wardstone Rupture have grown forked copper horns that drink the monolith's static and carry it into the ground. Surveyor Nira needs six of those horns to ground her instruments before the next rupture cooks the camp. Her quartz focus is still lashed to the monolith's base, inside the cinderling nest.",
+    "objective": {
+      "type": "kill",
+      "target": "cinderling",
+      "count": 6
     },
-    "accept_line": "Without copper lightning-rods, the monolith's static will cook our survey instruments.",
-    "complete_line": "Pure, conductive copper grown in carapace—Nira can ground the entire camp perimeter now."
+    "reward": {
+      "gold": 305,
+      "xp": 520,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m16-wardstone-rupture",
+    "accept_line": "'Without copper lightning-rods the monolith's static will cook my survey instruments by noon. Six forked horns, and my quartz focus from the base of the stone.'",
+    "complete_line": "'Pure, conductive copper grown in a carapace. Nira can ground the whole perimeter now, and read the stone without losing her eyebrows.'",
+    "objectives": [
+      "Hear Surveyor Nira at the Redmarsh outpost",
+      "Kill six cinderlings around the Wardstone Rupture",
+      "Recover the quartz focus from the monolith base",
+      "Bring the focus back to Surveyor Nira"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-wardstone-surveyor",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-wardstone-surveyor"
+        },
+        "journal": "Nira needs copper horns from the cinderlings to ground the wardstone camp.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "cinderling",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "cinderling",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed six cinderlings and cut their forked copper horns free.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Chiseled Quartz Focus",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Chiseled Quartz Focus",
+          "requires_step": "step-2"
+        },
+        "journal": "Untied the surveyor's chiseled quartz focus from the monolith base.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-wardstone-surveyor",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-wardstone-surveyor",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the quartz focus to Surveyor Nira and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 305,
+          "xp": 520,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq64-bitter-well-skimming",
     "act": 2,
-    "title": "Skimming the Milestone Well",
+    "town": "town-redmarsh",
     "giver": "field-cistern-guard",
-    "summary": "Maggot Swarms fouled the Bitter Milestone Well along the corduroy road, tainting the sole watering trough for ten leagues. Purge the larvae and drop quicklime bags.",
-    "objectives": [
-      "Burn 4 Maggot Swarms around loc-third-milestone-well",
-      "Lower 3 Quicklime Purifying Sacks into the well"
-    ],
-    "reward": {
-      "xp": 550,
-      "gold": 320
+    "title": "Skimming the Milestone Well",
+    "briefing": "Glasswings have skimmed the Bitter Milestone Well along the mire road until the water is a skin of shed wing-dust and egg-cases. Ten leagues of vanguard chew dry salt-beef because no one dares dip a cup. Burn the swarm out of the well-head and draw up the well-shrine's life-charm from the silt so the guard can prove the water sweet again.",
+    "objective": {
+      "type": "kill",
+      "target": "glasswing",
+      "count": 5
     },
-    "accept_line": "Half the vanguard is chewing dry salt-beef because nobody dares dip a cup in that trough.",
-    "complete_line": "The scum's settled and the lime is fizzing. By tomorrow noon the water will run sweet."
+    "reward": {
+      "gold": 320,
+      "xp": 550,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m17-mire-convoy",
+    "accept_line": "'Half the vanguard is chewing dry salt-beef because nobody dares dip a cup in that trough. Five glasswings off the well-head, and the shrine charm out of the silt.'",
+    "complete_line": "'The scum is skimmed and the charm is clean. By noon tomorrow this water runs sweet, and the column drinks.'",
+    "objectives": [
+      "Hear Cistern Guard Ovric at the Redmarsh outpost",
+      "Kill five glasswings at the Bitter Milestone Well",
+      "Draw the well-shrine charm up from the silt",
+      "Bring the charm back to Cistern Guard Ovric"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-cistern-guard",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cistern-guard"
+        },
+        "journal": "Ovric needs the Bitter Milestone Well cleared before the column drinks from it.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "glasswing",
+        "count": 5,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "glasswing",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed five glasswings skimming the well-head.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Life Charm",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Life Charm",
+          "requires_step": "step-2"
+        },
+        "journal": "Dredged the well-shrine life-charm up out of the silt.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-cistern-guard",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cistern-guard",
+          "requires_step": "step-3"
+        },
+        "journal": "Handed the charm to Cistern Guard Ovric and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 320,
+          "xp": 550,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq65-redrock-silver-scales",
     "act": 2,
-    "title": "The Assay-Vault Balances",
+    "town": "town-redmarsh",
     "giver": "npc-tull-water-seller",
-    "summary": "Cask-Master Tull needs the precision brass balance-beams locked inside Redrock Canyon Vault to weigh salt-tax silver fairly, though Scale Vipers coil in the cool sandstone.",
-    "objectives": [
-      "Slay 6 Scale Vipers inside loc-redrock-assay-vault",
-      "Recover the Brass Assay Balance-Set"
-    ],
-    "reward": {
-      "xp": 580,
-      "gold": 340
+    "title": "The Assay-Vault Balances",
+    "briefing": "Cask-Master Tull weighs salt-tax silver on pocket scales and swears every caravan master cheats him two ounces a bar. The imperial assay-vault in the Fleeing Column still holds the true balance-beams and the assayer's signet, but gloom-stags have broken the door and made a wallow of the weighing room. Clear them out and bring back the signet so Tull can certify his weights again.",
+    "objective": {
+      "type": "kill",
+      "target": "gloom-stag",
+      "count": 6
     },
-    "accept_line": "Caravan masters cheat me two ounces on every bar with their filed-down pocket scales.",
-    "complete_line": "True imperial weights, stamped and balanced. Let them try palming lead slugs now."
+    "reward": {
+      "gold": 340,
+      "xp": 580,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m22-fleeing-column",
+    "accept_line": "'Caravan masters cheat me two ounces on every bar with their filed-down pocket scales. Six stags out of the weighing room, and the assayer's signet off the vault floor.'",
+    "complete_line": "'True imperial weights, stamped and sealed. Let them try palming lead slugs now.'",
+    "objectives": [
+      "Hear Cask-Master Tull at the Redmarsh outpost",
+      "Kill six gloom-stags in the assay-vault",
+      "Recover the assayer's signet from the vault floor",
+      "Bring the signet back to Cask-Master Tull"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-tull-water-seller",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-tull-water-seller"
+        },
+        "journal": "Tull needs the assay-vault cleared so the imperial balances can be used again.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed six gloom-stags wallowing in the vault weighing room.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Signet of Unbroken Vigor",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Signet of Unbroken Vigor",
+          "requires_step": "step-2"
+        },
+        "journal": "Recovered the assayer's signet from the vault floor.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-tull-water-seller",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-tull-water-seller",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the signet to Cask-Master Tull and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 340,
+          "xp": 580,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq66-megalith-cauldron-soot",
     "act": 2,
+    "town": "town-redmarsh",
+    "giver": "field-wardstone-surveyor",
     "title": "Bitumen from the Twelve Stones",
-    "giver": "npc-marta-alchemist",
-    "summary": "Witch Doctors at the Twelve Megaliths boil marsh bitumen with willow-ash to coat hex-stones. Scrape three jars of the thick residue for Widow Marta's counter-salves.",
-    "objectives": [
-      "Defeat 3 Witch Doctors at loc-megalith-hollow",
-      "Collect 3 Jars of Boiled Marsh-Bitumen"
-    ],
-    "reward": {
-      "xp": 620,
-      "gold": 365
+    "briefing": "Hex-workers at the Twelve Stones boil marsh bitumen with willow-ash and daub it over the megaliths to smother the ward-hum. Surveyor Nira cannot read the stones through the coating, and cinderlings nest in the boiling pots. Drive them off the hollow and bring her the bloodstone pendant the hexers use to seed the mixture, so she can date the hex-work.",
+    "objective": {
+      "type": "kill",
+      "target": "cinderling",
+      "count": 6
     },
-    "accept_line": "To break a Redmarsh marrow-hex, you need the exact pitch they boiled their fetishes in.",
-    "complete_line": "Stinks of rotted willow and snake-bile—precisely what I needed for the antidote."
+    "reward": {
+      "gold": 365,
+      "xp": 620,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m19-hexer-capture",
+    "accept_line": "'That pitch smothers the ward-hum, and I cannot read a stone I cannot hear. Six cinderlings out of the hollow, and the bloodstone they seed the pots with.'",
+    "complete_line": "'Rotted willow and snake-bile on the stone, ironblood in the pendant. This is old hex-work, older than the outpost. Now I can date it.'",
+    "objectives": [
+      "Hear Surveyor Nira at the Redmarsh outpost",
+      "Kill six cinderlings in the Hexer’s Hollow",
+      "Take the bloodstone pendant from the boiling pots",
+      "Bring the pendant back to Surveyor Nira"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-wardstone-surveyor",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-wardstone-surveyor"
+        },
+        "journal": "Nira needs the bitumen-daubed megaliths cleared so the ward-hum can be read.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "cinderling",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "cinderling",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed six cinderlings nesting in the boiling pots.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Bloodstone Pendant",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Bloodstone Pendant",
+          "requires_step": "step-2"
+        },
+        "journal": "Took the bloodstone pendant the hexers seed their bitumen with.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-wardstone-surveyor",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-wardstone-surveyor",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the pendant to Surveyor Nira and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 365,
+          "xp": 620,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq67-quarry-chain-keys",
     "act": 2,
-    "title": "Iron Keys of the Third Terrace",
+    "town": "town-redmarsh",
     "giver": "field-miner-tomas",
-    "summary": "Crypt Embalmers patrolling the Deep Quarry slave-pens still carry the heavy iron ward-keys to the lower tool-cribs. Recover the keys so Tomas's men can arm themselves.",
-    "objectives": [
-      "Destroy 3 Crypt Embalmers in loc-quarry-third-terrace",
-      "Retrieve 3 Rusted Iron Tool-Crib Keys"
-    ],
-    "reward": {
-      "xp": 650,
-      "gold": 385,
-      "item": "item-quarry-pickaxe"
+    "title": "Iron Keys of the Third Terrace",
+    "briefing": "Two hundred sledgehammers and crowbars sit behind the bars of the Deep Quarry tool-cribs, and every key hangs on the overseer's iron ring. Salt-crabs have burrowed into the flooded third terrace and dragged the ring into their clutch. Tomas's quarrymen are down to bare fists; clear the crabs and bring the ring back so the cribs open.",
+    "objective": {
+      "type": "kill",
+      "target": "salt-crab",
+      "count": 5
     },
-    "accept_line": "Two hundred sledgehammers and crowbars sit behind those bars—better weapons than bare fists.",
-    "complete_line": "Every lock turns! My quarrymen will crack basalt skulls like limestone now."
+    "reward": {
+      "gold": 385,
+      "xp": 650,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m20-deep-quarry",
+    "accept_line": "'Two hundred sledgehammers sit behind those bars, and the keys are on an iron ring in a crab clutch. Five crabs off the third terrace, and the ring in my hand.'",
+    "complete_line": "'Every lock turns! My quarrymen will crack basalt skulls like limestone now.'",
+    "objectives": [
+      "Hear Miner Tomas at the Redmarsh outpost",
+      "Kill five salt-crabs on the third terrace",
+      "Recover the overseer's iron key-ring from the clutch",
+      "Bring the key-ring back to Miner Tomas"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-miner-tomas",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-miner-tomas"
+        },
+        "journal": "Tomas needs the tool-crib keys back before the quarrymen can arm themselves.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "salt-crab",
+        "count": 5,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "salt-crab",
+          "requires_step": "step-1"
+        },
+        "journal": "Killed five salt-crabs burrowed into the flooded third terrace.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Ring of Calm",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Ring of Calm",
+          "requires_step": "step-2"
+        },
+        "journal": "Pulled the overseer's iron key-ring out of the crab clutch.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-miner-tomas",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-miner-tomas",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the key-ring to Miner Tomas and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 385,
+          "xp": 650,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq68-milestone-glyph-chisels",
     "act": 2,
-    "title": "Re-Carving the Crossroads",
+    "town": "town-redmarsh",
     "giver": "field-warden-hale",
-    "summary": "With the decoy cairns gone, Crossroads Milestone still lacks legible league-marks for incoming relief columns. Escort a stone-cutter to re-chisel the four imperial glyphs.",
-    "objectives": [
-      "Guard the mason at loc-four-faced-milestone against 2 waves of Sand Raiders",
-      "Verify all four directional glyphs are re-cut"
-    ],
-    "reward": {
-      "xp": 680,
-      "gold": 405
+    "title": "Re-Carving the Crossroads",
+    "briefing": "With the decoy cairns gone, the four-faced milestone at the Fork of Spears still lacks legible league-marks for the relief columns coming up the road. Gloom-stags have gored the stone and scattered the stone-cutter's tools, and the herd will not leave the crossing. Thin the herd and bring back the cutter's leather gloves so Hale can put a mason on the stone before the next column marches past.",
+    "objective": {
+      "type": "kill",
+      "target": "gloom-stag",
+      "count": 6
     },
-    "accept_line": "One wrong turn in an alkali fog marches a whole company straight into salt-quicksand.",
-    "complete_line": "Deep, clean chiseling—even a half-blind courier can read the league-counts at a gallop."
+    "reward": {
+      "gold": 405,
+      "xp": 680,
+      "item": null
+    },
+    "twist": null,
+    "unlocks_after": "m23-fork-of-spears",
+    "accept_line": "'One wrong turn in an alkali fog marches a whole company into salt-quicksand. Six stags off the crossing, and the cutter's gloves, and I will have the glyphs re-cut by dusk.'",
+    "complete_line": "'Deep, clean chiseling—even a half-blind courier can read the league-counts at a gallop. The next column finds its road.'",
+    "objectives": [
+      "Hear Warden Hale at the Redmarsh outpost",
+      "Drive six gloom-stags off the four-faced milestone",
+      "Recover the stone-cutter's leather gloves",
+      "Bring the gloves back to Warden Hale"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-warden-hale",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-warden-hale"
+        },
+        "journal": "Hale needs the crossroads milestone re-cut before the relief column passes.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "gloom-stag",
+        "count": 6,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "gloom-stag",
+          "requires_step": "step-1"
+        },
+        "journal": "Drove six gloom-stags off the four-faced milestone.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "fetch",
+        "target": "Leather Gloves",
+        "count": 1,
+        "trigger": {
+          "type": "collect_item",
+          "ref": "Leather Gloves",
+          "requires_step": "step-2"
+        },
+        "journal": "Recovered the stone-cutter's leather gloves from the scattered tool-roll.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-warden-hale",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-warden-hale",
+          "requires_step": "step-3"
+        },
+        "journal": "Returned the gloves to Warden Hale and claimed the bounty.",
+        "next": null,
+        "reward": {
+          "gold": 405,
+          "xp": 680,
+          "item": null
+        }
+      }
+    ]
   },
   {
     "id": "sq69-salt-crab-carapaces",

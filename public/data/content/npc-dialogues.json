@@ -5068,5 +5068,563 @@
         "next": "end"
       }
     ]
+  },
+  {
+    "id": "dlg-hale-rawhide-quest-before",
+    "npc": "field-warden-hale",
+    "node": "quest_before",
+    "quest_id": "sq59-whale-rib-rawhide",
+    "quest_state": "before",
+    "text": "'Iron nails snap in this alkali salt, but soaked rawhide shrinks tighter than a forge-band. Five stags off the timbers, and the bracers their leader carries, and I can re-lash the gate before dark.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_hale_rawhide_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-hale-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-rawhide-quest-during",
+    "npc": "field-warden-hale",
+    "node": "quest_during",
+    "quest_id": "sq59-whale-rib-rawhide",
+    "quest_state": "during",
+    "text": "'Five stags and the studded bracers. The leader keeps them in the nest under the gate-timbers, where the salt crust is thickest.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-rawhide-quest-after",
+    "npc": "field-warden-hale",
+    "node": "quest_after",
+    "quest_id": "sq59-whale-rib-rawhide",
+    "quest_state": "after",
+    "text": "'Stretched wet and pegged tight. That gate will hold against a battering ram now. The bracers go back on the captain's arms where they belong.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-hale-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-blind-quest-before",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_before",
+    "quest_id": "sq60-sniper-blind-tallies",
+    "quest_state": "before",
+    "text": "'Every notch on that lintel tells us which water-hole their warbands mean to hit next. Six gloom-stags out of the blind, and the last chronicler's cowl with the tallies stitched in its lining.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_zahra_blind_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-zahra-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-blind-quest-during",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_during",
+    "quest_id": "sq60-sniper-blind-tallies",
+    "quest_state": "during",
+    "text": "'Six stags out of the blind, then the cowl. Copy only what their hooves have not ground away.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-blind-quest-after",
+    "npc": "npc-zahra-scholar",
+    "node": "quest_after",
+    "quest_id": "sq60-sniper-blind-tallies",
+    "quest_state": "after",
+    "text": "'The stitching matches what the stags left of the stone, notch for notch. Now we know their watering order, and their ambush will find us ready.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-zahra-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-drover-mirrors-quest-before",
+    "npc": "field-alkali-drover",
+    "node": "quest_before",
+    "quest_id": "sq61-hoodoo-signal-mirrors",
+    "quest_state": "before",
+    "text": "'Every time copper winks off those red pillars, an arrow finds one of my wheel-mules. Six glasswings out of the frames, and the last unbroken mirror in your hand, and my drivers can breathe between squalls.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_drover_mirrors_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-drover-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-drover-mirrors-quest-during",
+    "npc": "field-alkali-drover",
+    "node": "quest_during",
+    "quest_id": "sq61-hoodoo-signal-mirrors",
+    "quest_state": "during",
+    "text": "'Six glasswings out of the frames. The last whole plate hangs above the north pillar; cut it down before the sun finds it.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-drover-mirrors-quest-after",
+    "npc": "field-alkali-drover",
+    "node": "quest_after",
+    "quest_id": "sq61-hoodoo-signal-mirrors",
+    "quest_state": "after",
+    "text": "'No more flashes in the grit. I will hang that mirror in the drovers' hall so every master knows the pass is quiet.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-drover-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-firepots-quest-before",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_before",
+    "quest_id": "sq62-arroyo-firepot-oil",
+    "quest_state": "before",
+    "text": "'Handle the stoppers like eggshells—one dropped jar turns that yard into a kiln. Six salt-crabs off the jars, then the fire-warden's gauntlets out of the cache.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_bram_firepots_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-bram-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-firepots-quest-during",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_during",
+    "quest_id": "sq62-arroyo-firepot-oil",
+    "quest_state": "during",
+    "text": "'Six crabs off the jars, then the gauntlets from the cache. Do not kick a pot to scare them—these ones are cracked.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-firepots-quest-after",
+    "npc": "npc-bram-quartermaster",
+    "node": "quest_after",
+    "quest_id": "sq62-arroyo-firepot-oil",
+    "quest_state": "after",
+    "text": "'Every pot sealed but the three the crabs cracked, and the gauntlets still sound. The wagons roll at first light.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-bram-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-horns-quest-before",
+    "npc": "field-wardstone-surveyor",
+    "node": "quest_before",
+    "quest_id": "sq63-copper-horn-capacitors",
+    "quest_state": "before",
+    "text": "'Without copper lightning-rods the monolith's static will cook my survey instruments by noon. Six forked horns, and my quartz focus from the base of the stone.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_surveyor_horns_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-surveyor-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-horns-quest-during",
+    "npc": "field-wardstone-surveyor",
+    "node": "quest_during",
+    "quest_id": "sq63-copper-horn-capacitors",
+    "quest_state": "during",
+    "text": "'Six forked horns, and my quartz focus from the monolith base. Cut the horns at the root or the static leaks.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-horns-quest-after",
+    "npc": "field-wardstone-surveyor",
+    "node": "quest_after",
+    "quest_id": "sq63-copper-horn-capacitors",
+    "quest_state": "after",
+    "text": "'Pure, conductive copper grown in a carapace. Nira can ground the whole perimeter now, and read the stone without losing her eyebrows.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-surveyor-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-cistern-well-quest-before",
+    "npc": "field-cistern-guard",
+    "node": "quest_before",
+    "quest_id": "sq64-bitter-well-skimming",
+    "quest_state": "before",
+    "text": "'Half the vanguard is chewing dry salt-beef because nobody dares dip a cup in that trough. Five glasswings off the well-head, and the shrine charm out of the silt.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_cistern_well_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-cistern-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-cistern-well-quest-during",
+    "npc": "field-cistern-guard",
+    "node": "quest_during",
+    "quest_id": "sq64-bitter-well-skimming",
+    "quest_state": "during",
+    "text": "'Five glasswings off the well-head, then the charm out of the silt. Rinse it before you hand it to me.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-cistern-well-quest-after",
+    "npc": "field-cistern-guard",
+    "node": "quest_after",
+    "quest_id": "sq64-bitter-well-skimming",
+    "quest_state": "after",
+    "text": "'The scum is skimmed and the charm is clean. By noon tomorrow this water runs sweet, and the column drinks.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-cistern-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-assay-quest-before",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_before",
+    "quest_id": "sq65-redrock-silver-scales",
+    "quest_state": "before",
+    "text": "'Caravan masters cheat me two ounces on every bar with their filed-down pocket scales. Six stags out of the weighing room, and the assayer's signet off the vault floor.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_tull_assay_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-tull-entry-act-1-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-assay-quest-during",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_during",
+    "quest_id": "sq65-redrock-silver-scales",
+    "quest_state": "during",
+    "text": "'Six stags out of the weighing room, and the assayer's signet. The vault floor is knee-deep in muck—feel for the seal.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tull-assay-quest-after",
+    "npc": "npc-tull-water-seller",
+    "node": "quest_after",
+    "quest_id": "sq65-redrock-silver-scales",
+    "quest_state": "after",
+    "text": "'True imperial weights, stamped and sealed. Let them try palming lead slugs now.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-tull-entry-act-1-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-bitumen-quest-before",
+    "npc": "field-wardstone-surveyor",
+    "node": "quest_before",
+    "quest_id": "sq66-megalith-cauldron-soot",
+    "quest_state": "before",
+    "text": "'That pitch smothers the ward-hum, and I cannot read a stone I cannot hear. Six cinderlings out of the hollow, and the bloodstone they seed the pots with.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_surveyor_bitumen_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-surveyor-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-bitumen-quest-during",
+    "npc": "field-wardstone-surveyor",
+    "node": "quest_during",
+    "quest_id": "sq66-megalith-cauldron-soot",
+    "quest_state": "during",
+    "text": "'Six cinderlings out of the hollow, and the bloodstone pendant from the pots. Do not touch the pitch bare-handed.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-bitumen-quest-after",
+    "npc": "field-wardstone-surveyor",
+    "node": "quest_after",
+    "quest_id": "sq66-megalith-cauldron-soot",
+    "quest_state": "after",
+    "text": "'Rotted willow and snake-bile on the stone, ironblood in the pendant. This is old hex-work, older than the outpost. Now I can date it.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-surveyor-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-keys-quest-before",
+    "npc": "field-miner-tomas",
+    "node": "quest_before",
+    "quest_id": "sq67-quarry-chain-keys",
+    "quest_state": "before",
+    "text": "'Two hundred sledgehammers sit behind those bars, and the keys are on an iron ring in a crab clutch. Five crabs off the third terrace, and the ring in my hand.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_tomas_keys_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-tomas-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-keys-quest-during",
+    "npc": "field-miner-tomas",
+    "node": "quest_during",
+    "quest_id": "sq67-quarry-chain-keys",
+    "quest_state": "during",
+    "text": "'Five crabs off the third terrace, and the iron ring out of the clutch. Mind the flooded shaft—the water is deeper than it looks.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-tomas-keys-quest-after",
+    "npc": "field-miner-tomas",
+    "node": "quest_after",
+    "quest_id": "sq67-quarry-chain-keys",
+    "quest_state": "after",
+    "text": "'Every lock turns! My quarrymen will crack basalt skulls like limestone now.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-tomas-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-glyphs-quest-before",
+    "npc": "field-warden-hale",
+    "node": "quest_before",
+    "quest_id": "sq68-milestone-glyph-chisels",
+    "quest_state": "before",
+    "text": "'One wrong turn in an alkali fog marches a whole company into salt-quicksand. Six stags off the crossing, and the cutter's gloves, and I will have the glyphs re-cut by dusk.'",
+    "choices": [
+      {
+        "label": "Accept the work.",
+        "next": "end",
+        "sets_flag": "flag_hale_glyphs_accepted"
+      },
+      {
+        "label": "Ask about something else first.",
+        "next": "dlg-hale-entry-act-2"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-glyphs-quest-during",
+    "npc": "field-warden-hale",
+    "node": "quest_during",
+    "quest_id": "sq68-milestone-glyph-chisels",
+    "quest_state": "during",
+    "text": "'Six stags off the crossing, and the cutter's gloves. The herd will circle back to the stone, so do not linger.'",
+    "choices": [
+      {
+        "label": "Return to the field.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hale-glyphs-quest-after",
+    "npc": "field-warden-hale",
+    "node": "quest_after",
+    "quest_id": "sq68-milestone-glyph-chisels",
+    "quest_state": "after",
+    "text": "'Deep, clean chiseling—even a half-blind courier can read the league-counts at a gallop. The next column finds its road.'",
+    "choices": [
+      {
+        "label": "Ask about another matter.",
+        "next": "dlg-hale-entry-act-2"
+      },
+      {
+        "label": "Leave.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-drover-entry-act-2",
+    "npc": "field-alkali-drover",
+    "node": "entry_act_2",
+    "text": "Alkali Drover Yannic rinses grit from his mouth with warm water. 'Every winch and axle in this train is greased twice a day, and the raiders still know where we camp.'",
+    "choices": [
+      {
+        "label": "Ask what the road needs.",
+        "next": "dlg-drover-mirrors-quest-before"
+      },
+      {
+        "label": "Step back.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-surveyor-entry-act-2",
+    "npc": "field-wardstone-surveyor",
+    "node": "entry_act_2",
+    "text": "Surveyor Nira crouches over a humming wardstone shard, copper wire wound round both wrists. 'Mind the static. It crawls up the boots before you feel it.'",
+    "choices": [
+      {
+        "label": "Ask what the stones need.",
+        "next": "dlg-surveyor-horns-quest-before"
+      },
+      {
+        "label": "Step back.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-cistern-entry-act-2",
+    "npc": "field-cistern-guard",
+    "node": "entry_act_2",
+    "text": "Cistern Guard Ovric keeps one hand on the well-rope and one on his cudgel. 'Water is the whole outpost. Lose a well and you lose a company.'",
+    "choices": [
+      {
+        "label": "Ask about the well.",
+        "next": "dlg-cistern-well-quest-before"
+      },
+      {
+        "label": "Step back.",
+        "next": "end"
+      }
+    ]
   }
 ]
