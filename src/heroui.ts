@@ -704,7 +704,21 @@ export class HeroUi {
     if (!this.cardTooltip) return;
     const sim = this.ctx.sim();
     const hero = sim.hero;
-    this.cardTooltip.replaceChildren(renderItemTooltipDom(itemId, hero));
+    const d = getItemDef(itemId);
+    const eqId = hero && d && d.kind === Ik.Gear ? hero.eq[d.slot] : -1;
+    const hasCompare = eqId >= 0 && eqId !== itemId;
+    const primary = renderItemTooltipDom(itemId, hero);
+    if (hasCompare) {
+      const eqCard = renderItemTooltipDom(eqId, hero);
+      eqCard.classList.add('is-equipped-compare');
+      const eqTitle = eqCard.querySelector<HTMLElement>('.item-title');
+      if (eqTitle) eqTitle.textContent = `equipped · ${eqTitle.textContent ?? ''}`;
+      this.cardTooltip.classList.add('compare');
+      this.cardTooltip.replaceChildren(primary, eqCard);
+    } else {
+      this.cardTooltip.classList.remove('compare');
+      this.cardTooltip.replaceChildren(primary);
+    }
     this.cardTooltip.hidden = false;
     const rect = anchor.getBoundingClientRect();
     const tipRect = this.cardTooltip.getBoundingClientRect();

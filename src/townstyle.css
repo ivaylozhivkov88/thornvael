@@ -1476,6 +1476,22 @@
   pointer-events: none;
   filter: drop-shadow(0 8px 24px rgba(0,0,0,0.95));
 }
+.hero-floating-card-tooltip.compare {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(860px, calc(100vw - 24px));
+}
+@media (max-width: 900px) {
+  .hero-floating-card-tooltip.compare {
+    flex-direction: column;
+    max-width: min(424px, calc(100vw - 16px));
+  }
+}
+.relic-card.is-equipped-compare .item-title {
+  color: #f4f29c !important;
+}
 
 /* Narrow screens: the card never leaves the viewport and text never drops below 12 px. */
 @media (max-width: 480px) {
