@@ -65,6 +65,8 @@ export function applyDynamicSessionRespawn(
   nodeId = 'mission',
   act: 1 | 2 | 3 | 4 = 1,
   ngPlusTier = 0,
+  /** Super-Unique ids the map already places by hand (zone objectives): never rolled into a random pack. */
+  authoredSuperUniqueIds: readonly string[] = [],
 ): { championsCount: number; elitesCount: number; superUniquesCount: number; superUniques: string[] } {
   const seed = (sessionSeed ^ hashString(nodeId)) >>> 0;
   const rng = mulberry32(seed);
@@ -155,8 +157,11 @@ export function applyDynamicSessionRespawn(
     championsCount++;
   }
 
-  // Spawn 1-2 Named Super-Unique bosses with their retinue in wilderness zones
-  const actSuperPool = [...getSuperUniquesForAct(act)];
+  // Spawn 1-2 Named Super-Unique bosses with their retinue in wilderness zones.
+  // A Super-Unique the map already places by hand (an authored `su` zone objective) stays out of this
+  // pool: otherwise the same named boss could stand in its own zone and again in a random pack.
+  const authored = new Set(authoredSuperUniqueIds);
+  const actSuperPool = getSuperUniquesForAct(act).filter((su) => !authored.has(su.id));
   for (let i = actSuperPool.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     const tmp = actSuperPool[i];

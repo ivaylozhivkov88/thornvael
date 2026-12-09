@@ -57,6 +57,20 @@ export interface MissionGame {
   directors?: MissionDirectors;
 }
 
+/**
+ * Super-Uniques this map already places by hand as zone objectives. The dynamic session respawn must
+ * never roll one of them again as a random pack leader, or a session would hold two copies of the
+ * same named boss. Reads `objective.su` straight from the loaded document — one source of truth.
+ */
+function authoredSuperUniqueIds(doc: LoadedMission['doc']): string[] {
+  const ids: string[] = [];
+  for (const zone of doc.zones ?? []) {
+    const su = zone.objective?.su;
+    if (su) ids.push(su);
+  }
+  return ids;
+}
+
 type MapModuleLoader = () => Promise<{ default: unknown }>;
 
 const loadOssuary: MapModuleLoader = () => import('./missions/weeping-ossuary.map.json');
@@ -219,7 +233,15 @@ export function createMission(
   const townOnly = options?.isTownNode ?? Boolean(doc.towns?.length && !options?.nodeId);
   // If dynamic session respawn is requested for a wilderness / non-town mission, apply it
   if (options?.sessionSeed && !townOnly) {
-    applyDynamicSessionRespawn(sim, scenario, options.sessionSeed, options.nodeId ?? doc.name, options.act ?? 1, ngPlusTier);
+    applyDynamicSessionRespawn(
+      sim,
+      scenario,
+      options.sessionSeed,
+      options.nodeId ?? doc.name,
+      options.act ?? 1,
+      ngPlusTier,
+      authoredSuperUniqueIds(doc),
+    );
   }
   if (ngPlusTier > 0 && !townOnly) {
     const extraModBudget = Math.min(3, ngPlusTier);
