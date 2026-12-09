@@ -21,7 +21,7 @@ import { calculateCalibratedResist, getDifficultyCalibration } from './balance';
 import { ALL_SPELLS, KNOWN_HI, MAGE_SPELLS, NST, SPELLS, St, Tk } from './spelldata';
 import { addStatus, autoCast, castSpell, clearAllStatuses, knows, spellHit, statusTick, validTarget } from './spells';
 import { addHeroXp, derive, dropLoot, heroTick, heroUse, pickBag, respawnHero } from './hero';
-import { PART_COUNT, PART_DMG, PART_WEIGHT, Slot, getItemDef, kitCls } from './items';
+import { PART_COUNT, PART_DMG, PART_WEIGHT, Slot, getItemDef, isTwoHandedRanged, kitCls } from './items';
 import { computeHighGroundBonus } from './tactics';
 import { checkAndConsumeMercAutoPotion, createMercenaryRecord, registerMercenaryKill } from './mercs';
 import { getSuperUniqueForUnit } from './super-uniques';
@@ -1071,7 +1071,7 @@ function heroIsRanged(sim: Sim, i: number): boolean {
   if (wepId < 0) return false;
   const w = getItemDef(wepId);
   if (!w) return false;
-  return /bow|arbalest|crossbow|windpiercer/i.test(w.name);
+  return isTwoHandedRanged(w);
 }
 
 function unitReach(sim: Sim, i: number, d: KindDef): number {

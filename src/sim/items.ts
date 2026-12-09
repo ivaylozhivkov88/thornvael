@@ -734,6 +734,11 @@ export function getItemDef(id: number): ItemDef | undefined {
   return ITEMS[id];
 }
 
+/** Bows and crossbows need both hands: no shield can be worn while one is wielded. */
+export function isTwoHandedRanged(item: ItemDef | undefined): boolean {
+  return item !== undefined && item.slot === Slot.Weapon && /bow|arbalest|crossbow|windpiercer/i.test(item.name);
+}
+
 const LIST: ItemDef[] = [];
 /** Filled from items.json by installData; the index is the item id. */
 export const ITEMS: readonly ItemDef[] = LIST;

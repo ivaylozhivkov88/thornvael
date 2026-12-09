@@ -33,6 +33,7 @@ import {
   WRIT_NAME,
   getItemDef,
   getUnidentifiedName,
+  isTwoHandedRanged,
   itemId,
   rollLoot,
   type ItemDef,
@@ -783,6 +784,15 @@ function equip(sim: Sim, item: number): void {
     refuse(sim, why);
     return;
   }
+  // A bow or crossbow fills both hands, so the off-hand goes back to the pack;
+  // picking up a shield does the same to a wielded two-handed ranged weapon.
+  let offhand = -1;
+  if (isTwoHandedRanged(d) && h.eq[Slot.Shield] >= 0) offhand = h.eq[Slot.Shield];
+  else if (d.slot === Slot.Shield && isTwoHandedRanged(getItemDef(h.eq[Slot.Weapon]))) offhand = h.eq[Slot.Weapon];
+  if (offhand >= 0 && h.inv.length >= INV_MAX) {
+    refuse(sim, Why.Full);
+    return;
+  }
   takeItem(h, item);
   const old = h.eq[d.slot];
   h.eq[d.slot] = item;
@@ -790,6 +800,14 @@ function equip(sim: Sim, item: number): void {
   else {
     for (const q of sim.town.quests) {
       if (q.type === 10) q.base = Math.max(0, q.base - 1);
+    }
+  }
+  if (offhand >= 0) {
+    const slot = isTwoHandedRanged(d) ? Slot.Shield : Slot.Weapon;
+    h.eq[slot] = -1;
+    h.inv.push({ item: offhand, n: 1 });
+    for (const q of sim.town.quests) {
+      if (q.type === 10) q.base += 1; // like a manual unequip: worn gear to pack is not loot
     }
   }
   recalc(sim);
