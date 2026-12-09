@@ -44,7 +44,7 @@
 | # | Причина | Кой |
 |---|---|---|
 | CI-1 | `assets.json`: липсва провенанс за `slide_intro_village.jpg`, `public/itemicons/saelens-marrow-needle.png`, `public/townart/doll/weapon--saelens-marrow-needle.png`; плюс запис за `weapon--vosss-marrow-needle.png`, който не съществува | **собственикът** (неговите арт файлове и `assets.json`) |
-| CI-2 | `.planning/cutscenes/SCENE-PROMPTS.md` съдържаше забраненото име „Diablo“ | оправено 09.12 вечерта |
+| CI-2 | `.planning/cutscenes/SCENE-PROMPTS.md` съдържаше забранено чуждо име в стиловия блок | оправено 09.12 вечерта |
 
 Докато CI-1 не е оправен, **Deploy остава червен**, независимо от кода. Това е най-бързата
 точка за собственика: 4 реда в `assets.json`.
