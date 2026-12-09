@@ -7,7 +7,7 @@ loading екрана в `public/loadscreens/`, без да се пипа код.
 
 ## Как да ги генерираш (за да са еднакви по стил)
 
-1. Ползвай **един и същ чат** за всички 10 и след първата кажи: „use the previous image as
+1. Ползвай **един и същ чат** за всички 14 и след първата кажи: „use the previous image as
    the style reference“ — така палитрата и полигоните остават еднакви.
 2. Aspect ratio **16:9**, качество 2K, формат JPG.
 3. След всяка: не добавяй текст, лога, UI, рамки, водни знаци.
@@ -148,7 +148,7 @@ under the crust, obsidian spires and a red sky.
 ## По желание (иска 1 ред код, кажи ако ги направиш)
 
 - `slide_act4_threshold.jpg` — Threshold Chamber: Arch-Warden Korrath's petrified law
-  против Ember Overlord Vorak's living kiln, две гигантски фигури в зала от обсидиан.
+  срещу Ember Overlord Vorak's living kiln, две гигантски фигури в зала от обсидиан.
 - `slide_ending_a_dawn.jpg` — Thornwick rebuilt at golden morning, notched swords above
   hearths.
 
