@@ -18,7 +18,7 @@ loading екрана в `public/loadscreens/`, без да се пипа код.
 ```
 Style: flat-shaded low-poly stylized fantasy, chunky faceted geometry, visible polygon
 edges, minimal texture detail, Quaternius-style asset look, painterly color grading
-inspired by Diablo II cinematics. Deep violet-teal palette with warm orange accents,
+inspired by classic dark-fantasy cinematics. Deep violet-teal palette with warm orange accents,
 hard directional rim light, cool shadows, cinematic 16:9 composition, mild depth of
 field, thin atmospheric haze. No text, no logos, no UI, no watermark, no frame,
 no photorealistic skin, no glossy CGI surfaces, no cartoon outlines.
