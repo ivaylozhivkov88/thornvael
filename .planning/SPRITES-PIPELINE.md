@@ -197,7 +197,47 @@ time is the artist/engineer, machine time is unattended.
 | **(b) New model, existing rig/anims** (retarget the Quaternius skeleton or reskin an existing character) | 1–3 h (import, scale/orientation check, action-name mapping, mask tuning) | 6–8 min | same | Medium — orientation and scale conventions must be verified per rig (this run needed a marker render to confirm "dir 0 = face toward camera") |
 | **(c) New model + new animations** (bespoke clips: sprint, heavy attack, taunt, climb) | 1–2 days per character (rig + 6 clips + loop tuning) | 8–10 min per 500-frame character | 1.3 MB per character | High — animation count × 16 dirs is the cost driver; every added clip costs 16 × frames |
 
-## 10. Open question for the owner
+## 10. Reference read — "AI can draw one great sprite, 8 frames that don't flicker" (reddit, 2026-12-09)
+
+Saved on the owner's request as a checklist for any future AI-assisted animation work.
+Source: r/aigamedev, u/Far-Afternoon9479 —
+`https://www.reddit.com/r/aigamedev/comments/1ygmdlr/`
+
+The claim: any image model makes one good sprite; asking for a walk cycle makes the fur
+"boil" — each frame re-invents shading, the lantern drifts, legs change length. Their fix:
+
+1. **3D blockout first.** Claude builds a crude 3D mannequin, poses it in Blender, and the 3D
+   exists only to lock **silhouette and timing** — never to look good.
+2. **Repaint every pose**, feeding the model **two** images: the flat-colour pose render
+   (no lighting — a silhouette + pose guide) *and* an already-approved in-game sprite of the
+   same character. Prompt = "redraw this exact pose as this character, same pixel style, same
+   proportions, keep the outline of the guide". The approved sprite matters more than wording.
+3. **One sheet, not one frame at a time** — the model keeps the design consistent when it sees
+   all poses in one image.
+4. **Code does the coherence** (they say this is ~80% of the result):
+   - downscale to real pixels,
+   - snap each frame back onto the 3D silhouette so nothing drifts,
+   - force **one shared palette per monster** (40 colours) and **hold colours between frames**,
+   - verify the weapon is where the pose says (grip + blade orientation drift between frames was
+     their nastiest artefact),
+   - auto-redraw frames that fail the check.
+5. **Metric:** flicker = share of pixels that change colour between frames on parts that should
+   not move. Their mole walk went 0.69 → 0.36, matching the hand-made sprites already shipped.
+
+Thread notes worth keeping:
+- Video models (WAN 2.2 + movement LoRAs) give temporal coherence but read as "video stills
+  converted to pixel art" unless the downscale/palette/pixel-grid problem is solved separately.
+- The eye-level rule from the critics: real pixel animation **moves parts and leaves everything
+  else untouched** — few strong key poses, holds and smears, nothing regenerated that is not moving.
+- Automatic-sprite SaaS tools (autosprite.io, Sprite Fusion, Autosprite) exist and are fast, but
+  the top-down 8-direction case is where they fall apart.
+
+Map onto Thornvael: we already do steps 1–2 (Blender renders from Quaternius rigs, §2 above) and
+have step-4 building blocks (`pack-atlas.mjs` palette/mask classification, `checkSheet`
+validation). What we lack is a per-frame silhouette snap and a flicker metric in the packer — the
+cheapest win if the owner ever wants AI-painted creature frames instead of flat-shaded renders.
+
+## 11. Open question for the owner
 
 Ship `hero-warrior` for the warrior class (apply the 5-line patch), or keep the hand-authored hero
 until a brighter, larger-reach model exists? The pipeline is proven either way; the difference is
