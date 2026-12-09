@@ -1,3 +1,4 @@
+import { detectReducedMotion } from './fx/config';
 import { BUNDLED_LOADING_TIPS, getLoadingTip, hydrateCuratedTips } from './tips';
 
 export interface LoadingScene {
@@ -13,7 +14,7 @@ export const LOADING_SCENES: readonly LoadingScene[] = [
     subtitle: 'Act I · Thornwick & the Mist-Bound Crossing',
   },
   {
-    src: 'townart/frame-hero-warrior.jpg',
+    src: 'art/slides/slide_act1_ashbrook_gate.jpg',
     title: 'Vanguard of Iron & Oath',
     subtitle: 'Steel holds the line where banners fall',
   },
@@ -23,7 +24,7 @@ export const LOADING_SCENES: readonly LoadingScene[] = [
     subtitle: 'Act II · Alkali Flats & Sunken Cisterns',
   },
   {
-    src: 'townart/frame-hero-mage.jpg',
+    src: 'art/slides/slide_act2_dry_cistern.jpg',
     title: 'Arcanist of the Telluric Order',
     subtitle: 'Bind flame, frost, and storm to your command',
   },
@@ -33,7 +34,7 @@ export const LOADING_SCENES: readonly LoadingScene[] = [
     subtitle: 'Act III · Oakhaven Harbor & Storm Reefs',
   },
   {
-    src: 'townart/frame-ashkarath.jpg',
+    src: 'art/slides/slide_act3_burning_harbor.jpg',
     title: 'The Ashen Court',
     subtitle: 'Ancient wards stir beneath the caldera ash',
   },
@@ -116,6 +117,19 @@ export class LoadingScreen {
     const vignette = document.createElement('div');
     vignette.className = 'tv-loading-vignette';
     backdrop.append(this.imgA, this.imgB, vignette);
+    if (!detectReducedMotion()) {
+      for (const img of [this.imgA, this.imgB]) {
+        if (typeof img.animate === 'function') {
+          img.animate(
+            [
+              { transform: 'scale(1.03)' },
+              { transform: 'scale(1.12) translate3d(-1.2%, -1%, 0)' },
+            ],
+            { duration: 18000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' },
+          );
+        }
+      }
+    }
 
     const panel = document.createElement('div');
     panel.className = 'tv-loading-panel';
