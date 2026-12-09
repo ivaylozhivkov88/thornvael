@@ -120,7 +120,8 @@ describe('Act II cutscenes for m12-m17', () => {
   it('binds exactly one six-line intro per opening Act II mission', () => {
     const opening = act2Missions.filter((n) => /^m1[2-7]-/.test(n.id)).map((n) => n.id);
     expect(opening).toHaveLength(6);
-    expect(act2Scripts.filter((s) => s.mission)).toHaveLength(6);
+    // Wave 2 added m20-m23 openings, so this wave-1 scope check only counts m12-m17.
+    expect(act2Scripts.filter((s) => s.mission && /^m1[2-7]-/.test(s.mission))).toHaveLength(6);
     for (const mission of opening) {
       const bound = act2Scripts.filter((s) => s.mission === mission);
       expect(bound, `${mission} has no Act II cutscene`).toHaveLength(1);

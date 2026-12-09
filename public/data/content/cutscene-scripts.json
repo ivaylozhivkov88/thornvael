@@ -206,192 +206,6 @@
   "camera_notes": "Wide establishing shot contrasting green-grey northern mist on the left with arid ochre dust on the right."
  },
  {
-  "id": "cs-act2-twin-passes-ambush",
-  "act": 2,
-  "lines": [
-   {
-    "speaker": "narrator",
-    "line": "Red sandstone walls tower above Twin Passes where bleached wagon-ribs jut from drifted alkali."
-   },
-   {
-    "speaker": "field-warden-hale",
-    "line": "Horn-bowmen on both ledges! Keep shields angled up or they'll pin us like beetles in a jar."
-   },
-   {
-    "speaker": "npc-bram-quartermaster",
-    "line": "Forget the wagons—save the water-barrels! Each cask is worth forty crowns at the outpost!"
-   },
-   {
-    "speaker": "hero",
-    "line": "Rangers clear the west ridge first while heavy infantry holds the choke! Move!"
-   },
-   {
-    "speaker": "npc-tull-water-seller",
-    "line": "Stay out of the white powder-drifts—alkali burns wet leather straight through to the heel!"
-   },
-   {
-    "speaker": "narrator",
-    "line": "Sling-stones crack against iron helms as dust clouds swallow the narrow canyon floor."
-   }
-  ],
-  "camera_notes": "Rapid vertical tilt from the canyon floor up to shadowy bowmen perched along the jagged rim."
- },
- {
-  "id": "cs-act2-wardstone-rupture",
-  "act": 2,
-  "lines": [
-   {
-    "speaker": "narrator",
-    "line": "Blue lightning stutters across a fractured quartz spire atop the eastern salt-plateau."
-   },
-   {
-    "speaker": "npc-zahra-scholar",
-    "line": "Saelen's sappers drove iron wedges straight into the primary ley-vein! Look at that hairline crack!"
-   },
-   {
-    "speaker": "hero",
-    "line": "Can your wards stabilize the stone before the whole ridge collapses into the basin?"
-   },
-   {
-    "speaker": "npc-zahra-scholar",
-    "line": "Only if you keep his hexers off my back for sixty heartbeats while I bind the fracture!"
-   },
-   {
-    "speaker": "field-warden-hale",
-    "line": "Raiders climbing the scree from the south! Form a ring around the scholar!"
-   },
-   {
-    "speaker": "narrator",
-    "line": "Gravel trembles underfoot as the wounded monolith hums with dangerous astral pressure."
-   }
-  ],
-  "camera_notes": "Dutch-angle medium shot circling Zahra and the glowing quartz crack as raiders crest the background ridge."
- },
- {
-  "id": "cs-act2-deep-quarry-revolt",
-  "act": 2,
-  "lines": [
-   {
-    "speaker": "narrator",
-    "line": "Iron shackles clatter against red stone terraces inside the stifling heat of Deep Quarry."
-   },
-   {
-    "speaker": "field-miner-tomas",
-    "line": "The overseers locked the upper lift-gate and flooded the lower sump with scorpion-smoke!"
-   },
-   {
-    "speaker": "npc-bram-quartermaster",
-    "line": "Break open that tool-crib—there's fifty heavy picks and iron wedges stacked behind the padlock."
-   },
-   {
-    "speaker": "hero",
-    "line": "Arm every miner who can swing a haft. We take the lift-house before Gorrathul's guards regroup."
-   },
-   {
-    "speaker": "field-miner-tomas",
-    "line": "You heard the captain, lads! Pay back three winters of ironstone dust in one shift!"
-   },
-   {
-    "speaker": "narrator",
-    "line": "Dozens of scarred miners hoist heavy picks as the rusted lift-chains groan upward."
-   }
-  ],
-  "camera_notes": "Crane shot ascending alongside the wooden quarry lift-cage as armed miners rally across stacked terraces."
- },
- {
-  "id": "cs-act2-salt-tithe-audit",
-  "act": 2,
-  "lines": [
-   {
-    "speaker": "narrator",
-    "line": "Inside Morvessa's canvas pavilion, brass scales gleam beside stacks of confiscated caravan ledgers."
-   },
-   {
-    "speaker": "npc-bram-quartermaster",
-    "line": "Look at those tax-writs—she taxed the same salt-convoy four times between here and the coast."
-   },
-   {
-    "speaker": "npc-zahra-scholar",
-    "line": "Worse than greed, Bram. These silver bars were bound for Oakhaven's shipwrights—paid in advance to block the harbor."
-   },
-   {
-    "speaker": "npc-tull-water-seller",
-    "line": "She starved three wells to buy privateer galleys. Let the desert vultures balance her books."
-   },
-   {
-    "speaker": "hero",
-    "line": "Pack the bullion for our war-chest and burn the false liens. Nobody in Redmarsh pays her tithe again."
-   },
-   {
-    "speaker": "narrator",
-    "line": "Parchment curls black in the brazier as red dust blows cleanly through the open tent flaps."
-   }
-  ],
-  "camera_notes": "Close-up on brass scales and burning parchment rolls, pulling back to reveal the company inspecting the bullion."
- },
- {
-  "id": "cs-act2-sunken-steles",
-  "act": 2,
-  "lines": [
-   {
-    "speaker": "narrator",
-    "line": "Half-buried basalt tablets jut like broken teeth from the dry bed of the ancient inland sea."
-   },
-   {
-    "speaker": "npc-zahra-scholar",
-    "line": "Hold the lantern steady—this First-Compact boundary glyph predates the Schism by four centuries."
-   },
-   {
-    "speaker": "field-warden-hale",
-    "line": "Careful around the base. Sand-lurkers nest beneath warm stone slabs during midday glare."
-   },
-   {
-    "speaker": "npc-zahra-scholar",
-    "line": "The inscription warns that the Threshold seals beneath Crown and Ember draw power from these desert aquifers."
-   },
-   {
-    "speaker": "hero",
-    "line": "Take your charcoal rubbings fast. If Gorrathul drained the cisterns to feed the caldera, we're already behind."
-   },
-   {
-    "speaker": "narrator",
-    "line": "Wind hisses across carved runes as distant thunder rolls over Ironheart Bastion."
-   }
-  ],
-  "camera_notes": "Low-angle shot framing the towering carved stele against the hazy red horizon while Zahra traces the glyphs."
- },
- {
-  "id": "cs-act2-ironheart-gate",
-  "act": 2,
-  "lines": [
-   {
-    "speaker": "narrator",
-    "line": "Switchback ramps wind up Ironheart Bastion's sheer cliffside beneath rusted sluice-gates."
-   },
-   {
-    "speaker": "field-warden-hale",
-    "line": "One narrow ramp, zero cover, and boiling oil-cauldrons perched above the main arch."
-   },
-   {
-    "speaker": "field-miner-tomas",
-    "line": "My quarry lads spotted an old drainage culvert ten yards right—tight squeeze, dry stone."
-   },
-   {
-    "speaker": "npc-bram-quartermaster",
-    "line": "If it spares my pack-mules from burning pitch, I'll crawl through on my belly."
-   },
-   {
-    "speaker": "hero",
-    "line": "Vanguard draws their fire on the ramp while sappers breach the culvert. Spring the trap on my horn."
-   },
-   {
-    "speaker": "narrator",
-    "line": "Shields lock overhead as the first stones clatter down from the bastion battlements."
-   }
-  ],
-  "camera_notes": "Sweeping vertical pan up the jagged cliff switchbacks toward the looming iron sluice-gate."
- },
- {
   "id": "cs-act2-redmarsh-landing",
   "act": 2,
   "mission": "m12-redmarsh-border",
@@ -588,6 +402,138 @@
    }
   ],
   "camera_notes": "Wheel-level tracking shot alongside the convoy, mud and burrow-holes sliding past on both banks."
+ },
+ {
+  "id": "cs-act2-deep-quarry-chain-keys",
+  "act": 2,
+  "mission": "m20-deep-quarry",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Four hundred feet of switchback ramps spiral down into Deep Quarry, where chained miners chip black ironstone beneath a sky the colour of rust."
+   },
+   {
+    "speaker": "field-miner-tomas",
+    "line": "The overseers keep every shackle on one ring — brass master, six iron. Break the master and this whole terrace walks free."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "Ballista crews on the upper ledges have the stairway zeroed. Nobody reaches the pens while those bolts are still flying."
+   },
+   {
+    "speaker": "hero",
+    "line": "Hale, take the upper ledges and silence the ballistas. Bram, break the tool-cribs — every freed miner gets a pick before he gets a breath."
+   },
+   {
+    "speaker": "field-miner-tomas",
+    "line": "Third terrace, captain. That is where they pen the ones too sick to dig — and my brother is down there."
+   },
+   {
+    "speaker": "narrator",
+    "line": "The first bolt shrieks off the stone as the miners behind the pens begin to chant a name."
+   }
+  ],
+  "camera_notes": "Crane shot descending the switchback terraces of Deep Quarry, ending on a ring of iron chain-keys hanging from the chief overseer's belt."
+ },
+ {
+  "id": "cs-act2-lean-garrison-stand",
+  "act": 2,
+  "mission": "m21-lean-garrison",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Crossroads Redoubt is half a wall and a prayer: forty sentinels behind unfinished stone, and three raider columns closing on the four-way milestone."
+   },
+   {
+    "speaker": "field-cistern-guard",
+    "line": "They will try the cisterns first, captain. Torch the water and forty men are finished by noon without a blade drawn."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "South track is closest. Spears to the right revetment, and no one chases a broken column past the milestone."
+   },
+   {
+    "speaker": "hero",
+    "line": "We hold the stone, not the sand. Conserve spells, trade ground for time, and let the walls do the bleeding."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "Two hundred arrows and one cask of pitch is all I can promise. Make them count."
+   },
+   {
+    "speaker": "narrator",
+    "line": "The first war-horn answers from the south track as the sentinels set their shields along the unfinished wall."
+   }
+  ],
+  "camera_notes": "Static wide shot from behind the half-built revetments, the four-way milestone in the foreground and torchlight massing on three roads."
+ },
+ {
+  "id": "cs-act2-fleeing-column-chase",
+  "act": 2,
+  "mission": "m22-fleeing-column",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Spearwind Gorge funnels a gale straight down its throat, and Commander Vorn is already running for Ironheart's portcullis with our future in his saddlebags."
+   },
+   {
+    "speaker": "field-ash-scout",
+    "line": "He is shedding kit to make speed — waterskins, tent, even shield-boards. Rearguard is maybe forty, all of them fresh."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "Light troops only, captain. Heavy mail wins the gorge and loses the race."
+   },
+   {
+    "speaker": "hero",
+    "line": "No stopping for stragglers and no stopping for loot. Vorn's saddlebags are the only prize that matters."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "If those maps reach the gate we assault Ironheart blind. Bring him down and bring the satchel back whole."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Crossbow bolts skip off the gravel behind them as the column breaks into a hard run up the gorge."
+   }
+  ],
+  "camera_notes": "Handheld run-and-gun tracking shot up gale-scoured Spearwind Gorge, dust whipping past the lens and Vorn a shrinking figure ahead."
+ },
+ {
+  "id": "cs-act2-fork-of-spears-culvert",
+  "act": 2,
+  "mission": "m23-fork-of-spears",
+  "timing": "intro",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "line": "Ironheart Bastion crowns the forked peak, its iron portcullis shut and both causeways swept by cliffside guns."
+   },
+   {
+    "speaker": "field-warden-hale",
+    "line": "East causeway is a killing floor — every redoubt on that cliff has the range. West is marsh to the armpit."
+   },
+   {
+    "speaker": "field-miner-tomas",
+    "line": "Neither, captain. My quarry lads cut half this cliff's drainage — there is a dry culvert under the west wall, ten paces past the ruined sluice."
+   },
+   {
+    "speaker": "npc-bram-quartermaster",
+    "line": "Then the causeways are a show. Give the guns something to shoot at while the rest of us crawl."
+   },
+   {
+    "speaker": "hero",
+    "line": "Vanguard storms the east redoubts and makes the noise. Sappers take the culvert and lift the portcullis from inside — Gorrathul dies before he learns which way we came."
+   },
+   {
+    "speaker": "narrator",
+    "line": "Stone dust sifts from the battlements as the bastion horns answer, and the last act of the Redmarsh begins."
+   }
+  ],
+  "camera_notes": "Slow rise over the forked peak: two causeways threading black marsh, the citadel's iron portcullis burning in the last light."
  },
  {
   "id": "cs-act3-drydock-liberation",
