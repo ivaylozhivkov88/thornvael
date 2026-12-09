@@ -1,10 +1,27 @@
 // Writes public/chapter1-manifest.json: Chapter 1 data, audio (including audio/voices/**), sprites, portraits, doll layers, loadscreens, story slides, and icons.
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const files = [];
+
+// Only files that git tracks belong in the download manifest: untracked artwork
+// (e.g. a scratch render directory) exists locally but never in a deployed build,
+// and listing it would make the chapter download ask for 404s.
+const tracked = (() => {
+  try {
+    const out = execFileSync('git', ['ls-files', '-z', '--', 'public'], {
+      cwd: fileURLToPath(new URL('..', import.meta.url)),
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    return new Set(out.split('\0').filter(Boolean).map((p) => p.replace(/^public\//, '')));
+  } catch {
+    return null; // not a git checkout: keep every file
+  }
+})();
 
 function walk(relDir, exts) {
   const abs = join(root, relDir);
@@ -14,6 +31,7 @@ function walk(relDir, exts) {
     if (entry.isDirectory()) {
       walk(rel, exts);
     } else if (exts.some((ext) => entry.name.endsWith(ext))) {
+      if (tracked && !tracked.has(rel)) continue;
       const fullPath = join(root, rel);
       const size = entry.name.endsWith('.json')
         ? Buffer.byteLength(readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n'), 'utf8')
