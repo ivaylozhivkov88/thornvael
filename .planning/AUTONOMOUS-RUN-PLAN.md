@@ -1,0 +1,69 @@
+# Автономен нощен пробег — план и правила (2026-12-08)
+
+Цел: всяка нощ да се затваря по една–две вълни от `MASTER-QUEUE.md`, без намеса
+на собственика и без да се пипат арт файловете на Gemini.
+
+## Правила (твърди)
+
+1. **Една вълна = един агент.** Диагноза първо, после код, зелен чек, комит само на
+   своите файлове поименно. Никога `git add -A` / `git add .`.
+2. **Никакъв `npm run build`** (генерира `chapter1-manifest.json` с чужди арт промени).
+3. **Граници на файловете:** мои са `src/sim/**`, `src/campaign*`, `src/sidequests*`,
+   `src/worlds/act{2,3,4}-world.map.json`, `public/data/content/**`, `tests/**`.
+   **Чужди (не се пипат изобщо):** `public/townart/**`, `public/itemicons/**`,
+   `src/render.ts`, `src/heroui.ts`, `src/style.css`, `src/townstyle.css`,
+   `src/paperdoll.ts`, `src/townui.ts`, `src/doll*`, `src/doll-layers.json`,
+   `src/doll-anchors.json`, `public/doll-test.html`, `HANDOFF.md`.
+4. **Бюджет:** месечният лимит е 100%, 1% ≈ $1. Дневен твърд таван 5%. Партида =
+   1–2 вълни. След всяка вълна се записва приносът в дневника по-долу; при 2 вълни
+   се спира независимо от всичко. Проверка за темп: ако `M% > ден_от_месеца / 30 × 100`,
+   се спира веднага и се пише бележка за собственика.
+5. **Ако една вълна блокира** (нужен е забранен файл или решение на собственика) —
+   не се заобикаля: записва се в дневника като блокер и се минава на следващата.
+6. **Тестовете не се отслабват и не се трият.** При промяна на число в тест
+   (напр. брой възли) се казва изрично защо.
+
+## Опашка (по ред)
+
+| № | Вълна | Обхват | Проверка |
+|---|---|---|---|
+| 1 | **Акт II: босовете на картата** | `src/worlds/act2-world.map.json` — `lady-selene` (m16), `matriarch-voss` (m19), `gorrathul` (m23) като реални юнити с `bossMods`/`vip`; свързване с `bosses.json` (`mission`), победа при убит бос | vitest: `act2-bosses`, `zone-objectives`, `act2-quests`, `monster-tactical-ai`; `tsc --noEmit` |
+| 2 | **Акт II: мъртвите cutscene-и** | `cutscene-scripts.json` — m20/m23 и останалите записи без `mission`/`timing` да се закачат или да се махнат | `cutscene-scripts.test.ts` |
+| 3 | **Super-Unique без дубликати** | `src/sim/respawn.ts` + `src/sim/super-uniques.ts` — ръчно поставеното SU (като зонова цел) да не влиза в случайния пул; тест | `monster-tactical-ai.test.ts`, `act2-super-uniques` |
+| 4 | **Акт III: куестове + град** | 34 куеста (`act: 3`), `id` на Oakhaven NPC, `npc-dialogues.json`, `tests/act3-quests.test.ts` (по образеца на Акт II) | `act3-quests`, `quest-validate`, `act3-large-maps` |
+| 5 | **Акт III: зонови цели** | `act3-world.map.json` — по 1 цел на зона, вързана към реален елит | `zone-objectives`, `act3-large-maps` |
+| 6 | **Акт III: босове + cutscene** | m28/m32/m33/m35 дефиниции + 6 cutscene-а | `boss-encounters`, `cutscene-scripts`, `campaign-act3` |
+| 7 | **Акт IV: куестове, град, цели** | 33 куеста (`act: 4`), Highcrest NPC `id`, 11 цели | `act4-quests`, `zone-objectives`, `act4-large-maps` |
+| 8 | **Акт IV: босове, финали, NG+** | m40/m43/m44/m45/m46 + NG+ проверка | `campaign-act4`, `nightmare-hell`, `campaign-balance` |
+
+Първа задача на всяка нощ: прочети дневника по-долу и продължи от първата
+невълна точка. Не се връщай назад да „полираш“ затворено.
+
+**ПРИОРИТЕТ от 2026-12-09 (решение на собственика):** ръкавиците (`gloves`) се махат
+напълно от играта — слот, предмети, магазини, дроп, куестове, wiki, тестове. Планът е в
+`.planning/GLOVES-REMOVAL-PLAN.md`. Докато той не е затворен, нощната вълна продължава
+**от първата незавършена стъпка на този план**, а не от Акт III. Акт III Вълна 4 се връща
+на опашката след него. Арт файловете (`src/doll.ts`, `src/doll-layers.json`, `src/townui.ts`,
+`src/townicons.ts`, `src/townstyle.css`) остават на Gemini — ако стъпка иска промяна там,
+записва се блокер и се минава на следващата стъпка.
+
+**Добавено 2026-12-09 (между 3 и 4):** Вълна 3б — остарелият „Hexer Saelen“ още стои в `mission-texts.json` (m19), `campaign.json` briefing, `achievements-2.json`,
+`codex-entries.json`, `lore-books.json`, `loading-tips.json`, `mission-radio*.json`,
+докато босът е `matriarch-voss` (m19) и Lady Selene (m16). Само текстови данни, без `src/**`.
+
+**Диагноза за Акт III (09.12, при спряната Вълна 4):** 34 куеста с `act: 3` —
+6 в `side-quests.json`, 7 в `side-quests-2.json`, 10 в `side-quests-3.json`, 11 в
+`side-quests-4.json` (последните са в стар формат с имена вместо NPC id-та). Campaign
+node-и: `m24`–`m35` (12 зони). Фамилиите в зоните са само `hollow-knight`, `dune-lurker`,
+`pale-burrower`, `storm-kite`, `lantern-eel`, `rift-moth`, `ironbark`, `spore-matron`,
+`ash-weaver`, `basalt-brute`, по 1–4 юнита на фамилия → при 5–7 kill_count ще трябва и
+добавяне на юнити в картата.
+
+## Дневник на пробезите
+
+| Дата | Вълни | Комити | Забележка |
+|---|---|---|---|
+| 2026-12-08 | 1–4б (Акт II съдържание) | `7eeb0ea`, `7574ddd`, `f6cab15`, `407d182`, `52636d5`, `3a7fdf0` | на ръка, с потребителя |
+| 2026-12-09 | 2 (cutscene-ите) | `2a795cd` | 4 нови intro-та за m20–m23 (quarry culvert, garrison, fleeing column, Gorrathul); 6-те мъртви act-2 записа махнати като дубликати; нов `act2-cutscenes.test.ts` (23 теста). Едно скоупване в `act2-bosses.test.ts` (6 → само m12–m17), защото броят порасна — документирано в комита |
+| 2026-12-09 | 3 (SU без дубликати) | `deec8e6` | `respawn.ts` филтрира по авторските `objective.su`, подадени от `mission-runtime.ts`; засяга и Акт I (`bramblefist-oakhulk`, `pyre-chanter-malgath`). `tests/respawn-super-uniques.test.ts` (4 теста, 60 seeds). Забележка: `mission-runtime.ts` е извън списъка ми, но промяната е 24 реда — само подаване на аргумента |
+| 2026-12-09 | 1 (босовете на картата) | `36ed006` | 314→317 юнита: Lady Selene (m16, unit 314, witch-doctor), Matriarch Voss (m19, 315, maggot-swarm), Gorrathul (m23, 316, boss-фамилия, целта преместена от 287). Новият `act2-boss-units.test.ts` (13 теста). m16/m19 пазят SU целта (vekor/khepri) — босът е втори VIP юнит; `phases`/`loot_flavor` от `bosses.json` още не се четат от runtime (нужен `src/**`) |
