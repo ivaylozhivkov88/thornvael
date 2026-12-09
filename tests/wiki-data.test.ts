@@ -77,7 +77,9 @@ describe('wiki data pipeline', () => {
     expect((out as Record<string, WikiEntry[]>).biomes).toHaveLength(7);
     expect((out as Record<string, WikiEntry[]>).cities).toHaveLength(4);
     expect((out as Record<string, WikiEntry[]>).classes.filter((c) => !c.id.startsWith('hero-'))).toHaveLength(4);
-    expect((out as Record<string, WikiEntry[]>).uniques.length).toBeGreaterThanOrEqual(132);
+    // 129 uniques after the v8 gloves removal dropped 7 unique glove artifacts
+    // (the 136 count predates it).
+    expect((out as Record<string, WikiEntry[]>).uniques.length).toBeGreaterThanOrEqual(129);
   });
 
   it('resolves art for 100% of all entries across all 19 categories and contains zero placeholder text', () => {
@@ -306,8 +308,8 @@ describe('live Holy Grail status helper', () => {
 
     const summary = getGrailSummary(idx.entries, snap);
     expect(summary.discoveredCount).toBeGreaterThanOrEqual(3);
-    // 136 JSON uniques: A-13 added the granary tithe-seal.
-    expect(summary.tomes.uniques.total).toBe(136);
+    // 129 JSON uniques: 136 before the v8 gloves removal dropped 7 unique gloves.
+    expect(summary.tomes.uniques.total).toBe(129);
     expect(summary.tomes.uniques.discovered).toBe(1);
     expect(summary.tomes.sets.total).toBe(28);
   });

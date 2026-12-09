@@ -141,7 +141,8 @@ describe('Text & Lore Wave 2 Integration', () => {
     });
 
     expect(Object.keys(bundle.barks)).toHaveLength(264);
-    expect(Object.keys(bundle.itemLore)).toHaveLength(273);
+    // 255 after the v8 gloves removal dropped 18 glove/set-piece lore entries.
+    expect(Object.keys(bundle.itemLore)).toHaveLength(255);
     expect(Object.keys(bundle.spellFlavor)).toHaveLength(50);
     expect(bundle.barks).toBe(BARKS_PACK);
     expect(bundle.itemLore).toBe(ITEM_LORE_PACK);
@@ -181,11 +182,12 @@ describe('Text & Lore Wave 2 Integration', () => {
     expect(result.ok).toBe(true);
     expect(result.errors).toEqual([]);
     expect(result.stats.srcFiles).toBe(3);
-    expect(result.stats.srcKeys).toBe(587);
+    // 264 barks + 255 item lore + 50 spell flavor = 569 (glove lore removal).
+    expect(result.stats.srcKeys).toBe(569);
     expect(result.stats.publicFiles).toBe(6);
     expect(result.stats.publicEntries).toBe(272);
     expect(result.stats.publicKeys).toBe(384);
-    expect(result.stats.totalKeys).toBe(971);
+    expect(result.stats.totalKeys).toBe(953);
 
     const stdout = execFileSync(process.execPath, ['tools/check-text.mjs'], {
       cwd: ROOT,
@@ -252,8 +254,9 @@ describe('Text & Lore Wave 2 Integration', () => {
     expect(getBestiaryLore('Ashkarath, the Cinder King')?.id).toBe('ashkarath');
     expect(searchBestiaryLore('Salt Tithe').some((e) => e.id === 'morvessa')).toBe(true);
 
-    expect(getItemLoreCount()).toBe(273);
-    expect(getAllItemLoreKeys()).toHaveLength(273);
+    // 255 after the v8 gloves removal dropped 18 glove/set-piece lore entries.
+    expect(getItemLoreCount()).toBe(255);
+    expect(getAllItemLoreKeys()).toHaveLength(255);
 
     // Lookup by key, multi-part unique id, set id, piece name, and numeric ITEMS id
     expect(getItemLore('item.unique.uniq-morvessa-spindle.lore')).toContain('calcified silk-gland');
