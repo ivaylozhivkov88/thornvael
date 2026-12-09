@@ -196,8 +196,6 @@ export function iconForItemDef(def: ItemDef): string {
       return sh('ring');
     case Slot.Amulet:
       return sh('amulet');
-    case Slot.Gloves:
-      return sh('gloves');
     default:
       return sh('charm');
   }

@@ -13,7 +13,6 @@ function inferFallbackSlot(token: string): number {
   if (s.includes('amulet') || s.includes('codex') || s.includes('relic') || s.includes('mortar') || s.includes('flask')) return Slot.Amulet;
   if (s.includes('helm') || s.includes('hood') || s.includes('cap')) return Slot.Helm;
   if (s.includes('boot') || s.includes('greave')) return Slot.Boots;
-  if (s.includes('glove') || s.includes('gauntlet')) return Slot.Gloves;
   if (s.includes('armor') || s.includes('plate') || s.includes('robe') || s.includes('satchel')) return Slot.Armor;
   return Slot.Weapon;
 }

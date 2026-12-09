@@ -41,7 +41,7 @@ function makeTestHero(): HeroState {
     skill: [1, 1, 1],
     use: [0, 0, 0],
     inv: [],
-    eq: Array(8).fill(-1),
+    eq: Array(7).fill(-1),
     known: 0,
     hits: [0, 0, 0, 0],
   };

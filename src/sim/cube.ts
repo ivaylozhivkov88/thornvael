@@ -535,8 +535,6 @@ export function transmuteCube(
   // 8. Crafted Items Engine (Blood, Caster, Hit Power, Safety):
   //    - Caster Amulet: Magic Amulet + Ralon (8) + Perfect Amethyst + Jewel/Gem
   //    - Blood Ring: Magic Ring + Solan (12) + Perfect Ruby + Jewel/Gem
-  //    - Blood Gloves: Magic Gloves + Neph (4) + Perfect Ruby + Jewel/Gem
-  //    - Hit Power Gloves: Magic Gloves + Orthan (9) + Perfect Topaz + Jewel/Gem
   //    - Safety Shield: Magic Shield + Talgor (7) + Perfect Emerald + Jewel/Gem
   // -------------------------------------------------------------
   if (items.length === 4) {
@@ -579,34 +577,6 @@ export function transmuteCube(
           max: (baseItem.max ?? 0) + 5,
         };
         return { recipe: 'Crafted Blood Ring', result: crafted };
-      }
-
-      // Blood Gloves: Gloves + Neph (4) + Perfect Ruby
-      if (baseItem.slot === Slot.Gloves && runeId === 4 && perfGem?.name === 'Perfect Ruby') {
-        const crafted: ItemDef = {
-          ...baseItem,
-          name: `Crafted Blood Gloves of ${baseItem.name}`,
-          rarity: 'crafted',
-          lifesteal: (baseItem.lifesteal ?? 0) + 3,
-          hp: (baseItem.hp ?? 0) + 25,
-          acc: (baseItem.acc ?? 0) + 3,
-          min: (baseItem.min ?? 0) + 3,
-          max: (baseItem.max ?? 0) + 6,
-        };
-        return { recipe: 'Crafted Blood Gloves (Crushing Blow & Life Steal)', result: crafted };
-      }
-
-      // Hit Power Gloves: Gloves + Orthan (9) + Perfect Topaz
-      if (baseItem.slot === Slot.Gloves && runeId === 9 && perfGem?.name === 'Perfect Topaz') {
-        const crafted: ItemDef = {
-          ...baseItem,
-          name: `Crafted Hit Power Gloves of ${baseItem.name}`,
-          rarity: 'crafted',
-          acc: (baseItem.acc ?? 0) + 5,
-          def: (baseItem.def ?? 0) + 4,
-          res: [baseItem.res[0], baseItem.res[1], baseItem.res[2] + 25, baseItem.res[3], baseItem.res[4]],
-        };
-        return { recipe: 'Crafted Hit Power Gloves (Knockback & Lightning)', result: crafted };
       }
 
       // Safety Shield: Shield + Talgor (7) + Perfect Emerald

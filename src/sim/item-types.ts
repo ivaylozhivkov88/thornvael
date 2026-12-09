@@ -1,8 +1,8 @@
 /** Item types and core interfaces. Extracted to eliminate circular imports between items, runes, cube and affixes. */
 
-export const Slot = { Weapon: 0, Shield: 1, Helm: 2, Armor: 3, Boots: 4, Ring: 5, Amulet: 6, Gloves: 7 } as const;
-export const SLOT_COUNT = 8;
-export const SLOT_NAMES = ['Weapon', 'Shield', 'Helm', 'Armor', 'Boots', 'Ring', 'Amulet', 'Gloves'] as const;
+export const Slot = { Weapon: 0, Shield: 1, Helm: 2, Armor: 3, Boots: 4, Ring: 5, Amulet: 6 } as const;
+export const SLOT_COUNT = 7;
+export const SLOT_NAMES = ['Weapon', 'Shield', 'Helm', 'Armor', 'Boots', 'Ring', 'Amulet'] as const;
 
 /** Body parts a blow can land on. Each has its own defence and absorption; armour covers one or more. */
 export const Part = { Head: 0, Torso: 1, Arms: 2, Legs: 3 } as const;

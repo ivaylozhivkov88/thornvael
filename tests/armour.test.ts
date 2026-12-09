@@ -3,7 +3,7 @@ import type { GameMap } from '../src/map';
 import { DEFS, Elem, Kind, M, MODN, partAbs, partDef, partOf, strike, type HitRec } from '../src/sim/combat';
 import { parseItems, parseSpells } from '../src/sim/data';
 import { createHero, derive } from '../src/sim/hero';
-import { ITEMS, Part, PART_WEIGHT, Slot, itemId } from '../src/sim/items';
+import { ITEMS, Part, PART_WEIGHT, Slot, SLOT_COUNT, SLOT_NAMES, itemId } from '../src/sim/items';
 import { SPELLS } from '../src/sim/spelldata';
 import { Sim } from '../src/sim/sim';
 
@@ -38,6 +38,20 @@ describe('data tables', () => {
     expect(() => parseItems({ version: 1, items: [{ name: 'Hat', kind: 'gear', slot: 'helm', cover: ['tail'] }] })).toThrow(/Hat: unknown body part "tail"/);
     expect(() => parseItems({ version: 1, items: [{ name: 'Scroll', kind: 'learn', spell: 'Nope' }] })).toThrow(/no spell named/);
     expect(() => parseItems({ items: [] })).toThrow(/version: 1/);
+  });
+});
+
+describe('equipment slots', () => {
+  it('has exactly seven slots and no gloves slot', () => {
+    expect(SLOT_COUNT).toBe(7);
+    expect(SLOT_NAMES).toEqual(['Weapon', 'Shield', 'Helm', 'Armor', 'Boots', 'Ring', 'Amulet']);
+    expect(Object.values(Slot)).toHaveLength(7);
+    expect((Slot as Record<string, number>).Gloves).toBeUndefined();
+    expect(SLOT_NAMES.every((s) => !/glove/i.test(s))).toBe(true);
+    const sim = arena([Kind.Hero, Kind.Gnoll]);
+    const h = createHero(sim, 0, 0, false, 1);
+    expect(h.eq).toHaveLength(7);
+    expect(ITEMS.every((d) => d.slot < SLOT_COUNT)).toBe(true);
   });
 });
 

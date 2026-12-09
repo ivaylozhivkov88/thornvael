@@ -66,12 +66,6 @@ export function slotWatermarkIcon(slot: number): SVGSVGElement {
         <circle cx="24" cy="28" r="3" fill="currentColor" stroke-width="0.8" opacity="0.7"/>
       `;
       break;
-    case Slot.Gloves: // 7: Articulated Gauntlet
-      g.innerHTML = `
-        <path d="M 16 38 L 16 23 L 20 18 L 24 20 L 27 15 L 31 20 L 33 24 L 33 38 Z" stroke-width="1.8"/>
-        <line x1="16" y1="32" x2="33" y2="32" stroke-width="1.2"/>
-      `;
-      break;
     case 8: // 8: Belt / Waist
       g.innerHTML = `
         <rect x="8" y="20" width="32" height="8" rx="2" stroke-width="1.8"/>
@@ -304,15 +298,6 @@ export function figure(h: HeroState): SVGSVGElement {
              <line x1="130" y1="92" x2="130" y2="148" stroke="url(#pdGold)" stroke-width="3"/>
              <line x1="118" y1="112" x2="142" y2="112" stroke="url(#pdGold)" stroke-width="3"/>
              <circle cx="130" cy="112" r="5" fill="url(#pdSteel)" stroke="url(#pdGold)" stroke-width="1.2"/>`;
-        break;
-
-      case Slot.Gloves: // 7
-        elGroup.innerHTML = `
-          <path d="M 30 124 L 42 124 L 44 142 L 28 142 Z" fill="url(#pdSteel)" stroke="#1a2029" stroke-width="1.2"/>
-          <path d="M 118 124 L 130 124 L 132 142 L 116 142 Z" fill="url(#pdSteel)" stroke="#1a2029" stroke-width="1.2"/>
-          <line x1="30" y1="134" x2="42" y2="134" stroke="url(#pdGold)" stroke-width="1.2"/>
-          <line x1="118" y1="134" x2="130" y2="134" stroke="url(#pdGold)" stroke-width="1.2"/>
-        `;
         break;
 
       case Slot.Boots: // 4

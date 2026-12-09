@@ -3,7 +3,7 @@
  *
  * Implements:
  * 1. Base Items Hierarchy (Weapons, Body Armors [Light/Medium/Heavy], Helms, Shields,
- *    Belts [1x4 to 4x4 potion slots], Boots, Gloves, Jewelry, Charms [Small, Large, Grand])
+ *    Belts [1x4 to 4x4 potion slots], Boots, Jewelry, Charms [Small, Large, Grand])
  * 2. Quality Tiers: Normal (White), Superior (Grey/White), Socketed (Grey),
  *    Magic (Blue), Rare (Yellow), Set (Green), Unique (Gold), Crafted (Orange)
  * 3. Gems Matrix (Ruby, Sapphire, Topaz, Emerald, Diamond, Skull, Amethyst)
@@ -44,7 +44,7 @@ export type ArmorWeightClass = 'light' | 'medium' | 'heavy';
 export interface BaseItemDef {
   readonly id: string;
   readonly name: string;
-  readonly slot: number; // Slot.Weapon, Slot.Armor, Slot.Helm, Slot.Shield, Slot.Boots, Slot.Gloves, Slot.Ring, Slot.Amulet
+  readonly slot: number; // Slot.Weapon, Slot.Armor, Slot.Helm, Slot.Shield, Slot.Boots, Slot.Ring, Slot.Amulet
   readonly tier: number; // 1..5
   readonly weaponSubtype?: WeaponSubtype;
   readonly armorWeight?: ArmorWeightClass;

@@ -7,6 +7,7 @@ import { createMission, type MissionGame } from './mission-runtime';
 import type { MonsterAiExtra } from './sim/bot';
 import type { Snapshot } from './sim/sim';
 import { hasDuplicateInstance, type ItemInstance } from './sim/items';
+import { SLOT_COUNT } from './sim/item-types';
 import itemRemapV7 from './data/save-item-remap-v7.json' with { type: 'json' };
 
 /**
@@ -78,7 +79,7 @@ export function campaignSnapshot(raw: unknown): CampaignRecord {
       || !Array.isArray(co.mercs) || !co.mercs.every((m) => m && uint(m.kind) && uint(m.hpPct) && m.hpPct >= 1 && m.hpPct <= 100)
       || !uint(h.id) || ![0, 1, 2, 3].includes(h.cls) || typeof h.female !== 'boolean' || ![0, 1, 2, 3].includes(h.diff)
       || !integers(h.attr) || h.attr.length !== 4 || !integers(h.skill) || h.skill.length !== 3
-      || !integers(h.use) || h.use.length !== 3 || !integers(h.eq) || h.eq.length !== 8 || !uint(h.known) || (h.knownHi !== undefined && !(Array.isArray(h.knownHi) && h.knownHi.length === 2 && h.knownHi.every(uint)))
+      || !integers(h.use) || h.use.length !== 3 || !integers(h.eq) || h.eq.length !== SLOT_COUNT || !uint(h.known) || (h.knownHi !== undefined && !(Array.isArray(h.knownHi) && h.knownHi.length === 2 && h.knownHi.every(uint)))
       || !Array.isArray(h.inv) || !h.inv.every((s) => s && uint(s.item) && uint(s.n) && s.n > 0)
       || (h.hits !== undefined && (!integers(h.hits) || h.hits.length !== 4))
       || (co.slots !== undefined && !integers(co.slots)) || (co.upkeep !== undefined && !uint(co.upkeep))) return bad();
@@ -179,14 +180,19 @@ interface MigratableHero {
   eq: number[];
 }
 
-/** Remap a hero's static item ids; a glove (or a reference to a dropped instance) leaves the slot empty. */
+/** Remap a hero's static item ids, drop the removed gloves slot, and let a glove reference leave its slot empty. */
 function migrateHeroV8(h: MigratableHero | null | undefined, removedDynamic: Set<number>): void {
   if (!h) return;
-  if (Array.isArray(h.eq)) h.eq = h.eq.map((id) => {
-    if (removedDynamic.has(id)) return -1;
-    const next = remapItemIdV7(id);
-    return next < 0 ? -1 : next;
-  });
+  if (Array.isArray(h.eq)) {
+    const eq = h.eq.map((id) => {
+      if (removedDynamic.has(id)) return -1;
+      const next = remapItemIdV7(id);
+      return next < 0 ? -1 : next;
+    });
+    // Version 7 had eight slots with Gloves last (index 7); version 8 has seven, so drop it.
+    h.eq = eq.slice(0, SLOT_COUNT);
+    while (h.eq.length < SLOT_COUNT) h.eq.push(-1);
+  }
   if (Array.isArray(h.inv)) h.inv = h.inv
     .filter((s) => !removedDynamic.has(s.item))
     .map((s) => ({ ...s, item: remapItemIdV7(s.item) }))

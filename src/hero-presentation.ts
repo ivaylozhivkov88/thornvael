@@ -24,7 +24,7 @@ export function equipmentPreview(h: HeroState, alive: boolean, source: Equipment
   };
 }
 
-const layerOrder = [Slot.Armor, Slot.Boots, Slot.Gloves, Slot.Weapon, Slot.Shield, Slot.Helm, Slot.Amulet, Slot.Ring];
+const layerOrder = [Slot.Armor, Slot.Boots, Slot.Weapon, Slot.Shield, Slot.Helm, Slot.Amulet, Slot.Ring];
 
 export function equipmentLayers(h: HeroState) {
   return layerOrder.filter((slot) => h.eq[slot] >= 0).map((slot) => ({ slot, name: SLOT_NAMES[slot], item: h.eq[slot] }));

@@ -72,10 +72,10 @@ describe('saves', () => {
     expect(b.sim.town.offers.length).toBe(1);
   });
 
-  it('a version 7 save remaps item ids and discards glove items', () => {
+  it('a version 7 save remaps item ids, drops the gloves slot and discards glove items', () => {
     const a = start('market', 6);
-    a.sim.hero!.eq[0] = 76; // v7 Leather Gloves
-    a.sim.hero!.eq[2] = 15; // v7 Iron Helm (unchanged id)
+    // Version 7 had eight slots: weapon, shield, helm, armor, boots, ring, amulet, gloves.
+    a.sim.hero!.eq = [0, -1, 15, -1, 27, -1, 37, 78]; // steel gauntlets at the removed slot 7
     a.sim.hero!.inv = [
       { item: 76, n: 2 }, // gloves -> dropped
       { item: 80, n: 1 }, // v7 Mithril Gale Buckler -> 76
@@ -84,8 +84,8 @@ describe('saves', () => {
     s.saveVersion = 7;
     const m = migrateSave(decodeSave(encodeSave(s)));
     expect(m.saveVersion).toBe(SAVE_VERSION);
-    expect(m.state.snap.hero!.eq[0]).toBe(-1);
-    expect(m.state.snap.hero!.eq[2]).toBe(15);
+    expect(m.state.snap.hero!.eq).toEqual([0, -1, 15, -1, 27, -1, 37]);
+    expect(m.state.snap.hero!.eq).toHaveLength(7);
     expect(m.state.snap.hero!.inv).toEqual([{ item: 76, n: 1 }]);
   });
 

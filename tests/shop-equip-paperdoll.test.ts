@@ -129,14 +129,14 @@ describe('Shop Item Equipping & Paperdoll Layer Rendering', () => {
       expect(set?.layers['gloves-r'].file).toBe('gloves--glove-r--warrior-m.png');
     });
 
-    it('no longer resolves a gloves layer for slot 7 (Slot.Gloves)', () => {
+    it('no longer resolves a gloves layer for the removed slot 7', () => {
       const set = dollSet(0, false)!;
-      expect(lookFor(set, Slot.Gloves, 1, 'Leather Gloves')).toBeNull();
+      expect(lookFor(set, 7, 1, 'Leather Gloves')).toBeNull();
     });
 
     it('buildDoll attaches clean inline styles without ugly backgrounds or borders', () => {
       const set = dollSet(0, false)!;
-      const doll = buildDoll(set, [{ key: 'gloves', tier: 1 }], 'http://localhost/');
+      const doll = buildDoll(set, [{ key: 'boots', tier: 1 }], 'http://localhost/');
       expect(doll.className).toBe('doll-stack');
       const layers = doll.querySelectorAll('.doll-layer');
       expect(layers.length).toBe(1);

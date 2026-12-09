@@ -844,9 +844,6 @@ export function getUnidentifiedName(def: ItemDef): string {
   if (slot === Slot.Boots) {
     return tier <= 2 ? 'Unidentified Leather Boots' : tier <= 4 ? 'Unidentified Heavy Greaves' : 'Unidentified War Boots';
   }
-  if (slot === Slot.Gloves) {
-    return tier <= 2 ? 'Unidentified Leather Wraps' : tier <= 4 ? 'Unidentified Chain Gauntlets' : 'Unidentified War Gauntlets';
-  }
   if (slot === Slot.Ring) return 'Unidentified Ring';
   if (slot === Slot.Amulet) return 'Unidentified Amulet';
   return `Unidentified ${def.name}`;
