@@ -127,10 +127,10 @@
  },
  {
   "mission_id": "m19-hexer-capture",
-  "briefing": "Twelve black megaliths ring a fetid willow hollow where Hexer Saelen boils marrow-rot curses that wither our wounded twenty miles away. Breathe through wet cloth, smash the perimeter censers, and cut Saelen down at the center.",
-  "debrief_win": "The green miasma lifts, hospital fevers break across camp, and Saelen's iron ring points straight to Gorrathul at Ironheart.",
+  "briefing": "Twelve black megaliths ring a fetid willow hollow where Matriarch Voss boils marrow-rot curses that wither our wounded twenty miles away. Breathe through wet cloth, smash the perimeter censers, and cut Voss down at the center.",
+  "debrief_win": "The green miasma lifts, hospital fevers break across camp, and Voss's iron ring points straight to Gorrathul at Ironheart.",
   "debrief_loss": "Choked by vile miasma and withered from within, your company collapses before the silent ring of black stones.",
-  "mid_event_line": "Hollow-eyed thralls rise from the bone-trenches behind us—push inward to break Saelen's chant!"
+  "mid_event_line": "Hollow-eyed thralls rise from the bone-trenches behind us—push inward to break Voss's chant!"
  },
  {
   "mission_id": "m20-deep-quarry",

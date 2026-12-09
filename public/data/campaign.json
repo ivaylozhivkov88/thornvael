@@ -396,10 +396,10 @@
    "unlocksOnVictory": [
     "m20-deep-quarry"
    ],
-   "briefing": "Hexer Saelen—a fanatical arcanist versed in necrotic curses—orchestrates the desert covens from a secluded megalithic stone circle. His rituals rot the marrow of our wounded soldiers from leagues away. Advance through his enchanted perimeter wards, withstand his poisonous cloud spells, and bring Saelen down before his ritual claims more lives.",
+   "briefing": "Matriarch Voss—a fanatical arcanist versed in necrotic curses—orchestrates the desert covens from a secluded megalithic stone circle. Her rituals rot the marrow of our wounded soldiers from leagues away. Advance through her enchanted perimeter wards, withstand her poisonous cloud spells, and bring Voss down before her ritual claims more lives.",
    "result": {
-    "win": "Hexer Saelen is vanquished and his dark ritual circles are cleansed. The necrotic plague lifting from the troops restores strength to dozens of ailing soldiers.",
-    "lose": "Saelen's dark magic consumes your vanguard. Choked in vile miasma and withered by decay, your company collapses before the ancient stone ring."
+    "win": "Matriarch Voss is vanquished and her dark ritual circles are cleansed. The necrotic plague lifting from the troops restores strength to dozens of ailing soldiers.",
+    "lose": "Voss's dark magic consumes your vanguard. Choked in vile miasma and withered by decay, your company collapses before the ancient stone ring."
    }
   },
   {

@@ -145,10 +145,10 @@
  },
  {
   "mission": "m19",
-  "start": "Wet cloth over nose and mouth—Saelen's marrow-rot fumes will sour your blood before you reach the stones.",
-  "mid": "Outer censers smashed and the black fog's thinning. Push into the willow hollow and cut Saelen down!",
+  "start": "Wet cloth over nose and mouth—Voss's marrow-rot fumes will sour your blood before you reach the stones.",
+  "mid": "Outer censers smashed and the black fog's thinning. Push into the willow hollow and cut Voss down!",
   "danger": "Censers flaring green—men are coughing blood! Smash the nearest brazier right now!",
-  "win": "Saelen's dead among his broken megaliths and our wounded twenty miles back can finally breathe clean.",
+  "win": "Voss is dead among her broken megaliths and our wounded twenty miles back can finally breathe clean.",
   "lose": "Marrow-rot took the vanguard before we crossed the stone ring. The hollow claims more bones."
  },
  {

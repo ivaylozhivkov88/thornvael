@@ -235,7 +235,7 @@
     "act": 2,
     "town": "town-redmarsh",
     "truthful": true,
-    "text": "Hexer Saelen brews verdigris bile in the Bracken Alkali Basin; shatter his lime-casks to cleanse it."
+    "text": "Matriarch Voss brews verdigris bile in the Bracken Alkali Basin; shatter her lime-casks to cleanse it."
   },
   {
     "id": "rumor-35",
@@ -291,7 +291,7 @@
     "act": 2,
     "town": "town-brinewell",
     "truthful": false,
-    "text": "Hexer Saelen surrenders immediately if you show him Master Kaelen's forge mark."
+    "text": "Matriarch Voss surrenders immediately if you show her Master Kaelen's forge mark."
   },
   {
     "id": "rumor-43",
