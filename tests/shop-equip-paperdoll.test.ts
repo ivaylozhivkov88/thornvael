@@ -87,6 +87,8 @@ class MockNode {
   },
   body: new MockNode(),
 };
+// TownUi.setMood uses window.setTimeout; the browser-only path is now reachable with a real item.
+(globalThis as any).window = globalThis;
 
 describe('Shop Item Equipping & Paperdoll Layer Rendering', () => {
   const cssPath = resolve(__dirname, '../src/townstyle.css');
@@ -118,19 +120,18 @@ describe('Shop Item Equipping & Paperdoll Layer Rendering', () => {
   });
 
   describe('2. Paperdoll Data & buildDoll element structure', () => {
-    it('sets up warrior-m gloves layer properly', () => {
+    it('splits the warrior-m glove layer into left and right halves', () => {
       const set = dollSet(0, false); // warrior male
       expect(set).not.toBeNull();
-      expect(set?.layers.gloves).toBeDefined();
-      expect(set?.layers.gloves.file).toBe('warrior-m-gloves-gauntlet.png');
-      expect(set?.layers.gloves.w).toBeGreaterThan(0);
-      expect(set?.layers.gloves.h).toBeGreaterThan(0);
+      expect(set?.layers['gloves-l']).toBeDefined();
+      expect(set?.layers['gloves-r']).toBeDefined();
+      expect(set?.layers['gloves-l'].file).toBe('gloves--glove-l--warrior-m.png');
+      expect(set?.layers['gloves-r'].file).toBe('gloves--glove-r--warrior-m.png');
     });
 
-    it('lookFor finds gloves for slot 7 (Slot.Gloves)', () => {
+    it('no longer resolves a gloves layer for slot 7 (Slot.Gloves)', () => {
       const set = dollSet(0, false)!;
-      const key = lookFor(set, Slot.Gloves, 1, 'Leather Gloves');
-      expect(key).toBe('gloves');
+      expect(lookFor(set, Slot.Gloves, 1, 'Leather Gloves')).toBeNull();
     });
 
     it('buildDoll attaches clean inline styles without ugly backgrounds or borders', () => {
@@ -174,64 +175,64 @@ describe('Shop Item Equipping & Paperdoll Layer Rendering', () => {
       expect(typeof proto.unequipSlot).toBe('function');
     });
 
-    it('equips gloves directly from pack in shop and updates hero state', () => {
+    it('equips boots directly from pack in shop and updates hero state', () => {
       const h = sim.hero!;
-      const glovesId = itemId('Leather Gloves');
-      expect(glovesId).toBeGreaterThanOrEqual(0);
+      const bootsId = itemId('Leather Boots');
+      expect(bootsId).toBeGreaterThanOrEqual(0);
 
-      // Add gloves to hero inventory
-      h.inv.push({ item: glovesId, n: 1 });
-      h.eq[Slot.Gloves] = -1; // ensure slot is empty
+      // Add boots to hero inventory
+      h.inv.push({ item: bootsId, n: 1 });
+      h.eq[Slot.Boots] = -1; // ensure slot is empty
 
       const townProto = townUi as any;
       townProto.town = 0; // index of Hearthspire
-      townProto.equipItem(glovesId);
+      townProto.equipItem(bootsId);
 
-      // Verify gloves equipped into hero slot 7
-      expect(h.eq[Slot.Gloves]).toBe(glovesId);
-      // Verify gloves removed from pack
-      expect(h.inv.find((s) => s.item === glovesId)).toBeUndefined();
+      // Verify boots equipped into the boots slot
+      expect(h.eq[Slot.Boots]).toBe(bootsId);
+      // Verify boots removed from pack
+      expect(h.inv.find((s) => s.item === bootsId)).toBeUndefined();
       expect(changedSpy).toHaveBeenCalled();
     });
 
-    it('unequips gloves back to pack when unequipSlot is called', () => {
+    it('unequips boots back to pack when unequipSlot is called', () => {
       const h = sim.hero!;
-      const glovesId = itemId('Leather Gloves');
-      expect(glovesId).toBeGreaterThanOrEqual(0);
+      const bootsId = itemId('Leather Boots');
+      expect(bootsId).toBeGreaterThanOrEqual(0);
 
-      h.eq[Slot.Gloves] = glovesId;
+      h.eq[Slot.Boots] = bootsId;
       h.inv = []; // empty pack
 
       const townProto = townUi as any;
       townProto.town = 0;
-      townProto.unequipSlot(Slot.Gloves);
+      townProto.unequipSlot(Slot.Boots);
 
       // Verify slot is empty
-      expect(h.eq[Slot.Gloves]).toBe(-1);
-      // Verify gloves in pack
-      expect(h.inv.find((s) => s.item === glovesId)).toBeDefined();
+      expect(h.eq[Slot.Boots]).toBe(-1);
+      // Verify boots in pack
+      expect(h.inv.find((s) => s.item === bootsId)).toBeDefined();
       expect(changedSpy).toHaveBeenCalled();
     });
 
     it('removes item from pending sell list if user decides to equip it instead', () => {
       const h = sim.hero!;
-      const glovesId = itemId('Leather Gloves');
-      expect(glovesId).toBeGreaterThanOrEqual(0);
+      const bootsId = itemId('Leather Boots');
+      expect(bootsId).toBeGreaterThanOrEqual(0);
 
-      h.inv.push({ item: glovesId, n: 1 });
-      h.eq[Slot.Gloves] = -1;
+      h.inv.push({ item: bootsId, n: 1 });
+      h.eq[Slot.Boots] = -1;
 
-      const invSlot = h.inv.findIndex((s) => s.item === glovesId);
+      const invSlot = h.inv.findIndex((s) => s.item === bootsId);
       const townProto = townUi as any;
       townProto.town = 0;
       townProto.sells = [invSlot]; // mark this slot for sell
       townProto.picks = [{ kind: 's', value: invSlot }];
 
-      townProto.equipItem(glovesId);
+      townProto.equipItem(bootsId);
 
       // Selling should be cancelled since item was equipped
       expect(townProto.sells).not.toContain(invSlot);
-      expect(h.eq[Slot.Gloves]).toBe(glovesId);
+      expect(h.eq[Slot.Boots]).toBe(bootsId);
     });
   });
 });

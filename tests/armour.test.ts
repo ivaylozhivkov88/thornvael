@@ -21,15 +21,15 @@ describe('data tables', () => {
   it('loads every spell and item from public/data, scrolls name their spell', () => {
     expect(SPELLS.length).toBe(50);
     expect(SPELLS[0].name).toBe('Fire Bolt');
-    expect(ITEMS).toHaveLength(267);
+    expect(ITEMS).toHaveLength(246);
     expect([
       itemId('Mithril Gale Buckler'),
       itemId('Adamantium Needle'),
       itemId('Dragon Leather Mantle'),
-    ]).toEqual([80, 81, 82]);
+    ]).toEqual([76, 77, 78]);
     const scroll = ITEMS[itemId('Scroll of Fire Bolt')];
     expect(scroll.spell).toBe(0);
-    expect(ITEMS[itemId('Iron Gauntlets')].slot).toBe(Slot.Gloves);
+    expect(ITEMS[itemId('Iron Boots')].slot).toBe(Slot.Boots);
     expect(ITEMS[itemId('Plate Armor')].cover).toBe((1 << Part.Torso) | (1 << Part.Arms));
   });
 
@@ -70,17 +70,17 @@ describe('body-part armour', () => {
     }
   });
 
-  it('a helm only guards the head, gauntlets only the arms', () => {
+  it('a helm only guards the head, greaves only the legs', () => {
     const sim = arena([Kind.Hero, Kind.Gnoll]);
     const h = createHero(sim, 0, 0, false, 1);
     const bare = derive(h);
     h.eq[Slot.Helm] = itemId('Iron Helm');
-    h.eq[Slot.Gloves] = itemId('Iron Gauntlets');
+    h.eq[Slot.Boots] = itemId('Iron Boots');
     const d = derive(h);
     expect(d.pabs[Part.Head] - bare.pabs[Part.Head]).toBe(3);
-    expect(d.pabs[Part.Arms] - bare.pabs[Part.Arms]).toBe(3);
+    expect(d.pabs[Part.Legs] - bare.pabs[Part.Legs]).toBe(3);
     expect(d.pabs[Part.Torso]).toBe(bare.pabs[Part.Torso]);
-    expect(d.pabs[Part.Legs]).toBe(bare.pabs[Part.Legs]);
+    expect(d.pabs[Part.Arms]).toBe(bare.pabs[Part.Arms]);
     expect(d.pdef[Part.Head] - bare.pdef[Part.Head]).toBe(2);
   });
 

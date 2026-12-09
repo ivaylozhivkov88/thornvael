@@ -1489,10 +1489,9 @@
   "choices": [
    {
     "label": "Sift the cinders for salvage.",
-    "outcome": "You recover a scorched leather glove and a few coins from a dead kiln-hand's pouch.",
+    "outcome": "You recover a few scorched coins from a dead kiln-hand's pouch.",
     "effect": {
-     "gold": 35,
-     "item": "Leather Gloves"
+     "gold": 35
     }
    },
    {

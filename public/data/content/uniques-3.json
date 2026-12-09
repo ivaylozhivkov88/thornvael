@@ -75,21 +75,6 @@
   "act": 1
  },
  {
-  "id": "uniq-ferryman-gloves",
-  "name": "Punt-Pole Grips",
-  "base": "Leather Gloves",
-  "class": "archer",
-  "tier": 1,
-  "stats": {
-   "dmg": 3,
-   "crit_pct": 5,
-   "accuracy": 10
-  },
-  "flavor": "Calloused river-hide molded to the exact curve of a bow-stave.",
-  "inspect": "Originally worn by an Alder Ford ferryman who kept a shortbow dry beneath his floorboards for river pirates.",
-  "act": 1
- },
- {
   "id": "uniq-hedge-clerk-rod",
   "name": "Border-Assessor's Oak",
   "base": "Oak Staff",
@@ -330,21 +315,6 @@
   "act": 2
  },
  {
-  "id": "uniq-bog-mummy-wraps",
-  "name": "Tannin-Stained Wraps",
-  "base": "Novice Wraps",
-  "class": "necromancer",
-  "tier": 2,
-  "stats": {
-   "armor": 9,
-   "minion_hp": 26,
-   "cast_speed": 9
-  },
-  "flavor": "Linen strips pickled dark brown by centuries beneath acidic peat.",
-  "inspect": "Unwound from a remarkably preserved bog-corpse whose fingers still twitched whenever thunder rolled over Redmarsh.",
-  "act": 2
- },
- {
   "id": "uniq-carrion-talisman",
   "name": "Frog-Bone Locket",
   "base": "Bronze Locket",
@@ -417,21 +387,6 @@
   },
   "flavor": "Backed with cured shark-skin that refuses to stretch in wet sea-fog.",
   "inspect": "Taken from a mutinous crow's-nest marksman who could pick off a helmsman across eighty paces of pitching swell.",
-  "act": 3
- },
- {
-  "id": "uniq-cliff-talon-grips",
-  "name": "Wreck-Diver's Bracers",
-  "base": "Reinforced Vambraces",
-  "class": "archer",
-  "tier": 3,
-  "stats": {
-   "armor": 16,
-   "dmg": 9,
-   "dodge_pct": 14
-  },
-  "flavor": "Striped with brass strips salvaged from a sunken royal pay-frigate.",
-  "inspect": "Worn by cliff-scavengers who climbed wet basalt chimneys with quivers strapped tight against the gale.",
   "act": 3
  },
  {
@@ -612,21 +567,6 @@
   },
   "flavor": "Smoked-glass eye-lenses set into blackened, soot-proofed leather.",
   "inspect": "Allowed royal hunters to track fugitives through blinding ash-storms without shedding a single tear.",
-  "act": 4
- },
- {
-  "id": "uniq-cinder-stalker-gloves",
-  "name": "Ash-Runner Grips",
-  "base": "Shadowstrike Grips",
-  "class": "archer",
-  "tier": 4,
-  "stats": {
-   "dmg": 14,
-   "crit_pct": 16,
-   "dodge_pct": 18
-  },
-  "flavor": "Supple salamander-hide palms that never blister on hot iron rungs.",
-  "inspect": "Stolen from the royal armory by a disgraced scout who scaled the burning viaducts to smuggle out his family.",
   "act": 4
  },
  {

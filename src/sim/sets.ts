@@ -276,7 +276,7 @@ export const SET_PYROMANCER: ItemSetDef = {
 };
 
 // -----------------------------------------------------------------------------
-// 3. Rogue/Agile Set: Shadow-Stalker's Silent Walk (3 Pieces)
+// 3. Rogue/Agile Set: Shadow-Stalker's Silent Walk (2 Pieces)
 // -----------------------------------------------------------------------------
 export const SET_SHADOW_STALKER: ItemSetDef = {
   id: 'shadow_stalker',
@@ -332,41 +332,10 @@ export const SET_SHADOW_STALKER: ItemSetDef = {
       grow: 0,
       spell: -1,
     },
-    {
-      name: 'Grip of the Night-Hunter',
-      kind: Ik.Gear,
-      slot: Slot.Gloves,
-      tier: 3,
-      w: 1,
-      cls: CLS_BOTH,
-      need: 1, // Agility
-      needv: 10,
-      min: 2,
-      max: 4,
-      acc: 3,
-      cover: 4, // arms
-      def: 1,
-      abs: 1,
-      res: [0, 0, 0, 0, 10],
-      attr: [0, 1, 0, 0],
-      hp: 0,
-      mana: 0,
-      pow: 0,
-      heal: 0,
-      restore: 0,
-      grow: 0,
-      spell: -1,
-    },
   ],
   bonuses: [
     {
-      pieces: 2,
-      attr: [0, 2, 0, 0],
-      acc: 5,
-      hp: 15,
-    },
-    {
-      pieces: 3, // Full Set
+      pieces: 2, // Full Set
       attr: [0, 4, 0, 0],
       acc: 10,
       hp: 30,
@@ -378,7 +347,7 @@ export const SET_SHADOW_STALKER: ItemSetDef = {
 };
 
 // -----------------------------------------------------------------------------
-// 1. Early Levelling Set: Alder Vanguard's Regalia (4 Pieces - Shared Tier 1-2)
+// 1. Early Levelling Set: Alder Vanguard's Regalia (3 Pieces - Shared Tier 1-2)
 // -----------------------------------------------------------------------------
 // Highly accessible (low stat requirements equipable by Level 1 Warrior or Mage),
 // with an immediately impactful 2-piece power spike (+20 HP, +3 Acc, +2 Def)
@@ -439,31 +408,6 @@ export const SET_ALDER_VANGUARD: ItemSetDef = {
       sockets: 1,
     },
     {
-      name: "Alder Vanguard's Grips",
-      kind: Ik.Gear,
-      slot: Slot.Gloves,
-      tier: 1,
-      w: 1,
-      cls: CLS_BOTH,
-      need: 1, // Agility
-      needv: 4,
-      min: 1,
-      max: 1,
-      acc: 2,
-      cover: 4, // Arms
-      def: 1,
-      abs: 1,
-      res: [0, 0, 0, 0, 0],
-      attr: [0, 0, 0, 0],
-      hp: 0,
-      mana: 0,
-      pow: 0,
-      heal: 0,
-      restore: 0,
-      grow: 0,
-      spell: -1,
-    },
-    {
       name: "Alder Vanguard's Striders",
       kind: Ik.Gear,
       slot: Slot.Boots,
@@ -492,19 +436,13 @@ export const SET_ALDER_VANGUARD: ItemSetDef = {
   bonuses: [
     {
       pieces: 2,
-      hp: 20,
-      acc: 3,
-      def: 2,
-    },
-    {
-      pieces: 3,
       min: 2,
       max: 2,
       pow: 8,
       abs: 1,
     },
     {
-      pieces: 4, // Full Set
+      pieces: 3, // Full Set
       hp: 30,
       mana: 25,
       attr: [1, 1, 1, 1],
@@ -514,7 +452,7 @@ export const SET_ALDER_VANGUARD: ItemSetDef = {
 };
 
 // -----------------------------------------------------------------------------
-// 2. Mid Warrior Set: Redmarsh Reaver's Armament (4 Pieces - Offensive Warlord)
+// 2. Mid Warrior Set: Redmarsh Reaver's Armament (3 Pieces - Offensive Warlord)
 // -----------------------------------------------------------------------------
 // Complements the existing defensive tank set (Iron Warden's Bastion).
 // Focused on high blow damage, accuracy, and aggressive momentum for Act 2-3.
@@ -599,49 +537,17 @@ export const SET_REDMARSH_REAVER: ItemSetDef = {
       spell: -1,
       sockets: 2,
     },
-    {
-      name: "Redmarsh Reaver's Claws",
-      kind: Ik.Gear,
-      slot: Slot.Gloves,
-      tier: 3,
-      w: 4,
-      cls: CLS_WARRIOR,
-      need: 0, // Body
-      needv: 10,
-      min: 2,
-      max: 3,
-      acc: 2,
-      cover: 4, // Arms
-      def: 1,
-      abs: 3,
-      res: [0, 0, 0, 0, 0],
-      attr: [0, 1, 0, 0], // Agility +1
-      hp: 0,
-      mana: 0,
-      pow: 0,
-      heal: 0,
-      restore: 0,
-      grow: 0,
-      spell: -1,
-    },
   ],
   bonuses: [
     {
       pieces: 2,
-      min: 4,
-      max: 5,
-      acc: 4,
-      hp: 25,
-    },
-    {
-      pieces: 3,
       min: 6,
       max: 8,
       attr: [2, 1, 0, 0],
       abs: 2,
     },
     {
-      pieces: 4, // Full Set
+      pieces: 3, // Full Set
       min: 8,
       max: 12,
       acc: 6,
@@ -790,14 +696,14 @@ export const SET_BOREAL_FROSTWEAVER: ItemSetDef = {
 };
 
 // -----------------------------------------------------------------------------
-// 4. Endgame Warrior Set: Crown-Forged Juggernaut (5 Pieces - Tier 5 Melee Colossus)
+// 4. Endgame Warrior Set: Crown-Forged Juggernaut (4 Pieces - Tier 5 Melee Colossus)
 // -----------------------------------------------------------------------------
 // High Body requirements (16-18) reflect legendary tier 5 status.
 // Deliberate partial combos:
-// - 2-piece (Gloves + Boots) provides an irresistible melee foundation (+8 Acc, +2 Body, +2 Agi, +3 Def, +35 HP).
-// - 3-piece (adding Helm or Full Plate) adds crushing blow damage (+6-10 dmg, +3 Abs, +15% all res)
+// - 2-piece provides a crushing melee foundation (+6-10 dmg, +3 Abs, +15% all res).
+// - 3-piece adds +60 HP, +8-12 dmg, +4 Abs and +4 Def
 //   while leaving the weapon and shield slots open for specialized single-hand unique setups.
-// - 5-piece transforms the warrior into an unstoppable juggernaut (+100 HP, +14-20 dmg, +6 Abs, +25% all res).
+// - 4-piece transforms the warrior into an unstoppable juggernaut (+100 HP, +14-20 dmg, +6 Abs, +25% all res).
 export const SET_CROWN_FORGED: ItemSetDef = {
   id: 'crown_forged',
   name: "Crown-Forged Juggernaut",
@@ -905,49 +811,17 @@ export const SET_CROWN_FORGED: ItemSetDef = {
       grow: 0,
       spell: -1,
     },
-    {
-      name: "Crown-Forged Gauntlets",
-      kind: Ik.Gear,
-      slot: Slot.Gloves,
-      tier: 5,
-      w: 5,
-      cls: CLS_WARRIOR,
-      need: 0, // Body
-      needv: 16,
-      min: 3,
-      max: 5,
-      acc: 4,
-      cover: 4, // Arms
-      def: 2,
-      abs: 5,
-      res: [0, 0, 0, 0, 0],
-      attr: [1, 1, 0, 0], // Body +1, Agility +1
-      hp: 0,
-      mana: 0,
-      pow: 0,
-      heal: 0,
-      restore: 0,
-      grow: 0,
-      spell: -1,
-    },
   ],
   bonuses: [
     {
       pieces: 2,
-      acc: 8,
-      attr: [2, 2, 0, 0],
-      def: 3,
-      hp: 35,
-    },
-    {
-      pieces: 3,
       min: 6,
       max: 10,
       abs: 3,
       res: [15, 15, 15, 15, 15],
     },
     {
-      pieces: 4,
+      pieces: 3,
       hp: 60,
       min: 8,
       max: 12,
@@ -955,7 +829,7 @@ export const SET_CROWN_FORGED: ItemSetDef = {
       def: 4,
     },
     {
-      pieces: 5, // Full Set
+      pieces: 4, // Full Set
       hp: 100,
       min: 14,
       max: 20,
@@ -967,14 +841,14 @@ export const SET_CROWN_FORGED: ItemSetDef = {
 };
 
 // -----------------------------------------------------------------------------
-// 5. Endgame Mage Set: Astral Sovereign's Regalia (5 Pieces - Tier 5 Archmage)
+// 5. Endgame Mage Set: Astral Sovereign's Regalia (4 Pieces - Tier 5 Archmage)
 // -----------------------------------------------------------------------------
-// Slots: Weapon, Helm, Armor, Amulet, Gloves.
+// Slots: Weapon, Helm, Armor, Amulet.
 // Deliberate partial combos:
-// - The famous 3-piece combo (Amulet + Gloves + Robes/Diadem) provides immense spell power (+37% combined),
-//   all-resistance (+30% all), and +100 Max Mana, while keeping the Weapon slot open for specialized
-//   elemental staves (like Thorn Archon Staff) or unique wands and rings/boots.
-// - Full 5-piece unlocks absolute cosmic mastery (+185%+ total Spell Power, +350+ Mana, maxed 80% res).
+// - The famous 3-piece combo (Amulet + Robes/Diadem + Spire) provides immense spell power (+37% combined),
+//   all-resistance (+30% all), and +100 Max Mana, while keeping a ring/boots slot open for
+//   elemental staves (like Thorn Archon Staff) or unique wands.
+// - Full 4-piece unlocks absolute cosmic mastery (+185%+ total Spell Power, +350+ Mana, maxed 80% res).
 export const SET_ASTRAL_SOVEREIGN: ItemSetDef = {
   id: 'astral_sovereign',
   name: "Astral Sovereign's Regalia",
@@ -1082,48 +956,17 @@ export const SET_ASTRAL_SOVEREIGN: ItemSetDef = {
       grow: 0,
       spell: -1,
     },
-    {
-      name: "Astral Sovereign's Handwraps",
-      kind: Ik.Gear,
-      slot: Slot.Gloves,
-      tier: 5,
-      w: 1,
-      cls: CLS_MAGE,
-      need: 2, // Mind
-      needv: 15,
-      min: 0,
-      max: 0,
-      acc: 0,
-      cover: 4, // Arms
-      def: 1,
-      abs: 2,
-      res: [0, 0, 0, 0, 15], // Astral res +15%
-      attr: [0, 0, 1, 1], // Mind +1, Spirit +1
-      hp: 0,
-      mana: 30,
-      pow: 16,
-      heal: 0,
-      restore: 0,
-      grow: 0,
-      spell: -1,
-    },
   ],
   bonuses: [
     {
-      pieces: 2,
-      mana: 40,
-      pow: 15,
-      res: [10, 10, 10, 10, 10],
-    },
-    {
-      pieces: 3, // The Famous 3-Piece Tal's Combo
+      pieces: 2, // The Famous 3-Piece Tal's Combo
       pow: 22,
       mana: 60,
       res: [20, 20, 20, 20, 20],
       attr: [0, 0, 3, 2],
     },
     {
-      pieces: 4,
+      pieces: 3,
       hp: 40,
       mana: 80,
       def: 3,
@@ -1131,7 +974,7 @@ export const SET_ASTRAL_SOVEREIGN: ItemSetDef = {
       pow: 15,
     },
     {
-      pieces: 5, // Full Set
+      pieces: 4, // Full Set
       pow: 35,
       mana: 120,
       hp: 60,
@@ -1284,7 +1127,7 @@ function buildJsonSet(raw: RawJsonSetDef): ItemSetDef {
   };
 }
 
-/** 20 JSON Item Sets from `public/data/content/item-sets*.json` (80 pieces). */
+/** 20 JSON Item Sets from `public/data/content/item-sets*.json` (74 pieces). */
 export const JSON_SETS: readonly ItemSetDef[] = [
   ...(sets1 as readonly RawJsonSetDef[]),
   ...(sets2 as readonly RawJsonSetDef[]),

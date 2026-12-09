@@ -264,30 +264,6 @@
   "sell": 138
  },
  {
-  "item_id": "leather-gloves",
-  "tier": 1,
-  "buy": 63,
-  "sell": 18
- },
- {
-  "item_id": "iron-gauntlets",
-  "tier": 2,
-  "buy": 190,
-  "sell": 55
- },
- {
-  "item_id": "steel-gauntlets",
-  "tier": 3,
-  "buy": 482,
-  "sell": 140
- },
- {
-  "item_id": "silk-gloves",
-  "tier": 2,
-  "buy": 188,
-  "sell": 55
- },
- {
   "item_id": "mithril-gale-buckler",
   "tier": 3,
   "buy": 475,
@@ -646,48 +622,6 @@
   "tier": 5,
   "buy": 2610,
   "sell": 757
- },
- {
-  "item_id": "titan-war-gauntlets",
-  "tier": 5,
-  "buy": 2610,
-  "sell": 757
- },
- {
-  "item_id": "studded-bracers",
-  "tier": 2,
-  "buy": 186,
-  "sell": 54
- },
- {
-  "item_id": "reinforced-vambraces",
-  "tier": 3,
-  "buy": 475,
-  "sell": 138
- },
- {
-  "item_id": "shadowstrike-grips",
-  "tier": 4,
-  "buy": 1145,
-  "sell": 332
- },
- {
-  "item_id": "novice-wraps",
-  "tier": 1,
-  "buy": 64,
-  "sell": 19
- },
- {
-  "item_id": "velvet-channelers",
-  "tier": 3,
-  "buy": 478,
-  "sell": 139
- },
- {
-  "item_id": "archon-handwraps",
-  "tier": 5,
-  "buy": 2600,
-  "sell": 754
  },
  {
   "item_id": "copper-band",

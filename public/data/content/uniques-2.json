@@ -180,36 +180,6 @@
   "act": 4
  },
  {
-  "id": "uniq-string-slap-bracer",
-  "name": "Bowyers' Horn Bracer",
-  "base": "Studded Bracers",
-  "class": "archer",
-  "tier": 2,
-  "stats": {
-   "armor": 12,
-   "accuracy": 10,
-   "atk_speed_pct": 8
-  },
-  "flavor": "Grooved ox-horn guard polished smooth by bowstrings.",
-  "inspect": "Prevents string-slap during rapid volleys in freezing Border Fords sleet.",
-  "act": 2
- },
- {
-  "id": "uniq-night-blade-grips",
-  "name": "Vane's Whisper Grips",
-  "base": "Shadowstrike Grips",
-  "class": "archer",
-  "tier": 4,
-  "stats": {
-   "armor": 34,
-   "crit_pct": 10,
-   "crit_dmg_pct": 20
-  },
-  "flavor": "Pitch-dark kidskin with lead-weighted knuckles.",
-  "inspect": "Issued to Baron Vane's night-scouts for scaling wet stone walls without a sound.",
-  "act": 4
- },
- {
   "id": "uniq-glass-eye-mask",
   "name": "Assayer's Sight-Mask",
   "base": "Shadow Mask",
@@ -703,20 +673,5 @@
   "flavor": "Interlocking silver crescents cradling a cold diamond.",
   "inspect": "Settles icy clarity behind the eyes even when ash-storms blot out the sky.",
   "act": 4
- },
- {
-  "id": "uniq-galvanic-channelers",
-  "name": "Insulated Assay Gloves",
-  "base": "Velvet Channelers",
-  "class": "mage",
-  "tier": 3,
-  "stats": {
-   "armor": 24,
-   "cast_speed_pct": 12,
-   "mana": 30
-  },
-  "flavor": "Crimson gloves stitched with grounded brass eyelets.",
-  "inspect": "Keeps finger-joints from blistering when venting high-voltage arcs at close quarters.",
-  "act": 3
  }
 ]

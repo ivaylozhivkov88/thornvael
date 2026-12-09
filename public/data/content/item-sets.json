@@ -42,18 +42,13 @@
     "base": "Gothic Full Plate"
    },
    {
-    "name": "Anvilmaw Riveted Gauntlets",
-    "base": "Titan War Gauntlets"
-   },
-   {
     "name": "Basalt-Splitter Greaves",
     "base": "Juggernaut War Greaves"
    }
   ],
   "bonuses": {
-   "2": "+18 Melee Damage and +8 Armor Penetration",
-   "3": "+30% Fire Resistance and +80 Max HP",
-   "4": "Melee criticals sunder 6 Armor and trigger a shockwave"
+   "2": "+30% Fire Resistance and +80 Max HP",
+   "3": "Melee criticals sunder 6 Armor and trigger a shockwave"
   },
   "lore": "Hammered over open volcanic cracks in Ironcamp by Forgemaster Vok for the vanguard tasked with cracking the Gauntlet of Iron."
  },
@@ -102,16 +97,11 @@
    {
     "name": "Signal-Spotter Shadow Mask",
     "base": "Shadow Mask"
-   },
-   {
-    "name": "Seawall Grip Bracers",
-    "base": "Shadowstrike Grips"
    }
   ],
   "bonuses": {
-   "2": "+15% Armor Penetration and +12 Accuracy",
-   "3": "+20% Ranged Attack Speed and +20% Cold Resistance",
-   "4": "Every third bolt pierces in a line for 140% weapon damage"
+   "2": "+20% Ranged Attack Speed and +20% Cold Resistance",
+   "3": "Every third bolt pierces in a line for 140% weapon damage"
   },
   "lore": "Tailored for Gate Warden Lyra's coastal pickets who held Oakhaven's sea-walls against armored privateers with windlass bolts and roof-slates."
  },
@@ -131,16 +121,11 @@
    {
     "name": "Grounded Slate-Wool Robe",
     "base": "Mage Robe"
-   },
-   {
-    "name": "Insulated Brass-Eyelet Gloves",
-    "base": "Velvet Channelers"
    }
   ],
   "bonuses": {
-   "2": "+45 Max Mana and +1.8 Mana Regen/s",
-   "3": "+20% Fire and Lightning Spell Damage",
-   "4": "Casting a fire spell empowers your next lightning spell by +35%"
+   "2": "+20% Fire and Lightning Spell Damage",
+   "3": "Casting a fire spell empowers your next lightning spell by +35%"
   },
   "lore": "Assembled by expelled mint-assayers who proved that imperial state liturgy was merely poorly documented thermal engineering."
  },

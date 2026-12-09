@@ -45,7 +45,7 @@ const giveAndEquip = (sim: Sim, name: string): void => {
 describe('Item Sets System definitions and lookups', () => {
   it('registers all 8 complete item sets with piece items', () => {
     expect(ALL_SETS).toHaveLength(8);
-    expect(ALL_SET_ITEMS).toHaveLength(32);
+    expect(ALL_SET_ITEMS).toHaveLength(27);
 
     for (const piece of ALL_SET_ITEMS) {
       expect(isSetItem(piece.name)).toBe(true);
@@ -254,8 +254,8 @@ describe("Mage Set: Pyromancer's Ember-Veil (3 pieces)", () => {
   });
 });
 
-describe("Rogue/Both Set: Shadow-Stalker's Silent Walk (3 pieces)", () => {
-  it('activates agility, accuracy, damage and hybrid stats', () => {
+describe("Rogue/Both Set: Shadow-Stalker's Silent Walk (2 pieces)", () => {
+  it('activates the full-set agility, accuracy, damage and hybrid stats with just two pieces', () => {
     const sim = createTestWorld(Cls.Warrior);
     const hero = sim.hero!;
     hero.attr[1] = 18; // Agility
@@ -268,16 +268,12 @@ describe("Rogue/Both Set: Shadow-Stalker's Silent Walk (3 pieces)", () => {
 
     giveAndEquip(sim, 'Boots of the Mist-Strider');
     const p2 = derive(hero);
-    // Boots base acc 2 + set bonus acc 5 + Agility set bonus +2 (which gives +1 acc from agility >> 1)
-    expect(p2.acc).toBeGreaterThanOrEqual(p1.acc + 7);
-    expect(p2.hpMax).toBeGreaterThan(p1.hpMax + 15); // +10 item hp + 15 set bonus hp
-
-    giveAndEquip(sim, 'Grip of the Night-Hunter');
-    const p3 = derive(hero);
-    // Full set adds: min +5, max +5, acc +10, hp +30, attr [0,4,0,0]
-    expect(p3.min).toBeGreaterThanOrEqual(p2.min + 5);
-    expect(p3.max).toBeGreaterThanOrEqual(p2.max + 5);
-    expect(totals(hero)[1]).toBe(hero.attr[1] + 1 + 1 + 1 + 2 + 4); // 3 items + 2-pc bonus + 3-pc bonus
+    // Cowl acc 4 + Boots acc 2 + full-set acc 10, plus +6 Agility (two items, +4 from the set) -> +3 accuracy.
+    expect(p2.acc).toBe(bare.acc + 4 + 2 + 10 + 3);
+    expect(p2.hpMax).toBe(bare.hpMax + 15 + 10 + 30); // item hp + full-set hp
+    expect(p2.min).toBe(bare.min + 5); // full-set +5 min damage
+    expect(p2.max).toBe(bare.max + 5); // full-set +5 max damage
+    expect(totals(hero)[1]).toBe(hero.attr[1] + 1 + 1 + 4); // cowl + boots + full-set agility
   });
 });
 

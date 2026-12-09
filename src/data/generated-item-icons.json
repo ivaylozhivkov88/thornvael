@@ -2,18 +2,14 @@
   "byName": {
     "alder-plank-kite-shield": "tvitem-alder-plank-kite-shield.png",
     "alder-vanguards-brigandine": "tvitem-alder-vanguards-brigandine.png",
-    "alder-vanguards-grips": "tvitem-alder-vanguards-grips.png",
     "alder-vanguards-sallet": "tvitem-alder-vanguards-sallet.png",
     "alder-vanguards-striders": "tvitem-alder-vanguards-striders.png",
-    "anvilmaw-riveted-gauntlets": "tvitem-anvilmaw-riveted-gauntlets.png",
     "astral-sovereigns-diadem": "tvitem-astral-sovereigns-diadem.png",
     "astral-sovereigns-eye": "tvitem-astral-sovereigns-eye.png",
-    "astral-sovereigns-handwraps": "tvitem-astral-sovereigns-handwraps.png",
     "astral-sovereigns-robes": "tvitem-astral-sovereigns-robes.png",
     "astral-sovereigns-spire": "tvitem-astral-sovereigns-spire.png",
     "basalt-splitter-greaves": "tvitem-basalt-splitter-greaves.png",
     "bog-tanned-leather-jerkin": "tvitem-bog-tanned-leather-jerkin.png",
-    "bog-tannin-linen-wraps": "tvitem-bog-tannin-linen-wraps.png",
     "boots-of-the-mist-strider": "tvitem-boots-of-the-mist-strider.png",
     "border-picket-broadsword": "tvitem-border-picket-broadsword.png",
     "boreal-frost-weavers-band": "tvitem-boreal-frost-weavers-band.png",
@@ -23,7 +19,6 @@
     "constellation-loomed-robe": "tvitem-constellation-loomed-robe.png",
     "copper-threaded-scholar-hat": "tvitem-copper-threaded-scholar-hat.png",
     "crown-forged-full-plate": "tvitem-crown-forged-full-plate.png",
-    "crown-forged-gauntlets": "tvitem-crown-forged-gauntlets.png",
     "crown-forged-great-helm": "tvitem-crown-forged-great-helm.png",
     "crown-forged-greatmaul": "tvitem-crown-forged-greatmaul.png",
     "crown-forged-greaves": "tvitem-crown-forged-greaves.png",
@@ -34,10 +29,8 @@
     "fissure-tempered-plate": "tvitem-fissure-tempered-plate.png",
     "foundry-quenched-flamberge": "tvitem-foundry-quenched-flamberge.png",
     "galvanic-assaying-staff": "tvitem-galvanic-assaying-staff.png",
-    "grip-of-the-night-hunter": "tvitem-grip-of-the-night-hunter.png",
     "grounded-slate-wool-robe": "tvitem-grounded-slate-wool-robe.png",
     "heart-of-cinders": "tvitem-heart-of-cinders.png",
-    "insulated-brass-eyelet-gloves": "tvitem-insulated-brass-eyelet-gloves.png",
     "iron-wardens-greaves": "tvitem-iron-wardens-greaves.png",
     "iron-wardens-hauberk": "tvitem-iron-wardens-hauberk.png",
     "iron-wardens-tower": "tvitem-iron-wardens-tower.png",
@@ -47,7 +40,6 @@
     "muster-roll-ring-mail": "tvitem-muster-roll-ring-mail.png",
     "peat-stained-stalker-cowl": "tvitem-peat-stained-stalker-cowl.png",
     "pre-schism-leyline-wand": "tvitem-pre-schism-leyline-wand.png",
-    "redmarsh-reavers-claws": "tvitem-redmarsh-reavers-claws.png",
     "redmarsh-reavers-cleaver": "tvitem-redmarsh-reavers-cleaver.png",
     "redmarsh-reavers-hauberk": "tvitem-redmarsh-reavers-hauberk.png",
     "redmarsh-reavers-visage": "tvitem-redmarsh-reavers-visage.png",
@@ -76,14 +68,6 @@
       "tvitem-redmarsh-reavers-hauberk.png",
       "tvitem-salt-cured-brigandine-coat.png"
     ],
-    "gloves": [
-      "tvitem-alder-vanguards-grips.png",
-      "tvitem-anvilmaw-riveted-gauntlets.png",
-      "tvitem-astral-sovereigns-handwraps.png",
-      "tvitem-bog-tannin-linen-wraps.png",
-      "tvitem-crown-forged-gauntlets.png",
-      "tvitem-insulated-brass-eyelet-gloves.png"
-    ],
     "helm": [
       "tvitem-alder-vanguards-sallet.png",
       "tvitem-astral-sovereigns-diadem.png",
@@ -100,7 +84,6 @@
     "crown": [
       "tvitem-astral-sovereigns-diadem.png",
       "tvitem-crown-forged-full-plate.png",
-      "tvitem-crown-forged-gauntlets.png",
       "tvitem-crown-forged-great-helm.png",
       "tvitem-crown-forged-greatmaul.png",
       "tvitem-crown-forged-greaves.png",
@@ -109,8 +92,7 @@
     "amulet": [
       "tvitem-astral-sovereigns-eye.png",
       "tvitem-ember-weavers-focus.png",
-      "tvitem-heart-of-cinders.png",
-      "tvitem-grip-of-the-night-hunter.png"
+      "tvitem-heart-of-cinders.png"
     ],
     "robe": [
       "tvitem-astral-sovereigns-robes.png",

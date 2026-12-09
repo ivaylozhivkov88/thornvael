@@ -72,6 +72,23 @@ describe('saves', () => {
     expect(b.sim.town.offers.length).toBe(1);
   });
 
+  it('a version 7 save remaps item ids and discards glove items', () => {
+    const a = start('market', 6);
+    a.sim.hero!.eq[0] = 76; // v7 Leather Gloves
+    a.sim.hero!.eq[2] = 15; // v7 Iron Helm (unchanged id)
+    a.sim.hero!.inv = [
+      { item: 76, n: 2 }, // gloves -> dropped
+      { item: 80, n: 1 }, // v7 Mithril Gale Buckler -> 76
+    ];
+    const s = save(a, 'market', 6);
+    s.saveVersion = 7;
+    const m = migrateSave(decodeSave(encodeSave(s)));
+    expect(m.saveVersion).toBe(SAVE_VERSION);
+    expect(m.state.snap.hero!.eq[0]).toBe(-1);
+    expect(m.state.snap.hero!.eq[2]).toBe(15);
+    expect(m.state.snap.hero!.inv).toEqual([{ item: 76, n: 1 }]);
+  });
+
   it('junk, newer and damaged files are refused with a readable reason', () => {
     expect(() => decodeSave('not json')).toThrow(/not a save/);
     expect(() => decodeSave('{"format":"other"}')).toThrow(/not a save/);

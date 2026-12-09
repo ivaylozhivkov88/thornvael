@@ -379,26 +379,6 @@
   "flavor": "Reading the first line slows your breathing; reading the last empties your purse.",
   "inspect": "Copied in calm, even script by Lantern Passage hermits. Quiets battlefield clamor so spent focus pools back swiftly."
  },
- "Leather Gloves": {
-  "name": "Leather Gloves",
-  "flavor": "Stiffened around the knuckles from gripping wet reins and tarnished hilts.",
-  "inspect": "Tanned pigskin stitched with waxed linen. Keeps blisters off palms during forced marches through the Border Fords."
- },
- "Iron Gauntlets": {
-  "name": "Iron Gauntlets",
-  "flavor": "Articulated finger-plates rattle softly against wooden spear-shafts.",
-  "inspect": "Riveted over dense buckskin mittens by Thornwick smiths. Turns a backhand punch into a solid blow with metal knuckles."
- },
- "Steel Gauntlets": {
-  "name": "Steel Gauntlets",
-  "flavor": "Fluted cuffs bear notch-marks where a mercenary counted his winter contracts.",
-  "inspect": "Fitted closely enough to draw a bowstring yet sturdy enough to parry a dagger. Oiled weekly to keep sea-spray from seizing the rivets."
- },
- "Silk Gloves": {
-  "name": "Silk Gloves",
-  "flavor": "Dyed plum with lunate-thread cuffs that never catch on scroll ribbons.",
-  "inspect": "Woven in Oakhaven for channelers whose fingers blister from raw aether. The fabric stays cool even when sparks dance across the palms."
- },
  "Mithril Gale Buckler": {
   "name": "Mithril Gale Buckler",
   "flavor": "Featherweight as a tin platter yet rings like an anvil when struck square.",
@@ -738,41 +718,6 @@
   "name": "Astral Walkers",
   "flavor": "Midnight-blue boots stitched with sterling thread that leaves faint footprints.",
   "inspect": "Crafted for tower magisters crossing treacherous planar thresholds. Stones and roots seem to shift out of the wearer's path."
- },
- "Titan War Gauntlets": {
-  "name": "Titan War Gauntlets",
-  "flavor": "Oversized articulated gauntlets scarred from catching falling portcullises.",
-  "inspect": "Forged from dense meteoric alloy for champions of Ironcamp. A lone backhand can cave in a breastplate."
- },
- "Studded Bracers": {
-  "name": "Studded Bracers",
-  "flavor": "Forearm guards capped with brass strips.",
-  "inspect": "Strapped over sleeves by archers and skirmishers alike. Deflects glancing cuts and keeps bowstrings from bruising wrists."
- },
- "Reinforced Vambraces": {
-  "name": "Reinforced Vambraces",
-  "flavor": "Spring-metal splints riveted over simmered hide.",
-  "inspect": "Issued to Oakhaven pikemen tired of losing forearms in close press. Nimble enough not to slow a thrust."
- },
- "Shadowstrike Grips": {
-  "name": "Shadowstrike Grips",
-  "flavor": "Supple pitch-dark kidskin gloves with lead-weighted knuckles.",
-  "inspect": "Favored by Ember Court assassins scaling drenched castle walls. Fingers keep full sensitivity while palms bite snug onto stone."
- },
- "Novice Wraps": {
-  "name": "Novice Wraps",
-  "flavor": "Inked linen strips wound tightly around knuckles and wrists.",
-  "inspect": "Used by apprentices practicing fire-cantrips before they learn control. Prevents minor burns from blistering the palms."
- },
- "Velvet Channelers": {
-  "name": "Velvet Channelers",
-  "flavor": "Fingerless crimson gloves embroidered with conduits.",
-  "inspect": "Tailored for battle-casters who need bare fingertips for somatic signs. Draws ambient magic smoothly up the forearms."
- },
- "Archon Handwraps": {
-  "name": "Archon Handwraps",
-  "flavor": "Gold-threaded silk bandages that never fray or stain with soot.",
-  "inspect": "Relic bindings carried by the warden of the Celestial Spire. Spells leap from the fingertips with terrifying speed."
  },
  "Copper Band": {
   "name": "Copper Band",

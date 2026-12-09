@@ -433,17 +433,18 @@ describe('Phase 4: The Holy Grail & Imperial Reliquary System', () => {
       const tomeI = catalog.filter((c) => c.tome === 'uniques');
       const tomeII = catalog.filter((c) => c.tome === 'sets');
 
-      // 136 JSON + 48 built-in (2 are Act I boss uniques); A-13 added the granary tithe-seal.
-      expect(tomeI.length).toBe(184);
-      expect(ALL_UNIQUE_ARTIFACTS.length).toBe(184);
+      // 124 JSON + 48 built-in (2 are Act I boss uniques); A-13 added the granary tithe-seal;
+      // the glove removal dropped 12 unique glove artifacts.
+      expect(tomeI.length).toBe(172);
+      expect(ALL_UNIQUE_ARTIFACTS.length).toBe(172);
 
       const uniqueNames = new Set(ALL_UNIQUE_ARTIFACTS.map((u) => u.name.toLowerCase()));
       for (const entry of tomeI) {
         expect(uniqueNames.has(entry.name.toLowerCase()), `Missing unique in sim pool: ${entry.name}`).toBe(true);
       }
 
-      expect(tomeII.length).toBe(112); // 28 sets * 4 avg = 112 pieces
-      expect(COMBINED_SET_ITEMS.length).toBe(112);
+      expect(tomeII.length).toBe(101); // 28 sets, 101 pieces after the glove removal
+      expect(COMBINED_SET_ITEMS.length).toBe(101);
 
       const setPieceNames = new Set(COMBINED_SET_ITEMS.map((p) => p.name.toLowerCase()));
       for (const entry of tomeII) {

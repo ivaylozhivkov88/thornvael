@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Ik, ITEMS, Slot } from '../src/sim/items';
+import { Ik, ITEMS } from '../src/sim/items';
 import { SPELLS } from '../src/sim/spelldata';
 import { classifyItemIcon, type ItemIconCategory } from '../src/townicons';
 
@@ -7,35 +7,33 @@ describe('original town item illustrations', () => {
   it('classifies every shipped item without a document or name matching', () => {
     expect(typeof document).toBe('undefined');
     const expected: ItemIconCategory[] = [
-      'sword', 'sword', 'sword', 'sword', 'sword', 'staff', 'staff', 'staff', 'staff', 'staff', 'shield', 'shield',
-      'shield', 'shield', 'helm', 'helm', 'helm', 'hat', 'hat', 'armor', 'armor', 'armor', 'robe', 'robe',
-      'robe', 'boots', 'boots', 'boots', 'boots', 'ring', 'ring', 'ring', 'ring', 'ring', 'ring', 'ring',
-      'ring', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'healing', 'healing', 'mana', 'mana',
-      'elixir', 'elixir', 'elixir', 'elixir', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'tome', 'scroll', 'scroll',
-      'tome', 'scroll', 'tome', 'scroll', 'scroll', 'scroll', 'scroll', 'tome', 'scroll', 'scroll', 'tome', 'scroll',
-      'scroll', 'tome', 'scroll', 'scroll', 'gloves', 'gloves', 'gloves', 'gloves', 'shield', 'sword', 'armor', 'tome',
-      'scroll', 'tome', 'tome', 'scroll', 'scroll', 'scroll', 'tome', 'axe', 'axe', 'axe', 'axe', 'sword',
-      'sword', 'mace', 'mace', 'mace', 'mace', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword',
-      'sword', 'sword', 'sword', 'wand', 'wand', 'wand', 'wand', 'wand', 'bow', 'bow', 'bow', 'sword',
-      'bow', 'shield', 'shield', 'shield', 'shield', 'shield', 'shield', 'shield', 'helm', 'helm', 'crown', 'hat',
-      'crown', 'helm', 'helm', 'armor', 'armor', 'armor', 'armor', 'armor', 'robe', 'robe', 'boots', 'boots',
-      'boots', 'boots', 'boots', 'boots', 'gloves', 'gloves', 'gloves', 'gloves', 'gloves', 'gloves', 'gloves', 'ring',
-      'ring', 'ring', 'ring', 'ring', 'ring', 'ring', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet',
-      'amulet', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll',
-      'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'helm', 'shield', 'armor', 'boots', 'staff',
-      'robe', 'amulet', 'helm', 'boots', 'gloves', 'helm', 'armor', 'gloves', 'boots', 'sword', 'helm', 'armor',
-      'gloves', 'wand', 'crown', 'robe', 'ring', 'mace', 'crown', 'armor', 'boots', 'gloves', 'staff', 'crown',
-      'robe', 'amulet', 'gloves', 'helm', 'shield', 'ring', 'sword', 'gloves', 'sword', 'helm', 'robe', 'boots',
-      'staff', 'staff', 'amulet', 'crown', 'sword', 'mace', 'shield', 'boots', 'armor', 'sword', 'staff', 'helm',
-      'ring', 'shield', 'armor', 'gloves', 'shield', 'sword', 'amulet', 'helm', 'shield', 'boots', 'ring', 'crown',
-      'robe', 'gloves', 'amulet', 'amulet', 'armor', 'gloves', 'mace', 'armor', 'gloves', 'amulet', 'staff', 'ring',
-      'boots', 'boots', 'ring',
+      'sword', 'sword', 'sword', 'sword', 'sword', 'staff', 'staff', 'staff', 'staff', 'staff', 'shield', 'shield', 
+      'shield', 'shield', 'helm', 'helm', 'helm', 'hat', 'hat', 'armor', 'armor', 'armor', 'robe', 'robe', 
+      'robe', 'boots', 'boots', 'boots', 'boots', 'ring', 'ring', 'ring', 'ring', 'ring', 'ring', 'ring', 
+      'ring', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 'healing', 'healing', 'mana', 'mana', 
+      'elixir', 'elixir', 'elixir', 'elixir', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'tome', 'scroll', 'scroll', 
+      'tome', 'scroll', 'tome', 'scroll', 'scroll', 'scroll', 'scroll', 'tome', 'scroll', 'scroll', 'tome', 'scroll', 
+      'scroll', 'tome', 'scroll', 'scroll', 'shield', 'sword', 'armor', 'tome', 'scroll', 'tome', 'tome', 'scroll', 
+      'scroll', 'scroll', 'tome', 'axe', 'axe', 'axe', 'axe', 'sword', 'sword', 'mace', 'mace', 'mace', 
+      'mace', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword', 'sword', 'wand', 
+      'wand', 'wand', 'wand', 'wand', 'bow', 'bow', 'bow', 'sword', 'bow', 'shield', 'shield', 'shield', 
+      'shield', 'shield', 'shield', 'shield', 'helm', 'helm', 'crown', 'hat', 'crown', 'helm', 'helm', 'armor', 
+      'armor', 'armor', 'armor', 'armor', 'robe', 'robe', 'boots', 'boots', 'boots', 'boots', 'boots', 'boots', 
+      'ring', 'ring', 'ring', 'ring', 'ring', 'ring', 'ring', 'amulet', 'amulet', 'amulet', 'amulet', 'amulet', 
+      'amulet', 'amulet', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 
+      'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'scroll', 'helm', 'shield', 'armor', 'boots', 
+      'staff', 'robe', 'amulet', 'helm', 'boots', 'helm', 'armor', 'boots', 'sword', 'helm', 'armor', 'wand', 
+      'crown', 'robe', 'ring', 'mace', 'crown', 'armor', 'boots', 'staff', 'crown', 'robe', 'amulet', 'helm', 
+      'shield', 'ring', 'sword', 'sword', 'helm', 'robe', 'boots', 'staff', 'staff', 'amulet', 'crown', 'sword', 
+      'mace', 'shield', 'boots', 'armor', 'sword', 'staff', 'helm', 'ring', 'shield', 'armor', 'shield', 'sword', 
+      'amulet', 'helm', 'shield', 'boots', 'ring', 'crown', 'robe', 'amulet', 'amulet', 'armor', 'mace', 'armor', 
+      'amulet', 'staff', 'ring', 'boots', 'boots', 'ring',
     ];
     expect(ITEMS).toHaveLength(expected.length);
     ITEMS.forEach((item, id) => {
       expect(classifyItemIcon(id), `${id}: ${item.name}`).toMatchObject({ category: expected[id], tier: item.tier });
     });
-    expect(new Set(expected).size).toBe(21);
+    expect(new Set(expected).size).toBe(20);
   });
 
   it('routes rare material gear through the existing original icon variants', () => {
@@ -59,8 +57,8 @@ describe('original town item illustrations', () => {
       expect(classifyItemIcon(id as number)).toEqual({ category: 'empty', tier: 0, tone: 'neutral' });
     }
     expect(classifyItemIcon(0).category).toBe('sword');
-    const silkGloves = ITEMS.findIndex((item) => item.name === 'Silk Gloves');
-    expect(classifyItemIcon(silkGloves).category).toBe('gloves');
+    const ironBoots = ITEMS.findIndex((item) => item.name === 'Iron Boots');
+    expect(classifyItemIcon(ironBoots).category).toBe('boots');
     expect(classifyItemIcon(ITEMS.length - 1).category).not.toBe('empty');
   });
 
@@ -107,7 +105,6 @@ describe('original town item illustrations', () => {
       const first = classifyItemIcon(id);
       expect(classifyItemIcon(id)).toEqual(first);
       expect(item).toEqual(before);
-      if (item.kind === Ik.Gear && item.slot === Slot.Gloves) expect(first.category).toBe('gloves');
     });
   });
 
@@ -123,15 +120,12 @@ describe('original town item illustrations', () => {
       'Heart of Cinders': 'amulet',
       "Shadow-Stalker's Cowl": 'helm',
       'Boots of the Mist-Strider': 'boots',
-      'Grip of the Night-Hunter': 'gloves',
       "Alder Vanguard's Sallet": 'helm',
       "Alder Vanguard's Brigandine": 'armor',
-      "Alder Vanguard's Grips": 'gloves',
       "Alder Vanguard's Striders": 'boots',
       "Redmarsh Reaver's Cleaver": 'sword',
       "Redmarsh Reaver's Visage": 'helm',
       "Redmarsh Reaver's Hauberk": 'armor',
-      "Redmarsh Reaver's Claws": 'gloves',
       "Boreal Frost-Weaver's Wand": 'wand',
       "Boreal Frost-Weaver's Circlet": 'crown',
       "Boreal Frost-Weaver's Robe": 'robe',
@@ -140,12 +134,10 @@ describe('original town item illustrations', () => {
       'Crown-Forged Great-Helm': 'crown',
       'Crown-Forged Full Plate': 'armor',
       'Crown-Forged Greaves': 'boots',
-      'Crown-Forged Gauntlets': 'gloves',
       "Astral Sovereign's Spire": 'staff',
       "Astral Sovereign's Diadem": 'crown',
       "Astral Sovereign's Robes": 'robe',
       "Astral Sovereign's Eye": 'amulet',
-      "Astral Sovereign's Handwraps": 'gloves',
     };
     for (const piece of ALL_SET_ITEMS) {
       const icon = classifyItemIcon(piece);

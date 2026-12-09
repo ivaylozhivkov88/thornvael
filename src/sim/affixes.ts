@@ -336,12 +336,6 @@ export const UNIQUE_ARTIFACTS: readonly ItemDef[] = [
     lore: "Carved from the heartwood of an elder willow struck by celestial lightning. The bowstring hums with trapped gale winds.",
   },
   {
-    name: "Cinder-Weaver's Wraps", kind: Ik.Gear, slot: Slot.Gloves, tier: 3, w: 0, cls: 2, need: 2, needv: 9,
-    min: 0, max: 0, acc: 0, cover: 4, def: 1, abs: 1, hp: 0, mana: 20, pow: 15, heal: 0, restore: 0, grow: 0, spell: -1,
-    res: [25, 0, 0, 0, 0], attr: [0, 0, 1, 0],
-    lore: "Scorched velvet gloves that turn the caster's astral sparks into roaring firestorms.",
-  },
-  {
     name: 'Colossus of the Fallen Dynasty', kind: Ik.Gear, slot: Slot.Weapon, tier: 5, w: 12, cls: 1, need: 0, needv: 18,
     min: 16, max: 24, acc: 3, cover: 0, def: 2, abs: 0, hp: 40, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1,
     res: [0, 0, 0, 15, 0], attr: [3, 0, 0, 0], sockets: 2,
@@ -451,11 +445,6 @@ export const UNIQUE_ARTIFACTS: readonly ItemDef[] = [
     res: [0,0,0,15,-10], attr: [2,-2,0,0], sockets: 1,
   },
   {
-    name: 'Brawler\'s Ironknuckles', kind: Ik.Gear, slot: Slot.Gloves, tier: 3, w: 3, cls: 1, need: 0, needv: 10,
-    min: 2, max: 4, acc: 2, cover: 4, def: 1, abs: 2, hp: 20, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1,
-    res: [0,0,0,10,0], attr: [1,1,0,0],
-  },
-  {
     name: 'Mirror of the Astral Veil', kind: Ik.Gear, slot: Slot.Shield, tier: 3, w: 3, cls: 2, need: 2, needv: 11,
     min: 0, max: 0, acc: 0, cover: 6, def: 3, abs: 0, hp: 0, mana: 25, pow: 14, heal: 0, restore: 0, grow: 0, spell: -1,
     res: [10,10,10,10,25], attr: [0,0,1,1], sockets: 1,
@@ -501,11 +490,6 @@ export const UNIQUE_ARTIFACTS: readonly ItemDef[] = [
     res: [-25,45,0,15,0], attr: [1,-1,2,0], sockets: 1,
   },
   {
-    name: 'Spellslinger\'s Silk Cuffs', kind: Ik.Gear, slot: Slot.Gloves, tier: 4, w: 0, cls: 2, need: 2, needv: 13,
-    min: 0, max: 0, acc: 3, cover: 4, def: 0, abs: 0, hp: 0, mana: 22, pow: 18, heal: 0, restore: 0, grow: 0, spell: -1,
-    res: [0,0,0,0,15], attr: [0,1,2,0],
-  },
-  {
     name: 'Spark-Catcher\'s Pendant', kind: Ik.Gear, slot: Slot.Amulet, tier: 4, w: 1, cls: 2, need: 2, needv: 13,
     min: 0, max: 0, acc: 0, cover: 0, def: 0, abs: 0, hp: 0, mana: 28, pow: 15, heal: 0, restore: 0, grow: 0, spell: -1,
     res: [0,0,40,-15,10], attr: [0,0,2,1],
@@ -521,11 +505,6 @@ export const UNIQUE_ARTIFACTS: readonly ItemDef[] = [
     res: [0,25,0,20,0], attr: [0,2,0,2], sockets: 1,
   },
   {
-    name: 'Grips of the Zephyr Archer', kind: Ik.Gear, slot: Slot.Gloves, tier: 4, w: 1, cls: 3, need: 1, needv: 13,
-    min: 2, max: 3, acc: 5, cover: 4, def: 2, abs: 2, hp: 15, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1,
-    res: [0,0,30,0,0], attr: [0,2,0,0],
-  },
-  {
     name: 'Obsidian Doom-Maul', kind: Ik.Gear, slot: Slot.Weapon, tier: 5, w: 17, cls: 1, need: 0, needv: 18,
     min: 18, max: 28, acc: -1, cover: 0, def: 0, abs: 2, hp: 40, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1,
     res: [25,-20,0,20,0], attr: [4,-2,0,0], sockets: 2,
@@ -534,11 +513,6 @@ export const UNIQUE_ARTIFACTS: readonly ItemDef[] = [
     name: 'Bulwark of the Unbroken Realm', kind: Ik.Gear, slot: Slot.Armor, tier: 5, w: 30, cls: 1, need: 0, needv: 19,
     min: 0, max: 0, acc: 0, cover: 15, def: 4, abs: 8, hp: 75, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1,
     res: [15,15,15,25,0], attr: [4,-2,0,1], sockets: 2,
-  },
-  {
-    name: 'Gauntlets of the Stone Colossus', kind: Ik.Gear, slot: Slot.Gloves, tier: 5, w: 7, cls: 1, need: 0, needv: 17,
-    min: 3, max: 6, acc: -1, cover: 4, def: 2, abs: 6, hp: 35, mana: 0, pow: 0, heal: 0, restore: 0, grow: 0, spell: -1,
-    res: [0,0,0,35,0], attr: [3,-1,0,0], sockets: 1,
   },
   {
     name: 'Heart of the Ironhide Warlord', kind: Ik.Gear, slot: Slot.Amulet, tier: 5, w: 2, cls: 1, need: 0, needv: 17,

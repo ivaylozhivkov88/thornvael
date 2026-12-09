@@ -430,53 +430,5 @@
       "abs": 5
     },
     "lore": "Recovered in the Redmarsh frontier; articulated dark ironstone war-boots built for jagged limestone terraces."
-  },
-  {
-    "id": "uniq2-lime-gauntlets",
-    "name": "Slaked-Lime Alchemist Gloves",
-    "slot": "gloves",
-    "tier": 4,
-    "act": 2,
-    "stats": {
-      "def": 12,
-      "abs": 2
-    },
-    "lore": "Recovered in the Redmarsh frontier; elbow-length cured bull-hide gloves dusted with white quicklime."
-  },
-  {
-    "id": "uniq2-pick-grips",
-    "name": "Quarry-Breaker's Iron Grips",
-    "slot": "gloves",
-    "tier": 4,
-    "act": 2,
-    "stats": {
-      "def": 13,
-      "abs": 3
-    },
-    "lore": "Recovered in the Redmarsh frontier; ribbed iron-knuckle gauntlets wrapped in coarse mining rope."
-  },
-  {
-    "id": "uniq2-scribe-mitts",
-    "name": "Probate Clerk Fingerless Wraps",
-    "slot": "gloves",
-    "tier": 4,
-    "act": 2,
-    "stats": {
-      "def": 14,
-      "abs": 4
-    },
-    "lore": "Recovered in the Redmarsh frontier; ink-stained dark leather archer wraps with bronze wrist-guards."
-  },
-  {
-    "id": "uniq2-gorrathul-fists",
-    "name": "Sand-Glutton Crushing Gauntlets",
-    "slot": "gloves",
-    "tier": 4,
-    "act": 2,
-    "stats": {
-      "def": 15,
-      "abs": 5
-    },
-    "lore": "Recovered in the Redmarsh frontier; oversized black-iron plate gauntlets spiked across the knuckles."
   }
 ]

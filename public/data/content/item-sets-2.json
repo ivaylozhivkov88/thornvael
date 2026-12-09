@@ -102,16 +102,11 @@
    {
     "name": "Lime-Dusted Burial Habit",
     "base": "Weaver Robe"
-   },
-   {
-    "name": "Bog-Tannin Linen Wraps",
-    "base": "Novice Wraps"
    }
   ],
   "bonuses": {
-   "2": "+20% Minion Max HP and +16 Spell Damage",
-   "3": "+22% Poison Resistance and +10% Cast Speed",
-   "4": "Your raised minions leave a toxic cloud on death"
+   "2": "+22% Poison Resistance and +10% Cast Speed",
+   "3": "Your raised minions leave a toxic cloud on death"
   },
   "lore": "Garments of the grim Redmarsh grave-keepers who learned that burying corpses in wet peat only invited them to walk again."
  },
@@ -129,18 +124,13 @@
     "base": "Weaver Robe"
    },
    {
-    "name": "Peat-Ash Silk Gloves",
-    "base": "Silk Gloves"
-   },
-   {
     "name": "Leech-Jar Bronze Locket",
     "base": "Bronze Locket"
    }
   ],
   "bonuses": {
-   "2": "+18 Spell Damage and +10 Mana Regeneration",
-   "3": "+55 Max HP and +25% Poison Resistance",
-   "4": "Healing potions also grant +15% Spell Damage for 8 seconds"
+   "2": "+55 Max HP and +25% Poison Resistance",
+   "3": "Healing potions also grant +15% Spell Damage for 8 seconds"
   },
   "lore": "Worn by quarantine physicians who braved the fever-wards of Redmarsh long after royal magistrates abandoned the province."
  },
@@ -216,18 +206,13 @@
     "base": "Mystic Velvet Mantle"
    },
    {
-    "name": "Net-Sinker Channeler Wraps",
-    "base": "Velvet Channelers"
-   },
-   {
     "name": "Corroded Galley-Master Signet",
     "base": "Ring of Insight"
    }
   ],
   "bonuses": {
-   "2": "+28% Minion Damage and +25 Spell Damage",
-   "3": "+65 Max Mana and +25% Cold Resistance",
-   "4": "Summoning a minion chills nearby enemies for 3 seconds"
+   "2": "+65 Max Mana and +25% Cold Resistance",
+   "3": "Summoning a minion chills nearby enemies for 3 seconds"
   },
   "lore": "Relics of the solitary cliff-hermits who bound drowned mariners to guard the coastal ossuaries against pirate grave-robbers."
  },

@@ -46,8 +46,7 @@
    "accuracy": 6
   },
   "slots": [
-   "bow",
-   "gloves"
+   "bow"
   ]
  },
  {
@@ -473,8 +472,7 @@
    "accuracy": 7
   },
   "slots": [
-   "bow",
-   "gloves"
+   "bow"
   ]
  },
  {
@@ -514,7 +512,6 @@
    "atk_speed_pct": 7
   },
   "slots": [
-   "gloves",
    "bow"
   ]
  },
@@ -597,8 +594,7 @@
    "dex": 5
   },
   "slots": [
-   "bow",
-   "gloves"
+   "bow"
   ]
  },
  {

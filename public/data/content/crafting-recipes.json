@@ -758,61 +758,6 @@
   "flavor": "Threading fine star-iron filaments through obsidian silk."
  },
  {
-  "id": "recipe-greased-archers-tab-gloves",
-  "name": "Greased Archer's Gloves",
-  "inputs": [
-   {
-    "item": "split-rawhide-mitts",
-    "qty": 1
-   },
-   {
-    "item": "cured-fen-hide-bundle",
-    "qty": 1
-   }
-  ],
-  "output": "greased-archers-tab-gloves",
-  "station": "tailor",
-  "flavor": "Reinforcing three drawing fingers with supple kidskin."
- },
- {
-  "id": "recipe-harbor-riggers-grips",
-  "name": "Harbor Rigger's Grips",
-  "inputs": [
-   {
-    "item": "greased-archers-tab-gloves",
-    "qty": 1
-   },
-   {
-    "item": "salt-cured-sinew-coil",
-    "qty": 2
-   }
-  ],
-  "output": "harbor-riggers-grips",
-  "station": "tailor",
-  "flavor": "Facing leather palms with rough coastal sharkskin."
- },
- {
-  "id": "recipe-ember-weave-handwraps",
-  "name": "Ember-Weave Handwraps",
-  "inputs": [
-   {
-    "item": "copper-sewn-conduit-gloves",
-    "qty": 1
-   },
-   {
-    "item": "wyrm-scale-bundle",
-    "qty": 1
-   },
-   {
-    "item": "caldera-ember-core",
-    "qty": 1
-   }
-  ],
-  "output": "ember-weave-handwraps",
-  "station": "tailor",
-  "flavor": "Lining grounded silk handwraps with heat-shedding scales."
- },
- {
   "id": "recipe-fen-stalker-moccasins",
   "name": "Fen-Stalker Moccasins",
   "inputs": [

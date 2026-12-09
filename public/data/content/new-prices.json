@@ -72,18 +72,6 @@
   "sell": 354
  },
  {
-  "item": "Bowyers' Horn Bracer",
-  "tier": 2,
-  "buy": 205,
-  "sell": 59
- },
- {
-  "item": "Vane's Whisper Grips",
-  "tier": 4,
-  "buy": 1220,
-  "sell": 354
- },
- {
   "item": "Assayer's Sight-Mask",
   "tier": 4,
   "buy": 1220,
@@ -282,12 +270,6 @@
   "sell": 806
  },
  {
-  "item": "Insulated Assay Gloves",
-  "tier": 3,
-  "buy": 515,
-  "sell": 149
- },
- {
   "item": "Border Picket Broadsword",
   "tier": 2,
   "buy": 196,
@@ -319,12 +301,6 @@
  },
  {
   "item": "Fissure-Tempered Plate",
-  "tier": 5,
-  "buy": 2680,
-  "sell": 777
- },
- {
-  "item": "Anvilmaw Riveted Gauntlets",
   "tier": 5,
   "buy": 2680,
   "sell": 777
@@ -378,12 +354,6 @@
   "sell": 342
  },
  {
-  "item": "Seawall Grip Bracers",
-  "tier": 4,
-  "buy": 1180,
-  "sell": 342
- },
- {
   "item": "Galvanic Assaying Staff",
   "tier": 3,
   "buy": 495,
@@ -397,12 +367,6 @@
  },
  {
   "item": "Grounded Slate-Wool Robe",
-  "tier": 3,
-  "buy": 495,
-  "sell": 144
- },
- {
-  "item": "Insulated Brass-Eyelet Gloves",
   "tier": 3,
   "buy": 495,
   "sell": 144

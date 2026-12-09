@@ -15,7 +15,7 @@ describe('generated item icon fallbacks', () => {
     }
   });
 
-  it('covers the bad-icon list and registers all 62 generated images with provenance', () => {
+  it('covers the bad-icon list and registers all 54 generated images with provenance', () => {
     const assets = JSON.parse(readFileSync('assets.json', 'utf8')) as { assets: { path: string; source?: string; note?: string }[] };
     const registered = new Map(assets.assets.map((asset) => [asset.path, asset]));
     for (const item of ITEMS) {
@@ -23,7 +23,7 @@ describe('generated item icon fallbacks', () => {
       if (!bad.includes(id)) continue;
       expect(iconForItemDef(item), item.name).toMatch(/^itemicons\/tvitem-/);
     }
-    expect(Object.keys(generated.byName)).toHaveLength(62);
+    expect(Object.keys(generated.byName)).toHaveLength(54);
     for (const file of Object.values(generated.byName)) {
       const asset = registered.get(`public/itemicons/${file}`);
       expect(asset?.source?.toLowerCase(), file).toContain('user-supplied generated');
