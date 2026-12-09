@@ -14,9 +14,7 @@ const LAYER_ORDER: Readonly<Record<string, number>> = {
   back: 0,
   boots: 1,
   armor: 2,
-  gloves: 3,
-  'gloves-l': 3,
-  'gloves-r': 3,
+
   shield: 4,
   'offhand-mage': 4,
   helm: 5,
@@ -27,7 +25,7 @@ const LAYER_ORDER: Readonly<Record<string, number>> = {
 function layerOrderOf(key: string): number {
   const raw = key.split(':')[0]!;
   // A layer split into its two halves ('boots-l', 'gloves-r') sorts as its base slot.
-  const slot = /^(boots|gloves)-[lr]$/.test(raw) ? raw.replace(/-[lr]$/, '') : raw;
+  const slot = /^boots-[lr]$/.test(raw) ? raw.replace(/-[lr]$/, '') : raw;
   return LAYER_ORDER[slot] ?? 6;
 }
 
@@ -90,7 +88,7 @@ export function dollSet(cls: number, female: boolean): DollSet | null {
   return SETS[`${role}-${female ? 'f' : 'm'}`] ?? null;
 }
 
-const SLOT_KEY = ['weapon', 'shield', 'helm', 'armor', 'boots', null, null, 'gloves'] as const;
+const SLOT_KEY = ['weapon', 'shield', 'helm', 'armor', 'boots', null, null, null] as const;
 
 const WEAPON_KINDS: Array<[string, RegExp]> = [
   ['spear', /spear|pike|lance|halberd|glaive/],

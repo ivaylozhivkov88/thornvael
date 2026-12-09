@@ -6,7 +6,7 @@ const BAD_ICONS = new Set<string>(badItemIcons);
 import { SPELLS } from './sim/spelldata';
 import { getRarityBadge, loadUxSettings, type ItemRarityTier } from './ui-extra/settings-panel';
 
-export type ItemIconCategory = 'empty' | 'sword' | 'axe' | 'mace' | 'bow' | 'staff' | 'wand' | 'shield' | 'helm' | 'hat' | 'crown' | 'armor' | 'robe' | 'boots' | 'ring' | 'amulet' | 'gloves' | 'healing' | 'mana' | 'elixir' | 'scroll' | 'tome';
+export type ItemIconCategory = 'empty' | 'sword' | 'axe' | 'mace' | 'bow' | 'staff' | 'wand' | 'shield' | 'helm' | 'hat' | 'crown' | 'armor' | 'robe' | 'boots' | 'ring' | 'amulet' | 'healing' | 'mana' | 'elixir' | 'scroll' | 'tome';
 export type ItemIconTone = 'neutral' | 'fire' | 'water' | 'air' | 'earth' | 'astral' | 'healing' | 'mana' | 'body' | 'agility' | 'mind' | 'spirit';
 export interface ItemIconDescriptor {
   category: ItemIconCategory;
@@ -16,7 +16,7 @@ export interface ItemIconDescriptor {
 
 const SCHOOLS: readonly ItemIconTone[] = ['neutral', 'fire', 'water', 'air', 'earth', 'astral'];
 const ATTRIBUTES: readonly ItemIconTone[] = ['body', 'agility', 'mind', 'spirit'];
-const SLOT_ICONS: readonly ItemIconCategory[] = ['sword', 'shield', 'helm', 'armor', 'boots', 'ring', 'amulet', 'gloves'];
+const SLOT_ICONS: readonly ItemIconCategory[] = ['sword', 'shield', 'helm', 'armor', 'boots', 'ring', 'amulet', 'empty'];
 
 /** Pure presentation lookup. Safe before data installation and in a Node test without a DOM. */
 export function classifyItemIcon(itemOrId: number | ItemDef): ItemIconDescriptor {
@@ -226,12 +226,6 @@ export function itemIcon(itemOrId: number | ItemDef): SVGSVGElement {
       path('M32 36 L47 45 L42 56 L22 56 L17 45 Z', bronze);
       path('M32 39 L42 46 L38 52 L26 52 L22 46 Z', accent);
       line('M26 45 L32 41 L36 44', '#ffedcb', 1.3);
-      break;
-    case 'gloves':
-      path('M13 51 L11 32 L7 24 Q7 19 11 21 L17 29 L14 12 Q16 7 19 12 L22 26 L22 9 Q25 5 27 10 L29 25 L31 12 Q35 9 36 14 L35 31 L41 25 Q46 25 43 31 L36 43 L34 53 Z');
-      path('M13 44 L35 46 L34 56 L14 54 Z', bronze);
-      path('M18 31 L32 30 L32 40 L21 40 Z', bronze);
-      line('M18 16 L20 25 M25 14 L27 25 M16 48 L30 50', '#f3e5c7', 1.3);
       break;
     case 'healing':
       path('M25 9 L39 9 L39 23 Q52 29 50 44 Q49 56 32 57 Q15 56 14 44 Q12 29 25 23 Z', '#a7a18b');

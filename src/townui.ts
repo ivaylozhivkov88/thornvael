@@ -802,7 +802,6 @@ export class TownUi {
       { label: 'Helm', slot: Slot.Helm },
       { label: 'Shield', slot: Slot.Shield },
       { label: 'Boots', slot: Slot.Boots },
-      { label: 'Gloves', slot: Slot.Gloves },
       { label: 'Ring', slot: Slot.Ring },
       { label: 'Amulet', slot: Slot.Amulet },
     ];

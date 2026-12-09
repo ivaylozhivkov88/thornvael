@@ -9907,7 +9907,7 @@
    "note": "Original Thornvael item icon"
   },
   {
-   "path": "public/itemicons/saelens-marrow-needle.png",
+   "path": "public/itemicons/vosss-marrow-needle.png",
    "license": "own",
    "source": "tools/ingest-item-image.mjs",
    "note": "Original Thornvael item icon"
@@ -11797,7 +11797,7 @@
    "note": "Paperdoll equipment layer"
   },
   {
-   "path": "public/townart/doll/weapon--saelens-marrow-needle.png",
+   "path": "public/townart/doll/weapon--vosss-marrow-needle.png",
    "license": "own",
    "source": "Gemini / .planning/gemini-results/doll-layers/",
    "note": "Paperdoll equipment layer"
@@ -29352,7 +29352,7 @@
    "generator": "script",
    "notes": "generated icon"
   },
-  "saelens-marrow-needle.png": {
+  "vosss-marrow-needle.png": {
    "license": "own",
    "generator": "script",
    "notes": "generated icon"
