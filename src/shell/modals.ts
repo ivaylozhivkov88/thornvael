@@ -3,6 +3,7 @@ import { resolveDialogueVoiceClip } from '../audio-catalog';
 import { type CampaignNode } from '../campaign';
 import { getHubEvolutionStage, type HubParticles } from '../data/hub-evolution';
 import { type CampaignRecord } from '../flow';
+import { detectReducedMotion } from '../fx/config';
 import { readPreferences } from '../preferences';
 import {
   advanceStory,
@@ -532,6 +533,31 @@ export function buildStoryBanner(seqId: StorySequence['id'], backdrop: string): 
   img.style.objectFit = 'cover';
   img.style.display = 'block';
   art.append(img);
+  if (!isHex) {
+    art.style.position = 'relative';
+    art.style.maxWidth = '100%';
+    art.style.height = 'clamp(150px,32dvh,340px)';
+    if (typeof img.animate === 'function' && !detectReducedMotion()) {
+      img.animate(
+        [
+          { transform: 'scale(1.05)' },
+          { transform: 'scale(1.14) translate3d(-1.5%,-1.2%,0)' },
+        ],
+        { duration: 22000, easing: 'ease-out', fill: 'forwards' },
+      );
+    }
+    for (const edge of ['top', 'bottom'] as const) {
+      const bar = el('div');
+      bar.style.position = 'absolute';
+      bar.style.left = '0';
+      bar.style.right = '0';
+      bar.style[edge] = '0';
+      bar.style.height = '6%';
+      bar.style.background = '#000';
+      bar.style.pointerEvents = 'none';
+      art.append(bar);
+    }
+  }
   return art;
 }
 
