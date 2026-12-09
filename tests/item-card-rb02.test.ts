@@ -70,7 +70,9 @@ class MockNode {
   getElementById: () => new MockNode(),
 };
 
-const css = readFileSync(resolve(__dirname, '../src/townstyle.css'), 'utf8');
+// Normalise line endings: the CSS is checked out with CRLF on Windows, and the
+// rarity assertions below compare multi-line rules literally.
+const css = readFileSync(resolve(__dirname, '../src/townstyle.css'), 'utf8').replace(/\r\n/g, '\n');
 
 function card(term: string): MockNode {
   const id = itemId(term);

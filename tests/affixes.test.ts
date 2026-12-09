@@ -87,10 +87,13 @@ describe('magic affixes model (prefix / suffix pools)', () => {
     }
   });
 
-  it('contains 48 unique artifacts with distinct names, high tiers and socket architectural hooks', () => {
-    expect(UNIQUE_ARTIFACTS).toHaveLength(48);
+  // 43, not 48: the five gloves artifacts (Cinder-Weaver's Wraps, Brawler's Ironknuckles,
+  // Spellslinger's Silk Cuffs, Grips of the Zephyr Archer, Gauntlets of the Stone Colossus)
+  // were removed with the gloves slot in 0e50cb0.
+  it('contains 43 unique artifacts with distinct names, high tiers and socket architectural hooks', () => {
+    expect(UNIQUE_ARTIFACTS).toHaveLength(43);
     const names = new Set(UNIQUE_ARTIFACTS.map((u) => u.name));
-    expect(names.size).toBe(48);
+    expect(names.size).toBe(43);
     for (const art of UNIQUE_ARTIFACTS) {
       expect(art.tier).toBeGreaterThanOrEqual(2);
       expect(art.kind).toBe(Ik.Gear);

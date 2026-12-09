@@ -160,7 +160,8 @@ describe('wave-3 art packs & base itemicon coverage', () => {
     const itemsData = JSON.parse(readFileSync(resolve(ROOT, 'public/data/items.json'), 'utf8')) as {
       items: Array<{ name: string }>;
     };
-    expect(itemsData.items.length).toBeGreaterThanOrEqual(187);
+    // 176: the 11 glove items and their icons were removed with the gloves slot (0e50cb0).
+    expect(itemsData.items.length).toBeGreaterThanOrEqual(176);
     for (const item of itemsData.items) {
       const slug = slugify(item.name);
       assertRegisteredPng(`public/itemicons/${slug}.png`);
