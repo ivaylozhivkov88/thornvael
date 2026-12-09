@@ -722,7 +722,7 @@
     "town": "town-redmarsh",
     "giver": "field-warden-hale",
     "title": "Rawhide for the Jawbone Gate",
-    "briefing": "The leviathan-bone gate at the Outpost Palisade hangs on rawhide lashings, and the dry wind has split them to the last strand. A herd of gloom-stags has been rubbing the salt off the gate-timbers and goring what rawhide remains; their leader has dragged the gate-captain's studded bracers into its nest. Hale needs the herd thinned and the bracers back before the next dust squall drops the gate across the road.",
+    "briefing": "The leviathan-bone gate at the Outpost Palisade hangs on rawhide lashings, and the dry wind has split them to the last strand. A herd of gloom-stags has been rubbing the salt off the gate-timbers and goring what rawhide remains; their leader has dragged the gate-captain's studded harness into its nest. Hale needs the herd thinned and the harness back before the next dust squall drops the gate across the road.",
     "objective": {
       "type": "kill",
       "target": "gloom-stag",
@@ -735,13 +735,13 @@
     },
     "twist": null,
     "unlocks_after": "m15-outpost-palisade",
-    "accept_line": "'Iron nails snap in this alkali salt, but soaked rawhide shrinks tighter than a forge-band. Five stags off the timbers, and the bracers their leader carries, and I can re-lash the gate before dark.'",
-    "complete_line": "'Stretched wet and pegged tight. That gate will hold against a battering ram now. The bracers go back on the captain's arms where they belong.'",
+    "accept_line": "'Iron nails snap in this alkali salt, but soaked rawhide shrinks tighter than a forge-band. Five stags off the timbers, and the harness their leader carries, and I can re-lash the gate before dark.'",
+    "complete_line": "'Stretched wet and pegged tight. That gate will hold against a battering ram now. The harness goes back over the captain's shoulders where it belongs.'",
     "objectives": [
       "Hear Warden Hale at the Redmarsh outpost",
       "Drive five gloom-stags off the palisade gate",
-      "Take the gate-captain's studded bracers from the stag nest",
-      "Bring the studded bracers back to Warden Hale"
+      "Take the gate-captain's studded harness from the stag nest",
+      "Bring the studded harness back to Warden Hale"
     ],
     "steps": [
       {
@@ -771,14 +771,14 @@
       {
         "id": "step-3",
         "kind": "fetch",
-        "target": "Studded Bracers",
+        "target": "Studded Leather Armor",
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Studded Bracers",
+          "ref": "Studded Leather Armor",
           "requires_step": "step-2"
         },
-        "journal": "Pulled the gate-captain's studded bracers out of the stag nest.",
+        "journal": "Pulled the gate-captain's studded harness out of the stag nest.",
         "next": "step-4"
       },
       {
@@ -790,7 +790,7 @@
           "ref": "field-warden-hale",
           "requires_step": "step-3"
         },
-        "journal": "Handed the studded bracers to Warden Hale and claimed the bounty.",
+        "journal": "Handed the studded harness to Warden Hale and claimed the bounty.",
         "next": null,
         "reward": {
           "gold": 240,
@@ -974,7 +974,7 @@
     "town": "town-redmarsh",
     "giver": "npc-bram-quartermaster",
     "title": "Unbroken Naphtha Jars",
-    "briefing": "Unexploded clay firepots from the Highgate assault lie half-buried in the granary yard, and Bram will not move a wagon past them. Salt-crabs have cracked three jars already to get at the salt crust, and naphtha is running into the chaff. Kill the crabs and fetch the fire-warden's iron gauntlets out of the cache before the least spark turns the granary into a kiln.",
+    "briefing": "Unexploded clay firepots from the Highgate assault lie half-buried in the granary yard, and Bram will not move a wagon past them. Salt-crabs have cracked three jars already to get at the salt crust, and naphtha is running into the chaff. Kill the crabs and fetch the fire-warden's iron helm out of the cache before the least spark turns the granary into a kiln.",
     "objective": {
       "type": "kill",
       "target": "salt-crab",
@@ -987,13 +987,13 @@
     },
     "twist": null,
     "unlocks_after": "m18-granary-raid",
-    "accept_line": "'Handle the stoppers like eggshells—one dropped jar turns that yard into a kiln. Six salt-crabs off the jars, then the fire-warden's gauntlets out of the cache.'",
-    "complete_line": "'Every pot sealed but the three the crabs cracked, and the gauntlets still sound. The wagons roll at first light.'",
+    "accept_line": "'Handle the stoppers like eggshells—one dropped jar turns that yard into a kiln. Six salt-crabs off the jars, then the fire-warden's iron helm out of the cache.'",
+    "complete_line": "'Every pot sealed but the three the crabs cracked, and the iron helm still rings sound. The wagons roll at first light.'",
     "objectives": [
       "Hear Quartermaster Bram at the Redmarsh outpost",
       "Kill six salt-crabs in the granary yard",
-      "Recover the fire-warden's iron gauntlets",
-      "Bring the gauntlets back to Quartermaster Bram"
+      "Recover the fire-warden's iron helm",
+      "Bring the iron helm back to Quartermaster Bram"
     ],
     "steps": [
       {
@@ -1023,14 +1023,14 @@
       {
         "id": "step-3",
         "kind": "fetch",
-        "target": "Iron Gauntlets",
+        "target": "Iron Helm",
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Iron Gauntlets",
+          "ref": "Iron Helm",
           "requires_step": "step-2"
         },
-        "journal": "Pulled the fire-warden's iron gauntlets out of the supply cache.",
+        "journal": "Pulled the fire-warden's iron helm out of the supply cache.",
         "next": "step-4"
       },
       {
@@ -1042,7 +1042,7 @@
           "ref": "npc-bram-quartermaster",
           "requires_step": "step-3"
         },
-        "journal": "Returned the gauntlets to Quartermaster Bram and claimed the bounty.",
+        "journal": "Returned the iron helm to Quartermaster Bram and claimed the bounty.",
         "next": null,
         "reward": {
           "gold": 285,
@@ -1478,7 +1478,7 @@
     "town": "town-redmarsh",
     "giver": "field-warden-hale",
     "title": "Re-Carving the Crossroads",
-    "briefing": "With the decoy cairns gone, the four-faced milestone at the Fork of Spears still lacks legible league-marks for the relief columns coming up the road. Gloom-stags have gored the stone and scattered the stone-cutter's tools, and the herd will not leave the crossing. Thin the herd and bring back the cutter's leather gloves so Hale can put a mason on the stone before the next column marches past.",
+    "briefing": "With the decoy cairns gone, the four-faced milestone at the Fork of Spears still lacks legible league-marks for the relief columns coming up the road. Gloom-stags have gored the stone and scattered the stone-cutter's tools, and the herd will not leave the crossing. Thin the herd and bring back the cutter's padded jerkin so Hale can put a mason on the stone before the next column marches past.",
     "objective": {
       "type": "kill",
       "target": "gloom-stag",
@@ -1491,13 +1491,13 @@
     },
     "twist": null,
     "unlocks_after": "m23-fork-of-spears",
-    "accept_line": "'One wrong turn in an alkali fog marches a whole company into salt-quicksand. Six stags off the crossing, and the cutter's gloves, and I will have the glyphs re-cut by dusk.'",
+    "accept_line": "'One wrong turn in an alkali fog marches a whole company into salt-quicksand. Six stags off the crossing, and the cutter's padded jerkin, and I will have the glyphs re-cut by dusk.'",
     "complete_line": "'Deep, clean chiseling—even a half-blind courier can read the league-counts at a gallop. The next column finds its road.'",
     "objectives": [
       "Hear Warden Hale at the Redmarsh outpost",
       "Drive six gloom-stags off the four-faced milestone",
-      "Recover the stone-cutter's leather gloves",
-      "Bring the gloves back to Warden Hale"
+      "Recover the stone-cutter's padded jerkin",
+      "Bring the jerkin back to Warden Hale"
     ],
     "steps": [
       {
@@ -1527,14 +1527,14 @@
       {
         "id": "step-3",
         "kind": "fetch",
-        "target": "Leather Gloves",
+        "target": "Padded Jerkin",
         "count": 1,
         "trigger": {
           "type": "collect_item",
-          "ref": "Leather Gloves",
+          "ref": "Padded Jerkin",
           "requires_step": "step-2"
         },
-        "journal": "Recovered the stone-cutter's leather gloves from the scattered tool-roll.",
+        "journal": "Recovered the stone-cutter's padded jerkin from where the herd trampled his tool-roll.",
         "next": "step-4"
       },
       {
@@ -1546,7 +1546,7 @@
           "ref": "field-warden-hale",
           "requires_step": "step-3"
         },
-        "journal": "Returned the gloves to Warden Hale and claimed the bounty.",
+        "journal": "Returned the padded jerkin to Warden Hale and claimed the bounty.",
         "next": null,
         "reward": {
           "gold": 405,

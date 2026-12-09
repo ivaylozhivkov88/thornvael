@@ -24,14 +24,12 @@ function jsonFilesUnder(dir: string, prefix = ''): { rel: string; path: string }
 const RETIRED_NAME = 'Saelen';
 
 /**
- * One deliberate survivor: the unique artifact is keyed by this exact display name in
- * src/doll-layers.json (4 class sets), so renaming it here alone would silently drop its
- * doll layer and its icon binding. The rename belongs to a cross-cutting art commit.
+ * The artifact that carried the retired name. The rename shipped with the art commit that
+ * reflowed src/doll-layers.json around the new display name, so nothing keeps the old one.
  */
-const KEPT_ARTIFACT_NAME = {
-  file: 'content/uniques.json',
+const RENAMED_ARTIFACT = {
   id: 'uniq-kaelen-marrow-needle',
-  line: '"name": "Saelen\'s Marrow-Needle",',
+  name: "Voss's Marrow-Needle",
 };
 
 interface BossDef {
@@ -123,32 +121,23 @@ function missionText(mission: string): string {
 }
 
 describe('Act II boss names replace the retired hexer', () => {
-  it('never mentions the retired hexer in public/data, except the documented artifact name', () => {
+  it('never mentions the retired hexer in public/data', () => {
     const leftovers: string[] = [];
     for (const { rel, path } of jsonFilesUnder(DATA)) {
       const lines = readFileSync(path, 'utf8').split(/\r?\n/);
       lines.forEach((line, i) => {
         if (!line.includes(RETIRED_NAME)) return;
-        const kept = rel === KEPT_ARTIFACT_NAME.file && line.trim() === KEPT_ARTIFACT_NAME.line;
-        if (!kept) leftovers.push(`${rel}:${i + 1}: ${line.trim()}`);
+        leftovers.push(`${rel}:${i + 1}: ${line.trim()}`);
       });
     }
     expect(leftovers, `retired name "${RETIRED_NAME}" still in content data`).toEqual([]);
   });
 
-  it('keeps the one survivor on the artifact it actually belongs to', () => {
+  it('renames the artifact the retired name used to hang on', () => {
     const uniques = read<{ id: string; name: string }[]>('uniques.json');
-    const artifact = uniques.find((u) => u.id === KEPT_ARTIFACT_NAME.id);
-    expect(artifact, `missing unique ${KEPT_ARTIFACT_NAME.id}`).toBeDefined();
-    expect(`"name": "${artifact!.name}",`).toBe(KEPT_ARTIFACT_NAME.line);
-
-    const hits = jsonFilesUnder(DATA).flatMap(({ rel, path }) =>
-      readFileSync(path, 'utf8')
-        .split(/\r?\n/)
-        .filter((line) => line.includes(RETIRED_NAME))
-        .map(() => rel),
-    );
-    expect(hits).toEqual([KEPT_ARTIFACT_NAME.file]);
+    const artifact = uniques.find((u) => u.id === RENAMED_ARTIFACT.id);
+    expect(artifact, `missing unique ${RENAMED_ARTIFACT.id}`).toBeDefined();
+    expect(artifact!.name).toBe(RENAMED_ARTIFACT.name);
   });
 
   it.each(SLOTS)('$mission briefs the boss bosses.json names', ({ mission, name }) => {

@@ -5075,7 +5075,7 @@
     "node": "quest_before",
     "quest_id": "sq59-whale-rib-rawhide",
     "quest_state": "before",
-    "text": "'Iron nails snap in this alkali salt, but soaked rawhide shrinks tighter than a forge-band. Five stags off the timbers, and the bracers their leader carries, and I can re-lash the gate before dark.'",
+    "text": "'Iron nails snap in this alkali salt, but soaked rawhide shrinks tighter than a forge-band. Five stags off the timbers, and the harness their leader carries, and I can re-lash the gate before dark.'",
     "choices": [
       {
         "label": "Accept the work.",
@@ -5094,7 +5094,7 @@
     "node": "quest_during",
     "quest_id": "sq59-whale-rib-rawhide",
     "quest_state": "during",
-    "text": "'Five stags and the studded bracers. The leader keeps them in the nest under the gate-timbers, where the salt crust is thickest.'",
+    "text": "'Five stags and the studded harness. The leader keeps it in the nest under the gate-timbers, where the salt crust is thickest.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -5108,7 +5108,7 @@
     "node": "quest_after",
     "quest_id": "sq59-whale-rib-rawhide",
     "quest_state": "after",
-    "text": "'Stretched wet and pegged tight. That gate will hold against a battering ram now. The bracers go back on the captain's arms where they belong.'",
+    "text": "'Stretched wet and pegged tight. That gate will hold against a battering ram now. The harness goes back over the captain's shoulders where it belongs.'",
     "choices": [
       {
         "label": "Ask about another matter.",
@@ -5228,7 +5228,7 @@
     "node": "quest_before",
     "quest_id": "sq62-arroyo-firepot-oil",
     "quest_state": "before",
-    "text": "'Handle the stoppers like eggshells—one dropped jar turns that yard into a kiln. Six salt-crabs off the jars, then the fire-warden's gauntlets out of the cache.'",
+    "text": "'Handle the stoppers like eggshells—one dropped jar turns that yard into a kiln. Six salt-crabs off the jars, then the fire-warden's iron helm out of the cache.'",
     "choices": [
       {
         "label": "Accept the work.",
@@ -5247,7 +5247,7 @@
     "node": "quest_during",
     "quest_id": "sq62-arroyo-firepot-oil",
     "quest_state": "during",
-    "text": "'Six crabs off the jars, then the gauntlets from the cache. Do not kick a pot to scare them—these ones are cracked.'",
+    "text": "'Six crabs off the jars, then the iron helm from the cache. Do not kick a pot to scare them—these ones are cracked.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -5261,7 +5261,7 @@
     "node": "quest_after",
     "quest_id": "sq62-arroyo-firepot-oil",
     "quest_state": "after",
-    "text": "'Every pot sealed but the three the crabs cracked, and the gauntlets still sound. The wagons roll at first light.'",
+    "text": "'Every pot sealed but the three the crabs cracked, and the iron helm still rings sound. The wagons roll at first light.'",
     "choices": [
       {
         "label": "Ask about another matter.",
@@ -5534,7 +5534,7 @@
     "node": "quest_before",
     "quest_id": "sq68-milestone-glyph-chisels",
     "quest_state": "before",
-    "text": "'One wrong turn in an alkali fog marches a whole company into salt-quicksand. Six stags off the crossing, and the cutter's gloves, and I will have the glyphs re-cut by dusk.'",
+    "text": "'One wrong turn in an alkali fog marches a whole company into salt-quicksand. Six stags off the crossing, and the cutter's padded jerkin, and I will have the glyphs re-cut by dusk.'",
     "choices": [
       {
         "label": "Accept the work.",
@@ -5553,7 +5553,7 @@
     "node": "quest_during",
     "quest_id": "sq68-milestone-glyph-chisels",
     "quest_state": "during",
-    "text": "'Six stags off the crossing, and the cutter's gloves. The herd will circle back to the stone, so do not linger.'",
+    "text": "'Six stags off the crossing, and the cutter's padded jerkin. The herd will circle back to the stone, so do not linger.'",
     "choices": [
       {
         "label": "Return to the field.",
