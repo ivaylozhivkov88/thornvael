@@ -1,8 +1,9 @@
 # Cutscene backdrops — prompts for Gemini (owner)
 
-Цел: да подменим 9-те фонови картини на сюжетните сцени в `public/art/slides/`, без да се
-пипа код. Всяка картинка се записва със **същото име** като сегашния файл, 16:9, JPG, поне
-1920×1080. Играта ги чете по име от `src/story.ts`.
+Цел: да подменим 9-те фонови картини на сюжетните сцени в `public/art/slides/` + 4-те
+loading екрана в `public/loadscreens/`, без да се пипа код. Всяка картинка се записва със
+**същото име** като сегашния файл, 16:9, JPG, поне 1920×1080. Играта ги чете по име от
+`src/story.ts` и `src/loadingscreen.ts`.
 
 ## Как да ги генерираш (за да са еднакви по стил)
 
@@ -104,6 +105,44 @@ shallows far below, the returning white sails of a fleet on the horizon.
 A crown of thorns and cinder on an obsidian altar, a lone sovereign silhouette lifting
 it as every leyline of the continent bends inward; crimson standards and smoking steel
 rising over a black-glass fortress, terrified kneeling silhouettes, ember rain.
+```
+
+## БАТЧ 2 — Loading екрани (`public/loadscreens/`, същите имена)
+
+Тези 4 се ползват от loading екрана, фона на главното меню и wiki страниците на
+градовете и картите — подмяната им е най-голямата визуална печалба за 4 картинки.
+Пак 16:9, JPG, 1920×1080.
+
+### 11. `load-map1-fords.jpg` — The Border Fords
+
+```
+Rain-soaked frontier landscape at dusk: a broken timber bridge over gray rapids, a
+wooden palisade village on the far bank with warm lit windows, peat marsh and willow
+weirs, a ruined watchtower on the ridge, crows over the water, low fog.
+```
+
+### 12. `load-map2-redmarsh.jpg` — The Desiccated Marches
+
+```
+A limestone stilt outpost rising from cracked salt flats under a huge copper sun:
+bleached primeval ribcages half-buried in the silt, a bone causeway of calcified ribs,
+caravan tents and water barrels, distant basalt pillars, heat shimmer.
+```
+
+### 13. `load-map3-coast.jpg` — The Iron Coast
+
+```
+Storm-lashed coastal harbor beneath towering ironwood groves: tall cliffs, half-built
+evacuation caravels on slipways, cranes and rope, a stone lighthouse, dark waves and
+sea spray, torn clouds and pale light on the horizon.
+```
+
+### 14. `load-map4-caldera.jpg` — The Obsidian Caldera
+
+```
+A black-glass volcanic caldera at dusk: a cracked basalt highway winding toward an
+infernal fortress above rivers of white-hot slag, ash falling like snow, ember light
+under the crust, obsidian spires and a red sky.
 ```
 
 ## По желание (иска 1 ред код, кажи ако ги направиш)
