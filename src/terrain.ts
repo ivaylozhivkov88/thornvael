@@ -648,23 +648,23 @@ export function paintTerrainChunk(
         const variant = terrainVariant(x + DX[side], y + DY[side], next);
         draw(g, art, `edge/${NAMES[next]}/${side}/${variant}`, px, py);
       }
-      // Vibrant HOMM III color balance: emerald grass, warm sunlit trails, deep sapphire water, murky marsh
+      // Dark-fantasy Diablo II color balance: muted olive-earth grass, dark mud trails, abyssal water, murky bog
       switch (kind) {
         case Terrain.Grass:
-          if (skinCoversGrass && mainSkin) break; // ash ground: no green wash
-          g.fillStyle = 'rgba(35, 175, 55, 0.08)';
+          if (skinCoversGrass && mainSkin) break; // ash ground: no wash
+          g.fillStyle = 'rgba(18, 24, 14, 0.22)';
           g.fillRect(px, py, TILE, TILE);
           break;
         case Terrain.Dirt:
-          g.fillStyle = mainSkin ? 'rgba(0, 0, 0, 0.04)' : 'rgba(235, 170, 70, 0.09)';
+          g.fillStyle = mainSkin ? 'rgba(0, 0, 0, 0.12)' : 'rgba(22, 16, 12, 0.18)';
           g.fillRect(px, py, TILE, TILE);
           break;
         case Terrain.Water:
-          g.fillStyle = 'rgba(20, 75, 190, 0.14)';
+          g.fillStyle = 'rgba(8, 24, 48, 0.28)';
           g.fillRect(px, py, TILE, TILE);
           break;
         case Terrain.Marsh:
-          g.fillStyle = 'rgba(70, 95, 30, 0.08)';
+          g.fillStyle = 'rgba(18, 26, 14, 0.24)';
           g.fillRect(px, py, TILE, TILE);
           break;
       }
