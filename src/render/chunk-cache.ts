@@ -31,6 +31,7 @@ export function neededChunkCoords(
   vt: TileViewport,
   chunk = chunkSizeForMap(mapW, mapH),
   maxChunks = 24,
+  winter = 0,
 ): ChunkCoord[] {
   if (mapW <= 0 || mapH <= 0 || chunk <= 0 || maxChunks <= 0) return [];
   const maxCxBound = Math.ceil(mapW / chunk) - 1;
@@ -48,7 +49,7 @@ export function neededChunkCoords(
     for (let cx = minCx; cx <= maxCx; cx++) {
       const dx = cx + 0.5 - centerCx;
       const dy = cy + 0.5 - centerCy;
-      needed.push({ cx, cy, key: `${cx},${cy}`, distSq: dx * dx + dy * dy });
+      needed.push({ cx, cy, key: `${cx},${cy},${winter}`, distSq: dx * dx + dy * dy });
     }
   }
   needed.sort((a, b) => a.distSq - b.distSq);
@@ -96,6 +97,7 @@ export class TerrainChunkCache {
   update(
     map: GameMap,
     vt: TileViewport,
+    winter = 0,
   ): void {
     if (!this.terrainArt) return;
     const chunk = this.chunk;
@@ -103,7 +105,7 @@ export class TerrainChunkCache {
     const centerCx = (vt.x0 + vt.x1) / (2 * chunk);
     const centerCy = (vt.y0 + vt.y1) / (2 * chunk);
 
-    const toBake = neededChunkCoords(map.w, map.h, vt, chunk, this.maxChunks);
+    const toBake = neededChunkCoords(map.w, map.h, vt, chunk, this.maxChunks, winter);
     const activeKeys = new Set(toBake.map((n) => n.key));
     const seq = ++this.chunkAccessSeq;
 
@@ -119,7 +121,7 @@ export class TerrainChunkCache {
         const cv = document.createElement('canvas');
         cv.width = cv.height = chunkSizePx;
         const ctx = cv.getContext('2d')!;
-        paintTerrainChunk(ctx, map, req.cx, req.cy, this.terrainArt, this.scenery, chunk);
+        paintTerrainChunk(ctx, map, req.cx, req.cy, this.terrainArt, this.scenery, chunk, { winter });
         const tex = Texture.from(cv);
         const sprite = new Sprite(tex);
         sprite.position.set(req.cx * chunkSizePx, req.cy * chunkSizePx);
@@ -177,7 +179,7 @@ export class TerrainChunkCache {
           victim.key = req.key;
           victim.lastUsed = seq;
           victim.ctx.clearRect(0, 0, chunkSizePx, chunkSizePx);
-          paintTerrainChunk(victim.ctx, map, req.cx, req.cy, this.terrainArt, this.scenery, chunk);
+          paintTerrainChunk(victim.ctx, map, req.cx, req.cy, this.terrainArt, this.scenery, chunk, { winter });
           victim.tex.source.update();
           victim.sprite.position.set(req.cx * chunkSizePx, req.cy * chunkSizePx);
           victim.sprite.visible = true;

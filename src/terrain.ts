@@ -650,7 +650,7 @@ export function paintTerrainChunk(
         const variant = terrainVariant(x + DX[side], y + DY[side], next);
         draw(g, art, `edge/${NAMES[next]}/${side}/${variant}`, px, py);
       }
-      // Dark-fantasy Diablo II color balance: muted olive-earth grass, dark mud trails, abyssal water, murky bog
+      // Dark-fantasy color balance: muted olive-earth grass, dark mud trails, abyssal water, murky bog
       switch (kind) {
         case Terrain.Grass:
           if (skinCoversGrass && mainSkin) break; // ash ground: no wash
@@ -683,11 +683,21 @@ export function paintTerrainChunk(
       const winter = options.winter ?? 0;
       if (winter > 0 && kind !== Terrain.Water) {
         const w = Math.max(0, Math.min(1, winter));
-        // Dirt trails stay darker as recessed grooves; grass/marsh/rock get cold snow drift
-        g.fillStyle = kind === Terrain.Dirt
-          ? `rgba(150, 165, 185, ${(w * 0.22).toFixed(3)})`
-          : `rgba(215, 228, 242, ${(w * 0.65).toFixed(3)})`;
-        g.fillRect(px, py, TILE, TILE);
+        const h = (x * 73856093 ^ y * 19349663) >>> 0;
+        // Dirt trails stay darker as recessed grooves; grass/marsh/rock get per-tile snow drift variation
+        if (kind === Terrain.Dirt) {
+          const alpha = w * (0.16 + (h % 13) * 0.008);
+          g.fillStyle = `rgba(150, 165, 185, ${alpha.toFixed(3)})`;
+          g.fillRect(px, py, TILE, TILE);
+        } else {
+          const alpha = w * (0.42 + (h % 29) * 0.012);
+          g.fillStyle = `rgba(215, 228, 242, ${alpha.toFixed(3)})`;
+          g.fillRect(px, py, TILE, TILE);
+          if ((h & 3) === 0) {
+            g.fillStyle = `rgba(240, 248, 255, ${(w * 0.25).toFixed(3)})`;
+            g.fillRect(px + ((h >> 2) % 12), py + ((h >> 6) % 14), 14, 7);
+          }
+        }
       }
       if (y + 1 < map.h && map.height[(y + 1) * map.w + x] < map.height[i] && kind !== Terrain.Water) {
         g.fillStyle = 'rgba(0,0,0,.35)';
