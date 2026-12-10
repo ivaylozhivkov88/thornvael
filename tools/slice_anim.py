@@ -124,6 +124,26 @@ def crunch_alpha(im: Image.Image) -> Image.Image:
     return Image.fromarray(rgba, mode="RGBA")
 
 
+def snap_baseline(im: Image.Image, foot_y_ratio: float) -> Image.Image:
+    """Shift the frame so its lowest opaque row sits exactly on the baseline.
+
+    Downsampling leaves the bottom row semi-transparent, and the crunch then cuts it,
+    which lifted one frame by a pixel against its neighbours (visible as a 1 px bob).
+    Snapping after the crunch removes it without touching the shared scale.
+    """
+    bbox = im.getbbox()
+    if bbox is None:
+        return im
+    cell = im.size[1]
+    target_bottom = int(round(cell * foot_y_ratio)) - 1
+    shift = target_bottom - (bbox[3] - 1)
+    if shift == 0:
+        return im
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.paste(im, (0, shift), im)
+    return out
+
+
 def sync_mask(out_dir: Path, stem: str, frame: Image.Image) -> bool:
     """Trim <stem>_mask.png to the colour silhouette so masks stay inside the alpha."""
     mask_path = out_dir / f"{stem}_mask.png"
@@ -219,7 +239,7 @@ def process_character(
     trimmed_masks = 0
     for dir_idx, deg, trimmed_cells in raw_sheets:
         frames = [fit_to_cell(t, scale, cell_size, foot_y_ratio) for t in trimmed_cells]
-        frames = [crunch_alpha(f) for f in frames] if crunch else frames
+        frames = [snap_baseline(crunch_alpha(f), foot_y_ratio) for f in frames] if crunch else frames
         for frame_idx, frame in enumerate(frames):
             stem = f"walk_{dir_idx:02d}_{frame_idx:02d}"
             frame.save(out_dir / f"{stem}.png", format="PNG", optimize=True)
