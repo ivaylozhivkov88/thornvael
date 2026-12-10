@@ -111,22 +111,17 @@ def slice_cells(im: Image.Image, frames_per_sheet: int = FRAMES) -> list[Image.I
     ]
 
 
-# Same ramp as tools/sharpen-sprites.py: below LOW the fringe is noise, above HIGH it is solid.
-ALPHA_LOW = 50.0
-ALPHA_HIGH = 110.0
+# Hard cut for --crunch: below this the fringe is background bleed, above it is solid.
+ALPHA_CUT = 96
 
 
 def crunch_alpha(im: Image.Image) -> Image.Image:
-    """Collapse translucent edge alpha to a hard 0/255 ramp (0 below 50, 255 above 110)."""
-    rgba = np.array(im.convert("RGBA"), dtype=np.float32)
-    a = rgba[:, :, 3]
-    rgba[:, :, 3] = np.where(
-        a < ALPHA_LOW,
-        0.0,
-        np.where(a >= ALPHA_HIGH, 255.0, (a - ALPHA_LOW) / (ALPHA_HIGH - ALPHA_LOW) * 255.0),
-    )
-    rgba[rgba[:, :, 3] == 0, :3] = 0.0
-    return Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), mode="RGBA")
+    """Collapse edge alpha to a hard 0/255 cut, so nothing renders as translucent fog."""
+    rgba = np.array(im.convert("RGBA"), dtype=np.uint8)
+    keep = rgba[:, :, 3] >= ALPHA_CUT
+    rgba[:, :, 3] = np.where(keep, 255, 0)
+    rgba[~keep, :3] = 0
+    return Image.fromarray(rgba, mode="RGBA")
 
 
 def sync_mask(out_dir: Path, stem: str, frame: Image.Image) -> bool:
