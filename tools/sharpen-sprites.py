@@ -2,6 +2,10 @@
 """Crunch semi-transparent alpha and boost local contrast/brightness on unit sprites.
 
 Processes all non-mask PNGs in game/public/sprites/*.png (skipping *-mask.png).
+After crunching alpha the paired *-mask.png is trimmed to the new silhouette,
+so tools/check-atlases.mjs (mask must sit inside the colour alpha) stays green.
+
+--masks-only trims existing masks without touching the colour sheets.
 """
 
 from __future__ import annotations
@@ -20,6 +24,28 @@ ALPHA_LOW = 50.0
 ALPHA_HIGH = 110.0
 BRIGHTNESS = 1.25
 CONTRAST = 1.18
+
+
+def mask_path_for(path: str) -> str:
+    return path[:-4] + "-mask.png"
+
+
+def sync_mask(path: str) -> int:
+    """Drop mask pixels that the colour sheet no longer covers (alpha == 0)."""
+    mask_path = mask_path_for(path)
+    if not os.path.exists(mask_path):
+        return 0
+    color = np.array(Image.open(path).convert("RGBA"), dtype=np.uint8)
+    mask = np.array(Image.open(mask_path).convert("RGBA"), dtype=np.uint8)
+    if color.shape != mask.shape:
+        raise SystemExit(f"{mask_path}: mask size differs from {os.path.basename(path)}")
+    dropped = int(((mask[:, :, 3] > 0) & (color[:, :, 3] == 0)).sum())
+    if not dropped:
+        return 0
+    keep = color[:, :, 3] > 0
+    mask[~keep] = 0
+    Image.fromarray(mask, mode="RGBA").save(mask_path, format="PNG", optimize=True)
+    return dropped
 
 
 def process_sprite(path: str) -> dict[str, float]:
@@ -79,11 +105,19 @@ def main() -> int:
         print(f"No sprite PNGs found in {SPRITES_DIR}", file=sys.stderr)
         return 1
 
+    if "--masks-only" in sys.argv[1:]:
+        total = 0
+        for path in files:
+            total += sync_mask(path)
+        print(f"Trimmed {total} mask pixels outside the colour silhouette in {len(files)} sheets.")
+        return 0
+
     print(f"Processing {len(files)} sprite PNGs in {SPRITES_DIR}...")
     all_stats = []
     for path in files:
         name = os.path.basename(path)
         stats = process_sprite(path)
+        sync_mask(path)
         all_stats.append((name, stats))
         if name == "archer.png":
             print(

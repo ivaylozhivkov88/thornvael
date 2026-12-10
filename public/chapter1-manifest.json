@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 333876439,
+ "total": 316606066,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -13157,7 +13157,7 @@
   },
   {
    "path": "sprites/anvilmaw-smith-mask.png",
-   "size": 114127
+   "size": 114085
   },
   {
    "path": "sprites/anvilmaw-smith.json",
@@ -13165,11 +13165,11 @@
   },
   {
    "path": "sprites/anvilmaw-smith.png",
-   "size": 1685183
+   "size": 1447860
   },
   {
    "path": "sprites/archer-mask.png",
-   "size": 89725
+   "size": 89667
   },
   {
    "path": "sprites/archer.json",
@@ -13177,11 +13177,11 @@
   },
   {
    "path": "sprites/archer.png",
-   "size": 1559938
+   "size": 1290545
   },
   {
    "path": "sprites/ash-weaver-mask.png",
-   "size": 145083
+   "size": 145050
   },
   {
    "path": "sprites/ash-weaver.json",
@@ -13189,11 +13189,11 @@
   },
   {
    "path": "sprites/ash-weaver.png",
-   "size": 1343657
+   "size": 1124631
   },
   {
    "path": "sprites/ashkarath-mask.png",
-   "size": 211126
+   "size": 210972
   },
   {
    "path": "sprites/ashkarath.json",
@@ -13201,11 +13201,11 @@
   },
   {
    "path": "sprites/ashkarath.png",
-   "size": 2114815
+   "size": 1698919
   },
   {
    "path": "sprites/basalt-brute-mask.png",
-   "size": 190539
+   "size": 190467
   },
   {
    "path": "sprites/basalt-brute.json",
@@ -13213,11 +13213,11 @@
   },
   {
    "path": "sprites/basalt-brute.png",
-   "size": 1779685
+   "size": 1553799
   },
   {
    "path": "sprites/briar-hound-mask.png",
-   "size": 104800
+   "size": 104723
   },
   {
    "path": "sprites/briar-hound.json",
@@ -13225,11 +13225,11 @@
   },
   {
    "path": "sprites/briar-hound.png",
-   "size": 1730188
+   "size": 1412915
   },
   {
    "path": "sprites/cinder-shaman-mask.png",
-   "size": 756173
+   "size": 647423
   },
   {
    "path": "sprites/cinder-shaman.json",
@@ -13237,11 +13237,11 @@
   },
   {
    "path": "sprites/cinder-shaman.png",
-   "size": 1548231
+   "size": 1336308
   },
   {
    "path": "sprites/cinderhorn-mask.png",
-   "size": 226217
+   "size": 226099
   },
   {
    "path": "sprites/cinderhorn.json",
@@ -13249,11 +13249,11 @@
   },
   {
    "path": "sprites/cinderhorn.png",
-   "size": 1935168
+   "size": 1621265
   },
   {
    "path": "sprites/cinderling-mask.png",
-   "size": 133108
+   "size": 132852
   },
   {
    "path": "sprites/cinderling.json",
@@ -13261,11 +13261,11 @@
   },
   {
    "path": "sprites/cinderling.png",
-   "size": 1533367
+   "size": 1159679
   },
   {
    "path": "sprites/claw-viper-mask.png",
-   "size": 118561
+   "size": 118291
   },
   {
    "path": "sprites/claw-viper.json",
@@ -13273,11 +13273,11 @@
   },
   {
    "path": "sprites/claw-viper.png",
-   "size": 2455690
+   "size": 2073256
   },
   {
    "path": "sprites/crowned-maw-mask.png",
-   "size": 135277
+   "size": 135103
   },
   {
    "path": "sprites/crowned-maw.json",
@@ -13285,11 +13285,11 @@
   },
   {
    "path": "sprites/crowned-maw.png",
-   "size": 2229238
+   "size": 1909133
   },
   {
    "path": "sprites/doom-knight-mask.png",
-   "size": 99707
+   "size": 99659
   },
   {
    "path": "sprites/doom-knight.json",
@@ -13297,11 +13297,11 @@
   },
   {
    "path": "sprites/doom-knight.png",
-   "size": 1138891
+   "size": 939839
   },
   {
    "path": "sprites/dune-beast-mask.png",
-   "size": 168797
+   "size": 168682
   },
   {
    "path": "sprites/dune-beast.json",
@@ -13309,11 +13309,11 @@
   },
   {
    "path": "sprites/dune-beast.png",
-   "size": 2070998
+   "size": 1749879
   },
   {
    "path": "sprites/dune-lurker-mask.png",
-   "size": 94328
+   "size": 94164
   },
   {
    "path": "sprites/dune-lurker.json",
@@ -13321,11 +13321,11 @@
   },
   {
    "path": "sprites/dune-lurker.png",
-   "size": 1361298
+   "size": 1061559
   },
   {
    "path": "sprites/dune-scarab-mask.png",
-   "size": 145570
+   "size": 145386
   },
   {
    "path": "sprites/dune-scarab.json",
@@ -13333,11 +13333,11 @@
   },
   {
    "path": "sprites/dune-scarab.png",
-   "size": 2533595
+   "size": 2111885
   },
   {
    "path": "sprites/fallen-shaman-mask.png",
-   "size": 132000
+   "size": 131778
   },
   {
    "path": "sprites/fallen-shaman.json",
@@ -13345,11 +13345,11 @@
   },
   {
    "path": "sprites/fallen-shaman.png",
-   "size": 1251048
+   "size": 1007236
   },
   {
    "path": "sprites/fetish-blowdart-mask.png",
-   "size": 92815
+   "size": 92740
   },
   {
    "path": "sprites/fetish-blowdart.json",
@@ -13357,11 +13357,11 @@
   },
   {
    "path": "sprites/fetish-blowdart.png",
-   "size": 1385656
+   "size": 1125698
   },
   {
    "path": "sprites/flintback-mask.png",
-   "size": 130589
+   "size": 130547
   },
   {
    "path": "sprites/flintback.json",
@@ -13369,11 +13369,11 @@
   },
   {
    "path": "sprites/flintback.png",
-   "size": 1930641
+   "size": 1660873
   },
   {
    "path": "sprites/frost-bell-mask.png",
-   "size": 119977
+   "size": 119597
   },
   {
    "path": "sprites/frost-bell.json",
@@ -13381,11 +13381,11 @@
   },
   {
    "path": "sprites/frost-bell.png",
-   "size": 2085372
+   "size": 1619563
   },
   {
    "path": "sprites/glasswing-mask.png",
-   "size": 136736
+   "size": 136564
   },
   {
    "path": "sprites/glasswing.json",
@@ -13393,11 +13393,11 @@
   },
   {
    "path": "sprites/glasswing.png",
-   "size": 2178384
+   "size": 1562352
   },
   {
    "path": "sprites/gloom-stag-mask.png",
-   "size": 84864
+   "size": 84572
   },
   {
    "path": "sprites/gloom-stag.json",
@@ -13405,11 +13405,11 @@
   },
   {
    "path": "sprites/gloom-stag.png",
-   "size": 1550530
+   "size": 1141526
   },
   {
    "path": "sprites/gnoll-mask.png",
-   "size": 97928
+   "size": 97741
   },
   {
    "path": "sprites/gnoll.json",
@@ -13417,11 +13417,11 @@
   },
   {
    "path": "sprites/gnoll.png",
-   "size": 1546604
+   "size": 1272975
   },
   {
    "path": "sprites/golem-mask.png",
-   "size": 135605
+   "size": 135425
   },
   {
    "path": "sprites/golem.json",
@@ -13429,11 +13429,11 @@
   },
   {
    "path": "sprites/golem.png",
-   "size": 2096275
+   "size": 1811777
   },
   {
    "path": "sprites/gorrathul-mask.png",
-   "size": 98900
+   "size": 98801
   },
   {
    "path": "sprites/gorrathul.json",
@@ -13441,11 +13441,11 @@
   },
   {
    "path": "sprites/gorrathul.png",
-   "size": 1727667
+   "size": 1457015
   },
   {
    "path": "sprites/greater-mummy-mask.png",
-   "size": 83680
+   "size": 83640
   },
   {
    "path": "sprites/greater-mummy.json",
@@ -13453,7 +13453,7 @@
   },
   {
    "path": "sprites/greater-mummy.png",
-   "size": 1315148
+   "size": 1045967
   },
   {
    "path": "sprites/helmets/helmet-great-mask.png",
@@ -13493,15 +13493,15 @@
   },
   {
    "path": "sprites/hero-mask.png",
-   "size": 82558
+   "size": 82508
   },
   {
    "path": "sprites/hero-warrior-mask.png",
-   "size": 83714
+   "size": 86645
   },
   {
    "path": "sprites/hero-warrior-mixamo-mask.png",
-   "size": 144788
+   "size": 159696
   },
   {
    "path": "sprites/hero-warrior-mixamo.json",
@@ -13509,7 +13509,7 @@
   },
   {
    "path": "sprites/hero-warrior-mixamo.png",
-   "size": 1648300
+   "size": 1422456
   },
   {
    "path": "sprites/hero-warrior.json",
@@ -13517,7 +13517,7 @@
   },
   {
    "path": "sprites/hero-warrior.png",
-   "size": 1175801
+   "size": 1052329
   },
   {
    "path": "sprites/hero.json",
@@ -13525,11 +13525,11 @@
   },
   {
    "path": "sprites/hero.png",
-   "size": 1263762
+   "size": 1048204
   },
   {
    "path": "sprites/hollow-king-mask.png",
-   "size": 73273
+   "size": 73212
   },
   {
    "path": "sprites/hollow-king.json",
@@ -13537,11 +13537,11 @@
   },
   {
    "path": "sprites/hollow-king.png",
-   "size": 969593
+   "size": 816131
   },
   {
    "path": "sprites/hollow-knight-mask.png",
-   "size": 80306
+   "size": 80286
   },
   {
    "path": "sprites/hollow-knight.json",
@@ -13549,11 +13549,11 @@
   },
   {
    "path": "sprites/hollow-knight.png",
-   "size": 1055482
+   "size": 898495
   },
   {
    "path": "sprites/imp-mask.png",
-   "size": 217733
+   "size": 217574
   },
   {
    "path": "sprites/imp.json",
@@ -13561,11 +13561,11 @@
   },
   {
    "path": "sprites/imp.png",
-   "size": 1681327
+   "size": 1315465
   },
   {
    "path": "sprites/ironbark-mask.png",
-   "size": 111948
+   "size": 111867
   },
   {
    "path": "sprites/ironbark.json",
@@ -13573,11 +13573,11 @@
   },
   {
    "path": "sprites/ironbark.png",
-   "size": 1763390
+   "size": 1433444
   },
   {
    "path": "sprites/lantern-eel-mask.png",
-   "size": 97597
+   "size": 97508
   },
   {
    "path": "sprites/lantern-eel.json",
@@ -13585,11 +13585,11 @@
   },
   {
    "path": "sprites/lantern-eel.png",
-   "size": 1690379
+   "size": 1411378
   },
   {
    "path": "sprites/mage-mask.png",
-   "size": 86949
+   "size": 86862
   },
   {
    "path": "sprites/mage.json",
@@ -13597,11 +13597,11 @@
   },
   {
    "path": "sprites/mage.png",
-   "size": 1585736
+   "size": 1309584
   },
   {
    "path": "sprites/maggot-swarm-mask.png",
-   "size": 160259
+   "size": 160189
   },
   {
    "path": "sprites/maggot-swarm.json",
@@ -13609,11 +13609,11 @@
   },
   {
    "path": "sprites/maggot-swarm.png",
-   "size": 2503687
+   "size": 2218810
   },
   {
    "path": "sprites/mire-wisp-mask.png",
-   "size": 107129
+   "size": 106635
   },
   {
    "path": "sprites/mire-wisp.json",
@@ -13621,11 +13621,11 @@
   },
   {
    "path": "sprites/mire-wisp.png",
-   "size": 1744382
+   "size": 1327369
   },
   {
    "path": "sprites/morvessa-mask.png",
-   "size": 96636
+   "size": 96516
   },
   {
    "path": "sprites/morvessa.json",
@@ -13633,11 +13633,11 @@
   },
   {
    "path": "sprites/morvessa.png",
-   "size": 1312562
+   "size": 1046178
   },
   {
    "path": "sprites/necromancer-mask.png",
-   "size": 145083
+   "size": 145050
   },
   {
    "path": "sprites/necromancer.json",
@@ -13645,11 +13645,11 @@
   },
   {
    "path": "sprites/necromancer.png",
-   "size": 1414127
+   "size": 1174475
   },
   {
    "path": "sprites/night-orchard-mask.png",
-   "size": 85429
+   "size": 85222
   },
   {
    "path": "sprites/night-orchard.json",
@@ -13657,11 +13657,11 @@
   },
   {
    "path": "sprites/night-orchard.png",
-   "size": 1225886
+   "size": 924337
   },
   {
    "path": "sprites/pale-burrower-mask.png",
-   "size": 112532
+   "size": 112322
   },
   {
    "path": "sprites/pale-burrower.json",
@@ -13669,11 +13669,11 @@
   },
   {
    "path": "sprites/pale-burrower.png",
-   "size": 1798319
+   "size": 1450066
   },
   {
    "path": "sprites/quill-fiend-mask.png",
-   "size": 89914
+   "size": 89721
   },
   {
    "path": "sprites/quill-fiend.json",
@@ -13681,11 +13681,11 @@
   },
   {
    "path": "sprites/quill-fiend.png",
-   "size": 1718885
+   "size": 1293963
   },
   {
    "path": "sprites/redglass-drake-mask.png",
-   "size": 187056
+   "size": 186969
   },
   {
    "path": "sprites/redglass-drake.json",
@@ -13693,11 +13693,11 @@
   },
   {
    "path": "sprites/redglass-drake.png",
-   "size": 1958830
+   "size": 1617754
   },
   {
    "path": "sprites/rift-moth-mask.png",
-   "size": 75850
+   "size": 75683
   },
   {
    "path": "sprites/rift-moth.json",
@@ -13705,11 +13705,11 @@
   },
   {
    "path": "sprites/rift-moth.png",
-   "size": 1181968
+   "size": 902520
   },
   {
    "path": "sprites/rootbound-mask.png",
-   "size": 121649
+   "size": 121582
   },
   {
    "path": "sprites/rootbound.json",
@@ -13717,11 +13717,11 @@
   },
   {
    "path": "sprites/rootbound.png",
-   "size": 1898611
+   "size": 1611478
   },
   {
    "path": "sprites/ruin-mite-mask.png",
-   "size": 93469
+   "size": 93104
   },
   {
    "path": "sprites/ruin-mite.json",
@@ -13729,11 +13729,11 @@
   },
   {
    "path": "sprites/ruin-mite.png",
-   "size": 1685010
+   "size": 1282073
   },
   {
    "path": "sprites/salt-crab-mask.png",
-   "size": 184509
+   "size": 184294
   },
   {
    "path": "sprites/salt-crab.json",
@@ -13741,11 +13741,11 @@
   },
   {
    "path": "sprites/salt-crab.png",
-   "size": 2882562
+   "size": 2201023
   },
   {
    "path": "sprites/sand-raider-mask.png",
-   "size": 77524
+   "size": 77418
   },
   {
    "path": "sprites/sand-raider.json",
@@ -13753,11 +13753,11 @@
   },
   {
    "path": "sprites/sand-raider.png",
-   "size": 1147359
+   "size": 916034
   },
   {
    "path": "sprites/silt-colossus-mask.png",
-   "size": 107539
+   "size": 107498
   },
   {
    "path": "sprites/silt-colossus.json",
@@ -13765,11 +13765,11 @@
   },
   {
    "path": "sprites/silt-colossus.png",
-   "size": 1952372
+   "size": 1694096
   },
   {
    "path": "sprites/spore-matron-mask.png",
-   "size": 105598
+   "size": 105572
   },
   {
    "path": "sprites/spore-matron.json",
@@ -13777,11 +13777,11 @@
   },
   {
    "path": "sprites/spore-matron.png",
-   "size": 1685975
+   "size": 1403763
   },
   {
    "path": "sprites/storm-kite-mask.png",
-   "size": 124412
+   "size": 124231
   },
   {
    "path": "sprites/storm-kite.json",
@@ -13789,11 +13789,11 @@
   },
   {
    "path": "sprites/storm-kite.png",
-   "size": 1994876
+   "size": 1609265
   },
   {
    "path": "sprites/stormtree-mask.png",
-   "size": 97251
+   "size": 97086
   },
   {
    "path": "sprites/stormtree.json",
@@ -13801,11 +13801,11 @@
   },
   {
    "path": "sprites/stormtree.png",
-   "size": 1690060
+   "size": 1352987
   },
   {
    "path": "sprites/thorn-boar-mask.png",
-   "size": 137561
+   "size": 137447
   },
   {
    "path": "sprites/thorn-boar.json",
@@ -13813,11 +13813,11 @@
   },
   {
    "path": "sprites/thorn-boar.png",
-   "size": 1944390
+   "size": 1690933
   },
   {
    "path": "sprites/vesperion-mask.png",
-   "size": 87055
+   "size": 86926
   },
   {
    "path": "sprites/vesperion.json",
@@ -13825,11 +13825,11 @@
   },
   {
    "path": "sprites/vesperion.png",
-   "size": 1232601
+   "size": 1022731
   },
   {
    "path": "sprites/warrior-mask.png",
-   "size": 106834
+   "size": 106704
   },
   {
    "path": "sprites/warrior.json",
@@ -13837,11 +13837,11 @@
   },
   {
    "path": "sprites/warrior.png",
-   "size": 1470393
+   "size": 1243750
   },
   {
    "path": "sprites/wendigo-bruiser-mask.png",
-   "size": 117377
+   "size": 117253
   },
   {
    "path": "sprites/wendigo-bruiser.json",
@@ -13849,11 +13849,11 @@
   },
   {
    "path": "sprites/wendigo-bruiser.png",
-   "size": 1870061
+   "size": 1459574
   },
   {
    "path": "sprites/witch-doctor-mask.png",
-   "size": 96502
+   "size": 96420
   },
   {
    "path": "sprites/witch-doctor.json",
@@ -13861,7 +13861,7 @@
   },
   {
    "path": "sprites/witch-doctor.png",
-   "size": 1698653
+   "size": 1413352
   },
   {
    "path": "terrain/skin-ash.png",
