@@ -613,6 +613,8 @@ export interface TerrainPaintOptions {
    * (TerrainChunkCache always bakes with the default).
    */
   shadows?: boolean;
+  /** V-04: Procedural winter intensity (0..1). */
+  winter?: number;
 }
 
 /** Called only while baking a chunk. Canvas clips shared overhangs at chunk boundaries. */
@@ -677,6 +679,15 @@ export function paintTerrainChunk(
         g.fillStyle = `rgba(255,255,255,${map.height[i] * 4 / 255})`;
         g.fillRect(px, py, TILE, TILE);
         g.globalCompositeOperation = 'source-over';
+      }
+      const winter = options.winter ?? 0;
+      if (winter > 0 && kind !== Terrain.Water) {
+        const w = Math.max(0, Math.min(1, winter));
+        // Dirt trails stay darker as recessed grooves; grass/marsh/rock get cold snow drift
+        g.fillStyle = kind === Terrain.Dirt
+          ? `rgba(150, 165, 185, ${(w * 0.22).toFixed(3)})`
+          : `rgba(215, 228, 242, ${(w * 0.65).toFixed(3)})`;
+        g.fillRect(px, py, TILE, TILE);
       }
       if (y + 1 < map.h && map.height[(y + 1) * map.w + x] < map.height[i] && kind !== Terrain.Water) {
         g.fillStyle = 'rgba(0,0,0,.35)';
