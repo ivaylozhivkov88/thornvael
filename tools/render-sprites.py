@@ -129,8 +129,10 @@ def downsample(rgba, factor):
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser(prog="render-sprites.py")
-    ap.add_argument("--gltf", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--gltf", required=True, help="glTF/GLB, or FBX (Mesh2Motion, Mixamo)")
+    ap.add_argument("--out", default="", help="output dir (required unless --inspect)")
+    ap.add_argument("--inspect", action="store_true",
+                    help="print the rig's bones, actions and clip plan, then exit")
     ap.add_argument("--cell", type=int, default=48)
     ap.add_argument("--scale", type=int, default=2, help="supersample factor; render at cell*scale")
     ap.add_argument("--anims", default="stand=Idle,walk=Walk,attack=Sword_Attack,cast=Idle_Attacking,hurt=RecieveHit,die=Death")
@@ -152,7 +154,13 @@ def parse_args():
 
 def load_character(gltf):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=gltf)
+    ext = os.path.splitext(gltf)[1].lower()
+    if ext == ".fbx":
+        # Mesh2Motion and Mixamo both hand out FBX as often as glTF; the rig is not
+        # touched here, because actions are picked by name further down.
+        bpy.ops.import_scene.fbx(filepath=gltf)
+    else:
+        bpy.ops.import_scene.gltf(filepath=gltf)
     for o in list(bpy.data.objects):
         if o.type == "MESH" and (o.parent is None or o.name.lower().startswith("icosphere")):
             bpy.data.objects.remove(o, do_unlink=True)  # glTF helper sphere / loose props
@@ -236,26 +244,77 @@ def build_light(scene, sun_energy, ambient, elev):
     bg = world.node_tree.nodes["Background"]
     bg.inputs[0].default_value = (0.42, 0.48, 0.60, 1.0)
     bg.inputs[1].default_value = ambient
-    sun_data = bpy.data.lights.new("sprite-sun", "SUN")
-    sun_data.energy = sun_energy
-    sun_data.angle = math.radians(12.0)  # soft shadow edge
-    sun = bpy.data.objects.new("sprite-sun", sun_data)
-    scene.collection.objects.link(sun)
-    # key light from the upper left of the camera (camera sits at -Y looking +Y)
-    aim = Vector((-0.62, 0.55, -0.72)).normalized()
-    sun.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
-    # weak cool bounce from the opposite side so the shadow side keeps its form
-    fill_data = bpy.data.lights.new("sprite-fill", "SUN")
+
+    # 3-point studio rig (camera sits at -Y looking +Y; +X is right, +Z is up)
+    # 1. Studio Key from NW (upper-left of camera, warm key with soft shadow edge)
+    key_data = bpy.data.lights.new("Studio Key", "SUN")
+    key_data.energy = sun_energy
+    key_data.color = (1.0, 0.96, 0.90)
+    key_data.angle = math.radians(12.0)
+    key = bpy.data.objects.new("Studio Key", key_data)
+    scene.collection.objects.link(key)
+    key_aim = Vector((0.62, 0.55, -0.72)).normalized()
+    key.rotation_euler = key_aim.to_track_quat("-Z", "Y").to_euler()
+
+    # 2. Soft Studio Fill from opposite side (cool bounce so shadows retain form)
+    fill_data = bpy.data.lights.new("Studio Fill", "SUN")
     fill_data.energy = sun_energy * 0.28
+    fill_data.color = (0.76, 0.85, 1.0)
+    fill_data.angle = math.radians(24.0)
     fill_data.use_shadow = False
-    fill = bpy.data.objects.new("sprite-fill", fill_data)
+    fill = bpy.data.objects.new("Studio Fill", fill_data)
     scene.collection.objects.link(fill)
-    fill.rotation_euler = Vector((0.7, 0.25, -0.45)).normalized().to_track_quat("-Z", "Y").to_euler()
-    return sun
+    fill_aim = Vector((-0.70, 0.35, -0.45)).normalized()
+    fill.rotation_euler = fill_aim.to_track_quat("-Z", "Y").to_euler()
+
+    # 3. Crisp Studio Rim from behind/top-right (separates silhouette from dark terrain)
+    rim_data = bpy.data.lights.new("Studio Rim", "SUN")
+    rim_data.energy = sun_energy * 0.65
+    rim_data.color = (0.92, 0.96, 1.0)
+    rim_data.angle = math.radians(4.0)
+    rim_data.use_shadow = False
+    rim = bpy.data.objects.new("Studio Rim", rim_data)
+    scene.collection.objects.link(rim)
+    rim_aim = Vector((-0.65, -0.65, -0.38)).normalized()
+    rim.rotation_euler = rim_aim.to_track_quat("-Z", "Y").to_euler()
+
+    return key
+
+
+def inspect_source(args):
+    """Print what a rig actually provides, so a new exporter is mapped in minutes.
+
+    Nothing is retargeted: this renderer plays actions by name, so the only thing a
+    Mesh2Motion export has to satisfy is six named clips at a sane frame range.
+    """
+    arm, _pivot, meshes = load_character(os.path.abspath(args.gltf))
+    bones = [b.name for b in arm.data.bones]
+    actions = sorted(bpy.data.actions, key=lambda a: a.name)
+    print(f"[inspect] source      : {args.gltf}")
+    print(f"[inspect] armature    : {arm.name} ({len(bones)} bones, {len(meshes)} meshes)")
+    print(f"[inspect] bones       : {', '.join(bones[:12])}{' ...' if len(bones) > 12 else ''}")
+    print(f"[inspect] actions     : {len(actions)}")
+    for a in actions:
+        print(f"[inspect]   {a.name:<28} frames {a.frame_range[0]:.0f}..{a.frame_range[1]:.0f}")
+    wanted = {}
+    for spec in args.anims.split(","):
+        if "=" in spec:
+            clip, action = (s.strip() for s in spec.split("=", 1))
+            wanted[clip] = action in bpy.data.actions
+    missing = [f"{c}->{s.split('=', 1)[1].strip()}" for c, s in
+               ((p.split("=", 1)[0].strip(), p) for p in args.anims.split(",") if "=" in p)
+               if not wanted.get(c)]
+    print(f"[inspect] clip plan   : {', '.join(f'{c}={w}' for c, w in wanted.items())}")
+    print(f"[inspect] missing     : {', '.join(missing) if missing else 'none'}")
+    return 0 if not missing else 1
 
 
 def main():
     args = parse_args()
+    if args.inspect:
+        return inspect_source(args)
+    if not args.out:
+        raise SystemExit("--out is required unless --inspect")
     t_start = time.time()
     arm, pivot, meshes = load_character(os.path.abspath(args.gltf))
     sc = bpy.context.scene
