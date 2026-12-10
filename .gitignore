@@ -85,3 +85,7 @@ debug.log
 
 # Owner music sources (encoded copies live in public/audio)
 /art-src/music/
+
+# Local art staging from the owner's image generation; only finished files move into public/
+/gemini-delivery/
+
