@@ -1144,15 +1144,15 @@
     "ruin/0": {
       "x": 384,
       "y": 384,
-      "w": 96,
-      "h": 96,
+      "w": 64,
+      "h": 32,
       "anchor": [
         16,
         32
       ]
     }
   },
-  "pixelSha256": "939aa42c75b6c776440f39d1fe163e8e06b3b8ffac52ec0b20eb1bce329184c1",
-  "pngSha256": "88908160f4e8466e8ff917c699326c6eec5c3a0be87fa379286bd8e345aaffd9",
-  "image": "terrain-88908160f4e8.png"
+  "pixelSha256": "59af0accfa51a5e47f7ef742c53679f2e7ef867e69b33d54dbd83d0057ef58a3",
+  "pngSha256": "f291569717c207e6199643d7f90a36082ec8213262365dd3582c778c8c1b61e0",
+  "image": "terrain-f291569717c2.png"
 }

@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 333724726,
+ "total": 333876439,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -13886,6 +13886,10 @@
   {
    "path": "terrain/skin-snow.png",
    "size": 8197
+  },
+  {
+   "path": "terrain/terrain-f291569717c2.png",
+   "size": 151713
   },
   {
    "path": "terrain/terrain.json",

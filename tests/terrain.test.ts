@@ -75,6 +75,43 @@ describe('procedural terrain contract', () => {
     expect(sheet.unused).toEqual(['snow', 'ruin']);
   });
 
+  it('carries painted water, rock, snow and sprite art over byte-for-byte', async () => {
+    const sharp = (await import('sharp')).default;
+    const sheet = JSON.parse(readFileSync('public/terrain/terrain.json', 'utf8'));
+    const atlas = await sharp(`public/terrain/${sheet.image}`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const legacy = await sharp('art-src/terrain-legacy.png').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const kinds = ['grass', 'dirt', 'water', 'rock', 'marsh', 'snow'];
+    // The reference sheet uses the old grid: 24 base tiles, 96 feathers, sprites at 256.
+    const legacyBox = (name: string): [number, number, number, number] => {
+      const parts = name.split('/');
+      if (name.startsWith('edge/')) {
+        const slot = 24 + kinds.indexOf(parts[1]!) * 16 + Number(parts[2]) * 4 + Number(parts[3]);
+        return [(slot % 16) * 32, Math.floor(slot / 16) * 32, 32, 32];
+      }
+      if (name.startsWith('tree/')) return [Number(parts[1]) * 64, 256, 64, 96];
+      if (name.startsWith('house/')) return [192 + Number(parts[1]) * 96, 256, 96, 96];
+      if (name.startsWith('ruin/')) return [384, 256, 64, 32];
+      const slot = kinds.indexOf(parts[0]!) * 4 + Number(parts[1]);
+      return [(slot % 16) * 32, Math.floor(slot / 16) * 32, 32, 32];
+    };
+    const pixels = (raw: { data: Buffer; info: { width: number; channels: number } }, box: number[]): number[] => {
+      const [bx, by, bw, bh] = box as [number, number, number, number];
+      const out: number[] = [];
+      for (let y = 0; y < bh; y++) {
+        const start = ((by + y) * raw.info.width + bx) * raw.info.channels;
+        out.push(...raw.data.subarray(start, start + bw * raw.info.channels));
+      }
+      return out;
+    };
+    // Every frame that is not one of the three authored ground kinds must match exactly.
+    const authored = ['grass', 'dirt', 'marsh'];
+    for (const [name, frame] of Object.entries(sheet.frames as Record<string, { x: number; y: number; w: number; h: number }>)) {
+      if (authored.includes(name.split('/')[0]!)) continue;
+      if (name.split('/')[0] === 'edge' && authored.includes(name.split('/')[1]!)) continue;
+      expect(pixels(atlas, [frame.x, frame.y, frame.w, frame.h]), name).toEqual(pixels(legacy, legacyBox(name)));
+    }
+  });
+
   it('chooses stable varied frames independently of traversal order', () => {
     const coords = Array.from({ length: 100 }, (_, i) => [i % 18, Math.floor(i / 18)]);
     for (const kind of Object.values(Terrain)) {

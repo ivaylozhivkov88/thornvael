@@ -29,8 +29,46 @@ SOURCE = ROOT / "art-src" / "terrain-tiles.png"
 SOURCE_KINDS = ("grass", "dirt", "marsh")
 SOURCE_VARIANTS = 8
 VARIANTS = {kind: (SOURCE_VARIANTS if kind in SOURCE_KINDS else 4) for kind in KINDS}
+# Everything that is not one of the authored ground kinds (water, rock, snow, their
+# feathers, trees, cottages, ruin) is carried over verbatim from the painted atlas in
+# this reference sheet. Its layout is the pre-8-variant grid: 24 base tiles, then 96
+# feathers, then the sprites at two tiles high. Never regenerate that art from shapes.
+LEGACY = ROOT / "art-src" / "terrain-legacy.png"
+LEGACY_VARIANTS = 4
+LEGACY_SPRITE_Y = 256
 # 180 hand-made + generated 32px frames fill 12 rows; sprites live below them.
 SPRITE_Y = 384
+
+
+def legacy_frames():
+    """Map every carried-over frame name to its box in the reference sheet."""
+    boxes = {}
+    slot = 0
+    for kind in KINDS:
+        for variant in range(LEGACY_VARIANTS):
+            boxes[f"{kind}/{variant}"] = (slot % 16 * 32, slot // 16 * 32, 32, 32)
+            slot += 1
+    for kind in KINDS:
+        for side in range(4):
+            for variant in range(LEGACY_VARIANTS):
+                boxes[f"edge/{kind}/{side}/{variant}"] = (slot % 16 * 32, slot // 16 * 32, 32, 32)
+                slot += 1
+    for variant in range(3):
+        boxes[f"tree/{variant}"] = (variant * 64, LEGACY_SPRITE_Y, 64, 96)
+    for variant in range(2):
+        boxes[f"house/{variant}"] = (192 + variant * 96, LEGACY_SPRITE_Y, 96, 96)
+    boxes["ruin/0"] = (384, LEGACY_SPRITE_Y, 64, 32)
+    return boxes
+
+
+LEGACY_BOXES = legacy_frames()
+
+
+def legacy(name):
+    """Painted art from the reference atlas, at its original resolution."""
+    x, y, w, h = LEGACY_BOXES[name]
+    with Image.open(LEGACY) as sheet:
+        return sheet.crop((x, y, x + w, y + h)).convert("RGBA")
 
 
 
@@ -61,6 +99,8 @@ def tile(kind, variant):
         row = SOURCE_KINDS.index(kind)
         with Image.open(SOURCE) as sheet:
             return posterize(sheet.crop((variant * 32, row * 32, variant * 32 + 32, row * 32 + 32)).convert("RGBA"))
+    if LEGACY.exists():
+        return legacy(f"{kind}/{variant}")
     base = PALETTES[kind]
     seed = SEED + KINDS.index(kind) * 71 + variant
     rng = random.Random(seed)
@@ -223,15 +263,17 @@ def generate():
     for kind in KINDS:
         for side in range(4):
             for variant in range(VARIANTS[kind]):
-                add(f"edge/{kind}/{side}/{variant}", edge(tile(kind, variant), side),
-                    slot % 16 * 32, slot // 16 * 32)
+                # Authored ground gets a fresh jagged feather; carried-over art keeps
+                # the painted one, exactly as it shipped.
+                im = edge(tile(kind, variant), side) if kind in SOURCE_KINDS else legacy(f"edge/{kind}/{side}/{variant}")
+                add(f"edge/{kind}/{side}/{variant}", im, slot % 16 * 32, slot // 16 * 32)
                 slot += 1
     assert slot * 32 <= SIZE[0] * (SPRITE_Y // 32), "tile frames overflow into the sprite band"
     for variant in range(3):
-        add(f"tree/{variant}", tree(variant), variant * 64, SPRITE_Y, (16, 64))
+        add(f"tree/{variant}", legacy(f"tree/{variant}"), variant * 64, SPRITE_Y, (16, 64))
     for variant in range(2):
-        add(f"house/{variant}", building(variant), 192 + variant * 96, SPRITE_Y, (16, 32))
-    add("ruin/0", ruin(), 384, SPRITE_Y, (16, 32))
+        add(f"house/{variant}", legacy(f"house/{variant}"), 192 + variant * 96, SPRITE_Y, (16, 32))
+    add("ruin/0", legacy("ruin/0"), 384, SPRITE_Y, (16, 32))
     data = {"version": 1, "seed": SEED, "tile": 32, "size": list(SIZE),
             "unused": ["snow", "ruin"], "frames": frames,
             "pixelSha256": hashlib.sha256(atlas.tobytes()).hexdigest()}
