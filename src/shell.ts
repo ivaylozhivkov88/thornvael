@@ -90,7 +90,12 @@ export async function runShell(startWorker: () => void): Promise<never> {
   const openCodex = async (): Promise<void> => {
     if (!codexUi) {
       const { CodexUi } = await import('./codexui');
-      codexUi = new CodexUi();
+      codexUi = new CodexUi(undefined, (id, onFinish) =>
+        showStory(id, () => {
+          syncShellMusic(shellMusicKind);
+          onFinish?.();
+        }),
+      );
     }
     codexUi.show();
   };

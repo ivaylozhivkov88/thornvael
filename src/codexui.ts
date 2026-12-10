@@ -13,6 +13,8 @@ import {
 } from './codex';
 import { formatItemTooltip } from './heroui';
 import { getCodexLore, getMonsterCodex } from './missioncontent';
+import { getStoryCodexEntries, type StorySequenceId } from './story';
+import { ModalManager, openStorySlideshowModal } from './shell/modals';
 import { S } from './strings';
 import { itemIcon } from './townicons';
 
@@ -30,13 +32,28 @@ export type CodexFilter =
   | 'armory'
   | 'pinned'
   | 'chronicles'
-  | 'bestiary';
+  | 'bestiary'
+  | 'cinematics';
+
+type ReplayStory = (id: StorySequenceId, onFinish?: () => void) => void;
+
+let codexModalManager: ModalManager | null = null;
+
+/** Default replay path for screens without a shell modal stack (in-game HUD). */
+const replayStoryInPlace: ReplayStory = (id, onFinish) => {
+  if (typeof document === 'undefined') return;
+  codexModalManager ??= new ModalManager();
+  openStorySlideshowModal(codexModalManager, document.body, id, onFinish);
+};
 
 export class CodexUi {
   private overlay: HTMLElement | null = null;
   private filter: CodexFilter = 'all';
 
-  constructor(private readonly tipOn?: (el: HTMLElement, tip: string) => void) {}
+  constructor(
+    private readonly tipOn?: (el: HTMLElement, tip: string) => void,
+    private readonly replayStory: ReplayStory = replayStoryInPlace,
+  ) {}
 
   show(): void {
     if (!this.overlay) {
@@ -344,6 +361,36 @@ export class CodexUi {
         color: #ffd700;
         font-weight: bold;
       }
+      .codex-cinematic-entry {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-left: 2px solid #5e411f;
+      }
+      .codex-cinematic-entry.watched {
+        border-left-color: #ffd700;
+      }
+      .codex-cinematic-body {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        justify-content: space-between;
+      }
+      .codex-cinematic-badge {
+        font-size: 10px;
+        padding: 1px 7px;
+        border-radius: 3px;
+        border: 1px solid #332438;
+        background: #1c1420;
+        color: #9f8f7a;
+      }
+      .codex-cinematic-badge.watched {
+        background: #3b280a;
+        border-color: #eab308;
+        color: #ffd700;
+        font-weight: bold;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -459,6 +506,7 @@ export class CodexUi {
       ['pinned', `🎯 Pinned (${pinnedKeys.size}/3)`],
       ['chronicles', S.codex.tabs.chronicles],
       ['bestiary', S.codex.tabs.bestiary],
+      ['cinematics', S.codex.tabs.cinematics],
     ];
 
     tabs.forEach(([f, label]) => {
@@ -563,6 +611,51 @@ export class CodexUi {
         loreList.append(card);
       }
       this.overlay.append(head, meter, filters, loreList);
+      return;
+    }
+
+    if (this.filter === 'cinematics') {
+      const C = S.codex.cinematics;
+      const list = document.createElement('div');
+      list.className = 'codex-lore-list';
+      const entries = getStoryCodexEntries();
+      if (entries.length === 0) {
+        const note = document.createElement('p');
+        note.className = 'codex-lore-text';
+        note.textContent = C.empty;
+        list.append(note);
+      }
+      for (const entry of entries) {
+        const card = document.createElement('article');
+        card.className = entry.watched ? 'codex-lore-entry codex-cinematic-entry watched' : 'codex-lore-entry codex-cinematic-entry';
+        card.dataset.sequenceId = entry.id;
+
+        const title = document.createElement('h3');
+        title.className = 'codex-lore-title';
+        title.textContent = entry.title;
+
+        const subTitle = document.createElement('div');
+        subTitle.className = 'codex-lore-sub';
+        subTitle.textContent = `${entry.kind === 'ending' ? 'Ending' : 'Intro'} · Act ${entry.act}${entry.subtitle ? ` · ${entry.subtitle}` : ''} · ${entry.slideCount} ${C.slides}`;
+
+        const body = document.createElement('div');
+        body.className = 'codex-cinematic-body';
+
+        const badge = document.createElement('span');
+        badge.className = entry.watched ? 'codex-cinematic-badge watched' : 'codex-cinematic-badge';
+        badge.textContent = entry.watched ? `✓ ${C.watched}` : C.unseen;
+
+        const replayBtn = document.createElement('button');
+        replayBtn.type = 'button';
+        replayBtn.className = 'codex-btn-sm';
+        replayBtn.textContent = `▶ ${C.replay}`;
+        replayBtn.onclick = () => this.replayStory(entry.id, () => this.render());
+
+        body.append(badge, replayBtn);
+        card.append(title, subTitle, body);
+        list.append(card);
+      }
+      this.overlay.append(head, meter, filters, list);
       return;
     }
 

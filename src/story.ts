@@ -351,6 +351,124 @@ export function replayStory(player: StoryPlayer): StoryPlayer {
   return { ...player, index: 0, finished: false, replays: player.replays + 1 };
 }
 
+// ---- Cinematics codex: watched marks and unlock gating (same localStorage pattern as the relic codex) ----
+
+export const STORY_WATCHED_KEY = 'thornvael_story_watched_v1';
+
+/** Minimal storage shape shared with preferences.ts so tests can inject a plain store. */
+export type StoryStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+const memoryWatched = new Set<StorySequenceId>();
+
+function storyStorage(store?: StoryStore | null): StoryStore | null {
+  if (store !== undefined) return store;
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+function isStorySequenceId(value: unknown): value is StorySequenceId {
+  return typeof value === 'string' && ALL_STORY_SEQUENCES.some((s) => s.id === value);
+}
+
+/** Load every story sequence already watched, merging persisted ids into the in-memory fallback. */
+export function loadWatchedSequences(store?: StoryStore | null): Set<StorySequenceId> {
+  const storage = storyStorage(store);
+  if (!storage) return new Set(memoryWatched);
+  try {
+    const raw = storage.getItem(STORY_WATCHED_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        for (const id of parsed) if (isStorySequenceId(id)) memoryWatched.add(id);
+      }
+    }
+  } catch {
+    // Malformed JSON keeps the in-memory marks
+  }
+  return new Set(memoryWatched);
+}
+
+/** Persist the watched set; the in-memory fallback always tracks it for headless runs. */
+export function saveWatchedSequences(watched: ReadonlySet<StorySequenceId>, store?: StoryStore | null): void {
+  memoryWatched.clear();
+  for (const id of watched) memoryWatched.add(id);
+  const storage = storyStorage(store);
+  if (!storage) return;
+  try {
+    storage.setItem(STORY_WATCHED_KEY, JSON.stringify([...memoryWatched]));
+  } catch {
+    // Storage quota or security error
+  }
+}
+
+/** Mark a sequence as watched. Returns true only when the mark is new. */
+export function markSequenceWatched(id: StorySequenceId, store?: StoryStore | null): boolean {
+  if (!isStorySequenceId(id)) return false;
+  const watched = loadWatchedSequences(store);
+  if (watched.has(id)) return false;
+  watched.add(id);
+  saveWatchedSequences(watched, store);
+  return true;
+}
+
+export function isSequenceWatched(id: StorySequenceId, store?: StoryStore | null): boolean {
+  return loadWatchedSequences(store).has(id);
+}
+
+/** Act intros unlock in sequence; endings and side cutscenes unlock once Act IV is reached or the scene was watched. */
+const ACT_INTROS: readonly StorySequenceId[] = ['act-1', 'act-2', 'act-3', 'act-4'];
+
+export function isSequenceUnlocked(id: StorySequenceId, watched: ReadonlySet<StorySequenceId> = loadWatchedSequences()): boolean {
+  if (watched.has(id)) return true;
+  if (id === 'act-1') return true;
+  const actIndex = ACT_INTROS.indexOf(id);
+  if (actIndex > 0) return watched.has(ACT_INTROS[actIndex - 1]);
+  return watched.has('act-4');
+}
+
+export interface StoryCodexEntry {
+  readonly id: StorySequenceId;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly act: 1 | 2 | 3 | 4;
+  readonly kind: 'intro' | 'ending';
+  readonly slideCount: number;
+  readonly watched: boolean;
+  readonly unlocked: boolean;
+}
+
+/** Codex list of story scenes. Locked scenes stay out unless `includeLocked` is set. */
+export function getStoryCodexEntries(
+  opts: { includeLocked?: boolean; watched?: ReadonlySet<StorySequenceId> } = {},
+): StoryCodexEntry[] {
+  const watched = opts.watched ?? loadWatchedSequences();
+  return ALL_STORY_SEQUENCES.filter((seq) => opts.includeLocked || isSequenceUnlocked(seq.id, watched)).map((seq) => ({
+    id: seq.id,
+    title: seq.title,
+    subtitle: seq.subtitle ?? '',
+    act: seq.act,
+    kind: seq.kind,
+    slideCount: seq.slides.length,
+    watched: watched.has(seq.id),
+    unlocked: isSequenceUnlocked(seq.id, watched),
+  }));
+}
+
+/** Clear the watched marks (tests and the codex reset path). */
+export function resetStoryWatched(store?: StoryStore | null): void {
+  memoryWatched.clear();
+  const storage = storyStorage(store);
+  if (!storage) return;
+  try {
+    storage.removeItem(STORY_WATCHED_KEY);
+  } catch {
+    // Ignore storage denial
+  }
+}
+
 // Re-export complete narrative continuity module (Acts I-IV complete story flags, dialogue scenes, barks, hub evolution)
 export * from './story-complete.ts';
 

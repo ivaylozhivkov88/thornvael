@@ -7,6 +7,7 @@ import { detectReducedMotion } from '../fx/config';
 import { readPreferences } from '../preferences';
 import {
   advanceStory,
+  markSequenceWatched,
   openStory,
   previousStory,
   replayStory,
@@ -611,6 +612,7 @@ export function openStorySlideshowModal(
     closeOnBackdrop: false,
     onClose: () => {
       try {
+        markSequenceWatched(player.sequence.id);
         stopDialogueVoice();
         setDialogueDucking(false);
         if (customMusicStarted) {

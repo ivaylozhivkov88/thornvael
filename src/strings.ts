@@ -411,6 +411,14 @@ export const S = {
       set: 'Set Items',
       chronicles: '📜 Chronicles of Thornvael',
       bestiary: '💀 Bestiary & Mutations',
+      cinematics: '🎬 Cinematics',
+    },
+    cinematics: {
+      replay: 'Replay scene',
+      watched: 'Watched',
+      unseen: 'Not yet seen',
+      empty: 'No story scenes unlocked yet. The march of Thornvael begins at the Border Fords.',
+      slides: 'slides',
     },
     chronicles: [
       {
