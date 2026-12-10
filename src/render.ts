@@ -52,6 +52,7 @@ import { VfxSystem } from './vfx';
 import { CombatFeelSystem } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
 import { isReducedMotionActive, updateAtmosphere } from './atmosphere';
+import { AtmosphereLayers } from './atmosphere-layers';
 import { FxEngine, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
@@ -345,6 +346,7 @@ export class Renderer {
   vfx?: VfxSystem;
   readonly feel: CombatFeelSystem;
   readonly aestheticVfx: AestheticVfxSystem;
+  private atmosphereLayers?: AtmosphereLayers;
   readonly fxEngine: FxEngine;
   private readonly fxGroundGfx = new Graphics();
   private readonly fxWorldGfx = new Graphics();
@@ -1090,6 +1092,8 @@ export class Renderer {
       stageItems.push(this.vignette);
     }
     if (this.aestheticVfx) stageItems.push(this.aestheticVfx.weatherLayer);
+    this.atmosphereLayers = new AtmosphereLayers({ quality: this.quality });
+    stageItems.push(this.atmosphereLayers.layer);
     if (this.feel.floaterContainer) stageItems.push(this.feel.floaterContainer);
     stageItems.push(this.nameplates.container, this.overlay);
     this.app.stage.addChild(...stageItems);
@@ -1179,6 +1183,7 @@ export class Renderer {
     this.quality = Math.max(0, Math.min(2, q));
     this.vfx?.setQuality(this.quality);
     this.aestheticVfx?.setQuality(this.quality);
+    this.atmosphereLayers?.setQuality(this.quality);
     this.fxEngine.setQuality(this.quality === 0 ? 'low' : 'high');
     this.fxEngine.setReducedMotion(isReducedMotionActive());
     const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
@@ -1807,6 +1812,7 @@ export class Renderer {
     this.vfx?.updateAndDraw(sim, now, dtMs, this.zoom, this.camX, this.camY, this.overlay, this.viewW, this.viewH);
     (this.aestheticVfx as AestheticVfxSystem | undefined)?.updateAndDraw(now, dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH);
     updateAtmosphere(this.app?.stage, this.currentBiomeName, dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH, this.quality);
+    this.atmosphereLayers?.update(dtMs, this.camX, this.camY, this.viewW, this.viewH, sim.daylight ?? 160, this.currentBiomeName);
 
     const cb = sim.cb;
     const z = this.zoom;
