@@ -120,7 +120,7 @@ import {
   setupSquads,
   type Scenario,
 } from "./sim/bot";
-import { DEFS, Kind, lootPos, nearestLoot } from "./sim/combat";
+import { DEFS, Elem, Kind, lootPos, nearestLoot, strike } from "./sim/combat";
 import { dir16 } from "./sim/path";
 import { mercPrice } from "./sim/difficulty";
 import { D2InteractionController } from "./sim/movement";
@@ -198,12 +198,15 @@ import {
   loadBarkContent,
   mercBark,
   bossLine,
+  bossPhaseAtHp,
+  bossDropLine,
+  type BossContent,
   setMercAct,
 } from "./missioncontent";
 import { sqTrack, sqFinish, type AdvanceStepResult } from "./sidequests";
 import { DebugPanel } from "./debugpanel";
-import { KNOWN_HI, SPELLS, Tk, maskHas } from "./sim/spelldata";
-import { validTarget } from "./sim/spells";
+import { KNOWN_HI, SPELLS, St, Tk, maskHas } from "./sim/spelldata";
+import { addStatus, validTarget } from "./sim/spells";
 import { installDebugBridge } from "./debug-bridge";
 import {
   botInput,
@@ -2605,6 +2608,11 @@ const missionContent = loadedMission
   : null;
 let lastBossLineAt = 0,
   bossEnraged = false;
+/** Story-boss runtime wiring: which unit carries the boss, the phase it has reached, and whether its drop line fired. */
+let bossRuntimeUnit = -1,
+  bossRuntimePhase = -1,
+  bossRuntimeSearched = false,
+  bossRuntimeDropped = false;
 let telemetryBossMusic: string | null = null;
 let radioFoes0 = 0,
   radioHalf = false,
@@ -2612,6 +2620,10 @@ let radioFoes0 = 0,
 if (loadedMission && contentKey && !isTownNode) {
   achReset();
   bossEnraged = false;
+  bossRuntimeUnit = -1;
+  bossRuntimePhase = -1;
+  bossRuntimeSearched = false;
+  bossRuntimeDropped = false;
   radioFoes0 = 0;
   radioHalf = false;
   radioLow = false;
@@ -4006,6 +4018,73 @@ let live = { fps: 0, drawMs: 0, stepMs: 0, worstMs: 0 };
 if (diag)
   void import("./diag").then((m) => m.startDiag(document.body, () => live));
 
+/**
+ * Story-boss wiring from bosses.json. The authored hp_pct phases drive the fight
+ * through systems the sim already has: Haste/Shield statuses change cadence and
+ * resilience, the area-ring fx telegraphs each surge, strike() lands its opening
+ * blow, and the final threshold closes with the authored loot_flavor drop line.
+ */
+function updateBossRuntime(): void {
+  const boss: BossContent | undefined = missionContent?.boss;
+  if (!boss || isTownNode || !loadedMission) return;
+  if (bossRuntimeUnit < 0 && !bossRuntimeSearched) {
+    bossRuntimeSearched = true;
+    for (let i = 0; i < sim.count; i++) {
+      if (sim.team[i] === 0) continue;
+      if (
+        sim.cb.family[i] === boss.id ||
+        getSuperUniqueForUnit(sim, i)?.id === boss.id
+      ) {
+        bossRuntimeUnit = i;
+        break;
+      }
+    }
+  }
+  const unit = bossRuntimeUnit;
+  if (unit < 0 || unit >= sim.count) return;
+  const hp = sim.cb.hp[unit] ?? 0;
+  if (hp <= 0) {
+    if (!bossRuntimeDropped) {
+      bossRuntimeDropped = true;
+      const line = bossDropLine(boss);
+      if (line) {
+        toast(`☠ ${boss.title ?? boss.id}`);
+        dropLog.pushQuest(line);
+      }
+    }
+    return;
+  }
+  const maxHp = Math.max(1, sim.cb.hpMax[unit] ?? 1);
+  const phaseIdx = bossPhaseAtHp(boss.phases, (hp * 100) / maxHp);
+  if (phaseIdx <= bossRuntimePhase) return;
+  const heroId = sim.hero?.id ?? 0;
+  for (let p = Math.max(0, bossRuntimePhase + 1); p <= phaseIdx; p++) {
+    const phase = boss.phases[p];
+    if (!phase) continue;
+    if (phase.line) toast(`"${phase.line}"`);
+    const barks = phase.taunt_barks ?? [];
+    if (barks.length > 0) {
+      const bark = barks[p % barks.length];
+      setTimeout(() => toast(`"${bark}"`), 1500);
+    }
+    // Speed and resilience: the sim's own Haste and Shield statuses, deeper each phase.
+    addStatus(sim, unit, St.Haste, 600, p + 1);
+    addStatus(sim, unit, St.Shield, 600, 20 * (p + 1));
+    const bx = sim.x[unit];
+    const by = sim.y[unit];
+    sim.cb.emit(5, bx, by, 20, Elem.Fire);
+    sim.cb.emit(6, bx, by, p + 1, Elem.Astral);
+    if (heroId >= 0 && heroId < sim.count && alive(heroId)) {
+      const dx = sim.x[heroId] - bx;
+      const dy = sim.y[heroId] - by;
+      if (dx * dx + dy * dy <= (6 * FP) ** 2) {
+        strike(sim, heroId, 6 + p * 4, 10 + p * 6, Elem.Fire, 14, unit);
+      }
+    }
+  }
+  bossRuntimePhase = phaseIdx;
+}
+
 function updateStats(): void {
   for (const id of [...selected]) if (!alive(id)) selected.delete(id);
   if (sim.hero && alive(0) && selected.size === 0) {
@@ -4083,6 +4162,7 @@ function updateStats(): void {
     refreshPortraits();
     heroUi.refresh();
     updateGothicHud();
+    updateBossRuntime();
     if (missionUi) missionUi.update(sim);
     if (missionUi && sim.script) {
       if (!outcome && !missionUi.busy && sim.script.st.status !== 0)

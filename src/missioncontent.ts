@@ -4,10 +4,53 @@ export interface Scene {
   speaker: string;
   line: string;
 }
+/** One authored boss phase: the hp threshold that opens it and the lines the boss shouts. */
+export interface BossPhase {
+  hp_pct: number;
+  line?: string;
+  taunt_barks?: string[];
+}
+
+/** Story-boss data the runtime needs mid-fight (the dialogue scenes stay in intro/victory_epilogue). */
+export interface BossContent {
+  id: string;
+  title?: string;
+  /** Descending hp_pct thresholds, as authored in bosses.json. */
+  phases: BossPhase[];
+  loot_flavor?: string;
+}
+
 export interface MissionContent {
   intro_scene?: Scene[];
   victory_epilogue?: Scene[];
   defeat_line?: string;
+  boss?: BossContent;
+}
+
+/**
+ * Index of the phase in effect at `hpPct`: the last threshold the boss has crossed
+ * (lowest hp_pct that is still >= current hp). -1 above every threshold.
+ * Thresholds are authored descending, but the pick does not depend on order.
+ */
+export function bossPhaseAtHp(phases: readonly BossPhase[], hpPct: number): number {
+  let idx = -1;
+  let best = Infinity;
+  for (let i = 0; i < phases.length; i++) {
+    const at = phases[i].hp_pct;
+    if (at >= hpPct && at < best) {
+      best = at;
+      idx = i;
+    }
+  }
+  return idx;
+}
+
+/** Drop-log line for a slain story boss: its title, then the authored loot flavour. */
+export function bossDropLine(boss: BossContent): string | null {
+  const flavor = boss.loot_flavor?.trim();
+  if (!flavor) return null;
+  const title = boss.title?.trim() || boss.id;
+  return `${title}: ${flavor}`;
 }
 
 /** Raw shape of public/data/content/cutscene-scripts.json (Act I beats carry a mission trigger). */
@@ -182,10 +225,14 @@ export async function loadMissionContent(
       bosses as Record<
         string,
         {
+          id?: string;
+          title?: string;
           mission: string;
           pre_fight?: Scene[];
+          phases?: BossPhase[];
           death_scene?: Scene[];
           hero_reaction?: string;
+          loot_flavor?: string;
         }
       >,
     ).find((b) => b.mission === node.id);
@@ -194,6 +241,13 @@ export async function loadMissionContent(
       const bossKey = Object.keys(bosses as Record<string, { mission: string }>).find(
         (k) => (bosses as Record<string, { mission: string }>)[k].mission === node.id,
       );
+      // Mid-fight data: phases change the boss's behaviour, loot_flavor closes its drop line.
+      base0.boss = {
+        id: boss.id ?? bossKey ?? '',
+        title: boss.title,
+        phases: boss.phases ?? [],
+        loot_flavor: boss.loot_flavor,
+      };
       const bl = (bossLines as { boss?: string; intro?: string }[]).find((b) => b.boss === bossKey);
       if (bl?.intro)
         (base0.intro_scene as Scene[]).push({
