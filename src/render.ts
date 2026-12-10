@@ -55,6 +55,7 @@ import { isReducedMotionActive, updateAtmosphere } from './atmosphere';
 import { AtmosphereLayers } from './atmosphere-layers';
 import { GrassLayer } from './grass-layer';
 import { WaterLayer } from './water-layer';
+import { UnitShadowsLayer } from './unit-shadows';
 import { FxEngine, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
@@ -351,6 +352,7 @@ export class Renderer {
   private atmosphereLayers?: AtmosphereLayers;
   private grassLayer?: GrassLayer;
   private waterLayer?: WaterLayer;
+  private unitShadows?: UnitShadowsLayer;
   readonly fxEngine: FxEngine;
   private readonly fxGroundGfx = new Graphics();
   private readonly fxWorldGfx = new Graphics();
@@ -1099,8 +1101,9 @@ export class Renderer {
     this.atmosphereLayers = new AtmosphereLayers({ quality: this.quality });
     stageItems.push(this.atmosphereLayers.layer);
     this.waterLayer = new WaterLayer({ quality: this.quality });
+    this.unitShadows = new UnitShadowsLayer({ quality: this.quality });
     this.grassLayer = new GrassLayer({ quality: this.quality });
-    this.world.addChild(this.waterLayer.layer, this.grassLayer.backLayer, this.grassLayer.frontLayer);
+    this.world.addChild(this.waterLayer.layer, this.unitShadows.layer, this.grassLayer.backLayer, this.grassLayer.frontLayer);
     if (this.feel.floaterContainer) stageItems.push(this.feel.floaterContainer);
     stageItems.push(this.nameplates.container, this.overlay);
     this.app.stage.addChild(...stageItems);
@@ -1193,6 +1196,7 @@ export class Renderer {
     this.atmosphereLayers?.setQuality(this.quality);
     this.grassLayer?.setQuality(this.quality);
     this.waterLayer?.setQuality(this.quality);
+    this.unitShadows?.setQuality(this.quality);
     this.fxEngine.setQuality(this.quality === 0 ? 'low' : 'high');
     this.fxEngine.setReducedMotion(isReducedMotionActive());
     const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
@@ -1824,6 +1828,7 @@ export class Renderer {
     this.atmosphereLayers?.update(dtMs, this.camX, this.camY, this.viewW, this.viewH, sim.daylight ?? 160, this.currentBiomeName);
     this.grassLayer?.update(dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH, sim.x[0] / FP, sim.y[0] / FP);
     this.waterLayer?.update(dtMs, this.map, minTx, maxTx, minTy, maxTy);
+    this.unitShadows?.update(sim, minTx * TILE, (maxTx + 1) * TILE, minTy * TILE, (maxTy + 1) * TILE);
 
     const cb = sim.cb;
     const z = this.zoom;
