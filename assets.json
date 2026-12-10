@@ -8860,55 +8860,73 @@
    "path": "public/art/slides/slide_act1_thornwick_rain.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act I gothic rain-swept Border Fords story slide backdrop (1280x720)"
+   "note": "Act I gothic rain-swept Border Fords story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_act1_ashbrook_gate.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act I Ashbrook Gatehouse twilight siege story slide backdrop (1280x720)"
+   "note": "Act I Ashbrook Gatehouse twilight siege story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_act2_redmarsh_stilts.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act II Redmarsh stilt outpost and alkali flats story slide backdrop (1280x720)"
+   "note": "Act II Redmarsh stilt outpost and alkali flats story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_act2_dry_cistern.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act II dry Ironheart cistern canyon story slide backdrop (1280x720)"
+   "note": "Act II dry Ironheart cistern canyon story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_act3_oakhaven_cliffs.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act III Oakhaven coastal cliffs and shipwright slipways story slide backdrop (1280x720)"
+   "note": "Act III Oakhaven coastal cliffs and shipwright slipways story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_act3_burning_harbor.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act III Burning Harbor pier and departing evacuation sails story slide backdrop (1280x720)"
+   "note": "Act III Burning Harbor pier and departing evacuation sails story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_act4_highcrest_spire.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Act IV Highcrest Citadel and Obsidian Caldera story slide backdrop (1280x720)"
+   "note": "Act IV Highcrest Citadel and Obsidian Caldera story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_ending_a_purging.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Ending A Purging of Thornvael dawn story slide backdrop (1280x720)"
+   "note": "Ending A Purging of Thornvael dawn story slide backdrop (1344x756)"
   },
   {
    "path": "public/art/slides/slide_ending_b_sovereign.jpg",
    "license": "own",
    "source": "tools/gen-chronicle-art.py",
-   "note": "Ending B Dark Sovereign Obsidian Throne story slide backdrop (1280x720)"
+   "note": "Ending B Dark Sovereign Obsidian Throne story slide backdrop (1344x756)"
+  },
+  {
+   "path": "public/art/slides/slide_act4_threshold.jpg",
+   "license": "own",
+   "source": "Gemini / .planning/cutscenes/SCENE-PROMPTS.md",
+   "note": "Act IV Threshold Chamber story slide backdrop (1344x756)"
+  },
+  {
+   "path": "public/art/slides/slide_ending_a_dawn.jpg",
+   "license": "own",
+   "source": "Gemini / .planning/cutscenes/SCENE-PROMPTS.md",
+   "note": "Ending A reclaimed Thornwick dawn story slide backdrop (1344x756)"
+  },
+  {
+   "path": "public/art/slides/slide_intro_village.jpg",
+   "license": "own",
+   "source": "Gemini / .planning/cutscenes/SCENE-PROMPTS.md",
+   "note": "Intro Thornwick village story slide backdrop (1344x756)"
   },
   {
    "path": "public/sprites/necromancer.png",
@@ -9902,6 +9920,12 @@
   },
   {
    "path": "public/itemicons/ruptured-spire-lens.png",
+   "license": "own",
+   "source": "tools/ingest-item-image.mjs",
+   "note": "Original Thornvael item icon"
+  },
+  {
+   "path": "public/itemicons/saelens-marrow-needle.png",
    "license": "own",
    "source": "tools/ingest-item-image.mjs",
    "note": "Original Thornvael item icon"
@@ -11599,6 +11623,12 @@
    "note": "Paperdoll equipment layer"
   },
   {
+   "path": "public/townart/doll/weapon--saelens-marrow-needle.png",
+   "license": "own",
+   "source": "Gemini / .planning/gemini-results/doll-layers/",
+   "note": "Paperdoll equipment layer"
+  },
+  {
    "path": "public/townart/doll/weapon--abdication.png",
    "license": "own",
    "source": "Gemini / .planning/gemini-results/doll-layers/",
@@ -11792,12 +11822,6 @@
   },
   {
    "path": "public/townart/doll/weapon--redrock-misericorde.png",
-   "license": "own",
-   "source": "Gemini / .planning/gemini-results/doll-layers/",
-   "note": "Paperdoll equipment layer"
-  },
-  {
-   "path": "public/townart/doll/weapon--vosss-marrow-needle.png",
    "license": "own",
    "source": "Gemini / .planning/gemini-results/doll-layers/",
    "note": "Paperdoll equipment layer"
