@@ -99,6 +99,27 @@ describe('Canonical Ending Story Slides (cs_act2_end, cs_act4_end_order, cs_act4
     expect(sequenceForNode('m46-ember-reckoning')?.music).toBe('music_ending_ember');
   });
 
+  it('wires the Act IV threshold and dawn slides into the sequences that narrate them', () => {
+    const act4 = sequenceById('act-4');
+    expect(act4.slides[1].backdrop).toBe('/art/slides/slide_act4_threshold.jpg');
+    expect(act4.slides[0].backdrop).toBe('/art/slides/slide_act4_highcrest_spire.jpg');
+
+    for (const seq of [sequenceById('ending-a'), sequenceById('cs_act4_end_order')]) {
+      expect(seq.slides[1].backdrop).toBe('/art/slides/slide_ending_a_dawn.jpg');
+      expect(seq.slides[1].backdrop).not.toBe(seq.slides[0].backdrop);
+    }
+
+    for (const backdrop of [
+      act4.slides[1].backdrop,
+      sequenceById('ending-a').slides[1].backdrop,
+    ]) {
+      const file = join(import.meta.dirname, '..', 'public', backdrop.replace(/^\/+/, ''));
+      expect(existsSync(file)).toBe(true);
+      // 1344x756 baseline for every cutscene slide.
+      expect(readFileSync(file).length).toBeGreaterThan(100_000);
+    }
+  });
+
   it('supports opening all three ending cutscenes and wires them in shell/modals', () => {
     expect(ENDING_SEQUENCES.map((s) => s.id)).toEqual([
       'cs_act2_end',
