@@ -3,7 +3,7 @@ import { generateMap, } from '../src/map';
 import { paintTerrainChunk, prepareScenery } from '../src/terrain';
 
 describe('Dark-fantasy terrain grading & micro-animations', () => {
-  it('paintTerrainChunk applies the dark Diablo II color grading without throwing', () => {
+  it('paintTerrainChunk applies the dark-fantasy color grading without throwing', () => {
     const map = generateMap(12345);
     const scenery = prepareScenery(map);
 
