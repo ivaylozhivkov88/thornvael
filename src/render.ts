@@ -53,6 +53,7 @@ import { CombatFeelSystem } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
 import { isReducedMotionActive, updateAtmosphere } from './atmosphere';
 import { AtmosphereLayers } from './atmosphere-layers';
+import { GrassLayer } from './grass-layer';
 import { FxEngine, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
@@ -347,6 +348,7 @@ export class Renderer {
   readonly feel: CombatFeelSystem;
   readonly aestheticVfx: AestheticVfxSystem;
   private atmosphereLayers?: AtmosphereLayers;
+  private grassLayer?: GrassLayer;
   readonly fxEngine: FxEngine;
   private readonly fxGroundGfx = new Graphics();
   private readonly fxWorldGfx = new Graphics();
@@ -1094,6 +1096,8 @@ export class Renderer {
     if (this.aestheticVfx) stageItems.push(this.aestheticVfx.weatherLayer);
     this.atmosphereLayers = new AtmosphereLayers({ quality: this.quality });
     stageItems.push(this.atmosphereLayers.layer);
+    this.grassLayer = new GrassLayer({ quality: this.quality });
+    this.world.addChild(this.grassLayer.backLayer, this.grassLayer.frontLayer);
     if (this.feel.floaterContainer) stageItems.push(this.feel.floaterContainer);
     stageItems.push(this.nameplates.container, this.overlay);
     this.app.stage.addChild(...stageItems);
@@ -1184,6 +1188,7 @@ export class Renderer {
     this.vfx?.setQuality(this.quality);
     this.aestheticVfx?.setQuality(this.quality);
     this.atmosphereLayers?.setQuality(this.quality);
+    this.grassLayer?.setQuality(this.quality);
     this.fxEngine.setQuality(this.quality === 0 ? 'low' : 'high');
     this.fxEngine.setReducedMotion(isReducedMotionActive());
     const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
@@ -1813,6 +1818,7 @@ export class Renderer {
     (this.aestheticVfx as AestheticVfxSystem | undefined)?.updateAndDraw(now, dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH);
     updateAtmosphere(this.app?.stage, this.currentBiomeName, dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH, this.quality);
     this.atmosphereLayers?.update(dtMs, this.camX, this.camY, this.viewW, this.viewH, sim.daylight ?? 160, this.currentBiomeName);
+    this.grassLayer?.update(dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH, sim.x[0] / FP, sim.y[0] / FP);
 
     const cb = sim.cb;
     const z = this.zoom;
