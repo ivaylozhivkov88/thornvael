@@ -51,7 +51,7 @@ import { CombatAnimation, type AnimationPose } from './sprites/combat-animation'
 import { VfxSystem } from './vfx';
 import { CombatFeelSystem } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
-import { isReducedMotionActive } from './atmosphere';
+import { isReducedMotionActive, updateAtmosphere } from './atmosphere';
 import { FxEngine, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
@@ -1806,6 +1806,7 @@ export class Renderer {
 
     this.vfx?.updateAndDraw(sim, now, dtMs, this.zoom, this.camX, this.camY, this.overlay, this.viewW, this.viewH);
     (this.aestheticVfx as AestheticVfxSystem | undefined)?.updateAndDraw(now, dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH);
+    updateAtmosphere(this.app?.stage, this.currentBiomeName, dtMs, this.camX, this.camY, this.zoom, this.viewW, this.viewH, this.quality);
 
     const cb = sim.cb;
     const z = this.zoom;
