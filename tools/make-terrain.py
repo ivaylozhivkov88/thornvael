@@ -23,6 +23,15 @@ PALETTES = {
     "water": (35, 63, 72), "rock": (78, 79, 77),
     "marsh": (64, 69, 43), "snow": (155, 170, 171),
 }
+# Hand-authored 32px variants shipped by the owner's art pass: 8 columns per row,
+# rows in this order. Kinds not listed stay procedural (4 variants).
+SOURCE = ROOT / "art-src" / "terrain-tiles.png"
+SOURCE_KINDS = ("grass", "dirt", "marsh")
+SOURCE_VARIANTS = 8
+VARIANTS = {kind: (SOURCE_VARIANTS if kind in SOURCE_KINDS else 4) for kind in KINDS}
+# 180 hand-made + generated 32px frames fill 12 rows; sprites live below them.
+SPRITE_Y = 384
+
 
 
 def noise(x, y, seed):
@@ -35,8 +44,23 @@ def colour(base, shift):
     return tuple(max(0, min(255, round(c + shift))) for c in base)
 
 
+def posterize(im, levels=16):
+    """Snap RGB to a coarse grid: hand-painted noise carries no extra depth, and the
+    atlas ships as a preloaded PWA asset, so 16 levels per channel keep it small."""
+    step = 256 // levels
+    rgb = Image.eval(im.convert("RGB"), lambda v: min(255, (v // step) * step + step // 2))
+    out = rgb.convert("RGBA")
+    out.putalpha(im.getchannel("A"))
+    return out
+
+
 def tile(kind, variant):
-    """Periodic low-frequency grain + sparse authored marks. No tile border lines."""
+    """Hand-authored variant from the source sheet, or the procedural fallback
+    (periodic low-frequency grain + sparse authored marks, no tile border lines)."""
+    if kind in SOURCE_KINDS:
+        row = SOURCE_KINDS.index(kind)
+        with Image.open(SOURCE) as sheet:
+            return posterize(sheet.crop((variant * 32, row * 32, variant * 32 + 32, row * 32 + 32)).convert("RGBA"))
     base = PALETTES[kind]
     seed = SEED + KINDS.index(kind) * 71 + variant
     rng = random.Random(seed)
@@ -192,21 +216,22 @@ def generate():
 
     slot = 0
     for kind in KINDS:
-        for variant in range(4):
+        for variant in range(VARIANTS[kind]):
             im = tile(kind, variant)
             add(f"{kind}/{variant}", im, slot % 16 * 32, slot // 16 * 32)
             slot += 1
     for kind in KINDS:
         for side in range(4):
-            for variant in range(4):
+            for variant in range(VARIANTS[kind]):
                 add(f"edge/{kind}/{side}/{variant}", edge(tile(kind, variant), side),
                     slot % 16 * 32, slot // 16 * 32)
                 slot += 1
+    assert slot * 32 <= SIZE[0] * (SPRITE_Y // 32), "tile frames overflow into the sprite band"
     for variant in range(3):
-        add(f"tree/{variant}", tree(variant), variant * 64, 256, (16, 64))
+        add(f"tree/{variant}", tree(variant), variant * 64, SPRITE_Y, (16, 64))
     for variant in range(2):
-        add(f"house/{variant}", building(variant), 192 + variant * 96, 256, (16, 32))
-    add("ruin/0", ruin(), 384, 256, (16, 32))
+        add(f"house/{variant}", building(variant), 192 + variant * 96, SPRITE_Y, (16, 32))
+    add("ruin/0", ruin(), 384, SPRITE_Y, (16, 32))
     data = {"version": 1, "seed": SEED, "tile": 32, "size": list(SIZE),
             "unused": ["snow", "ruin"], "frames": frames,
             "pixelSha256": hashlib.sha256(atlas.tobytes()).hexdigest()}
@@ -220,7 +245,7 @@ def generate():
 
 def validate(atlas, data):
     assert atlas.size == SIZE and atlas.mode == "RGBA"
-    assert len(data["frames"]) == 126
+    assert len(data["frames"]) == sum(1 + 4 for k in KINDS for _ in range(VARIANTS[k])) + 6
     rects = []
     for name, f in data["frames"].items():
         x, y, w, h = (f[k] for k in ("x", "y", "w", "h"))
@@ -234,12 +259,12 @@ def validate(atlas, data):
         else:
             assert alpha.getextrema() == (255, 255), name
     for kind in KINDS:
-        # All four variants must actually differ, rather than renamed duplicates.
+        # Every variant must actually differ, rather than being a renamed duplicate.
         samples = []
-        for v in range(4):
+        for v in range(VARIANTS[kind]):
             f = data["frames"][f"{kind}/{v}"]
             samples.append(atlas.crop((f["x"], f["y"], f["x"]+32, f["y"]+32)).tobytes())
-        assert len(set(samples)) == 4, kind
+        assert len(set(samples)) == VARIANTS[kind], kind
 
 
 def preview(atlas, data):
@@ -256,15 +281,15 @@ def preview(atlas, data):
         d.text((k*84+3, 2), kind, fill=(210, 203, 173))
         for y in range(3):
             for x in range(2):
-                paste(f"{kind}/{(x+y*2)%4}", k*84+x*32+3, 18+y*32)
+                paste(f"{kind}/{(x+y*2) % VARIANTS[kind]}", k*84+x*32+3, 18+y*32)
     for y in range(8):
         for x in range(16):
             kind = "water" if x > 12 else "marsh" if x > 10 else "dirt" if 5 < x < 9 else "grass"
-            paste(f"{kind}/{(x*7+y*3)%4}", x*32, 128+y*32)
+            paste(f"{kind}/{(x*7+y*3) % VARIANTS[kind]}", x*32, 128+y*32)
             if x == 10:
-                paste(f"edge/marsh/1/{y%4}", x*32, 128+y*32)
+                paste(f"edge/marsh/1/{y % VARIANTS['marsh']}", x*32, 128+y*32)
             if x == 12:
-                paste(f"edge/water/1/{y%4}", x*32, 128+y*32)
+                paste(f"edge/water/1/{y % VARIANTS['water']}", x*32, 128+y*32)
     for i in range(3):
         paste(f"tree/{i}", 18+i*63, 144 + i%2*48)
     paste("house/0", 204, 168)

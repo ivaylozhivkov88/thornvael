@@ -1484,10 +1484,40 @@
    "note": "Original ashkarath sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
   },
   {
-   "path": "public/terrain/terrain-d4c025f96b76.png",
+   "path": "public/terrain/terrain-88908160f4e8.png",
    "license": "own",
    "source": "tools/make-terrain.py",
-   "note": "Original procedural terrain, edge feathers, trees, cottages and ruins; seed 1032026, Pillow 12.3.0. No source images. Reproduce: docs/TERRAIN-ART.md"
+   "note": "Original terrain atlas: hand-authored 32px grass/dirt/marsh variants (8 each, packed from art-src/terrain-tiles.png) plus procedural water/rock/snow, edge feathers, trees, cottages and ruins; seed 1032026, Pillow 12.3.0. Reproduce: docs/TERRAIN-ART.md"
+  },
+  {
+   "path": "art-src/terrain-tiles.png",
+   "license": "own",
+   "source": "owner art pass (image generation), sliced by tools/slice-tiles.mjs",
+   "note": "24 seamless 32x32 ground variants, 8 per kind in the row order grass, dirt, marsh; source of the tile band in the terrain atlas. No baked shadows or colour grade."
+  },
+  {
+   "path": "public/props/oak-a.png",
+   "license": "own",
+   "source": "owner art pass (image generation)",
+   "note": "Broadleaf oak, 160x224 RGBA, north-west key light, no baked shadow. Anchor 0.888 of the height (24px transparent skirt below the trunk)."
+  },
+  {
+   "path": "public/props/pine-a.png",
+   "license": "own",
+   "source": "owner art pass (image generation)",
+   "note": "Conifer, 160x224 RGBA, north-west key light, no baked shadow. Anchor 0.933 of the height (14px transparent skirt)."
+  },
+  {
+   "path": "public/props/dead-tree-a.png",
+   "license": "own",
+   "source": "owner art pass (image generation)",
+   "note": "Bare dead tree, 128x192 RGBA, north-west key light, no baked shadow. Anchor 0.953 of the height (8px transparent skirt)."
+  },
+  {
+   "path": "public/props/rock-a.png",
+   "license": "own",
+   "source": "owner art pass (image generation)",
+   "note": "Boulder cluster, 96x96 RGBA, north-west key light, no baked shadow. Anchor 0.854 of the height (13px transparent skirt)."
   },
   {
    "path": "public/terrain/terrain.json",

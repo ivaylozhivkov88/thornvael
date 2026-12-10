@@ -184,6 +184,19 @@ for (const [name, file] of BIOMES) {
 
 fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
 
+// Pack the same 24 tiles into the single tracked source sheet the atlas generator reads.
+const SHEET = path.join('art-src', 'terrain-tiles.png');
+fs.mkdirSync(path.dirname(SHEET), { recursive: true });
+await sharp({
+  create: { width: VARIANTS * TILE, height: BIOMES.length * TILE, channels: 3, background: { r: 0, g: 0, b: 0 } },
+})
+  .composite(BIOMES.flatMap(([name], row) =>
+    Array.from({ length: VARIANTS }, (_, v) => ({ input: path.join(OUT, `${name}-${v}.png`), left: v * TILE, top: row * TILE })),
+  ))
+  .png({ compressionLevel: 9 })
+  .toFile(SHEET);
+console.log(`source sheet: ${SHEET} (rows: ${BIOMES.map(([n]) => n).join(', ')})`);
+
 const lines = ['# Готови 32×32 плочки', '', `Изрязани от доставените 512×512 безшовни бази. По ${VARIANTS} варианта на биом, PNG RGB 32×32, готови за атласа.`, ''];
 for (const [name, b] of Object.entries(report.biomes)) {
   lines.push(`## ${name}`, '', `- източник: \`${b.source}\` (${(b.sourceBytes / 1024).toFixed(0)} KB)`, `- средна яркост: ${b.meanLuminance}`, `- шев в мозайка 6×6: ${b.mosaicSeam} срещу вътрешен градиент ${b.mosaicInterior} → коефициент **${b.seamOverInterior}** (1.0 = шевът е невидим)`, '', '| вариант | файл | отместване | wrap коефициент |', '|---|---|---|---|');

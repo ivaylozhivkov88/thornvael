@@ -20,6 +20,9 @@ export const TERRAIN_SHEET = sheet as {
   frames: Record<string, TerrainFrame>;
 };
 const NAMES = ['grass', 'dirt', 'water', 'rock', 'marsh'] as const;
+// Hand-authored kinds carry 8 variants; the rest still ship 4.
+const VARIANT_COUNT: Record<string, number> = { grass: 8, dirt: 8, marsh: 8 };
+const variantsFor = (kind: number): number => VARIANT_COUNT[NAMES[kind]] ?? 4;
 // Higher-priority neighbours feather into the lower-priority tile. Never change map data.
 const PRIORITY = [1, 0, 4, 3, 2];
 const DX = [0, 1, 0, -1];
@@ -643,11 +646,11 @@ export function paintTerrainChunk(
       const py = ty * TILE;
       const skinGround = mainSkin && (kind === Terrain.Dirt || (kind === Terrain.Grass && skinCoversGrass));
       if (mainSkin && skinGround) g.drawImage(mainSkin, terrainVariant(x, y, kind) * 32, 0, 32, 32, px, py, TILE, TILE);
-      else draw(g, art, `${NAMES[kind]}/${terrainVariant(x, y, kind)}`, px, py);
+      else draw(g, art, `${NAMES[kind]}/${terrainVariant(x, y, kind, variantsFor(kind))}`, px, py);
       for (let side = 0; side < 4; side++) {
         const next = terrainEdge(map, x, y, side);
         if (next < 0) continue;
-        const variant = terrainVariant(x + DX[side], y + DY[side], next);
+        const variant = terrainVariant(x + DX[side], y + DY[side], next, variantsFor(next));
         draw(g, art, `edge/${NAMES[next]}/${side}/${variant}`, px, py);
       }
       // Dark-fantasy color balance: muted olive-earth grass, dark mud trails, abyssal water, murky bog

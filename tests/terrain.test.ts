@@ -60,7 +60,7 @@ describe('procedural terrain contract', () => {
     expect(sheet.image).toBe(`terrain-${digest.slice(0, 12)}.png`);
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual(sheet.size);
     expect(png.length).toBeLessThan(150 * 1024);
-    expect(Object.keys(sheet.frames)).toHaveLength(126);
+    expect(Object.keys(sheet.frames)).toHaveLength(186);
     const provenance = JSON.parse(readFileSync('assets.json', 'utf8')).assets;
     for (const path of [`public/terrain/${sheet.image}`, 'public/terrain/terrain.json']) {
       const entries = provenance.filter((a: { path: string }) => a.path === path);
@@ -83,6 +83,13 @@ describe('procedural terrain contract', () => {
       expect(a).toEqual(b);
       expect([...new Set(a)].sort()).toEqual([0, 1, 2, 3]);
     }
+    // Hand-authored kinds ship eight variants; the atlas must cover all of them.
+    for (const kind of [Terrain.Grass, Terrain.Dirt, Terrain.Marsh]) {
+      const used = new Set(coords.map(([x, y]) => terrainVariant(x, y, kind, 8)));
+      expect([...used].sort((p, q) => p - q)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    }
+    expect(TERRAIN_SHEET.frames['grass/7']).toBeTruthy();
+    expect(TERRAIN_SHEET.frames['water/7']).toBeUndefined();
   });
 
   it('uses world neighbours for transitions at chunk and map boundaries', () => {

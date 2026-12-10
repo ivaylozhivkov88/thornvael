@@ -13,11 +13,15 @@ describe('chunk ring & bounded atlas loading', () => {
 
     // Camera near origin: only chunks (0..1, 0..1) should be requested, not 27x21=567 chunks.
     const nearOrigin = neededChunkCoords(844, 650, { x0: 2, y0: 2, x1: 26, y1: 18 }, 32, 24);
-    expect(nearOrigin.map((c) => c.key)).toEqual(['0,0', '1,0', '0,1', '1,1']);
+    expect(nearOrigin.map((c) => `${c.cx},${c.cy}`)).toEqual(['0,0', '1,0', '0,1', '1,1']);
+    // The cache key also carries the winter bake param, so a season change re-bakes.
+    expect(nearOrigin[0]?.key).toBe('0,0,0');
+    expect(neededChunkCoords(844, 650, { x0: 2, y0: 2, x1: 26, y1: 18 }, 32, 24, 0.55)[0]?.key).toBe('0,0,0.55');
 
     // Camera in mid-world: ring around chunk (12, 9) sorted closest-first.
     const mid = neededChunkCoords(844, 650, { x0: 384, y0: 288, x1: 416, y1: 312 }, 32, 24);
-    expect(mid[0]?.key).toBe('12,9');
+    expect(mid[0]?.cx).toBe(12);
+    expect(mid[0]?.cy).toBe(9);
     expect(mid.every((c) => c.cx >= 11 && c.cx <= 14 && c.cy >= 8 && c.cy <= 10)).toBe(true);
     expect(mid.length).toBeLessThanOrEqual(24);
 
