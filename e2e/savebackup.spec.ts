@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { CampaignRecord } from "../src/flow";
-import type { SaveFile } from "../src/save";
+import { SAVE_VERSION, type SaveFile } from "../src/save";
 
 const start = "m01-blood-at-the-ford";
 const town = "town-thornwick";
@@ -164,7 +164,7 @@ test("actual campaign save capture → New Game B → load A restores A and exit
     ([, value]) => "name" in value && value.name === "Campaign A",
   )!;
   const captured = raw as SaveFile;
-  expect(captured.saveVersion).toBe(7);
+  expect(captured.saveVersion).toBe(SAVE_VERSION);
   expect(captured.state.node).toBe(town);
   expect(waypointsOf(captured.state.campaign!)).toEqual(
     expect.arrayContaining(waypointsOf(a)),
