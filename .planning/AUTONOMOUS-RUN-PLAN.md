@@ -64,6 +64,17 @@ node-и: `m24`–`m35` (12 зони). Фамилиите в зоните са с
 `ash-weaver`, `basalt-brute`, по 1–4 юнита на фамилия → при 5–7 kill_count ще трябва и
 добавяне на юнити в картата.
 
+**Добавено 2026-12-10 (по график, за слота на B-3 / 13.12):** шлемовете вече
+имат слой в играта (`src/sprites/helmets.ts`, `public/sprites/helmets/`, три форми
+`kettle`/`great`/`horned`), но геометрията им е процедурна от `tools/gen-helmets.py`.
+Собственикът даде реални модели: `castle-guard-01\Castle_Guard_01.fbx` и
+`castle-guard-02\Castle_Guard_02.fbx` в `D:\thornvael-assets\mixamo\characters\`
+(плюс `paladin\Paladin WProp J Nordstrom.fbx` с отделен шлем). Планът е: нов флаг
+`--helmet-from <fbx>` в `tools/render-mixamo.py` (рязане по костта Head, мащаб към
+главата на героя, закачане на същата кост), рендер на `kettle` от Guard 01 и `great`
+от Guard 02, `horned` остава процедурен; контактен лист за преглед преди подмяна;
+`src/render.ts` НЕ се пипа — формите и слотовете остават същите.
+
 ## Дневник на пробезите
 
 | Дата | Вълни | Комити | Забележка |
