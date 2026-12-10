@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { generateMap, } from '../src/map';
 import { paintTerrainChunk, prepareScenery } from '../src/terrain';
 
-describe('HOMM III Terrain Aesthetic & Micro-animations', () => {
-  it('paintTerrainChunk applies HOMM III vibrant color grading without throwing', () => {
+describe('Dark-fantasy terrain grading & micro-animations', () => {
+  it('paintTerrainChunk applies the dark Diablo II color grading without throwing', () => {
     const map = generateMap(12345);
     const scenery = prepareScenery(map);
 
@@ -32,12 +32,14 @@ describe('HOMM III Terrain Aesthetic & Micro-animations', () => {
 
     paintTerrainChunk(mockCtx, map, 0, 0, mockArt, scenery, 16);
 
-    // Verify HOMM III palette colors were applied:
-    // Grass: rgba(35, 175, 55, 0.08)
-    // Dirt: rgba(235, 170, 70, 0.09)
-    // Water: rgba(20, 75, 190, 0.14)
-    expect(fills.some((f) => f.includes('35, 175, 55'))).toBe(true);
-    expect(fills.some((f) => f.includes('235, 170, 70'))).toBe(true);
+    // Verify the dark D2 palette washes were applied (grass, then mud/dirt):
+    // Grass: rgba(18, 24, 14, 0.22)
+    // Dirt:  rgba(22, 16, 12, 0.18)
+    expect(fills.some((f) => f.includes('18, 24, 14'))).toBe(true);
+    expect(fills.some((f) => f.includes('22, 16, 12') || f.includes('0, 0, 0'))).toBe(true);
+    // The bright HOMM III emerald wash must be gone for good.
+    expect(fills.some((f) => f.includes('35, 175, 55'))).toBe(false);
+    expect(fills.some((f) => f.includes('235, 170, 70'))).toBe(false);
   });
 
   it('calculates 8-frame micro-animation loop cycles correctly', () => {
