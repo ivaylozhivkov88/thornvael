@@ -1,6 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import type { CampaignRecord } from "../src/flow";
-import { SAVE_VERSION, type SaveFile } from "../src/save";
+import type { SaveFile } from "../src/save";
+
+// Read the constant off the source instead of importing it: src/save.ts pulls a JSON module that
+// Playwright's loader cannot evaluate, and a hardcoded number drifts the moment the format bumps.
+const SAVE_VERSION = Number(
+  /export const SAVE_VERSION = (\d+)/.exec(readFileSync("src/save.ts", "utf8"))?.[1],
+);
 
 const start = "m01-blood-at-the-ford";
 const town = "town-thornwick";
