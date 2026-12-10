@@ -15,8 +15,6 @@ export class AtmosphereLayers {
   private readonly rayLayer: Graphics;
   private quality: number;
   private timeSec = 0;
-  private lastW = 0;
-  private lastH = 0;
 
   constructor(opts: AtmosphereLayersOptions = {}) {
     this.quality = opts.quality ?? 2;
@@ -70,9 +68,6 @@ export class AtmosphereLayers {
     fogAlpha: number,
     rayStrength: number,
   ): void {
-    this.lastW = viewW;
-    this.lastH = viewH;
-
     this.fogLayer.clear();
     const bands = this.quality >= 2 ? 3 : 2;
     for (let b = 0; b < bands; b++) {
