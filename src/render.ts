@@ -946,8 +946,12 @@ export class Renderer {
     this.vfx.init();
     this.aestheticVfx?.init();
     const atlasOverlay = this.ensureAtlasOverlay();
+    this.waterLayer = new WaterLayer({ quality: this.quality });
+    this.unitShadows = new UnitShadowsLayer({ quality: this.quality });
+    this.grassLayer = new GrassLayer({ quality: this.quality });
     this.world.addChild(
       chunkCache.chunks,
+      this.waterLayer.layer,
       this.rings,
       atlasOverlay.groundLayer,
       this.feel.bloodGraphics,
@@ -955,6 +959,8 @@ export class Renderer {
       this.fxGroundGfx,
       this.feel.auraGraphics,
       this.vfx.groundLayer,
+      this.unitShadows.layer,
+      this.grassLayer.backLayer,
     );
     this.fog = fog;
     this.unitAngles = new Float32Array(sim.count);
@@ -1100,10 +1106,7 @@ export class Renderer {
     if (this.aestheticVfx) stageItems.push(this.aestheticVfx.weatherLayer);
     this.atmosphereLayers = new AtmosphereLayers({ quality: this.quality });
     stageItems.push(this.atmosphereLayers.layer);
-    this.waterLayer = new WaterLayer({ quality: this.quality });
-    this.unitShadows = new UnitShadowsLayer({ quality: this.quality });
-    this.grassLayer = new GrassLayer({ quality: this.quality });
-    this.world.addChild(this.waterLayer.layer, this.unitShadows.layer, this.grassLayer.backLayer, this.grassLayer.frontLayer);
+    this.world.addChild(this.grassLayer.frontLayer);
     if (this.feel.floaterContainer) stageItems.push(this.feel.floaterContainer);
     stageItems.push(this.nameplates.container, this.overlay);
     this.app.stage.addChild(...stageItems);
@@ -1578,7 +1581,11 @@ export class Renderer {
   }
 
   private updateChunks(): void {
-    this.ensureChunkCache().update(this.map, this.viewTiles());
+    this.ensureChunkCache().update(
+      this.map,
+      this.viewTiles(),
+      this.currentBiomeName === 'highlands' ? 0.55 : 0,
+    );
   }
 
   private updateFog(sim: Sim): void {
