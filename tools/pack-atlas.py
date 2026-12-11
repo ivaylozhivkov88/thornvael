@@ -79,6 +79,184 @@ def mask_from_alpha(im):
     return mask
 
 
+STAGED_CLIPS = {"stand": 4, "walk": 8, "attack": 4, "cast": 4, "hurt": 2, "die": 4}
+# Which walk frame each staged clip replays while the real clip is still being painted.
+STAGED_SOURCE = {"stand": [0, 0, 1, 0], "walk": [0, 1, 2, 3, 0, 1, 2, 3],
+                 "attack": [0, 1, 2, 3], "cast": [1, 2, 3, 2], "hurt": [0, 1], "die": [2, 3, 3, 3]}
+# The shipped art keeps the neutral subject under ~47 logical px (70 px at a 96 px cell);
+# larger subjects read as giants next to the hero, so staged sheets are fitted to it.
+STAGED_TARGET_HEIGHT = 69
+
+
+def alpha_bbox(im):
+    return im.getchannel("A").point(lambda v: 255 if v >= 128 else 0).getbbox()
+
+
+def scale_feet(im, factor, bottom):
+    """Scale around the feet row: keeps the anchor honest and crunches alpha back to 0/255."""
+    w, h = im.size
+    nw, nh = max(1, int(round(w * factor))), max(1, int(round(h * factor)))
+    pm = im.convert("RGBa").resize((nw, nh), Image.LANCZOS).convert("RGBA")
+    pm.putalpha(pm.getchannel("A").point(lambda v: 255 if v >= 128 else 0))
+    box = alpha_bbox(pm)
+    dy = bottom - box[3]
+    dx = (w - nw) // 2
+    if box[1] + dy < 0:
+        dy -= box[1] + dy
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out.paste(pm, (dx, dy))
+    return out
+
+
+def resolve_dirs(available):
+    """Fill all 16 directions: own art first, then its mirror, then the nearest angle."""
+    def circ(a, b):
+        d = abs(a - b) % DIRECTIONS
+        return min(d, DIRECTIONS - d)
+    mapping = {}
+    for d in range(DIRECTIONS):
+        if d in available:
+            mapping[d] = (d, False)
+            continue
+        mirrored = (DIRECTIONS - d) % DIRECTIONS
+        if mirrored in available:
+            mapping[d] = (mirrored, True)
+            continue
+        mapping[d] = (min(available, key=lambda s: circ(s, d)), False)
+    return mapping
+
+
+def staged_frame(clip, i, count):
+    """Walk frame that stands in for clip frame i. Uses all 8 painted frames when they exist."""
+    if clip == "walk":
+        return i % count
+    base = STAGED_SOURCE[clip][i % len(STAGED_SOURCE[clip])]
+    return base % count
+
+
+def pack_staged(in_dir, out_dir, unit, target_h=STAGED_TARGET_HEIGHT, skip=()):
+    """Turn a walk-only staging folder into a contract-valid combat sheet.
+
+    Every direction is filled by mirroring or by the nearest painted angle, and every clip
+    the artist has not painted yet replays the walk frames. The sheet is marked
+    `staged: true` so nobody mistakes it for final art. `skip` drops directions whose
+    frames were cut badly (a fragment of the subject instead of the subject).
+    """
+    available = sorted({d for _a, d, _i in discover(in_dir)} - set(skip))
+    if not available:
+        raise SystemExit("no walk frames to stage in %s" % in_dir)
+    mapping = resolve_dirs(available)
+
+    source = {}
+    counts = {}
+    for frame_anim, frame_dir, idx in discover(in_dir):
+        if frame_anim != "walk" or frame_dir not in available:
+            continue
+        source[(frame_dir, idx)] = Image.open(
+            os.path.join(in_dir, "walk_%02d_%02d.png" % (frame_dir, idx))).convert("RGBA")
+        counts[frame_dir] = max(counts.get(frame_dir, 0), idx + 1)
+    for d in set(s for s, _m in mapping.values()):
+        if counts.get(d, 0) < 1:
+            raise SystemExit("direction %02d has no walk frames" % d)
+    cw, ch = next(iter(source.values())).size
+
+    # A painted direction that is much shorter or taller than the rest (a foreshortened front
+    # view, a three-quarter view drawn at another scale) reads as a different creature in game
+    # and is rejected by check:atlases (neutral subject must stay inside 32..47 logical px, i.e.
+    # 48..70 px on a 96 px cell). Such directions are re-scaled around the feet to the unit's
+    # median stand height; the whole sheet is then capped at the contract ceiling.
+    stand_idx = sorted(set(STAGED_SOURCE["stand"]))
+    heights = {}
+    for s in sorted(set(s for s, _m in mapping.values())):
+        hs = []
+        for i in stand_idx:
+            if (s, i) not in source:
+                continue
+            box = alpha_bbox(source[(s, i)])
+            if box and box[3] > 0:
+                hs.append(box[3] - box[1])
+        if hs:
+            heights[s] = max(hs)
+    known = sorted(heights.values())
+    median_h = known[len(known) // 2] if known else 0
+    lo, hi = int(round(32 * ch / 64.0)), int(round(47 * ch / 64.0))
+    cap = int(round(target_h * ch / 96.0))
+    goal = max(lo, min(hi, median_h, cap)) if median_h else 0
+    factors = {}
+    for s, h in heights.items():
+        if goal and (h < lo or h > hi):
+            factors[s] = min(float(hi) / h, float(goal) / h)
+    for (s, i), im in list(source.items()):
+        f = factors.get(s, 1.0)
+        if f < 0.999 or f > 1.001:
+            box = alpha_bbox(im)
+            source[(s, i)] = scale_feet(im, f, box[3] if box else ch)
+    tallest = 0
+    for d in range(DIRECTIONS):
+        s, _m = mapping[d]
+        for i in stand_idx:
+            if (s, i) not in source:
+                continue
+            box = alpha_bbox(source[(s, i)])
+            if box:
+                tallest = max(tallest, box[3] - box[1])
+    factor = min(1.0, float(cap) / tallest) if tallest else 1.0
+    if factor < 0.999:
+        for (s, i), im in list(source.items()):
+            box = alpha_bbox(im)
+            source[(s, i)] = scale_feet(im, factor, box[3] if box else ch)
+
+    names = [(clip, d, i) for clip in STAGED_CLIPS for d in range(DIRECTIONS) for i in range(STAGED_CLIPS[clip])]
+    side = 2048 if cw == 96 else 1024
+    mr = MaxRects(side, side)
+    spots = []
+    for _ in names:
+        p = mr.insert(cw, ch)
+        if p is None:
+            raise SystemExit("%d staged frames do not fit in %dx%d" % (len(names), side, side))
+        spots.append(p)
+
+    color = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    mask = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    frames, anims = {}, {a: [] for a in STAGED_CLIPS}
+    for (clip, d, i), (x, y) in zip(names, spots):
+        src_dir, flip = mapping[d]
+        im = source[(src_dir, staged_frame(clip, i, counts[src_dir]))]
+        if flip:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        mk = Image.new("RGBA", im.size, (255, 255, 255, 0))
+        mk.putalpha(im.getchannel("A"))
+        color.paste(im, (x, y))
+        mask.paste(mk, (x, y))
+        name = "%s/%s/%02d/%02d" % (unit, clip, d, i)
+        frames[name] = {
+            "frame": {"x": x, "y": y, "w": cw, "h": ch},
+            "sourceSize": {"w": cw, "h": ch},
+            "spriteSourceSize": {"x": 0, "y": 0, "w": cw, "h": ch},
+            "rotated": False, "trimmed": False, "anchor": {"x": 0.5, "y": 0.85},
+        }
+        anims[clip].append(name)
+
+    os.makedirs(out_dir, exist_ok=True)
+    color.save(os.path.join(out_dir, unit + ".png"), optimize=True)
+    mask.save(os.path.join(out_dir, unit + "-mask.png"), optimize=True)
+    sheet = {
+        "frames": frames,
+        "animations": anims,
+        "meta": {
+            "image": unit + ".png", "format": "RGBA8888", "size": {"w": side, "h": side}, "scale": "1",
+            "thornvael": {"contract": 1, "unit": unit, "directions": DIRECTIONS, "cell": [cw, ch],
+                          "anims": STAGED_CLIPS, "mask": unit + "-mask.png", "staged": True,
+                          "derivedFrom": "walk", "sourceDirs": available,
+                          "mirroredDirs": [d for d in range(DIRECTIONS) if mapping[d][1]],
+                          "fittedScale": round(factor, 3)},
+        },
+    }
+    with open(os.path.join(out_dir, unit + ".json"), "w") as f:
+        json.dump(sheet, f, separators=(",", ":"))
+    return side, len(names), factor, available
+
+
 def pack(in_dir, out_dir, unit, preview=False):
     if preview:
         names = discover(in_dir)
@@ -200,6 +378,14 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[2] == "--selftest":
         selftest(sys.argv[1])
         print("synthetic frames written to", sys.argv[1])
+    elif len(sys.argv) >= 5 and sys.argv[4] == "--staged":
+        skip = []
+        for arg in sys.argv[5:]:
+            if arg.startswith("--skip="):
+                skip = [int(x) for x in arg.split("=", 1)[1].split(",") if x.strip()]
+        side, count, factor, dirs = pack_staged(sys.argv[1], sys.argv[2], sys.argv[3], skip=skip)
+        print("staged %d frames into %dx%d from dirs %s; fitted x%.3f%s"
+              % (count, side, side, dirs, factor, ("; skipped %s" % skip) if skip else ""))
     elif len(sys.argv) == 5 and sys.argv[4] == "--preview":
         side, count, derived = pack(sys.argv[1], sys.argv[2], sys.argv[3], preview=True)
         print("packed %d preview frames into %dx%d; %d masks derived from alpha"

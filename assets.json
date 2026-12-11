@@ -1378,38 +1378,38 @@
   {
    "path": "public/sprites/gnoll.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gnoll sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, gnoll. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/gnoll-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gnoll sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, gnoll. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/gnoll.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gnoll sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, gnoll. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/imp.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original imp sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, imp. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/imp-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original imp sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, imp. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/imp.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original imp sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, imp. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/morvessa.png",
@@ -4419,38 +4419,38 @@
   {
    "path": "public/sprites/briar-hound.png",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built briar-hound model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, briar-hound. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/briar-hound-mask.png",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built briar-hound model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, briar-hound. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/briar-hound.json",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built briar-hound model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, briar-hound. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/thorn-boar.png",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built thorn-boar model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, thorn-boar. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/thorn-boar-mask.png",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built thorn-boar model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, thorn-boar. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/thorn-boar.json",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built thorn-boar model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, thorn-boar. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/flintback.png",
@@ -4473,74 +4473,74 @@
   {
    "path": "public/sprites/mire-wisp.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original mire-wisp sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, mire-wisp. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/mire-wisp-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original mire-wisp sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, mire-wisp. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/mire-wisp.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original mire-wisp sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, mire-wisp. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/cinder-shaman.png",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built cinder-shaman model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, cinder-shaman. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/cinder-shaman-mask.png",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built cinder-shaman model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, cinder-shaman. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/cinder-shaman.json",
    "license": "own",
-   "source": "tools/render-unit.py + tools/pack-atlas.py",
-   "note": "Original primitive-built cinder-shaman model; Blender 5.2.3 LTS, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks, fixed camera3.0."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, cinder-shaman. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/quill-fiend.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original quill-fiend sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, quill-fiend. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/quill-fiend-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original quill-fiend sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, quill-fiend. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/quill-fiend.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original quill-fiend sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, quill-fiend. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/cinderling.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original cinderling sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, cinderling. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/cinderling-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original cinderling sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, cinderling. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/cinderling.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original cinderling sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, cinderling. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/ash-weaver.png",
@@ -4671,20 +4671,20 @@
   {
    "path": "public/sprites/fallen-shaman.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original fallen-shaman sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, fallen-shaman. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/fallen-shaman-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original fallen-shaman sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, fallen-shaman. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/fallen-shaman.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original fallen-shaman sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, fallen-shaman. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/fetish-blowdart.png",
@@ -4725,38 +4725,38 @@
   {
    "path": "public/sprites/glasswing.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original glasswing sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, glasswing. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/glasswing-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original glasswing sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, glasswing. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/glasswing.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original glasswing sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, glasswing. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/gloom-stag.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gloom-stag sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, gloom-stag. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/gloom-stag-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gloom-stag sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, gloom-stag. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/gloom-stag.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gloom-stag sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, gloom-stag. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/hollow-king.png",
@@ -4851,20 +4851,20 @@
   {
    "path": "public/sprites/rootbound.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original rootbound sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, rootbound. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/rootbound-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original rootbound sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, rootbound. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/rootbound.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original rootbound sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, rootbound. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/salt-crab.png",
@@ -5157,20 +5157,20 @@
   {
    "path": "public/sprites/ruin-mite.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ruin-mite sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, ruin-mite. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/ruin-mite-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ruin-mite sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, ruin-mite. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/sprites/ruin-mite.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ruin-mite sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 1 walk sheet, 96px)",
+   "note": "Wave 1 Act I enemy: painted 4-frame walk cycle, ruin-mite. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, masks derived from alpha, neutral subject fitted to 32..47 logical px."
   },
   {
    "path": "public/townart/portraits/npc-peat-cutter.jpg",
