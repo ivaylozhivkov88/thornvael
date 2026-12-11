@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 285900470,
+ "total": 286408779,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -11704,6 +11704,10 @@
    "size": 3545
   },
   {
+   "path": "itemicons/saelens-marrow-needle.png",
+   "size": 4741
+  },
+  {
    "path": "itemicons/sage-cowl.png",
    "size": 3812
   },
@@ -15758,6 +15762,10 @@
   {
    "path": "townart/portrait-necromancer-f.png",
    "size": 485969
+  },
+  {
+   "path": "townart/portrait-necromancer-m.png",
+   "size": 503568
   },
   {
    "path": "townart/portrait-necromancer.png",
