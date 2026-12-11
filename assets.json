@@ -9037,12 +9037,6 @@
    "note": "Original hero portrait cutout generated for this project"
   },
   {
-   "path": "public/townart/portrait-necromancer-m.png",
-   "license": "own",
-   "source": "tools/render-town.py",
-   "note": "Original hero portrait cutout generated for this project"
-  },
-  {
    "path": "public/itemicons/abbey-witness-staff.png",
    "license": "own",
    "source": "tools/ingest-item-image.mjs",
@@ -9956,12 +9950,6 @@
   },
   {
    "path": "public/itemicons/ruptured-spire-lens.png",
-   "license": "own",
-   "source": "tools/ingest-item-image.mjs",
-   "note": "Original Thornvael item icon"
-  },
-  {
-   "path": "public/itemicons/saelens-marrow-needle.png",
    "license": "own",
    "source": "tools/ingest-item-image.mjs",
    "note": "Original Thornvael item icon"
