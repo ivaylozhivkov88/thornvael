@@ -3,9 +3,11 @@ import { resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import './setup';
 import {
+  bossCalloutAt,
   bossDropLine,
   bossPhaseAtHp,
   loadMissionContent,
+  type BossCallout,
   type BossContent,
 } from '../src/missioncontent';
 
@@ -109,5 +111,48 @@ describe('mission loader surfaces boss phases and loot flavour', () => {
     expect(boss.id).toBe('arch-warden-korrath');
     expect(bossPhaseAtHp(boss.phases, 5)).toBe(boss.phases.length - 1);
     expect(bossDropLine(boss)).toContain(boss.loot_flavor!);
+  });
+});
+
+describe('boss special callouts', () => {
+  it('cycles the authored list across phase surges and is empty when absent', () => {
+    const callouts: BossCallout[] = [
+      { name: 'Ashen Writ', telegraph_line: 'telegraph a', hit_line: 'hit a' },
+      { name: 'Cordon of Pikes', telegraph_line: 'telegraph b', hit_line: 'hit b' },
+    ];
+    expect(bossCalloutAt(callouts, 0)?.name).toBe('Ashen Writ');
+    expect(bossCalloutAt(callouts, 1)?.name).toBe('Cordon of Pikes');
+    expect(bossCalloutAt(callouts, 2)?.name).toBe('Ashen Writ');
+    expect(bossCalloutAt(callouts, 5)?.name).toBe('Cordon of Pikes');
+    expect(bossCalloutAt(undefined, 0)).toBeUndefined();
+    expect(bossCalloutAt([], 3)).toBeUndefined();
+  });
+
+  it('every authored callout is complete, and all nine story bosses carry them', () => {
+    const withCallouts = Object.entries(bosses).filter(
+      ([, b]) => (b.special_callouts?.length ?? 0) > 0,
+    );
+    expect(withCallouts.length).toBeGreaterThanOrEqual(9);
+    for (const [id, boss] of withCallouts) {
+      for (const callout of boss.special_callouts!) {
+        const where = `${id}/${callout.name}`;
+        expect(callout.name.trim(), where).not.toBe('');
+        expect(callout.telegraph_line.trim().length, where).toBeGreaterThan(10);
+        expect(callout.hit_line.trim().length, where).toBeGreaterThan(5);
+      }
+    }
+    expect(bosses['morvessa'].special_callouts!.map((c) => c.name)).toEqual([
+      'Ashen Writ',
+      'Cordon of Pikes',
+      'Salt-Tax Hex',
+    ]);
+  });
+
+  it('surfaces the callouts through the mission loader', async () => {
+    // m23 has exactly one authored boss; m11 lists both velen and morvessa.
+    const authored = bosses['gorrathul'];
+    const content = await loadMissionContent(null, 'm23-fork-of-spears');
+    expect(content).not.toBeNull();
+    expect(content!.boss!.special_callouts).toEqual(authored.special_callouts);
   });
 });

@@ -199,6 +199,7 @@ import {
   mercBark,
   bossLine,
   bossPhaseAtHp,
+  bossCalloutAt,
   bossDropLine,
   type BossContent,
   setMercAct,
@@ -4083,10 +4084,16 @@ function updateBossRuntime(): void {
     const phase = boss.phases[p];
     if (!phase) continue;
     if (phase.line) toast(`"${phase.line}"`);
-    const barks = phase.taunt_barks ?? [];
-    if (barks.length > 0) {
-      const bark = barks[p % barks.length];
-      setTimeout(() => toast(`"${bark}"`), 1500);
+    // The authored special attack for this surge: shout before it, confirm on hit.
+    const callout = bossCalloutAt(boss.special_callouts, p);
+    if (callout) {
+      setTimeout(() => toast(`"${callout.telegraph_line}"`), 1200);
+    } else {
+      const barks = phase.taunt_barks ?? [];
+      if (barks.length > 0) {
+        const bark = barks[p % barks.length];
+        setTimeout(() => toast(`"${bark}"`), 1500);
+      }
     }
     // Speed and resilience: the sim's own Haste and Shield statuses, deeper each phase.
     addStatus(sim, unit, St.Haste, 600, p + 1);
@@ -4100,6 +4107,7 @@ function updateBossRuntime(): void {
       const dy = sim.y[heroId] - by;
       if (dx * dx + dy * dy <= (6 * FP) ** 2) {
         strike(sim, heroId, 6 + p * 4, 10 + p * 6, Elem.Fire, 14, unit);
+        if (callout) setTimeout(() => toast(`"${callout.hit_line}"`), 2400);
       }
     }
   }

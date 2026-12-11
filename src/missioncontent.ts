@@ -11,12 +11,21 @@ export interface BossPhase {
   taunt_barks?: string[];
 }
 
+/** One authored special attack: what the boss shouts before it lands and once it connects. */
+export interface BossCallout {
+  name: string;
+  telegraph_line: string;
+  hit_line: string;
+}
+
 /** Story-boss data the runtime needs mid-fight (the dialogue scenes stay in intro/victory_epilogue). */
 export interface BossContent {
   id: string;
   title?: string;
   /** Descending hp_pct thresholds, as authored in bosses.json. */
   phases: BossPhase[];
+  /** Authored special attacks; each phase surge plays one, cycling the list. */
+  special_callouts?: BossCallout[];
   loot_flavor?: string;
 }
 
@@ -43,6 +52,18 @@ export function bossPhaseAtHp(phases: readonly BossPhase[], hpPct: number): numb
     }
   }
   return idx;
+}
+
+/**
+ * The authored special attack behind the n-th phase surge. The list is shorter than
+ * the phase list for most bosses, so it cycles; an absent list means no callouts.
+ */
+export function bossCalloutAt(
+  callouts: readonly BossCallout[] | undefined,
+  index: number,
+): BossCallout | undefined {
+  if (!callouts || callouts.length === 0) return undefined;
+  return callouts[((index % callouts.length) + callouts.length) % callouts.length];
 }
 
 /** Drop-log line for a slain story boss: its title, then the authored loot flavour. */
@@ -230,6 +251,7 @@ export async function loadMissionContent(
           mission: string;
           pre_fight?: Scene[];
           phases?: BossPhase[];
+          special_callouts?: BossCallout[];
           death_scene?: Scene[];
           hero_reaction?: string;
           loot_flavor?: string;
@@ -246,6 +268,7 @@ export async function loadMissionContent(
         id: boss.id ?? bossKey ?? '',
         title: boss.title,
         phases: boss.phases ?? [],
+        special_callouts: boss.special_callouts ?? [],
         loot_flavor: boss.loot_flavor,
       };
       const bl = (bossLines as { boss?: string; intro?: string }[]).find((b) => b.boss === bossKey);
