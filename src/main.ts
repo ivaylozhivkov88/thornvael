@@ -2741,7 +2741,16 @@ function saveRecord(): Promise<unknown> {
   return writeRecord(crec);
 }
 
-function refreshMarks(): void {
+/** A name label only shows when the hero stands this close (tiles); quest marks always show. */
+const MARK_RADIUS_TILES = 4;
+/** The tutorial line clears itself once the hero moves, or after this long, whichever is first. */
+const HINT_TIMEOUT_MS = 15000;
+let lastMarksTile = -1;
+let hintAnchorAt: number | null = null;
+let hintAnchorTile = -1;
+let hintHidden = false;
+
+function refreshMarks(save = true): void {
   const marks: {
     x: number;
     y: number;
@@ -2771,9 +2780,18 @@ function refreshMarks(): void {
       });
     }
   }
-  if (marks.length) renderer.setMarks(marks);
-  // Every quest change refreshes the marks; keep the record in step.
-  if (questsLoaded && !outcome) void saveRecord();
+  // A town has dozens of buildings and people; all their names at once bury the map. Only the
+  // ones the hero is standing among keep their label, and a quest giver is never hidden.
+  const hx = heroPresent ? Math.floor(sim.x[0] / FP) : null;
+  const hy = heroPresent ? Math.floor(sim.y[0] / FP) : null;
+  const near = (x: number, y: number): boolean =>
+    hx === null ||
+    hy === null ||
+    (Math.abs(x - hx) <= MARK_RADIUS_TILES && Math.abs(y - hy) <= MARK_RADIUS_TILES);
+  const visible = marks.filter((m) => Boolean(m.quest) || near(m.x, m.y));
+  renderer.setMarks(visible);
+  // A label refresh keeps the record in step only when a quest changed, never on plain walking.
+  if (save && questsLoaded && !outcome) void saveRecord();
 }
 
 function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
@@ -6045,8 +6063,36 @@ function updateEscortTether(now: number): void {
     escortTethers.delete(p.questId);
   }
 }
+/**
+ * Keeps the on-screen text quiet: name labels are rebuilt only when the hero steps onto a new
+ * tile (so only the neighbours are labelled), and the tutorial line clears itself on the first
+ * step or after HINT_TIMEOUT_MS.
+ */
+function updateLabelsAndHint(now: number): void {
+  if (!heroPresent) return;
+  const tx = Math.floor(sim.x[0] / FP);
+  const ty = Math.floor(sim.y[0] / FP);
+  const tile = ty * 10000 + tx;
+  if (tile !== lastMarksTile) {
+    lastMarksTile = tile;
+    refreshMarks(false);
+  }
+  if (hintHidden) return;
+  if (hintAnchorAt === null) {
+    hintAnchorAt = now;
+    hintAnchorTile = tile;
+  }
+  if (tile !== hintAnchorTile || now - hintAnchorAt >= HINT_TIMEOUT_MS) {
+    hintHidden = true;
+    const hint = $("hint");
+    hint.textContent = "";
+    hint.style.display = "none";
+  }
+}
+
 function frame(): void {
   const now = performance.now();
+  updateLabelsAndHint(now);
   if (telemetry.enabled) {
     emitHeroDamage(heroDamage.flush(now));
     const inside = sim.town.inside >= 0;
