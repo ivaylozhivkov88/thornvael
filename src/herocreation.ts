@@ -130,7 +130,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     name: 'Malachar Gravewhisper',
     epithet: 'Bone Lantern Warden',
     classLabel: 'NECROMANCER',
-    portraitFile: 'portrait-necromancer-m.png',
+    portraitFile: 'portrait-necromancer.png',
     bio: 'A hooded grave-warden of the Hollow Abbey, bone-clasped cloak over rune-trimmed robes, carrying a pale bone staff hung with a green soul-lantern. Raises the fallen to fight and drains the living to feed his own strength.',
     gear: ['Bone Lantern Staff', 'Grave Warden Robes', 'Raise Skeleton', 'Mana Draught'],
     perks: ['Summon Mastery', 'Life Drain', 'Grave Pact'],

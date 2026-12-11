@@ -145,8 +145,10 @@ export function resolveMemberPortrait(opts: {
   if (opts.isHero) {
     const clsName = ['warrior', 'mage', 'archer', 'necromancer'][opts.cls ?? 0] ?? 'warrior';
     const gen = opts.female ? 'f' : 'm';
+    // The male necromancer uses the shared portrait: there is no portrait-necromancer-m.png.
+    const portrait = clsName === 'necromancer' && gen === 'm' ? 'necromancer' : `${clsName}-${gen}`;
     return {
-      portraitUrl: `${baseUrl}townart/portrait-${clsName}-${gen}.png`,
+      portraitUrl: `${baseUrl}townart/portrait-${portrait}.png`,
       fallbackIcon: ['⚔️', '🔮', '🏹', '💀'][opts.cls ?? 0] ?? '⚔️',
       defaultName: ['Warrior', 'Mage', 'Archer', 'Necromancer'][opts.cls ?? 0] ?? 'Warrior',
     };

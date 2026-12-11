@@ -1540,7 +1540,10 @@ function updateGothicHud(): void {
               ? "mage"
               : "warrior";
       const gen = sim.hero.female ? "f" : "m";
-      const src = `${import.meta.env.BASE_URL}townart/portrait-${clsName}-${gen}.png`;
+      // The male necromancer uses the shared portrait: there is no portrait-necromancer-m.png.
+      const portrait =
+        clsName === "necromancer" && gen === "m" ? "necromancer" : `${clsName}-${gen}`;
+      const src = `${import.meta.env.BASE_URL}townart/portrait-${portrait}.png`;
       if (!heroImg.src.endsWith(src)) heroImg.src = src;
     }
     const heroLvl = document.getElementById("hud-hero-lvl");
