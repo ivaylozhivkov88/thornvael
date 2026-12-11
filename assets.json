@@ -25582,103 +25582,103 @@
    "path": "public/boss-telegraphs/morvessa/cone.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive cone telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive cone telegraph for the morvessa fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/morvessa/ring.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive ring telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive ring telegraph for the morvessa fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/morvessa/glyph.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive glyph telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive glyph telegraph for the morvessa fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/morvessa/line.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive line telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive line telegraph for the morvessa fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/gorrathul/cone.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive cone telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive cone telegraph for the gorrathul fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/gorrathul/ring.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive ring telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive ring telegraph for the gorrathul fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/gorrathul/glyph.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive glyph telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive glyph telegraph for the gorrathul fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/gorrathul/line.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive line telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive line telegraph for the gorrathul fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/vesperion/cone.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive cone telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive cone telegraph for the vesperion fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/vesperion/ring.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive ring telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive ring telegraph for the vesperion fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/vesperion/glyph.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive glyph telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive glyph telegraph for the vesperion fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/vesperion/line.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive line telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive line telegraph for the vesperion fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/ashkarath/cone.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive cone telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive cone telegraph for the ashkarath fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/ashkarath/ring.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive ring telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive ring telegraph for the ashkarath fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/ashkarath/glyph.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive glyph telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive glyph telegraph for the ashkarath fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/ashkarath/line.png",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Additive line telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+   "note": "Additive line telegraph for the ashkarath fight: the delivered sheet's caption bar and hairline frame are cut away, the effect is cropped to its own glow and scaled to <=384 px longest side. Black is transparent under additive blending."
   },
   {
    "path": "public/boss-telegraphs/index.json",
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
-   "note": "Index for the boss telegraph staging set: image, size and anchor per boss/kind."
+   "note": "Index for the boss telegraph staging set: image, size and origin anchor per boss/kind (cone apex at the bottom centre, beam tip at the left edge, sigils centred)."
   }
  ],
  "townart/portrait-necromancer.png": {

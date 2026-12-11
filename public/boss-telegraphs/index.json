@@ -1,26 +1,26 @@
 {
  "app": "tools/stage-wave3.py",
- "version": "1.0",
+ "version": "2.0",
  "additive": true,
- "scale": 0.5,
+ "cropped": "caption bar and hairline frame removed; effect cropped to its glow",
  "bosses": {
   "morvessa": {
    "cone": {
     "image": "morvessa/cone.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 207
     },
     "anchor": {
-     "x": 0.08,
-     "y": 0.5
+     "x": 0.5,
+     "y": 1.0
     }
    },
    "ring": {
     "image": "morvessa/ring.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 344,
+     "h": 338
     },
     "anchor": {
      "x": 0.5,
@@ -30,8 +30,8 @@
    "glyph": {
     "image": "morvessa/glyph.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 344,
+     "h": 339
     },
     "anchor": {
      "x": 0.5,
@@ -41,8 +41,8 @@
    "line": {
     "image": "morvessa/line.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 139
     },
     "anchor": {
      "x": 0.0,
@@ -54,19 +54,19 @@
    "cone": {
     "image": "gorrathul/cone.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 235
     },
     "anchor": {
-     "x": 0.08,
-     "y": 0.5
+     "x": 0.5,
+     "y": 1.0
     }
    },
    "ring": {
     "image": "gorrathul/ring.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 354,
+     "h": 338
     },
     "anchor": {
      "x": 0.5,
@@ -76,8 +76,8 @@
    "glyph": {
     "image": "gorrathul/glyph.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 334,
+     "h": 332
     },
     "anchor": {
      "x": 0.5,
@@ -87,8 +87,8 @@
    "line": {
     "image": "gorrathul/line.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 153
     },
     "anchor": {
      "x": 0.0,
@@ -100,19 +100,19 @@
    "cone": {
     "image": "vesperion/cone.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 207
     },
     "anchor": {
-     "x": 0.08,
-     "y": 0.5
+     "x": 0.5,
+     "y": 1.0
     }
    },
    "ring": {
     "image": "vesperion/ring.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 229
     },
     "anchor": {
      "x": 0.5,
@@ -122,8 +122,8 @@
    "glyph": {
     "image": "vesperion/glyph.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 334,
+     "h": 338
     },
     "anchor": {
      "x": 0.5,
@@ -133,8 +133,8 @@
    "line": {
     "image": "vesperion/line.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 121
     },
     "anchor": {
      "x": 0.0,
@@ -146,19 +146,19 @@
    "cone": {
     "image": "ashkarath/cone.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 256
     },
     "anchor": {
-     "x": 0.08,
-     "y": 0.5
+     "x": 0.5,
+     "y": 1.0
     }
    },
    "ring": {
     "image": "ashkarath/ring.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 361,
+     "h": 334
     },
     "anchor": {
      "x": 0.5,
@@ -168,8 +168,8 @@
    "glyph": {
     "image": "ashkarath/glyph.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 330,
+     "h": 332
     },
     "anchor": {
      "x": 0.5,
@@ -179,8 +179,8 @@
    "line": {
     "image": "ashkarath/line.png",
     "size": {
-     "w": 680,
-     "h": 382
+     "w": 384,
+     "h": 215
     },
     "anchor": {
      "x": 0.0,

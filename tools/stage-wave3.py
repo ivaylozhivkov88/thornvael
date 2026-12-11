@@ -42,7 +42,9 @@ OBJECT_MAX = 256          # longest side of a staged object, px
 OBJECT_PAD = 2            # transparent gutter around the cut subject
 ATLAS_SIDE = 2048
 
-TELEGRAPH_KINDS = [("cone", {"x": 0.08, "y": 0.5}), ("ring", {"x": 0.5, "y": 0.5}),
+# Anchor = where the effect originates: the fan of a cone grows up out of its apex, a beam
+# starts at its left edge, and ring/glyph are centred sigils on the ground.
+TELEGRAPH_KINDS = [("cone", {"x": 0.5, "y": 1.0}), ("ring", {"x": 0.5, "y": 0.5}),
                    ("glyph", {"x": 0.5, "y": 0.5}), ("line", {"x": 0.0, "y": 0.5})]
 TELEGRAPH_SCALE = 0.5     # the delivery is a 1360x765 canvas; half keeps detail, not weight
 
@@ -206,21 +208,93 @@ def pack_objects():
 
 # --- telegraphs ----------------------------------------------------------------------------
 
+TELEGRAPH_MAX = 384        # longest side of a staged telegraph, px
+TELEGRAPH_PAD = 4          # keep a hair of black so a hard bbox edge never clips a glow
+TELEGRAPH_BORDER = 12      # outer frame strip of the delivered sheets, px
+
+
+def clean_telegraph(path, kind):
+    """Crop the delivered sheet down to the effect: drop the caption bar and the thin frame.
+
+    The delivery is a 1360x765 additive sheet with a white caption ("1. DIRECTIONAL CONE ARC")
+    baked into the top and a hairline border around the canvas. Both are burned into the pixels,
+    so they have to be cut away: the caption band is found by its near-white text pixels and the
+    frame by the outermost bright rows/columns. What is left is the effect alone, cropped to its
+    own glow, so additive blending draws nothing extra on the ground.
+    """
+    import numpy as np
+
+    im = Image.open(path).convert("RGB")
+    a = np.asarray(im, dtype=np.int32).copy()
+    lum = a.max(axis=2)                       # max channel: catches coloured glows too
+    h, w = lum.shape
+
+    # Caption: rows holding many neutral-bright pixels. Text is near-white - every channel
+    # high - while the effects are tinted, so the weakest channel is the tell. It also catches
+    # warm-white captions, and the band is only looked for in the top third where captions live.
+    neutral = (a.min(axis=2) > 190)
+    rows = neutral.sum(axis=1)
+    rows[int(h * 0.35):] = 0
+    text_rows = np.nonzero(rows > max(12, w // 100))[0]
+    if len(text_rows):
+        top, bottom = int(text_rows.min()), int(text_rows.max())
+        # Black out the caption itself (not just its rows in the mask): the crop is a
+        # rectangle, so anything above and below it would drag the text back in.
+        a[max(0, top - 8):min(h, bottom + 9), :] = 0
+
+    # Hairline frame: ~3 px lines at the top/left and a thicker strip at the bottom/right, so
+    # it always sits inside the outermost band. Zeroing that band is exact enough and never
+    # eats into the effect, which is inset much further.
+    m = TELEGRAPH_BORDER
+    a[:m, :] = 0
+    a[-m:, :] = 0
+    a[:, :m] = 0
+    a[:, -m:] = 0
+    lum = a.max(axis=2)
+
+    # Bounding box from rows/columns that actually carry the effect: a stray 1 px line left
+    # over from the frame is not allowed to stretch the crop.
+    body = lum > 8
+    col_hits = body.sum(axis=0)
+    row_hits = body.sum(axis=1)
+    cols = np.nonzero(col_hits > max(2, h * 0.004))[0]
+    lines = np.nonzero(row_hits > max(2, w * 0.004))[0]
+    if not len(cols) or not len(lines):
+        return im, {"x": 0.5, "y": 0.5}
+    x0, x1 = int(cols.min()), int(cols.max()) + 1
+    y0, y1 = int(lines.min()), int(lines.max()) + 1
+
+    if kind == "line":
+        # the beam starts at its left tip; keep the anchor honest at x = 0
+        x0 = max(0, x0 - 1)
+        pad_l = 0
+    else:
+        pad_l = TELEGRAPH_PAD
+    box = (max(0, x0 - pad_l), max(0, y0 - TELEGRAPH_PAD),
+           min(w, x1 + TELEGRAPH_PAD), min(h, y1 + TELEGRAPH_PAD))
+    art = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB").crop(box)
+    aw, ah = art.size
+    f = min(TELEGRAPH_SCALE, float(TELEGRAPH_MAX) / max(aw, ah))
+    if f < 0.999:
+        art = art.resize((max(1, round(aw * f)), max(1, round(ah * f))), Image.LANCZOS)
+    anchor = {"x": 0.5, "y": 1.0} if kind == "cone" else (
+        {"x": 0.0, "y": 0.5} if kind == "line" else {"x": 0.5, "y": 0.5})
+    return art, anchor
+
+
 def stage_telegraphs():
     out_root = os.path.join(ROOT, "public", "boss-telegraphs")
-    index = {"app": "tools/stage-wave3.py", "version": "1.0", "additive": True,
-             "scale": TELEGRAPH_SCALE, "bosses": {}}
+    index = {"app": "tools/stage-wave3.py", "version": "2.0", "additive": True,
+             "cropped": "caption bar and hairline frame removed; effect cropped to its glow",
+             "bosses": {}}
     done = []
     for boss in ["morvessa", "gorrathul", "vesperion", "ashkarath"]:
         kinds = {}
-        for kind, anchor in TELEGRAPH_KINDS:
+        for kind, _anchor in TELEGRAPH_KINDS:
             src = os.path.join(DELIVERY, "telegraphs", boss, kind + ".png")
             if not os.path.exists(src):
                 continue
-            im = Image.open(src).convert("RGBA")
-            w, h = im.size
-            im = im.resize((round(w * TELEGRAPH_SCALE), round(h * TELEGRAPH_SCALE)),
-                           Image.LANCZOS)
+            im, anchor = clean_telegraph(src, kind)
             path = "%s/%s.png" % (boss, kind)
             if not CHECK:
                 folder = os.path.join(out_root, boss)
@@ -228,7 +302,7 @@ def stage_telegraphs():
                 im.save(os.path.join(folder, kind + ".png"), optimize=True)
             kinds[kind] = {"image": path, "size": {"w": im.size[0], "h": im.size[1]},
                            "anchor": anchor}
-            done.append("%s/%s" % (boss, kind))
+            done.append("%s/%s %dx%d" % (boss, kind, im.size[0], im.size[1]))
         if kinds:
             index["bosses"][boss] = kinds
     if not CHECK:
@@ -287,11 +361,13 @@ def update_provenance(units_rows, object_keys):
         for kind, _anchor in TELEGRAPH_KINDS:
             put("public/boss-telegraphs/%s/%s.png" % (boss, kind),
                 "tools/stage-wave3.py (Wave 4 telegraphs)",
-                "Additive %s telegraph for the %s fight: black background, drawn with "
-                "additive blending at %.1fx of the 1360x765 delivery."
-                % (kind, boss, TELEGRAPH_SCALE))
+                "Additive %s telegraph for the %s fight: the delivered sheet's caption bar and "
+                "hairline frame are cut away, the effect is cropped to its own glow and scaled "
+                "to <=384 px longest side. Black is transparent under additive blending."
+                % (kind, boss))
     put("public/boss-telegraphs/index.json", "tools/stage-wave3.py (Wave 4 telegraphs)",
-        "Index for the boss telegraph staging set: image, size and anchor per boss/kind.")
+        "Index for the boss telegraph staging set: image, size and origin anchor per boss/kind "
+        "(cone apex at the bottom centre, beam tip at the left edge, sigils centred).")
 
     if CHECK:
         print("(check only) would add %d and refresh %d provenance rows" % (added, updated))
