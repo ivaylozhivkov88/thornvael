@@ -1,0 +1,192 @@
+{
+ "app": "tools/stage-wave3.py",
+ "version": "1.0",
+ "additive": true,
+ "scale": 0.5,
+ "bosses": {
+  "morvessa": {
+   "cone": {
+    "image": "morvessa/cone.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.08,
+     "y": 0.5
+    }
+   },
+   "ring": {
+    "image": "morvessa/ring.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "glyph": {
+    "image": "morvessa/glyph.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "line": {
+    "image": "morvessa/line.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.0,
+     "y": 0.5
+    }
+   }
+  },
+  "gorrathul": {
+   "cone": {
+    "image": "gorrathul/cone.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.08,
+     "y": 0.5
+    }
+   },
+   "ring": {
+    "image": "gorrathul/ring.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "glyph": {
+    "image": "gorrathul/glyph.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "line": {
+    "image": "gorrathul/line.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.0,
+     "y": 0.5
+    }
+   }
+  },
+  "vesperion": {
+   "cone": {
+    "image": "vesperion/cone.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.08,
+     "y": 0.5
+    }
+   },
+   "ring": {
+    "image": "vesperion/ring.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "glyph": {
+    "image": "vesperion/glyph.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "line": {
+    "image": "vesperion/line.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.0,
+     "y": 0.5
+    }
+   }
+  },
+  "ashkarath": {
+   "cone": {
+    "image": "ashkarath/cone.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.08,
+     "y": 0.5
+    }
+   },
+   "ring": {
+    "image": "ashkarath/ring.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "glyph": {
+    "image": "ashkarath/glyph.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "line": {
+    "image": "ashkarath/line.png",
+    "size": {
+     "w": 680,
+     "h": 382
+    },
+    "anchor": {
+     "x": 0.0,
+     "y": 0.5
+    }
+   }
+  }
+ }
+}

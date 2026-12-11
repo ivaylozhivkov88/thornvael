@@ -1414,74 +1414,74 @@
   {
    "path": "public/sprites/morvessa.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original morvessa sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss morvessa: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/morvessa-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original morvessa sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss morvessa: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/morvessa.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original morvessa sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss morvessa: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/gorrathul.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gorrathul sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss gorrathul: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/gorrathul-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gorrathul sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss gorrathul: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/gorrathul.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original gorrathul sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss gorrathul: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/vesperion.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original vesperion sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss vesperion: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/vesperion-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original vesperion sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss vesperion: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/vesperion.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original vesperion sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss vesperion: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ashkarath.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ashkarath sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss ashkarath: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ashkarath-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ashkarath sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss ashkarath: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ashkarath.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ashkarath sprite; Canva-generated turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Wave 4 boss ashkarath: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/terrain/terrain-f291569717c2.png",
@@ -4545,128 +4545,128 @@
   {
    "path": "public/sprites/ash-weaver.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ash-weaver sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV ash-weaver: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ash-weaver-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ash-weaver sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV ash-weaver: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ash-weaver.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ash-weaver sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV ash-weaver: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/basalt-brute.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original basalt-brute sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III basalt-brute: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/basalt-brute-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original basalt-brute sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III basalt-brute: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/basalt-brute.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original basalt-brute sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III basalt-brute: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/claw-viper.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original claw-viper sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II claw-viper: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/claw-viper-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original claw-viper sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II claw-viper: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/claw-viper.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original claw-viper sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II claw-viper: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/crowned-maw.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original crowned-maw sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV crowned-maw: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/crowned-maw-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original crowned-maw sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV crowned-maw: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/crowned-maw.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original crowned-maw sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV crowned-maw: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-beast.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-beast sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-beast: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-beast-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-beast sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-beast: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-beast.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-beast sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-beast: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-lurker.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-lurker sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-lurker: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-lurker-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-lurker sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-lurker: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-lurker.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-lurker sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-lurker: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-scarab.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-scarab sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-scarab: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-scarab-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-scarab sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-scarab: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/dune-scarab.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original dune-scarab sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II dune-scarab: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/fallen-shaman.png",
@@ -4689,38 +4689,38 @@
   {
    "path": "public/sprites/fetish-blowdart.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original fetish-blowdart sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II fetish-blowdart: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/fetish-blowdart-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original fetish-blowdart sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II fetish-blowdart: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/fetish-blowdart.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original fetish-blowdart sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II fetish-blowdart: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/frost-bell.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original frost-bell sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV frost-bell: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/frost-bell-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original frost-bell sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV frost-bell: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/frost-bell.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original frost-bell sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV frost-bell: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/glasswing.png",
@@ -4761,92 +4761,92 @@
   {
    "path": "public/sprites/hollow-king.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original hollow-king sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III hollow-king: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/hollow-king-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original hollow-king sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III hollow-king: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/hollow-king.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original hollow-king sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III hollow-king: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/hollow-knight.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original hollow-knight sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III hollow-knight: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/hollow-knight-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original hollow-knight sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III hollow-knight: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/hollow-knight.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original hollow-knight sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III hollow-knight: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ironbark.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ironbark sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III ironbark: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ironbark-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ironbark sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III ironbark: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ironbark.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original ironbark sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III ironbark: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/lantern-eel.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original lantern-eel sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II lantern-eel: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/lantern-eel-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original lantern-eel sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II lantern-eel: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/lantern-eel.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original lantern-eel sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II lantern-eel: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/maggot-swarm.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original maggot-swarm sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II maggot-swarm: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/maggot-swarm-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original maggot-swarm sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II maggot-swarm: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/maggot-swarm.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original maggot-swarm sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II maggot-swarm: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/rootbound.png",
@@ -4869,290 +4869,290 @@
   {
    "path": "public/sprites/salt-crab.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original salt-crab sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II salt-crab: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/salt-crab-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original salt-crab sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II salt-crab: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/salt-crab.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original salt-crab sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II salt-crab: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/sand-raider.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original sand-raider sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II sand-raider: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/sand-raider-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original sand-raider sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II sand-raider: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/sand-raider.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original sand-raider sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II sand-raider: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/spore-matron.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original spore-matron sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II spore-matron: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/spore-matron-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original spore-matron sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II spore-matron: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/spore-matron.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original spore-matron sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II spore-matron: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/storm-kite.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original storm-kite sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III storm-kite: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/storm-kite-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original storm-kite sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III storm-kite: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/storm-kite.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original storm-kite sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III storm-kite: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/wendigo-bruiser.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original wendigo-bruiser sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III wendigo-bruiser: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/wendigo-bruiser-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original wendigo-bruiser sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III wendigo-bruiser: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/wendigo-bruiser.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original wendigo-bruiser sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III wendigo-bruiser: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/witch-doctor.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original witch-doctor sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II witch-doctor: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/witch-doctor-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original witch-doctor sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II witch-doctor: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/witch-doctor.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original witch-doctor sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act II witch-doctor: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/pale-burrower.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original pale-burrower sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III pale-burrower: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/pale-burrower-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original pale-burrower sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III pale-burrower: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/pale-burrower.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original pale-burrower sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III pale-burrower: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/rift-moth.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original rift-moth sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III rift-moth: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/rift-moth-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original rift-moth sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III rift-moth: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/rift-moth.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original rift-moth sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III rift-moth: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/greater-mummy.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original greater-mummy sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III greater-mummy: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/greater-mummy-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original greater-mummy sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III greater-mummy: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/greater-mummy.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original greater-mummy sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III greater-mummy: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/silt-colossus.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original silt-colossus sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV silt-colossus: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/silt-colossus-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original silt-colossus sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV silt-colossus: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/silt-colossus.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original silt-colossus sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV silt-colossus: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/redglass-drake.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original redglass-drake sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV redglass-drake: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/redglass-drake-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original redglass-drake sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV redglass-drake: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/redglass-drake.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original redglass-drake sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV redglass-drake: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/night-orchard.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original night-orchard sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV night-orchard: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/night-orchard-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original night-orchard sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV night-orchard: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/night-orchard.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original night-orchard sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV night-orchard: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/stormtree.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original stormtree sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III stormtree: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/stormtree-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original stormtree sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III stormtree: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/stormtree.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original stormtree sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act III stormtree: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/doom-knight.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original doom-knight sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV doom-knight: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/doom-knight-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original doom-knight sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV doom-knight: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/doom-knight.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original doom-knight sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV doom-knight: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/cinderhorn.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original cinderhorn sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV cinderhorn: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/cinderhorn-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original cinderhorn sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV cinderhorn: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/cinderhorn.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original cinderhorn sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV cinderhorn: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/anvilmaw-smith.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original anvilmaw-smith sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV anvilmaw-smith: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/anvilmaw-smith-mask.png",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original anvilmaw-smith sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV anvilmaw-smith: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/anvilmaw-smith.json",
    "license": "own",
-   "source": "tools/sheet-build.py + Canva sheet",
-   "note": "Original anvilmaw-smith sprite; Canva-generated 5-view turnaround sheet, 96px, 16 directions, stand4/walk8/attack4/cast4/hurt2/die4, RGB masks."
+   "source": "tools/pack-atlas.py --staged (Wave 3/4 walk sheet, 96px)",
+   "note": "Act IV anvilmaw-smith: painted 4-frame walk cycle shipped as a staged combat sheet. Missing angles filled by mirroring or the nearest painted angle; stand/walk8/attack/cast/hurt/die replay the walk frames until the owner paints them (meta.thornvael.staged = true). Anchor 0.5/0.85, mask derived from alpha."
   },
   {
    "path": "public/sprites/ruin-mite.png",
@@ -25565,6 +25565,120 @@
    "license": "own",
    "source": "Owner-generated art (Canva Magic Media), background removed and resized to 256px (prompt: .planning/review-act1/CANVA-PROMPTS.md)",
    "note": "Flint stiletto dagger icon, used for the dagger fallback category and Flint Stiletto"
+  },
+  {
+   "path": "public/objects/wave3-objects.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 3 objects atlas)",
+   "note": "Wave 3/4 ground objects (none): chroma-keyed owner paintings cut to the alpha bbox, scaled to 256px longest side, packed at anchor 0.5/0.9."
+  },
+  {
+   "path": "public/objects/wave3-objects.json",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 3 objects atlas)",
+   "note": "Pixi spritesheet for public/objects/wave3-objects.png; 0 frames, anchor 0.5/0.9."
+  },
+  {
+   "path": "public/boss-telegraphs/morvessa/cone.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive cone telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/morvessa/ring.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive ring telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/morvessa/glyph.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive glyph telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/morvessa/line.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive line telegraph for the morvessa fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/gorrathul/cone.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive cone telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/gorrathul/ring.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive ring telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/gorrathul/glyph.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive glyph telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/gorrathul/line.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive line telegraph for the gorrathul fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/vesperion/cone.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive cone telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/vesperion/ring.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive ring telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/vesperion/glyph.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive glyph telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/vesperion/line.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive line telegraph for the vesperion fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/ashkarath/cone.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive cone telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/ashkarath/ring.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive ring telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/ashkarath/glyph.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive glyph telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/ashkarath/line.png",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Additive line telegraph for the ashkarath fight: black background, drawn with additive blending at 0.5x of the 1360x765 delivery."
+  },
+  {
+   "path": "public/boss-telegraphs/index.json",
+   "license": "own",
+   "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
+   "note": "Index for the boss telegraph staging set: image, size and anchor per boss/kind."
   }
  ],
  "townart/portrait-necromancer.png": {

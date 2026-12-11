@@ -206,6 +206,21 @@ def pack_staged(in_dir, out_dir, unit, target_h=STAGED_TARGET_HEIGHT, skip=()):
             box = alpha_bbox(im)
             source[(s, i)] = scale_feet(im, factor, box[3] if box else ch)
 
+    # A walk cycle often has a squash/crouch frame that is legitimately shorter than the
+    # readable-height band (check:atlases wants every stand frame inside 32..47 logical px).
+    # The stand proxy picks the frames that sit inside the band instead of the crouch, so a
+    # staged sheet never fights the contract on a pose the runtime never uses as "neutral".
+    stand_ok = {}
+    for s in sorted(set(s for s, _m in mapping.values())):
+        inside = []
+        for i in range(counts.get(s, 0)):
+            if (s, i) not in source:
+                continue
+            box = alpha_bbox(source[(s, i)])
+            if box and lo <= box[3] - box[1] <= hi:
+                inside.append(i)
+        stand_ok[s] = inside if len(inside) >= 2 else None
+
     names = [(clip, d, i) for clip in STAGED_CLIPS for d in range(DIRECTIONS) for i in range(STAGED_CLIPS[clip])]
     side = 2048 if cw == 96 else 1024
     mr = MaxRects(side, side)
@@ -221,7 +236,12 @@ def pack_staged(in_dir, out_dir, unit, target_h=STAGED_TARGET_HEIGHT, skip=()):
     frames, anims = {}, {a: [] for a in STAGED_CLIPS}
     for (clip, d, i), (x, y) in zip(names, spots):
         src_dir, flip = mapping[d]
-        im = source[(src_dir, staged_frame(clip, i, counts[src_dir]))]
+        picked = stand_ok.get(src_dir)
+        if clip == "stand" and picked:
+            idx = picked[i % len(picked)]
+        else:
+            idx = staged_frame(clip, i, counts[src_dir])
+        im = source[(src_dir, idx)]
         if flip:
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         mk = Image.new("RGBA", im.size, (255, 255, 255, 0))
