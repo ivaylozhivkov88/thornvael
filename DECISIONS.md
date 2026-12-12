@@ -130,3 +130,5 @@ Phone HUD и shop/inventory overhaul след T-023 playtest — ДА 12.12.
 Y-sort само ако мобилен benchmark мине, иначе desktop quality flag — ДА 12.12. Визуални решения ГОТОВИ.
 
 Wiki вътрешно докато играта не е готова, без публичен линк, статус не готова — ДА 12.12.
+
+Story слайдове Акт I към сметката, не ancient evil — ДА 12.12.
