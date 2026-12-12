@@ -140,3 +140,5 @@ THE LEDGER първи ред m01 debrief тихо без обяснение — 
 Mid-event конкретен говорител Fenwick/Bren/Garrick — ДА 12.12.
 
 Greeting Thornwick помни m01 изход strongbox — ДА 12.12.
+
+Етикети избори Thornwick първа личност включително отказ — ДА 12.12.
