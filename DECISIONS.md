@@ -136,3 +136,5 @@ Story слайдове Акт I към сметката, не ancient evil — �
 Reflection герой сух хумор и сметка вместо афоризми — ДА 12.12.
 
 THE LEDGER първи ред m01 debrief тихо без обяснение — ДА 12.12.
+
+Mid-event конкретен говорител Fenwick/Bren/Garrick — ДА 12.12.
