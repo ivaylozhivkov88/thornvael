@@ -28,6 +28,10 @@ export interface ExtraAtlases {
   envAnims: PackedAtlas | null;
   bossTelegraphs: PackedAtlas | null;
   cityBuildings: PackedAtlas | null;
+  /** T-006 spell art: staged sheets, drawn only once a render pass is approved. */
+  spellVfx: PackedAtlas | null;
+  staticVfx: PackedAtlas | null;
+  skillIcons: PackedAtlas | null;
 }
 
 export async function loadPackedAtlas(
@@ -94,6 +98,9 @@ export async function loadAllExtraAtlases(
     'art-wave3/env-anims.json',
     'art-wave3/boss-telegraphs.json',
     'art-wave3/city-buildings.json',
+    'vfx/spells.json',
+    'vfx/static.json',
+    'skillicons/skillicons.json',
   ] as const;
   const settled = await runWithPool(
     paths.map((p) => () => loadPackedAtlas(p, timeoutMs)),
@@ -111,5 +118,8 @@ export async function loadAllExtraAtlases(
     envAnims: pick(4),
     bossTelegraphs: pick(5),
     cityBuildings: pick(6),
+    spellVfx: pick(7),
+    staticVfx: pick(8),
+    skillIcons: pick(9),
   };
 }

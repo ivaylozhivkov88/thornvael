@@ -25667,6 +25667,42 @@
    "license": "own",
    "source": "tools/stage-wave3.py (Wave 4 telegraphs)",
    "note": "Index for the boss telegraph staging set: image, size and origin anchor per boss/kind (cone apex at the bottom centre, beam tip at the left edge, sigils centred)."
+  },
+  {
+   "path": "public/vfx/spells.png",
+   "license": "own",
+   "source": "tools/stage-spells.py (T-006 gemini-delivery)",
+   "note": "Additive spell-cast animation atlas: 18 spells x 8 frames, 128px cells, black is transparent under additive blending."
+  },
+  {
+   "path": "public/vfx/spells.json",
+   "license": "own",
+   "source": "tools/stage-spells.py (T-006 gemini-delivery)",
+   "note": "Pixi spritesheet for public/vfx/spells.png: frame keys <spell>/<nn> plus per-spell animation sequences."
+  },
+  {
+   "path": "public/vfx/static.png",
+   "license": "own",
+   "source": "tools/stage-spells.py (T-006 gemini-delivery)",
+   "note": "Additive static effect/aura atlas: 16 effects, 256px cells, black is transparent under additive blending."
+  },
+  {
+   "path": "public/vfx/static.json",
+   "license": "own",
+   "source": "tools/stage-spells.py (T-006 gemini-delivery)",
+   "note": "Pixi spritesheet for public/vfx/static.png: one frame per effect."
+  },
+  {
+   "path": "public/skillicons/skillicons.png",
+   "license": "own",
+   "source": "tools/stage-spells.py (T-006 gemini-delivery)",
+   "note": "Skill-tree icon atlas: 4 classes x 12 icons, 64px cells, dark ornamented tile."
+  },
+  {
+   "path": "public/skillicons/skillicons.json",
+   "license": "own",
+   "source": "tools/stage-spells.py (T-006 gemini-delivery)",
+   "note": "Pixi spritesheet for public/skillicons/skillicons.png: frame keys <class>/<nn>."
   }
  ],
  "townart/portrait-necromancer.png": {
