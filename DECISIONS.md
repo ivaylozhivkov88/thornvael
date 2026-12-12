@@ -152,3 +152,5 @@ Dialogue m04-m06 всички 10 ДА: Marta/Hobb обяснени, Corin гов
 Dialogue m07-m11 всички ДА по партида 3 — 12.12. Акт I dialogue lines ГОТОВИ.
 
 След dialogue lines всички 4 акта Muse пише цялата история като книга в стил Стивън Кинг за Ивайло — обещание 12.12.
+
+Dialogue Акт II всички ДА — 12.12. Акт II dialogue lines ГОТОВИ.
