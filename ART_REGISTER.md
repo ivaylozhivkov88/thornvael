@@ -121,3 +121,5 @@ T-030 ГОТОВО 12.12 през Antigravity: 11 обекта в game/gemini-de
 
 
 T-040 strongbox, beacon, lantern, mill одобрени от Ивайло 12.12, за атлас. Липсват dungeon-door, cave-mouth, signpost, генерират се в Chrome Dark Fantasy Decals, Ивайло сваля ръчно.
+
+dungeon-door, cave-mouth, signpost одобрени от Ивайло 12.12, за атлас с T-041. T-040 ГОТОВО 7/7.
