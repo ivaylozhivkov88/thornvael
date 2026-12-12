@@ -150,3 +150,5 @@ Mordred intro/death към Morvessa и сметката — ДА 12.12.
 Dialogue m04-m06 всички 10 ДА: Marta/Hobb обяснени, Corin говори, beacon избор, Ravine Warden човек, желязо избор, Tarn реплика, mid-event говорител, THE LEDGER тихо, mission-texts канонична — 12.12. Партида 2 ГОТОВА.
 
 Dialogue m07-m11 всички ДА по партида 3 — 12.12. Акт I dialogue lines ГОТОВИ.
+
+След dialogue lines всички 4 акта Muse пише цялата история като книга в стил Стивън Кинг за Ивайло — обещание 12.12.
