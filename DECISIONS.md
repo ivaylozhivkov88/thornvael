@@ -80,3 +80,5 @@ Skill точки споделени дърво/spell rank, spell rank max 5 — 
 Level gate по tier 1/6/12/18/24 — ДА 12.12.
 
 Баланс едно за сметка на друго: Mage слаб тяло, магията го прави равностоен; Necromancer слаб, помощници skeleton/golem го правят равностоен. Всеки клас силна и слаба страна, обща сила равна — 12.12.
+
+Healing общо слабо; Resurrect/Corpse Burst само Necromancer; Stone Curse/Time Warp само Mage — ДА 12.12.
