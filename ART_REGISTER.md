@@ -110,3 +110,11 @@
 2. Ивайло одобрява или отхвърля → Muse мести статуса.
 3. DeepSeek интегрира и CI е зелен → Muse мести на „вкаран“ с комит номера.
 4. Никой не трие редове. Отхвърленото остава записано.
+
+
+## Предмети на историята Акт I — инвентар Gemini 12.12
+
+Готови и в атласи: мост (stone-v, wood-h), wagon + wagon-wreck, олтар + 3 shrine, 20 градски сгради (4 града × watchtower/temple/gate/smithy/tavern), скали (rock-a + 4 wave3), сандъци 6 варианта, bonfire/brazier/torch, water-wheel.
+Частични заместители: strongbox=chest, beacon=bonfire, lantern=brazier/torch, mill=water-wheel.
+Липсват изцяло: cairn, bone totem, vault, ledger, granary, kiln, weir, tithe vault, boundary obelisk, portcullis. Wellhead генериран (W2-16), не е свален на диска.
+Решение: T-030 генерация на липсващите, одобрение от Ивайло.
