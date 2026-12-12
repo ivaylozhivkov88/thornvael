@@ -158,3 +158,5 @@ Dialogue Акт II всички ДА — 12.12. Акт II dialogue lines ГОТ�
 Dialogue Акт III всички ДА — 12.12. Акт III dialogue lines ГОТОВИ.
 
 Dialogue Акт IV всички ДА — 12.12. ВСИЧКИ 4 акта dialogue lines ГОТОВИ.
+
+Уроци Reddit Loot Lane 12.12: m01 играе се не се обяснява, имена разбираеми без wiki, Antigravity playtest > тестове, малък текст/landscape реален проблем, AI не казва досадно — решенията Ивайло. В TASKS опашката.
