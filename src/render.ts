@@ -6,7 +6,7 @@ import { loadTerrainArt, prepareScenery } from './terrain';
 import { Kind } from './sim/combat';
 import { SKILL_NAMES } from './sim/hero';
 import { FP, type Sim } from './sim/sim';
-import { KNOWN_HI, SPELLS, St } from './sim/spelldata';
+import { SPELLS, St } from './sim/spelldata';
 import { S } from './strings';
 import { getItemDef, Slot } from './sim/items';
 import {

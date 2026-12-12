@@ -1,4 +1,4 @@
-import { Container, Sprite, Texture } from 'pixi.js';
+import { Container, Sprite, type Texture } from 'pixi.js';
 import type { PackedAtlas } from './extra-atlases';
 import type { SpellAnimClip, SpellStaticEffect } from './spell-vfx-atlas';
 
@@ -61,7 +61,15 @@ export class SpellVfxLayer {
   play(clip: SpellAnimClip, x: number, y: number, tile: number, now: number): void {
     const frames = this.clipFrames(this.animAtlas, clip);
     if (!frames) return;
-    this.spawn(frames, x, y, (tile * ANIM_SPAN_TILES) / 128, now, SPELL_VFX_FRAME_MS, frames.length * SPELL_VFX_FRAME_MS);
+    this.spawn(
+      frames,
+      x,
+      y,
+      (tile * ANIM_SPAN_TILES) / 128,
+      now,
+      SPELL_VFX_FRAME_MS,
+      frames.length * SPELL_VFX_FRAME_MS,
+    );
   }
 
   /** Show a static aura sheet at a world position for `SPELL_AURA_MS`. */
