@@ -154,3 +154,5 @@ Dialogue m07-m11 всички ДА по партида 3 — 12.12. Акт I dia
 След dialogue lines всички 4 акта Muse пише цялата история като книга в стил Стивън Кинг за Ивайло — обещание 12.12.
 
 Dialogue Акт II всички ДА — 12.12. Акт II dialogue lines ГОТОВИ.
+
+Dialogue Акт III всички ДА — 12.12. Акт III dialogue lines ГОТОВИ.
