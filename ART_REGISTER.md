@@ -86,8 +86,8 @@
 | Arcane Shield | вкаран в атлас | анимирана, 8 кадъра, 128×128, #000000 additive |
 | Level-Up Pillar | вкаран в атлас | анимирана, 8 кадъра, 128×128, #000000 additive |
 | Статични ефекти и аури (16) | вкаран в атлас | fire/ice/lightning/necro/support, 256×256, #000000 additive |
-| Raise Skeleton | одобрен, невкаран | Gemini докладва sliced спрайтове, DeepSeek не ги намира в gemini-delivery; .art-build/golem частичен. Чака уточнение къде са файловете |
-| Summon Golem | одобрен, невкаран | Същото като Raise Skeleton — файловете не са в доставката според DeepSeek |
+| Raise Skeleton | одобрен, чака интеграция | 48 файла 96×96 RGBA в gemini-delivery/sprites/skeleton/sliced/ (копирани 12.12) |
+| Summon Golem | одобрен, чака интеграция | 48 файла 96×96 RGBA в gemini-delivery/sprites/golem/sliced/ (копирани 12.12) |
 | Skill icons (48) | вкаран в атлас | 12 на клас, 64×64, тъмен UI таил с орнаментна рамка |
 
 Липсващи от списъка на магиите: няма. Всички 18 планирани магии и 2 призовавани юнита са на диска. Евентуални физически/лък умения (War Cry, Multi-Shot, Trap) нямат отделни world ефекти — само ако Ивайло поиска.
