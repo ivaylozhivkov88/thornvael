@@ -144,3 +144,5 @@ Greeting Thornwick помни m01 изход strongbox — ДА 12.12.
 Етикети избори Thornwick първа личност включително отказ — ДА 12.12.
 
 Нощна сцена m03 Garrick/Bren/герой/THE LEDGER — ДА 12.12. Dialogue lines Акт I партида 1 ГОТОВА.
+
+Mordred intro/death към Morvessa и сметката — ДА 12.12.
