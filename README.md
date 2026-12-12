@@ -5,7 +5,7 @@
 <h1 align="center">THORNVAEL</h1>
 
 <p align="center">
-  A dark-fantasy real-time squad RPG that runs in the browser and installs as an app.<br>
+  A dark-fantasy tactical RPG in development: one hero who can hire mercenaries. Runs in the browser and installs as an app.<br>
   One continuous act map, a four-act campaign, and original art, music and writing throughout.
 </p>
 
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ivaylozhivkov88.github.io/thornvael/"><b>▶ Play the Act I build in your browser</b></a>
+  <b>In development — not yet ready to play.</b>
 </p>
 
 ---
