@@ -109,6 +109,10 @@
 - Решения в `QUESTS.md`: 14 дубликата се махат; mq2 сцени в мисиите; финал истина/лъжа с последствие III/IV; m18/m19 сцени, Voss/Vorn говорят; m18 зърно/огън; журнал счетоводна книга първо лице; странични 17; Probate/Sluice сцени; Акт II огромна карта Redmarsh хъб; signet разпознат в Redmarsh.
 - Диалози по Disco стандарт от `QUESTS.md`. Критерий: typecheck 0, vitest зелен, визуален smoke финал.
 
+**T-033 · DeepSeek · Атлас за предметите на историята** · S
+- 11 одобрени обекта от `game/gemini-delivery/props-story/` в атлас + provenance редове в assets.json, без преформатиране.
+- Критерий: check:atlases 0, typecheck 0, vitest зелен.
+
 ### P3 — съдържание
 
 **T-010 · Muse · README към реалната концепция** · ГОТОВО 12.12.2026

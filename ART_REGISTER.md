@@ -117,4 +117,4 @@
 Готови и в атласи: мост (stone-v, wood-h), wagon + wagon-wreck, олтар + 3 shrine, 20 градски сгради (4 града × watchtower/temple/gate/smithy/tavern), скали (rock-a + 4 wave3), сандъци 6 варианта, bonfire/brazier/torch, water-wheel.
 Частични заместители: strongbox=chest, beacon=bonfire, lantern=brazier/torch, mill=water-wheel.
 Липсват изцяло: cairn, bone totem, vault, ledger, granary, kiln, weir, tithe vault, boundary obelisk, portcullis. Wellhead генериран (W2-16), не е свален на диска.
-T-030 ГОТОВО 12.12 през Antigravity: 11 обекта в game/gemini-delivery/props-story/ (cairn, bone-totem, vault, ledger, granary, kiln, weir, tithe-vault, boundary-obelisk, portcullis, well), 80–112px RGBA прозрачни. Чака одобрение от Ивайло, после интеграция в атлас.
+T-030 ГОТОВО 12.12 през Antigravity: 11 обекта в game/gemini-delivery/props-story/ (cairn, bone-totem, vault, ledger, granary, kiln, weir, tithe-vault, boundary-obelisk, portcullis, well), 80–112px RGBA прозрачни. ОДОБРЕНИ от Ивайло 12.12, T-033 интеграция в атлас.
