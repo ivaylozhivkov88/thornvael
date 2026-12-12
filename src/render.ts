@@ -6,7 +6,7 @@ import { loadTerrainArt, prepareScenery } from './terrain';
 import { Kind } from './sim/combat';
 import { SKILL_NAMES } from './sim/hero';
 import { FP, type Sim } from './sim/sim';
-import { St } from './sim/spelldata';
+import { KNOWN_HI, SPELLS, St } from './sim/spelldata';
 import { S } from './strings';
 import { getItemDef, Slot } from './sim/items';
 import {
@@ -28,6 +28,8 @@ import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
 import { DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS, runWithPool } from './sprites/load-pool';
 import { ArtPreview } from './sprites/preview';
+import { SpellVfxLayer } from './sprites/spell-vfx-layer';
+import { resolveAreaStatic, resolveSpellAura, resolveSpellClip } from './sprites/spell-vfx-atlas';
 import { AtlasOverlayPass, type RenderBossTelegraph } from './render/atlas-overlays';
 import {
   getTorchFlickerFrame,
@@ -357,6 +359,8 @@ export class Renderer {
   private readonly fxGroundGfx = new Graphics();
   private readonly fxWorldGfx = new Graphics();
   private readonly fxAddGfx = new Graphics();
+  /** T-024: additive spell sheets, drawn above units; fed by the existing cast/area events. */
+  private readonly spellVfxLayer = new SpellVfxLayer();
   private readonly gradeOverlay = new Graphics();
   private _camera?: RenderCameraController;
   private _lightingPass?: LightingPass;
@@ -508,6 +512,7 @@ export class Renderer {
     this.dustPuffs.length = 0;
     this.swingTrails.length = 0;
     this.bursts.length = 0;
+    this.spellVfxLayer.clear();
     this.activeExtendedArt?.clear();
     this.releaseUnusedExtendedAtlases([]);
     for (const atlas of this.loadedAtlases) {
@@ -1026,6 +1031,7 @@ export class Renderer {
     }
     this.loadedAtlases = atlases;
     this.extraAtlases = extraAtlases;
+    this.spellVfxLayer.setAtlases(extraAtlases?.spellVfx, extraAtlases?.staticVfx);
     const vram = this.ensureVram();
     for (const atlas of atlases) {
       const artId = atlas.unit as UnitArt;
@@ -1090,6 +1096,7 @@ export class Renderer {
       this.heroGearGraphics,
       this.fxWorldGfx,
       this.fxAddGfx,
+      this.spellVfxLayer.container,
       this.vfx.airLayer,
       fog,
       this.dbgGrid,
@@ -1391,11 +1398,18 @@ export class Renderer {
         } else if (e.type === 5) {
           const radPx = Math.max(24, (e.v / 10) * TILE);
           if (!this.vfx?.isApexCast(this.lastCastSid)) this.burst(e.x * k, e.y * k, radPx, 480, ELEM_COLOR[e.el], true, now, e.el);
+          this.spellVfxLayer.aura(resolveAreaStatic(e.el), wx, wy, TILE, now);
           this.fxEngine.spellVfx.emitGroundLightBurst(e.x * k, e.y * k, e.el, radPx * 0.95, 380);
           this.fxEngine.dynamicLighting.emitSpellLight(e.x * k, e.y * k, e.el, radPx * 1.45, 420, 1.05);
         } else if (e.type === 9) {
           this.lastCastSid = e.v;
           if (!this.vfx?.isApexCast(e.v)) this.burst(e.x * k, e.y * k - 8, 14, 260, ELEM_COLOR[e.el], false, now, e.el);
+          {
+            const spell = SPELLS[e.v];
+            this.spellVfxLayer.play(resolveSpellClip(spell?.name, e.el), wx, wy, TILE, now);
+            const aura = resolveSpellAura(spell?.name, Boolean(spell?.heal));
+            if (aura) this.spellVfxLayer.aura(aura, wx, wy, TILE, now);
+          }
           this.fxEngine.spellVfx.emitGroundLightBurst(e.x * k, e.y * k - 8, e.el, 44, 260);
           this.fxEngine.dynamicLighting.emitSpellLight(e.x * k, e.y * k - 10, e.el, 105, 320, 0.85);
           const heroId = sim.hero?.id ?? 0;
@@ -1774,6 +1788,7 @@ export class Renderer {
     this.feel.setReducedMotion(reducedMotion);
 
     this.runFx(sim, now);
+    this.spellVfxLayer.update(now);
     this.fxEngine.update(dtMs);
     this.fxEngine.regionGrade.setDaylight(sim.daylight);
 

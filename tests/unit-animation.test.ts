@@ -48,6 +48,8 @@ describe('UnitSprite combat clip dispatch', () => {
       // every frame; use the real one for the same reason as the FX engine.
       feel: new CombatFeelSystem(16, 16),
       updateFog: () => undefined, updateLight: () => undefined, runFx: () => undefined,
+      // T-024 added the spell sheet layer to draw(); this stub has no constructor.
+      spellVfxLayer: { update: () => undefined, clear: () => undefined },
     }) as Renderer;
     const view = { selected: new Set<number>(), hover: { id: 0, ok: true }, aim: null, box: null, ping: null };
     renderer.draw(sim, sim.x, sim.y, 1, view);
