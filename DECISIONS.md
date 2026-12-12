@@ -138,3 +138,5 @@ Reflection герой сух хумор и сметка вместо афори�
 THE LEDGER първи ред m01 debrief тихо без обяснение — ДА 12.12.
 
 Mid-event конкретен говорител Fenwick/Bren/Garrick — ДА 12.12.
+
+Greeting Thornwick помни m01 изход strongbox — ДА 12.12.
