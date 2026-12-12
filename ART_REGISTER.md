@@ -118,3 +118,6 @@
 Частични заместители: strongbox=chest, beacon=bonfire, lantern=brazier/torch, mill=water-wheel.
 Липсват изцяло: cairn, bone totem, vault, ledger, granary, kiln, weir, tithe vault, boundary obelisk, portcullis. Wellhead генериран (W2-16), не е свален на диска.
 T-030 ГОТОВО 12.12 през Antigravity: 11 обекта в game/gemini-delivery/props-story/ (cairn, bone-totem, vault, ledger, granary, kiln, weir, tithe-vault, boundary-obelisk, portcullis, well), 80–112px RGBA прозрачни. ОДОБРЕНИ от Ивайло 12.12, T-033 интеграция в атлас.
+
+
+T-040 strongbox, beacon, lantern, mill одобрени от Ивайло 12.12, за атлас. Липсват dungeon-door, cave-mouth, signpost, генерират се в Chrome Dark Fantasy Decals, Ивайло сваля ръчно.
