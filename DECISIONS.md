@@ -126,3 +126,5 @@ V-03 истински сенки отпадат, контактни сенки �
 RB-02 карта на предмета и RB-03 compare след playtest UI отключване — ДА 12.12.
 
 Phone HUD и shop/inventory overhaul след T-023 playtest — ДА 12.12.
+
+Y-sort само ако мобилен benchmark мине, иначе desktop quality flag — ДА 12.12. Визуални решения ГОТОВИ.
