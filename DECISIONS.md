@@ -84,3 +84,5 @@ Level gate по tier 1/6/12/18/24 — ДА 12.12.
 Healing общо слабо; Resurrect/Corpse Burst само Necromancer; Stone Curse/Time Warp само Mage — ДА 12.12.
 
 Аурите в дървото с точки, преименувани в терминологията на играта — ДА 12.12.
+
+Warlord наемнически клон с реални бонуси за наемниците — ДА 12.12.
