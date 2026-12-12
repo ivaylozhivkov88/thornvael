@@ -156,3 +156,5 @@ Dialogue m07-m11 всички ДА по партида 3 — 12.12. Акт I dia
 Dialogue Акт II всички ДА — 12.12. Акт II dialogue lines ГОТОВИ.
 
 Dialogue Акт III всички ДА — 12.12. Акт III dialogue lines ГОТОВИ.
+
+Dialogue Акт IV всички ДА — 12.12. ВСИЧКИ 4 акта dialogue lines ГОТОВИ.
