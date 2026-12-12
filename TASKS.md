@@ -37,6 +37,13 @@
 - Skeleton/golem sliced спрайтовете не са намерени в gemini-delivery от DeepSeek, въпреки доклада на Gemini. Чака уточнение.
 - Проверка: typecheck 0, vitest 255 файла / 2078 теста, check:atlases 0.
 
+**T-024 · DeepSeek · Render pass за магиите** · M (1–2%)
+- Решение: Ивайло каза „да“ на 12.12.2026. Само магиите, не телеграфите (T-016 остава чакащо решение).
+- Вход: атласите от T-006 (`public/vfx/spells`, `public/vfx/static`), заредени чрез `src/sprites/extra-atlases.ts`.
+- Изход: магиите се рисуват в бой с additive смесване, кадрите се сменят по анимацията; статичните аури се показват на мястото на ефекта.
+- Критерий: typecheck 0, vitest зелен, check:atlases 0; визуален smoke — поне една магия от всеки тип се вижда в бой, скрийншот в отчета.
+- Забранено: render pass за бос телеграфи (T-016), нови системи, баланс промени. Лек режим заради седмичния бюджет — дозирано.
+
 **T-007 · DeepSeek · 20 градски сгради** · M (1–2%)
 - Вход: `gemini-delivery/buildings/<city>/{gate,smithy,tavern,temple,watchtower}.png` (4 града × 5).
 - Изход: замяна в `public/art-wave3/city-buildings.json` по съществуващия контракт.
