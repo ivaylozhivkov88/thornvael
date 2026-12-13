@@ -1505,7 +1505,8 @@ body.town-open
 .bar > button {
   flex: 0 0 auto;
   white-space: nowrap;
-  min-height: 36px;
+  /* T-049: 36px was below the 44px touch target on every screen. */
+  min-height: 44px;
   padding-inline: 10px;
   font-size: 13px;
 }
@@ -7810,4 +7811,62 @@ body.hud-compact #toast {
 }
 body.hud-compact #toast button {
   font-size: clamp(11px, 0.5vw + 8.5px, 12px);
+}
+
+/* ==========================================================================
+   T-049: portrait phones — the full HUD stacks instead of overflowing.
+   At 390x844 the single bottom row was 577px wide (hero+globe 140 + centre
+   355 + mana globe 82) and pushed Walk/Loot/Menu/MANA off the right edge.
+   The globes keep the outer corners, the action bar gets its own full-width
+   row underneath: 342px of controls inside a 382px box. Desktop and
+   landscape (>= 641px wide) never match this block.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .gothic-hud {
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    row-gap: 4px;
+  }
+  .hud-left {
+    order: 1;
+  }
+  .hud-right {
+    order: 2;
+    margin-left: auto;
+  }
+  /* The LIFE / MANA plates hang 6px below the globes; 8px of clearance keeps
+     them clear of the action bar now that it sits underneath. */
+  .hud-left,
+  .hud-right {
+    margin-bottom: 8px;
+  }
+  .hud-center {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  /* Safety for 320-380px screens: the nine utility buttons may wrap to a
+     second line instead of leaving the screen. */
+  .utility-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2px;
+  }
+}
+
+/* T-049: real >=44px boxes for the top-bar buttons on phones. The compact bar
+   used 26px boxes with a phantom 44px ::after hit area; the box itself is now
+   the touch target. */
+@media (max-width: 900px), (max-height: 500px) {
+  body.hud-compact .bar > button,
+  body.hud-compact #btn-save-exit {
+    height: 44px;
+    min-height: 44px;
+  }
+  body.hud-compact .bar > button::after {
+    inset: 0;
+  }
 }
