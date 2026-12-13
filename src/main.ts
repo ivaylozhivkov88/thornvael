@@ -8,6 +8,7 @@ import type { SteppedQuestDef } from "./sidequests";
 import tutorialData from "./data/tutorial.json";
 import { loadExtraContent, type ExtraContentKey } from "./content-extras";
 import { LoadingScreen } from "./loadingscreen";
+import { bootMark } from "./boot-timeline";
 import {
   createInstallController,
   isInstallPrompt,
@@ -286,9 +287,11 @@ const loadingScreen =
         biome: initialParams.get("biome"),
       })
     : null;
-loadingScreen?.setStatus("Loading realm chronicles...", 18);
+bootMark("screen");
+loadingScreen?.setStatus("Loading realm chronicles...", 8);
 
 await loadGameData(); // item and spell tables, before any sim or mission is built
+bootMark("data");
 applyUxSettings(loadUxSettings());
 attachBlurMuteListeners();
 document.addEventListener("gesturestart", (e) => e.preventDefault());
@@ -337,7 +340,7 @@ if (params.size === 0 || params.has("menu")) {
   const { runShell } = await import("./shell");
   await runShell(registerWorker);
 }
-loadingScreen?.setStatus("Unfolding campaign atlas...", 42);
+loadingScreen?.setStatus("Unfolding campaign atlas...", 22);
 
 // --- world ---
 const missionName = params.get("mission");
@@ -368,6 +371,7 @@ if (!resumed && missionName && !crowd && !stress && !battle) {
     missionError = (e as Error).message;
   }
 }
+bootMark("world");
 const expeditionSeed = params.get("expedition");
 if (
   !resumed &&
@@ -820,6 +824,7 @@ if (loadedMission?.doc.regions?.length && !expeditionSeed && !skirmishSeed) {
     missionSeed,
     loadedMission.doc.regions,
   );
+  bootMark("terrain-theme");
 }
 renderer.setRegionContext({
   biome: currentBiomeKey,
@@ -2595,21 +2600,29 @@ const heroUi = new HeroUi({
 $("btn-hero").onclick = () => heroUi.toggle();
 initGothicHud();
 const heroPresent = combatMode && !battle && sim.cb.kind[0] === Kind.Hero;
-await loadItemFlavor();
-await loadFlavorLists();
-await loadMonsterCodex();
-await loadCodexLore();
-await loadDifficultyFlavor();
-await loadAchievements((m) => toast(m));
-await loadMercLines();
-await loadBarkContent();
-await loadHeroFlavor();
-await loadTownBarks();
-await loadSpellText();
-if (activeChar) await loadHeroVoices(activeChar.cls, activeChar.female);
-const missionContent = loadedMission
-  ? await loadMissionContent(missionName, campaignId)
-  : null;
+// Optional text packs. Independent fetches: one round of them in parallel, so
+// the loading screen does not sit on a serial chain of a dozen round trips.
+loadingScreen?.setStatus("Gathering lore, voices & barks...", 40);
+const contentText = Promise.all([
+  loadItemFlavor(),
+  loadFlavorLists(),
+  loadMonsterCodex(),
+  loadCodexLore(),
+  loadDifficultyFlavor(),
+  loadAchievements((m) => toast(m)),
+  loadMercLines(),
+  loadBarkContent(),
+  loadHeroFlavor(),
+  loadTownBarks(),
+  loadSpellText(),
+  activeChar ? loadHeroVoices(activeChar.cls, activeChar.female) : Promise.resolve(),
+]);
+const contentMission = loadedMission
+  ? loadMissionContent(missionName, campaignId)
+  : Promise.resolve(null);
+const missionContent = await contentMission;
+await contentText;
+bootMark("content");
 let lastBossLineAt = 0,
   bossEnraged = false;
 /** Story-boss runtime wiring: which unit carries the boss, the phase it has reached, and whether its drop line fired. */
@@ -6861,11 +6874,13 @@ function startHero(): void {
   heroUi.showCreate(begin);
 }
 
-loadingScreen?.setStatus("Forging terrain & summoning cohort...", 72);
+bootMark("terrain-art-start");
+loadingScreen?.setStatus("Forging terrain & summoning cohort...", 62);
 void renderer
   .init(sim)
   .then(() => {
-    loadingScreen?.setStatus("Preparing spells & unsealing world...", 94);
+    bootMark("renderer-ready");
+    loadingScreen?.setStatus("Preparing spells & unsealing world...", 88);
     ensureLootOverlay();
     initAltButton();
     setQuality(renderer.quality, true);
@@ -6940,6 +6955,7 @@ void renderer
     });
     minimap.draw(sim, renderer.viewTiles(), selected);
     loadingScreen?.setStatus("Ready", 100);
+    bootMark("first-frame");
     loadingScreen?.hide();
     requestAnimationFrame(frame);
     // Test and debug hook: deterministic access for the Playwright smoke test and the device bench.

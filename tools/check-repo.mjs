@@ -35,6 +35,9 @@ for (const a of manifest.assets) {
   listed.set(a.path, a);
 }
 for (const f of files) {
+  // Planning evidence (playtest screenshots, contact sheets) is documentation,
+  // not shipped art: it never reaches the build, so it needs no asset manifest row.
+  if (f.startsWith('.planning/')) continue;
   if (BINARY_EXT.has(extname(f).toLowerCase()) && !listed.has(f)) fail(`${f}: no provenance entry in assets.json`);
 }
 const third = readFileSync('THIRD_PARTY.md', 'utf8');

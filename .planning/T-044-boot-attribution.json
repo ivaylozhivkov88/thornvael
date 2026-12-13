@@ -1,0 +1,447 @@
+{
+  "url": "http://localhost:5176/thornvael/?mission=ford&hero=warrior,m,medium",
+  "results": [
+    {
+      "run": 1,
+      "wallGameReadyMs": 3935,
+      "errors": [],
+      "t0": 12.800000011920929,
+      "stages": [
+        {
+          "t": 311,
+          "text": "Loading realm chronicles...",
+          "width": "8%"
+        },
+        {
+          "t": 368,
+          "text": "Unfolding campaign atlas...",
+          "width": "22%"
+        },
+        {
+          "t": 465,
+          "text": "Gathering lore, voices & barks...",
+          "width": "40%"
+        },
+        {
+          "t": 539,
+          "text": "Forging terrain & summoning cohort...",
+          "width": "62%"
+        },
+        {
+          "t": 3876,
+          "text": "Ready",
+          "width": "100%"
+        }
+      ],
+      "hiddenAt": 3876,
+      "gameAt": 3876,
+      "firstFrameAt": 18,
+      "longFrames": [
+        {
+          "t": 3918,
+          "ms": 1130
+        }
+      ],
+      "longTasks": [
+        {
+          "t": 259,
+          "ms": 57
+        },
+        {
+          "t": 742,
+          "ms": 158
+        },
+        {
+          "t": 919,
+          "ms": 116
+        },
+        {
+          "t": 1042,
+          "ms": 139
+        },
+        {
+          "t": 1348,
+          "ms": 136
+        },
+        {
+          "t": 1503,
+          "ms": 155
+        },
+        {
+          "t": 1676,
+          "ms": 131
+        },
+        {
+          "t": 1940,
+          "ms": 147
+        },
+        {
+          "t": 2113,
+          "ms": 138
+        },
+        {
+          "t": 2461,
+          "ms": 154
+        },
+        {
+          "t": 2633,
+          "ms": 140
+        },
+        {
+          "t": 2789,
+          "ms": 1087
+        },
+        {
+          "t": 3918,
+          "ms": 221
+        }
+      ],
+      "resources": [
+        {
+          "name": "content/uniques-3.json?import",
+          "start": 100,
+          "dur": 104,
+          "size": 139727
+        },
+        {
+          "name": "content/uniques-act1-chronicle.json?import",
+          "start": 100,
+          "dur": 104,
+          "size": 11938
+        },
+        {
+          "name": "data/xp-curve.json?import",
+          "start": 101,
+          "dur": 104,
+          "size": 3482
+        },
+        {
+          "name": "content/uniques.json?import",
+          "start": 100,
+          "dur": 102,
+          "size": 173521
+        },
+        {
+          "name": "content/uniques-2.json?import",
+          "start": 100,
+          "dur": 102,
+          "size": 139667
+        },
+        {
+          "name": "deps/pixi__js.js?v=dbd89f7a",
+          "start": 93,
+          "dur": 95,
+          "size": 3790310
+        },
+        {
+          "name": "data/items.json?import",
+          "start": 100,
+          "dur": 95,
+          "size": 152185
+        },
+        {
+          "name": "sim/cube.ts",
+          "start": 111,
+          "dur": 94,
+          "size": 68535
+        },
+        {
+          "name": "render/world-overlays.ts",
+          "start": 99,
+          "dur": 93,
+          "size": 176727
+        },
+        {
+          "name": "render/chunk-cache.ts",
+          "start": 99,
+          "dur": 91,
+          "size": 20370
+        },
+        {
+          "name": "render/lighting-pass.ts",
+          "start": 99,
+          "dur": 91,
+          "size": 26453
+        },
+        {
+          "name": "render/vram-manager.ts",
+          "start": 99,
+          "dur": 91,
+          "size": 14739
+        }
+      ],
+      "boot": {
+        "elapsed": 3613,
+        "marks": [
+          {
+            "name": "screen",
+            "at": 47
+          },
+          {
+            "name": "data",
+            "at": 104
+          },
+          {
+            "name": "world",
+            "at": 149
+          },
+          {
+            "name": "terrain-theme",
+            "at": 187
+          },
+          {
+            "name": "content",
+            "at": 255
+          },
+          {
+            "name": "terrain-art-start",
+            "at": 263
+          },
+          {
+            "name": "renderer-ready",
+            "at": 3159
+          },
+          {
+            "name": "first-frame",
+            "at": 3613
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "wallGameReadyMs": 5397,
+      "errors": [],
+      "t0": 13.900000035762787,
+      "stages": [
+        {
+          "t": 343,
+          "text": "Loading realm chronicles...",
+          "width": "8%"
+        },
+        {
+          "t": 383,
+          "text": "Unfolding campaign atlas...",
+          "width": "22%"
+        },
+        {
+          "t": 477,
+          "text": "Gathering lore, voices & barks...",
+          "width": "40%"
+        },
+        {
+          "t": 548,
+          "text": "Forging terrain & summoning cohort...",
+          "width": "62%"
+        },
+        {
+          "t": 5328,
+          "text": "Ready",
+          "width": "100%"
+        }
+      ],
+      "hiddenAt": 5328,
+      "gameAt": 5328,
+      "firstFrameAt": 36,
+      "longFrames": [
+        {
+          "t": 1917,
+          "ms": 256
+        },
+        {
+          "t": 3579,
+          "ms": 428
+        },
+        {
+          "t": 5381,
+          "ms": 1802
+        },
+        {
+          "t": 5686,
+          "ms": 305
+        }
+      ],
+      "longTasks": [
+        {
+          "t": 291,
+          "ms": 56
+        },
+        {
+          "t": 761,
+          "ms": 159
+        },
+        {
+          "t": 939,
+          "ms": 116
+        },
+        {
+          "t": 1063,
+          "ms": 167
+        },
+        {
+          "t": 1444,
+          "ms": 191
+        },
+        {
+          "t": 1662,
+          "ms": 228
+        },
+        {
+          "t": 1918,
+          "ms": 197
+        },
+        {
+          "t": 2321,
+          "ms": 211
+        },
+        {
+          "t": 2569,
+          "ms": 208
+        },
+        {
+          "t": 2939,
+          "ms": 70
+        },
+        {
+          "t": 3010,
+          "ms": 67
+        },
+        {
+          "t": 3079,
+          "ms": 71
+        },
+        {
+          "t": 3155,
+          "ms": 358
+        },
+        {
+          "t": 3580,
+          "ms": 315
+        },
+        {
+          "t": 3946,
+          "ms": 1381
+        },
+        {
+          "t": 5328,
+          "ms": 52
+        },
+        {
+          "t": 5381,
+          "ms": 257
+        }
+      ],
+      "resources": [
+        {
+          "name": "src/generated-item-icons.ts",
+          "start": 155,
+          "dur": 91,
+          "size": 3323
+        },
+        {
+          "name": "data/bad-itemicons.json?import",
+          "start": 155,
+          "dur": 91,
+          "size": 39372
+        },
+        {
+          "name": "sim/steering.ts",
+          "start": 155,
+          "dur": 90,
+          "size": 64106
+        },
+        {
+          "name": "ui-extra/mobile-controls-help.ts",
+          "start": 155,
+          "dur": 90,
+          "size": 19721
+        },
+        {
+          "name": "src/own-item-icons.json?import",
+          "start": 155,
+          "dur": 90,
+          "size": 23954
+        },
+        {
+          "name": "sim/spatial-hash.ts",
+          "start": 154,
+          "dur": 89,
+          "size": 8711
+        },
+        {
+          "name": "sim/formation.ts",
+          "start": 154,
+          "dur": 89,
+          "size": 35043
+        },
+        {
+          "name": "text/spell-flavor.json?import",
+          "start": 154,
+          "dur": 88,
+          "size": 23534
+        },
+        {
+          "name": "fx/cursor-target.ts",
+          "start": 154,
+          "dur": 88,
+          "size": 16684
+        },
+        {
+          "name": "text/item-lore.json?import",
+          "start": 154,
+          "dur": 87,
+          "size": 146943
+        },
+        {
+          "name": "text/barks.json?import",
+          "start": 154,
+          "dur": 84,
+          "size": 116932
+        },
+        {
+          "name": "src/media-session.ts",
+          "start": 154,
+          "dur": 81,
+          "size": 7836
+        }
+      ],
+      "boot": {
+        "elapsed": 5033,
+        "marks": [
+          {
+            "name": "screen",
+            "at": 47
+          },
+          {
+            "name": "data",
+            "at": 86
+          },
+          {
+            "name": "world",
+            "at": 130
+          },
+          {
+            "name": "terrain-theme",
+            "at": 170
+          },
+          {
+            "name": "content",
+            "at": 237
+          },
+          {
+            "name": "terrain-art-start",
+            "at": 243
+          },
+          {
+            "name": "renderer-ready",
+            "at": 4632
+          },
+          {
+            "name": "first-frame",
+            "at": 5033
+          }
+        ]
+      }
+    }
+  ]
+}
