@@ -3592,8 +3592,7 @@
       "h": 10.54,
       "rot": 0,
       "ox": 49.83,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Ash-Runner Grips": {
       "file": "gloves--ash-runner-grips-r--mage-m.png",
@@ -3613,8 +3612,7 @@
       "h": 10.47,
       "rot": 0,
       "ox": 49.81,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Bowyers' Horn Bracer": {
       "file": "gloves--bowyers-horn-bracer-r--mage-m.png",
@@ -3654,8 +3652,7 @@
       "h": 12.53,
       "rot": 0,
       "ox": 49.78,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Insulated Assay Gloves": {
       "file": "gloves--insulated-assay-gloves-r--mage-m.png",
@@ -3675,8 +3672,7 @@
       "h": 11.69,
       "rot": 0,
       "ox": 49.81,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Punt-Pole Grips": {
       "file": "gloves--punt-pole-grips-r--mage-m.png",
@@ -3696,8 +3692,7 @@
       "h": 10.47,
       "rot": 0,
       "ox": 49.85,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Tannin-Stained Wraps": {
       "file": "gloves--tannin-stained-wraps-r--mage-m.png",
@@ -3717,8 +3712,7 @@
       "h": 11.55,
       "rot": 0,
       "ox": 49.82,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Vane's Whisper Grips": {
       "file": "gloves--vanes-whisper-grips-r--mage-m.png",
@@ -3738,8 +3732,7 @@
       "h": 10.47,
       "rot": 0,
       "ox": 49.76,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-r:Wreck-Diver's Bracers": {
       "file": "gloves--wreck-divers-bracers-r--mage-m.png",
@@ -5251,8 +5244,7 @@
       "h": 13.19,
       "rot": 0,
       "ox": 49.83,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-l:Bowyers' Horn Bracer": {
       "file": "gloves--bowyers-horn-bracer-l--mage-f.png",
@@ -5272,8 +5264,7 @@
       "h": 7.29,
       "rot": 0,
       "ox": 49.8,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-l": {
       "file": "gloves--glove-l--mage-f.png",
@@ -5313,8 +5304,7 @@
       "h": 12.26,
       "rot": 0,
       "ox": 49.82,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-l:Punt-Pole Grips": {
       "file": "gloves--punt-pole-grips-l--mage-f.png",
@@ -5334,8 +5324,7 @@
       "h": 16.29,
       "rot": 0,
       "ox": 49.77,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-l:Tannin-Stained Wraps": {
       "file": "gloves--tannin-stained-wraps-l--mage-f.png",
@@ -5355,8 +5344,7 @@
       "h": 7.29,
       "rot": 0,
       "ox": 49.81,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-l:Vane's Whisper Grips": {
       "file": "gloves--vanes-whisper-grips-l--mage-f.png",
@@ -5376,8 +5364,7 @@
       "h": 13.73,
       "rot": 0,
       "ox": 49.82,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "gloves-l:Wreck-Diver's Bracers": {
       "file": "gloves--wreck-divers-bracers-l--mage-f.png",
@@ -5397,8 +5384,7 @@
       "h": 7.29,
       "rot": 0,
       "ox": 49.71,
-      "oy": 49.9,
-      "z": 7
+      "oy": 49.9
     },
     "helm:Assayer's Sight-Mask": {
       "file": "helm--assayers-sight-mask.png",

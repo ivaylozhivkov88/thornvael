@@ -835,11 +835,8 @@ async function main() {
       const override = manual[`${body}|${key}`];
       if (override?.value && !override.limit) box = { ...box, ...override.value };
       entries[key] = { file: a.file, ...box };
-      // On the mage bodies the staff is thick enough to hide the fist, so the gripping glove
-      // is raised above the weapon and the hand visibly wraps the shaft.
-      if (rule === 'gloves' && MAGE_BODIES.has(body) && key.startsWith(`gloves-${p.gripHand[0]}`)) {
-        entries[key].z = 7;
-      }
+      // Draw order is not stored per layer: `src/doll.ts` derives it from the slot (with one
+      // rule for the gripping glove), and `check:doll` fails on any hand-tuned `z`.
       fitted++;
     }
   }

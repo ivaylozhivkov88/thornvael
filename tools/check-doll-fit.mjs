@@ -18,6 +18,12 @@
  *   8 all     no floating fragment: every painted island of a worn item (8-connected, 12 px or
  *             more) touches the painted body. Weapons are exempt: their detached prongs and
  *             chain links are part of the weapon itself.
+ *   9 order   what covers what: every key resolves to a known slot (no silent fallback), the
+ *             slot table is the only source of paint order (no hand-tuned z), `back`/`front`
+ *             are refused because nothing can be painted behind the body or over the face, and
+ *             per figure: boots < armor < gloves < shield/offhand < helm < weapon < the gripping
+ *             hand's glove. Every variant of a slot (shield-kite, weapon-axe, gloves-l, …) is
+ *             checked against the level of its base slot.
  *
  * Outputs
  *   doll-fit-report.json   machine-readable results for every layer x figure
@@ -52,16 +58,95 @@ const FIGURES = [
   ['necromancer-f', 'mage-f'],
 ];
 
+/** Slot draw order, lowest first. Mirrors LAYER_ORDER in src/doll.ts — `tests/doll.test.ts`
+ *  parses this literal and fails if the two copies drift apart.
+ *  boots < armor < gloves (free hand) < shield / offhand-mage < helm < weapon < gripping glove. */
+export const SLOT_LEVEL = { boots: 10, armor: 20, gloves: 30, shield: 40, 'offhand-mage': 40, helm: 50, weapon: 60 };
+/** The gripping hand's glove is the only layer above the weapon: the fist wraps the shaft. */
+export const GRIP_GLOVE_ORDER = 65;
+
+/** Every variant layer sorts as its base slot. */
+const SLOT_ALIASES = [
+  [/^boots-[lr]$/, 'boots'],
+  [/^gloves-[lr]$/, 'gloves'],
+  [/^shield-/, 'shield'],
+  [/^offhand-mage-/, 'offhand-mage'],
+  [/^weapon-/, 'weapon'],
+];
+
+/** Overlays the compositor cannot paint: every worn layer is drawn over the base body, so a
+ *  "behind the body" slot would cover the torso and a "front" slot would cover the face. */
+const UNDRAWABLE = new Set(['back', 'front']);
+
+/** Base slot of a layer key, or null when the key has no slot (typo, or back/front). */
 const slotOf = (key) => {
   const s = key.split(':')[0];
-  // A split pair layer ('boots-l:Item', 'gloves-r:Item') belongs to its base slot.
-  return /^(boots|gloves)-[lr]$/.test(s) ? s.replace(/-[lr]$/, '') : s;
+  if (UNDRAWABLE.has(s)) return null;
+  for (const [re, slot] of SLOT_ALIASES) if (re.test(s)) return slot;
+  return Object.hasOwn(SLOT_LEVEL, s) ? s : null;
 };
 const sideOf = (key) => {
   const s = key.split(':')[0];
   return /-l$/.test(s) ? 'left' : /-r$/.test(s) ? 'right' : null;
 };
+/** Paint order of a layer key, exactly as src/doll.ts sorts it. */
+const layerOrder = (key, gripHand) => {
+  const slot = slotOf(key);
+  if (!slot) return GRIP_GLOVE_ORDER;
+  const level = SLOT_LEVEL[slot];
+  return slot === 'gloves' && sideOf(key) === gripHand ? GRIP_GLOVE_ORDER : level;
+};
 const isItem = (key) => key.includes(':');
+
+/** Rule 9 source data: a key that no slot claims, or one carrying its own z, is an error. */
+function orderKeyIssues(key, layer) {
+  const s = key.split(':')[0];
+  const out = [];
+  if (UNDRAWABLE.has(s)) out.push(`'${s}' cannot be painted: every overlay sits over the base body`);
+  else if (!slotOf(key)) out.push(`unknown slot '${s}': add it to LAYER_ORDER in src/doll.ts`);
+  if (layer.z !== undefined) out.push(`hand-tuned z ${layer.z}: layer order comes from the slot table only`);
+  return out;
+}
+
+/** Rule 9 invariants for one painted body, in terms of the real paint order. */
+function orderInvariants(body) {
+  const gripHand = anchors[body].gripHand;
+  const freeHand = gripHand === 'left' ? 'right' : 'left';
+  const lv = (key) => layerOrder(key, gripHand);
+  const out = [];
+  const under = (a, b, why) => { if (!(lv(a) < lv(b))) out.push(`${why}: ${a} (${lv(a)}) must stay under ${b} (${lv(b)})`); };
+  const over = (a, b, why) => { if (!(lv(a) > lv(b))) out.push(`${why}: ${a} (${lv(a)}) must be over ${b} (${lv(b)})`); };
+
+  under('boots', 'armor', 'boots under armour');
+  under('armor', 'helm', 'armour under helm');
+  under('armor', 'gloves', 'armour under the free-hand glove');
+  under('shield', 'helm', 'shield under helm');
+  under('offhand-mage', 'helm', 'offhand under helm');
+  under(`gloves-${freeHand[0]}`, 'shield', 'free-hand glove under the shield');
+  under(`gloves-${freeHand[0]}`, 'offhand-mage', 'free-hand glove under the offhand');
+  over('weapon', 'helm', 'weapon over helm');
+  over(`gloves-${gripHand[0]}`, 'weapon', 'gripping glove over the weapon');
+
+  // A variant must sort exactly like its base slot (except the gripping glove, which is the
+  // one documented override).
+  for (const key of ['shield-buckler', 'shield-kite', 'shield-targe', 'shield-tower']) {
+    if (lv(key) !== lv('shield')) out.push(`${key} (${lv(key)}) is not at the shield level (${lv('shield')})`);
+  }
+  for (const key of ['offhand-mage-orb', 'offhand-mage-tome', 'offhand-mage-mirror', 'offhand-mage-focus']) {
+    if (lv(key) !== lv('offhand-mage')) out.push(`${key} (${lv(key)}) is not at the offhand-mage level (${lv('offhand-mage')})`);
+  }
+  for (const key of ['weapon-axe', 'weapon-bow', 'weapon-dagger', 'weapon-mace', 'weapon-spear']) {
+    if (lv(key) !== lv('weapon')) out.push(`${key} (${lv(key)}) is not at the weapon level (${lv('weapon')})`);
+  }
+  for (const key of ['boots-l', 'boots-r']) {
+    if (lv(key) !== lv('boots')) out.push(`${key} (${lv(key)}) is not at the boots level (${lv('boots')})`);
+  }
+  const gripGlove = `gloves-${gripHand[0]}`;
+  const freeGlove = `gloves-${freeHand[0]}`;
+  if (lv(gripGlove) !== GRIP_GLOVE_ORDER) out.push(`gripping glove ${gripGlove} (${lv(gripGlove)}) is not the top layer (${GRIP_GLOVE_ORDER})`);
+  if (lv(freeGlove) !== SLOT_LEVEL.gloves) out.push(`free-hand glove ${freeGlove} (${lv(freeGlove)}) is not at the gloves level (${SLOT_LEVEL.gloves})`);
+  return out;
+}
 
 function paintedPoints(art, layer, canvas, step = 4) {
   const f = frameOf(layer, art, canvas);
@@ -188,11 +273,15 @@ function detachedIslands(layer, a, canvas, p, mask, slot) {
   return out;
 }
 
-function checkLayer(body, figure, key, layer, canvas, a, mask) {  const slot = slotOf(key);
+function checkLayer(body, figure, key, layer, canvas, a, mask) {
+  // An unknown slot is reported by rule 9 below and then skipped by the slot-specific rules.
+  const slot = slotOf(key) ?? '';
   const p = anchors[body];
   const box = contentBox(layer, a, canvas);
   const fails = [];
   const add = (rule, reason) => fails.push({ rule, reason });
+
+  for (const why of orderKeyIssues(key, layer)) add(9, why);
 
   const inCanvas = box.x0 >= -0.5 && box.y0 >= -0.5 && box.x1 <= canvas.w + 0.5 && box.y1 <= canvas.h + 0.5;
   if (!inCanvas) add(6, `content leaves the canvas (${[box.x0, box.y0, box.x1, box.y1].map(Math.round).join(',')})`);
@@ -303,19 +392,32 @@ for (const [figure, body] of FIGURES) {
     const p = anchors[body];
     results.push(checkLayer(body, figure, key, layer, p.canvas, a, await baseMask(p)));
   }
+  // Rule 9 also covers keys that are never worn (the legacy generic slot art), so run the
+  // ordering invariants once per figure over the whole table, not only over items.
+  const orderFails = orderInvariants(body).map((reason) => ({ rule: 9, reason }));
+  for (const [key, layer] of Object.entries(layers[body])) {
+    if (!isItem(key)) for (const why of orderKeyIssues(key, layer)) orderFails.push({ rule: 9, reason: `${key}: ${why}` });
+  }
+  if (orderFails.length) results.push({ body, figure, key: '(layer order)', slot: 'order', box: {}, fails: orderFails });
 }
 
 const failures = results.filter((r) => r.fails.length);
 const byRule = {};
 for (const r of failures) for (const f of r.fails) byRule[f.rule] = (byRule[f.rule] ?? 0) + 1;
 
+// The ordering invariants are reported as one pseudo-result per figure, not as layers.
+const layerResults = results.filter((r) => r.slot !== 'order');
+const orderFails = failures.filter((r) => r.slot === 'order');
+
 const report = {
   generatedBy: 'tools/check-doll-fit.mjs',
   figures: FIGURES.length,
-  checked: results.length,
+  checked: layerResults.length,
   exempt: exempt.length,
-  passed: results.length - failures.length,
-  failed: failures.length,
+  passed: layerResults.filter((r) => !r.fails.length).length,
+  failed: layerResults.filter((r) => r.fails.length).length,
+  orderChecks: FIGURES.length,
+  orderFailures: orderFails.length,
   byRule,
   failures,
   exemptions: exempt,
@@ -331,11 +433,13 @@ const ruleName = {
   6: 'inside canvas / nothing over the face',
   7: 'boot covers knee to floor with no gap',
   8: 'no floating fragment (every island touches the body)',
+  9: 'layer order: known slots, slot table only, gripping glove over the weapon',
 };
 const md = [
   '# Paperdoll fit report',
   '',
   `${report.checked} item layers checked on ${report.figures} figures: **${report.passed} passed**, ${report.failed} failed, ${report.exempt} legacy layers exempt.`,
+  `Layer order checked on all ${report.orderChecks} figures: ${report.orderFailures} failing.`,
   '',
   '| rule | failures |',
   '|---|---|',
@@ -356,6 +460,8 @@ writeFileSync('doll-fit-report.md', md.join('\n') + '\n');
 const manualOut = { ...manual };
 let added = 0;
 for (const r of failures) {
+  // Ordering is a property of the table, not of a layer's box: nothing to pin by hand.
+  if (r.slot === 'order') continue;
   const k = `${r.body}|${r.key}`;
   if (manualOut[k]) continue;
   manualOut[k] = {
@@ -396,6 +502,7 @@ if (VERBOSE) {
   for (const r of failures) console.log(`${r.figure} ${r.key}: ${r.fails.map((f) => `r${f.rule} ${f.reason}`).join(' | ')}`);
 }
 console.log(`doll fit: ${report.passed}/${report.checked} item layers pass on ${report.figures} figures (${report.failed} failing, ${exempt.length} legacy exempt)`);
+console.log(`layer order: ${report.orderChecks - report.orderFailures}/${report.orderChecks} figures satisfy the slot invariants (${byRule[9] ?? 0} key-level order failures)`);
 for (const [n, name] of Object.entries(ruleName)) console.log(`  rule ${n}: ${byRule[n] ?? 0}  ${name}`);
 if (added) console.log(`wrote ${added} new manual entries to doll-fit-manual.json`);
 process.exitCode = failures.length ? 1 : 0;

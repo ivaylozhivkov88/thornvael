@@ -5,28 +5,68 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; z?: number }
-interface DollSet { base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
+export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[] }
+export interface DollSet { gripHand: 'left' | 'right'; base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
 
-const LAYER_ORDER: Readonly<Record<string, number>> = {
-  back: 0,
-  boots: 1,
-  armor: 2,
-
-  shield: 4,
-  'offhand-mage': 4,
-  helm: 5,
-  weapon: 6,
-  front: 7,
+/** Draw order of the worn slots, lowest first. The slot a layer belongs to is the only thing
+ * that decides what covers what; there is no per-layer z and no silent fallback.
+ *
+ *   boots < armor < gloves (free hand) < shield / offhand-mage < helm < weapon < gripping glove
+ *
+ * A shield stays under the helm (a raised helm never sinks into the shield), a weapon stays over
+ * the helm (it is held in front of the chest and may cross the face), and the gripping glove is
+ * the topmost worn piece so the fist visibly wraps the shaft on every body.
+ *
+ * `back` and `front` are deliberately absent. `buildDoll` paints every overlay over the base
+ * body, so a "behind the body" slot cannot be drawn at all (it would sit on top of the torso),
+ * and a "front" slot above the weapon would cover the face and the helm. Both are refused by
+ * `npm run check:doll` instead of being silently ordered somewhere. */
+export const LAYER_ORDER: Readonly<Record<string, number>> = {
+  boots: 10,
+  armor: 20,
+  gloves: 30,
+  shield: 40,
+  'offhand-mage': 40,
+  helm: 50,
+  weapon: 60,
 };
 
-function layerOrderOf(key: string): number {
+/** Level of the gripping hand's glove: the only layer painted over the weapon. */
+export const GRIP_GLOVE_ORDER = 65;
+
+/** Key prefix -> base slot, for layers that exist only as a variant of a slot. */
+const SLOT_ALIASES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/^boots-[lr]$/, 'boots'],
+  [/^gloves-[lr]$/, 'gloves'],
+  [/^shield-/, 'shield'],
+  [/^offhand-mage-/, 'offhand-mage'],
+  [/^weapon-/, 'weapon'],
+];
+
+/** Base slot of a layer key ('shield-kite:Name' -> 'shield'), or null for a key that has no
+ *  slot at all (a typo, or a `back`/`front` overlay that cannot be drawn). */
+export function dollSlotOf(key: string): string | null {
   const raw = key.split(':')[0]!;
-  // A layer split into its two halves ('boots-l', 'gloves-r') sorts as its base slot.
-  const slot = /^boots-[lr]$/.test(raw) ? raw.replace(/-[lr]$/, '') : raw;
-  return LAYER_ORDER[slot] ?? 6;
+  for (const [re, slot] of SLOT_ALIASES) if (re.test(raw)) return slot;
+  return raw in LAYER_ORDER ? raw : null;
+}
+
+/** 'left'/'right' for a half layer ('gloves-r', 'boots-l'), else null. */
+export function dollSideOf(key: string): 'left' | 'right' | null {
+  const raw = key.split(':')[0]!;
+  return /-l$/.test(raw) ? 'left' : /-r$/.test(raw) ? 'right' : null;
+}
+
+/** Paint order of one layer key. A layer with no known slot is an error (`check:doll` fails on
+ * it); at runtime it is painted last so the mistake is visible instead of hidden under the body. */
+export function dollLayerOrder(key: string, gripHand: 'left' | 'right'): number {
+  const slot = dollSlotOf(key);
+  if (!slot) return GRIP_GLOVE_ORDER;
+  const level = LAYER_ORDER[slot]!;
+  if (slot === 'gloves' && dollSideOf(key) === gripHand) return GRIP_GLOVE_ORDER;
+  return level;
 }
 
 /** Archers carry no shield, so they reuse the warrior body and armour without the base-set
@@ -41,40 +81,48 @@ function withoutBaseShield(layers: Record<string, DollLayer>): Record<string, Do
  * alongside the rest; the runtime only reads that table. */
 const SETS: Record<string, DollSet> = {
   'warrior-m': {
+    gripHand: 'left',
     base: 'warrior-m-base.jpg',
     layers: { ...EXTRA_LAYERS['warrior-m'] },
   },
   'warrior-f': {
+    gripHand: 'left',
     base: 'warrior-f-base.jpg',
     layers: { ...EXTRA_LAYERS['warrior-f'] },
   },
   'mage-m': {
+    gripHand: 'left',
     base: 'mage-m-base.jpg',
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'mage-f': {
+    gripHand: 'right',
     base: 'mage-f-base.jpg',
     layers: { ...EXTRA_LAYERS['mage-f'] },
   },
   'archer-m': {
+    gripHand: 'left',
     base: 'warrior-m-base.jpg',
     baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
     layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-m']),
   },
   'archer-f': {
+    gripHand: 'left',
     base: 'warrior-f-base.jpg',
     baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
     layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-f']),
   },
   'necromancer-m': {
+    gripHand: 'left',
     base: 'mage-m-base.jpg',
     baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
     layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'necromancer-f': {
+    gripHand: 'right',
     base: 'mage-f-base.jpg',
     baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
     layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
@@ -162,7 +210,7 @@ export type DollKey = { key: string; tier: number; filter?: string; slot?: numbe
 /** The painted figure wearing what `defAt` reports per equipment slot. */
 export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; tier?: number } | undefined, base: string): HTMLElement {
   const keys: DollKey[] = [];
-  // draw order: armor, boots, gloves, weapon, shield, helm
+  // Slot-by-slot wear; the paint order is decided by `dollLayerOrder`, not by this list.
   for (const slot of [3, 4, 7, 0, 1, 2]) {
     const def = defAt(slot);
     if (!def) continue;
@@ -197,10 +245,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   const sorted = [...keys].sort((a, b) => {
     const ka = typeof a === 'string' ? a : a.key;
     const kb = typeof b === 'string' ? b : b.key;
-    // A gripping glove can opt above the weapon (z) so the hand visibly wraps the shaft.
-    const oa = set.layers[ka]?.z ?? layerOrderOf(ka);
-    const ob = set.layers[kb]?.z ?? layerOrderOf(kb);
-    return oa - ob;
+    return dollLayerOrder(ka, set.gripHand) - dollLayerOrder(kb, set.gripHand);
   });
   for (const e of sorted) {
     const k = typeof e === 'string' ? e : e.key;

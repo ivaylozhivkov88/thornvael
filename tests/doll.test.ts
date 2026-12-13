@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDoll, dollSet, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
+import { readFileSync } from 'node:fs';
+import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
 
 describe('painted figure looks', () => {
   it('picks a weapon layer by item family for warriors', () => {
@@ -99,5 +100,109 @@ describe('painted figure looks', () => {
     } finally {
       (globalThis as unknown as { document: unknown }).document = prevDoc;
     }
+  });
+});
+
+/** Every in-game figure, keyed by class and sex, so the layer-order rules are checked on all of them. */
+const ALL_SETS = [
+  dollSet(0, false)!, dollSet(0, true)!,
+  dollSet(1, false)!, dollSet(1, true)!,
+  dollSet(2, false)!, dollSet(2, true)!,
+  dollSet(3, false)!, dollSet(3, true)!,
+];
+
+describe('layer order', () => {
+  it('sorts every variant layer at its base slot', () => {
+    const cases: Array<[string, string]> = [
+      ['shield', 'shield'], ['shield-buckler', 'shield'], ['shield-kite', 'shield'], ['shield-targe', 'shield'], ['shield-tower', 'shield'],
+      ['offhand-mage', 'offhand-mage'], ['offhand-mage-orb', 'offhand-mage'], ['offhand-mage-tome', 'offhand-mage'],
+      ['offhand-mage-mirror', 'offhand-mage'], ['offhand-mage-focus', 'offhand-mage'],
+      ['weapon', 'weapon'], ['weapon-axe', 'weapon'], ['weapon-bow', 'weapon'], ['weapon-dagger', 'weapon'],
+      ['weapon-mace', 'weapon'], ['weapon-spear', 'weapon'],
+      ['boots', 'boots'], ['boots-l', 'boots'], ['boots-r', 'boots'],
+      ['gloves', 'gloves'], ['gloves-l', 'gloves'], ['gloves-r', 'gloves'],
+      ['armor', 'armor'], ['helm', 'helm'],
+    ];
+    for (const [key, slot] of cases) expect([key, dollSlotOf(key)]).toEqual([key, slot]);
+    // An item name after the colon never changes the slot, and the same holds for a pair key.
+    expect(dollSlotOf('shield-kite:Steel Kite Shield')).toBe('shield');
+    expect(dollSlotOf('gloves-r:Ash-Runner Grips')).toBe('gloves');
+    expect(dollSlotOf('weapon-axe:Berserker Axe')).toBe('weapon');
+  });
+
+  it('refuses keys that have no slot instead of falling back', () => {
+    // `back`/`front` cannot be painted: every overlay sits over the base body, so a behind-the-body
+    // slot would cover the torso and a front slot would cover the face and the helm.
+    for (const key of ['back', 'front', 'cape:Some Cape', 'trinket', 'shieldx']) {
+      expect([key, dollSlotOf(key)]).toEqual([key, null]);
+    }
+    // A key with no slot is still painted last, so a mistake shows instead of hiding under the body.
+    expect(dollLayerOrder('cape:Some Cape', 'left')).toBe(GRIP_GLOVE_ORDER);
+  });
+
+  it('stacks the slots so nothing covers the wrong thing', () => {
+    const L = LAYER_ORDER;
+    expect(L.boots!).toBeLessThan(L.armor!);
+    expect(L.armor!).toBeLessThan(L.gloves!);
+    expect(L.gloves!).toBeLessThan(L.shield!);
+    expect(L.gloves!).toBeLessThan(L['offhand-mage']!);
+    expect(L.shield!).toBeLessThan(L.helm!);
+    expect(L['offhand-mage']!).toBeLessThan(L.helm!);
+    expect(L.helm!).toBeLessThan(L.weapon!);
+    expect(L.weapon!).toBeLessThan(GRIP_GLOVE_ORDER);
+  });
+
+  it('puts the gripping glove over the weapon and the other glove under the shield on every figure', () => {
+    for (const set of ALL_SETS) {
+      const grip = `gloves-${set.gripHand[0]}:Item`;
+      const free = `gloves-${set.gripHand === 'left' ? 'r' : 'l'}:Item`;
+      expect([set.base, dollLayerOrder(grip, set.gripHand) > dollLayerOrder('weapon:Item', set.gripHand)]).toEqual([set.base, true]);
+      expect([set.base, dollLayerOrder(free, set.gripHand) < dollLayerOrder('shield:Item', set.gripHand)]).toEqual([set.base, true]);
+      expect([set.base, dollLayerOrder(free, set.gripHand) < dollLayerOrder('offhand-mage-orb:Item', set.gripHand)]).toEqual([set.base, true]);
+    }
+    // The mage bodies grip with different hands, so the rule must follow the body, not the side.
+    expect(dollSet(1, true)!.gripHand).toBe('right');
+    expect(dollSet(0, false)!.gripHand).toBe('left');
+  });
+
+  it('paints the gripping glove after the weapon in the rendered stack', () => {
+    const prevDoc = globalThis.document;
+    const made: Array<{ className: string; src: string }> = [];
+    const makeEl = () => {
+      const el = { className: '', src: '', alt: '', style: { cssText: '' }, dataset: {} as Record<string, string>, children: [] as unknown[], append() {}, querySelectorAll: () => [] };
+      made.push(el);
+      return el;
+    };
+    (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
+    try {
+      for (const set of ALL_SETS) {
+        const gripName = "Ash-Runner Grips";
+        const weapon = set.layers['weapon'];
+        expect(weapon).toBeDefined();
+        const glove = set.layers[`gloves-${set.gripHand[0]}:${gripName}`];
+        expect([set.base, Boolean(glove)]).toEqual([set.base, true]);
+        made.length = 0;
+        buildDoll(set, [`gloves-${set.gripHand === 'left' ? 'r' : 'l'}:${gripName}`, `gloves-${set.gripHand[0]}:${gripName}`, 'weapon'], '/');
+        const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
+        const weaponAt = order.findIndex((s) => s.includes('weapon--'));
+        const gripAt = order.findIndex((s) => s.includes(`gloves--ash-runner-grips-${set.gripHand[0]}--`));
+        const freeAt = order.findIndex((s) => s.includes(`gloves--ash-runner-grips-${set.gripHand === 'left' ? 'r' : 'l'}--`));
+        expect([set.base, gripAt > weaponAt]).toEqual([set.base, true]);
+        expect([set.base, freeAt < weaponAt]).toEqual([set.base, true]);
+      }
+    } finally {
+      (globalThis as unknown as { document: unknown }).document = prevDoc;
+    }
+  });
+
+  it('keeps the checker’s slot table equal to the runtime table', () => {
+    const src = readFileSync('tools/check-doll-fit.mjs', 'utf8');
+    const levels = /export const SLOT_LEVEL = (\{[^}]*\});/.exec(src);
+    const grip = /export const GRIP_GLOVE_ORDER = (\d+);/.exec(src);
+    expect(levels).not.toBeNull();
+    expect(grip).not.toBeNull();
+    const table = new Function(`return ${levels![1]}`)() as Record<string, number>;
+    expect(table).toEqual({ ...LAYER_ORDER });
+    expect(Number(grip![1])).toBe(GRIP_GLOVE_ORDER);
   });
 });
