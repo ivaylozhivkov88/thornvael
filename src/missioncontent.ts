@@ -151,6 +151,22 @@ export const scriptedScenesFor = (
   timing: ScriptedScene['timing'],
 ): ScriptedScene[] => scripts.filter((s) => s.mission === mission && s.timing === timing);
 
+/**
+ * Splits an intro scene into the beats that stay as modal dialogue and the lines
+ * delivered as non-blocking dispatch cards once the player has control (T-045).
+ * Nothing is dropped: opening + dispatch is always the original scene in order.
+ */
+export function splitBriefingScene(
+  scene: readonly Scene[],
+  maxOpening = 1,
+): { opening: Scene[]; dispatch: Scene[] } {
+  const openingCount = Math.min(scene.length, Math.max(0, maxOpening));
+  return {
+    opening: scene.slice(0, openingCount),
+    dispatch: scene.slice(openingCount),
+  };
+}
+
 /** The steps the mission briefing player walks through; the last one closes the scene. */
 export function sceneSteps(scene: readonly Scene[]): { speaker: string; line: string; last: boolean }[] {
   return scene.map((s, i) => ({

@@ -3066,7 +3066,7 @@ pauseMenu = new PauseMenu({
   },
   openQuests: () => {
     pauseMenu.close();
-    if (missionUi) missionUi.briefing(() => {});
+    if (missionUi) missionUi.briefing(() => {}, "review");
     else toggleQuestLog();
   },
   // Phone sheet: the bar keeps only Gold/Foes, Quests, Save & Exit and ☰, so the
@@ -5567,6 +5567,8 @@ const shownZoneEvents = new Set<string>();
 const shownLoreBooks = new Set<string>();
 const shownEliteAggro = new Set<number>();
 const shownEliteHurt = new Set<number>();
+/** A zone event that arrived while the opening briefing still holds the player at spawn. */
+let deferredZoneEvent: string | null = null;
 
 /** Banner lines for a zone: shipped barks + one undiscovered map location. */
 function zoneArrivalLines(zoneId: string): string[] {
@@ -6227,7 +6229,16 @@ function frame(): void {
             .filter(Boolean)
             .join("\n\n") || null,
       });
-      showZoneEvent(zoneId);
+      // T-045: the opening briefing hands the player control at spawn; hold the
+      // zone's one-shot event until they actually move, so the first thing they
+      // see is the world, not another panel.
+      if (missionUi?.isStartGrace(sim)) deferredZoneEvent = zoneId;
+      else showZoneEvent(zoneId);
+    }
+    if (deferredZoneEvent && !missionUi?.isStartGrace(sim)) {
+      // Only if the hero is still in that zone; walking out drops the held event.
+      if (currentZoneId() === deferredZoneEvent) showZoneEvent(deferredZoneEvent);
+      deferredZoneEvent = null;
     }
     eliteBarks();
     // The record's `node` is what Save & Exit, the hub and a result screen read. On the continuous

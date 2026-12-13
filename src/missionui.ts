@@ -1,6 +1,6 @@
 import type { MapDoc } from "./mapdoc";
 import type { TakenQuest } from "./sidequests-adapter";
-import { sceneSteps, speakerName, type MissionContent } from "./missioncontent";
+import { sceneSteps, speakerName, splitBriefingScene, type MissionContent } from "./missioncontent";
 import {
   getPlaquesByAct,
   loadLocationPlaques,
@@ -473,6 +473,17 @@ export class MissionUi {
   private lastSpeaker: string | null = null;
   private plaques: LocationPlaqueEntry[] = [];
 
+  /** Non-blocking opening orders: queued lines shown as dispatch cards during play (T-045). */
+  private readonly dispatchHost = document.createElement("div");
+  private dispatch: { who: string; text: string }[] = [];
+  private dispatchTimer: number | null = null;
+  /**
+   * While the player is still at the spawn tile, scripted messages are delivered
+   * as dispatch cards instead of modal windows, so nothing re-pauses the game
+   * right after the short intro. Cleared on the first real movement or timeout.
+   */
+  private startWatch: { x: number; y: number; until: number } | null = null;
+
   constructor(
     private readonly doc: MapDoc,
     private readonly host: MissionHost,
@@ -501,10 +512,20 @@ export class MissionUi {
     this.questJournalModal.className = "gothic-journal-overlay";
     this.questJournalModal.hidden = true;
 
+    // Dispatch cards (T-045): brief orders over the live world, never a modal and
+    // never a pause. Inline styles keep style.css untouched.
+    this.dispatchHost.id = "mission-dispatch";
+    this.dispatchHost.setAttribute("aria-live", "polite");
+    this.dispatchHost.style.cssText =
+      "position:fixed;left:50%;bottom:calc(var(--hud-bottom, 96px) + 140px + env(safe-area-inset-bottom, 0px));" +
+      "transform:translateX(-50%);z-index:34;display:flex;flex-direction:column;gap:6px;" +
+      "width:min(92vw, 540px);pointer-events:none;";
+
     document.body.append(
       this.goals,
       this.dialogueModal,
       this.questJournalModal,
+      this.dispatchHost,
     );
 
     // Bind [Q Quests] button in HUD if present
@@ -1623,40 +1644,173 @@ export class MissionUi {
 
   /**
    * Mission briefing: Warden Hale's opening gothic dialogue leading into active deployment.
+   *
+   * Two modes (T-045):
+   * - `start` (default): only the command briefing and the first scene beat stay as
+   *   modal dialogue; the player gets control after two clicks and the rest of the
+   *   scene is delivered as non-blocking dispatch cards during play.
+   * - `review`: the quest log replay keeps every line as a modal page, in order.
    */
-  briefing(begin: () => void): void {
+  briefing(begin: () => void, mode: "start" | "review" = "start"): void {
     const title = this.t("title", this.doc.name);
     const body = this.t(
       "body",
       "Hostile warbands have breached the frontier riverbanks and fired the watch outposts. Rally your vanguard, advance across the shallows under covering fire, and strike down their warlord before our lines are encircled.",
     );
-    const go = () => {
+    const go = (watchSpawn = false) => {
       this.host.pause(false);
       begin();
+      // Set the spawn watch before the first update ingests script messages, or a
+      // tick-zero message would still open a modal over the fresh start (T-045).
+      if (watchSpawn) this.beginStartWatch();
       // Render initial objectives
       if (this.lastSim) this.update(this.lastSim);
     };
     const scene = sceneSteps(this.content?.intro_scene ?? []);
-    const play = (i: number): void => {
-      if (i >= scene.length) {
-        go();
-        return;
-      }
-      const step = scene[i];
+    if (mode === "review") {
+      const play = (i: number): void => {
+        if (i >= scene.length) {
+          go();
+          return;
+        }
+        const step = scene[i];
+        this.showDialogue(
+          speakerName(step.speaker),
+          step.line,
+          step.last ? S.mission.begin : S.mission.next,
+          () => play(i + 1),
+        );
+      };
       this.showDialogue(
-        speakerName(step.speaker),
-        step.line,
-        step.last ? S.mission.begin : S.mission.next,
-        () => play(i + 1),
+        "Warden Hale",
+        `${title}: ${body}`,
+        scene.length ? S.mission.next : S.mission.begin,
+        () => play(0),
+        "body",
       );
+      return;
+    }
+
+    // Start: the command briefing plus one scene beat, then the player has control.
+    const { opening, dispatch } = splitBriefingScene(scene);
+    const startPlaying = (): void => {
+      // Queue the rest of the scene first so its order survives any tick-zero
+      // script message the first update ingests.
+      if (dispatch.length > 0) {
+        this.enqueueDispatch(
+          dispatch.map((step) => ({
+            who: speakerName(step.speaker),
+            text: step.line,
+          })),
+        );
+      }
+      go(true);
     };
     this.showDialogue(
       "Warden Hale",
       `${title}: ${body}`,
-      scene.length ? S.mission.next : S.mission.begin,
-      () => play(0),
+      opening.length ? S.mission.next : S.mission.begin,
+      () => {
+        if (opening.length === 0) {
+          startPlaying();
+          return;
+        }
+        const first = opening[0];
+        this.showDialogue(
+          speakerName(first.speaker),
+          first.line,
+          S.mission.next,
+          startPlaying,
+        );
+      },
       "body",
     );
+  }
+
+  /**
+   * Scripted messages that land while the hero is still standing at spawn join the
+   * dispatch feed instead of re-pausing the game; a real move or two minutes of play
+   * returns them to the normal modal queue.
+   */
+  private beginStartWatch(): void {
+    const s = this.lastSim;
+    if (!s?.hero) {
+      this.startWatch = null;
+      return;
+    }
+    const h = s.hero.id;
+    this.startWatch = {
+      x: s.x[h] / FP,
+      y: s.y[h] / FP,
+      until: performance.now() + 120_000,
+    };
+  }
+
+  private startWatchActive(sim: Sim): boolean {
+    const w = this.startWatch;
+    if (!w) return false;
+    if (performance.now() > w.until) {
+      this.startWatch = null;
+      return false;
+    }
+    const h = sim.hero?.id;
+    if (h === undefined) return true;
+    if (Math.hypot(sim.x[h] / FP - w.x, sim.y[h] / FP - w.y) > 2.5) {
+      this.startWatch = null;
+      return false;
+    }
+    return true;
+  }
+
+  /** Queue short orders as dispatch cards; one card at a time, no pause. */
+  private enqueueDispatch(lines: { who: string; text: string }[]): void {
+    this.dispatch.push(...lines);
+    this.pumpDispatch();
+  }
+
+  private pumpDispatch(): void {
+    if (this.dispatchTimer !== null || this.dispatch.length === 0) return;
+    // Never talk over a modal conversation; retry shortly.
+    if (this.dialogueActive) {
+      this.dispatchTimer = window.setTimeout(() => {
+        this.dispatchTimer = null;
+        this.pumpDispatch();
+      }, 1500);
+      return;
+    }
+    const line = this.dispatch.shift()!;
+    const card = document.createElement("div");
+    card.className = "mission-dispatch-card";
+    card.style.cssText =
+      "background:linear-gradient(140deg, #231a10f2, #15100af2);border:1px solid #8a6b3a;" +
+      "border-radius:8px;padding:8px 12px;box-shadow:0 8px 24px #0008;color:#e9dfc8;" +
+      "font:13px/1.35 Georgia, 'Times New Roman', serif;";
+    const who = document.createElement("span");
+    who.style.cssText =
+      "display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;" +
+      "color:#c8a24a;margin-bottom:3px;";
+    who.textContent = line.who;
+    const text = document.createElement("span");
+    text.textContent = line.text;
+    card.append(who, text);
+    this.dispatchHost.append(card);
+    this.dispatchTimer = window.setTimeout(() => {
+      card.remove();
+      this.dispatchTimer = window.setTimeout(() => {
+        this.dispatchTimer = null;
+        this.pumpDispatch();
+      }, 900) as unknown as number;
+    }, 6500) as unknown as number;
+  }
+
+  /** Test/debug hook: orders still waiting in the dispatch feed. */
+  dispatchPending(): number {
+    return this.dispatch.length;
+  }
+
+  /** True until the player has moved clear of the spawn tile after the opening briefing (T-045). */
+  isStartGrace(sim: Sim): boolean {
+    return this.startWatchActive(sim);
   }
 
   /** Called a few times a second: handles dialogue queue and live HUD objectives */
@@ -1665,14 +1819,30 @@ export class MissionUi {
     const st = sim.script?.st;
     if (!st) return;
 
+    // A finished mission should not keep dripping opening orders (T-045).
+    if (st.status !== 0 && this.dispatch.length > 0) {
+      this.dispatch = [];
+      if (this.dispatchTimer !== null) {
+        window.clearTimeout(this.dispatchTimer);
+        this.dispatchTimer = null;
+      }
+      this.dispatchHost.replaceChildren();
+    }
+
     // Ingest new messages from script state
+    const deferToDispatch = this.startWatchActive(sim);
     for (; this.cursor < st.msgs.length; this.cursor += 2) {
       const n = st.msgs[this.cursor + 1];
-      this.queue.push({
+      const line = {
         who: this.t(`msg.${n}.who`, "Warden Hale"),
         text: this.t(`msg.${n}`, `(${S.mission.noText} ${n})`),
         msgId: n,
-      });
+      };
+      if (deferToDispatch) {
+        this.enqueueDispatch([{ who: line.who, text: line.text }]);
+      } else {
+        this.queue.push(line);
+      }
     }
 
     // Display next dialogue in queue
@@ -2599,6 +2769,14 @@ export class MissionUi {
   resync(sim: Sim): void {
     this.cursor = sim.script?.st.msgs.length ?? 0;
     this.queue = [];
+    // A restored game is not a fresh start: drop any pending opening orders (T-045).
+    this.dispatch = [];
+    this.startWatch = null;
+    if (this.dispatchTimer !== null) {
+      window.clearTimeout(this.dispatchTimer);
+      this.dispatchTimer = null;
+    }
+    this.dispatchHost.replaceChildren();
   }
 
   resultText(sim: Sim): string {
