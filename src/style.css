@@ -7661,3 +7661,153 @@ body.hud-menu-open :is(#objectives, .gothic-hud-tracker) {
     max-height: 45%;
   }
 }
+
+/* ==========================================================================
+   T-048: screen-relative UI typography.
+   Both the label size and the reading comfort follow the viewport instead of
+   one fixed 10/11/13px. Text-only changes: heights and the HUD layout are
+   untouched (the 44px touch-target pass is T-049).
+   ========================================================================== */
+:root {
+  /* Desktop: - 1280x720 ~13.6px, - 1920x1080 15px, - 844x390 13px floor. */
+  --ui-fs-bar: clamp(13px, 10px + 0.5vmin, 15px);
+  --ui-fs-meta: clamp(12.5px, 9.5px + 0.5vmin, 14px);
+  --ui-fs-dock: clamp(12px, 9.5px + 0.42vmin, 13.5px);
+  --ui-fs-label: clamp(12px, 10.5px + 0.28vmin, 13.5px);
+  /* Compact phones: 390 wide -> 12px, 844x390 -> 14px. */
+  --ui-fs-compact: clamp(11.75px, 0.9vw + 8.5px, 14px);
+}
+
+/* --- Top bar (desktop) --- */
+.bar > button {
+  font-size: var(--ui-fs-bar);
+}
+#stats {
+  font-size: var(--ui-fs-bar);
+}
+#clock {
+  font: var(--ui-fs-bar) / 1.3 "Segoe UI", sans-serif;
+}
+#hint {
+  font-size: var(--ui-fs-meta);
+}
+
+/* --- Free-standing ALT toggle --- */
+#btn-alt {
+  font-size: clamp(12px, 10.5px + 0.3vmin, 13.5px);
+  min-width: 68px;
+}
+
+/* --- Bottom dock labels (text only, grid stays 276px / 11 / 9 / 12) --- */
+.hud-dock .cmds > button {
+  font-size: var(--ui-fs-dock);
+}
+.hud-dock .cmds small {
+  font-size: clamp(10.5px, 10px + 0.15vmin, 11.5px);
+}
+.hud-dock .quick > button,
+.hud-dock .quick > :is(#btn-spells, #btn-auto) {
+  font-size: clamp(11.75px, 10.5px + 0.25vmin, 12.75px);
+}
+.hud-dock .quick small {
+  font-size: clamp(10.5px, 10px + 0.15vmin, 11.5px);
+}
+.hud-dock .groups > button {
+  font-size: var(--ui-fs-dock);
+}
+.hud-dock .groups small {
+  font-size: var(--ui-fs-label);
+}
+.hud-dock .tools > button {
+  font-size: clamp(12px, 10.5px + 0.3vmin, 13.5px);
+}
+
+/* --- Gothic utility buttons ([T] Skills, [Q] Quests, [ALT] Loot, Menu) --- */
+#gothic-hud .btn-name {
+  font-size: var(--ui-fs-label);
+}
+#gothic-hud .btn-hotkey {
+  font-size: clamp(10px, 9px + 0.2vmin, 11px);
+}
+
+/* --- Quest tracker pill (collapsed/expanded carry their own 10-12px rules) --- */
+#objectives,
+.gothic-hud-tracker,
+#objectives.collapsed,
+.gothic-hud-tracker.collapsed {
+  font-size: clamp(12px, 10.5px + 0.28vmin, 13px);
+}
+#objectives.expanded,
+.gothic-hud-tracker.expanded {
+  font-size: clamp(13px, 11.5px + 0.28vmin, 14px);
+}
+
+/* --- Menu music toggle --- */
+.sh-music-btn {
+  font-size: clamp(12px, 1.5vmin + 10px, 14px);
+}
+
+/* --- Squad bar chips (11/8/9px labels) --- */
+.squad-bar .squad-member-name {
+  font-size: clamp(11.5px, 10px + 0.28vmin, 12.5px);
+}
+.squad-bar .squad-bar-toggle {
+  font-size: clamp(11.5px, 10px + 0.3vmin, 13px);
+}
+.squad-bar .squad-level-badge {
+  font-size: clamp(9px, 8px + 0.2vmin, 10px);
+}
+.squad-bar .squad-status-chip {
+  font-size: clamp(9.5px, 9px + 0.15vmin, 10.5px);
+}
+
+/* --- Compact phone HUD: the same screen rule, tuned for 390-844px --- */
+body.hud-compact .bar > button,
+body.hud-compact #btn-save-exit {
+  font-size: var(--ui-fs-compact);
+  /* 7px -> 6px keeps the longer labels inside a 390px-wide bar. */
+  padding: 0 6px;
+}
+body.hud-compact #stats {
+  font-size: var(--ui-fs-compact);
+}
+body.hud-compact .bar-menu-btn {
+  font-size: calc(var(--ui-fs-compact) + 2px);
+}
+body.hud-compact .utility-buttons.is-open .btn-name {
+  font-size: clamp(10.5px, 0.6vw + 8.5px, 12px);
+}
+body.hud-compact .utility-buttons.is-open .btn-hotkey {
+  font-size: clamp(9px, 0.5vw + 7.5px, 10px);
+}
+body.hud-compact .gothic-hud-tracker,
+body.hud-compact #objectives,
+body.hud-compact .gothic-hud-tracker.collapsed,
+body.hud-compact #objectives.collapsed {
+  font-size: clamp(12px, 0.55vw + 8.5px, 13px);
+}
+body.hud-compact .gothic-hud-tracker.expanded,
+body.hud-compact #objectives.expanded {
+  font-size: clamp(12px, 0.55vw + 9px, 13.5px);
+}
+body.hud-compact .squad-bar .squad-bar-toggle {
+  font-size: clamp(11px, 0.5vw + 9px, 12.5px);
+}
+body.hud-compact .skill-hotkey {
+  font-size: clamp(9.5px, 7.5px + 0.35vw, 10.5px);
+}
+body.hud-compact .skill-mouse-tag {
+  font-size: clamp(8.5px, 7px + 0.3vw, 9.5px);
+}
+body.hud-compact .compact-vitals b {
+  font-size: clamp(8px, 7px + 0.25vw, 9px);
+}
+body.hud-compact .compact-vitals span {
+  font-size: clamp(10px, 9px + 0.3vw, 11px);
+}
+body.hud-compact #toast {
+  font-size: clamp(11.5px, 0.5vw + 9px, 13px);
+}
+body.hud-compact #toast button {
+  font-size: clamp(11px, 0.5vw + 8.5px, 12px);
+}
