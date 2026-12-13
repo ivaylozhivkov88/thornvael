@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { migrate, validate, loadDoc, rleDecode } from '../src/mapdoc';
 import { createMission } from '../src/mission-runtime';
-import { zoneHunt } from '../src/missionui';
+import { zoneHunt, zoneTasks } from '../src/missionui';
 
 const raw = JSON.parse(readFileSync(new URL('../src/worlds/act1-world.map.json', import.meta.url), 'utf8'));
 
@@ -90,17 +90,40 @@ describe('act1 town is safe and the task is clear', () => {
 
   it('names the first hunting ground as the task', () => {
     const task = zoneHunt(loadDoc(raw).doc, () => true)!;
-    expect(task.text).toContain('hunt the foes in');
-    expect(inTown(task.targetX!, task.targetY!)).toBe(false);
+    expect(task.text).toContain('Clear Thornwick Outskirts');
   });
 
-  it('points the task at the nearest living foe', () => {
+  it('points the task at the authored objective, never at the wanderers', () => {
     const doc = loadDoc(raw).doc;
-    const group = doc.zones!.find((z) => z.group)!.group;
-    const foes = doc.units.flatMap((u, i) => (u.group === group && u.team !== 0 ? [i] : []));
-    const near = foes[foes.length - 1];
-    const at = (i: number): [number, number] => (i === 0 ? [50, 20] : i === near ? [52.5, 21.5] : [200, 100]);
+    const zone = doc.zones!.find((z) => z.id === 'm01-outskirts')!;
+    const marked = zone.objective!.unit!;
+    const at = (i: number): [number, number] =>
+      i === 0 ? [50, 20] : i === marked ? [191.5, 85.5] : [52.5, 21.5];
     const task = zoneHunt(doc, () => true, at)!;
-    expect([task.targetX, task.targetY]).toEqual([52, 21]);
+    expect([task.targetX, task.targetY]).toEqual([191, 85]);
+  });
+
+  it('asks for one objective kill and lists wanderers as optional (T-046)', async () => {
+    const { scatterFoes } = await import('../src/scatter');
+    const world = scatterFoes(loadDoc(raw).doc, 1234567, 1);
+    const tasks = zoneTasks(world, () => true);
+    const required = tasks.filter((t) => !t.optional);
+    const optional = tasks.filter((t) => t.optional);
+    expect(required).toHaveLength(1);
+    expect(required[0].text).toContain('Briar Matron');
+    expect(optional).toHaveLength(1);
+    expect(optional[0].text).toContain('Wanderers');
+    expect(optional[0].total).toBe(49);
+  });
+
+  it('pays a clear bounty that keeps the old XP and gold parity (T-046)', async () => {
+    const { FIRST_ZONE_BOUNTY, zoneClearBounty } = await import('../src/world-zones');
+    // Old mandatory path on Normal: 52 foes = 1110 XP and ~392 sack gold.
+    // New mandatory path: the marked elite (tier 2, two boss mods = 15*2*4 = 120 XP) + bounty.
+    const markedXp = 15 * 2 * 4;
+    expect(markedXp + FIRST_ZONE_BOUNTY.xp).toBe(1110);
+    expect(FIRST_ZONE_BOUNTY.gold).toBe(400);
+    expect(zoneClearBounty('m01-outskirts')).toEqual({ xp: 990, gold: 400 });
+    expect(zoneClearBounty('m01-willows')).toBeNull();
   });
 });

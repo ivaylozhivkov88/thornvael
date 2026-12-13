@@ -90,7 +90,7 @@ import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { CLASS_KEYS, DIFFICULTY_KEYS, freshRecordAt, type CampaignRecord } from "./flow";
 import { activeWorldExits } from "./connected-world";
-import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneGarrison, type ZoneFoe } from "./world-zones";
+import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneClearBounty, zoneGarrison, type ZoneFoe } from "./world-zones";
 import { type ZoneObjective, type ZoneObjectiveState } from "./zone-objectives";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
@@ -2684,6 +2684,7 @@ const missionUi = loadedMission
             if (!suffix) return q;
             return { ...q, task: q.task ? `${q.task} · ${suffix}` : suffix };
           }),
+        zoneCleared: (id: string) => announcedZones.has(id),
       },
       missionContent,
     )
@@ -5901,6 +5902,12 @@ const announcedZones = new Set<string>();
 let exitArmed = true;
 let exitArmAt: { x: number; y: number } | null = null;
 
+/**
+ * T-046 first-quest bounty. The opening zone used to make every one of its 52 foes mandatory
+ * (49 of them scattered wanderers worth 960 XP and ~392 sack gold on Normal). The quest now asks
+ * only for the authored objective (Briar Matron + Ford Ledger, 120 XP), so the clear pays the rest
+ * once: +990 XP and +400 gold. Optional wanderers still drop their own XP/loot when fought.
+ */
 /** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
 function syncClearedZones(): void {
   const doc = loadedMission?.doc;
@@ -5917,6 +5924,12 @@ function syncClearedZones(): void {
     const zone = doc.zones.find((z) => z.id === id);
     const name = zone?.name ?? id;
     toast(`Zone cleared: ${name}`);
+    const bounty = zoneClearBounty(id);
+    if (bounty) {
+      sim.cb.gold[0] = (sim.cb.gold[0] ?? 0) + bounty.gold;
+      addHeroXp(sim, bounty.xp);
+      toast(`Bounty for ${name}: +${bounty.xp} XP, +${bounty.gold} gold`);
+    }
     if (telemetry.enabled) {
       telemetry.event("zone_clear", { zone: id, detail: name });
     }
@@ -6265,6 +6278,7 @@ function frame(): void {
         loadedMission.doc,
         (i) => i < sim.count && sim.cb.hp[i] > 0,
         (i) => [sim.x[i] / FP, sim.y[i] / FP],
+        (id) => announcedZones.has(id),
       );
       if (hunt && hunt.targetX !== undefined && hunt.targetY !== undefined) {
         questGoal = { x: hunt.targetX, y: hunt.targetY };
@@ -6432,6 +6446,7 @@ function frame(): void {
       ) as HTMLElement | null;
       if (labelSpan) {
         const shortName = target.label
+          .replace(/^(?:Clear|Secure)\s+[^:]+:\s*/i, "")
           .replace(/^Leave town and hunt the foes in\s+/i, "")
           .replace(/\s*\(\d+\s*left\)$/i, "");
         labelSpan.textContent = `${shortName} · ${distTiles}m`;

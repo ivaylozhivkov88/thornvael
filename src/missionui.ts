@@ -26,6 +26,8 @@ export interface MissionHost {
   navigateTo?(tx: number, ty: number, label: string): void;
   /** Side quests the hero has accepted by talking to their givers. */
   takenQuests?(): TakenQuest[];
+  /** Zones whose authored objective is already met, so the tracker moves on (T-046). */
+  zoneCleared?(zoneId: string): boolean;
 }
 
 import type { QuestObjective, QuestReward, QuestDossier } from "./questlog";
@@ -421,7 +423,101 @@ export function getCompletedWaxSealSvg(): string {
 /**
  * AAA Gothic Quest Journal, character portrait dialogue frames, and objective tracking.
  */
-/** On a stitched act map the task is the next zone that still has living foes, in campaign order. */
+/**
+ * On a stitched act map the quest asks for the next zone's authored objective, in campaign order
+ * (T-046). Scattered wanderers are a living environment: they stay killable for XP and loot, but
+ * they are listed as an explicit *optional* line and never gate progress. Zones without an
+ * authored objective keep the legacy „hunt the foes“ text for custom / legacy maps.
+ *
+ * `isCleared` lets the caller hide a zone whose objective is already met (the runtime passes its
+ * cleared-zone set); without it the first zone that still has a living marked unit is chosen.
+ */
+export function zoneTasks(
+  doc: MapDoc,
+  alive: (unit: number) => boolean,
+  at: (unit: number) => [number, number] = (i) => [
+    doc.units[i].x,
+    doc.units[i].y,
+  ],
+  isCleared?: (zoneId: string) => boolean,
+): QuestObjective[] {
+  const [hx, hy] = at(0); // unit 0 is the hero
+  const far = (i: number) => (at(i)[0] - hx) ** 2 + (at(i)[1] - hy) ** 2;
+  for (const zone of doc.zones ?? []) {
+    if (!zone.group) continue;
+    if (isCleared?.(zone.id)) continue;
+    const foes = doc.units.flatMap((u, i) =>
+      u.group === zone.group && u.team !== 0 && alive(i) ? [i] : [],
+    );
+    if (foes.length === 0) continue;
+
+    const objective = zone.objective;
+    const tasks: QuestObjective[] = [];
+    if (objective) {
+      const marked = objective.unit;
+      const markedAlive =
+        marked !== undefined && alive(marked) && doc.units[marked]?.group === zone.group;
+      let tx: number;
+      let ty: number;
+      if (marked !== undefined && doc.units[marked]) {
+        [tx, ty] = at(marked).map(Math.floor);
+      } else if (objective.x !== undefined && objective.y !== undefined) {
+        tx = Math.floor(objective.x);
+        ty = Math.floor(objective.y);
+      } else {
+        [tx, ty] = [zone.x + Math.floor(zone.w / 2), zone.y + Math.floor(zone.h / 2)];
+      }
+      // A `take` unit still standing is the real target; its drop is picked up on the same tile.
+      if (markedAlive) [tx, ty] = at(marked).map(Math.floor);
+      tasks.push({
+        id: `hunt-${zone.id}`,
+        text: `Clear ${zone.name}: ${objective.label}`,
+        completed: false,
+        current: 0,
+        total: 1,
+        targetX: tx,
+        targetY: ty,
+      });
+    } else {
+      const [tx, ty] = at(foes.reduce((a, b) => (far(b) < far(a) ? b : a))).map(
+        Math.floor,
+      );
+      tasks.push({
+        id: `hunt-${zone.id}`,
+        text: `Leave town and hunt the foes in ${zone.name} (${foes.length} left)`,
+        completed: false,
+        current: 0,
+        total: 1,
+        targetX: tx,
+        targetY: ty,
+      });
+    }
+
+    // Wanderers: the scattered ambience packs of the same zone group, never a clear condition.
+    const wanderers = doc.units.flatMap((u, i) =>
+      u.scattered === true && u.group === zone.group && u.team !== 0 && alive(i) ? [i] : [],
+    );
+    if (wanderers.length > 0) {
+      const [wx, wy] = at(wanderers.reduce((a, b) => (far(b) < far(a) ? b : a))).map(
+        Math.floor,
+      );
+      tasks.push({
+        id: `wanderers-${zone.id}`,
+        text: `Wanderers in ${zone.name}`,
+        completed: false,
+        current: 0,
+        total: wanderers.length,
+        optional: true,
+        targetX: wx,
+        targetY: wy,
+      });
+    }
+    return tasks;
+  }
+  return [];
+}
+
+/** The mandatory zone task only (legacy callers: compass, older tests). */
 export function zoneHunt(
   doc: MapDoc,
   alive: (unit: number) => boolean,
@@ -429,29 +525,9 @@ export function zoneHunt(
     doc.units[i].x,
     doc.units[i].y,
   ],
+  isCleared?: (zoneId: string) => boolean,
 ): QuestObjective | null {
-  const [hx, hy] = at(0); // unit 0 is the hero
-  const far = (i: number) => (at(i)[0] - hx) ** 2 + (at(i)[1] - hy) ** 2;
-  for (const zone of doc.zones ?? []) {
-    if (!zone.group) continue;
-    const foes = doc.units.flatMap((u, i) =>
-      u.group === zone.group && u.team !== 0 && alive(i) ? [i] : [],
-    );
-    if (foes.length === 0) continue;
-    const [tx, ty] = at(foes.reduce((a, b) => (far(b) < far(a) ? b : a))).map(
-      Math.floor,
-    );
-    return {
-      id: `hunt-${zone.id}`,
-      text: `Leave town and hunt the foes in ${zone.name} (${foes.length} left)`,
-      completed: false,
-      current: 0,
-      total: 1,
-      targetX: tx,
-      targetY: ty,
-    };
-  }
-  return null;
+  return zoneTasks(doc, alive, at, isCleared).find((t) => !t.optional) ?? null;
 }
 
 export class MissionUi {
@@ -1950,14 +2026,22 @@ export class MissionUi {
         const row = document.createElement("div");
         row.className = `tracker-obj-row ${obj.completed ? "completed" : ""} ${obj.targetX !== undefined ? "navigable" : ""}`;
         const mark = obj.completed ? "✔" : "◻";
-        const progress = obj.total > 1 ? ` (${obj.current}/${obj.total})` : "";
+        const progress =
+          obj.total > 1
+            ? obj.optional
+              ? ` (${obj.total} left)`
+              : ` (${obj.current}/${obj.total})`
+            : "";
+        const optTag = obj.optional
+          ? '<span class="obj-optional">[Optional]</span> '
+          : "";
         const navPin =
           obj.targetX !== undefined && !obj.completed
             ? '<span class="tracker-nav-pin" aria-label="Auto-Navigate">🧭</span>'
             : "";
         row.innerHTML = `
           <span class="tracker-mark">${mark}</span>
-          <span class="tracker-obj-text">${obj.text}${progress}</span>
+          <span class="tracker-obj-text">${optTag}${obj.text}${progress}</span>
           ${navPin}
         `;
         if (obj.targetX !== undefined && obj.targetY !== undefined) {
@@ -2126,14 +2210,15 @@ export class MissionUi {
 
     // Generic fallback for custom / other campaign maps
     const genericObjs: QuestObjective[] = [];
-    const hunt = sim
-      ? zoneHunt(
+    const tasks = sim
+      ? zoneTasks(
           this.doc,
           (i) => sim.cb.hp[i] > 0,
           (i) => [sim.x[i] / FP, sim.y[i] / FP],
+          (id) => this.host.zoneCleared?.(id) === true,
         )
-      : null;
-    if (hunt) genericObjs.push(hunt);
+      : [];
+    genericObjs.push(...tasks);
     if (sim) {
       for (const [qi, tq] of sim.town.quests.entries()) {
         const label = `Town Contract (${tq.reward}g)`;
@@ -2157,7 +2242,7 @@ export class MissionUi {
         optional: true,
       });
     }
-    if (st && !hunt) {
+    if (st && tasks.length === 0) {
       for (let i = 0; i < 16 && this.doc.text[`obj.${i}`] !== undefined; i++) {
         const text = this.doc.text[`obj.${i}`];
         const state = st.sub[i] ?? 0;
@@ -2504,7 +2589,7 @@ export class MissionUi {
           item.className = `dossier-obj-row ${obj.completed ? "completed" : ""}`;
           const progressTag =
             obj.total > 1
-              ? `<span class="obj-counter">(${obj.current}/${obj.total})</span>`
+              ? `<span class="obj-counter">(${obj.optional ? `${obj.total} left` : `${obj.current}/${obj.total}`})</span>`
               : "";
           const optTag = obj.optional
             ? '<span class="obj-optional">[Optional]</span> '

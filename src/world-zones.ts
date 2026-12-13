@@ -239,3 +239,23 @@ export function clearedNodeIds(
     })
     .map((n) => n.id);
 }
+
+/**
+ * T-046 first-quest bounty. Before this task the opening zone asked for all 52 of its foes: 3
+ * authored units (150 XP) plus 49 scattered wanderers (960 XP and ~392 sack gold on Normal). The
+ * quest now asks only for the authored objective (Briar Matron + Ford Ledger = 120 XP), so clearing
+ * the zone pays the rest once — 990 XP + 400 gold — instead of forcing the grind. Wanderers stay
+ * killable for their own XP and loot; they are never required.
+ */
+export const FIRST_ZONE_BOUNTY = {
+  zoneId: 'm01-outskirts',
+  xp: 990,
+  gold: 400,
+} as const;
+
+/** The one-time clear bounty a zone pays, or null for zones that need none. */
+export function zoneClearBounty(zoneId: string): { xp: number; gold: number } | null {
+  return zoneId === FIRST_ZONE_BOUNTY.zoneId
+    ? { xp: FIRST_ZONE_BOUNTY.xp, gold: FIRST_ZONE_BOUNTY.gold }
+    : null;
+}
