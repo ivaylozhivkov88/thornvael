@@ -7,20 +7,49 @@ declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: Array<string | { url: string; revision: string | null }>;
 };
 
-// Safe update: a new worker waits until the page asks for it (SKIP_WAITING from the menu or map banner).
-// There is deliberately no automatic skipWaiting, so an update can never swap code under a running mission.
+// Updates are applied immediately: a new worker takes over as soon as it installs, because players used to
+// keep the previous build for days (a waiting worker only activates once every tab is closed, so an open
+// game tab served 36px buttons and the old compass forever). The page shows a "new version" banner and
+// reloads when it is safe to do so (see src/updatebanner.ts).
+self.addEventListener('install', () => {
+  void self.skipWaiting();
+});
 self.addEventListener('message', (e) => {
   if (e.data && e.data.type === 'SKIP_WAITING') void self.skipWaiting();
 });
-// Take over pages that have no worker yet (first install). Updates still wait, as above.
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    (async () => {
+      await self.clients.claim();
+      // Tell every open page that the code under it just changed, so it can offer a reload.
+      const clients = await self.clients.matchAll({ type: 'window' });
+      for (const client of clients) client.postMessage({ type: 'THORNVAEL_UPDATED' });
+    })(),
+  ),
+);
 
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 
 // The editor and wiki are their own pages, so offline navigation to them must not fall back to the game.
+// Navigation is network-first: the HTML names the hashed chunks, so a cached page is what pins a player to
+// the previous build (index.html was precached with every asset hash of the deploy that produced it).
+// Assets themselves stay cached; only the tiny HTML is revalidated, and the precached copy still covers
+// offline play and a first-ever offline visit.
+const shellPage = createHandlerBoundToURL('index.html');
 registerRoute(
-  new NavigationRoute(createHandlerBoundToURL('index.html'), { denylist: [/editor\.html$/, /wiki\.html$/] }),
+  new NavigationRoute(
+    async (context) => {
+      try {
+        const fresh = await fetch(context.request, { cache: 'no-cache' });
+        if (fresh && fresh.ok) return fresh;
+      } catch {
+        // Offline: fall through to the precached shell below.
+      }
+      return shellPage(context);
+    },
+    { denylist: [/editor\.html$/, /wiki\.html$/] },
+  ),
 );
 
 // Cache visited portraits, townart, itemicons, wiki illustrations/minimaps, and loadscreens lazily without bloating the initial precache.

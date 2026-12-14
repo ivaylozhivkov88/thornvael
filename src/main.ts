@@ -2,6 +2,7 @@ import { loadDoc } from "./mapdoc";
 import { heroHudLevel } from "./hero-presentation";
 import { createPanelDismisser } from "./ui/panel-dismiss";
 import { registerWorker } from "./updategate";
+import { mountUpdateBanner } from "./updatebanner";
 import { SteppedQuestAdapter, type TalkOutcome } from "./sidequests-adapter";
 import { grantSteppedQuestRewards } from "./sidequests-rewards";
 import type { SteppedQuestDef } from "./sidequests";
@@ -6662,8 +6663,10 @@ window.addEventListener("pageshow", install.refresh);
 document.addEventListener("visibilitychange", install.refresh);
 installButton.onclick = () => void install.activate();
 
-// Inside a mission an update is never offered or applied: the new worker waits until the menu or map banner is pressed.
+// A new worker takes over at once (src/sw.ts), so an open mission is told about it instead of silently
+// keeping the old build: the banner asks for a reload and the update applies itself once the tab is hidden.
 registerWorker();
+mountUpdateBanner();
 
 document.title = S.title;
 const WASD_HINT_COMBAT =
