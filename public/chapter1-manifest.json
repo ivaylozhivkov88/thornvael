@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 285900470,
+ "total": 289502728,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -2348,6 +2348,18 @@
    "size": 27818
   },
   {
+   "path": "audio/voices/boss_lady_selene_pre_01_narrator.m4a",
+   "size": 65240
+  },
+  {
+   "path": "audio/voices/boss_lady_selene_pre_02_lady_selene.m4a",
+   "size": 50670
+  },
+  {
+   "path": "audio/voices/boss_lady_selene_pre_03_hero.m4a",
+   "size": 28760
+  },
+  {
    "path": "audio/voices/boss_lord_captain_korvus_pre_01_narrator.m4a",
    "size": 74716
   },
@@ -2362,6 +2374,18 @@
   {
    "path": "audio/voices/boss_lord_captain_korvus_pre_04_hero.m4a",
    "size": 46957
+  },
+  {
+   "path": "audio/voices/boss_matriarch_voss_pre_01_narrator.m4a",
+   "size": 77961
+  },
+  {
+   "path": "audio/voices/boss_matriarch_voss_pre_02_matriarch_voss.m4a",
+   "size": 39080
+  },
+  {
+   "path": "audio/voices/boss_matriarch_voss_pre_03_hero.m4a",
+   "size": 22217
   },
   {
    "path": "audio/voices/boss_mordred_the_ashen_pre_01_narrator.m4a",
@@ -5336,6 +5360,10 @@
    "size": 149965
   },
   {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_alkali.m4a",
+   "size": 38441
+  },
+  {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_apprentice.m4a",
    "size": 29332
   },
@@ -5350,6 +5378,10 @@
   {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_carter.m4a",
    "size": 29106
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_cistern_guard.m4a",
+   "size": 52887
   },
   {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_cistern.m4a",
@@ -5388,6 +5420,10 @@
    "size": 28869
   },
   {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_hale.m4a",
+   "size": 40946
+  },
+  {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_handler.m4a",
    "size": 28663
   },
@@ -5416,8 +5452,16 @@
    "size": 27971
   },
   {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_tomas.m4a",
+   "size": 39670
+  },
+  {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_tull.m4a",
    "size": 30230
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_wardstone.m4a",
+   "size": 42078
   },
   {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_zahra.m4a",
@@ -8957,11 +9001,11 @@
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_02_npc_marta_alchemist.m4a",
-   "size": 77006
+   "size": 83563
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_03_npc_zahra_scholar.m4a",
-   "size": 56612
+   "size": 53149
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_04_npc_bram_quartermaster.m4a",
@@ -9524,6 +9568,246 @@
    "size": 31774
   },
   {
+   "path": "audio/voices/mcs_m12_redmarsh_border_intro_01_narrator.m4a",
+   "size": 63457
+  },
+  {
+   "path": "audio/voices/mcs_m12_redmarsh_border_intro_02_field_warden_hale.m4a",
+   "size": 60064
+  },
+  {
+   "path": "audio/voices/mcs_m12_redmarsh_border_intro_03_npc_bram_quartermaster.m4a",
+   "size": 41191
+  },
+  {
+   "path": "audio/voices/mcs_m12_redmarsh_border_intro_04_hero.m4a",
+   "size": 38061
+  },
+  {
+   "path": "audio/voices/mcs_m12_redmarsh_border_intro_05_field_alkali_drover.m4a",
+   "size": 50621
+  },
+  {
+   "path": "audio/voices/mcs_m12_redmarsh_border_intro_06_narrator.m4a",
+   "size": 50333
+  },
+  {
+   "path": "audio/voices/mcs_m13_twin_passes_intro_01_narrator.m4a",
+   "size": 55731
+  },
+  {
+   "path": "audio/voices/mcs_m13_twin_passes_intro_02_field_warden_hale.m4a",
+   "size": 33896
+  },
+  {
+   "path": "audio/voices/mcs_m13_twin_passes_intro_03_npc_bram_quartermaster.m4a",
+   "size": 41560
+  },
+  {
+   "path": "audio/voices/mcs_m13_twin_passes_intro_04_hero.m4a",
+   "size": 39328
+  },
+  {
+   "path": "audio/voices/mcs_m13_twin_passes_intro_05_npc_zahra_scholar.m4a",
+   "size": 47536
+  },
+  {
+   "path": "audio/voices/mcs_m13_twin_passes_intro_06_narrator.m4a",
+   "size": 41624
+  },
+  {
+   "path": "audio/voices/mcs_m14_scattered_scouts_intro_01_narrator.m4a",
+   "size": 57843
+  },
+  {
+   "path": "audio/voices/mcs_m14_scattered_scouts_intro_02_field_ash_scout.m4a",
+   "size": 46779
+  },
+  {
+   "path": "audio/voices/mcs_m14_scattered_scouts_intro_03_field_warden_hale.m4a",
+   "size": 44843
+  },
+  {
+   "path": "audio/voices/mcs_m14_scattered_scouts_intro_04_hero.m4a",
+   "size": 35730
+  },
+  {
+   "path": "audio/voices/mcs_m14_scattered_scouts_intro_05_npc_tull_water_seller.m4a",
+   "size": 41653
+  },
+  {
+   "path": "audio/voices/mcs_m14_scattered_scouts_intro_06_narrator.m4a",
+   "size": 46420
+  },
+  {
+   "path": "audio/voices/mcs_m15_outpost_palisade_intro_01_narrator.m4a",
+   "size": 55914
+  },
+  {
+   "path": "audio/voices/mcs_m15_outpost_palisade_intro_02_field_cistern_guard.m4a",
+   "size": 61365
+  },
+  {
+   "path": "audio/voices/mcs_m15_outpost_palisade_intro_03_npc_bram_quartermaster.m4a",
+   "size": 42474
+  },
+  {
+   "path": "audio/voices/mcs_m15_outpost_palisade_intro_04_hero.m4a",
+   "size": 43846
+  },
+  {
+   "path": "audio/voices/mcs_m15_outpost_palisade_intro_05_npc_sera_healer.m4a",
+   "size": 40206
+  },
+  {
+   "path": "audio/voices/mcs_m15_outpost_palisade_intro_06_narrator.m4a",
+   "size": 55933
+  },
+  {
+   "path": "audio/voices/mcs_m16_wardstone_rupture_intro_01_narrator.m4a",
+   "size": 53739
+  },
+  {
+   "path": "audio/voices/mcs_m16_wardstone_rupture_intro_02_npc_zahra_scholar.m4a",
+   "size": 47082
+  },
+  {
+   "path": "audio/voices/mcs_m16_wardstone_rupture_intro_03_npc_marta_alchemist.m4a",
+   "size": 62734
+  },
+  {
+   "path": "audio/voices/mcs_m16_wardstone_rupture_intro_04_hero.m4a",
+   "size": 60343
+  },
+  {
+   "path": "audio/voices/mcs_m16_wardstone_rupture_intro_05_field_warden_hale.m4a",
+   "size": 46278
+  },
+  {
+   "path": "audio/voices/mcs_m16_wardstone_rupture_intro_06_narrator.m4a",
+   "size": 49898
+  },
+  {
+   "path": "audio/voices/mcs_m17_mire_convoy_intro_01_narrator.m4a",
+   "size": 56298
+  },
+  {
+   "path": "audio/voices/mcs_m17_mire_convoy_intro_02_npc_tull_water_seller.m4a",
+   "size": 57658
+  },
+  {
+   "path": "audio/voices/mcs_m17_mire_convoy_intro_03_field_alkali_drover.m4a",
+   "size": 55803
+  },
+  {
+   "path": "audio/voices/mcs_m17_mire_convoy_intro_04_npc_bram_quartermaster.m4a",
+   "size": 47287
+  },
+  {
+   "path": "audio/voices/mcs_m17_mire_convoy_intro_05_hero.m4a",
+   "size": 33199
+  },
+  {
+   "path": "audio/voices/mcs_m17_mire_convoy_intro_06_narrator.m4a",
+   "size": 47346
+  },
+  {
+   "path": "audio/voices/mcs_m20_deep_quarry_intro_01_narrator.m4a",
+   "size": 72795
+  },
+  {
+   "path": "audio/voices/mcs_m20_deep_quarry_intro_02_field_miner_tomas.m4a",
+   "size": 53629
+  },
+  {
+   "path": "audio/voices/mcs_m20_deep_quarry_intro_03_npc_bram_quartermaster.m4a",
+   "size": 53497
+  },
+  {
+   "path": "audio/voices/mcs_m20_deep_quarry_intro_04_hero.m4a",
+   "size": 70101
+  },
+  {
+   "path": "audio/voices/mcs_m20_deep_quarry_intro_05_field_miner_tomas.m4a",
+   "size": 43315
+  },
+  {
+   "path": "audio/voices/mcs_m20_deep_quarry_intro_06_narrator.m4a",
+   "size": 45235
+  },
+  {
+   "path": "audio/voices/mcs_m21_lean_garrison_intro_01_narrator.m4a",
+   "size": 75701
+  },
+  {
+   "path": "audio/voices/mcs_m21_lean_garrison_intro_02_field_cistern_guard.m4a",
+   "size": 59185
+  },
+  {
+   "path": "audio/voices/mcs_m21_lean_garrison_intro_03_field_warden_hale.m4a",
+   "size": 59365
+  },
+  {
+   "path": "audio/voices/mcs_m21_lean_garrison_intro_04_hero.m4a",
+   "size": 51632
+  },
+  {
+   "path": "audio/voices/mcs_m21_lean_garrison_intro_05_npc_bram_quartermaster.m4a",
+   "size": 36173
+  },
+  {
+   "path": "audio/voices/mcs_m21_lean_garrison_intro_06_narrator.m4a",
+   "size": 53869
+  },
+  {
+   "path": "audio/voices/mcs_m22_fleeing_column_intro_01_narrator.m4a",
+   "size": 76452
+  },
+  {
+   "path": "audio/voices/mcs_m22_fleeing_column_intro_02_field_ash_scout.m4a",
+   "size": 53439
+  },
+  {
+   "path": "audio/voices/mcs_m22_fleeing_column_intro_03_field_warden_hale.m4a",
+   "size": 39770
+  },
+  {
+   "path": "audio/voices/mcs_m22_fleeing_column_intro_04_hero.m4a",
+   "size": 54227
+  },
+  {
+   "path": "audio/voices/mcs_m22_fleeing_column_intro_05_npc_bram_quartermaster.m4a",
+   "size": 45619
+  },
+  {
+   "path": "audio/voices/mcs_m22_fleeing_column_intro_06_narrator.m4a",
+   "size": 48922
+  },
+  {
+   "path": "audio/voices/mcs_m23_fork_of_spears_intro_01_narrator.m4a",
+   "size": 58596
+  },
+  {
+   "path": "audio/voices/mcs_m23_fork_of_spears_intro_02_field_warden_hale.m4a",
+   "size": 54581
+  },
+  {
+   "path": "audio/voices/mcs_m23_fork_of_spears_intro_03_field_miner_tomas.m4a",
+   "size": 63852
+  },
+  {
+   "path": "audio/voices/mcs_m23_fork_of_spears_intro_04_npc_bram_quartermaster.m4a",
+   "size": 35799
+  },
+  {
+   "path": "audio/voices/mcs_m23_fork_of_spears_intro_05_hero.m4a",
+   "size": 85523
+  },
+  {
+   "path": "audio/voices/mcs_m23_fork_of_spears_intro_06_narrator.m4a",
+   "size": 56164
+  },
+  {
    "path": "audio/voices/mt_m01_blood_at_the_ford_briefing.m4a",
    "size": 125196
   },
@@ -9597,7 +9881,7 @@
   },
   {
    "path": "audio/voices/mt_m19_hexer_capture_briefing.m4a",
-   "size": 111128
+   "size": 110828
   },
   {
    "path": "audio/voices/mt_m20_deep_quarry_briefing.m4a",

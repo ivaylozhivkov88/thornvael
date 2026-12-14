@@ -25703,6 +25703,432 @@
    "license": "own",
    "source": "tools/stage-spells.py (T-006 gemini-delivery)",
    "note": "Pixi spritesheet for public/skillicons/skillicons.png: frame keys <class>/<nn>."
+  },
+  {
+   "path": "public/audio/voices/boss_lady_selene_pre_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_lady_selene_pre_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/boss_lady_selene_pre_02_lady_selene.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_lady_selene_pre_02_lady_selene)"
+  },
+  {
+   "path": "public/audio/voices/boss_lady_selene_pre_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_lady_selene_pre_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/boss_matriarch_voss_pre_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_matriarch_voss_pre_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/boss_matriarch_voss_pre_02_matriarch_voss.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_matriarch_voss_pre_02_matriarch_voss)"
+  },
+  {
+   "path": "public/audio/voices/boss_matriarch_voss_pre_03_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (boss_matriarch_voss_pre_03_hero)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_alkali.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (map__act_ii_into_the_redmarsh__npc_alkali)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_cistern_guard.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (map__act_ii_into_the_redmarsh__npc_cistern_guard)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (map__act_ii_into_the_redmarsh__npc_hale)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_tomas.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (map__act_ii_into_the_redmarsh__npc_tomas)"
+  },
+  {
+   "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_wardstone.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (map__act_ii_into_the_redmarsh__npc_wardstone)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m12_redmarsh_border_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m12_redmarsh_border_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m12_redmarsh_border_intro_02_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m12_redmarsh_border_intro_02_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m12_redmarsh_border_intro_03_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m12_redmarsh_border_intro_03_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m12_redmarsh_border_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m12_redmarsh_border_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m12_redmarsh_border_intro_05_field_alkali_drover.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m12_redmarsh_border_intro_05_field_alkali_drover)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m12_redmarsh_border_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m12_redmarsh_border_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m13_twin_passes_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m13_twin_passes_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m13_twin_passes_intro_02_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m13_twin_passes_intro_02_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m13_twin_passes_intro_03_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m13_twin_passes_intro_03_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m13_twin_passes_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m13_twin_passes_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m13_twin_passes_intro_05_npc_zahra_scholar.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m13_twin_passes_intro_05_npc_zahra_scholar)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m13_twin_passes_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m13_twin_passes_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m14_scattered_scouts_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m14_scattered_scouts_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m14_scattered_scouts_intro_02_field_ash_scout.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m14_scattered_scouts_intro_02_field_ash_scout)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m14_scattered_scouts_intro_03_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m14_scattered_scouts_intro_03_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m14_scattered_scouts_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m14_scattered_scouts_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m14_scattered_scouts_intro_05_npc_tull_water_seller.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m14_scattered_scouts_intro_05_npc_tull_water_seller)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m14_scattered_scouts_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m14_scattered_scouts_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m15_outpost_palisade_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m15_outpost_palisade_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m15_outpost_palisade_intro_02_field_cistern_guard.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m15_outpost_palisade_intro_02_field_cistern_guard)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m15_outpost_palisade_intro_03_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m15_outpost_palisade_intro_03_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m15_outpost_palisade_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m15_outpost_palisade_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m15_outpost_palisade_intro_05_npc_sera_healer.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m15_outpost_palisade_intro_05_npc_sera_healer)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m15_outpost_palisade_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m15_outpost_palisade_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m16_wardstone_rupture_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m16_wardstone_rupture_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m16_wardstone_rupture_intro_02_npc_zahra_scholar.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m16_wardstone_rupture_intro_02_npc_zahra_scholar)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m16_wardstone_rupture_intro_03_npc_marta_alchemist.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m16_wardstone_rupture_intro_03_npc_marta_alchemist)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m16_wardstone_rupture_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m16_wardstone_rupture_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m16_wardstone_rupture_intro_05_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m16_wardstone_rupture_intro_05_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m16_wardstone_rupture_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m16_wardstone_rupture_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m17_mire_convoy_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m17_mire_convoy_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m17_mire_convoy_intro_02_npc_tull_water_seller.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m17_mire_convoy_intro_02_npc_tull_water_seller)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m17_mire_convoy_intro_03_field_alkali_drover.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m17_mire_convoy_intro_03_field_alkali_drover)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m17_mire_convoy_intro_04_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m17_mire_convoy_intro_04_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m17_mire_convoy_intro_05_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m17_mire_convoy_intro_05_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m17_mire_convoy_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m17_mire_convoy_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m20_deep_quarry_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m20_deep_quarry_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m20_deep_quarry_intro_02_field_miner_tomas.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m20_deep_quarry_intro_02_field_miner_tomas)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m20_deep_quarry_intro_03_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m20_deep_quarry_intro_03_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m20_deep_quarry_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m20_deep_quarry_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m20_deep_quarry_intro_05_field_miner_tomas.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m20_deep_quarry_intro_05_field_miner_tomas)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m20_deep_quarry_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m20_deep_quarry_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m21_lean_garrison_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m21_lean_garrison_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m21_lean_garrison_intro_02_field_cistern_guard.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m21_lean_garrison_intro_02_field_cistern_guard)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m21_lean_garrison_intro_03_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m21_lean_garrison_intro_03_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m21_lean_garrison_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m21_lean_garrison_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m21_lean_garrison_intro_05_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m21_lean_garrison_intro_05_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m21_lean_garrison_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m21_lean_garrison_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m22_fleeing_column_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m22_fleeing_column_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m22_fleeing_column_intro_02_field_ash_scout.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m22_fleeing_column_intro_02_field_ash_scout)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m22_fleeing_column_intro_03_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m22_fleeing_column_intro_03_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m22_fleeing_column_intro_04_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m22_fleeing_column_intro_04_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m22_fleeing_column_intro_05_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m22_fleeing_column_intro_05_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m22_fleeing_column_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m22_fleeing_column_intro_06_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m23_fork_of_spears_intro_01_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m23_fork_of_spears_intro_01_narrator)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m23_fork_of_spears_intro_02_field_warden_hale.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m23_fork_of_spears_intro_02_field_warden_hale)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m23_fork_of_spears_intro_03_field_miner_tomas.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m23_fork_of_spears_intro_03_field_miner_tomas)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m23_fork_of_spears_intro_04_npc_bram_quartermaster.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m23_fork_of_spears_intro_04_npc_bram_quartermaster)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m23_fork_of_spears_intro_05_hero.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m23_fork_of_spears_intro_05_hero)"
+  },
+  {
+   "path": "public/audio/voices/mcs_m23_fork_of_spears_intro_06_narrator.m4a",
+   "license": "own",
+   "source": "tools/generate-all-voices.py",
+   "note": "Neural voice line (mcs_m23_fork_of_spears_intro_06_narrator)"
   }
  ],
  "townart/portrait-necromancer.png": {
