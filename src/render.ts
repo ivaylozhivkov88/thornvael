@@ -82,6 +82,9 @@ import {
   renderTownArchitecture,
   renderUnitIndicators,
 } from './render/world-overlays';
+import { isRedditProbeEnabled } from './probe-flags';
+import { ProbeUnitCompositor, createProbeUnitCompositor } from './probe-unit-composite';
+import { installRedditProbeRenderStats, type ProbeStatsRecorder } from './probe-render-stats';
 
 export { MAX_ZOOM, MIN_ZOOM, type RenderBossTelegraph };
 
@@ -384,6 +387,9 @@ export class Renderer {
   private lastCastSid = -1;
   private contextLost = false;
   private contextTarget: EventTarget | null = null;
+  /** ?probe=reddit-palette only: baked unit sprites + render counters (undefined when off). */
+  private probeComposite?: ProbeUnitCompositor;
+  private probeStats?: ProbeStatsRecorder;
   private fallbackUnitTex?: Texture;
   // Reused per-frame outputs for the camera shake chain (A-12): the getters
   // allocate a fresh object each call and run on every rendered frame.
@@ -498,6 +504,8 @@ export class Renderer {
 
   destroy(): void {
     this.attachContextListeners(null, true);
+    this.probeComposite?.clear();
+    this.probeComposite = undefined;
     for (const s of this.sprites) {
       this.world.removeChild(s);
       s.destroy({ children: true });
@@ -927,6 +935,10 @@ export class Renderer {
     });
     this.attachContextListeners(this.app.canvas ?? this.canvas, true);
     this.app.ticker.stop(); // main.ts drives frames
+    if (isRedditProbeEnabled()) {
+      this.probeComposite = createProbeUnitCompositor(this.app.renderer, true) ?? undefined;
+      this.probeStats = installRedditProbeRenderStats(this.app, true) ?? undefined;
+    }
     const terrainArt = await loadTerrainArt();
     const scenery = prepareScenery(this.map);
     const chunkCache = this.ensureChunkCache();
@@ -1766,6 +1778,7 @@ export class Renderer {
 
   draw(sim: Sim, px: Int32Array, py: Int32Array, alpha: number, v: View): void {
     if (this.contextLost) return;
+    this.probeStats?.beginFrame();
     this.artPreview?.draw(sim.tick);
     const now = performance.now();
     const dtMs = this.lastDrawNow > 0 ? Math.min(100, now - this.lastDrawNow) : 16;
@@ -1883,6 +1896,7 @@ export class Renderer {
       this.prevUnitValid = nextValid;
     }
     this.heroGearGraphics.clear();
+    this.probeComposite?.begin(sim);
 
     const newSimTick = sim.tick !== this.lastSpawnTick;
     this.lastSpawnTick = sim.tick;
@@ -2074,6 +2088,8 @@ export class Renderer {
           }
         }
 
+        this.probeComposite?.sync(i, s, isHero);
+
         if (newSimTick && !dead && this.pose.clip === 'attack' && this.pose.frame >= 1 && this.pose.frame <= 3 && (sim.tick & 1) === 0 && this.swingTrails.length < 48) {
           const swingCol = isHero ? 0x93c5fd : 0xf87171;
           const swingRadius = (isHero ? 22 : 16) * s.scale.x;
@@ -2200,6 +2216,7 @@ export class Renderer {
         }
       }
     }
+    this.probeStats?.endFrame();
   }
 
   private ensureFxState(): void {
