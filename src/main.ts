@@ -275,6 +275,7 @@ import {
 } from "./gamepad";
 import { VirtualStick } from "./virtualstick";
 import { getHubEvolutionStage } from "./data/hub-evolution";
+import { installRedditProbe } from "./probe-reddit-boot";
 import "./style.css";
 import "./ui/squad-bar.css";
 
@@ -296,6 +297,7 @@ applyUxSettings(loadUxSettings());
 attachBlurMuteListeners();
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
+installRedditProbe(); // ?probe=reddit-palette only; a no-op on every shipped URL
 const nav = navigator as Navigator & { standalone?: boolean };
 let persisted: boolean | string = "?";
 let earlyInstallPrompt: InstallPrompt | null = null;
