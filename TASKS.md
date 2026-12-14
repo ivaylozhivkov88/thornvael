@@ -114,7 +114,7 @@
 - Skeleton/golem sliced спрайтовете са копирани в gemini-delivery/sprites/ на 12.12 (96 файла). Интеграция: T-025.
 - Проверка: typecheck 0, vitest 255 файла / 2078 теста, check:atlases 0.
 
-**T-024 · DeepSeek · Render pass за магиите** · КОД ВЛЯЗЪЛ 12.12.2026 (`1952f33`, lint поправка `47e3154`, CI #447 зелен); чака визуален smoke доклад със скрийншот, за да се затвори
+**T-024 · DeepSeek · Render pass за магиите** · ГОТОВО 15.12.2026 (`1952f33` + `47e3154`; визуален smoke на нов build 15.12 — Fire Bolt, Frost Bolt и Healing се виждат в бой със скрийншоти, `docs/T-024-SPELL-VFX-SMOKE.md`, снимки в `D:\downloads\t024-smoke\`; console 0, HTTP 0; tsc/vitest 259 файла/2103 passed/check:atlases 0; магиите са зад `quality > 0`) 
 - Решение: Ивайло каза „да“ на 12.12.2026 за магиите, а после и за телеграфите (T-016 одобрена същия ден).
 - Вход: атласите от T-006 (`public/vfx/spells`, `public/vfx/static`), заредени чрез `src/sprites/extra-atlases.ts`.
 - Изход: магиите се рисуват в бой с additive смесване, кадрите се сменят по анимацията; статичните аури се показват на мястото на ефекта.
