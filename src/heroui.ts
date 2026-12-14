@@ -1010,6 +1010,14 @@ export class HeroUi {
 
     this.head.replaceChildren();
     const title = el('h2', 'sheet-title', 'Inventory & Equipment');
+    // T-047: the head is a flex row, so the shared `.sheet-title` rule squeezed the
+    // heading to ~206px and cut it with an ellipsis ("Inventory & Equipm..."). The
+    // inventory title keeps its intrinsic width and wraps instead of truncating.
+    title.style.whiteSpace = 'normal';
+    title.style.overflow = 'visible';
+    title.style.textOverflow = 'clip';
+    title.style.flex = '0 1 auto';
+    title.style.minWidth = '0';
     const gold = this.ctx.sim().cb?.gold?.[0] ?? 0;
     const goldSpan = el('span', 'hero-gold-badge', `💰 ${gold} Gold`);
     const sp = el('span', 'spacer');
