@@ -7037,6 +7037,17 @@ body:has(#shell .sh-modal, #codex-modal:not([hidden])) #sh-music-btn {
   text-overflow: ellipsis;
 }
 
+/* T-047b: the arrow is centred on a JS-clamped point that keeps only 110px of
+   side margin, while the pill itself can be 240px wide — on a 390px phone it hung
+   10px past the right edge. On phone-width screens the pill is centred in the
+   viewport instead; the arrow still rotates to show the bearing. */
+@media (max-width: 640px) {
+  #quest-compass {
+    left: 50% !important;
+    max-width: calc(100vw - 24px);
+  }
+}
+
 /* Short phone landscape: the stick keeps its thumb size (Wild Rift) and now sits in
    the bottom-left corner, where the corner globes and portrait used to be. */
 @media (max-height: 500px) and (orientation: landscape) {
