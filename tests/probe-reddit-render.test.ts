@@ -7,6 +7,7 @@ import {
   RenderStatsWindow,
 } from '../src/probe-render-stats';
 import {
+  compositeDiagnostics,
   compositeSignature,
   createProbeUnitCompositor,
   UnitCompositeTracker,
@@ -90,6 +91,8 @@ describe('reddit probe RenderTexture compositing', () => {
     expect(createProbeUnitCompositor(null, true)).toBeNull();
     expect(createProbeUnitCompositor({ resolution: 1 }, true)).toBeNull();
     expect(renderCalls).toBe(0);
+    // no compositor means no diagnostics entry point either
+    expect(compositeDiagnostics()).toBeNull();
   });
 
   it('builds a signature that changes with equipment tint and frame', () => {

@@ -12,6 +12,7 @@ import { enemyTint, enemyTintMatrix } from './enemy-palette';
 import { clampMercenaryCount, describeSlots, mercenarySlotLimit } from './mercenary-slots';
 import { isRedditProbeEnabled } from './probe-flags';
 import { probeRenderStats, type RenderStatsSnapshot } from './probe-render-stats';
+import { compositeDiagnostics } from './probe-unit-composite';
 
 /** Enemies the ford and the fen actually spawn; the first one grades the scene. */
 const SAMPLE_ENEMIES = ['briar-hound', 'thorn-boar', 'fallen-shaman', 'flintback', 'mire-wisp', 'ruin-mite'] as const;
@@ -28,6 +29,8 @@ export interface RedditProbeState {
   readonly enemies: { id: string; faction: string; cssFilter: string; matrix: number[] }[];
   /** Last-300-frame renderer counters (step 2a); zeroes until the renderer arms them. */
   stats(): RenderStatsSnapshot;
+  /** Baked-unit RenderTexture diagnostics (step 2a), null until the renderer arms them. */
+  composite(): { slots: number; builds: number } | null;
 }
 
 function card(doc: Document): HTMLElement {
@@ -93,6 +96,7 @@ export function installRedditProbe(doc: Document = document): RedditProbeState |
       return { id, faction: tint.faction, cssFilter: tint.cssFilter, matrix: enemyTintMatrix(tint) };
     }),
     stats: () => probeRenderStats(),
+    composite: () => compositeDiagnostics(),
   };
   if (doc.defaultView) (doc.defaultView as Window & { __redditProbe?: RedditProbeState }).__redditProbe = state;
   return state;

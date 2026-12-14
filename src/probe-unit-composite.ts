@@ -118,6 +118,7 @@ export class ProbeUnitCompositor {
       this.temp.addChild(l);
     }
     this.temp.visible = true;
+    activeCompositor = this;
   }
 
   /** Once per drawn frame: resolve which slots are party mercenaries. */
@@ -217,7 +218,19 @@ export class ProbeUnitCompositor {
     for (const entry of this.entries.values()) this.disposeEntry(entry);
     this.entries.clear();
     this.tracker.clear();
+    if (activeCompositor === this) activeCompositor = null;
   }
+}
+
+let activeCompositor: ProbeUnitCompositor | null = null;
+
+/**
+ * Probe diagnostics for the baked-unit path: how many slots hold a RenderTexture
+ * and how many bakes happened so far. Null when the probe is off.
+ */
+export function compositeDiagnostics(): { slots: number; builds: number } | null {
+  if (!activeCompositor) return null;
+  return { slots: activeCompositor.activeSlots, builds: activeCompositor.buildCount };
 }
 
 /**
