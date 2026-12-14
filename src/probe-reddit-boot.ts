@@ -3,16 +3,18 @@
  * no game module is imported by, or imports, the experiment.
  *
  * With the probe off this file does nothing at all: no DOM writes, no globals,
- * no filters. With `?probe=reddit-palette` it grades the scene canvas with the
- * enemy palette (a preview of the tint math on live art) and shows a small,
- * pointer-transparent card with the per-faction tints and the clamped mercenary
- * slots. Everything is additive and reversible; deleting the script tag undoes it.
+ * no filters. With `?probe=reddit-palette` the renderer tints only the world
+ * sprites (hero / mercenaries / enemies by faction; step 3b) and this file shows
+ * a small, pointer-transparent card with the per-faction swatches and the clamped
+ * mercenary slots. No CSS filter is ever put on `#game` or any HUD element.
+ * Everything is additive and reversible.
  */
 import { enemyTint, enemyTintMatrix } from './enemy-palette';
 import { clampMercenaryCount, describeSlots, mercenarySlotLimit } from './mercenary-slots';
 import { isRedditProbeEnabled } from './probe-flags';
 import { probeRenderStats, type RenderStatsSnapshot } from './probe-render-stats';
 import { compositeDiagnostics } from './probe-unit-composite';
+import { worldTintDiagnostics, type WorldTintApplied } from './probe-world-tint';
 
 /** Enemies the ford and the fen actually spawn; the first one grades the scene. */
 const SAMPLE_ENEMIES = ['briar-hound', 'thorn-boar', 'fallen-shaman', 'flintback', 'mire-wisp', 'ruin-mite'] as const;
@@ -24,13 +26,17 @@ const NEUTRAL_SWATCH = '#c8a06a';
 
 export interface RedditProbeState {
   readonly enabled: true;
+  /** Always `none`: step 3b removed the global CSS filter; tint lives on world sprites only. */
   readonly sceneFilter: string;
+  readonly worldTint: true;
   readonly mercenaries: { limit: number; requested: number; allowed: number; label: string };
-  readonly enemies: { id: string; faction: string; cssFilter: string; matrix: number[] }[];
+  readonly enemies: { id: string; faction: string; cssFilter: string; tint: number; matrix: number[] }[];
   /** Last-300-frame renderer counters (step 2a); zeroes until the renderer arms them. */
   stats(): RenderStatsSnapshot;
   /** Baked-unit RenderTexture diagnostics (step 2a), null until the renderer arms them. */
   composite(): { slots: number; builds: number } | null;
+  /** World-sprite tints applied by the renderer on the last frame (step 3b); null before the first frame. */
+  tints(): WorldTintApplied[] | null;
 }
 
 function card(doc: Document): HTMLElement {
@@ -64,9 +70,8 @@ export function installRedditProbe(doc: Document = document): RedditProbeState |
   const existing = doc.getElementById('reddit-probe-card');
   if (existing) return (doc.defaultView as (Window & { __redditProbe?: RedditProbeState }) | null)?.__redditProbe ?? null;
 
-  const scene = enemyTint(SAMPLE_ENEMIES[0], true);
-  const canvas = doc.getElementById('game');
-  if (typeof HTMLCanvasElement !== 'undefined' && canvas instanceof HTMLCanvasElement) canvas.style.filter = scene.cssFilter;
+  // Step 3b: no global CSS filter on #game; the renderer tints world sprites only.
+  const sceneFilter = 'none';
 
   const limit = mercenarySlotLimit(true);
   const allowed = clampMercenaryCount(DEMO_ROSTER.length, true);
@@ -77,7 +82,7 @@ export function installRedditProbe(doc: Document = document): RedditProbeState |
   title.textContent = 'Reddit probe: enemy palette + mercenary slots';
   title.style.cssText = 'font-weight:600;margin-bottom:4px;color:#f0d9a8';
   const sceneLine = doc.createElement('div');
-  sceneLine.textContent = `scene filter: ${scene.cssFilter}`;
+  sceneLine.textContent = `world sprite tint: on (hero/merc/enemy) · CSS #game filter: none`;
   sceneLine.style.cssText = 'margin-bottom:4px;opacity:.85';
   const mercLine = doc.createElement('div');
   mercLine.id = 'reddit-probe-mercs';
@@ -89,14 +94,16 @@ export function installRedditProbe(doc: Document = document): RedditProbeState |
   doc.documentElement.dataset.redditProbe = 'on';
   const state: RedditProbeState = {
     enabled: true,
-    sceneFilter: scene.cssFilter,
+    sceneFilter,
+    worldTint: true,
     mercenaries: { limit, requested: DEMO_ROSTER.length, allowed, label: slots.label },
     enemies: SAMPLE_ENEMIES.map((id) => {
       const tint = enemyTint(id, true);
-      return { id, faction: tint.faction, cssFilter: tint.cssFilter, matrix: enemyTintMatrix(tint) };
+      return { id, faction: tint.faction, cssFilter: tint.cssFilter, tint: tint.tint, matrix: enemyTintMatrix(tint) };
     }),
     stats: () => probeRenderStats(),
     composite: () => compositeDiagnostics(),
+    tints: () => worldTintDiagnostics(),
   };
   if (doc.defaultView) (doc.defaultView as Window & { __redditProbe?: RedditProbeState }).__redditProbe = state;
   return state;

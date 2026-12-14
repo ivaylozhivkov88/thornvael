@@ -4,6 +4,7 @@ import { animationFrame, palette, sheetDirection, splitMask } from './palette';
 import type { AnimationPose } from './combat-animation';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
 import { HelmetSprite, type HelmetForm } from './helmets';
+import { multiplyTint } from '../enemy-palette';
 
 export const UNIT_ART = ['hero', 'hero-warrior', 'hero-warrior-mixamo', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
   'briar-hound', 'thorn-boar', 'flintback', 'mire-wisp', 'cinder-shaman', 'quill-fiend', 'necromancer'] as const;
@@ -530,6 +531,8 @@ export class UnitSprite extends Container {
     isHero = false,
     weaponType: HeroWeaponVisual = 'sword',
     armourItemTint = 0,
+    /** ?probe=reddit-palette only: world tint multiplier; 0xffffff is the shipped look. */
+    probeTint = 0xffffff,
   ): void {
     this.weaponType = weaponType;
     this.armorTier = armour;
@@ -567,25 +570,25 @@ export class UnitSprite extends Container {
     }
 
     const effectiveTint = this.bossDef && statusTint === 0 ? this.bossDef.auraTint : statusTint;
-    const pk = `${team}:${armour}:${level}:${stone}:${effectiveTint}:${isHeroUnit}:${weaponType}:${armourItemTint}`;
+    const pk = `${team}:${armour}:${level}:${stone}:${effectiveTint}:${isHeroUnit}:${weaponType}:${armourItemTint}:${probeTint}`;
     if (pk !== this.paletteKey) {
       if (stone) {
-        this.layers.forEach((l) => { l.tint = 0x8a8a8a; });
+        this.layers.forEach((l) => { l.tint = multiplyTint(0x8a8a8a, probeTint); });
       } else if (effectiveTint > 0) {
-        this.layers.forEach((l) => { l.tint = effectiveTint; });
+        this.layers.forEach((l) => { l.tint = multiplyTint(effectiveTint, probeTint); });
       } else if (isHeroUnit && team === 0) {
         // Heroic dark fantasy materials:
         // layer 0: base full-RGB (preserves authentic skin tones on face/beard, dark leather boots/gloves, weapon hilts, shadows)
-        this.layers[0].tint = 0xffffff;
+        this.layers[0].tint = multiplyTint(0xffffff, probeTint);
         // layer 1: deep heraldic midnight navy mantle & crest
-        this.layers[1].tint = 0x1e40af;
+        this.layers[1].tint = multiplyTint(0x1e40af, probeTint);
         // layer 2: the worn item's stable colour, or the tier tint when nothing is equipped
-        this.layers[2].tint = armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armour))] ?? 0x71797e);
+        this.layers[2].tint = multiplyTint(armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armour))] ?? 0x71797e), probeTint);
         // layer 3: antique burnished gold accents, lion crest & pommel
-        this.layers[3].tint = weaponType === 'staff' ? 0x67e8f9 : weaponType === 'bow' ? 0xa3e635 : 0xf59e0b;
+        this.layers[3].tint = multiplyTint(weaponType === 'staff' ? 0x67e8f9 : weaponType === 'bow' ? 0xa3e635 : 0xf59e0b, probeTint);
       } else {
         palette(team, armour, level).forEach((tint, i) => {
-          this.layers[i].tint = tint;
+          this.layers[i].tint = multiplyTint(tint, probeTint);
         });
       }
       this.paletteKey = pk;
@@ -593,7 +596,7 @@ export class UnitSprite extends Container {
 
     if (this.helmetSprite && this.helmetForm) {
       const helmetTint = stone ? 0x8a8a8a : effectiveTint > 0 ? effectiveTint : (this.helmetTint || 0xffffff);
-      this.helmetSprite.update(this.resolvedClip, dir, n, helmetTint);
+      this.helmetSprite.update(this.resolvedClip, dir, n, multiplyTint(helmetTint, probeTint));
     }
   }
 

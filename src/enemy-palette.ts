@@ -26,6 +26,8 @@ export interface EnemyTint {
   readonly cssFilter: string;
   /** Representative 0xRRGGBB colour, for probe swatches only. */
   readonly swatch: number;
+  /** 0xRRGGBB multiply tint for a Pixi `sprite.tint` / layer tint; white = untouched (step 3b). */
+  readonly tint: number;
 }
 
 /** The exact look the game ships today: no tint at all. */
@@ -36,6 +38,7 @@ export const BASELINE_ENEMY_TINT: EnemyTint = Object.freeze({
   brightness: 1,
   cssFilter: 'none',
   swatch: 0xffffff,
+  tint: 0xffffff,
 });
 
 /** 4x5 identity colour matrix (Pixi `ColorMatrixFilter` order, row-major). */
@@ -51,17 +54,28 @@ interface FactionLook {
   readonly saturate: number;
   readonly brightness: number;
   readonly swatch: number;
+  readonly tint: number;
 }
 
 /** Probe palette. Deliberately readable at a glance: each faction reads as one colour family. */
 const FACTION_LOOKS: Record<Exclude<EnemyFaction, 'unknown'>, FactionLook> = {
-  beast: { hue: 18, saturate: 1.35, brightness: 0.92, swatch: 0x9c7a3c },
-  human: { hue: -12, saturate: 1.12, brightness: 1.04, swatch: 0x8f5c4a },
-  undead: { hue: 46, saturate: 0.72, brightness: 1.08, swatch: 0x7fa3a8 },
-  construct: { hue: -28, saturate: 0.85, brightness: 1.12, swatch: 0x9aa2ad },
-  elemental: { hue: 128, saturate: 1.45, brightness: 1.02, swatch: 0xd06a2a },
-  swarm: { hue: 78, saturate: 1.25, brightness: 0.96, swatch: 0x8fae4a },
+  beast: { hue: 18, saturate: 1.35, brightness: 0.92, swatch: 0x9c7a3c, tint: 0xffd2a6 },
+  human: { hue: -12, saturate: 1.12, brightness: 1.04, swatch: 0x8f5c4a, tint: 0xffc4b4 },
+  undead: { hue: 46, saturate: 0.72, brightness: 1.08, swatch: 0x7fa3a8, tint: 0xb8e6e0 },
+  construct: { hue: -28, saturate: 0.85, brightness: 1.12, swatch: 0x9aa2ad, tint: 0xc8d4e6 },
+  elemental: { hue: 128, saturate: 1.45, brightness: 1.02, swatch: 0xd06a2a, tint: 0xffb070 },
+  swarm: { hue: 78, saturate: 1.25, brightness: 0.96, swatch: 0x8fae4a, tint: 0xd6f08a },
 };
+
+/** Channel-wise 0xRRGGBB multiply, the same math Pixi applies for `sprite.tint`. White is a no-op. */
+export function multiplyTint(base: number, tint: number): number {
+  if (tint === 0xffffff) return base & 0xffffff;
+  if (base === 0xffffff) return tint & 0xffffff;
+  const r = Math.round((((base >> 16) & 255) * ((tint >> 16) & 255)) / 255);
+  const g = Math.round((((base >> 8) & 255) * ((tint >> 8) & 255)) / 255);
+  const b = Math.round(((base & 255) * (tint & 255)) / 255);
+  return (r << 16) | (g << 8) | b;
+}
 
 /** Authored enemy ids that already exist in the renderer's look table. */
 const ID_FACTIONS: Record<string, Exclude<EnemyFaction, 'unknown'>> = {
@@ -169,7 +183,13 @@ export function enemyTintForFaction(faction: EnemyFaction, probeEnabled = false)
     brightness: look.brightness,
     cssFilter: cssFilterOf(look),
     swatch: look.swatch,
+    tint: look.tint,
   };
+}
+
+/** Multiply tint colour for an authored enemy id. Off = white (no visible change). */
+export function enemyTintColor(id: string | null | undefined, probeEnabled = false): number {
+  return enemyTint(id, probeEnabled).tint;
 }
 
 /** Tint for an authored enemy id. Off = the shipped look, byte for byte. */

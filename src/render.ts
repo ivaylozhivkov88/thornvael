@@ -85,6 +85,8 @@ import {
 import { isRedditProbeEnabled } from './probe-flags';
 import { ProbeUnitCompositor, createProbeUnitCompositor } from './probe-unit-composite';
 import { installRedditProbeRenderStats, type ProbeStatsRecorder } from './probe-render-stats';
+import { ProbeWorldTint, createProbeWorldTint } from './probe-world-tint';
+import { multiplyTint } from './enemy-palette';
 
 export { MAX_ZOOM, MIN_ZOOM, type RenderBossTelegraph };
 
@@ -390,6 +392,8 @@ export class Renderer {
   /** ?probe=reddit-palette only: baked unit sprites + render counters (undefined when off). */
   private probeComposite?: ProbeUnitCompositor;
   private probeStats?: ProbeStatsRecorder;
+  /** ?probe=reddit-palette only: hero / merc / enemy sprite tint multipliers (undefined when off). */
+  private probeWorldTint?: ProbeWorldTint;
   private fallbackUnitTex?: Texture;
   // Reused per-frame outputs for the camera shake chain (A-12): the getters
   // allocate a fresh object each call and run on every rendered frame.
@@ -506,6 +510,8 @@ export class Renderer {
     this.attachContextListeners(null, true);
     this.probeComposite?.clear();
     this.probeComposite = undefined;
+    this.probeWorldTint?.dispose();
+    this.probeWorldTint = undefined;
     for (const s of this.sprites) {
       this.world.removeChild(s);
       s.destroy({ children: true });
@@ -805,6 +811,10 @@ export class Renderer {
       s.layers[2].tint = equipmentArmourTint(armorDef, tier)
         ?? (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, tier))] ?? 0x71797e);
     }
+    if (this.probeWorldTint && s instanceof Sprite) {
+      const tint = this.probeWorldTint.tintFor(sim, i, kind === Kind.Hero, sim.cb.family[i] || undefined);
+      if (tint !== null) s.tint = multiplyTint(s.tint as number, tint);
+    }
     return { sprite: s, baseTint: s.tint as number };
   }
 
@@ -938,6 +948,7 @@ export class Renderer {
     if (isRedditProbeEnabled()) {
       this.probeComposite = createProbeUnitCompositor(this.app.renderer, true) ?? undefined;
       this.probeStats = installRedditProbeRenderStats(this.app, true) ?? undefined;
+      this.probeWorldTint = createProbeWorldTint(true) ?? undefined;
     }
     const terrainArt = await loadTerrainArt();
     const scenery = prepareScenery(this.map);
@@ -1897,6 +1908,7 @@ export class Renderer {
     }
     this.heroGearGraphics.clear();
     this.probeComposite?.begin(sim);
+    this.probeWorldTint?.begin(sim);
 
     const newSimTick = sim.tick !== this.lastSpawnTick;
     this.lastSpawnTick = sim.tick;
@@ -2068,22 +2080,25 @@ export class Renderer {
         const armourTint = armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armorTier))] ?? 0x71797e);
         this.animation?.sample(sim, i, this.pose);
         const stone = !!(mask & (1 << St.Stone));
+        const probeTint = !dead && !stone && effectiveStatusTint === 0 && this.probeWorldTint
+          ? this.probeWorldTint.tintFor(sim, i, isHero, s.atlas.unit) ?? 0xffffff
+          : 0xffffff;
         s.setHelmet(helmetForm, helmetTint);
-        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint);
+        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint, probeTint);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;
-          if (ch[0]) ch[0].tint = 0xffffff;
+          if (ch[0]) ch[0].tint = probeTint;
           if (isHero && sim.team[i] === 0) {
-            ch[1].tint = 0x2563eb;
-            ch[2].tint = armourTint;
-            ch[3].tint = weaponVisual === 'staff' ? 0x70d8ff : weaponVisual === 'bow' ? 0x9be368 : 0xffd23d;
+            ch[1].tint = multiplyTint(0x2563eb, probeTint);
+            ch[2].tint = multiplyTint(armourTint, probeTint);
+            ch[3].tint = multiplyTint(weaponVisual === 'staff' ? 0x70d8ff : weaponVisual === 'bow' ? 0x9be368 : 0xffd23d, probeTint);
           } else {
             const famId = cb.family[i];
             const famVis = famId ? FAMILY_VISUALS[famId] : undefined;
             if (famVis && ch.length >= 4) {
-              ch[1].tint = famVis.tints[0];
-              ch[2].tint = famVis.tints[1];
-              ch[3].tint = famVis.tints[2];
+              ch[1].tint = multiplyTint(famVis.tints[0], probeTint);
+              ch[2].tint = multiplyTint(famVis.tints[1], probeTint);
+              ch[3].tint = multiplyTint(famVis.tints[2], probeTint);
             }
           }
         }
