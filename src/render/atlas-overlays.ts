@@ -3,6 +3,7 @@ import { PropKind, TILE, type GameMap } from '../map';
 import type { AdventureObjectDef, WaypointDef } from '../mapdoc';
 import type { ExtraAtlases, PackedAtlas } from '../sprites/extra-atlases';
 import { bossSpriteDef, UnitSprite, type UnitAtlas } from '../sprites/units';
+import { bossTelegraphArt, explicitTelegraphPlacement } from '../sprites/boss-telegraphs';
 import { TownFolkPool } from './town-folk';
 import { FP, type Sim } from '../sim/sim';
 import { St } from '../sim/spelldata';
@@ -77,6 +78,18 @@ export function resolveTownNpcKey(roleOrName: string): 'smith' | 'innkeeper' | '
   return 'villager';
 }
 
+interface SpritePlacement {
+  scaleX?: number;
+  scaleY?: number;
+  alpha?: number;
+  tint?: number;
+  rotation?: number;
+  anchorX?: number;
+  anchorY?: number;
+  /** Additive blending for clean telegraph art (black is transparent under `add`). */
+  add?: boolean;
+}
+
 class SpritePool {
   readonly container = new Container();
   private readonly pool: Sprite[] = [];
@@ -101,18 +114,31 @@ class SpritePool {
     key: string,
     x: number,
     y: number,
-    opts?: {
-      scaleX?: number;
-      scaleY?: number;
-      alpha?: number;
-      tint?: number;
-      rotation?: number;
-      anchorX?: number;
-      anchorY?: number;
-    },
+    opts?: SpritePlacement,
   ): Sprite | null {
     const tex: Texture | undefined = atlas.textures[key];
     if (!tex) return null;
+    const anc = atlas.anchors[key];
+    return this.place(tex, x, y, opts, anc);
+  }
+
+  /** T-016: draw a standalone texture (clean boss telegraph) through the same pooled sprites. */
+  acquireTexture(
+    tex: Texture,
+    x: number,
+    y: number,
+    opts?: SpritePlacement & { anchorX: number; anchorY: number },
+  ): Sprite {
+    return this.place(tex, x, y, opts);
+  }
+
+  private place(
+    tex: Texture,
+    x: number,
+    y: number,
+    opts?: SpritePlacement,
+    fallbackAnchor?: { x: number; y: number },
+  ): Sprite {
     let sp = this.pool[this.used];
     if (!sp) {
       sp = new Sprite(tex);
@@ -122,13 +148,13 @@ class SpritePool {
       sp.texture = tex;
     }
     this.used++;
-    const anc = atlas.anchors[key];
-    sp.anchor.set(opts?.anchorX ?? anc?.x ?? 0.5, opts?.anchorY ?? anc?.y ?? 0.5);
+    sp.anchor.set(opts?.anchorX ?? fallbackAnchor?.x ?? 0.5, opts?.anchorY ?? fallbackAnchor?.y ?? 0.5);
     sp.position.set(x, y);
     sp.scale.set(opts?.scaleX ?? 1, opts?.scaleY ?? opts?.scaleX ?? 1);
     sp.alpha = opts?.alpha ?? 1;
     sp.tint = opts?.tint ?? 0xffffff;
     sp.rotation = opts?.rotation ?? 0;
+    sp.blendMode = opts?.add ? 'add' : 'normal';
     sp.visible = true;
     return sp;
   }
@@ -221,6 +247,21 @@ export class AtlasOverlayPass {
       for (const tg of allTelegraphs) {
         const step = Math.min(3, Math.max(0, Math.floor(tg.chargeRatio * 4)));
         const scale = Math.max(0.25, tg.radiusPx / 58);
+        // T-016: prefer the 16 clean cropped telegraphs from public/boss-telegraphs/;
+        // the placeholder atlas frame is only a fallback until that PNG has loaded.
+        const clean = bossTelegraphArt.get(tg.bossId, tg.shape);
+        if (clean) {
+          this.telegraphPool.acquireTexture(
+            clean.texture,
+            tg.x,
+            tg.y,
+            {
+              ...explicitTelegraphPlacement(tg.shape, clean.size, clean.anchor, tg.radiusPx, tg.angle ?? 0, tg.chargeRatio),
+              add: true,
+            },
+          );
+          continue;
+        }
         if (tg.shape === 'ring') {
           this.telegraphPool.acquire(sheet, `${tg.bossId}/ring`, tg.x, tg.y, { scaleX: scale, scaleY: scale, alpha: 0.9 });
           this.telegraphPool.acquire(sheet, `ring/fill-${step}`, tg.x, tg.y, { scaleX: scale, scaleY: scale, alpha: 0.72 });
@@ -254,10 +295,38 @@ export class AtlasOverlayPass {
         if (!boss) continue;
         const bid = boss.id as TelegraphBossId;
         if (bid === 'morvessa' || bid === 'gorrathul' || bid === 'vesperion' || bid === 'ashkarath') {
+          bossTelegraphArt.preloadBoss(bid);
           if (sim.cb.cd[i] > 0 && sim.cb.cd[i] <= 6) {
             const step = Math.min(3, Math.max(0, Math.floor(((6 - sim.cb.cd[i]) / 6) * 4)));
-            this.telegraphPool.acquire(sheet, `${bid}/glyph`, sprites[i]!.x, sprites[i]!.y, { scaleX: 0.85, scaleY: 0.65, alpha: 0.45 });
-            this.telegraphPool.acquire(sheet, `ring/fill-${step}`, sprites[i]!.x, sprites[i]!.y, { scaleX: 0.72, scaleY: 0.48, alpha: 0.35 });
+            const cleanGlyph = bossTelegraphArt.get(bid, 'glyph');
+            const cleanRing = bossTelegraphArt.get(bid, 'ring');
+            if (cleanGlyph && cleanRing) {
+              const bx = sprites[i]!.x;
+              const by = sprites[i]!.y;
+              const gScale = ((0.85 * 96) * (0.9 + step * 0.06)) / Math.max(cleanGlyph.size.w, cleanGlyph.size.h);
+              this.telegraphPool.acquireTexture(cleanGlyph.texture, bx, by, {
+                scaleX: gScale,
+                scaleY: gScale * 0.72,
+                alpha: 0.42 + step * 0.05,
+                rotation: animate ? ((sim.tick % 240) * 0.004) : 0,
+                anchorX: cleanGlyph.anchor.x,
+                anchorY: cleanGlyph.anchor.y,
+                add: true,
+              });
+              const rScale = ((0.72 * 128) * (0.9 + step * 0.06)) / Math.max(cleanRing.size.w, cleanRing.size.h);
+              this.telegraphPool.acquireTexture(cleanRing.texture, bx, by, {
+                scaleX: rScale,
+                scaleY: rScale * 0.62,
+                alpha: 0.32 + step * 0.04,
+                rotation: animate ? -((sim.tick % 300) * 0.003) : 0,
+                anchorX: cleanRing.anchor.x,
+                anchorY: cleanRing.anchor.y,
+                add: true,
+              });
+            } else {
+              this.telegraphPool.acquire(sheet, `${bid}/glyph`, sprites[i]!.x, sprites[i]!.y, { scaleX: 0.85, scaleY: 0.65, alpha: 0.45 });
+              this.telegraphPool.acquire(sheet, `ring/fill-${step}`, sprites[i]!.x, sprites[i]!.y, { scaleX: 0.72, scaleY: 0.48, alpha: 0.35 });
+            }
           }
         }
       }
