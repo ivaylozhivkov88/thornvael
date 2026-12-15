@@ -18,7 +18,7 @@ for (const name of ['ford', 'market', 'fen', 'ravenwatch', 'sanctum']) {
     await page.goto(`/thornvael/?mission=${name}&hero=warrior,m,medium`);
     await page.waitForFunction(() => window.__game);
     const dialogue = page.locator('#gothic-dialogue');
-    const contBtn = dialogue.locator('.gothic-continue-btn');
+    const contBtn = dialogue.locator('.gothic-continue-btn, .optional-choice-btn').first();
     // The briefing pages ahead of the first tick are authored content and grow
     // with every scene pack, so bound this by time instead of a fixed click count.
     const deadline = Date.now() + 30_000;

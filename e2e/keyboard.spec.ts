@@ -27,7 +27,7 @@ test('typing i in the actual save name leaves Hero closed and the sheet open', a
   await page.goto('/thornvael/?mission=ford&hero=warrior,m,medium');
   await page.waitForFunction(() => (window as unknown as { __game?: KeyboardGame }).__game);
   const dialogue = page.locator('#gothic-dialogue');
-  const contBtn = dialogue.locator('.gothic-continue-btn');
+  const contBtn = dialogue.locator('.gothic-continue-btn, .optional-choice-btn').first();
   for (let i = 0; i < 60; i++) {
     const ticked = await page.evaluate(() => (window as unknown as { __game?: { sim: { tick: number } } }).__game?.sim.tick ?? 0);
     if (ticked >= 8 && !(await dialogue.isVisible().catch(() => false))) break;

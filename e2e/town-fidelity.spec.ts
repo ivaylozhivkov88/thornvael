@@ -37,14 +37,31 @@ async function boot(page: Page): Promise<void> {
     () => (window as unknown as { __game?: TownGame }).__game,
   );
   // The first click only finishes the typewriter line; click until the briefing closes.
-  const begin = page.getByRole("button", { name: /^Begin the mission/ });
-  for (let i = 0; i < 4 && (await begin.isVisible()); i++) await begin.click();
-  const cont = page.getByRole("button", { name: /^Continue \[/ });
+  const begin = page.getByRole("button", { name: /^Begin the mission/ }).first();
+  for (let i = 0; i < 4 && (await begin.isVisible().catch(() => false)); i++) {
+    await begin.click();
+  }
+  const cont = page.getByRole("button", { name: /^Continue \[/ }).first();
   await cont
     .waitFor({ state: "visible", timeout: 10_000 })
     .catch(() => undefined);
-  for (let i = 0; i < 4 && (await cont.isVisible()); i++) await cont.click();
+  for (let i = 0; i < 4 && (await cont.isVisible().catch(() => false)); i++) {
+    await cont.click();
+  }
+  // Optional field-choice modal on the briefing screen.
+  const choice = page.locator("#gothic-dialogue .optional-choice-btn").first();
+  for (let i = 0; i < 2 && (await choice.isVisible().catch(() => false)); i++) {
+    await choice.click();
+  }
   await expect(page.locator("#mission")).toBeHidden();
+  // Post-mission story dialogue (e.g. "Next [Space / Click]") may stay queued.
+  const dialogueBtn = page
+    .locator("#gothic-dialogue .gothic-continue-btn, #gothic-dialogue .optional-choice-btn")
+    .first();
+  for (let i = 0; i < 12 && (await dialogueBtn.isVisible().catch(() => false)); i++) {
+    await dialogueBtn.click({ timeout: 2_000 }).catch(() => undefined);
+  }
+  await expect(page.locator("#gothic-dialogue")).toBeHidden();
 }
 
 test("shop lists the whole stock and pack in scroll boxes, with layered shop art and the tray actions", async ({

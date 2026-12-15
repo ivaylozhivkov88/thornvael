@@ -183,7 +183,7 @@ test.describe('Act 1 Campaign Flow E2E', () => {
         }
         const dlg = document.getElementById('gothic-dialogue');
         for (let clicks = 0; clicks < 4 && dlg && !dlg.hidden; clicks++) {
-          dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn')?.click();
+          dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn, .optional-choice-btn')?.click();
         }
         if (dlg && !dlg.hidden) return false;
         const g = (window as GameWindow).__game;
@@ -236,7 +236,7 @@ test.describe('Act 1 Campaign Flow E2E', () => {
       () => {
         const dlg = document.getElementById('gothic-dialogue');
         for (let clicks = 0; clicks < 4 && dlg && !dlg.hidden; clicks++) {
-          dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn')?.click();
+          dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn, .optional-choice-btn')?.click();
         }
         if (dlg && !dlg.hidden) return false;
         return Boolean(document.querySelector('.btn-victory-primary'));
@@ -257,7 +257,7 @@ test.describe('Act 1 Campaign Flow E2E', () => {
         }
         const dlg = document.getElementById('gothic-dialogue');
         for (let clicks = 0; clicks < 4 && dlg && !dlg.hidden; clicks++) {
-          dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn')?.click();
+          dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn, .optional-choice-btn')?.click();
         }
         if (dlg && !dlg.hidden) return false;
         const g = (window as GameWindow).__game as unknown as
@@ -316,7 +316,7 @@ test.describe('Act 1 Campaign Flow E2E', () => {
         () => {
           const dlg = document.getElementById('gothic-dialogue');
           for (let clicks = 0; clicks < 4 && dlg && !dlg.hidden; clicks++) {
-            dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn')?.click();
+            dlg.querySelector<HTMLButtonElement>('.gothic-continue-btn, .optional-choice-btn')?.click();
           }
           return !dlg || dlg.hidden;
         },

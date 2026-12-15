@@ -81,7 +81,7 @@ async function newCampaign(page: Page, mage: boolean): Promise<CampaignRecord> {
 
 async function finishDialogue(page: Page): Promise<void> {
   const dialogue = page.locator("#gothic-dialogue");
-  const contBtn = dialogue.locator(".gothic-continue-btn");
+  const contBtn = dialogue.locator(".gothic-continue-btn, .optional-choice-btn").first();
   for (let i = 0; i < 16; i++) {
     if (!(await dialogue.isVisible().catch(() => false))) return;
     if (await contBtn.isVisible().catch(() => false)) {
@@ -102,6 +102,7 @@ function withoutQuestAndWaypointState(record: CampaignRecord): CampaignRecord {
   const progress = { ...record.progress };
   delete progress.quests;
   delete progress.waypoints;
+  delete progress.flags;
   return { ...record, progress };
 }
 
@@ -150,7 +151,7 @@ test("actual campaign save capture → New Game B → load A restores A and exit
     i < 6 && (await page.locator("#gothic-dialogue").isVisible());
     i++
   ) {
-    await page.locator("#gothic-dialogue .gothic-continue-btn").click();
+    await page.locator("#gothic-dialogue .gothic-continue-btn, #gothic-dialogue .optional-choice-btn").first().click();
   }
   await expect(page.locator("#gothic-dialogue")).toBeHidden();
   await page.locator("#btn-saves").click();
@@ -176,6 +177,14 @@ test("actual campaign save capture → New Game B → load A restores A and exit
   expect(waypointsOf(captured.state.campaign!)).toEqual(
     expect.arrayContaining(waypointsOf(a)),
   );
+  // The first town visit legitimately adds its arrival flag to the record.
+  const capturedFlags = captured.state.campaign!.progress.flags ?? {};
+  expect(capturedFlags).toMatchObject(a.progress.flags ?? {});
+  expect(
+    Object.keys(capturedFlags).filter(
+      (key) => !(key in (a.progress.flags ?? {})),
+    ),
+  ).toEqual(["town-thornwick-arrival"]);
   expect(withoutQuestAndWaypointState(captured.state.campaign!)).toEqual(
     withoutQuestAndWaypointState(a),
   );

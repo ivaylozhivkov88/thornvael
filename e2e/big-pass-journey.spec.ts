@@ -10,12 +10,24 @@ const helmId = itemData.items.findIndex((i) => i.name === 'Leather Cap');
 async function bootMission(page: Page, url = '/thornvael/?mission=market&hero=warrior,m,medium') {
   await page.goto(url);
   await page.waitForFunction(() => Boolean((window as any).__game?.sim));
-  const begin = page.getByRole('button', { name: /^Begin the mission/ });
+  const begin = page.getByRole('button', { name: /^Begin the mission/ }).first();
   for (let i = 0; i < 4 && (await begin.isVisible().catch(() => false)); i++) await begin.click();
-  const cont = page.getByRole('button', { name: /^Continue \[/ });
+  const cont = page.getByRole('button', { name: /^Continue \[/ }).first();
   await cont.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => undefined);
   for (let i = 0; i < 4 && (await cont.isVisible().catch(() => false)); i++) await cont.click();
+  const choice = page.locator('#gothic-dialogue .optional-choice-btn').first();
+  for (let i = 0; i < 2 && (await choice.isVisible().catch(() => false)); i++) {
+    await choice.click();
+  }
   await expect(page.locator('#mission')).toBeHidden({ timeout: 10_000 });
+  // Post-mission story dialogue (e.g. "Next [Space / Click]") may stay queued.
+  const dialogueBtn = page
+    .locator('#gothic-dialogue .gothic-continue-btn, #gothic-dialogue .optional-choice-btn')
+    .first();
+  for (let i = 0; i < 12 && (await dialogueBtn.isVisible().catch(() => false)); i++) {
+    await dialogueBtn.click({ timeout: 2_000 }).catch(() => undefined);
+  }
+  await expect(page.locator('#gothic-dialogue')).toBeHidden();
 }
 
 test.describe('Thornvael Full E2E Journey (Desktop + Mobile)', () => {

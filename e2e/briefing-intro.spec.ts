@@ -21,6 +21,13 @@ test('Act I start gives control after two modal lines and streams the rest', asy
 
   let modals = 0;
   for (let i = 0; i < 8; i++) {
+    // An optional field choice is a decision modal, not a story page.
+    const choice = dialogue.locator('.optional-choice-btn');
+    if (await choice.first().isVisible().catch(() => false)) {
+      await choice.first().click();
+      await page.waitForTimeout(220);
+      continue;
+    }
     const open = await page.evaluate(
       () => Boolean((window as unknown as { __game: Game }).__game.mission?.isDialogueOpen()),
     );
