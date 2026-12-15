@@ -1223,6 +1223,7 @@
   ],
   "defeat_line": "Baked inside blistering armor and dragged into alkaline mire, your expedition leaves only white bones for the Redmarsh.",
   "optional_choice": null,
+  "ledger_line": "Border stone passed. The basin keeps its debts in salt and pays them in water; the company is entered as a creditor with no collateral but a dead woman's ring.",
   "codex_note": "The Redmarsh is the dried bed of an ancient inland sea whose iron-rich silt stains boots, banners, and wounds a permanent rust crimson."
  },
  "m13-twin-passes": {
@@ -1302,6 +1303,7 @@
   ],
   "defeat_line": "Pinned against blistering granite beneath plunging shafts and rolling boulders, your company breaks in a bloody rout.",
   "optional_choice": null,
+  "ledger_line": "Twin Passes cleared. Two ways up the escarpment, both now tolled in our favour; the raiders' pickets are struck from the roster.",
   "codex_note": "Known locally as the Jawbones, the Twin Passes control the sole caravan route across the Redmarsh escarpment; whoever holds the blinds taxes every drop of water moving north."
  },
  "m14-scattered-scouts": {
@@ -1382,6 +1384,7 @@
    "effect_a": "Gain enemy patrol routes (+10% ambush defense in Act II), but storm exposure drains 15% unit stamina.",
    "effect_b": "Preserve full squad stamina and water rations, but lose the sergeant's reconnaissance notes."
   },
+  "ledger_line": "Three scouting squads recovered from Bracken Basin. The scrub gives up its dead more readily than the desert does.",
   "codex_note": "Bracken Basin is a labyrinth of wind-carved hoodoos and thorny scrub where seasonal dust storms can erase landmarks and swallow entire patrols within minutes."
  },
  "m15-outpost-palisade": {
@@ -1456,6 +1459,7 @@
   ],
   "defeat_line": "Pitch-soaked firepots turn Highgate Watch into a funeral pyre, lighting the night sky for twenty leagues.",
   "optional_choice": null,
+  "ledger_line": "Highgate palisade held through the night. A timber wall and a full watch balance better than a boast in a dispatch.",
   "codex_note": "Haphazardly built from salvaged siege timbers, Highgate Watch anchors the northern rim of the Redmarsh where dry arroyos funnel desert raiders toward the highland passes."
  },
  "m16-wardstone-rupture": {
@@ -1540,6 +1544,7 @@
    "effect_a": "Finish battle with full unit health, but the freed acolyte warns Matriarch Voss (+15% caster armor in m19).",
    "effect_b": "Units suffer 15% arcane burn damage, but Voss's coven remains unaware of your approach."
   },
+  "ledger_line": "Three quartz wardstones broken. Whatever they pinned down beneath the basin is now a question for the next ledger.",
   "codex_note": "Carved from single pillars of primeval quartz, the Plateau Wardstones were raised by forgotten geomancers to anchor rain-clouds and keep the Redmarsh alkali from drifting north."
  },
  "m17-mire-convoy": {
@@ -1624,6 +1629,7 @@
    "effect_a": "Keep +25% post-battle healing for Act II, but lose 20% frontline health fighting off the swarm.",
    "effect_b": "Escape cleanly with zero casualties, but lose medical reserves (-15% healing until m21)."
   },
+  "ledger_line": "The mire convoy reached the depot intact. Bram counted every barrel twice and did not smile.",
   "codex_note": "The Sunken Causeway crosses the lowest salt-pan of the Redmarsh atop sunken timber cribs that shift after every flash flood."
  },
  "m18-granary-raid": {
@@ -1903,6 +1909,7 @@
    "effect_a": "Gain +2 Heavy Pioneer squads for m21–m23, but 15% of weak captives perish on the unguarded road.",
    "effect_b": "All captives reach safety (+150 gold crown reward in Act III), with no extra auxiliaries now."
   },
+  "ledger_line": "Deep Quarry's terraces opened and the miners walked free. The overseers are entered under unclaimed stock.",
   "codex_note": "Sunk four hundred feet into a volcanic fault, the Deep Quarry yields dense black ironstone prized for siege armor and cursed runesmithing alike."
  },
  "m21-lean-garrison": {
@@ -1977,6 +1984,7 @@
   ],
   "defeat_line": "The thin sentinel line buckles at the crossroads, slicing your campaign in half across the open desert.",
   "optional_choice": null,
+  "ledger_line": "The lean garrison held its wall. Short rations and a thin line still balance when the watch stays awake.",
   "codex_note": "Marked by a four-faced milestone carved with imperial distances, Crossroads Redoubt is the sole fortified well-station controlling movement across the central Redmarsh."
  },
  "m22-fleeing-column": {
@@ -1985,6 +1993,10 @@
    {
     "speaker": "narrator",
     "line": "Gale-force wind howls through Spearwind Gorge, whipping red sand off razor-edged limestone fins."
+   },
+   {
+    "speaker": "commander-vorn",
+    "line": "You are late, sellswords! By the time you reach this portcullis Gorrathul will know every blind spot in your advance—assuming any of you can still read a map through your own blood!"
    },
    {
     "speaker": "field-warden-hale",
@@ -2008,6 +2020,11 @@
     "trigger": "first_contact",
     "speaker": "field-warden-hale",
     "line": "Rear guard turning to stall us! Punch through—don't get bogged down in a duel!"
+   },
+   {
+    "trigger": "objective_halfway",
+    "speaker": "commander-vorn",
+    "line": "Ride them down! If they take my saddlebags, every man of you pays the difference in blood!"
    },
    {
     "trigger": "objective_halfway",
@@ -2037,6 +2054,10 @@
   ],
   "victory_epilogue": [
    {
+    "speaker": "commander-vorn",
+    "line": "Twenty paces... and the maps were worth more than my horses. Tell Gorrathul... he paid me in advance."
+   },
+   {
     "speaker": "field-warden-hale",
     "line": "Vorn's dead twenty paces short of the chains—and the map case was still strapped to his ribs."
    },
@@ -2057,6 +2078,7 @@
    "effect_a": "Delay enemy reinforcements by 90 seconds in m23, but the prisoner escapes and warns Act III coastal forts (m25).",
    "effect_b": "Maintain complete operational secrecy for Act III, facing standard reinforcement timing in m23."
   },
+  "ledger_line": "Commander Vorn fell twenty paces short of the portcullis. His battle maps are worth more than his horses—the account takes both.",
   "codex_note": "Carved by millennia of sand-laden gales, Spearwind Gorge acts as a natural wind tunnel leading directly to the fortified approaches of the Fork of Spears."
  },
  "m23-fork-of-spears": {
@@ -2157,6 +2179,7 @@
    "effect_a": "Start Act III (m24) with +1 day head start against Morvessa's fleet, but trigger rockslides (-10% starting morale).",
    "effect_b": "Gain +3 Siege Powder charges for Act III, giving Morvessa's ships time to fortify Oakhaven's harbor."
   },
+  "ledger_line": "Ironheart's culvert is open. The way to the coast lies through the broken gate—the next entry will be written on the other side of the mountain.",
   "codex_note": "Built astride the twin volcanic spires known as the Fork of Spears, Ironheart Bastion commands the sole mountain pass linking the arid Redmarsh interior to the stormy Iron Coast."
  },
  "m24-pledge-at-oakhaven": {

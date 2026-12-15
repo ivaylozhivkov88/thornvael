@@ -46,6 +46,31 @@ describe('T-032 piece 3: Act II quest list without duplicates, ledger journals',
     }
   });
 
+  it('Commander Vorn speaks in m22 and every Act II mission carries a THE LEDGER line', () => {
+    const missions = read<
+      Record<string, { intro_scene: { speaker: string; line: string }[]; victory_epilogue?: { speaker: string; line: string }[]; ledger_line?: string }>
+    >('public/data/content/missions.json');
+    const m22 = missions['m22-fleeing-column'];
+    expect(m22.intro_scene.some((s) => s.speaker === 'commander-vorn')).toBe(true);
+    expect((m22.victory_epilogue ?? []).some((s) => s.speaker === 'commander-vorn')).toBe(true);
+    for (const id of [
+      'm12-redmarsh-border',
+      'm13-twin-passes',
+      'm14-scattered-scouts',
+      'm15-outpost-palisade',
+      'm16-wardstone-rupture',
+      'm17-mire-convoy',
+      'm18-granary-raid',
+      'm19-hexer-capture',
+      'm20-deep-quarry',
+      'm21-lean-garrison',
+      'm22-fleeing-column',
+      'm23-fork-of-spears',
+    ]) {
+      expect(missions[id].ledger_line?.length ?? 0, id).toBeGreaterThan(30);
+    }
+  });
+
   it('every journal is first-person ledger prose without raw ids or template filler', () => {
     const banned = /npc-|z2-|regarding|Completed field objective|Reported back|sq2-|mq2-/i;
     for (const q of quests) {

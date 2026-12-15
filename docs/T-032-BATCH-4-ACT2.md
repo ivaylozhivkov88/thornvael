@@ -43,3 +43,18 @@ Implements the 12.12 decisions from `QUESTS.md` (row 4) and `DECISIONS.md` (line
 - `npm run typecheck` — 0 errors.
 - `npx vitest run` — 262 files, 2133 passed, 1 skipped, 0 failed.
 - `biome lint` — 0 errors; `npm run validate` OK; `wiki:data` and `manifest` re-run.
+
+## Piece 4 — Act II batch closing (done 15.12)
+
+- **Commander Vorn speaks** in `m22-fleeing-column`: a taunt in the field intro, a half-cleared milestone bark, and a dying line at the head of the victory epilogue (unit test in `tests/act2-quests-ledger.test.ts`).
+- **THE LEDGER lines for all 12 Act II missions** (m12–m23; m18/m19 already had theirs from piece 2). Each `ledger_line` sits before `codex_note`, consistent with Act I.
+- **Visual smoke on a fresh build** (`SITE_BASE='/'; npm run build`; report `D:/downloads/t032-smoke/report.json`, 3 screenshots): m18 grain-or-fire modal visible in game, side A `m18-burned-grain` set, gold +150, 0 page/console errors; m22 field screenshot captured. (The m22 briefing text itself is verified by unit test; the smoke selector only captured 4 briefing clicks.)
+- **wiki data and manifest** regenerated (`wiki:data` 20 files / 2369 entries; `chapter1-manifest.json` from index).
+- **Parked with reason:** the "странични 17" decision — Act II keeps 23 stepped side quests in `side-quests*.json` (13 wave 2a + 10 wave 2b); no approved list of which 17 survive is on disk and the 12.12 decision predates wave 2b, so nothing was deleted without the list. 14 duplicate `sq2-*` copies were already removed in piece 3.
+- T-032 is declared done in `TASKS.md` only once CI/Deploy for this commit are green.
+
+### Verification (piece 4)
+
+- `npm run typecheck` — 0 errors.
+- `npx vitest run` — 262 files, 2134 passed, 1 skipped, 0 failed.
+- `biome lint` — 0 errors; `wiki:data`, `manifest` and `build` re-run; Playwright smoke 0 errors.
