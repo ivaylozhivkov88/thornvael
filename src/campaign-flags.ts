@@ -15,6 +15,11 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   returnedVelenMedallion: { act: 1, note: 'Returned the medallion to its family.' },
   canceledTobinsLien: { act: 1, note: 'Cancelled the lien on the farm.' },
   'act1-cleared': { act: 1, note: 'Every Act I zone is complete; Act II is open.' },
+  'm01-rescued-watchman': { act: 1, note: 'Sunken Ford: pulled the wounded watchman from the burning tollhouse first.' },
+  'm01-took-strongbox': { act: 1, note: 'Sunken Ford: dragged the burning strongbox out before the watchman.' },
+  'm02-treated-bren': { act: 1, note: 'Whispers in the Fen: spent Marta\'s antitoxin on Bren at the causeway.' },
+  'm02-forced-march': { act: 1, note: 'Whispers in the Fen: force-marched Bren\'s litter without treatment.' },
+  'town-thornwick-arrival': { act: 1, note: 'First return to Thornwick after Sunken Ford.' },
   cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
   evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
   redeemedThirdDynastyDebt: { act: 2, note: 'Redeemed the old dynasty debt.' },
@@ -30,6 +35,10 @@ const DEED_LINES: Readonly<Record<string, string>> = {
   donatedGalleryFourSilver: 'Deed: four silver paid at the gallery toll; the vault wardens remember your name.',
   returnedVelenMedallion: "Deed: Velen's medallion was returned to his family; Ashbrook will not forget it.",
   canceledTobinsLien: "Deed: the lien on Tobin's farm was cancelled; the fen folk owe you a favour.",
+  'm01-rescued-watchman': 'Deed: the wounded watchman was pulled clear; a veteran spearman took your banner.',
+  'm01-took-strongbox': 'Deed: the strongbox was dragged from the fire first; the garrison remembers the order.',
+  'm02-treated-bren': "Deed: Marta's last antitoxin steadied Bren; his eyes are clear for the caches ahead.",
+  'm02-forced-march': 'Deed: Bren was force-marched through the fever; his nerve and sight are dimmed.',
 };
 
 /** Deed lines for flags that this result raised for the first time. */

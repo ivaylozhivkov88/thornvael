@@ -1,7 +1,7 @@
 [
  {
   "mission_id": "m01-blood-at-the-ford",
-  "briefing": "Grok'tar's gnolls butchered the night watch at Sunken Ford and set fire to the tollhouse. Wade the gravel shallows under arrow cover, pull Fenwick's tax strongbox from the burning floorboards, and cut Grok'tar down on the eastern bluff before Thornwick's road is severed.",
+  "briefing": "Grok'tar's gnolls butchered the night watch at Sunken Ford and set fire to the tollhouse. Wade the gravel shallows under arrow cover and cut Grok'tar down on the eastern bluff before Thornwick's road is severed. What can still be pulled from the burning tollhouse is your call alone.",
   "debrief_win": "Grok'tar's rag banner drifts downstream, and the forged Border Mint orders in his pouch prove someone paid to put gnolls on our ford.",
   "debrief_loss": "The Redwater runs thick with militia blood as gnoll horns echo unopposed down the road to Thornwick.",
   "mid_event_line": "Tollhouse rafters are caving in—grab the iron strongbox before the floor drops into the current!"

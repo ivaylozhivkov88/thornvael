@@ -75,9 +75,41 @@
    "a": "Pull the wounded watchman clear before the roof falls.",
    "b": "Drag the scorched strongbox out of the embers first.",
    "effect_a": "Lose 40 gold in melted coin; gain a veteran spearman recruit and +10 Thornwick morale.",
-   "effect_b": "Gain 120 gold and tax writs; Garrick condemns your greed (-10 garrison morale until m04)."
+   "effect_b": "Gain 120 gold and tax writs; Garrick condemns your greed (-10 garrison morale until m04).",
+   "flag_a": "m01-rescued-watchman",
+   "flag_b": "m01-took-strongbox",
+   "when": "start",
+   "epilogue_a": [
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "The watchman you pulled out of the tollhouse is on his feet, coughing smoke—and the veteran spearman who carried him from the picket answered your banner before dawn. Forty gold melted in the embers; I would have paid double."
+    },
+    {
+     "speaker": "npc-fenwick-ferryman",
+     "line": "My ledger went into the river with the roof-beams, then. I will be calling in tolls from memory—and a man who remembers his own watchman is worth trusting."
+    },
+    {
+     "speaker": "hero",
+     "line": "Forty gold buys a witness and a spear. The river can keep the change."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "You dragged the strongbox out while a wounded watchman choked on the rafters. The garrison will remember that—and so will I."
+    },
+    {
+     "speaker": "npc-fenwick-ferryman",
+     "line": "The ledger is dry and the writs are counted. I would thank you, if my knees had not been through the fire with that roof."
+    },
+    {
+     "speaker": "hero",
+     "line": "The valley pays its tolls in gold. I brought the gold."
+    }
+   ]
   },
-  "codex_note": "The Sunken Ford marks the ancient basalt shelf where the northern trade road crosses the Redwater. Three border treaties were signed on its gravel banks and broken before the ink dried."
+  "codex_note": "The Sunken Ford marks the ancient basalt shelf where the northern trade road crosses the Redwater. Three border treaties were signed on its gravel banks and broken before the ink dried.",
+  "ledger_line": "One crossing held, one chief dead. The column balances. What came out of the fire is entered on a separate page."
  },
  "m02-whispers-in-the-fen": {
   "id": "m02-whispers-in-the-fen",
@@ -155,7 +187,38 @@
    "a": "Spend Marta's last concentrated antitoxin to stabilize Bren immediately.",
    "b": "Force-march the litter without stopping to treat the wound.",
    "effect_a": "Lose 1 Rare Antitoxin consumable; Bren survives healthy and reveals ambush caches in Act II (m14).",
-   "effect_b": "Save supplies, but Bren suffers permanent nerve damage (-15% scouting vision through m06)."
+   "effect_b": "Save supplies, but Bren suffers permanent nerve damage (-15% scouting vision through m06).",
+   "flag_a": "m02-treated-bren",
+   "flag_b": "m02-forced-march",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-marta-alchemist",
+     "line": "The antitoxin held. Bren's fever broke at the stone post; he will keep his sight—and he will read the ambush caches under the willows for us yet."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Bren's eyes are clear and his report names Ravenwatch. Let him rest; he has earned a dry cot."
+    },
+    {
+     "speaker": "hero",
+     "line": "A scout who can still see is worth more than a forced march."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-marta-alchemist",
+     "line": "You made good time. You also let the fever bite deep—Bren's hands shake now, and his eyes will not carry as far in the field."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Bren will live, but do not ask him to read sign in the bog again soon. We gained ground and paid for it in his nerves."
+    },
+    {
+     "speaker": "hero",
+     "line": "The column kept moving. We will count what it cost later."
+    }
+   ]
   },
   "codex_note": "Drowned three centuries ago when an earthquake dammed the Greywater, the Fen is a maze of peat islands and sunken causeways favored by smugglers and marsh-born cultists."
  },

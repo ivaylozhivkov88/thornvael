@@ -4,7 +4,7 @@
    "mission": "m01",
    "reinforce": "More briar hounds are breaking through the brush from the southern woodline!",
    "low_hp": "You're bleeding through your mail, Commander—pull back behind the pikes!",
-   "half_cleared": "Half the gnoll pack is in the dirt, keep the pressure on the ford!",
+   "half_cleared": "Garrick: Half the gnoll pack is in the dirt—keep the pressure on the ford!",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "The ford is cleared of blood and mud. Tollhouse ledger is safe."
@@ -13,7 +13,7 @@
    "mission": "m02",
    "reinforce": "Rootbound hulks are lumbering out of the gray mist behind our position!",
    "low_hp": "That poison is slowing your stride, take a draught of sweet water now!",
-   "half_cleared": "The willow nests are burning down; we have broken their ambush line.",
+   "half_cleared": "Bren: The willow nests are burning down—we have broken their ambush line.",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "Scout Bren is on the litter. The peat fog hides our retreat no longer."

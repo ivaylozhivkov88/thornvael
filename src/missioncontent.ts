@@ -29,11 +29,34 @@ export interface BossContent {
   loot_flavor?: string;
 }
 
+/**
+ * A mission-defining choice the player makes in the field (QUESTS.md batches 1-6).
+ * The chosen side is recorded as a campaign flag and changes the debrief and later dialogue.
+ */
+export interface OptionalChoice {
+  prompt: string;
+  a: string;
+  b: string;
+  effect_a?: string;
+  effect_b?: string;
+  /** Campaign flag set when the player picks each side. */
+  flag_a: string;
+  flag_b: string;
+  /** When the prompt opens: after the opening briefing, or mid-mission. Default 'start'. */
+  when?: 'start' | 'mid';
+  /** Extra victory epilogue lines for the side the player chose. */
+  epilogue_a?: Scene[];
+  epilogue_b?: Scene[];
+}
+
 export interface MissionContent {
   intro_scene?: Scene[];
   victory_epilogue?: Scene[];
   defeat_line?: string;
   boss?: BossContent;
+  optional_choice?: OptionalChoice;
+  /** First debrief line in THE LEDGER's voice, when the mission authors one. */
+  ledger_line?: string;
 }
 
 /**
@@ -97,6 +120,8 @@ type CampaignNodeRef = {
   map?: string;
   act?: number;
   kind?: string;
+  /** One-time arrival scene for a town node, loaded as its intro scene. */
+  arrival_scene?: Scene[];
 };
 let cachedCampaignNodes: Promise<{ nodes: CampaignNodeRef[] }> | null = null;
 
@@ -179,14 +204,16 @@ export function sceneSteps(scene: readonly Scene[]): { speaker: string; line: st
 const prettySpeaker = (s: string): string =>
   s === 'narrator'
     ? 'Narrator'
-    : s === 'hero'
-      ? 'Hero'
-      : s
-          .replace(/^npc-/, '')
-          .split('-')
-          .filter(Boolean)
-          .map((w) => w[0].toUpperCase() + w.slice(1))
-          .join(' ') || 'Narrator';
+    : s === 'the-ledger'
+      ? 'THE LEDGER'
+      : s === 'hero'
+        ? 'Hero'
+        : s
+            .replace(/^npc-/, '')
+            .split('-')
+            .filter(Boolean)
+            .map((w) => w[0].toUpperCase() + w.slice(1))
+            .join(' ') || 'Narrator';
 export const speakerName = prettySpeaker;
 
 function fetchCampaignData(): Promise<{ nodes: CampaignNodeRef[] }> {
@@ -242,6 +269,8 @@ export async function loadMissionContent(
     const node = resolveNode(nodes, nodeId) ?? nodes.find((n) => n.map === map);
     if (!node) return null;
     const base0: MissionContent = { ...(all[node.id] ?? {}) };
+    if (node.kind === 'town' && node.arrival_scene?.length)
+      base0.intro_scene = [...(base0.intro_scene ?? []), ...node.arrival_scene];
     // Pack 11 mission texts: briefing opens the intro, win/loss debriefs close the mission.
     const mt = (
       texts as {
@@ -254,7 +283,11 @@ export async function loadMissionContent(
     if (mt) {
       if (mt.briefing) base0.intro_scene = [{ speaker: 'narrator', line: mt.briefing }, ...(base0.intro_scene ?? [])];
       if (mt.debrief_win)
-        base0.victory_epilogue = [{ speaker: 'narrator', line: mt.debrief_win }, ...(base0.victory_epilogue ?? [])];
+        base0.victory_epilogue = [
+          ...(base0.ledger_line ? [{ speaker: 'the-ledger', line: base0.ledger_line }] : []),
+          { speaker: 'narrator', line: mt.debrief_win },
+          ...(base0.victory_epilogue ?? []),
+        ];
       if (mt.debrief_loss)
         base0.defeat_line = base0.defeat_line ? `${mt.debrief_loss} ${base0.defeat_line}` : mt.debrief_loss;
     }

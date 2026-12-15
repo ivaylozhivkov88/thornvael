@@ -1,6 +1,7 @@
 import type { MapDoc } from "./mapdoc";
 import type { TakenQuest } from "./sidequests-adapter";
 import { sceneSteps, speakerName, splitBriefingScene, type MissionContent } from "./missioncontent";
+import { choiceEpilogue, choiceFlag, choicePending, type ChoiceSide } from "./mission-choice";
 import {
   getPlaquesByAct,
   loadLocationPlaques,
@@ -28,6 +29,12 @@ export interface MissionHost {
   takenQuests?(): TakenQuest[];
   /** Zones whose authored objective is already met, so the tracker moves on (T-046). */
   zoneCleared?(zoneId: string): boolean;
+  /** Campaign flag lookup for optional field choices and their branch epilogues. */
+  flag?(name: string): boolean;
+  /** Persists a campaign flag raised by an optional field choice. */
+  setFlag?(name: string): void;
+  /** Applies the immediate effect of an optional field choice ('a' or 'b'). */
+  applyChoiceEffect?(side: ChoiceSide): void;
 }
 
 import type { QuestObjective, QuestReward, QuestDossier } from "./questlog";
@@ -553,6 +560,8 @@ export class MissionUi {
   private readonly dispatchHost = document.createElement("div");
   private dispatch: { who: string; text: string }[] = [];
   private dispatchTimer: number | null = null;
+  /** The mission's optional field choice is offered at most once per session. */
+  private optionalChoiceShown = false;
   /**
    * While the player is still at the spawn tile, scripted messages are delivered
    * as dispatch cards instead of modal windows, so nothing re-pauses the game
@@ -833,6 +842,16 @@ export class MissionUi {
         portraitSvg: paintedPortrait(
           "frame-morvessa",
           getHighNecromancerPortraitSvg(),
+        ),
+      };
+    }
+    if (lower.includes("ledger")) {
+      return {
+        name: "THE LEDGER",
+        rank: "The Commander's Private Account",
+        portraitSvg: paintedPortrait(
+          "portraits/npc-disgraced-scribe",
+          getCaptainMerrickPortraitSvg(),
         ),
       };
     }
@@ -1151,7 +1170,10 @@ export class MissionUi {
 
     // Default cognitive framing if not explicitly present in raw text
     if (!badgeTag) {
-      if (lower.includes("narrator") || lower === "chronicle") {
+      if (lower.includes("ledger")) {
+        badgeTag = "THE LEDGER";
+        badgeClass = "de-quartermaster";
+      } else if (lower.includes("narrator") || lower === "chronicle") {
         badgeTag = "CHRONICLE OF THE MARCH";
         badgeClass = "de-cohort";
       } else if (lower.includes("garrick")) {
@@ -1711,11 +1733,118 @@ export class MissionUi {
     }
   }
 
+  /** Plays a town's one-time arrival scene (intro_scene lines) as modal dialogue, then resumes play. */
+  playArrival(done: () => void = () => {}): void {
+    const lines = this.content?.intro_scene ?? [];
+    const play = (i: number): void => {
+      if (i >= lines.length) {
+        this.host.pause(false);
+        done();
+        return;
+      }
+      const step = lines[i];
+      this.showDialogue(
+        speakerName(step.speaker),
+        step.line,
+        i === lines.length - 1 ? S.mission.begin : S.mission.next,
+        () => play(i + 1),
+      );
+    };
+    if (lines.length === 0) done();
+    else play(0);
+  }
+
   /** Advances dialogue on keyboard Space or Enter. */
   advanceDialogue(): void {
     if (this.dialogueActive && this.typingCallback) {
       this.typingCallback();
     }
+  }
+
+  /**
+   * Offers the mission's authored optional field choice (QUESTS.md) as a modal with two
+   * sides. Picking records the campaign flag, applies the immediate effect and resumes play.
+   * Returns false when there is no pending choice or it was already offered in this session.
+   */
+  offerOptionalChoice(done: () => void = () => {}): boolean {
+    const oc = this.content?.optional_choice;
+    const flags = oc
+      ? { [oc.flag_a]: this.host.flag?.(oc.flag_a) ?? false, [oc.flag_b]: this.host.flag?.(oc.flag_b) ?? false }
+      : undefined;
+    if (!oc || this.optionalChoiceShown || !choicePending(oc, flags)) return false;
+    this.optionalChoiceShown = true;
+    this.dialogueActive = true;
+    this.host.pause(true);
+    this.dialogueModal.hidden = false;
+    this.dialogueModal.replaceChildren();
+
+    const frame = document.createElement("div");
+    frame.className = "gothic-dialogue-frame optional-choice-frame";
+    const contentCol = document.createElement("div");
+    contentCol.className = "gothic-dialogue-content";
+    const nameplate = document.createElement("div");
+    nameplate.className = "gothic-nameplate";
+    nameplate.innerHTML = `<span class="filigree-flourish">✦</span> <span class="speaker-name">Field Decision</span> <span class="filigree-flourish">✦</span>
+      <div class="speaker-rank">The Commander's Call</div>`;
+    const bodyEl = document.createElement("div");
+    bodyEl.className = "gothic-dialogue-body";
+    const promptEl = document.createElement("div");
+    promptEl.className = "de-speech-text optional-choice-prompt";
+    promptEl.textContent = oc.prompt;
+    const choicesEl = document.createElement("div");
+    choicesEl.className = "commander-responses-container optional-choice-choices";
+    choicesEl.hidden = false;
+    choicesEl.style.display = "flex";
+
+    const pick = (side: ChoiceSide): void => {
+      if (this.typingTimer !== null) {
+        clearInterval(this.typingTimer);
+        this.typingTimer = null;
+      }
+      this.host.setFlag?.(choiceFlag(oc, side));
+      this.host.applyChoiceEffect?.(side);
+      this.dialogueModal.hidden = true;
+      this.dialogueActive = false;
+      this.lastSpeaker = null;
+      try {
+        setDialogueDucking(false);
+      } catch {
+        // Safe in headless tests
+      }
+      this.host.pause(false);
+      done();
+    };
+
+    for (const side of ["a", "b"] as const) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "commander-choice-btn optional-choice-btn";
+      btn.dataset.choice = side;
+      const num = document.createElement("span");
+      num.className = "choice-num";
+      num.textContent = side === "a" ? "1." : "2.";
+      const text = document.createElement("span");
+      text.className = "choice-text";
+      text.textContent = `"${oc[side]}"`;
+      btn.append(num, document.createTextNode(" "), text);
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        try {
+          blip();
+        } catch {
+          // Safe in headless tests
+        }
+        pick(side);
+      };
+      choicesEl.append(btn);
+    }
+
+    bodyEl.append(promptEl, choicesEl);
+    contentCol.append(nameplate, bodyEl);
+    frame.append(contentCol);
+    this.dialogueModal.append(frame);
+    this.dialogueModal.querySelector<HTMLButtonElement>(".optional-choice-btn")?.focus();
+    return true;
   }
 
   /**
@@ -1781,6 +1910,7 @@ export class MissionUi {
         );
       }
       go(true);
+      if (this.content?.optional_choice?.when !== "mid") this.offerOptionalChoice();
     };
     this.showDialogue(
       "Warden Hale",
@@ -2867,7 +2997,11 @@ export class MissionUi {
   resultText(sim: Sim): string {
     const st = sim.script!.st;
     if (st.status === 1) {
-      const ep = (this.content?.victory_epilogue ?? [])
+      const oc = this.content?.optional_choice;
+      const flags = oc
+        ? { [oc.flag_a]: this.host.flag?.(oc.flag_a) ?? false, [oc.flag_b]: this.host.flag?.(oc.flag_b) ?? false }
+        : undefined;
+      const ep = [...(this.content?.victory_epilogue ?? []), ...choiceEpilogue(oc, flags)]
         .map((e) => `${speakerName(e.speaker)}: ${e.line}`)
         .join("\n");
       return this.t("win", S.victoryBody) + (ep ? `\n\n${ep}` : "");

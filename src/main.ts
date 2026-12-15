@@ -206,6 +206,7 @@ import {
   type BossContent,
   setMercAct,
 } from "./missioncontent";
+import { applyChoiceEffect, type ChoiceSide } from "./mission-choice";
 import { sqTrack, sqFinish, type AdvanceStepResult } from "./sidequests";
 import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, St, Tk, maskHas } from "./sim/spelldata";
@@ -2618,9 +2619,15 @@ const contentText = Promise.all([
   loadSpellText(),
   activeChar ? loadHeroVoices(activeChar.cls, activeChar.female) : Promise.resolve(),
 ]);
-const contentMission = loadedMission
-  ? loadMissionContent(missionName, campaignId)
-  : Promise.resolve(null);
+const thornwickArrival =
+  campaignId === "town-thornwick" &&
+  !!crec &&
+  crec.progress.completed.includes("m01-blood-at-the-ford") &&
+  !crec.progress.flags?.["town-thornwick-arrival"];
+const contentMission =
+  loadedMission && (!isTownNode || thornwickArrival)
+    ? loadMissionContent(missionName, campaignId)
+    : Promise.resolve(null);
 const missionContent = await contentMission;
 await contentText;
 bootMark("content");
@@ -2635,6 +2642,9 @@ let telemetryBossMusic: string | null = null;
 let radioFoes0 = 0,
   radioHalf = false,
   radioLow = false;
+/** Choice gold/recruit effects wait for the next script tick so start-of-mission triggers (purse) land first. */
+let pendingChoiceEffect: ChoiceSide | null = null;
+let pendingChoiceReadyTick = 0;
 if (loadedMission && contentKey && !isTownNode) {
   achReset();
   bossEnraged = false;
@@ -2686,6 +2696,31 @@ const missionUi = loadedMission
             return { ...q, task: q.task ? `${q.task} · ${suffix}` : suffix };
           }),
         zoneCleared: (id: string) => announcedZones.has(id),
+        flag: (name: string) => Boolean(crec?.progress.flags?.[name]),
+        setFlag: (name: string) => {
+          if (!crec) return;
+          if (telemetry.enabled) telemetry.event("flag", { detail: name });
+          crec.progress = setFlag(crec.progress, name, true);
+          void saveRecord();
+        },
+        applyChoiceEffect: (side: ChoiceSide) => {
+          pendingChoiceEffect = side;
+          const delta = (1 - (sim.tick % 5) + 5) % 5 || 5;
+          pendingChoiceReadyTick = sim.tick + delta;
+          if (telemetry.enabled)
+            telemetry.event("flag", { detail: `choice:${campaignId ?? "none"}:${side}` });
+          const line =
+            campaignId === "m01-blood-at-the-ford"
+              ? side === "a"
+                ? "Forty gold melts in the embers; a veteran spearman falls in beside you."
+                : "One hundred twenty gold and Fenwick's tax writs pulled from the fire."
+              : campaignId === "m02-whispers-in-the-fen"
+                ? side === "a"
+                  ? "Marta's last antitoxin goes into Bren's arm before the fever can climb higher."
+                  : "The column force-marches on; Bren grits his teeth through the causeway."
+                : "";
+          if (line) toast(line);
+        },
       },
       missionContent,
     )
@@ -4156,6 +4191,12 @@ function updateStats(): void {
         sim.cb.family,
         sim.cb.gold[0] ?? 0,
       );
+    if (pendingChoiceEffect && sim.tick >= pendingChoiceReadyTick) {
+      const side = pendingChoiceEffect;
+      pendingChoiceEffect = null;
+      const res = applyChoiceEffect(sim, campaignId, side);
+      if (res.recruited) heroUi.refresh(true);
+    }
     if (sim.hero) {
       const currentCounts = new Map<string, number>();
       for (const slot of sim.hero.inv) {
@@ -4187,6 +4228,7 @@ function updateStats(): void {
         void missionRadio(contentKey, "half_cleared").then((l) => {
           if (l) toast(`Radio: ${l}`);
         });
+        if (missionContent?.optional_choice?.when === "mid") missionUi?.offerOptionalChoice();
       }
       const hh = sim.cb.hpMax[0] > 0 ? sim.cb.hp[0] / sim.cb.hpMax[0] : 1;
       if (!radioLow && alive(0) && hh < 0.3) {
@@ -6948,9 +6990,20 @@ void renderer
       lastAutosave = sim.tick;
     } else if (missionUi && !seamlessEntry) {
       userPause = true;
-      missionUi.briefing(() =>
-        heroPresent ? startHero() : (userPause = false),
-      );
+      if (isTownNode) {
+        // The Thornwick arrival scene plays once, on the first visit after Sunken Ford.
+        if (thornwickArrival && crec) {
+          crec.progress = setFlag(crec.progress, "town-thornwick-arrival", true);
+          void saveRecord();
+        }
+        missionUi.playArrival(() =>
+          heroPresent ? startHero() : (userPause = false),
+        );
+      } else {
+        missionUi.briefing(() =>
+          heroPresent ? startHero() : (userPause = false),
+        );
+      }
     } else if (heroPresent) startHero();
     preloadKnownSpellAudio();
     void saveUi.greet(resumed !== null);

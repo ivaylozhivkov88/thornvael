@@ -166,16 +166,26 @@
     "text": "Widow Marta stirs a jar of fat black leeches with one walnut-stained finger. 'Don't touch the green bottles unless you want your gums bleeding before supper.'",
     "choices": [
       {
-        "label": "Ask about the marsh-fever spreading in camp.",
+        "label": "I want to know about the marsh-fever spreading in camp.",
         "next": "dlg-marta-supplies-talk"
       },
       {
-        "label": "Pay extra for her locked apothecary chest.",
+        "label": "I'll pay extra for a look inside your locked apothecary chest.",
         "next": "dlg-marta-hidden-stash",
         "sets_flag": "flag_marta_bribed"
       },
       {
-        "label": "Step away from the fumes.",
+        "label": "I spent your last antitoxin on Bren at the causeway. What do you make of that?",
+        "next": "dlg-marta-bren-treated",
+        "requires_flag": "m02-treated-bren"
+      },
+      {
+        "label": "I force-marched Bren through the fen. Tell me what it cost him.",
+        "next": "dlg-marta-bren-forced",
+        "requires_flag": "m02-forced-march"
+      },
+      {
+        "label": "I'm stepping away from the fumes.",
         "next": "end"
       }
     ]
@@ -326,16 +336,26 @@
     "text": "Sergeant-at-Arms Garrick taps his splinted forearm against a sheaf of mud-stained muster rolls. 'Sign your mark or clear the parade ground. I'm short forty pikes.'",
     "choices": [
       {
-        "label": "Ask about garrison morale and desertions.",
+        "label": "I need the truth about garrison morale and desertions.",
         "next": "dlg-garrick-supplies-talk"
       },
       {
-        "label": "Offer silver to inspect confiscated levy gear.",
+        "label": "Here is silver—I want a look at the confiscated levy gear.",
         "next": "dlg-garrick-hidden-stash",
         "sets_flag": "flag_garrick_bribed"
       },
       {
-        "label": "Dismissed.",
+        "label": "I pulled your watchman off the burning tollhouse floor. What does that buy me?",
+        "next": "dlg-garrick-ford-rescue",
+        "requires_flag": "m01-rescued-watchman"
+      },
+      {
+        "label": "I dragged the strongbox out first. Say your piece, Garrick.",
+        "next": "dlg-garrick-ford-strongbox",
+        "requires_flag": "m01-took-strongbox"
+      },
+      {
+        "label": "I'm done here.",
         "next": "end"
       }
     ]
@@ -486,16 +506,26 @@
     "text": "Old Fenwick leans on a twelve-foot ash punt-pole shod with a crooked iron hook. 'Two copper to cross alive, one copper if I just fish your boots out of the weir.'",
     "choices": [
       {
-        "label": "Ask what's floating downriver lately.",
+        "label": "I'd hear what's floating downriver lately.",
         "next": "dlg-fenwick-supplies-talk"
       },
       {
-        "label": "Pay double toll to see his river-salvage sack.",
+        "label": "Double toll, then—show me your river-salvage sack.",
         "next": "dlg-fenwick-hidden-stash",
         "sets_flag": "flag_fenwick_bribed"
       },
       {
-        "label": "Step off the dock.",
+        "label": "I pulled your watchman clear and let the tollhouse take the ledger. What is that worth to you?",
+        "next": "dlg-fenwick-ford-rescue",
+        "requires_flag": "m01-rescued-watchman"
+      },
+      {
+        "label": "I fished the strongbox out first. Still speaking to me, ferryman?",
+        "next": "dlg-fenwick-ford-strongbox",
+        "requires_flag": "m01-took-strongbox"
+      },
+      {
+        "label": "I'll step off the dock.",
         "next": "end"
       }
     ]
@@ -5623,6 +5653,118 @@
       },
       {
         "label": "Step back.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-garrick-ford-rescue",
+    "npc": "npc-garrick-captain",
+    "node": "ford_rescue",
+    "text": "Garrick's jaw works once before he answers. 'The watchman you hauled out is alive because of you, and the veteran spearman who carried him from the picket won't forget it either. Thornwick remembers its debts—and I have another one to call in.'",
+    "choices": [
+      {
+        "label": "What do you need from me now?",
+        "next": "dlg-garrick-ford-orders"
+      },
+      {
+        "label": "Then we are square, Garrick.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-garrick-ford-strongbox",
+    "npc": "npc-garrick-captain",
+    "node": "ford_strongbox",
+    "text": "'You dragged Fenwick's strongbox out while a wounded watchman choked on the rafters. The coin spends fine; the garrison's trust does not. I will not pretend otherwise—and I still have work that needs doing.'",
+    "choices": [
+      {
+        "label": "I can live with that. What's next?",
+        "next": "dlg-garrick-ford-orders"
+      },
+      {
+        "label": "You'd have taken the coin too.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-garrick-ford-orders",
+    "npc": "npc-garrick-captain",
+    "node": "ford_orders",
+    "text": "'Bren's patrol went into the fen three nights back and only Bren crawled out—what is left of him. Take the fen road and get his litter to the old stone watch-post before the mist closes. Tell no one until the ledgers are in my hands.'",
+    "choices": [
+      {
+        "label": "The fen road it is. What is Bren to you?",
+        "next": "dlg-garrick-bren-followup"
+      },
+      {
+        "label": "We leave at once.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-garrick-bren-followup",
+    "npc": "npc-garrick-captain",
+    "node": "bren_followup",
+    "text": "'The best pathfinder on this border. If he dies in the bog, we march blind into whatever is massing north of Ravenwatch.'",
+    "choices": [
+      {
+        "label": "We won't lose him.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-fenwick-ford-rescue",
+    "npc": "npc-fenwick-ferryman",
+    "node": "ford_rescue",
+    "text": "'My strongbox went into the river with the tollhouse roof, and the whole valley is already forgetting who owes whom. Hah! Still—a man who pulls the watchman out first is worth two ledgers. The crossing is yours whenever the marsh calls.'",
+    "choices": [
+      {
+        "label": "I'll hold you to that, ferryman.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-fenwick-ford-strongbox",
+    "npc": "npc-fenwick-ferryman",
+    "node": "ford_strongbox",
+    "text": "'The ledger is dry, writs and all. Fifty years a ferryman and no one ever fished the strongbox out before minding their own hide first. I will not say what I think of that to your face—but I will say it to the next customer.'",
+    "choices": [
+      {
+        "label": "Then say it to my back.",
+        "next": "end"
+      },
+      {
+        "label": "Keep the tolls honest and we will get along.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-marta-bren-treated",
+    "npc": "npc-marta-alchemist",
+    "node": "bren_treated",
+    "text": "Widow Marta reads the leech jar with a slow nod. 'Bren's fever broke clean because you spent my last antitoxin on him. He will see the ambush caches under the willows—and he will trust your orders again.'",
+    "choices": [
+      {
+        "label": "Then brew another bottle.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-marta-bren-forced",
+    "npc": "npc-marta-alchemist",
+    "node": "bren_forced",
+    "text": "Marta's knuckles whiten around the mortar. 'You force-marched a man with fever in his blood. Bren lives, but his hands shake and his eyes have gone short. Do not ask me to mend haste.'",
+    "choices": [
+      {
+        "label": "I made the call. I stand by it.",
         "next": "end"
       }
     ]

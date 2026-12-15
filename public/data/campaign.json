@@ -22,9 +22,9 @@
     "town-thornwick",
     "m02-whispers-in-the-fen"
    ],
-   "briefing": "Frontier Dispatch: The highland gnoll horde under Chieftain Grok'tar has forced the river shallows, slaughtering the border watch and firing the toll house. If the crossing is lost, the road to Thornwick lies wide open and thousands of settler families will be put to the blade. Gather your company, wade the red-stained shallows under covering arrow fire, and execute Grok'tar upon his own command bluff to shatter enemy morale.",
+   "briefing": "Grok'tar's gnolls butchered the night watch at Sunken Ford and set fire to the tollhouse. Wade the gravel shallows under arrow cover and cut Grok'tar down on the eastern bluff before Thornwick's road is severed. What can still be pulled from the burning tollhouse is your call alone.",
    "result": {
-    "win": "The Sunken Ford is held. Chieftain Grok'tar's severed banner drifts down the red rapids, and the surviving raiders scatter into the misty marshes of the north. Intelligence recovered from the burned watchtower confirms an organized malice is orchestrating the highland incursions.",
+    "win": "Grok'tar's rag banner drifts downstream, and the forged Border Mint orders in his pouch prove someone paid to put gnolls on our ford. The Sunken Ford is held, and the road to Thornwick stays open.",
     "lose": "The ford is overrun. Screaming warbands swarm the southern bank, cutting down your vanguard and marching unopposed toward the defenseless farmsteads of Thornwick."
    },
    "act": 1
@@ -40,7 +40,21 @@
    ],
    "unlocksOnVictory": [],
    "briefing": "Thornwick Market & Frontier Garrison: Behind weathered timber ramparts and soot-blackened bastions, border merchants, veteran quartermasters, and tavern chroniclers gather. Resupply provisions, hire hardened sellswords, inscribe newly found spell scrolls at the academy, and consult the garrison quest board between bloody expeditions into the frontier.",
-   "act": 1
+   "act": 1,
+   "arrival_scene": [
+    {
+     "speaker": "npc-fenwick-ferryman",
+     "line": "You! The ferryman's ledger and I both owe you a word—find me at the dock when the mud is off your boots."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "The ford is held, but Bren's patrol is missing in the fen. Come find me at the garrison once you have heard Fenwick out."
+    },
+    {
+     "speaker": "hero",
+     "line": "One night's rest, then the fen."
+    }
+   ]
   },
   {
    "id": "m02-whispers-in-the-fen",
@@ -54,9 +68,9 @@
    "unlocksOnVictory": [
     "m03-nightfall-at-ravenwatch"
    ],
-   "briefing": "Scout Bren limps through the mire with dire reconnaissance: a coordinated host gathers deep in the marsh. We must escort the surviving scout through the mist-choked fen to the old stone watch post. Raider archers hold the sunken willow ridges, targeting the slow column with poisoned iron arrows. Keep heavy shields to the flanks and purge the swamp nests before advancing.",
+   "briefing": "Scout Bren's patrol took poisoned barbs along the drowned willow islands while tracking raider banners. Escort his litter through the peat fog to the northern stone watch-post, burning willow nests and scraping Bile of the Fen from enemy arrowheads.",
    "result": {
-    "win": "The watch post is secured. Bren's fevered reports and recovered garrison ledgers reveal that the border attacks are mere diversions—the true enemy vanguard is fortifying the ruined fastness of Ravenwatch.",
+    "win": "Bren survived the fever, and the garrison ledgers hidden beneath the watch-post hearth prove the ford attack was merely bait for Ravenwatch. The watch post is secured.",
     "lose": "The fen claims your column. Sunk in fetid mire and pinned under relentless volley fire, your squad is butchered one by one in the dark."
    },
    "act": 1
