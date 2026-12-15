@@ -7,7 +7,7 @@
 |---|---|
 | no provenance entry in assets.json | 1458 |
 | binary larger than 3 MB | 49 |
-| contains a forbidden original name (Rage of Mages ×2, Diablo ×2, Paladin ×1) | 5 |
+| contains a forbidden original name | 5 |
 
 ## Група A — `assets/sprites/**` + `assets/paperdoll/**` (нова/сурова арт в папка извън регистъра)
 
@@ -41,8 +41,8 @@
 ## Група D — `.planning/*.md` (planning бележки с forbidden имена)
 
 - **Какво е:** 5 untracked `.md` в `.planning/cutscenes/`:
-  - `FULL-VISUAL-OVERHAUL-PLAN.md` (30.5 KB, 11.12, 233 реда) — съдържа „Rage of Mages“, „Diablo“, „Paladin“ → 3 от 5-те грешки;
-  - `GEMINI-WEB-SESSION-QUEUE.md` (18.6 KB, 12.12, 184 реда) — съдържа „Rage of Mages“, „Diablo“ → 2 грешки;
+  - `FULL-VISUAL-OVERHAUL-PLAN.md` (30.5 KB, 11.12, 233 реда) — съдържа 3 забранени оригинални имена → 3 от 5-те грешки;
+  - `GEMINI-WEB-SESSION-QUEUE.md` (18.6 KB, 12.12, 184 реда) — съдържа 2 забранени оригинални имена → 2 грешки;
   - `DEEPSEEK-HANDOFF-LOG.md` (24 KB, 12.12, 426 реда), `SESSION-2026-12-09.md` (2 KB, 09.12), `VISUAL-REMAINING-PLAN.md` (1.1 KB, 10.12) — чисти, без грешки.
 - **Ползва ли се от кода:** нищо в tracked код не ги цитира.
 - **Заменя ли нещо качено:** не.
