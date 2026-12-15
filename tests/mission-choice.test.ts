@@ -419,6 +419,41 @@ describe('T-029 batch 3 (m07-m11, side quests, uniques)', () => {
     }
   });
 
+  it('T-032 piece 2: m18 grain-or-fire choice is real and Voss speaks in the m19 field scene', () => {
+    const m18 = missions['m18-granary-raid'] as unknown as {
+      optional_choice?: OptionalChoice;
+      ledger_line?: string;
+      intro_scene?: { speaker: string; line: string }[];
+    };
+    const m19 = missions['m19-hexer-capture'] as unknown as { ledger_line?: string; intro_scene?: { speaker: string; line: string }[]; victory_epilogue?: { speaker: string; line: string }[] };
+    const oc = m18.optional_choice!;
+    expect(oc).toBeDefined();
+    expect(oc.when).toBe('mid');
+    expect(oc.flag_a).toBe('m18-burned-grain');
+    expect(oc.flag_b).toBe('m18-saved-grain');
+    for (const flag of [oc.flag_a, oc.flag_b]) {
+      expect(FLAG_REGISTRY[flag]).toBeDefined();
+      expect(raisedDeedLines({ flags: {} }, { flags: { [flag]: true } })).toHaveLength(1);
+    }
+    expect(oc.epilogue_a?.length).toBeGreaterThan(0);
+    expect(oc.epilogue_b?.length).toBeGreaterThan(0);
+    expect(m18.intro_scene?.map((s) => s.line).join(' ')).toMatch(/grain|bread/i);
+    expect(m18.ledger_line?.length).toBeGreaterThan(30);
+    const a = mkSim(1);
+    expect(applyChoiceEffect(a, 'm18-granary-raid', 'a')).toEqual({ gold: 150, recruited: false });
+    expect(a.cb.gold[0]).toBe(250);
+    expect(applyChoiceEffect(a, 'm18-granary-raid', 'b')).toEqual({ gold: 0, recruited: false });
+    const saved = mkSim(4, { hidden: true, kinds: [Kind.Hero, Kind.Warrior, Kind.Warrior, Kind.Archer] });
+    expect(applyMissionStartEffects(saved, 'm20-deep-quarry', { 'm18-saved-grain': true })).toEqual({ gold: 0, recruited: 2 });
+    expect([...saved.hidden]).toEqual([0, 0, 0, 1]);
+    expect(applyMissionStartEffects(mkSim(1), 'm20-deep-quarry', { 'm18-burned-grain': true })).toEqual({ gold: 0, recruited: 0 });
+
+    expect(m19.intro_scene?.some((s) => s.speaker === 'matriarch-voss')).toBe(true);
+    expect(JSON.stringify(m19)).not.toMatch(/End him|He wore a ring/);
+    expect(m19.victory_epilogue?.some((s) => /She wore a ring/.test(s.line))).toBe(true);
+    expect(m19.ledger_line?.length).toBeGreaterThan(30);
+  });
+
   it('Act I ships 13 side quests and 5 obtainable unique rewards', () => {
     const sq = read<{ id: string; act?: number; reward?: { item?: string }; steps: { reward?: { item?: string } }[] }[]>(
       'public/data/content/side-quests-3.json',

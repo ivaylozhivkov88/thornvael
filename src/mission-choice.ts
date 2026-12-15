@@ -151,6 +151,10 @@ export function applyChoiceEffect(
     const gain = side === 'a' ? 50 : 350;
     sim.cb.gold[0] += gain;
     out.gold = gain;
+  } else if (nodeId === 'm18-granary-raid' && side === 'a') {
+    // Burning the grain covers the withdrawal; the raiders' coin chests are seized (+150 gold).
+    sim.cb.gold[0] += 150;
+    out.gold = 150;
   }
   return out;
 }
@@ -198,6 +202,10 @@ export function applyMissionStartEffects(
       const n = scaleTeam0(sim, 0.85, false);
       if (n > 0) out.drained = n;
     }
+  } else if (nodeId === 'm20-deep-quarry' && flags?.['m18-saved-grain']) {
+    // Two grateful refugee-camp farmhands join the company as reserve spearmen.
+    if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
+    if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
   }
   return out;
 }

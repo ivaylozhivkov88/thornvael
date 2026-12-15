@@ -17,3 +17,16 @@ Implements the 12.12 decisions from `QUESTS.md` (row 4) and `DECISIONS.md` (line
 - `npx vitest run` — 2129 passed, 1 skipped, 0 failed.
 - `biome lint` — 0 errors (385 pre-existing warnings).
 - `npm run manifest` — `public/chapter1-manifest.json` updated from the index.
+
+## Piece 2 — m18 grain-or-fire choice + m19 Voss speaks (done 15.12)
+
+- **m18 Granary Raid**: `optional_choice` replaced by the approved grain-or-fire decision (`when: 'mid'`, flags `m18-burned-grain` / `m18-saved-grain`, registered with deed lines and branch epilogues). A: torch the storehouses and seize +150 gold from the raiders' coin chests while the fire covers the withdrawal. B: load the grain for the refugee camps; at the start of m20 (Deep Quarry) two grateful farmhands join as reserve spearmen (`applyMissionStartEffects`, `mission-choice.ts`). `ledger_line`, intro/milestones/epilogue, radio `half_cleared`, mission-texts briefing/debrief and campaign sync updated.
+- **m19 Hexer's Hollow**: Matriarch Voss now speaks in the field intro scene ("Come closer—the ring is already drinking your names."), `ledger_line` added, and two gender slips fixed (Bram: "End her."; Zahra: "She wore a ring stamped with Gorrathul's iron crown.").
+- `src/main.ts`: confirmation toast for the m18 choice and start-of-m20 toast for the recruited farmhands.
+- Tests: T-032 piece 2 block added to `tests/mission-choice.test.ts` (flags/deeds/epilogues, +150 gold, B recruits 2 spearmen at m20 with hidden reserve, Voss speaks, no "End him"/"He wore").
+
+### Verification (piece 2)
+
+- `npm run typecheck` — 0 errors.
+- `npx vitest run` — full suite green (see `docs/DEEPSEEK-STATUS.md` for counts).
+- `biome lint` — 0 errors; `npm run wiki:data` and `npm run manifest` re-run.

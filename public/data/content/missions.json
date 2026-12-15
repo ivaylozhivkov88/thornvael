@@ -1631,7 +1631,7 @@
    },
    {
     "speaker": "npc-bram-quartermaster",
-    "line": "Their main warbands are riding east. We breach the trench, burn their stores, and haul back the gold they looted from border farms."
+    "line": "Their main warbands are riding east. We breach the trench, take what the raiders owe us, and make sure the rest never reaches their bellies."
    },
    {
     "speaker": "npc-tull-water-seller",
@@ -1643,7 +1643,7 @@
    },
    {
     "speaker": "hero",
-    "line": "Fast breach. Grab the coin chests before you light the grain."
+    "line": "Fast breach. Decide what the grain is worth before we light it: coin in the chests, or bread for the camps."
    }
   ],
   "milestones": [
@@ -1665,7 +1665,7 @@
    {
     "trigger": "last_stand",
     "speaker": "hero",
-    "line": "Gold is loaded. Torch the granaries and clear the canyon."
+    "line": "The coin is in hand. Now finish it—grain or fire."
    }
   ],
   "ambient_barks": [
@@ -1681,7 +1681,7 @@
   "victory_epilogue": [
    {
     "speaker": "npc-bram-quartermaster",
-    "line": "Cinders for their warbands, bread for the refugee camps, and heavy coin for our war chest."
+    "line": "Cinders or wagon-tracks, either way the warbands will not eat this winter."
    },
    {
     "speaker": "npc-tull-water-seller",
@@ -1694,12 +1694,44 @@
   ],
   "defeat_line": "Bogged down in the outer trenches until enemy riders seal the canyon mouth, your strike force is butchered between red walls.",
   "optional_choice": {
-   "prompt": "Flames threaten a locked vault holding either imperial tax bullion or crates of rare desert star-metal.",
-   "a": "Break open the tax bullion vault before the roof collapses.",
-   "b": "Haul out the heavy crates of raw star-metal instead.",
-   "effect_a": "Gain +250 gold immediately for troop hiring and supplies.",
-   "effect_b": "Unlock Forgemaster Vok's star-metal weapon upgrade in Act III (m26) (+2 weapon damage)."
+   "prompt": "Stolen imperial grain fills the storehouses to the rafters, and the canyon mouth will not stay open long.",
+   "a": "Torch the granaries and leave the raiders nothing but ash.",
+   "b": "Load the grain onto the wagons for the refugee camps.",
+   "effect_a": "Seize +150 gold from the raiders' coin chests while the fire covers the withdrawal; the refugee camps get nothing.",
+   "effect_b": "The grain reaches the camps; two grateful farmhands join as reserve spearmen at m20 (Deep Quarry).",
+   "flag_a": "m18-burned-grain",
+   "flag_b": "m18-saved-grain",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "Ash to the rafters and a hundred fifty gold in the chest. The riders will find their winter eating charcoal."
+    },
+    {
+     "speaker": "npc-tull-water-seller",
+     "line": "And the camps outside Redmarsh will find another lean month. I hope the coin sings louder than hungry children."
+    },
+    {
+     "speaker": "hero",
+     "line": "It buys powder and bandages. The grain would only have fed raiders who took it once."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-tull-water-seller",
+     "line": "Twelve wagons of wheat rolling north to the camps. Two of the camp hands grabbed spears to ride with us back to the quarry."
+    },
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "I had the coin chests counted and ready. Instead I have flour on my coat and two farmhands who owe you their harvest."
+    },
+    {
+     "speaker": "hero",
+     "line": "Let the raiders watch us eat. Bread buys better allies than gold does."
+    }
+   ]
   },
+  "ledger_line": "Granary depot written off—or carried off. The grain went one of two ways, and the account entered it twice: once in coin, once in bread.",
   "codex_note": "Hidden behind a wind-eroded slot canyon, Redrock Box was once an imperial silver assay post before desert marauders converted its vaulted cellars into a siege depot."
  },
  "m19-hexer-capture": {
@@ -1714,12 +1746,16 @@
     "line": "Matriarch Voss is rotting our wounded from twenty miles away—marrow turning to grey pulp inside clean bandages."
    },
    {
+    "speaker": "matriarch-voss",
+    "line": "You smell of salt and old blood, little company. Come closer—the ring is already drinking your names."
+   },
+   {
     "speaker": "npc-zahra-scholar",
     "line": "Her perimeter wards feed on fear and breath. Step through the gaps between the stones and cut Voss down before the chant peaks."
    },
    {
     "speaker": "npc-bram-quartermaster",
-    "line": "Half my best sergeants are spitting grey phlegm in the hospital tents. End him."
+    "line": "Half my best sergeants are spitting grey phlegm in the hospital tents. End her."
    },
    {
     "speaker": "hero",
@@ -1765,7 +1801,7 @@
    },
    {
     "speaker": "npc-zahra-scholar",
-    "line": "He wore a ring stamped with Gorrathul's iron crown. The warlord at the Fork of Spears is using necromancers as artillery."
+    "line": "She wore a ring stamped with Gorrathul's iron crown. The warlord at the Fork of Spears is using necromancers as artillery."
    },
    {
     "speaker": "hero",
@@ -1774,6 +1810,7 @@
   ],
   "defeat_line": "Choked by vile miasma and withered from within, your company collapses before the silent ring of black megaliths.",
   "optional_choice": null,
+  "ledger_line": "Matriarch Voss closed out of the hollow; eleven hospital fevers broke before the last stone fell. Her ring was stamped with Gorrathul's crown—the warlord has been paying for curses in advance.",
   "codex_note": "The Megalithic Hollow predates human memory in the Redmarsh; nomadic herders shun the ring even in drought, claiming grass that grows inside its shadow turns teeth black."
  },
  "m20-deep-quarry": {

@@ -2748,7 +2748,11 @@ const missionUi = loadedMission
                             ? side === "a"
                               ? "The wounded militia are lifted onto the wagons; fifty gold in the tithe chest, and two spearmen will march into Redmarsh."
                               : "The treasury chests go onto the wagons; three hundred fifty gold, and the wounded are left at the chapel."
-                            : "";
+                            : campaignId === "m18-granary-raid"
+                              ? side === "a"
+                                ? "Torches hit the tarred canvas; the granaries roar, and one hundred fifty gold in raider coin comes out of the chests."
+                                : "The grain wagons roll north to the refugee camps; two grateful farmhands will take up spears at the Deep Quarry."
+                              : "";
           if (line) toast(line);
         },
       },
@@ -4243,6 +4247,8 @@ function updateStats(): void {
         toast(`${res.recruited} Ashbrook spearmen saved from the wagons join the column at Redmarsh.`);
       else if (res.drained && campaignId === "m12-redmarsh-border")
         toast("The column reaches Redmarsh already wounded (-15% starting health).");
+      else if (res.recruited > 0 && campaignId === "m20-deep-quarry")
+        toast(`${res.recruited} refugee farmhands sent by the saved grain join the company with spears.`);
     }
     if (sim.hero) {
       const currentCounts = new Map<string, number>();

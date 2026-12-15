@@ -120,8 +120,8 @@
  },
  {
   "mission_id": "m18-granary-raid",
-  "briefing": "Inside a blind sandstone box canyon, stolen imperial grain sits stacked beneath tarred canvas behind thorn-smoking trenches. Breach the outer ditch, stay upwind of the blinding Granary Smokers, loot the assay vault, and torch the stores.",
-  "debrief_win": "Cinders for their warbands, bread for the refugees, and heavy bullion in our war-chest before their riders seal the canyon.",
+  "briefing": "Inside a blind sandstone box canyon, stolen imperial grain sits stacked beneath tarred canvas behind thorn-smoking trenches. Breach the outer ditch, stay upwind of the blinding Granary Smokers, then decide what the storehouses are worth: coin in the raiders' chests, or bread for the refugee camps.",
+  "debrief_win": "The granary canyon is quiet, and the raiders will not eat this winter. What came out in the wagons was counted in coin or in bushels, and the account notes which.",
   "debrief_loss": "Bogged down in outer trenches until enemy riders bottle up the canyon mouth, your strike force is butchered.",
   "mid_event_line": "Outriders spotted on the canyon rim—torch the grain silos and sprint for the mouth!"
  },

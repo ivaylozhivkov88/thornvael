@@ -409,10 +409,10 @@
    "unlocksOnVictory": [
     "m19-hexer-capture"
    ],
-   "briefing": "Deep within a hidden sandstone box canyon, the desert marauders maintain a massive grain and supply depot looted from border farmsteads. While their main raiding parties are deployed elsewhere, launch a rapid preemptive strike: breach their perimeter trenches, burn their storehouses, and recover the stolen gold reserves.",
+   "briefing": "Inside a blind sandstone box canyon, stolen imperial grain sits stacked beneath tarred canvas behind thorn-smoking trenches. Breach the outer ditch, stay upwind of the blinding Granary Smokers, then decide what the storehouses are worth: coin in the raiders' chests, or bread for the refugee camps.",
    "result": {
-    "win": "The granary depot is burned to cinders. Stolen provisions are redistributed to starving refugees, and the captured chests of gold enrich the expeditionary coffers.",
-    "lose": "Your assault bogs down in the outer trenchworks. Enemy reinforcements return from the wastes, boxing your forces inside the canyon walls for a merciless slaughter."
+    "win": "The granary canyon is quiet, and the raiders will not eat this winter. What came out in the wagons was counted in coin or in bushels, and the account notes which. Their riders will find the canyon stripped either way.",
+    "lose": "Bogged down in outer trenches until enemy riders bottle up the canyon mouth, your strike force is butchered."
    }
   },
   {

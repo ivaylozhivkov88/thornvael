@@ -31,6 +31,8 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   'm10-arrived-early': { act: 1, note: 'Undervault Links: bypassed the vault and reached Ashbrook early.' },
   'm11-saved-wounded': { act: 1, note: 'Ashbrook Retreat: loaded the wounded militia onto the wagons (+2 spearmen at Redmarsh).' },
   'm11-took-gold': { act: 1, note: 'Ashbrook Retreat: loaded the treasury gold instead (+350 gold; column arrives wounded at Redmarsh).' },
+  'm18-burned-grain': { act: 2, note: 'Granary Raid: torched the stolen grain and seized the raiders\' coin chests (+150 gold).' },
+  'm18-saved-grain': { act: 2, note: 'Granary Raid: loaded the grain for the refugee camps (+2 reserve spearmen at the Deep Quarry).' },
   'town-thornwick-arrival': { act: 1, note: 'First return to Thornwick after Sunken Ford.' },
   cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
   evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
@@ -63,6 +65,8 @@ const DEED_LINES: Readonly<Record<string, string>> = {
   'm10-arrived-early': 'Deed: the dwarven vault was left sealed; the company reached Ashbrook early and its defenders stood at full strength.',
   'm11-saved-wounded': 'Deed: the wounded militia were loaded onto the wagons; two veterans march into Redmarsh on their own legs.',
   'm11-took-gold': 'Deed: the treasury chests were loaded instead of the wounded; three hundred fifty gold, and a column that arrives at Redmarsh already hurt.',
+  'm18-burned-grain': 'Deed: the granary storehouses burned to the rafters; one hundred fifty gold in raiders\' coin was taken from the chests.',
+  'm18-saved-grain': 'Deed: the stolen grain rode north to the refugee camps; two grateful farmhands take up spears at the Deep Quarry.',
 };
 
 /** Deed lines for flags that this result raised for the first time. */

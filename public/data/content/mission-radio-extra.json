@@ -157,7 +157,7 @@
    "mission": "m18",
    "reinforce": "Dune beasts are charging through the blinding smoke of the smokers!",
    "low_hp": "The sulfur smoke is choking the breath from your lungs, pull back!",
-   "half_cleared": "The assay vault is looted and half the grain stacks are burning.",
+   "half_cleared": "Bram: The storehouses are ours—decide now whether the grain burns or rides north!",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "Granary box canyon is a scorched imperial memory."
@@ -166,7 +166,7 @@
    "mission": "m19",
    "reinforce": "Fetish blowdart gunners are creeping through the poison willow thicket!",
    "low_hp": "The marrow-rot fumes are bypassing your wet cloth, get out of the haze!",
-   "half_cleared": "Ten black megaliths are overturned; Voss's circle is broken.",
+   "half_cleared": "Zahra: Her censers are smashed—Voss is chanting faster, push into the center ring!",
    "boss_spawn": "Matriarch Voss emerges from the fetid roots, rattling bone trinkets!",
    "boss_low": "The Matriarch's hexes are breaking over her head—strike now!",
    "victory_flavour": "Hexer's hollow is cleansed of root and rot."
