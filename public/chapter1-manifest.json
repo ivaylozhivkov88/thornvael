@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289510622,
+ "total": 289518637,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10053,7 +10053,7 @@
   },
   {
    "path": "data/campaign.json",
-   "size": 44128
+   "size": 43245
   },
   {
    "path": "data/content/achievement-triggers-2.json",
@@ -10309,7 +10309,7 @@
   },
   {
    "path": "data/content/mission-radio-extra.json",
-   "size": 20933
+   "size": 21084
   },
   {
    "path": "data/content/mission-radio.json",
@@ -10321,11 +10321,11 @@
   },
   {
    "path": "data/content/mission-texts.json",
-   "size": 30630
+   "size": 30592
   },
   {
    "path": "data/content/missions.json",
-   "size": 116860
+   "size": 123011
   },
   {
    "path": "data/content/monster-codex.json",
@@ -10337,7 +10337,7 @@
   },
   {
    "path": "data/content/npc-dialogues.json",
-   "size": 176076
+   "size": 178710
   },
   {
    "path": "data/content/npc-reactions.json",

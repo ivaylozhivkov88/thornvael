@@ -91,6 +91,38 @@ export function applyChoiceEffect(
       sim.cb.gold[0] += 120;
       out.gold = 120;
     }
+  } else if (nodeId === 'm04-the-sunken-sanctum' && side === 'b') {
+    // Drowning Mordred's grimoire in consecrated silver pays out the purified metal.
+    sim.cb.gold[0] += 200;
+    out.gold = 200;
+  } else if (nodeId === 'm06-greywood-supply' && side === 'a') {
+    // Saved imperial iron is weighed and paid for at Hobb's forge.
+    sim.cb.gold[0] += 120;
+    out.gold = 120;
+  }
+  return out;
+}
+
+/**
+ * Cross-mission consequences of an earlier choice, applied once when a later mission starts.
+ * m05's beacon decision changes who arrives (or what can be seized) at Greywood (m06).
+ */
+export function applyMissionStartEffects(
+  sim: Sim,
+  nodeId: string | null | undefined,
+  flags: Readonly<Record<string, unknown>> | null | undefined,
+): { gold: number; recruited: number } {
+  const out = { gold: 0, recruited: 0 };
+  if (nodeId === 'm06-greywood-supply') {
+    if (flags?.['m05-lit-beacon']) {
+      // The highland watch saw the flame and sends two archers down to Greywood.
+      if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
+      if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
+    } else if (flags?.['m05-kept-beacon-dark']) {
+      // Tarn's couriers rode unaware into Greywood; their pay chest is intercepted.
+      sim.cb.gold[0] += 120;
+      out.gold = 120;
+    }
   }
   return out;
 }

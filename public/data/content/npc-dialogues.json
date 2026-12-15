@@ -15,6 +15,16 @@
         "sets_flag": "flag_hobb_bribed"
       },
       {
+        "label": "I saved Tarn's stolen iron from the powder kegs. What does Hobb's forge make of it?",
+        "next": "dlg-hobb-greywood-iron",
+        "requires_flag": "m06-saved-iron"
+      },
+      {
+        "label": "The depot burned with Tarn's iron still in it. Say your piece.",
+        "next": "dlg-hobb-greywood-ashes",
+        "requires_flag": "m06-burned-iron"
+      },
+      {
         "label": "Leave the smithy.",
         "next": "end"
       }
@@ -353,6 +363,16 @@
         "label": "I dragged the strongbox out first. Say your piece, Garrick.",
         "next": "dlg-garrick-ford-strongbox",
         "requires_flag": "m01-took-strongbox"
+      },
+      {
+        "label": "The beacon called the highland watch down. Our two bows came in handy.",
+        "next": "dlg-garrick-greywood-beacon-lit",
+        "requires_flag": "m05-lit-beacon"
+      },
+      {
+        "label": "We kept the beacon dark and rode home quiet.",
+        "next": "dlg-garrick-greywood-beacon-dark",
+        "requires_flag": "m05-kept-beacon-dark"
       },
       {
         "label": "I'm done here.",
@@ -5765,6 +5785,54 @@
     "choices": [
       {
         "label": "I made the call. I stand by it.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hobb-greywood-iron",
+    "npc": "npc-hobb-smith",
+    "node": "greywood_iron",
+    "text": "Master Hobb turns the ingot over on the horn of his anvil and listens to it ring. 'Border Mint stock, dry as a bone. You pulled this out of Greywood while it was on fire? Then my forge pays you what it is worth, and I will remember the man who brought it.'",
+    "choices": [
+      {
+        "label": "Then keep your anvil ringing, Hobb.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-hobb-greywood-ashes",
+    "npc": "npc-hobb-smith",
+    "node": "greywood_ashes",
+    "text": "Master Hobb spits into the quench trough. 'Burned to the footings with the Border Mint's own iron inside. Clean, I suppose. But I have no steel to lay on the horn, and no silver to pass on for what the smoke ate.'",
+    "choices": [
+      {
+        "label": "There will be other iron.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-garrick-greywood-beacon-lit",
+    "npc": "npc-garrick-captain",
+    "node": "greywood_beacon_lit",
+    "text": "Garrick draws a path on the chalk map from the high passes down to Greywood. 'The beacon did exactly what a beacon should. The highland watch saw the flame and sent two bows down your road—that is owed work being paid back.'",
+    "choices": [
+      {
+        "label": "Then the passes owe us nothing.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-garrick-greywood-beacon-dark",
+    "npc": "npc-garrick-captain",
+    "node": "greywood_beacon_dark",
+    "text": "Garrick sets his chalk down flat. 'Dark beacon, quiet road. Tarn's couriers never saw you coming, and their pay chest paid your company instead. I can live with a warning that waits for daylight.'",
+    "choices": [
+      {
+        "label": "It bought us the drop on Tarn.",
         "next": "end"
       }
     ]

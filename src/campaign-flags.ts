@@ -19,6 +19,12 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   'm01-took-strongbox': { act: 1, note: 'Sunken Ford: dragged the burning strongbox out before the watchman.' },
   'm02-treated-bren': { act: 1, note: 'Whispers in the Fen: spent Marta\'s antitoxin on Bren at the causeway.' },
   'm02-forced-march': { act: 1, note: 'Whispers in the Fen: force-marched Bren\'s litter without treatment.' },
+  'm04-kept-grimoire': { act: 1, note: 'Sunken Sanctum: kept Mordred\'s grimoire for Marta to decode.' },
+  'm04-drowned-grimoire': { act: 1, note: 'Sunken Sanctum: drowned Mordred\'s grimoire in consecrated silver.' },
+  'm05-lit-beacon': { act: 1, note: 'Lantern Passage: lit the northeast beacon; the highland watch answers at Greywood.' },
+  'm05-kept-beacon-dark': { act: 1, note: 'Lantern Passage: kept the beacon dark and carried Corin\'s dispatches by night.' },
+  'm06-saved-iron': { act: 1, note: 'Greywood Supply: saved the stolen imperial iron from Tarn\'s last depot.' },
+  'm06-burned-iron': { act: 1, note: 'Greywood Supply: burned Tarn\'s last depot, iron and all.' },
   'town-thornwick-arrival': { act: 1, note: 'First return to Thornwick after Sunken Ford.' },
   cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
   evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
@@ -39,6 +45,12 @@ const DEED_LINES: Readonly<Record<string, string>> = {
   'm01-took-strongbox': 'Deed: the strongbox was dragged from the fire first; the garrison remembers the order.',
   'm02-treated-bren': "Deed: Marta's last antitoxin steadied Bren; his eyes are clear for the caches ahead.",
   'm02-forced-march': 'Deed: Bren was force-marched through the fever; his nerve and sight are dimmed.',
+  'm04-kept-grimoire': 'Deed: Mordred\'s grimoire was kept for Marta; the coven\'s ledger of names stays open.',
+  'm04-drowned-grimoire': 'Deed: Mordred\'s grimoire sank in consecrated silver; two hundred gold in purified metal was weighed out.',
+  'm05-lit-beacon': 'Deed: the northeast beacon was lit; every high pass saw the warning.',
+  'm05-kept-beacon-dark': 'Deed: the beacon stayed dark; Corin\'s dispatches travelled to Thornwick by night.',
+  'm06-saved-iron': 'Deed: the stolen imperial iron was saved; Hobb\'s forge pays honest silver for it.',
+  'm06-burned-iron': 'Deed: Tarn\'s last depot burned to its footings, iron and all.',
 };
 
 /** Deed lines for flags that this result raised for the first time. */

@@ -244,6 +244,22 @@
    {
     "speaker": "hero",
     "line": "Form the circle. Nobody steps past the wellhead until dawn."
+   },
+   {
+    "speaker": "npc-garrick-captain",
+    "line": "Bren counted the stakes before the horns sounded. The wood above them was not hacked—pulled from the inside, clean and quiet."
+   },
+   {
+    "speaker": "field-scout-bren",
+    "line": "Every iron peg laid down by hand. Whoever opened The Broken Picket knew which of the watch was asleep, and which was already paid."
+   },
+   {
+    "speaker": "hero",
+    "line": "Then the traitor is behind this wall, not outside it. Keep the watch-book shut and the wellhead guarded until dawn."
+   },
+   {
+    "speaker": "the-ledger",
+    "line": "One gate opened from within. A name has been erased from the watch-book; the empty line costs more than the gate. First light settles the account."
    }
   ],
   "milestones": [
@@ -294,6 +310,7 @@
   ],
   "defeat_line": "Dawn never reaches the inner bailey; beneath a canopy of pale witchfire, Ravenwatch becomes an ossuary.",
   "optional_choice": null,
+  "ledger_line": "Three totems broken; one gate opened from within. The watch-book is balanced in red, and the erased line is carried south for collection.",
   "codex_note": "Erected atop an older subterranean vault, Ravenwatch Keep served as the Empire's northern listening post until its garrison stopped sending winter dispatches."
  },
  "m04-the-sunken-sanctum": {
@@ -305,19 +322,19 @@
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "Mordred the Ashen was stripped of his robes in the capital twenty years ago. He trades blood for things that sleep in silt."
+    "line": "Mordred the Ashen was stripped of his robes in the capital twenty years ago. Now a quartermaster's ledger pays his blood-rent, and the coin comes up from the south."
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "Those causeways are two shields wide at best. One shove and a man in plate sinks like an anvil."
+    "line": "The traitor we took alive at Ravenwatch sings a useful tune—he pulled the picket stakes for a woman's silver, and says her ledger bought Mordred's drowned hands by the dozen."
    },
    {
     "speaker": "npc-hobb-smith",
-    "line": "And watch the steps behind us—older arches lead straight into the black water."
+    "line": "And watch the steps behind us—older arches lead straight into the black water, and something down there was paid to be waiting."
    },
    {
     "speaker": "hero",
-    "line": "Keep casters in the center. Watch the water behind us."
+    "line": "Then his patron sits south with the account, his traitor walks our baggage train, and his hands are in the water. Keep casters in the center."
    }
   ],
   "milestones": [
@@ -355,15 +372,15 @@
   "victory_epilogue": [
    {
     "speaker": "npc-marta-alchemist",
-    "line": "Mordred is ash at last, yet his ledger speaks of a mistress beyond the border—one who bankrolled every raider banner."
+    "line": "Mordred is ash at last. His water-stained ledger names the hand that paid him: Morvessa, the Silk Matron—and one line in the margin is countersigned by the Ravenwatch traitor."
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "The northern road is open for supply wagons again, though my boots will never dry."
+    "line": "The northern road opens for supply wagons again, though my boots will never dry. Keep the traitor chained; his confession travels south in the baggage train."
    },
    {
     "speaker": "hero",
-    "line": "Burn his altar notes. Leave nothing for the next zealot."
+    "line": "Burn his altar notes. Send Morvessa the bill and keep the receipt."
    }
   ],
   "defeat_line": "Dragged into sunless water by armored hands, your company joins the silent congregation beneath Ravenwatch.",
@@ -372,8 +389,40 @@
    "a": "Seize the grimoire for Marta to decode the coven's network.",
    "b": "Drown the book in consecrated silver to purge its lingering curse.",
    "effect_a": "Unlock +15% shadow resistance for casters; a vengeful assassin ambushes your camp in Act II (m19).",
-   "effect_b": "Gain +200 gold in purified silver and cleanse party fatigue; lose clues on Mordred's patron."
+   "effect_b": "Gain +200 gold in purified silver and cleanse party fatigue; lose clues on Mordred's patron.",
+   "flag_a": "m04-kept-grimoire",
+   "flag_b": "m04-drowned-grimoire",
+   "when": "start",
+   "epilogue_a": [
+    {
+     "speaker": "npc-marta-alchemist",
+     "line": "Mordred's grimoire is intact under the oilcloth. Give me a week and every name he bought with his blood-rent will be inked in a column we can count."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "The book is cursed, Marta says. Keep it chained to her bench—and keep a guard on the door."
+    },
+    {
+     "speaker": "hero",
+     "line": "A ledger that speaks. Let it name his patron before it starts making demands."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-marta-alchemist",
+     "line": "Two hundred in consecrated silver weighs honest. The cost is that Mordred's own cipher went down with the book—the names his patron hid stay hid."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Clean silver and no whispering pages in my camp. I will take that trade."
+    },
+    {
+     "speaker": "hero",
+     "line": "The account is purged, if not complete. One name got away clean."
+    }
+   ]
   },
+  "ledger_line": "Mordred the Ashen struck from the account. The margin notes a southern hand pays his blood-rent, and a surviving line was countersigned at Ravenwatch.",
   "codex_note": "The Sunken Sanctum predates human settlement in the Border Fords. Its submerged colonnades align with no known imperial compass, pointing instead toward the volcanic south."
  },
  "m05-lantern-passage": {
@@ -385,11 +434,15 @@
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "Courier Corin carries sealed dispatches from the high passes. The Ravine Warden has him pinned under cliff-side bowmen."
+    "line": "Courier Corin carries sealed dispatches from the high passes. The Ravine Warden has him pinned under cliff-side bowmen—and the Warden is a man, boiled leather and captain's braid, no cave beast to be frightened off."
    },
    {
     "speaker": "npc-fenwick-ferryman",
     "line": "Smugglers call this cut Night Cargo—anything dropped in the dark belongs to whoever survives until morning."
+   },
+   {
+    "speaker": "field-courier-corin",
+    "line": "Over here, behind the overturned wagon! My leg's pinned, the seals are dry, and the Warden's bowmen are still finding their range!"
    },
    {
     "speaker": "npc-garrick-captain",
@@ -448,12 +501,44 @@
   ],
   "defeat_line": "In the moonless gorge, cold steel finds the courier's throat and leaves Thornwick deaf to the storm ahead.",
   "optional_choice": {
-   "prompt": "A sealed diplomatic pouch marked 'Private — Provincial Governor' spills from a dead outrider's saddlebag.",
-   "a": "Break the wax and read the governor's secret correspondence.",
-   "b": "Hand the pouch unopened to Garrick for official dispatch.",
-   "effect_a": "Discover the governor bribed border clans (+20% gold loot in Act I); Garrick distrusts you (-10 loyalty).",
-   "effect_b": "Gain +100 gold official commendation; the governor's agent sabotages a supply wagon in Act II (m17)."
+   "prompt": "The northeast beacon stands stacked and dry above the ravine. Its flame will be seen in every high pass—and by Tarn's scouts in Greywood.",
+   "a": "Light the beacon at once; let the high passes see the warning.",
+   "b": "Keep the beacon dark and carry Corin's dispatches back to Thornwick by night.",
+   "effect_a": "The highland watch rides to Greywood: +2 veteran archers join you at m06.",
+   "effect_b": "Tarn's couriers ride into Greywood unaware: +120 gold from their intercepted pay chest at m06.",
+   "flag_a": "m05-lit-beacon",
+   "flag_b": "m05-kept-beacon-dark",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "field-courier-corin",
+     "line": "The beacon's lit. Every watch-post from the high passes to Greywood will see it burn—and the highland watch will know where to send its bows."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Let them come down awake. A warned pass is worth two blind riders—and the Warden's bowmen just lost their dark."
+    },
+    {
+     "speaker": "hero",
+     "line": "Send the warning first. We will count who answers."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "field-courier-corin",
+     "line": "Dark as a closed fist, Commander. Nobody in the passes knows what we carry—nor where Tarn's couriers ride tonight."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Quiet roads and full dispatches. With the beacon dark, Tarn's riders will come into Greywood thinking nobody is waiting."
+    },
+    {
+     "speaker": "hero",
+     "line": "Better they ride in blind than scatter this minute. Keep the flame in your pocket."
+    }
+   ]
   },
+  "ledger_line": "The courier breathes and the seals hold. A rising with a paymaster is not a riot; it is a bill presented.",
   "codex_note": "Lantern Passage earned its name from the iron signal braziers bolted into its sheer limestone walls, once lit to guide winter mail riders through fog-choked canyons."
  },
  "m06-greywood-supply": {
@@ -465,7 +550,11 @@
    },
    {
     "speaker": "npc-hobb-smith",
-    "line": "Quartermaster Tarn is hoarding stolen imperial iron and black powder in three timber caches. Burn them before winter sets in."
+    "line": "Quartermaster Tarn shorted my coal for two winters, then sold the Border Mint's own iron back to the raiders. His three timber caches hold stolen iron and black powder—burn what you must, but decide what comes home to my anvil."
+   },
+   {
+    "speaker": "field-quartermaster-tarn",
+    "line": "You're late for the audit, Commander! Greywood's stores are bought and paid for—turn back before my pikes count your purses!"
    },
    {
     "speaker": "npc-marta-alchemist",
@@ -515,7 +604,7 @@
   "victory_epilogue": [
    {
     "speaker": "npc-hobb-smith",
-    "line": "Three depots in cinders and good iron back in honest hands. Their warbands will be chewing boot leather by Frostfall."
+    "line": "Three depots in cinders. Their warbands will be chewing boot leather by Frostfall."
    },
    {
     "speaker": "npc-marta-alchemist",
@@ -527,7 +616,45 @@
    }
   ],
   "defeat_line": "Trapped in burning thickets beneath a hail of poisoned barbs, your company feeds the Greywood soil.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "The last timber depot is packed with stolen imperial iron beside black powder kegs and salted stores.",
+   "a": "Save the iron ingots; burn the powder and the salted stores.",
+   "b": "Put the whole depot to the torch—iron, powder, and all.",
+   "effect_a": "Recovered imperial iron returns to Thornwick: +120 gold from Hobb's forge and his goodwill.",
+   "effect_b": "The depot burns to its footings; Thornwick's forge gets no Greywood iron.",
+   "flag_a": "m06-saved-iron",
+   "flag_b": "m06-burned-iron",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-hobb-smith",
+     "line": "Good Border Mint iron, dry as a bone and not a scale of rust. It will ring true on my anvil—and my purse is open to the commander who brought it home."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "You found the iron in the ash and kept your head. The quartermaster's ledger is one thing; honest weight is another."
+    },
+    {
+     "speaker": "hero",
+     "line": "Burn the bread, keep the iron. A forge beats a fire any winter."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-hobb-smith",
+     "line": "Burned to the footings, you say. Clean work—and the Border Mint's iron is slag in the moss now. My anvil listens for better news."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Nothing left standing for Tarn's successors. I only wish iron burned as easy as timber."
+    },
+    {
+     "speaker": "hero",
+     "line": "The depot is gone. Hobb can bill the ash heap."
+    }
+   ]
+  },
+  "ledger_line": "Three depots written off. Tarn's scorched ledger names buyers as far south as Redmarsh—and the iron is entered at a fair price, or the ash at none.",
   "codex_note": "Greywood's ancient spruce stands were once reserved strictly for royal shipbuilding; since the border wars, its tangled ravines have sheltered deserters and illicit foundries."
  },
  "m07-split-vanguard": {

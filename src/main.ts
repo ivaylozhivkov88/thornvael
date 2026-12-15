@@ -206,7 +206,11 @@ import {
   type BossContent,
   setMercAct,
 } from "./missioncontent";
-import { applyChoiceEffect, type ChoiceSide } from "./mission-choice";
+import {
+  applyChoiceEffect,
+  applyMissionStartEffects,
+  type ChoiceSide,
+} from "./mission-choice";
 import { sqTrack, sqFinish, type AdvanceStepResult } from "./sidequests";
 import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, St, Tk, maskHas } from "./sim/spelldata";
@@ -2645,6 +2649,8 @@ let radioFoes0 = 0,
 /** Choice gold/recruit effects wait for the next script tick so start-of-mission triggers (purse) land first. */
 let pendingChoiceEffect: ChoiceSide | null = null;
 let pendingChoiceReadyTick = 0;
+/** Earlier-mission consequences (m05 beacon -> m06) are applied once when the later mission starts. */
+let missionStartApplied = false;
 if (loadedMission && contentKey && !isTownNode) {
   achReset();
   bossEnraged = false;
@@ -2718,7 +2724,19 @@ const missionUi = loadedMission
                 ? side === "a"
                   ? "Marta's last antitoxin goes into Bren's arm before the fever can climb higher."
                   : "The column force-marches on; Bren grits his teeth through the causeway."
-                : "";
+                : campaignId === "m04-the-sunken-sanctum"
+                  ? side === "a"
+                    ? "Mordred's grimoire is wrapped in oilcloth for Marta."
+                    : "The cursed book sinks in consecrated silver; two hundred gold in purified metal is weighed out."
+                  : campaignId === "m05-lantern-passage"
+                    ? side === "a"
+                      ? "The northeast beacon flares; every high pass will see it."
+                      : "The beacon stays dark; Corin's dispatches travel back to Thornwick by night."
+                    : campaignId === "m06-greywood-supply"
+                      ? side === "a"
+                        ? "The stolen imperial iron is loaded whole for Hobb's forge."
+                        : "The last depot burns to its footings—iron, powder, and all."
+                      : "";
           if (line) toast(line);
         },
       },
@@ -4196,6 +4214,15 @@ function updateStats(): void {
       pendingChoiceEffect = null;
       const res = applyChoiceEffect(sim, campaignId, side);
       if (res.recruited) heroUi.refresh(true);
+    }
+    if (!missionStartApplied && sim.tick >= 1 && campaignId && crec) {
+      missionStartApplied = true;
+      const res = applyMissionStartEffects(sim, campaignId, crec.progress.flags);
+      if (res.recruited > 0) heroUi.refresh(true);
+      if (res.recruited > 0 && campaignId === "m06-greywood-supply")
+        toast(`${res.recruited} highland archers come down from the passes—the beacon did its work.`);
+      else if (res.gold > 0 && campaignId === "m06-greywood-supply")
+        toast(`Tarn's couriers rode in blind; their pay chest is yours (+${res.gold} gold).`);
     }
     if (sim.hero) {
       const currentCounts = new Map<string, number>();

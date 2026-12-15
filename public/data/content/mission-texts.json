@@ -37,7 +37,7 @@
  {
   "mission_id": "m06-greywood-supply",
   "briefing": "Turncoat Quartermaster Tarn is hoarding stolen imperial iron and black powder inside three timber depots beneath Greywood's spruce canopy. Torch the salted rations, recover Tarn's accounting ledger from his command tent, and ignite the powder last.",
-  "debrief_win": "Three depots smolder in cinders, honest steel returns to Hobb's forge, and Tarn's scorched ledger names buyers as far south as Redmarsh.",
+  "debrief_win": "Three depots smolder in cinders, and Tarn's scorched ledger names buyers as far south as Redmarsh.",
   "debrief_loss": "Trapped inside burning thickets beneath a hail of poisoned barbs, your company feeds the Greywood soil.",
   "mid_event_line": "Two warehouses blazing—clear the ditch before sparks reach the black powder kegs!"
  },

@@ -87,10 +87,10 @@
    "unlocksOnVictory": [
     "m04-the-sunken-sanctum"
    ],
-   "briefing": "Ravenwatch Keep was built to withstand centuries of border siege, but its courtyards now reek of char and butchered crows. Hostile packs circle like starving wolves outside the sundered portcullis. Form an unyielding shield-wall in the inner bailey and hold the perimeter until dawn, then launch an immediate sally into the woods to sunder the three bone totems channeling witchfire into the courtyard.",
+   "briefing": "Ravenwatch Keep's portcullis lies twisted open after traitors pulled the outer picket stakes from within. Lock shields around the inner bailey wellhead until first light, then sally into the pines to sunder the three bone totems feeding witchfire.",
    "result": {
-    "win": "The bone totems shatter into splintered dust, breaking the sorcerous curse. The surviving raiders break and flee into the pines, exposing a subterranean flight of stone stairs descending beneath the keep's foundations.",
-    "lose": "Ravenwatch falls. The inner gates buckle under the howling horde, and your surrounded soldiers are consumed by the shadows of the ancient courtyard."
+    "win": "With the totems reduced to splinters, a collapsed shrine reveals ancient dwarven stairs cut straight into the basalt bedrock beneath the keep. The keep is held, and the stair beneath it lies open.",
+    "lose": "Dawn never reaches the inner bailey; beneath a canopy of sickly witchfire, Ravenwatch becomes an ossuary."
    },
    "act": 1
   },
@@ -106,10 +106,10 @@
    "unlocksOnVictory": [
     "m05-lantern-passage"
    ],
-   "briefing": "Beneath the foundations of Ravenwatch lies the Sunken Sanctum—a submerged temple where the renegade warlord Mordred the Ashen conducts forbidden blood rituals. Narrow stone bridges span bottomless black water; Mordred commands heavily armored retainers and will summon flankers from behind your rear guard when wounded. Advance methodically, guard your casters, and sever his unholy line.",
+   "briefing": "Below Ravenwatch's drowned cloisters, defrocked mage Mordred the Ashen chants over flooded pillars to wake things sleeping in silt. Advance across narrow stone causeways, guard your rear against drowned thralls, and end Mordred at his blood-altar.",
    "result": {
-    "win": "Mordred the Ashen falls with a final curse, his blood hissing upon the sanctum's consecrated stones. With his coven broken, the northern border road is temporarily secured, opening the imperial trade routes through the frontier.",
-    "lose": "The sanctum keeps its dark master. Flanked on the narrow causeways and dragged into the sunless waters, your fallen warriors become fresh offerings for Mordred's altar."
+    "win": "Mordred is ash, yet his water-stained ledger names a southern patron bankrolling every border warband across the province. The northern road is open again.",
+    "lose": "Dragged into sunless water by armored hands, your company joins the silent congregation beneath Ravenwatch."
    },
    "act": 1
   },
@@ -126,10 +126,10 @@
    "unlocksOnVictory": [
     "m06-greywood-supply"
    ],
-   "briefing": "An imperial courier bearing sealed diplomatic dispatches has been ambushed and pinned inside Lantern Passage—a treacherous, moonless ravine choked with deadfalls. The Ravine Warden has garrisoned the upper cliffs with bowmen to starve out the courier. Move your detachment into the gorge, breach the upper barricades, liberate the courier, and escort him safely to the north-east lantern beacon.",
+   "briefing": "Courier Corin carries sealed dispatches from the high passes, pinned behind an overturned mail wagon in moonless Lantern Passage. Breach the lower deadfall barricades, pull Corin clear, and escort him up the cliff stair to light the northeast beacon.",
    "result": {
-    "win": "Lantern Passage is cleared. Courier Corin survives to deliver his blood-spattered seals, containing urgent warnings of an impending general uprising across the high passes.",
-    "lose": "The courier's throat is slit and your vanguard is ambushed in the darkness of the ravine. Without the dispatches, Thornwick marches blindly into catastrophe."
+    "win": "Blood stains the wax, yet the imperial seal holds: the high passes face a coordinated rising rather than scattered clan raids. Corin's warning reaches Thornwick before the passes close.",
+    "lose": "In the pitch-black gorge, cold steel finds the courier's throat and leaves Thornwick deaf to the storm ahead."
    }
   },
   {
@@ -145,10 +145,10 @@
    "unlocksOnVictory": [
     "m07-split-vanguard"
    ],
-   "briefing": "Three hidden supply depots buried beneath the dense canopy of Greywood sustain every raiding column along the imperial border road. Without these stockpiles of salted meat, stolen iron, and black powder, the enemy cannot mount a winter campaign. Infiltrate the forest, butcher Quartermaster Tarn's elite garrison, and torch every warehouse to the foundations.",
+   "briefing": "Turncoat Quartermaster Tarn is hoarding stolen imperial iron and black powder inside three timber depots beneath Greywood's spruce canopy. Torch the salted rations, recover Tarn's accounting ledger from his command tent, and ignite the powder last.",
    "result": {
-    "win": "Smoke from the burning depots billows above the pine tops. Quartermaster Tarn lies dead among his scorched ledgers, leaving the highland warbands starved of food and munitions.",
-    "lose": "Your raid is repelled. Tarn's heavily reinforced garrison surrounds your soldiers in the dense thickets, extinguishing your company under a hail of poisoned arrows."
+    "win": "Three depots smolder in cinders, and Tarn's scorched ledger names buyers as far south as Redmarsh. The road north is starved of powder and iron.",
+    "lose": "Trapped inside burning thickets beneath a hail of poisoned barbs, your company feeds the Greywood soil."
    }
   },
   {

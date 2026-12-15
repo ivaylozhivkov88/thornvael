@@ -720,6 +720,16 @@ export class MissionUi {
         ),
       };
     }
+    if (lower.includes("corin") && lower.includes("courier")) {
+      return {
+        name: "Courier Corin",
+        rank: "Sealed Dispatch Rider of the Highland Passes",
+        portraitSvg: paintedPortrait(
+          "portraits/npc-border-peddler",
+          getFallbackPortraitSvg(),
+        ),
+      };
+    }
     if (
       lower.includes("patron") ||
       lower.includes("barkeep") ||
@@ -920,6 +930,12 @@ export class MissionUi {
         "Alchemist Marta",
         "Keeper of Vials & Peat Distillates",
         "portraits/npc-leech-apothecary",
+      ],
+      [
+        "tarn",
+        "Quartermaster Tarn",
+        "Turncoat Quartermaster of Greywood",
+        "portraits/npc-border-peddler",
       ],
       [
         "pip",
@@ -1234,6 +1250,18 @@ export class MissionUi {
         if (!sensoryBeat)
           sensoryBeat =
             "He taps the pommel of his broadsword against iron greaves, calculating tensile strength and the physics of blunt impact.";
+      } else if (lower.includes("corin") && lower.includes("courier")) {
+        badgeTag = "FIELD DISPATCH - Medium: Success";
+        badgeClass = "de-tactical";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "Sealed leather dispatch tubes rattle at his hip while blood seeps through the dressing on his leg.";
+      } else if (lower.includes("tarn")) {
+        badgeTag = "QUARTERMASTER'S ACCOUNT - Easy: Success";
+        badgeClass = "de-quartermaster";
+        if (!sensoryBeat)
+          sensoryBeat =
+            "His thumb hawks along the gilt edge of a tally-slate, every stolen crate entered twice at a quarter of its worth.";
       } else if (
         lower.includes("corin") ||
         lower.includes("patron") ||

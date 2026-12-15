@@ -22,7 +22,7 @@
    "mission": "m03",
    "reinforce": "Quill fiends are swarming over the outer wall from the pine shadows!",
    "low_hp": "Your shield-arm is wavering, Captain—let the levymen take the front rank!",
-   "half_cleared": "Two bone totems are smashed to splinters; the witchfire is dimming.",
+   "half_cleared": "Marta: Two bone totems are smashed to splinters; the witchfire is dimming.",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "Ravenwatch bailey holds another night against the dark."
@@ -31,25 +31,25 @@
    "mission": "m04",
    "reinforce": "More drowned thralls are boiling up through the flooded cloister floor!",
    "low_hp": "The chill water is stealing your strength, stay away from the deep silt!",
-   "half_cleared": "Mordred's altar is fouled with his own guard's blood.",
-   "boss_spawn": "Old Briarmaw rises from the black sump, jaws dripping with ancient mud!",
-   "boss_low": "The beast's massive hide is torn—strike the heart before it drags us down!",
+   "half_cleared": "Marta: Mordred's altar is fouled with his own guard's blood.",
+   "boss_spawn": "Mordred the Ashen rises from the blood-altar in a veil of black water—strike him down before the drowned choir answers!",
+   "boss_low": "Mordred's veil is tearing—press him before he calls the deep up onto the causeway!",
    "victory_flavour": "The sunken sanctum rests in silence once more."
   },
   {
    "mission": "m05",
    "reinforce": "Cinderlings are dropping onto the switchback from the upper crags!",
    "low_hp": "You're taking too many arrows on the climb, crouch behind the mail wagon!",
-   "half_cleared": "The lower deadfall is cleared and Courier Corin is moving.",
+   "half_cleared": "Corin: The lower deadfall is cleared—get me to the beacon before I bleed into my seals!",
    "boss_spawn": null,
    "boss_low": null,
-   "victory_flavour": "Lantern Passage beacon burns clear against the midnight sky."
+   "victory_flavour": "Lantern Passage lies quiet, the dispatches and the high-pass warning carried safe to Thornwick."
   },
   {
    "mission": "m06",
    "reinforce": "Flintbacks are charging out of the timber stacks to defend Tarn's powder!",
    "low_hp": "Step back from the salted rations before your wounds foul the meat!",
-   "half_cleared": "Two timber depots are blazing; Tarn's reserves are cut in half.",
+   "half_cleared": "Tarn: Two depots alight—you'll pay for every grain in Greywood, Commander!",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "Greywood supply depots are reduced to black craters."
