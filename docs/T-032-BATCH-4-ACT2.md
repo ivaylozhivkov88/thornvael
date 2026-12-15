@@ -30,3 +30,16 @@ Implements the 12.12 decisions from `QUESTS.md` (row 4) and `DECISIONS.md` (line
 - `npm run typecheck` — 0 errors.
 - `npx vitest run` — full suite green (see `docs/DEEPSEEK-STATUS.md` for counts).
 - `biome lint` — 0 errors; `npm run wiki:data` and `npm run manifest` re-run.
+
+## Piece 3 — 14 duplicates removed, ledger journals, mq2 scenes in missions (done 15.12)
+
+- **14 duplicates removed**: `src/data/act2/quests.json` drops `sq2-07` … `sq2-20` (the 14 quests that already live in `side-quests*.json` as sq07–sq12, sq29–sq35, sq62, sq65). 26 → 12 unique Act II contracts (mq2-01…06 + sq2-01…06).
+- **Ledger journals**: all 36 step journals of the 12 remaining Act II contracts rewritten in first-person ledger voice without raw ids or template filler ("Spoke with npc-…", "Completed field objective…", "Reported back…" are gone).
+- **mq2 scenes in missions**: Durn the wagonmaster speaks in `m17-mire-convoy` intro (the mission behind mq2-01) and Gorin the miner speaks in `m20-deep-quarry` intro (the mission behind mq2-04); every mq2 giver now speaks in the campaign mission content.
+- Tests: new `tests/act2-quests-ledger.test.ts` (exact 12 ids, no raw-id/template journals, first-person voice, mq2 givers present in missions).
+
+### Verification (piece 3)
+
+- `npm run typecheck` — 0 errors.
+- `npx vitest run` — 262 files, 2133 passed, 1 skipped, 0 failed.
+- `biome lint` — 0 errors; `npm run validate` OK; `wiki:data` and `manifest` re-run.

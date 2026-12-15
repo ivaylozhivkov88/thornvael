@@ -1550,6 +1550,10 @@
     "line": "Iron-rimmed wagon wheels sink axle-deep in red mud while dragonflies the size of hawks circle overhead."
    },
    {
+    "speaker": "npc-durn-wagonmaster",
+    "line": "Durn's corduroy road is still the only dry track through the ochre ditch. Keep my wagons rolling and I will see your company fed."
+   },
+   {
     "speaker": "npc-bram-quartermaster",
     "line": "Every bandage, arrow, and barrel of clean water for the forward camp rides in these six wagons. Lose them and the campaign stops dead."
    },
@@ -1819,6 +1823,10 @@
    {
     "speaker": "narrator",
     "line": "Switchback ramps spiral down into a smoking pit where chained miners chip black ironstone under whip-cracks."
+   },
+   {
+    "speaker": "npc-gorin-miner",
+    "line": "The miners are with you, commander. Get us out from under these terraces before the overseers wake the rest of the quarry."
    },
    {
     "speaker": "npc-bram-quartermaster",

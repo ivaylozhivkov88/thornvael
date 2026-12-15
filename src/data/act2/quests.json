@@ -18,7 +18,7 @@
           "type": "talk_npc",
           "ref": "npc-durn-wagonmaster"
         },
-        "journal": "Spoke with npc-durn-wagonmaster regarding The Corduroy Convoy & Stilt Granary in z2-ochre-ditch.",
+        "journal": "Durn's planks are sinking into the ochre ditch with a season of grain still on the stilted wagons. I said the company would see his convoy to firm ground.",
         "next": "step-2"
       },
       {
@@ -31,7 +31,7 @@
           "ref": "z2-ochre-ditch",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for The Corduroy Convoy & Stilt Granary inside z2-ochre-ditch.",
+        "journal": "We walked the corduroy road beside the wagons and brought the last of them across the ditch dry.",
         "next": "step-3"
       },
       {
@@ -43,7 +43,7 @@
           "ref": "npc-durn-wagonmaster",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-durn-wagonmaster and collected bounty for The Corduroy Convoy & Stilt Granary.",
+        "journal": "I watched Durn tally his sacks by lantern-light and pay the escort's share from the granary's own till. The stilt granary stands for another season.",
         "next": null,
         "reward": {
           "gold": 450,
@@ -71,7 +71,7 @@
           "type": "talk_npc",
           "ref": "npc-bram-quartermaster"
         },
-        "journal": "Spoke with npc-bram-quartermaster regarding Crossfire at Twin Passes in z2-twin-passes.",
+        "journal": "Bram wants the raider pickets cleared out of the western defile before our supply column runs the Twin Passes.",
         "next": "step-2"
       },
       {
@@ -84,7 +84,7 @@
           "ref": "z2-twin-passes",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Crossfire at Twin Passes inside z2-twin-passes.",
+        "journal": "We cleared the raider pickets from the pass; the road between the escarpments is quiet enough to hear the wind again.",
         "next": "step-3"
       },
       {
@@ -96,7 +96,7 @@
           "ref": "npc-bram-quartermaster",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-bram-quartermaster and collected bounty for Crossfire at Twin Passes.",
+        "journal": "Bram counted the column through the pass without losing a single cart and paid our share.",
         "next": null,
         "reward": {
           "gold": 520,
@@ -124,7 +124,7 @@
           "type": "talk_npc",
           "ref": "npc-zahra-scholar"
         },
-        "journal": "Spoke with npc-zahra-scholar regarding Rupture of the Quartz Wardstones in z2-quartz-plateau.",
+        "journal": "Zahra says the quartz wardstones on the plateau are cracking from within. She needs me to bring back the loose shards before the wards fail.",
         "next": "step-2"
       },
       {
@@ -137,7 +137,7 @@
           "ref": "z2-quartz-plateau",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Rupture of the Quartz Wardstones inside z2-quartz-plateau.",
+        "journal": "We gathered the fallen shards. They hum in my pack like a struck bell.",
         "next": "step-3"
       },
       {
@@ -149,7 +149,7 @@
           "ref": "npc-zahra-scholar",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-zahra-scholar and collected bounty for Rupture of the Quartz Wardstones.",
+        "journal": "Zahra has her shards and a fresh page of measurements from our survey. The plateau's wards hold for now.",
         "next": null,
         "reward": {
           "gold": 600,
@@ -177,7 +177,7 @@
           "type": "talk_npc",
           "ref": "npc-gorin-miner"
         },
-        "journal": "Spoke with npc-gorin-miner regarding Revolt in the Deep Quarry in z2-deep-quarry.",
+        "journal": "Gorin and his miners are ready to walk out of the Deep Quarry. They will only go if I walk beside them.",
         "next": "step-2"
       },
       {
@@ -190,7 +190,7 @@
           "ref": "z2-deep-quarry",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Revolt in the Deep Quarry inside z2-deep-quarry.",
+        "journal": "We brought Gorin and his miners up the quarry terraces alive; the overseers are left shouting at empty galleries.",
         "next": "step-3"
       },
       {
@@ -202,7 +202,7 @@
           "ref": "npc-gorin-miner",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-gorin-miner and collected bounty for Revolt in the Deep Quarry.",
+        "journal": "Gorin paid what the miners could spare and marked the safe ladders on my map. The quarry is short a work gang.",
         "next": null,
         "reward": {
           "gold": 680,
@@ -230,7 +230,7 @@
           "type": "talk_npc",
           "ref": "npc-bram-quartermaster"
         },
-        "journal": "Spoke with npc-bram-quartermaster regarding The Fork of Spears in z2-ironheart-bastion.",
+        "journal": "Bram wants the Ironheart pickets broken at the Fork of Spears before we climb toward the bastion.",
         "next": "step-2"
       },
       {
@@ -243,7 +243,7 @@
           "ref": "z2-ironheart-bastion",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for The Fork of Spears inside z2-ironheart-bastion.",
+        "journal": "We broke the picket line at the fork. The way up the forked peak lies open.",
         "next": "step-3"
       },
       {
@@ -255,7 +255,7 @@
           "ref": "npc-bram-quartermaster",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-bram-quartermaster and collected bounty for The Fork of Spears.",
+        "journal": "Bram paid our bounty and began marking the ascent. Ironheart Bastion is next.",
         "next": null,
         "reward": {
           "gold": 800,
@@ -283,7 +283,7 @@
           "type": "talk_npc",
           "ref": "npc-zahra-scholar"
         },
-        "journal": "Spoke with npc-zahra-scholar regarding The Dry Cisterns of Gorrathul in z2-ironheart-bastion.",
+        "journal": "Zahra says Gorrathul's cistern guards keep the last sweet water under lock. She wants me to drive them off the cistern terraces.",
         "next": "step-2"
       },
       {
@@ -296,7 +296,7 @@
           "ref": "z2-ironheart-bastion",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for The Dry Cisterns of Gorrathul inside z2-ironheart-bastion.",
+        "journal": "We drove the cistern guards from the terraces. The water in the stone basins is sour with ash, but it is water.",
         "next": "step-3"
       },
       {
@@ -308,7 +308,7 @@
           "ref": "npc-zahra-scholar",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-zahra-scholar and collected bounty for The Dry Cisterns of Gorrathul.",
+        "journal": "Zahra paid out of the expedition's map fund. Gorrathul's cisterns are ours to draw from.",
         "next": null,
         "reward": {
           "gold": 1000,
@@ -336,7 +336,7 @@
           "type": "talk_npc",
           "ref": "npc-lyra-surveyor"
         },
-        "journal": "Spoke with npc-lyra-surveyor regarding Skulls on the Ochre Ditch in z2-ochre-ditch.",
+        "journal": "Lyra found the skulls along the ochre ditch—old boundary markers with the faces worn smooth. She asked me to bring back four that still show their carvings.",
         "next": "step-2"
       },
       {
@@ -349,7 +349,7 @@
           "ref": "z2-ochre-ditch",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Skulls on the Ochre Ditch inside z2-ochre-ditch.",
+        "journal": "We pulled four carved skulls from the silt of the ochre ditch and wiped them clean for her.",
         "next": "step-3"
       },
       {
@@ -361,7 +361,7 @@
           "ref": "npc-lyra-surveyor",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-lyra-surveyor and collected bounty for Skulls on the Ochre Ditch.",
+        "journal": "Lyra laid the skulls out in a row and matched their faces to her old survey. I made a note: the ditch is older than any map in Redmarsh.",
         "next": null,
         "reward": {
           "gold": 500,
@@ -389,7 +389,7 @@
           "type": "talk_npc",
           "ref": "npc-sabik-walker"
         },
-        "journal": "Spoke with npc-sabik-walker regarding The Four-Faced Milestone Trap in z2-twin-passes.",
+        "journal": "Sabik swears the four-faced milestone at the split road is a trap dressed as a signpost. He wants me to look at all four faces before anyone trusts the road.",
         "next": "step-2"
       },
       {
@@ -402,7 +402,7 @@
           "ref": "z2-twin-passes",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for The Four-Faced Milestone Trap inside z2-twin-passes.",
+        "journal": "I walked around the milestone and checked all four faces. The true road wears a different chisel-mark from the other three.",
         "next": "step-3"
       },
       {
@@ -414,7 +414,7 @@
           "ref": "npc-sabik-walker",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-sabik-walker and collected bounty for The Four-Faced Milestone Trap.",
+        "journal": "Sabik nodded as if he had known all along. He paid me for the news and set a warning stone at the false turn.",
         "next": null,
         "reward": {
           "gold": 650,
@@ -442,7 +442,7 @@
           "type": "talk_npc",
           "ref": "npc-tull-water-seller"
         },
-        "journal": "Spoke with npc-tull-water-seller regarding Saelen's Bog-Curse Cauldron in z2-bracken-basin.",
+        "journal": "Tull says Saelen has been boiling a bog-curse cauldron out in the bracken and pouring it into the sweet wells. He asked us to tip it over.",
         "next": "step-2"
       },
       {
@@ -455,7 +455,7 @@
           "ref": "z2-bracken-basin",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Saelen's Bog-Curse Cauldron inside z2-bracken-basin.",
+        "journal": "We broke the cauldron and scattered the bog-herbs. The bitter smell will linger in the bracken for a month.",
         "next": "step-3"
       },
       {
@@ -467,7 +467,7 @@
           "ref": "npc-tull-water-seller",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-tull-water-seller and collected bounty for Saelen's Bog-Curse Cauldron.",
+        "journal": "Tull tasted the water from the nearest well and spat, then grinned at me. It will run clear again by the next rain.",
         "next": null,
         "reward": {
           "gold": 700,
@@ -495,7 +495,7 @@
           "type": "talk_npc",
           "ref": "npc-seti-notary"
         },
-        "journal": "Spoke with npc-seti-notary regarding The Redrock Probate Redemption in z2-salt-vaults.",
+        "journal": "Seti the notary says a probate writ has been sealed against the wrong family. There is a way to redeem it, if I am willing to sign my own name to the record.",
         "next": "step-2"
       },
       {
@@ -508,7 +508,7 @@
           "ref": "z2-salt-vaults",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for The Redrock Probate Redemption inside z2-salt-vaults.",
+        "journal": "I signed the redemption before Seti and the witnesses. The ink went on thick and the old claim went out the door.",
         "next": "step-3"
       },
       {
@@ -520,7 +520,7 @@
           "ref": "npc-seti-notary",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-seti-notary and collected bounty for The Redrock Probate Redemption.",
+        "journal": "Seti stamped the writ closed and paid our fee. Somewhere in Redrock a family sleeps with its door unbarred tonight.",
         "next": null,
         "reward": {
           "gold": 950,
@@ -548,7 +548,7 @@
           "type": "talk_npc",
           "ref": "npc-gorin-miner"
         },
-        "journal": "Spoke with npc-gorin-miner regarding Behind the Bronze Sluice in z2-deep-quarry.",
+        "journal": "Gorin says something of value is still wedged behind the bronze sluice in the lower quarry, where the water pressure will not let a man reach it. We promised to try.",
         "next": "step-2"
       },
       {
@@ -561,7 +561,7 @@
           "ref": "z2-deep-quarry",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Behind the Bronze Sluice inside z2-deep-quarry.",
+        "journal": "We pried open the bronze sluice and hauled out four heavy bundles from the gallery behind it.",
         "next": "step-3"
       },
       {
@@ -573,7 +573,7 @@
           "ref": "npc-gorin-miner",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-gorin-miner and collected bounty for Behind the Bronze Sluice.",
+        "journal": "Gorin weighed the haul and paid our full share; he kept the rest of the plunder under the miners' own lock.",
         "next": null,
         "reward": {
           "gold": 1200,
@@ -601,7 +601,7 @@
           "type": "talk_npc",
           "ref": "npc-vane-carpenter"
         },
-        "journal": "Spoke with npc-vane-carpenter regarding Timber & Pitch for the Stockade in z2-twin-passes.",
+        "journal": "Vane the carpenter is building the stockade at Twin Passes and is short of timber and pitch. He asked me to bring four good loads back from the slopes.",
         "next": "step-2"
       },
       {
@@ -614,7 +614,7 @@
           "ref": "z2-twin-passes",
           "requires_step": "step-1"
         },
-        "journal": "Completed field objective for Timber & Pitch for the Stockade inside z2-twin-passes.",
+        "journal": "We cut and hauled four loads of timber and pitch to the stockade line.",
         "next": "step-3"
       },
       {
@@ -626,753 +626,11 @@
           "ref": "npc-vane-carpenter",
           "requires_step": "step-2"
         },
-        "journal": "Reported back to npc-vane-carpenter and collected bounty for Timber & Pitch for the Stockade.",
+        "journal": "Vane paid us and set his men to tarring the joints before the sun climbed. The stockade will hold what Highgate cannot.",
         "next": null,
         "reward": {
           "gold": 800,
           "xp": 1200
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-07-canyon-audit",
-    "act": 2,
-    "zone": "z2-twin-passes",
-    "giver": "npc-bram-quartermaster",
-    "title": "The Canyon Audit",
-    "reward": {
-      "gold": 340,
-      "xp": 560
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-bram-quartermaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-bram-quartermaster"
-        },
-        "journal": "Spoke with npc-bram-quartermaster regarding The Canyon Audit in z2-twin-passes.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-twin-passes",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-twin-passes",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for The Canyon Audit inside z2-twin-passes.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-bram-quartermaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-bram-quartermaster",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-bram-quartermaster and collected bounty for The Canyon Audit.",
-        "next": null,
-        "reward": {
-          "gold": 340,
-          "xp": 560
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-08-rubbings-in-blood",
-    "act": 2,
-    "zone": "z2-salt-vaults",
-    "giver": "npc-zahra-scholar",
-    "title": "Rubbings in Blood",
-    "reward": {
-      "gold": 420,
-      "xp": 680
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-zahra-scholar",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-zahra-scholar"
-        },
-        "journal": "Spoke with npc-zahra-scholar regarding Rubbings in Blood in z2-salt-vaults.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-salt-vaults",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-salt-vaults",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Rubbings in Blood inside z2-salt-vaults.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-zahra-scholar",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-zahra-scholar",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-zahra-scholar and collected bounty for Rubbings in Blood.",
-        "next": null,
-        "reward": {
-          "gold": 420,
-          "xp": 680
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-09-bitter-well",
-    "act": 2,
-    "zone": "z2-bracken-basin",
-    "giver": "npc-tull-water-seller",
-    "title": "The Bitter Well",
-    "reward": {
-      "gold": 380,
-      "xp": 620
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-tull-water-seller",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-tull-water-seller"
-        },
-        "journal": "Spoke with npc-tull-water-seller regarding The Bitter Well in z2-bracken-basin.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "z2-bracken-basin",
-        "count": 4,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "z2-bracken-basin",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for The Bitter Well inside z2-bracken-basin.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-tull-water-seller",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-tull-water-seller",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-tull-water-seller and collected bounty for The Bitter Well.",
-        "next": null,
-        "reward": {
-          "gold": 380,
-          "xp": 620
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-10-granary-smokers",
-    "act": 2,
-    "zone": "z2-ochre-ditch",
-    "giver": "npc-durn-wagonmaster",
-    "title": "Granary Smokers",
-    "reward": {
-      "gold": 360,
-      "xp": 580
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-durn-wagonmaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-durn-wagonmaster"
-        },
-        "journal": "Spoke with npc-durn-wagonmaster regarding Granary Smokers in z2-ochre-ditch.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "z2-ochre-ditch",
-        "count": 4,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "z2-ochre-ditch",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Granary Smokers inside z2-ochre-ditch.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-durn-wagonmaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-durn-wagonmaster",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-durn-wagonmaster and collected bounty for Granary Smokers.",
-        "next": null,
-        "reward": {
-          "gold": 360,
-          "xp": 580
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-11-canopic-tar",
-    "act": 2,
-    "zone": "z2-salt-vaults",
-    "giver": "npc-sabik-walker",
-    "title": "Canopic Tar",
-    "reward": {
-      "gold": 460,
-      "xp": 740
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-sabik-walker",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-sabik-walker"
-        },
-        "journal": "Spoke with npc-sabik-walker regarding Canopic Tar in z2-salt-vaults.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-salt-vaults",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-salt-vaults",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Canopic Tar inside z2-salt-vaults.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-sabik-walker",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-sabik-walker",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-sabik-walker and collected bounty for Canopic Tar.",
-        "next": null,
-        "reward": {
-          "gold": 460,
-          "xp": 740
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-12-empty-waterskins",
-    "act": 2,
-    "zone": "z2-bracken-basin",
-    "giver": "npc-tull-water-seller",
-    "title": "Empty Waterskins",
-    "reward": {
-      "gold": 390,
-      "xp": 640
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-tull-water-seller",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-tull-water-seller"
-        },
-        "journal": "Spoke with npc-tull-water-seller regarding Empty Waterskins in z2-bracken-basin.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-bracken-basin",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-bracken-basin",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Empty Waterskins inside z2-bracken-basin.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-tull-water-seller",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-tull-water-seller",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-tull-water-seller and collected bounty for Empty Waterskins.",
-        "next": null,
-        "reward": {
-          "gold": 390,
-          "xp": 640
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-13-salt-crust-beacons",
-    "act": 2,
-    "zone": "z2-quartz-plateau",
-    "giver": "npc-lyra-surveyor",
-    "title": "Salt-Crust Beacons",
-    "reward": {
-      "gold": 480,
-      "xp": 790
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-lyra-surveyor",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-lyra-surveyor"
-        },
-        "journal": "Spoke with npc-lyra-surveyor regarding Salt-Crust Beacons in z2-quartz-plateau.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-quartz-plateau",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-quartz-plateau",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Salt-Crust Beacons inside z2-quartz-plateau.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-lyra-surveyor",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-lyra-surveyor",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-lyra-surveyor and collected bounty for Salt-Crust Beacons.",
-        "next": null,
-        "reward": {
-          "gold": 480,
-          "xp": 790
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-14-jawbone-windchimes",
-    "act": 2,
-    "zone": "z2-ochre-ditch",
-    "giver": "npc-zahra-scholar",
-    "title": "Jawbone Wind-Chimes",
-    "reward": {
-      "gold": 350,
-      "xp": 590
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-zahra-scholar",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-zahra-scholar"
-        },
-        "journal": "Spoke with npc-zahra-scholar regarding Jawbone Wind-Chimes in z2-ochre-ditch.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "z2-ochre-ditch",
-        "count": 4,
-        "trigger": {
-          "type": "kill_count",
-          "ref": "z2-ochre-ditch",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Jawbone Wind-Chimes inside z2-ochre-ditch.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-zahra-scholar",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-zahra-scholar",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-zahra-scholar and collected bounty for Jawbone Wind-Chimes.",
-        "next": null,
-        "reward": {
-          "gold": 350,
-          "xp": 590
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-15-brine-barrels",
-    "act": 2,
-    "zone": "z2-bracken-basin",
-    "giver": "npc-tull-water-seller",
-    "title": "Brine-Barrel Reckoning",
-    "reward": {
-      "gold": 410,
-      "xp": 690
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-tull-water-seller",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-tull-water-seller"
-        },
-        "journal": "Spoke with npc-tull-water-seller regarding Brine-Barrel Reckoning in z2-bracken-basin.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-bracken-basin",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-bracken-basin",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Brine-Barrel Reckoning inside z2-bracken-basin.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-tull-water-seller",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-tull-water-seller",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-tull-water-seller and collected bounty for Brine-Barrel Reckoning.",
-        "next": null,
-        "reward": {
-          "gold": 410,
-          "xp": 690
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-16-vinegar-highgate",
-    "act": 2,
-    "zone": "z2-twin-passes",
-    "giver": "npc-bram-quartermaster",
-    "title": "Vinegar for Highgate",
-    "reward": {
-      "gold": 430,
-      "xp": 710
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-bram-quartermaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-bram-quartermaster"
-        },
-        "journal": "Spoke with npc-bram-quartermaster regarding Vinegar for Highgate in z2-twin-passes.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "escort",
-        "target": "z2-twin-passes",
-        "count": 1,
-        "trigger": {
-          "type": "escort_safe",
-          "ref": "z2-twin-passes",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Vinegar for Highgate inside z2-twin-passes.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-bram-quartermaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-bram-quartermaster",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-bram-quartermaster and collected bounty for Vinegar for Highgate.",
-        "next": null,
-        "reward": {
-          "gold": 430,
-          "xp": 710
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-17-quartz-splinters",
-    "act": 2,
-    "zone": "z2-quartz-plateau",
-    "giver": "npc-zahra-scholar",
-    "title": "Quartz-Splinter Harvest",
-    "reward": {
-      "gold": 510,
-      "xp": 860
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-zahra-scholar",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-zahra-scholar"
-        },
-        "journal": "Spoke with npc-zahra-scholar regarding Quartz-Splinter Harvest in z2-quartz-plateau.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-quartz-plateau",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-quartz-plateau",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Quartz-Splinter Harvest inside z2-quartz-plateau.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-zahra-scholar",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-zahra-scholar",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-zahra-scholar and collected bounty for Quartz-Splinter Harvest.",
-        "next": null,
-        "reward": {
-          "gold": 510,
-          "xp": 860
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-18-pit-prop-timbers",
-    "act": 2,
-    "zone": "z2-deep-quarry",
-    "giver": "npc-vok-forgemaster",
-    "title": "Pit-Prop Timbers",
-    "reward": {
-      "gold": 540,
-      "xp": 920
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-vok-forgemaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-vok-forgemaster"
-        },
-        "journal": "Spoke with npc-vok-forgemaster regarding Pit-Prop Timbers in z2-deep-quarry.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-deep-quarry",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-deep-quarry",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Pit-Prop Timbers inside z2-deep-quarry.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-vok-forgemaster",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-vok-forgemaster",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-vok-forgemaster and collected bounty for Pit-Prop Timbers.",
-        "next": null,
-        "reward": {
-          "gold": 540,
-          "xp": 920
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-19-arroyo-firepots",
-    "act": 2,
-    "zone": "z2-twin-passes",
-    "giver": "npc-vane-carpenter",
-    "title": "Unbroken Naphtha Jars",
-    "reward": {
-      "gold": 440,
-      "xp": 730
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-vane-carpenter",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-vane-carpenter"
-        },
-        "journal": "Spoke with npc-vane-carpenter regarding Unbroken Naphtha Jars in z2-twin-passes.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-twin-passes",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-twin-passes",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for Unbroken Naphtha Jars inside z2-twin-passes.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-vane-carpenter",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-vane-carpenter",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-vane-carpenter and collected bounty for Unbroken Naphtha Jars.",
-        "next": null,
-        "reward": {
-          "gold": 440,
-          "xp": 730
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq2-20-assay-vault-balances",
-    "act": 2,
-    "zone": "z2-salt-vaults",
-    "giver": "npc-seti-notary",
-    "title": "The Assay-Vault Balances",
-    "reward": {
-      "gold": 620,
-      "xp": 1050
-    },
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "npc-seti-notary",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-seti-notary"
-        },
-        "journal": "Spoke with npc-seti-notary regarding The Assay-Vault Balances in z2-salt-vaults.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "fetch",
-        "target": "z2-salt-vaults",
-        "count": 4,
-        "trigger": {
-          "type": "collect_item",
-          "ref": "z2-salt-vaults",
-          "requires_step": "step-1"
-        },
-        "journal": "Completed field objective for The Assay-Vault Balances inside z2-salt-vaults.",
-        "next": "step-3"
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "npc-seti-notary",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "npc-seti-notary",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported back to npc-seti-notary and collected bounty for The Assay-Vault Balances.",
-        "next": null,
-        "reward": {
-          "gold": 620,
-          "xp": 1050
         }
       }
     ]
