@@ -6986,6 +6986,7 @@ void renderer
     loadingScreen?.setStatus("Ready", 100);
     bootMark("first-frame");
     loadingScreen?.hide();
+    renderer.startProgressiveLoading(sim);
     requestAnimationFrame(frame);
     // Test and debug hook: deterministic access for the Playwright smoke test and the device bench.
     installDebugBridge({

@@ -3,6 +3,7 @@ import { OverheadNameplateLayer } from './nameplate';
 import { Terrain, TILE, type GameMap } from './map';
 import type { AdventureObjectDef, WaypointDef } from './mapdoc';
 import { loadTerrainArt, prepareScenery } from './terrain';
+import { bootMark } from './boot-timeline';
 import { Kind } from './sim/combat';
 import { SKILL_NAMES } from './sim/hero';
 import { FP, type Sim } from './sim/sim';
@@ -333,6 +334,10 @@ export class Renderer {
   private extendedAtlasPromises = new Map<ExtendedMonsterArt, Promise<UnitAtlas | null>>();
   private failedExtendedAtlases = new Set<ExtendedMonsterArt>();
   private activeExtendedArt = new Set<ExtendedMonsterArt>();
+  /** T-044: sheets that did not block the first frame, loaded in idle background slices. */
+  private deferredCore = new Set<UnitArt>();
+  private deferredExtendedFamilies = new Set<string>();
+  private backgroundLoadActive = false;
   private animation?: CombatAnimation;
   private readonly pose: AnimationPose = { clip: 'stand', frame: 0, age: 0, finished: false, unresolved: false };
   private fogCv!: HTMLCanvasElement;
@@ -522,6 +527,9 @@ export class Renderer {
     this.atlasByArt.clear();
     this.coreAtlasPromises?.clear();
     this.failedCoreAtlases?.clear();
+    this.deferredCore.clear();
+    this.deferredExtendedFamilies.clear();
+    this.backgroundLoadActive = false;
     this.vfx?.destroy?.();
     this.feel?.destroy?.();
     this._lightingPass?.destroy?.();
@@ -638,6 +646,98 @@ export class Renderer {
       });
     this.coreAtlasPromises.set(artId, promise);
     return promise;
+  }
+
+  /**
+   * T-044: load the sheets that were not needed for the first frame in background
+   * slices, nearest to the current camera first. Called from main.ts once the
+   * loading screen is gone; UnitAtlas compositing yields every ~6 ms so frames
+   * stay smooth, and the draw loop swaps the real sprites in when each sheet lands.
+   */
+  startProgressiveLoading(sim: Sim): void {
+    if (this.deferredCore.size === 0 && this.deferredExtendedFamilies.size === 0) {
+      this.backgroundLoadActive = false;
+      return;
+    }
+    const pendingCore = new Set(this.deferredCore);
+    const pendingExt = new Set(this.deferredExtendedFamilies);
+    this.deferredCore.clear();
+    this.deferredExtendedFamilies.clear();
+    this.backgroundLoadActive = true;
+    const nearest = (match: (i: number) => boolean): number => {
+      let cx = sim.x[0]! / FP;
+      let cy = sim.y[0]! / FP;
+      try {
+        const vt = this.viewTiles();
+        cx = (vt.x0 + vt.x1) / 2;
+        cy = (vt.y0 + vt.y1) / 2;
+      } catch {
+        /* camera not ready: fall back to the hero position */
+      }
+      let best = Infinity;
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.hidden[i] || !match(i)) continue;
+        const d = Math.hypot(sim.x[i]! / FP - cx, sim.y[i]! / FP - cy);
+        if (d < best) best = d;
+      }
+      return best;
+    };
+    const idle = (fn: () => void): void => {
+      const ric = (
+        globalThis as unknown as {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        }
+      ).requestIdleCallback;
+      if (typeof ric === 'function') ric(fn, { timeout: 400 });
+      else setTimeout(fn, 120);
+    };
+    const step = (): void => {
+      if (!this.app?.renderer) return;
+      let corePick: UnitArt | null = null;
+      let coreDist = Infinity;
+      for (const id of pendingCore) {
+        const d = nearest((i) => this.resolveCoreArtId(sim, i) === id);
+        if (d < coreDist) {
+          coreDist = d;
+          corePick = id;
+        }
+      }
+      let extPick: string | null = null;
+      let extDist = Infinity;
+      for (const fam of pendingExt) {
+        const d = nearest((i) => sim.cb.family[i] === fam);
+        if (d < extDist) {
+          extDist = d;
+          extPick = fam;
+        }
+      }
+      if (!corePick && !extPick) {
+        this.backgroundLoadActive = false;
+        return;
+      }
+      if (corePick && coreDist <= extDist) {
+        pendingCore.delete(corePick);
+        void this.loadCoreAtlas(corePick).finally(() => idle(step));
+      } else if (extPick) {
+        pendingExt.delete(extPick);
+        void this.loadExtendedFamilyAtlas(extPick).finally(() => idle(step));
+      }
+    };
+    idle(step);
+  }
+
+  /** During background loading only on-screen units may trigger an on-demand sheet load. */
+  private shouldLoadAtlasNow(sim: Sim, i: number): boolean {
+    if (!this.backgroundLoadActive) return true;
+    try {
+      const vt = this.viewTiles();
+      const tx = sim.x[i]! / FP;
+      const ty = sim.y[i]! / FP;
+      const margin = 4;
+      return tx >= vt.x0 - margin && tx <= vt.x1 + margin && ty >= vt.y0 - margin && ty <= vt.y1 + margin;
+    } catch {
+      return false;
+    }
   }
 
   getVramStats(): VramStats {
@@ -925,12 +1025,14 @@ export class Renderer {
       autoDensity: true,
       resolution: Math.min(window.devicePixelRatio || 1, 2),
     });
+    bootMark('pixi-init');
     this.attachContextListeners(this.app.canvas ?? this.canvas, true);
     this.app.ticker.stop(); // main.ts drives frames
     const terrainArt = await loadTerrainArt();
     const scenery = prepareScenery(this.map);
     const chunkCache = this.ensureChunkCache();
     chunkCache.init(this.map, terrainArt, scenery, this.ensureVram());
+    bootMark('chunk-cache');
 
     // Fog: one pixel per tile, stretched over the map with linear filtering for soft edges.
     this.fogS = this.map.w > 128 || this.map.h > 128 ? 2 : 4;
@@ -1008,11 +1110,39 @@ export class Renderer {
         if (coreArt) neededCore.add(coreArt);
       }
     }
-    const coreList = [...neededCore];
+    // T-044: only the hero and the units near the start position block the loading
+    // screen. Every other sheet is queued for the background slice loader
+    // (startProgressiveLoading) and swaps in through the draw loop when ready.
+    this.deferredCore.clear();
+    this.deferredExtendedFamilies.clear();
+    const START_RADIUS_TILES = 20;
+    const startTx = sim.x[0]! / FP;
+    const startTy = sim.y[0]! / FP;
+    const nearStart = (i: number): boolean => {
+      const dx = sim.x[i]! / FP - startTx;
+      const dy = sim.y[i]! / FP - startTy;
+      return dx * dx + dy * dy <= START_RADIUS_TILES * START_RADIUS_TILES;
+    };
+    const criticalCore = new Set<UnitArt>(this.baselineArtOnly ? ALL_UNIT_ART : [this.heroArtId]);
+    const criticalExtended = new Set<string>(this.baselineArtOnly ? neededExtended : []);
+    if (!this.baselineArtOnly) {
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.hidden[i] || !nearStart(i)) continue;
+        const coreArt = this.resolveCoreArtId(sim, i);
+        if (coreArt) criticalCore.add(coreArt);
+        const fam = sim.cb.family[i];
+        if (fam && this.resolveExtendedArtId(fam)) criticalExtended.add(fam);
+      }
+    }
+    for (const unit of neededCore) if (!criticalCore.has(unit)) this.deferredCore.add(unit);
+    for (const fam of neededExtended) if (!criticalExtended.has(fam)) this.deferredExtendedFamilies.add(fam);
+    this.backgroundLoadActive = this.deferredCore.size > 0 || this.deferredExtendedFamilies.size > 0;
+    const coreList = [...criticalCore];
     const coreSettled = await runWithPool(
       coreList.map((unit) => () => UnitAtlas.load(unit, DEFAULT_LOAD_TIMEOUT_MS)),
       DEFAULT_ATLAS_CONCURRENCY,
     );
+    bootMark('core-atlases');
     const atlases: UnitAtlas[] = [];
     for (let idx = 0; idx < coreSettled.length; idx++) {
       const r = coreSettled[idx]!;
@@ -1022,13 +1152,16 @@ export class Renderer {
         console.warn(`[render] Core atlas fallback for ${coreList[idx]}:`, r.reason);
       }
     }
+    bootMark('core-pool');
     const extraAtlases = await loadAllExtraAtlases(DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS);
-    if (!this.baselineArtOnly && neededExtended.size > 0) {
+    bootMark('extra-atlases');
+    if (!this.baselineArtOnly && criticalExtended.size > 0) {
       await runWithPool(
-        [...neededExtended].map((fam) => () => this.loadExtendedFamilyAtlas(fam)),
+        [...criticalExtended].map((fam) => () => this.loadExtendedFamilyAtlas(fam)),
         DEFAULT_ATLAS_CONCURRENCY,
       );
     }
+    bootMark('extended-atlases');
     this.loadedAtlases = atlases;
     this.extraAtlases = extraAtlases;
     this.spellVfxLayer.setAtlases(extraAtlases?.spellVfx, extraAtlases?.staticVfx);
@@ -1083,6 +1216,7 @@ export class Renderer {
       this.sprites.push(sprite);
       this.world.addChild(sprite);
     }
+    bootMark('sprites-built');
 
     this.dbgGrid.visible = false;
     this.dbgPath.visible = false;
@@ -1123,8 +1257,11 @@ export class Renderer {
     }
     this.centerOn(sim.x[0] / FP, sim.y[0] / FP);
     this.updateChunks();
+    bootMark('chunks-baked');
     this.setQuality(this.quality);
+    bootMark('stage-built');
     await this.warmupCombatPipeline();
+    bootMark('warmup');
   }
 
   /**
@@ -1916,7 +2053,7 @@ export class Renderer {
             this.baseTint[i] = baseTint;
             s = upgraded;
           } else if (rawFam) {
-            void this.loadExtendedFamilyAtlas(rawFam);
+            if (this.shouldLoadAtlasNow(sim, i)) void this.loadExtendedFamilyAtlas(rawFam);
           }
         } else if (coreArtId && (!(s instanceof UnitSprite) || s.atlas.unit !== coreArtId)) {
           if (this.atlasByArt.has(coreArtId)) {
@@ -1934,7 +2071,7 @@ export class Renderer {
             this.baseTint[i] = baseTint;
             s = upgraded;
           } else {
-            void this.loadCoreAtlas(coreArtId);
+            if (this.shouldLoadAtlasNow(sim, i)) void this.loadCoreAtlas(coreArtId);
           }
         }
       }

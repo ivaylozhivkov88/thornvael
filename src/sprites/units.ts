@@ -1,6 +1,6 @@
 import { Container, Rectangle, Sprite, Texture } from 'pixi.js';
 import { checkSheet, frameName, type UnitSheet } from './contract';
-import { animationFrame, palette, sheetDirection, splitMask } from './palette';
+import { animationFrame, palette, sheetDirection } from './palette';
 import type { AnimationPose } from './combat-animation';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
 import { HelmetSprite, type HelmetForm } from './helmets';
@@ -297,15 +297,64 @@ async function pixels(url: string, timeoutMs = DEFAULT_LOAD_TIMEOUT_MS): Promise
   return ctx.getImageData(0, 0, cv.width, cv.height);
 }
 
-/** Pre-rendered frames carry a faint alpha skirt and a soft interior from the 3D render's
- * antialiasing and downsampling; at sprite scale that reads as a see-through figure. Force the
- * body opaque and trim the near-transparent fringe, keeping a one-pixel ramp for the outline. */
-function solidAlpha(data: Uint8ClampedArray): void {
-  for (let p = 3; p < data.length; p += 4) {
-    const a = data[p];
-    if (!a) continue;
-    data[p] = a < 24 ? 0 : a >= 128 ? 255 : Math.round(((a - 24) * 255) / 104);
+/** Hand the main thread back so the loading screen / running game can paint a frame. */
+function yieldToMain(): Promise<void> {
+  const sched = (globalThis as unknown as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  if (sched && typeof sched.yield === 'function') return sched.yield();
+  if (typeof MessageChannel !== 'undefined') {
+    return new Promise<void>((resolve) => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = () => {
+        ch.port1.close();
+        resolve();
+      };
+      ch.port2.postMessage(null);
+    });
   }
+  return new Promise<void>((resolve) => setTimeout(resolve, 0));
+}
+
+/**
+ * T-044: split the RGB mask into 4 role layers and solidify alpha in short row
+ * slices, yielding to the event loop every ~6 ms. Same pixels as
+ * splitMask() + solidAlpha(), but a 2048² atlas no longer blocks one long task
+ * (measured 150–270 ms per sheet) while the loading screen or the game is live.
+ */
+export async function splitAndSolidLayersChunked(
+  color: Uint8ClampedArray,
+  mask: Uint8ClampedArray,
+  w: number,
+  h: number,
+): Promise<Uint8ClampedArray[]> {
+  if (color.length !== mask.length || color.length % 4) throw new Error('Mismatched mask pixels');
+  const layers = Array.from({ length: 4 }, () => new Uint8ClampedArray(color.length));
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  let row = 0;
+  while (row < h) {
+    const sliceStart = now();
+    do {
+      const rowEnd = Math.min(h, row + 2);
+      let p = row * w * 4;
+      const end = rowEnd * w * 4;
+      for (; p < end; p += 4) {
+        const a = color[p + 3]!;
+        if (!a) continue;
+        const high = Math.max(mask[p]!, mask[p + 1]!, mask[p + 2]!);
+        const role = mask[p + 3] && high > 32 ? (mask[p] === high ? 1 : mask[p + 1] === high ? 2 : 3) : 0;
+        const layer = layers[role]!;
+        if (role === 0) {
+          layer[p] = color[p]!; layer[p + 1] = color[p + 1]!; layer[p + 2] = color[p + 2]!;
+        } else {
+          const light = Math.max(color[p]!, color[p + 1]!, color[p + 2]!);
+          layer[p] = layer[p + 1] = layer[p + 2] = light;
+        }
+        layer[p + 3] = a < 24 ? 0 : a >= 128 ? 255 : Math.round(((a - 24) * 255) / 104);
+      }
+      row = rowEnd;
+    } while (row < h && now() - sliceStart < 6);
+    if (row < h) await yieldToMain();
+  }
+  return layers;
 }
 
 export class UnitAtlas {
@@ -367,11 +416,12 @@ export class UnitAtlas {
     tmp.width = w;
     tmp.height = h;
     const tmpCtx = tmp.getContext('2d')!;
-    splitMask(color.data, mask.data).forEach((data, layer) => {
-      solidAlpha(data);
-      tmpCtx.putImageData(new ImageData(new Uint8ClampedArray(data), w, h), 0, 0);
+    const layers = await splitAndSolidLayersChunked(color.data, mask.data, w, h);
+    for (let layer = 0; layer < 4; layer++) {
+      tmpCtx.putImageData(new ImageData(new Uint8ClampedArray(layers[layer]!), w, h), 0, 0);
       ctx.drawImage(tmp, 0, 0, w, h, (layer % 2) * qw, Math.floor(layer / 2) * qh, qw, qh);
-    });
+      if (layer < 3) await yieldToMain();
+    }
     tmp.width = 0;
     tmp.height = 0;
     return cv;
