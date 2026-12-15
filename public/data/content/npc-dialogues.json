@@ -721,6 +721,11 @@
         "quest_state": "completed"
       },
       {
+        "label": "Show Bram the signet you took from Morvessa.",
+        "next": "dlg-bram-signet-ring",
+        "requires_flag": "hasMorvessaRing"
+      },
+      {
         "label": "Step out of the tent.",
         "next": "end"
       }
@@ -879,6 +884,11 @@
         "label": "Fund her private excavation with silver.",
         "next": "dlg-zahra-hidden-stash",
         "sets_flag": "flag_zahra_bribed"
+      },
+      {
+        "label": "Show Zahra Morvessa's signet ring.",
+        "next": "dlg-zahra-signet-ring",
+        "requires_flag": "hasMorvessaRing"
       },
       {
         "label": "Step back.",
@@ -5833,6 +5843,46 @@
     "choices": [
       {
         "label": "It bought us the drop on Tarn.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-signet-ring",
+    "npc": "npc-bram-quartermaster",
+    "node": "signet_ring",
+    "text": "Bram lifts his green lens and studies the brass seal without touching it. 'Border Mint crest, cut for a High Quartermaster. She weighed parish granaries on this ring and foreclosed on them with it. In Redmarsh it will open a debtor's ledger and close a friend's door, sometimes on the same street. Keep it hidden, or keep it ready—I have not decided which is safer.'",
+    "choices": [
+      {
+        "label": "Then I'll keep it ready.",
+        "next": "end"
+      },
+      {
+        "label": "What did she buy with it out here?",
+        "next": "dlg-bram-signet-lie"
+      }
+    ]
+  },
+  {
+    "id": "dlg-bram-signet-lie",
+    "npc": "npc-bram-quartermaster",
+    "node": "signet_ring_debts",
+    "text": "Bram rubs thumb and forefinger together, feeling a coin that isn't there. 'Everything that could be counted. The Redrock Probate notaries hold her sealed writs; Tull's wells were mortgaged to her tithe; even Highgate's palisade was raised on her credit. She was not raiding the basin—she was collecting it.'",
+    "choices": [
+      {
+        "label": "Then her books are somewhere in the basin.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-zahra-signet-ring",
+    "npc": "npc-zahra-scholar",
+    "node": "signet_ring_scholar",
+    "text": "Zahra turns the ring toward the sun, eyes narrowing. 'Iron over brass, the Border Mint's own seal. Look at the chasing on the inner band—she signed grain receipts, arrest writs and Salt Tithe warrants with this. The Gorrathul cisterns were pledged against her ledgers. If her books are still in the basin, that ring opens the files that prove it.'",
+    "choices": [
+      {
+        "label": "Then we find the ledgers.",
         "next": "end"
       }
     ]

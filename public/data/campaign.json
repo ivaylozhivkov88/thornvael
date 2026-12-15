@@ -262,7 +262,25 @@
     3
    ],
    "briefing": "Redmarsh Encampment: A fortified outpost erected upon the drying salt flats and sun-bleached ribcages of the deep mire. Desert caravans trade hardened scale armor, ancient dune charms, and water flasks. Re-equip your troops and recruit desert scouts accustomed to the furnace winds.",
-   "act": 2
+   "act": 2,
+   "arrival_scene": [
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "You're the company that walked out of Ashbrook with a dead woman's ring on its finger. Sit down, and keep your hands where my scales can see them."
+    },
+    {
+     "speaker": "npc-tull-water-seller",
+     "line": "Border Mint brass, black iron, and a nick on the left edge. In the basin a foreclosure seal buys no water—some men kneel to it and some sharpen a knife for it."
+    },
+    {
+     "speaker": "npc-zahra-scholar",
+     "line": "Morvessa's signet. Every writ she wrote carried that mark, and her ledgers are still out here somewhere. A seal like that is the key to all of them—or the noose."
+    },
+    {
+     "speaker": "hero",
+     "line": "Then we find the ledgers before someone finds the ring."
+    }
+   ]
   },
   {
    "id": "m12-redmarsh-border",

@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289513676,
+ "total": 289516660,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10053,7 +10053,7 @@
   },
   {
    "path": "data/campaign.json",
-   "size": 42580
+   "size": 43392
   },
   {
    "path": "data/content/achievement-triggers-2.json",
@@ -10337,7 +10337,7 @@
   },
   {
    "path": "data/content/npc-dialogues.json",
-   "size": 178710
+   "size": 180882
   },
   {
    "path": "data/content/npc-reactions.json",
