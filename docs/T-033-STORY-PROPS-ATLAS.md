@@ -6,7 +6,8 @@ Packs the 11 approved Act I story props (T-030, approved by Ivan 12.12) from `ge
 
 - `public/props-story/props-story.png` + `public/props-story/props-story.json` — 468×352, 11 frames, deterministic shelf pack (4 px padding, max width 512, anchor `0.5 / 0.9`), built by `node tools/pack-story-props.mjs`.
 - Approved 11: `cairn`, `bone-totem`, `vault`, `ledger`, `granary`, `kiln`, `weir`, `tithe-vault`, `boundary-obelisk`, `portcullis`, `well`.
-- Not included (not in the approved 11): `beacon`, `cave-mouth`, `dungeon-door`, `lantern`, `mill`, `signpost`, `strongbox`.
+- **T-041 follow-up:** the same atlas now also carries `strongbox`, `beacon`, `lantern`, `mill` (15 frames total, 488×468, 180 569 bytes); the 11-frame commit was `393cab8`.
+- Not included (not in T-033/T-041): `cave-mouth`, `dungeon-door`, `signpost`.
 
 ## Provenance
 

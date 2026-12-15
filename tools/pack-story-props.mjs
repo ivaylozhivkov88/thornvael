@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 /**
- * Pack the 11 approved Act I story props (T-030 / T-033) into one shipped atlas.
+ * Pack the 15 Act I story props (T-030/T-033 approved 11 + T-041 strongbox/beacon/lantern/mill)
+ * into one shipped atlas.
  *
  *   node tools/pack-story-props.mjs
  *
  * Input  : gemini-delivery/props-story/<name>.png (approved 12.12: cairn, bone-totem, vault, ledger,
- *          granary, kiln, weir, tithe-vault, boundary-obelisk, portcullis, well)
+ *          granary, kiln, weir, tithe-vault, boundary-obelisk, portcullis, well, strongbox, beacon,
+ *          lantern, mill)
  * Output : public/props-story/props-story.png + public/props-story/props-story.json
  *
  * Layout is a deterministic shelf pack (fixed order, 4px padding, max width 512), so a re-run
  * reproduces identical bytes. Anchors follow the props-wave2 atlas: base-centred at 0.5 / 0.9.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 
@@ -27,6 +29,11 @@ const APPROVED = [
   'boundary-obelisk',
   'portcullis',
   'well',
+  // T-041: the remaining story-map interactables delivered in the same batch
+  'strongbox',
+  'beacon',
+  'lantern',
+  'mill',
 ];
 const SRC = 'gemini-delivery/props-story';
 const OUT = 'public/props-story';

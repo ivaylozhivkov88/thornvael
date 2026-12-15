@@ -263,6 +263,102 @@
         "x": 0.5,
         "y": 0.9
       }
+    },
+    "story/strongbox": {
+      "frame": {
+        "x": 320,
+        "y": 236,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "story/beacon": {
+      "frame": {
+        "x": 388,
+        "y": 236,
+        "w": 96,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "story/lantern": {
+      "frame": {
+        "x": 4,
+        "y": 352,
+        "w": 64,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 80
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "story/mill": {
+      "frame": {
+        "x": 72,
+        "y": 352,
+        "w": 112,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 112
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
     }
   },
   "meta": {
@@ -271,8 +367,8 @@
     "image": "props-story.png",
     "format": "RGBA8888",
     "size": {
-      "w": 468,
-      "h": 352
+      "w": 488,
+      "h": 468
     },
     "scale": "1"
   }
