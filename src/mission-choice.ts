@@ -71,16 +71,46 @@ export function recruitReserveSpearman(sim: Sim, kind: number = Kind.Warrior): b
   return true;
 }
 
+/** Scale every living enemy in a script group to `pct` of its maximum health (0..1). Returns how many units changed. */
+export function weakenGroup(sim: Sim, group: number, pct: number): number {
+  const ids = sim.script?.def.groups[group] ?? [];
+  let n = 0;
+  for (const u of ids) {
+    if (u < 0 || u >= sim.count || sim.cb.hp[u] <= 0 || sim.cb.hpMax[u] <= 0) continue;
+    sim.cb.hpMax[u] = Math.max(1, Math.floor(sim.cb.hpMax[u] * pct));
+    sim.cb.hp[u] = Math.min(sim.cb.hp[u], sim.cb.hpMax[u]);
+    n++;
+  }
+  return n;
+}
+
 /**
- * Immediate mechanical effect of a mission choice (gold, recruits). Consequences that
- * span later missions ride on the campaign flag instead. Returns what changed.
+ * Scale the visible team-0 roster (hero, mercs and allies). `pct` < 1 wounds them, > 1 strengthens
+ * them; `full` restores health to the new maximum. Returns how many units changed.
+ */
+export function scaleTeam0(sim: Sim, pct: number, full = false, skipHero = false): number {
+  const hero = sim.hero?.id ?? 0;
+  let n = 0;
+  for (let j = 0; j < sim.count; j++) {
+    if (sim.team[j] !== 0 || sim.hidden[j] || sim.cb.hpMax[j] <= 0) continue;
+    if (skipHero && j === hero) continue;
+    sim.cb.hpMax[j] = Math.max(1, Math.floor(sim.cb.hpMax[j] * pct));
+    sim.cb.hp[j] = full ? sim.cb.hpMax[j] : Math.min(sim.cb.hp[j], sim.cb.hpMax[j]);
+    n++;
+  }
+  return n;
+}
+
+/**
+ * Immediate mechanical effect of a mission choice (gold, recruits, weakened waves). Consequences
+ * that span later missions ride on the campaign flag instead. Returns what changed.
  */
 export function applyChoiceEffect(
   sim: Sim,
   nodeId: string | null | undefined,
   side: ChoiceSide,
-): { gold: number; recruited: boolean } {
-  const out = { gold: 0, recruited: false };
+): { gold: number; recruited: boolean; weakened?: number } {
+  const out: { gold: number; recruited: boolean; weakened?: number } = { gold: 0, recruited: false };
   if (nodeId === 'm01-blood-at-the-ford') {
     if (side === 'a') {
       const before = sim.cb.gold[0];
@@ -99,20 +129,45 @@ export function applyChoiceEffect(
     // Saved imperial iron is weighed and paid for at Hobb's forge.
     sim.cb.gold[0] += 120;
     out.gold = 120;
+  } else if (nodeId === 'm08-alder-bridge') {
+    if (side === 'a') {
+      // Fire on the deck stalls the third wave (script group 4) and scorches the span.
+      const before = sim.cb.gold[0];
+      sim.cb.gold[0] = Math.max(0, before - 75);
+      out.gold = sim.cb.gold[0] - before;
+      const n = weakenGroup(sim, 4, 0.7);
+      if (n > 0) out.weakened = n;
+    } else {
+      // The guild pays for its preserved cargo.
+      sim.cb.gold[0] += 150;
+      out.gold = 150;
+    }
+  } else if (nodeId === 'm10-undervault-links' && side === 'a') {
+    // Dwarven tribute chest hauled out of the forced vault.
+    sim.cb.gold[0] += 120;
+    out.gold = 120;
+  } else if (nodeId === 'm11-ashbrook-retreat') {
+    // Wounded militia wagons pay less now; the treasury chests pay more.
+    const gain = side === 'a' ? 50 : 350;
+    sim.cb.gold[0] += gain;
+    out.gold = gain;
   }
   return out;
 }
 
 /**
  * Cross-mission consequences of an earlier choice, applied once when a later mission starts.
- * m05's beacon decision changes who arrives (or what can be seized) at Greywood (m06).
+ * m05 beacon -> m06 roster/gold; m10 vault -> m11 garrison strength; m11 wagons -> m12 column.
  */
 export function applyMissionStartEffects(
   sim: Sim,
   nodeId: string | null | undefined,
   flags: Readonly<Record<string, unknown>> | null | undefined,
-): { gold: number; recruited: number } {
-  const out = { gold: 0, recruited: 0 };
+): { gold: number; recruited: number; weakened?: number; bolstered?: number; drained?: number } {
+  const out: { gold: number; recruited: number; weakened?: number; bolstered?: number; drained?: number } = {
+    gold: 0,
+    recruited: 0,
+  };
   if (nodeId === 'm06-greywood-supply') {
     if (flags?.['m05-lit-beacon']) {
       // The highland watch saw the flame and sends two archers down to Greywood.
@@ -122,6 +177,26 @@ export function applyMissionStartEffects(
       // Tarn's couriers rode unaware into Greywood; their pay chest is intercepted.
       sim.cb.gold[0] += 120;
       out.gold = 120;
+    }
+  } else if (nodeId === 'm11-ashbrook-retreat') {
+    if (flags?.['m10-forced-vault']) {
+      // The hours spent prying the vault open cost Ashbrook: its garrison starts at 70% health.
+      const n = scaleTeam0(sim, 0.7, false, true);
+      if (n > 0) out.weakened = n;
+    } else if (flags?.['m10-arrived-early']) {
+      // Early arrival rallies the defenders: +15% health and full ranks.
+      const n = scaleTeam0(sim, 1.15, true);
+      if (n > 0) out.bolstered = n;
+    }
+  } else if (nodeId === 'm12-redmarsh-border') {
+    if (flags?.['m11-saved-wounded']) {
+      // The two saved spearmen march into Redmarsh on their own legs.
+      if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
+      if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
+    } else if (flags?.['m11-took-gold']) {
+      // The wounded left behind: the column arrives at 85% health.
+      const n = scaleTeam0(sim, 0.85, false);
+      if (n > 0) out.drained = n;
     }
   }
   return out;

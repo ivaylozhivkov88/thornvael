@@ -2,18 +2,23 @@
 
 Обновява се след всяка завършена задача и на всеки 2 часа. Времената са Europe/Sofia.
 
-## 2026-12-15 18:56 Sofia
+## 2026-12-15 19:36 Sofia
 
-- **Текуща задача:** T-029 (партида 3: m07–m11 + странични) — започва сега (CI и Deploy са зелени на HEAD).
-- **Свършено от последния отчет:**
-  - T-028 — партида 2 (m03–m06): m03 night scene + THE LEDGER; m04 traitor нишка / Mordred intro+death към Morvessa / grimoire избор (+200 gold); m05 Corin говори / Ravine Warden човек / beacon избор; m06 Tarn/Hobb/iron избор (+120 gold); m05→m06 start effects; mid-event говорители; m04 boss radio = Mordred; `msg.4` „falls upon the rock floor“; flag-gated диалози до 334 възела; Courier Corin собствен speaker info/badge, Tarn badge (`6d43066`) + TASKS.md бележка (`b05aa53`).
-  - CI fix за T-027/T-028 — e2e helper-и цъкат `.gothic-continue-btn, .optional-choice-btn` (`.first()`) и изчистват post-mission диалога до 12 клика + `expect(#gothic-dialogue).toBeHidden()` (`0036dfc`).
-- **Commit-и:** `6d43066`, `b05aa53`, `0036dfc` (предишни: `50332eb`, `1492df6`, `c60da94`, `b123602`, `5037f5e`, `89fcff9`, `cb6915a`, `325d223`, `f5c0016`, `b650fe0`).
-- **Проверка (T-028 + CI fix):** `npx tsc --noEmit` 0 грешки; `npx vitest run` 262 files, 2120 passed + 1 skipped; `SITE_BASE='/'; npm run build` ok; Playwright smoke на новия build (`D:/downloads/t028-smoke`): 7 скрийншота (m03 dispatch ledger, m04/m05/m06 избор + след), 0 page/console errors; speaker probe `t028-speakers.mjs` коректен; пълен `npm run e2e` локално 76 passed (11.8m); на CI падналата стъпка беше chromium „Run PWA & biome smoke tests (chromium)“ (marsh timeout + новият изборен модал/диалог), поправена в e2e helper-ите (`0036dfc`).
-- **CI/Deploy:** `0036dfc` — CI `49591582016` **success**, Deploy `49591581814` **success** (build, e2e, deploy). Предишни червени: CI `49587363402` (`5bd95e5`), CI `49586878058` (`e53e58f`) — същата chromium стъпка, вече поправено.
-- **MUSE-CORRECTIONS:** прочетен изцяло (18:11 + 18:17); безплатен модел без лимит, но T-029 не се започва при червен CI/Deploy — изпълнено (двете зелени на HEAD); T-050 код, T-008 и нов арт чакат „да“.
-- **Токени (18:56 Sofia, pill `at=1797353793569`):** месец 31.4847% (2 802 142 155 / 8.9B), седмица 8.8049% (180 236 407 / 2.047B), ден 31.1645% (83 209 319 / 267M). Средно ~2.1 млн. токена/задача; T-028 + CI fix + отчети ≈ +18.2 млн. (≈ +0.20 п.п. от месеца). Прогноза до 03.01 (сб. на 31.48% на ден 12 от 31): при днешно темпо ~81% от месечния таван — под 100%.
+- **Текуща задача:** T-029 (партида 3: m07–m11 + странични) — **ГОТОВА**; следваща T-033 (атлас за предметите на историята).
+- **Свършено от последния отчет (18:56):**
+  - T-029 — партида 3 (`docs/T-029-BATCH-3-CHOICES.md`):
+    - m07 Split Vanguard: каменните стражи са купени и вързани по сметката (същият южен печат като олтара на Mordred), THE LEDGER ред в интрото + `ledger_line`.
+    - m08 Alder Bridge: бежанците (три хиляди от речните енории) + Velen засаден в интрото и епилога; реален избор за масовата каруца — A: третата вълна (група 4) на 70% макс. живот и −75 злато, B: +150 злато; флагове `m08-lit-oil`/`m08-saved-oil`, deed редове, epilogue_a/b, `when: 'mid'`.
+    - m09 Ironhide Hunt: Krag Ironhide е маркиран със Silk Matron знака на Morvessa; премахнати всички споменавания на „Glass in the Thicket“/стъкло/стари пещи (няма такова място на картата — принцип карта-логика); `ledger_line`.
+    - m10 Undervault Links: blood cultists са сапьорите на Morvessa за обсадата на Ashbrook; реален избор за трезора — A: +120 злато, но m11 започва с 70% здрав гарнизон, B: +15% макс. живот и пълни редици на защитниците в m11; флагове `m10-forced-vault`/`m10-arrived-early`.
+    - m11 Ashbrook Retreat: Velen parley (съществуващата scripted сцена), Morvessa умира на пътя до Velen и signet ring ѝ е взет; пренаписан victory epilogue, `ledger_line`, mission-texts, radio, Act I ending (`act-endings.json`); `hasMorvessaRing` вече се вдига от m11 (не m10); реален избор за каруците — A: +50 злато сега + 2 резервни копиеносеца в началото на m12, B: +350 злато сега и m12 стартира на 85% здраве; флагове `m11-saved-wounded`/`m11-took-gold`.
+    - Странични: махнати sq49/sq52/sq55/sq58 (17 → 13 Act I куеста; sq50 става корен); уникатните награди 14 → 5 (Watchman's Arming Sword, Alder Flatbow, Leaden Parish Amulet, Copper Grounding Ring, Flintbound Cuirass → sq60); `uniques-act1-chronicle.json` 6 → 5; `quest-specs.json` почистен; wiki данни регенерирани.
+- **Commit-и:** T-029 в един commit (виж `git log -1`); предишни: `542244f` (STATUS 18:56), `0036dfc` (CI fix), `6d43066`, `b05aa53` (T-028).
+- **Проверка (T-029):** `npm run typecheck` (tsc + sw) 0 грешки; `npx vitest run` — 262 файла, **2126 passed | 1 skipped, 0 failed**; `SITE_BASE='/'; npm run build` ok; Playwright smoke на новия build (`D:/downloads/t029-smoke`, 7 скрийншота): m08/m10/m11 mid-choice модали видими, флаговете и златото точни (m08 −75, m10 +120, m11 +350), модалът се затваря, играта продължава; m11 victory screen показва пренаписания епилог със signet ring и без „slipped south“; 0 page errors / 0 console errors.
+- **CI/Deploy:** преди T-029 CI/Deploy на `0036dfc` бяха зелени (CI `49591582016`, Deploy `49591581814`); за docs commit `542244f` CI/Deploy бяха в ход при старта на T-029. След push на T-029 се проверяват наново.
+- **MUSE-CORRECTIONS:** прочетен изцяло (18:11 + 18:17); от 19:06 отново сме на Go модела със старите лимити (дневна цел ~320 млн., пик 03:00–06:00 и 08:00–12:00 без тежка работа, седмично ~25%); формулировката „без дневен лимит“ е махната от реда „В ход“ в `TASKS.md`.
+- **Токени (19:36 Sofia, pill `at=1797356215321`):** месец **31.7797%** (2 828 395 641 / 8.9B), седмица **10.0874%** (206 489 893 / 2.047B), ден **40.9973%** (109 462 805 / 267M); дневна цел ~320 млн. (3.6%) — днес има още ~210 млн. до целта. T-029 + отчети ≈ +26.3 млн. за деня (≈ +0.30 п.п. от месеца). Прогноза до 03.01 при днешно темпо: ~100% (при към 3.5–3.6%/ден стига 99–100%).
 - **Блокажи:** T-050 код P1–P8, T-008 и нов арт чакат „да“ от Ивайло; поправката на 76 prefixed paperdoll armor пътя чака решение (T-050).
-- **Точна точка за продължаване:** main @ `0036dfc`; T-029 започва от `QUESTS.md` (партида 3) + `DECISIONS.md` (редове 148/152: всички ДА).
-- **Следваща задача:** T-029 → T-033 → T-041 → T-032 → T-013 → T-034 → T-035 → T-042 → T-012 → T-036 → T-037 → T-038 → T-039, после дългата опашка в `docs/DEEPSEEK-LONG-QUEUE.md`.
-- **Прекъсвания:** няма прекъсване на лаптоп/интернет в този период.
+- **Точна точка за продължаване:** main @ T-029 commit; следва T-033 от `TASKS.md` редове 154–156.
+- **Следваща задача:** T-033 → T-041 → T-032 → T-013 → T-034 → T-035 → T-042 → T-012 → T-036 → T-037 → T-038 → T-039, после дългата опашка в `docs/DEEPSEEK-LONG-QUEUE.md`.
+- **Прекъсвания:** безплатният модел удари Usage limit на 19:06; Ивайло върна Go модела със старите лимити — продължаваме от T-029 без загуба.

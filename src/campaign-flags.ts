@@ -9,7 +9,7 @@ export interface FlagDef { act: 1 | 2 | 3 | 4; note: string }
 
 /** Known campaign flags. Quest step flags (sets_flag / reward.flag) are free-form and need no entry here. */
 export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
-  hasMorvessaRing: { act: 1, note: 'Took the ring from the Undervault.' },
+  hasMorvessaRing: { act: 1, note: 'Took Morvessa\'s signet ring from her hand at Ashbrook.' },
   sparedRavenwatchTraitor: { act: 1, note: 'Spared the traitor at Ravenwatch.' },
   donatedGalleryFourSilver: { act: 1, note: 'Paid the gallery toll in silver.' },
   returnedVelenMedallion: { act: 1, note: 'Returned the medallion to its family.' },
@@ -25,6 +25,12 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   'm05-kept-beacon-dark': { act: 1, note: 'Lantern Passage: kept the beacon dark and carried Corin\'s dispatches by night.' },
   'm06-saved-iron': { act: 1, note: 'Greywood Supply: saved the stolen imperial iron from Tarn\'s last depot.' },
   'm06-burned-iron': { act: 1, note: 'Greywood Supply: burned Tarn\'s last depot, iron and all.' },
+  'm08-lit-oil': { act: 1, note: 'Alder Bridge: ignited the guild oil wagon to stall the third wave (-75 gold levy).' },
+  'm08-saved-oil': { act: 1, note: 'Alder Bridge: hauled the guild oil wagon to safety (+150 gold).' },
+  'm10-forced-vault': { act: 1, note: 'Undervault Links: forced the dwarven armory vault (+120 gold; late at Ashbrook).' },
+  'm10-arrived-early': { act: 1, note: 'Undervault Links: bypassed the vault and reached Ashbrook early.' },
+  'm11-saved-wounded': { act: 1, note: 'Ashbrook Retreat: loaded the wounded militia onto the wagons (+2 spearmen at Redmarsh).' },
+  'm11-took-gold': { act: 1, note: 'Ashbrook Retreat: loaded the treasury gold instead (+350 gold; column arrives wounded at Redmarsh).' },
   'town-thornwick-arrival': { act: 1, note: 'First return to Thornwick after Sunken Ford.' },
   cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
   evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
@@ -51,6 +57,12 @@ const DEED_LINES: Readonly<Record<string, string>> = {
   'm05-kept-beacon-dark': 'Deed: the beacon stayed dark; Corin\'s dispatches travelled to Thornwick by night.',
   'm06-saved-iron': 'Deed: the stolen imperial iron was saved; Hobb\'s forge pays honest silver for it.',
   'm06-burned-iron': 'Deed: Tarn\'s last depot burned to its footings, iron and all.',
+  'm08-lit-oil': 'Deed: the guild oil wagon burned on the bridge deck; the third wave faltered, and Thornwick pays seventy-five gold in repairs.',
+  'm08-saved-oil': 'Deed: the guild oil wagon was hauled clear; its factor paid one hundred fifty gold for the cargo.',
+  'm10-forced-vault': 'Deed: the dwarven vault was forced open for its tribute; the company reached Ashbrook hours late and the garrison stood at seventy per cent.',
+  'm10-arrived-early': 'Deed: the dwarven vault was left sealed; the company reached Ashbrook early and its defenders stood at full strength.',
+  'm11-saved-wounded': 'Deed: the wounded militia were loaded onto the wagons; two veterans march into Redmarsh on their own legs.',
+  'm11-took-gold': 'Deed: the treasury chests were loaded instead of the wounded; three hundred fifty gold, and a column that arrives at Redmarsh already hurt.',
 };
 
 /** Deed lines for flags that this result raised for the first time. */

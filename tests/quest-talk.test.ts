@@ -61,10 +61,10 @@ describe('quests are taken and turned in by talking', () => {
 
   it('a quest taken after its foes died does not get stuck', () => {
     const a = new SteppedQuestAdapter(defs);
-    a.talk('field-bridge-tinker');
-    a.onFamilyCleared('mire-wisp');
-    expect(a.npcMark('field-bridge-tinker')).toBe('?');
-    expect(a.talk('field-bridge-tinker')!.rewards.length).toBeGreaterThan(0);
+    a.talk('field-fen-peatcutter');
+    a.onFamilyCleared('briar-hound');
+    expect(a.npcMark('field-fen-peatcutter')).toBe('?');
+    expect(a.talk('field-fen-peatcutter')!.rewards.length).toBeGreaterThan(0);
   });
 
   it('the first act world holds each giver and enough foes for every quest', () => {

@@ -6,12 +6,25 @@ import { applyChoiceEffect, applyMissionStartEffects, choiceEpilogue, choicePend
 import { FLAG_REGISTRY, raisedDeedLines } from '../src/campaign-flags';
 import type { Sim } from '../src/sim/sim';
 import { Kind } from '../src/sim/combat';
+import { loadDoc } from '../src/mapdoc';
+import { createMission } from '../src/mission';
+import { createHero } from '../src/sim/hero';
+import m08Map from '../src/missions/m08-alder-bridge.map.json';
+import m11Map from '../src/missions/m11-ashbrook-retreat.map.json';
 
 const ROOT = resolve(__dirname, '..');
 const read = <T>(p: string): T => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8')) as T;
 
 const missions = read<
-  Record<string, { ledger_line?: string; optional_choice?: OptionalChoice; intro_scene?: { speaker: string; line: string }[] }>
+  Record<
+    string,
+    {
+      ledger_line?: string;
+      optional_choice?: OptionalChoice;
+      intro_scene?: { speaker: string; line: string }[];
+      victory_epilogue?: { speaker: string; line: string }[];
+    }
+  >
 >('public/data/content/missions.json');
 const texts = read<{ mission_id: string; briefing?: string; debrief_win?: string; debrief_loss?: string }[]>(
   'public/data/content/mission-texts.json',
@@ -252,5 +265,185 @@ describe('T-028 batch 2 field choices (m03-m06)', () => {
     expect(m05r.victory_flavour).not.toMatch(/beacon burns/i);
     expect(m05Map.text['msg.4']).not.toMatch(/shatters/i);
     expect(m05Map.text['msg.4']).toMatch(/falls upon the rock floor/i);
+  });
+});
+
+describe('T-029 batch 3 (m07-m11, side quests, uniques)', () => {
+  const m07 = missions['m07-split-vanguard'];
+  const m08 = missions['m08-alder-bridge'];
+  const m09 = missions['m09-ironhide-hunt'];
+  const m10 = missions['m10-undervault-links'];
+  const m11 = missions['m11-ashbrook-retreat'];
+  const all = { m07, m08, m09, m10, m11 };
+
+  const mkSim = (count: number, opts: { hidden?: boolean; kinds?: number[] } = {}) => {
+    const kinds = opts.kinds ?? Array(count).fill(Kind.Warrior);
+    const hidden = opts.hidden ? new Uint8Array(count).fill(1) : new Uint8Array(count);
+    if (hidden.length) hidden[0] = 0;
+    return {
+      hero: { id: 0 },
+      towns: [],
+      count,
+      team: new Uint8Array(count).fill(0),
+      hidden,
+      stop: () => {},
+      tx: new Int32Array(count),
+      ty: new Int32Array(count),
+      x: new Int32Array(count),
+      y: new Int32Array(count),
+      cb: {
+        gold: new Int32Array([100]),
+        hp: new Int32Array(count).fill(60),
+        hpMax: new Int32Array(count).fill(60),
+        kind: new Uint8Array(kinds),
+        px: new Int32Array(count),
+        py: new Int32Array(count),
+        ord: new Uint8Array(count),
+        aux: new Int32Array(count).fill(-1),
+        tgt: new Int32Array(count).fill(-1),
+        recount: () => {},
+      },
+    } as unknown as Sim;
+  };
+
+  it('every mission carries a THE LEDGER line and the batch-3 canon beats', () => {
+    for (const m of Object.values(all)) expect(m.ledger_line?.length).toBeGreaterThan(30);
+    expect(m07.intro_scene?.some((s) => s.speaker === 'the-ledger')).toBe(true);
+    expect(m07.intro_scene?.map((s) => s.line).join(' ')).toMatch(/Mordred's altar|mint-stamp/);
+    expect(m08.intro_scene?.map((s) => s.line).join(' ')).toMatch(/Velen/);
+    expect(m08.intro_scene?.map((s) => s.line).join(' ')).toMatch(/refugee|parish|Three thousand/i);
+    expect(m09.intro_scene?.map((s) => s.line).join(' ')).toMatch(/Morvessa|Silk Matron/);
+    const m09text = [JSON.stringify(m09), JSON.stringify(texts.filter((t) => t.mission_id === 'm09-ironhide-hunt'))].join(' ');
+    expect(m09text).not.toMatch(/Glass in the Thicket|vitrified glass|old kilns/i);
+    expect(m10.intro_scene?.map((s) => s.line).join(' ')).toMatch(/sappers/i);
+    expect(m11.victory_epilogue?.map((s) => s.line).join(' ')).toMatch(/signet ring/i);
+    expect(m11.victory_epilogue?.map((s) => s.line).join(' ')).not.toMatch(/slipped south/i);
+    const m11text = texts.find((t) => t.mission_id === 'm11-ashbrook-retreat')!;
+    expect(m11text.debrief_win).toMatch(/signet ring/i);
+    expect(m11text.debrief_win).not.toMatch(/slipped south/i);
+  });
+
+  it('m08/m10/m11 choices carry registered flags, deeds and branch epilogues', () => {
+    for (const m of [m08, m10, m11]) {
+      const oc = m.optional_choice!;
+      expect(oc).toBeDefined();
+      expect(oc.when).toBe('mid');
+      for (const flag of [oc.flag_a, oc.flag_b]) {
+        expect(FLAG_REGISTRY[flag]).toBeDefined();
+        expect(raisedDeedLines({ flags: {} }, { flags: { [flag]: true } })).toHaveLength(1);
+      }
+      expect(oc.epilogue_a?.length).toBeGreaterThan(0);
+      expect(oc.epilogue_b?.length).toBeGreaterThan(0);
+      expect(choicePending(oc, {})).toBe(true);
+      expect(chosenSide(oc, { [oc.flag_b]: true })).toBe('b');
+      expect(choiceEpilogue(oc, { [oc.flag_a]: true })).toEqual(oc.epilogue_a);
+      expect(choiceEpilogue(oc, {})).toEqual([]);
+    }
+  });
+
+  it('m08 oil choice is real: fire weakens wave 3 and costs 75 gold; saving the wagon pays 150', () => {
+    const g = createMission(loadDoc(m08Map), 1);
+    createHero(g.sim, 0, 0, false, 1);
+    const wave3 = g.sim.script!.def.groups[4];
+    expect(wave3.length).toBeGreaterThan(0);
+    const before = wave3.map((u) => g.sim.cb.hpMax[u]);
+    g.sim.cb.gold[0] = 200;
+    const res = applyChoiceEffect(g.sim, 'm08-alder-bridge', 'a');
+    expect(res.gold).toBe(-75);
+    expect(res.weakened).toBe(wave3.length);
+    expect(g.sim.cb.gold[0]).toBe(125);
+    wave3.forEach((u, i) => {
+      expect(g.sim.cb.hpMax[u]).toBe(Math.floor(before[i] * 0.7));
+      expect(g.sim.cb.hp[u]).toBeLessThanOrEqual(g.sim.cb.hpMax[u]);
+    });
+    const keep = mkSim(2);
+    keep.cb.gold[0] = 100;
+    if (!(keep as unknown as { script?: unknown }).script) (keep as unknown as { script: unknown }).script = null;
+    const resB = applyChoiceEffect(keep, 'm08-alder-bridge', 'b');
+    expect(resB).toEqual({ gold: 150, recruited: false });
+    expect(keep.cb.gold[0]).toBe(250);
+  });
+
+  it('m10/m11 gold effects and m10->m11, m11->m12 start consequences are real', () => {
+    const a = mkSim(1);
+    expect(applyChoiceEffect(a, 'm10-undervault-links', 'a')).toEqual({ gold: 120, recruited: false });
+    expect(a.cb.gold[0]).toBe(220);
+    expect(applyChoiceEffect(a, 'm10-undervault-links', 'b')).toEqual({ gold: 0, recruited: false });
+    expect(applyChoiceEffect(a, 'm11-ashbrook-retreat', 'a')).toEqual({ gold: 50, recruited: false });
+    expect(applyChoiceEffect(a, 'm11-ashbrook-retreat', 'b')).toEqual({ gold: 350, recruited: false });
+    expect(a.cb.gold[0]).toBe(620);
+
+    // m10 -> m11: late arrival wounds the garrison; early arrival strengthens and heals it.
+    const mk11 = () => {
+      const g = createMission(loadDoc(m11Map), 1);
+      createHero(g.sim, 0, 0, false, 1);
+      return g;
+    };
+    const late = mk11();
+    const visible = [...Array(late.sim.count).keys()].filter((j) => late.sim.team[j] === 0 && !late.sim.hidden[j] && j !== 0);
+    expect(visible.length).toBeGreaterThan(0);
+    const before = visible.map((j) => late.sim.cb.hpMax[j]);
+    const rLate = applyMissionStartEffects(late.sim, 'm11-ashbrook-retreat', { 'm10-forced-vault': true });
+    expect(rLate.weakened).toBe(visible.length);
+    visible.forEach((j, i) => expect(late.sim.cb.hpMax[j]).toBe(Math.floor(before[i] * 0.7)));
+    const early = mk11();
+    const e0 = early.sim.cb.hpMax[0];
+    early.sim.cb.hp[0] = 5;
+    const visAll = [...Array(early.sim.count).keys()].filter((j) => early.sim.team[j] === 0 && !early.sim.hidden[j]);
+    const rEarly = applyMissionStartEffects(early.sim, 'm11-ashbrook-retreat', { 'm10-arrived-early': true });
+    expect(rEarly.bolstered).toBe(visAll.length);
+    expect(early.sim.cb.hpMax[0]).toBe(Math.floor(e0 * 1.15));
+    expect(early.sim.cb.hp[0]).toBe(early.sim.cb.hpMax[0]);
+    expect(applyMissionStartEffects(mk11().sim, 'm11-ashbrook-retreat', {})).toEqual({ gold: 0, recruited: 0 });
+
+    // m11 -> m12: saved militia become two reserve spearmen; the gold route leaves the column at 85%.
+    const saved = mkSim(4, { hidden: true, kinds: [Kind.Hero, Kind.Warrior, Kind.Warrior, Kind.Archer] });
+    expect(applyMissionStartEffects(saved, 'm12-redmarsh-border', { 'm11-saved-wounded': true })).toEqual({ gold: 0, recruited: 2 });
+    expect([...saved.hidden]).toEqual([0, 0, 0, 1]);
+    const gold = mkSim(3);
+    const hpBefore = [...gold.cb.hpMax];
+    const rGold = applyMissionStartEffects(gold, 'm12-redmarsh-border', { 'm11-took-gold': true });
+    expect(rGold.drained).toBe(3);
+    for (let i = 0; i < 3; i++) expect(gold.cb.hpMax[i]).toBe(Math.floor(hpBefore[i] * 0.85));
+    expect(applyMissionStartEffects(mkSim(1), 'm12-redmarsh-border', {})).toEqual({ gold: 0, recruited: 0 });
+  });
+
+  it('m07-m11 briefings/debriefs follow canonical mission texts', () => {
+    for (const id of ['m07-split-vanguard', 'm08-alder-bridge', 'm09-ironhide-hunt', 'm10-undervault-links', 'm11-ashbrook-retreat']) {
+      const t = texts.find((x) => x.mission_id === id) as { briefing: string; debrief_win: string; debrief_loss: string };
+      expect(t).toBeDefined();
+      const n = campaign.nodes.find((x) => x.id === id) as unknown as { briefing: string; result: { win: string; lose: string } };
+      expect(n.briefing).toBe(t.briefing);
+      expect(n.result.win.startsWith(t.debrief_win)).toBe(true);
+      expect(n.result.lose).toBe(t.debrief_loss);
+    }
+  });
+
+  it('Act I ships 13 side quests and 5 obtainable unique rewards', () => {
+    const sq = read<{ id: string; act?: number; reward?: { item?: string }; steps: { reward?: { item?: string } }[] }[]>(
+      'public/data/content/side-quests-3.json',
+    ).filter((q) => q.act === 1);
+    expect(sq).toHaveLength(13);
+    for (const gone of ['sq49-rusted-toll-chain', 'sq52-tallow-for-lantern-pass', 'sq55-chalk-bluff-stakes', 'sq58-weir-pike-heads'])
+      expect(sq.some((q) => q.id === gone)).toBe(false);
+    const items = new Set<string>();
+    for (const q of sq) {
+      if (q.reward?.item) items.add(q.reward.item);
+      for (const s of q.steps) if (s.reward?.item) items.add(s.reward.item);
+    }
+    expect([...items].sort()).toEqual([
+      'uniq-alder-flatbow',
+      'uniq-copper-grounding-ring',
+      'uniq-flintbound-cuirass',
+      'uniq-leaden-parish-amulet',
+    ]);
+    const chronicle = read<{ id: string }[]>('public/data/content/uniques-act1-chronicle.json');
+    expect(chronicle.map((u) => u.id).sort()).toEqual([
+      'uniq-alder-flatbow',
+      'uniq-copper-grounding-ring',
+      'uniq-flintbound-cuirass',
+      'uniq-leaden-parish-amulet',
+      'uniq-watchmans-arming-sword',
+    ]);
   });
 });

@@ -43,36 +43,36 @@
  },
  {
   "mission_id": "m07-split-vanguard",
-  "briefing": "A razor-backed granite horn splits the alpine pass into two frozen gorges blocked by awakened stone sentinels. Divide your company into two strike wings, fight up both defiles simultaneously, and kindle the Twin Cairns on a single horn blast.",
-  "debrief_win": "Golden warding fire leaps between the peaks, quieting the basalt sentinels and opening the alpine supply road.",
+  "briefing": "A razor-backed granite horn splits the alpine pass into two frozen gorges blocked by stone sentinels bound in earth sorcery and stamped with a southern seal. Divide your company into two strike wings, fight up both defiles at once, and kindle the Twin Cairns on a single horn blast.",
+  "debrief_win": "Golden warding fire leaps between the peaks, quieting the basalt sentinels and opening the alpine supply road. The binding runes carry the same southern mint-stamp as Mordred's altar.",
   "debrief_loss": "Divided by an indifferent wall of living granite, both halves of your vanguard are ground beneath stone fists.",
   "mid_event_line": "Northern Cairn catches gold—push the southern column before the leyline falters!"
  },
  {
   "mission_id": "m08-alder-bridge",
-  "briefing": "Three thousand river-parish refugees choke the muddy western road while three raider waves muster across the swollen Alder. Plant sharpened stakes, anchor pikes across the timber span, and hold the bridge until the last farm cart clears the crest.",
-  "debrief_win": "Every cart made the ridge road; axes will be needed to clear the gore-slick planks, yet half the valley owes its breath to your line.",
+  "briefing": "Three thousand river-parish refugees choke the muddy western road while Velen's grey outriders muster across the swollen Alder. Plant sharpened stakes, anchor pikes across the timber span, and hold the bridge until the last farm cart clears the crest.",
+  "debrief_win": "Every cart made the ridge road; axes will be needed to clear the gore-slick planks, yet half the valley owes its breath to your line. The surviving banners ride for Ashbrook under Velen.",
   "debrief_loss": "The bridgehead buckles beneath a howling tide, turning the western road into a slaughterhouse of overturned carts.",
   "mid_event_line": "Second wave pouring out of the alder scrub with heavy shields—plug that gap on the planks!"
  },
  {
   "mission_id": "m09-ironhide-hunt",
-  "briefing": "War-drums thud through peat fog in the abandoned granite quarry where Krag Ironhide rallies the moorland clans. Peel away his outriders in the bog, harvest vitrified glass from the old kilns, and crack Krag's rune-baked hide with mauls and lightning.",
-  "debrief_win": "Krag crumbled like a split millstone, and the brand beneath his chestplate matches the altar runes from Mordred's sanctum.",
+  "briefing": "War-drums thud through peat fog in the abandoned granite quarry where Krag Ironhide rallies the moorland clans. Peel away his outriders in the bog, break Krag's rune-baked hide with mauls and lightning, and learn who holds his contract.",
+  "debrief_win": "Krag crumbled like a split millstone, and the brand beneath his breastplate carries Morvessa's silk-mark—the same hand that signed Mordred's blood-rent.",
   "debrief_loss": "Krag's stone maul drives your frontline into the black peat, leaving the northern clans united beneath a colossus.",
   "mid_event_line": "His stone carapace is fissured along the left shoulder—pour everything into that crack!"
  },
  {
   "mission_id": "m10-undervault-links",
-  "briefing": "Snow chokes the high passes to Ashbrook, leaving only the subterranean dwarven tunnels of the Undervault Links. Purge blood-cultists from all three ventilated galleries, force any rune-locked armory vaults, and clear the southern stair.",
-  "debrief_win": "Clean dwarven stonework lies open for supply mules, though siege-rams can already be heard thudding against Ashbrook's gates above.",
+  "briefing": "Snow chokes the high passes to Ashbrook, leaving only the subterranean dwarven tunnels of the Undervault Links. Purge Morvessa's blood-cultist sappers from all three ventilated galleries, force the rune-locked vaults, and clear the southern stair before their digging reaches Ashbrook's wall.",
+  "debrief_win": "Clean dwarven stonework lies open for supply mules, and the sappers' picks lie broken in the dark, though siege-rams can already be heard thudding against Ashbrook's gates above.",
   "debrief_loss": "Swallowed by pitch-black galleries miles beneath the granite ridge, your expedition vanishes without a marker.",
   "mid_event_line": "Torches are guttering in the second hall—push through the shadow-wards into the air-shaft!"
  },
  {
   "mission_id": "m11-ashbrook-retreat",
-  "briefing": "Iron-shod rams batter Ashbrook's southern gatehouse while Morvessa watches from the ridge. Hold the splintered postern until the townsfolk clear the north road, load the evacuation wagons, and sally out to take Commander Velen's head.",
-  "debrief_win": "Velen lies dead in the mud and Ashbrook's people live, yet Morvessa slipped south into the Redmarsh wastes with her ledgers intact.",
+  "briefing": "Iron-shod rams batter Ashbrook's southern gatehouse while Morvessa watches from the siege camp. Hold the splintered gate until the townsfolk clear the north road, load what wagons remain, and sally out to take Velen's head and end the siege.",
+  "debrief_win": "Velen lies dead in the mud and Morvessa is cut down beside him. Her signet ring—stamped with the Border Mint crest—is taken from her hand, though her ledgers went south into the Redmarsh ahead of her.",
   "debrief_loss": "Ashbrook's gates collapse in a roar of splintered oak, and Morvessa's host turns the border town into smoking rubble.",
   "mid_event_line": "Evacuees are clear of the inner ward—open the sally port and strike Velen's command line!"
  },

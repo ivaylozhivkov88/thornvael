@@ -56,13 +56,9 @@ const giverIds = [...new Set(quests.map((q) => q.giver))];
 
 /** Field givers the readiness audit (2026-12-04) found missing from the stitched world. */
 const PREVIOUSLY_MISSING = [
-  'sq49-rusted-toll-chain',
   'sq50-peat-spade-salvage',
-  'sq52-tallow-for-lantern-pass',
   'sq53-crosscut-blades',
   'sq54-sleet-cairn-oil',
-  'sq55-chalk-bluff-stakes',
-  'sq58-weir-pike-heads',
 ].map((id) => quests.find((q) => q.id === id)!);
 
 describe('Act I givers stand in the played world', () => {
@@ -73,15 +69,15 @@ describe('Act I givers stand in the played world', () => {
 
   it('keeps the allowlist empty, so this gate could not have passed before the fix', () => {
     expect(UNPLACED_GIVERS.size).toBe(0);
-    // Before the fix these seven were only on thornwick-market, not in act1-world.
+    // Before the fix these three were only on thornwick-market, not in act1-world.
     const marketOnly = new Set(
       (market.towns[0]?.npcs ?? []).map((n) => n.id).filter((id): id is string => Boolean(id)),
     );
-    expect(PREVIOUSLY_MISSING).toHaveLength(7);
+    expect(PREVIOUSLY_MISSING).toHaveLength(3);
     for (const q of PREVIOUSLY_MISSING) expect(marketOnly.has(q.giver)).toBe(true);
   });
 
-  it('fixes the seven audited quests specifically', () => {
+  it('fixes the audited quests specifically', () => {
     for (const q of PREVIOUSLY_MISSING) {
       expect(worldGivers.has(q.giver), `${q.id} giver ${q.giver} still missing`).toBe(true);
     }

@@ -51,7 +51,7 @@ describe('unlocks_after chains', () => {
     // willows, ford, granary) and chain in that order (A-13), so only the first
     // one is a root. Everything else must stay locked until its gate is met.
     expect(roots.sort()).toEqual([
-      'sq49-rusted-toll-chain',
+      'sq50-peat-spade-salvage',
       'sq59-two-pence-short',
       'sq62-kiln-row-reliquary',
     ]);
@@ -82,28 +82,20 @@ describe('unlocks_after chains', () => {
     expect(a.npcMark('npc-fenwick-ferryman')).toBeNull();
   });
 
-  it('opens the m01 field chain in order (sq49 -> sq50 -> sq58)', () => {
+  it('opens the m01 field quest directly (sq50 is a root; the retired sq49/sq58 givers offer nothing)', () => {
     const a = adapterWith([]);
-    expect(a.npcMark('field-willow-deserter')).toBeNull();
-    expect(a.npcMark('field-ford-tollkeeper')).toBeNull();
-
-    // sq49: talk, kill 12 briar hounds, talk.
-    a.talk('field-ashbrook-watchman');
-    a.onKillFamily('briar-hound', 12);
-    a.talk('field-ashbrook-watchman');
-    expect(a.isCompleted('sq49-rusted-toll-chain')).toBe(true);
     expect(a.npcMark('field-willow-deserter')).toBe('!');
     expect(a.npcMark('field-ford-tollkeeper')).toBeNull();
+    expect(a.npcMark('field-ashbrook-watchman')).toBeNull();
 
     // sq50: talk, leave town, escort, talk.
-    a.talk('field-willow-deserter');
+    expect(a.talk('field-willow-deserter')?.questId).toBe('sq50-peat-spade-salvage');
     a.onLeaveSafeZone();
     a.onEscortSafe('field-willow-deserter');
     a.talk('field-willow-deserter');
     expect(a.isCompleted('sq50-peat-spade-salvage')).toBe(true);
-
-    expect(a.npcMark('field-ford-tollkeeper')).toBe('!');
-    expect(a.talk('field-ford-tollkeeper')?.questId).toBe('sq58-weir-pike-heads');
+    expect(a.npcMark('field-ford-tollkeeper')).toBeNull();
+    expect(a.npcMark('field-willow-deserter')).toBeNull();
   });
 
   it('opens a mission-gated field quest only after its campaign node is completed', () => {
@@ -127,8 +119,8 @@ describe('unlocks_after chains', () => {
     expect(loaded.isCompleted('sq59-two-pence-short')).toBe(true);
     expect(loaded.npcMark('field-ravenwatch-runner')).toBe('!');
     expect(loaded.npcMark('npc-fenwick-ferryman')).toBeNull();
-    expect(loaded.npcMark('field-ashbrook-watchman')).toBe('!');
-    expect(loaded.npcMark('field-willow-deserter')).toBeNull();
+    expect(loaded.npcMark('field-ashbrook-watchman')).toBeNull();
+    expect(loaded.npcMark('field-willow-deserter')).toBe('!');
   });
 
   it('does not chain a quest behind itself or leave a quest-id cycle', () => {

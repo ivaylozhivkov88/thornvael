@@ -32,8 +32,8 @@ const allQuests = questFiles.flatMap((f) => loadJson<SteppedQuestDef[]>(f));
 const act1Quests = allQuests.filter(isAct1Quest);
 
 describe('Stepped Side-Quest Runtime (Act 1)', () => {
-  it('loads all 17 Act 1 stepped quests', () => {
-    expect(act1Quests).toHaveLength(17);
+  it('loads all 13 Act 1 stepped quests', () => {
+    expect(act1Quests).toHaveLength(13);
     for (const q of act1Quests) {
       expect(Array.isArray(q.steps)).toBe(true);
       expect(q.steps.length).toBeGreaterThanOrEqual(3);
@@ -124,14 +124,14 @@ describe('Stepped Side-Quest Runtime (Act 1)', () => {
   });
 
   it('supports mid-quest serializeQuestSave / deserializeQuestSave without losing or duplicating progress', () => {
-    const q = act1Quests.find((item) => item.id === 'sq49-rusted-toll-chain')!;
+    const q = act1Quests.find((item) => item.id === 'sq63-peat-cut-hounds')!;
     expect(q).toBeDefined();
 
     const state1 = createQuestRuntimeState(act1Quests);
     // Advance step-1 (talk_npc)
-    const r1 = advanceQuestStep(state1, q.id, { type: 'talk_npc', ref: 'field-ashbrook-watchman' });
+    const r1 = advanceQuestStep(state1, q.id, { type: 'talk_npc', ref: 'field-fen-peatcutter' });
     expect(r1.advanced).toBe(true);
-    // Partial progress on step-2 (kill_count 5 of 12)
+    // Partial progress on step-2 (kill_count 5 of 6)
     const r2a = advanceQuestStep(state1, q.id, { type: 'kill_count', ref: 'briar-hound', count: 5 });
     expect(r2a.advanced).toBe(false);
 
@@ -146,15 +146,15 @@ describe('Stepped Side-Quest Runtime (Act 1)', () => {
     expect(state2.quests[q.id].stepCounts['step-2']).toBe(5);
     expect(getQuestJournalText(state2, q.id)).toHaveLength(2);
 
-    // Remaining 7 kills complete step-2
-    const r2b = advanceQuestStep(state2, q.id, { type: 'kill_count', ref: 'briar-hound', count: 7 });
+    // Remaining 1 kill completes step-2
+    const r2b = advanceQuestStep(state2, q.id, { type: 'kill_count', ref: 'briar-hound', count: 1 });
     expect(r2b.advanced).toBe(true);
     expect(state2.quests[q.id].currentStepId).toBe('step-3');
 
     // Step-3 is the report-to-giver talk that pays the reward.
     const r3 = advanceQuestStep(state2, q.id, {
       type: 'talk_npc',
-      ref: 'field-ashbrook-watchman',
+      ref: 'field-fen-peatcutter',
     });
     expect(r3.advanced).toBe(true);
     expect(r3.completedQuest).toBe(true);

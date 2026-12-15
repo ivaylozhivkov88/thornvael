@@ -31,7 +31,7 @@ const freshAdapter = (): SteppedQuestAdapter =>
 describe('run 7 G1: the Thornwick NPCs offer the ungated Act I quests', () => {
   it('every playable Act I giver stands in the town roster', () => {
     const givers = new Set(defs.map((quest) => quest.giver).filter((giver): giver is string => Boolean(giver)));
-    for (const giver of ['field-ashbrook-watchman', 'field-border-peddler', 'field-cairn-pilgrim', 'npc-garrick-captain']) {
+    for (const giver of ['field-willow-deserter', 'field-border-peddler', 'field-cairn-pilgrim', 'npc-garrick-captain']) {
       expect(givers.has(giver), giver).toBe(true);
       expect(townNpcs.has(giver), `${giver} is not placed in Thornwick`).toBe(true);
     }
@@ -39,7 +39,7 @@ describe('run 7 G1: the Thornwick NPCs offer the ungated Act I quests', () => {
 
   it('shows an offer mark (!) on the ungated givers at the start of the act', () => {
     const adapter = freshAdapter();
-    for (const npc of ['field-ashbrook-watchman', 'field-border-peddler', 'field-cairn-pilgrim']) {
+    for (const npc of ['field-willow-deserter', 'field-border-peddler', 'field-cairn-pilgrim']) {
       expect(adapter.npcMark(npc), npc).toBe('!');
     }
   });
@@ -59,20 +59,21 @@ describe('run 7 G1: the Thornwick NPCs offer the ungated Act I quests', () => {
     expect(opened.npcMark('npc-garrick-captain')).toBe('!');
   });
 
-  it('accepts sq49, advances it on briar-hound kills, and turns it in at the same NPC', () => {
+  it('accepts sq50, advances it through the escort, and turns it in at the same NPC', () => {
     const adapter = freshAdapter();
-    const offer = adapter.talk('field-ashbrook-watchman');
+    const offer = adapter.talk('field-willow-deserter');
     expect(offer?.offer).toBe(true);
-    expect(offer?.questId).toBe('sq49-rusted-toll-chain');
-    expect(adapter.isTaken('sq49-rusted-toll-chain')).toBe(true);
+    expect(offer?.questId).toBe('sq50-peat-spade-salvage');
+    expect(adapter.isTaken('sq50-peat-spade-salvage')).toBe(true);
 
-    for (let i = 0; i < 12; i++) adapter.onFoeKilled('briar-hound');
-    expect(adapter.npcMark('field-ashbrook-watchman')).toBe('?');
+    adapter.onLeaveSafeZone();
+    adapter.onEscortSafe('field-willow-deserter');
+    expect(adapter.npcMark('field-willow-deserter')).toBe('?');
 
-    const turnIn = adapter.talk('field-ashbrook-watchman');
-    expect(turnIn?.questId).toBe('sq49-rusted-toll-chain');
-    expect(adapter.isCompleted('sq49-rusted-toll-chain')).toBe(true);
-    expect(adapter.npcMark('field-ashbrook-watchman')).toBeNull();
+    const turnIn = adapter.talk('field-willow-deserter');
+    expect(turnIn?.questId).toBe('sq50-peat-spade-salvage');
+    expect(adapter.isCompleted('sq50-peat-spade-salvage')).toBe(true);
+    expect(adapter.npcMark('field-willow-deserter')).toBeNull();
   });
 
   it('advances the lifetime counter through setOnAdvance like main.ts wires it', () => {

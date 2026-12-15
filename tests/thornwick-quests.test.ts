@@ -53,7 +53,7 @@ for (const unit of world.units) {
 }
 
 const uniqueIds = new Set(
-  ['uniques.json', 'uniques-2.json', 'uniques-3.json']
+  ['uniques.json', 'uniques-2.json', 'uniques-3.json', 'uniques-act1-chronicle.json']
     .flatMap((f) => read<{ id: string }[]>(`public/data/content/${f}`))
     .map((u) => u.id),
 );

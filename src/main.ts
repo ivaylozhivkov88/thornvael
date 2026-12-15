@@ -2736,7 +2736,19 @@ const missionUi = loadedMission
                       ? side === "a"
                         ? "The stolen imperial iron is loaded whole for Hobb's forge."
                         : "The last depot burns to its footings—iron, powder, and all."
-                      : "";
+                      : campaignId === "m08-alder-bridge"
+                        ? side === "a"
+                          ? "Oil pours across the planks and catches; the third wave staggers into the fire, and Thornwick owes seventy-five gold in repairs."
+                          : "The reserves drag the guild wagon clear; its factor counts out one hundred fifty gold while the third wave keeps its full strength."
+                        : campaignId === "m10-undervault-links"
+                          ? side === "a"
+                            ? "The dwarven vault yields one hundred twenty gold in old tribute—and the hours spent prying it open will be paid at Ashbrook."
+                            : "The vault stays sealed; the company marches early and reaches Ashbrook before the garrison is spent."
+                          : campaignId === "m11-ashbrook-retreat"
+                            ? side === "a"
+                              ? "The wounded militia are lifted onto the wagons; fifty gold in the tithe chest, and two spearmen will march into Redmarsh."
+                              : "The treasury chests go onto the wagons; three hundred fifty gold, and the wounded are left at the chapel."
+                            : "";
           if (line) toast(line);
         },
       },
@@ -4223,6 +4235,14 @@ function updateStats(): void {
         toast(`${res.recruited} highland archers come down from the passes—the beacon did its work.`);
       else if (res.gold > 0 && campaignId === "m06-greywood-supply")
         toast(`Tarn's couriers rode in blind; their pay chest is yours (+${res.gold} gold).`);
+      else if (res.weakened && campaignId === "m11-ashbrook-retreat")
+        toast("Ashbrook's garrison is worn thin from the wait—its defenders start at 70% health.");
+      else if (res.bolstered && campaignId === "m11-ashbrook-retreat")
+        toast("Early arrival steels the gate: Ashbrook's defenders start at full ranks (+15% health).");
+      else if (res.recruited > 0 && campaignId === "m12-redmarsh-border")
+        toast(`${res.recruited} Ashbrook spearmen saved from the wagons join the column at Redmarsh.`);
+      else if (res.drained && campaignId === "m12-redmarsh-border")
+        toast("The column reaches Redmarsh already wounded (-15% starting health).");
     }
     if (sim.hero) {
       const currentCounts = new Map<string, number>();

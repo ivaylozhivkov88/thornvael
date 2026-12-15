@@ -666,7 +666,7 @@
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "Runic monoliths—woken by earth sorcery—block both defiles. Neither stone sentinel will fall unless both cairns are lit together."
+    "line": "Stone sentinels block both defiles—runic monoliths, woken and bound. And look at the binding: the same mint-stamp as Mordred's altar. Someone paid to have them standing here."
    },
    {
     "speaker": "npc-garrick-captain",
@@ -679,6 +679,10 @@
    {
     "speaker": "hero",
     "line": "Two columns. Light both cairns on the same horn blast."
+   },
+   {
+    "speaker": "the-ledger",
+    "line": "Two sentinels hired and bound in advance; the stamp on the binding is the southern hand that paid Mordred's blood-rent. Their wages are already entered under this pass. Break them and the entry stays open."
    }
   ],
   "milestones": [
@@ -716,7 +720,7 @@
   "victory_epilogue": [
    {
     "speaker": "npc-marta-alchemist",
-    "line": "The warding leylines hum steady again. Whoever woke those sentinels did not build them—they merely twisted an older lock."
+    "line": "The warding leylines hum steady again. Whoever woke those sentinels did not build them—they twisted an older lock and signed for it with the same seal as Mordred's altar."
    },
    {
     "speaker": "npc-garrick-captain",
@@ -724,11 +728,12 @@
    },
    {
     "speaker": "hero",
-    "line": "Keep moving while the pass is warm."
+    "line": "Keep moving while the pass is warm. Somebody south is paying for every stone we break."
    }
   ],
   "defeat_line": "Divided by a wall of indifferent granite, both halves of your vanguard are ground to paste beneath living stone.",
   "optional_choice": null,
+  "ledger_line": "Two stone sentinels struck from the payroll, both cairns alight. The binding carries the southern seal; whoever keeps this account has now lost a mage, a traitor and a pair of guards.",
   "codex_note": "The Twin Cairns of Craghorn were raised by pre-imperial surveyors to anchor weather-wards across the alpine watershed. When both burn gold, mountain storms part around the pass."
  },
  "m08-alder-bridge": {
@@ -749,6 +754,10 @@
    {
     "speaker": "npc-hobb-smith",
     "line": "Oak pilings are damp from the spring thaw; they won't burn fast, so hold the deck with iron."
+   },
+   {
+    "speaker": "npc-fenwick-ferryman",
+    "line": "Grey banners on those riders—Velen's outriders. They came up this road like they knew where our pickets would be before we did."
    },
    {
     "speaker": "hero",
@@ -794,7 +803,7 @@
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "We'll need axes to clear the bridge planks before wagons can roll again, but the line held."
+    "line": "Velen's outriders are broken on the planks, and the survivors are riding for Ashbrook. That is where his whole siege train is waiting."
    },
    {
     "speaker": "hero",
@@ -806,9 +815,33 @@
    "prompt": "A merchant guild wagon loaded with siege oil blocks the narrow bridge approach behind your pikemen.",
    "a": "Dump the oil onto the bridge deck and ignite it to stall the third wave.",
    "b": "Have your reserves haul the wagon to safety to preserve the guild's cargo.",
-   "effect_a": "Weaken Wave 3 enemies by 30%, but fire damages the span (-75 gold repair levy in Thornwick).",
-   "effect_b": "Gain +150 gold guild reward after battle; Wave 3 hits your front line at full strength."
+   "effect_a": "Weaken Wave 3 enemies by 30%, but the span is scorched (-75 gold repair levy in Thornwick).",
+   "effect_b": "Gain +150 gold from the guild after the fight; Wave 3 hits your front line at full strength.",
+   "flag_a": "m08-lit-oil",
+   "flag_b": "m08-saved-oil",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Scorched planks and a third wave that broke before it reached us. The toll-keep will bill Thornwick seventy-five gold to re-set the span, and I will sign the order myself."
+    },
+    {
+     "speaker": "hero",
+     "line": "Cheaper than the wave that would have crossed it."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-fenwick-ferryman",
+     "line": "The guild's wagon is on the west bank, dry as summer, and their factor paid one hundred fifty gold into the chest before the smoke settled."
+    },
+    {
+     "speaker": "hero",
+     "line": "We bought a wagon and a full-strength wave. I know which bill is bigger."
+    }
+   ]
   },
+  "ledger_line": "Bridge held, every cart across. Velen's grey outriders were spent here to blind the ford; the next entry in this account is written in siege smoke at Ashbrook.",
   "codex_note": "Built on oak pilings driven deep into the river gravel, Alder Bridge is the sole crossing wide enough for wheeled artillery between Thornwick and the high moors."
  },
  "m09-ironhide-hunt": {
@@ -824,7 +857,7 @@
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "Lightning and heavy mauls will crack his carapace. Also keep an eye out for Glass in the Thicket—vitrified slag from the old kilns."
+    "line": "Lightning and heavy mauls will crack his carapace. And look at the brand on his shoulder—a silk-thread knot inside a seal. That is Morvessa's mark; the Silk Matron buys her warlords and stamps them like debt."
    },
    {
     "speaker": "npc-garrick-captain",
@@ -833,6 +866,10 @@
    {
     "speaker": "hero",
     "line": "Draw his bodyguard into the mire. Save lightning for the big one."
+   },
+   {
+    "speaker": "the-ledger",
+    "line": "A warlord bought on silk credit, entered under this quarry. Break him and the Silk Matron's account loses a debtor and a hammer both."
    }
   ],
   "milestones": [
@@ -844,7 +881,7 @@
    {
     "trigger": "objective_halfway",
     "speaker": "npc-marta-alchemist",
-    "line": "There—glinting beneath the gorse! Glass in the Thicket, fused by whatever magic hardened Krag's skin!"
+    "line": "His carapace is splitting along the left shoulder—pour everything into that crack!"
    },
    {
     "trigger": "low_morale",
@@ -874,7 +911,7 @@
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "The rune branded beneath his breastplate matches Mordred's sanctum. Someone is forging living weapons."
+    "line": "The rune branded beneath his breastplate matches Mordred's sanctum, and there is silk thread braided through it—Morvessa's mark. She is buying every hand that can hold a weapon."
    },
    {
     "speaker": "hero",
@@ -883,6 +920,7 @@
   ],
   "defeat_line": "Krag's stone maul drives your frontline into the black peat, leaving the northern clans united beneath a living colossus.",
   "optional_choice": null,
+  "ledger_line": "Krag Ironhide struck from the quarry rolls. The brand under his breastplate is signed in the Silk Matron's thread; the account now names a woman, a mint, and a siege.",
   "codex_note": "Once worked by imperial stonemasons for Thornwick's curtain wall, the Granite Quarry was abandoned after miners uncovered vitrified veins that dulled tempered chisels."
  },
  "m10-undervault-links": {
@@ -898,11 +936,11 @@
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "Blood cultists have nested in the old guardrooms and twisted the stone guardians. Keep torches close—darkness feeds their wards."
+    "line": "Blood cultists have nested in the old guardrooms and twisted the stone guardians. They are Morvessa's sappers—sent to break Ashbrook's cellar wall from below while Velen hammers the gate."
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "Single file at the sluice-gates, wide shield-wall in the vaults."
+    "line": "Single file at the sluice-gates, wide shield-wall in the vaults. If they finish their digging before we finish them, the town falls from beneath."
    },
    {
     "speaker": "hero",
@@ -928,7 +966,7 @@
    {
     "trigger": "last_stand",
     "speaker": "hero",
-    "line": "The Ashbrook stair is right behind that altar. Break them."
+    "line": "The Ashbrook stair is right behind that altar. Break them before they breach the wall."
    }
   ],
   "ambient_barks": [
@@ -948,7 +986,7 @@
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "I can already hear siege engines hammering above us. Ashbrook's south gate is taking a beating."
+    "line": "I can already hear siege engines hammering above us—and their sappers are dead in the galleries. Ashbrook's south gate is taking a beating."
    },
    {
     "speaker": "hero",
@@ -957,12 +995,40 @@
   ],
   "defeat_line": "Swallowed by pitch-black galleries miles beneath the granite ridge, your expedition vanishes without a marker.",
   "optional_choice": {
-   "prompt": "A sealed dwarven armory vault stands ajar in the second gallery, guarded by a dormant rune-lock.",
+   "prompt": "A sealed dwarven armory vault stands ajar in the second gallery, guarded by a dormant rune-lock. Prying it open will cost time the Ashbrook wall may not have.",
    "a": "Spend time and arcane charge forcing the dwarven vault open.",
    "b": "Bypass the vault to reach Ashbrook's besieged gate before nightfall.",
-   "effect_a": "Gain Masterwork Dwarven Plate (+2 armor), but Ashbrook's outer gate starts m11 at 70% integrity.",
-   "effect_b": "Arrive early at Ashbrook (+15% defender morale in m11), leaving the vault's relics behind."
+   "effect_a": "Loot the vault for +120 gold, but arrive late at Ashbrook: its garrison starts m11 at 70% health.",
+   "effect_b": "Arrive early at Ashbrook: its defenders start m11 with +15% health and full ranks.",
+   "flag_a": "m10-forced-vault",
+   "flag_b": "m10-arrived-early",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-marta-alchemist",
+     "line": "The vault opened on dwarven ingots and old tribute—one hundred and twenty gold in honest weight. We paid for it in hours, and the smoke over Ashbrook says the garrison felt every one."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "They held the gate with what they had. Barely."
+    },
+    {
+     "speaker": "hero",
+     "line": "We took the vault. Now we pay the interest."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "We reached the gate with the torches still lit and the garrison not yet spent. They stood straighter when they saw our banners—fifteen per cent of a soldier is believing he will not die alone."
+    },
+    {
+     "speaker": "hero",
+     "line": "Leave the dwarven vault to the dwarves. A full wall is worth more than old ingots."
+    }
+   ]
   },
+  "ledger_line": "Three galleries purged, a sapper company struck from the rolls. The siege above is short one way in; the account now hangs on a single gate.",
   "codex_note": "Carved by exiled smith-clans during the First Compact, the Undervault Links connect the border valleys through three miles of ventilated stone galleries."
  },
  "m11-ashbrook-retreat": {
@@ -974,27 +1040,19 @@
    },
    {
     "speaker": "npc-garrick-captain",
-    "line": "Half the garrison is out of quarrels and three hundred townsfolk are packed behind the inner bar! Hold the gate!"
-   },
-   {
-    "speaker": "morvessa",
-    "line": "Look how tightly they huddle behind cracked mortar. Velen—break their hinges and salt the cellar."
+    "line": "Half the garrison is out of quarrels and three hundred townsfolk are packed behind the inner ward. Hold the gate!"
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "That voice on the wind... Morvessa. She's the hand behind Mordred, Krag, all of it—watching from the ridge!"
+    "line": "Morvessa is in the siege camp herself—the hand behind Mordred, Krag, and the cultist sappers. Velen is only her hammer, and he has already called for parley."
    },
    {
     "speaker": "npc-hobb-smith",
-    "line": "The gate timbers won't survive another hour of rams. We hold the breach, then sally up the road and kill Velen!"
-   },
-   {
-    "speaker": "morvessa",
-    "line": "Run south into the red dust if you survive, little captain. The desert is already dug for your bones."
+    "line": "The gate timbers won't survive another hour of rams. We hold the breach, then sally up the valley road and bury this account."
    },
    {
     "speaker": "npc-fenwick-ferryman",
-    "line": "Wagons are hitched at the north postern, captain. Just buy us twenty minutes."
+    "line": "Wagons are hitched on the north road, commander. Just buy us twenty minutes."
    },
    {
     "speaker": "hero",
@@ -1020,7 +1078,7 @@
    {
     "trigger": "last_stand",
     "speaker": "morvessa",
-    "line": "A stubborn spark in the ash. Let us see if you survive the Redmarsh sun."
+    "line": "A stubborn spark in the ash. When the smoke clears, I will present the bill myself."
    }
   ],
   "ambient_barks": [
@@ -1036,15 +1094,15 @@
   "victory_epilogue": [
    {
     "speaker": "npc-garrick-captain",
-    "line": "Velen's dead in the mud and the southern road is open. Ashbrook is a shell, but its people live."
+    "line": "Velen's dead in the mud and Morvessa lies on the road beside him. Ashbrook is a shell, but its people live."
    },
    {
     "speaker": "npc-marta-alchemist",
-    "line": "Morvessa slipped south before our blades could reach the ridge. Every trail leads into the Redmarsh now."
+    "line": "Look at her hand—the signet ring. Brass and black iron, stamped with the Border Mint crest. Every writ, every blood-rent, every sack of our own iron carries that seal."
    },
    {
-    "speaker": "morvessa",
-    "line": "Follow the red dust, then. You will find what wakes beneath the salt."
+    "speaker": "hero",
+    "line": "Then we take it south with us. Her ledgers are still out there, and dead women do not sign for them."
    },
    {
     "speaker": "npc-hobb-smith",
@@ -1057,12 +1115,36 @@
   ],
   "defeat_line": "Ashbrook's gates collapse in a roar of splintered oak, and Morvessa's host turns the border town into smoking rubble.",
   "optional_choice": {
-   "prompt": "Ashbrook's treasury vault and the town's wounded militia both require wagons before the final withdrawal.",
+   "prompt": "Ashbrook's treasury vault and the town's wounded militia both need wagons before the final sally.",
    "a": "Load the wounded militia onto the remaining draft wagons.",
    "b": "Load the provincial gold chests onto the wagons instead.",
-   "effect_a": "Start Act II (m12) with +25% reserve manpower and high morale, but only 50 gold.",
-   "effect_b": "Start Act II (m12) with +350 gold, but wounded veterans perish (-15% morale in Act II)."
+   "effect_a": "Gain +50 gold now; the saved militia (two reserve spearmen) join you at the start of m12 (Redmarsh Border).",
+   "effect_b": "Gain +350 gold now; the column arrives at Redmarsh with wounded morale (-15% starting health in m12).",
+   "flag_a": "m11-saved-wounded",
+   "flag_b": "m11-took-gold",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-fenwick-ferryman",
+     "line": "The wounded are on the wagons with their boots poking out the back. Fifty gold is all the tithe chest could spare, but those two spearmen will march into Redmarsh on their own legs."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Good. I would rather count men than coins."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-fenwick-ferryman",
+     "line": "The gold chests are roped down tight. The wounded stayed behind at the chapel."
+    },
+    {
+     "speaker": "npc-garrick-captain",
+     "line": "Three hundred fifty sovereigns—and two fewer spears for Redmarsh. The column will feel it."
+    }
+   ]
   },
+  "ledger_line": "Ashbrook emptied, not saved. Morvessa's signet taken from her hand; the seal opens her ledgers in the south. An account does not close because its keeper dies.",
   "codex_note": "Gateway between the wooded Border Fords and the alkali wastes of Redmarsh, Ashbrook stood for four centuries as the southern hinge of the imperial frontier."
  },
  "m12-redmarsh-border": {

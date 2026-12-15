@@ -157,8 +157,8 @@ export function completeNode(c: Campaign, p: CampaignProgress, id: string, branc
     storyFlags.sparedRavenwatchTraitor = true;
   } else if (id === 'm11-ashbrook-retreat') {
     storyFlags.returnedVelenMedallion = true;
-  } else if (id === 'm10-undervault-links') {
     storyFlags.hasMorvessaRing = true;
+  } else if (id === 'm10-undervault-links') {
     storyFlags.donatedGalleryFourSilver = true;
   } else if (id === 'm16-wardstone-rupture') {
     storyFlags.cleansedQuartzWardstones = true;

@@ -1,68 +1,6 @@
 [
   {
-    "id": "sq49-rusted-toll-chain",
-    "act": 1,
-    "title": "The Rusted Toll-Chain",
-    "giver": "field-ashbrook-watchman",
-    "summary": "Briar hounds have overrun the Thornwick outskirts and cut the watch off from the toll-road. Clear twelve of the pack and report back so the gate patrol can be re-supplied.",
-    "objectives": [
-      "Clear 12 briar hounds from the Thornwick outskirts",
-      "Report to Watchman Joren"
-    ],
-    "reward": {
-      "xp": 250,
-      "gold": 80,
-      "item": "uniq-customs-wardens-seal"
-    },
-    "accept_line": "Twelve hounds have the outer road. Thin them before they reach the gate.",
-    "complete_line": "The outer road is quiet again, and the toll-chain is back on the winch. The ford ferry will run cheaper for a season.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-ashbrook-watchman",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-ashbrook-watchman"
-        },
-        "journal": "Watchman Joren needs the briar-hound pack broken before the outer toll-road can reopen.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "briar-hound",
-        "trigger": {
-          "type": "kill_count",
-          "ref": "briar-hound",
-          "requires_step": "step-1"
-        },
-        "journal": "Broke twelve briar hounds along the Thornwick outskirts.",
-        "next": "step-3",
-        "count": 12
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "field-ashbrook-watchman",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-ashbrook-watchman",
-          "requires_step": "step-2"
-        },
-        "journal": "Reported the cleared road to Watchman Joren and collected the gate bounty.",
-        "next": null,
-        "reward": {
-          "gold": 80,
-          "xp": 250,
-          "item": "uniq-customs-wardens-seal"
-        }
-      }
-    ]
-  },
-  {
     "id": "sq50-peat-spade-salvage",
-    "unlocks_after": "sq49-rusted-toll-chain",
     "act": 1,
     "title": "Silt and Sorrow",
     "giver": "field-willow-deserter",
@@ -193,68 +131,6 @@
           "gold": 100,
           "xp": 275,
           "item": "uniq-leaden-parish-amulet"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq52-tallow-for-lantern-pass",
-    "unlocks_after": "m04-the-sunken-sanctum",
-    "act": 1,
-    "title": "Tallow for the Lantern Pass",
-    "giver": "field-bridge-tinker",
-    "summary": "Mire-wisps have swarmed the lantern stores and the pass goes dark by dusk. Break the wisps and relight the posts before the night column marches.",
-    "objectives": [
-      "Scatter 3 mire-wisps from the lantern posts",
-      "Report to Tinker Pip"
-    ],
-    "reward": {
-      "xp": 285,
-      "gold": 105,
-      "item": "uniq-tallow-candle-focus"
-    },
-    "accept_line": "Three mire-wisps smother the lantern posts. Put them down and the pass can be lit again.",
-    "complete_line": "The lanterns burn clean again, and Pip sells his lamp-oil a copper cheaper to anyone carrying your mark.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-bridge-tinker",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-bridge-tinker"
-        },
-        "journal": "Tinker Pip needs the mire-wisps cleared so the lantern posts can be relit.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "mire-wisp",
-        "trigger": {
-          "type": "kill_count",
-          "ref": "mire-wisp",
-          "requires_step": "step-1"
-        },
-        "journal": "Scattered three mire-wisps smothering the lantern posts.",
-        "next": "step-3",
-        "count": 3
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "field-bridge-tinker",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-bridge-tinker",
-          "requires_step": "step-2"
-        },
-        "journal": "Helped Tinker Pip relight the lantern pass and collected the oil-money.",
-        "next": null,
-        "reward": {
-          "gold": 105,
-          "xp": 285,
-          "item": "uniq-tallow-candle-focus"
         }
       }
     ]
@@ -419,68 +295,6 @@
     ]
   },
   {
-    "id": "sq55-chalk-bluff-stakes",
-    "unlocks_after": "m07-split-vanguard",
-    "act": 1,
-    "title": "Chalk-Bluff Stakes",
-    "giver": "field-alder-ferryman",
-    "summary": "Quill fiends have driven the bridge crews off the chalk bluff. Clear eight of them and plant the crossing stakes so Alder Bridge can be sounded again.",
-    "objectives": [
-      "Slay 8 quill fiends on the chalk bluff",
-      "Report to Ferryman Garren"
-    ],
-    "reward": {
-      "xp": 310,
-      "gold": 115,
-      "item": "uniq-flintbound-cuirass"
-    },
-    "accept_line": "Eight quill fiends on the bluff. Clear them and I will plant the crossing stakes myself.",
-    "complete_line": "The stakes are set and the crossing is sounded. Garren waves your party across Alder Bridge without a toll.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-alder-ferryman",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-alder-ferryman"
-        },
-        "journal": "Ferryman Garren needs the chalk bluff cleared before the crossing stakes can be planted.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "quill-fiend",
-        "trigger": {
-          "type": "kill_count",
-          "ref": "quill-fiend",
-          "requires_step": "step-1"
-        },
-        "journal": "Killed eight quill fiends on the chalk bluff.",
-        "next": "step-3",
-        "count": 8
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "field-alder-ferryman",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-alder-ferryman",
-          "requires_step": "step-2"
-        },
-        "journal": "Planted the Alder Bridge stakes with Garren and collected the crossing bounty.",
-        "next": null,
-        "reward": {
-          "gold": 115,
-          "xp": 310,
-          "item": "uniq-flintbound-cuirass"
-        }
-      }
-    ]
-  },
-  {
     "id": "sq56-green-slag-cullets",
     "unlocks_after": "m03-nightfall-at-ravenwatch",
     "act": 1,
@@ -494,8 +308,7 @@
     ],
     "reward": {
       "xp": 315,
-      "gold": 120,
-      "item": "uniq-tallow-candle-focus"
+      "gold": 150
     },
     "accept_line": "The shamans keep an ember charm in the kiln altar. Bring it back unbroken and I can stretch the ward-salts through the winter.",
     "complete_line": "Baked hard and still warm. Ground fine, this ember stretches every ward-charm twice as far. The sanctum buyers will hear of it.",
@@ -549,9 +362,8 @@
         "journal": "Delivered the kiln ember to Marta and took the ward-salt commission.",
         "next": null,
         "reward": {
-          "gold": 120,
-          "xp": 315,
-          "item": "uniq-tallow-candle-focus"
+          "gold": 150,
+          "xp": 315
         }
       }
     ]
@@ -650,68 +462,6 @@
           "gold": 135,
           "xp": 320,
           "flag": "pay-disks-kept"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sq58-weir-pike-heads",
-    "unlocks_after": "sq50-peat-spade-salvage",
-    "act": 1,
-    "title": "Weir Pike-Heads",
-    "giver": "field-ford-tollkeeper",
-    "summary": "Bog-leeches have bloated in the shallows of the old weir and dragged the pike-heads of the ford guard into the mud. Clear two of them and salvage the iron before the current carries it off.",
-    "objectives": [
-      "Slay 2 bog-leeches at the weir",
-      "Report to Clerk Oswin"
-    ],
-    "reward": {
-      "xp": 330,
-      "gold": 125,
-      "item": "uniq-bram-axle-shield"
-    },
-    "accept_line": "Two bog-leeches at the weir. Pull the pike-heads out of the shallows before high water.",
-    "complete_line": "The pike-heads are oiled and stacked, and the ford guard owes you a free crossing for a season.",
-    "steps": [
-      {
-        "id": "step-1",
-        "kind": "talk",
-        "target": "field-ford-tollkeeper",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-ford-tollkeeper"
-        },
-        "journal": "Clerk Oswin needs the weir cleared and the ford guard pike-heads salvaged.",
-        "next": "step-2"
-      },
-      {
-        "id": "step-2",
-        "kind": "kill",
-        "target": "bog-leech",
-        "trigger": {
-          "type": "kill_count",
-          "ref": "bog-leech",
-          "requires_step": "step-1"
-        },
-        "journal": "Killed two bog-leeches wallowing in the weir shallows.",
-        "next": "step-3",
-        "count": 2
-      },
-      {
-        "id": "step-3",
-        "kind": "talk",
-        "target": "field-ford-tollkeeper",
-        "trigger": {
-          "type": "talk_npc",
-          "ref": "field-ford-tollkeeper",
-          "requires_step": "step-2"
-        },
-        "journal": "Returned the salvaged pike-heads to Clerk Oswin and collected the ford bounty.",
-        "next": null,
-        "reward": {
-          "gold": 125,
-          "xp": 330,
-          "item": "uniq-bram-axle-shield"
         }
       }
     ]
@@ -1912,8 +1662,7 @@
     ],
     "reward": {
       "xp": 180,
-      "gold": 60,
-      "item": "uniq-tollkeeper-bill"
+      "gold": 120
     },
     "accept_line": "Six hounds scattered my strongbox and the gate clerk kept my salt for the audit. Put them down, and whatever coin they swallowed comes back with you.",
     "complete_line": "Two pence, counted twice. The ledger says four and nine; the chest says four and seven. Whoever held the key at compline had better hope the audit closes clean.",
@@ -1975,9 +1724,8 @@
         "journal": "Handed the purse to Garrick; the gate ledger closes two pence to the good and the audit finds nothing to hang.",
         "next": null,
         "reward": {
-          "gold": 60,
+          "gold": 120,
           "xp": 180,
-          "item": "uniq-tollkeeper-bill",
           "flag": "flag_toll_restored"
         }
       },
@@ -1995,7 +1743,6 @@
         "reward": {
           "gold": 0,
           "xp": 300,
-          "item": "uniq-tollkeeper-bill",
           "flag": "flag_refugees_paid"
         }
       },
@@ -2013,7 +1760,6 @@
         "reward": {
           "gold": 140,
           "xp": 180,
-          "item": "uniq-tollkeeper-bill",
           "flag": "flag_toll_kept"
         }
       }
@@ -2034,7 +1780,7 @@
     "reward": {
       "xp": 200,
       "gold": 80,
-      "item": "uniq-alder-bridge-pike"
+      "item": "uniq-flintbound-cuirass"
     },
     "accept_line": "Garrick wants every pike re-hafted before the bailiff rides out, and Hobb will not hand over an ounce of strapping without a price. I cannot go back to the muster empty-handed.",
     "complete_line": "The muster has its answer, and the pikes will be re-hafted before the bailiff's outriders reach the gate. Whatever it cost, it is in the ledger now.",
@@ -2097,7 +1843,7 @@
         "reward": {
           "gold": 80,
           "xp": 200,
-          "item": "uniq-alder-bridge-pike",
+          "item": "uniq-flintbound-cuirass",
           "flag": "flag_hobb_paid"
         }
       },
@@ -2115,7 +1861,6 @@
         "reward": {
           "gold": 80,
           "xp": 200,
-          "item": "uniq-alder-bridge-pike",
           "flag": "flag_bailiff_robbed"
         }
       },
@@ -2133,7 +1878,6 @@
         "reward": {
           "gold": 80,
           "xp": 200,
-          "item": "uniq-alder-bridge-pike",
           "flag": "flag_hobb_favour"
         }
       }
@@ -2216,8 +1960,7 @@
     ],
     "reward": {
       "xp": 100,
-      "gold": 5,
-      "item": "uniq-briar-stalker-hood",
+      "gold": 65,
       "flag": "flag_kiln_reliquary"
     },
     "accept_line": "The kiln row swallowed a good mason the year the bailiffs came. His reliquary is still in the cinders, and I am too old to crawl for it. Bring back his rings and charm, and I will see you fitted for the briar.",
@@ -2285,9 +2028,8 @@
         "journal": "Returned the kiln-row reliquary to Brother Aldous and took the thicket cap as bounty.",
         "next": null,
         "reward": {
-          "gold": 5,
+          "gold": 65,
           "xp": 100,
-          "item": "uniq-briar-stalker-hood",
           "flag": "flag_kiln_reliquary"
         }
       }
@@ -2307,8 +2049,7 @@
     ],
     "reward": {
       "xp": 105,
-      "gold": 5,
-      "item": "uniq-willow-snare-bow",
+      "gold": 65,
       "flag": "flag_peat_cuts_clear"
     },
     "accept_line": "Six hounds at least, denned where the peat is soft. My cutters will not go back on the planks until the brutes are dead. Do that and the willow bow is yours; it was my husband's and it wants a string that pulls true.",
@@ -2350,9 +2091,8 @@
         "journal": "Reported the cleared plank-walks to Mara and took the willow snare bow.",
         "next": null,
         "reward": {
-          "gold": 5,
+          "gold": 65,
           "xp": 105,
-          "item": "uniq-willow-snare-bow",
           "flag": "flag_peat_cuts_clear"
         }
       }
@@ -2372,8 +2112,7 @@
     ],
     "reward": {
       "xp": 110,
-      "gold": 5,
-      "item": "uniq-ford-wader-greaves",
+      "gold": 65,
       "flag": "flag_pilgrim_crossed"
     },
     "accept_line": "The pilgrim walks slower than the river rises. Take him past the stakes and see him to the far bank, and I will give you the waders I keep for the drowned months. They have kept worse men dry.",
@@ -2414,9 +2153,8 @@
         "journal": "Returned to Mother Tilda and collected the silt-plodder greaves.",
         "next": null,
         "reward": {
-          "gold": 5,
+          "gold": 65,
           "xp": 110,
-          "item": "uniq-ford-wader-greaves",
           "flag": "flag_pilgrim_crossed"
         }
       }
@@ -2436,8 +2174,7 @@
     ],
     "reward": {
       "xp": 115,
-      "gold": 5,
-      "item": "uniq-granary-tithe-seal",
+      "gold": 65,
       "flag": "flag_tithe_vault_opened"
     },
     "accept_line": "The vault is whole and the seals are the bailiff's. Break them and the farmsteads eat; keep them and the bailiff's clerks eat. I have held a shovel longer than I have held a conscience. You decide.",
@@ -2485,9 +2222,8 @@
         "journal": "Broke the tithe-vault seals and set the grain aside for the farmsteads.",
         "next": null,
         "reward": {
-          "gold": 5,
+          "gold": 65,
           "xp": 115,
-          "item": "uniq-granary-tithe-seal",
           "flag": "flag_tithe_vault_opened"
         }
       },
@@ -2505,7 +2241,6 @@
         "reward": {
           "gold": 5,
           "xp": 115,
-          "item": "uniq-granary-tithe-seal",
           "flag": "flag_tithe_vault_sealed"
         }
       }

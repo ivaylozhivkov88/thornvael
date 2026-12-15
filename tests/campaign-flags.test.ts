@@ -15,7 +15,7 @@ describe('campaign flag registry', () => {
 
   it('a flag set in Act I is read in Act IV', () => {
     let p = setFlag(newProgress(campaign, 1), 'sq-spared-miller', true);
-    p = completeNode(campaign, { ...p, unlocked: [...p.unlocked, 'm10-undervault-links'] }, 'm10-undervault-links');
+    p = completeNode(campaign, { ...p, unlocked: [...p.unlocked, 'm11-ashbrook-retreat'] }, 'm11-ashbrook-retreat');
     // later acts keep the flag and add their own
     p = { ...p, unlocked: [...p.unlocked, 'm44-threshold-choice'] };
     p = completeNode(campaign, p, 'm44-threshold-choice', 2);

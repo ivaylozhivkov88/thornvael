@@ -555,20 +555,6 @@
    "reward_bonus": 16
   },
   {
-   "id": "sq49-rusted-toll-chain",
-   "mission": "m01",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "briar-hound",
-      "count": 12
-     }
-    }
-   ],
-   "reward_bonus": 10
-  },
-  {
    "id": "sq50-peat-spade-salvage",
    "mission": "m01",
    "objectives": [
@@ -595,20 +581,6 @@
     }
    ],
    "reward_bonus": 11
-  },
-  {
-   "id": "sq52-tallow-for-lantern-pass",
-   "mission": "m05",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "mire-wisp",
-      "count": 3
-     }
-    }
-   ],
-   "reward_bonus": 10
   },
   {
    "id": "sq53-crosscut-blades",
@@ -639,20 +611,6 @@
    "reward_bonus": 10
   },
   {
-   "id": "sq55-chalk-bluff-stakes",
-   "mission": "m08",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "quill-fiend",
-      "count": 8
-     }
-    }
-   ],
-   "reward_bonus": 11
-  },
-  {
    "id": "sq56-green-slag-cullets",
    "mission": "m04",
    "objectives": [
@@ -679,20 +637,6 @@
     }
    ],
    "reward_bonus": 11
-  },
-  {
-   "id": "sq58-weir-pike-heads",
-   "mission": "m01",
-   "objectives": [
-    {
-     "type": "kill_family",
-     "args": {
-      "family": "bog-leech",
-      "count": 2
-     }
-    }
-   ],
-   "reward_bonus": 10
   },
   {
    "id": "sq59-whale-rib-rawhide",

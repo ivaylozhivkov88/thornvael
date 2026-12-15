@@ -33,16 +33,12 @@ interface SideQuest {
 
 const CONTENT_DIR = resolve(__dirname, '..', 'public', 'data', 'content');
 const ACT1_IDS = [
-  'sq49-rusted-toll-chain',
   'sq50-peat-spade-salvage',
   'sq51-cellar-tally-books',
-  'sq52-tallow-for-lantern-pass',
   'sq53-crosscut-blades',
   'sq54-sleet-cairn-oil',
-  'sq55-chalk-bluff-stakes',
   'sq56-green-slag-cullets',
   'sq57-turnip-ditch-relics',
-  'sq58-weir-pike-heads',
   'sq59-two-pence-short',
   'sq60-iron-for-the-muster',
   'sq61-see-them-past-the-stakes',
@@ -78,7 +74,7 @@ describe('Act 1 Quest Steps & Completability', () => {
     ...fieldNpcs.filter((n) => n.act === 1).map((n) => n.id),
   ]);
 
-  it('covers exactly the seventeen Act 1 quests with 3-6 steps each', () => {
+  it('covers exactly the thirteen Act 1 quests with 3-6 steps each', () => {
     expect(act1Quests.map((q) => q.id).sort()).toEqual(ACT1_IDS);
     for (const q of act1Quests) {
       expect(Array.isArray(q.steps), `${q.id} missing steps[]`).toBe(true);

@@ -77,17 +77,13 @@ const UNPLACED_GIVERS = new Set<string>([]);
 
 /** Act I quests with no `quest_id` dialogue node bound to them yet (C-12). */
 const QUESTS_WITHOUT_DIALOGUE = new Set([
-  'sq49-rusted-toll-chain',
   'sq50-peat-spade-salvage',
-  'sq52-tallow-for-lantern-pass',
   'sq54-sleet-cairn-oil',
-  'sq55-chalk-bluff-stakes',
-  'sq58-weir-pike-heads',
 ]);
 
 describe('Quest content gate — Act I', () => {
-  it('covers all 17 Act I quests', () => {
-    expect(quests).toHaveLength(17);
+  it('covers all 13 Act I quests', () => {
+    expect(quests).toHaveLength(13);
   });
 
   it('every kill step names a monster that exists in the Act I world, with enough of them', () => {

@@ -58,46 +58,46 @@
    "mission": "m07",
    "reinforce": "Glasswings are diving from the granite horn straight into our left wing!",
    "low_hp": "The frost is biting deep into your cuts, keep moving to stay warm!",
-   "half_cleared": "Both alpine gorges are cleared of the stone sentinels.",
+   "half_cleared": "Garrick: One cairn is lit and the stone guards are crumbling—push the second column before the leyline falters!",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "Twin Cairns stand lit against the mountain gale."
   },
   {
    "mission": "m08",
-   "reinforce": "Rootbound breakers are splashing across the swollen river from the east bank!",
+   "reinforce": "Fenwick: Another banner out of the alder scrub—Velen's outriders are feeding their heavy shields in!",
    "low_hp": "The pike line is thinning around you, do not let them break the bridgehead!",
-   "half_cleared": "Three raider waves have broken against our stakes and bled out.",
+   "half_cleared": "Fenwick: The third wave is hanging back in the alder scrub—they are waiting for their shields to form up!",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "Every refugee cart is safe across Alder Bridge."
   },
   {
    "mission": "m09",
-   "reinforce": "More flintbacks are pouring out of the old kiln smoke to support Krag!",
+   "reinforce": "Hobb: More flintbacks are climbing out of the quarry pit to support Krag!",
    "low_hp": "Ironhide's maul has cracked your ribs, fall back behind the spearmen!",
-   "half_cleared": "Krag's outriders are wiped from the quarry floor.",
+   "half_cleared": "Hobb: Krag's outriders are wiped from the quarry floor.",
    "boss_spawn": "Krag Ironhide steps from the peat smoke, swinging his rune-baked maul!",
    "boss_low": "The warlord's hide is cracking! One good push will drop him!",
    "victory_flavour": "The granite quarry belongs to the living again."
   },
   {
    "mission": "m10",
-   "reinforce": "Fallen shamans are crawling out of the dark ventilation shafts!",
+   "reinforce": "Marta: Cultist sappers are crawling out of the dark ventilation shafts behind us!",
    "low_hp": "The underground air is foul and your blood is running thin, watch your guard!",
-   "half_cleared": "Two ventilated galleries are purged of the blood-cultists.",
+   "half_cleared": "Hobb: Two galleries purged of Morvessa's blood-cultists—one to go.",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "The Undervault links are cleared from snow to southern stair."
   },
   {
    "mission": "m11",
-   "reinforce": "Gloom stags are leaping over the burning barricades into the town square!",
-   "low_hp": "Ashbrook is burning around you, find cover before the roof beams fall!",
-   "half_cleared": "The evacuation wagons are rolling unmolested up the north road.",
-   "boss_spawn": "Morvessa descends from the ridge like a storm-cloud of cold iron!",
-   "boss_low": "Morvessa's dark sorcery is failing—finish the turncoat witch!",
-   "victory_flavour": "Ashbrook's gates are shut against the ashes."
+   "reinforce": "Garrick: They're throwing everything left into the breach—hold the square!",
+   "low_hp": "Marta: Ashbrook is burning around you—find cover before the roof beams fall!",
+   "half_cleared": "Fenwick: The evacuation wagons are rolling unmolested up the north road.",
+   "boss_spawn": "Morvessa steps out of the siege camp, brass seal in one hand and hex-fire in the other!",
+   "boss_low": "Morvessa's dark sorcery is failing—finish her before the seal is closed!",
+   "victory_flavour": "Ashbrook's gate holds, and Morvessa's signet is ours."
   },
   {
    "mission": "m12",

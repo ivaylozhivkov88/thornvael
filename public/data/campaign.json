@@ -164,10 +164,10 @@
    "unlocksOnVictory": [
     "m08-alder-bridge"
    ],
-   "briefing": "A towering granite crag cleaves the high mountain road into two narrow, mutually unsupporting passes. Ancient stone monoliths—animated by residual earth sorcery—block both gorges. You must divide your company into two balanced strike forces to engage the stone sentinels simultaneously and rekindle the Northern and Southern Cairns to restore the highland warding leylines.",
+   "briefing": "A razor-backed granite horn splits the alpine pass into two frozen gorges blocked by stone sentinels bound in earth sorcery and stamped with a southern seal. Divide your company into two strike wings, fight up both defiles at once, and kindle the Twin Cairns on a single horn blast.",
    "result": {
-    "win": "Both ancient cairns blaze with golden ley-fire, restoring the frontier wards. The stone guardians crumble into inert rock, clearing the alpine road for our forward supply train.",
-    "lose": "Divided and isolated in the twin defiles, both wings of your vanguard are crushed beneath falling boulders and the crushing fists of the stone sentinels."
+    "win": "Golden warding fire leaps between the peaks, quieting the basalt sentinels and opening the alpine supply road. The binding runes carry the same southern mint-stamp as Mordred's altar. The supply road to the high passes is open.",
+    "lose": "Divided by an indifferent wall of living granite, both halves of your vanguard are ground beneath stone fists."
    }
   },
   {
@@ -183,10 +183,10 @@
    "unlocksOnVictory": [
     "m09-ironhide-hunt"
    ],
-   "briefing": "Massive warbands have congregated along the eastern banks of the Alder River, preparing to sweep across Alder Bridge and cut the western retreat lines of the imperial peasantry. We must fortify the western bridgehead against three successive assault waves. Establish archers on the elevated bluff, plant pikemen across the roadway, and allow not a single enemy to breach the reserve line.",
+   "briefing": "Three thousand river-parish refugees choke the muddy western road while Velen's grey outriders muster across the swollen Alder. Plant sharpened stakes, anchor pikes across the timber span, and hold the bridge until the last farm cart clears the crest.",
    "result": {
-    "win": "Alder Bridge holds firm. Hundreds of enemy corpses clog the timber arches, and the routed survivors flee into the deep wilderness, leaving the civilian convoy safely beyond their reach.",
-    "lose": "The bridgehead collapses. A tidal wave of howling warriors breaches your barricades, scattering the rear guard and butchering the refugee trains retreating toward Thornwick."
+    "win": "Every cart made the ridge road; axes will be needed to clear the gore-slick planks, yet half the valley owes its breath to your line. The surviving banners ride for Ashbrook under Velen. The western road is clear for the refugee train.",
+    "lose": "The bridgehead buckles beneath a howling tide, turning the western road into a slaughterhouse of overturned carts."
    }
   },
   {
@@ -202,10 +202,10 @@
    "unlocksOnVictory": [
     "m10-undervault-links"
    ],
-   "briefing": "Krag Ironhide—a towering colossus endowed with rock-like enchanted skin—is gathering the broken remnants of the frontier packs in the abandoned granite quarry. If he finishes rallying them, he will march on the border villages with an unstoppable host. Hunt him across the treacherous boggy moors, isolate his escort, and shatter his stony carapace before dusk falls.",
+   "briefing": "War-drums thud through peat fog in the abandoned granite quarry where Krag Ironhide rallies the moorland clans. Peel away his outriders in the bog, break Krag's rune-baked hide with mauls and lightning, and learn who holds his contract.",
    "result": {
-    "win": "Krag Ironhide's rocky form shatters under hammer blows and arcane lightning. With their invincible warlord broken into rubble, the demoralized moorland clans dissolve into the crags.",
-    "lose": "Krag's colossal stone maul pulverizes your frontline. Your company is smashed into the moorland mud, leaving the mountain clans united under an unstoppable titan."
+    "win": "Krag crumbled like a split millstone, and the brand beneath his breastplate carries Morvessa's silk-mark—the same hand that signed Mordred's blood-rent. The moorland clans scatter without their warlord.",
+    "lose": "Krag's stone maul drives your frontline into the black peat, leaving the northern clans united beneath a colossus."
    }
   },
   {
@@ -221,10 +221,10 @@
    "unlocksOnVictory": [
     "m11-ashbrook-retreat"
    ],
-   "briefing": "Beneath the canyon ridge run the Undervault Links—three vast subterranean galleries carved by an ancient dwarven kingdom, now infested by blood cultists and corrupted guardians. These tunnels provide the only protected passage beneath the high mountains to Ashbrook. Purge the vaulted galleries, eliminate the cultist commanders, and secure the subterranean way.",
+   "briefing": "Snow chokes the high passes to Ashbrook, leaving only the subterranean dwarven tunnels of the Undervault Links. Purge Morvessa's blood-cultist sappers from all three ventilated galleries, force the rune-locked vaults, and clear the southern stair before their digging reaches Ashbrook's wall.",
    "result": {
-    "win": "The Undervault Links are purged of corruption. Torchlight once again illuminates the ancient stone arches, opening a secure underground march to the besieged garrison at Ashbrook.",
-    "lose": "The darkness of the Undervault swallows your expedition. Trapped in pitch-black galleries and hunted by subterranean horrors, your company is eradicated beneath the earth."
+    "win": "Clean dwarven stonework lies open for supply mules, and the sappers' picks lie broken in the dark, though siege-rams can already be heard thudding against Ashbrook's gates above. The way beneath the ridge lies open.",
+    "lose": "Swallowed by pitch-black galleries miles beneath the granite ridge, your expedition vanishes without a marker."
    }
   },
   {
@@ -241,10 +241,10 @@
     "town-redmarsh",
     "m12-redmarsh-border"
    ],
-   "briefing": "The climax of the border war is at hand: a massive siege host led by Siege Commander Velen is battering the southern gatehouse of Ashbrook. The garrison is exhausted and out of ammunition; refugees are trapped within the inner ward. You must hold the gate against punishing assault waves, then mount a furious counter-thrust up the valley to eliminate Velen and cover the strategic withdrawal into Act II.",
+   "briefing": "Iron-shod rams batter Ashbrook's southern gatehouse while Morvessa watches from the siege camp. Hold the splintered gate until the townsfolk clear the north road, load what wagons remain, and sally out to take Velen's head and end the siege.",
    "result": {
-    "win": "Ashbrook Gate stands battered but unbroken. Siege Commander Velen lies dead upon the bloody road, his host fleeing in disarray. The road south into the Desiccated Marches of Act II is won.",
-    "lose": "The gates of Ashbrook give way with a deafening crash. The siege host floods into the town, slaughtering soldier and civilian alike and leaving the border province in smoking ruin."
+    "win": "Velen lies dead in the mud and Morvessa is cut down beside him. Her signet ring—stamped with the Border Mint crest—is taken from her hand, though her ledgers went south into the Redmarsh ahead of her. The road south into Redmarsh is open.",
+    "lose": "Ashbrook's gates collapse in a roar of splintered oak, and Morvessa's host turns the border town into smoking rubble."
    }
   },
   {

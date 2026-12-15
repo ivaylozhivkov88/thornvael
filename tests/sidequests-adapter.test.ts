@@ -23,8 +23,8 @@ describe('SteppedQuestAdapter (Task 4)', () => {
   const files = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
   const act1Quests = files.flatMap((f) => loadJson<SteppedQuestDef[]>(f)).filter(isAct1Quest);
 
-  it('drives all 17 Act 1 quests to completion via adapter dispatchers', () => {
-    expect(act1Quests).toHaveLength(17);
+  it('drives all 13 Act 1 quests to completion via adapter dispatchers', () => {
+    expect(act1Quests).toHaveLength(13);
 
     for (const q of act1Quests) {
       const adapter = new SteppedQuestAdapter([q]);
@@ -136,18 +136,22 @@ describe('SteppedQuestAdapter Act I offers (B1-09)', () => {
 
   it('offers the other givers only their own untaken quest', () => {
     const adapter = new SteppedQuestAdapter(act1);
-    expect(adapter.talk('field-ashbrook-watchman')?.questId).toBe('sq49-rusted-toll-chain');
     expect(adapter.talk('field-willow-deserter')?.questId).toBe('sq50-peat-spade-salvage');
-    expect(adapter.talk('field-bridge-tinker')?.questId).toBe('sq52-tallow-for-lantern-pass');
+    expect(adapter.talk('npc-garrick-captain')?.questId).toBe('sq51-cellar-tally-books');
     expect(adapter.talk('field-greywood-sawyer')?.questId).toBe('sq53-crosscut-blades');
     expect(adapter.talk('field-surveyor-hal')?.questId).toBe('sq54-sleet-cairn-oil');
-    expect(adapter.talk('field-alder-ferryman')?.questId).toBe('sq55-chalk-bluff-stakes');
     expect(adapter.talk('npc-marta-alchemist')?.questId).toBe('sq56-green-slag-cullets');
     expect(adapter.talk('npc-hobb-smith')?.questId).toBe('sq57-turnip-ditch-relics');
-    expect(adapter.talk('field-ford-tollkeeper')?.questId).toBe('sq58-weir-pike-heads');
     expect(adapter.talk('field-border-peddler')?.questId).toBe('sq59-two-pence-short');
     expect(adapter.talk('field-ravenwatch-runner')?.questId).toBe('sq60-iron-for-the-muster');
     expect(adapter.talk('npc-fenwick-ferryman')?.questId).toBe('sq61-see-them-past-the-stakes');
+    expect(adapter.talk('field-cairn-pilgrim')?.questId).toBe('sq62-kiln-row-reliquary');
+    expect(adapter.talk('field-fen-peatcutter')?.questId).toBe('sq63-peat-cut-hounds');
+    expect(adapter.talk('field-ford-herbalist')?.questId).toBe('sq64-pilgrim-past-the-ford');
+    expect(adapter.talk('field-foreman-durn')?.questId).toBe('sq65-tithe-vault-seals');
+    // The four retired givers keep their place in town but offer nothing.
+    for (const retired of ['field-ashbrook-watchman', 'field-bridge-tinker', 'field-alder-ferryman', 'field-ford-tollkeeper'])
+      expect(adapter.talk(retired)?.questId, retired).toBeUndefined();
   });
 });
 
