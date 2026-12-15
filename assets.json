@@ -5497,6 +5497,18 @@
    "note": "World props wave 2 spritesheet atlas (shrines, 3-rarity chests, bridges, lights, banners, shipwrecks, graves, flora)"
   },
   {
+   "path": "public/props-story/props-story.png",
+   "license": "own",
+   "source": "tools/pack-story-props.mjs",
+   "note": "Act I story props atlas (T-030/T-033): 11 approved owner items from gemini-delivery/props-story (cairn, bone-totem, vault, ledger, granary, kiln, weir, tithe-vault, boundary-obelisk, portcullis, well)"
+  },
+  {
+   "path": "public/props-story/props-story.json",
+   "license": "own",
+   "source": "tools/pack-story-props.mjs",
+   "note": "Frame map for public/props-story/props-story.png (11 frames, anchor 0.5/0.9)"
+  },
+  {
    "path": "public/spellicons/spellicons.png",
    "license": "own",
    "source": "tools/gen-new-art-packs.py",
