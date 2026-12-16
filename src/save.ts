@@ -39,6 +39,7 @@ export interface SaveState {
   node?: string; // campaign node this save belongs to; Continue and ?load return to that node's flow
   carry?: CarryoverState; // legacy carryover; alone it cannot identify a campaign
   campaign?: CampaignRecord; // versioned (v: 1), independent snapshot of the campaign at capture time
+  campaignDamaged?: boolean; // a campaign snapshot was present but failed validation at load and was dropped (Q5); the mission itself is intact
   steppedQuests?: unknown; // serialized SteppedQuestSaveV2 state
   reputation?: number; // town/faction reputation score
 }
@@ -297,8 +298,18 @@ export function migrateSave(raw: unknown): SaveFile {
   }
   if (hasDuplicateInstance(s.state.snap.instances ?? []) || hasDuplicateInstance(s.state.carry?.items ?? [])) throw new Error('This save has duplicated items.');
   if (s.state.campaign !== undefined) {
-    s.state.campaign = campaignSnapshot(s.state.campaign);
-    if (!s.state.node || !s.state.campaign.progress.unlocked.includes(s.state.node)) throw new Error('This save does not match its campaign.');
+    // A damaged campaign snapshot must not sink an intact mission (audit risk 4): drop the
+    // campaign and flag it — the loader then runs standalone with the legacy-campaign notice,
+    // exactly like pre-v4 saves. Strict identity still applies at activation in campaignForSave.
+    try {
+      const rec = campaignSnapshot(s.state.campaign);
+      if (!s.state.node || !rec.progress.unlocked.includes(s.state.node)) throw new Error('This save does not match its campaign.');
+      if (hasDuplicateInstance(rec.carry?.items ?? [])) throw new Error('This save has duplicated items.');
+      s.state.campaign = rec;
+    } catch {
+      delete s.state.campaign;
+      s.state.campaignDamaged = true;
+    }
   }
   // Re-stamp for the migrated shape, so verifying an already-migrated envelope (a second
   // migrateSave call, or a slot re-exported after loading) still passes.

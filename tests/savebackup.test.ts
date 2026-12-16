@@ -159,17 +159,30 @@ describe('campaign save identity', () => {
     });
   }
 
-  it('refuses a malformed, future-version or locked-node snapshot without touching storage', async () => {
+  it('a malformed or future-version campaign snapshot drops the campaign, not the mission', async () => {
     const b = newRecord(camp, { cls: 0, female: false }, 0);
     await putRecord(RECORD_KEY, b);
     const s = slot(progressed());
     s.state.campaign!.v = 2 as never;
-    expect(() => decodeSave(encodeSave(s))).toThrow(/campaign snapshot/);
-    s.state.campaign = progressed();
-    s.state.campaign.progress.completed = null as never;
-    expect(() => decodeSave(encodeSave(s))).toThrow(/campaign snapshot/);
-    s.state.campaign = b;
-    await expect(restoreSaveCampaign(s, camp)).rejects.toThrow(/match its campaign/);
+    const dropped = decodeSave(encodeSave(s));
+    expect(dropped.state.campaign).toBeUndefined();
+    expect(dropped.state.campaignDamaged).toBe(true);
+    expect(() => resumeSave(dropped)).not.toThrow();
+    expect(await restoreSaveCampaign(dropped, camp)).toBeNull();
+
+    // Duplicated instances inside the campaign carryover are campaign damage too.
+    const dup = slot(progressed());
+    const inst = { id: 5000, baseId: 0, quality: 'magic', affixes: [] } as never;
+    dup.state.campaign!.carry!.items = [inst, inst];
+    const dupDropped = decodeSave(encodeSave(dup));
+    expect(dupDropped.state.campaign).toBeUndefined();
+    expect(dupDropped.state.campaignDamaged).toBe(true);
+    expect(() => resumeSave(dupDropped)).not.toThrow();
+
+    // Node mismatch is still refused strictly at campaign activation, storage untouched.
+    const locked = slot(progressed());
+    locked.state.campaign = b;
+    await expect(restoreSaveCampaign(locked, camp)).rejects.toThrow(/match its campaign/);
     expect(await getRecord(RECORD_KEY)).toEqual(b);
   });
 });

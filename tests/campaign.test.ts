@@ -162,6 +162,7 @@ describe('carryover', () => {
     const back = decodeSave(encodeSave(save));
     expect(back.state.carry?.progress.difficulty).toBe(2);
     const old = JSON.parse(JSON.stringify({ ...back, saveVersion: 2 }));
+    delete old.checksum; // a genuine v2 file predates the envelope checksum (Q5)
     old.state.snap = back.state.snap;
     expect(migrateSave(old).saveVersion).toBe(SAVE_VERSION);
   });
