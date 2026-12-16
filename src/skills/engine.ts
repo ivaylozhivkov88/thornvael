@@ -128,9 +128,16 @@ export function computePassiveBonuses(state: SkillTreeState): ComputedPassiveBon
 
   for (const node of getSkillTreeForClass(state.cls)) {
     const rank = state.ranks[node.id] ?? 0;
-    if (rank <= 0 || node.type !== 'passive' || !node.passivePerRank) continue;
-    for (const [key, perRank] of Object.entries(node.passivePerRank)) {
-      if (key in totals) totals[key] += perRank * rank;
+    if (rank <= 0 || node.type !== 'passive') continue;
+    if (node.passiveBase) {
+      for (const [key, base] of Object.entries(node.passiveBase)) {
+        if (key in totals) totals[key] += base;
+      }
+    }
+    if (node.passivePerRank) {
+      for (const [key, perRank] of Object.entries(node.passivePerRank)) {
+        if (key in totals) totals[key] += perRank * rank;
+      }
     }
   }
 

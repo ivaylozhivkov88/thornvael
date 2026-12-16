@@ -46,6 +46,10 @@ export function addStatus(sim: Sim, t: number, st: number, ticks: number, val: n
   const cb = sim.cb;
   if (cb.hp[t] <= 0) return;
   if (st === St.Slow && sim.hero !== null && t === sim.hero.id && derive(sim.hero).cannotBeFrozen) return;
+  if (st === St.Slow && sim.hero !== null && t !== sim.hero.id && sim.team[t] !== 0) {
+    const chill = derive(sim.hero).chillDurPct ?? 0;
+    if (chill > 0) ticks = Math.round((ticks * (100 + chill)) / 100);
+  }
   const k = t * NST + st;
   const active = (cb.stMask[t] & bit(st)) !== 0;
   if (bit(st) & CURSES && cb.stMask[t] & bit(St.Stone)) return;

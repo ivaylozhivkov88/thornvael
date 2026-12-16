@@ -466,6 +466,7 @@ export const MAGE_SKILL_TREE: readonly SkillNodeDef[] = [
     synergies: [],
     desc: 'Kills restore 4 + 3/rank Mana.',
     passivePerRank: { killMana: 3 },
+    passiveBase: { killMana: 4 },
   },
   {
     id: 'mag_pyr_6',

@@ -22,6 +22,8 @@ export interface SkillNodeDef {
   readonly staminaCost?: number;
   readonly legacyId?: string;
   readonly passivePerRank?: Readonly<Record<string, number>>;
+  /** One-time flat bonus applied when the node has at least one rank. */
+  readonly passiveBase?: Readonly<Record<string, number>>;
   readonly basePct?: number;
   readonly perRankPct?: number;
 }

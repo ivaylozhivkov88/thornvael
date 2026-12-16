@@ -416,6 +416,10 @@ export interface Derived {
   maxRes: readonly [number, number, number, number, number];
   crit: number;
   armorPen: number;
+  blockPct: number;
+  chillDurPct: number;
+  killMana: number;
+  cheatDeathHpPct: number;
 }
 
 function skillClassOf(cls: number): SkillClass {
@@ -450,6 +454,10 @@ export function derive(h: HeroState): Derived {
   const maxRes: [number, number, number, number, number] = [0, 0, 0, 0, 0];
   let crit = 0;
   let armorPen = 0;
+  let blockPct = 0;
+  let chillDurPct = 0;
+  let killMana = 0;
+  let cheatDeathHpPct = 0;
   const res = [0, 0, 0, 0, 0];
   const pdef = [0, 0, 0, 0];
   const pabs = [0, 0, 0, 0];
@@ -573,6 +581,10 @@ export function derive(h: HeroState): Derived {
     fcr += passives.fcrPct ?? 0;
     crit += passives.critPct ?? 0;
     lifesteal += passives.lifestealPct ?? 0;
+    blockPct += passives.blockPct ?? 0;
+    chillDurPct += passives.chillDurPct ?? 0;
+    killMana += passives.killMana ?? 0;
+    cheatDeathHpPct += passives.cheatDeathHpPct ?? 0;
     if (passives.meleeDmgPct > 0) {
       dmgMin += Math.max(
         1,
@@ -614,6 +626,10 @@ export function derive(h: HeroState): Derived {
     maxRes,
     crit,
     armorPen,
+    blockPct,
+    chillDurPct,
+    killMana,
+    cheatDeathHpPct,
   };
 }
 

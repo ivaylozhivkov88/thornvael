@@ -683,7 +683,8 @@ function heroBlocks(sim: Sim): boolean {
   const d = getItemDef(sid);
   if (!d) return false;
   const agi = h.attr[1];
-  const chance = calculateBlockChance(20 + d.tier * 8, 0, agi * 3 + 12, h.level ?? 1, h.running === true && sim.moving[h.id] !== 0);
+  const baseChance = calculateBlockChance(20 + d.tier * 8, 0, agi * 3 + 12, h.level ?? 1, h.running === true && sim.moving[h.id] !== 0);
+  const chance = Math.min(95, baseChance + (derive(h).blockPct ?? 0));
   return chance > 0 && sim.rng.int(100) < chance;
 }
 
@@ -833,6 +834,16 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
     if (dmg === 0) cb.emit(11, sim.x[t], sim.y[t], soak, 0);
   }
   cb.hp[t] -= dmg;
+  if (cb.hp[t] <= 0 && isHeroTgt) {
+    const h = sim.hero!;
+    const cheat = tgtHeroDeriv?.cheatDeathHpPct ?? 0;
+    h.skillCd = h.skillCd ?? {};
+    if (cheat > 0 && (h.skillCd["cheat-death"] ?? 0) <= 0) {
+      h.skillCd["cheat-death"] = 3600;
+      cb.hp[t] = Math.max(1, Math.floor((cb.hpMax[t] * (15 + cheat)) / 100));
+      cb.emit(7, sim.x[t], sim.y[t], cb.hp[t], 5);
+    }
+  }
   if (cb.log) logHit(sim, src, t, elem, part, chance, roll, raw, cut, dmg);
   if (dmg > 0 || !(cb.stMask[t] & (1 << St.Shield))) cb.emit(0, sim.x[t], sim.y[t], dmg, elem);
   if (dmg > 0) eliteOnHit(sim, t, dmg, src);
@@ -935,6 +946,14 @@ function die(sim: Sim, t: number, elem = 0, depth = 0, src = -1): void {
     return;
   }
   const cb = sim.cb;
+  if (sim.hero !== null && src === sim.hero.id && sim.team[t] !== 0) {
+    const gain = derive(sim.hero).killMana ?? 0;
+    const hid = sim.hero.id;
+    if (gain > 0 && cb.mana[hid] < cb.manaMax[hid]) {
+      cb.mana[hid] = Math.min(cb.manaMax[hid], cb.mana[hid] + gain);
+      cb.emit(10, sim.x[hid], sim.y[hid], 2, 5);
+    }
+  }
   if (cb.bossMods[t]?.includes('fire_enchanted')) {
     cb.emit(1, sim.x[t], sim.y[t], 0, 0); // death fiery explosion
     const blastR = Math.round(1.8 * FP);
