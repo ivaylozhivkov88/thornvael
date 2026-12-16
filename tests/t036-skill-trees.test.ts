@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import type { HeroSkillId } from '../src/sim/hero';
 import {
   ALL_SKILL_NODES,
   ARCHER_SKILL_TREE,
   MAGE_SKILL_TREE,
   NECROMANCER_SKILL_TREE,
   WARRIOR_SKILL_TREE,
+  skillNodeForHeroSkill,
 } from '../src/skills/trees';
 
 type Cls = 'archer' | 'necromancer';
@@ -53,5 +55,36 @@ describe('T-036 piece 1: Archer and Necromancer skill trees are complete (15 nod
       const tiers = new Set(TREES[cls].map((n) => n.tier));
       expect(tiers, `${cls} tiers`).toEqual(new Set([1, 2, 3, 4, 5]));
     }
+  });
+});
+
+describe('Q6: every castable hero skill is linked to exactly one tree node', () => {
+  const BY_CLASS: Record<string, readonly HeroSkillId[]> = {
+    warrior: ['whirlwind', 'shield_charge', 'iron_bulwark'],
+    mage: ['chain_lightning', 'frost_nova', 'teleport'],
+    archer: ['barbed_volley', 'weir_snares', 'gale_pin'],
+    necromancer: ['grave_chill', 'quicklime_cloud', 'bone_splinter'],
+  };
+
+  it('all 12 HeroSkillIds resolve to a unique active node of the matching class', () => {
+    for (const [cls, ids] of Object.entries(BY_CLASS)) {
+      for (const id of ids) {
+        const node = skillNodeForHeroSkill(id);
+        expect(node, id).toBeDefined();
+        expect(node!.type, id).toBe('active');
+        expect(node!.cls, id).toBe(cls);
+        expect(ALL_SKILL_NODES.filter((n) => n.legacyId === id), id).toHaveLength(1);
+      }
+    }
+  });
+
+  it('pins the unlinked active count so new actives must link or consciously bump it', () => {
+    const actives = ALL_SKILL_NODES.filter((n) => n.type === 'active');
+    expect(actives).toHaveLength(38);
+    expect(actives.filter((n) => n.legacyId)).toHaveLength(12);
+    // The other 26 actives have no cast path; the tree UI tooltip must say so (heroui).
+    expect(actives.filter((n) => !n.legacyId)).toHaveLength(26);
+    // No passive node may claim a legacyId.
+    expect(ALL_SKILL_NODES.filter((n) => n.type === 'passive' && n.legacyId)).toHaveLength(0);
   });
 });

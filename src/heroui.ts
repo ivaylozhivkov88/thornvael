@@ -1318,7 +1318,10 @@ export class HeroUi {
         nb.disabled = !check.ok;
         nb.style.cssText = `min-height:26px; min-width:auto; width:100%; display:flex; justify-content:space-between; align-items:center; gap:4px; padding:2px 5px; font-size:10px; text-align:left; border-radius:3px; border:1px solid ${check.ok ? '#c89b3c' : curRank > 0 ? '#6e5633' : '#3a2b1c'}; background:${curRank > 0 ? '#2b2013' : '#19120b'}; color:${curRank > 0 ? '#ffe5a3' : '#bfa888'}; cursor:${check.ok ? 'pointer' : 'default'};`;
         nb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${node.name}</span><b>${curRank}/${node.maxRank}</b>`;
-        this.ctx.tipOn(nb, `${node.name} (${node.type}, Rank ${curRank}/${node.maxRank}): ${node.desc}${check.ok ? '' : ` [${check.reason}]`}`);
+        // Active nodes without a legacyId have no cast path (Q6): say so instead of
+        // letting the desc promise damage nobody can trigger.
+        const castNote = node.type === 'active' && !node.legacyId ? ' [No castable skill yet]' : '';
+        this.ctx.tipOn(nb, `${node.name} (${node.type}, Rank ${curRank}/${node.maxRank}): ${node.desc}${castNote}${check.ok ? '' : ` [${check.reason}]`}`);
         nb.onclick = (e) => {
           e.stopPropagation();
           if (!canAllocateSkill(treeState, node.id).ok) return;

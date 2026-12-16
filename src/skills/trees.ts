@@ -1,3 +1,4 @@
+import type { HeroSkillId } from '../sim/hero';
 import type { SkillClass, SkillNodeDef } from './types';
 
 export const SYNERGY_PCT_PER_RANK = 6;
@@ -515,6 +516,7 @@ export const ARCHER_SKILL_TREE: readonly SkillNodeDef[] = [
     desc: 'Looses three barbed shafts dealing 110% + 12%/rank damage and 4s bleed.',
     cooldownTicks: 90,
     manaCost: 13,
+    legacyId: 'barbed_volley',
     basePct: 110,
     perRankPct: 12,
   },
@@ -605,6 +607,7 @@ export const ARCHER_SKILL_TREE: readonly SkillNodeDef[] = [
     desc: 'Drops iron caltrops across a 2.5-tile zone, slowing and damaging crossing foes.',
     cooldownTicks: 125,
     manaCost: 16,
+    legacyId: 'weir_snares',
     basePct: 125,
     perRankPct: 14,
   },
@@ -696,6 +699,7 @@ export const ARCHER_SKILL_TREE: readonly SkillNodeDef[] = [
     desc: 'Fires a storm-fletched shaft dealing 155% + 16%/rank damage and pinning targets for 4s.',
     cooldownTicks: 150,
     manaCost: 20,
+    legacyId: 'gale_pin',
     basePct: 155,
     perRankPct: 16,
   },
@@ -744,6 +748,7 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     desc: 'Radiates tomb-frost within 3 tiles, dealing 110% + 12%/rank damage and slowing foes.',
     cooldownTicks: 100,
     manaCost: 14,
+    legacyId: 'grave_chill',
     basePct: 110,
     perRankPct: 12,
   },
@@ -831,6 +836,7 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     desc: 'Ruptures a caustic lime cloud that weakens foes for 6s.',
     cooldownTicks: 130,
     manaCost: 18,
+    legacyId: 'quicklime_cloud',
     basePct: 130,
     perRankPct: 14,
   },
@@ -922,6 +928,7 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     desc: 'Shatters cursed bone across up to 4 foes for 155% + 16%/rank astral damage.',
     cooldownTicks: 155,
     manaCost: 22,
+    legacyId: 'bone_splinter',
     basePct: 155,
     perRankPct: 16,
   },
@@ -965,4 +972,13 @@ export function getSkillTreeForClass(cls: SkillClass): readonly SkillNodeDef[] {
 
 export function getSkillNode(id: string): SkillNodeDef | undefined {
   return ALL_SKILL_NODES.find((n) => n.id === id);
+}
+
+/**
+ * The tree node backing a castable legacy hero skill (the node→HeroSkillId link table, Q6).
+ * Every HeroSkillId in sim/hero.ts has exactly one linked active node; active nodes without
+ * a legacyId have no cast path yet and are marked as such in the skill-tree UI tooltip.
+ */
+export function skillNodeForHeroSkill(legacyId: HeroSkillId): SkillNodeDef | undefined {
+  return ALL_SKILL_NODES.find((n) => n.legacyId === legacyId);
 }

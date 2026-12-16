@@ -1,4 +1,5 @@
 import type { AuraId } from '../sim/auras';
+import type { HeroSkillId } from '../sim/hero';
 
 export type SkillClass = 'warrior' | 'mage' | 'archer' | 'necromancer';
 export type WarriorBranch = 'Berserker' | 'Guardian' | 'Warlord';
@@ -22,7 +23,8 @@ export interface SkillNodeDef {
   readonly cooldownTicks?: number; // 25 ticks = 1 second
   readonly manaCost?: number;
   readonly staminaCost?: number;
-  readonly legacyId?: string;
+  /** Castable legacy hero skill this node backs (sim executeHeroSkill), when one exists. */
+  readonly legacyId?: HeroSkillId;
   readonly passivePerRank?: Readonly<Record<string, number>>;
   /** One-time flat bonus applied when the node has at least one rank. */
   readonly passiveBase?: Readonly<Record<string, number>>;
