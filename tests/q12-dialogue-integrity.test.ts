@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FLAG_REGISTRY } from '../src/campaign-flags';
@@ -52,7 +52,10 @@ function flagProducers(): Set<string> {
   for (const n of DIALOGUES) for (const c of n.choices ?? []) if (c.sets_flag) out.add(c.sets_flag);
   const missions = load('public/data/content/missions.json');
   const walk = (v: unknown): void => {
-    if (Array.isArray(v)) return v.forEach(walk);
+    if (Array.isArray(v)) {
+      v.forEach(walk);
+      return;
+    }
     if (v && typeof v === 'object') {
       for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
         if ((k === 'flag_a' || k === 'flag_b') && typeof val === 'string') out.add(val);
