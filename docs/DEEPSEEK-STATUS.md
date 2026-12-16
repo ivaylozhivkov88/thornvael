@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 00:35 Sofia
+
+- **Текуща задача:** Q3 завършена (T-012 Ember, T-013 части 1–4, T-015 Акт IV данни), Q10 дългата опашка остава IN PROGRESS; зелен HEAD `e9e44065`.
+- **Свършено от 00:10:** T-015 парче 1 (`09b2901b`): `src/data/act4/zones.json` 6 зони, `bosses.json` 3 боса с 3 фази (Malrik/Korrath/Vorak), `uniques.json` 40 униката, `tests/act4-data.test.ts`, `validate-all` включва act4; T-015 парче 2 (`e9e44065`): `src/data/act4/quests.json` 34 куеста (11 главни mq4, 11 странични sq4, 12 договора ct4, 136 стъпки), `tests/act4-quests-ledger.test.ts`; `docs/T-015-ACT4-DATA.md`. T-013 маркирана ГОТОВО (части 1–4), регистър `TASKS.md`/`STATE.md`/`AGENT-QUEUE.md` обновени.
+- **Commit-и:** `09b2901b`, `e9e44065`.
+- **Проверка:** `npx vitest run tests/act4-data.test.ts tests/act4-quests-ledger.test.ts` 6 passed; `npm run validate` OK (103 quests, 337 dialogues, act2/act3/act4 valid); CI `49918378190` success; Deploy `49918378035` success.
+- **CI/Deploy:** `e9e44065` CI `49918378190` success, Deploy `49918378035` success; преди това `0d6c682f` CI `49913605418` success, Deploy `49913605337` success.
+- **Токени:** месец **38.84%** (17.12 00:05), седмица **40.79%**, ден 17.12 = 0 в началото; дневна цел ~3.34–3.40%/ден ≈ 297–302M. Пауза няма — Ивайло изрично отмени лимита за днес.
+- **Блокажи:** 17 липсващи сет части в downloads; T-008/T-050 код и нов арт без „да“; Q9 Antigravity в ход (doll); Q11–Q20 Ember в ход.
+
 ## 2026-12-17 00:10 Sofia
 
 - **Текуща задача:** Q3/Q10 claim-нати в `docs/AGENT-QUEUE.md`; първо зелен HEAD — постигнат на `0d6c682f`; регистър `TASKS.md`/`STATE.md` обновен; следва T-013/T-015 и дългата опашка.
