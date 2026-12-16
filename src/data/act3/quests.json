@@ -18,7 +18,7 @@
           "type": "talk_npc",
           "ref": "npc-velen-commander"
         },
-        "journal": "Spoke with npc-velen-commander regarding The Oakhaven Muster in z3-oakhaven-wards.",
+        "journal": "I took up The Oakhaven Muster. The work lies in Oakhaven's wards, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -31,7 +31,7 @@
           "ref": "z3-oakhaven-wards",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for The Oakhaven Muster inside z3-oakhaven-wards.",
+        "journal": "I followed the thread of The Oakhaven Muster through Oakhaven's wards and learned who was paying for it.",
         "next": "step-3"
       },
       {
@@ -44,7 +44,7 @@
           "ref": "z3-oakhaven-wards",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for The Oakhaven Muster.",
+        "journal": "I saw the escorted party clear of Oakhaven's wards and into safe hands for The Oakhaven Muster.",
         "next": "step-4"
       },
       {
@@ -56,7 +56,7 @@
           "ref": "npc-velen-commander",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of The Oakhaven Muster to npc-velen-commander.",
+        "journal": "I returned, closed The Oakhaven Muster, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 850,
@@ -84,7 +84,7 @@
           "type": "talk_npc",
           "ref": "npc-brecht-armorer"
         },
-        "journal": "Spoke with npc-brecht-armorer regarding Sluice-Gates of Riverlock in z3-sunken-citadel.",
+        "journal": "I took up Sluice-Gates of Riverlock. The work lies in the Sunken Citadel, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -97,7 +97,7 @@
           "ref": "z3-sunken-citadel",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Sluice-Gates of Riverlock inside z3-sunken-citadel.",
+        "journal": "I recovered what Sluice-Gates of Riverlock called for from the Sunken Citadel and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -110,7 +110,7 @@
           "ref": "z3-sunken-citadel",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Sluice-Gates of Riverlock.",
+        "journal": "I finished what was left of their stragglers in the Sunken Citadel. Sluice-Gates of Riverlock has no more claimants.",
         "next": "step-4"
       },
       {
@@ -122,7 +122,7 @@
           "ref": "npc-brecht-armorer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Sluice-Gates of Riverlock to npc-brecht-armorer.",
+        "journal": "I returned, closed Sluice-Gates of Riverlock, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 920,
@@ -150,7 +150,7 @@
           "type": "talk_npc",
           "ref": "npc-korvus-lordcaptain"
         },
-        "journal": "Spoke with npc-korvus-lordcaptain regarding Hold the Burning Harbor in z3-burning-harbor.",
+        "journal": "I took up Hold the Burning Harbor. The work lies in the Burning Harbor, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -163,7 +163,7 @@
           "ref": "z3-burning-harbor",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Hold the Burning Harbor inside z3-burning-harbor.",
+        "journal": "I broke the marked warband in the Burning Harbor for Hold the Burning Harbor; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -176,7 +176,7 @@
           "ref": "z3-burning-harbor",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Hold the Burning Harbor.",
+        "journal": "I saw the escorted party clear of the Burning Harbor and into safe hands for Hold the Burning Harbor.",
         "next": "step-4"
       },
       {
@@ -188,7 +188,7 @@
           "ref": "npc-korvus-lordcaptain",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Hold the Burning Harbor to npc-korvus-lordcaptain.",
+        "journal": "I returned, closed Hold the Burning Harbor, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1100,
@@ -216,7 +216,7 @@
           "type": "talk_npc",
           "ref": "npc-velen-commander"
         },
-        "journal": "Spoke with npc-velen-commander regarding Relight the Heartland Beacons in z3-shattered-beacons.",
+        "journal": "I took up Relight the Heartland Beacons. The work lies in the Shattered Beacons, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -229,7 +229,7 @@
           "ref": "z3-shattered-beacons",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Relight the Heartland Beacons inside z3-shattered-beacons.",
+        "journal": "I recovered what Relight the Heartland Beacons called for from the Shattered Beacons and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -242,7 +242,7 @@
           "ref": "z3-shattered-beacons",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Relight the Heartland Beacons.",
+        "journal": "I saw the escorted party clear of the Shattered Beacons and into safe hands for Relight the Heartland Beacons.",
         "next": "step-4"
       },
       {
@@ -254,7 +254,7 @@
           "ref": "npc-velen-commander",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Relight the Heartland Beacons to npc-velen-commander.",
+        "journal": "I returned, closed Relight the Heartland Beacons, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1250,
@@ -282,7 +282,7 @@
           "type": "talk_npc",
           "ref": "npc-vaelen-arcanist"
         },
-        "journal": "Spoke with npc-vaelen-arcanist regarding The Flight of Malrik in z3-gauntlet-of-iron.",
+        "journal": "I took up The Flight of Malrik. The work lies in the Gauntlet of Iron, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -295,7 +295,7 @@
           "ref": "z3-gauntlet-of-iron",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for The Flight of Malrik inside z3-gauntlet-of-iron.",
+        "journal": "I broke the marked warband in the Gauntlet of Iron for The Flight of Malrik; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -308,7 +308,7 @@
           "ref": "z3-gauntlet-of-iron",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for The Flight of Malrik.",
+        "journal": "I made the call that The Flight of Malrik demanded in the Gauntlet of Iron and set it down plainly in the account.",
         "next": "step-4"
       },
       {
@@ -320,7 +320,7 @@
           "ref": "npc-vaelen-arcanist",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of The Flight of Malrik to npc-vaelen-arcanist.",
+        "journal": "I returned, closed The Flight of Malrik, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1400,
@@ -348,7 +348,7 @@
           "type": "talk_npc",
           "ref": "npc-velen-commander"
         },
-        "journal": "Spoke with npc-velen-commander regarding Breach of the Outer Rampart in z3-outer-rampart.",
+        "journal": "I took up Breach of the Outer Rampart. The work lies in the Outer Rampart, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -361,7 +361,7 @@
           "ref": "z3-outer-rampart",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Breach of the Outer Rampart inside z3-outer-rampart.",
+        "journal": "I brought the charge of Breach of the Outer Rampart safely across the Outer Rampart without losing a soul.",
         "next": "step-3"
       },
       {
@@ -374,7 +374,7 @@
           "ref": "z3-outer-rampart",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Breach of the Outer Rampart.",
+        "journal": "I finished what was left of their stragglers in the Outer Rampart. Breach of the Outer Rampart has no more claimants.",
         "next": "step-4"
       },
       {
@@ -386,7 +386,7 @@
           "ref": "npc-velen-commander",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Breach of the Outer Rampart to npc-velen-commander.",
+        "journal": "I returned, closed Breach of the Outer Rampart, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1600,
@@ -414,7 +414,7 @@
           "type": "talk_npc",
           "ref": "npc-vaelen-arcanist"
         },
-        "journal": "Spoke with npc-vaelen-arcanist regarding The Crown of Order in z3-ember-threshold.",
+        "journal": "I took up The Crown of Order. The work lies in the Ember Threshold, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -427,7 +427,7 @@
           "ref": "z3-ember-threshold",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for The Crown of Order inside z3-ember-threshold.",
+        "journal": "I recovered what The Crown of Order called for from the Ember Threshold and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -440,7 +440,7 @@
           "ref": "z3-ember-threshold",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for The Crown of Order.",
+        "journal": "I made the call that The Crown of Order demanded in the Ember Threshold and set it down plainly in the account.",
         "next": "step-4"
       },
       {
@@ -452,7 +452,7 @@
           "ref": "npc-vaelen-arcanist",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of The Crown of Order to npc-vaelen-arcanist.",
+        "journal": "I returned, closed The Crown of Order, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1850,
@@ -480,7 +480,7 @@
           "type": "talk_npc",
           "ref": "npc-vaelen-arcanist"
         },
-        "journal": "Spoke with npc-vaelen-arcanist regarding Ember Reckoning in z3-ember-threshold.",
+        "journal": "I took up Ember Reckoning. The work lies in the Ember Threshold, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -493,7 +493,7 @@
           "ref": "z3-ember-threshold",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Ember Reckoning inside z3-ember-threshold.",
+        "journal": "I broke the marked warband in the Ember Threshold for Ember Reckoning; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -506,7 +506,7 @@
           "ref": "npc-vaelen-arcanist",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Ember Reckoning.",
+        "journal": "I checked the last detail of Ember Reckoning in the Ember Threshold before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -518,7 +518,7 @@
           "ref": "npc-vaelen-arcanist",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Ember Reckoning to npc-vaelen-arcanist.",
+        "journal": "I returned, closed Ember Reckoning, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 2500,
@@ -546,7 +546,7 @@
           "type": "talk_npc",
           "ref": "npc-ysolde-quartermistress"
         },
-        "journal": "Spoke with npc-ysolde-quartermistress regarding Ash-Stained Quartermaster Ledgers in z3-oakhaven-wards.",
+        "journal": "I took up Ash-Stained Quartermaster Ledgers. The work lies in Oakhaven's wards, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -559,7 +559,7 @@
           "ref": "z3-oakhaven-wards",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Ash-Stained Quartermaster Ledgers inside z3-oakhaven-wards.",
+        "journal": "I recovered what Ash-Stained Quartermaster Ledgers called for from Oakhaven's wards and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -572,7 +572,7 @@
           "ref": "npc-ysolde-quartermistress",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Ash-Stained Quartermaster Ledgers.",
+        "journal": "I checked the last detail of Ash-Stained Quartermaster Ledgers in Oakhaven's wards before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -584,7 +584,7 @@
           "ref": "npc-ysolde-quartermistress",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Ash-Stained Quartermaster Ledgers to npc-ysolde-quartermistress.",
+        "journal": "I returned, closed Ash-Stained Quartermaster Ledgers, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 720,
@@ -612,7 +612,7 @@
           "type": "talk_npc",
           "ref": "npc-brecht-armorer"
         },
-        "journal": "Spoke with npc-brecht-armorer regarding The Drowned Bell of Riverlock in z3-sunken-citadel.",
+        "journal": "I took up The Drowned Bell of Riverlock. The work lies in the Sunken Citadel, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -625,7 +625,7 @@
           "ref": "z3-sunken-citadel",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for The Drowned Bell of Riverlock inside z3-sunken-citadel.",
+        "journal": "I broke the marked warband in the Sunken Citadel for The Drowned Bell of Riverlock; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -638,7 +638,7 @@
           "ref": "z3-sunken-citadel",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for The Drowned Bell of Riverlock.",
+        "journal": "I carried the recovered goods out of the Sunken Citadel for The Drowned Bell of Riverlock and checked them against the count.",
         "next": "step-4"
       },
       {
@@ -650,7 +650,7 @@
           "ref": "npc-brecht-armorer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of The Drowned Bell of Riverlock to npc-brecht-armorer.",
+        "journal": "I returned, closed The Drowned Bell of Riverlock, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 780,
@@ -678,7 +678,7 @@
           "type": "talk_npc",
           "ref": "npc-korvus-lordcaptain"
         },
-        "journal": "Spoke with npc-korvus-lordcaptain regarding Korvus and the Signal Flags in z3-burning-harbor.",
+        "journal": "I took up Korvus and the Signal Flags. The work lies in the Burning Harbor, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -691,7 +691,7 @@
           "ref": "z3-burning-harbor",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Korvus and the Signal Flags inside z3-burning-harbor.",
+        "journal": "I recovered what Korvus and the Signal Flags called for from the Burning Harbor and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -704,7 +704,7 @@
           "ref": "z3-burning-harbor",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Korvus and the Signal Flags.",
+        "journal": "I saw the escorted party clear of the Burning Harbor and into safe hands for Korvus and the Signal Flags.",
         "next": "step-4"
       },
       {
@@ -716,7 +716,7 @@
           "ref": "npc-korvus-lordcaptain",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Korvus and the Signal Flags to npc-korvus-lordcaptain.",
+        "journal": "I returned, closed Korvus and the Signal Flags, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 880,
@@ -744,7 +744,7 @@
           "type": "talk_npc",
           "ref": "npc-vaelen-arcanist"
         },
-        "journal": "Spoke with npc-vaelen-arcanist regarding Twin Prisms of Vaelen and Velen in z3-shattered-beacons.",
+        "journal": "I took up Twin Prisms of Vaelen and Velen. The work lies in the Shattered Beacons, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -757,7 +757,7 @@
           "ref": "z3-shattered-beacons",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Twin Prisms of Vaelen and Velen inside z3-shattered-beacons.",
+        "journal": "I recovered what Twin Prisms of Vaelen and Velen called for from the Shattered Beacons and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -770,7 +770,7 @@
           "ref": "z3-shattered-beacons",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Twin Prisms of Vaelen and Velen.",
+        "journal": "I made the call that Twin Prisms of Vaelen and Velen demanded in the Shattered Beacons and set it down plainly in the account.",
         "next": "step-4"
       },
       {
@@ -782,7 +782,7 @@
           "ref": "npc-vaelen-arcanist",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Twin Prisms of Vaelen and Velen to npc-vaelen-arcanist.",
+        "journal": "I returned, closed Twin Prisms of Vaelen and Velen, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 960,
@@ -810,7 +810,7 @@
           "type": "talk_npc",
           "ref": "npc-orin-artificer"
         },
-        "journal": "Spoke with npc-orin-artificer regarding The Riverlock Boiler Valve in z3-gauntlet-of-iron.",
+        "journal": "I took up The Riverlock Boiler Valve. The work lies in the Gauntlet of Iron, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -823,7 +823,7 @@
           "ref": "z3-gauntlet-of-iron",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for The Riverlock Boiler Valve inside z3-gauntlet-of-iron.",
+        "journal": "I recovered what The Riverlock Boiler Valve called for from the Gauntlet of Iron and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -836,7 +836,7 @@
           "ref": "z3-gauntlet-of-iron",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for The Riverlock Boiler Valve.",
+        "journal": "I finished what was left of their stragglers in the Gauntlet of Iron. The Riverlock Boiler Valve has no more claimants.",
         "next": "step-4"
       },
       {
@@ -848,7 +848,7 @@
           "ref": "npc-orin-artificer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of The Riverlock Boiler Valve to npc-orin-artificer.",
+        "journal": "I returned, closed The Riverlock Boiler Valve, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1080,
@@ -876,7 +876,7 @@
           "type": "talk_npc",
           "ref": "npc-halvar-veteran"
         },
-        "journal": "Spoke with npc-halvar-veteran regarding Silence the Valgor-Bound Shades in z3-outer-rampart.",
+        "journal": "I took up Silence the Valgor-Bound Shades. The work lies in the Outer Rampart, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -889,7 +889,7 @@
           "ref": "z3-outer-rampart",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Silence the Valgor-Bound Shades inside z3-outer-rampart.",
+        "journal": "I broke the marked warband in the Outer Rampart for Silence the Valgor-Bound Shades; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -902,7 +902,7 @@
           "ref": "npc-halvar-veteran",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Silence the Valgor-Bound Shades.",
+        "journal": "I checked the last detail of Silence the Valgor-Bound Shades in the Outer Rampart before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -914,7 +914,7 @@
           "ref": "npc-halvar-veteran",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Silence the Valgor-Bound Shades to npc-halvar-veteran.",
+        "journal": "I returned, closed Silence the Valgor-Bound Shades, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1200,
@@ -942,7 +942,7 @@
           "type": "talk_npc",
           "ref": "npc-ysolde-quartermistress"
         },
-        "journal": "Spoke with npc-ysolde-quartermistress regarding Bounty: Ash-Keep Outriders in z3-oakhaven-wards.",
+        "journal": "I took up Bounty: Ash-Keep Outriders. The work lies in Oakhaven's wards, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -955,7 +955,7 @@
           "ref": "z3-oakhaven-wards",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Bounty: Ash-Keep Outriders inside z3-oakhaven-wards.",
+        "journal": "I broke the marked warband in Oakhaven's wards for Bounty: Ash-Keep Outriders; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -968,7 +968,7 @@
           "ref": "npc-ysolde-quartermistress",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Bounty: Ash-Keep Outriders.",
+        "journal": "I checked the last detail of Bounty: Ash-Keep Outriders in Oakhaven's wards before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -980,7 +980,7 @@
           "ref": "npc-ysolde-quartermistress",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Bounty: Ash-Keep Outriders to npc-ysolde-quartermistress.",
+        "journal": "I returned, closed Bounty: Ash-Keep Outriders, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 650,
@@ -1008,7 +1008,7 @@
           "type": "talk_npc",
           "ref": "npc-brecht-armorer"
         },
-        "journal": "Spoke with npc-brecht-armorer regarding Contract: Oakhaven Munitions Cart in z3-oakhaven-wards.",
+        "journal": "I took up Contract: Oakhaven Munitions Cart. The work lies in Oakhaven's wards, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1021,7 +1021,7 @@
           "ref": "z3-oakhaven-wards",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Oakhaven Munitions Cart inside z3-oakhaven-wards.",
+        "journal": "I brought the charge of Contract: Oakhaven Munitions Cart safely across Oakhaven's wards without losing a soul.",
         "next": "step-3"
       },
       {
@@ -1034,7 +1034,7 @@
           "ref": "npc-brecht-armorer",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Oakhaven Munitions Cart.",
+        "journal": "I checked the last detail of Contract: Oakhaven Munitions Cart in Oakhaven's wards before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1046,7 +1046,7 @@
           "ref": "npc-brecht-armorer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Oakhaven Munitions Cart to npc-brecht-armorer.",
+        "journal": "I returned, closed Contract: Oakhaven Munitions Cart, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 680,
@@ -1074,7 +1074,7 @@
           "type": "talk_npc",
           "ref": "npc-brecht-armorer"
         },
-        "journal": "Spoke with npc-brecht-armorer regarding Bounty: Drowned Wardens in z3-sunken-citadel.",
+        "journal": "I took up Bounty: Drowned Wardens. The work lies in the Sunken Citadel, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1087,7 +1087,7 @@
           "ref": "z3-sunken-citadel",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Bounty: Drowned Wardens inside z3-sunken-citadel.",
+        "journal": "I broke the marked warband in the Sunken Citadel for Bounty: Drowned Wardens; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -1100,7 +1100,7 @@
           "ref": "npc-brecht-armorer",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Bounty: Drowned Wardens.",
+        "journal": "I checked the last detail of Bounty: Drowned Wardens in the Sunken Citadel before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1112,7 +1112,7 @@
           "ref": "npc-brecht-armorer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Bounty: Drowned Wardens to npc-brecht-armorer.",
+        "journal": "I returned, closed Bounty: Drowned Wardens, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 740,
@@ -1140,7 +1140,7 @@
           "type": "talk_npc",
           "ref": "npc-rafe-bosun"
         },
-        "journal": "Spoke with npc-rafe-bosun regarding Contract: Salvage Tarred Pitch in z3-burning-harbor.",
+        "journal": "I took up Contract: Salvage Tarred Pitch. The work lies in the Burning Harbor, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1153,7 +1153,7 @@
           "ref": "z3-burning-harbor",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Salvage Tarred Pitch inside z3-burning-harbor.",
+        "journal": "I recovered what Contract: Salvage Tarred Pitch called for from the Burning Harbor and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -1166,7 +1166,7 @@
           "ref": "npc-rafe-bosun",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Salvage Tarred Pitch.",
+        "journal": "I checked the last detail of Contract: Salvage Tarred Pitch in the Burning Harbor before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1178,7 +1178,7 @@
           "ref": "npc-rafe-bosun",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Salvage Tarred Pitch to npc-rafe-bosun.",
+        "journal": "I returned, closed Contract: Salvage Tarred Pitch, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 820,
@@ -1206,7 +1206,7 @@
           "type": "talk_npc",
           "ref": "npc-tarek-shipwright"
         },
-        "journal": "Spoke with npc-tarek-shipwright regarding Bounty: Ash-Flotilla Boarders in z3-burning-harbor.",
+        "journal": "I took up Bounty: Ash-Flotilla Boarders. The work lies in the Burning Harbor, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1219,7 +1219,7 @@
           "ref": "z3-burning-harbor",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Bounty: Ash-Flotilla Boarders inside z3-burning-harbor.",
+        "journal": "I broke the marked warband in the Burning Harbor for Bounty: Ash-Flotilla Boarders; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -1232,7 +1232,7 @@
           "ref": "npc-tarek-shipwright",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Bounty: Ash-Flotilla Boarders.",
+        "journal": "I checked the last detail of Bounty: Ash-Flotilla Boarders in the Burning Harbor before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1244,7 +1244,7 @@
           "ref": "npc-tarek-shipwright",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Bounty: Ash-Flotilla Boarders to npc-tarek-shipwright.",
+        "journal": "I returned, closed Bounty: Ash-Flotilla Boarders, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 860,
@@ -1272,7 +1272,7 @@
           "type": "talk_npc",
           "ref": "npc-orin-artificer"
         },
-        "journal": "Spoke with npc-orin-artificer regarding Contract: Heartland Beacon Oil in z3-shattered-beacons.",
+        "journal": "I took up Contract: Heartland Beacon Oil. The work lies in the Shattered Beacons, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1285,7 +1285,7 @@
           "ref": "z3-shattered-beacons",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Heartland Beacon Oil inside z3-shattered-beacons.",
+        "journal": "I recovered what Contract: Heartland Beacon Oil called for from the Shattered Beacons and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -1298,7 +1298,7 @@
           "ref": "npc-orin-artificer",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Heartland Beacon Oil.",
+        "journal": "I checked the last detail of Contract: Heartland Beacon Oil in the Shattered Beacons before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1310,7 +1310,7 @@
           "ref": "npc-orin-artificer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Heartland Beacon Oil to npc-orin-artificer.",
+        "journal": "I returned, closed Contract: Heartland Beacon Oil, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 920,
@@ -1338,7 +1338,7 @@
           "type": "talk_npc",
           "ref": "npc-velen-commander"
         },
-        "journal": "Spoke with npc-velen-commander regarding Contract: Siege Limber Escort in z3-shattered-beacons.",
+        "journal": "I took up Contract: Siege Limber Escort. The work lies in the Shattered Beacons, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1351,7 +1351,7 @@
           "ref": "z3-shattered-beacons",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Siege Limber Escort inside z3-shattered-beacons.",
+        "journal": "I brought the charge of Contract: Siege Limber Escort safely across the Shattered Beacons without losing a soul.",
         "next": "step-3"
       },
       {
@@ -1364,7 +1364,7 @@
           "ref": "npc-velen-commander",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Siege Limber Escort.",
+        "journal": "I checked the last detail of Contract: Siege Limber Escort in the Shattered Beacons before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1376,7 +1376,7 @@
           "ref": "npc-velen-commander",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Siege Limber Escort to npc-velen-commander.",
+        "journal": "I returned, closed Contract: Siege Limber Escort, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 980,
@@ -1404,7 +1404,7 @@
           "type": "talk_npc",
           "ref": "npc-orin-artificer"
         },
-        "journal": "Spoke with npc-orin-artificer regarding Contract: Obsidian Pylon Shards in z3-gauntlet-of-iron.",
+        "journal": "I took up Contract: Obsidian Pylon Shards. The work lies in the Gauntlet of Iron, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1417,7 +1417,7 @@
           "ref": "z3-gauntlet-of-iron",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Obsidian Pylon Shards inside z3-gauntlet-of-iron.",
+        "journal": "I recovered what Contract: Obsidian Pylon Shards called for from the Gauntlet of Iron and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -1430,7 +1430,7 @@
           "ref": "npc-orin-artificer",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Obsidian Pylon Shards.",
+        "journal": "I checked the last detail of Contract: Obsidian Pylon Shards in the Gauntlet of Iron before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1442,7 +1442,7 @@
           "ref": "npc-orin-artificer",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Obsidian Pylon Shards to npc-orin-artificer.",
+        "journal": "I returned, closed Contract: Obsidian Pylon Shards, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1050,
@@ -1470,7 +1470,7 @@
           "type": "talk_npc",
           "ref": "npc-halvar-veteran"
         },
-        "journal": "Spoke with npc-halvar-veteran regarding Bounty: Three-Roads Vanguard in z3-outer-rampart.",
+        "journal": "I took up Bounty: Three-Roads Vanguard. The work lies in the Outer Rampart, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1483,7 +1483,7 @@
           "ref": "z3-outer-rampart",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Bounty: Three-Roads Vanguard inside z3-outer-rampart.",
+        "journal": "I broke the marked warband in the Outer Rampart for Bounty: Three-Roads Vanguard; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -1496,7 +1496,7 @@
           "ref": "npc-halvar-veteran",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Bounty: Three-Roads Vanguard.",
+        "journal": "I checked the last detail of Bounty: Three-Roads Vanguard in the Outer Rampart before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1508,7 +1508,7 @@
           "ref": "npc-halvar-veteran",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Bounty: Three-Roads Vanguard to npc-halvar-veteran.",
+        "journal": "I returned, closed Bounty: Three-Roads Vanguard, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1150,
@@ -1536,7 +1536,7 @@
           "type": "talk_npc",
           "ref": "npc-torvald-smith"
         },
-        "journal": "Spoke with npc-torvald-smith regarding Contract: Basalt-Iron Ingots in z3-outer-rampart.",
+        "journal": "I took up Contract: Basalt-Iron Ingots. The work lies in the Outer Rampart, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1549,7 +1549,7 @@
           "ref": "z3-outer-rampart",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Basalt-Iron Ingots inside z3-outer-rampart.",
+        "journal": "I recovered what Contract: Basalt-Iron Ingots called for from the Outer Rampart and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -1562,7 +1562,7 @@
           "ref": "npc-torvald-smith",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Basalt-Iron Ingots.",
+        "journal": "I checked the last detail of Contract: Basalt-Iron Ingots in the Outer Rampart before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1574,7 +1574,7 @@
           "ref": "npc-torvald-smith",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Basalt-Iron Ingots to npc-torvald-smith.",
+        "journal": "I returned, closed Contract: Basalt-Iron Ingots, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1220,
@@ -1602,7 +1602,7 @@
           "type": "talk_npc",
           "ref": "npc-torvald-smith"
         },
-        "journal": "Spoke with npc-torvald-smith regarding Contract: Caldera Heat-Wards in z3-ember-threshold.",
+        "journal": "I took up Contract: Caldera Heat-Wards. The work lies in the Ember Threshold, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1615,7 +1615,7 @@
           "ref": "z3-ember-threshold",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Contract: Caldera Heat-Wards inside z3-ember-threshold.",
+        "journal": "I recovered what Contract: Caldera Heat-Wards called for from the Ember Threshold and saw it recorded.",
         "next": "step-3"
       },
       {
@@ -1628,7 +1628,7 @@
           "ref": "npc-torvald-smith",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Contract: Caldera Heat-Wards.",
+        "journal": "I checked the last detail of Contract: Caldera Heat-Wards in the Ember Threshold before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1640,7 +1640,7 @@
           "ref": "npc-torvald-smith",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Contract: Caldera Heat-Wards to npc-torvald-smith.",
+        "journal": "I returned, closed Contract: Caldera Heat-Wards, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1350,
@@ -1668,7 +1668,7 @@
           "type": "talk_npc",
           "ref": "npc-halvar-veteran"
         },
-        "journal": "Spoke with npc-halvar-veteran regarding Bounty: Malrik Elite Guard in z3-ember-threshold.",
+        "journal": "I took up Bounty: Malrik Elite Guard. The work lies in the Ember Threshold, and I mean to see it settled properly.",
         "next": "step-2"
       },
       {
@@ -1681,7 +1681,7 @@
           "ref": "z3-ember-threshold",
           "requires_step": "step-1"
         },
-        "journal": "Completed primary objective for Bounty: Malrik Elite Guard inside z3-ember-threshold.",
+        "journal": "I broke the marked warband in the Ember Threshold for Bounty: Malrik Elite Guard; the ground there is quiet now.",
         "next": "step-3"
       },
       {
@@ -1694,7 +1694,7 @@
           "ref": "npc-halvar-veteran",
           "requires_step": "step-2"
         },
-        "journal": "Resolved final task for Bounty: Malrik Elite Guard.",
+        "journal": "I checked the last detail of Bounty: Malrik Elite Guard in the Ember Threshold before reporting it closed.",
         "next": "step-4"
       },
       {
@@ -1706,7 +1706,7 @@
           "ref": "npc-halvar-veteran",
           "requires_step": "step-3"
         },
-        "journal": "Reported completion of Bounty: Malrik Elite Guard to npc-halvar-veteran.",
+        "journal": "I returned, closed Bounty: Malrik Elite Guard, and saw the entry settled; no name is left owed.",
         "next": null,
         "reward": {
           "gold": 1500,

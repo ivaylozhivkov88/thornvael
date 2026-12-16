@@ -43,3 +43,14 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 
 - `npx vitest run tests/act3-cutscenes.test.ts tests/cutscene-scripts.test.ts tests/act3-ledger.test.ts` — 14 passed.
 - `npm run typecheck` 0; full `npx vitest run` 262 files, **2153 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.
+
+## Piece 4 — Act III template quest journals rewritten (16.12 06:22)
+
+- `src/data/act3/quests.json`: the 26 Act III quests (8 mq3 + 6 sq3 + 12 ct3; 104 steps) still carried template journals with raw ids (`Spoke with npc-velen-commander regarding … in z3-oakhaven-wards.`, `Completed field objective…`, `Reported back…`) in 78 of 104 steps. All 104 step journals are now first-person ledger prose without raw ids or template filler: opening step names the quest and its place (`I took up <title>. The work lies in <zone>…`), middle steps follow the step kind (kill / fetch / escort / choice / talk), closing step closes the quest (`I returned, closed <title>, and saw the entry settled; no name is left owed.`).
+- New `tests/act3-quests-ledger.test.ts` (3 tests): 26 quests / 104 steps; no raw ids or template phrases (`npc-`, `z3-`, `regarding`, `Completed field objective`, `Reported back`), first-person voice, opening names the quest and closing settles it.
+- Note: the Act III quest list still uses template givers/zones (e.g. `z3-*` zone keys, legacy giver ids) — the remaining Act III decisions (arrival truth/lie scene, Vane baron m33, Vesperion second boss before m35, m30 feed our own, m34 banner, quay manifest finale, side quests 14) are still open for the next pieces.
+
+### Verification (piece 4)
+
+- `npx vitest run tests/act3-quests-ledger.test.ts tests/hub-evolution.test.ts` — 10 passed.
+- `npm run validate` OK (103 quests, 337 dialogues, all maps/wiki/act2/act3 valid); `npm run typecheck` 0; full `npx vitest run` 262 files, **2156 passed / 1 skipped**, 0 failed; `biome lint` 0 errors.
