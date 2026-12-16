@@ -720,6 +720,16 @@ export class MissionUi {
         ),
       };
     }
+    if (lower.includes("corin") && lower.includes("scout")) {
+      return {
+        name: "Scout Captain Corin",
+        rank: "Scout Captain of the Highland Passes",
+        portraitSvg: paintedPortrait(
+          "portraits/npc-border-peddler",
+          getFallbackPortraitSvg(),
+        ),
+      };
+    }
     if (lower.includes("corin") && lower.includes("courier")) {
       return {
         name: "Courier Corin",
@@ -1098,6 +1108,18 @@ export class MissionUi {
         "Frontier Ranger",
         "Highland Reconnaissance Scout",
         "npc-scout",
+      ],
+      [
+        "vorn",
+        "Commander Vorn",
+        "Garrison Commander",
+        "npc-commander",
+      ],
+      [
+        "ravenwatch-deserter",
+        "Ravenwatch Deserter",
+        "Deserter of the Ravenwatch",
+        "portraits/npc-ashbrook-watchman",
       ],
     ];
     for (const [key, name, rank, imgKey] of named) {

@@ -13,7 +13,7 @@
       "keeper": "npc-ysolde-quartermistress",
       "mercs": ["Oakhaven Halberdier", "Siege Arbalest"]
     },
-    "npcs": ["npc-brecht-armorer", "npc-ysolde-quartermistress", "npc-velen-commander"]
+    "npcs": ["npc-brecht-armorer", "npc-ysolde-quartermistress", "npc-velen-commander", "npc-wellwright-maren", "npc-corin-scout", "npc-venn-pilot"]
   },
   {
     "id": "town-burning-harbor",
@@ -29,7 +29,7 @@
       "keeper": "npc-rafe-bosun",
       "mercs": ["Harbor Marine", "Fire-Ship Bombardier"]
     },
-    "npcs": ["npc-tarek-shipwright", "npc-rafe-bosun", "npc-korvus-lordcaptain"]
+    "npcs": ["npc-tarek-shipwright", "npc-rafe-bosun", "npc-korvus-lordcaptain", "npc-odo-shipwright"]
   },
   {
     "id": "town-heartland",
@@ -45,7 +45,7 @@
       "keeper": "npc-vaelen-arcanist",
       "mercs": ["Prism Battle-Mage", "Battery Sapper"]
     },
-    "npcs": ["npc-orin-artificer", "npc-vaelen-arcanist", "npc-velen-commander"]
+    "npcs": ["npc-orin-artificer", "npc-vaelen-arcanist", "npc-velen-commander", "npc-tobb-sapper", "npc-mara-captain"]
   },
   {
     "id": "town-rampart",
@@ -61,6 +61,6 @@
       "keeper": "npc-halvar-veteran",
       "mercs": ["Vanguard Templar", "Caldera Marksman"]
     },
-    "npcs": ["npc-torvald-smith", "npc-halvar-veteran", "npc-vaelen-arcanist"]
+    "npcs": ["npc-torvald-smith", "npc-halvar-veteran", "npc-vaelen-arcanist", "npc-rolf-gunner"]
   }
 ]

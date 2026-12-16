@@ -4,7 +4,7 @@
   "mission": "m25",
   "act": 3,
   "title": "Relief Valves on the Cliff",
-  "giver": "Well-Wright Maren",
+  "giver": "npc-wellwright-maren",
   "summary": "Even after the ward-rings crack, trapped steam could burst Oakhaven's lower cistern pipes unless three bronze pressure valves are cranked open.",
   "objectives": [
    "Open the western cliff relief valve",
@@ -23,7 +23,7 @@
   "mission": "m26",
   "act": 3,
   "title": "Break the Signal Mirrors",
-  "giver": "Scout Captain Corin",
+  "giver": "npc-corin-scout",
   "summary": "Hidden spotters perched along Split Tooth's flanks flash polished tin mirrors to guide arbalest volleys onto advancing infantry.",
   "objectives": [
    "Smash the west ridge signal mirror",
@@ -42,7 +42,7 @@
   "mission": "m27",
   "act": 3,
   "title": "Salvage the Apothecary Cart",
-  "giver": "Surgeon Sera",
+  "giver": "npc-sera-healer",
   "summary": "An overturned supply cart in the drizzle holds Sera's last crates of laudanum and clean linen bandages, right where raider hounds are prowling.",
   "objectives": [
    "Fight through the hound pack in the south bracken",
@@ -61,7 +61,7 @@
   "mission": "m28",
   "act": 3,
   "title": "Drowned Chart-Room",
-  "giver": "Harbor Pilot Venn",
+  "giver": "npc-venn-pilot",
   "summary": "Before the lower ward floods chin-deep, Pilot Venn wants the reef soundings locked inside the Sunken Citadel's sea-level chart-room.",
   "objectives": [
    "Force the swollen oak door of the lower chart-room",
@@ -80,7 +80,7 @@
   "mission": "m29",
   "act": 3,
   "title": "Quivers on the Canyon Trail",
-  "giver": "Gate Warden Lyra",
+  "giver": "npc-lyra-warden",
   "summary": "Lyra's relief runners were cut down along the canyon track, leaving three iron-bound bolt chests scattered behind the roadblocks.",
   "objectives": [
    "Recover the bolt chest behind the first deadfall",
@@ -99,7 +99,7 @@
   "mission": "m30",
   "act": 3,
   "title": "Cap the Hidden Spring",
-  "giver": "Sapper Tobb",
+  "giver": "npc-tobb-sapper",
   "summary": "Even with their cisterns low, High-Orchard's garrison sneaks water-bearers down a wooded gully to an old stone springhouse after dark.",
   "objectives": [
    "Clear the water-bearers guarding the gully",
@@ -118,7 +118,7 @@
   "mission": "m31",
   "act": 3,
   "title": "The Bridge-Warden's Ledger",
-  "giver": "Quartermaster Bram",
+  "giver": "npc-bram-quartermaster",
   "summary": "The riverlock's turncoat warden collected three seasons of bridge tolls in an iron chest bolted inside the western toll-booth.",
   "objectives": [
    "Breach the western toll-booth iron door",
@@ -137,7 +137,7 @@
   "mission": "m32",
   "act": 3,
   "title": "Shatter the Anchor Pylons",
-  "giver": "Arcanist Orin",
+  "giver": "npc-orin-artificer",
   "summary": "Three ancient rune-pylons along the pine ridge feed slow regeneration into the Elder Juggernaut's anthracite core.",
   "objectives": [
    "Smash the west ridge binding pylon",
@@ -156,7 +156,7 @@
   "mission": "m33",
   "act": 3,
   "title": "Burn Vane's Debt Writs",
-  "giver": "Captain Mara",
+  "giver": "npc-mara-captain",
   "summary": "Baron Vane keeps a box of signed debt-writs in his study, holding dozens of coastal shipwrights hostage to his treason.",
   "objectives": [
    "Force the door to Vane's upper manor study",
@@ -175,7 +175,7 @@
   "mission": "m34",
   "act": 3,
   "title": "Reclaim the Stolen Cannon-Parts",
-  "giver": "Master Gunner Rolf",
+  "giver": "npc-rolf-gunner",
   "summary": "Among the harbor salvage the two mercenary bands are fighting over are three bronze trunnions meant for Oakhaven's seawall.",
   "objectives": [
    "Secure the salvage crate on the northern mudbank",
@@ -194,7 +194,7 @@
   "mission": "m35",
   "act": 3,
   "title": "Save the Unfinished Brig",
-  "giver": "Shipwright Odo",
+  "giver": "npc-odo-shipwright",
   "summary": "A half-planked brig sits in Harborwatch's drydock as burning pitch-pots rain down; cutting its keel-chocks will slide it into safe water.",
   "objectives": [
    "Clear the pitch-throwers on the drydock catwalk",
