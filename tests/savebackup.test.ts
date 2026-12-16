@@ -79,6 +79,16 @@ vi.stubGlobal('indexedDB', {
   },
 });
 
+// Minimal localStorage double for bundle-v4 storage records (E2).
+const lsData = new Map<string, string>();
+vi.stubGlobal('localStorage', {
+  getItem: (k: string) => lsData.get(k) ?? null,
+  setItem: (k: string, v: string) => { lsData.set(k, String(v)); },
+  removeItem: (k: string) => { lsData.delete(k); },
+  key: (i: number) => [...lsData.keys()][i] ?? null,
+  get length() { return lsData.size; },
+});
+
 function progressed(): CampaignRecord {
   const rec = newRecord(camp, { cls: 1, female: true }, 2);
   rec.progress = completeNode(camp, rec.progress, camp.start);
@@ -101,6 +111,7 @@ function slot(rec?: CampaignRecord, node = fen, name = 'A') {
 beforeEach(() => {
   disk = new Map();
   failWrite = false;
+  lsData.clear();
 });
 
 describe('campaign save identity', () => {
@@ -354,6 +365,41 @@ describe('complete portable backups', () => {
     expect(bundle.saves[0].id).toBe('good');
     expect(bundle.skipped).toEqual(['broken']);
     expect(resumeSave(bundle.saves[0].file).sim.hash()).toBe(resumeSave(good).sim.hash());
+  });
+
+  it('bundle v4 carries achievements/codex/preferences records to a fresh device', async () => {
+    lsData.set('thornvael.achievements.v1', '{"wins":3}');
+    lsData.set('thornvael_codex_v1', '["uniq-a"]');
+    lsData.set('thornvael.sound', 'false');
+    lsData.set('thornvael.activeChar', 'char-1');
+    lsData.set('other.app.key', 'keep-out');
+    await putSave('A', slot(progressed()));
+
+    const result = await exportAllSaves();
+    expect(JSON.parse(result!.text).thornvaelBundle).toBe(4);
+    const bundle = decodeBundle(result!.text)!;
+    expect(bundle.storage).toEqual({
+      'thornvael.achievements.v1': '{"wins":3}',
+      'thornvael_codex_v1': '["uniq-a"]',
+      'thornvael.sound': 'false',
+    });
+    expect(bundle.activeCharacterId).toBe('char-1');
+
+    disk.clear();
+    lsData.clear();
+    await importSaveText(result!.text);
+    expect(lsData.get('thornvael.achievements.v1')).toBe('{"wins":3}');
+    expect(lsData.get('thornvael_codex_v1')).toBe('["uniq-a"]');
+    expect(lsData.get('thornvael.sound')).toBe('false');
+    expect(lsData.get('thornvael.activeChar')).toBe('char-1');
+    expect(lsData.has('other.app.key')).toBe(false);
+  });
+
+  it('rejects storage payloads with foreign keys or non-string values', () => {
+    const wrap = (storage: unknown): string => JSON.stringify({ thornvaelBundle: 4, saves: [], campaign: null, storage });
+    expect(() => decodeBundle(wrap({ 'evil.key': 'x' }))).toThrow(/damaged/);
+    expect(() => decodeBundle(wrap({ 'thornvael.sound': 5 }))).toThrow(/damaged/);
+    expect(decodeBundle(wrap({ 'thornvael.sound': 'true' }))?.storage).toEqual({ 'thornvael.sound': 'true' });
   });
 
   it('rejects unsupported and damaged bundle envelopes explicitly', () => {

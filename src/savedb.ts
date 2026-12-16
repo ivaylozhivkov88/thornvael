@@ -1,7 +1,7 @@
 import type { Campaign } from './campaign';
 import { RECORD_KEY, type CampaignRecord } from './flow';
 import { campaignForSave, campaignSnapshot, decodeSave, migrateSave, type SaveFile } from './save';
-import { decodeBundle, encodeBundle, type CharactersStorePayload } from './savebundle';
+import { decodeBundle, encodeBundle, isStorageKey, type CharactersStorePayload } from './savebundle';
 
 /** Save slots in IndexedDB. One store, keyed by slot id; `auto` is the autosave. Values are save envelopes as they are. */
 const DB = 'thornvael';
@@ -130,8 +130,9 @@ export async function exportAllSaves(): Promise<ExportAllResult | null> {
           }
         }
         const activeId = typeof localStorage !== 'undefined' ? localStorage.getItem('thornvael.activeChar') : null;
-        if (!entries.length && !campaign && !characters && !skipped.length) resolve(null);
-        else resolve({ text: encodeBundle(entries, campaign, characters, activeId, skipped), skipped });
+        const storage = collectStorageRecords();
+        if (!entries.length && !campaign && !characters && !skipped.length && !Object.keys(storage).length) resolve(null);
+        else resolve({ text: encodeBundle(entries, campaign, characters, activeId, skipped, storage), skipped });
       } catch (e) {
         reject(e);
       }
@@ -139,6 +140,24 @@ export async function exportAllSaves(): Promise<ExportAllResult | null> {
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
+}
+
+/**
+ * Thornvael's own localStorage records (achievements, codex, preferences — E2), for the
+ * all-saves bundle. The active-character pointer travels as its own field, not here.
+ */
+function collectStorageRecords(): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (typeof localStorage === 'undefined') return out;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !isStorageKey(k) || k === 'thornvael.activeChar') continue;
+      const v = localStorage.getItem(k);
+      if (v !== null) out[k] = v;
+    }
+  } catch { /* storage denied: export what we have */ }
+  return out;
 }
 
 /** Validate the whole file first, then import slots + campaign + characters atomically. Never reuse source keys. */
@@ -158,7 +177,14 @@ export async function importSaveText(text: string): Promise<void> {
     if (characters) store.put(characters, 'characters');
     tx.oncomplete = () => {
       // Only after the transaction committed: an aborted import must not move the active
-      // character pointer while the slots stay untouched (audit risk 8).
+      // character pointer while the slots stay untouched (audit risk 8). Bundle v4
+      // localStorage records go first so the explicit activeCharacterId field wins.
+      if (bundle?.storage && typeof localStorage !== 'undefined') {
+        for (const [k, v] of Object.entries(bundle.storage)) {
+          if (!isStorageKey(k)) continue;
+          try { localStorage.setItem(k, v); } catch { /* one full/blocked key must not sink the import */ }
+        }
+      }
       if (bundle?.activeCharacterId && typeof localStorage !== 'undefined') {
         try { localStorage.setItem('thornvael.activeChar', bundle.activeCharacterId); } catch { /* storage denied */ }
       }
