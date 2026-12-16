@@ -2,15 +2,16 @@
 
 Обновява се след всяка завършена задача и на всеки 2 часа. Времената са Europe/Sofia.
 
-## 2026-12-16 10:05 Sofia
+## 2026-12-16 10:11 Sofia
 
-- **Текуща задача:** T-034 (Акт III) — парчета 1–8 готови; T-035 (Акт IV + лабиринт) — парчета 1–5 готови (чака build + Playwright smoke след 12:00); **T-042 (wiki свързване) — парчета 1–7 ГОТОВИ** (лек пиков прозорец; паркирани за T-036/T-037/арт: трудности 99 Hell, spell rank 5 tier gates, 48 skill икони); след 12:00: smoke на Акт IV → T-036 → T-037 → T-038 → T-039 → дългата опашка.
-- **Свършено от последния отчет (10:02):**
-  - **T-042 парче 7** (`docs/T-042-WIKI-AUDIT.md`, `tests/t042-gated-texts.test.ts`): `tools/build-wiki-data.mjs` — 4 нови glossary бележки с `gate: { a: 4 }`: `cycle-motivation` („Why the March Repeats“), `balance-philosophy` („Every Gain Costs Something“), `the-ledger` („THE LEDGER“), `labyrinth-cycle` („The Labyrinth & Difficulty Cycle“ — край=начало, отключване поред, 99 на Hell, собствена памет/записи/игра). `wiki:data`: **2388 записа** (беше 2384), 20 файла, 0 placeholders.
-- **Commit-и:** следващият: T-042 парче 7; предишни: `53161fcb` (T-042 парче 6), `e74573a2` (парче 5), `e533c6ed` (парче 4), `a9a1adba` (парче 3), `44b2afa5` (парче 2).
-- **Проверка (T-042 парче 7):** `npx vitest run tests/t042-gated-texts.test.ts tests/wiki-data.test.ts tests/wiki-spoilers.test.ts` 16 passed; `npm run typecheck` 0; `biome lint` 0 грешки; пълен vitest в CI (`--maxWorkers=1`).
-- **CI/Deploy:** `a9a1adba` CI success; `e74573a2` CI in_progress / Deploy cancelled; `53161fcb` CI `49749340095` pending / Deploy `49749340309` in_progress (изместен от новия push); новият комит — CI/Deploy в ход.
+- **Текуща задача:** T-034 (Акт III) — парчета 1–8 готови; T-035 (Акт IV + лабиринт) — парчета 1–5 готови (чака build + Playwright smoke след 12:00); T-042 (wiki свързване) — парчета 1–7 готови (остатък паркиран за T-036/T-037/арт); **T-036 (Skills система) — одит и план готови**, изпълнение след 12:00; после T-037 → T-038 → T-039 → дългата опашка.
+- **Свършено от последния отчет (10:05):**
+  - **T-042 парче 7** (`2a3d9c39`): 4 gated glossary бележки (`gate: {a:4}`) — мотивация/баланс/THE LEDGER/лабиринт; `wiki:data` 2388 записа; `tests/t042-gated-texts.test.ts` 2 passed; targeted vitest 16 passed.
+  - **T-036 одит/план** (`docs/T-036-SKILLS-PLAN.md`, лек прозорец): установено, че в `src/skills/trees.ts` Archer и Necromancer имат само по 5 възела (само първи клон), докато Warrior е 15, Mage 16; `canAllocateSkill` няма level gate по tier; `skill-trees.json` има 96 записа (4 класа × 3 дървета × 8); wiki `skills.json` 96 записа с fallback икона (48 skill икони — арт, чака „да“). План на 8 парчета в документа (пълни дървета, level gate 1/6/12/18/24, spell rank max 5, healing/аури/Warlord/pasivni, respec, имунитет само шампиони, UI бъг, баланс).
+- **Commit-и:** следващият: T-036 план + STATUS; предишни: `2a3d9c39` (T-042 парче 7), `53161fcb` (парче 6), `e74573a2` (парче 5), `e533c6ed` (парче 4), `a9a1adba` (парче 3).
+- **Проверка:** планът е документация (без код); последните кодови парчета са с targeted vitest/typecheck/biome както е писано в доковете; пълният vitest е в CI (`--maxWorkers=1`).
+- **CI/Deploy:** `2a3d9c39` CI `49749661461` in_progress / Deploy `49749661517` in_progress при пускането на този док (изместен от новия push); `53161fcb` CI/Deploy cancelled; `e74573a2` CI in_progress / Deploy cancelled; `a9a1adba` CI success.
 - **MUSE-CORRECTIONS:** последни секции 07:34 и 08:14; нова няма. Compaction `"50%"` не се пипа.
 - **Токени (10:04 Sofia, pill `at=1797408252013`):** период **33.9881%** (3 024 939 557 / 8.9B), седмица **19.6890%** (403 033 809 / 2.047B), днес (16.12) **46.7450%** от 267M = 124 809 066; 5-чов прозорец — невидим. Дневна цел ~316 млн.; следващ контрол при ~150–155 млн.
-- **Блокажи:** T-050 код P1–P8, T-008 и нов арт чакат „да“ от Ивайло; „странични 17“ (Акт II) и „странични 14“ (Акт III) чакат списък; „Акт IV карта с бележки от кръга“ — без спецификация; T-042 остатък (трудности 99 Hell, spell rank 5 tier gates, 48 skill икони) чака T-036/T-037 и арт решение; T-012 е на Muse.
-- **Точна точка за продължаване:** main @ комит T-042 парче 7; 08:00–12:00 пиков прозорец — до 12:00 само лека работа/подготовка (план за T-036/T-037 четене); след 12:00: build + Playwright smoke на Акт IV (m39 избор Malrik, m45/m46 финален recap, 0 page/console грешки) → отчет → T-036 (Skills система) на парчета → T-037 → T-038 → T-039 → дългата опашка.
+- **Блокажи:** T-050 код P1–P8, T-008 и нов арт чакат „да“ от Ивайло; „странични 17“ (Акт II) и „странични 14“ (Акт III) чакат списък; „Акт IV карта с бележки от кръга“ — без спецификация; T-042 остатък (99 Hell, spell rank 5 tier gates, 48 skill икони) чака T-036/T-037 и арт решение; T-012 е на Muse.
+- **Точна точка за продължаване:** main @ комит T-036 план; 08:00–12:00 пиков прозорец — до 12:00 само лека работа; след 12:00: build + Playwright smoke на Акт IV (m39 избор Malrik, m45/m46 финален recap, 0 page/console грешки) → отчет → T-036 парче 1 (пълни дървета Archer/Necromancer в `src/skills/trees.ts`) → T-036 парчета 2+ → T-037 → T-038 → T-039 → дългата опашка.
