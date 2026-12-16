@@ -1,4 +1,4 @@
-import { ATTR_NAMES, CLS_BOTH, CLS_MAGE, CLS_WARRIOR, Ik, PART_NAMES, SLOT_NAMES, setItems, type ItemDef } from './items';
+import { ATTR_NAMES, CLS_ARCHER, CLS_BOTH, CLS_MAGE, CLS_NECRO, CLS_WARRIOR, Ik, PART_NAMES, SLOT_NAMES, setItems, type ItemDef } from './items';
 import { ALL_SET_ITEMS } from './sets';
 import { UNIQUE_ARTIFACTS } from './affixes';
 import { MAX_SPELLS, SPELLS, St, Tk, setSpells, type SpellDef } from './spelldata';
@@ -58,7 +58,7 @@ const STATUSES = Object.keys(St).map((k) => k.toLowerCase());
 const KINDS = Object.keys(Ik).map((k) => k.toLowerCase());
 const SLOTS = SLOT_NAMES.map((s) => s.toLowerCase());
 const ATTRS = ATTR_NAMES.map((s) => s.toLowerCase());
-const CLASSES: Record<string, number> = { warrior: CLS_WARRIOR, mage: CLS_MAGE, both: CLS_BOTH };
+const CLASSES: Record<string, number> = { warrior: CLS_WARRIOR, mage: CLS_MAGE, both: CLS_BOTH, any: CLS_BOTH, archer: CLS_ARCHER, necromancer: CLS_NECRO };
 
 function listOf(file: unknown, key: string): Raw[] {
   const f = file as Raw | null;

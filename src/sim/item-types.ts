@@ -23,6 +23,16 @@ export const ATTR_NAMES = ['Body', 'Agility', 'Mind', 'Spirit'] as const;
 export const CLS_WARRIOR = 1;
 export const CLS_MAGE = 2;
 export const CLS_BOTH = 3;
+export const CLS_ARCHER = 4;
+export const CLS_NECRO = 8;
+
+/**
+ * Class mask a hero of class `cls` (0 warrior, 1 mage, 2 archer, 3 necromancer) can wear/drop:
+ * their own bit plus their kit bit (archer inherits warrior gear, necromancer mage gear).
+ * This is the one wearable rule for items — loot pools and the equip blocker must agree,
+ * or archer/necromancer uniques drop for heroes who can never equip them (LOOT-AUDIT P1-2).
+ */
+export const wearMaskForCls = (cls: number): number => (1 << cls) | (1 << kitCls(cls));
 
 export interface ItemDef {
   name: string;

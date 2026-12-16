@@ -4,7 +4,9 @@ import {
   evaluateQualityHierarchy,
   type MonsterRank,
 } from '../src/sim/hero';
-import { getItemDef, LOOT_RULES, rollLoot } from '../src/sim/items';
+import { ALL_UNIQUE_ARTIFACTS } from '../src/sim/affixes';
+import { Ik, CLS_ARCHER, CLS_NECRO, wearMaskForCls } from '../src/sim/item-types';
+import { ITEMS, getItemDef, LOOT_RULES, rollLoot } from '../src/sim/items';
 import { Rng } from '../src/sim/rng';
 
 interface ZoneAuditSpec {
@@ -99,5 +101,51 @@ describe('Loot Tables Integrity & 100k Drop Audit', () => {
 
     // Later acts yield higher gold/hour than Act 1
     expect(goldPerHourByZone[3]).toBeGreaterThan(goldPerHourByZone[0]);
+  });
+});
+
+describe('Q7: four-class wearable masks for unique/set loot pools', () => {
+  const CLASSES = [0, 1, 2, 3] as const; // warrior, mage, archer, necromancer
+
+  it('wearMaskForCls gives each class its own bit plus its kit bit', () => {
+    expect(wearMaskForCls(0)).toBe(0b0001);
+    expect(wearMaskForCls(1)).toBe(0b0010);
+    expect(wearMaskForCls(2)).toBe(0b0101); // archer bit + warrior kit
+    expect(wearMaskForCls(3)).toBe(0b1010); // necromancer bit + mage kit
+  });
+
+  it('every unique is wearable by at least one class, and archer/necro uniques exist', () => {
+    for (const def of ALL_UNIQUE_ARTIFACTS) {
+      expect(CLASSES.some((c) => (def.cls & wearMaskForCls(c)) !== 0), def.name).toBe(true);
+    }
+    expect(ALL_UNIQUE_ARTIFACTS.some((d) => d.cls === CLS_ARCHER)).toBe(true);
+    expect(ALL_UNIQUE_ARTIFACTS.some((d) => d.cls === CLS_NECRO)).toBe(true);
+  });
+
+  it('a forced unique roll never yields a unique the rolling class cannot wear', () => {
+    const baseFor = (slot: number, tier: number): number =>
+      ITEMS.findIndex((d) => d.kind === Ik.Gear && d.slot === slot && d.tier === tier);
+    const alwaysZero = (): number => 0; // every quality roll succeeds, first pool entry picked
+    for (const cls of CLASSES) {
+      for (const target of ALL_UNIQUE_ARTIFACTS.filter((d) => (d.cls & wearMaskForCls(cls)) !== 0).slice(0, 6)) {
+        const baseId = baseFor(target.slot, target.tier);
+        if (baseId < 0) continue;
+        const drop = evaluateQualityHierarchy(baseId, target.tier, 'boss', 0, alwaysZero, 1, cls);
+        if (drop.quality === 'unique' && drop.itemDef) {
+          expect(drop.itemDef.cls & wearMaskForCls(cls), `${target.name} for cls ${cls}`).not.toBe(0);
+        }
+      }
+    }
+    // Class-specific uniques must not leak into other classes' first picks.
+    for (const [onlyCls, bit] of [[2, CLS_ARCHER], [3, CLS_NECRO]] as const) {
+      const target = ALL_UNIQUE_ARTIFACTS.find((d) => d.cls === bit)!;
+      const baseId = baseFor(target.slot, target.tier);
+      expect(baseId).toBeGreaterThanOrEqual(0);
+      const foreign = evaluateQualityHierarchy(baseId, target.tier, 'boss', 0, alwaysZero, 1, onlyCls === 2 ? 0 : 1);
+      if (foreign.quality === 'unique') expect(foreign.itemDef?.name).not.toBe(target.name);
+      const own = evaluateQualityHierarchy(baseId, target.tier, 'boss', 0, alwaysZero, 1, onlyCls);
+      expect(own.quality).toBe('unique');
+      expect(own.itemDef!.cls & wearMaskForCls(onlyCls)).not.toBe(0);
+    }
   });
 });

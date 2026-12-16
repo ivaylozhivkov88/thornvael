@@ -20,10 +20,9 @@ import { getDifficultyCalibration } from "./balance";
 import {
   ATTR_NAMES,
   BUILTIN_GEMS,
-  CLS_MAGE,
-  CLS_WARRIOR,
   Cls,
   kitCls,
+  wearMaskForCls,
   Ik,
   LOOT_RULES,
   PART_COUNT,
@@ -176,7 +175,7 @@ export function learnSpell(h: HeroState, sid: number): void {
 /** Class mask of a spell: 0 for any hero, else bit 1<<cls (0 warrior, 1 mage, 2 archer, 3 necromancer). */
 export function spellForHero(h: HeroState, sid: number): boolean {
   const m = SPELLS[sid]?.cls ?? 0;
-  return m === 0 || (m & ((1 << h.cls) | (1 << kitCls(h.cls)))) !== 0;
+  return m === 0 || (m & wearMaskForCls(h.cls)) !== 0;
 }
 
 export function spellRankOf(h: HeroState | null, sid: number): number {
@@ -790,11 +789,7 @@ export function blocker(h: HeroState, item: number): number {
   const d = getItemDef(item);
   if (!d) return Why.None;
   if (d.unidentified) return Why.Unidentified;
-  if (
-    d.kind === Ik.Gear &&
-    (d.cls & (kitCls(h.cls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR)) === 0
-  )
-    return Why.Class;
+  if (d.kind === Ik.Gear && (d.cls & wearMaskForCls(h.cls)) === 0) return Why.Class;
   if (d.needv > 0 && totals(h)[d.need] < d.needv) return Why.Need;
   if (d.kind === Ik.Learn && heroKnowsSpell(h, d.spell)) return Why.Known;
   if (d.kind === Ik.Learn && !spellForHero(h, d.spell)) return Why.Class;
@@ -1872,8 +1867,9 @@ export function evaluateQualityHierarchy(
   if (!baseItem || baseItem.kind !== Ik.Gear) {
     return { quality: "normal", itemId: baseItemId, itemDef: baseItem };
   }
-  // Only uniques/sets the hero's kit can actually wear can drop.
-  const kitMask = heroCls === undefined ? undefined : kitCls(heroCls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR;
+  // Only uniques/sets the hero's class can actually wear can drop (4-class mask, Q7):
+  // archer/necromancer uniques no longer collapse into the warrior/mage pools.
+  const kitMask = heroCls === undefined ? undefined : wearMaskForCls(heroCls);
   const wearable = (def: ItemDef): boolean => kitMask === undefined || (def.cls & kitMask) !== 0;
 
   const cal = getDifficultyCalibration(diff);
@@ -2182,7 +2178,7 @@ export function dropLoot(sim: Sim, t: number): void {
       drop.quality !== "unique" &&
       drop.quality !== "set"
     ) {
-      const kitMask = kitCls(sim.hero.cls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR;
+      const kitMask = wearMaskForCls(sim.hero.cls);
       const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter((a) => a.tier >= 4 && (a.cls & kitMask) !== 0);
       if (highTierUniques.length > 0) {
         const u = highTierUniques[lootRng.int(highTierUniques.length)];

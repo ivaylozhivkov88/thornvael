@@ -3,7 +3,7 @@ import uniques1 from '../../public/data/content/uniques.json' with { type: 'json
 import uniques2 from '../../public/data/content/uniques-2.json' with { type: 'json' };
 import uniques3 from '../../public/data/content/uniques-3.json' with { type: 'json' };
 import uniquesAct1Chronicle from '../../public/data/content/uniques-act1-chronicle.json' with { type: 'json' };
-import { ATTR_NAMES, CLS_BOTH, CLS_MAGE, CLS_WARRIOR, Ik, type ItemDef, PART_NAMES, Slot, SLOT_NAMES } from './item-types';
+import { ATTR_NAMES, CLS_ARCHER, CLS_BOTH, CLS_MAGE, CLS_NECRO, CLS_WARRIOR, Ik, type ItemDef, PART_NAMES, Slot, SLOT_NAMES } from './item-types';
 
 /**
  * Procedural Magic Affixes for Thornvael.
@@ -592,7 +592,9 @@ const BASE_ITEMS_BY_NAME = new Map<string, RawJsonItemEntry>(
 function mapClsMask(cls?: string): number {
   const c = (cls ?? 'both').toLowerCase();
   if (c === 'warrior') return CLS_WARRIOR;
-  if (c === 'mage' || c === 'necromancer') return CLS_MAGE;
+  if (c === 'mage') return CLS_MAGE;
+  if (c === 'archer') return CLS_ARCHER;
+  if (c === 'necromancer') return CLS_NECRO;
   return CLS_BOTH;
 }
 
