@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
 import { createHero } from '../src/sim/hero';
-import type { Snapshot } from '../src/sim/sim';
+import { FP, type Snapshot } from '../src/sim/sim';
 
 function start(seed = 7) {
   const g = createMission(loadDoc(BUILT_IN.market), seed);
@@ -10,6 +10,61 @@ function start(seed = 7) {
   for (let t = 0; t < 30; t++) g.sim.step(g.ai.commands(g.sim));
   return g;
 }
+
+describe('E1: repath across a sealed region routes to the nearest reachable tile', () => {
+  it('a goal sealed after dispatch still gets a successful repath (repaths counter moves)', () => {
+    const g = start();
+    const sim = g.sim;
+    const { w, h } = sim.map;
+    // Open-ground tile whose four neighbours can be sealed around it.
+    let goal: [number, number] | null = null;
+    outer: for (let y = 2; y < h - 2; y++) {
+      for (let x = 2; x < w - 2; x++) {
+        if (sim.map.blocked[y * w + x]) continue;
+        const free = (dx: number, dy: number): boolean => !sim.map.blocked[(y + dy) * w + x + dx];
+        if (free(1, 0) && free(-1, 0) && free(0, 1) && free(0, -1) && free(2, 0) && free(-2, 0) && free(0, 2) && free(0, -2)) {
+          goal = [x, y];
+          break outer;
+        }
+      }
+    }
+    expect(goal).not.toBeNull();
+    const [gx, gy] = goal!;
+    const heroId = sim.hero!.id;
+    const u = [...Array(sim.count).keys()].find((i) => i !== heroId && sim.team[i] !== 0 && sim.cb.hp[i] > 0)!;
+    // Start the unit well away (cannot arrive within a tick) and dispatch into the open pocket.
+    let startTile: [number, number] | null = null;
+    outer2: for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        if (sim.map.blocked[y * w + x]) continue;
+        const d = Math.max(Math.abs(x - gx), Math.abs(y - gy));
+        if (d >= 6 && d <= 9) {
+          startTile = [x, y];
+          break outer2;
+        }
+      }
+    }
+    expect(startTile).not.toBeNull();
+    // Seal the pocket first: its region now differs from the unit's.
+    sim.place(u, startTile![0], startTile![1]);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) sim.map.blocked[(gy + dy) * w + gx + dx] = 1;
+    sim.refreshRegions();
+    expect(sim.regionAt(gx, gy)).not.toBe(sim.regionAt(startTile![0], startTile![1]));
+    expect(sim.regionAt(gx, gy)).toBeGreaterThanOrEqual(0);
+    // Aim the unit at the sealed goal and ask for a repath (the stuck-handler's call):
+    // old behaviour finished instantly on region mismatch (repaths stayed 0);
+    // E1 routes to the nearest reachable tile in the unit's region instead.
+    sim.tx[u] = Math.round((gx + 0.5) * FP);
+    sim.ty[u] = Math.round((gy + 0.5) * FP);
+    sim.moving[u] = 1;
+    const internal = sim as unknown as { budget: number; repath(i: number): boolean };
+    internal.budget = 3;
+    expect(internal.repath(u)).toBe(true);
+    expect(sim.repaths[u]).toBe(1);
+    expect(sim.pathId[u]).toBeGreaterThanOrEqual(0);
+    expect(sim.moving[u]).toBe(1);
+  });
+});
 
 describe('Q8: stuck grace counter and FIFO repath queue survive snapshot/restore', () => {
   it('grace and queue round-trip exactly (hash preserved)', () => {

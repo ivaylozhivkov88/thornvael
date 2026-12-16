@@ -1193,8 +1193,8 @@ export class Sim {
     if (this.budget <= 0 || this.repaths[i] >= 4) return false;
     const stx = Math.floor(this.x[i] / FP);
     const sty = Math.floor(this.y[i] / FP);
-    const gtx = Math.floor(this.tx[i] / FP);
-    const gty = Math.floor(this.ty[i] / FP);
+    let gtx = Math.floor(this.tx[i] / FP);
+    let gty = Math.floor(this.ty[i] / FP);
     const { w, h } = this.map;
     if (stx < 0 || sty < 0 || stx >= w || sty >= h || gtx < 0 || gty < 0 || gtx >= w || gty >= h) {
       this.finish(i);
@@ -1202,9 +1202,21 @@ export class Sim {
     }
     const sr = this.region[sty * w + stx];
     const gr = this.region[gty * w + gtx];
-    if (sr < 0 || sr !== gr) {
+    if (sr < 0) {
       this.finish(i);
       return false;
+    }
+    if (sr !== gr) {
+      // Goal sealed in another region (closed door, smashed prop resealed the route):
+      // path to the nearest reachable tile in the unit's own region instead of quitting
+      // on the spot (E1) — only a goal with no reachable tile nearby still finishes.
+      const nearIdx = this.nearestTile(gtx, gty, (idx) => this.region[idx] === sr, null);
+      if (nearIdx < 0) {
+        this.finish(i);
+        return false;
+      }
+      gtx = nearIdx % w;
+      gty = Math.floor(nearIdx / w);
     }
     this.budget--;
     this.repaths[i]++;
