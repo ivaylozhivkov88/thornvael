@@ -16,9 +16,13 @@
 
 ## Парчета за T-036 (след 12:00, извън пиковите прозорци)
 
-1. **Archer/Necromancer пълни дървета** в `src/skills/trees.ts`: по 15 възела (3 клона × 5: Marksmanship/Trapper/Windrunner;
-   Ossuary/Plaguecraft/Threshold), със същите tier/requires/synergies конвенции като Warrior/Mage; тест за брой,
-   валидни requires, уникални id-та, maxRank ≤ 5.
+1. **Archer/Necromancer пълни дървета** в `src/skills/trees.ts`: сега те имат по 5 възела, верижно през 3-те клона
+   (archer: `arc_mrk_1` T1, `arc_mrk_2` T2, `arc_trp_1` T3, `arc_wnd_1` T4, `arc_mrk_3` T5; necro: `nec_oss_1` T1,
+   `nec_oss_2` T2, `nec_plg_1` T3, `nec_thr_1` T4, `nec_thr_2` T5). Warrior има 15 възела по схемата на клоните
+   (Berserker 6: T1,T1,T2,T3,T4,T5; Guardian 5: T1,T1,T2,T3,T4; Warlord 4: T1–T4), Mage 16. Целта е Archer и
+   Necromancer да станат по 15 възела (по 5 на клон: Marksmanship/Trapper/Windrunner; Ossuary/Plaguecraft/Threshold),
+   със същите tier/requires/synergies конвенции, като съществуващите 5 id-та се запазват; тест за брой (15+15),
+   валидни requires, уникални id-та, maxRank ≤ 5, всички 3 клона покрити.
 2. **Level gate 1/6/12/18/24** по tier в `canAllocateSkill` (T1→1, T2→6, T3→12, T4→18, T5→24) + тест.
 3. **Spell rank max 5 / споделени точки / tier gates** — еднакъв модел за класовите магии (archer/necromancer spells-new
    и common school spells), проверка на `max_rank` в `skill-trees.json`.
