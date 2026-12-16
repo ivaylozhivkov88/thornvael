@@ -318,6 +318,7 @@ export const S = {
       'Fallen bodies stay raisable 90 s, foes deal 20% less damage, you start with 50% more gold.',
       'The base rules: bodies stay raisable 60 s.',
       'Bodies stay raisable only 30 s, foes hunt your weakest armour, area spells can hurt friends, mercenaries cost 25% more.',
+      'Foes have 120% more health and deal 120% more damage, champions are immune to elemental damage, unique drops are far more common.',
     ],
     start: 'Start',
     mapTitle: 'The Road',
