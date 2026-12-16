@@ -55,3 +55,36 @@
 - `npx vitest run tests/spell-rank.test.ts` — 4 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки.
 - Пълен `npx vitest run` — виж `docs/DEEPSEEK-STATUS.md`.
+
+## Парче 4a — Healing общо слабо; всички останали магии по клас (16.12 11:35)
+
+- `public/data/spells.json`: поле `cls` на 32-те common магии — `common (0)` само `Healing` (7) и `Healing Rain` (8);
+  nerf: Healing min 30/max 45 → **20/28**; Healing Rain 14/22 → **12/18**.
+  Warrior (1, 13 общо): +Rock Throw, Stone Curse, Stone Skin, Quake, Blessing, Iron Skin.
+  Mage (2, 21): +Fire Bolt, Fireball, Flame Burst, Ignite, Frost Bolt, Ice Storm, Chain Frost, Lightning, Chain Lightning,
+  Meditation, Meteor, Inferno, Blizzard, Thunderstorm, Time Warp.
+  Archer (4, 7): +Haste, Gale, Wind Ward, Poison Cloud. Necromancer (8, 7): +Weaken, Resurrect, Corpse Burst, Acid Rain, Mana Burn.
+- `src/wiki/data/spells.json` — регенерирано с `npm run wiki:data` (staleness guard).
+- Нов `tests/t036-class-spell-rosters.test.ts` (4 теста: common само 2-те heal-а; слаби числа; всеки нон-хейл в точно 1 клас;
+  `spellForHero` по клас — archer наследява warrior kit, necro наследява mage kit).
+
+### Проверка (парче 4a)
+
+- `npx vitest run tests/t036-class-spell-rosters.test.ts tests/class-skills.test.ts tests/phase4-5-regressions.test.ts tests/hero.test.ts tests/spell-skill-audit.test.ts tests/sim-phase-a.test.ts tests/ford-playability.test.ts` — 62 passed (7 файла).
+- `npm run typecheck` 0; `biome` 0.
+
+## Парче 4b — пасивни скилове реално вързани в sim (16.12 12:02)
+
+- `src/skills/types.ts`: `passiveBase` (еднократен бонус при ≥1 ранг); `src/skills/engine.ts` `computePassiveBonuses` добавя базата;
+  `src/skills/trees.ts` `mag_shd_5` Shade Pact `passiveBase: { killMana: 4 }` (4 + 3/ранг).
+- `src/sim/hero.ts`: `Derived` + `derive` носят `blockPct`, `chillDurPct`, `killMana`, `cheatDeathHpPct`.
+- `src/sim/combat.ts`: `heroBlocks` добавя `blockPct` към шанса за блок (таван 95, иска щит);
+  `strike` — при летален удар срещу героя `cheatDeathHpPct > 0` и `skillCd['cheat-death'] <= 0` → оцелява на
+  `15% + cheatDeathHpPct` HP, слага CD 3600 tick-а; `die` — при убийство от героя възстановява `killMana` мана (emit 10).
+- `src/sim/spells.ts`: `addStatus` — `St.Slow` върху враг се удължава с геройския `chillDurPct` (`ticks * (100+chill)/100`).
+- Нов `tests/t036-passive-wiring.test.ts` (2 теста: `computePassiveBonuses` за 4-те бонуса; `derive()` ги връща).
+
+### Проверка (парче 4b)
+
+- `npx vitest run tests/t036-passive-wiring.test.ts tests/loot-skills.test.ts tests/t036-class-spell-rosters.test.ts tests/t036-skill-trees.test.ts tests/t036-skill-level-gate.test.ts` — 20 passed.
+- `npm run typecheck` 0; `biome` 0; пълен `vitest` — виж `docs/DEEPSEEK-STATUS.md`.
