@@ -581,6 +581,7 @@ interface RawJsonUniqueEntry {
   /** Alternate content schema (uniques-2/3) with named stat buckets. */
   readonly stats?: Readonly<Record<string, number | undefined>>;
   readonly lore?: string;
+  readonly drop_from?: string;
 }
 
 const SLOTS_LOWER = SLOT_NAMES.map((s) => s.toLowerCase());
@@ -795,6 +796,8 @@ function buildUniqueFromJson(u: RawJsonUniqueEntry): ItemDef {
     ...(fcr > 0 ? { fcr } : {}),
     rarity: 'unique',
     ...(u.lore ? { lore: u.lore } : {}),
+    ...(u.act ? { act: u.act } : {}),
+    ...(u.drop_from ? { dropFrom: u.drop_from } : {}),
   };
 }
 

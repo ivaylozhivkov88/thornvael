@@ -815,6 +815,16 @@ export function rollLoot(rnd: (n: number) => number, lo: number, hi: number): nu
  * 40% per normal kill, so a bag appeared every 2.5 foes and buried the rare rolls. Rare ranks are
  * unaffected here — their drops are guaranteed picks in `dropLoot` and carry a quality floor.
  */
+/**
+ * Tier range for a common foe's loot after the act-progression floor (Q7): the monster's
+ * own tier (assigned by the map, rising with the act) lifts the rule's floor so high-tier
+ * zones stop raining tier-1 trash. Never above the rule's ceiling.
+ */
+export function lootTierRange(rule: readonly [number, number, number], monsterTier: number): readonly [number, number] {
+  const lo = Math.min(rule[2], Math.max(rule[1], monsterTier - 1));
+  return [lo, rule[2]];
+}
+
 export const LOOT_RULES: readonly (readonly [number, number, number])[] = [
   [15, 1, 2], // Warrior
   [26, 1, 3], // Archer

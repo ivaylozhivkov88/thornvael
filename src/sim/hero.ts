@@ -25,6 +25,7 @@ import {
   wearMaskForCls,
   Ik,
   LOOT_RULES,
+  lootTierRange,
   PART_COUNT,
   SIGIL_NAMES,
   SLOT_COUNT,
@@ -1862,6 +1863,7 @@ export function evaluateQualityHierarchy(
   rnd: (n: number) => number,
   diff?: number | string,
   heroCls?: number,
+  monsterFamily?: string,
 ): LootDropResult {
   const baseItem = getItemDef(baseItemId);
   if (!baseItem || baseItem.kind !== Ik.Gear) {
@@ -1890,21 +1892,33 @@ export function evaluateQualityHierarchy(
   );
   const chanceUnique = calculateQualityChance(divUnique, effMFUnique);
   if (rollQualitySuccess(chanceUnique, rnd)) {
-    // Pick from unified ALL_UNIQUE_ARTIFACTS matching slot/tier if available
-    const uniquePool = ALL_UNIQUE_ARTIFACTS.filter(wearable);
+    // Pick from unified ALL_UNIQUE_ARTIFACTS matching slot/tier if available.
+    // Act gate (Q7): a unique cannot drop ahead of its content act — monsterTier is the
+    // map-assigned tier that already encodes act progression, so gate on def.act <= it.
+    // Target farm (Q7): uniques whose drop_from is this monster's family are picked
+    // first when one matches slot+tier, so farming the named foe actually helps.
+    const uniquePool = ALL_UNIQUE_ARTIFACTS.filter(
+      (a) => wearable(a) && (a.act === undefined || a.act <= monsterTier),
+    );
     const exactMatches = uniquePool.filter(
       (a) => a.slot === baseItem.slot && a.tier === baseItem.tier,
     );
+    const targeted = monsterFamily
+      ? exactMatches.filter((a) => a.dropFrom === monsterFamily)
+      : [];
     let slotMatches =
-      exactMatches.length > 0
-        ? exactMatches
-        : uniquePool.filter((a) => a.slot === baseItem.slot);
+      targeted.length > 0
+        ? targeted
+        : exactMatches.length > 0
+          ? exactMatches
+          : uniquePool.filter((a) => a.slot === baseItem.slot);
     if (
+      targeted.length === 0 &&
       exactMatches.length > 0 &&
       !exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))
     ) {
       const fallbackBuiltin = UNIQUE_ARTIFACTS.find(
-        (a) => a.slot === baseItem.slot,
+        (a) => a.slot === baseItem.slot && (a.act === undefined || a.act <= monsterTier),
       );
       if (fallbackBuiltin) slotMatches = [fallbackBuiltin, ...exactMatches];
     }
@@ -2107,8 +2121,8 @@ export function dropLoot(sim: Sim, t: number): void {
     }
   } else {
     const rule = LOOT_RULES[sim.cb.kind[t]];
-    lo = rule ? rule[1] : 1;
-    hi = rule ? rule[2] : 1;
+    // Act-progression floor (Q7): high-tier zones stop dropping tier-1 trash.
+    [lo, hi] = rule ? lootTierRange(rule, monsterTier) : [1, 1];
   }
 
   const cb = sim.cb;
@@ -2170,6 +2184,7 @@ export function dropLoot(sim: Sim, t: number): void {
       (n) => lootRng.int(n),
       diff,
       sim.hero.cls,
+      fam,
     );
 
     if (
@@ -2179,7 +2194,9 @@ export function dropLoot(sim: Sim, t: number): void {
       drop.quality !== "set"
     ) {
       const kitMask = wearMaskForCls(sim.hero.cls);
-      const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter((a) => a.tier >= 4 && (a.cls & kitMask) !== 0);
+      const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter(
+        (a) => a.tier >= 4 && (a.cls & kitMask) !== 0 && (a.act === undefined || a.act <= monsterTier),
+      );
       if (highTierUniques.length > 0) {
         const u = highTierUniques[lootRng.int(highTierUniques.length)];
         const regId = itemId(u.name);

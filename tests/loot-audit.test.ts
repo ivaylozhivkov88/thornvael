@@ -6,7 +6,7 @@ import {
 } from '../src/sim/hero';
 import { ALL_UNIQUE_ARTIFACTS } from '../src/sim/affixes';
 import { Ik, CLS_ARCHER, CLS_NECRO, wearMaskForCls } from '../src/sim/item-types';
-import { ITEMS, getItemDef, LOOT_RULES, rollLoot } from '../src/sim/items';
+import { ITEMS, getItemDef, LOOT_RULES, lootTierRange, rollLoot } from '../src/sim/items';
 import { Rng } from '../src/sim/rng';
 
 interface ZoneAuditSpec {
@@ -147,5 +147,76 @@ describe('Q7: four-class wearable masks for unique/set loot pools', () => {
       expect(own.quality).toBe('unique');
       expect(own.itemDef!.cls & wearMaskForCls(onlyCls)).not.toBe(0);
     }
+  });
+});
+
+describe('Q7: drop_from preference, act gate, and common-loot tier floor', () => {
+  const alwaysZero = (): number => 0;
+  const baseFor = (slot: number, tier: number): number =>
+    ITEMS.findIndex((d) => d.kind === Ik.Gear && d.slot === slot && d.tier === tier);
+  const wearableFor = (cls: number) => (d: (typeof ALL_UNIQUE_ARTIFACTS)[number]): boolean =>
+    (d.cls & wearMaskForCls(cls)) !== 0;
+
+  it('lootTierRange lifts the floor with monster tier but never above the rule ceiling', () => {
+    expect(lootTierRange([15, 1, 2], 1)).toEqual([1, 2]);
+    expect(lootTierRange([15, 1, 2], 2)).toEqual([1, 2]);
+    expect(lootTierRange([15, 1, 2], 5)).toEqual([2, 2]);
+    expect(lootTierRange([26, 2, 4], 5)).toEqual([4, 4]);
+    expect(lootTierRange([64, 3, 5], 1)).toEqual([3, 5]);
+    expect(lootTierRange([26, 1, 3], 4)).toEqual([3, 3]);
+  });
+
+  it('farming the named family wins the unique pick over other same slot+tier uniques', () => {
+    // Find a slot+tier group (warrior-wearable) whose first targeted unique is not first in group.
+    let fam = '';
+    let slot = -1;
+    let tier = -1;
+    for (const def of ALL_UNIQUE_ARTIFACTS) {
+      if (!def.dropFrom || def.dropFrom === 'quest' || def.dropFrom === 'chest') continue;
+      const group = ALL_UNIQUE_ARTIFACTS.filter(
+        (a) => a.slot === def.slot && a.tier === def.tier && wearableFor(0)(a) && (a.act === undefined || a.act <= def.tier),
+      );
+      const firstTargeted = group.find((a) => a.dropFrom === def.dropFrom);
+      if (group.length > 1 && firstTargeted && group[0].dropFrom !== def.dropFrom) {
+        fam = def.dropFrom;
+        slot = def.slot;
+        tier = def.tier;
+        break;
+      }
+    }
+    expect(fam).not.toBe('');
+    const baseId = baseFor(slot, tier);
+    expect(baseId).toBeGreaterThanOrEqual(0);
+    const farmed = evaluateQualityHierarchy(baseId, tier, 'boss', 0, alwaysZero, 1, 0, fam);
+    expect(farmed.quality).toBe('unique');
+    expect(farmed.itemDef!.dropFrom).toBe(fam);
+    // Without the family, the same forced roll picks the group's first entry instead.
+    const unfocused = evaluateQualityHierarchy(baseId, tier, 'boss', 0, alwaysZero, 1, 0);
+    if (unfocused.quality === 'unique') expect(unfocused.itemDef!.dropFrom).not.toBe(fam);
+  });
+
+  it('a unique never drops ahead of its content act (gated by monster tier)', () => {
+    // Slot+tier group containing both an act<=1 and an act>=4 warrior-wearable unique.
+    let slot = -1;
+    let tier = -1;
+    for (const def of ALL_UNIQUE_ARTIFACTS) {
+      if ((def.act ?? 0) < 4 || !wearableFor(0)(def)) continue;
+      const lowAct = ALL_UNIQUE_ARTIFACTS.some(
+        (a) => a.slot === def.slot && a.tier === def.tier && wearableFor(0)(a) && (a.act === undefined || a.act <= 1),
+      );
+      if (lowAct) {
+        slot = def.slot;
+        tier = def.tier;
+        break;
+      }
+    }
+    expect(slot).toBeGreaterThanOrEqual(0);
+    const baseId = baseFor(slot, tier);
+    const early = evaluateQualityHierarchy(baseId, 1, 'boss', 0, alwaysZero, 1, 0);
+    if (early.quality === 'unique') {
+      expect(early.itemDef!.act === undefined || early.itemDef!.act! <= 1).toBe(true);
+    }
+    const late = evaluateQualityHierarchy(baseId, 5, 'boss', 0, alwaysZero, 1, 0);
+    expect(late.quality).toBe('unique');
   });
 });

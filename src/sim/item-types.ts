@@ -82,6 +82,10 @@ export interface ItemDef {
   lore?: string;
   /** Quest item: never sold, never dropped (zone objectives carry it). */
   keep?: boolean;
+  /** Content act (1–4) for JSON uniques; the loot pool gates on it via monster tier (Q7). */
+  act?: number;
+  /** Monster family this unique preferentially drops from (content `drop_from`, Q7). */
+  dropFrom?: string;
 }
 
 export type GemType = 'ruby' | 'sapphire' | 'topaz' | 'emerald' | 'skull';
