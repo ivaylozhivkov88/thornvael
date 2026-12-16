@@ -1238,11 +1238,17 @@ export function makeQuest(sim: Sim, town: number, type: number): Quest | null {
       const hi = forge ? Math.max(baseHi, Math.min(5, baseHi + forge)) : baseHi;
       const pool: number[] = [];
       ITEMS.forEach((d, id) => {
-        if (d.kind !== Ik.Learn && d.tier >= lo && d.tier <= hi) pool.push(id);
+        // Economy audit: unlimited draughts are always on the shelf, so fetching one would
+        // pay priceOf+30 for an item buyable at priceOf — an infinite buy→hand-in loop.
+        // Cheap items are excluded too: with a sell-price-based reward below, only items
+        // priced at 100+ keep the +30 premium below the buy→fetch loss.
+        if (d.kind !== Ik.Learn && d.tier >= lo && d.tier <= hi && !isUnlimited(id) && priceOf(id) >= 100) pool.push(id);
       });
       if (!pool.length) return null;
       q.a = pool[sim.rng.int(pool.length)];
-      q.reward = Math.min(250, Math.max(40, priceOf(q.a) + 30));
+      // Reward is the sell price plus a fixed premium, never above the buy price: handing
+      // in a shop-bought item always loses gold, handing in loot pays slightly over selling.
+      q.reward = Math.min(250, sellPrice(q.a) + 30);
       break;
     }
     case QuestType.Wealth:
@@ -1251,7 +1257,10 @@ export function makeQuest(sim: Sim, town: number, type: number): Quest | null {
       break;
     case QuestType.Gather:
       q.a = 2 + sim.rng.int(3);
-      q.reward = 20 * q.a;
+      // 10/item stays below the cheapest buy→resell cycle (buy draught 30, sell back 15,
+      // reward 10 = 25 recovered per 30 spent), so bought packs can no longer farm gold;
+      // the reward is a bonus on top of keeping/selling looted items.
+      q.reward = 10 * q.a;
       break;
     case QuestType.Practice: {
       const open = [0, 1, 2].filter((s) => sim.hero!.skill[s] < SKILL_MAX);

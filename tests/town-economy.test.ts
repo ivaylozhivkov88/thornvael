@@ -8,12 +8,15 @@ import { ALL_SET_ITEMS } from '../src/sim/sets';
 import { FP, Sim } from '../src/sim/sim';
 import {
   MAX_SHOP_REFRESHES,
+  QuestType,
   Role,
   SHELF,
   gambleCost,
   isSetPiece,
   isUniqueItem,
+  isUnlimited,
   itemRarity,
+  makeQuest,
   priceOf,
   rollStock,
   sellPrice,
@@ -349,6 +352,35 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
     expect(rares).toBeGreaterThan(50);   // ~10%
     // Unique and sets are rare but reachable
     expect(sets + uniques).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('tavern quest gold cannot be farmed from the shop shelf', () => {
+  it('Fetch never asks for an unlimited draught and always pays below the buy price', () => {
+    const { sim } = game(42, 0, 1);
+    for (let k = 0; k < 60; k++) {
+      const q = makeQuest(sim, 0, QuestType.Fetch);
+      expect(q).not.toBeNull();
+      expect(isUnlimited(q!.a)).toBe(false);
+      expect(priceOf(q!.a)).toBeGreaterThanOrEqual(100);
+      // Buy at priceOf, hand in for reward: must lose gold. Loot handed in pays sell + premium.
+      expect(q!.reward).toBeLessThan(priceOf(q!.a));
+      expect(q!.reward).toBeLessThanOrEqual(sellPrice(q!.a) + 30);
+      expect(q!.reward).toBeLessThanOrEqual(250);
+    }
+  });
+
+  it('Gather pays 10 per item, below the buy-cheapest-draught-and-resell cycle', () => {
+    const { sim } = game(43, 0, 1);
+    // Cheapest unlimited shelf item (the draughts) is the best case for a buy→gather→resell cycle.
+    const draught = ITEMS.findIndex((d, id) => isUnlimited(id) && priceOf(id) === Math.min(...ITEMS.map((x, i) => (isUnlimited(i) ? priceOf(i) : Infinity))));
+    expect(draught).toBeGreaterThanOrEqual(0);
+    for (let k = 0; k < 30; k++) {
+      const q = makeQuest(sim, 0, QuestType.Gather)!;
+      expect(q.reward).toBe(10 * q.a);
+      // Buy a draughts, get the reward, resell them: total recovery < cost.
+      expect(q.reward + sellPrice(draught) * q.a).toBeLessThan(priceOf(draught) * q.a);
+    }
   });
 });
 
