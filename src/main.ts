@@ -930,6 +930,7 @@ function notePing(sx: number, sy: number): void {
 
 function queue(cmd: Command): void {
   pending.push(cmd);
+  if (cmd.type === "move") triggerTutorial("order_issued");
   if (userPause && !pausedToast) {
     pausedToast = true;
     toast(S.queued);
@@ -969,6 +970,7 @@ function execute(kind: ArmKind, sx: number, sy: number): boolean {
       break;
     }
     case "spell":
+      triggerTutorial("spell_cast");
       return castAt(armedSpell, sx, sy, PICK);
     case "pickup":
       if (nearestLoot(sim, Math.round(x * FP), Math.round(y * FP), 2 * FP) < 0)
@@ -2221,6 +2223,7 @@ function togglePause(): void {
   userPause = !userPause;
   pausedToast = false;
   $("btn-pause").classList.toggle("on", userPause);
+  if (userPause) triggerTutorial("pause_toggled");
 }
 function cycleSpeed(): void {
   speedIdx = (speedIdx + 1) % SPEEDS.length;
@@ -3587,7 +3590,9 @@ function autosave(): void {
     return;
   lastAutosave = sim.tick;
   if (telemetry.enabled) telemetry.event("save", { detail: "autosave" });
-  void saveUi.autosave();
+  void saveUi.autosave().then((ok) => {
+    if (ok) triggerTutorial("tutorial_complete");
+  });
 }
 setInterval(() => {
   if (!hidden && !userPause && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND)
@@ -3807,6 +3812,7 @@ function groupKey(n: number, how: "set" | "add" | "recall"): void {
   else groups.add(n, selected);
   refreshGroupButtons();
   toast(how === "set" ? S.groupSet : S.groupAdded);
+  triggerTutorial("group_assigned");
 }
 for (let n = 1; n <= GROUP_COUNT; n++) {
   const b = document.createElement("button");
@@ -4235,12 +4241,14 @@ function updateBossRuntime(): void {
   bossRuntimePhase = phaseIdx;
 }
 
+let prevSelectedSize = 0;
 function updateStats(): void {
   for (const id of [...selected]) if (!alive(id)) selected.delete(id);
   if (sim.hero && alive(0) && selected.size === 0) {
     selected.add(0);
   }
-  if (selected.size >= 1) triggerTutorial("selection_count");
+  if (prevSelectedSize > 0 && selected.size >= 1) triggerTutorial("selection_count");
+  prevSelectedSize = selected.size;
   refreshGroupButtons();
   if (combatMode) {
     const heroMana =
@@ -4248,6 +4256,8 @@ function updateStats(): void {
         ? `  ${S.hp} ${sim.cb.hp[0]}/${sim.cb.hpMax[0]}  ${S.mana} ${sim.cb.mana[0]}/${sim.cb.manaMax[0]}`
         : "";
     const aliveFoes = sim.cb.alive[1] ?? 0;
+    if (aliveFoes > 0) triggerTutorial("first_contact");
+    if (sim.cb.hp[0] > 0 && sim.cb.hp[0] * 2 < (sim.cb.hpMax[0] ?? 1)) triggerTutorial("low_hp");
     if (aliveFoes < lastFoes && !isTownNode) {
       achKills(lastFoes - aliveFoes);
       triggerTutorial("enemy_killed");
@@ -6276,9 +6286,13 @@ function updateLabelsAndHint(now: number): void {
   }
 }
 
+let prevTownInsideTut = false;
 function frame(): void {
   const now = performance.now();
   updateLabelsAndHint(now);
+  const insideTut = sim.town.inside >= 0;
+  if (insideTut && !prevTownInsideTut) triggerTutorial("town_entered");
+  prevTownInsideTut = insideTut;
   if (telemetry.enabled) {
     emitHeroDamage(heroDamage.flush(now));
     const inside = sim.town.inside >= 0;
