@@ -57,6 +57,7 @@ for (let dy = -VISION_MAX; dy <= VISION_MAX; dy++) {
 }
 const STUCK_REPATH = 25; // ticks of no progress before a unit asks for a new path
 const STUCK_GIVE_UP = 200; // 8 seconds of no progress after all repaths
+const STUCK_GRACE_MAX = 2; // chokepoint grace cycles (own counter, Q8) before giving up there
 const PATHS_PER_TICK = 3; // time-slice: at most this many A* searches during unit steering
 const PATHS_PER_ORDER = 6; // extra individual searches a single order may start
 
@@ -106,6 +107,8 @@ export interface Snapshot {
   wp: Int32Array;
   stuck: Uint16Array;
   repaths: Uint8Array;
+  grace?: Uint8Array; // chokepoint grace cycles used (own counter since Q8; absent in old saves)
+  repathQueue?: number[]; // units waiting for a repath they could not get this tick (Q8 FIFO)
   dir: Uint8Array;
   visible: Uint8Array;
   explored: Uint8Array;
@@ -183,6 +186,11 @@ export class Sim {
   wp: Int32Array;
   stuck: Uint16Array;
   repaths: Uint8Array;
+  /** Chokepoint grace cycles spent per unit (Q8: separate from repaths, snapshotted). */
+  grace: Uint8Array;
+  /** FIFO of units waiting for a repath when the per-tick A* budget ran out (Q8). */
+  repathQueue: number[] = [];
+  private queuedRepath: Uint8Array;
   dir: Uint8Array;
   visible: Uint8Array;
   explored: Uint8Array;
@@ -311,6 +319,8 @@ export class Sim {
     this.wp = new Int32Array(n);
     this.stuck = new Uint16Array(n);
     this.repaths = new Uint8Array(n);
+    this.grace = new Uint8Array(n);
+    this.queuedRepath = new Uint8Array(n);
     this.dir = new Uint8Array(n);
     this.visible = new Uint8Array(map.w * map.h);
     this.explored = new Uint8Array(map.w * map.h);
@@ -483,6 +493,8 @@ export class Sim {
     this.moving[i] = 1;
     this.stuck[i] = 0;
     this.repaths[i] = 0;
+    this.grace[i] = 0;
+    this.queuedRepath[i] = 0;
     this.wp[i] = 0;
     if (!lineClear(this.map, this.x[i], this.y[i], gx, gy) && this.budget > 0) {
       this.budget--;
@@ -517,6 +529,13 @@ export class Sim {
     // Script commands are not logged: a replay runs the same script and produces them again.
     if (this.script) for (const cmd of this.script.run(this)) this.dispatch(cmd);
     if (this.dispatchBudget < 3) this.budget = Math.max(0, this.budget - (3 - this.dispatchBudget));
+    // Queued repaths get first claim on this tick's leftover A* budget, FIFO (Q8):
+    // a stuck unit that had to wait keeps its place instead of racing the give-up clock.
+    while (this.repathQueue.length > 0 && this.budget > 0) {
+      const qi = this.repathQueue.shift()!;
+      this.queuedRepath[qi] = 0;
+      if (this.moving[qi] && this.pathId[qi] >= 0 && this.repaths[qi] < 4 && this.repath(qi)) this.stuck[qi] = 0;
+    }
     this.ox.set(this.x);
     this.oy.set(this.y);
     this.ensureUnitMasses();
@@ -1097,6 +1116,8 @@ export class Sim {
       this.cb.tgt[id] = -1;
       this.stuck[id] = 0;
       this.repaths[id] = 0;
+      this.grace[id] = 0;
+      this.queuedRepath[id] = 0;
       this.wp[id] = 0;
       let pid = sharedId;
       if (id !== lead && own > 0 && this.dispatchBudget > 0 && !lineClear(map, this.x[id], this.y[id], shared[0], shared[1])) {
@@ -1134,6 +1155,8 @@ export class Sim {
   private finish(i: number): void {
     this.moving[i] = 0;
     this.stuck[i] = 0;
+    this.grace[i] = 0;
+    this.queuedRepath[i] = 0;
     this.release(i);
   }
 
@@ -1204,20 +1227,30 @@ export class Sim {
     const moved = (this.x[i] - this.ox[i]) ** 2 + (this.y[i] - this.oy[i]) ** 2;
     if (moved >= 36) {
       this.stuck[i] = Math.max(0, this.stuck[i] - 2);
+      this.grace[i] = 0;
       return;
     }
     const s = ++this.stuck[i];
     const near = (this.x[i] - this.tx[i]) ** 2 + (this.y[i] - this.ty[i]) ** 2 <= 2 * FP * 2 * FP;
     if (near && s >= 12) this.finish(i);
-    else if (s >= STUCK_REPATH && this.pathId[i] >= 0 && this.repaths[i] < 4 && this.budget > 0) {
-      this.repath(i);
-      this.stuck[i] = 0;
-    } else if (s >= STUCK_GIVE_UP) {
-      // Never give up while occupying a narrow bottleneck or chokepoint
-      // Capped grace (repaths 4..8, no new state) so a truly blocked chokepoint still finishes.
-      if (this.repaths[i] < 8 && isChokepoint(this.map, this.x[i] >> 8, this.y[i] >> 8)) {
+    else if (s >= STUCK_REPATH && this.pathId[i] >= 0 && this.repaths[i] < 4) {
+      if (this.budget > 0) {
+        this.repath(i);
         this.stuck[i] = 0;
-        this.repaths[i] = Math.max(4, this.repaths[i] + 1);
+      } else if (!this.queuedRepath[i]) {
+        // Budget spent by other units this tick: take a FIFO place (Q8) instead of
+        // racing the give-up clock with no path attempt at all.
+        this.queuedRepath[i] = 1;
+        this.repathQueue.push(i);
+        this.stuck[i] = 0;
+      }
+    } else if (s >= STUCK_GIVE_UP && !this.queuedRepath[i]) {
+      // Never give up while occupying a narrow bottleneck or chokepoint — capped grace
+      // in its own counter (Q8; up to STUCK_GRACE_MAX extra give-up cycles) so a truly
+      // blocked chokepoint still finishes, without forging repath counts.
+      if (this.grace[i] < STUCK_GRACE_MAX && isChokepoint(this.map, this.x[i] >> 8, this.y[i] >> 8)) {
+        this.grace[i]++;
+        this.stuck[i] = 0;
       } else {
         this.finish(i);
       }
@@ -1284,6 +1317,7 @@ export class Sim {
       mix(this.wp[i]);
       mix(this.stuck[i]);
       mix(this.repaths[i]);
+      mix(this.grace[i]);
       mix(this.dir[i]);
     }
     for (let t = 0; t < this.explored.length; t++) if (this.explored[t]) mix(t);
@@ -1301,6 +1335,8 @@ export class Sim {
         for (let k = 0; k < rec.pts.length; k++) mix(rec.pts[k]);
       }
     }
+    mix(this.repathQueue.length);
+    for (const qi of this.repathQueue) mix(qi + 1);
     mix(this.nextInstanceId);
     if (this.instances.size > 0) {
       const iids = [...this.instances.keys()].sort((a, b) => a - b);
@@ -1359,6 +1395,8 @@ export class Sim {
       wp: this.wp.slice(),
       stuck: this.stuck.slice(),
       repaths: this.repaths.slice(),
+      grace: this.grace.slice(),
+      ...(this.repathQueue.length ? { repathQueue: [...this.repathQueue] } : {}),
       dir: this.dir.slice(),
       visible: this.visible.slice(),
       explored: this.explored.slice(),
@@ -1406,6 +1444,11 @@ export class Sim {
     this.wp = s.wp.slice();
     this.stuck = s.stuck.slice();
     this.repaths = s.repaths.slice();
+    // Older saves have no grace/queue: zeros and an empty queue, as before Q8.
+    this.grace = s.grace ? s.grace.slice() : new Uint8Array(this.count);
+    this.repathQueue = s.repathQueue ? [...s.repathQueue] : [];
+    this.queuedRepath = new Uint8Array(this.count);
+    for (const qi of this.repathQueue) if (qi >= 0 && qi < this.count) this.queuedRepath[qi] = 1;
     this.dir = s.dir.slice();
     this.visible = s.visible.slice();
     this.explored = s.explored.slice();
