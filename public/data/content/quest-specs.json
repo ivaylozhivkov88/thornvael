@@ -7,8 +7,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "sand-raider",
-      "count": 10
+      "family": "gloom-stag",
+      "count": 6
      }
     },
     {
@@ -27,8 +27,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "witch-doctor",
-      "count": 5
+      "family": "cinderling",
+      "count": 6
      }
     }
    ],
@@ -41,8 +41,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "maggot-swarm",
-      "count": 12
+      "family": "glasswing",
+      "count": 5
      }
     }
    ],
@@ -55,8 +55,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "dune-lurker",
-      "count": 8
+      "family": "salt-crab",
+      "count": 6
      }
     }
    ],
@@ -69,8 +69,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "greater-mummy",
-      "count": 4
+      "family": "glasswing",
+      "count": 5
      }
     }
    ],
@@ -131,7 +131,7 @@
      "type": "kill_family",
      "args": {
       "family": "frost-bell",
-      "count": 5
+      "count": 3
      }
     }
    ],
@@ -159,7 +159,7 @@
      "type": "kill_family",
      "args": {
       "family": "night-orchard",
-      "count": 6
+      "count": 2
      }
     }
    ],
@@ -186,8 +186,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "basalt-brute",
-      "count": 6
+      "family": "doom-knight",
+      "count": 5
      }
     },
     {
@@ -207,7 +207,7 @@
      "type": "kill_family",
      "args": {
       "family": "anvilmaw-smith",
-      "count": 4
+      "count": 2
      }
     }
    ],
@@ -262,8 +262,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "doom-knight",
-      "count": 5
+      "family": "vesperion",
+      "count": 1
      }
     },
     {
@@ -282,8 +282,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "dune-scarab",
-      "count": 10
+      "family": "gloom-stag",
+      "count": 6
      }
     }
    ],
@@ -296,7 +296,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "dune-beast",
+      "family": "glasswing",
       "count": 6
      }
     }
@@ -310,8 +310,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "claw-viper",
-      "count": 8
+      "family": "gloom-stag",
+      "count": 6
      }
     }
    ],
@@ -324,8 +324,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "storm-kite",
-      "count": 8
+      "family": "glasswing",
+      "count": 5
      }
     }
    ],
@@ -338,8 +338,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "fetish-blowdart",
-      "count": 10
+      "family": "glasswing",
+      "count": 6
      }
     }
    ],
@@ -352,8 +352,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "pale-burrower",
-      "count": 8
+      "family": "salt-crab",
+      "count": 5
      }
     }
    ],
@@ -366,7 +366,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "fallen-shaman",
+      "family": "gloom-stag",
       "count": 6
      }
     }
@@ -394,8 +394,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "ash-weaver",
-      "count": 6
+      "family": "cinderling",
+      "count": 8
      }
     }
    ],
@@ -408,8 +408,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "wendigo-bruiser",
-      "count": 4
+      "family": "sand-raider",
+      "count": 10
      }
     }
    ],
@@ -464,7 +464,7 @@
     {
      "type": "kill_any",
      "args": {
-      "count": 20
+      "count": 9
      }
     }
    ],
@@ -519,8 +519,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "rift-moth",
-      "count": 8
+      "family": "silt-colossus",
+      "count": 3
      }
     }
    ],
@@ -645,8 +645,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "dune-beast",
-      "count": 8
+      "family": "gloom-stag",
+      "count": 5
      }
     }
    ],
@@ -659,8 +659,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "sand-raider",
-      "count": 10
+      "family": "gloom-stag",
+      "count": 6
      }
     }
    ],
@@ -673,8 +673,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "dune-lurker",
-      "count": 10
+      "family": "glasswing",
+      "count": 6
      }
     }
    ],
@@ -687,8 +687,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "storm-kite",
-      "count": 8
+      "family": "salt-crab",
+      "count": 6
      }
     }
    ],
@@ -701,8 +701,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "dune-scarab",
-      "count": 12
+      "family": "cinderling",
+      "count": 6
      }
     }
    ],
@@ -715,8 +715,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "maggot-swarm",
-      "count": 12
+      "family": "glasswing",
+      "count": 5
      }
     }
    ],
@@ -729,8 +729,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "claw-viper",
-      "count": 8
+      "family": "gloom-stag",
+      "count": 6
      }
     }
    ],
@@ -743,7 +743,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "witch-doctor",
+      "family": "cinderling",
       "count": 6
      }
     }
@@ -757,8 +757,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "pale-burrower",
-      "count": 8
+      "family": "salt-crab",
+      "count": 5
      }
     }
    ],
@@ -771,8 +771,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "sand-raider",
-      "count": 10
+      "family": "gloom-stag",
+      "count": 6
      }
     }
    ],
@@ -1225,8 +1225,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "redglass-drake",
-      "count": 6
+      "family": "crowned-maw",
+      "count": 3
      }
     }
    ],
@@ -1239,8 +1239,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "stormtree",
-      "count": 5
+      "family": "silt-colossus",
+      "count": 3
      }
     }
    ],
@@ -1253,8 +1253,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "basalt-brute",
-      "count": 6
+      "family": "hollow-knight",
+      "count": 5
      }
     }
    ],
@@ -1267,8 +1267,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "rift-moth",
-      "count": 10
+      "family": "redglass-drake",
+      "count": 4
      }
     }
    ],
@@ -1281,8 +1281,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "anvilmaw-smith",
-      "count": 5
+      "family": "hollow-knight",
+      "count": 6
      }
     }
    ],
@@ -1295,8 +1295,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "doom-knight",
-      "count": 5
+      "family": "silt-colossus",
+      "count": 3
      }
     }
    ],
@@ -1309,7 +1309,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "cinderhorn",
+      "family": "hollow-knight",
       "count": 6
      }
     }
@@ -1323,8 +1323,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "ash-weaver",
-      "count": 8
+      "family": "night-orchard",
+      "count": 3
      }
     }
    ],
@@ -1337,8 +1337,8 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "silt-colossus",
-      "count": 5
+      "family": "hollow-knight",
+      "count": 3
      }
     }
    ],
@@ -1351,7 +1351,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "hollow-king",
+      "family": "frost-bell",
       "count": 4
      }
     },
@@ -1371,7 +1371,7 @@
     {
      "type": "kill_family",
      "args": {
-      "family": "cinderhorn",
+      "family": "redglass-drake",
       "count": 6
      }
     },

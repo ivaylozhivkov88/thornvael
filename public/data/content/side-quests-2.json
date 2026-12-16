@@ -613,10 +613,10 @@
     "town": "town-oakhaven",
     "giver": "npc-sera-healer",
     "title": "Fumarole Glass",
-    "briefing": "Where the Cinder Wards boiled the cliffside groundwater, the heat fused beach sand into thin sheets of sterile volcanic glass—ideal for lancing boils and suturing deep shrapnel wounds without rust fever. Chief Healer Sera needs four unshattered panes from the cooling vents, now prowled by Cinder-Hounds. Slay the hounds nesting among the fumaroles.",
+    "briefing": "Where the Cinder Wards boiled the cliffside groundwater, the heat fused beach sand into thin sheets of sterile volcanic glass—ideal for lancing boils and suturing deep shrapnel wounds without rust fever. Chief Healer Sera needs four unshattered panes from the cooling vents, now prowled by Cinderlings. Slay the cinderlings nesting among the fumaroles.",
     "objective": {
       "type": "kill",
-      "target": "cinder-hound",
+      "target": "cinderling",
       "count": 8
     },
     "reward": {
@@ -636,7 +636,7 @@
     "briefing": "When Sundered Ranks fell, a signal-corporal bolted down the sea-cliffs with the iron-bound cipher tables used by coastal watchtowers. If those tables reach Admiral Kael's fleet, every lighthouse beacon between Oakhaven and the straits becomes an enemy guidepost. Track the deserter's trail and eliminate the Coastal Privateers escorting him.",
     "objective": {
       "type": "kill",
-      "target": "coastal-privateer",
+      "target": "sand-raider",
       "count": 10
     },
     "reward": {
@@ -713,10 +713,10 @@
     "town": "town-oakhaven",
     "giver": "npc-pip-mudlark",
     "title": "The Baron's Cellar Keys",
-    "briefing": "Baron Vane's tax-bailiffs locked forty barrels of salted herring and twelve crates of crossbow strings inside his flooded sea-cellar before fleeing the keep. Tide-Ghouls drawn to the brine have nested behind the iron grate. Clear the ghouls out of the lower vault so Oakhaven's dockworkers can haul out the provisions.",
+    "briefing": "Baron Vane's tax-bailiffs locked forty barrels of salted herring and twelve crates of crossbow strings inside his flooded sea-cellar before fleeing the keep. Hollow Knights drawn to the brine have nested behind the iron grate. Clear the undead out of the lower vault so Oakhaven's dockworkers can haul out the provisions.",
     "objective": {
       "type": "kill",
-      "target": "tide-ghoul",
+      "target": "hollow-knight",
       "count": 9
     },
     "reward": {
@@ -793,10 +793,10 @@
     "town": "town-ironcamp",
     "giver": "npc-elias-penitent",
     "title": "Ashveil Cleft-Wardens",
-    "briefing": "When Arch-Mage Malrik fell in Ashveil Gorge, three of his bound Shadow Constructs remained anchored to obsidian monoliths in the side clefts, attacking every dispatch rider carrying wounded back to Ironcamp. Brother Elias knows the counter-sigils to unbind them cleanly. Destroy the three Shadow Constructs haunting the gorge.",
+    "briefing": "When Arch-Mage Malrik fell in Ashveil Gorge, three of his bound Silt Colossi remained anchored to obsidian monoliths in the side clefts, attacking every dispatch rider carrying wounded back to Ironcamp. Brother Elias knows the counter-sigils to unbind them cleanly. Destroy the three Silt Colossi haunting the gorge.",
     "objective": {
       "type": "kill",
-      "target": "shadow-construct",
+      "target": "silt-colossus",
       "count": 3
     },
     "reward": {

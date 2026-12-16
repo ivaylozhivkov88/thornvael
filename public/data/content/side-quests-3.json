@@ -1370,7 +1370,7 @@
     "reward": {
       "xp": 970,
       "gold": 560,
-      "item": "item-surgeon-satchel"
+      "item": "uniq-sera-bone-saw"
     },
     "accept_line": "We're tearing up altar-cloths to bind stump-wounds; bring clean linen before fever sets in.",
     "complete_line": "Dry, sealed bales—you just bought thirty wounded marines another week of life."
@@ -1456,7 +1456,7 @@
     "reward": {
       "xp": 1340,
       "gold": 765,
-      "item": "item-warden-signet"
+      "item": "uniq-granary-tithe-seal"
     },
     "accept_line": "Every traitor opening sea-gates for Kael's privateers has a signature inside that box.",
     "complete_line": "Half the harbor guild is named here—we'll have the gallows busy before dawn."
@@ -1559,7 +1559,7 @@
     "reward": {
       "xp": 2000,
       "gold": 1150,
-      "item": "item-ashveil-codex"
+      "item": "uniq-malrik-unforgiven-tome"
     },
     "accept_line": "Unbound portal-lexicons left open in caldera wind can tear new rifts behind our camp.",
     "complete_line": "Clasps locked and warded—Elias will seal these inside lead caskets tonight."
@@ -1645,7 +1645,7 @@
     "reward": {
       "xp": 2600,
       "gold": 1500,
-      "item": "item-first-watch-relic"
+      "item": "uniq-first-watch-archon"
     },
     "accept_line": "Let the seals hear the old oaths one final time before we force the threshold doors.",
     "complete_line": "The ash holds steady on the obsidian—whatever awaits behind those doors knows we are here."
