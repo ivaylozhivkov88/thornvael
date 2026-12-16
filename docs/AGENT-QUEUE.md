@@ -17,8 +17,8 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Статус | Източник / бележки |
 |---|---|---|---|---|
-| Q1 | Визии (T-039): V-05 мъгла/лъчи, V-01 трева с RB-08, V-04 зима кръгове, S-03 светът помни, винетка/сенки, вода навсякъде | DeepSeek | TODO | TASKS.md:244 (T-039) |
-| Q2 | doll-new: обработка и интеграция на staging слоевете в `public/townart/doll-new/` (169 файла не са в играта) | DeepSeek | TODO | ART-AUDIT секция 6; без T-050 код без „да“ от Ивайло |
+| Q1 | Визии: doll-new runtime, базови модели, екипировка на куклата, черни петна по терена, нови спрайтове, скрийншоти, CI/Deploy | DeepSeek | IN PROGRESS DeepSeek 2026-12-16 13:21 Sofia | TASKS.md:244 (T-039) |
+| Q2 | Downloads арт: 9 униката + налични сет части иконки 128x128, 3 портрета, 3 обекта, вграждане | DeepSeek | IN PROGRESS DeepSeek 2026-12-16 13:21 Sofia | ART-AUDIT секция 6; без T-050 код без „да“ от Ивайло |
 | Q3 | Опашка T-012 нататък по реда на TASKS.md (започва с T-012 Инвентаризация на `.planning/`) | DeepSeek | TODO | TASKS.md:171 (T-012); claim по една задача |
 | Q4 | Economy: сверка quest награди/цени/upkeep срещу код по актове, инфлация и безкрайно забогатяване | Ember | TODO | DEEPSEEK-LONG-QUEUE Фаза 4 (магазини/икономика); одити SAVE/LOOT |
 | Q5 | Save поправки: checksum в плика; autosave ротация; campaign повреда да не сваля sim-а; устойчив Export-All | Ember | TODO | docs/SAVE-AUDIT.md рискове 1–4, препоръки 1–5 |
