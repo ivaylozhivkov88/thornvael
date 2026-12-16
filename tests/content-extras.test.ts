@@ -23,4 +23,12 @@ describe('Supplementary Content Packs (A9)', () => {
       }
     }
   });
+
+  it('skill-data carries no needs_mechanic promises (Q6: 24 of 32 values had no handler anywhere)', () => {
+    // Mechanics that exist are expressed through the numeric/status fields the spell
+    // engine reads (status/dur/radius/count); needs_mechanic was a label nothing consumed.
+    const data = JSON.parse(readFileSync(resolve(CONTENT_DIR, 'skill-data.json'), 'utf8')) as Array<Record<string, unknown>>;
+    expect(data.length).toBe(40);
+    for (const e of data) expect(e).not.toHaveProperty('needs_mechanic');
+  });
 });

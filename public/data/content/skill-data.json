@@ -10,8 +10,7 @@
   "min": 14,
   "max": 20,
   "status": "stone",
-  "dur": 2,
-  "needs_mechanic": "stun"
+  "dur": 2
  },
  {
   "name": "Cleave Arc",
@@ -24,8 +23,7 @@
   "min": 18,
   "max": 26,
   "radius": 2,
-  "count": 3,
-  "needs_mechanic": "cone_arc"
+  "count": 3
  },
  {
   "name": "Rampart Stance",
@@ -37,8 +35,7 @@
   "reach": 0,
   "status": "shield",
   "dur": 8,
-  "val": 18,
-  "needs_mechanic": "stance_armor_block"
+  "val": 18
  },
  {
   "name": "Hamstring Cut",
@@ -79,8 +76,7 @@
   "max": 28,
   "status": "weaken",
   "dur": 6,
-  "val": 12,
-  "needs_mechanic": "armor_shred"
+  "val": 12
  },
  {
   "name": "Vanguard Charge",
@@ -92,8 +88,7 @@
   "reach": 6,
   "min": 16,
   "max": 24,
-  "val": 1,
-  "needs_mechanic": "dash_knockback"
+  "val": 1
  },
  {
   "name": "Grit Through Pain",
@@ -105,8 +100,7 @@
   "reach": 0,
   "min": 28,
   "max": 36,
-  "heal": true,
-  "needs_mechanic": "cleanse_bleed"
+  "heal": true
  },
  {
   "name": "Whirlwind Maul",
@@ -119,8 +113,7 @@
   "min": 15,
   "max": 22,
   "radius": 2,
-  "count": 2,
-  "needs_mechanic": "multi_hit_aoe"
+  "count": 2
  },
  {
   "name": "Executioner's Blow",
@@ -132,8 +125,7 @@
   "reach": 1,
   "min": 34,
   "max": 46,
-  "val": 50,
-  "needs_mechanic": "execute_bonus"
+  "val": 50
  },
  {
   "name": "Bodkin Shot",
@@ -145,8 +137,7 @@
   "reach": 9,
   "min": 18,
   "max": 25,
-  "val": 10,
-  "needs_mechanic": "armor_pierce"
+  "val": 10
  },
  {
   "name": "Volley of Reeds",
@@ -171,8 +162,7 @@
   "radius": 2,
   "status": "slow",
   "dur": 12,
-  "val": 8,
-  "needs_mechanic": "ground_hazard_bleed"
+  "val": 8
  },
  {
   "name": "Pinning Arrow",
@@ -185,8 +175,7 @@
   "min": 14,
   "max": 19,
   "status": "stone",
-  "dur": 3,
-  "needs_mechanic": "root"
+  "dur": 3
  },
  {
   "name": "Smoke Flask",
@@ -199,8 +188,7 @@
   "radius": 2,
   "status": "shield",
   "dur": 6,
-  "val": 35,
-  "needs_mechanic": "dodge_buff"
+  "val": 35
  },
  {
   "name": "Viper-Bile Tip",
@@ -213,8 +201,7 @@
   "count": 3,
   "status": "poison",
   "dur": 4,
-  "val": 15,
-  "needs_mechanic": "ammo_coat"
+  "val": 15
  },
  {
   "name": "Hawk-Eye Focus",
@@ -226,8 +213,7 @@
   "reach": 0,
   "status": "bless",
   "dur": 8,
-  "val": 20,
-  "needs_mechanic": "crit_range_buff"
+  "val": 20
  },
  {
   "name": "Evasive Vault",
@@ -239,8 +225,7 @@
   "reach": 6,
   "min": 12,
   "max": 16,
-  "val": 4,
-  "needs_mechanic": "backstep_leap"
+  "val": 4
  },
  {
   "name": "Piercing Line",
@@ -251,8 +236,7 @@
   "cd": 45,
   "reach": 10,
   "min": 22,
-  "max": 30,
-  "needs_mechanic": "line_area"
+  "max": 30
  },
  {
   "name": "Heartseeker",
@@ -264,8 +248,7 @@
   "reach": 10,
   "min": 36,
   "max": 48,
-  "val": 30,
-  "needs_mechanic": "crit_bonus"
+  "val": 30
  },
  {
   "name": "Cinder Lance",
@@ -305,8 +288,7 @@
   "cd": 36,
   "reach": 7,
   "status": "slow",
-  "dur": 4,
-  "needs_mechanic": "silence"
+  "dur": 4
  },
  {
   "name": "Static Arc",
@@ -318,8 +300,7 @@
   "reach": 6,
   "min": 18,
   "max": 26,
-  "val": 30,
-  "needs_mechanic": "terrain_water_bonus"
+  "val": 30
  },
  {
   "name": "Mirror Ward",
@@ -331,8 +312,7 @@
   "reach": 0,
   "status": "shield",
   "dur": 7,
-  "val": 35,
-  "needs_mechanic": "reflect"
+  "val": 35
  },
  {
   "name": "Peat-Gas Blast",
@@ -344,8 +324,7 @@
   "reach": 7,
   "min": 22,
   "max": 30,
-  "radius": 2,
-  "needs_mechanic": "knockback"
+  "radius": 2
  },
  {
   "name": "Siphon Ley",
@@ -357,8 +336,7 @@
   "reach": 7,
   "min": 14,
   "max": 20,
-  "val": 20,
-  "needs_mechanic": "mana_restore"
+  "val": 20
  },
  {
   "name": "Slag Torrent",
@@ -372,8 +350,7 @@
   "max": 34,
   "status": "weaken",
   "dur": 6,
-  "val": 8,
-  "needs_mechanic": "cone_armor_shred"
+  "val": 8
  },
  {
   "name": "Aether Step",
@@ -383,8 +360,7 @@
   "cost": 16,
   "cd": 38,
   "reach": 5,
-  "radius": 2,
-  "needs_mechanic": "teleport_blind"
+  "radius": 2
  },
  {
   "name": "Vitrify",
@@ -396,8 +372,7 @@
   "reach": 8,
   "min": 38,
   "max": 50,
-  "radius": 1.5,
-  "needs_mechanic": "terrain_vitrify"
+  "radius": 1.5
  },
  {
   "name": "Raise Peat-Thrall",
@@ -410,8 +385,7 @@
   "min": 12,
   "max": 12,
   "dur": 25,
-  "val": 65,
-  "needs_mechanic": "summon"
+  "val": 65
  },
  {
   "name": "Marrow Dart",
@@ -424,8 +398,7 @@
   "min": 15,
   "max": 22,
   "heal": true,
-  "val": 8,
-  "needs_mechanic": "lifesteal"
+  "val": 8
  },
  {
   "name": "Grave Chill",
@@ -454,8 +427,7 @@
   "max": 10,
   "heal": true,
   "dur": 4,
-  "val": 10,
-  "needs_mechanic": "drain_to_minion"
+  "val": 10
  },
  {
   "name": "Bone Cage",
@@ -466,8 +438,7 @@
   "cd": 40,
   "reach": 7,
   "status": "stone",
-  "dur": 3.5,
-  "needs_mechanic": "root"
+  "dur": 3.5
  },
  {
   "name": "Putrid Miasma",
@@ -480,8 +451,7 @@
   "radius": 2,
   "status": "poison",
   "dur": 6,
-  "val": 12,
-  "needs_mechanic": "healing_reduction"
+  "val": 12
  },
  {
   "name": "Ossuary Shield",
@@ -496,8 +466,7 @@
   "count": 3,
   "status": "shield",
   "dur": 10,
-  "val": 3,
-  "needs_mechanic": "orbit_block_reflect"
+  "val": 3
  },
  {
   "name": "Soul Tithe",
@@ -509,8 +478,7 @@
   "reach": 7,
   "status": "weaken",
   "dur": 6,
-  "val": 25,
-  "needs_mechanic": "on_kill_mana_summon"
+  "val": 25
  },
  {
   "name": "Frenzied Dead",
@@ -523,8 +491,7 @@
   "radius": 6,
   "status": "haste",
   "dur": 7,
-  "val": 30,
-  "needs_mechanic": "minion_frenzy"
+  "val": 30
  },
  {
   "name": "Mass Exhumation",
@@ -536,7 +503,6 @@
   "reach": 7,
   "radius": 4,
   "count": 3,
-  "dur": 30,
-  "needs_mechanic": "summon"
+  "dur": 30
  }
 ]
