@@ -258,7 +258,7 @@ test("campaign-only Export All → fresh browser context → import UI restores 
   for await (const chunk of stream) chunks.push(Buffer.from(chunk));
   const backup = Buffer.concat(chunks);
   const bundle = JSON.parse(backup.toString("utf8"));
-  expect(bundle).toMatchObject({ thornvaelBundle: 3, saves: [], campaign: a });
+  expect(bundle).toMatchObject({ thornvaelBundle: 4, saves: [], campaign: a });
 
   const fresh = await browser.newContext({
     viewport: { width: 900, height: 450 },
