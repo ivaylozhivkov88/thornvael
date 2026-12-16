@@ -19,6 +19,7 @@ interface Choice {
 interface DlgNode {
   id: string;
   npc?: string;
+  node?: string;
   text?: string;
   choices?: Choice[];
 }
@@ -101,6 +102,35 @@ describe('Q12 slice 1: dialogue graph integrity (337 nodes)', () => {
       }
     }
     expect([...missing]).toEqual([]);
+  });
+
+  it('every node is reachable from a dialogueFor root (entry/greeting/quest_) via choices', () => {
+    const byId = new Map(DIALOGUES.map((n) => [n.id, n]));
+    const isRoot = (n: DlgNode): boolean => /^(entry|greeting|quest)_?/.test(String(n.node)) || n.node === 'greeting';
+    const seen = new Set<string>();
+    const stack = DIALOGUES.filter(isRoot).map((n) => n.id);
+    while (stack.length) {
+      const id = stack.pop() as string;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const node = byId.get(id);
+      if (!node) continue;
+      for (const c of node.choices ?? []) if (c.next && c.next !== 'end') stack.push(c.next);
+    }
+    const unreachable = DIALOGUES.filter((n) => !seen.has(n.id)).map((n) => n.id);
+    expect(unreachable).toEqual([]);
+    // The seven single-node "greeting" NPCs from TASKS (Aldric…Orla) are reachable only
+    // through pickGreetingNode's npcNodes[0] fallback — pin that they stay single-node.
+    const bareGreetings = DIALOGUES.filter((n) => n.node === 'greeting');
+    expect(bareGreetings.map((n) => n.npc).sort()).toEqual([
+      'npc-aldric-bailiff',
+      'npc-elowen-scholar',
+      'npc-orla-archivist',
+      'npc-toren-master',
+      'npc-vance-marshal',
+      'npc-veyra-marshal',
+      'npc-elda-weaponsmith',
+    ].sort());
   });
 
   it('town barks are non-empty and keyed to real campaign towns', () => {
