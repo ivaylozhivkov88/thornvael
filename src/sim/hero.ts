@@ -1849,6 +1849,8 @@ export interface LootDropResult {
   itemId: number;
   itemDef?: ItemDef;
   magicDef?: ItemDef;
+  /** True when a unique was picked outside the exact slot+tier pool (E4 telemetry). */
+  fallback?: boolean;
 }
 
 /**
@@ -1906,21 +1908,26 @@ export function evaluateQualityHierarchy(
     const targeted = monsterFamily
       ? exactMatches.filter((a) => a.dropFrom === monsterFamily)
       : [];
-    let slotMatches =
-      targeted.length > 0
-        ? targeted
-        : exactMatches.length > 0
-          ? exactMatches
-          : uniquePool.filter((a) => a.slot === baseItem.slot);
-    if (
-      targeted.length === 0 &&
-      exactMatches.length > 0 &&
-      !exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))
-    ) {
-      const fallbackBuiltin = UNIQUE_ARTIFACTS.find(
-        (a) => a.slot === baseItem.slot && (a.act === undefined || a.act <= monsterTier),
-      );
-      if (fallbackBuiltin) slotMatches = [fallbackBuiltin, ...exactMatches];
+    let slotMatches: ItemDef[];
+    // E4: mark picks that fell outside the exact slot+tier pool so their frequency
+    // is measurable instead of silently changing the rolled rarity.
+    let usedFallback = false;
+    if (targeted.length > 0) {
+      slotMatches = targeted;
+    } else if (exactMatches.length > 0) {
+      slotMatches = exactMatches;
+      if (!exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))) {
+        const fallbackBuiltin = UNIQUE_ARTIFACTS.find(
+          (a) => a.slot === baseItem.slot && (a.act === undefined || a.act <= monsterTier),
+        );
+        if (fallbackBuiltin) {
+          slotMatches = [fallbackBuiltin, ...exactMatches];
+          usedFallback = true;
+        }
+      }
+    } else {
+      slotMatches = uniquePool.filter((a) => a.slot === baseItem.slot);
+      usedFallback = slotMatches.length > 0;
     }
     if (slotMatches.length > 0) {
       const match = slotMatches[rnd(slotMatches.length)];
@@ -1929,6 +1936,7 @@ export function evaluateQualityHierarchy(
         quality: "unique",
         itemId: regId >= 0 ? regId : baseItemId,
         itemDef: match,
+        ...(usedFallback ? { fallback: true } : {}),
       };
     }
   }
@@ -2276,6 +2284,13 @@ export function dropLoot(sim: Sim, t: number): void {
           magicDef: rollMagicItem(baseDef, baseDef.tier, (n) => lootRng.int(n), mode),
         };
       }
+    }
+
+    // E4 telemetry: count the final unique outcome (after every override above).
+    if (drop.quality === "unique") {
+      sim.lootUniques++;
+      sim.lootUniqueByRank[rank] = (sim.lootUniqueByRank[rank] ?? 0) + 1;
+      if (drop.fallback) sim.lootFallbacks++;
     }
 
     let finalItemId = drop.itemId;

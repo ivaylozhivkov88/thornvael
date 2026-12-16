@@ -220,3 +220,54 @@ describe('Q7: drop_from preference, act gate, and common-loot tier floor', () =>
     expect(late.quality).toBe('unique');
   });
 });
+
+describe('E4: unique fallback picks are flagged for telemetry', () => {
+  const alwaysZero = (): number => 0;
+  const baseFor = (slot: number, tier: number): number =>
+    ITEMS.findIndex((d) => d.kind === Ik.Gear && d.slot === slot && d.tier === tier);
+  const wearable0 = (d: (typeof ALL_UNIQUE_ARTIFACTS)[number]): boolean =>
+    (d.cls & wearMaskForCls(0)) !== 0 && (d.act === undefined || d.act <= 5);
+
+  it('exact slot+tier picks are not fallbacks; slot-only picks are', () => {
+    // Exact case: a slot+tier with a wearable unique.
+    const exact = ALL_UNIQUE_ARTIFACTS.find((d) => wearable0(d));
+    expect(exact).toBeDefined();
+    const exactBase = baseFor(exact!.slot, exact!.tier);
+    expect(exactBase).toBeGreaterThanOrEqual(0);
+    const exactDrop = evaluateQualityHierarchy(exactBase, exact!.tier, 'boss', 0, alwaysZero, 1, 0);
+    expect(exactDrop.quality).toBe('unique');
+    expect(exactDrop.fallback).toBeUndefined();
+
+    // Fallback case: same slot exists in the pool, but no wearable unique at this tier.
+    let fbSlot = -1;
+    let fbTier = -1;
+    for (let slot = 0; slot <= 6 && fbSlot < 0; slot++) {
+      for (let tier = 1; tier <= 5; tier++) {
+        const exactHere = ALL_UNIQUE_ARTIFACTS.some((a) => a.slot === slot && a.tier === tier && wearable0(a));
+        const anySlot = ALL_UNIQUE_ARTIFACTS.some((a) => a.slot === slot && wearable0(a));
+        if (!exactHere && anySlot && baseFor(slot, tier) >= 0) {
+          fbSlot = slot;
+          fbTier = tier;
+          break;
+        }
+      }
+    }
+    expect(fbSlot).toBeGreaterThanOrEqual(0);
+    const fbDrop = evaluateQualityHierarchy(baseFor(fbSlot, fbTier), 5, 'boss', 0, alwaysZero, 1, 0);
+    expect(fbDrop.quality).toBe('unique');
+    expect(fbDrop.fallback).toBe(true);
+  });
+
+  it('sim loot diagnostics start at zero and stay consistent', async () => {
+    const { createMission } = await import('../src/mission');
+    const { loadDoc } = await import('../src/mapdoc');
+    const { BUILT_IN } = await import('../src/mission');
+    const { createHero } = await import('../src/sim/hero');
+    const g = createMission(loadDoc(BUILT_IN.market), 5);
+    createHero(g.sim, 0, 0, true, 1);
+    expect(g.sim.lootDiagnostics()).toEqual({ uniques: 0, fallbacks: 0, byRank: {} });
+    const diag = g.sim.lootDiagnostics();
+    diag.byRank.boss = 99; // returned copy must not mutate the sim counters
+    expect(g.sim.lootUniqueByRank.boss).toBeUndefined();
+  });
+});

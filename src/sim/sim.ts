@@ -200,6 +200,13 @@ export class Sim {
   readonly dayOffset: number;
   readonly combat: boolean;
   ngPlusTier: number;
+  /**
+   * Loot diagnostics (E4): unique drops and exact-pool fallbacks observed this session.
+   * Deliberately NOT in snapshot/hash — pure telemetry, resets with the Sim instance.
+   */
+  lootFallbacks = 0;
+  lootUniques = 0;
+  lootUniqueByRank: Record<string, number> = {};
   readonly cb: CombatState;
   /** The player's hero (attributes, pack, gear), or null in games without one. Set up with createHero before the first tick. */
   hero: HeroState | null = null;
@@ -434,6 +441,11 @@ export class Sim {
     this.x[id] = this.tx[id] = this.cb.px[id] = Math.round((tileX + 0.5) * FP);
     this.y[id] = this.ty[id] = this.cb.py[id] = Math.round((tileY + 0.5) * FP);
     this.gridDirty = true;
+  }
+
+  /** E4 loot telemetry snapshot (session counters, not saved state). */
+  lootDiagnostics(): { uniques: number; fallbacks: number; byRank: Record<string, number> } {
+    return { uniques: this.lootUniques, fallbacks: this.lootFallbacks, byRank: { ...this.lootUniqueByRank } };
   }
 
   /** Walkable-region id of a tile, or -1 outside/blocked. Read-only; for AI gates (Q8). */
