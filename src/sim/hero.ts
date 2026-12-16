@@ -84,7 +84,15 @@ export const START_DRAUGHTS = 3;
 const BASE_ATTR: readonly (readonly number[])[] = [
   [8, 6, 3, 4], // Warrior: Body, Agility, Mind, Spirit
   [4, 5, 9, 6], // Mage
+  [6, 9, 4, 5], // Archer
+  [5, 5, 7, 7], // Necromancer
 ];
+
+/** Level cap per difficulty: Easy, Medium, Hard, Hell. Only Hell reaches the full 99. */
+export const LEVEL_CAP = [50, 60, 75, 99] as const;
+export function levelCapForDiff(diff: number): number {
+  return LEVEL_CAP[diff] ?? LEVEL_CAP[1];
+}
 
 export interface Stack {
   item: number;
@@ -676,7 +684,7 @@ export function startState(
   roll?: (max: number) => number,
 ): HeroState {
   const caster = cls === Cls.Mage || cls === 3;
-  const attr = BASE_ATTR[caster ? 1 : 0].slice();
+  const attr = (BASE_ATTR[cls] ?? BASE_ATTR[0]).slice();
   const h: HeroState = {
     id,
     cls,
@@ -973,7 +981,8 @@ export function addHeroXp(sim: Sim, amount: number): boolean {
   h.statPoints = h.statPoints ?? 0;
   h.skillPoints = h.skillPoints ?? 0;
   let leveled = false;
-  while (h.xp >= h.xpNext && h.level < 50) {
+  const cap = levelCapForDiff(h.diff);
+  while (h.xp >= h.xpNext && h.level < cap) {
     h.xp -= h.xpNext;
     h.level++;
     h.xpNext = xpNeededForLevel(h.level);
