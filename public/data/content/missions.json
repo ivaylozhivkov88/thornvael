@@ -3186,7 +3186,36 @@
    }
   ],
   "defeat_line": "Malrik steps into the summit teleport circle, vanishing with the cipher-ledgers that held Thornvael's last truth.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "Malrik's scorched satchel lies pinned under a dead cliff-sniper while the arch-mage claws his way up the last switchback.",
+   "a": "Take Malrik alive — his confession can map the weak span of the twofold assault.",
+   "b": "Run him down before he reaches the ridge and strip his purse.",
+   "effect_a": "Malrik spills the Pact's weak span: Twofold Assault starts with its East Crag garrison weakened to 90% health.",
+   "effect_b": "+160 gold from Malrik's scorched purse and cipher rings.",
+   "flag_a": "m39-took-malrik-alive",
+   "flag_b": "m39-ran-down-malrik",
+   "epilogue_a": [
+    {
+     "speaker": "npc-vance-marshal",
+     "line": "Malrik is in irons and already talking. He says the East Crag span is carrying half a garrison's weight—the timbers are tired."
+    },
+    {
+     "speaker": "hero",
+     "line": "Then we will be kinder to the East Crag than he was to the border ciphers."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-orla-archivist",
+     "line": "The arch-mage is dead on the ridge, and his purse weighed one hundred sixty gold in cipher rings. His secret died with his tongue."
+    },
+    {
+     "speaker": "hero",
+     "line": "Dead men keep fewer promises. So do we."
+    }
+   ],
+   "when": "mid"
+  },
   "ledger_line": "Malrik broke before the collar closed. His flight leaves the Pact headless and the ledger one name lighter.",
   "codex_note": "Spread across Highcrest's war table by Archivist Orla, Malrik's stolen ledgers finally connected the burned Border Mint of Act I to the awakening of the Obsidian Caldera."
  },
@@ -3225,7 +3254,36 @@
    }
   ],
   "defeat_line": "Hurled off the groaning chasm causeways by war-golems, the vanguard plunges into the volcanic abyss.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "West Crag stores the Pact's siege grain; East Crag pens their drafted conscripts in chains while the spans sway.",
+   "a": "Burn West Crag first and haul its siege grain out (+140 gold).",
+   "b": "Burn East Crag first and turn the freed conscripts loose.",
+   "effect_a": "+140 gold from the West Crag siege grain.",
+   "effect_b": "The freed conscripts rest the line: Gauntlet of Iron starts with +10% max health and full ranks.",
+   "flag_a": "m40-west-crag-stores",
+   "flag_b": "m40-east-crag-conscripts",
+   "epilogue_a": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "West Crag granaries are ash, and what we could haul paid one hundred forty gold. The Pact will eat snow tonight."
+    },
+    {
+     "speaker": "hero",
+     "line": "Let them chew it. We march with coin."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-veyra-marshal",
+     "line": "The East Crag chains are open. Those conscripts will not fight for the Pact again—some of them are already resting our wounded."
+    },
+    {
+     "speaker": "hero",
+     "line": "We came to break a Pact, not a drafted boy. On to the Gauntlet rested."
+    }
+   ],
+   "when": "mid"
+  },
   "ledger_line": "Two fronts broke on the same morning. The account closes both columns against the same debt.",
   "codex_note": "Spanning a mile-deep fault in the Obsidian Caldera, the Twin Crags were built to let a hundred Iron Pact defenders hold back an empire."
  },
@@ -3361,7 +3419,36 @@
    }
   ],
   "defeat_line": "With Three-Roads Watch overrun, the allied army inside the Infernal Citadel is cut off and crushed.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "Three Iron Pact columns converge on the crossroads while their northern staging reserve waits around its pay chests.",
+   "a": "Strike the northern staging reserve first and take their pay chests.",
+   "b": "Hold the crossroads beside Tessa's cavalry and break the columns as they come.",
+   "effect_a": "+160 gold from the Iron Pact staging pay chests.",
+   "effect_b": "Tessa's cavalry covers the descent: the Threshold Chamber starts with +10% max health and full ranks.",
+   "flag_a": "m43-struck-staging-reserve",
+   "flag_b": "m43-held-crossroads",
+   "epilogue_a": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "The staging camp was empty of surprises and rich in pay chests—one hundred sixty gold before we turned on the columns."
+    },
+    {
+     "speaker": "hero",
+     "line": "An army fights on silver. We took theirs."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-tessa-warden",
+     "line": "We held the center together, shield to saddle. My riders will cover your descent and give your line a night's rest first."
+    },
+    {
+     "speaker": "hero",
+     "line": "Then we go down to the Threshold with full ranks."
+    }
+   ],
+   "when": "mid"
+  },
   "ledger_line": "Three roads meet below the citadel and all three are ours tonight. The siege has ceased to be a question of arrival.",
   "codex_note": "Warden Tessa's defense of Three-Roads Watch ensured that no matter what happened inside the Threshold Chamber, the Iron Pact could never rally an army again."
  },
@@ -3462,7 +3549,36 @@
    }
   ],
   "defeat_line": "Turned to motionless white stone inside the Crown Vault, you join three centuries of silent imperial statues.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "Korrath's petrified treasury gleams behind both resonance anchors as the marble cathedral trembles.",
+   "a": "Shatter both resonance anchors first and let the petrified vault fall with him.",
+   "b": "Break off a cohort to strip the petrified treasury before the anchors fall.",
+   "effect_a": "The snapping tether floods the chamber with clean azure light — the whole visible company is restored to full health.",
+   "effect_b": "+200 gold in petrified crown tithes from Korrath's vault.",
+   "flag_a": "m45-shattered-anchors",
+   "flag_b": "m45-stripped-vault",
+   "epilogue_a": [
+    {
+     "speaker": "npc-orla-archivist",
+     "line": "Both anchors are broken, and the stillness bled out of the chamber. Every wound in the line closed in that blue light."
+    },
+    {
+     "speaker": "hero",
+     "line": "Korrath offered stone. We gave him back the wind."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "The petrified tithes are weighed and packed—two hundred gold—though the anchors held longer than I liked."
+    },
+    {
+     "speaker": "hero",
+     "line": "The crown is broken. The coin will rebuild what it froze."
+    }
+   ],
+   "when": "mid"
+  },
   "ledger_line": "The Crown Vault is sealed by our own hand. Order went in with us—the ledger enters both sides of the gate.",
   "codex_note": "By shattering Arch-Warden Korrath's resonance anchors rather than claiming his stasis, the arbiter trusted an imperfect mortal world to rebuild its own dawn."
  },
@@ -3518,7 +3634,36 @@
    }
   ],
   "defeat_line": "Consumed by Vorak's molten wrath, nothing remains of your vanguard save blackened ash upon the altar.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "Vorak's molten hoard glows on the obsidian altar while both magma conduits roar toward the surface.",
+   "a": "Pour everything into demolishing both conduits — let the caldera go cold.",
+   "b": "Pull a cohort to seize Vorak's molten hoard before the conduits collapse.",
+   "effect_a": "The conduits burst clean and the heat breaks — the whole visible company is restored to full health.",
+   "effect_b": "+200 gold from Vorak's molten hoard.",
+   "flag_a": "m46-doused-conduits",
+   "flag_b": "m46-seized-ember-hoard",
+   "epilogue_a": [
+    {
+     "speaker": "npc-vance-marshal",
+     "line": "Both conduits are down and the magma is already crusting black. The heat left this hall—and the wounded stood up with it."
+    },
+    {
+     "speaker": "hero",
+     "line": "Let the mountain go cold. We are done paying for its fire."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "Two hundred gold in slag-gold and gilt from Vorak's altar, weighed before the floor cracked."
+    },
+    {
+     "speaker": "hero",
+     "line": "The fire is out. What it hoarded pays for the rebuilding."
+    }
+   ],
+   "when": "mid"
+  },
   "ledger_line": "The Furnace Heart has gone cold. The account opened at Sunken Ford closes here—and the page turns back to the beginning.",
   "codex_note": "Forged in the primordial fire of the Obsidian Caldera, the Crown of Thorns and Cinder bound every leyline of Thornvael to a single sovereign will."
  }

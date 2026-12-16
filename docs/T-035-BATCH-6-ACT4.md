@@ -29,3 +29,32 @@
 - `npx vitest run tests/act4-ledger.test.ts` — 3 passed.
 - Пълен `npx vitest run` — 263 файла, **2168 passed / 1 skipped**, 0 failed.
 - `npm run typecheck` 0; `biome lint` 0 грешки (385 warnings); `wiki:data` без промяна.
+
+## Парче 2 — реални избори с последици в Акт IV (16.12 06:50)
+
+- `public/data/content/missions.json`: `optional_choice` (`when: "mid"`) за 5 мисии, 10 нови флага, всеки с
+  `prompt`/`a`/`b`/`effect_a`/`effect_b`/`flag_a`/`flag_b`/`epilogue_a`/`epilogue_b`:
+  - **m39-flight-of-malrik** (Malrik): A „Take Malrik alive“ → `m39-took-malrik-alive` (start ефект: m40
+    East Crag група 1006 пада на 90% живот); B „Run him down and strip his purse“ → `m39-ran-down-malrik` (+160 злато).
+  - **m40-twofold-assault** (двата крага): A „Burn West Crag first, haul the siege grain“ → `m40-west-crag-stores`
+    (+140 злато); B „Burn East Crag first, free the conscripts“ → `m40-east-crag-conscripts` (start ефект в m41:
+    +10% макс. живот и пълни редици).
+  - **m43-three-roads-siege**: A „Strike the northern staging reserve first“ → `m43-struck-staging-reserve`
+    (+160 злато); B „Hold the crossroads beside Tessa's cavalry“ → `m43-held-crossroads` (start ефект в m44:
+    +10% макс. живот и пълни редици).
+  - **m45-crown-of-order** (цена на Ред): A „Shatter both resonance anchors first“ → `m45-shattered-anchors`
+    (`healed` — цялата видима линия се възстановява); B „Strip the petrified treasury first“ → `m45-stripped-vault`
+    (+200 злато).
+  - **m46-ember-reckoning** (цена на Жар): A „Demolish both conduits first“ → `m46-doused-conduits`
+    (`healed`); B „Seize Vorak's molten hoard“ → `m46-seized-ember-hoard` (+200 злато).
+- `src/campaign-flags.ts`: 10 нови записа в `FLAG_REGISTRY` (act: 4) и 10 deed реда в `DEED_LINES`.
+- `src/mission-choice.ts`: `applyChoiceEffect` — m39 B +160, m40 A +140, m43 A +160, m45/m46 B +200 и A `healed`;
+  `applyMissionStartEffects` — m40 `weakenGroup(1006, 0.9)` при `m39-took-malrik-alive`, m41 и m44 `scaleTeam0(1.1, true)`
+  при `m40-east-crag-conscripts` / `m43-held-crossroads`.
+- Нов `tests/act4-real-choices.test.ts` (3 теста). `npm run manifest` (4085 файла), `wiki:data` без промяна.
+
+### Проверка (парче 2)
+
+- `npx vitest run tests/act4-real-choices.test.ts tests/act4-ledger.test.ts tests/act3-real-choices.test.ts` — 9 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK (103 quests, 337 dialogues).
+- Пълен `npx vitest run` — 264 файла, **2171 passed / 1 skipped**, 0 failed.

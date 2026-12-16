@@ -206,6 +206,38 @@ export function applyChoiceEffect(
       sim.cb.gold[0] += 180;
       out.gold = 180;
     }
+  } else if (nodeId === 'm39-flight-of-malrik' && side === 'b') {
+    // Malrik's scorched purse and cipher rings (+160 gold).
+    sim.cb.gold[0] += 160;
+    out.gold = 160;
+  } else if (nodeId === 'm40-twofold-assault' && side === 'a') {
+    // West Crag siege grain hauled out of the fire (+140 gold).
+    sim.cb.gold[0] += 140;
+    out.gold = 140;
+  } else if (nodeId === 'm43-three-roads-siege' && side === 'a') {
+    // Iron Pact staging pay chests (+160 gold).
+    sim.cb.gold[0] += 160;
+    out.gold = 160;
+  } else if (nodeId === 'm45-crown-of-order') {
+    if (side === 'a') {
+      // The clean azure light of the broken anchors closes every wound.
+      const n = scaleTeam0(sim, 1.0, true);
+      if (n > 0) out.healed = n;
+    } else {
+      // Petrified crown tithes (+200 gold).
+      sim.cb.gold[0] += 200;
+      out.gold = 200;
+    }
+  } else if (nodeId === 'm46-ember-reckoning') {
+    if (side === 'a') {
+      // The caldera cools and the line stands whole.
+      const n = scaleTeam0(sim, 1.0, true);
+      if (n > 0) out.healed = n;
+    } else {
+      // Vorak's molten hoard (+200 gold).
+      sim.cb.gold[0] += 200;
+      out.gold = 200;
+    }
   }
   return out;
 }
@@ -281,6 +313,18 @@ export function applyMissionStartEffects(
     // Two quartered mercenary archers take the wall at the harbor.
     if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
     if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
+  } else if (nodeId === 'm40-twofold-assault' && flags?.['m39-took-malrik-alive']) {
+    // Malrik's confession marks the weak span: the East Crag garrison starts at 90% health.
+    const n = weakenGroup(sim, 1006, 0.9);
+    if (n > 0) out.weakened = n;
+  } else if (nodeId === 'm41-gauntlet-of-iron' && flags?.['m40-east-crag-conscripts']) {
+    // Freed conscripts rest the line: +10% max health and full ranks.
+    const n = scaleTeam0(sim, 1.1, true);
+    if (n > 0) out.bolstered = n;
+  } else if (nodeId === 'm44-threshold-choice' && flags?.['m43-held-crossroads']) {
+    // Tessa's riders cover the descent: +10% max health and full ranks.
+    const n = scaleTeam0(sim, 1.1, true);
+    if (n > 0) out.bolstered = n;
   }
   return out;
 }
