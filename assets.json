@@ -26141,6 +26141,2184 @@
    "license": "own",
    "source": "tools/generate-all-voices.py",
    "note": "Neural voice line (mcs_m23_fork_of_spears_intro_06_narrator)"
+  },
+  {
+   "path": "public/townart/doll-new/armor--barbarian-harness.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/armor--druid-wild.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/armor--golden-imperial.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/armor--leather-heavy.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/armor--scrap-plate.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/armor--test-plate.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--brens-only-dry-boot--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--brens-only-dry-boot--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--cliff-runner-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--cliff-runner-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--cliff-runner-striders--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--cliff-runner-striders--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--coal-walkers-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--coal-walkers-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--coal-walkers-sabatons--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--coal-walkers-sabatons--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--fen-wader-striders--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--fen-wader-striders--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--fen-waders-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--fen-waders-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--leather-buckled-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--leather-buckled-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--reef-walker-boots--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--reef-walker-boots--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--reef-walkers-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--reef-walkers-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--sedge-walker-treads--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--sedge-walker-treads--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--sedge-walkers-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--sedge-walkers-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--silt-plodder-boots--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--silt-plodder-boots--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--silt-plodders-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--silt-plodders-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--spurs-l.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--spurs-of-tactical-withdrawal--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--spurs-of-tactical-withdrawal--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/boots--spurs-r.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--ash-runner-grips-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--ash-runner-grips-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--ash-runner-grips-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--ash-runner-grips-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--bowyers-horn-bracer-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--bowyers-horn-bracer-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--bowyers-horn-bracer-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--bowyers-horn-bracer-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--glove-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--glove-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--glove-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--glove-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--insulated-assay-gloves-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--insulated-assay-gloves-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--insulated-assay-gloves-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--insulated-assay-gloves-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--punt-pole-grips-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--punt-pole-grips-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--punt-pole-grips-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--punt-pole-grips-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--tannin-stained-wraps-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--tannin-stained-wraps-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--tannin-stained-wraps-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--tannin-stained-wraps-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--vanes-whisper-grips-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--vanes-whisper-grips-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--vanes-whisper-grips-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--vanes-whisper-grips-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--wreck-divers-bracers-l--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--wreck-divers-bracers-l--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--wreck-divers-bracers-r--warrior-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/gloves--wreck-divers-bracers-r--warrior-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--cagehelm.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--circlet.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--goggles.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--iron-crown-2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--iron-crown.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--minerhelm.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--sallet.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--visor.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--witchhat-belt.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/helm--witchhat-rope.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; approved standard 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--black-blockade-astrolabe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--bog-crystal-lens.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--brass-probate-scales.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--ditch-chapel-prism.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--fossilized-lien-wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--harbor-burners-astrolabe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--leviathan-rib-focus.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--malriks-margin-notes.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--molten-bell-astrolabe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--ruptured-spire-lens.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--splinter-of-the-third-monolith.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--threshold-keystone-eye.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--tide-scryers-sphere.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/offhand-mage--tide-witness-mirror.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--boardwalk-pavise.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--breakwater-kite-shield.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--cinder-crown-bulwark.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--garricks-sluice-lid.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--iron-buckler.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--iron-heater.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--iron-wheel-of-wagon-four.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--mage-amethyst.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--mage-armillary.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--mage-clockwork.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--mage-stormorb.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--mage-waterorb.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--portcullis-of-the-first-checkpoint.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--ravenwatch-bailey-pavise.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--splinter-of-the-bailey.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--tower-wood.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--wood-heater.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/shield--wood-round.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/warrior-f-base.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/warrior-m-base.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--abbey-witness-staff.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--abdication.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--alder-bridge-watchmans-edge.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--alder-gate-cleaver.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--ash-draft-greatbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--basalt-splitter-maul.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--battle-axe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--blind-beacon-rune-staff.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--border-assessors-oak.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--bracken-wind-reader.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--caldera-glass-greatbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--caldera-trench-flamberge.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--candle-of-the-sunken-sanctum.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--crossbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--dike-breakers-broadaxe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--drowned-bell-yew.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--ember-glass-windpiercer.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--expelled-fellows-staff.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--false-light-crozier.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--fen-poachers-yew.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--gale-rigging-composite.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--gallows-root-crozier.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--gorrathuls-cistern-blade.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--hand-axe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--harbor-chain-morning-star.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--harborwall-winch-arbalest.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--healer-seras-amputation-saw.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--hollow-reed-of-vesperion.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--indenture-breaker.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--inquisitors-ash-siphon.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--iron-spear.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--lightning-split-bough.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--longbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--obsidian-dais-zweihander.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--ossuary-siphon-rod.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--parish-probate-wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--pyre-marshals-flamberge.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--quarrymans-grievance.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--redrock-misericorde.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--rune-mace.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--saelens-marrow-needle.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--salt-mirage-longbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--salt-oath-yew-rod.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--sedge-bank-recurve.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--silt-pickers-willow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--sluice-masters-wrench.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--sovereigns-brazier-staff.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--tax-collectors-recurve.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--thornwick-mint-focus.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--toll-tower-prod.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--tollkeepers-receipt.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--tongs-of-the-cinderforge.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--turnkey-of-the-north-gate.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--wardens-seal-wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-new/weapon--willow-creek-string.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/axe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/battle_axe_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/battle_hatchet.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/bow_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/bow_v2_left.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/claymore_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/cleaver.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/cleaver_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/club.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/crossbow_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/crystal_wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/curved_dagger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/dagger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/falchion.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/hand_crossbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/hatchet.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/kukri.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/light_crossbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/light_hammer.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/light_sword.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/mace.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/mace_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/magic_wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/rapier.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/sabre.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/short_spear.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/short_spear_2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/short_sword.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/small_axe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/spear.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/spear_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/spiked_club_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/spiked_mace.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/staff_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/stiletto.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/sword.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/trident.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/warhammer.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/war_club.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/f/war_sickle.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/axe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/battle_axe_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/bow_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/bow_v2_left.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/claymore_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/cleaver.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/cleaver_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/club.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/crossbow.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/crossbow_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/crystal_wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/dagger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/double_axe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/falchion.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/flanged_mace.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/halberd.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/hatchet.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/heavy_hammer.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/knight_sword.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/kukri.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/mace.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/mace_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/magic_wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/rapier.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/sabre.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/short_sword.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/skull_wand.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/spear.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/spear_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/spiked_club_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/staff_v2.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/stiletto.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/sword.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/tomahawk.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/trident.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/warhammer.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/war_pick.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-weapons/m/war_scythe.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/f/spear-banner.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/f/spear-heavy.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/f/spear-magic.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/f/spear-plain.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/m/spear-banner.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/m/spear-heavy.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/m/spear-magic.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears/m/spear-plain.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/f/spear-banner.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/f/spear-heavy.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/f/spear-magic.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/f/spear-plain.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/m/spear-banner.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/m/spear-heavy.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/m/spear-magic.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-spears-anchored/m/spear-plain.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/staff-book.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/staff-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/staff-dark.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/staff-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/wand-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/wand-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/wand-rune.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/f/wand-wood.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/staff-book.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/staff-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/staff-dark.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/staff-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/wand-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/wand-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/wand-rune.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/m/wand-wood.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/src-f.jpg",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands/src-m.jpg",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/staff-book.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/staff-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/staff-dark.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/staff-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/wand-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/wand-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/wand-rune.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/f/wand-wood.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/staff-book.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/staff-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/staff-dark.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/staff-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/wand-crystal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/wand-lantern.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/wand-rune.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-wands-anchored/m/wand-wood.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-air-archmage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-apprentice.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-astral-master.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-earth-druid.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-fire-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-necro-acolyte.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-necro-lord.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/f/robe-water-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-air-archmage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-apprentice.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-astral-master.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-earth-druid.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-fire-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-necro-acolyte.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-necro-lord.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-water-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-air-archmage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-apprentice.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-astral-master.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-earth-druid.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-fire-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-necro-acolyte.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-necro-lord.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-water-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-air-archmage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-apprentice.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-astral-master.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-earth-druid.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-fire-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-necro-acolyte.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-necro-lord.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-robes-anchored/m/robe-water-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/boots-brigandine.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/boots-fur.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/boots-leather.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/boots-metal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/boots-plate-gold.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/boots-ranger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/shoes-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/f/shoes-peasant.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-brigandine.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-fur.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-leather.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-metal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-plate-gold.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-ranger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/shoes-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/f/shoes-peasant.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-brigandine.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-fur.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-leather.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-metal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-plate-gold.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-ranger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/shoes-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/icons/m/shoes-peasant.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/boots-brigandine.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/boots-fur.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/boots-leather.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/boots-metal.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/boots-plate-gold.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/boots-ranger.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/shoes-mage.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/batch-boots-anchored/m/shoes-peasant.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/arm-occluder-f.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
+  },
+  {
+   "path": "public/townart/doll-probe-limbs/arm-occluder-m.png",
+   "license": "own",
+   "source": "Gemini image generation (user subscription); cut, anchored and normalized by Antigravity (Pillow), 2026-12-15/16",
+   "note": "AI-generated painted paperdoll art; Antigravity art wave 2026-12-16"
   }
  ],
  "townart/portrait-necromancer.png": {

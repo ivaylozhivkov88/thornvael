@@ -1,0 +1,142 @@
+{
+ "occluder": {
+  "m": {
+   "file": "townart/doll-probe-limbs/arm-occluder-m.png",
+   "rows": [
+    335,
+    460
+   ]
+  },
+  "f": {
+   "file": "townart/doll-probe-limbs/arm-occluder-f.png",
+   "rows": [
+    335,
+    461
+   ]
+  }
+ },
+ "warrior-m": {
+  "spear-plain": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-plain.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "spear-heavy": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-heavy.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "spear-banner": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-banner.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "spear-magic": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-magic.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-wood": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-wood.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-crystal": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-crystal.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-lantern": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-lantern.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-rune": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-rune.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-crystal": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-crystal.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-lantern": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-lantern.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-book": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-book.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-dark": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-dark.png",
+   "top": 0.0,
+   "h": 100.0
+  }
+ },
+ "warrior-f": {
+  "spear-plain": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-plain.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "spear-heavy": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-heavy.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "spear-banner": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-banner.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "spear-magic": {
+   "file": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-magic.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-wood": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-wood.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-crystal": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-crystal.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-lantern": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-lantern.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "wand-rune": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-rune.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-crystal": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-crystal.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-lantern": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-lantern.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-book": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-book.png",
+   "top": 0.0,
+   "h": 100.0
+  },
+  "staff-dark": {
+   "file": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-dark.png",
+   "top": 0.0,
+   "h": 100.0
+  }
+ }
+}

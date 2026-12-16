@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289561137,
+ "total": 347336751,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -14186,6 +14186,1458 @@
   {
    "path": "townart/campfire-bg.webp",
    "size": 221590
+  },
+  {
+   "path": "townart/doll-new/armor--barbarian-harness.png",
+   "size": 240557
+  },
+  {
+   "path": "townart/doll-new/armor--druid-wild.png",
+   "size": 435359
+  },
+  {
+   "path": "townart/doll-new/armor--golden-imperial.png",
+   "size": 323792
+  },
+  {
+   "path": "townart/doll-new/armor--leather-heavy.png",
+   "size": 279355
+  },
+  {
+   "path": "townart/doll-new/armor--scrap-plate.png",
+   "size": 314093
+  },
+  {
+   "path": "townart/doll-new/armor--test-plate.png",
+   "size": 290337
+  },
+  {
+   "path": "townart/doll-new/boots--brens-only-dry-boot--warrior-f.png",
+   "size": 172019
+  },
+  {
+   "path": "townart/doll-new/boots--brens-only-dry-boot--warrior-m.png",
+   "size": 175578
+  },
+  {
+   "path": "townart/doll-new/boots--cliff-runner-l.png",
+   "size": 16125
+  },
+  {
+   "path": "townart/doll-new/boots--cliff-runner-r.png",
+   "size": 18775
+  },
+  {
+   "path": "townart/doll-new/boots--cliff-runner-striders--warrior-f.png",
+   "size": 222992
+  },
+  {
+   "path": "townart/doll-new/boots--cliff-runner-striders--warrior-m.png",
+   "size": 221520
+  },
+  {
+   "path": "townart/doll-new/boots--coal-walkers-l.png",
+   "size": 17803
+  },
+  {
+   "path": "townart/doll-new/boots--coal-walkers-r.png",
+   "size": 18562
+  },
+  {
+   "path": "townart/doll-new/boots--coal-walkers-sabatons--warrior-f.png",
+   "size": 209533
+  },
+  {
+   "path": "townart/doll-new/boots--coal-walkers-sabatons--warrior-m.png",
+   "size": 208730
+  },
+  {
+   "path": "townart/doll-new/boots--fen-wader-striders--warrior-f.png",
+   "size": 168122
+  },
+  {
+   "path": "townart/doll-new/boots--fen-wader-striders--warrior-m.png",
+   "size": 172766
+  },
+  {
+   "path": "townart/doll-new/boots--fen-waders-l.png",
+   "size": 13509
+  },
+  {
+   "path": "townart/doll-new/boots--fen-waders-r.png",
+   "size": 13610
+  },
+  {
+   "path": "townart/doll-new/boots--leather-buckled-l.png",
+   "size": 245922
+  },
+  {
+   "path": "townart/doll-new/boots--leather-buckled-r.png",
+   "size": 222302
+  },
+  {
+   "path": "townart/doll-new/boots--reef-walker-boots--warrior-f.png",
+   "size": 192371
+  },
+  {
+   "path": "townart/doll-new/boots--reef-walker-boots--warrior-m.png",
+   "size": 192568
+  },
+  {
+   "path": "townart/doll-new/boots--reef-walkers-l.png",
+   "size": 16069
+  },
+  {
+   "path": "townart/doll-new/boots--reef-walkers-r.png",
+   "size": 16323
+  },
+  {
+   "path": "townart/doll-new/boots--sedge-walker-treads--warrior-f.png",
+   "size": 244280
+  },
+  {
+   "path": "townart/doll-new/boots--sedge-walker-treads--warrior-m.png",
+   "size": 245421
+  },
+  {
+   "path": "townart/doll-new/boots--sedge-walkers-l.png",
+   "size": 20969
+  },
+  {
+   "path": "townart/doll-new/boots--sedge-walkers-r.png",
+   "size": 21417
+  },
+  {
+   "path": "townart/doll-new/boots--silt-plodder-boots--warrior-f.png",
+   "size": 163920
+  },
+  {
+   "path": "townart/doll-new/boots--silt-plodder-boots--warrior-m.png",
+   "size": 163466
+  },
+  {
+   "path": "townart/doll-new/boots--silt-plodders-l.png",
+   "size": 13386
+  },
+  {
+   "path": "townart/doll-new/boots--silt-plodders-r.png",
+   "size": 13865
+  },
+  {
+   "path": "townart/doll-new/boots--spurs-l.png",
+   "size": 11615
+  },
+  {
+   "path": "townart/doll-new/boots--spurs-of-tactical-withdrawal--warrior-f.png",
+   "size": 131999
+  },
+  {
+   "path": "townart/doll-new/boots--spurs-of-tactical-withdrawal--warrior-m.png",
+   "size": 131616
+  },
+  {
+   "path": "townart/doll-new/boots--spurs-r.png",
+   "size": 14158
+  },
+  {
+   "path": "townart/doll-new/gloves--ash-runner-grips-l--warrior-f.png",
+   "size": 243743
+  },
+  {
+   "path": "townart/doll-new/gloves--ash-runner-grips-l--warrior-m.png",
+   "size": 254472
+  },
+  {
+   "path": "townart/doll-new/gloves--ash-runner-grips-r--warrior-f.png",
+   "size": 252770
+  },
+  {
+   "path": "townart/doll-new/gloves--ash-runner-grips-r--warrior-m.png",
+   "size": 282527
+  },
+  {
+   "path": "townart/doll-new/gloves--bowyers-horn-bracer-l--warrior-f.png",
+   "size": 179833
+  },
+  {
+   "path": "townart/doll-new/gloves--bowyers-horn-bracer-l--warrior-m.png",
+   "size": 178352
+  },
+  {
+   "path": "townart/doll-new/gloves--bowyers-horn-bracer-r--warrior-f.png",
+   "size": 181004
+  },
+  {
+   "path": "townart/doll-new/gloves--bowyers-horn-bracer-r--warrior-m.png",
+   "size": 177786
+  },
+  {
+   "path": "townart/doll-new/gloves--glove-l--warrior-f.png",
+   "size": 995328
+  },
+  {
+   "path": "townart/doll-new/gloves--glove-l--warrior-m.png",
+   "size": 995328
+  },
+  {
+   "path": "townart/doll-new/gloves--glove-r--warrior-f.png",
+   "size": 1002159
+  },
+  {
+   "path": "townart/doll-new/gloves--glove-r--warrior-m.png",
+   "size": 1002159
+  },
+  {
+   "path": "townart/doll-new/gloves--insulated-assay-gloves-l--warrior-f.png",
+   "size": 166436
+  },
+  {
+   "path": "townart/doll-new/gloves--insulated-assay-gloves-l--warrior-m.png",
+   "size": 190369
+  },
+  {
+   "path": "townart/doll-new/gloves--insulated-assay-gloves-r--warrior-f.png",
+   "size": 228093
+  },
+  {
+   "path": "townart/doll-new/gloves--insulated-assay-gloves-r--warrior-m.png",
+   "size": 195820
+  },
+  {
+   "path": "townart/doll-new/gloves--punt-pole-grips-l--warrior-f.png",
+   "size": 245147
+  },
+  {
+   "path": "townart/doll-new/gloves--punt-pole-grips-l--warrior-m.png",
+   "size": 240493
+  },
+  {
+   "path": "townart/doll-new/gloves--punt-pole-grips-r--warrior-f.png",
+   "size": 207816
+  },
+  {
+   "path": "townart/doll-new/gloves--punt-pole-grips-r--warrior-m.png",
+   "size": 276268
+  },
+  {
+   "path": "townart/doll-new/gloves--tannin-stained-wraps-l--warrior-f.png",
+   "size": 215663
+  },
+  {
+   "path": "townart/doll-new/gloves--tannin-stained-wraps-l--warrior-m.png",
+   "size": 249337
+  },
+  {
+   "path": "townart/doll-new/gloves--tannin-stained-wraps-r--warrior-f.png",
+   "size": 253498
+  },
+  {
+   "path": "townart/doll-new/gloves--tannin-stained-wraps-r--warrior-m.png",
+   "size": 303540
+  },
+  {
+   "path": "townart/doll-new/gloves--vanes-whisper-grips-l--warrior-f.png",
+   "size": 197716
+  },
+  {
+   "path": "townart/doll-new/gloves--vanes-whisper-grips-l--warrior-m.png",
+   "size": 194757
+  },
+  {
+   "path": "townart/doll-new/gloves--vanes-whisper-grips-r--warrior-f.png",
+   "size": 201712
+  },
+  {
+   "path": "townart/doll-new/gloves--vanes-whisper-grips-r--warrior-m.png",
+   "size": 190595
+  },
+  {
+   "path": "townart/doll-new/gloves--wreck-divers-bracers-l--warrior-f.png",
+   "size": 178204
+  },
+  {
+   "path": "townart/doll-new/gloves--wreck-divers-bracers-l--warrior-m.png",
+   "size": 168178
+  },
+  {
+   "path": "townart/doll-new/gloves--wreck-divers-bracers-r--warrior-f.png",
+   "size": 177992
+  },
+  {
+   "path": "townart/doll-new/gloves--wreck-divers-bracers-r--warrior-m.png",
+   "size": 212381
+  },
+  {
+   "path": "townart/doll-new/helm--cagehelm.png",
+   "size": 69918
+  },
+  {
+   "path": "townart/doll-new/helm--circlet.png",
+   "size": 29288
+  },
+  {
+   "path": "townart/doll-new/helm--goggles.png",
+   "size": 38027
+  },
+  {
+   "path": "townart/doll-new/helm--iron-crown-2.png",
+   "size": 24906
+  },
+  {
+   "path": "townart/doll-new/helm--iron-crown.png",
+   "size": 31109
+  },
+  {
+   "path": "townart/doll-new/helm--minerhelm.png",
+   "size": 72444
+  },
+  {
+   "path": "townart/doll-new/helm--sallet.png",
+   "size": 48092
+  },
+  {
+   "path": "townart/doll-new/helm--visor.png",
+   "size": 55658
+  },
+  {
+   "path": "townart/doll-new/helm--witchhat-belt.png",
+   "size": 38526
+  },
+  {
+   "path": "townart/doll-new/helm--witchhat-rope.png",
+   "size": 40349
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--black-blockade-astrolabe.png",
+   "size": 183690
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--bog-crystal-lens.png",
+   "size": 138078
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--brass-probate-scales.png",
+   "size": 827356
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--ditch-chapel-prism.png",
+   "size": 160484
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--fossilized-lien-wand.png",
+   "size": 74670
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--harbor-burners-astrolabe.png",
+   "size": 1309369
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--leviathan-rib-focus.png",
+   "size": 135755
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--malriks-margin-notes.png",
+   "size": 1065741
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--molten-bell-astrolabe.png",
+   "size": 1265293
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--ruptured-spire-lens.png",
+   "size": 628081
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--splinter-of-the-third-monolith.png",
+   "size": 112354
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--threshold-keystone-eye.png",
+   "size": 972234
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--tide-scryers-sphere.png",
+   "size": 688926
+  },
+  {
+   "path": "townart/doll-new/offhand-mage--tide-witness-mirror.png",
+   "size": 821474
+  },
+  {
+   "path": "townart/doll-new/shield--boardwalk-pavise.png",
+   "size": 799526
+  },
+  {
+   "path": "townart/doll-new/shield--breakwater-kite-shield.png",
+   "size": 181827
+  },
+  {
+   "path": "townart/doll-new/shield--cinder-crown-bulwark.png",
+   "size": 144210
+  },
+  {
+   "path": "townart/doll-new/shield--garricks-sluice-lid.png",
+   "size": 1018537
+  },
+  {
+   "path": "townart/doll-new/shield--iron-buckler.png",
+   "size": 56800
+  },
+  {
+   "path": "townart/doll-new/shield--iron-heater.png",
+   "size": 58290
+  },
+  {
+   "path": "townart/doll-new/shield--iron-wheel-of-wagon-four.png",
+   "size": 1036599
+  },
+  {
+   "path": "townart/doll-new/shield--mage-amethyst.png",
+   "size": 60580
+  },
+  {
+   "path": "townart/doll-new/shield--mage-armillary.png",
+   "size": 50052
+  },
+  {
+   "path": "townart/doll-new/shield--mage-clockwork.png",
+   "size": 68291
+  },
+  {
+   "path": "townart/doll-new/shield--mage-stormorb.png",
+   "size": 76360
+  },
+  {
+   "path": "townart/doll-new/shield--mage-waterorb.png",
+   "size": 45227
+  },
+  {
+   "path": "townart/doll-new/shield--portcullis-of-the-first-checkpoint.png",
+   "size": 179513
+  },
+  {
+   "path": "townart/doll-new/shield--ravenwatch-bailey-pavise.png",
+   "size": 155886
+  },
+  {
+   "path": "townart/doll-new/shield--splinter-of-the-bailey.png",
+   "size": 810043
+  },
+  {
+   "path": "townart/doll-new/shield--tower-wood.png",
+   "size": 83897
+  },
+  {
+   "path": "townart/doll-new/shield--wood-heater.png",
+   "size": 75024
+  },
+  {
+   "path": "townart/doll-new/shield--wood-round.png",
+   "size": 77668
+  },
+  {
+   "path": "townart/doll-new/warrior-f-base.png",
+   "size": 222473
+  },
+  {
+   "path": "townart/doll-new/warrior-m-base.png",
+   "size": 232514
+  },
+  {
+   "path": "townart/doll-new/weapon--abbey-witness-staff.png",
+   "size": 65912
+  },
+  {
+   "path": "townart/doll-new/weapon--abdication.png",
+   "size": 71937
+  },
+  {
+   "path": "townart/doll-new/weapon--alder-bridge-watchmans-edge.png",
+   "size": 83413
+  },
+  {
+   "path": "townart/doll-new/weapon--alder-gate-cleaver.png",
+   "size": 111985
+  },
+  {
+   "path": "townart/doll-new/weapon--ash-draft-greatbow.png",
+   "size": 383247
+  },
+  {
+   "path": "townart/doll-new/weapon--basalt-splitter-maul.png",
+   "size": 92903
+  },
+  {
+   "path": "townart/doll-new/weapon--battle-axe.png",
+   "size": 33680
+  },
+  {
+   "path": "townart/doll-new/weapon--blind-beacon-rune-staff.png",
+   "size": 75882
+  },
+  {
+   "path": "townart/doll-new/weapon--border-assessors-oak.png",
+   "size": 66146
+  },
+  {
+   "path": "townart/doll-new/weapon--bracken-wind-reader.png",
+   "size": 10786
+  },
+  {
+   "path": "townart/doll-new/weapon--caldera-glass-greatbow.png",
+   "size": 407905
+  },
+  {
+   "path": "townart/doll-new/weapon--caldera-trench-flamberge.png",
+   "size": 76026
+  },
+  {
+   "path": "townart/doll-new/weapon--candle-of-the-sunken-sanctum.png",
+   "size": 11397
+  },
+  {
+   "path": "townart/doll-new/weapon--crossbow.png",
+   "size": 38238
+  },
+  {
+   "path": "townart/doll-new/weapon--dike-breakers-broadaxe.png",
+   "size": 85880
+  },
+  {
+   "path": "townart/doll-new/weapon--drowned-bell-yew.png",
+   "size": 64884
+  },
+  {
+   "path": "townart/doll-new/weapon--ember-glass-windpiercer.png",
+   "size": 83745
+  },
+  {
+   "path": "townart/doll-new/weapon--expelled-fellows-staff.png",
+   "size": 78941
+  },
+  {
+   "path": "townart/doll-new/weapon--false-light-crozier.png",
+   "size": 71348
+  },
+  {
+   "path": "townart/doll-new/weapon--fen-poachers-yew.png",
+   "size": 13162
+  },
+  {
+   "path": "townart/doll-new/weapon--gale-rigging-composite.png",
+   "size": 69558
+  },
+  {
+   "path": "townart/doll-new/weapon--gallows-root-crozier.png",
+   "size": 61160
+  },
+  {
+   "path": "townart/doll-new/weapon--gorrathuls-cistern-blade.png",
+   "size": 111195
+  },
+  {
+   "path": "townart/doll-new/weapon--hand-axe.png",
+   "size": 28742
+  },
+  {
+   "path": "townart/doll-new/weapon--harbor-chain-morning-star.png",
+   "size": 89220
+  },
+  {
+   "path": "townart/doll-new/weapon--harborwall-winch-arbalest.png",
+   "size": 479913
+  },
+  {
+   "path": "townart/doll-new/weapon--healer-seras-amputation-saw.png",
+   "size": 58934
+  },
+  {
+   "path": "townart/doll-new/weapon--hollow-reed-of-vesperion.png",
+   "size": 13986
+  },
+  {
+   "path": "townart/doll-new/weapon--indenture-breaker.png",
+   "size": 23085
+  },
+  {
+   "path": "townart/doll-new/weapon--inquisitors-ash-siphon.png",
+   "size": 80830
+  },
+  {
+   "path": "townart/doll-new/weapon--iron-spear.png",
+   "size": 18623
+  },
+  {
+   "path": "townart/doll-new/weapon--lightning-split-bough.png",
+   "size": 10156
+  },
+  {
+   "path": "townart/doll-new/weapon--longbow.png",
+   "size": 29432
+  },
+  {
+   "path": "townart/doll-new/weapon--obsidian-dais-zweihander.png",
+   "size": 82432
+  },
+  {
+   "path": "townart/doll-new/weapon--ossuary-siphon-rod.png",
+   "size": 56356
+  },
+  {
+   "path": "townart/doll-new/weapon--parish-probate-wand.png",
+   "size": 16628
+  },
+  {
+   "path": "townart/doll-new/weapon--pyre-marshals-flamberge.png",
+   "size": 79295
+  },
+  {
+   "path": "townart/doll-new/weapon--quarrymans-grievance.png",
+   "size": 32635
+  },
+  {
+   "path": "townart/doll-new/weapon--redrock-misericorde.png",
+   "size": 16517
+  },
+  {
+   "path": "townart/doll-new/weapon--rune-mace.png",
+   "size": 29559
+  },
+  {
+   "path": "townart/doll-new/weapon--saelens-marrow-needle.png",
+   "size": 7010
+  },
+  {
+   "path": "townart/doll-new/weapon--salt-mirage-longbow.png",
+   "size": 371150
+  },
+  {
+   "path": "townart/doll-new/weapon--salt-oath-yew-rod.png",
+   "size": 75312
+  },
+  {
+   "path": "townart/doll-new/weapon--sedge-bank-recurve.png",
+   "size": 67725
+  },
+  {
+   "path": "townart/doll-new/weapon--silt-pickers-willow.png",
+   "size": 77655
+  },
+  {
+   "path": "townart/doll-new/weapon--sluice-masters-wrench.png",
+   "size": 25266
+  },
+  {
+   "path": "townart/doll-new/weapon--sovereigns-brazier-staff.png",
+   "size": 80002
+  },
+  {
+   "path": "townart/doll-new/weapon--tax-collectors-recurve.png",
+   "size": 12699
+  },
+  {
+   "path": "townart/doll-new/weapon--thornwick-mint-focus.png",
+   "size": 104259
+  },
+  {
+   "path": "townart/doll-new/weapon--toll-tower-prod.png",
+   "size": 494008
+  },
+  {
+   "path": "townart/doll-new/weapon--tollkeepers-receipt.png",
+   "size": 19593
+  },
+  {
+   "path": "townart/doll-new/weapon--tongs-of-the-cinderforge.png",
+   "size": 29153
+  },
+  {
+   "path": "townart/doll-new/weapon--turnkey-of-the-north-gate.png",
+   "size": 476406
+  },
+  {
+   "path": "townart/doll-new/weapon--wardens-seal-wand.png",
+   "size": 61450
+  },
+  {
+   "path": "townart/doll-new/weapon--willow-creek-string.png",
+   "size": 59884
+  },
+  {
+   "path": "townart/doll-probe-limbs/arm-occluder-f.png",
+   "size": 2484
+  },
+  {
+   "path": "townart/doll-probe-limbs/arm-occluder-m.png",
+   "size": 2471
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/boots-brigandine.png",
+   "size": 75936
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/boots-fur.png",
+   "size": 86678
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/boots-leather.png",
+   "size": 66316
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/boots-metal.png",
+   "size": 73978
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/boots-plate-gold.png",
+   "size": 105447
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/boots-ranger.png",
+   "size": 75322
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/shoes-mage.png",
+   "size": 34408
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/f/shoes-peasant.png",
+   "size": 50714
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-brigandine.png",
+   "size": 63351
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-fur.png",
+   "size": 74392
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-leather.png",
+   "size": 54618
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-metal.png",
+   "size": 61550
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-plate-gold.png",
+   "size": 92359
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/boots-ranger.png",
+   "size": 63657
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/shoes-mage.png",
+   "size": 27912
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/f/shoes-peasant.png",
+   "size": 41565
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-brigandine.png",
+   "size": 59203
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-fur.png",
+   "size": 67909
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-leather.png",
+   "size": 53709
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-metal.png",
+   "size": 58371
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-plate-gold.png",
+   "size": 87850
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/boots-ranger.png",
+   "size": 59723
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/shoes-mage.png",
+   "size": 26392
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/icons/m/shoes-peasant.png",
+   "size": 36414
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/boots-brigandine.png",
+   "size": 73811
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/boots-fur.png",
+   "size": 82131
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/boots-leather.png",
+   "size": 67953
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/boots-metal.png",
+   "size": 73402
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/boots-plate-gold.png",
+   "size": 105495
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/boots-ranger.png",
+   "size": 73584
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/shoes-mage.png",
+   "size": 35055
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-boots-anchored/m/shoes-peasant.png",
+   "size": 47187
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-air-archmage.png",
+   "size": 232683
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-apprentice.png",
+   "size": 201650
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-astral-master.png",
+   "size": 224915
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-earth-druid.png",
+   "size": 221771
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-fire-mage.png",
+   "size": 217977
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-necro-acolyte.png",
+   "size": 202604
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-necro-lord.png",
+   "size": 222216
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-water-mage.png",
+   "size": 210215
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-air-archmage.png",
+   "size": 214508
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-apprentice.png",
+   "size": 185163
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-astral-master.png",
+   "size": 207150
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-earth-druid.png",
+   "size": 205346
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-fire-mage.png",
+   "size": 201589
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-necro-acolyte.png",
+   "size": 185420
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-necro-lord.png",
+   "size": 205818
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/f/robe-water-mage.png",
+   "size": 193430
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-air-archmage.png",
+   "size": 226712
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-apprentice.png",
+   "size": 201275
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-astral-master.png",
+   "size": 213440
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-earth-druid.png",
+   "size": 214628
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-fire-mage.png",
+   "size": 212872
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-necro-acolyte.png",
+   "size": 196835
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-necro-lord.png",
+   "size": 216556
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/icons/m/robe-water-mage.png",
+   "size": 201956
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-air-archmage.png",
+   "size": 243700
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-apprentice.png",
+   "size": 217354
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-astral-master.png",
+   "size": 230463
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-earth-druid.png",
+   "size": 230863
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-fire-mage.png",
+   "size": 229782
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-necro-acolyte.png",
+   "size": 213708
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-necro-lord.png",
+   "size": 233097
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-water-mage.png",
+   "size": 218330
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-banner.png",
+   "size": 53811
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-heavy.png",
+   "size": 54476
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-magic.png",
+   "size": 54999
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-plain.png",
+   "size": 43191
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-banner.png",
+   "size": 50322
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-heavy.png",
+   "size": 51416
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-magic.png",
+   "size": 50798
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears-anchored/m/spear-plain.png",
+   "size": 41996
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/f/spear-banner.png",
+   "size": 95273
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/f/spear-heavy.png",
+   "size": 86793
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/f/spear-magic.png",
+   "size": 84696
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/f/spear-plain.png",
+   "size": 67806
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/m/spear-banner.png",
+   "size": 97144
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/m/spear-heavy.png",
+   "size": 92487
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/m/spear-magic.png",
+   "size": 92853
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-spears/m/spear-plain.png",
+   "size": 75550
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-book.png",
+   "size": 70892
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-crystal.png",
+   "size": 54985
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-dark.png",
+   "size": 50947
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/staff-lantern.png",
+   "size": 66239
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-crystal.png",
+   "size": 24362
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-lantern.png",
+   "size": 25984
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-rune.png",
+   "size": 23941
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/f/wand-wood.png",
+   "size": 23660
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-book.png",
+   "size": 54045
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-crystal.png",
+   "size": 46033
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-dark.png",
+   "size": 45139
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/staff-lantern.png",
+   "size": 50340
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-crystal.png",
+   "size": 33791
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-lantern.png",
+   "size": 34917
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-rune.png",
+   "size": 26630
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands-anchored/m/wand-wood.png",
+   "size": 27606
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/staff-book.png",
+   "size": 33112
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/staff-crystal.png",
+   "size": 25634
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/staff-dark.png",
+   "size": 23179
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/staff-lantern.png",
+   "size": 29554
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/wand-crystal.png",
+   "size": 30551
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/wand-lantern.png",
+   "size": 31989
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/wand-rune.png",
+   "size": 31512
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/f/wand-wood.png",
+   "size": 30978
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/staff-book.png",
+   "size": 35482
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/staff-crystal.png",
+   "size": 30140
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/staff-dark.png",
+   "size": 29199
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/staff-lantern.png",
+   "size": 33194
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/wand-crystal.png",
+   "size": 33117
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/wand-lantern.png",
+   "size": 34041
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/wand-rune.png",
+   "size": 29684
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/m/wand-wood.png",
+   "size": 31767
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/src-f.jpg",
+   "size": 91417
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-wands/src-m.jpg",
+   "size": 94526
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/axe.png",
+   "size": 157559
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/battle_axe_v2.png",
+   "size": 173186
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/battle_hatchet.png",
+   "size": 135107
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/bow_v2_left.png",
+   "size": 118569
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/bow_v2.png",
+   "size": 159805
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/claymore_v2.png",
+   "size": 163988
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/cleaver_v2.png",
+   "size": 174006
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/cleaver.png",
+   "size": 120821
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/club.png",
+   "size": 151573
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/crossbow_v2.png",
+   "size": 225998
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/crystal_wand.png",
+   "size": 114788
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/curved_dagger.png",
+   "size": 95998
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/dagger.png",
+   "size": 135816
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/falchion.png",
+   "size": 129278
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/hand_crossbow.png",
+   "size": 156567
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/hatchet.png",
+   "size": 160597
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/kukri.png",
+   "size": 133052
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/light_crossbow.png",
+   "size": 147840
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/light_hammer.png",
+   "size": 142421
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/light_sword.png",
+   "size": 118290
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/mace_v2.png",
+   "size": 116053
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/mace.png",
+   "size": 121219
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/magic_wand.png",
+   "size": 97119
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/rapier.png",
+   "size": 104400
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/sabre.png",
+   "size": 103230
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/short_spear_2.png",
+   "size": 105358
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/short_spear.png",
+   "size": 139995
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/short_sword.png",
+   "size": 141153
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/small_axe.png",
+   "size": 159244
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/spear_v2.png",
+   "size": 97328
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/spear.png",
+   "size": 146043
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/spiked_club_v2.png",
+   "size": 191730
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/spiked_mace.png",
+   "size": 130766
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/staff_v2.png",
+   "size": 149388
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/stiletto.png",
+   "size": 99149
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/sword.png",
+   "size": 109383
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/trident.png",
+   "size": 140526
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/war_club.png",
+   "size": 121163
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/war_sickle.png",
+   "size": 115203
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/f/warhammer.png",
+   "size": 165904
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/axe.png",
+   "size": 147127
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/battle_axe_v2.png",
+   "size": 207516
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/bow_v2_left.png",
+   "size": 123642
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/bow_v2.png",
+   "size": 122739
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/claymore_v2.png",
+   "size": 193743
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/cleaver_v2.png",
+   "size": 187900
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/cleaver.png",
+   "size": 186819
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/club.png",
+   "size": 143388
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/crossbow_v2.png",
+   "size": 211577
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/crossbow.png",
+   "size": 204854
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/crystal_wand.png",
+   "size": 153766
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/dagger.png",
+   "size": 150624
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/double_axe.png",
+   "size": 158781
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/falchion.png",
+   "size": 122411
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/flanged_mace.png",
+   "size": 191562
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/halberd.png",
+   "size": 133905
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/hatchet.png",
+   "size": 161551
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/heavy_hammer.png",
+   "size": 171065
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/knight_sword.png",
+   "size": 124122
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/kukri.png",
+   "size": 157935
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/mace_v2.png",
+   "size": 127973
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/mace.png",
+   "size": 134816
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/magic_wand.png",
+   "size": 123781
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/rapier.png",
+   "size": 104841
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/sabre.png",
+   "size": 133503
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/short_sword.png",
+   "size": 112702
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/skull_wand.png",
+   "size": 175340
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/spear_v2.png",
+   "size": 151551
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/spear.png",
+   "size": 116679
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/spiked_club_v2.png",
+   "size": 235685
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/staff_v2.png",
+   "size": 115733
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/stiletto.png",
+   "size": 101658
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/sword.png",
+   "size": 130506
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/tomahawk.png",
+   "size": 158458
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/trident.png",
+   "size": 182605
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/war_pick.png",
+   "size": 108562
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/war_scythe.png",
+   "size": 125036
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-weapons/m/warhammer.png",
+   "size": 207310
   },
   {
    "path": "townart/doll/armor--apothecarys-oilcloth--mage-f--torso.png",
