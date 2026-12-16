@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
@@ -382,6 +384,27 @@ describe('tavern quest gold cannot be farmed from the shop shelf', () => {
       expect(q.reward).toBe(10 * q.a);
       // Buy a draughts, get the reward, resell them: total recovery < cost.
       expect(q.reward + sellPrice(draught) * q.a).toBeLessThan(priceOf(draught) * q.a);
+    }
+  });
+});
+
+describe('gear-prices.json is a verified mirror of priceOf, not a second price source', () => {
+  it('every entry matches the live tier/buy/sell from the item registry', () => {
+    const slug = (n: string): string => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const bySlug = new Map(ITEMS.map((d, id) => [slug(d.name), id]));
+    const gp = JSON.parse(readFileSync(resolve(__dirname, '../public/data/content/gear-prices.json'), 'utf8')) as {
+      item_id: string;
+      tier: number;
+      buy: number;
+      sell: number;
+    }[];
+    expect(gp.length).toBe(118);
+    for (const e of gp) {
+      const id = bySlug.get(e.item_id);
+      expect(id, e.item_id).toBeDefined();
+      expect(e.tier).toBe(ITEMS[id!].tier);
+      expect(e.buy).toBe(priceOf(id!));
+      expect(e.sell).toBe(sellPrice(id!));
     }
   });
 });

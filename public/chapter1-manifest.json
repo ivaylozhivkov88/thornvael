@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 347794531,
+ "total": 347794589,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10213,7 +10213,7 @@
   },
   {
    "path": "data/content/gear-prices.json",
-   "size": 9371
+   "size": 9429
   },
   {
    "path": "data/content/gems-runes.json",
