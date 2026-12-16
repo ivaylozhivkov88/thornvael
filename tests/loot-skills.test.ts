@@ -145,8 +145,8 @@ describe('3-Branch Skill Trees, Synergies & Gold Respec', () => {
   });
 
   it('enforces prerequisites, computes synergies & passives, and supports loadout + gold respec', () => {
-    let state = createSkillTreeState('warrior', 10);
-    expect(state.availablePoints).toBe(9);
+    let state = createSkillTreeState('warrior', 12);
+    expect(state.availablePoints).toBe(11);
 
     // Cannot take Tier 3 Whirlwind before Tier 1 Cleaving Arc
     expect(canAllocateSkill(state, 'war_ber_4').ok).toBe(false);
@@ -176,8 +176,8 @@ describe('3-Branch Skill Trees, Synergies & Gold Respec', () => {
 
     const res = respecSkills(swapped, 5000);
     expect(res.ok).toBe(true);
-    expect(res.cost).toBe(1000);
-    expect(res.state.availablePoints).toBe(9);
+    expect(res.cost).toBe(1200);
+    expect(res.state.availablePoints).toBe(11);
     expect(res.state.ranks).toEqual({});
     expect(res.state.respecCount).toBe(1);
     expect(respecCost(10, res.state.respecCount)).toBe(2000);

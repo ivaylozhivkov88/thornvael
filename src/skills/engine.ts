@@ -31,6 +31,9 @@ export function createSkillTreeState(
   };
 }
 
+/** Hero level required for each skill tier (T1..T5): 1 / 6 / 12 / 18 / 24. */
+export const SKILL_TIER_LEVEL_GATE = [1, 6, 12, 18, 24] as const;
+
 export function canAllocateSkill(state: SkillTreeState, skillId: string): { ok: boolean; reason?: string } {
   const node = getSkillNode(skillId);
   if (!node) return { ok: false, reason: 'Unknown skill.' };
@@ -39,6 +42,9 @@ export function canAllocateSkill(state: SkillTreeState, skillId: string): { ok: 
 
   const curRank = state.ranks[skillId] ?? 0;
   if (curRank >= node.maxRank) return { ok: false, reason: 'Skill is already at max rank.' };
+
+  const needLevel = SKILL_TIER_LEVEL_GATE[Math.max(0, Math.min(4, node.tier - 1))] ?? 1;
+  if (state.level < needLevel) return { ok: false, reason: `Requires hero level ${needLevel}.` };
 
   for (const reqId of node.requires) {
     if ((state.ranks[reqId] ?? 0) < 1) {

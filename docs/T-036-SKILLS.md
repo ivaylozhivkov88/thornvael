@@ -23,4 +23,20 @@
 
 - `npx vitest run tests/t036-skill-trees.test.ts tests/spell-skill-audit.test.ts tests/loot-skills.test.ts tests/class-skills.test.ts` — 20 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки.
-- Пълен `npx vitest run` — за реален изход виж `docs/DEEPSEEK-STATUS.md`.
+- Пълен `npx vitest run` — 287 файла, **2212 passed / 1 skipped**, 0 failed.
+
+## Парче 2 — level gate 1/6/12/18/24 по tier (16.12 10:58)
+
+- `src/skills/engine.ts`: `SKILL_TIER_LEVEL_GATE = [1, 6, 12, 18, 24]`; `canAllocateSkill` връща
+  `{ ok: false, reason: 'Requires hero level N.' }`, когато `state.level < gate[node.tier - 1]`
+  (проверката е след cls/точки/maxRank и преди requires).
+- `tests/loot-skills.test.ts`: тестът за prerequisites/synergy/respec вече е на level 12 (T3 Whirlwind изисква 12),
+  availablePoints 11, respec цена 1200 (расте с нивото).
+- Нов `tests/t036-skill-level-gate.test.ts` (3 теста: таблицата; всеки tier блокиран под gate с точен reason и
+  разрешен на gate; всички възли са в tier 1..5).
+
+### Проверка (парче 2)
+
+- `npx vitest run tests/t036-skill-level-gate.test.ts tests/loot-skills.test.ts tests/hero-progression-skills.test.ts tests/t036-skill-trees.test.ts tests/spell-skill-audit.test.ts` — 28 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки.
+- Пълен `npx vitest run` — виж `docs/DEEPSEEK-STATUS.md`.
