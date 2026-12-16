@@ -1,6 +1,19 @@
 # DEEPSEEK-STATUS
 
-Обновява се след всяка завършена задача и на всеки 2 часа. Времената са Europe/Sofia.
+Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
+
+## 2026-12-16 12:55 Sofia
+
+- **Текуща задача:** T-039 (визуални) — завършена, тествана и push-ната на main; дневната цел 300–320M токена е достигната (323.1M) → пауза до 00:05 17.12. Чакащите потребителски задачи (спешната визуална: doll-new runtime/базови модели/черни петна; downloads арт: иконки/портрети/обекти) остават за следващия работен прозорец.
+- **Свършено от последния отчет (12:30):**
+  - **T-039 финал** (`9d0f79f3`): `docs/T-039-VISUALS.md` (V-01 трева, V-04 зима/атмосфера, V-05 мъгла/лъчи, вода — проверени срещу съществуващите `grass-layer.ts`, `atmosphere.ts`, `atmosphere-layers.ts`, `water-layer.ts`, без промяна в `src/render.ts`); `tests/t039-visuals.test.ts` (2 теста) комитнати; `TASKS.md` реда „Дневен пакет DeepSeek“ обновен (T-034–T-039).
+  - **Impeccable (по потребителска задача, без commit):** `npx impeccable install` в проекта → `.claude/`, `.github/agents|skills|hooks`, `.opencode/skills/impeccable`, `.opencode/commands/impeccable.md` (v4.13.16); `PRODUCT.md` създаден (init поток). Глобално за OpenCode: копирани в `C:\Users\SD\.config\opencode\skills\impeccable\` и `C:\Users\SD\.config\opencode\commands\impeccable.md`.
+  - **Pull + корекции:** `5e2170e2` (MUSE-CORRECTIONS 12:29) е дръпнат преди T-039 комита.
+- **Commit-и:** `9d0f79f3` (T-039); преди него `5e2170e2`, `77a874d1`.
+- **Проверка:** пълен `npx vitest run` — 2249 passed / 1 skipped, 1 fail `tests/sprites.test.ts` (timeout 60s под товар); файлът отделно `npx vitest run tests/sprites.test.ts` → 20 passed за 18s (flake, не регресия). typecheck/CI T-039 в ход; предишен `5e2170e2` CI `49775986657` success, Deploy `49775986486` success.
+- **CI/Deploy:** `5e2170e2` CI+Deploy success; `9d0f79f3` CI `49778644473` / Deploy `49778644449` — in_progress при отчета (провери `gh run list`).
+- **Токени (12:55 Sofia, pill `at=1797418084341`):** месец **36.22%** (3 223 197 081 / 8.9B), седмица **29.37%** (601 291 333 / 2.047B — над 23%, без тежки агенти), ден (16.12) **121.0%** от 267M = **323 066 590** (над 320M цел). 5-часов прозорец — информативно.
+- **Къде спираме за днес:** main @ `9d0f79f3`; пауза до **00:05 Europe/Sofia на 17.12**. Следващи стъпки на 17.12: (1) спешна визуална — doll-new runtime (anchor кутии по `docs/PAPERDOLL-ANCHOR-CONTRACT.md`), базови модели на Ивайло (`public/townart/doll-new/warrior-m-base.png`/`warrior-f-base.png`), черни петна по терена, спрайтове, скрийншоти, build/CI/Deploy; (2) downloads арт — 9 униката + 10 налични сет части (17 липсват), 3 портрета, 3 обекта; (3) T-012 и дългата опашка (`docs/DEEPSEEK-LONG-QUEUE.md`).
 
 ## 2026-12-16 12:30 Sofia
 
