@@ -762,7 +762,9 @@
     "line": "Sparks shower across black basalt as heavy tongs plunge white-hot steel into brine-vats."
    }
   ],
-  "camera_notes": "Close-up on glowing blade emerging from floor fissure, pulling back to frame Vok and Rowan in orange rim-light."
+  "camera_notes": "Close-up on glowing blade emerging from floor fissure, pulling back to frame Vok and Rowan in orange rim-light.",
+  "mission": "m36-heartland-march",
+  "timing": "intro"
  },
  {
   "id": "cs-act4-obsidian-beacons",
@@ -793,7 +795,9 @@
     "line": "Ash swirls around silent figures descending into the black volcanic fissures."
    }
   ],
-  "camera_notes": "Long telephoto pan connecting the three glowing red beacons across the dark caldera ridge."
+  "camera_notes": "Long telephoto pan connecting the three glowing red beacons across the dark caldera ridge.",
+  "mission": "m37-shattered-beacons",
+  "timing": "intro"
  },
  {
   "id": "cs-act4-elias-syllabus",
@@ -824,7 +828,9 @@
     "line": "Blue flames consume the inked vellum as faint spectral chimes fade into silence."
    }
   ],
-  "camera_notes": "Tight two-shot over the glowing brazier, watching blue embers drift upward as the pages turn to ash."
+  "camera_notes": "Tight two-shot over the glowing brazier, watching blue embers drift upward as the pages turn to ash.",
+  "mission": "m39-flight-of-malrik",
+  "timing": "intro"
  },
  {
   "id": "cs-act4-gauntlet-portcullis",
@@ -855,7 +861,9 @@
     "line": "Prism-powder charges detonate against the iron bars as molten sparks rain across raised shields."
    }
   ],
-  "camera_notes": "Epic wide shot of the narrow basalt causeway over glowing magma, zooming swiftly into the exploding portcullis."
+  "camera_notes": "Epic wide shot of the narrow basalt causeway over glowing magma, zooming swiftly into the exploding portcullis.",
+  "mission": "m41-gauntlet-of-iron",
+  "timing": "intro"
  },
  {
   "id": "cs-act4-threshold-catacombs",
@@ -886,7 +894,9 @@
     "line": "Bootsteps echo sharply down the glass corridor as arcane lanterns flare pale violet ahead."
    }
   ],
-  "camera_notes": "Slow tracking shot parallel to the frozen First Watch niches, reflections gleaming on polished obsidian."
+  "camera_notes": "Slow tracking shot parallel to the frozen First Watch niches, reflections gleaming on polished obsidian.",
+  "mission": "m44-threshold-choice",
+  "timing": "intro"
  },
  {
   "id": "cs-act4-obsidian-dais-confrontation",
@@ -917,6 +927,8 @@
     "line": "The Obsidian Dais trembles with a deafening roar as steel and sorcery collide before the throne."
    }
   ],
-  "camera_notes": "Dramatic circular orbit around the company stepping onto the Dais steps as magma flares behind Ashkarath."
+  "camera_notes": "Dramatic circular orbit around the company stepping onto the Dais steps as magma flares behind Ashkarath.",
+  "mission": "m45-crown-of-order",
+  "timing": "intro"
  }
 ]

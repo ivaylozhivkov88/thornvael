@@ -58,3 +58,21 @@
 - `npx vitest run tests/act4-real-choices.test.ts tests/act4-ledger.test.ts tests/act3-real-choices.test.ts` — 9 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK (103 quests, 337 dialogues).
 - Пълен `npx vitest run` — 264 файла, **2171 passed / 1 skipped**, 0 failed.
+
+## Парче 3 — 6-те `cs-act4-*` сцени вързани към мисии (16.12 06:52)
+
+- `public/data/content/cutscene-scripts.json`: всичките 6 записа с `act: 4` получават `mission` и `timing: "intro"`:
+  - `cs-act4-fissure-forging` → `m36-heartland-march` (фисурата при Highcrest/Ironcamp);
+  - `cs-act4-obsidian-beacons` → `m37-shattered-beacons` (обсидиановите пилони);
+  - `cs-act4-elias-syllabus` → `m39-flight-of-malrik` (Elias изгаря данъчните книги срещу Malrik);
+  - `cs-act4-gauntlet-portcullis` → `m41-gauntlet-of-iron` (портите на Gauntlet);
+  - `cs-act4-threshold-catacombs` → `m44-threshold-choice` (Първата стража в галерията);
+  - `cs-act4-obsidian-dais-confrontation` → `m45-crown-of-order` (Обсидиановият подиум и котвите).
+- `src/missioncontent.ts`: коментарът към `normalizeCutsceneScripts` обновен (вече няма „Acts II–IV без mission“).
+- Нов `tests/act4-cutscenes.test.ts` (3 теста). `manifest` 4085 файла; `wiki:data` без промяна.
+
+### Проверка (парче 3)
+
+- `npx vitest run tests/act4-cutscenes.test.ts tests/act3-cutscenes.test.ts tests/cutscene-scripts.test.ts` — 14 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
+- Пълен `npx vitest run` — 265 файла, **2174 passed / 1 skipped**, 0 failed.

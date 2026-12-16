@@ -128,9 +128,9 @@ let cachedCampaignNodes: Promise<{ nodes: CampaignNodeRef[] }> | null = null;
 const sceneKey = (line: Scene): string => `${line.speaker}\u0000${line.line}`;
 
 /**
- * Adapts cutscene-scripts.json to the mission scene format. The script pack has no
- * mission field for Acts II-IV, so only entries that name a real campaign mission
- * (the six Act I beats) become playable; the rest stay available as loaded data.
+ * Adapts cutscene-scripts.json to the mission scene format. Only entries that name a real campaign
+ * mission (Act I beats plus the Act III/IV records bound by T-034 piece 3 and T-035 piece 3) become
+ * playable; the rest stay available as loaded data.
  */
 export function normalizeCutsceneScripts(raw: unknown, nodes: readonly CampaignNodeRef[]): ScriptedScene[] {
   if (!Array.isArray(raw)) return [];

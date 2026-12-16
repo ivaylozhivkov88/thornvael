@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289544670,
+ "total": 289545017,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10173,7 +10173,7 @@
   },
   {
    "path": "data/content/cutscene-scripts.json",
-   "size": 33099
+   "size": 33446
   },
   {
    "path": "data/content/cutscenes.json",
