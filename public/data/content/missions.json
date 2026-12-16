@@ -2342,6 +2342,18 @@
    {
     "speaker": "hero",
     "line": "Rearm at Toren's Ironwood Armory and march north. We hold the gateway so the fleet can rise."
+   },
+   {
+    "speaker": "npc-aldric-bailiff",
+    "line": "Before my clerks write your name in the watch-book, tell me straight: did you come to hold the pass until every hull clears the slipway, or only to spend our lives buying your road east?"
+   },
+   {
+    "speaker": "hero",
+    "line": "Hold the pass with you until the last hull clears. That is the truth of it, and I will not dress it in promises."
+   },
+   {
+    "speaker": "npc-kors-shipwright",
+    "line": "A plain answer from a commander—Redmarsh must have knocked the flattery out of you."
    }
   ],
   "milestones": [
@@ -2954,6 +2966,14 @@
    {
     "speaker": "npc-veyra-marshal",
     "line": "The people are safe. Their dawn is on the water. We have bought them their morning—now let us march east into the night of the Obsidian Caldera."
+   },
+   {
+    "speaker": "npc-orson-quartermaster",
+    "line": "The quay manifest is tallied, Marshal: every hull that could float went out with a full ledger—children, seed-grain, histories, and the names of those who stayed."
+   },
+   {
+    "speaker": "narrator",
+    "line": "He sets the manifest board down on the stones. Its last line is not written yet, but the column signing it is already marching east."
    }
   ],
   "defeat_line": "Marshal Veyra falls upon the burning timber quay as oil-torches turn the last evacuation caravels into floating pyres.",

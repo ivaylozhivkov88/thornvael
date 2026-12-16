@@ -90,3 +90,16 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 - `npx vitest run tests/act3-vane-boss.test.ts tests/act3-vesperion-boss.test.ts tests/act3-ledger.test.ts tests/act3-real-choices.test.ts tests/act2-bosses.test.ts` — 29 passed.
 - `npm run validate` OK (103 quests, 337 dialogues, all maps/wiki/act2/act3 valid).
 - `npm run typecheck` 0; `biome lint` 0 errors (385 pre-existing warnings); `wiki:data` 20 files / 2369 entries; `manifest` 4085 files; full `npx vitest run` 262 files, **2163 passed / 1 skipped**, 0 failed.
+
+## Piece 8 — arrival truth (m24) and quay manifest finale (m35) + Act III smoke (16.12 06:42)
+
+- `public/data/content/missions.json`:
+  - `m24-pledge-at-oakhaven` intro: Aldric asks the commander straight whether the company came to hold the pass until every hull clears the slipway or only to spend Oakhaven's lives buying a road east; the hero answers plainly ("Hold the pass with you until the last hull clears. That is the truth of it, and I will not dress it in promises."); Kors reacts.
+  - `m35-burning-harbor` victory epilogue: Orson reads the tallied quay manifest (children, seed-grain, histories, the names of those who stayed) and the narrator sets the manifest board down as the column marches east.
+- New `tests/act3-arrival-manifest.test.ts` (2 tests).
+- Fresh build (`SITE_BASE='/'; npm run build`) + Playwright smoke on `act3-world` (`D:/downloads/t034-smoke/report.json`, 3 screenshots): m33 mid-fight choice modal visible → side A sets `m33-cracked-crypts`, gold +200, 0 page/console errors; m24 loads and plays briefing in the zone, 0 errors.
+
+### Verification (piece 8)
+
+- `npx vitest run` targeted (`act3-arrival-manifest`) — 2 passed; full `npx vitest run` 262 files, **2165 passed / 1 skipped**, 0 failed; `npm run typecheck` 0; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated; Playwright smoke 0 errors.
+- Still open for later T-034 pieces: Act III template givers/zones in `src/data/act3/quests.json` (10 givers not placed in the world) and the "playable side quests 14" decision (Act III currently carries 34 stepped side quests in `side-quests*.json`).
