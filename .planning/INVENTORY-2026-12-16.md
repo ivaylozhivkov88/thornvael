@@ -40,7 +40,7 @@
 | `playtest-t023-retest/` | 5 файла | ДОКАЗАТЕЛСТВО | Ретест артефакти след T-044 |
 | `playtest-t023-retest-fresh/` | 5 файла (untracked) | ДОКАЗАТЕЛСТВО | Пресен ретест сет |
 | `playtest2/` … `playtest5b/` | 7–18 файла всяка, 0 md | ДОКАЗАТЕЛСТВО | Playtest bot/run артефакти (runs 2–5); находките са в PLAYTEST-* root докладите и TASKS |
-| `reference/` | 9 md: D2 системи, ROM2 данни/куестове, HOMM3, архиви, синтез | ЖИВО | Дизайн референция (не се изпълнява, чете се при нови системи) |
+| `reference/` | 9 md: D2 системи, forbidden original name данни/куестове, HOMM3, архиви, синтез | ЖИВО | Дизайн референция (не се изпълнява, чете се при нови системи) |
 | `research/` | `GEMINI-RESEARCH-PROMPT.md` + 9 файла | МЪРТВО | Еднократен research prompt |
 | `review-act1/` | CANVA-PROMPTS, FIXES-2026-12-02, gemini-merge-table, GEMINI-PROMPTS | СМЕСЕНО | CANVA-PROMPTS §1b е действащ арт стандарт (chroma-key, цитиран в глобалните правила) — ЖИВО; merge-table и FIXES са ДОКАЗАТЕЛСТВО/история |
 | `tooling/` | празна | МЪРТВО | Празна директория (0 файла) |
