@@ -76,3 +76,26 @@
 - `npx vitest run tests/act4-cutscenes.test.ts tests/act3-cutscenes.test.ts tests/cutscene-scripts.test.ts` — 14 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
 - Пълен `npx vitest run` — 265 файла, **2174 passed / 1 skipped**, 0 failed.
+
+## Парче 4 — страничните 11 на Акт IV стават играеми (16.12 08:12)
+
+- `public/data/content/side-quests-4.json`: 11-те куеста `sq-m36-beacon-cairns` … `sq-m46-quench-braziers`
+  („странични 11“) получават реален 4-стъпков `steps[]` поток (както пилотите в Акт II):
+  `talk` при давача → `kill_count` на реален враг от зоната на мисията → `collect_item` на реален
+  предмет от `items.json` → `talk` за предаване с наградата (злато/xp от куеста).
+- Давачите са реални полеви NPC id-та от `field-npcs.json` (act 4): `field-ash-scout`, `field-siege-sapper`,
+  `field-greystone-sentry`, `field-disgraced-scribe`, `field-ash-collector`, `field-foundry-stoker`,
+  `field-siege-deserter`, `field-threshold-penitent`, `field-cinder-apothecary`, `field-mad-prophet`;
+  всеки куест получава `unlocks_after` = съответната мисия на Акт IV (`m36-…` … `m46-…`).
+- Всички журнали са в първо лице, без шаблон „I took up …“ и без сурови id-та.
+- Нов `tests/act4-side-quests.test.ts`: 11 quest-а × offer/hunt/recover/turn-in през `SteppedQuestAdapter`
+  + проверки, че семейството враг стои в групата на мисията в `act4-world`, предметът съществува в `items.json`,
+  давачът е act-4 полево NPC, а `unlocks_after` е реална мисия на Акт IV.
+
+### Проверка (парче 4)
+
+- `npx vitest run tests/act4-side-quests.test.ts tests/act2-quest-offers.test.ts` — 21 passed.
+- `npm run typecheck` 0; `npm run validate` OK.
+- Пълен `npx vitest run` — 266 файла, **2187 passed / 1 skipped**, 0 failed.
+- Пиков прозорец 08:00–12:00: комитът чака зелен CI/Deploy на поправката `35e56fc0`; след зеления HEAD
+  следва само лека работа до 12:00 (одит/документация), тежките парчета — след 12:00.

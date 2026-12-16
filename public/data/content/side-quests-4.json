@@ -1,420 +1,1047 @@
 [
-  {
-    "id": "sq-m25-aquifer-valves",
-    "mission": "m25",
-    "act": 3,
-    "title": "Relief Valves on the Cliff",
-    "giver": "Well-Wright Maren",
-    "summary": "Even after the ward-rings crack, trapped steam could burst Oakhaven's lower cistern pipes unless three bronze pressure valves are cranked open.",
-    "objectives": [
-      "Open the western cliff relief valve",
-      "Crank the central cistern vent wheel",
-      "Release the eastern basalt pressure valve"
-    ],
-    "reward": {
-      "xp": 240,
-      "gold": 150
-    },
-    "accept_line": "Wrap wet wool over your hands too—those bronze wheels will take the skin right off your palms.",
-    "complete_line": "Hear that whistle? Pipes won't burst now. Oakhaven owes you a dry cellar."
+ {
+  "id": "sq-m25-aquifer-valves",
+  "mission": "m25",
+  "act": 3,
+  "title": "Relief Valves on the Cliff",
+  "giver": "Well-Wright Maren",
+  "summary": "Even after the ward-rings crack, trapped steam could burst Oakhaven's lower cistern pipes unless three bronze pressure valves are cranked open.",
+  "objectives": [
+   "Open the western cliff relief valve",
+   "Crank the central cistern vent wheel",
+   "Release the eastern basalt pressure valve"
+  ],
+  "reward": {
+   "xp": 240,
+   "gold": 150
   },
-  {
-    "id": "sq-m26-spotter-mirrors",
-    "mission": "m26",
-    "act": 3,
-    "title": "Break the Signal Mirrors",
-    "giver": "Scout Captain Corin",
-    "summary": "Hidden spotters perched along Split Tooth's flanks flash polished tin mirrors to guide arbalest volleys onto advancing infantry.",
-    "objectives": [
-      "Smash the west ridge signal mirror",
-      "Clear the spotter perch above the coastal road",
-      "Shatter the east granite signal post"
-    ],
-    "reward": {
-      "xp": 270,
-      "gold": 170
-    },
-    "accept_line": "Every glint on that granite means another volley in our teeth. Smash their tin.",
-    "complete_line": "No more flashes from the crags—their arbalest crews are shooting blind now."
+  "accept_line": "Wrap wet wool over your hands too—those bronze wheels will take the skin right off your palms.",
+  "complete_line": "Hear that whistle? Pipes won't burst now. Oakhaven owes you a dry cellar."
+ },
+ {
+  "id": "sq-m26-spotter-mirrors",
+  "mission": "m26",
+  "act": 3,
+  "title": "Break the Signal Mirrors",
+  "giver": "Scout Captain Corin",
+  "summary": "Hidden spotters perched along Split Tooth's flanks flash polished tin mirrors to guide arbalest volleys onto advancing infantry.",
+  "objectives": [
+   "Smash the west ridge signal mirror",
+   "Clear the spotter perch above the coastal road",
+   "Shatter the east granite signal post"
+  ],
+  "reward": {
+   "xp": 270,
+   "gold": 170
   },
-  {
-    "id": "sq-m27-laudanum-crates",
-    "mission": "m27",
-    "act": 3,
-    "title": "Salvage the Apothecary Cart",
-    "giver": "Surgeon Sera",
-    "summary": "An overturned supply cart in the drizzle holds Sera's last crates of laudanum and clean linen bandages, right where raider hounds are prowling.",
-    "objectives": [
-      "Fight through the hound pack in the south bracken",
-      "Recover the strapped laudanum crate",
-      "Haul the linen bandage bales back to the chapel"
-    ],
-    "reward": {
-      "xp": 300,
-      "gold": 190
-    },
-    "accept_line": "Sixty men on wooden planks and I'm down to torn shirts—fetch that cart before the rain ruins it!",
-    "complete_line": "Dry linen and full bottles. Half these lads will keep their legs thanks to you."
+  "accept_line": "Every glint on that granite means another volley in our teeth. Smash their tin.",
+  "complete_line": "No more flashes from the crags—their arbalest crews are shooting blind now."
+ },
+ {
+  "id": "sq-m27-laudanum-crates",
+  "mission": "m27",
+  "act": 3,
+  "title": "Salvage the Apothecary Cart",
+  "giver": "Surgeon Sera",
+  "summary": "An overturned supply cart in the drizzle holds Sera's last crates of laudanum and clean linen bandages, right where raider hounds are prowling.",
+  "objectives": [
+   "Fight through the hound pack in the south bracken",
+   "Recover the strapped laudanum crate",
+   "Haul the linen bandage bales back to the chapel"
+  ],
+  "reward": {
+   "xp": 300,
+   "gold": 190
   },
-  {
-    "id": "sq-m28-harbor-charts",
-    "mission": "m28",
-    "act": 3,
-    "title": "Drowned Chart-Room",
-    "giver": "Harbor Pilot Venn",
-    "summary": "Before the lower ward floods chin-deep, Pilot Venn wants the reef soundings locked inside the Sunken Citadel's sea-level chart-room.",
-    "objectives": [
-      "Force the swollen oak door of the lower chart-room",
-      "Retrieve the oiled-leather reef charts",
-      "Escape the lower ward before the tide rises"
-    ],
-    "reward": {
-      "xp": 330,
-      "gold": 210
-    },
-    "accept_line": "Those soundings show every hidden fang between here and Harborwatch—grab them before the sea does!",
-    "complete_line": "Oiled leather kept the ink crisp. Our ships won't tear their keels out now."
+  "accept_line": "Sixty men on wooden planks and I'm down to torn shirts—fetch that cart before the rain ruins it!",
+  "complete_line": "Dry linen and full bottles. Half these lads will keep their legs thanks to you."
+ },
+ {
+  "id": "sq-m28-harbor-charts",
+  "mission": "m28",
+  "act": 3,
+  "title": "Drowned Chart-Room",
+  "giver": "Harbor Pilot Venn",
+  "summary": "Before the lower ward floods chin-deep, Pilot Venn wants the reef soundings locked inside the Sunken Citadel's sea-level chart-room.",
+  "objectives": [
+   "Force the swollen oak door of the lower chart-room",
+   "Retrieve the oiled-leather reef charts",
+   "Escape the lower ward before the tide rises"
+  ],
+  "reward": {
+   "xp": 330,
+   "gold": 210
   },
-  {
-    "id": "sq-m29-dropped-quivers",
-    "mission": "m29",
-    "act": 3,
-    "title": "Quivers on the Canyon Trail",
-    "giver": "Gate Warden Lyra",
-    "summary": "Lyra's relief runners were cut down along the canyon track, leaving three iron-bound bolt chests scattered behind the roadblocks.",
-    "objectives": [
-      "Recover the bolt chest behind the first deadfall",
-      "Reclaim the quiver bundle near the canyon bend",
-      "Deliver the quarrels to Iron-Gate Watchtower"
-    ],
-    "reward": {
-      "xp": 360,
-      "gold": 230
-    },
-    "accept_line": "Fourteen bolts won't hold a goat-pen—if you spot my runners' chests on the way up, bring every shaft!",
-    "complete_line": "Two hundred steel bodkins! Tell the raiders to come try the gate again."
+  "accept_line": "Those soundings show every hidden fang between here and Harborwatch—grab them before the sea does!",
+  "complete_line": "Oiled leather kept the ink crisp. Our ships won't tear their keels out now."
+ },
+ {
+  "id": "sq-m29-dropped-quivers",
+  "mission": "m29",
+  "act": 3,
+  "title": "Quivers on the Canyon Trail",
+  "giver": "Gate Warden Lyra",
+  "summary": "Lyra's relief runners were cut down along the canyon track, leaving three iron-bound bolt chests scattered behind the roadblocks.",
+  "objectives": [
+   "Recover the bolt chest behind the first deadfall",
+   "Reclaim the quiver bundle near the canyon bend",
+   "Deliver the quarrels to Iron-Gate Watchtower"
+  ],
+  "reward": {
+   "xp": 360,
+   "gold": 230
   },
-  {
-    "id": "sq-m30-orchard-well",
-    "mission": "m30",
-    "act": 3,
-    "title": "Cap the Hidden Spring",
-    "giver": "Sapper Tobb",
-    "summary": "Even with their cisterns low, High-Orchard's garrison sneaks water-bearers down a wooded gully to an old stone springhouse after dark.",
-    "objectives": [
-      "Clear the water-bearers guarding the gully",
-      "Collapse the springhouse culvert with a powder charge",
-      "Block the wooded path back to the redoubt"
-    ],
-    "reward": {
-      "xp": 390,
-      "gold": 250
-    },
-    "accept_line": "Cut off the mules and plug their secret spring—thirst will open that gate faster than rams.",
-    "complete_line": "Not a drop left for their kettles. They'll be chewing dry chalk by supper."
+  "accept_line": "Fourteen bolts won't hold a goat-pen—if you spot my runners' chests on the way up, bring every shaft!",
+  "complete_line": "Two hundred steel bodkins! Tell the raiders to come try the gate again."
+ },
+ {
+  "id": "sq-m30-orchard-well",
+  "mission": "m30",
+  "act": 3,
+  "title": "Cap the Hidden Spring",
+  "giver": "Sapper Tobb",
+  "summary": "Even with their cisterns low, High-Orchard's garrison sneaks water-bearers down a wooded gully to an old stone springhouse after dark.",
+  "objectives": [
+   "Clear the water-bearers guarding the gully",
+   "Collapse the springhouse culvert with a powder charge",
+   "Block the wooded path back to the redoubt"
+  ],
+  "reward": {
+   "xp": 390,
+   "gold": 250
   },
-  {
-    "id": "sq-m31-toll-strongbox",
-    "mission": "m31",
-    "act": 3,
-    "title": "The Bridge-Warden's Ledger",
-    "giver": "Quartermaster Bram",
-    "summary": "The riverlock's turncoat warden collected three seasons of bridge tolls in an iron chest bolted inside the western toll-booth.",
-    "objectives": [
-      "Breach the western toll-booth iron door",
-      "Slay the turncoat toll-collector",
-      "Confiscate the bridge-warden's strongbox"
-    ],
-    "reward": {
-      "xp": 420,
-      "gold": 280
-    },
-    "accept_line": "He taxed our own supply wagons twice over—go audit his strongbox while the gears are jammed.",
-    "complete_line": "Heavy with silver pennies and forged receipts. That'll pay for fresh bridge timber."
+  "accept_line": "Cut off the mules and plug their secret spring—thirst will open that gate faster than rams.",
+  "complete_line": "Not a drop left for their kettles. They'll be chewing dry chalk by supper."
+ },
+ {
+  "id": "sq-m31-toll-strongbox",
+  "mission": "m31",
+  "act": 3,
+  "title": "The Bridge-Warden's Ledger",
+  "giver": "Quartermaster Bram",
+  "summary": "The riverlock's turncoat warden collected three seasons of bridge tolls in an iron chest bolted inside the western toll-booth.",
+  "objectives": [
+   "Breach the western toll-booth iron door",
+   "Slay the turncoat toll-collector",
+   "Confiscate the bridge-warden's strongbox"
+  ],
+  "reward": {
+   "xp": 420,
+   "gold": 280
   },
-  {
-    "id": "sq-m32-binding-anchors",
-    "mission": "m32",
-    "act": 3,
-    "title": "Shatter the Anchor Pylons",
-    "giver": "Arcanist Orin",
-    "summary": "Three ancient rune-pylons along the pine ridge feed slow regeneration into the Elder Juggernaut's anthracite core.",
-    "objectives": [
-      "Smash the west ridge binding pylon",
-      "Topple the moss-covered center rune-stone",
-      "Destroy the east cliff anchor pylon"
-    ],
-    "reward": {
-      "xp": 450,
-      "gold": 310
-    },
-    "accept_line": "Those pylons keep knitting its granite seams back together—crack them and the beast stays cracked!",
-    "complete_line": "The hum in the pine needles just died. Now hit its furnace core before it cools."
+  "accept_line": "He taxed our own supply wagons twice over—go audit his strongbox while the gears are jammed.",
+  "complete_line": "Heavy with silver pennies and forged receipts. That'll pay for fresh bridge timber."
+ },
+ {
+  "id": "sq-m32-binding-anchors",
+  "mission": "m32",
+  "act": 3,
+  "title": "Shatter the Anchor Pylons",
+  "giver": "Arcanist Orin",
+  "summary": "Three ancient rune-pylons along the pine ridge feed slow regeneration into the Elder Juggernaut's anthracite core.",
+  "objectives": [
+   "Smash the west ridge binding pylon",
+   "Topple the moss-covered center rune-stone",
+   "Destroy the east cliff anchor pylon"
+  ],
+  "reward": {
+   "xp": 450,
+   "gold": 310
   },
-  {
-    "id": "sq-m33-blackmail-writs",
-    "mission": "m33",
-    "act": 3,
-    "title": "Burn Vane's Debt Writs",
-    "giver": "Captain Mara",
-    "summary": "Baron Vane keeps a box of signed debt-writs in his study, holding dozens of coastal shipwrights hostage to his treason.",
-    "objectives": [
-      "Force the door to Vane's upper manor study",
-      "Seize the iron-bound debt-writ coffer",
-      "Burn the writs in the manor hearth"
-    ],
-    "reward": {
-      "xp": 480,
-      "gold": 340
-    },
-    "accept_line": "Gold buys sellswords, but paper owns shipwrights. Torch those writs before Vane slips away.",
-    "complete_line": "Nothing left in the grate but black curl and melted wax. The shipwrights owe Vane nothing."
+  "accept_line": "Those pylons keep knitting its granite seams back together—crack them and the beast stays cracked!",
+  "complete_line": "The hum in the pine needles just died. Now hit its furnace core before it cools."
+ },
+ {
+  "id": "sq-m33-blackmail-writs",
+  "mission": "m33",
+  "act": 3,
+  "title": "Burn Vane's Debt Writs",
+  "giver": "Captain Mara",
+  "summary": "Baron Vane keeps a box of signed debt-writs in his study, holding dozens of coastal shipwrights hostage to his treason.",
+  "objectives": [
+   "Force the door to Vane's upper manor study",
+   "Seize the iron-bound debt-writ coffer",
+   "Burn the writs in the manor hearth"
+  ],
+  "reward": {
+   "xp": 480,
+   "gold": 340
   },
-  {
-    "id": "sq-m34-salvage-manifest",
-    "mission": "m34",
-    "act": 3,
-    "title": "Reclaim the Stolen Cannon-Parts",
-    "giver": "Master Gunner Rolf",
-    "summary": "Among the harbor salvage the two mercenary bands are fighting over are three bronze trunnions meant for Oakhaven's seawall.",
-    "objectives": [
-      "Secure the salvage crate on the northern mudbank",
-      "Recover the bronze trunnion from the eastern camp",
-      "Tag the third crate in the hollow for haulage"
-    ],
-    "reward": {
-      "xp": 510,
-      "gold": 370
-    },
-    "accept_line": "Those idiots are bashing skulls over bronze gun-mounts they don't even know how to cast!",
-    "complete_line": "All three trunnions accounted for. Harborwatch's seawall batteries will bark again."
+  "accept_line": "Gold buys sellswords, but paper owns shipwrights. Torch those writs before Vane slips away.",
+  "complete_line": "Nothing left in the grate but black curl and melted wax. The shipwrights owe Vane nothing."
+ },
+ {
+  "id": "sq-m34-salvage-manifest",
+  "mission": "m34",
+  "act": 3,
+  "title": "Reclaim the Stolen Cannon-Parts",
+  "giver": "Master Gunner Rolf",
+  "summary": "Among the harbor salvage the two mercenary bands are fighting over are three bronze trunnions meant for Oakhaven's seawall.",
+  "objectives": [
+   "Secure the salvage crate on the northern mudbank",
+   "Recover the bronze trunnion from the eastern camp",
+   "Tag the third crate in the hollow for haulage"
+  ],
+  "reward": {
+   "xp": 510,
+   "gold": 370
   },
-  {
-    "id": "sq-m35-drydock-winches",
-    "mission": "m35",
-    "act": 3,
-    "title": "Save the Unfinished Brig",
-    "giver": "Shipwright Odo",
-    "summary": "A half-planked brig sits in Harborwatch's drydock as burning pitch-pots rain down; cutting its keel-chocks will slide it into safe water.",
-    "objectives": [
-      "Clear the pitch-throwers on the drydock catwalk",
-      "Cut the port-side keel-chocks",
-      "Knock free the starboard launch wedges"
-    ],
-    "reward": {
-      "xp": 540,
-      "gold": 400
-    },
-    "accept_line": "Six months of seasoned oak on those blocks—knock the wedges loose before Kael's fire catches her!",
-    "complete_line": "She hit the water with a hiss and not a scorch on her ribs! Best launch I ever saw."
+  "accept_line": "Those idiots are bashing skulls over bronze gun-mounts they don't even know how to cast!",
+  "complete_line": "All three trunnions accounted for. Harborwatch's seawall batteries will bark again."
+ },
+ {
+  "id": "sq-m35-drydock-winches",
+  "mission": "m35",
+  "act": 3,
+  "title": "Save the Unfinished Brig",
+  "giver": "Shipwright Odo",
+  "summary": "A half-planked brig sits in Harborwatch's drydock as burning pitch-pots rain down; cutting its keel-chocks will slide it into safe water.",
+  "objectives": [
+   "Clear the pitch-throwers on the drydock catwalk",
+   "Cut the port-side keel-chocks",
+   "Knock free the starboard launch wedges"
+  ],
+  "reward": {
+   "xp": 540,
+   "gold": 400
   },
-  {
-    "id": "sq-m36-beacon-cairns",
-    "mission": "m36",
-    "act": 4,
-    "title": "Mark Safe Paths in the Ash",
-    "giver": "Pathfinder Joren",
-    "summary": "Sulfur crust hides boiling steam vents across the black glass sand; planting iron trail-poles will save the main baggage train.",
-    "objectives": [
-      "Plant a marker pole past the western sulfur sink",
-      "Drive a stake along the central glass ridge",
-      "Set the final trail-marker below Highcrest bluff"
-    ],
-    "reward": {
-      "xp": 570,
-      "gold": 430
-    },
-    "accept_line": "One wrong step on that yellow crust boils a horse to the hock. Mark the solid stone for the wagons.",
-    "complete_line": "Three iron poles standing tall against the ash. The main column can march without losing a mule."
+  "accept_line": "Six months of seasoned oak on those blocks—knock the wedges loose before Kael's fire catches her!",
+  "complete_line": "She hit the water with a hiss and not a scorch on her ribs! Best launch I ever saw."
+ },
+ {
+  "id": "sq-m36-beacon-cairns",
+  "mission": "m36",
+  "act": 4,
+  "title": "Mark Safe Paths in the Ash",
+  "giver": "field-ash-scout",
+  "summary": "Sulfur crust hides boiling steam vents across the black glass sand; planting iron trail-poles will save the main baggage train.",
+  "objectives": [
+   "Plant a marker pole past the western sulfur sink",
+   "Drive a stake along the central glass ridge",
+   "Set the final trail-marker below Highcrest bluff"
+  ],
+  "reward": {
+   "xp": 570,
+   "gold": 430
   },
-  {
-    "id": "sq-m37-grounded-rods",
-    "mission": "m37",
-    "act": 4,
-    "title": "Salvage the Copper Conductors",
-    "giver": "Artificer Kel",
-    "summary": "Heavy copper grounding rods driven beside each crag beacon can be pried loose to shield our sappers against static traps ahead.",
-    "objectives": [
-      "Pry the copper rod from the west beacon crag",
-      "Recover the grounding spike on the north ridge",
-      "Collect the third copper conductor by the east prism"
-    ],
-    "reward": {
-      "xp": 600,
-      "gold": 460
+  "accept_line": "One wrong step on that yellow crust boils a horse to the hock. Mark the solid stone for the wagons.",
+  "complete_line": "Three iron poles standing tall against the ash. The main column can march without losing a mule.",
+  "unlocks_after": "m36-heartland-march",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-ash-scout",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-ash-scout"
     },
-    "accept_line": "Pure drawn copper is worth its weight in gold up here—pull those spikes once the prisms crack!",
-    "complete_line": "Still warm from the lightning, and not a pit in the metal. Our sappers will thank you."
+    "journal": "Riven's iron trail-poles will sink unless the crowned maws digging under the sulfur crust are driven off the ridge first.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "crowned-maw",
+    "count": 3,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "crowned-maw",
+     "requires_step": "step-1"
+    },
+    "journal": "Drove three crowned maws off the glass ridge and measured the safe stone between their burrows.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Frost Charm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Frost Charm",
+     "requires_step": "step-2"
+    },
+    "journal": "Lifted the frost-cold charm the old baggage-train master had buried under the high cairn as a ward against the vents.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-ash-scout",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-ash-scout",
+     "requires_step": "step-3"
+    },
+    "journal": "Set the last marker pole beside Riven and handed over the charm; the baggage wagons can cross the ash without losing a mule.",
+    "next": null,
+    "reward": {
+     "gold": 430,
+     "xp": 570,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m37-grounded-rods",
+  "mission": "m37",
+  "act": 4,
+  "title": "Salvage the Copper Conductors",
+  "giver": "field-siege-sapper",
+  "summary": "Heavy copper grounding rods driven beside each crag beacon can be pried loose to shield our sappers against static traps ahead.",
+  "objectives": [
+   "Pry the copper rod from the west beacon crag",
+   "Recover the grounding spike on the north ridge",
+   "Collect the third copper conductor by the east prism"
+  ],
+  "reward": {
+   "xp": 600,
+   "gold": 460
   },
-  {
-    "id": "sq-m38-mortar-barrels",
-    "mission": "m38",
-    "act": 4,
-    "title": "Haul Quicklime to the Breach",
-    "giver": "Mason-Sergeant Vane",
-    "summary": "Greystone's curtain wall is crumbling to gravel; hauling three barrels of quicklime-grout to the parapet will keep the gate-arch standing.",
-    "objectives": [
-      "Roll the first grout barrel up the west stair",
-      "Deliver quicklime to the cracked center parapet",
-      "Reinforce the eastern gatehouse arch"
-    ],
-    "reward": {
-      "xp": 640,
-      "gold": 490
+  "accept_line": "Pure drawn copper is worth its weight in gold up here—pull those spikes once the prisms crack!",
+  "complete_line": "Still warm from the lightning, and not a pit in the metal. Our sappers will thank you.",
+  "unlocks_after": "m37-shattered-beacons",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-siege-sapper",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-siege-sapper"
     },
-    "accept_line": "Pumice dust won't hold an arch—get that quicklime up the steps before the next boulder lands!",
-    "complete_line": "Sets hard as iron in this heat. The wall will hold long enough for you to burn their engines."
+    "journal": "Garr needs the grounding rods beside the crag beacons pried loose, but the silt colossi are sitting on the copper like kiln-stones.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "silt-colossus",
+    "count": 3,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "silt-colossus",
+     "requires_step": "step-1"
+    },
+    "journal": "Broke three silt colossi and kept the grounding chain from arcing through the sappers as it came free.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Storm Charm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Storm Charm",
+     "requires_step": "step-2"
+    },
+    "journal": "Recovered the storm charm wound into the lead beacon casing to keep the lightning out of the line.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-siege-sapper",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-siege-sapper",
+     "requires_step": "step-3"
+    },
+    "journal": "Delivered the copper and the charm to Garr; the beacons will ground cleanly now, or not at all in our hands.",
+    "next": null,
+    "reward": {
+     "gold": 460,
+     "xp": 600,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m38-mortar-barrels",
+  "mission": "m38",
+  "act": 4,
+  "title": "Haul Quicklime to the Breach",
+  "giver": "field-greystone-sentry",
+  "summary": "Greystone's curtain wall is crumbling to gravel; hauling three barrels of quicklime-grout to the parapet will keep the gate-arch standing.",
+  "objectives": [
+   "Roll the first grout barrel up the west stair",
+   "Deliver quicklime to the cracked center parapet",
+   "Reinforce the eastern gatehouse arch"
+  ],
+  "reward": {
+   "xp": 640,
+   "gold": 490
   },
-  {
-    "id": "sq-m39-dropped-codices",
-    "mission": "m39",
-    "act": 4,
-    "title": "Malrik's Scattered Folios",
-    "giver": "Archivist Selene",
-    "summary": "Running blind up Ashveil Gorge, Malrik shed three lead-cased leyline folios behind his jagged obsidian barricades.",
-    "objectives": [
-      "Recover the folio behind the lower obsidian wall",
-      "Reclaim the lead case in the middle gorge",
-      "Collect the third codex near the portal stairs"
-    ],
-    "reward": {
-      "xp": 680,
-      "gold": 520
+  "accept_line": "Pumice dust won't hold an arch—get that quicklime up the steps before the next boulder lands!",
+  "complete_line": "Sets hard as iron in this heat. The wall will hold long enough for you to burn their engines.",
+  "unlocks_after": "m38-besieged-wall",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-greystone-sentry",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-greystone-sentry"
     },
-    "accept_line": "He stole those folios from Oakhaven's vault—pick up every page he drops in the ash!",
-    "complete_line": "All three lead cases intact. Now we can read the Citadel's wards before we knock."
+    "journal": "Varo has quicklime barrels ready for the breach, but hollow knights hold the wall stair between them and Greystone.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "hollow-knight",
+    "count": 5,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "hollow-knight",
+     "requires_step": "step-1"
+    },
+    "journal": "Cleared five hollow knights off the stair so the lime barrels could be carried up to the breach.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Stone Charm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Stone Charm",
+     "requires_step": "step-2"
+    },
+    "journal": "Took the stone charm wedged under the stair keystone, a mason's ward against the wall falling inward.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-greystone-sentry",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-greystone-sentry",
+     "requires_step": "step-3"
+    },
+    "journal": "Gave the charm to Varo and saw the barrels stacked at the breach; Greystone will set stone that holds tonight.",
+    "next": null,
+    "reward": {
+     "gold": 490,
+     "xp": 640,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m39-dropped-codices",
+  "mission": "m39",
+  "act": 4,
+  "title": "Malrik's Scattered Folios",
+  "giver": "field-disgraced-scribe",
+  "summary": "Running blind up Ashveil Gorge, Malrik shed three lead-cased leyline folios behind his jagged obsidian barricades.",
+  "objectives": [
+   "Recover the folio behind the lower obsidian wall",
+   "Reclaim the lead case in the middle gorge",
+   "Collect the third codex near the portal stairs"
+  ],
+  "reward": {
+   "xp": 680,
+   "gold": 520
   },
-  {
-    "id": "sq-m40-leysalt-stores",
-    "mission": "m40",
-    "act": 4,
-    "title": "Flood the Ley-Salt Magazines",
-    "giver": "Sapper Captain Dax",
-    "summary": "Even after the mana-cannons are spiked, their underground ley-salt magazines could detonate and collapse the citadel causeway.",
-    "objectives": [
-      "Douse the ley-salt casks under the west crag",
-      "Ruin the powder-salt stores in the east bunker",
-      "Collapse the magazine vent shaft"
-    ],
-    "reward": {
-      "xp": 720,
-      "gold": 550
+  "accept_line": "He stole those folios from Oakhaven's vault—pick up every page he drops in the ash!",
+  "complete_line": "All three lead cases intact. Now we can read the Citadel's wards before we knock.",
+  "unlocks_after": "m39-flight-of-malrik",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-disgraced-scribe",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-disgraced-scribe"
     },
-    "accept_line": "One stray spark in those magazines and the causeway goes into the chasm—soak the casks!",
-    "complete_line": "Turned to grey sludge. Those bronze cannons won't bark again this century."
+    "journal": "Malrik shed three lead-cased folios up the gorge; Scribe Malen knows where they fell, but redglass drakes nest on the switchbacks.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "redglass-drake",
+    "count": 4,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "redglass-drake",
+     "requires_step": "step-1"
+    },
+    "journal": "Cleared four redglass drakes off the switchbacks and kept the lead folio cases from cracking.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Ring of Insight",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Ring of Insight",
+     "requires_step": "step-2"
+    },
+    "journal": "Found the ring of insight sealed inside the second folio case, still legible after the ash.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-disgraced-scribe",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-disgraced-scribe",
+     "requires_step": "step-3"
+    },
+    "journal": "Handed the folios and the ring to Malen; the cipher keys are in our hands before the next march.",
+    "next": null,
+    "reward": {
+     "gold": 520,
+     "xp": 680,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m40-leysalt-stores",
+  "mission": "m40",
+  "act": 4,
+  "title": "Flood the Ley-Salt Magazines",
+  "giver": "field-ash-collector",
+  "summary": "Even after the mana-cannons are spiked, their underground ley-salt magazines could detonate and collapse the citadel causeway.",
+  "objectives": [
+   "Douse the ley-salt casks under the west crag",
+   "Ruin the powder-salt stores in the east bunker",
+   "Collapse the magazine vent shaft"
+  ],
+  "reward": {
+   "xp": 720,
+   "gold": 550
   },
-  {
-    "id": "sq-m41-golem-cores",
-    "mission": "m41",
-    "act": 4,
-    "title": "Extract the Lodestone Cores",
-    "giver": "Smith-Master Tor",
-    "summary": "The animated iron golems patrolling the canyon carry fist-sized lodestone cores that can demagnetize our vanguard's blades.",
-    "objectives": [
-      "Pry the core from the first gate's iron golem",
-      "Recover the lodestone heart in the canyon narrows",
-      "Claim the third core before the final portcullis"
-    ],
-    "reward": {
-      "xp": 760,
-      "gold": 580
+  "accept_line": "One stray spark in those magazines and the causeway goes into the chasm—soak the casks!",
+  "complete_line": "Turned to grey sludge. Those bronze cannons won't bark again this century.",
+  "unlocks_after": "m40-twofold-assault",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-ash-collector",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-ash-collector"
     },
-    "accept_line": "Half my lads can't draw a dagger straight in this canyon—bring me those golem cores!",
-    "complete_line": "Reverse the poles and the pull drops to nothing. Now our steel swings true again."
+    "journal": "The ley-salt magazines under the crags will go up in one spark unless the hollow knights camping on their caps are broken first.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "hollow-knight",
+    "count": 6,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "hollow-knight",
+     "requires_step": "step-1"
+    },
+    "journal": "Broke six hollow knights away from the magazine caps and kept the powder-men clear of the vents.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Ward Charm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Ward Charm",
+     "requires_step": "step-2"
+    },
+    "journal": "Found the ward charm among the magazine drums, still warm from the ley-salt glow.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-ash-collector",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-ash-collector",
+     "requires_step": "step-3"
+    },
+    "journal": "Handed the charm to the collector and watched the magazines flood; the causeway will not blast under us now.",
+    "next": null,
+    "reward": {
+     "gold": 550,
+     "xp": 720,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m41-golem-cores",
+  "mission": "m41",
+  "act": 4,
+  "title": "Extract the Lodestone Cores",
+  "giver": "field-foundry-stoker",
+  "summary": "The animated iron golems patrolling the canyon carry fist-sized lodestone cores that can demagnetize our vanguard's blades.",
+  "objectives": [
+   "Pry the core from the first gate's iron golem",
+   "Recover the lodestone heart in the canyon narrows",
+   "Claim the third core before the final portcullis"
+  ],
+  "reward": {
+   "xp": 760,
+   "gold": 580
   },
-  {
-    "id": "sq-m42-slag-sluices",
-    "mission": "m42",
-    "act": 4,
-    "title": "Choke the Magma Feeders",
-    "giver": "Engineer Hollis",
-    "summary": "Two basalt sluice-gates feed fresh molten rock into the Citadel moat; dropping their iron portcullises will cool the crossing.",
-    "objectives": [
-      "Drop the western magma feeder gate",
-      "Jam the eastern slag-channel shutter",
-      "Clear the fire-tenders guarding the moat wall"
-    ],
-    "reward": {
-      "xp": 800,
-      "gold": 610
+  "accept_line": "Half my lads can't draw a dagger straight in this canyon—bring me those golem cores!",
+  "complete_line": "Reverse the poles and the pull drops to nothing. Now our steel swings true again.",
+  "unlocks_after": "m41-gauntlet-of-iron",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-foundry-stoker",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-foundry-stoker"
     },
-    "accept_line": "Cut the feed and that moat crusts over black in minutes—drop those iron shutters!",
-    "complete_line": "Glow's fading fast. Even if a plank slips, nobody's boiling today."
+    "journal": "Brann says the canyon's iron patrols carry fist-sized lodestone cores, but the silt colossi are walking over the fallen ones.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "silt-colossus",
+    "count": 3,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "silt-colossus",
+     "requires_step": "step-1"
+    },
+    "journal": "Brought down three silt colossi and cracked the cores loose before the slag could re-weld them.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Heart of the Colossus",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Heart of the Colossus",
+     "requires_step": "step-2"
+    },
+    "journal": "Carved out the colossus heart the founders set as a master core against draw-fever in the foundry.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-foundry-stoker",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-foundry-stoker",
+     "requires_step": "step-3"
+    },
+    "journal": "Set the cores and the heart in Brann's hands; the forge fires will run steady off them.",
+    "next": null,
+    "reward": {
+     "gold": 580,
+     "xp": 760,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m42-slag-sluices",
+  "mission": "m42",
+  "act": 4,
+  "title": "Choke the Magma Feeders",
+  "giver": "field-siege-sapper",
+  "summary": "Two basalt sluice-gates feed fresh molten rock into the Citadel moat; dropping their iron portcullises will cool the crossing.",
+  "objectives": [
+   "Drop the western magma feeder gate",
+   "Jam the eastern slag-channel shutter",
+   "Clear the fire-tenders guarding the moat wall"
+  ],
+  "reward": {
+   "xp": 800,
+   "gold": 610
   },
-  {
-    "id": "sq-m43-signal-towers",
-    "mission": "m43",
-    "act": 4,
-    "title": "Cut the Relief Signal Flags",
-    "giver": "Captain Mara",
-    "summary": "Three ash-plain watch-towers coordinate the converging relief armies with colored smoke pots; blinding them buys precious time.",
-    "objectives": [
-      "Topple the northern signal scaffold",
-      "Smash the western smoke-pot brazier",
-      "Burn the eastern relay tower"
-    ],
-    "reward": {
-      "xp": 840,
-      "gold": 640
+  "accept_line": "Cut the feed and that moat crusts over black in minutes—drop those iron shutters!",
+  "complete_line": "Glow's fading fast. Even if a plank slips, nobody's boiling today.",
+  "unlocks_after": "m42-outer-rampart",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-siege-sapper",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-siege-sapper"
     },
-    "accept_line": "Blind their signalers and those three armies will march right past each other in the ash!",
-    "complete_line": "No more colored smoke on the horizon—their generals are fighting with blindfolds on."
+    "journal": "Two sluice-gates feed molten rock into the Citadel moat; Garr needs the hollow knights on the sluice walk knocked off the levers.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "hollow-knight",
+    "count": 6,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "hollow-knight",
+     "requires_step": "step-1"
+    },
+    "journal": "Cleared six hollow knights from the sluice walk and kept the lever teeth clean of slag.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Ember Charm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Ember Charm",
+     "requires_step": "step-2"
+    },
+    "journal": "Pulled the ember charm from the lead sluice gate, still glowing, before the pins dropped.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-siege-sapper",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-siege-sapper",
+     "requires_step": "step-3"
+    },
+    "journal": "Gave the charm to Garr; the gates are choked and the moat is crusting over black.",
+    "next": null,
+    "reward": {
+     "gold": 610,
+     "xp": 800,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m43-signal-towers",
+  "mission": "m43",
+  "act": 4,
+  "title": "Cut the Relief Signal Flags",
+  "giver": "field-siege-deserter",
+  "summary": "Three ash-plain watch-towers coordinate the converging relief armies with colored smoke pots; blinding them buys precious time.",
+  "objectives": [
+   "Topple the northern signal scaffold",
+   "Smash the western smoke-pot brazier",
+   "Burn the eastern relay tower"
+  ],
+  "reward": {
+   "xp": 840,
+   "gold": 640
   },
-  {
-    "id": "sq-m44-warden-tablets",
-    "mission": "m44",
-    "act": 4,
-    "title": "Read the Threshold Steles",
-    "giver": "Archivist Selene",
-    "summary": "Four obsidian steles ring the geometric nave, recording the true price paid by the last ruler who walked through either colossal door.",
-    "objectives": [
-      "Transcribe the silver-star stele on the west wall",
-      "Inspect the liquid-fire tablet on the east plinth",
-      "Read the central oath-stone behind the praetor line"
-    ],
-    "reward": {
-      "xp": 860,
-      "gold": 660
+  "accept_line": "Blind their signalers and those three armies will march right past each other in the ash!",
+  "complete_line": "No more colored smoke on the horizon—their generals are fighting with blindfolds on.",
+  "unlocks_after": "m43-three-roads-siege",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-siege-deserter",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-siege-deserter"
     },
-    "accept_line": "Don't step through either door blind—read what the builders carved into the obsidian first!",
-    "complete_line": "Grim reading, Commander. Whatever threshold you pick, at least you go in with open eyes."
+    "journal": "Thorne says the watch-towers time their smoke flags with night-orchard sentries posted along the ridge; blind the sentries first.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "night-orchard",
+    "count": 3,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "night-orchard",
+     "requires_step": "step-1"
+    },
+    "journal": "Silenced three night-orchard sentries before a single relief flag went up.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Mind Charm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Mind Charm",
+     "requires_step": "step-2"
+    },
+    "journal": "Took the mind charm knotted into the lead tower's signal pole, the sign the relief captains watch for.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-siege-deserter",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-siege-deserter",
+     "requires_step": "step-3"
+    },
+    "journal": "Gave the charm to Thorne and cut the last flag; the converging armies will march blind.",
+    "next": null,
+    "reward": {
+     "gold": 640,
+     "xp": 840,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m44-warden-tablets",
+  "mission": "m44",
+  "act": 4,
+  "title": "Read the Threshold Steles",
+  "giver": "field-threshold-penitent",
+  "summary": "Four obsidian steles ring the geometric nave, recording the true price paid by the last ruler who walked through either colossal door.",
+  "objectives": [
+   "Transcribe the silver-star stele on the west wall",
+   "Inspect the liquid-fire tablet on the east plinth",
+   "Read the central oath-stone behind the praetor line"
+  ],
+  "reward": {
+   "xp": 860,
+   "gold": 660
   },
-  {
-    "id": "sq-m45-fractured-resonators",
-    "mission": "m45",
-    "act": 4,
-    "title": "Steady the Marble Resonators",
-    "giver": "Arcanist Orin",
-    "summary": "Three cracked marble chimes beneath the vault dome stabilize the leyline alignment so the Crown of Order doesn't shatter the altar.",
-    "objectives": [
-      "Clear shadow praetorians from the north chime",
-      "Bind the cracked west resonator with silver wire",
-      "Strike the south chime as the leylines align"
-    ],
-    "reward": {
-      "xp": 880,
-      "gold": 680
+  "accept_line": "Don't step through either door blind—read what the builders carved into the obsidian first!",
+  "complete_line": "Grim reading, Commander. Whatever threshold you pick, at least you go in with open eyes.",
+  "unlocks_after": "m44-threshold-choice",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-threshold-penitent",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-threshold-penitent"
     },
-    "accept_line": "If those chimes crack under the starlight, the whole dome comes down on our heads!",
-    "complete_line": "Clear as winter ice. Set the Crown—the vault will hold."
+    "journal": "Sola asks that the Threshold steles be read clean, which means driving the hollow-knight wardens off the nave first.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "hollow-knight",
+    "count": 3,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "hollow-knight",
+     "requires_step": "step-1"
+    },
+    "journal": "Drove three hollow-knight wardens from the stele ring and held the glass floor quiet long enough to read.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Ring of Calm",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Ring of Calm",
+     "requires_step": "step-2"
+    },
+    "journal": "Lifted the ring of calm from the oldest stele base, a seal the builders left to steady the threshold choice.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-threshold-penitent",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-threshold-penitent",
+     "requires_step": "step-3"
+    },
+    "journal": "Returned the ring to Sola and set the tablets' reading in the ledger; neither door is stepped through blind.",
+    "next": null,
+    "reward": {
+     "gold": 660,
+     "xp": 860,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m45-fractured-resonators",
+  "mission": "m45",
+  "act": 4,
+  "title": "Steady the Marble Resonators",
+  "giver": "field-cinder-apothecary",
+  "summary": "Three cracked marble chimes beneath the vault dome stabilize the leyline alignment so the Crown of Order doesn't shatter the altar.",
+  "objectives": [
+   "Clear shadow praetorians from the north chime",
+   "Bind the cracked west resonator with silver wire",
+   "Strike the south chime as the leylines align"
+  ],
+  "reward": {
+   "xp": 880,
+   "gold": 680
   },
-  {
-    "id": "sq-m46-quench-braziers",
-    "mission": "m46",
-    "act": 4,
-    "title": "Smother the Oath-Braziers",
-    "giver": "Sapper Captain Dax",
-    "summary": "Four iron oath-braziers around the Obsidian Throne vent fresh sulfur gas into the chamber, feeding Ashkarath's flames.",
-    "objectives": [
-      "Tip the northwest sulfur brazier into the trench",
-      "Smother the northeast gas vent with slag-sand",
-      "Cap both southern throne-room braziers"
-    ],
-    "reward": {
-      "xp": 900,
-      "gold": 700
+  "accept_line": "If those chimes crack under the starlight, the whole dome comes down on our heads!",
+  "complete_line": "Clear as winter ice. Set the Crown—the vault will hold.",
+  "unlocks_after": "m45-crown-of-order",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-cinder-apothecary",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-cinder-apothecary"
     },
-    "accept_line": "Choke those four vents and Ashkarath loses half the fire in this room—smother them!",
-    "complete_line": "Air's clearing already! Now finish the First Warden before the throne cools."
-  }
+    "journal": "Sister Vesper says the cracked marble resonators will not hold the vault dome unless the frost-bells ringing around them go silent.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "frost-bell",
+    "count": 4,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "frost-bell",
+     "requires_step": "step-1"
+    },
+    "journal": "Still four frost-bells around the dome base and kept the marble chimes from cracking further.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Ring of Grace",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Ring of Grace",
+     "requires_step": "step-2"
+    },
+    "journal": "Recovered the ring of grace from the resonator well, cool as spring water against the marble.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-cinder-apothecary",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-cinder-apothecary",
+     "requires_step": "step-3"
+    },
+    "journal": "Handed the ring to Sister Vesper; the vault dome will hold its alignment for the final step.",
+    "next": null,
+    "reward": {
+     "gold": 680,
+     "xp": 880,
+     "item": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "sq-m46-quench-braziers",
+  "mission": "m46",
+  "act": 4,
+  "title": "Smother the Oath-Braziers",
+  "giver": "field-mad-prophet",
+  "summary": "Four iron oath-braziers around the Obsidian Throne vent fresh sulfur gas into the chamber, feeding Ashkarath's flames.",
+  "objectives": [
+   "Tip the northwest sulfur brazier into the trench",
+   "Smother the northeast gas vent with slag-sand",
+   "Cap both southern throne-room braziers"
+  ],
+  "reward": {
+   "xp": 900,
+   "gold": 700
+  },
+  "accept_line": "Choke those four vents and Ashkarath loses half the fire in this room—smother them!",
+  "complete_line": "Air's clearing already! Now finish the First Warden before the throne cools.",
+  "unlocks_after": "m46-ember-reckoning",
+  "steps": [
+   {
+    "id": "step-1",
+    "kind": "talk",
+    "target": "field-mad-prophet",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-mad-prophet"
+    },
+    "journal": "The oath-braziers around the Obsidian Throne vent sulfur gas, but the redglass drakes roost on them and will not let smothering crews near.",
+    "next": "step-2"
+   },
+   {
+    "id": "step-2",
+    "kind": "kill",
+    "target": "redglass-drake",
+    "count": 6,
+    "trigger": {
+     "type": "kill_count",
+     "ref": "redglass-drake",
+     "requires_step": "step-1"
+    },
+    "journal": "Broke six redglass drakes off the brazier rims and kept the smothering crews alive.",
+    "next": "step-3"
+   },
+   {
+    "id": "step-3",
+    "kind": "fetch",
+    "target": "Bloodstone Pendant",
+    "count": 1,
+    "trigger": {
+     "type": "collect_item",
+     "ref": "Bloodstone Pendant",
+     "requires_step": "step-2"
+    },
+    "journal": "Drawn out of the lead brazier ash: the bloodstone pendant the old wardens hung there to keep the oath fires fed.",
+    "next": "step-4"
+   },
+   {
+    "id": "step-4",
+    "kind": "talk",
+    "target": "field-mad-prophet",
+    "trigger": {
+     "type": "talk_npc",
+     "ref": "field-mad-prophet",
+     "requires_step": "step-3"
+    },
+    "journal": "Handed the pendant to the prophet and saw the braziers smothered; the throne chamber will burn dimmer for it.",
+    "next": null,
+    "reward": {
+     "gold": 700,
+     "xp": 900,
+     "item": null
+    }
+   }
+  ]
+ }
 ]
