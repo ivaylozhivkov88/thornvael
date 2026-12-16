@@ -109,8 +109,8 @@ export function applyChoiceEffect(
   sim: Sim,
   nodeId: string | null | undefined,
   side: ChoiceSide,
-): { gold: number; recruited: boolean; weakened?: number } {
-  const out: { gold: number; recruited: boolean; weakened?: number } = { gold: 0, recruited: false };
+): { gold: number; recruited: boolean; weakened?: number; healed?: number } {
+  const out: { gold: number; recruited: boolean; weakened?: number; healed?: number } = { gold: 0, recruited: false };
   if (nodeId === 'm01-blood-at-the-ford') {
     if (side === 'a') {
       const before = sim.cb.gold[0];
@@ -155,6 +155,40 @@ export function applyChoiceEffect(
     // Burning the grain covers the withdrawal; the raiders' coin chests are seized (+150 gold).
     sim.cb.gold[0] += 150;
     out.gold = 150;
+  } else if (nodeId === 'm14-scattered-scouts' && side === 'a') {
+    // The cipher-satchel hides a sealed scout bounty (+120 gold).
+    sim.cb.gold[0] += 120;
+    out.gold = 120;
+  } else if (nodeId === 'm16-wardstone-rupture') {
+    if (side === 'a') {
+      const n = scaleTeam0(sim, 1.0, true);
+      if (n > 0) out.healed = n;
+    } else {
+      // The acolyte's hoarded shards sell at the next camp (+120 gold).
+      sim.cb.gold[0] += 120;
+      out.gold = 120;
+    }
+  } else if (nodeId === 'm17-mire-convoy') {
+    if (side === 'a') {
+      const n = scaleTeam0(sim, 1.0, true);
+      if (n > 0) out.healed = n;
+    } else {
+      // The burned wagon's strongbox rides out with the convoy (+100 gold).
+      sim.cb.gold[0] += 100;
+      out.gold = 100;
+    }
+  } else if (nodeId === 'm20-deep-quarry' && side === 'b') {
+    // Crown escort bounty for bringing every freed miner north (+150 gold).
+    sim.cb.gold[0] += 150;
+    out.gold = 150;
+  } else if (nodeId === 'm22-fleeing-column' && side === 'b') {
+    // The executed officer's seal and purse (+120 gold).
+    sim.cb.gold[0] += 120;
+    out.gold = 120;
+  } else if (nodeId === 'm23-fork-of-spears' && side === 'a') {
+    // Gorrathul's war chest is opened by the foundry blast (+180 gold).
+    sim.cb.gold[0] += 180;
+    out.gold = 180;
   }
   return out;
 }
@@ -206,6 +240,22 @@ export function applyMissionStartEffects(
     // Two grateful refugee-camp farmhands join the company as reserve spearmen.
     if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
     if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
+  } else if (nodeId === 'm15-outpost-palisade' && flags?.['m14-storm-withdrawal']) {
+    // Two rescued scouts, rested by the early withdrawal, join as reserve archers.
+    if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
+    if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
+  } else if (nodeId === 'm21-lean-garrison' && flags?.['m20-drafted-miners']) {
+    // Two drafted Deep Quarry miners join the line as reserve spearmen.
+    if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
+    if (recruitReserveSpearman(sim, Kind.Warrior)) out.recruited++;
+  } else if (nodeId === 'm23-fork-of-spears' && flags?.['m22-spared-officer']) {
+    // The rotation schedule leaves the Fork garrison at 90% health when the company arrives.
+    const n = weakenGroup(sim, 1013, 0.9);
+    if (n > 0) out.weakened = n;
+  } else if (nodeId === 'm24-pledge-at-oakhaven' && flags?.['m23-defused-powder']) {
+    // Salvaged powder braces the coastal march: +10% max health and full ranks.
+    const n = scaleTeam0(sim, 1.1, true);
+    if (n > 0) out.bolstered = n;
   }
   return out;
 }

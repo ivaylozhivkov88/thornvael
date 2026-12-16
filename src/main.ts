@@ -2752,7 +2752,31 @@ const missionUi = loadedMission
                               ? side === "a"
                                 ? "Torches hit the tarred canvas; the granaries roar, and one hundred fifty gold in raider coin comes out of the chests."
                                 : "The grain wagons roll north to the refugee camps; two grateful farmhands will take up spears at the Deep Quarry."
-                              : "";
+                              : campaignId === "m14-scattered-scouts"
+                                ? side === "a"
+                                  ? "The cipher-satchel comes out of the dune hollow with a sealed scout bounty: one hundred twenty gold."
+                                  : "The scouts turn back under the storm; two rescued bowmen will join the vanguard at the next camp."
+                                : campaignId === "m16-wardstone-rupture"
+                                  ? side === "a"
+                                    ? "The captive acolyte steadies the wardstone like a held breath; every wounded soldier in the company rises whole."
+                                    : "The acolyte goes under the blade; Zahra re-tunes the monolith by hand, and his hoarded shards pay one hundred twenty gold."
+                                  : campaignId === "m17-mire-convoy"
+                                    ? side === "a"
+                                      ? "Medical crates are heaved onto spare mules under fire; the whole company is patched back to full health."
+                                      : "The stuck wagon burns behind the convoy; its strongbox rides out with one hundred gold."
+                                    : campaignId === "m20-deep-quarry"
+                                      ? side === "a"
+                                        ? "Two of Gorin's strongest miners take up spears; they will join the line at the Lean Garrison."
+                                        : "Every freed miner walks north under crown escort; the paymaster sends one hundred fifty gold."
+                                      : campaignId === "m22-fleeing-column"
+                                        ? side === "a"
+                                          ? "The officer draws the garrison rotation on a ration slip and goes free; the Fork of Spears garrison will start at 90% health."
+                                          : "The officer is executed on the spot; his seal and purse yield one hundred twenty gold and no warning reaches the gate."
+                                        : campaignId === "m23-fork-of-spears"
+                                          ? side === "a"
+                                            ? "The foundry charges split the sea wall and Gorrathul's war chest: one hundred eighty gold."
+                                            : "The black powder is defused and packed for the coast; the company will start the next march at +10% health and full ranks."
+                                          : "";
           if (line) toast(line);
         },
       },
@@ -4249,6 +4273,14 @@ function updateStats(): void {
         toast("The column reaches Redmarsh already wounded (-15% starting health).");
       else if (res.recruited > 0 && campaignId === "m20-deep-quarry")
         toast(`${res.recruited} refugee farmhands sent by the saved grain join the company with spears.`);
+      else if (res.recruited > 0 && campaignId === "m15-outpost-palisade")
+        toast(`${res.recruited} rescued scouts join the palisade watch as archers.`);
+      else if (res.recruited > 0 && campaignId === "m21-lean-garrison")
+        toast(`${res.recruited} drafted Deep Quarry miners join the line with spears.`);
+      else if (res.weakened && campaignId === "m23-fork-of-spears")
+        toast("The stolen rotation leaves the Fork of Spears garrison at 90% health.");
+      else if (res.bolstered && campaignId === "m24-pledge-at-oakhaven")
+        toast("The salvaged powder braces the coastal march: the company starts at +10% health and full ranks.");
     }
     if (sim.hero) {
       const currentCounts = new Map<string, number>();

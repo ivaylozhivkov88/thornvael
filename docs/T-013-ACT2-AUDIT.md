@@ -14,6 +14,17 @@ Scope: m12–m23 in `public/data/content/missions.json`, `mission-texts.json`, `
 - **F1 (open, fix planned as piece 4 — heavy work after 06:00): 6 legacy optional choices in Act II are placeholders.** `m14-scattered-scouts`, `m16-wardstone-rupture`, `m17-mire-convoy`, `m20-deep-quarry`, `m22-fleeing-column`, `m23-fork-of-spears` still carry the old `optional_choice` objects **without `flag_a` / `flag_b`**, without `epilogue_a/b` and with default `when: 'start'`. Consequences: the choice modal offers two sides but sets no registered flag (`choiceFlag` returns `undefined`), `applyChoiceEffect` has no branch for these missions, and the branch epilogue never plays — i.e. the pick is cosmetic. Only `m18-granary-raid` has a real, flagged, effectful choice (T-032 piece 2).
 - **F2 (info):** no other text or journal defects found in the audit; save/load at key points is covered by existing suites (`tests/save*.test.ts`, `tests/act1-progress.test.ts`, `e2e/savebackup.spec.ts`) — all green in the last full run (2140 passed / 1 skipped).
 
+## Piece 4 — F1 fixed: the six legacy Act II choices are now real (16.12 06:03)
+
+- `public/data/content/missions.json`: `m14`, `m16`, `m17`, `m20`, `m22`, `m23` optional choices rewritten with registered `flag_a/flag_b`, `when: 'mid'`, concrete `effect_a/effect_b`, and `epilogue_a/b` scenes (3 speakers each across the two branches).
+- `src/campaign-flags.ts`: 12 new Act II flags + 12 deed lines.
+- `src/mission-choice.ts`:
+  - `applyChoiceEffect` — gold: m14 A +120, m16 B +120, m17 B +100, m20 B +150, m22 B +120, m23 A +180; full company heal (`scaleTeam0(sim, 1.0, true)`, reported as `healed`): m16 A, m17 A.
+  - `applyMissionStartEffects` — m14 storm withdrawal → 2 reserve archers at m15; m20 drafted miners → 2 reserve spearmen at m21; m22 spared officer → Fork of Spears garrison (group 1013) weakened to 90% at m23; m23 defused powder → visible company starts m24 at +10% max health and full ranks.
+- `src/main.ts`: confirmation toasts for the six choices and start-of-mission toasts for m15/m21 recruits, m23 weakened garrison, m24 powder boost.
+- Tests: `tests/act2-real-choices.test.ts` (4 tests: flags/deeds/epilogues/mid, gold + heal effects, all four cross-mission start effects with hidden reserve pools and group 1013, no choice without flags across m01–m23 except the Act IV branch).
+- Verification: `npm run typecheck` 0; `npx vitest run` 262 files, **2144 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated; fresh build + Playwright smoke (`D:/downloads/t013-smoke/p4-report.json`): m16 modal visible → side A sets `m16-acolyte-pact`, gold +0, 0 errors; m23 modal visible → side A sets `m23-detonated-foundry`, gold +180, 0 errors.
+
 ## Next
 
-Piece 4 (heavy): make the 6 legacy Act II choices real — register `flag_a`/`flag_b` in `campaign-flags.ts` (+ deed lines), add `epilogue_a/b`, `when: 'mid'`, real `applyChoiceEffect` / `applyMissionStartEffects` branches, confirmation toasts in `main.ts`, tests, wiki/manifest, build + Playwright smoke.
+T-013 is complete for its scope (zone-clear chain, live smoke m18/m22/m23, text/journal audit, six legacy choices made real). Next in the queue: T-034 (batch 5, Act III) on pieces.

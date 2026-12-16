@@ -1378,11 +1378,34 @@
   ],
   "defeat_line": "You reach the sandstone rings only to find silent bodies impaled on cactus poles beneath a pitiless copper sky.",
   "optional_choice": {
-   "prompt": "One rescued scout squad begs to detour to recover their dead sergeant's cipher-satchel in a dune hollow.",
+   "prompt": "One rescued scout squad begs to detour to recover their dead sergeant's cipher-satchel in the dune hollow.",
    "a": "Detour into the storm to retrieve the cipher-satchel.",
    "b": "Order an immediate withdrawal while the storm covers your tracks.",
-   "effect_a": "Gain enemy patrol routes (+10% ambush defense in Act II), but storm exposure drains 15% unit stamina.",
-   "effect_b": "Preserve full squad stamina and water rations, but lose the sergeant's reconnaissance notes."
+   "effect_a": "Recover the cipher-satchel: +120 gold from the sealed scout bounty inside.",
+   "effect_b": "Leave the satchel behind; the two rescued scouts, rested by the early withdrawal, join as reserve archers at m15.",
+   "flag_a": "m14-recovered-satchel",
+   "flag_b": "m14-storm-withdrawal",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "field-warden-hale",
+     "line": "The satchel was under the sergeant, dry as a sermon, with a sealed bounty inside worth a hundred twenty gold. The storm took our breath, not our discipline."
+    },
+    {
+     "speaker": "hero",
+     "line": "We came back for our own. Once."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "field-warden-hale",
+     "line": "We are clear of the hollow before the storm closes it. Two of the rescued scouts can still draw a bow—send them to the vanguard at the next camp."
+    },
+    {
+     "speaker": "hero",
+     "line": "The dead keep their satchel. We keep the living."
+    }
+   ]
   },
   "ledger_line": "Three scouting squads recovered from Bracken Basin. The scrub gives up its dead more readily than the desert does.",
   "codex_note": "Bracken Basin is a labyrinth of wind-carved hoodoos and thorny scrub where seasonal dust storms can erase landmarks and swallow entire patrols within minutes."
@@ -1541,8 +1564,31 @@
    "prompt": "A captive blood-acolyte offers to stabilize the third wardstone instantly in exchange for his freedom.",
    "a": "Accept his ritual aid to spare your troops from arcane backlash.",
    "b": "Execute him and force Zahra to re-attune the monolith manually.",
-   "effect_a": "Finish battle with full unit health, but the freed acolyte warns Matriarch Voss (+15% caster armor in m19).",
-   "effect_b": "Units suffer 15% arcane burn damage, but Voss's coven remains unaware of your approach."
+   "effect_a": "The acolyte steadies the wardstone: the whole visible company is restored to full health.",
+   "effect_b": "Zahra re-attunes the monolith herself; her salvage from the acolyte's kit and the stable shards pays +120 gold.",
+   "flag_a": "m16-acolyte-pact",
+   "flag_b": "m16-refused-acolyte",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-zahra-scholar",
+     "line": "He kept his word—the wardstone settled like a held breath, and every cut in the camp closed clean. Remember what we traded for it."
+    },
+    {
+     "speaker": "hero",
+     "line": "A free murderer is a cheaper price than a dead company. Cut him loose at the ridge and watch the road."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-zahra-scholar",
+     "line": "I re-tuned it by hand while he laughed at my chalk. The shards he had hoarded in his sleeves sell for a hundred twenty gold—count that as his confession."
+    },
+    {
+     "speaker": "hero",
+     "line": "The mountain is quiet his way. Let it stay quiet mine."
+    }
+   ]
   },
   "ledger_line": "Three quartz wardstones broken. Whatever they pinned down beneath the basin is now a question for the next ledger.",
   "codex_note": "Carved from single pillars of primeval quartz, the Plateau Wardstones were raised by forgotten geomancers to anchor rain-clouds and keep the Redmarsh alkali from drifting north."
@@ -1623,11 +1669,34 @@
   ],
   "defeat_line": "Overturned and burning in the alkali mud, Bram's wagons leave the forward army starving for steel, medicine, and water.",
   "optional_choice": {
-   "prompt": "One wagon's axle snaps in deep mire while giant beetles close on the rear guard.",
+   "prompt": "One wagon’s axle snaps in deep mire while giant beetles close on the rear guard.",
    "a": "Halt the column under fire to salvage the medical crates onto spare mules.",
    "b": "Cut the wagon loose and burn it to keep the convoy moving.",
-   "effect_a": "Keep +25% post-battle healing for Act II, but lose 20% frontline health fighting off the swarm.",
-   "effect_b": "Escape cleanly with zero casualties, but lose medical reserves (-15% healing until m21)."
+   "effect_a": "The salvaged medical crates do their work at once: the whole visible company is restored to full health.",
+   "effect_b": "The convoy keeps its speed and the wagon’s strongbox is saved: +100 gold.",
+   "flag_a": "m17-saved-medical",
+   "flag_b": "m17-burned-wagon",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-tull-water-seller",
+     "line": "Bandages, styptics, three full crates of salve—hauled out of the mire on mule-back while the beetles chewed the rear guard. Every wounded man in the column is on his feet."
+    },
+    {
+     "speaker": "hero",
+     "line": "A wagon is wood. Mules are stubborn. We made the right trade."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-tull-water-seller",
+     "line": "The wagon burned behind us like a bonfire for the beetles. Its strongbox rode out strapped to my saddle—one hundred gold, and not a mule lost."
+    },
+    {
+     "speaker": "hero",
+     "line": "Keep the column rolling. The dead will take the rear when we stop."
+    }
+   ]
   },
   "ledger_line": "The mire convoy reached the depot intact. Bram counted every barrel twice and did not smile.",
   "codex_note": "The Sunken Causeway crosses the lowest salt-pan of the Redmarsh atop sunken timber cribs that shift after every flash flood."
@@ -1906,8 +1975,31 @@
    "prompt": "Freed quarry miners ask to either join your assault on Ironheart Bastion or escort the weakest captives north.",
    "a": "Draft the strongest miners as heavy pioneer auxiliaries for the final push.",
    "b": "Send all freed miners north to reinforce Thornwick's reconstruction.",
-   "effect_a": "Gain +2 Heavy Pioneer squads for m21–m23, but 15% of weak captives perish on the unguarded road.",
-   "effect_b": "All captives reach safety (+150 gold crown reward in Act III), with no extra auxiliaries now."
+   "effect_a": "Two drafted miners join as reserve spearmen at m21 (Lean Garrison).",
+   "effect_b": "The crown pays the escort bounty at once: +150 gold.",
+   "flag_a": "m20-drafted-miners",
+   "flag_b": "m20-freed-miners-north",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-gorin-miner",
+     "line": "Two of my strongest picked up spears before I could object—and they know every seam of Ironheart's rock. Your line at the Lean Garrison just got harder to break."
+    },
+    {
+     "speaker": "hero",
+     "line": "They know the mountain. That is worth more than a bow."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-gorin-miner",
+     "line": "The weak ones and half the gang are walking north under the crown's escort. The paymaster sent a hundred fifty gold for getting them out alive."
+    },
+    {
+     "speaker": "hero",
+     "line": "Good. Let the north hear the quarry is empty and the men are coming home."
+    }
+   ]
   },
   "ledger_line": "Deep Quarry's terraces opened and the miners walked free. The overseers are entered under unclaimed stock.",
   "codex_note": "Sunk four hundred feet into a volcanic fault, the Deep Quarry yields dense black ironstone prized for siege armor and cursed runesmithing alike."
@@ -2075,8 +2167,31 @@
    "prompt": "Vorn's dying second-in-command offers the Bastion's garrison rotation schedule if spared.",
    "a": "Spare the officer and extract the guard rotation schedule.",
    "b": "Execute him on the spot so no survivor can warn the gatehouse.",
-   "effect_a": "Delay enemy reinforcements by 90 seconds in m23, but the prisoner escapes and warns Act III coastal forts (m25).",
-   "effect_b": "Maintain complete operational secrecy for Act III, facing standard reinforcement timing in m23."
+   "effect_a": "The rotation schedule weakens the Fork of Spears garrison (group 1013) to 90% health at the start of m23.",
+   "effect_b": "The officer's seal and purse are taken with his head: +120 gold.",
+   "flag_a": "m22-spared-officer",
+   "flag_b": "m22-executed-officer",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "He drew the rotation on the back of a ration slip and walked off under guard. If he kept his word, the Fork garrison will be looking the wrong way when we arrive."
+    },
+    {
+     "speaker": "hero",
+     "line": "Check the drawing against every map we have. Then we break the Fork with our eyes open."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "Dead men keep no schedules and tell no gatehouse. His seal and purse are in the chest—one hundred twenty gold—and nobody behind those walls knows our face."
+    },
+    {
+     "speaker": "hero",
+     "line": "Quiet is worth more than gold, but I will take both."
+    }
+   ]
   },
   "ledger_line": "Commander Vorn fell twenty paces short of the portcullis. His battle maps are worth more than his horses—the account takes both.",
   "codex_note": "Carved by millennia of sand-laden gales, Spearwind Gorge acts as a natural wind tunnel leading directly to the fortified approaches of the Fork of Spears."
@@ -2176,8 +2291,31 @@
    "prompt": "Gorrathul's siege foundries still hold unstable black-powder charges beneath the Bastion's sea-facing wall.",
    "a": "Detonate the charges to blow open a shortcut down to the Iron Coast.",
    "b": "Defuse the charges and salvage the powder for your coastal campaign.",
-   "effect_a": "Start Act III (m24) with +1 day head start against Morvessa's fleet, but trigger rockslides (-10% starting morale).",
-   "effect_b": "Gain +3 Siege Powder charges for Act III, giving Morvessa's ships time to fortify Oakhaven's harbor."
+   "effect_a": "The blast splits the foundry treasury open: +180 gold in Gorrathul's war chest.",
+   "effect_b": "The salvaged powder braces the company for the coast: at the start of m24 the defenders begin at +10% max health and full ranks.",
+   "flag_a": "m23-detonated-foundry",
+   "flag_b": "m23-defused-powder",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "The sea wall split like a cracked fist. Half the foundry went with it—and Gorrathul's war chest opened from the inside: one hundred eighty gold."
+    },
+    {
+     "speaker": "hero",
+     "line": "We saved a march and bought the next one. Keep the coin dry."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-bram-quartermaster",
+     "line": "Powder defused, packed, and priced—the boys are carrying it down to the coast like a dowry. We will meet Morvessa with full ranks and a longer stride."
+    },
+    {
+     "speaker": "hero",
+     "line": "Let her ships wait. The mountain gave us its answer."
+    }
+   ]
   },
   "ledger_line": "Ironheart's culvert is open. The way to the coast lies through the broken gate—the next entry will be written on the other side of the mountain.",
   "codex_note": "Built astride the twin volcanic spires known as the Fork of Spears, Ironheart Bastion commands the sole mountain pass linking the arid Redmarsh interior to the stormy Iron Coast."
