@@ -2379,6 +2379,7 @@
   ],
   "defeat_line": "Captain Bram's banner collapses in the pine mud, leaving Oakhaven's shipyards open to the slaughter.",
   "optional_choice": null,
+  "ledger_line": "Oakhaven's pledge is signed in pine sap and salt spray. Every hull on the slipways is entered twice: once for the living, once for those who will never board.",
   "codex_note": "Oakhaven's ancient ironwood groves fed the realm's merchant navy for centuries before every surviving axe turned to hammering evacuation caravels."
  },
  "m25-cinder-wards": {
@@ -2427,6 +2428,7 @@
   ],
   "defeat_line": "The coastal cinder-wards detonate, shearing Oakhaven's granite cliffs into the boiling surf.",
   "optional_choice": null,
+  "ledger_line": "Three cinder wards broken and the altar silenced. The cliffs stop tearing at the bedrock; the account notes how much coast was bought back.",
   "codex_note": "Linked by deep harmonic ley-lines to the Quartz Plateau of Redmarsh, Oakhaven's cliff-wards were the last seal keeping the western escarpment intact."
  },
  "m26-sundered-ranks": {
@@ -2470,6 +2472,7 @@
   ],
   "defeat_line": "Pinched between twin renegade camps, your column is cut to pieces beneath the coastal crag.",
   "optional_choice": null,
+  "ledger_line": "Twin palisades split and the renegade war-golem crumbled. The coastal highway is open; the next entry is written in the infirmary's smoke.",
   "codex_note": "Armed with sea-tempered tower shields from Master-at-Arms Toren's Ironwood Armory, terrified refugees learned to stand shoulder-to-shoulder against imperial war-golems."
  },
  "m27-field-infirmary": {
@@ -2519,6 +2522,7 @@
   ],
   "defeat_line": "The canvas pavilions ignite under raider torches, claiming Chief Healer Sera and the last survivors of Thornwick.",
   "optional_choice": null,
+  "ledger_line": "Three warbands broken on a ring of shields. Every stretcher carried out of the ironwood glade is entered under profit, not expense.",
   "codex_note": "Refusing a guaranteed berth on the western armada, Chief Healer Sera swore she would board no vessel until the last stretcher left the ironwood glade."
  },
  "m28-sunken-citadel": {
@@ -2562,6 +2566,7 @@
   ],
   "defeat_line": "Dragged beneath the black tide-pools by barnacled spearmen, your vanguard vanishes into the Sunless Deeps.",
   "optional_choice": null,
+  "ledger_line": "The sunken citadel drained and its warden returned to the brine. Sea-galleries to Harborwatch stand open; the ledger notes the tide now works for us.",
   "codex_note": "Carved into tidal basalt long before the First Dynasty, the Sunken Citadel's flooded aqueducts once fed Harborwatch's deep docks."
  },
  "m29-hourglass-rescue": {
@@ -2605,6 +2610,7 @@
   ],
   "defeat_line": "The hourglass empties as black tidewater swallows the lower vaults, drowning Oakhaven's last shipwrights.",
   "optional_choice": null,
+  "ledger_line": "Hourglass beaten by a minute. Every shipwright pulled from the tidal vaults walks straight to the slipways—the fleet's account grows by a hundred hands.",
   "codex_note": "Freed from the drowning tidal vaults, Oakhaven's shipwrights worked beside Gorin's miners around the clock to double caravel construction at Harborwatch."
  },
  "m30-starved-bastion": {
@@ -2648,6 +2654,7 @@
   ],
   "defeat_line": "Highgate Bastion starves and buckles, exposing Harborwatch's landward walls to siege.",
   "optional_choice": null,
+  "ledger_line": "Highgate's grain rolls through the gate. A starving bastion is a cheap thing to buy back; the war chest is entered as preserved.",
   "codex_note": "Held on boiled leather and rainwater for twenty-one days, Highgate Bastion's green relief flares became the signal that Harborwatch could still hold."
  },
  "m31-riverlock-crossing": {
@@ -2691,6 +2698,7 @@
   ],
   "defeat_line": "The Lockmaster opens the floodgates, sweeping your company down the roaring canal while Harborwatch's casks stay dry.",
   "optional_choice": null,
+  "ledger_line": "Both riverlocks taken and the Lockmaster thrown from the heights. Fresh water runs to the cisterns; the canal's toll is closed for good.",
   "codex_note": "With Ironheart's mountain aquifers dry, the Twin Riverlocks above Harborwatch held the last clean freshwater for the trans-oceanic crossing."
  },
  "m32-elder-juggernaut": {
@@ -2734,6 +2742,7 @@
   ],
   "defeat_line": "Crushed beneath cascading granite fissures, your vanguard falls silent beside the highland cairn.",
   "optional_choice": null,
+  "ledger_line": "The Elder Juggernaut returned to silent stone. The ridge above Harborwatch stands still; the coins from its core are entered as the mountain's own tithe.",
   "codex_note": "Scholars recorded that the Elder Juggernaut stirred only once every millennium—not in malice, but whenever Thornvael's crust began to tear apart."
  },
  "m33-high-stakes-gambit": {
@@ -2777,6 +2786,7 @@
   ],
   "defeat_line": "Trapped by collapsing vault ceilings and stone wardens, your assault bleeds out in the pass.",
   "optional_choice": null,
+  "ledger_line": "The reliquary keep broken, the southern kings' steel carried out of the tremor. The vaults close under one line: the dead paid their debt.",
   "codex_note": "The forgotten reliquaries of the Third Dynasty yielded both ancient bullion for the fleet and ancestral steel tempered for the coming volcano."
  },
  "m34-clashing-banners": {
@@ -2820,6 +2830,7 @@
   ],
   "defeat_line": "Caught between two blood-mad armies, your vanguard is trampled in the mud before Harborwatch.",
   "optional_choice": null,
+  "ledger_line": "Two banners bled each other white in the mud. The final road into Harborwatch's war-docks is open; the account lists their captains under collected.",
   "codex_note": "When news spread that not everyone on the shore could sail west, discipline across the lesser warbands dissolved into the War of the Vultures."
  },
  "m35-burning-harbor": {
@@ -2868,6 +2879,7 @@
   ],
   "defeat_line": "Marshal Veyra falls upon the burning timber quay as oil-torches turn the last evacuation caravels into floating pyres.",
   "optional_choice": null,
+  "ledger_line": "Harborwatch pier holds until the last rope is cut. The people are on the water; the ledger closes the harbor entry with two words—dawn owed.",
   "codex_note": "With the evacuation armada safely beyond the Western Rim, the surviving rearguard turned their backs on the empty harbor and marched fifty leagues east toward the volcano."
  },
  "m36-heartland-march": {
