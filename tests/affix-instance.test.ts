@@ -166,6 +166,7 @@ describe('Procedural Affix Instances Architecture', () => {
 
     // Test legacy migration from v4
     const legacyV4 = { ...saveFile, saveVersion: 4 };
+    delete legacyV4.checksum; // pre-checksum saves were written before the integrity field existed
     const migrated = migrateSave(legacyV4);
     expect(migrated.saveVersion).toBe(SAVE_VERSION);
   });
