@@ -1,12 +1,62 @@
 [
   {
+    "id": "z4-heartland-march",
+    "name": "Heartland March & Ashveil Road",
+    "act": 4,
+    "minLevel": 34,
+    "maxLevel": 35,
+    "biome": "highland",
+    "town": "town-ironcamp",
+    "boss": null
+  },
+  {
+    "id": "z4-shattered-beacons",
+    "name": "Shattered Beacons of the Heartland",
+    "act": 4,
+    "minLevel": 35,
+    "maxLevel": 36,
+    "biome": "highland-siege",
+    "town": "town-ironcamp",
+    "boss": null
+  },
+  {
+    "id": "z4-twofold-assault",
+    "name": "Twofold Assault & Siege Camps",
+    "act": 4,
+    "minLevel": 36,
+    "maxLevel": 37,
+    "biome": "siege-camp",
+    "town": "town-ironcamp",
+    "boss": null
+  },
+  {
+    "id": "z4-gauntlet-of-iron",
+    "name": "Gauntlet of Iron & Outer Rampart",
+    "act": 4,
+    "minLevel": 37,
+    "maxLevel": 38,
+    "biome": "obsidian-road",
+    "town": "town-ironcamp",
+    "boss": null
+  },
+  {
+    "id": "z4-threshold-vault",
+    "name": "Threshold Catacombs & Crown Vault",
+    "act": 4,
+    "minLevel": 38,
+    "maxLevel": 39,
+    "biome": "crypt",
+    "town": "town-ironcamp",
+    "boss": "arch-warden-korrath"
+  },
+  {
     "id": "z4-obsidian-caldera",
     "name": "Highcrest Citadel & Obsidian Caldera",
     "act": 4,
-    "minLevel": 34,
+    "minLevel": 38,
     "maxLevel": 40,
     "biome": "caldera",
     "town": "town-ironcamp",
-    "boss": "malakar"
+    "boss": "ember-overlord-vorak"
   }
 ]

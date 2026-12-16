@@ -1,0 +1,452 @@
+[
+  {
+    "id": "uniq4-highcrest-halberd",
+    "name": "Highcrest Vanguard Halberd",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 28,
+      "maxDmg": 42
+    },
+    "lore": "Forged for the Caldera campaign; long ash-steel halberd with a hooked beak and ember-red tassel."
+  },
+  {
+    "id": "uniq4-ashveil-longblade",
+    "name": "Ashveil Longblade",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 27,
+      "maxDmg": 41
+    },
+    "lore": "Forged for the Caldera campaign; slender greatsword quenched in Ashveil snow, its fuller still warm to the touch."
+  },
+  {
+    "id": "uniq4-heartland-arbalest",
+    "name": "Heartland Siege Arbalest",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 29,
+      "maxDmg": 40
+    },
+    "lore": "Forged for the Caldera campaign; double-prodded siege crossbow with a windlass crank of blackened brass."
+  },
+  {
+    "id": "uniq4-caldera-greatbow",
+    "name": "Caldera Glass Greatbow",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 28,
+      "maxDmg": 43
+    },
+    "lore": "Forged for the Caldera campaign; obsidian-laminated bow whose string hums with heat haze."
+  },
+  {
+    "id": "uniq4-beacon-flamberge",
+    "name": "Beacon-Flame Flamberge",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 30,
+      "maxDmg": 44
+    },
+    "lore": "Forged for the Caldera campaign; rippling wave-blade that glows along the edge when battle is near."
+  },
+  {
+    "id": "uniq4-malrik-staff",
+    "name": "Malrik's Sundered Staff",
+    "slot": "weapon",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "minDmg": 32,
+      "maxDmg": 48
+    },
+    "lore": "Forged for the Caldera campaign; split ironwood staff bound in pact-chain, sparks leaking from the break."
+  },
+  {
+    "id": "uniq4-vorak-maul",
+    "name": "Vorak's Kiln-Maul",
+    "slot": "weapon",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "minDmg": 34,
+      "maxDmg": 50
+    },
+    "lore": "Forged for the Caldera campaign; colossal maul with a crucible head that never fully cools."
+  },
+  {
+    "id": "uniq4-korrath-glaive",
+    "name": "Korrath's Verdict",
+    "slot": "weapon",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "minDmg": 33,
+      "maxDmg": 49
+    },
+    "lore": "Forged for the Caldera campaign; granite-weighted glaive etched with the laws of the Crown Vault."
+  },
+  {
+    "id": "uniq4-ash-scout-knives",
+    "name": "Ash Scout's Twin Knives",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 26,
+      "maxDmg": 38
+    },
+    "lore": "Forged for the Caldera campaign; matched stiletto pair with scorched leather wraps and honed black points."
+  },
+  {
+    "id": "uniq4-brimstone-scepter",
+    "name": "Brimstone Assayer Scepter",
+    "slot": "weapon",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "minDmg": 25,
+      "maxDmg": 39
+    },
+    "lore": "Forged for the Caldera campaign; brass-scaled rod tipped with a breathing ember-stone."
+  },
+  {
+    "id": "uniq4-highcrest-plate",
+    "name": "Highcrest Citadel Plate",
+    "slot": "armor",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 26
+    },
+    "lore": "Forged for the Caldera campaign; soot-blackened cuirass with gilt highland laurels on the pauldrons."
+  },
+  {
+    "id": "uniq4-ashveil-brigandine",
+    "name": "Ashveil Scout Brigandine",
+    "slot": "armor",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 25
+    },
+    "lore": "Forged for the Caldera campaign; layered leather and slag-iron scales camo-mottled for grey ash."
+  },
+  {
+    "id": "uniq4-threshold-vestment",
+    "name": "Threshold Acolyte Vestment",
+    "slot": "armor",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 25
+    },
+    "lore": "Forged for the Caldera campaign; heavy slate wool robe stitched with silver warding thread."
+  },
+  {
+    "id": "uniq4-rampart-cuirass",
+    "name": "Outer Rampart Cuirass",
+    "slot": "armor",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 27
+    },
+    "lore": "Forged for the Caldera campaign; thick siege plate with bolted spear-rests and a scorched gorget."
+  },
+  {
+    "id": "uniq4-caldera-wyrmscale",
+    "name": "Caldera Wyrmscale Hauberk",
+    "slot": "armor",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "ac": 29
+    },
+    "lore": "Forged for the Caldera campaign; overlapping obsidian scales that shimmer like cooling lava."
+  },
+  {
+    "id": "uniq4-crown-vault-mail",
+    "name": "Crown Vault Sentinel Mail",
+    "slot": "armor",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "ac": 30
+    },
+    "lore": "Forged for the Caldera campaign; white-granite ring armor inscribed with the living law of Korrath."
+  },
+  {
+    "id": "uniq4-ember-mantle",
+    "name": "Ember-Overlord Mantle",
+    "slot": "armor",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "ac": 31
+    },
+    "lore": "Forged for the Caldera campaign; blackened plate veined with molten gold that pulses with every heartbeat."
+  },
+  {
+    "id": "uniq4-kiln-brigandine",
+    "name": "Kiln-Stoker Brigandine",
+    "slot": "armor",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 26
+    },
+    "lore": "Forged for the Caldera campaign; asbestos-lined leather coat reinforced with scorched iron ribs."
+  },
+  {
+    "id": "uniq4-highcrest-kite",
+    "name": "Highcrest Kite Shield",
+    "slot": "shield",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 16
+    },
+    "lore": "Forged for the Caldera campaign; tall iron-rimmed kite shield bearing the citadel's mountain crest."
+  },
+  {
+    "id": "uniq4-beacon-bulwark",
+    "name": "Beacon Bulwark",
+    "slot": "shield",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 15
+    },
+    "lore": "Forged for the Caldera campaign; round firing-port shield whose bronze boss doubles as a lantern."
+  },
+  {
+    "id": "uniq4-rampart-tower",
+    "name": "Rampart Tower Shield",
+    "slot": "shield",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "ac": 19
+    },
+    "lore": "Forged for the Caldera campaign; slab-sided tower shield of bolted slag-stone and oak."
+  },
+  {
+    "id": "uniq4-vault-aegis",
+    "name": "Crown Vault Aegis",
+    "slot": "shield",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "ac": 20
+    },
+    "lore": "Forged for the Caldera campaign; mirror-bright granite face in a pale bronze frame."
+  },
+  {
+    "id": "uniq4-caldera-round",
+    "name": "Caldera Ember-Guard",
+    "slot": "shield",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 16
+    },
+    "lore": "Forged for the Caldera campaign; scorched round shield with a heat-cracked enamel boss."
+  },
+  {
+    "id": "uniq4-ash-buckler",
+    "name": "Ash-Walker Buckler",
+    "slot": "shield",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "ac": 14
+    },
+    "lore": "Forged for the Caldera campaign; light iron buckler wrapped in fireproofed grey hide."
+  },
+  {
+    "id": "uniq4-highcrest-helm",
+    "name": "Highcrest Crested Helm",
+    "slot": "helm",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 9
+    },
+    "lore": "Forged for the Caldera campaign; visored sallet crowned with a hammered steel mountain comb."
+  },
+  {
+    "id": "uniq4-ashveil-cowl",
+    "name": "Ashveil Stalker Cowl",
+    "slot": "helm",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 9
+    },
+    "lore": "Forged for the Caldera campaign; grey-hooded cowl with soot-dark goggles and a breath-veil."
+  },
+  {
+    "id": "uniq4-threshold-dreadhelm",
+    "name": "Threshold Dread Helm",
+    "slot": "helm",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 11
+    },
+    "lore": "Forged for the Caldera campaign; cage-visored war helm whose cheek guards bear sealed verity runes."
+  },
+  {
+    "id": "uniq4-ember-crown",
+    "name": "Ember-Overlord's Crown",
+    "slot": "helm",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 12
+    },
+    "lore": "Forged for the Caldera campaign; jagged crown of black iron and glowing cinder-glass."
+  },
+  {
+    "id": "uniq4-beacon-kettle",
+    "name": "Beacon-Keeper Kettle",
+    "slot": "helm",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 8
+    },
+    "lore": "Forged for the Caldera campaign; wide-brimmed kettle helm with a soot-streaked brass brow."
+  },
+  {
+    "id": "uniq4-vault-circlet",
+    "name": "Crown Vault Diadem",
+    "slot": "helm",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 11
+    },
+    "lore": "Forged for the Caldera campaign; slim granite circlet inlaid with pale sapphire."
+  },
+  {
+    "id": "uniq4-highcrest-greaves",
+    "name": "Highcrest War Greaves",
+    "slot": "boots",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 8
+    },
+    "lore": "Forged for the Caldera campaign; articulated steel greaves strapped over heat-scarred leather."
+  },
+  {
+    "id": "uniq4-ashveil-treads",
+    "name": "Ashveil Silent Treads",
+    "slot": "boots",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 8
+    },
+    "lore": "Forged for the Caldera campaign; soft-soled ash-cloth boots wrapped tight at the shin."
+  },
+  {
+    "id": "uniq4-rampart-sabatons",
+    "name": "Rampart Iron Sabatons",
+    "slot": "boots",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 10
+    },
+    "lore": "Forged for the Caldera campaign; heavy plated sabatons with spiked heels for shoving through rubble."
+  },
+  {
+    "id": "uniq4-caldera-striders",
+    "name": "Caldera Cinder-Striders",
+    "slot": "boots",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 10
+    },
+    "lore": "Forged for the Caldera campaign; vented boots with obsidian-flecked soles that shed embers."
+  },
+  {
+    "id": "uniq4-pact-seal-ring",
+    "name": "Iron Pact Seal Ring",
+    "slot": "ring",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 8
+    },
+    "lore": "Forged for the Caldera campaign; heavy blackened signet cut with Malrik's broken cipher."
+  },
+  {
+    "id": "uniq4-beacon-ring",
+    "name": "Beacon-Keeper's Ring",
+    "slot": "ring",
+    "tier": 4,
+    "act": 4,
+    "stats": {
+      "bonus": 8
+    },
+    "lore": "Forged for the Caldera campaign; warm copper band set with a tiny ever-burning ember."
+  },
+  {
+    "id": "uniq4-vault-ring",
+    "name": "Crown Vault Warden Band",
+    "slot": "ring",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 9
+    },
+    "lore": "Forged for the Caldera campaign; interlocking granite-and-steel band engraved with old statutes."
+  },
+  {
+    "id": "uniq4-furnace-ring",
+    "name": "Furnace Heart Signet",
+    "slot": "ring",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 10
+    },
+    "lore": "Forged for the Caldera campaign; molten-gold signet that glows brighter as the wearer's blood runs hot."
+  },
+  {
+    "id": "uniq4-caldera-pendant",
+    "name": "Caldera Ember Pendant",
+    "slot": "amulet",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 10
+    },
+    "lore": "Forged for the Caldera campaign; teardrop obsidian pendant with a moving coal of fire at its heart."
+  },
+  {
+    "id": "uniq4-ash-ward-charm",
+    "name": "Ash-Ward Charm",
+    "slot": "amulet",
+    "tier": 5,
+    "act": 4,
+    "stats": {
+      "bonus": 10
+    },
+    "lore": "Forged for the Caldera campaign; grey bone-and-slate charm bound in waxed cord and ward-knots."
+  }
+]

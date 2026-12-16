@@ -66,6 +66,7 @@ for (const f of fs.readdirSync(wikiDir).filter((x) => x.endsWith('.json'))) {
 for (const p of [
   'src/data/act2/zones.json', 'src/data/act2/towns.json', 'src/data/act2/bosses.json', 'src/data/act2/quests.json', 'src/data/act2/uniques.json',
   'src/data/act3/zones.json', 'src/data/act3/towns.json', 'src/data/act3/bosses.json', 'src/data/act3/quests.json', 'src/data/act3/uniques.json',
+  'src/data/act4/zones.json', 'src/data/act4/towns.json', 'src/data/act4/bosses.json', 'src/data/act4/uniques.json',
   'src/data/achievements.json', 'src/data/tutorial.json',
 ]) {
   const d = readJson(p);
@@ -76,4 +77,4 @@ if (errors.length > 0) {
   console.error('Validation FAILED:\n' + errors.slice(0, 20).join('\n'));
   process.exit(1);
 }
-console.log(`validate-all: OK (${quests.length} quests, ${dlgs.length} dialogues, all maps/wiki/act2/act3 valid)`);
+console.log(`validate-all: OK (${quests.length} quests, ${dlgs.length} dialogues, all maps/wiki/act2/act3/act4 valid)`);

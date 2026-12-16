@@ -1,0 +1,104 @@
+[
+  {
+    "id": "arch-mage-malrik",
+    "name": "Arch-Mage Malrik, Grand Conspirator of the Iron Pact",
+    "zone": "z4-heartland-march",
+    "level": 36,
+    "hp": 2900,
+    "damage": "44-64",
+    "phases": [
+      {
+        "hpPct": 100,
+        "name": "Sniper-Guard Screen",
+        "mechanics": [
+          "Teleporting sniper-guards pin the company to the switchback path",
+          "Malrik hurls arcane lances from the high ridge"
+        ]
+      },
+      {
+        "hpPct": 65,
+        "name": "Summit Shrine Ward",
+        "mechanics": [
+          "Raises a rune barrier over the summit teleportation shrine",
+          "Shadows of the Iron Pact flank from both bends of the gorge"
+        ]
+      },
+      {
+        "hpPct": 30,
+        "name": "Conspirator's Flight",
+        "mechanics": [
+          "Attempts a final blink through the shrine; interrupting the cast breaks his staff",
+          "Defeated, he yields the sealed ledger of the Iron Pact"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arch-warden-korrath",
+    "name": "Arch-Warden Korrath, The Living Law of the Crown Vault",
+    "zone": "z4-threshold-vault",
+    "level": 39,
+    "hp": 3600,
+    "damage": "52-74",
+    "phases": [
+      {
+        "hpPct": 100,
+        "name": "Granite Verdict",
+        "mechanics": [
+          "Raises stone pillars that split the cathedral floor into narrow lanes",
+          "Sweeps a slow, heavy judgment arc across the nave"
+        ]
+      },
+      {
+        "hpPct": 60,
+        "name": "Statute of Chains",
+        "mechanics": [
+          "Binds the nearest hero in stone shackles until the chain anchor is broken",
+          "Summons Crown-Vault sentinels at the shattered resonance anchors"
+        ]
+      },
+      {
+        "hpPct": 25,
+        "name": "Eternal Sentinel",
+        "mechanics": [
+          "Channels living granite into his wounds; breaking both anchors stops the mending",
+          "At zero he kneels, and the Crown Vault falls silent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ember-overlord-vorak",
+    "name": "Ember-Overlord Vorak, The Living Kiln of the Furnace Heart",
+    "zone": "z4-obsidian-caldera",
+    "level": 40,
+    "hp": 4200,
+    "damage": "58-84",
+    "phases": [
+      {
+        "hpPct": 100,
+        "name": "Molten Aegis",
+        "mechanics": [
+          "Magma crawls outward from the obsidian altar in widening rings",
+          "Conduit pillars feed Vorak while they stand"
+        ]
+      },
+      {
+        "hpPct": 60,
+        "name": "Cinder Storm",
+        "mechanics": [
+          "Erupts fire pillars beneath distant heroes and leaves burning ground",
+          "Shapes ash-clad echoes of fallen cairn-wardens"
+        ]
+      },
+      {
+        "hpPct": 25,
+        "name": "Furnace Heart",
+        "mechanics": [
+          "Draws the Caldera into his chest for a final cataclysmic cast; dousing both conduits breaks it",
+          "When the kiln cracks, the Crown of Thorns and Cinder falls"
+        ]
+      }
+    ]
+  }
+]
