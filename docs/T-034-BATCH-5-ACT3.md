@@ -65,3 +65,15 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 
 - `npx vitest run tests/act3-story-beats.test.ts` (with the other Act III suites) — 14 passed.
 - `npm run typecheck` 0; full `npx vitest run` 262 files, **2158 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.
+
+## Piece 6 — Vesperion bound as the Act III second boss before m35 (16.12 06:32)
+
+- `public/data/content/bosses.json`: `vesperion.mission` changed from the retired map key `drowned-choir` to the real Act III mission `m34-clashing-banners` (his wreck-shrine scene `cs-act3-vesperion-wreck-shrine` is already bound there from piece 3), so `loadMissionContent` attaches his pre-fight, phases, death scene and loot flavor to m34 — the second Act III boss before Lord-Captain Korvus at m35.
+- `public/data/content/mission-rosters.json`: m34 boss `null` → `vesperion`.
+- New `tests/act3-vesperion-boss.test.ts` (2 tests): Vesperion is bound to an actual Act III mission with >=2 pre-fight/phases/death entries; m34 roster names Vesperion and m35 keeps Korvus.
+- Still open for later pieces: Baron Vane as m33 boss (m33 roster still `captain-draven`), arrival truth/lie scene, quay manifest finale, Act III playable side quests 14, template givers/zones in `src/data/act3/quests.json`.
+
+### Verification (piece 6)
+
+- `npx vitest run tests/act3-vesperion-boss.test.ts` with the other Act III + act2-bosses suites — 29 passed.
+- `npm run validate` OK; `npm run typecheck` 0; full `npx vitest run` 262 files, **2160 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.

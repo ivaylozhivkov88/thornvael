@@ -534,7 +534,7 @@
  "vesperion": {
   "id": "vesperion",
   "title": "Lord Admiral of the Black Blockade",
-  "mission": "drowned-choir",
+  "mission": "m34-clashing-banners",
   "pre_fight": [
    {
     "speaker": "narrator",
