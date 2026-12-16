@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 01:45 Sofia
+
+- **Текуща задача:** Q10 дългата опашка — Фаза 10.4 soak и Фаза 10.2 service worker regression; Q3/T-015 затворени; зелен HEAD `15a4ee59`.
+- **Свършено от 00:58:** `tests/long-queue-soak.test.ts` (`15a4ee59`) — 600 тика × 24 units soak: без изтичане на state, крайни граници, hp>=0, hash краен; `tests/sw-contract.test.ts` (`1e460d29`) — service worker контракт: skipWaiting + THORNVAEL_UPDATED + clients.claim, network-first навигация с precached shell и denylist за editor/wiki, media/sprites кешове с 503 offline handler, cleanupOutdatedCaches.
+- **Commit-и:** `15a4ee59`, `1e460d29`.
+- **Проверка:** `npx vitest run tests/long-queue-soak.test.ts` 1 passed; `npx vitest run tests/sw-contract.test.ts` 3 passed; `npm run typecheck` OK; CI/Deploy за `15a4ee59` зелени (CI success, Deploy success); за `1e460d29` и статуса — в ход.
+- **CI/Deploy:** `15a4ee59` CI success / Deploy success; `1e460d29` монитор активен.
+- **Токени (01:45 Sofia):** месец **39.32%** (3,499,192,945 / 8,900,000,000), седмица **42.86%**, ден 17.12 = 42,268,407 (15.8% от 267M; цел ~3.34–3.40%/ден ≈ 297–302M).
+- **Блокажи:** 17 липсващи сет части в downloads; T-008/T-050 код и нов арт без „да“; Q9 Antigravity и Q11–Q20 Ember в ход — не се пипат. След 03:00 Sofia пик — само лека работа.
+
 ## 2026-12-17 00:58 Sofia
 
 - **Текуща задача:** Q10 дългата опашка — Фаза 10.5 fuzz тест добавен; Q3/T-015 затворени; зелен HEAD `91047f38`.
