@@ -155,9 +155,11 @@ export type TownCommand = { type: 'town'; op: TownOp; town: number; v?: number; 
 /** Gold cost to gamble for unknown riches at the merchant (Smuggler's Casket). Scales with hero progression. */
 export function gambleCost(sim: Sim): number {
   const h = sim.hero;
-  if (!h) return 200;
+  if (!h) return 250;
   const power = Math.max(1, Math.floor(h.attr.reduce((a, b) => a + b, 0) / 4) + h.skill.reduce((a, b) => a + b, 0));
-  return Math.max(150, power * 35);
+  // Floor 250 keeps the expected resale value of a gamble (~218g at the audit's odds)
+  // below the price at every power level; the old 150 floor gave new heroes free EV.
+  return Math.max(250, power * 35);
 }
 
 /** Town fx (cb.emit types): 20 quest paid (v reward, el type), 21 quest failed (el type), 22 mercenary hired (v unit), 23 trade (v gold, el 0 bought 1 sold 2 learned 3 trained). */

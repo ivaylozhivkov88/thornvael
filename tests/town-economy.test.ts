@@ -308,7 +308,9 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
   it('implements Smuggler Casket gambling with classic ARPG probabilities and level-scaled costs', () => {
     const { sim } = game(777, 0, 1);
     const cost = gambleCost(sim);
-    expect(cost).toBeGreaterThanOrEqual(150);
+    // Floor raised from 150 to 250 (economy audit): above the ~218g expected resale
+    // value, so even a fresh hero cannot farm gold from the casket.
+    expect(cost).toBeGreaterThanOrEqual(250);
 
     // Give hero gold
     sim.cb.gold[0] = 50000;
