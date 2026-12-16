@@ -1,0 +1,2246 @@
+[
+  {
+    "id": "mq4-01-march-of-the-iron-vanguard",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "npc-vance-marshal",
+    "title": "March of the Iron Vanguard",
+    "reward": {
+      "gold": 1100,
+      "xp": 1800
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up March of the Iron Vanguard. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I marched the ash road with Marshal Vance's vanguard and broke the pickets holding the Heartland causeway.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I planted the citadel banner on the ridge and counted the march-wagons that could still roll.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed March of the Iron Vanguard, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1100,
+          "xp": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-02-the-shattered-beacons",
+    "act": 4,
+    "zone": "z4-shattered-beacons",
+    "giver": "npc-veyra-marshal",
+    "title": "The Shattered Beacons",
+    "reward": {
+      "gold": 1150,
+      "xp": 1850
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up The Shattered Beacons. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-shattered-beacons",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-shattered-beacons",
+          "requires_step": "step-1"
+        },
+        "journal": "I retook the beacon tower and relit its signal fire before the Caldera host could answer it.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I burned the false beacon on the east hill and watched our messengers find the true light again.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed The Shattered Beacons, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1150,
+          "xp": 1850
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-03-besieged-wall",
+    "act": 4,
+    "zone": "z4-shattered-beacons",
+    "giver": "npc-vance-marshal",
+    "title": "Besieged Wall",
+    "reward": {
+      "gold": 1200,
+      "xp": 1900
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Besieged Wall. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-shattered-beacons",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-shattered-beacons",
+          "requires_step": "step-1"
+        },
+        "journal": "I held the breach against the siege crews and threw their ladders back into the ditch.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I walked the wall after the dust fell and marked every gap the sappers had tried to open.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Besieged Wall, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1200,
+          "xp": 1900
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-04-flight-of-malrik",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "npc-veyra-marshal",
+    "title": "Flight of Malrik",
+    "reward": {
+      "gold": 1250,
+      "xp": 2000
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up Flight of Malrik. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I chased the renegade arch-mage up the switchbacks of Ashveil Gorge and broke his sniper screen.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I scattered the Iron Pact's cipher-scribes and gathered the ledgers they dropped on the trail.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Flight of Malrik, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1250,
+          "xp": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-05-twofold-assault",
+    "act": 4,
+    "zone": "z4-twofold-assault",
+    "giver": "npc-vance-marshal",
+    "title": "Twofold Assault",
+    "reward": {
+      "gold": 1300,
+      "xp": 2050
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Twofold Assault. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-twofold-assault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-twofold-assault",
+          "requires_step": "step-1"
+        },
+        "journal": "I carried the assault over both crags and cut the siege grain before the enemy could draw on it.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I freed the conscripts from the eastern works and sent them down the hill with the reserves.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Twofold Assault, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1300,
+          "xp": 2050
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-06-gauntlet-of-iron",
+    "act": 4,
+    "zone": "z4-gauntlet-of-iron",
+    "giver": "npc-elda-weaponsmith",
+    "title": "Gauntlet of Iron",
+    "reward": {
+      "gold": 1350,
+      "xp": 2100
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith"
+        },
+        "journal": "I took up Gauntlet of Iron. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-gauntlet-of-iron",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-gauntlet-of-iron",
+          "requires_step": "step-1"
+        },
+        "journal": "I forced the portcullis of the Iron Gauntlet and silenced the war-engines behind it.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith",
+          "requires_step": "step-2"
+        },
+        "journal": "I broke the gate-chains and let Elda's forge-crews drag the bolt-throwers out of the yard.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Gauntlet of Iron, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1350,
+          "xp": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-07-outer-rampart",
+    "act": 4,
+    "zone": "z4-gauntlet-of-iron",
+    "giver": "npc-orla-archivist",
+    "title": "Outer Rampart",
+    "reward": {
+      "gold": 1400,
+      "xp": 2150
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist"
+        },
+        "journal": "I took up Outer Rampart. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-gauntlet-of-iron",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-gauntlet-of-iron",
+          "requires_step": "step-1"
+        },
+        "journal": "I climbed the outer rampart under arrow-fall and drove the sentries off the battlements.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-2"
+        },
+        "journal": "I sealed the signal room and copied the rampart's roll before the archives burned.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Outer Rampart, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1400,
+          "xp": 2150
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-08-three-roads-siege",
+    "act": 4,
+    "zone": "z4-twofold-assault",
+    "giver": "npc-veyra-marshal",
+    "title": "Three Roads Siege",
+    "reward": {
+      "gold": 1450,
+      "xp": 2200
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up Three Roads Siege. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-twofold-assault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-twofold-assault",
+          "requires_step": "step-1"
+        },
+        "journal": "I held the three roads crossing with Tessa's riders and halted the relief column in the mud.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I struck the northern staging reserve and left the siege camp without grain or orders.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Three Roads Siege, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1450,
+          "xp": 2200
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-09-the-threshold-choice",
+    "act": 4,
+    "zone": "z4-threshold-vault",
+    "giver": "npc-orla-archivist",
+    "title": "The Threshold Choice",
+    "reward": {
+      "gold": 1500,
+      "xp": 2300
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist"
+        },
+        "journal": "I took up The Threshold Choice. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-threshold-vault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-threshold-vault",
+          "requires_step": "step-1"
+        },
+        "journal": "I descended into the Threshold Catacombs and read the old steles before the warden's sentinels woke.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-2"
+        },
+        "journal": "I chose which seal to carry through the threshold and closed the outer crypt behind me.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed The Threshold Choice, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1500,
+          "xp": 2300
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-10-crown-of-order",
+    "act": 4,
+    "zone": "z4-threshold-vault",
+    "giver": "npc-veyra-marshal",
+    "title": "Crown of Order",
+    "reward": {
+      "gold": 1600,
+      "xp": 2400
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up Crown of Order. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-threshold-vault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-threshold-vault",
+          "requires_step": "step-1"
+        },
+        "journal": "I broke the resonance anchors in the marble nave and faced the living law of the vault.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I took the evidence of the old statutes from the Crown Vault and left its doors standing open.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Crown of Order, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1600,
+          "xp": 2400
+        }
+      }
+    ]
+  },
+  {
+    "id": "mq4-11-ember-reckoning",
+    "act": 4,
+    "zone": "z4-obsidian-caldera",
+    "giver": "npc-vance-marshal",
+    "title": "Ember Reckoning",
+    "reward": {
+      "gold": 1800,
+      "xp": 2700
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Ember Reckoning. The work lies beyond the Ironcamp gate, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-obsidian-caldera",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-obsidian-caldera",
+          "requires_step": "step-1"
+        },
+        "journal": "I crossed the obsidian floor of the Caldera and doused both conduits feeding the furnace heart.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I faced the Ember-Overlord at his altar and held the line until the kiln finally cracked.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Ember Reckoning, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1800,
+          "xp": 2700
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-01-beacon-cairns",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "field-ash-scout",
+    "title": "Mark Safe Paths in the Ash",
+    "reward": {
+      "gold": 800,
+      "xp": 1300
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-ash-scout",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ash-scout"
+        },
+        "journal": "I took up Mark Safe Paths in the Ash. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I walked the ash flats with the scout and stacked the cairns where the road still held firm underfoot.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-ash-scout",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ash-scout",
+          "requires_step": "step-2"
+        },
+        "journal": "I set a second line of marker stones above the drift and walked the marked path once to be sure.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-ash-scout",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ash-scout",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Mark Safe Paths in the Ash, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 800,
+          "xp": 1300
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-02-grounded-rods",
+    "act": 4,
+    "zone": "z4-shattered-beacons",
+    "giver": "field-siege-sapper",
+    "title": "Salvage the Copper Conductors",
+    "reward": {
+      "gold": 825,
+      "xp": 1335
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-siege-sapper",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-sapper"
+        },
+        "journal": "I took up Salvage the Copper Conductors. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-shattered-beacons",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-shattered-beacons",
+          "requires_step": "step-1"
+        },
+        "journal": "I recovered the fallen conductor rods from the shattered beacon yard and wound their copper clear.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-siege-sapper",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-sapper",
+          "requires_step": "step-2"
+        },
+        "journal": "I hauled the last length of cable back before the ridge fire could creep down to it.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-siege-sapper",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-sapper",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Salvage the Copper Conductors, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 825,
+          "xp": 1335
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-03-mortar-barrels",
+    "act": 4,
+    "zone": "z4-shattered-beacons",
+    "giver": "field-greystone-sentry",
+    "title": "Haul Quicklime to the Breach",
+    "reward": {
+      "gold": 850,
+      "xp": 1370
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-greystone-sentry",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-greystone-sentry"
+        },
+        "journal": "I took up Haul Quicklime to the Breach. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-shattered-beacons",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-shattered-beacons",
+          "requires_step": "step-1"
+        },
+        "journal": "I rolled the quicklime barrels up to the breach and packed their lids tight against the ash wind.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-greystone-sentry",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-greystone-sentry",
+          "requires_step": "step-2"
+        },
+        "journal": "I carried the last crate through the rampart gate and set it where the wall crews could reach it.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-greystone-sentry",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-greystone-sentry",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Haul Quicklime to the Breach, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 850,
+          "xp": 1370
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-04-dropped-codices",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "field-disgraced-scribe",
+    "title": "Malrik's Scattered Folios",
+    "reward": {
+      "gold": 875,
+      "xp": 1405
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-disgraced-scribe",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-disgraced-scribe"
+        },
+        "journal": "I took up Malrik's Scattered Folios. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I gathered the scattered folios from the roadside where the fleeing scribes had cast them.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-disgraced-scribe",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-disgraced-scribe",
+          "requires_step": "step-2"
+        },
+        "journal": "I pieced the torn pages back in order and marked the margin where Malrik signed his pact.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-disgraced-scribe",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-disgraced-scribe",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Malrik's Scattered Folios, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 875,
+          "xp": 1405
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-05-leysalt-stores",
+    "act": 4,
+    "zone": "z4-twofold-assault",
+    "giver": "field-ash-collector",
+    "title": "Flood the Ley-Salt Magazines",
+    "reward": {
+      "gold": 900,
+      "xp": 1440
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-ash-collector",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ash-collector"
+        },
+        "journal": "I took up Flood the Ley-Salt Magazines. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-twofold-assault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-twofold-assault",
+          "requires_step": "step-1"
+        },
+        "journal": "I opened the sluice gates over the ley-salt magazines and let the grey water spoil the store.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-ash-collector",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ash-collector",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the flooded chambers at the lower level and counted the sacks that would not burn again.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-ash-collector",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-ash-collector",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Flood the Ley-Salt Magazines, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 900,
+          "xp": 1440
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-06-golem-cores",
+    "act": 4,
+    "zone": "z4-gauntlet-of-iron",
+    "giver": "field-foundry-stoker",
+    "title": "Extract the Lodestone Cores",
+    "reward": {
+      "gold": 925,
+      "xp": 1475
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-foundry-stoker",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-foundry-stoker"
+        },
+        "journal": "I took up Extract the Lodestone Cores. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-gauntlet-of-iron",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-gauntlet-of-iron",
+          "requires_step": "step-1"
+        },
+        "journal": "I prised the lodestone cores from the foundry hulks and wrapped them so their pull would not wander.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-foundry-stoker",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-foundry-stoker",
+          "requires_step": "step-2"
+        },
+        "journal": "I hauled the cores out through the cooling trench and saw the last furnace dim for lack of them.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-foundry-stoker",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-foundry-stoker",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Extract the Lodestone Cores, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 925,
+          "xp": 1475
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-07-slag-sluices",
+    "act": 4,
+    "zone": "z4-gauntlet-of-iron",
+    "giver": "field-siege-sapper",
+    "title": "Choke the Magma Feeders",
+    "reward": {
+      "gold": 950,
+      "xp": 1510
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-siege-sapper",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-sapper"
+        },
+        "journal": "I took up Choke the Magma Feeders. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-gauntlet-of-iron",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-gauntlet-of-iron",
+          "requires_step": "step-1"
+        },
+        "journal": "I packed the slag sluices with rubble and cut the feeders that carried glow up to the wall.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-siege-sapper",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-sapper",
+          "requires_step": "step-2"
+        },
+        "journal": "I watched the channels cool and sealed the outer vent before its heat could build again.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-siege-sapper",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-sapper",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Choke the Magma Feeders, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 950,
+          "xp": 1510
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-08-signal-towers",
+    "act": 4,
+    "zone": "z4-twofold-assault",
+    "giver": "field-siege-deserter",
+    "title": "Cut the Relief Signal Flags",
+    "reward": {
+      "gold": 975,
+      "xp": 1545
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-siege-deserter",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-deserter"
+        },
+        "journal": "I took up Cut the Relief Signal Flags. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-twofold-assault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-twofold-assault",
+          "requires_step": "step-1"
+        },
+        "journal": "I climbed the signal tower and cut down the relief flags before any column could read them.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-siege-deserter",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-deserter",
+          "requires_step": "step-2"
+        },
+        "journal": "I burned the spare signal cloth and left the tower's mirror face-down on the boards.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-siege-deserter",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-siege-deserter",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Cut the Relief Signal Flags, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 975,
+          "xp": 1545
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-09-warden-tablets",
+    "act": 4,
+    "zone": "z4-threshold-vault",
+    "giver": "field-threshold-penitent",
+    "title": "Read the Threshold Steles",
+    "reward": {
+      "gold": 1000,
+      "xp": 1580
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-threshold-penitent",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-threshold-penitent"
+        },
+        "journal": "I took up Read the Threshold Steles. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-threshold-vault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-threshold-vault",
+          "requires_step": "step-1"
+        },
+        "journal": "I read the threshold steles aloud in the old cadence and found the seal-words hidden in the footnotes.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-threshold-penitent",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-threshold-penitent",
+          "requires_step": "step-2"
+        },
+        "journal": "I copied the warden's tablets onto wax and returned the originals to their niches unbroken.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-threshold-penitent",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-threshold-penitent",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Read the Threshold Steles, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1000,
+          "xp": 1580
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-10-fractured-resonators",
+    "act": 4,
+    "zone": "z4-threshold-vault",
+    "giver": "field-cinder-apothecary",
+    "title": "Steady the Marble Resonators",
+    "reward": {
+      "gold": 1025,
+      "xp": 1615
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-cinder-apothecary",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cinder-apothecary"
+        },
+        "journal": "I took up Steady the Marble Resonators. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-threshold-vault",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-threshold-vault",
+          "requires_step": "step-1"
+        },
+        "journal": "I steadied the fractured marble resonators with ash-cloth and checked their hum against the vaults.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-cinder-apothecary",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cinder-apothecary",
+          "requires_step": "step-2"
+        },
+        "journal": "I sealed the cracked frame and watched the pale light settle into a single quiet note.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-cinder-apothecary",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-cinder-apothecary",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Steady the Marble Resonators, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1025,
+          "xp": 1615
+        }
+      }
+    ]
+  },
+  {
+    "id": "sq4-11-quench-braziers",
+    "act": 4,
+    "zone": "z4-obsidian-caldera",
+    "giver": "field-mad-prophet",
+    "title": "Smother the Oath-Braziers",
+    "reward": {
+      "gold": 1050,
+      "xp": 1650
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "field-mad-prophet",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-mad-prophet"
+        },
+        "journal": "I took up Smother the Oath-Braziers. The work lies in the field beyond the citadel, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-obsidian-caldera",
+        "count": 1,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-obsidian-caldera",
+          "requires_step": "step-1"
+        },
+        "journal": "I smothered the oath-braziers with wet slag and scattered their coals where no wind could wake them.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "field-mad-prophet",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-mad-prophet",
+          "requires_step": "step-2"
+        },
+        "journal": "I counted the cold bowls along the altar and heard the prophet's last oath fall quiet.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "field-mad-prophet",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "field-mad-prophet",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Smother the Oath-Braziers, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 1050,
+          "xp": 1650
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-01-ashveil-outriders",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "npc-vance-marshal",
+    "title": "Bounty: Ashveil Outriders",
+    "reward": {
+      "gold": 700,
+      "xp": 1200
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Bounty: Ashveil Outriders. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 12,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I ran down the Ashveil outriders on the high road and broke their scouting ring.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Ashveil Outriders in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Ashveil Outriders, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 700,
+          "xp": 1200
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-02-cinder-wagons",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "npc-vance-marshal",
+    "title": "Bounty: Cinder Wagons",
+    "reward": {
+      "gold": 720,
+      "xp": 1230
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Bounty: Cinder Wagons. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 8,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I burned the cinder wagons and scattered the drivers along the switchback trail.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Cinder Wagons in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Cinder Wagons, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 720,
+          "xp": 1230
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-03-beacon-scavengers",
+    "act": 4,
+    "zone": "z4-shattered-beacons",
+    "giver": "npc-veyra-marshal",
+    "title": "Bounty: Beacon Scavengers",
+    "reward": {
+      "gold": 740,
+      "xp": 1260
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up Bounty: Beacon Scavengers. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-shattered-beacons",
+        "count": 10,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-shattered-beacons",
+          "requires_step": "step-1"
+        },
+        "journal": "I cleared the beacon scavengers from the signal yard and gathered what they had stolen.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Beacon Scavengers in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Beacon Scavengers, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 740,
+          "xp": 1260
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-04-siege-sappers",
+    "act": 4,
+    "zone": "z4-twofold-assault",
+    "giver": "npc-vance-marshal",
+    "title": "Bounty: Siege Sappers",
+    "reward": {
+      "gold": 760,
+      "xp": 1290
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Bounty: Siege Sappers. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-twofold-assault",
+        "count": 12,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-twofold-assault",
+          "requires_step": "step-1"
+        },
+        "journal": "I dug the siege sappers out of their approach trenches and broke their tools.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Siege Sappers in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Siege Sappers, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 760,
+          "xp": 1290
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-05-iron-gauntlet-crews",
+    "act": 4,
+    "zone": "z4-gauntlet-of-iron",
+    "giver": "npc-elda-weaponsmith",
+    "title": "Bounty: Gauntlet Forge-Crews",
+    "reward": {
+      "gold": 780,
+      "xp": 1320
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith"
+        },
+        "journal": "I took up Bounty: Gauntlet Forge-Crews. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-gauntlet-of-iron",
+        "count": 9,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-gauntlet-of-iron",
+          "requires_step": "step-1"
+        },
+        "journal": "I drove the forge-crews from the gauntlet and cooled their casting pits.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Gauntlet Forge-Crews in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Gauntlet Forge-Crews, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 780,
+          "xp": 1320
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-06-rampart-watch",
+    "act": 4,
+    "zone": "z4-gauntlet-of-iron",
+    "giver": "npc-orla-archivist",
+    "title": "Bounty: Rampart Watch",
+    "reward": {
+      "gold": 800,
+      "xp": 1350
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist"
+        },
+        "journal": "I took up Bounty: Rampart Watch. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-gauntlet-of-iron",
+        "count": 11,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-gauntlet-of-iron",
+          "requires_step": "step-1"
+        },
+        "journal": "I cleared the rampart watch from the old battlements and took down their signal mirrors.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Rampart Watch in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Rampart Watch, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 800,
+          "xp": 1350
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-07-ash-drift-raiders",
+    "act": 4,
+    "zone": "z4-heartland-march",
+    "giver": "npc-veyra-marshal",
+    "title": "Bounty: Ash-Drift Raiders",
+    "reward": {
+      "gold": 820,
+      "xp": 1380
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up Bounty: Ash-Drift Raiders. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-heartland-march",
+        "count": 14,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-heartland-march",
+          "requires_step": "step-1"
+        },
+        "journal": "I broke the ash-drift raiders on the open flats and left their sleds where they fell.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Ash-Drift Raiders in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Ash-Drift Raiders, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 820,
+          "xp": 1380
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-08-catacomb-sentinels",
+    "act": 4,
+    "zone": "z4-threshold-vault",
+    "giver": "npc-orla-archivist",
+    "title": "Bounty: Catacomb Sentinels",
+    "reward": {
+      "gold": 840,
+      "xp": 1410
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist"
+        },
+        "journal": "I took up Bounty: Catacomb Sentinels. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-threshold-vault",
+        "count": 8,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-threshold-vault",
+          "requires_step": "step-1"
+        },
+        "journal": "I put down the waking catacomb sentinels and resealed the broken niches behind them.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Catacomb Sentinels in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Catacomb Sentinels, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 840,
+          "xp": 1410
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-09-crown-vault-thieves",
+    "act": 4,
+    "zone": "z4-threshold-vault",
+    "giver": "npc-veyra-marshal",
+    "title": "Bounty: Crown Vault Thieves",
+    "reward": {
+      "gold": 860,
+      "xp": 1440
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal"
+        },
+        "journal": "I took up Bounty: Crown Vault Thieves. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-threshold-vault",
+        "count": 10,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-threshold-vault",
+          "requires_step": "step-1"
+        },
+        "journal": "I caught the vault thieves in the outer gallery and recovered the seals they had cut loose.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Crown Vault Thieves in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-veyra-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-veyra-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Crown Vault Thieves, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 860,
+          "xp": 1440
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-10-caldera-heralds",
+    "act": 4,
+    "zone": "z4-obsidian-caldera",
+    "giver": "npc-vance-marshal",
+    "title": "Bounty: Caldera Heralds",
+    "reward": {
+      "gold": 880,
+      "xp": 1470
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal"
+        },
+        "journal": "I took up Bounty: Caldera Heralds. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-obsidian-caldera",
+        "count": 12,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-obsidian-caldera",
+          "requires_step": "step-1"
+        },
+        "journal": "I silenced the Caldera heralds before their horn could call the furnace guard down.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Caldera Heralds in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-vance-marshal",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-vance-marshal",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Caldera Heralds, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 880,
+          "xp": 1470
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-11-furnace-zealots",
+    "act": 4,
+    "zone": "z4-obsidian-caldera",
+    "giver": "npc-elda-weaponsmith",
+    "title": "Bounty: Furnace Zealots",
+    "reward": {
+      "gold": 900,
+      "xp": 1500
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith"
+        },
+        "journal": "I took up Bounty: Furnace Zealots. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-obsidian-caldera",
+        "count": 12,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-obsidian-caldera",
+          "requires_step": "step-1"
+        },
+        "journal": "I broke the furnace zealots at the altar steps and scattered their fire-pots.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Furnace Zealots in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-elda-weaponsmith",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-elda-weaponsmith",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Furnace Zealots, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 900,
+          "xp": 1500
+        }
+      }
+    ]
+  },
+  {
+    "id": "ct4-12-obsidian-hounds",
+    "act": 4,
+    "zone": "z4-obsidian-caldera",
+    "giver": "npc-orla-archivist",
+    "title": "Bounty: Obsidian Hounds",
+    "reward": {
+      "gold": 920,
+      "xp": 1530
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist"
+        },
+        "journal": "I took up Bounty: Obsidian Hounds. The contract is clear, and I mean to see it settled properly.",
+        "next": "step-2"
+      },
+      {
+        "id": "step-2",
+        "kind": "kill",
+        "target": "z4-obsidian-caldera",
+        "count": 16,
+        "trigger": {
+          "type": "kill_count",
+          "ref": "z4-obsidian-caldera",
+          "requires_step": "step-1"
+        },
+        "journal": "I hunted the obsidian hounds through the black gallery and sealed the kennel vents.",
+        "next": "step-3"
+      },
+      {
+        "id": "step-3",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "count": 1,
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-2"
+        },
+        "journal": "I checked the last detail of Bounty: Obsidian Hounds in the field before reporting it closed.",
+        "next": "step-4"
+      },
+      {
+        "id": "step-4",
+        "kind": "talk",
+        "target": "npc-orla-archivist",
+        "trigger": {
+          "type": "talk_npc",
+          "ref": "npc-orla-archivist",
+          "requires_step": "step-3"
+        },
+        "journal": "I returned, closed Bounty: Obsidian Hounds, and saw the entry settled; no name is left owed.",
+        "next": null,
+        "reward": {
+          "gold": 920,
+          "xp": 1530
+        }
+      }
+    ]
+  }
+]

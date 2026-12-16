@@ -66,7 +66,7 @@ for (const f of fs.readdirSync(wikiDir).filter((x) => x.endsWith('.json'))) {
 for (const p of [
   'src/data/act2/zones.json', 'src/data/act2/towns.json', 'src/data/act2/bosses.json', 'src/data/act2/quests.json', 'src/data/act2/uniques.json',
   'src/data/act3/zones.json', 'src/data/act3/towns.json', 'src/data/act3/bosses.json', 'src/data/act3/quests.json', 'src/data/act3/uniques.json',
-  'src/data/act4/zones.json', 'src/data/act4/towns.json', 'src/data/act4/bosses.json', 'src/data/act4/uniques.json',
+  'src/data/act4/zones.json', 'src/data/act4/towns.json', 'src/data/act4/bosses.json', 'src/data/act4/uniques.json', 'src/data/act4/quests.json',
   'src/data/achievements.json', 'src/data/tutorial.json',
 ]) {
   const d = readJson(p);
