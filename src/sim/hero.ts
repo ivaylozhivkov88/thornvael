@@ -128,6 +128,8 @@ export interface HeroState {
   spellRank?: number[];
   skillCd?: Record<string, number>;
   classSkills?: Record<string, number>;
+  /** Town skill respecs bought so far (cost multiplier); old saves lack it. */
+  skillRespecs?: number;
   name?: string;
   activeAura?: string;
   /** Run toggle (absent = walking, old saves). */
@@ -2381,6 +2383,7 @@ export function hashHero(h: HeroState | null, mix: (v: number) => void): void {
       }
     }
   }
+  if (h.skillRespecs) mix(0x7e5c + h.skillRespecs);
 }
 
 export { ATTR_NAMES };

@@ -12,6 +12,8 @@ import { Rng } from './rng';
 import { isSetItem, ALL_SET_ITEMS } from './sets';
 import { SUPER_UNIQUES } from './super-uniques';
 import { createMercenaryRecord, templeResurrectionCost, type MercenaryRecord } from './mercs';
+import { createSkillTreeState, respecSkills } from '../skills/engine';
+import type { SkillClass } from '../skills/types';
 import type { Sim } from './sim';
 
 /**
@@ -144,7 +146,8 @@ export type TownOp =
   | 'identify_all'
   | 'temple_revive'
   | 'accept_bounty'
-  | 'claim_bounty';
+  | 'claim_bounty'
+  | 'respec';
 /** `v`: role (enter), merc index (hire), spell (learn), skill (train), offer (accept), slot (gamble). `list`: shelf slots (buy) or item ids (sell). */
 export type TownCommand = { type: 'town'; op: TownOp; town: number; v?: number; list?: number[]; list2?: number[] };
 /** `deal`: `list` = shelf slots to buy (unlimited potions may repeat), `list2` = item ids to sell; settled together, sales first. */
@@ -609,6 +612,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
     claim_bounty: Role.Tavern,
     learn: Role.School,
     train: Role.School,
+    respec: Role.School,
     temple_revive: Role.School,
   }[cmd.op];
   if (st.inside !== cmd.town * ROLE_COUNT + role) return;
@@ -923,6 +927,27 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       recalc(sim);
       emit(sim, Tfx.Trade, p, 3);
       emit(sim, 6, v, h.skill[v]);
+      return;
+    }
+    case 'respec': {
+      if (!h.classSkills || Object.keys(h.classSkills).length === 0) {
+        refuse(sim, Why.NoEffect);
+        return;
+      }
+      const cls: SkillClass = h.cls === 1 ? 'mage' : h.cls === 2 ? 'archer' : h.cls === 3 ? 'necromancer' : 'warrior';
+      const baseState = createSkillTreeState(cls, h.level ?? 1, h.classSkills, [], h.skillRespecs ?? 0);
+      const treeState = h.skillPoints !== undefined ? { ...baseState, availablePoints: h.skillPoints } : baseState;
+      const res = respecSkills(treeState, gold[0]);
+      if (!res.ok) {
+        refuse(sim, Why.Gold);
+        return;
+      }
+      gold[0] -= res.cost;
+      h.classSkills = { ...res.state.ranks };
+      h.skillPoints = res.state.availablePoints;
+      h.skillRespecs = res.state.respecCount;
+      recalc(sim);
+      emit(sim, Tfx.Trade, res.cost, 3);
       return;
     }
     case 'accept': {

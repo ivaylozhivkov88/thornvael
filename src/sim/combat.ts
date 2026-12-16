@@ -20,7 +20,7 @@ import { rulesOf } from './difficulty';
 import { calculateCalibratedResist, getDifficultyCalibration } from './balance';
 import { ALL_SPELLS, KNOWN_HI, MAGE_SPELLS, NST, SPELLS, St, Tk } from './spelldata';
 import { addStatus, autoCast, castSpell, clearAllStatuses, knows, spellHit, statusTick, validTarget } from './spells';
-import { addHeroXp, derive, dropLoot, heroTick, heroUse, pickBag, respawnHero } from './hero';
+import { addHeroXp, derive, dropLoot, getMonsterRank, heroTick, heroUse, pickBag, respawnHero } from './hero';
 import { PART_COUNT, PART_DMG, PART_WEIGHT, Slot, getItemDef, isTwoHandedRanged, kitCls } from './items';
 import { computeHighGroundBonus } from './tactics';
 import { checkAndConsumeMercAutoPotion, createMercenaryRecord, registerMercenaryKill, warlordMercBonuses } from './mercs';
@@ -808,7 +808,8 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
     }
   } else {
     const isFoe = sim.team[t] !== 0;
-    const isChampionOrBoss = Boolean(cb.bossMods[t]?.length || cb.tier[t] >= 3);
+    const tgtRank = getMonsterRank(sim, t);
+    const isChampionOrBoss = tgtRank === 'champion' || tgtRank === 'boss' || tgtRank === 'superUnique';
     const auraResDelta = getSalvationResistBonus(sim, t) + (isUnitUnderConviction(sim, t) ? -30 : 0);
     const baseRes = d.res[elem - 1] + cb.mod[mo + M.Res + elem - 1] + auraResDelta;
     const diff = sim.hero?.diff ?? (sim as unknown as { difficultyMode?: string | number }).difficultyMode;

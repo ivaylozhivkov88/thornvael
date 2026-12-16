@@ -1,7 +1,7 @@
 import { getItemFlavor } from './missioncontent';
 import { getItemLore } from './codex';
 import { dollSet, wornDoll } from './doll';
-import { canAllocateSkill, computePassiveBonuses, createSkillTreeState, getTotalAllocatedPoints } from './skills/engine';
+import { canAllocateSkill, computePassiveBonuses, createSkillTreeState, getTotalAllocatedPoints, skillClassForHero } from './skills/engine';
 import { getSkillTreeForClass } from './skills/trees';
 import type { SkillClass, SkillNodeDef, SkillTreeState } from './skills/types';
 import { DEFS, Kind, M, MODN } from './sim/combat';
@@ -1236,7 +1236,7 @@ export class HeroUi {
       this.ctx.tipOn(chip, tip);
       skillsStrip.append(chip);
     }
-    const treeCls: SkillClass = h.cls === 1 ? 'mage' : 'warrior';
+    const treeCls: SkillClass = skillClassForHero(h.cls);
     const hExt = h as HeroState & { classSkills?: Record<string, number> };
     const savedRanks = hExt.classSkills ?? {};
     const baseTreeState: SkillTreeState = createSkillTreeState(treeCls, h.level ?? 1, savedRanks);
@@ -1285,7 +1285,9 @@ export class HeroUi {
     if (treePassives.firePowPct) passiveSummary.push(`+${treePassives.firePowPct}% Fire`);
     if (treePassives.waterPowPct) passiveSummary.push(`+${treePassives.waterPowPct}% Cold`);
     if (treePassives.maxMana) passiveSummary.push(`+${treePassives.maxMana} Mana`);
-    treeHdr.innerHTML = `<strong>${treeCls === 'warrior' ? '⚔ Warrior' : '🔮 Mage'} Skill Tree</strong><span>Points: <b>${treeState.availablePoints}</b>${passiveSummary.length ? ` · <small>${passiveSummary.join(', ')}</small>` : ''}</span>`;
+    const treeTitle =
+      treeCls === 'warrior' ? '⚔ Warrior' : treeCls === 'mage' ? '🔮 Mage' : treeCls === 'archer' ? '🏹 Archer' : '💀 Necromancer';
+    treeHdr.innerHTML = `<strong>${treeTitle} Skill Tree</strong><span>Points: <b>${treeState.availablePoints}</b>${passiveSummary.length ? ` · <small>${passiveSummary.join(', ')}</small>` : ''}</span>`;
     treeDrawer.append(treeHdr);
 
     const branchesWrap = el('div', 'skill-tree-branches');

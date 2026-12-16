@@ -31,6 +31,11 @@ export function createSkillTreeState(
   };
 }
 
+/** Sim class id (0 warrior, 1 mage, 2 archer, 3 necromancer) to the skill-tree class key. */
+export function skillClassForHero(cls: number): SkillClass {
+  return cls === 1 ? 'mage' : cls === 2 ? 'archer' : cls === 3 ? 'necromancer' : 'warrior';
+}
+
 /** Hero level required for each skill tier (T1..T5): 1 / 6 / 12 / 18 / 24. */
 export const SKILL_TIER_LEVEL_GATE = [1, 6, 12, 18, 24] as const;
 

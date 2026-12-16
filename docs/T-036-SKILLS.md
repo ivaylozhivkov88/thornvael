@@ -119,3 +119,40 @@
 
 - `npx vitest run tests/t036-warlord-mercs.test.ts tests/combat-recursion.test.ts tests/t036-tree-auras.test.ts tests/t036-passive-wiring.test.ts tests/party-squad.test.ts` — 16 passed.
 - `npm run typecheck` 0; `biome` 0.
+
+## Парче 5 — respec в град (16.12 12:17)
+
+- `src/sim/town.ts`: `TownOp` + `'respec'` (в `Role.School`), `case 'respec'` — изисква поне един научен class skill,
+  взима `respecSkills` цената (`100 * level * min(8, 1+count)`), нулира `classSkills`, връща всички точки (`skillPoints`),
+  вдига `hero.skillRespecs`; без злато/извън School/без умения — отказ без промяна.
+- `src/sim/hero.ts`: `HeroState.skillRespecs?` (влиза в `hashHero` при >0).
+- Нов `tests/t036-respec-town.test.ts` (2 теста: успешен respec + скалираща цена; отказ без умения/извън School).
+
+### Проверка (парче 5)
+
+- `npx vitest run tests/t036-respec-town.test.ts tests/phase4-5-regressions.test.ts tests/loot-skills.test.ts` — 25 passed.
+- `npm run typecheck` 0; `biome` 0.
+
+## Парче 6 — имунитет само шампиони (16.12 12:18)
+
+- `src/sim/combat.ts`: `isChampionOrBoss` вече е `getMonsterRank(sim, t)` в `champion | boss | superUnique`, не
+  `bossMods.length > 0 || tier >= 3` (елити и нормални врагове вече не получават Hell elemental immunity).
+- Нов `tests/t036-champion-immunity.test.ts` (champion immune на своя елемент в Hell; elite и normal tier 4 — не).
+
+### Проверка (парче 6)
+
+- `npx vitest run tests/t036-champion-immunity.test.ts tests/nightmare-hell.test.ts tests/combat-recursion.test.ts` — 27 passed.
+- `npm run typecheck` 0; `biome` 0.
+
+## Парче 7 — UI бъг в skill tree (16.12 12:19)
+
+- Диагноза: `src/heroui.ts` skill tree drawer избираше `treeCls = h.cls === 1 ? 'mage' : 'warrior'` — Archer (2) и
+  Necromancer (3) виждаха Warrior дървото и заглавие „Warrior/Mage Skill Tree“.
+- `src/skills/engine.ts`: нов `skillClassForHero(cls)` (0 warrior, 1 mage, 2 archer, 3 necromancer).
+- `src/heroui.ts`: ползва `skillClassForHero(h.cls)` и показва правилното заглавие (Warrior/Mage/Archer/Necromancer).
+- Нов `tests/t036-skill-tree-ui.test.ts` (2 теста: мапинг на 4-те класа; клоните на всяко дърво са собствени).
+
+### Проверка (парче 7)
+
+- `npx vitest run tests/t036-skill-tree-ui.test.ts tests/mobile-touch-paperdoll.test.ts tests/t036-champion-immunity.test.ts tests/t036-respec-town.test.ts` — 11 passed.
+- `npm run typecheck` 0; `biome` 0.
