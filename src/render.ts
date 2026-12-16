@@ -164,7 +164,7 @@ const HIT_SCHOOL_BY_ELEMENT: Readonly<Record<number, SpellSchool | undefined>> =
 const KIND_LOOK: Record<number, { tint?: number; scale: number }> = {
   [Kind.Warrior]: { scale: 1.35 },
   [Kind.Archer]: { scale: 1.25 },
-  [Kind.Hero]: { tint: HERO_TINT, scale: 1.45 },
+  [Kind.Hero]: { tint: HERO_TINT, scale: 1.85 },
   [Kind.Mage]: { tint: 0xc9a0ff, scale: 1.28 },
   [Kind.Gnoll]: { tint: 0xc4a35a, scale: 1.35 },
   [Kind.Golem]: { tint: 0xa8a8b0, scale: 1.85 },

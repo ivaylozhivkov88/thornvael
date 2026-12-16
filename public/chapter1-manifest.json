@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 347337007,
+ "total": 347794531,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10361,7 +10361,7 @@
   },
   {
    "path": "data/content/quest-specs.json",
-   "size": 22592
+   "size": 22553
   },
   {
    "path": "data/content/random-events.json",
@@ -10381,15 +10381,15 @@
   },
   {
    "path": "data/content/side-quests-2.json",
-   "size": 33138
+   "size": 33126
   },
   {
    "path": "data/content/side-quests-3.json",
-   "size": 78670
+   "size": 78683
   },
   {
    "path": "data/content/side-quests-4.json",
-   "size": 32487
+   "size": 32503
   },
   {
    "path": "data/content/side-quests.json",
@@ -10528,6 +10528,10 @@
    "size": 3102
   },
   {
+   "path": "itemicons/alder-plank-kite-shield.png",
+   "size": 14634
+  },
+  {
    "path": "itemicons/alkali-blood-restorative.png",
    "size": 5384
   },
@@ -10616,6 +10620,10 @@
    "size": 2672
   },
   {
+   "path": "itemicons/ashbrook-breaker.png",
+   "size": 10822
+  },
+  {
    "path": "itemicons/ashen-citadel-cuirass.png",
    "size": 28483
   },
@@ -10666,6 +10674,14 @@
   {
    "path": "itemicons/band-of-the-frugal-hermit.png",
    "size": 23076
+  },
+  {
+   "path": "itemicons/barnacle-crusted-brigandine.png",
+   "size": 23115
+  },
+  {
+   "path": "itemicons/basalt-splitter-greaves.png",
+   "size": 17803
   },
   {
    "path": "itemicons/basalt-splitter-maul.png",
@@ -10748,6 +10764,10 @@
    "size": 32467
   },
   {
+   "path": "itemicons/bog-tanned-leather-jerkin.png",
+   "size": 17880
+  },
+  {
    "path": "itemicons/boiled-hide-coif.png",
    "size": 2321
   },
@@ -10766,6 +10786,10 @@
   {
    "path": "itemicons/border-assessors-oak.png",
    "size": 11647
+  },
+  {
+   "path": "itemicons/border-picket-broadsword.png",
+   "size": 10024
   },
   {
    "path": "itemicons/bowyers-horn-bracer.png",
@@ -11080,6 +11104,10 @@
    "size": 18282
   },
   {
+   "path": "itemicons/ditch-walker-kettle-helm.png",
+   "size": 15921
+  },
+  {
    "path": "itemicons/dragon-leather-mantle.png",
    "size": 4068
   },
@@ -11206,6 +11234,10 @@
   {
    "path": "itemicons/first-watch-oath-ring.png",
    "size": 3860
+  },
+  {
+   "path": "itemicons/fissure-tempered-plate.png",
+   "size": 23127
   },
   {
    "path": "itemicons/flamberge.png",
@@ -11476,6 +11508,10 @@
    "size": 23701
   },
   {
+   "path": "itemicons/horn-of-the-broken-ford.png",
+   "size": 13084
+  },
+  {
    "path": "itemicons/indenture-breaker.png",
    "size": 10880
   },
@@ -11530,6 +11566,10 @@
   {
    "path": "itemicons/iron-sword.png",
    "size": 3335
+  },
+  {
+   "path": "itemicons/iron-wheel-of-wagon-four.png",
+   "size": 25005
   },
   {
    "path": "itemicons/ivory-testament-ritual-rod.png",
@@ -11664,6 +11704,10 @@
    "size": 3976
   },
   {
+   "path": "itemicons/miners-canary-cage.png",
+   "size": 15395
+  },
+  {
    "path": "itemicons/mint-toll-ledger.png",
    "size": 24374
   },
@@ -11694,6 +11738,10 @@
   {
    "path": "itemicons/mortuary-linen-tunic.png",
    "size": 2189
+  },
+  {
+   "path": "itemicons/muster-roll-ring-mail.png",
+   "size": 21434
   },
   {
    "path": "itemicons/mystic-velvet-mantle.png",
@@ -11826,6 +11874,10 @@
   {
    "path": "itemicons/peat-sinkers-cowl.png",
    "size": 20334
+  },
+  {
+   "path": "itemicons/peat-stained-stalker-cowl.png",
+   "size": 17069
   },
   {
    "path": "itemicons/peat-trench-war-axe.png",
@@ -12284,6 +12336,10 @@
    "size": 25245
   },
   {
+   "path": "itemicons/second-bell-curfew-seal.png",
+   "size": 22702
+  },
+  {
    "path": "itemicons/sedge-bank-recurve.png",
    "size": 11534
   },
@@ -12448,6 +12504,10 @@
    "size": 1568
   },
   {
+   "path": "itemicons/slag-quenched-warhammer.png",
+   "size": 10289
+  },
+  {
    "path": "itemicons/slag-spring-repeater.png",
    "size": 1331
   },
@@ -12502,6 +12562,14 @@
   {
    "path": "itemicons/spire-keystone-band.png",
    "size": 3857
+  },
+  {
+   "path": "itemicons/splinter-of-the-bailey.png",
+   "size": 23576
+  },
+  {
+   "path": "itemicons/splinter-of-the-third-monolith.png",
+   "size": 19680
   },
   {
    "path": "itemicons/split-rawhide-mitts.png",
@@ -12702,6 +12770,10 @@
   {
    "path": "itemicons/titan-war-gauntlets.png",
    "size": 2555
+  },
+  {
+   "path": "itemicons/tithe-vault-signet.png",
+   "size": 24237
   },
   {
    "path": "itemicons/toll-collectors-belt.png",
@@ -13194,6 +13266,10 @@
   {
    "path": "itemicons/watchmans-arming-sword.png",
    "size": 9316
+  },
+  {
+   "path": "itemicons/waxed-fen-yew-bow.png",
+   "size": 7300
   },
   {
    "path": "itemicons/waxed-oilcloth-mantle.png",
@@ -17660,6 +17736,14 @@
    "size": 46636
   },
   {
+   "path": "townart/portraits/npc-dunstan-innkeeper.jpg",
+   "size": 35613
+  },
+  {
+   "path": "townart/portraits/npc-edda-miller.jpg",
+   "size": 45642
+  },
+  {
    "path": "townart/portraits/npc-escaped-oarsman.jpg",
    "size": 49015
   },
@@ -17710,6 +17794,10 @@
   {
    "path": "townart/portraits/npc-mad-prophet.jpg",
    "size": 47127
+  },
+  {
+   "path": "townart/portraits/npc-marlow-reeve.jpg",
+   "size": 43194
   },
   {
    "path": "townart/portraits/npc-marsh-flagellant.jpg",

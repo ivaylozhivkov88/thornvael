@@ -540,7 +540,7 @@ function drawCastShadow(g: CanvasRenderingContext2D, p: SceneryPlacement, kind: 
   const cy = fp.baseY + dy - fp.w * 0.12;
   const rx = kind === 'building' ? p.w * 0.62 : p.w * 0.46;
   const ry = kind === 'building' ? p.w * 0.26 : p.w * 0.3;
-  const alpha = kind === 'building' ? 0.22 : 0.2;
+  const alpha = kind === 'building' ? 0.15 : 0.13;
   g.save();
   g.globalCompositeOperation = 'source-over';
   g.translate(cx, cy);
@@ -567,8 +567,8 @@ function drawFoundationAO(g: CanvasRenderingContext2D, p: SceneryPlacement): voi
   g.translate(fp.cx, cy);
   g.scale(1, ry / rx);
   const grad = g.createRadialGradient(0, 0, 0, 0, 0, rx);
-  grad.addColorStop(0, 'rgba(6,8,10,0.3)');
-  grad.addColorStop(0.6, 'rgba(6,8,10,0.14)');
+  grad.addColorStop(0, 'rgba(6,8,10,0.18)');
+  grad.addColorStop(0.6, 'rgba(6,8,10,0.08)');
   grad.addColorStop(1, 'rgba(6,8,10,0)');
   g.beginPath();
   g.arc(0, 0, rx, 0, Math.PI * 2);
@@ -602,8 +602,9 @@ function paintSmoothLight(g: CanvasRenderingContext2D, map: GameMap, x: number, 
       const u = (i + 0.5) / N;
       const l = (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
       const alpha = 1 - l / 255;
-      if (alpha < 0.004) continue;
-      g.fillStyle = `rgba(0,0,0,${alpha.toFixed(3)})`;
+      const soften = alpha * 0.22;
+      if (soften < 0.004) continue;
+      g.fillStyle = `rgba(0,0,0,${soften.toFixed(3)})`;
       g.fillRect(px + i * cell, py + j * cell, cell, cell);
     }
   }
@@ -657,11 +658,11 @@ export function paintTerrainChunk(
       switch (kind) {
         case Terrain.Grass:
           if (skinCoversGrass && mainSkin) break; // ash ground: no wash
-          g.fillStyle = 'rgba(18, 24, 14, 0.22)';
+          g.fillStyle = 'rgba(18, 24, 14, 0.08)';
           g.fillRect(px, py, TILE, TILE);
           break;
         case Terrain.Dirt:
-          g.fillStyle = mainSkin ? 'rgba(0, 0, 0, 0.12)' : 'rgba(22, 16, 12, 0.18)';
+          g.fillStyle = mainSkin ? 'rgba(0, 0, 0, 0.05)' : 'rgba(22, 16, 12, 0.08)';
           g.fillRect(px, py, TILE, TILE);
           break;
         case Terrain.Water:
@@ -669,7 +670,7 @@ export function paintTerrainChunk(
           g.fillRect(px, py, TILE, TILE);
           break;
         case Terrain.Marsh:
-          g.fillStyle = 'rgba(18, 26, 14, 0.24)';
+          g.fillStyle = 'rgba(18, 26, 14, 0.12)';
           g.fillRect(px, py, TILE, TILE);
           break;
       }

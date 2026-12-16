@@ -5,7 +5,7 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[] }
+export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[] }
 export interface DollSet { gripHand: 'left' | 'right'; base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -82,48 +82,48 @@ function withoutBaseShield(layers: Record<string, DollLayer>): Record<string, Do
 const SETS: Record<string, DollSet> = {
   'warrior-m': {
     gripHand: 'left',
-    base: 'warrior-m-base.jpg',
+    base: 'doll-new/warrior-m-base.png',
     layers: { ...EXTRA_LAYERS['warrior-m'] },
   },
   'warrior-f': {
     gripHand: 'left',
-    base: 'warrior-f-base.jpg',
+    base: 'doll-new/warrior-f-base.png',
     layers: { ...EXTRA_LAYERS['warrior-f'] },
   },
   'mage-m': {
     gripHand: 'left',
-    base: 'mage-m-base.jpg',
+    base: 'doll-new/warrior-m-base.png',
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'mage-f': {
     gripHand: 'right',
-    base: 'mage-f-base.jpg',
+    base: 'doll-new/warrior-f-base.png',
     layers: { ...EXTRA_LAYERS['mage-f'] },
   },
   'archer-m': {
     gripHand: 'left',
-    base: 'warrior-m-base.jpg',
+    base: 'doll-new/warrior-m-base.png',
     baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
     layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-m']),
   },
   'archer-f': {
     gripHand: 'left',
-    base: 'warrior-f-base.jpg',
+    base: 'doll-new/warrior-f-base.png',
     baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
     layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-f']),
   },
   'necromancer-m': {
     gripHand: 'left',
-    base: 'mage-m-base.jpg',
+    base: 'doll-new/warrior-m-base.png',
     baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
     layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'necromancer-f': {
     gripHand: 'right',
-    base: 'mage-f-base.jpg',
+    base: 'doll-new/warrior-f-base.png',
     baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
     layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
     layers: { ...EXTRA_LAYERS['mage-f'] },
@@ -182,6 +182,7 @@ export function lookFor(set: DollSet, slot: number, _tier: number, name?: string
   if (name && set.layers[`${k}:${name}`]) return `${k}:${name}`;
   // Item boots are fitted per foot and only exist as the two halves; the pair key is the
   // logical name of the item, which wornDoll expands into 'boots-l:' and 'boots-r:'.
+  if (name && k === 'boots' && set.layers[`boots:${name}`]) return `boots:${name}`;
   if (name && k === 'boots' && set.layers[`boots-l:${name}`] && set.layers[`boots-r:${name}`]) return `boots:${name}`;
   if (k === 'shield' && name) {
     if (set.layers[`offhand-mage:${name}`]) return `offhand-mage:${name}`;
@@ -238,7 +239,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   const box = document.createElement('div');
   box.className = 'doll-stack';
   const img = document.createElement('img');
-  img.src = `${base}townart/doll/${set.base}`;
+  img.src = `${base}townart/${set.base}`;
   img.alt = '';
   if (set.baseFilter) img.style.filter = set.baseFilter;
   box.append(img);
@@ -254,7 +255,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     const o = document.createElement('img');
     o.className = 'doll-layer';
     if (typeof e !== 'string' && e.slot !== undefined) o.dataset.layer = String(e.slot);
-    o.src = `${base}townart/doll/${l.file}`;
+    o.src = `${base}townart/${l.dir ?? 'doll'}/${l.file}`;
     o.alt = '';
     const f = typeof e === 'string' ? '' : e.filter || tierFilter(e.tier);
     const filters = [set.layerFilter ?? '', f].filter(Boolean).join(' ');
