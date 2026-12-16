@@ -386,6 +386,7 @@ export const S = {
     saved: 'Game saved',
     autosaved: 'Autosaved',
     autoFailed: 'Autosave failed — the previous autosave is unchanged.',
+    damaged: 'damaged',
     deleted: 'Save deleted',
     cannot: 'Saving works in missions with a hero (try ?mission=market).',
     resume: 'Resume where you left off?',

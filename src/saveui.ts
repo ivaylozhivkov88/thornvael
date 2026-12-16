@@ -172,7 +172,7 @@ export class SaveUi {
     for (const s of slots) {
       const line = el('div', 'line slot');
       const info = el('span', 'grow');
-      info.append(el('b', '', s.id === AUTO ? S.save.auto : s.name), el('br'), el('small', '', `${s.label} · ${new Date(s.createdAt).toLocaleString()}`));
+      info.append(el('b', '', s.id === AUTO ? S.save.auto : s.name), el('br'), el('small', '', `${s.label} · ${new Date(s.createdAt).toLocaleString()}${s.damaged ? ` · ${S.save.damaged}` : ''}`));
       line.append(info, button(S.save.load, () => loadSlot(s.id)));
       if (s.id !== AUTO && can) line.append(button(S.save.overwrite, () => void this.save(s.id, s.name).then(() => this.render())));
       line.append(button(S.save.exportFile, () => void this.exportSlot(s.id)));

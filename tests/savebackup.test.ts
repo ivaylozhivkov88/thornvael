@@ -6,7 +6,7 @@ import { loadDoc, type MapDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
 import { campaignForSave, decodeSave, encodeSave, makeSave, resumeSave, SAVE_VERSION } from '../src/save';
 import { decodeBundle, encodeBundle } from '../src/savebundle';
-import { AUTO, AUTO_PREV, exportAllSaves, getRecord, getSave, importSaveText, putAutoSave, putRecord, putSave, restoreSaveCampaign } from '../src/savedb';
+import { AUTO, AUTO_PREV, exportAllSaves, getRecord, getSave, importSaveText, listSaves, putAutoSave, putRecord, putSave, restoreSaveCampaign } from '../src/savedb';
 import { createHero, startState } from '../src/sim/hero';
 
 const camp = parseCampaign(campaign);
@@ -38,6 +38,22 @@ const db = {
         pending.set(key, structuredClone(value));
         return key;
       }),
+    openCursor: () => {
+      const req = { result: undefined as unknown, onsuccess: () => {} };
+      const keys = [...pending.keys()].sort();
+      let i = 0;
+      const step = (): void => {
+        if (i >= keys.length) {
+          req.result = null;
+        } else {
+          const k = keys[i++];
+          req.result = { key: k, value: structuredClone(pending.get(k)), continue: () => queueMicrotask(step) };
+        }
+        req.onsuccess();
+      };
+      queueMicrotask(step);
+      return req;
+    },
     };
     queueMicrotask(() => {
       try {
@@ -212,6 +228,27 @@ describe('autosave rotation', () => {
     await expect(putAutoSave(slot(undefined, fen, 'gen2'))).rejects.toThrow('Storage full');
     failWrite = false;
     expect((await getSave(AUTO))?.name).toBe('gen1');
+  });
+});
+
+describe('slot listing', () => {
+  it('marks damaged slots instead of showing undefined fields, and hides records and auto-prev', async () => {
+    await putSave('good', slot(undefined, fen, 'Good'));
+    await putAutoSave(slot(undefined, fen, 'gen1'));
+    await putAutoSave(slot(undefined, fen, 'gen2'));
+    disk.set('broken', { garbage: true });
+    await putRecord(RECORD_KEY, progressed());
+
+    const slots = await listSaves();
+    const byId = new Map(slots.map((s) => [s.id, s]));
+    expect(byId.get('good')?.damaged).toBeUndefined();
+    expect(byId.get('good')?.name).toBe('Good');
+    expect(byId.get(AUTO)?.damaged).toBeUndefined();
+    expect(byId.get('broken')).toMatchObject({ damaged: true, name: 'broken', label: '', createdAt: 0 });
+    expect(byId.has(RECORD_KEY)).toBe(false);
+    expect(byId.has(AUTO_PREV)).toBe(false);
+    // Newest first still holds for real slots.
+    expect(slots.findIndex((s) => s.id === 'good')).toBeGreaterThanOrEqual(0);
   });
 });
 

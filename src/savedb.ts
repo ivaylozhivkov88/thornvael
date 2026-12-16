@@ -15,6 +15,8 @@ export interface SlotInfo {
   name: string;
   label: string;
   createdAt: number;
+  /** The stored envelope fails migration/validation; name/label may be placeholders (Q5). */
+  damaged?: boolean;
 }
 
 let opening: Promise<IDBDatabase> | null = null;
@@ -184,7 +186,17 @@ export async function listSaves(): Promise<SlotInfo[]> {
         c.continue();
         return;
       }
-      out.push({ id: String(c.key), name: v.name, label: v.label, createdAt: v.createdAt });
+      // Validate before showing: a damaged slot is marked instead of rendering undefined
+      // fields / NaN dates (audit risk 6). Migration runs on a clone, never the stored value.
+      let damaged = false;
+      try { migrateSave(structuredClone(v)); } catch { damaged = true; }
+      out.push({
+        id: String(c.key),
+        name: typeof v?.name === 'string' && v.name ? v.name : String(c.key),
+        label: typeof v?.label === 'string' ? v.label : '',
+        createdAt: typeof v?.createdAt === 'number' ? v.createdAt : 0,
+        ...(damaged ? { damaged } : {}),
+      });
       c.continue();
     };
     req.onerror = () => reject(req.error);
