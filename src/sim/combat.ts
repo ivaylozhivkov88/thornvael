@@ -23,7 +23,7 @@ import { addStatus, autoCast, castSpell, clearAllStatuses, knows, spellHit, stat
 import { addHeroXp, derive, dropLoot, heroTick, heroUse, pickBag, respawnHero } from './hero';
 import { PART_COUNT, PART_DMG, PART_WEIGHT, Slot, getItemDef, isTwoHandedRanged, kitCls } from './items';
 import { computeHighGroundBonus } from './tactics';
-import { checkAndConsumeMercAutoPotion, createMercenaryRecord, registerMercenaryKill } from './mercs';
+import { checkAndConsumeMercAutoPotion, createMercenaryRecord, registerMercenaryKill, warlordMercBonuses } from './mercs';
 import { getSuperUniqueForUnit } from './super-uniques';
 
 export function hashStr(mix: (v: number) => void, s: string): void {
@@ -743,6 +743,8 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
   let raw = dmg;
   const isHeroSrc = src >= 0 && sim.hero !== null && src === sim.hero.id;
   const srcHeroDeriv = isHeroSrc ? derive(sim.hero!) : null;
+  const isAllySrc = src >= 0 && !isHeroSrc && sim.team[src] === 0;
+  const mercBonus = isAllySrc ? warlordMercBonuses(sim.hero) : null;
   const isHeroTgt = sim.hero !== null && t === sim.hero.id;
   const tgtHeroDeriv = isHeroTgt ? derive(sim.hero!) : null;
   if (elem === Elem.Physical) {
@@ -759,7 +761,7 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
       hgCritBonus = hg.critBonusPct;
     }
     // Reference formula exactly as in mechanics.ts: no hidden multiplier or +40 accuracy.
-    chance = Math.max(5, Math.min(95, Math.floor(calculateHitChance(acc * AR_SCALE, dfn * AR_SCALE, aLvl, dLvl))));
+    chance = Math.max(5, Math.min(95, Math.floor(calculateHitChance((acc + (mercBonus?.acc ?? 0)) * AR_SCALE, dfn * AR_SCALE, aLvl, dLvl))));
     if (hgAccMult !== 1.0) {
       chance = Math.max(5, Math.min(95, Math.floor(chance * hgAccMult)));
     }
@@ -775,10 +777,12 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
       return;
     }
     let doubled = false;
-    if (isHeroSrc || (src >= 0 && hgCritBonus > 0)) {
+    if (isHeroSrc || isAllySrc || (src >= 0 && hgCritBonus > 0)) {
       const baseCrit = isHeroSrc
         ? combineCritChance(Math.floor(sim.hero!.attr[1] / 8), srcHeroDeriv?.crit ?? 0)
-        : 0;
+        : isAllySrc
+          ? (mercBonus?.critPct ?? 0)
+          : 0;
       const crit = Math.min(100, Math.floor(baseCrit) + hgCritBonus);
       if (crit > 0 && sim.rng.int(100) < crit) {
         dmg *= 2; // critical strike

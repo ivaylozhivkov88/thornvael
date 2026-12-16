@@ -3,6 +3,7 @@ import { FP, safeSlideTo } from './path';
 import type { Sim } from './sim';
 import { NST, St } from './spelldata';
 import { addStatus } from './spells';
+import { getSkillTreeForClass } from '../skills/trees';
 
 const EMPTY_AURAS: AuraId[] = [];
 const CLEANSE_STATUSES = [St.Poison, St.Burn, St.Slow, St.Weaken] as const;
@@ -324,6 +325,17 @@ export function getAuraDefinition(id: AuraId): AuraDefinition {
   return AURA_DEFINITIONS[id];
 }
 
+/** Aura projected by the hero's learned skill-tree nodes, if any. */
+function heroTreeAura(sim: Sim): AuraId | undefined {
+  const h = sim.hero;
+  if (!h || !h.classSkills) return undefined;
+  const cls = h.cls === 1 ? 'mage' : h.cls === 2 ? 'archer' : h.cls === 3 ? 'necromancer' : 'warrior';
+  for (const node of getSkillTreeForClass(cls)) {
+    if (node.aura && (h.classSkills[node.id] ?? 0) > 0) return node.aura;
+  }
+  return undefined;
+}
+
 /** Check if string is a valid AuraId */
 export function isAuraId(str: string): str is AuraId {
   return str in AURA_DEFINITIONS;
@@ -339,7 +351,7 @@ export function getUnitActiveAuras(sim: Sim, unitId: number): AuraId[] {
   }
 
   const isHero = sim.hero?.id === unitId;
-  const heroAura = isHero ? sim.hero!.activeAura : undefined;
+  const heroAura = isHero ? (sim.hero!.activeAura ?? heroTreeAura(sim)) : undefined;
   const mods = sim.cb.bossMods[unitId];
   if ((!isHero || !heroAura || !isAuraId(heroAura)) && (!mods || mods.length === 0)) {
     return EMPTY_AURAS;
@@ -405,7 +417,7 @@ export function unitHasAura(sim: Sim, unitId: number, auraId: AuraId): boolean {
   if (unitId < 0 || unitId >= sim.count || sim.cb.hp[unitId] <= 0 || sim.hidden[unitId]) {
     return false;
   }
-  if (sim.hero?.id === unitId && sim.hero.activeAura === auraId) return true;
+  if (sim.hero?.id === unitId && (sim.hero.activeAura === auraId || (!sim.hero.activeAura && heroTreeAura(sim) === auraId))) return true;
   const mods = sim.cb.bossMods[unitId];
   if (!mods || mods.length === 0) return false;
   if (mods.includes(auraId)) return true;

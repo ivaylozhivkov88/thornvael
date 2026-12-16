@@ -10,6 +10,7 @@
  */
 
 import { Kind } from './combat';
+import type { HeroState } from './hero';
 
 export type VeteranRank = 0 | 1 | 2 | 3;
 export type VeteranChevron = 'bronze' | 'silver' | 'gold';
@@ -71,6 +72,15 @@ export const VETERAN_RANKS: readonly MercenaryRankDef[] = [
     description: '+40% HP, +22% Damage, legendary resilience and battlefield mastery.',
   },
 ];
+
+/**
+ * Warlord command bonuses granted to the party mercenary: Commander's Presence
+ * (`war_wrl_2`, +3% crit and +2 Accuracy per rank). Zero for other classes or no rank.
+ */
+export function warlordMercBonuses(h: HeroState | null): { acc: number; critPct: number } {
+  const rank = h && h.cls === 0 ? (h.classSkills?.war_wrl_2 ?? 0) : 0;
+  return { acc: 2 * rank, critPct: 3 * rank };
+}
 
 export interface MercenaryPassivePerk {
   readonly name: string;

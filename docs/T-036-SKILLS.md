@@ -88,3 +88,34 @@
 
 - `npx vitest run tests/t036-passive-wiring.test.ts tests/loot-skills.test.ts tests/t036-class-spell-rosters.test.ts tests/t036-skill-trees.test.ts tests/t036-skill-level-gate.test.ts` — 20 passed.
 - `npm run typecheck` 0; `biome` 0; пълен `vitest` — виж `docs/DEEPSEEK-STATUS.md`.
+
+## Парче 4c — аури в дървото (16.12 12:14)
+
+- `src/skills/types.ts`: `aura?: AuraId` на `SkillNodeDef`.
+- `src/skills/trees.ts`: по един възел на клас, който проектира Vanguard аура при ≥1 ранг:
+  - Warrior `war_wrl_2` Commander's Presence → `blessed_aim`
+  - Mage `mag_cry_1` Permafrost → `holy_freeze`
+  - Archer `arc_wnd_4` Tailwind → `vigor`
+  - Necromancer `nec_thr_5` Cold Ledger → `meditation`
+- `src/sim/auras.ts`: `heroTreeAura(sim)` чете научените `classSkills`; `getUnitActiveAuras` и `unitHasAura` ползват
+  явния `hero.activeAura` (ако е зададен), иначе аурата от дървото. Аурите вече важат за наемника/съюзниците през
+  съществуващата `nearTeamAura` система.
+- Нов `tests/t036-tree-auras.test.ts` (3 теста: валидни аури по клас; проектира при ранг; explicit `activeAura` override).
+
+### Проверка (парче 4c)
+
+- `npx vitest run tests/t036-tree-auras.test.ts tests/auras.test.ts tests/t036-passive-wiring.test.ts tests/t036-skill-trees.test.ts` — 27 passed.
+- `npm run typecheck` 0; `biome` 0.
+
+## Парче 4d — Warlord наемници (16.12 12:15)
+
+- `src/sim/mercs.ts`: `warlordMercBonuses(hero)` — `war_wrl_2` Commander's Presence дава на наемника +2 Accuracy и +3% crit
+  на ранг (0 за други класове/без ранг).
+- `src/sim/combat.ts`: `strike` прилага тези бонуси към всеки team-0 source извън героя (наемник/съюзник) — към
+  hit chance и crit roll.
+- Нов `tests/t036-warlord-mercs.test.ts` (2 теста: скалиране по ранг; само warrior).
+
+### Проверка (парче 4d)
+
+- `npx vitest run tests/t036-warlord-mercs.test.ts tests/combat-recursion.test.ts tests/t036-tree-auras.test.ts tests/t036-passive-wiring.test.ts tests/party-squad.test.ts` — 16 passed.
+- `npm run typecheck` 0; `biome` 0.

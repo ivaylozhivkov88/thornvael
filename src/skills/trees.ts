@@ -183,8 +183,9 @@ export const WARRIOR_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['war_wrl_1'],
     synergies: [],
-    desc: 'Hero and mercenary gain +3% crit chance and +2 Accuracy per rank.',
+    desc: 'Hero and mercenary gain +3% crit chance and +2 Accuracy per rank; projects the Blessed Aim aura.',
     passivePerRank: { critPct: 3, acc: 2 },
+    aura: 'blessed_aim',
   },
   {
     id: 'war_wrl_3',
@@ -324,8 +325,9 @@ export const MAGE_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: [],
     synergies: [],
-    desc: '+5% Water/Cold Spell Power and +10% chill duration per rank.',
+    desc: '+5% Water/Cold Spell Power and +10% chill duration per rank; projects the Holy Freeze aura.',
     passivePerRank: { waterPowPct: 5, chillDurPct: 10 },
+    aura: 'holy_freeze',
   },
   {
     id: 'mag_cry_2',
@@ -677,8 +679,9 @@ export const ARCHER_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['arc_wnd_3'],
     synergies: ['arc_wnd_1'],
-    desc: '+3% attack speed and +4 maximum health per rank as the wind stays at your back.',
+    desc: '+3% attack speed and +4 maximum health per rank as the wind stays at your back; projects the Vigor aura.',
     passivePerRank: { iasPct: 3, maxHp: 4 },
+    aura: 'vigor',
   },
   {
     id: 'arc_wnd_1',
@@ -902,8 +905,9 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['nec_thr_4'],
     synergies: ['nec_thr_1'],
-    desc: '+3% Faster Cast Rate and +6 maximum mana per rank recorded in the cold ledger.',
+    desc: '+3% Faster Cast Rate and +6 maximum mana per rank recorded in the cold ledger; projects the Meditation aura.',
     passivePerRank: { fcrPct: 3, maxMana: 6 },
+    aura: 'meditation',
   },
   {
     id: 'nec_thr_1',

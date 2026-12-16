@@ -1,3 +1,5 @@
+import type { AuraId } from '../sim/auras';
+
 export type SkillClass = 'warrior' | 'mage' | 'archer' | 'necromancer';
 export type WarriorBranch = 'Berserker' | 'Guardian' | 'Warlord';
 export type MageBranch = 'Pyromancer' | 'Cryomancer' | 'Shadowcaller';
@@ -24,6 +26,8 @@ export interface SkillNodeDef {
   readonly passivePerRank?: Readonly<Record<string, number>>;
   /** One-time flat bonus applied when the node has at least one rank. */
   readonly passiveBase?: Readonly<Record<string, number>>;
+  /** Vanguard aura projected while this node has at least one rank. */
+  readonly aura?: AuraId;
   readonly basePct?: number;
   readonly perRankPct?: number;
 }
