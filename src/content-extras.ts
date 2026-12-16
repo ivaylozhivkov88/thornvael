@@ -16,7 +16,9 @@ export const EXTRA_CONTENT_KEYS = [
   'salvage-lines',
   'skill-data',
   'ui-strings',
-  'vendor-stock',
+  // No 'vendor-stock': the live shop shelf is rolled by rollStock in sim/town.ts from the
+  // map's town tiers. vendor-stock.json stays on disk as a content pack, but the runtime
+  // must not fetch it into a cache nothing reads — that made it look like a second shop source.
 ] as const;
 
 export type ExtraContentKey = (typeof EXTRA_CONTENT_KEYS)[number];

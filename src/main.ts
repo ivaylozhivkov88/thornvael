@@ -5834,7 +5834,6 @@ void Promise.all([
   .catch(() => {});
 const extraContentCache = new Map<ExtraContentKey, unknown>();
 for (const key of [
-  "vendor-stock",
   "npc-reactions",
   "merc-hire-dialogues",
   "ui-strings",

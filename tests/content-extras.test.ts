@@ -6,8 +6,11 @@ import { EXTRA_CONTENT_KEYS } from '../src/content-extras';
 const CONTENT_DIR = resolve(__dirname, '..', 'public', 'data', 'content');
 
 describe('Supplementary Content Packs (A9)', () => {
-  it('verifies all 16 extra content JSON packs parse cleanly and are non-empty', () => {
-    expect(EXTRA_CONTENT_KEYS).toHaveLength(16);
+  it('verifies all 15 extra content JSON packs parse cleanly and are non-empty', () => {
+    // 15, not 16: 'vendor-stock' was dropped (Q4) — shops are rolled from map town tiers
+    // (rollStock), and the preloaded vendor-stock cache was never read anywhere.
+    expect(EXTRA_CONTENT_KEYS).toHaveLength(15);
+    expect(EXTRA_CONTENT_KEYS).not.toContain('vendor-stock');
     for (const key of EXTRA_CONTENT_KEYS) {
       const data = JSON.parse(readFileSync(resolve(CONTENT_DIR, `${key}.json`), 'utf8')) as unknown;
       expect(data).toBeDefined();
