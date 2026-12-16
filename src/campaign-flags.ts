@@ -135,6 +135,13 @@ export function raisedDeedLines(
     .map(([, line]) => line);
 }
 
+/** Every deed raised so far in registry order; the final ending recaps the choices made across the campaign. */
+export function raisedDeedRecap(p: Pick<CampaignProgress, 'flags'>): string[] {
+  return Object.entries(DEED_LINES)
+    .filter(([id]) => hasFlag(p, id))
+    .map(([, line]) => line);
+}
+
 export const getFlag = (p: Pick<CampaignProgress, 'flags'>, id: string): FlagValue | undefined => p.flags?.[id];
 export const hasFlag = (p: Pick<CampaignProgress, 'flags'>, id: string): boolean => {
   const v = p.flags?.[id];

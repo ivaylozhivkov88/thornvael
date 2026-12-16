@@ -1,4 +1,4 @@
-import { migrateFlags, raisedDeedLines } from './campaign-flags';
+import { migrateFlags, raisedDeedLines, raisedDeedRecap } from './campaign-flags';
 import { actOf, actProgress, completeNode, newProgress, nextSessionSeed, nodeOf, townNodeForAct, visitTown, type Campaign, type CampaignNode, type CampaignProgress } from './campaign';
 import type { CarryoverState } from './carryover';
 import { MERC_CAP } from './party';
@@ -136,6 +136,14 @@ export function afterMission(c: Campaign, rec: CampaignRecord, id: string, win: 
   // A flag raised by this win gets a visible deed line on the result screen, once.
   const deeds = raisedDeedLines(rec.progress, progress);
   if (deeds.length > 0) result.text = result.text ? `${result.text}\n\n${deeds.join('\n')}` : deeds.join('\n');
+  // The final ending lists every choice still standing in the ledger, without repeating this win's deeds.
+  if (id === 'm45-crown-of-order' || id === 'm46-ember-reckoning') {
+    const recap = raisedDeedRecap(progress).filter((line) => !(result.text ?? '').includes(line));
+    if (recap.length > 0) {
+      const header = 'The ledger remembers every choice:';
+      result.text = result.text ? `${result.text}\n\n${header}\n${recap.join('\n')}` : `${header}\n${recap.join('\n')}`;
+    }
+  }
   return { ...rec, progress, carry: carry ? { ...carry, progress } : rec.carry, last: result };
 }
 
