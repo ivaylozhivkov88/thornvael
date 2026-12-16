@@ -2,6 +2,15 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-16 13:56 Sofia
+
+- **Текуща задача:** изчакване на зелен CI/Deploy на последния `main` — постигнато на `bbfa21c5`; пауза до 00:05 Europe/Sofia на 17.12.
+- **Свършено от последния отчет (13:35):** при `2d121289` (Ember Q6/Q7) CI/Deploy паднаха в `tests/affix-instance.test.ts` (legacy v4 fixture носеше checksum от v8 → `migrateSave` хвърляше damaged). Поправка: legacy v4 fixture маха `checksum`; тестът минава 8/8.
+- **Commit-и:** `bbfa21c5` (test fix).
+- **Проверка:** `npx vitest run tests/affix-instance.test.ts` → 8 passed.
+- **CI/Deploy:** `bbfa21c5` CI `49789710502` **success**, Deploy `49789710411` **success**.
+- **Токени (13:56 Sofia):** месец **37.41%** (3329771006 / 8.9B), седмица **34.58%** (707865258 / 2.047B), ден (16.12) **160.9%** от 267M = 429640515. Пауза до 00:05 17.12 (automation `aut_27e7c7014001wbZzGmRslGfHmd`).
+
 ## 2026-12-16 13:35 Sofia
 
 - **Текуща задача:** Q1 (визуална поправка: doll-new runtime, базови модели, черни петна, спрайтове) и Q2 (downloads арт: иконки, портрети, обекти) — завършени, тествани, push-нати на `main`; AGENT-QUEUE.md създадена/възстановена и Q1/Q2 отбелязани DONE.
