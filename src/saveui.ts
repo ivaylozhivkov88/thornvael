@@ -109,16 +109,21 @@ export class SaveUi {
   }
 
   private async exportSlot(id: string): Promise<void> {
-    const s = await getSave(id);
-    if (!s) return;
-    const blob = new Blob([encodeSave(s)], { type: 'application/json' });
-    const a = el('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `thornvael-${s.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'save'}.json`;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    try {
+      const s = await getSave(id);
+      if (!s) return;
+      const blob = new Blob([encodeSave(s)], { type: 'application/json' });
+      const a = el('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `thornvael-${s.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'save'}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch (e) {
+      // A damaged slot must surface a readable message, not an unhandled rejection (audit risk 4/rec 4).
+      this.ctx.toast(`${S.save.loadFailed} ${(e as Error).message}`);
+    }
   }
 
   private importFile(): void {

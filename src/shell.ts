@@ -855,15 +855,16 @@ Items, skills and levels carry over.`));
   }
 
   // ---- export every slot in one file (the iOS safety net) ----
-  async function exportAll(): Promise<boolean> {
-    const text = await exportAllSaves();
-    if (text === null) return false;
+  // Returns the skipped damaged ids, or null when there was nothing to export.
+  async function exportAll(): Promise<string[] | null> {
+    const result = await exportAllSaves();
+    if (result === null) return null;
     const a = el('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([result.text], { type: 'application/json' }));
     a.download = 'thornvael-all-saves.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    return true;
+    return result.skipped;
   }
 
   // ---- storage: real numbers, the Chapter 1 download and the all-saves export ----
@@ -904,7 +905,9 @@ Items, skills and levels carry over.`));
     rm.disabled = true;
     const exp = btn(T.exportAll, async () => {
       try {
-        if (!(await exportAll())) status.textContent = T.noneToExport;
+        const skipped = await exportAll();
+        if (skipped === null) status.textContent = T.noneToExport;
+        else if (skipped.length) status.textContent = T.skippedDamaged.replace('{ids}', skipped.join(', '));
       } catch (e) {
         status.textContent = (e as Error).message;
       }

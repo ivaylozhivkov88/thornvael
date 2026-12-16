@@ -224,7 +224,7 @@ describe('complete portable backups', () => {
     // Standalone progress is newer than the mid-mission slots and must survive independently.
     const mapRecord = afterTown(camp, a, town, a.carry);
     await putRecord(RECORD_KEY, mapRecord);
-    const text = (await exportAllSaves())!;
+    const text = (await exportAllSaves())!.text;
     expect(JSON.parse(text).thornvaelBundle).toBe(3);
     expect(decodeBundle(text)?.campaign).toEqual(mapRecord);
     disk.clear();
@@ -241,7 +241,7 @@ describe('complete portable backups', () => {
   it('campaign-only backup on fresh storage restores unlocks, hero, carryover and town visits', async () => {
     const a = progressed();
     await putRecord(RECORD_KEY, a);
-    const text = (await exportAllSaves())!;
+    const text = (await exportAllSaves())!.text;
     expect(decodeBundle(text)?.saves).toEqual([]);
     disk.clear();
     await importSaveText(text);
@@ -254,7 +254,7 @@ describe('complete portable backups', () => {
     const b = newRecord(camp, { cls: 0, female: false }, 0);
     await putSave('A', slot(a));
     await putRecord(RECORD_KEY, b);
-    const text = (await exportAllSaves())!;
+    const text = (await exportAllSaves())!.text;
     disk.clear();
     await importSaveText(text);
     expect(await getRecord(RECORD_KEY)).toEqual(b);
@@ -298,10 +298,25 @@ describe('complete portable backups', () => {
     expect(await getRecord(RECORD_KEY)).toEqual(b);
   });
 
-  it('empty storage has nothing to export; broken records cannot silently disappear from a backup', async () => {
+  it('empty storage has nothing to export; a broken record is reported skipped, not silent', async () => {
     expect(await exportAllSaves()).toBeNull();
     await putRecord(RECORD_KEY, { v: 99 });
-    await expect(exportAllSaves()).rejects.toThrow(/campaign snapshot/);
+    const only = await exportAllSaves();
+    expect(only?.skipped).toEqual([RECORD_KEY]);
+    expect(decodeBundle(only!.text)).toMatchObject({ saves: [], campaign: null, skipped: [RECORD_KEY] });
+  });
+
+  it('export-all keeps healthy slots when another slot is damaged', async () => {
+    const good = slot(progressed());
+    await putSave('good', good);
+    disk.set('broken', { format: 'thornvael-save', saveVersion: 8, state: {} });
+    const result = await exportAllSaves();
+    expect(result?.skipped).toEqual(['broken']);
+    const bundle = decodeBundle(result!.text)!;
+    expect(bundle.saves).toHaveLength(1);
+    expect(bundle.saves[0].id).toBe('good');
+    expect(bundle.skipped).toEqual(['broken']);
+    expect(resumeSave(bundle.saves[0].file).sim.hash()).toBe(resumeSave(good).sim.hash());
   });
 
   it('rejects unsupported and damaged bundle envelopes explicitly', () => {

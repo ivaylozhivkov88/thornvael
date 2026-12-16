@@ -17,6 +17,8 @@ export interface SaveBundle {
   campaign: CampaignRecord | null;
   characters?: CharactersStorePayload | null;
   activeCharacterId?: string | null;
+  /** Slot ids that were damaged in the source storage and left out of this backup (Q5). */
+  skipped?: string[];
 }
 
 function validCharactersPayload(raw: unknown): CharactersStorePayload | null {
@@ -45,6 +47,7 @@ export function encodeBundle(
   campaign: CampaignRecord | null = null,
   characters: CharactersStorePayload | null = null,
   activeCharacterId: string | null = null,
+  skipped: readonly string[] = [],
 ): string {
   const payload: Record<string, unknown> = {
     thornvaelBundle: 3,
@@ -53,6 +56,7 @@ export function encodeBundle(
   };
   if (characters !== null && characters !== undefined) payload.characters = validCharactersPayload(characters);
   if (activeCharacterId !== null && activeCharacterId !== undefined) payload.activeCharacterId = String(activeCharacterId);
+  if (skipped.length) payload.skipped = [...skipped];
   return JSON.stringify(payload);
 }
 
@@ -71,6 +75,7 @@ export function decodeBundle(text: string): SaveBundle | null {
     campaign?: unknown;
     characters?: unknown;
     activeCharacterId?: unknown;
+    skipped?: unknown;
   };
   if (b.thornvaelBundle !== 1 && b.thornvaelBundle !== 2 && b.thornvaelBundle !== 3) {
     throw new Error('This backup is from an unsupported version.');
@@ -84,10 +89,12 @@ export function decodeBundle(text: string): SaveBundle | null {
   const characters = b.thornvaelBundle >= 3 && b.characters !== undefined ? validCharactersPayload(b.characters) : null;
   const activeCharacterId =
     b.thornvaelBundle >= 3 && typeof b.activeCharacterId === 'string' ? b.activeCharacterId : null;
+  const skipped = Array.isArray(b.skipped) ? b.skipped.filter((x): x is string => typeof x === 'string') : [];
   return {
     saves,
     campaign,
     ...(characters !== null ? { characters } : {}),
     ...(activeCharacterId !== null ? { activeCharacterId } : {}),
+    ...(skipped.length ? { skipped } : {}),
   };
 }

@@ -92,8 +92,18 @@ export async function restoreSaveCampaign(save: SaveFile, campaign: Campaign): P
   return rec;
 }
 
-/** Read slots and the map-only campaign together; a failed read must never yield a partial backup. */
-export async function exportAllSaves(): Promise<string | null> {
+export interface ExportAllResult {
+  text: string;
+  /** Ids of damaged records left out of the backup (the healthy ones are exported regardless). */
+  skipped: string[];
+}
+
+/**
+ * Read slots and the map-only campaign together. One damaged record no longer sinks the
+ * whole backup (audit risk 3): healthy slots are exported and the damaged ids come back
+ * in `skipped` (also recorded inside the bundle). Null only when storage is truly empty.
+ */
+export async function exportAllSaves(): Promise<ExportAllResult | null> {
   const db = await open();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, 'readonly');
@@ -102,17 +112,24 @@ export async function exportAllSaves(): Promise<string | null> {
     const values = store.getAll();
     tx.oncomplete = () => {
       try {
-        const entries = [];
+        const entries: Array<{ id: string; file: SaveFile }> = [];
+        const skipped: string[] = [];
         let campaign: CampaignRecord | null = null;
         let characters: CharactersStorePayload | null = null;
         for (const [i, key] of keys.result.entries()) {
-          if (key === RECORD_KEY) campaign = campaignSnapshot(values.result[i]);
+          if (key === RECORD_KEY) {
+            try { campaign = campaignSnapshot(values.result[i]); } catch { skipped.push(RECORD_KEY); }
+          }
           else if (key === 'characters') characters = values.result[i] as CharactersStorePayload;
           else if (String(key) === AUTO_PREV) { /* hidden rotation copy; `auto` itself is exported */ }
-          else if (!RECORD_KEYS.includes(String(key))) entries.push({ id: String(key), file: migrateSave(values.result[i]) });
+          else if (!RECORD_KEYS.includes(String(key))) {
+            try { entries.push({ id: String(key), file: migrateSave(values.result[i]) }); }
+            catch { skipped.push(String(key)); }
+          }
         }
         const activeId = typeof localStorage !== 'undefined' ? localStorage.getItem('thornvael.activeChar') : null;
-        resolve(entries.length || campaign || characters ? encodeBundle(entries, campaign, characters, activeId) : null);
+        if (!entries.length && !campaign && !characters && !skipped.length) resolve(null);
+        else resolve({ text: encodeBundle(entries, campaign, characters, activeId, skipped), skipped });
       } catch (e) {
         reject(e);
       }
@@ -137,10 +154,14 @@ export async function importSaveText(text: string): Promise<void> {
     // v1 bundles and single saves have no standalone record: leave the device's campaign alone.
     if (campaign) store.put(campaign, RECORD_KEY);
     if (characters) store.put(characters, 'characters');
-    if (bundle?.activeCharacterId && typeof localStorage !== 'undefined') {
-      try { localStorage.setItem('thornvael.activeChar', bundle.activeCharacterId); } catch { /* storage denied */ }
-    }
-    tx.oncomplete = () => resolve();
+    tx.oncomplete = () => {
+      // Only after the transaction committed: an aborted import must not move the active
+      // character pointer while the slots stay untouched (audit risk 8).
+      if (bundle?.activeCharacterId && typeof localStorage !== 'undefined') {
+        try { localStorage.setItem('thornvael.activeChar', bundle.activeCharacterId); } catch { /* storage denied */ }
+      }
+      resolve();
+    };
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });

@@ -369,6 +369,7 @@ export const S = {
     updateBanner: 'Update Available',
     updateNow: 'Apply Now',
     noneToExport: 'Nothing to export yet.',
+    skippedDamaged: 'Exported the healthy saves; skipped damaged records: {ids}',
   },
   save: {
     open: 'Saves',
