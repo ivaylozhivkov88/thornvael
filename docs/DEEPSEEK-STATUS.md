@@ -2,6 +2,22 @@
 
 Обновява се след всяка завършена задача и на всеки 2 часа. Времената са Europe/Sofia.
 
+## 2026-12-16 12:10 Sofia
+
+- **Текуща задача:** T-034/T-035/T-042/T-036 парчета 1–4a–4b готови и push-нати; следва T-036 парче 4c (аури в дървото) и 4d (Warlord наемници) → T-036 5–8 → T-037 → T-038 → T-039 → doll-new runtime връзване (anchor кутии) + generic оръжейни слоеве → дългата опашка (`docs/DEEPSEEK-LONG-QUEUE.md`). Икономическият одит е написан локално (`docs/ECONOMY-AUDIT.md`, 22 KB) — по указание НЕ е commit-нат.
+- **Свършено от последния отчет (11:05):**
+  - **Арт качване (Antigravity) + одит — push-нато:** `eabde611` (363 PNG + `doll-test.html` + `doll-layers.json` + `assets.json` + manifest) и `cb49a77a` (`docs/ART-AUDIT-2026-12-16.md`); CI `49768082732` **success**, Deploy `49768082665` **success**.
+  - **Build + smoke Акт IV (след 12:00):** `SITE_BASE='/' npm run build` OK; `vite preview --port 4173 --base /` + `t035-smoke.mjs` → m39 Malrik: choice видим, избор B → **+160 gold**, флаг `m39-ran-down-malrik=true`, 0 page/console errors. m45: в browser `recapVisible=false` (финалният Акт IV стартира в град Heartland March; убиването на дистанция не завършва мисията) — 0 грешки; recap покрит от `tests/act4-ending-recap.test.ts` и `mission-choice.ts`. `art-shots.mjs` → 5 скрийншота в `docs/screenshots/2026-12-16/` (01-hero, 02-doll-equipped, 03-town, 04-battle, 05-inventory) + `report.json`, 0 грешки.
+  - **T-036 парче 4a** (`8e891279`): `public/data/spells.json` — `cls` на 32-те common магии (common само Healing 20/28 и Healing Rain 12/18; Warrior 13, Mage 21, Archer 7, Necromancer 7); `src/wiki/data/spells.json` регенерирано (`npm run wiki:data`); нов `tests/t036-class-spell-rosters.test.ts`; manifest обновен (4448 файла, 347 337 007 bytes).
+  - **T-036 парче 4b** (`67deeb26`): `passiveBase` в `src/skills/types.ts`/`engine.ts` (`mag_shd_5` killMana 4+3/ранг); `Derived` носи `blockPct`, `chillDurPct`, `killMana`, `cheatDeathHpPct` (`src/sim/hero.ts`); `heroBlocks` + `blockPct` (таван 95), `cheatDeath` при летален удар (CD `skillCd['cheat-death']` 3600 tick-а, HP `15% + cheatDeathHpPct`), killMana в `die` (`src/sim/combat.ts`); `addStatus` удължава `St.Slow` върху враг с `chillDurPct` (`src/sim/spells.ts`); нов `tests/t036-passive-wiring.test.ts`.
+  - **Икономически одит:** `docs/ECONOMY-AUDIT.md` (цени/таблица, източници, доказани безкрайни цикли Fetch +30 g, Gather +5/бройка, Wealth; side-quest % бонус върху носеното злато; Gamble EV ~218 срещу 175; мъртви `new-prices.json`/`gear-prices.json`; 5 препоръки) — локален, без commit.
+- **Commit-и:** `8e891279` (T-036 4a), `67deeb26` (T-036 4b); преди тях `cb49a77a`, `eabde611`, `ef7c0cb9`.
+- **Проверка:** `npx vitest run` — 288 passed + 2 failed (офлайн manifest и wiki staleness от нашите spell промени); след `npm run manifest` и `npm run wiki:data` → `tests/offline.test.ts tests/wiki-data.test.ts` 16 passed; targeted T-036 файлове 20 passed (4b), 62 passed (4a по-рано); typecheck 0; biome 0 грешки. Build OK.
+- **CI/Deploy:** `cb49a77a` CI/Deploy success; новите `8e891279`/`67deeb26` — в ход след push.
+- **Потвърждения:** `e462a7d` е дръпнат (`git merge-base --is-ancestor e462a7d HEAD` exit 0); `C:\Users\SD\.config\opencode\opencode.json` → `compaction {"auto":true,"buffer":"50%","keep":{"tokens":15000}}` (не е пипан). MUSE-CORRECTIONS: няма нова секция след 08:14.
+- **Токени (12:09 Sofia, pill `at=1797415760993`):** период **35.3195%** (3 143 435 777 / 8.9B), седмица **25.4778%** (521 530 029 / 2.047B — над 23% таван, без тежки агенти), днес (16.12) **91.1256%** от 267M = 243 305 286 (цел 300–320M ≈ 95–100% от дневния cap). 5-чов прозорец — невидим.
+- **Точна точка за продължаване:** main @ `67deeb26`; продължи T-036 4c (аури в дървото: `src/sim/auras.ts` / `hero.activeAura` / op `aura` — вържи към skill tree) и 4d (Warlord наемници: `src/sim/mercs.ts`, `partyMercIds`, `MERC_CAP`) → p5 respec в град → p6 имунитет само шампиони (`championElementalImmunity`) → p7 UI бъг → p8 баланс; после T-037–T-039 + doll-new runtime; дневна цел още ~60–77 млн. токена до 300–320M.
+
 ## 2026-12-16 11:05 Sofia
 
 - **Текуща задача:** T-034 — парчета 1–8 готови; T-035 — парчета 1–5 готови (smoke скриптът е готов в temp, чака 12:00); T-042 — парчета 1–8 готови; **T-036 (Skills система) — парчета 1–3 ГОТОВИ**; следва T-036 парче 4 (healing общо слабо / аури в дървото / Warlord наемници / пасивни) → T-036 парчета 5+ → T-037 → T-038 → T-039 → дългата опашка; след 12:00 — build + Playwright smoke на Акт IV.
