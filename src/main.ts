@@ -149,6 +149,7 @@ import {
   getMonsterRank,
   spawnBagAt,
   spellPrereqMet,
+  spellRankLevelNeed,
   spellRankOf,
   type HeroSkillId,
   type HeroState,
@@ -4654,6 +4655,7 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
                     canRank:
                       (hero.skillPoints ?? 0) > 0 &&
                       spellRankOf(hero, id) < MAX_SPELL_RANK &&
+                      (hero.level ?? 1) >= spellRankLevelNeed(hero, id) &&
                       spellPrereqMet(hero, id),
                   },
                 ]
@@ -5137,6 +5139,7 @@ function playtestRankSpell(id: number): ActionOutcome {
   if (!heroKnowsSpell(h, id)) return { ok: false, reason: "unknown" };
   if ((h.skillPoints ?? 0) <= 0) return { ok: false, reason: "points" };
   if (spellRankOf(h, id) >= MAX_SPELL_RANK) return { ok: false, reason: "max" };
+  if ((h.level ?? 1) < spellRankLevelNeed(h, id)) return { ok: false, reason: "level" };
   if (!spellPrereqMet(h, id)) return { ok: false, reason: "prereq" };
   queue({ type: "hero", op: "rank", spell: id });
   return { ok: true, id, name: SPELLS[id].name };

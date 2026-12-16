@@ -40,3 +40,18 @@
 - `npx vitest run tests/t036-skill-level-gate.test.ts tests/loot-skills.test.ts tests/hero-progression-skills.test.ts tests/t036-skill-trees.test.ts tests/spell-skill-audit.test.ts` — 28 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки.
 - Пълен `npx vitest run` — виж `docs/DEEPSEEK-STATUS.md`.
+
+## Парче 3 — spell rank max 5 + level gate 1/6/12/18/24 (16.12 11:03)
+
+- `src/sim/hero.ts`: `MAX_SPELL_RANK = 5` (беше 10); `SPELL_RANK_LEVEL_GATE = [1, 6, 12, 18, 24]`;
+  `spellRankLevelNeed(h, sid)` — кое ниво е нужно за следващия ранк (ранк 1 е научен, ранк 2 иска 6, 3→12, 4→18, 5→24);
+  `op: 'rank'` проверява и нивото преди да отнеме точка.
+- `src/spellbookui.ts`: бутонът за ранк е disabled при ниво под гейта и показва `needs hero level N`.
+- `src/main.ts`: `playtestRankSpell` връща `{ok:false, reason:"level"}`; диагностичният `canRank` включва нивото.
+- `tests/spell-rank.test.ts`: очаквания за max rank 5 (5 похарчени точки) + нов тест за гейтовете 1/6/12/18/24.
+
+### Проверка (парче 3)
+
+- `npx vitest run tests/spell-rank.test.ts` — 4 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки.
+- Пълен `npx vitest run` — виж `docs/DEEPSEEK-STATUS.md`.

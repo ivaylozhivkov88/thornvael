@@ -1,7 +1,7 @@
 import { KNOWN_HI, SPELLS, maskHas } from './sim/spelldata';
 import { teacherOf } from './sim/town';
 import { getItemDef } from './sim/items';
-import { spellPrereqMet, spellSynergy, SPELL_PREREQ, spellRankOf, MAX_SPELL_RANK, SPELL_RANK_POW } from './sim/hero';
+import { spellPrereqMet, spellSynergy, SPELL_PREREQ, spellRankOf, spellRankLevelNeed, MAX_SPELL_RANK, SPELL_RANK_POW } from './sim/hero';
 import type { Sim, Command } from './sim/sim';
 import { getSpellText } from './missioncontent';
 
@@ -1206,8 +1206,10 @@ export class SpellbookUi {
       rankBtn.className = 'dossier-btn rank-btn';
       rankBtn.style.minHeight = '48px';
       const prereqOk = spellPrereqMet(hh, spell.id);
-      rankBtn.disabled = pts < 1 || rk >= MAX_SPELL_RANK || !prereqOk;
-      rankBtn.innerHTML = `⬆ Rank ${rk}/${MAX_SPELL_RANK} · +${SPELL_RANK_POW}% power each · ${pts} point${pts === 1 ? '' : 's'}${prereqOk ? '' : ` · needs ${SPELLS[SPELL_PREREQ[spell.id]].name} rank 1`}${spellSynergy(hh, spell.id) ? ` · synergy +${spellSynergy(hh, spell.id)}%` : ''}`;
+      const needLevel = spellRankLevelNeed(hh, spell.id);
+      const levelOk = (hh?.level ?? 1) >= needLevel;
+      rankBtn.disabled = pts < 1 || rk >= MAX_SPELL_RANK || !prereqOk || !levelOk;
+      rankBtn.innerHTML = `⬆ Rank ${rk}/${MAX_SPELL_RANK} · +${SPELL_RANK_POW}% power each · ${pts} point${pts === 1 ? '' : 's'}${prereqOk ? '' : ` · needs ${SPELLS[SPELL_PREREQ[spell.id]].name} rank 1`}${levelOk ? '' : ` · needs hero level ${needLevel}`}${spellSynergy(hh, spell.id) ? ` · synergy +${spellSynergy(hh, spell.id)}%` : ''}`;
       rankBtn.setAttribute('aria-label', 'Spend a skill point to raise this spell rank');
       rankBtn.onclick = () => {
         this.opt.queue({ type: 'hero', op: 'rank', spell: spell.id });

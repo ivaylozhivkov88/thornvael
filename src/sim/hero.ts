@@ -138,9 +138,16 @@ export interface HeroState {
   pinnacle?: boolean;
 }
 
-export const MAX_SPELL_RANK = 10;
+export const MAX_SPELL_RANK = 5;
 /** Extra spell power percent per rank. */
 export const SPELL_RANK_POW = 8;
+/** Hero level needed for each spell rank 1..5 (rank 1 is learned, ranks 2-5 gate at 6/12/18/24). */
+export const SPELL_RANK_LEVEL_GATE = [1, 6, 12, 18, 24] as const;
+/** Level required before the next rank of this hero's spell can be bought. */
+export function spellRankLevelNeed(h: HeroState | null, sid: number): number {
+  const next = spellRankOf(h, sid) + 1;
+  return SPELL_RANK_LEVEL_GATE[Math.max(0, Math.min(SPELL_RANK_LEVEL_GATE.length - 1, next - 1))];
+}
 /** True when the hero has learned spell `sid`. */
 export function heroKnowsSpell(h: HeroState, sid: number): boolean {
   return maskHas(h.known, h.knownHi, 0, sid);
@@ -1603,6 +1610,7 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
         heroKnowsSpell(h, sid) &&
         (h.skillPoints ?? 0) > 0 &&
         spellRankOf(h, sid) < MAX_SPELL_RANK &&
+        (h.level ?? 1) >= spellRankLevelNeed(h, sid) &&
         spellPrereqMet(h, sid)
       ) {
         h.spellRank = h.spellRank ?? Array<number>(MAX_SPELLS).fill(0);

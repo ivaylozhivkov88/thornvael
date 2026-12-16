@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameMap } from '../src/map';
 import { Kind } from '../src/sim/combat';
-import { createHero, MAX_SPELL_RANK, spellRankOf, cloneHero, hashHero } from '../src/sim/hero';
+import { createHero, MAX_SPELL_RANK, SPELL_RANK_LEVEL_GATE, spellRankLevelNeed, spellRankOf, cloneHero, hashHero } from '../src/sim/hero';
 import { Sim } from '../src/sim/sim';
 
 function field(w: number, h: number): GameMap {
@@ -16,18 +16,40 @@ function mk(): Sim {
 }
 
 describe('spell rank', () => {
-  it('spends skill points and caps at max', () => {
+  it('spends skill points and caps at max rank 5', () => {
+    expect(MAX_SPELL_RANK).toBe(5);
     const sim = mk();
     const h = sim.hero!;
+    h.level = 24;
     h.skillPoints = 12;
     h.known |= 1;
     for (let n = 0; n < 12; n++) sim.step([{ type: 'hero', op: 'rank', spell: 0 }]);
     expect(spellRankOf(h, 0)).toBe(MAX_SPELL_RANK);
-    expect(h.skillPoints).toBe(2);
+    expect(h.skillPoints).toBe(7);
     expect(cloneHero(h)!.spellRank![0]).toBe(MAX_SPELL_RANK);
     const a: number[] = [];
     hashHero(h, (v) => a.push(v));
     expect(a).toContain(MAX_SPELL_RANK);
+  });
+  it('gates spell ranks by hero level 1 / 6 / 12 / 18 / 24', () => {
+    expect([...SPELL_RANK_LEVEL_GATE]).toEqual([1, 6, 12, 18, 24]);
+    const sim = mk();
+    const h = sim.hero!;
+    h.known |= 1;
+    h.skillPoints = 10;
+    h.level = 1;
+    sim.step([{ type: 'hero', op: 'rank', spell: 0 }]);
+    expect(spellRankOf(h, 0)).toBe(1);
+    sim.step([{ type: 'hero', op: 'rank', spell: 0 }]);
+    expect(spellRankOf(h, 0)).toBe(1);
+    expect(spellRankLevelNeed(h, 0)).toBe(6);
+    h.level = 6;
+    sim.step([{ type: 'hero', op: 'rank', spell: 0 }]);
+    expect(spellRankOf(h, 0)).toBe(2);
+    expect(spellRankLevelNeed(h, 0)).toBe(12);
+    h.level = 24;
+    for (let i = 0; i < 5; i++) sim.step([{ type: 'hero', op: 'rank', spell: 0 }]);
+    expect(spellRankOf(h, 0)).toBe(5);
   });
   it('refuses unknown spells and zero points', () => {
     const sim = mk();
