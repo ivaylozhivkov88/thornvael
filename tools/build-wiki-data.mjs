@@ -1801,12 +1801,39 @@ export function buildWikiData() {
   };
 
   const skills = [...C('skill-trees')];
+  // 48 class skill icons live in public/skillicons/skillicons.png (4 classes x 3 trees x 4 tiers).
+  const skillIconAtlas = readJson('public/skillicons/skillicons.json', { frames: {}, meta: { size: { w: 1, h: 1 } } });
+  const treeOrderByClass = {};
+  for (const k of skills) {
+    treeOrderByClass[k.class] ||= [];
+    if (!treeOrderByClass[k.class].includes(k.tree)) treeOrderByClass[k.class].push(k.tree);
+  }
+  const skillAtlasPicFor = (k) => {
+    const trees = treeOrderByClass[k.class] ?? [];
+    const treeIdx = Math.max(0, trees.indexOf(k.tree));
+    const slot = Math.max(0, Math.min(3, (k.tier ?? 1) - 1));
+    const frameKey = `${k.class}/${String(treeIdx * 4 + slot).padStart(2, '0')}`;
+    const f = skillIconAtlas.frames[frameKey];
+    if (!f) return null;
+    return {
+      src: 'skillicons/skillicons.png',
+      atlas: {
+        x: f.frame.x,
+        y: f.frame.y,
+        w: f.frame.w,
+        h: f.frame.h,
+        sw: skillIconAtlas.meta.size.w,
+        sh: skillIconAtlas.meta.size.h,
+        label: k.name,
+      },
+    };
+  };
   out.skills = skills.map((k) => ({
     id: k.id,
     type: 'skill',
     title: k.name,
     summary: `${cap(k.class)} · ${k.tree} tree · tier ${k.tier}`,
-    img: skillImgFor(k),
+    img: skillAtlasPicFor(k) ?? skillImgFor(k),
     infobox: [
       ['Class', cap(k.class)],
       ['Tree', k.tree],

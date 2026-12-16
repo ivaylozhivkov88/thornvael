@@ -155,3 +155,18 @@
 
 - `npx vitest run tests/t042-gated-texts.test.ts tests/wiki-data.test.ts tests/wiki-spoilers.test.ts` — 16 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки; пълен vitest в CI (`--maxWorkers=1`).
+
+## Парче 8 — 48-те skill икони от `skillicons` атласа (16.12 10:25, лек прозорец)
+
+- `tools/build-wiki-data.mjs`: `out.skills` (96 записа) вече ползват реалния атлас `public/skillicons/skillicons.png`
+  (48 кадъра: 4 класа × 3 дървета × 4 тира; meta 1024×192) вместо fallback `itemicons/sh-material.png`:
+  frame key = `${cls}/${treeIdx*4 + (tier-1)}` (treeIdx по реда на дърветата в `skill-trees.json`), `img.atlas`
+  с точни координати и `label` = името на умението. Всичките 48 кадъра се ползват.
+- `wiki:data`: 20 файла, 2388 записа; `skills.json` — 96/96 с `src: "skillicons/skillicons.png"`.
+- Нов `tests/t042-skill-icons.test.ts` (2 теста: 48 кадъра 4×12 + PNG; всички 96 умения сочат атласа,
+  координатите съвпадат с кадър от същия клас, 48-те кадъра са покрити).
+
+### Проверка (парче 8)
+
+- `npx vitest run tests/t042-skill-icons.test.ts tests/wiki-data.test.ts` — 11 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK; пълен vitest в CI (`--maxWorkers=1`).
