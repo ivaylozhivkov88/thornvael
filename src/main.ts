@@ -212,7 +212,7 @@ import {
   applyMissionStartEffects,
   type ChoiceSide,
 } from "./mission-choice";
-import { sqTrack, sqFinish, type AdvanceStepResult } from "./sidequests";
+import { sqTrack, sqFinish, sideQuestBonusGold, type AdvanceStepResult } from "./sidequests";
 import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, St, Tk, maskHas } from "./sim/spelldata";
 import { addStatus, validTarget } from "./sim/spells";
@@ -4071,7 +4071,7 @@ function updateMusic(now: number): void {
       {
         const [up, size] = army();
         for (const q of sqFinish(true, up === size)) {
-          const extra = Math.round(((sim.cb.gold[0] ?? 0) * q.bonus) / 100);
+          const extra = sideQuestBonusGold(sim.cb.gold[0] ?? 0, q.bonus);
           sim.cb.gold[0] += extra;
           toast(`Side quest done: ${q.title} (+${extra} gold)`);
         }

@@ -2,12 +2,14 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  SIDEQUEST_BONUS_CAP,
   advanceQuestStep,
   createQuestRuntimeState,
   deserializeQuestSave,
   getQuestJournalText,
   migrateQuestSave,
   serializeQuestSave,
+  sideQuestBonusGold,
   type SteppedQuestDef,
   type SteppedQuestSaveV1,
 } from '../src/sidequests';
@@ -30,6 +32,19 @@ function isAct1Quest(q: SteppedQuestDef): boolean {
 const questFiles = ['side-quests.json', 'side-quests-2.json', 'side-quests-3.json', 'side-quests-4.json'];
 const allQuests = questFiles.flatMap((f) => loadJson<SteppedQuestDef[]>(f));
 const act1Quests = allQuests.filter(isAct1Quest);
+
+describe('side quest win bonus is capped', () => {
+  it('pays the percent at low gold and never more than the cap at high gold', () => {
+    expect(SIDEQUEST_BONUS_CAP).toBe(250);
+    expect(sideQuestBonusGold(0, 20)).toBe(0);
+    expect(sideQuestBonusGold(500, 10)).toBe(50);
+    expect(sideQuestBonusGold(100000, 22)).toBe(250);
+    // Three finished quests can add at most 3 caps per mission — no exponential carryover growth.
+    expect(3 * sideQuestBonusGold(1000000, 22)).toBeLessThanOrEqual(750);
+    expect(sideQuestBonusGold(-100, 20)).toBe(0);
+    expect(sideQuestBonusGold(1000, 0)).toBe(0);
+  });
+});
 
 describe('Stepped Side-Quest Runtime (Act 1)', () => {
   it('loads all 13 Act 1 stepped quests', () => {

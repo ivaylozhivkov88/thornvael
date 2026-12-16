@@ -59,6 +59,19 @@ function met(o: Obj, win: boolean, flawless: boolean): boolean {
   }
 }
 
+/** Cap on one side quest's percent-of-gold win bonus (economy audit P1). */
+export const SIDEQUEST_BONUS_CAP = 250;
+
+/**
+ * Win bonus for one finished side quest: `bonusPct`% of the gold carried, capped.
+ * Without the cap, 5–22% of total gold per quest (up to 3 per mission) compounds
+ * exponentially with carryover and dwarfs every quest reward and shop price.
+ */
+export function sideQuestBonusGold(gold: number, bonusPct: number): number {
+  const pct = Math.round((Math.max(0, Math.floor(gold)) * Math.max(0, bonusPct)) / 100);
+  return Math.min(SIDEQUEST_BONUS_CAP, pct);
+}
+
 /** On mission end: the quests fulfilled, with their bonus percent. */
 export function sqFinish(win: boolean, flawless: boolean): ActiveQuest[] {
   const out: ActiveQuest[] = [];
