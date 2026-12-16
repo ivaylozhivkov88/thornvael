@@ -2,6 +2,21 @@
 
 Обновява се след всяка завършена задача и на всеки 2 часа. Времената са Europe/Sofia.
 
+## 2026-12-16 12:30 Sofia
+
+- **Текуща задача:** T-036 (всички 8 парчета), T-037 и T-038 — ГОТОВИ и push-нати; следва T-039 (визуални) → doll-new runtime връзване (anchor кутии) + generic оръжейни слоеве → дългата опашка (`docs/DEEPSEEK-LONG-QUEUE.md`).
+- **Свършено от последния отчет (12:10):**
+  - **T-036 парче 4c/4d** (`93304406`): аури от дървото (`SkillNodeDef.aura`, по 1 на клас — war_wrl_2→blessed_aim, mag_cry_1→holy_freeze, arc_wnd_4→vigor, nec_thr_5→meditation; `heroTreeAura` в `src/sim/auras.ts`); Warlord наемници (`warlordMercBonuses` в `mercs.ts` + прилагане в `strike` за team-0 наемници/съюзници). `tests/t036-tree-auras.test.ts` (3), `tests/t036-warlord-mercs.test.ts` (2).
+  - **T-036 парчета 5–7** (`45a470c0`): respec в град (`TownOp 'respec'` в `Role.School`; `skillRespecs` в HeroState; `tests/t036-respec-town.test.ts` 2); Hell имунитет само за `champion|boss|superUnique` чрез `getMonsterRank` (`tests/t036-champion-immunity.test.ts` 1); UI бъг — skill tree в `src/heroui.ts` показваше Warrior дърво за Archer/Necromancer → `skillClassForHero` + правилни заглавия (`tests/t036-skill-tree-ui.test.ts` 2).
+  - **T-036 парче 8** (`d74cf560`): `tests/t036-skill-balance.test.ts` (3 теста — цена/cooldown/basePct за active, реален ефект за passive, per-rank `*Pct` ≤10, слаби common heal-ове).
+  - **T-037** (`61538966`): `BASE_ATTR` 4 реда (Archer `[6,9,4,5]`, Necro `[5,5,7,7]`); `LEVEL_CAP=[50,60,75,99]` + `levelCapForDiff` в `addHeroXp`; `tests/t037-levels.test.ts` (7 теста) — стартове, капове, монотонно скалиране, без level gate в campaign.json, равни точки (Body/Agility/Mind/Spirit); `docs/T-037-LEVELS.md`.
+  - **T-038** (`285268eb`): `uniques-2/3.json` схема `stats` вече се мапва в `ItemDef` (91 униката преди с игнорирани статове); филтър на unique/set дроп по kit-класа на героя (`evaluateQualityHierarchy(..., heroCls)` + act-boss pool); `tests/t038-items.test.ts` (7 теста — рядкост таблица, mods/stats валидност, лек needv 5/9/12/15/18, класов филтър, RANK_DROPS); `docs/T-038-ITEMS.md`.
+- **Commit-и:** `93304406`, `45a470c0`, `d74cf560`, `61538966`, `285268eb`.
+- **Проверка:** typecheck 0; targeted vitest: 27 (4c/4d), 16 (4d+combat), 25 (respec), 27 (имунитет), 11 (UI), 3 (баланс), 49 (T-037), 35 (T-038); пълен vitest преди T-037 — 2220 passed / 1 skipped + 2 поправени (manifest/wiki); biome 0.
+- **CI/Deploy:** `93304406` CI success (`49772867150`); по-новите `45a470c0`/`d74cf560`/`61538966`/`285268eb` — в ход/последни проверки в `gh run list`.
+- **Токени (12:29 Sofia):** ден (16.12) **~100.6%** от 267M = 268.6M+ (целта 300–320M още не е достигната); седмица **26.7%** (над 23% — без тежки агенти); месец **35.6%**. Продължавам без агенти.
+- **Точна точка за продължаване:** main @ `285268eb`; T-039 визуални (по `docs/T-039-VISUALS-PLAN.md`, със скрийншот преди всеки комит и без забранените `src/render.ts` части) → doll-new runtime (anchor кутии) + generic оръжейни слоеве → дългата опашка.
+
 ## 2026-12-16 12:10 Sofia
 
 - **Текуща задача:** T-034/T-035/T-042/T-036 парчета 1–4a–4b готови и push-нати; следва T-036 парче 4c (аури в дървото) и 4d (Warlord наемници) → T-036 5–8 → T-037 → T-038 → T-039 → doll-new runtime връзване (anchor кутии) + generic оръжейни слоеве → дългата опашка (`docs/DEEPSEEK-LONG-QUEUE.md`). Икономическият одит е написан локално (`docs/ECONOMY-AUDIT.md`, 22 KB) — по указание НЕ е commit-нат.
