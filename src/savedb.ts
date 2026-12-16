@@ -7,6 +7,8 @@ import { decodeBundle, encodeBundle, type CharactersStorePayload } from './saveb
 const DB = 'thornvael';
 const STORE = 'saves';
 export const AUTO = 'auto';
+/** Previous autosave generation, kept so a bad capture cannot erase the last good one (Q5 rotation). Hidden from the slot list and exports. */
+export const AUTO_PREV = 'auto-prev';
 
 export interface SlotInfo {
   id: string;
@@ -49,9 +51,38 @@ export const deleteRecord = (key: string): Promise<unknown> => run('readwrite', 
 export const putSave =(id: string, save: SaveFile): Promise<unknown> => run('readwrite', (s) => s.put(save, id));
 export const deleteSave = (id: string): Promise<unknown> => run('readwrite', (s) => s.delete(id));
 
+/**
+ * Autosave with one-generation rotation: the current `auto` is first copied to
+ * `auto-prev` in the same transaction that writes the new `auto`, so a failed or
+ * corrupt capture leaves the previous generation readable via getSave's fallback.
+ */
+export async function putAutoSave(save: SaveFile): Promise<unknown> {
+  const prev = await run<unknown>('readonly', (s) => s.get(AUTO));
+  const db = await open();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    if (prev) store.put(prev, AUTO_PREV);
+    store.put(save, AUTO);
+    tx.oncomplete = () => resolve(undefined);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
 export async function getSave(id: string): Promise<SaveFile | null> {
   const raw = await run<unknown>('readonly', (s) => s.get(id));
-  return raw ? migrateSave(raw) : null;
+  if (!raw) return null;
+  try {
+    return migrateSave(raw);
+  } catch (e) {
+    // A damaged autosave falls back to the previous generation instead of dead-ending Continue.
+    if (id === AUTO) {
+      const prev = await run<unknown>('readonly', (s) => s.get(AUTO_PREV));
+      if (prev) return migrateSave(prev);
+    }
+    throw e;
+  }
 }
 
 /** Activating a slot explicitly replaces the global record with that slot's own snapshot. */
@@ -77,6 +108,7 @@ export async function exportAllSaves(): Promise<string | null> {
         for (const [i, key] of keys.result.entries()) {
           if (key === RECORD_KEY) campaign = campaignSnapshot(values.result[i]);
           else if (key === 'characters') characters = values.result[i] as CharactersStorePayload;
+          else if (String(key) === AUTO_PREV) { /* hidden rotation copy; `auto` itself is exported */ }
           else if (!RECORD_KEYS.includes(String(key))) entries.push({ id: String(key), file: migrateSave(values.result[i]) });
         }
         const activeId = typeof localStorage !== 'undefined' ? localStorage.getItem('thornvael.activeChar') : null;
@@ -127,7 +159,7 @@ export async function listSaves(): Promise<SlotInfo[]> {
         return;
       }
       const v = c.value as SaveFile;
-      if (RECORD_KEYS.includes(String(c.key))) {
+      if (RECORD_KEYS.includes(String(c.key)) || String(c.key) === AUTO_PREV) {
         c.continue();
         return;
       }

@@ -6,7 +6,7 @@ import { loadDoc, type MapDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
 import { campaignForSave, decodeSave, encodeSave, makeSave, resumeSave, SAVE_VERSION } from '../src/save';
 import { decodeBundle, encodeBundle } from '../src/savebundle';
-import { AUTO, exportAllSaves, getRecord, getSave, importSaveText, putRecord, putSave, restoreSaveCampaign } from '../src/savedb';
+import { AUTO, AUTO_PREV, exportAllSaves, getRecord, getSave, importSaveText, putAutoSave, putRecord, putSave, restoreSaveCampaign } from '../src/savedb';
 import { createHero, startState } from '../src/sim/hero';
 
 const camp = parseCampaign(campaign);
@@ -71,11 +71,11 @@ function progressed(): CampaignRecord {
   return rec;
 }
 
-function slot(rec?: CampaignRecord, node = fen) {
+function slot(rec?: CampaignRecord, node = fen, name = 'A') {
   const g = createMission(loadDoc(BUILT_IN.fen), 7);
   createHero(g.sim, 0, 1, true, 2);
   g.sim.step(g.ai.commands(g.sim));
-  return makeSave('A', 'Saved A', {
+  return makeSave(name, `Saved ${name}`, {
     doc: BUILT_IN.fen as MapDoc, seed: 7, snap: g.sim.snapshot(), ai: g.ai.snapshot(),
     ui: { cam: [12, 34, 1], groups: [], slots: [], selected: [0] }, node,
     ...(rec ? { campaign: rec } : {}),
@@ -184,6 +184,34 @@ describe('campaign save identity', () => {
     locked.state.campaign = b;
     await expect(restoreSaveCampaign(locked, camp)).rejects.toThrow(/match its campaign/);
     expect(await getRecord(RECORD_KEY)).toEqual(b);
+  });
+});
+
+describe('autosave rotation', () => {
+  it('keeps the previous generation and falls back to it when the current autosave is damaged', async () => {
+    await putAutoSave(slot(undefined, fen, 'gen1'));
+    expect((await getSave(AUTO))?.name).toBe('gen1');
+    expect(disk.has(AUTO_PREV)).toBe(false); // nothing to rotate on the first write
+
+    await putAutoSave(slot(undefined, fen, 'gen2'));
+    expect((await getSave(AUTO))?.name).toBe('gen2');
+    expect((await getSave(AUTO_PREV))?.name).toBe('gen1');
+
+    // Corrupt the current generation: Continue reads the previous one instead of failing.
+    disk.set(AUTO, { format: 'thornvael-save', saveVersion: 8, state: {} });
+    expect((await getSave(AUTO))?.name).toBe('gen1');
+
+    // Manual slots get no such fallback.
+    disk.set('manual-x', { format: 'thornvael-save', saveVersion: 8, state: {} });
+    await expect(getSave('manual-x')).rejects.toThrow();
+  });
+
+  it('a failed autosave write leaves the previous generation untouched', async () => {
+    await putAutoSave(slot(undefined, fen, 'gen1'));
+    failWrite = true;
+    await expect(putAutoSave(slot(undefined, fen, 'gen2'))).rejects.toThrow('Storage full');
+    failWrite = false;
+    expect((await getSave(AUTO))?.name).toBe('gen1');
   });
 });
 

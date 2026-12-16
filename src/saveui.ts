@@ -1,5 +1,5 @@
 import { encodeSave, makeSave, type SaveState } from './save';
-import { AUTO, deleteSave, getSave, importSaveText, listSaves, putSave } from './savedb';
+import { AUTO, deleteSave, getSave, importSaveText, listSaves, putAutoSave, putSave } from './savedb';
 import { S } from './strings';
 
 /**
@@ -39,6 +39,7 @@ export const loadSlot = (id: string): void => {
 export class SaveUi {
   private readonly root: HTMLElement;
   private persisted: boolean | null = null;
+  private autoFailNotified = false;
 
   constructor(private readonly ctx: SaveUiCtx) {
     this.root = el('div', 'sheet saves');
@@ -84,12 +85,21 @@ export class SaveUi {
       return false;
     }
     try {
-      await putSave(id ?? `slot-${Date.now()}`, makeSave(name, this.ctx.label(), st));
+      const slotId = id ?? `slot-${Date.now()}`;
+      const file = makeSave(name, this.ctx.label(), st);
+      // Autosaves rotate (auto + auto-prev) in savedb; a failed autosave still notifies
+      // once per session instead of failing silently (audit risk 2).
+      await (slotId === AUTO ? putAutoSave(file) : putSave(slotId, file));
       await this.persist();
       if (!auto) this.ctx.toast(S.save.saved);
       return true;
     } catch (e) {
       if (!auto) this.ctx.toast(`${(e as Error).message}`);
+      else if (!this.autoFailNotified) {
+        this.autoFailNotified = true;
+        console.warn('autosave failed', e);
+        this.ctx.toast(S.save.autoFailed);
+      }
       return false;
     }
   }
