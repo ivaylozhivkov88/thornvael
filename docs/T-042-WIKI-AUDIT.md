@@ -106,3 +106,18 @@
 - `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
 - Пълен `npx vitest run`: 281 файла passed, **2197 passed / 1 skipped**, 1 нестабилен
   `tests/sprites.test.ts` (atlas CLI timeout под паралелен товар; при самостоятелен rerun 20/20 passed; CI пуска с `--maxWorkers=1`).
+
+## Парче 5 — tint на предметните икони по рядкост (16.12 10:00, лек прозорец)
+
+- `src/wiki/wiki.css`: добавени rarity класове за всички срещани в данните рядкости (`base`, `normal`, `magic`,
+  `socket`, `runeword`; `unique`/`set` вече имаха; `common` е неутрален) — рамка/фон/заглавие на картата и
+  инфобокса + `filter: drop-shadow(...)` върху самата икона (`.wiki-card-media .wiki-img`,
+  `.wiki-infobox .wiki-img.is-hires-icon/.is-item-icon`) в цвета на рядкостта:
+  magic синьо, base/normal стомана, socket кехлибар, runeword виолет.
+- Нов `tests/t042-rarity-tint.test.ts` (2 теста: точното множество рядкости в данните; CSS класовете и glow
+  за всяка рядкост).
+
+### Проверка (парче 5)
+
+- `npx vitest run tests/t042-rarity-tint.test.ts` — 2 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; пълен vitest в CI (`--maxWorkers=1`).

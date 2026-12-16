@@ -967,6 +967,61 @@ select:focus-visible {
     0 0 18px rgba(124, 212, 117, 0.24);
 }
 
+/* Rarity tint for the remaining item classes (magic, base, socket, runeword): the icon itself
+   glows in its rarity colour on cards and in the article infobox. */
+.wiki-card.rarity-magic { border-color: #3f6bb5; background: linear-gradient(135deg, #0d1624 0%, var(--surface) 78%); }
+.wiki-card.rarity-magic:hover { border-color: #6f9deb; box-shadow: 0 0 14px rgba(111, 157, 235, 0.22); }
+.wiki-card.rarity-magic .wiki-card-media { border-color: #4a7fd4; background: radial-gradient(circle, rgba(74, 127, 212, 0.24) 0%, #0a101a 75%); }
+.wiki-card.rarity-magic h3 { color: #a9c9ff; }
+.wiki-card.rarity-magic .wiki-card-media .wiki-img { filter: drop-shadow(0 0 6px rgba(74, 127, 212, 0.7)); }
+
+.wiki-card.rarity-base,
+.wiki-card.rarity-normal { border-color: #6f757e; background: linear-gradient(135deg, #16181b 0%, var(--surface) 78%); }
+.wiki-card.rarity-base:hover,
+.wiki-card.rarity-normal:hover { border-color: #a8afb9; box-shadow: 0 0 12px rgba(168, 175, 185, 0.18); }
+.wiki-card.rarity-base .wiki-card-media,
+.wiki-card.rarity-normal .wiki-card-media { border-color: #8a919b; background: radial-gradient(circle, rgba(168, 175, 185, 0.18) 0%, #101113 75%); }
+.wiki-card.rarity-base h3,
+.wiki-card.rarity-normal h3 { color: #d3d8df; }
+.wiki-card.rarity-base .wiki-card-media .wiki-img,
+.wiki-card.rarity-normal .wiki-card-media .wiki-img { filter: drop-shadow(0 0 5px rgba(168, 175, 185, 0.55)); }
+
+.wiki-card.rarity-socket { border-color: #a8672f; background: linear-gradient(135deg, #1f140c 0%, var(--surface) 78%); }
+.wiki-card.rarity-socket:hover { border-color: #e09a55; box-shadow: 0 0 14px rgba(224, 154, 85, 0.22); }
+.wiki-card.rarity-socket .wiki-card-media { border-color: #c07a3a; background: radial-gradient(circle, rgba(224, 154, 85, 0.22) 0%, #140d08 75%); }
+.wiki-card.rarity-socket h3 { color: #ffc68a; }
+.wiki-card.rarity-socket .wiki-card-media .wiki-img { filter: drop-shadow(0 0 6px rgba(224, 154, 85, 0.65)); }
+
+.wiki-card.rarity-runeword { border-color: #7c5bbf; background: linear-gradient(135deg, #171024 0%, var(--surface) 78%); }
+.wiki-card.rarity-runeword:hover { border-color: #b08cf0; box-shadow: 0 0 14px rgba(176, 140, 240, 0.22); }
+.wiki-card.rarity-runeword .wiki-card-media { border-color: #9270d6; background: radial-gradient(circle, rgba(176, 140, 240, 0.22) 0%, #100b18 75%); }
+.wiki-card.rarity-runeword h3 { color: #d5bfff; }
+.wiki-card.rarity-runeword .wiki-card-media .wiki-img { filter: drop-shadow(0 0 6px rgba(176, 140, 240, 0.7)); }
+
+.wiki-infobox.rarity-magic { border-color: #4a7fd4; box-shadow: 0 0 24px rgba(74, 127, 212, 0.2), var(--shadow); }
+.wiki-infobox.rarity-magic .infobox-title { background: linear-gradient(180deg, #17335e, #0c1a30); border-bottom-color: #4a7fd4; color: #bcd6ff; }
+.wiki-infobox.rarity-magic .wiki-img.is-hires-icon,
+.wiki-infobox.rarity-magic .wiki-img.is-item-icon { filter: drop-shadow(0 0 7px rgba(74, 127, 212, 0.75)); }
+
+.wiki-infobox.rarity-base,
+.wiki-infobox.rarity-normal { border-color: #8a919b; box-shadow: 0 0 18px rgba(168, 175, 185, 0.16), var(--shadow); }
+.wiki-infobox.rarity-base .infobox-title,
+.wiki-infobox.rarity-normal .infobox-title { background: linear-gradient(180deg, #2e3238, #17191c); border-bottom-color: #8a919b; color: #dfe4ea; }
+.wiki-infobox.rarity-base .wiki-img.is-hires-icon,
+.wiki-infobox.rarity-base .wiki-img.is-item-icon,
+.wiki-infobox.rarity-normal .wiki-img.is-hires-icon,
+.wiki-infobox.rarity-normal .wiki-img.is-item-icon { filter: drop-shadow(0 0 6px rgba(168, 175, 185, 0.6)); }
+
+.wiki-infobox.rarity-socket { border-color: #c07a3a; box-shadow: 0 0 22px rgba(224, 154, 85, 0.2), var(--shadow); }
+.wiki-infobox.rarity-socket .infobox-title { background: linear-gradient(180deg, #4d2c13, #24140a); border-bottom-color: #c07a3a; color: #ffd1a1; }
+.wiki-infobox.rarity-socket .wiki-img.is-hires-icon,
+.wiki-infobox.rarity-socket .wiki-img.is-item-icon { filter: drop-shadow(0 0 7px rgba(224, 154, 85, 0.7)); }
+
+.wiki-infobox.rarity-runeword { border-color: #9270d6; box-shadow: 0 0 24px rgba(176, 140, 240, 0.2), var(--shadow); }
+.wiki-infobox.rarity-runeword .infobox-title { background: linear-gradient(180deg, #35215c, #1a102e); border-bottom-color: #9270d6; color: #e0ccff; }
+.wiki-infobox.rarity-runeword .wiki-img.is-hires-icon,
+.wiki-infobox.rarity-runeword .wiki-img.is-item-icon { filter: drop-shadow(0 0 7px rgba(176, 140, 240, 0.75)); }
+
 /* Images & Placeholders */
 .wiki-img {
   max-width: 100%;
