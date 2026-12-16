@@ -113,7 +113,7 @@ export const WIKI_SECTIONS: readonly WikiSectionDef[] = [
     label: 'Tips',
     route: 'tips',
     icon: '💡',
-    desc: 'Tactical loading tips, gameplay assists, squad guides, Holy Grail hints, and epitaphs.',
+    desc: 'Tactical loading tips, gameplay assists, company guides, Holy Grail hints, and epitaphs.',
     types: ['tip'],
   },
   {

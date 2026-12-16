@@ -158,7 +158,7 @@ describe('wiki data pipeline', () => {
       'auto-fight-modes',
       'auto-loot-sweep',
       'auto-potion-threshold',
-      'squad-stances',
+      'company-stances',
       'regroup-to-hero',
       'high-ground-advantage',
       'mercenary-veterancy',

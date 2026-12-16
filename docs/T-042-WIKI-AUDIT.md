@@ -1,0 +1,54 @@
+# T-042 — Wiki свързване: одит и план (16.12, лек прозорец)
+
+Само четене върху `src/wiki/`, `tools/build-wiki-data.mjs`, `src/wiki/data/*.json`, `public/*icons`.
+Целта е парчетата да са малки и проверими, всяко с `wiki:data`, `typecheck`, `vitest` (вкл. `tests/wiki-data.test.ts`).
+
+## Текущо състояние
+
+- 20 wiki data файла, `wiki:data` регенерира 2369 записа, 0 placeholders.
+- Записи: classes 8, skills 96, spells 86, mercs 24, tips 242, achievements 353, sets 28, uniques 129,
+  items 454, glossary 58, lore 427.
+- Имена на класове в wiki: Warrior, Archer, Mage, Necromancer + 4 наемника (Dain, Selena, Valerius, Morrigan).
+- Класови тагове при магиите: `''`, `archer`, `necromancer` (има и общи).
+- Икони: `public/itemicons` 695 файла, `public/wiki/icons` 169, `public/spellicons` 40, `public/skillicons` 2.
+- `skills.json`: 96 записа, но всичките `img` сочат fallback `itemicons/sh-material.png` (реални skill икони липсват).
+- „squad“ език: 20 срещания в `tools/build-wiki-data.mjs` (напр. редове ~2649, 2656, 2678, 2903, 2914, 2935–2947,
+  2995–2998 + `Squad Stances`), плюс `src/wiki/sections.ts` („squad guides“).
+- `public/props-story/props-story.json` — 15 кадъра (T-033/T-041), без wiki страници за тях.
+- `gate` полета има при mercs, uniques, части от бестиария/предметите; текстове за мотивация/баланс/THE LEDGER/
+  лабиринт още не са gated.
+
+## Парчета за изпълнение (след 12:00, извън пиковите прозорци)
+
+1. **Squad език:** в `tools/build-wiki-data.mjs` и `src/wiki/sections.ts` „squad“ → терминология на играта
+   (компания/отряд/наемници), без промяна на смисъла; `wiki:data` + тест за липса на „squad“ в генерираните данни.
+2. **Класови магии:** свързване на `classes` страниците към списъците с класови магии (archer/necromancer/общи),
+   проверка на `tags.cls`.
+3. **Трудности 99 Hell:** текстове/таблица за отключване поред (easy → normal → hard → hell) и капа 99;
+   `spell rank max 5` + tier gates в skills/spells страниците.
+4. **Икони:** 48 skill икони (реален файл/източник или изрично документирано колко има), VFX свързване
+   (виж T-036/T-039), tint на предметни икони по рядкост (CSS клас/цвят по `tags.rarity`).
+5. **Gated текстове:** мотивация/баланс/THE LEDGER/лабиринт — `spoilers.ts`/`gate`; проверка с тест.
+6. **props-story страници:** 15 записа от `public/props-story/props-story.json` като wiki статии с картинка
+   от атласа (по модела на itemicons) + бройки.
+7. **Бройки/статус:** „вътрешно, статус не готова“ (вътрешен бадж), числа по категории, финален `wiki:data` +
+   `manifest` (manifest чете git index) + `tests/wiki-data.test.ts`.
+
+## Бележки
+
+- Всяко парче: `git add` на пипнатите JSON/TS преди `npm run wiki:data`, после `git add src/wiki/data/*.json`
+  (иначе CI пада на staleness guard).
+- Никакви забранени оригинални заглавия в текстовете (check:repo).
+
+## Парче 1 — „squad“ език в авторските wiki текстове (16.12 09:11, лек прозорец)
+
+- `tools/build-wiki-data.mjs`: 20 срещания на „squad“ → терминология на играта (company/mercenaries/companies);
+  glossary слагът `squad-stances` → `company-stances`, заглавие `Company Stances (H / G / A)`, всичките 8
+  вътрешни препратки обновени (`related`), плюс подсказки/термини (Auto-Cast 65% company HP, Auto-Go,
+  Auto-Fight, Heal, Regroup, Veterancy, Bounty, High Ground weakness).
+- `src/wiki/sections.ts`: „squad guides“ → „company guides“.
+- `src/wiki/data/*.json` регенерирани (`wiki:data`: 20 файла, 2369 записа); `tests/wiki-data.test.ts`
+  required glossary id → `company-stances`; нов `tests/t042-wiki-language.test.ts` (2 теста).
+- Остава за следващи парчета: „squad“ в източниковите content JSON (bestiary, tips, achievements, skills,
+  spells, lore, items, missions, affixes, gems, help-pages, tips-2) — одитът по-горе показва, че езикът идва
+  от там и ще се чисти партида по партида заедно с проверките.

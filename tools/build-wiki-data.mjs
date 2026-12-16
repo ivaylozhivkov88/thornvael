@@ -362,7 +362,7 @@ function achievementAssetFor(a) {
     else if (/lore|book|codex|rumor|read|chronicle/i.test(text)) iconCat = 'codex';
     else if (/discover|explore|waypoint|shrine|landmark|region|map/i.test(text)) iconCat = 'exploration';
     else if (/craft|cube|rune|gem|socket|unique|set|forge|item/i.test(text)) iconCat = 'gear';
-    else if (/merc|recruit|squad|hire|retinue/i.test(text)) iconCat = 'mercenaries';
+    else if (/merc|recruit|company|hire|retinue/i.test(text)) iconCat = 'mercenaries';
     else if (/class|warrior|archer|mage|necromancer|level/i.test(text)) iconCat = 'classes';
     else if (/master|speed|no death|hard|solo/i.test(text)) iconCat = 'mastery';
     else iconCat = 'campaign';
@@ -608,7 +608,7 @@ export function buildWikiData() {
       act: 3,
       spriteFamily: 'basalt-brute',
       elem: 'Physical / Fire',
-      weakness: 'Spread squads clear of burning pitch pools and break formation around his hooked anchor pulls.',
+      weakness: 'Spread the company clear of burning pitch pools and break formation around his hooked anchor pulls.',
       lore: 'Warlord of Harborwatch’s blazing eastern war pier during the exodus of the Iron Coast. Convinced that Thornvael must burn together rather than flee across the Western Sea, Korvus dragged twin sea-tempered iron anchors across scorched granite until Marshal Veyra’s rearguard cast him into the black surf.',
     },
     {
@@ -2646,14 +2646,14 @@ export function buildWikiData() {
       id: 'tip-assist-auto-cast',
       title: 'Auto-Cast Spells & Per-Spell Toggle',
       cat: 'spells',
-      text: 'Right-click (desktop) or long-press (mobile) any learned spell to bind Auto-Cast. When enabled in Settings, healing spells trigger at 65% squad HP while offensive casts respect your 15% mana reserve.',
+      text: 'Right-click (desktop) or long-press (mobile) any learned spell to bind Auto-Cast. When enabled in Settings, healing spells trigger at 65% company HP while offensive casts respect your 15% mana reserve.',
       related: ['glossary/auto-cast-spells', 'glossary/auto-fight-modes'],
     },
     {
       id: 'tip-assist-auto-go',
       title: 'Auto-Go & Ambush Guard Safety',
       cat: 'map',
-      text: 'Enable Auto-Go in Settings to march along the shortest A* path toward mission objectives; Ambush Guard automatically halts your squad in formation the moment any enemy enters sight, and any manual click cancels immediately.',
+      text: 'Enable Auto-Go in Settings to march along the shortest A* path toward mission objectives; Ambush Guard automatically halts your company in formation the moment any enemy enters sight, and any manual click cancels immediately.',
       related: ['glossary/auto-go-objective', 'glossary/regroup-to-hero'],
     },
     {
@@ -2661,7 +2661,7 @@ export function buildWikiData() {
       title: 'Choosing an Auto-Fight Mode',
       cat: 'combat',
       text: 'Switch Auto-Fight between Off / Manual (strict classic orders), Self-Defense (retaliate when struck), and Tactical AI (full autonomous engagement and spell priority) anytime from the Pause Menu or Main Menu Settings.',
-      related: ['glossary/auto-fight-modes', 'glossary/squad-stances'],
+      related: ['glossary/auto-fight-modes', 'glossary/company-stances'],
     },
     {
       id: 'tip-assist-loot-sweep',
@@ -2675,14 +2675,14 @@ export function buildWikiData() {
       title: 'Hold Bridges with H / G / A & Regroup [R]',
       cat: 'combat',
       text: 'Set bridge blockers to Hold Ground [H] for zero melee chase, use Guard [G] for a 3-tile leash or Aggressive [A] for 9-tile pursuit, and press R to pull scattered mercenaries back into a two-rank formation around your hero.',
-      related: ['glossary/squad-stances', 'glossary/regroup-to-hero'],
+      related: ['glossary/company-stances', 'glossary/regroup-to-hero'],
     },
     {
       id: 'tip-tactical-high-ground',
       title: 'Seize Ridge Elevation for Bonus Crit & Range',
       cat: 'combat',
       text: 'Position archers and mages at least 2 height steps above foes to gain +1.5 tile range, +15% accuracy, and +10% crit chance; firing uphill by 2 or more steps imposes a -15% accuracy penalty.',
-      related: ['glossary/high-ground-advantage', 'glossary/squad-stances'],
+      related: ['glossary/high-ground-advantage', 'glossary/company-stances'],
     },
     {
       id: 'tip-merc-veterancy',
@@ -2900,7 +2900,7 @@ export function buildWikiData() {
       {
         h: 'Priority Rules (Evaluated Every 8 Ticks)',
         list: [
-          'Healing spells (Healing, Healing Rain) target the lowest-HP squad member at or below 65% HP within cast range.',
+          'Healing spells (Healing, Healing Rain) target the lowest-HP company member at or below 65% HP within cast range.',
           'Defensive buffs (Stone Skin, Blessing, Haste, Wind Ward) refresh unbuffed allies while actively in combat.',
           'Offensive bolts (Fire Bolt, Frost Bolt, Lightning, Marrow Dart) fire in place of wand shots while conserving the 15% mana reserve for emergencies.',
         ],
@@ -2911,7 +2911,7 @@ export function buildWikiData() {
   term(
     'auto-go-objective',
     'Auto-Go to Objective',
-    'Optional A* path-navigation assist (Off or On in Settings) that marches the hero and squad toward the active mission waypoint while Ambush Guard halts in combat-ready formation the instant any foe enters sight.',
+    'Optional A* path-navigation assist (Off or On in Settings) that marches the hero and company toward the active mission waypoint while Ambush Guard halts in combat-ready formation the instant any foe enters sight.',
     ['glossary/auto-fight-modes', 'glossary/regroup-to-hero', 'tip/tip-assist-auto-go'],
     [
       ['Kind', 'Gameplay Assist'],
@@ -2932,8 +2932,8 @@ export function buildWikiData() {
   term(
     'auto-fight-modes',
     'Auto-Fight Modes',
-    'Configurable squad autonomy selector in Main Menu and Pause Menu Settings with three modes: Off / Manual for pure classic RTS control, Self-Defense for adjacent retaliation, and Tactical AI for autonomous engagements.',
-    ['glossary/auto-cast-spells', 'glossary/squad-stances', 'tip/tip-assist-auto-fight'],
+    'Configurable company autonomy selector in Main Menu and Pause Menu Settings with three modes: Off / Manual for pure classic RTS control, Self-Defense for adjacent retaliation, and Tactical AI for autonomous engagements.',
+    ['glossary/auto-cast-spells', 'glossary/company-stances', 'tip/tip-assist-auto-fight'],
     [
       ['Kind', 'Gameplay Assist'],
       ['Modes', 'Off / Manual · Self-Defense · Tactical AI'],
@@ -2944,7 +2944,7 @@ export function buildWikiData() {
         h: 'Mode Breakdown',
         list: [
           'Off / Manual: Zero automated combat decisions; every move, target switch, and cast stays 100% manual.',
-          'Self-Defense: Squad units strike back when attacked in reach without breaking formation or chasing across the map.',
+          'Self-Defense: Company units strike back when attacked in reach without breaking formation or chasing across the map.',
           'Tactical AI: Hero and mercenaries acquire visible enemies, prioritize dangerous casters or wounded targets, and weave assigned skills.',
         ],
       },
@@ -2992,10 +2992,10 @@ export function buildWikiData() {
     'wiki/icons/achievement-gear-silver.png',
   );
 
-  // ---- Tactical Squad Control & Terrain ----
+  // ---- Tactical Company Control & Terrain ----
   term(
-    'squad-stances',
-    'Squad Stances (H / G / A)',
+    'company-stances',
+    'Company Stances (H / G / A)',
     'Classic three-tier tactical leash system letting players switch selected mercenaries between Hold Ground [H] (0-tile melee chase for bridge blocks), Guard / Defensive [G] (3-tile anchor leash), and Aggressive [A] (9-tile pursuit).',
     ['glossary/regroup-to-hero', 'glossary/high-ground-advantage', 'tip/tip-tactical-stances'],
     [
@@ -3017,8 +3017,8 @@ export function buildWikiData() {
   term(
     'regroup-to-hero',
     'Regroup to Hero [R]',
-    'Squad emergency formation command triggered by [R] or the mobile HUD Regroup button, initiating a 1.5-second disengage that rallies allies into a disciplined two-rank guard around the hero.',
-    ['glossary/squad-stances', 'glossary/auto-go-objective', 'tip/tip-tactical-stances'],
+    'Company emergency formation command triggered by [R] or the mobile HUD Regroup button, initiating a 1.5-second disengage that rallies allies into a disciplined two-rank guard around the hero.',
+    ['glossary/company-stances', 'glossary/auto-go-objective', 'tip/tip-tactical-stances'],
     [
       ['Kind', 'Tactical Control'],
       ['Hotkey', 'R / Mobile HUD Button'],
@@ -3038,7 +3038,7 @@ export function buildWikiData() {
     'high-ground-advantage',
     'High Ground Tactical Advantage',
     'Terrain elevation combat modifier using map height differences: firing downhill with >= +2 height steps grants +1.5 tile range, +15% accuracy, and +10% crit chance, while firing uphill by >= 2 steps applies a -15% accuracy penalty.',
-    ['glossary/squad-stances', 'glossary/auto-fight-modes', 'tip/tip-tactical-high-ground'],
+    ['glossary/company-stances', 'glossary/auto-fight-modes', 'tip/tip-tactical-high-ground'],
     [
       ['Kind', 'Terrain Combat Rule'],
       ['High Ground (dh >= +2)', '+1.5 range · +15% acc · +10% crit'],
@@ -3060,7 +3060,7 @@ export function buildWikiData() {
   term(
     'mercenary-veterancy',
     'Mercenary Veterancy Ranks & Perks',
-    'Persistent mercenary progression tracking lifetime kills and survived missions across four ranks — Recruit, Veteran, Elite, and Champion Guard — displaying SquadBar chevron badges and unlocking passive class perks.',
+    'Persistent mercenary progression tracking lifetime kills and survived missions across four ranks — Recruit, Veteran, Elite, and Champion Guard — displaying the company bar chevron badges and unlocking passive class perks.',
     ['glossary/temple-resurrection', 'glossary/mercenary-gear-slots', 'tip/tip-merc-veterancy'],
     [
       ['Kind', 'Mercenary Progression'],
@@ -3213,7 +3213,7 @@ export function buildWikiData() {
   term(
     'tavern-bounties',
     'Tavern Bounty Contracts',
-    'Regional Super-Unique hunting contracts posted in town taverns across all four acts, sending squads after named apex monsters for guaranteed rune, rare, or unique rewards — flagged automatically when matching pinned Grail Targets.',
+    'Regional Super-Unique hunting contracts posted in town taverns across all four acts, sending companies after named apex monsters for guaranteed rune, rare, or unique rewards — flagged automatically when matching pinned Grail Targets.',
     ['glossary/grail-target-pinning', 'glossary/mystery-gamble', 'tip/tip-town-bounties'],
     [
       ['Kind', 'Replayable Town Contract'],
