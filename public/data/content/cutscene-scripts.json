@@ -564,7 +564,9 @@
     "line": "Buckets of seawater hiss against smoking tar as steel clashes beside the towering hulls."
    }
   ],
-  "camera_notes": "Dynamic tracking shot weaving beneath massive wooden ship-ribs toward the burning pitch-barrels."
+  "camera_notes": "Dynamic tracking shot weaving beneath massive wooden ship-ribs toward the burning pitch-barrels.",
+  "mission": "m24-pledge-at-oakhaven",
+  "timing": "intro"
  },
  {
   "id": "cs-act3-vane-vault-breach",
@@ -595,7 +597,9 @@
     "line": "Heavy locks give way under a pry-bar as stamped coastal crowns spill across damp flagstones."
    }
   ],
-  "camera_notes": "Interior dolly shot moving through the narrow culvert grate into the torchlit bullion vault."
+  "camera_notes": "Interior dolly shot moving through the narrow culvert grate into the torchlit bullion vault.",
+  "mission": "m33-high-stakes-gambit",
+  "timing": "intro"
  },
  {
   "id": "cs-act3-sunken-citadel-tide",
@@ -626,7 +630,9 @@
     "line": "Cold spray bursts through cracked sea-windows as drowned sentinels stir in the shallow pools."
    }
   ],
-  "camera_notes": "Low angle inside the flooded archway looking out toward crashing waves and the retreating tide."
+  "camera_notes": "Low angle inside the flooded archway looking out toward crashing waves and the retreating tide.",
+  "mission": "m28-sunken-citadel",
+  "timing": "intro"
  },
  {
   "id": "cs-act3-field-hospital-vigil",
@@ -657,7 +663,9 @@
     "line": "Lanterns sway gently in the coastal gale as wounded soldiers sleep beside stacked medicine chests."
    }
   ],
-  "camera_notes": "Quiet, intimate medium shot inside the lantern-lit surgical tent, contrasting with rain outside the flap."
+  "camera_notes": "Quiet, intimate medium shot inside the lantern-lit surgical tent, contrasting with rain outside the flap.",
+  "mission": "m27-field-infirmary",
+  "timing": "intro"
  },
  {
   "id": "cs-act3-harborwatch-boarding",
@@ -688,7 +696,9 @@
     "line": "Burning sails collapse into the churning bay as steel rings across blood-slick decks."
    }
   ],
-  "camera_notes": "High-angle swaying shipboard camera tracking across the locked gangplanks amid billowing smoke."
+  "camera_notes": "High-angle swaying shipboard camera tracking across the locked gangplanks amid billowing smoke.",
+  "mission": "m35-burning-harbor",
+  "timing": "intro"
  },
  {
   "id": "cs-act3-vesperion-wreck-shrine",
@@ -719,7 +729,9 @@
     "line": "A deafening discordant clang echoes across the cliffs as hundreds of bells crack simultaneously."
    }
   ],
-  "camera_notes": "Wide symmetrical shot down the aisle of hanging ship-bells, shaking violently as the central bell shatters."
+  "camera_notes": "Wide symmetrical shot down the aisle of hanging ship-bells, shaking violently as the central bell shatters.",
+  "mission": "m34-clashing-banners",
+  "timing": "intro"
  },
  {
   "id": "cs-act4-fissure-forging",

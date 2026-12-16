@@ -27,3 +27,19 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 
 - `npx vitest run tests/act3-real-choices.test.ts tests/act3-ledger.test.ts tests/mission-choice.test.ts` — 24 passed.
 - `npm run typecheck` 0; full `npx vitest run` 262 files, **2150 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated; `SITE_BASE='/'; npm run build` ok.
+
+## Piece 3 — six orphaned Act III scripted scenes bound to missions (16.12 06:18)
+
+- `public/data/content/cutscene-scripts.json`: the six `cs-act3-*` scenes had no `mission`/`timing`, so `normalizeCutsceneScripts` dropped every one of them. Bound now (timing `intro`):
+  - `cs-act3-drydock-liberation` → `m24-pledge-at-oakhaven`
+  - `cs-act3-field-hospital-vigil` → `m27-field-infirmary`
+  - `cs-act3-sunken-citadel-tide` → `m28-sunken-citadel`
+  - `cs-act3-vane-vault-breach` → `m33-high-stakes-gambit`
+  - `cs-act3-vesperion-wreck-shrine` → `m34-clashing-banners`
+  - `cs-act3-harborwatch-boarding` → `m35-burning-harbor`
+- New `tests/act3-cutscenes.test.ts` (3 tests): all six survive normalization, each binds to an Act III mission with timing `intro` and ≥4 lines, `scriptedScenesFor` resolves each for its mission, and no Act III record lacks mission/timing.
+
+### Verification (piece 3)
+
+- `npx vitest run tests/act3-cutscenes.test.ts tests/cutscene-scripts.test.ts tests/act3-ledger.test.ts` — 14 passed.
+- `npm run typecheck` 0; full `npx vitest run` 262 files, **2153 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.
