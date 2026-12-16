@@ -21,13 +21,14 @@ const KITER_FAMILIES = new Set([
   'rift-moth',
   'redglass-drake',
 ]);
-const SHAMAN_FAMILIES = new Set(['fallen-shaman', 'witch-doctor', 'greater-mummy']);
+const SHAMAN_FAMILIES = new Set(['fallen-shaman', 'witch-doctor', 'greater-mummy', 'cinder-shaman']);
 const HEXER_FAMILIES = new Set([
   'spore-matron',
   'ash-weaver',
   'mire-wisp',
   'frost-bell',
   'night-orchard',
+  'cultist-warden',
   'morvessa',
   'vesperion',
   'ashkarath',
@@ -44,7 +45,7 @@ const TANK_FAMILIES = new Set([
   'anvilmaw-smith',
   'gorrathul',
 ]);
-const LUNGER_FAMILIES = new Set(['claw-viper', 'dune-lurker', 'gloom-stag', 'dune-beast', 'pale-burrower']);
+const LUNGER_FAMILIES = new Set(['claw-viper', 'dune-lurker', 'gloom-stag', 'dune-beast', 'pale-burrower', 'bog-leech']);
 const CHARGER_FAMILIES = new Set([
   'briar-hound',
   'thorn-boar',
@@ -55,6 +56,19 @@ const CHARGER_FAMILIES = new Set([
   'hollow-knight',
   'hollow-king',
 ]);
+
+/** True when a monster family has an explicit tactical-role entry (Q8 coverage gate). */
+export function hasExplicitMonsterRole(family: string): boolean {
+  return (
+    COWARD_FAMILIES.has(family) ||
+    KITER_FAMILIES.has(family) ||
+    SHAMAN_FAMILIES.has(family) ||
+    HEXER_FAMILIES.has(family) ||
+    TANK_FAMILIES.has(family) ||
+    LUNGER_FAMILIES.has(family) ||
+    CHARGER_FAMILIES.has(family)
+  );
+}
 
 /**
  * Classify any enemy unit into one of the 6 Thornvael tactical AI archetypes.
