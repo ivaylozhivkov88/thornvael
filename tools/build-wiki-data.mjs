@@ -3327,6 +3327,53 @@ export function buildWikiData() {
     'wiki/icons/achievement-economy-gold.png',
   );
 
+  const gatedTerms = [
+    [
+      'cycle-motivation',
+      'Why the March Repeats',
+      'The company does not march for glory alone. Every victory is entered in the ledger, and when the Crown of Order or the Furnace Heart falls, the account closes and reopens at Sunken Ford. Only the player\'s memory and the unlocked difficulties cross that threshold — the story is written so the ending explains the beginning.',
+      ['glossary/labyrinth-cycle', 'glossary/the-ledger'],
+      'wiki/icons/tip-guide.png',
+    ],
+    [
+      'balance-philosophy',
+      'Balance: Every Gain Costs Something',
+      'Every option costs something else: gold taken from the crypts is rest not given to the line; an officer spared is a garrison forewarned; a hoard seized is a conduit left burning. No choice is labelled good or evil — the ledger only records what was chosen and what followed.',
+      ['glossary/the-ledger', 'glossary/cycle-motivation'],
+      'wiki/icons/tip-combat.png',
+    ],
+    [
+      'the-ledger',
+      'THE LEDGER',
+      'THE LEDGER is the moving record of the company\'s command. Each mission writes one first-person ledger line before its codex note; every field choice raises a flag with a deed line; and the final endings of Crown of Order and Ember Reckoning read out every deed still standing, each exactly once.',
+      ['glossary/balance-philosophy', 'glossary/labyrinth-cycle'],
+      'wiki/icons/tip-town.png',
+    ],
+    [
+      'labyrinth-cycle',
+      'The Labyrinth & Difficulty Cycle',
+      'The end of Act IV is tied to the start of Act I: after the credits the player realises nothing ended — the whole campaign is a labyrinth and they have returned to the beginning rather than left it. Nothing is hinted on a first run; on a replay the path branches wider. Only the first difficulty is open at the start; clearing a difficulty unlocks the next in order, previous ones stay open, and the cap reaches 99 on Hell. Each player keeps their own memory, saves and play.',
+      ['glossary/cycle-motivation', 'glossary/the-ledger'],
+      'wiki/icons/tip-map.png',
+    ],
+  ];
+  for (const [id, title, text, related, iconPath] of gatedTerms) {
+    gl.push({
+      id,
+      type: 'glossary',
+      title,
+      summary: text,
+      img: pic('glossary', id, 'infobox/emblem', iconPath),
+      infobox: [
+        ['Kind', 'Design note'],
+        ['Gate', 'Act IV (spoilers)'],
+      ],
+      sections: [{ h: 'Overview', p: [text] }],
+      related,
+      tags: { level: 0, rarity: '' },
+      gate: { a: 4 },
+    });
+  }
   out.glossary = uniqBy(gl, 'id');
 
   // ---------- index & link validation ----------

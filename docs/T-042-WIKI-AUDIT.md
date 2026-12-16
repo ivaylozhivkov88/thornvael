@@ -137,3 +137,21 @@
 
 - `npx vitest run tests/t042-wiki-status-counts.test.ts` — 2 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки; пълен vitest в CI (`--maxWorkers=1`).
+
+## Парче 7 — gated текстове: мотивация, баланс, THE LEDGER, лабиринт (16.12 10:04, лек прозорец)
+
+- `tools/build-wiki-data.mjs`: 4 нови glossary бележки с `gate: { a: 4 }` (скрити при Hide spoilers преди Акт IV):
+  - `cycle-motivation` — „Why the March Repeats“ (мотивация на цикъла: крайят на Акт IV се връзва с началото на Акт I,
+    само паметта и отключените трудности минават прага);
+  - `balance-philosophy` — „Balance: Every Gain Costs Something“ (всяка печалба струва нещо, без морални етикети);
+  - `the-ledger` — „THE LEDGER“ (ledger_line на всяка мисия, deed редове при избори, финален recap без дубликат);
+  - `labyrinth-cycle` — „The Labyrinth & Difficulty Cycle“ (край = начало, отключване поред, таван 99 на Hell,
+    собствена памет/записи/игра на играча).
+- `wiki:data`: **2388 записа** (беше 2384), 20 файла, 0 placeholders.
+- Нов `tests/t042-gated-texts.test.ts` (2 теста: 4-те записа съществуват, индексирани, с gate `{a:4}`, текст >120 знака,
+  икона съществува; взаимни връзки и ключови думи).
+
+### Проверка (парче 7)
+
+- `npx vitest run tests/t042-gated-texts.test.ts tests/wiki-data.test.ts tests/wiki-spoilers.test.ts` — 16 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; пълен vitest в CI (`--maxWorkers=1`).
