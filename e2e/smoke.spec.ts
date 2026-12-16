@@ -99,3 +99,31 @@ test('load, select, move, offline reload', async ({ page, context }) => {
   await page.waitForFunction(() => window.__game);
   expect(await page.evaluate(() => window.__game!.sim.tick)).toBeGreaterThanOrEqual(0);
 });
+
+test.describe('desktop mouse controls', () => {
+  test.use({ viewport: { width: 1366, height: 768 } });
+
+  test('no virtual stick on desktop; movement is click-only', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/thornvael/?hero=warrior,m,medium');
+    await page.waitForFunction(() => window.__game);
+    // Headless Chromium reports (pointer: coarse) with zero touch points —
+    // the stick is touch-only, so it must still stay hidden here.
+    await expect(page.locator('#virtual-stick-container')).toBeHidden();
+    // The game boots in WASD mode; switch to Mouse mode like the other
+    // click-to-move tests do.
+    await page.locator('#btn-controls').click();
+    // Mouse clicks reach the map: clicking the hero selects it, and a right
+    // click orders a real move (nothing swallows mouse input).
+    const [sx, sy] = (await page.evaluate(() => window.__game!.unitScreen(0)))!;
+    await page.mouse.click(sx, sy);
+    expect(await page.evaluate(() => window.__game!.selected())).toEqual([0]);
+    const before = await page.evaluate(() => window.__game!.posTiles(0));
+    await page.mouse.click(sx + 90, sy + 20, { button: 'right' });
+    await page.waitForFunction((x) => window.__game!.posTiles(0)[0] !== x[0] || window.__game!.posTiles(0)[1] !== x[1], before);
+    await expect(page.locator('#virtual-stick-container')).toBeHidden();
+    await page.screenshot({ path: 'test-results/stick-desktop-hidden.png' });
+    expect(errors).toEqual([]);
+  });
+});

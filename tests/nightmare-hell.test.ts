@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   getDifficultyTier,
   getDifficultyCalibration,
@@ -86,8 +86,38 @@ const mockDocument = {
 (globalThis as any).document = mockDocument;
 
 // Dynamically import classes that touch DOM/storage
-const { VirtualStick } = await import('../src/virtualstick');
+const { VirtualStick, hasTouchInput } = await import('../src/virtualstick');
 const { KeybindManager, DEFAULT_KEYBINDS } = await import('../src/keybinds');
+
+// Touch-environment mock for the VirtualStick tests: simulates desktop
+// (0 touch points, optionally with a coarse pointer like headless Chromium)
+// vs a real touch device. Globals are restored after each test.
+const origNavigatorDesc = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+const origMatchMediaDesc = Object.getOwnPropertyDescriptor(globalThis, 'matchMedia');
+function mockTouchEnv(touchPoints: number, coarse: boolean): void {
+  Object.defineProperty(globalThis, 'navigator', {
+    value: { maxTouchPoints: touchPoints },
+    configurable: true,
+    writable: true,
+  });
+  Object.defineProperty(globalThis, 'matchMedia', {
+    value: () => ({
+      matches: coarse,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }),
+    configurable: true,
+    writable: true,
+  });
+}
+afterEach(() => {
+  if (origNavigatorDesc) Object.defineProperty(globalThis, 'navigator', origNavigatorDesc);
+  else delete (globalThis as any).navigator;
+  if (origMatchMediaDesc) Object.defineProperty(globalThis, 'matchMedia', origMatchMediaDesc);
+  else delete (globalThis as any).matchMedia;
+});
 
 describe('Phase 11: Nightmare & Hell End-Game Calibration', () => {
   describe('Difficulty Calibration Tiers & Multipliers', () => {
@@ -246,6 +276,7 @@ describe('Phase 11: Mobile Virtual Analog Stick & Keybind Manager', () => {
     });
 
     it('can be explicitly enabled or disabled', () => {
+      mockTouchEnv(5, true);
       const stick = new VirtualStick();
       stick.setEnabled(false);
       expect(stick.isEnabled()).toBe(false);
@@ -255,6 +286,53 @@ describe('Phase 11: Mobile Virtual Analog Stick & Keybind Manager', () => {
       expect(stick.isEnabled()).toBe(true);
       expect(stick.root.style.display).toBe('block');
       stick.destroy();
+    });
+
+    it('stays hidden on desktop without touch hardware, even when coarse matches', () => {
+      // Headless Chromium (CI, Playwright) reports (pointer: coarse) with zero
+      // touch points — that must not enable the stick.
+      mockTouchEnv(0, true);
+      expect(hasTouchInput()).toBe(false);
+      const stick = new VirtualStick();
+      expect(stick.isEnabled()).toBe(false);
+      expect(stick.root.style.display).toBe('none');
+      stick.setEnabled(true);
+      expect(stick.isEnabled()).toBe(false);
+      expect(stick.root.style.display).toBe('none');
+      stick.destroy();
+    });
+
+    it('stays hidden on desktop even with a stuck ON preference', () => {
+      mockTouchEnv(0, false);
+      mockLocalStorage.setItem('thornvael.virtualStick', 'on');
+      const stick = new VirtualStick();
+      expect(stick.isEnabled()).toBe(false);
+      expect(stick.root.style.display).toBe('none');
+      stick.destroy();
+    });
+
+    it('shows automatically on touch devices', () => {
+      mockTouchEnv(5, true);
+      expect(hasTouchInput()).toBe(true);
+      const stick = new VirtualStick();
+      expect(stick.isEnabled()).toBe(true);
+      expect(stick.root.style.display).toBe('block');
+      stick.destroy();
+    });
+
+    it('hasTouchInput is false without a navigator or touch points', () => {
+      const desc = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+      try {
+        delete (globalThis as any).navigator;
+        expect(hasTouchInput()).toBe(false);
+        Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true, writable: true });
+        expect(hasTouchInput()).toBe(false);
+        Object.defineProperty(globalThis, 'navigator', { value: { maxTouchPoints: 0 }, configurable: true, writable: true });
+        expect(hasTouchInput()).toBe(false);
+      } finally {
+        if (desc) Object.defineProperty(globalThis, 'navigator', desc);
+        else delete (globalThis as any).navigator;
+      }
     });
   });
 

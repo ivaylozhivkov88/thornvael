@@ -20,6 +20,7 @@ import { DEFAULT_KEYBINDS, keybindManager } from './keybinds';
 import { type AutoCastMode, type AutoFightMode, readPreferences, writePreference } from './preferences';
 import { SPELLS, type SpellDef, St, Tk } from './sim/spelldata';
 import { MobileControlsHelp } from './ui-extra/mobile-controls-help';
+import { hasTouchInput } from './virtualstick';
 import { applyUxSettings, loadUxSettings, saveUxSettings, type TextScalePreset } from './ui-extra/settings-panel';
 
 export interface PauseMenuCtx {
@@ -1205,7 +1206,9 @@ export class PauseMenu {
     touchGuideBtn.onclick = () => this.openMobileHelp();
     touchGuideRow.append(touchGuideLabel, touchGuideBtn);
 
-    gameBox.append(cameraRow, stickRow, touchGuideRow);
+    // The stick is touch-only: on a desktop with a mouse there is nothing to toggle.
+    if (hasTouchInput()) gameBox.append(cameraRow, stickRow, touchGuideRow);
+    else gameBox.append(cameraRow, touchGuideRow);
 
     // 4. Optional Gameplay Assists Section ("Play Your Way")
     const prefs = readPreferences();

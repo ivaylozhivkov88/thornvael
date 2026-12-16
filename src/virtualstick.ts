@@ -9,6 +9,18 @@ export interface VirtualStickOptions {
   onVectorChange?: (dx: number, dy: number) => void;
 }
 
+/**
+ * True only when the device really has a touch screen. Media queries alone are
+ * not proof: headless Chromium (CI, Playwright) reports `(pointer: coarse)`
+ * with zero touch points, and some desktops report one too. The stick is
+ * touch-only, so this gate is checked on every enable path, including the
+ * explicit ON toggle — a desktop with a mouse never shows the stick.
+ */
+export function hasTouchInput(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return (navigator.maxTouchPoints ?? 0) > 0;
+}
+
 export class VirtualStick {
   public readonly root: HTMLElement;
   private readonly base: HTMLElement;
@@ -45,7 +57,10 @@ export class VirtualStick {
     this.base.append(innerRing, this.thumb);
     this.root.append(this.base);
 
-    // Default auto-detect: show on touch devices or if explicitly enabled
+    // Touch-only visibility: real touch hardware is required on every path.
+    // `'ontouchstart' in window` is true in every desktop Chrome and
+    // `(pointer: coarse)` matches in headless Chromium with zero touch points,
+    // so neither can tell a phone from a mouse on its own.
     let pref = 'auto';
     try {
       pref = localStorage.getItem('thornvael.virtualStick') ?? 'auto';
@@ -53,19 +68,19 @@ export class VirtualStick {
       // storage unavailable
     }
 
-    // `'ontouchstart' in window` is true in every desktop Chrome, so it cannot be used to
-    // tell a phone from a mouse. Only a coarse pointer (or a touch screen with no hover)
-    // means the stick is actually needed; on a PC it would sit over the map unused.
+    const touch = hasTouchInput();
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     const noHover = typeof matchMedia === 'function' && matchMedia('(hover: none)').matches;
-    const isTouchDevice = coarse || (noHover && (navigator.maxTouchPoints ?? 0) > 0);
+    const mediaSaysTouch = typeof matchMedia !== 'function' || coarse || noHover;
 
     if (pref === 'off') {
       this.enabled = false;
     } else if (pref === 'on') {
-      this.enabled = true;
+      // An explicit ON from another session still needs a touch screen;
+      // a stuck 'on' value must never resurrect the stick on a desktop.
+      this.enabled = touch;
     } else {
-      this.enabled = Boolean(isTouchDevice);
+      this.enabled = touch && mediaSaysTouch;
     }
 
     this.root.style.display = this.enabled ? 'block' : 'none';
@@ -105,6 +120,9 @@ export class VirtualStick {
     };
 
     this.base.addEventListener('pointerdown', (e) => {
+      // Mouse never drives the stick: on desktop (and on touch-laptops with a
+      // mouse) clicks must reach the map for click-to-move.
+      if (e.pointerType === 'mouse') return;
       e.preventDefault();
       e.stopPropagation();
       try {
@@ -123,6 +141,8 @@ export class VirtualStick {
       'pointerdown',
       (e: PointerEvent) => {
         if (!this.enabled || this.active) return;
+        // Mouse clicks are click-to-move, never stick drags.
+        if (e.pointerType === 'mouse') return;
         const target = e.target as HTMLElement | null;
         if (target?.closest('.virtual-stick-container, button, a, input, .gothic-hud, .bar, .squad-bar, .gothic-dialogue-overlay, .sheet, dialog, .pause-menu, .town-ui, .waypoint-modal-backdrop')) return;
         if (e.clientX > window.innerWidth * 0.45 || e.clientY < window.innerHeight * 0.35) return;
@@ -207,9 +227,13 @@ export class VirtualStick {
   }
 
   setEnabled(on: boolean): void {
-    this.enabled = on;
-    this.root.style.display = on ? 'block' : 'none';
-    if (!on) {
+    // Touch-only: even an explicit ON cannot show the stick on a device
+    // without a touch screen. The requested value is still stored, so the
+    // choice travels with the profile; it just takes effect on touch hardware.
+    const effective = on && hasTouchInput();
+    this.enabled = effective;
+    this.root.style.display = effective ? 'block' : 'none';
+    if (!effective) {
       this.active = false;
       this.vecX = 0;
       this.vecY = 0;
