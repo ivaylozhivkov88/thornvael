@@ -77,3 +77,16 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 
 - `npx vitest run tests/act3-vesperion-boss.test.ts` with the other Act III + act2-bosses suites — 29 passed.
 - `npm run validate` OK; `npm run typecheck` 0; full `npx vitest run` 262 files, **2160 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.
+
+## Piece 7 — Baron Vane becomes the m33 boss (16.12 06:34)
+
+- `public/data/content/bosses.json`: new `baron-vane` entry — title "Baron of the Hollow Treasury", `mission: "m33-high-stakes-gambit"`, 6-line pre-fight (narrator, Vane, Orson, Vane, hero, Vane), 4 HP phases with taunt barks, 3 special callouts (Silver Weight, Vault Chorus, Foreclosure), 4-line death scene, `hero_reaction` and `loot_flavor`.
+- `public/data/content/mission-rosters.json`: m33 boss `captain-draven` → `baron-vane` (the old name had no bosses.json entry).
+- `public/data/content/missions.json`: m33 field intro gains Orson's line naming Baron Vane and his sold vaults.
+- New `tests/act3-vane-boss.test.ts` (3 tests): Vane bound to the real Act III mission m33 with all blocks present; m33 roster names Vane and `captain-draven` is gone; m33 intro names Baron Vane and keeps the real `m33-cracked-crypts` choice.
+
+### Verification (piece 7)
+
+- `npx vitest run tests/act3-vane-boss.test.ts tests/act3-vesperion-boss.test.ts tests/act3-ledger.test.ts tests/act3-real-choices.test.ts tests/act2-bosses.test.ts` — 29 passed.
+- `npm run validate` OK (103 quests, 337 dialogues, all maps/wiki/act2/act3 valid).
+- `npm run typecheck` 0; `biome lint` 0 errors (385 pre-existing warnings); `wiki:data` 20 files / 2369 entries; `manifest` 4085 files; full `npx vitest run` 262 files, **2163 passed / 1 skipped**, 0 failed.

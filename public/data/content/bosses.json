@@ -1159,5 +1159,111 @@
   ],
   "hero_reaction": "Vorak wanted to melt the world into nothing. I will forge it into something no storm can ever break.",
   "loot_flavor": "The Crown of Thorns and Cinder—blackened meteoric iron fused with living volcanic fire."
+ },
+ "baron-vane": {
+  "id": "baron-vane",
+  "title": "Baron of the Hollow Treasury",
+  "mission": "m33-high-stakes-gambit",
+  "pre_fight": [
+   {
+    "speaker": "narrator",
+    "line": "The reliquary keep's inner door groans open on a counting-room lit by oil-paper lamps and silver scales."
+   },
+   {
+    "speaker": "baron-vane",
+    "line": "Mind the threshold, sellswords. Every coin in this vault is already pledged to the coven—and I do not part with pledged collateral."
+   },
+   {
+    "speaker": "npc-orson-quartermaster",
+    "line": "He is neither soldier nor sorcerer. He is a baron who sold his own keep's walls to the highest fund. Cut his guard down and his scales with them."
+   },
+   {
+    "speaker": "baron-vane",
+    "line": "The shadow coven paid double to see Harborwatch burn, and I count honestly. What do your promises weigh?"
+   },
+   {
+    "speaker": "hero",
+    "line": "They weigh steel, and they do not melt into the catacombs before morning. Run him down."
+   },
+   {
+    "speaker": "baron-vane",
+    "line": "Then let us see what the treasury buys. Halberdiers—clear the counting-room!"
+   }
+  ],
+  "phases": [
+   {
+    "hp_pct": 100,
+    "line": "Ledger and halberd, gentlemen—the only two honest things in this world.",
+    "taunt_barks": [
+     "Tally a few more debts!",
+     "The weights are already in my favour!",
+     "Do not dent the chests behind them!"
+    ]
+   },
+   {
+    "hp_pct": 66,
+    "line": "Stubborn lot. Guards—open the west vault and spend whatever it takes to hold this floor!",
+    "taunt_barks": [
+     "Buy another spear!",
+     "Pay them in silver, pay them in time!",
+     "The reliquaries go with me!"
+    ]
+   },
+   {
+    "hp_pct": 33,
+    "line": "This is not how the balance should be settled... The coven promised me fire, not this!",
+    "taunt_barks": [
+     "Seal the strongboxes!",
+     "Every coin weighs against my door!",
+     "Keep them off the scales!"
+    ]
+   },
+   {
+    "hp_pct": 10,
+    "line": "Aaah—the scales... spill the scales...",
+    "taunt_barks": [
+     "Not the treasury—not my ledger!",
+     "Have one coin for your trouble!",
+     "Spare the baron!"
+    ]
+   }
+  ],
+  "special_callouts": [
+   {
+    "name": "Silver Weight",
+    "telegraph_line": "Weigh the door—pin them under the falling strongbox!",
+    "hit_line": "Feel what honest bullion weighs!"
+   },
+   {
+    "name": "Vault Chorus",
+    "telegraph_line": "Spend the reserve—bring the extra halberdiers forward!",
+    "hit_line": "The treasury pays for every inch!"
+   },
+   {
+    "name": "Foreclosure",
+    "telegraph_line": "Let the tally close their account!",
+    "hit_line": "Your debts are called, sellswords!"
+   }
+  ],
+  "death_scene": [
+   {
+    "speaker": "baron-vane",
+    "line": "The scales... you broke the scales..."
+   },
+   {
+    "speaker": "npc-orson-quartermaster",
+    "line": "The vault seals are still half open. Whatever the baron promised the coven, the gold in here was weighed for a war, not a sermon."
+   },
+   {
+    "speaker": "hero",
+    "line": "Take the war chests. Leave his ledgers to rot with him."
+   },
+   {
+    "speaker": "narrator",
+    "line": "A brass scale-pan crashes onto the flagstones, then the heavy ledgers one by one."
+   }
+  ],
+  "hero_reaction": "He counted every debt except his own.",
+  "loot_flavor": "The baron's strongbox is still banded in dark iron, stamped with the crest of the Hollow Treasury."
  }
 }

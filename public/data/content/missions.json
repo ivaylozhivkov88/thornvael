@@ -2767,6 +2767,10 @@
    {
     "speaker": "hero",
     "line": "Keep shields tight—we take what the kings left behind and break the keep."
+   },
+   {
+    "speaker": "npc-orson-quartermaster",
+    "line": "Baron Vane has sold his keep to the coven and his vaults to the highest coffers. Crack the crypts or the central keep—but leave nothing for the baron to weigh again."
    }
   ],
   "milestones": [
