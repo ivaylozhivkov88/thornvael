@@ -160,3 +160,14 @@ T-050 код, T-008 и нов арт чакат „да“. Ръчно одоб�
 - Опашка: T-034, T-035, T-042, T-012, T-036, T-037, T-038, T-039, после дългата опашка. Реални подобрения, без пълнеж.
 - Червен CI/Deploy се оправя първо, преди нова задача.
 - T-050, T-008 и нов арт без одобрение не се пипат.
+
+## 2026-12-16 07:17 Sofia — СЛЕДВАЩА ЗАДАЧА: избрани gamedev skills, точково ползване
+
+Ивайло одобри избрани skills от gamedev-skills/awesome-gamedev-agent-skills, pin към commit `d929391f9a12682101db3dc0e1bb4284d3cc6fc5`, сложени в `.opencode/skills/`: `pixijs-rendering`, `web-game-playtest`, `rpg`, `save-systems`, `performance-optimization`, `game-ui-ux`. Без router, без останалите 76 skills, без автономен Game Loop.
+
+- Ползвай ги точково, само когато текущата задача от TASKS.md го иска: PixiJS рендер/дефекти, playtest на нов build, RPG числа/баланс, save/load, performance измерване, HUD/UI.
+- Проектните правила имат предимство: DECISIONS.md, TASKS.md опашката, арт правилата и одобренията на Ивайло са над всеки skill. Дизайнът е settled, без нови системи заради skill съвет.
+- Settled числа, арт, кукла и ръчно одобрени части не се променят по общ skill съвет. T-050, T-008 и нов арт чакат „да“.
+- `web-game-playtest/scripts/playtest.mjs` е прегледан: локален Playwright runner, планове като данни, пише само в зададена изходна папка, без теглене или изпълнение на външен код. Ползвай го само с доверен локален адрес/файл на играта.
+- Изключени при качването: Godot asset `frame_stats.gd` от performance-optimization (не е за PixiJS проект) и `agents/openai.yaml` от web-game-playtest (метаданни за друг агент).
+- Update на skills само след преглед и нов pin, не автоматично.
