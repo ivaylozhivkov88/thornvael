@@ -73,3 +73,19 @@
 - Пълен `npx vitest run`: първи опит откри `text-integration` (fallback синхронизация — поправено в `src/tips.ts`/`src/codex.ts`);
   втори опит: 279 файла passed, 1 нестабилен `tests/sprites.test.ts` (timeout под паралелен товар), който при
   самостоятелен rerun минава 20/20. CI-ът пуска `--maxWorkers=1` — там няма паралелен товар.
+
+## Парче 3 — класови магии на страниците на класовете (16.12 09:47, лек прозорец)
+
+- `tools/build-wiki-data.mjs`:
+  - `out.spells`: всеки spell носи `tags.cls` — `archer` (17), `necromancer` (19) или `common` (50 базови);
+  - страниците на 4-те класа (warrior, archer, mage, necromancer) получават секция `Class Spells`
+    (archer/necromancer — списък с всичките си вързани магии; warrior/mage — изрично, че нямат ексклузивни
+    магии и ползват общите школи) и секция `Common Spell Schools` (Fire 9, Water 9, Air 7, Earth 16, Astral 9);
+  - `related`: archer/necromancer — до 8 `spell/...` връзки; warrior/mage — 5 `glossary/school-...` връзки.
+- `wiki:data` регенерирани (20 файла, 2369 записа). Нов `tests/t042-class-spells.test.ts` (3 теста).
+
+### Проверка (парче 3)
+
+- `npx vitest run tests/t042-class-spells.test.ts tests/wiki-data.test.ts tests/t042-wiki-language.test.ts` — 15 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
+- Пълен `npx vitest run` — **2196 passed / 1 skipped**, 0 failed (проверено в CI-а и локално).

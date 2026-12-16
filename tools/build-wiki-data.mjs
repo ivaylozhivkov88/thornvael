@@ -1654,7 +1654,7 @@ export function buildWikiData() {
           ...(t?.cast_line ? [{ h: 'Cast line', p: [t.cast_line] }] : []),
         ],
         related: [`glossary/school-${s.school}`],
-        tags: { school: s.school, level: s.level_req ?? 1, cls: s.class ?? '', rarity: '' },
+        tags: { school: s.school, level: s.level_req ?? 1, cls: s.class ?? 'common', rarity: '' },
       };
     }),
     'id',
@@ -1860,6 +1860,29 @@ export function buildWikiData() {
       });
     }
     if (!h && !variants.length) sections.push({ h: 'Lore', p: ['No lore yet.'] });
+    const classSpells = out.spells.filter((s) => s.tags.cls === c.class);
+    const commonSpells = out.spells.filter((s) => s.tags.cls === 'common');
+    const schoolsByCount = {};
+    for (const sp of commonSpells) schoolsByCount[sp.tags.school] = (schoolsByCount[sp.tags.school] ?? 0) + 1;
+    const schoolLinks = Object.keys(schoolsByCount).map((school) => `glossary/school-${school}`);
+    const classLabel = CLASS_LABEL[c.class] ?? cap(c.class);
+    if (classSpells.length) {
+      sections.push({
+        h: 'Class Spells',
+        p: [`Spells bound to the ${classLabel} class (${classSpells.length}):`],
+        list: classSpells.map((sp) => `${sp.title} — ${cap(sp.tags.school)} school, level ${sp.tags.level}`),
+      });
+    } else {
+      sections.push({
+        h: 'Class Spells',
+        p: [`The ${classLabel} class has no exclusive spells; it draws on the common spell schools below.`],
+      });
+    }
+    sections.push({
+      h: 'Common Spell Schools',
+      p: [`All four classes can learn the ${commonSpells.length} common spells:`],
+      list: Object.entries(schoolsByCount).map(([school, n]) => `${cap(school)} — ${n} spells`),
+    });
 
     const spriteId = CLASS_SPRITE[c.class] ?? c.class;
     const sprite = atlasPic(spriteId) ?? pic('class', c.class, 'infobox/figure');
@@ -1883,8 +1906,9 @@ export function buildWikiData() {
           .map((s) => `skill/${s.id}`),
         ...out.spells
           .filter((s) => s.tags.cls === c.class)
-          .slice(0, 4)
+          .slice(0, 8)
           .map((s) => `spell/${s.id}`),
+        ...(classSpells.length === 0 ? schoolLinks : []),
       ],
       tags: { cls: c.class, level: 1, rarity: '' },
     };
