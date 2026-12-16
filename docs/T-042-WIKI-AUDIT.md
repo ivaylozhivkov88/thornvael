@@ -88,4 +88,21 @@
 
 - `npx vitest run tests/t042-class-spells.test.ts tests/wiki-data.test.ts tests/t042-wiki-language.test.ts` — 15 passed.
 - `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
-- Пълен `npx vitest run` — **2196 passed / 1 skipped**, 0 failed (проверено в CI-а и локално).
+- Пълен `npx vitest run` — 281 файла, **2196 passed / 1 skipped**, 0 failed.
+
+## Парче 4 — props-story страници в wiki (16.12 10:05, лек прозорец)
+
+- `tools/build-wiki-data.mjs`: 15 нови lore страници `lore/prop-*` от `public/props-story/props-story.json`
+  (`cairn`, `bone-totem`, `vault`, `ledger`, `granary`, `kiln`, `weir`, `tithe-vault`, `boundary-obelisk`,
+  `portcullis`, `well`, `strongbox`, `beacon`, `lantern`, `mill`) — всяка с `img` от атласа
+  (`props-story/props-story.png`, координати от `frames['story/<key>']`, `sw/sh` от meta), описание,
+  инфобокс (Kind: Story prop, Act, Atlas frame) и връзка към картата на акта.
+- `wiki:data`: **2384 записа** (беше 2369), 20 файла, 0 placeholders; `index.json` съдържа 15-те `lore/prop-*`.
+- Нов `tests/t042-props-story.test.ts` (2 теста: 15 страници в индекса; координатите съвпадат с кадрите и са в границите на атласа).
+
+### Проверка (парче 4)
+
+- `npx vitest run tests/t042-props-story.test.ts tests/wiki-data.test.ts` — 11 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
+- Пълен `npx vitest run`: 281 файла passed, **2197 passed / 1 skipped**, 1 нестабилен
+  `tests/sprites.test.ts` (atlas CLI timeout под паралелен товар; при самостоятелен rerun 20/20 passed; CI пуска с `--maxWorkers=1`).

@@ -2598,6 +2598,58 @@ export function buildWikiData() {
       gate: { a: fn.act },
     });
   }
+  const STORY_PROPS = [
+    ['cairn', 'Story Prop: Trail Cairn', 1, 'A stacked-stone waymarker raised by the old road-wardens at every fork of the border roads.', 'map/map1'],
+    ['bone-totem', 'Story Prop: Bone Totem', 1, 'A warning totem of lashed antlers and carved bone set out by fen raiders to mark their hunting ground in the Whispers.', 'map/map1'],
+    ['vault', 'Story Prop: Undervault Gate', 1, 'The iron-banded doors of the dwarven undervaults below Thornwick, still holding tribute chests sealed at the Age of Chains.', 'map/map1'],
+    ['ledger', 'Story Prop: Salt Tithe Ledger', 1, 'The bound tithe-book kept by the bailiffs of the Salt Tithe, its pages listing every debt and every name struck from the roll.', 'map/map1'],
+    ['granary', 'Story Prop: Granary House', 2, 'A raised stone granary with a slate roof, built to hold the Redmarsh store of seed-grain and salted mutton against the alkali seasons.', 'map/map2'],
+    ['kiln', 'Story Prop: Lime Kiln', 2, 'A domed quicklime kiln that never cools; the masons of Greystone burn grout here for the highland curtain walls.', 'map/map2'],
+    ['weir', 'Story Prop: River Weir', 2, 'A timber weir and fish-trap spanning the Blackrun, its sluice boards raising or drowning the ford below.', 'map/map2'],
+    ['tithe-vault', 'Story Prop: Tithe Vault', 2, 'A low stone treasury sunk into the causeway, where the Salt Tithe was weighed before the Iron Pact claimed the coffers.', 'map/map2'],
+    ['boundary-obelisk', 'Story Prop: Boundary Obelisk', 1, 'A weathered boundary obelisk carved with the first dynasty marks that still divide the border fords from the fen.', 'map/map1'],
+    ['portcullis', 'Story Prop: Gauntlet Portcullis', 4, 'The triple iron portcullis of the Gauntlet of Iron, hung over a slow magma river and watched by twin bronze colossi.', 'map/map4'],
+    ['well', 'Story Prop: Courtyard Well', 2, 'A deep stone well in the Redmarsh courtyard; the water is bitter in high summer, but the caravans depend on it.', 'map/map2'],
+    ['strongbox', 'Story Prop: Iron Strongbox', 1, 'A banded strongbox pulled from a burned tollhouse on the Sunken Ford road, its lock still intact.', 'map/map1'],
+    ['beacon', 'Story Prop: Signal Beacon', 1, 'A highland watch beacon of tarred timber and iron basket; lit, it warns the entire border in a single night.', 'map/map1'],
+    ['lantern', 'Story Prop: Gallery Lantern', 1, 'A caged oil lantern kept burning along the Lantern Passage, the only light the drowned vaults below permit.', 'map/map1'],
+    ['mill', 'Story Prop: Waterside Mill', 1, 'A water-driven mill beside the Alder Bridge, grinding the valley grain until the bridge war stopped the wheel.', 'map/map1'],
+  ];
+  const storyAtlas = readJson('public/props-story/props-story.json', { frames: {}, meta: { size: { w: 1, h: 1 } } });
+  for (const [key, title, act, blurb, mapLink] of STORY_PROPS) {
+    const f = storyAtlas.frames[`story/${key}`];
+    if (!f) continue;
+    lore.push({
+      id: `prop-${key}`,
+      type: 'lore',
+      title,
+      summary: blurb,
+      img: {
+        src: 'props-story/props-story.png',
+        atlas: {
+          x: f.frame.x,
+          y: f.frame.y,
+          w: f.frame.w,
+          h: f.frame.h,
+          sw: storyAtlas.meta.size.w,
+          sh: storyAtlas.meta.size.h,
+          label: title,
+        },
+      },
+      infobox: [
+        ['Kind', 'Story prop'],
+        ['Act', String(act)],
+        ['Atlas frame', `story/${key}`],
+      ],
+      sections: [
+        { h: 'Description', p: [blurb] },
+        { h: 'Where it stands', p: [`Placed in the world of Act ${act} as a story prop on ${mapLink.replace('map/map', 'Map ')}.`] },
+      ],
+      related: [mapLink],
+      tags: { act, level: act, rarity: '' },
+      gate: { a: act },
+    });
+  }
   out.lore = uniqBy(lore, 'id');
 
   // ---------- achievements, tips, glossary ----------
