@@ -89,6 +89,32 @@ describe('saves', () => {
     expect(m.state.snap.hero!.inv).toEqual([{ item: 76, n: 1 }]);
   });
 
+  it('the envelope checksum detects tampered values but accepts pre-checksum saves', () => {
+    const a = start('market', 9);
+    const s = save(a, 'market', 9);
+    expect(typeof s.checksum).toBe('string');
+    expect(s.checksum!.length).toBeGreaterThan(8);
+
+    const text = encodeSave(s);
+    expect(() => decodeSave(text)).not.toThrow();
+
+    // Flip a stored value in the file text: the checksum must catch it.
+    const tampered = text.replace('"seed":9', '"seed":8');
+    expect(tampered).not.toBe(text);
+    expect(() => decodeSave(tampered)).toThrow(/checksum/);
+
+    // A save without a checksum (written before Q5) still loads.
+    const raw = JSON.parse(text) as Record<string, unknown>;
+    delete raw.checksum;
+    const legacy = migrateSave(raw);
+    expect(legacy.saveVersion).toBe(SAVE_VERSION);
+    expect(typeof legacy.checksum).toBe('string'); // re-stamped for the migrated shape
+
+    // A garbage checksum value is a mismatch, not a pass.
+    const bad = { ...s, checksum: 'deadbeef' };
+    expect(() => migrateSave(structuredClone(bad))).toThrow(/checksum/);
+  });
+
   it('junk, newer and damaged files are refused with a readable reason', () => {
     expect(() => decodeSave('not json')).toThrow(/not a save/);
     expect(() => decodeSave('{"format":"other"}')).toThrow(/not a save/);

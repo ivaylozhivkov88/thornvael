@@ -50,10 +50,52 @@ export interface SaveFile {
   name: string;
   label: string; // mission, hero and time, for the slot list
   state: SaveState;
+  /**
+   * Integrity checksum over the whole envelope (see saveChecksum). Absent in saves written
+   * before Q5; migrateSave accepts those, but a present-yet-wrong checksum means the stored
+   * bytes changed after writing and the save is refused. Not cryptographic — it catches
+   * corruption and silent tampering of values, which structural checks alone miss.
+   */
+  checksum?: string;
+}
+
+// ---- envelope checksum ----
+
+/** Canonical JSON: sorted object keys, typed arrays as { $t, b } exactly like encodeSave. */
+function stableText(v: unknown): string {
+  if (ArrayBuffer.isView(v) && !(v instanceof DataView)) {
+    const name = v.constructor.name as TypedName;
+    return name in TYPED ? JSON.stringify({ $t: name, b: toB64(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) }) : 'null';
+  }
+  if (Array.isArray(v)) return `[${v.map(stableText).join(',')}]`;
+  if (v && typeof v === 'object') {
+    const parts: string[] = [];
+    for (const k of Object.keys(v as Record<string, unknown>).sort()) {
+      const val = (v as Record<string, unknown>)[k];
+      if (val !== undefined) parts.push(`${JSON.stringify(k)}:${stableText(val)}`);
+    }
+    return `{${parts.join(',')}}`;
+  }
+  return JSON.stringify(v) ?? 'null';
+}
+
+/** FNV-1a over UTF-8 bytes, two independent 32-bit lanes concatenated as hex. Deterministic. */
+export function saveChecksum(save: SaveFile): string {
+  const { checksum: _ignored, ...envelope } = save;
+  const bytes = new TextEncoder().encode(stableText(envelope));
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193 ^ 0x9e3779b9;
+  for (const b of bytes) {
+    h1 = Math.imul(h1 ^ b, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ b, 0x85ebca6b) >>> 0;
+  }
+  return `${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`;
 }
 
 export function makeSave(name: string, label: string, state: SaveState, now = Date.now()): SaveFile {
-  return { format: SAVE_FORMAT, saveVersion: SAVE_VERSION, gameVersion: GAME_VERSION, createdAt: now, name, label, state: { ...state, ...(state.campaign ? { campaign: campaignSnapshot(state.campaign) } : {}) } };
+  const save: SaveFile = { format: SAVE_FORMAT, saveVersion: SAVE_VERSION, gameVersion: GAME_VERSION, createdAt: now, name, label, state: { ...state, ...(state.campaign ? { campaign: campaignSnapshot(state.campaign) } : {}) } };
+  save.checksum = saveChecksum(save);
+  return save;
 }
 
 const strings = (a: unknown): a is string[] => Array.isArray(a) && a.every((x) => typeof x === 'string' && x.length > 0);
@@ -119,9 +161,11 @@ function fromB64(b64: string): Uint8Array {
   return out;
 }
 
-/** JSON text of a save. Typed arrays become { $t: name, b: base64 }. */
+/** JSON text of a save. Typed arrays become { $t: name, b: base64 }. The checksum is
+ * (re)stamped on the encoded copy, so a file written from a loaded older save carries
+ * one too; corruption after this point is caught by migrateSave. */
 export function encodeSave(save: SaveFile): string {
-  return JSON.stringify(save, (_k, v: unknown) => {
+  return JSON.stringify({ ...save, checksum: saveChecksum(save) }, (_k, v: unknown) => {
     if (ArrayBuffer.isView(v) && !(v instanceof DataView)) {
       const name = v.constructor.name as TypedName;
       if (name in TYPED) return { $t: name, b: toB64(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) };
@@ -206,6 +250,11 @@ export function migrateSave(raw: unknown): SaveFile {
   if (!Number.isInteger(s.saveVersion) || s.saveVersion < 1) throw new Error('This save has no version.');
   if (s.saveVersion > SAVE_VERSION) throw new Error(`This save is from a newer version of the game (${s.gameVersion}). Update the game first.`);
   if (!s.state?.doc || !s.state.snap) throw new Error('This save is damaged.');
+  // Integrity first, before any migration mutates the envelope. Saves written before the
+  // checksum existed have none and are accepted; a wrong one means the bytes changed.
+  if (s.checksum !== undefined && (typeof s.checksum !== 'string' || saveChecksum(s) !== s.checksum)) {
+    throw new Error('This save is damaged (checksum mismatch).');
+  }
   if (s.saveVersion < 2) {
     // Version 1 snapshots carry no teams (taken from the map) and no town state (towns start fresh).
     s.state.snap.team ??= Uint8Array.from(s.state.doc.units.map((u) => u.team));
@@ -251,6 +300,9 @@ export function migrateSave(raw: unknown): SaveFile {
     s.state.campaign = campaignSnapshot(s.state.campaign);
     if (!s.state.node || !s.state.campaign.progress.unlocked.includes(s.state.node)) throw new Error('This save does not match its campaign.');
   }
+  // Re-stamp for the migrated shape, so verifying an already-migrated envelope (a second
+  // migrateSave call, or a slot re-exported after loading) still passes.
+  s.checksum = saveChecksum(s);
   return s;
 }
 
