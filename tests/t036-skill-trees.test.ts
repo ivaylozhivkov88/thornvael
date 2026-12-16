@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ALL_SKILL_NODES,
+  ARCHER_SKILL_TREE,
+  MAGE_SKILL_TREE,
+  NECROMANCER_SKILL_TREE,
+  WARRIOR_SKILL_TREE,
+} from '../src/skills/trees';
+
+type Cls = 'archer' | 'necromancer';
+const TREES: Record<Cls, readonly { id: string; branch: string; tier: number; maxRank: number; requires: readonly string[]; cls: string }[]> = {
+  archer: ARCHER_SKILL_TREE,
+  necromancer: NECROMANCER_SKILL_TREE,
+};
+
+describe('T-036 piece 1: Archer and Necromancer skill trees are complete (15 nodes, 3 branches)', () => {
+  it('both classes now have 15 nodes, five per branch, matching Warrior and Mage depth', () => {
+    expect(WARRIOR_SKILL_TREE.length).toBe(15);
+    expect(MAGE_SKILL_TREE.length).toBeGreaterThanOrEqual(15);
+    for (const cls of ['archer', 'necromancer'] as const) {
+      const tree = TREES[cls];
+      expect(tree, cls).toHaveLength(15);
+      const perBranch: Record<string, number> = {};
+      for (const n of tree) {
+        expect(n.cls, `${cls}.${n.id} cls`).toBe(cls);
+        expect(n.maxRank, `${cls}.${n.id} maxRank`).toBeGreaterThanOrEqual(1);
+        expect(n.maxRank, `${cls}.${n.id} maxRank`).toBeLessThanOrEqual(5);
+        perBranch[n.branch] = (perBranch[n.branch] ?? 0) + 1;
+      }
+      expect(Object.keys(perBranch), `${cls} branches`).toHaveLength(3);
+      for (const [branch, count] of Object.entries(perBranch)) expect(count, `${cls}/${branch}`).toBe(5);
+    }
+    expect(new Set(ARCHER_SKILL_TREE.map((n) => n.branch))).toEqual(new Set(['Marksmanship', 'Trapper', 'Windrunner']));
+    expect(new Set(NECROMANCER_SKILL_TREE.map((n) => n.branch))).toEqual(new Set(['Ossuary', 'Plaguecraft', 'Threshold']));
+  });
+
+  it('keeps the original five node ids per class, valid requires and unique ids across all classes', () => {
+    const archerOrig = ['arc_mrk_1', 'arc_mrk_2', 'arc_mrk_3', 'arc_trp_1', 'arc_wnd_1'];
+    const necroOrig = ['nec_oss_1', 'nec_oss_2', 'nec_plg_1', 'nec_thr_1', 'nec_thr_2'];
+    const archerIds = new Set(ARCHER_SKILL_TREE.map((n) => n.id));
+    const necroIds = new Set(NECROMANCER_SKILL_TREE.map((n) => n.id));
+    for (const id of archerOrig) expect(archerIds.has(id), id).toBe(true);
+    for (const id of necroOrig) expect(necroIds.has(id), id).toBe(true);
+
+    const allIds = ALL_SKILL_NODES.map((n) => n.id);
+    expect(new Set(allIds).size).toBe(allIds.length);
+
+    for (const cls of ['archer', 'necromancer'] as const) {
+      const ids = new Set(TREES[cls].map((n) => n.id));
+      for (const n of TREES[cls]) {
+        for (const req of n.requires) expect(ids.has(req), `${cls}.${n.id} broken req ${req}`).toBe(true);
+      }
+      const tiers = new Set(TREES[cls].map((n) => n.tier));
+      expect(tiers, `${cls} tiers`).toEqual(new Set([1, 2, 3, 4, 5]));
+    }
+  });
+});
