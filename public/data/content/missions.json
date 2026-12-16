@@ -2627,6 +2627,10 @@
    {
     "speaker": "hero",
     "line": "Cut their supply escorts and drive the grain through Highgate's gate."
+   },
+   {
+    "speaker": "hero",
+    "line": "Before we touch a single enemy wagon, crack our own salt packs and feed Highgate's garrison. We feed our own first—a starving ally is a gate left open."
    }
   ],
   "milestones": [
@@ -2650,6 +2654,10 @@
    {
     "speaker": "npc-corin-scout",
     "line": "The grain rolls through the gate and Highgate's green flares burn against the storm clouds. Harborwatch's outer ring holds!"
+   },
+   {
+    "speaker": "hero",
+    "line": "We emptied our own packs into Highgate's kitchens before the wagons rolled. Let the ledger show who we fed first."
    }
   ],
   "defeat_line": "Highgate Bastion starves and buckles, exposing Harborwatch's landward walls to siege.",
@@ -2844,6 +2852,11 @@
     "trigger": "objective_halfway",
     "speaker": "npc-veyra-marshal",
     "line": "One banner down! Sweep the second camp before they rally!"
+   },
+   {
+    "trigger": "last_stand",
+    "speaker": "npc-veyra-marshal",
+    "line": "Both warlords are down—tear their standards from the mud and raise our colours over the valley!"
    }
   ],
   "ambient_barks": [
@@ -2855,6 +2868,10 @@
    {
     "speaker": "npc-veyra-marshal",
     "line": "Both predatory banners lie in the mud. The final road into Harborwatch's war-docks stands open—and the harbor bells are already ringing!"
+   },
+   {
+    "speaker": "npc-veyra-marshal",
+    "line": "Our banner flies over the valley where theirs used to stand. Let the road to Harborwatch remember whose colours it saw last."
    }
   ],
   "defeat_line": "Caught between two blood-mad armies, your vanguard is trampled in the mud before Harborwatch.",

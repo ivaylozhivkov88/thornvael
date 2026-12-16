@@ -54,3 +54,14 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 
 - `npx vitest run tests/act3-quests-ledger.test.ts tests/hub-evolution.test.ts` — 10 passed.
 - `npm run validate` OK (103 quests, 337 dialogues, all maps/wiki/act2/act3 valid); `npm run typecheck` 0; full `npx vitest run` 262 files, **2156 passed / 1 skipped**, 0 failed; `biome lint` 0 errors.
+
+## Piece 5 — Act III story beats: m30 "feed our own" and m34 banner (16.12 06:26)
+
+- **m30 Starved Bastion:** intro gains the hero's order to open the company's own salt packs and feed Highgate's garrison before touching enemy grain ("We feed our own first—a starving ally is a gate left open."); a `low_morale` milestone has Corin reporting that Highgate's people are eating from our packs; the victory epilogue closes with the hero: "We emptied our own packs into Highgate's kitchens before the wagons rolled. Let the ledger show who we fed first."
+- **m34 Clashing Banners:** intro adds the hero's banner line (both rival standards go in the mud, the company's own colours go up over the valley); a `last_stand` milestone from Veyra orders the standards torn down and our colours raised; the victory epilogue adds Veyra: "Our banner flies over the valley where theirs used to stand. Let the road to Harborwatch remember whose colours it saw last."
+- New `tests/act3-story-beats.test.ts` (2 tests); `TASKS.md` row updated (T-034 pieces 1–5 done, piece 6 next).
+
+### Verification (piece 5)
+
+- `npx vitest run tests/act3-story-beats.test.ts` (with the other Act III suites) — 14 passed.
+- `npm run typecheck` 0; full `npx vitest run` 262 files, **2158 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.
