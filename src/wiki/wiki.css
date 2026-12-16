@@ -507,6 +507,61 @@ select:focus-visible {
   color: var(--gold-soft);
 }
 
+.wiki-internal-status {
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px dashed #a88035;
+  background: rgba(168, 128, 53, 0.12);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffd98a;
+}
+
+.wiki-counts-home {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.wiki-counts-home h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.wiki-counts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wiki-count-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.wiki-count-chip strong {
+  color: var(--gold-soft);
+}
+
+.wiki-count-chip:hover {
+  border-color: #d4a64a;
+}
+
 .wiki-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

@@ -119,6 +119,9 @@ export function App({ updateReady, onApplyUpdate }: Props) {
           <div class="wiki-hero-status" role="status">
             {progress.hasSave ? progress.heroLabel : 'No save detected · Full wiki shown'}
           </div>
+          <div class="wiki-internal-status" role="note">
+            Internal wiki · Status: not ready
+          </div>
           <nav class="wiki-nav">
             {WIKI_SECTIONS.map((sec) => (
               <a
