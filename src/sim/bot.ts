@@ -6,6 +6,7 @@ import { St } from './spelldata';
 import { knows } from './spells';
 import { getSuperUniqueForUnit, type TacticalAiRole } from './super-uniques';
 import { slideMove } from './movement';
+import { lineClear } from './path';
 
 export type { TacticalAiRole };
 
@@ -202,6 +203,26 @@ export class MonsterAi {
     });
   }
 
+  /** Region lookup tolerant of partial sim doubles in tests (real Sim always has it). */
+  private tileRegion(sim: Sim, tx: number, ty: number): number {
+    return typeof sim.regionAt === 'function' ? sim.regionAt(tx, ty) : -1;
+  }
+
+  /**
+   * Sleep→hunting wake gate for hero sight (Q8): same walkable region as the post AND a
+   * clear line over blocked tiles. Distance alone used to wake packs through walls.
+   * Runs only at the wake transition (commands() checks range first), every 10 ticks.
+   */
+  protected heroVisibleFromPost(sim: Sim, p: Pack, heroId: number): boolean {
+    const postTx = Math.floor(p.x);
+    const postTy = Math.floor(p.y);
+    const heroTx = Math.floor(sim.x[heroId] / FP);
+    const heroTy = Math.floor(sim.y[heroId] / FP);
+    const postRegion = this.tileRegion(sim, postTx, postTy);
+    if (postRegion < 0 || postRegion !== this.tileRegion(sim, heroTx, heroTy)) return false;
+    return lineClear(sim.map, (postTx << 8) + 128, (postTy << 8) + 128, sim.x[heroId], sim.y[heroId]);
+  }
+
   protected choosePrimaryTarget(sim: Sim, p: Pack, alive: number[], engaged?: number): number {
     const cb = sim.cb;
     if (engaged !== undefined && cb.tgt[engaged] >= 0 && cb.hp[cb.tgt[engaged]] > 0) {
@@ -211,7 +232,9 @@ export class MonsterAi {
     if (heroId >= 0 && cb.hp[heroId] > 0 && sim.team[heroId] !== sim.team[alive[0]]) {
       const hx = sim.x[heroId] / FP;
       const hy = sim.y[heroId] / FP;
-      if (Math.hypot(hx - p.x, hy - p.y) <= 25) {
+      // Hero-as-target radius must match the pursuit leash (Q8): at 25 a pack woke by a
+      // engaged member kept steering at a hero long gone past the 12-tile leash.
+      if (Math.hypot(hx - p.x, hy - p.y) <= this.heroPursuit) {
         return heroId;
       }
     }
@@ -426,7 +449,11 @@ export class MonsterAi {
         const awayLen = Math.hypot(awayDx, awayDy) || 1;
         const retreatX = Math.max(1, Math.min(sim.map.w - 2, Math.round(cx + (awayDx / awayLen) * 2.5)));
         const retreatY = Math.max(1, Math.min(sim.map.h - 2, Math.round(cy + (awayDy / awayLen) * 2.5)));
-        out.push({ type: 'order', order: 'retreat', ids: [cId], x: retreatX, y: retreatY });
+        // Only retreat into the unit's own walkable region (Q8): a wall behind the
+        // coward/kiter must not send it into a stuck repath loop against the same point.
+        if (this.tileRegion(sim, retreatX, retreatY) === this.tileRegion(sim, Math.floor(cx), Math.floor(cy)) && this.tileRegion(sim, retreatX, retreatY) >= 0) {
+          out.push({ type: 'order', order: 'retreat', ids: [cId], x: retreatX, y: retreatY });
+        }
       } else {
         swarmers.push(cId);
       }
@@ -441,14 +468,26 @@ export class MonsterAi {
       const lastKite = this.kiteCooldowns.get(kId) ?? -999;
       const onCooldown = sim.tick - lastKite < 135; // 5.4s cooldown (135 ticks)
 
+      const retreatTileOk = (rx: number, ry: number): boolean => {
+        const rr = this.tileRegion(sim, Math.floor(rx), Math.floor(ry));
+        return rr >= 0 && rr === this.tileRegion(sim, Math.floor(kx), Math.floor(ky));
+      };
       if (dist < 3.2 && !onCooldown) {
-        this.kiteCooldowns.set(kId, sim.tick);
         const awayDx = kx - targetX || 1;
         const awayDy = ky - targetY || 0;
         const awayLen = Math.hypot(awayDx, awayDy) || 1;
         const retreatX = Math.max(1, Math.min(sim.map.w - 2, Math.round((kx + (awayDx / awayLen) * 2.5) * 100) / 100));
         const retreatY = Math.max(1, Math.min(sim.map.h - 2, Math.round((ky + (awayDy / awayLen) * 2.5) * 100) / 100));
-        out.push({ type: 'order', order: 'retreat', ids: [kId], x: retreatX, y: retreatY });
+        // Region-gated retreat (Q8): with a wall behind, hold position and shoot instead
+        // of ordering a move into another region that can never be pathed to.
+        if (retreatTileOk(retreatX, retreatY)) {
+          this.kiteCooldowns.set(kId, sim.tick);
+          out.push({ type: 'order', order: 'retreat', ids: [kId], x: retreatX, y: retreatY });
+        } else if (dist <= reach) {
+          out.push({ type: 'order', order: 'attack', ids: [kId], target: targetId });
+        } else {
+          out.push({ type: 'order', order: 'attack', ids: [kId], target: targetId, x: targetX, y: targetY });
+        }
       } else if (dist <= reach) {
         out.push({ type: 'order', order: 'attack', ids: [kId], target: targetId });
       } else {
@@ -588,10 +627,15 @@ export class MonsterAi {
         const interX = Math.max(1, Math.min(sim.map.w - 2, Math.round(slide.x * 100) / 100));
         const interY = Math.max(1, Math.min(sim.map.h - 2, Math.round(slide.y * 100) / 100));
 
-        if (Math.hypot(bx - interX, by - interY) > 0.85) {
+        // Intercept point must stay in the tank's own region (Q8), else attack directly.
+        const interRegion = this.tileRegion(sim, Math.floor(interX), Math.floor(interY));
+        const interOk = interRegion >= 0 && interRegion === this.tileRegion(sim, Math.floor(bx), Math.floor(by));
+        if (interOk && Math.hypot(bx - interX, by - interY) > 0.85) {
           out.push({ type: 'move', ids: [bId], x: interX, y: interY });
-        } else {
+        } else if (interOk) {
           out.push({ type: 'order', order: 'attack', ids: [bId], target: targetId, x: interX, y: interY });
+        } else {
+          out.push({ type: 'order', order: 'attack', ids: [bId], target: targetId, x: targetX, y: targetY });
         }
       } else if (sim.cb.ord[bId] === 0 || sim.cb.tgt[bId] < 0 || d > 1.5) {
         out.push({ type: 'order', order: 'attack', ids: [bId], target: targetId, x: targetX, y: targetY });
@@ -629,8 +673,14 @@ export class MonsterAi {
         const perpX = (-dy / len) * side * 1.8;
         const perpY = (dx / len) * side * 1.8;
         const slide = slideMove(sim.map, wx, wy, perpX, perpY);
-        const flankX = Math.max(1, Math.min(sim.map.w - 2, Math.round(slide.x * 100) / 100));
-        const flankY = Math.max(1, Math.min(sim.map.h - 2, Math.round(slide.y * 100) / 100));
+        let flankX = Math.max(1, Math.min(sim.map.w - 2, Math.round(slide.x * 100) / 100));
+        let flankY = Math.max(1, Math.min(sim.map.h - 2, Math.round(slide.y * 100) / 100));
+        // Flank point must be in the target's region (Q8); otherwise go at the target.
+        const flankRegion = this.tileRegion(sim, Math.floor(flankX), Math.floor(flankY));
+        if (flankRegion < 0 || flankRegion !== this.tileRegion(sim, Math.floor(wx), Math.floor(wy))) {
+          flankX = wx;
+          flankY = wy;
+        }
         out.push({ type: 'order', order: 'attack', ids: [fId], target: weakTarget, x: flankX, y: flankY });
       } else {
         out.push({ type: 'order', order: 'attack', ids: [fId], target: weakTarget, x: wx, y: wy });
@@ -657,11 +707,14 @@ export class MonsterAi {
       const heroDist = heroId >= 0 && cb.hp[heroId] > 0 && sim.team[heroId] !== packTeam
         ? Math.hypot(sim.x[heroId] / FP - p.x, sim.y[heroId] / FP - p.y)
         : Infinity;
-      const heroSight = heroDist <= this.heroSight;
+      // Sight needs range + same region + clear line (Q8); pursuit stays range-based so
+      // an already-hunting pack does not drop a fleeing hero at the first corner.
+      const heroSight = heroDist <= this.heroSight && heroId >= 0 && this.heroVisibleFromPost(sim, p, heroId);
       const heroPursuit = heroDist <= this.heroPursuit;
 
       if (!p.hunting) {
-        // Wake on a close hero or an engagement already under way
+        // Wake on a visible close hero, or on an engagement under way. The engaged path
+        // is deliberate chain-aggro: a pack member already fighting alerts the pack.
         const canAggro = engaged !== undefined || heroSight;
         if (!canAggro) continue;
         const t = engaged !== undefined ? cb.tgt[engaged] : heroId;

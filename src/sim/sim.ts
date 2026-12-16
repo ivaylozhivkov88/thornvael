@@ -436,6 +436,13 @@ export class Sim {
     this.gridDirty = true;
   }
 
+  /** Walkable-region id of a tile, or -1 outside/blocked. Read-only; for AI gates (Q8). */
+  regionAt(tx: number, ty: number): number {
+    const { w, h } = this.map;
+    if (tx < 0 || ty < 0 || tx >= w || ty >= h) return -1;
+    return this.region[ty * w + tx];
+  }
+
   /** Recompute walkable region connectivity after map obstacles change (e.g. smashing a prop). */
   refreshRegions(): void {
     invalidateRegions(this.map);
