@@ -3,7 +3,7 @@
 export const EXTRA_CONTENT_KEYS = [
   'ambient-objects',
   'challenge-rifts',
-  'class-skill-data',
+  // No 'class-skill-data': it was a byte-identical duplicate of 'skill-data' (Q6) — one canonical file.
   'consumable-effects',
   'cutscene-scripts',
   'elite-affixes',

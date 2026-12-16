@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 347794589,
+ "total": 347785798,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10142,10 +10142,6 @@
   {
    "path": "data/content/class-progression.json",
    "size": 2429
-  },
-  {
-   "path": "data/content/class-skill-data.json",
-   "size": 8791
   },
   {
    "path": "data/content/codex-entries-2.json",
