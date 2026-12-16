@@ -1866,11 +1866,15 @@ export function evaluateQualityHierarchy(
   mf: number,
   rnd: (n: number) => number,
   diff?: number | string,
+  heroCls?: number,
 ): LootDropResult {
   const baseItem = getItemDef(baseItemId);
   if (!baseItem || baseItem.kind !== Ik.Gear) {
     return { quality: "normal", itemId: baseItemId, itemDef: baseItem };
   }
+  // Only uniques/sets the hero's kit can actually wear can drop.
+  const kitMask = heroCls === undefined ? undefined : kitCls(heroCls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR;
+  const wearable = (def: ItemDef): boolean => kitMask === undefined || (def.cls & kitMask) !== 0;
 
   const cal = getDifficultyCalibration(diff);
 
@@ -1891,13 +1895,14 @@ export function evaluateQualityHierarchy(
   const chanceUnique = calculateQualityChance(divUnique, effMFUnique);
   if (rollQualitySuccess(chanceUnique, rnd)) {
     // Pick from unified ALL_UNIQUE_ARTIFACTS matching slot/tier if available
-    const exactMatches = ALL_UNIQUE_ARTIFACTS.filter(
+    const uniquePool = ALL_UNIQUE_ARTIFACTS.filter(wearable);
+    const exactMatches = uniquePool.filter(
       (a) => a.slot === baseItem.slot && a.tier === baseItem.tier,
     );
     let slotMatches =
       exactMatches.length > 0
         ? exactMatches
-        : ALL_UNIQUE_ARTIFACTS.filter((a) => a.slot === baseItem.slot);
+        : uniquePool.filter((a) => a.slot === baseItem.slot);
     if (
       exactMatches.length > 0 &&
       !exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))
@@ -1935,13 +1940,14 @@ export function evaluateQualityHierarchy(
   const chanceSet = calculateQualityChance(divSet, effMFSet);
   if (rollQualitySuccess(chanceSet, rnd)) {
     // Pick from unified COMBINED_SET_ITEMS matching slot/tier if available
-    const exactMatches = COMBINED_SET_ITEMS.filter(
+    const setPool = COMBINED_SET_ITEMS.filter(wearable);
+    const exactMatches = setPool.filter(
       (s) => s.slot === baseItem.slot && s.tier === baseItem.tier,
     );
     let slotMatches =
       exactMatches.length > 0
         ? exactMatches
-        : COMBINED_SET_ITEMS.filter((s) => s.slot === baseItem.slot);
+        : setPool.filter((s) => s.slot === baseItem.slot);
     if (
       exactMatches.length > 0 &&
       !exactMatches.some((s) => ALL_SET_ITEMS.includes(s))
@@ -2167,6 +2173,7 @@ export function dropLoot(sim: Sim, t: number): void {
       mf,
       (n) => lootRng.int(n),
       diff,
+      sim.hero.cls,
     );
 
     if (
@@ -2175,7 +2182,8 @@ export function dropLoot(sim: Sim, t: number): void {
       drop.quality !== "unique" &&
       drop.quality !== "set"
     ) {
-      const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter((a) => a.tier >= 4);
+      const kitMask = kitCls(sim.hero.cls) === Cls.Mage ? CLS_MAGE : CLS_WARRIOR;
+      const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter((a) => a.tier >= 4 && (a.cls & kitMask) !== 0);
       if (highTierUniques.length > 0) {
         const u = highTierUniques[lootRng.int(highTierUniques.length)];
         const regId = itemId(u.name);

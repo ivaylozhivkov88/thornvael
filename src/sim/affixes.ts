@@ -578,6 +578,8 @@ interface RawJsonUniqueEntry {
   readonly cls?: string;
   readonly class?: string;
   readonly mods?: readonly { readonly stat: string; readonly value: number }[];
+  /** Alternate content schema (uniques-2/3) with named stat buckets. */
+  readonly stats?: Readonly<Record<string, number | undefined>>;
   readonly lore?: string;
 }
 
@@ -662,6 +664,45 @@ function buildUniqueFromJson(u: RawJsonUniqueEntry): ItemDef {
   let lifesteal = 0;
   let crit = 0;
   let ias = 0;
+  let fcr = 0;
+
+  // Alternate content schema used by uniques-2/3: a named `stats` bucket rather
+  // than `mods`. Map every stat the runtime tracks; flavor-only keys (reach,
+  // armor_pen, crit_dmg_pct, move_speed_pct, dot_dmg_pct, minion_*, block_pct)
+  // stay on the wiki card.
+  const st = u.stats ?? {};
+  const num = (key: string): number => (typeof st[key] === 'number' ? st[key] : 0);
+  if (Object.keys(st).length > 0) {
+    const dmg = num('dmg');
+    min += dmg;
+    max += dmg;
+    crit += num('crit_pct') + num('spell_crit');
+    acc += num('accuracy');
+    ias += num('atk_speed_pct');
+    fcr += num('cast_speed');
+    const armor = num('armor');
+    if (armor > 0) {
+      def += Math.max(1, Math.round(armor / 2));
+      abs += Math.max(1, Math.floor(armor / 2));
+    }
+    const evasion = num('evasion_pct') + num('dodge_pct');
+    if (evasion > 0) def += Math.max(1, Math.round(evasion / 2));
+    res[0] += num('fire_res');
+    res[1] += num('cold_res');
+    res[2] += num('lightning_res');
+    res[3] += num('poison_res');
+    res[4] += num('mind_res');
+    const allRes = num('all_res');
+    if (allRes > 0) for (let k = 0; k < 5; k++) res[k] += allRes;
+    attr[0] += num('str');
+    attr[1] += num('dex');
+    attr[2] += num('int');
+    attr[3] += num('vit');
+    hp += num('hp') + num('max_hp');
+    mana += num('mana');
+    pow += num('spell_dmg') + num('mana_regen');
+    lifesteal += num('lifesteal_pct');
+  }
 
   for (const mod of u.mods ?? []) {
     const v = mod.value ?? 0;
@@ -749,6 +790,7 @@ function buildUniqueFromJson(u: RawJsonUniqueEntry): ItemDef {
     ...(lifesteal > 0 ? { lifesteal } : {}),
     ...(crit > 0 ? { crit } : {}),
     ...(ias > 0 ? { ias } : {}),
+    ...(fcr > 0 ? { fcr } : {}),
     rarity: 'unique',
     ...(u.lore ? { lore: u.lore } : {}),
   };
