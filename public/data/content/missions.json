@@ -2785,7 +2785,36 @@
    }
   ],
   "defeat_line": "Trapped by collapsing vault ceilings and stone wardens, your assault bleeds out in the pass.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "Two golem-guarded reliquary crypts flank the central keep while Caldera tremors shake dust from the vault roofs.",
+   "a": "Split cohorts to crack the west and east reliquary crypts for ancestral steel and bullion.",
+   "b": "Punch straight through the center and bring down the Vault Keep Commander.",
+   "effect_a": "Plunder the crypts: +200 gold in southern kings' bullion and regalia.",
+   "effect_b": "Bypass the crypts and reach Harborwatch first: the company starts m34 with +10% max health and full ranks.",
+   "flag_a": "m33-cracked-crypts",
+   "flag_b": "m33-bypassed-crypts",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "The crypts held, and so did we. Two hundred gold in southern kings' bullion, and enough old steel to make Toren weep into his ledger."
+    },
+    {
+     "speaker": "hero",
+     "line": "The dead kings will not miss it. The living will."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "We left the vaults to the tremors and broke the keep before they sealed. Fresh legs, full ranks—Harborwatch will see us coming early."
+    },
+    {
+     "speaker": "hero",
+     "line": "Old iron slows a column. The keep is the road."
+    }
+   ]
+  },
   "ledger_line": "The reliquary keep broken, the southern kings' steel carried out of the tremor. The vaults close under one line: the dead paid their debt.",
   "codex_note": "The forgotten reliquaries of the Third Dynasty yielded both ancient bullion for the fleet and ancestral steel tempered for the coming volcano."
  },
@@ -2829,7 +2858,36 @@
    }
   ],
   "defeat_line": "Caught between two blood-mad armies, your vanguard is trampled in the mud before Harborwatch.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "The Ironclad and Ashen banners bleed each other in the valley while their pay chests sit half-guarded behind the lines.",
+   "a": "Strike the Ashen standard first and scatter their pikes.",
+   "b": "Let them bleed, then offer the surviving mercenaries quarter under your banner.",
+   "effect_a": "Break the Ashen standard: +150 gold from their captured pay chest.",
+   "effect_b": "Quartered mercenaries repay the mercy: two reserve archers join at the start of m35 (Burning Harbor).",
+   "flag_a": "m34-broke-ashen",
+   "flag_b": "m34-quartered-survivors",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-veyra-marshal",
+     "line": "The Ashen pikes scattered when their standard fell, and their pay chest was still half full—one hundred fifty gold the vultures will not spend."
+    },
+    {
+     "speaker": "hero",
+     "line": "They bled each other. We only chose which pocket to empty."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-veyra-marshal",
+     "line": "Three dozen survivors took quarter, and two of their best bows are already asking where to stand at the harbor. Their old banners lie in the mud."
+    },
+    {
+     "speaker": "hero",
+     "line": "A bow is a bow. Let them shoot for a city that bothers to bury its dead."
+    }
+   ]
+  },
   "ledger_line": "Two banners bled each other white in the mud. The final road into Harborwatch's war-docks is open; the account lists their captains under collected.",
   "codex_note": "When news spread that not everyone on the shore could sail west, discipline across the lesser warbands dissolved into the War of the Vultures."
  },
@@ -2878,7 +2936,36 @@
    }
   ],
   "defeat_line": "Marshal Veyra falls upon the burning timber quay as oil-torches turn the last evacuation caravels into floating pyres.",
-  "optional_choice": null,
+  "optional_choice": {
+   "prompt": "The last caravel waits at the western pier while powder hulks burn at the eastern war pier.",
+   "a": "Hold the western gangplank until the last rope is cut.",
+   "b": "Salvage the powder hulks at the eastern war pier before they blow.",
+   "effect_a": "Hold the gangplank: the evacuees' healers patch the line—the whole visible company is restored to full health.",
+   "effect_b": "Haul powder from the burning hulks: +180 gold from the salvaged charges.",
+   "flag_a": "m35-held-gangplank",
+   "flag_b": "m35-salvaged-powder",
+   "when": "mid",
+   "epilogue_a": [
+    {
+     "speaker": "npc-sera-healer",
+     "line": "You held the plank until the last rope fell. My healers went down your line after the last boat pulled out—every cut closed, every burned arm bound."
+    },
+    {
+     "speaker": "hero",
+     "line": "The people are on the water. Let the line breathe."
+    }
+   ],
+   "epilogue_b": [
+    {
+     "speaker": "npc-orson-quartermaster",
+     "line": "The powder hulks were still dry enough to sell. One hundred eighty gold in charges that will not burn our harbor."
+    },
+    {
+     "speaker": "hero",
+     "line": "Let them burn the sea. We carry the coin east."
+    }
+   ]
+  },
   "ledger_line": "Harborwatch pier holds until the last rope is cut. The people are on the water; the ledger closes the harbor entry with two words—dawn owed.",
   "codex_note": "With the evacuation armada safely beyond the Western Rim, the surviving rearguard turned their backs on the empty harbor and marched fifty leagues east toward the volcano."
  },

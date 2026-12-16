@@ -189,6 +189,23 @@ export function applyChoiceEffect(
     // Gorrathul's war chest is opened by the foundry blast (+180 gold).
     sim.cb.gold[0] += 180;
     out.gold = 180;
+  } else if (nodeId === 'm33-high-stakes-gambit' && side === 'a') {
+    // Southern kings' bullion from both reliquary crypts (+200 gold).
+    sim.cb.gold[0] += 200;
+    out.gold = 200;
+  } else if (nodeId === 'm34-clashing-banners' && side === 'a') {
+    // The Ashen pay chest is captured (+150 gold).
+    sim.cb.gold[0] += 150;
+    out.gold = 150;
+  } else if (nodeId === 'm35-burning-harbor') {
+    if (side === 'a') {
+      const n = scaleTeam0(sim, 1.0, true);
+      if (n > 0) out.healed = n;
+    } else {
+      // Salvaged powder from the burning hulks (+180 gold).
+      sim.cb.gold[0] += 180;
+      out.gold = 180;
+    }
   }
   return out;
 }
@@ -256,6 +273,14 @@ export function applyMissionStartEffects(
     // Salvaged powder braces the coastal march: +10% max health and full ranks.
     const n = scaleTeam0(sim, 1.1, true);
     if (n > 0) out.bolstered = n;
+  } else if (nodeId === 'm34-clashing-banners' && flags?.['m33-bypassed-crypts']) {
+    // Breaking the keep early rests the company: +10% max health and full ranks.
+    const n = scaleTeam0(sim, 1.1, true);
+    if (n > 0) out.bolstered = n;
+  } else if (nodeId === 'm35-burning-harbor' && flags?.['m34-quartered-survivors']) {
+    // Two quartered mercenary archers take the wall at the harbor.
+    if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
+    if (recruitReserveSpearman(sim, Kind.Archer)) out.recruited++;
   }
   return out;
 }

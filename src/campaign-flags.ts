@@ -45,6 +45,12 @@ export const FLAG_REGISTRY: Readonly<Record<string, FlagDef>> = {
   'm22-executed-officer': { act: 2, note: 'Fleeing Column: executed the officer; his seal and purse yield +120 gold.' },
   'm23-detonated-foundry': { act: 2, note: 'Fork of Spears: detonated the foundry charges; Gorrathul\'s war chest yields +180 gold.' },
   'm23-defused-powder': { act: 2, note: 'Fork of Spears: defused the powder; the company starts m24 at +10% max health and full ranks.' },
+  'm33-cracked-crypts': { act: 3, note: 'High-Stakes Gambit: cracked both reliquary crypts (+200 gold in southern kings\' bullion).' },
+  'm33-bypassed-crypts': { act: 3, note: 'High-Stakes Gambit: bypassed the crypts and broke the keep early (+10% max health and full ranks at m34).' },
+  'm34-broke-ashen': { act: 3, note: 'Clashing Banners: broke the Ashen standard first (+150 gold from their pay chest).' },
+  'm34-quartered-survivors': { act: 3, note: 'Clashing Banners: offered quarter to the surviving mercenaries (+2 reserve archers at m35).' },
+  'm35-held-gangplank': { act: 3, note: 'Burning Harbor: held the western gangplank until the last rope fell; the company was restored to full health.' },
+  'm35-salvaged-powder': { act: 3, note: 'Burning Harbor: salvaged the powder hulks (+180 gold).' },
   'town-thornwick-arrival': { act: 1, note: 'First return to Thornwick after Sunken Ford.' },
   cleansedQuartzWardstones: { act: 2, note: 'Cleansed the quartz wardstones.' },
   evacuatedQuarryMiners: { act: 2, note: 'Evacuated the quarry miners.' },
@@ -91,6 +97,12 @@ const DEED_LINES: Readonly<Record<string, string>> = {
   'm22-executed-officer': 'Deed: Vorn\'s officer was executed on the spot; his seal and purse yield one hundred twenty gold and no warning reaches the gate.',
   'm23-detonated-foundry': 'Deed: Gorrathul\'s foundry charges split the sea wall and his war chest; one hundred eighty gold went to the company.',
   'm23-defused-powder': 'Deed: the black powder was defused and carried to the coast; the company starts the next march at full ranks and ten per cent more health.',
+  'm33-cracked-crypts': 'Deed: both reliquary crypts were cracked under the Caldera tremors; two hundred gold in southern kings\' bullion was carried out.',
+  'm33-bypassed-crypts': 'Deed: the crypts were left to the tremors and the keep broken early; the company reaches Harborwatch with full ranks and ten per cent more health.',
+  'm34-broke-ashen': 'Deed: the Ashen standard fell first and their pay chest yielded one hundred fifty gold.',
+  'm34-quartered-survivors': 'Deed: the surviving mercenaries were given quarter; two of their archers take the wall at Burning Harbor.',
+  'm35-held-gangplank': 'Deed: the western gangplank held until the last rope was cut; Sera\'s healers patched the whole line back to full health.',
+  'm35-salvaged-powder': 'Deed: the burning powder hulks were stripped before they blew; the salvaged charges paid one hundred eighty gold.',
 };
 
 /** Deed lines for flags that this result raised for the first time. */

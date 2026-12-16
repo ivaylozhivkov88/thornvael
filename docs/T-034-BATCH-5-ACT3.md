@@ -12,3 +12,18 @@ Implements the 12.12 decisions from `QUESTS.md` (row 5) in daily pieces: manifes
 
 - `npx vitest run tests/act3-ledger.test.ts` — 3 passed (full run below).
 - `npm run typecheck` 0; `npx vitest run` 262 files, **2147 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated.
+
+## Piece 2 — real choices for the Act III climax missions m33/m34/m35 (16.12 06:13)
+
+- `public/data/content/missions.json`: `m33-high-stakes-gambit`, `m34-clashing-banners`, `m35-burning-harbor` gained full `optional_choice` objects (`when: 'mid'`, `flag_a/flag_b`, `effect_a/b` matching real mechanics, `epilogue_a/b`).
+- `src/campaign-flags.ts`: 6 new Act III flags + 6 deed lines (`m33-cracked-crypts`, `m33-bypassed-crypts`, `m34-broke-ashen`, `m34-quartered-survivors`, `m35-held-gangplank`, `m35-salvaged-powder`).
+- `src/mission-choice.ts`:
+  - `applyChoiceEffect` — gold: m33 A +200 (crypt bullion), m34 A +150 (Ashen pay chest), m35 B +180 (powder salvage); full heal (`healed`): m35 A (gangplank held).
+  - `applyMissionStartEffects` — m34 with `m33-bypassed-crypts`: +10% max health and full ranks (rested after the early break); m35 with `m34-quartered-survivors`: 2 reserve archers (quartered mercenaries).
+- `src/main.ts`: confirmation toasts for the three choices and start-effect toasts for m34/m35.
+- Tests: `tests/act3-real-choices.test.ts` (3 tests: flags/deeds/epilogues/mid/ledger, gold + heal, rested company at m34 and quartered archers at m35).
+
+### Verification (piece 2)
+
+- `npx vitest run tests/act3-real-choices.test.ts tests/act3-ledger.test.ts tests/mission-choice.test.ts` — 24 passed.
+- `npm run typecheck` 0; full `npx vitest run` 262 files, **2150 passed / 1 skipped**, 0 failed; `biome lint` 0 errors; `wiki:data` + `manifest` regenerated; `SITE_BASE='/'; npm run build` ok.

@@ -2776,7 +2776,19 @@ const missionUi = loadedMission
                                           ? side === "a"
                                             ? "The foundry charges split the sea wall and Gorrathul's war chest: one hundred eighty gold."
                                             : "The black powder is defused and packed for the coast; the company will start the next march at +10% health and full ranks."
-                                          : "";
+                                          : campaignId === "m33-high-stakes-gambit"
+                                            ? side === "a"
+                                              ? "Both reliquary crypts crack open under the tremors: two hundred gold in southern kings' bullion."
+                                              : "The crypts are left to the tremors; the keep breaks early and the company will reach Harborwatch rested, at +10% health and full ranks."
+                                            : campaignId === "m34-clashing-banners"
+                                              ? side === "a"
+                                                ? "The Ashen standard falls and their pay chest is seized: one hundred fifty gold."
+                                                : "Three dozen surviving mercenaries take quarter; two of their archers will stand the wall at Burning Harbor."
+                                              : campaignId === "m35-burning-harbor"
+                                                ? side === "a"
+                                                  ? "You hold the western gangplank until the last rope falls; Sera's healers bring the whole line back to full health."
+                                                  : "Powder hulks are stripped before they blow: one hundred eighty gold in salvaged charges."
+                                                : "";
           if (line) toast(line);
         },
       },
@@ -4281,6 +4293,10 @@ function updateStats(): void {
         toast("The stolen rotation leaves the Fork of Spears garrison at 90% health.");
       else if (res.bolstered && campaignId === "m24-pledge-at-oakhaven")
         toast("The salvaged powder braces the coastal march: the company starts at +10% health and full ranks.");
+      else if (res.bolstered && campaignId === "m34-clashing-banners")
+        toast("Breaking the keep early gave the company time to rest: it starts at +10% health and full ranks.");
+      else if (res.recruited > 0 && campaignId === "m35-burning-harbor")
+        toast(`${res.recruited} quartered mercenary archers take the wall at Burning Harbor.`);
     }
     if (sim.hero) {
       const currentCounts = new Map<string, number>();
