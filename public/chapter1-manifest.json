@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289537144,
+ "total": 289538615,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10325,7 +10325,7 @@
   },
   {
    "path": "data/content/missions.json",
-   "size": 144241
+   "size": 145712
   },
   {
    "path": "data/content/monster-codex.json",
