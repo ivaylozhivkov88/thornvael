@@ -6,8 +6,8 @@
  },
  {
   "id": "help-party-movement",
-  "title": "Squad Movement & Formations",
-  "body": "Left-click to select individual fighters, drag a box to group your squad, or press the Select All key to move as one company. Hold right-click and drag on open ground to orient your formation facing: keep tower shields and pikemen forward while angling archers and casters thirty paces behind."
+  "title": "Company Movement & Formations",
+  "body": "Left-click to select individual fighters, drag a box to group your company, or press the Select All key to move as one company. Hold right-click and drag on open ground to orient your formation facing: keep tower shields and pikemen forward while angling archers and casters thirty paces behind."
  },
  {
   "id": "help-camera-controls",
@@ -42,7 +42,7 @@
  {
   "id": "help-morale-fatigue",
   "title": "Company Morale & March Fatigue",
-  "body": "Mercenaries are hired hands, not mindless zealots. Watching comrades fall, running low on silver, or suffering unhealed wounds erodes morale, risking panic or desertion. Long marches without rest also accumulate fatigue, reducing accuracy and speed until your squad recovers at a town tavern or camp."
+  "body": "Mercenaries are hired hands, not mindless zealots. Watching comrades fall, running low on silver, or suffering unhealed wounds erodes morale, risking panic or desertion. Long marches without rest also accumulate fatigue, reducing accuracy and speed until your company recovers at a town tavern or camp."
  },
  {
   "id": "help-hiring-mercs",
@@ -57,7 +57,7 @@
  {
   "id": "help-downed-revive",
   "title": "Incapacitation, Surgery & Death",
-  "body": "When a mercenary's health hits zero, they fall incapacitated rather than dying instantly—unless struck by massive overkill or abandoned when the squad retreats. Clear the field and pay a field surgeon's fee at camp to patch downed veterans, or accept permanent loss if you march onward without treatment."
+  "body": "When a mercenary's health hits zero, they fall incapacitated rather than dying instantly—unless struck by massive overkill or abandoned when the company retreats. Clear the field and pay a field surgeon's fee at camp to patch downed veterans, or accept permanent loss if you march onward without treatment."
  },
  {
   "id": "help-inventory-stash",
@@ -137,7 +137,7 @@
  {
   "id": "help-keybindings",
   "title": "Custom Keybindings & Quickbar",
-  "body": "Open Settings > Controls to rebind camera movement, tactical pause, formation toggles, and quickbar slots to match your hand placement. Number keys 1–8 trigger active abilities, F1–F6 select individual squad members, and Tab cycles cleanly between your protagonist and hired mercenaries."
+  "body": "Open Settings > Controls to rebind camera movement, tactical pause, formation toggles, and quickbar slots to match your hand placement. Number keys 1–8 trigger active abilities, F1–F6 select individual company members, and Tab cycles cleanly between your protagonist and hired mercenaries."
  },
  {
   "id": "help-visual-audio",

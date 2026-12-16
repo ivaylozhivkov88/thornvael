@@ -93,7 +93,7 @@
  {
   "id": "ach3-full-roster",
   "name": "Company of Six",
-  "desc": "Field a full squad of protagonist plus five mercenaries.",
+  "desc": "Field a full company of protagonist plus five mercenaries.",
   "category": "mercenaries",
   "secret": false
  },
@@ -163,7 +163,7 @@
  {
   "id": "ach3-flawless-skirmish",
   "name": "Not a Scratch",
-  "desc": "Win a battle without any squad member taking health damage.",
+  "desc": "Win a battle without any company member taking health damage.",
   "category": "combat",
   "secret": false
  },
@@ -352,14 +352,14 @@
  {
   "id": "ach3-all-warriors",
   "name": "Wall of Iron",
-  "desc": "Win a mission with a squad made entirely of Warriors.",
+  "desc": "Win a mission with a company made entirely of Warriors.",
   "category": "mastery",
   "secret": true
  },
  {
   "id": "ach3-all-archers",
   "name": "Darken the Sky",
-  "desc": "Win a mission with a squad made entirely of Archers.",
+  "desc": "Win a mission with a company made entirely of Archers.",
   "category": "mastery",
   "secret": true
  },

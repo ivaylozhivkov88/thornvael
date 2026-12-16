@@ -21,7 +21,7 @@
  },
  {
   "id": "tip-005",
-  "text": "Spread your squad before facing Dune Scarabs or Frost Bells; chain lightning loves tight ranks.",
+  "text": "Spread your company before facing Dune Scarabs or Frost Bells; chain lightning loves tight ranks.",
   "context": "combat"
  },
  {
@@ -156,7 +156,7 @@
  },
  {
   "id": "tip-032",
-  "text": "Upgrading your squad banner in town boosts morale resistance against fear and hexes.",
+  "text": "Upgrading your company banner in town boosts morale resistance against fear and hexes.",
   "context": "town"
  },
  {
@@ -381,7 +381,7 @@
  },
  {
   "id": "tip-077",
-  "text": "Haste doubles a squad's repositioning speed, letting archers kite charging Frosthorn Bruisers.",
+  "text": "Haste doubles a company's repositioning speed, letting archers kite charging Frosthorn Bruisers.",
   "context": "spells"
  },
  {
@@ -566,7 +566,7 @@
  },
  {
   "id": "tip-114",
-  "text": "You can reorder squad deployment slots on the pre-mission screen to set your initial formation.",
+  "text": "You can reorder company deployment slots on the pre-mission screen to set your initial formation.",
   "context": "general"
  },
  {

@@ -20,7 +20,7 @@
  {
   "id": "citadel-bulwark",
   "name": "Walking Bastion",
-  "desc": "Complete 15 missions without losing a single squad member.",
+  "desc": "Complete 15 missions without losing a single company member.",
   "type": "flawless_mission",
   "args": {
    "n": 15
@@ -108,7 +108,7 @@
  {
   "id": "threshold-mercy",
   "name": "The Unburnt Key",
-  "desc": "Complete the Threshold Vault mission without a single squad death.",
+  "desc": "Complete the Threshold Vault mission without a single company death.",
   "type": "flawless_mission",
   "args": {
    "n": 2
@@ -135,7 +135,7 @@
  {
   "id": "win-with-1hp",
   "name": "By a Thread of Mail",
-  "desc": "Complete 3 missions with zero squad fatalities.",
+  "desc": "Complete 3 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 3
@@ -144,7 +144,7 @@
  {
   "id": "no-potions-run",
   "name": "Dry Canteen",
-  "desc": "Complete 5 missions with zero squad fatalities.",
+  "desc": "Complete 5 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 5
@@ -162,7 +162,7 @@
  {
   "id": "silent-vigil",
   "name": "Statues Don't Blink",
-  "desc": "Complete 4 missions without losing a squad member.",
+  "desc": "Complete 4 missions without losing a company member.",
   "type": "flawless_mission",
   "args": {
    "n": 4
@@ -180,7 +180,7 @@
  {
   "id": "pause-tactician",
   "name": "Armchair Marshal",
-  "desc": "Complete 6 missions with zero squad fatalities.",
+  "desc": "Complete 6 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 6
@@ -457,7 +457,7 @@
  {
   "id": "ach2-ward-weaver",
   "name": "Iron Aegis",
-  "desc": "Complete 7 missions with zero squad fatalities.",
+  "desc": "Complete 7 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 7
@@ -493,7 +493,7 @@
  {
   "id": "ach2-mana-dry-win",
   "name": "Empty Inkwell",
-  "desc": "Complete 8 missions with zero squad fatalities.",
+  "desc": "Complete 8 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 8
@@ -502,7 +502,7 @@
  {
   "id": "ach2-no-merc-death-act1",
   "name": "Thornwick Survivors",
-  "desc": "Complete 9 missions with zero squad fatalities.",
+  "desc": "Complete 9 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 9
@@ -511,7 +511,7 @@
  {
   "id": "ach2-no-merc-death-campaign",
   "name": "Not One Name Lost",
-  "desc": "Complete 20 missions with zero squad fatalities.",
+  "desc": "Complete 20 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 20
@@ -520,7 +520,7 @@
  {
   "id": "ach2-no-heal-mission",
   "name": "Stiff Upper Lip",
-  "desc": "Complete 11 missions with zero squad fatalities.",
+  "desc": "Complete 11 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 11
@@ -565,7 +565,7 @@
  {
   "id": "ach2-solo-boss",
   "name": "One Shield Standing",
-  "desc": "Complete 12 missions with zero squad fatalities.",
+  "desc": "Complete 12 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 12
@@ -592,7 +592,7 @@
  {
   "id": "ach2-sera-saw",
   "name": "Field Surgeon",
-  "desc": "Complete 13 missions with zero squad fatalities.",
+  "desc": "Complete 13 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 13
@@ -776,7 +776,7 @@
  {
   "id": "ach3-flawless-skirmish",
   "name": "Not a Scratch",
-  "desc": "Complete 14 missions with zero squad fatalities.",
+  "desc": "Complete 14 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 14
@@ -794,7 +794,7 @@
  {
   "id": "ach3-realtime-purist",
   "name": "No Time to Think",
-  "desc": "Complete 16 missions with zero squad fatalities.",
+  "desc": "Complete 16 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 16
@@ -803,7 +803,7 @@
  {
   "id": "ach3-shield-wall-block",
   "name": "Living Wall",
-  "desc": "Complete 17 missions with zero squad fatalities.",
+  "desc": "Complete 17 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 17
@@ -1001,7 +1001,7 @@
  {
   "id": "ach3-no-consumables",
   "name": "Dry Satchel",
-  "desc": "Complete 18 missions with zero squad fatalities.",
+  "desc": "Complete 18 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 18
@@ -1040,7 +1040,7 @@
  {
   "id": "ach3-last-stand",
   "name": "By a Thread",
-  "desc": "Complete 19 missions with zero squad fatalities.",
+  "desc": "Complete 19 missions with zero company fatalities.",
   "type": "flawless_mission",
   "args": {
    "n": 19

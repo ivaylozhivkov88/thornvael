@@ -164,7 +164,7 @@
     "max": 0,
     "class": "archer",
     "level_req": 9,
-    "desc": "Tags a target for focus fire; all squad hits gain +20% crit chance.",
+    "desc": "Tags a target for focus fire; all company hits gain +20% crit chance.",
     "flavor": "Crows always circle the one limping behind the line."
   },
   {

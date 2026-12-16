@@ -458,7 +458,7 @@
    },
    {
     "label": "Leave the flooded vault to the crabs.",
-    "outcome": "Dry boots and steady lungs keep your squad sharp.",
+    "outcome": "Dry boots and steady lungs keep your company sharp.",
     "effect": {
      "hp": 20,
      "xp": 210
@@ -532,7 +532,7 @@
    },
    {
     "label": "Rest beside their fire and trade rations.",
-    "outcome": "Warm broth and dry wool mend 40 HP across your squad.",
+    "outcome": "Warm broth and dry wool mend 40 HP across your company.",
     "effect": {
      "hp": 40,
      "xp": 220
@@ -572,7 +572,7 @@
   "choices": [
    {
     "label": "Lay your blade across the warm iron.",
-    "outcome": "Banked ember tempers your steel; your squad gains vigor.",
+    "outcome": "Banked ember tempers your steel; your company gains vigor.",
     "effect": {
      "hp": 50,
      "xp": 380,
@@ -720,7 +720,7 @@
   "text": "Behind a collapsed basalt merlon lies an intact Ironcamp pioneer cache packed with quenched bolts and vulcanized oil-flasks.",
   "choices": [
    {
-    "label": "Distribute the gear across your squads.",
+    "label": "Distribute the gear across your companies.",
     "outcome": "Fresh steel and bandages restore 45 HP and boost readiness.",
     "effect": {
      "hp": 45,

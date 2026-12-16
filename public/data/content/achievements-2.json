@@ -100,7 +100,7 @@
  {
   "id": "ach2-beacon-breaker",
   "name": "Darkened Crags",
-  "description": "Shatter all three Obsidian Beacons without losing a squad.",
+  "description": "Shatter all three Obsidian Beacons without losing a company.",
   "hidden": false,
   "tier": "silver"
  },
@@ -373,7 +373,7 @@
  {
   "id": "ach2-skeleton-crew",
   "name": "Skeleton Crew",
-  "description": "Win an Act IV mission with a squad of three or fewer fighters.",
+  "description": "Win an Act IV mission with a company of three or fewer fighters.",
   "hidden": true,
   "tier": "gold"
  },

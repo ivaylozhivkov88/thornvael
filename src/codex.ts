@@ -1425,7 +1425,7 @@ export const BUNDLED_BESTIARY: readonly BestiaryEntry[] = [
     nameKey: 'bestiary.cinderling.name',
     name: 'Cinderling',
     loreKey: 'bestiary.cinderling.lore',
-    lore: 'Skittering sparks given sinew around cracked ley-valves, cinderlings swarm overpowder wagons and dry thatch. A single crushed ember-sac scatters harmlessly, yet dozens overwhelm careless squads.',
+    lore: 'Skittering sparks given sinew around cracked ley-valves, cinderlings swarm overpowder wagons and dry thatch. A single crushed ember-sac scatters harmlessly, yet dozens overwhelm careless companies.',
     weakness: 'Area-of-effect frost and water-soaked wards.',
   },
   {

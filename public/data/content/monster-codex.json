@@ -478,7 +478,7 @@
  {
   "id": "storm-kite",
   "name": "Storm Kite",
-  "codex": "Leathery sky-rays that ride the thermal updrafts of the Redmarsh escarpments, storing static charge in their bronze-veined left wingtips. Ground them quickly or equip Storm Charms before they link lightning across your squad. They shrug off poison, making poison the cleanest way to drop them.",
+  "codex": "Leathery sky-rays that ride the thermal updrafts of the Redmarsh escarpments, storing static charge in their bronze-veined left wingtips. Ground them quickly or equip Storm Charms before they link lightning across your company. They shrug off poison, making poison the cleanest way to drop them.",
   "weakness": "poison",
   "special": {
    "name": "Wingtip Arc-Discharge",
@@ -702,7 +702,7 @@
  {
   "id": "ash-weaver",
   "name": "Ash Weaver",
-  "codex": "Four-armed cinder-cultists who spin incandescent filaments of glass and soot above their cowls. Their fire-webs entangle and immolate entire squads; snipe them early or use Wind Ward to deflect their casts. They shrug off fire and ash, making cold the cleanest way to drop them.",
+  "codex": "Four-armed cinder-cultists who spin incandescent filaments of glass and soot above their cowls. Their fire-webs entangle and immolate entire companies; snipe them early or use Wind Ward to deflect their casts. They shrug off fire and ash, making cold the cleanest way to drop them.",
   "weakness": "cold",
   "special": {
    "name": "Cinder-Silk Net",
@@ -1234,7 +1234,7 @@
  {
   "id": "ashkarath",
   "name": "Ashkarath, the Cinder King",
-  "codex": "BOSS (Act IV). The three-meter sovereign of the Obsidian Throne, crowned with a blazing halo of fused iron swords and wielding four arms. Break his Bone Prisons immediately so your squad is not trapped inside his Hellfire Breath and Red Lightning rings. They shrug off fire and ash, making cold the cleanest way to drop them.",
+  "codex": "BOSS (Act IV). The three-meter sovereign of the Obsidian Throne, crowned with a blazing halo of fused iron swords and wielding four arms. Break his Bone Prisons immediately so your company is not trapped inside his Hellfire Breath and Red Lightning rings. They shrug off fire and ash, making cold the cleanest way to drop them.",
   "weakness": "cold",
   "special": {
    "name": "Decree of Crown and Ember",

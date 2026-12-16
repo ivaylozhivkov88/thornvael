@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 289560741,
+ "total": 289561137,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10061,23 +10061,23 @@
   },
   {
    "path": "data/content/achievement-triggers.json",
-   "size": 55158
+   "size": 55194
   },
   {
    "path": "data/content/achievements-2.json",
-   "size": 10749
+   "size": 10753
   },
   {
    "path": "data/content/achievements-3.json",
-   "size": 10462
+   "size": 10470
   },
   {
    "path": "data/content/achievements-4.json",
-   "size": 21413
+   "size": 21449
   },
   {
    "path": "data/content/achievements.json",
-   "size": 11314
+   "size": 11318
   },
   {
    "path": "data/content/act-endings.json",
@@ -10109,7 +10109,7 @@
   },
   {
    "path": "data/content/bestiary-extra.json",
-   "size": 36267
+   "size": 36450
   },
   {
    "path": "data/content/boss-dialogue.json",
@@ -10121,11 +10121,11 @@
   },
   {
    "path": "data/content/bosses.json",
-   "size": 42289
+   "size": 42291
   },
   {
    "path": "data/content/bounties.json",
-   "size": 13823
+   "size": 13831
   },
   {
    "path": "data/content/challenge-rifts.json",
@@ -10161,7 +10161,7 @@
   },
   {
    "path": "data/content/consumable-effects.json",
-   "size": 8817
+   "size": 8819
   },
   {
    "path": "data/content/crafting-recipes.json",
@@ -10185,7 +10185,7 @@
   },
   {
    "path": "data/content/difficulty-flavor.json",
-   "size": 3718
+   "size": 3721
   },
   {
    "path": "data/content/difficulty.json",
@@ -10197,7 +10197,7 @@
   },
   {
    "path": "data/content/endings.json",
-   "size": 7972
+   "size": 7974
   },
   {
    "path": "data/content/enemy-barks.json",
@@ -10217,11 +10217,11 @@
   },
   {
    "path": "data/content/gems-runes.json",
-   "size": 8490
+   "size": 8492
   },
   {
    "path": "data/content/help-pages.json",
-   "size": 12044
+   "size": 12054
   },
   {
    "path": "data/content/hero-visuals.json",
@@ -10265,11 +10265,11 @@
   },
   {
    "path": "data/content/loading-tips.json",
-   "size": 19887
+   "size": 19899
   },
   {
    "path": "data/content/lore-books.json",
-   "size": 39318
+   "size": 39320
   },
   {
    "path": "data/content/map-locations-2.json",
@@ -10309,11 +10309,11 @@
   },
   {
    "path": "data/content/mission-radio-extra.json",
-   "size": 21354
+   "size": 21355
   },
   {
    "path": "data/content/mission-radio.json",
-   "size": 26813
+   "size": 26823
   },
   {
    "path": "data/content/mission-rosters.json",
@@ -10321,15 +10321,15 @@
   },
   {
    "path": "data/content/mission-texts.json",
-   "size": 31063
+   "size": 31067
   },
   {
    "path": "data/content/missions.json",
-   "size": 151767
+   "size": 151777
   },
   {
    "path": "data/content/monster-codex.json",
-   "size": 46040
+   "size": 46047
   },
   {
    "path": "data/content/new-prices.json",
@@ -10349,11 +10349,11 @@
   },
   {
    "path": "data/content/objective-hints-2.json",
-   "size": 11110
+   "size": 11113
   },
   {
    "path": "data/content/objective-hints.json",
-   "size": 27429
+   "size": 27430
   },
   {
    "path": "data/content/promotion-lines.json",
@@ -10365,7 +10365,7 @@
   },
   {
    "path": "data/content/random-events.json",
-   "size": 43947
+   "size": 43956
   },
   {
    "path": "data/content/rare-name-parts.json",
@@ -10401,7 +10401,7 @@
   },
   {
    "path": "data/content/skill-trees.json",
-   "size": 33321
+   "size": 33329
   },
   {
    "path": "data/content/spell-text.json",
@@ -10409,7 +10409,7 @@
   },
   {
    "path": "data/content/spells-new.json",
-   "size": 13330
+   "size": 13332
   },
   {
    "path": "data/content/tavern-rumors.json",
@@ -10421,7 +10421,7 @@
   },
   {
    "path": "data/content/tips-2.json",
-   "size": 18294
+   "size": 18302
   },
   {
    "path": "data/content/town-barks.json",
@@ -10433,7 +10433,7 @@
   },
   {
    "path": "data/content/ui-strings.json",
-   "size": 8958
+   "size": 8962
   },
   {
    "path": "data/content/uniques-2.json",
@@ -10469,11 +10469,11 @@
   },
   {
    "path": "data/text/achievements-60.json",
-   "size": 20326
+   "size": 20330
   },
   {
    "path": "data/text/bestiary-52.json",
-   "size": 22576
+   "size": 22579
   },
   {
    "path": "data/text/death-messages-30.json",
@@ -10481,7 +10481,7 @@
   },
   {
    "path": "data/text/loading-tips-50.json",
-   "size": 7389
+   "size": 7397
   },
   {
    "path": "data/text/location-plaques-40.json",

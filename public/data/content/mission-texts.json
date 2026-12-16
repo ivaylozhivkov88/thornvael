@@ -92,7 +92,7 @@
  },
  {
   "mission_id": "m14-scattered-scouts",
-  "briefing": "A copper dust storm scours Bracken Basin while three vanguard scout squads cling to shrinking sandstone boulder rings. Follow their signal flares through the grit, rescue all three squads, and break the sand-rider encirclement.",
+  "briefing": "A copper dust storm scours Bracken Basin while three vanguard scout parties cling to shrinking sandstone boulder rings. Follow their signal flares through the grit, rescue all three companies, and break the sand-rider encirclement.",
   "debrief_win": "Every scout is accounted for, battered but breathing, bearing reports that blood-sorcerers are excavating giant quartz wardstones ahead.",
   "debrief_loss": "You reach the sandstone rings only to find silent bodies impaled on cactus poles beneath a pitiless copper sky.",
   "mid_event_line": "Dust riders circle back from the dunes to cut off our extraction trail—sound the rally horns!"

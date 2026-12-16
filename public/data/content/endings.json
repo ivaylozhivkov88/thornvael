@@ -114,7 +114,7 @@
    {
     "id": "ngp-fog-of-war",
     "name": "Perpetual Fen-Mist",
-    "desc": "Squad vision radius reduced by 2 tiles; flanking critical damage +35%."
+    "desc": "Company vision radius reduced by 2 tiles; flanking critical damage +35%."
    },
    {
     "id": "ngp-sovereign-mark",

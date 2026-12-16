@@ -105,11 +105,11 @@
  },
  {
   "mission": "m14",
-  "start": "Tie rags over your eyes against the copper grit and watch for red flares—three scout squads are pinned out there.",
-  "mid": "Two squads pulled clear of the sandstone rings. One flare left—push through the wind before the riders regroup.",
+  "start": "Tie rags over your eyes against the copper grit and watch for red flares—three scout parties are pinned out there.",
+  "mid": "Two companies pulled clear of the sandstone rings. One flare left—push through the wind before the riders regroup.",
   "danger": "Sand-riders circling out of the dust wall! Tighten formation—don't get separated in the grit!",
-  "win": "All three vanguard squads accounted for and the encirclement broken. Spit the red dust out and march.",
-  "lose": "Lost sight of the flares in the copper storm. The sand-riders picked our squads off one by one."
+  "win": "All three vanguard companies accounted for and the encirclement broken. Spit the red dust out and march.",
+  "lose": "Lost sight of the flares in the copper storm. The sand-riders picked our companies off one by one."
  },
  {
   "mission": "m15",

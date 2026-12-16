@@ -2,7 +2,7 @@
   {
     "id": "tip-01",
     "category": "controls",
-    "text": "Drag a selection box to command multiple squad members at once."
+    "text": "Drag a selection box to command multiple company members at once."
   },
   {
     "id": "tip-02",
@@ -12,12 +12,12 @@
   {
     "id": "tip-03",
     "category": "controls",
-    "text": "Use Attack-Move (A + click) so your squad engages enemies spotted along the road."
+    "text": "Use Attack-Move (A + click) so your company engages enemies spotted along the road."
   },
   {
     "id": "tip-04",
     "category": "controls",
-    "text": "Double-tap a control group key to center the camera on that squad."
+    "text": "Double-tap a control group key to center the camera on that company."
   },
   {
     "id": "tip-05",
@@ -47,7 +47,7 @@
   {
     "id": "tip-10",
     "category": "combat",
-    "text": "Watch enemy telegraphs: stepping sideways before a charge saves half your squad."
+    "text": "Watch enemy telegraphs: stepping sideways before a charge saves half your company."
   },
   {
     "id": "tip-11",
@@ -87,7 +87,7 @@
   {
     "id": "tip-18",
     "category": "exploration",
-    "text": "Activate roadside shrines to grant temporary blessings or restore squad stamina."
+    "text": "Activate roadside shrines to grant temporary blessings or restore company stamina."
   },
   {
     "id": "tip-19",
@@ -217,7 +217,7 @@
   {
     "id": "tip-g044",
     "category": "squad",
-    "text": "Double-tapping a control group key centers your camera immediately on that squad's banner."
+    "text": "Double-tapping a control group key centers your camera immediately on that company's banner."
   },
   {
     "id": "tip-g045",

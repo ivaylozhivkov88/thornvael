@@ -483,7 +483,7 @@
       "titleKey": "ach.flawless_mission_1.title",
       "title": "Not One Man Lost",
       "descKey": "ach.flawless_mission_1.desc",
-      "desc": "Complete a mission without losing a single squad member.",
+      "desc": "Complete a mission without losing a single company member.",
       "category": "mastery",
       "condition": { "metric": "flawless_missions", "target": 1 }
     },
@@ -492,7 +492,7 @@
       "titleKey": "ach.flawless_mission_5.title",
       "title": "Ironclad Discipline",
       "descKey": "ach.flawless_mission_5.desc",
-      "desc": "Complete 5 missions without a single squad casualty.",
+      "desc": "Complete 5 missions without a single company casualty.",
       "category": "mastery",
       "condition": { "metric": "flawless_missions", "target": 5 }
     },

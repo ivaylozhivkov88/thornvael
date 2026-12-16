@@ -1315,7 +1315,7 @@
    },
    {
     "speaker": "field-warden-hale",
-    "line": "Three vanguard squads got cut off among the sandstone boulders when the storm hit. They're down to their last quivers."
+    "line": "Three vanguard companies got cut off among the sandstone boulders when the storm hit. They're down to their last quivers."
    },
    {
     "speaker": "npc-tull-water-seller",
@@ -1334,12 +1334,12 @@
    {
     "trigger": "first_contact",
     "speaker": "field-warden-hale",
-    "line": "First squad spotted behind the red boulders! Break the outer ring before they rush!"
+    "line": "First company spotted behind the red boulders! Break the outer ring before they rush!"
    },
    {
     "trigger": "objective_halfway",
     "speaker": "npc-tull-water-seller",
-    "line": "Two squads pulled clear—one left in the deep scrub, and the storm's thickening!"
+    "line": "Two companies pulled clear—one left in the deep scrub, and the storm's thickening!"
    },
    {
     "trigger": "reinforcements",
@@ -1349,7 +1349,7 @@
    {
     "trigger": "last_stand",
     "speaker": "hero",
-    "line": "All three squads are on our line. Crush the encirclement."
+    "line": "All three companies are on our line. Crush the encirclement."
    }
   ],
   "ambient_barks": [
@@ -1378,7 +1378,7 @@
   ],
   "defeat_line": "You reach the sandstone rings only to find silent bodies impaled on cactus poles beneath a pitiless copper sky.",
   "optional_choice": {
-   "prompt": "One rescued scout squad begs to detour to recover their dead sergeant's cipher-satchel in the dune hollow.",
+   "prompt": "One rescued scout party begs to detour to recover its dead sergeant's cipher-satchel in the dune hollow.",
    "a": "Detour into the storm to retrieve the cipher-satchel.",
    "b": "Order an immediate withdrawal while the storm covers your tracks.",
    "effect_a": "Recover the cipher-satchel: +120 gold from the sealed scout bounty inside.",
@@ -1407,7 +1407,7 @@
     }
    ]
   },
-  "ledger_line": "Three scouting squads recovered from Bracken Basin. The scrub gives up its dead more readily than the desert does.",
+  "ledger_line": "Three scouting parties recovered from Bracken Basin. The scrub gives up its dead more readily than the desert does.",
   "codex_note": "Bracken Basin is a labyrinth of wind-carved hoodoos and thorny scrub where seasonal dust storms can erase landmarks and swallow entire patrols within minutes."
  },
  "m15-outpost-palisade": {

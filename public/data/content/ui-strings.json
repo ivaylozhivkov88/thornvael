@@ -133,7 +133,7 @@
  },
  {
   "key": "ui.mercs.role_badge",
-  "text": "Combat specialization and preferred position in squad formations."
+  "text": "Combat specialization and preferred position in company formations."
  },
  {
   "key": "ui.mercs.quirk_tip",
@@ -297,7 +297,7 @@
  },
  {
   "key": "ui.settings.autopause_hp",
-  "text": "Automatically pause combat when any squad member drops below 25% HP."
+  "text": "Automatically pause combat when any company member drops below 25% HP."
  },
  {
   "key": "ui.settings.autopause_enemy",

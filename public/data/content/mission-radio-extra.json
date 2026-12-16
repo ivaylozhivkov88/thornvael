@@ -121,7 +121,7 @@
    "mission": "m14",
    "reinforce": "Storm kites are screeching down through the copper dust storm!",
    "low_hp": "The grit is scouring the flesh from your face, keep your visor down!",
-   "half_cleared": "Two scout squads are secured; one ring remains in the grit.",
+   "half_cleared": "Two scout parties are secured; one ring remains in the grit.",
    "boss_spawn": null,
    "boss_low": null,
    "victory_flavour": "All scattered scouts are gathered behind the boulder rings."

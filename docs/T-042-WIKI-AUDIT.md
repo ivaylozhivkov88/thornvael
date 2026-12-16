@@ -52,3 +52,24 @@
 - Остава за следващи парчета: „squad“ в източниковите content JSON (bestiary, tips, achievements, skills,
   spells, lore, items, missions, affixes, gems, help-pages, tips-2) — одитът по-горе показва, че езикът идва
   от там и ще се чисти партида по партида заедно с проверките.
+
+## Парче 2 — „squad“ език в content/text JSON (16.12 09:33, лек прозорец)
+
+- 31 файла в `public/data/content/` и `public/data/text/` — 163 текстови срещания на „squad“ → терминология
+  на играта: `company`/`companies`, `scout parties`, `scouting parties`, `company member/fatalities/casualty`,
+  `company banner/formations/deployment`, `Company Stances/Movement/vision` и др.
+- Запазени умишлено структурни ключове/идентификатори: `"id": "full-squad-hired"` (2×), `"category": "squad"`
+  (10× в `loading-tips.json`), `"hint_key": "squad"` (tutorial) — не са игрателски текст.
+- `src/tips.ts` (4 fallback текста) и `src/codex.ts` (1 fallback lore) синхронизирани с променените
+  `public/data/text/loading-tips-50.json` и `bestiary-52.json` (иначе `tests/text-integration.test.ts` пада).
+- `tests/t042-wiki-language.test.ts` разширен с проверка на всички content/text JSON (с изключение на
+  структурните ключове) — 3 теста. `wiki:data` регенерирани (20 файла/2369 записа), `manifest` 4085 файла.
+
+### Проверка (парче 2)
+
+- `npx vitest run tests/t042-wiki-language.test.ts tests/wiki-data.test.ts` — 12 passed.
+- `npx vitest run tests/text-integration.test.ts` — 5 passed.
+- `npm run typecheck` 0; `biome lint` 0 грешки; `npm run validate` OK.
+- Пълен `npx vitest run`: първи опит откри `text-integration` (fallback синхронизация — поправено в `src/tips.ts`/`src/codex.ts`);
+  втори опит: 279 файла passed, 1 нестабилен `tests/sprites.test.ts` (timeout под паралелен товар), който при
+  самостоятелен rerun минава 20/20. CI-ът пуска `--maxWorkers=1` — там няма паралелен товар.

@@ -277,7 +277,7 @@
   "effect": "party_speed_25_atk_12",
   "duration_s": 15,
   "cooldown_s": 35,
-  "desc": "Grants +25% Movement Speed and +12% Attack Speed to the squad."
+  "desc": "Grants +25% Movement Speed and +12% Attack Speed to the company."
  },
  {
   "id": "eff-scroll-siphon-vigor",

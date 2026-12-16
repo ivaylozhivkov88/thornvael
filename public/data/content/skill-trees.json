@@ -285,7 +285,7 @@
   "tree": "Banner",
   "tier": 1,
   "name": "Muster Discipline",
-  "desc": "Increases squad maximum morale and fear resistance.",
+  "desc": "Increases company maximum morale and fear resistance.",
   "effect": {
    "stat": "morale_res",
    "value": 10,
@@ -317,7 +317,7 @@
   "tree": "Banner",
   "tier": 2,
   "name": "Hold the Line",
-  "desc": "Active: Commands squad to hold ground, gaining +15% block.",
+  "desc": "Active: Commands the company to hold ground, gaining +15% block.",
   "effect": {
    "stat": "hold_block",
    "value": 15,

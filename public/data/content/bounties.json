@@ -19,7 +19,7 @@
   "id": "bounty-a1-bog-lanterns",
   "act": 1,
   "target": "mire-wisp",
-  "hint": "Drifting green skulls lure night pickets off the southern boardwalk; scatter your squad against their gas globs.",
+  "hint": "Drifting green skulls lure night pickets off the southern boardwalk; scatter your company against their gas globs.",
   "reward_gold": 85,
   "tier": 1
  },
@@ -363,7 +363,7 @@
   "id": "bounty-a4-cinder-spinners",
   "act": 4,
   "target": "ash-weaver",
-  "hint": "Four-armed cultists cast burning glass-webs across Three-Roads Watch; snipe them before squads root.",
+  "hint": "Four-armed cultists cast burning glass-webs across Three-Roads Watch; snipe them before companies root.",
   "reward_gold": 600,
   "tier": 1
  },
@@ -467,7 +467,7 @@
   "id": "bounty-a4-redglass-matriarch",
   "act": 4,
   "target": "redglass-drake",
-  "hint": "An elder volcanic drake nests above the landing coves, glassing whole squads in molten breath.",
+  "hint": "An elder volcanic drake nests above the landing coves, glassing whole companies in molten breath.",
   "reward_gold": 870,
   "tier": 3
  },

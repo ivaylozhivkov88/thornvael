@@ -308,7 +308,7 @@
  "m14-scattered-scouts": [
   {
    "id": "obj-scouts-rescue-three",
-   "label": "Rescue all three trapped scout squads",
+   "label": "Rescue all three trapped scout parties",
    "where": "the sandstone boulder rings in Bracken Basin",
    "region_hint": "centre",
    "optional": false
