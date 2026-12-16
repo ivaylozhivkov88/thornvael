@@ -2,6 +2,19 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-16 13:35 Sofia
+
+- **Текуща задача:** Q1 (визуална поправка: doll-new runtime, базови модели, черни петна, спрайтове) и Q2 (downloads арт: иконки, портрети, обекти) — завършени, тествани, push-нати на `main`; AGENT-QUEUE.md създадена/възстановена и Q1/Q2 отбелязани DONE.
+- **Свършено от последния отчет (12:55):**
+  - **Q1 doll-new runtime** (`032790bb`): `src/doll.ts` ползва одобрените бази `townart/doll-new/warrior-m-base.png`/`warrior-f-base.png` за всички 8 фигури (със съществуващите класови филтри); `src/doll-layers.json` регенериран от anchor кутиите в `public/doll-test.html` DATA (157 слоя/фигура: нови 49 оръжия, 14 offhand + 8 щита, 10 шлема→именувани уникати, 6 брони + алиаси, 8 чифта ботуши, 8 чифта ръкавици) + нови generic слоеве за всички видове оръжия/щитове/offhand (без стария placeholder staff); поправен `lookFor` за чифтни `boots:Name`; новите слоеве носят `dir: doll-new`, старите уникати без нов арт остават fallback.
+  - **Q1 терен/спрайтове** (`032790bb`): `src/terrain.ts` — смекчено height-осветление (alpha ×0.22), намалени тъмни wash-ове и сенки → без черни петна по видимия терен; `src/render.ts` — hero scale 1.45→1.85 (по-едър герой в света).
+  - **Q2 downloads арт** (`032790bb`): 19 нови `public/itemicons/*.png` 128×128 RGBA с махнат magenta чрез flood/despill (9 униката от 3×3 лист (16) + 10 налични сет части от (20)–(29); другите 17 сет части липсват в downloads); 3 портрета 384×512 JPG (`npc-marlow-reeve.jpg`, `npc-edda-miller.jpg`, `npc-dunstan-innkeeper.jpg` от 17–19, тъмен фон, без magenta); 3 обекта от 30–32 (`props/dungeon-door` 79×128, `props/cave-mouth` 156×122, `props/signpost` 58×112) в `public/props-wave2/props-wave2.png/json` (препакетиран атлас, 34 кадъра, anchor запазен). `npm run manifest` (4470 файла, 347 794 531 bytes), `npm run wiki:data` (20 файла, 2388 записа), `assets.json` provenance за 22 нови файла.
+  - **AGENT-QUEUE.md:** първоначално създадена, след това възстановена от `4b538c7e` при конфликт с друг агент и Q1/Q2 преместени в „Готови“ (`3701a85b`).
+- **Commit-и:** `032790bb` (Q1+Q2), `3701a85b` (опашка Q1/Q2 DONE); по-рано `f24fab9d` (claim), `b870a49c` (възстановена опашка), `68c00560` (първоначална опашка).
+- **Проверка:** `npx vitest run tests/doll.test.ts tests/shop-equip-paperdoll.test.ts tests/mobile-touch-paperdoll.test.ts tests/t042-props-story.test.ts tests/offline.test.ts tests/wiki-data.test.ts tests/sprites.test.ts` → 7 файла, 68 passed; `npm run check:atlases` passed; `npm run typecheck` 0; `npm run build` OK; `art-shots.mjs` → 5 скрийншота в `docs/screenshots/2026-12-16/` (01-hero, 02-doll-equipped, 03-town, 04-battle, 05-inventory) + report.json, 0 page/console errors.
+- **CI/Deploy:** `032790bb` CI/Deploy са cancelled заради по-новия push на Ember (`7b19f5d4`/`3701a85b`); последният `main` е с нови CI/Deploy в ход — провери `gh run list`. Предишните `5e2170e2`/др. бяха зелени.
+- **Токени (13:35 Sofia, pill `at=1797420416802`):** месец **37.02%** (3 294 743 867 / 8.9B), седмица **32.87%** (672 838 119 / 2.047B — над 23%, без тежки агенти), ден (16.12) **147.8%** от 267M = **394 613 376** (над 320M цел). Пауза до **00:05 Europe/Sofia на 17.12** за опашката (automation `aut_27e7c7014001wbZzGmRslGfHmd`); остават 17 липсващи сет части в downloads за потвърждение.
+
 ## 2026-12-16 12:55 Sofia
 
 - **Текуща задача:** T-039 (визуални) — завършена, тествана и push-ната на main; дневната цел 300–320M токена е достигната (323.1M) → пауза до 00:05 17.12. Чакащите потребителски задачи (спешната визуална: doll-new runtime/базови модели/черни петна; downloads арт: иконки/портрети/обекти) остават за следващия работен прозорец.
