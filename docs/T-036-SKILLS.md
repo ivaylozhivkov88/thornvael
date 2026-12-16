@@ -156,3 +156,14 @@
 
 - `npx vitest run tests/t036-skill-tree-ui.test.ts tests/mobile-touch-paperdoll.test.ts tests/t036-champion-immunity.test.ts tests/t036-respec-town.test.ts` — 11 passed.
 - `npm run typecheck` 0; `biome` 0.
+
+## Парче 8 — баланс „едно за сметка на друго“ (16.12 12:20)
+
+- Нов `tests/t036-skill-balance.test.ts` (3 теста): всеки active има цена (мана/стамина) + cooldown + basePct; всеки passive
+  има реален ефект (aura / passivePerRank / passiveBase); всеки клас има active + passive; per-rank `*Pct` стойности ≤ 10;
+  споделените heal-ове (Healing/Healing Rain) остават ≤ 28 и класовите магии са 32 срещу 2 common.
+- Числови промени: 4a вече направи trade-off-а (слаби общи heal-ове ↔ класови магии), 4b-4d дадоха ефектите на пасивните.
+
+### Проверка (парче 8)
+
+- `npx vitest run tests/t036-skill-balance.test.ts` — 3 passed.
