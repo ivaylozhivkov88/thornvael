@@ -97,6 +97,17 @@ TypeScript with a deterministic fixed-timestep simulation (`src/sim/`), PixiJS v
 - **Acts II–IV** — the Redmarsh Wastes, the Iron Coast and the Obsidian Caldera are in development (maps, hubs, quests and bosses in progress).
 - **Polish** — balance, boss tuning, UI and performance work continue alongside the act builds. No dates promised.
 
+## Feedback
+
+Found a bug or have a suggestion? Please open an issue:
+<https://github.com/ivaylozhivkov88/thornvael/issues>
+
+A good report includes what happened, what you expected, the steps to reproduce it,
+your browser and device, and a screenshot if you can. For save-related problems,
+attach the file from **Saves → Export all saves** in the game — it carries the save
+records needed to reproduce the problem. Issues are public; please don't paste
+personal information into them.
+
 ## Credits and rights
 
 Every asset in this repository — art, sprites, terrain, music, sound, text, maps and data — is original work made for Thornvael, or comes from the sources listed in [`THIRD_PARTY.md`](THIRD_PARTY.md). Names of other games, studios and their characters are never used. See [`NAMING_POLICY.md`](NAMING_POLICY.md).
