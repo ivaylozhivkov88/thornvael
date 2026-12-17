@@ -30139,6 +30139,24 @@
       "note": "Q143.1: difficulty choice with explanation before start; higher tiers also change resists/immunity/drops in sim calibrations"
     },
     {
+      "path": "docs/screenshots/q145-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q133.1 journal pass, reused for Q145.2) on clean build, 2026-12-17",
+      "note": "Q145.2: quest journal shows the next main directive with Navigate after returning"
+    },
+    {
+      "path": "docs/screenshots/q145-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q145.3) on clean build, 2026-12-17",
+      "note": "Q145.3: Codex shows the next missing set parts with sources"
+    },
+    {
+      "path": "docs/screenshots/q145-4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.1 Stats pass, reused for Q145.4) on clean build, 2026-12-17",
+      "note": "Q145.4: breakpoint goal shows remaining amount (next +4% (4 more))"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
