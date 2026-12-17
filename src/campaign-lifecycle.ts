@@ -120,7 +120,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     ctx.closeTownUi?.();
   };
 
-  const enterNodeInWorld = (campaign: Campaign, crec: CampaignRecord, target: CampaignNode): void => {
+  const _enterNodeInWorld = (campaign: Campaign, crec: CampaignRecord, target: CampaignNode): void => {
     void campaign;
     void crec;
     void target;
