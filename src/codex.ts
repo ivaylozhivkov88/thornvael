@@ -14,7 +14,7 @@ import {
 import { UNIQUE_ARTIFACTS } from './sim/affixes';
 import { CLS_MAGE, DYNAMIC_ITEM_OFFSET, getItemDef, ITEMS, Slot, SLOT_NAMES, type ItemDef } from './sim/items';
 import { ALL_RUNES, getRuneById, getRuneByName, runeShortName, RUNEWORDS, type RunewordDef } from './sim/runes';
-import { ALL_SETS, ALL_SET_ITEMS, COMBINED_SETS, findSetByItemName, } from './sim/sets';
+import { ALL_SETS, COMBINED_SETS, findSetByItemName, } from './sim/sets';
 import type { Sim } from './sim/sim';
 import { getSuperUniqueById, SUPER_UNIQUES } from './sim/super-uniques';
 
@@ -165,7 +165,7 @@ export function hasOwnItemIcon(name: string): boolean {
   return OWN_ICONS.has(slugNoApos(name));
 }
 
-export function iconForItemDef(def: ItemDef): string {
+function generatedIconForItemDef(def: ItemDef): string {
   const lower = def.name.toLowerCase();
   const sh = (n: string) => generatedItemIcon(def.name, n, `itemicons/sh-${n}.png`);
   switch (def.slot) {
@@ -201,10 +201,30 @@ export function iconForItemDef(def: ItemDef): string {
   }
 }
 
-const BUILTIN_SPECIAL_ITEM_NAMES = new Set<string>([
-  ...UNIQUE_ARTIFACTS.map((u) => u.name),
-  ...ALL_SET_ITEMS.map((s) => s.name),
-]);
+/** Q98: a dedicated approved illustration (`own-item-icons.json`) always beats the shared fallback pool. */
+export function iconForItemDef(def: ItemDef): string {
+  return ownIcon(def.name, generatedIconForItemDef(def));
+}
+
+/** Fallback shared illustration for a named catalog entry that has no item def (uniques, special rows). */
+function sharedIconForName(text: string): string {
+  const l = text.toLowerCase();
+  const slot =
+    /shield|buckler|pavis|targe|aegis|bulwark|mirror/.test(l)
+      ? Slot.Shield
+      : /helm|cap|hood|cowl|circlet|diadem|crown|mask|hat|miter|armet|basinet|sallet|coif|visor/.test(l)
+        ? Slot.Helm
+        : /robe|habit|armor|plate|mail|cuirass|jerkin|brigandine|tunic|coat|mantle|pall|vestment|shroud|hauberk/.test(l)
+          ? Slot.Armor
+          : /boots|greaves|striders|treads|sabatons|slippers|clogs|moccasins|waders|buskins/.test(l)
+            ? Slot.Boots
+            : /ring|band|signet|seal/.test(l)
+              ? Slot.Ring
+              : /amulet|charm|talisman|pendant|locket|medallion|focus|orb|sphere|eye|lens/.test(l)
+                ? Slot.Amulet
+                : Slot.Weapon;
+  return generatedIconForItemDef({ name: text, slot, cls: 0 } as ItemDef);
+}
 
 function getStorage(): Storage | null {
   try {
@@ -498,11 +518,15 @@ export function getGrailCatalog(): readonly GrailCatalogItem[] {
   // Tome I: Uniques (132 JSON + 48 built-in = 180)
   for (const u of ALL_CATALOG_UNIQUES) {
     const act = u.act ?? u.tier ?? 1;
-    const baseIcon = u.icon
-      ? u.icon
-      : BESPOKE_UNIQUE_ICONS.has(u.id)
-        ? `itemicons/${u.id}.png`
-        : `itemicons/${slugNoApos(u.base)}.png`;
+    const bespoke = BESPOKE_UNIQUE_ICONS.has(u.id) && !BAD_ICONS.has(u.id) ? `itemicons/${u.id}.png` : '';
+    const baseRel = u.base ? `itemicons/${slugNoApos(u.base)}.png` : '';
+    const baseSlug = u.base ? slugNoApos(u.base) : '';
+    const baseIcon =
+      u.icon ??
+      (bespoke ||
+        (baseRel && !BAD_ICONS.has(baseSlug)
+          ? baseRel
+          : sharedIconForName(`${u.base ?? ''} ${u.name}`)));
     const icon = ownIcon(u.name, baseIcon);
     catalog.push({
       key: `unique:${u.id}`,
@@ -552,7 +576,7 @@ export function getGrailCatalog(): readonly GrailCatalogItem[] {
           : r.id <= 20
             ? 'Mid rune found in Act 2 & 3 dungeons, boss chests, or Reliquary Forge transmutation.'
             : 'High rune: Extremely rare Act 4 Hell drop / Reliquary Forge upgrade.',
-      icon: 'itemicons/ward-charm.png',
+      icon: 'itemicons/sh-charm.png',
     });
   }
 
@@ -598,9 +622,6 @@ export function getGrailCatalog(): readonly GrailCatalogItem[] {
 
   // Tome V: Imperial Armory (ITEMS)
   ITEMS.forEach((it, idx) => {
-    const icon = BUILTIN_SPECIAL_ITEM_NAMES.has(it.name)
-      ? iconForItemDef(it)
-      : `itemicons/${slugNoApos(it.name)}.png`;
     catalog.push({
       key: `armory:${idx}`,
       tome: 'armory',
@@ -610,7 +631,7 @@ export function getGrailCatalog(): readonly GrailCatalogItem[] {
       act: it.tier,
       slot: it.slot,
       clue: `Target Farm: Standard military base equipment from Act ${it.tier} vendors, weapon racks, and crates.`,
-      icon,
+      icon: iconForItemDef(it),
     });
   });
 

@@ -1218,7 +1218,15 @@ export function buildWikiData() {
       type: 'unique',
       title: u.name,
       summary: `Unique ${u.base} · ${cap(u.cls ?? u.class)}`,
-      img: iconFor('unique', id, u.name, 'infobox/icon', id, u.base ? slug(u.base) : ''),
+      img: pic(
+        'unique',
+        id,
+        'infobox/icon',
+        `itemicons/${id}.png`,
+        `itemicons/${slug(u.name)}.png`,
+        ...(u.base ? [`itemicons/${slug(u.base)}.png`] : []),
+        sharedFor(u.name),
+      ),
       infobox: [
         ['Rarity', 'Unique'],
         ['Base', u.base],
@@ -1260,8 +1268,8 @@ export function buildWikiData() {
         s.id,
         'infobox/icon',
         ...s.pieces.map((p) => `itemicons/${slug(p.name)}.png`),
-        ...s.pieces.map((p) => sharedFor(p.name)),
         ...s.pieces.map((p) => `itemicons/${slug(p.base)}.png`),
+        ...s.pieces.map((p) => sharedFor(p.name)),
       ),
       infobox: [
         ['Class', cap(s.class)],
@@ -1327,9 +1335,9 @@ export function buildWikiData() {
         id,
         'infobox/icon',
         ...s.pieces.map((p) => `itemicons/${slug(p.name)}.png`),
-        ...s.pieces.map((p) => sharedFor(p.name)),
         SIM_SET_ICON[s.id] ? `itemicons/${SIM_SET_ICON[s.id]}.png` : null,
-        ...s.pieces.map((p) => `itemicons/${SET_SLOT_FALLBACK[SLOT_NAME[p.slot]] ?? 'iron-sword'}.png`),
+        ...s.pieces.map((p) => `itemicons/${(SET_SLOT_FALLBACK[SLOT_NAME[p.slot]] ?? 'iron-sword')}.png`),
+        ...s.pieces.map((p) => sharedFor(p.name)),
       ),
       infobox: [
         ['Class', cls],

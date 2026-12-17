@@ -7,10 +7,13 @@ import bad from '../src/data/bad-itemicons.json';
 import { ITEMS } from '../src/sim/items';
 
 describe('generated item icon fallbacks', () => {
-  it('uses an available generated illustration for every shipped item', () => {
+  it('uses a dedicated approved icon when present, otherwise an available generated illustration for every shipped item', () => {
     for (const item of ITEMS) {
       const icon = iconForItemDef(item);
-      expect(icon, item.name).toMatch(/^itemicons\/tvitem-.+\.png$/);
+      const slug = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const dedicated = existsSync(`public/itemicons/${slug}.png`) && !bad.includes(slug);
+      if (dedicated) expect(icon, item.name).toBe(`itemicons/${slug}.png`);
+      else expect(icon, item.name).toMatch(/^itemicons\/tvitem-.+\.png$/);
       expect(existsSync(`public/${icon}`), item.name).toBe(true);
     }
   });
