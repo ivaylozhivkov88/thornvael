@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 02:40 Sofia
+
+- **Текуща задача:** Q10 дългата опашка — одит на покритието (`docs/Q10-LONG-QUEUE-AUDIT.md`), loot fuzz тест (Фаза 10.5); Q3/T-015 затворени; зелен HEAD `897b6038`.
+- **Свършено от 01:45:** `docs/Q10-LONG-QUEUE-AUDIT.md` + регистри `STATE.md`/`TASKS.md`/`DECISIONS.md` (`132be4d0`); `tests/long-queue-loot-fuzz.test.ts` (`aa8c4290`, fix `897b6038`) — 5 seed-а × 4 сценария (normal/champion/boss, tier 1–5, diff 0–3) × 40 рунда dropLoot: валидни дефиниции, крайни координати, детерминизъм, >0 дроп при champion/boss; 5 passed.
+- **Commit-и:** `132be4d0`, `aa8c4290`, `897b6038`.
+- **Проверка:** `npx vitest run tests/long-queue-loot-fuzz.test.ts` 5 passed; `npm run typecheck` OK; `aa8c4290` CI `49939779739` **failure** (TS2542 readonly index signature в новия тест — поправено в `897b6038`), Deploy `49939779812` cancelled; `897b6038` CI `49939842938` **success**, Deploy `49939842903` **success**.
+- **CI/Deploy:** `132be4d0` CI `49936896330` success / Deploy `49936896383` success; `897b6038` CI `49939842938` success / Deploy `49939842903` success.
+- **Токени (02:40 Sofia):** месец **39.40%** (3 506 999 163 / 8 900 000 000), седмица **43.24%**, ден 17.12 = 50 074 625 (18.8% от 267M; цел ~3.34–3.40%/ден ≈ 297–302M).
+- **Блокажи / пауза:** 17 липсващи сет части в downloads; T-008/T-050 код и нов арт без „да“; Q9 Antigravity и Q11–Q20 Ember в ход — не се пипат. Пик 03:00–06:00 Sofia — само лека работа; следващ дебел прозорец 06:00–08:00, после 12:00+.
+
 ## 2026-12-17 01:45 Sofia
 
 - **Текуща задача:** Q10 дългата опашка — Фаза 10.4 soak и Фаза 10.2 service worker regression; Q3/T-015 затворени; зелен HEAD `15a4ee59`.
