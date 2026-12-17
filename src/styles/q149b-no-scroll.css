@@ -338,6 +338,39 @@
 .pause-hotkey-table--2col .pause-hotkey-row {
   gap: 8px;
 }
+/* Key rebinding: 15 actions in 3 columns x 5 rows (fits the 720px-tall modal on every font). */
+.pause-hotkey-table--rebind {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+  align-items: start;
+}
+.pause-hotkey-table--rebind .pause-kbd-box {
+  min-width: 42px;
+}
+.pause-hotkey-table--rebind .pause-hotkey-row {
+  gap: 5px;
+  padding: 2px 5px;
+  align-items: center;
+}
+.pause-hotkey-table--rebind .pause-hotkey-desc {
+  min-width: 0;
+  gap: 1px;
+}
+.pause-hotkey-table--rebind .pause-hotkey-desc b {
+  font-size: 12px;
+  line-height: 1.2;
+}
+.pause-hotkey-table--rebind .pause-hotkey-detail {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.pause-hotkey-table--rebind .pause-rebind-btn {
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 1px 6px;
+  font-size: 11.5px;
+}
 .pause-rebind-container {
   padding: 10px 12px !important;
   margin-top: 0 !important;
@@ -347,7 +380,7 @@
   align-items: center;
 }
 .pause-rebind-container .pause-hotkey-table {
-  gap: 3px 10px;
+  gap: 4px 8px;
 }
 .pause-rebind-btn {
   min-height: 28px;
@@ -441,7 +474,8 @@
   .pause-codex-body .codex-lore-section {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pause-hotkey-table--2col {
+  .pause-hotkey-table--2col,
+  .pause-hotkey-table--rebind {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1032,35 +1066,23 @@ body .sheet.codex-sheet .codex-bestiary-badge {
    SMALL SCREENS — scroll snap (whole cards/rows), fade mask, touch sizes
    ========================================================================== */
 @media (max-width: 900px), (max-height: 520px) {
+  /* Snap only on card/list regions. Hero sheets (#sheet-body / #char-sheet-body) and town
+     layouts keep free scrolling: drag auto-scroll, scrollIntoView and detail panels must not
+     be pulled back to a snap point; they still get the fade mask + thin scrollbar from JS. */
   .q149-branches,
-  #sheet-body,
-  #char-sheet-body,
   .pause-body,
   .codex-grid,
   .codex-lore-list,
   .codex-spells-grid,
   .grimoire-page,
   .town .scroll-box,
-  .town .quest-panel,
-  .town .merc-panel,
-  .town .trade-actions,
-  .town .trade-layout,
-  .town .tavern-layout,
-  #quest-modal,
   .sheet.saves .saves-list {
     scroll-snap-type: y proximity;
     scroll-padding-top: 8px;
     scroll-padding-bottom: 8px;
     overscroll-behavior: contain;
   }
-  .town .trade-layout > *,
-  .town .tavern-layout > *,
-  #quest-modal > * {
-    scroll-snap-align: start;
-  }
   .q149-skills-panel .q149-nodes > .q149-node,
-  #sheet-body .hero-workspace > *,
-  #char-sheet-body .hero-char-cols > *,
   .pause-body .pause-section-box,
   .pause-body .pause-hotkey-row,
   .pause-body .pause-setting-row,
@@ -1071,11 +1093,241 @@ body .sheet.codex-sheet .codex-bestiary-badge {
   .grimoire-page .spell-tree-node,
   .grimoire-page .grimoire-quickbar-section,
   .grimoire-page .spell-detail-card,
-  .town .scroll-box .cell,
-  .town .quest-panel .line,
-  .sheet.town button.slot-btn,
-  .sheet.town .cell {
+  .town .scroll-box .cell {
     scroll-snap-align: start;
+  }
+}
+
+/* ==========================================================================
+   SMALL-SCREEN HERO SHEETS — one full-width panel with Stats | Inventory tabs
+   (portrait phone, landscape phone, 900x450 default window). Both halves stay
+   reachable; no 50vw split, no overlap, no horizontal clipping.
+   ========================================================================== */
+.sheet-switch-tabs {
+  display: none;
+}
+
+@media (max-width: 900px), (max-height: 520px) {
+  body #sheet.sheet,
+  body #char-sheet.sheet {
+    position: fixed;
+    inset: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    transform: none;
+    border-radius: 0;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    z-index: 17;
+  }
+  .sheet-switch-tabs {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 4px 8px;
+    background: rgba(14, 9, 6, 0.92);
+    border-bottom: 1px solid #6b4c28;
+  }
+  .sheet-tab-btn {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 4px 10px;
+    border: 1px solid #5a4227;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #2b1e12, #1a120b);
+    color: #c9b28c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sheet-tab-btn.is-active {
+    color: #fff2d1;
+    border-color: #d8b24a;
+    background: linear-gradient(180deg, #523a1c, #2a1c10);
+    box-shadow: inset 0 2px 0 rgba(255, 215, 130, 0.22);
+  }
+  body #sheet.sheet > .sheet-head,
+  body #char-sheet.sheet > .sheet-head {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 4px 10px;
+    min-height: 38px;
+    gap: 6px;
+    border-bottom: 1px solid #5a4025;
+    background: linear-gradient(180deg, rgba(64, 43, 23, 0.7), rgba(22, 15, 9, 0.45));
+  }
+  body #sheet.sheet > .sheet-head :is(h2, .sheet-title),
+  body #char-sheet.sheet > .sheet-head :is(h2, .sheet-title) {
+    font-size: 16px;
+  }
+  body #sheet.sheet > .sheet-head button,
+  body #char-sheet.sheet > .sheet-head button {
+    min-height: 38px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+  body #sheet.sheet > #sheet-body,
+  body #char-sheet.sheet > #char-sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 8px;
+    box-sizing: border-box;
+  }
+  body #sheet.sheet > #sheet-body *,
+  body #char-sheet.sheet > #char-sheet-body * {
+    max-width: 100%;
+  }
+}
+
+/* Short portrait phone (e.g. 390x480): the tab bar takes ~50px, so trim the portrait a little
+   to keep the equipment board visible above the fold (drag-to-equip reach). */
+@media (max-height: 520px) and (orientation: portrait) and (max-width: 900px) {
+  body #sheet.sheet .hero-portrait-panel .hero-figure.hero-doll {
+    height: clamp(140px, 34dvh, 200px);
+    max-height: 34dvh;
+  }
+}
+
+/* Landscape phone / short window: Inventory in three compact columns
+   (equipment | potions + pack | large portrait) using the full viewport height. */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1180px) {
+  body #sheet.sheet {
+    --slot-cell: clamp(40px, calc((100dvh - 240px) / 3), 54px);
+    --eq-cell: var(--slot-cell);
+    --potion-cell: clamp(38px, calc((100dvh - 250px) / 2), 46px);
+    --pack-cell: clamp(36px, calc((100dvh - 240px) / 4 - 3px), 44px);
+  }
+  body #sheet.sheet > #sheet-body {
+    overflow: hidden;
+    padding: 5px 8px;
+  }
+  body #sheet.sheet .hero-workspace {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 0.95fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "gear belt portrait"
+      "gear pack portrait";
+    gap: 5px;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  body #sheet.sheet .hero-loadout-panel { grid-area: gear; }
+  body #sheet.sheet .hero-belt-panel { grid-area: belt; }
+  body #sheet.sheet .hero-pack-panel { grid-area: pack; }
+  body #sheet.sheet .hero-portrait-panel {
+    grid-area: portrait;
+    order: 0;
+    position: static;
+    align-self: stretch;
+    width: auto;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    z-index: auto;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  body #sheet.sheet .hero-portrait-panel .hero-figure.hero-doll {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    flex: 1 1 auto;
+  }
+  body #sheet.sheet .hero-gear-panel,
+  body #sheet.sheet .hero-belt-panel,
+  body #sheet.sheet .hero-pack-panel {
+    padding: 4px 6px;
+    min-height: 0;
+  }
+  body #sheet.sheet .hero-gear-panel h3,
+  body #sheet.sheet .hero-belt-panel h3,
+  body #sheet.sheet .hero-pack-panel h3 {
+    margin-bottom: 3px;
+    font-size: 12px;
+  }
+  body #sheet.sheet .hero-gear-board.hero-gear-slots {
+    gap: 4px;
+  }
+  body #sheet.sheet .hero-potion-row {
+    gap: 4px;
+  }
+  /* weight line + return button are desktop conveniences; dropping them keeps the 4-row pack inside 360px height */
+  body #sheet.sheet .hero-pack-panel .line,
+  body #sheet.sheet .hero-return {
+    display: none;
+  }
+  body #sheet.sheet .hero-pack-grid {
+    gap: 4px;
+    padding: 3px;
+    margin-top: 2px;
+  }
+  body #sheet.sheet .hero-equipment-feedback {
+    margin: 1px 0 0;
+    padding: 0 8px;
+    font-size: 11px;
+    min-height: 0;
+  }
+  body #sheet.sheet > #sheet-body > .detail {
+    margin-top: 4px;
+  }
+  /* Stats in landscape: two tight columns, vertical scroll only when the content needs it. */
+  body #char-sheet.sheet > #char-sheet-body {
+    padding: 5px 8px;
+  }
+  body #char-sheet.sheet .hero-stats {
+    gap: 5px;
+  }
+  body #char-sheet.sheet .hero-level-wrap {
+    padding: 4px 8px;
+  }
+  body #char-sheet.sheet .hero-level-title {
+    font-size: 12.5px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+  body #char-sheet.sheet .resource-gauge {
+    height: 32px;
+  }
+  body #char-sheet.sheet .hero-char-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0;
+  }
+  body #char-sheet.sheet .hero-char-left {
+    padding: 0 8px 0 0;
+    border-right: 1px solid #7a5a2b;
+    border-bottom: 0;
+  }
+  body #char-sheet.sheet .hero-char-right {
+    padding: 0 0 0 8px;
   }
 }
 

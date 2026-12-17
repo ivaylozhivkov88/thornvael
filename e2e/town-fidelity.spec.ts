@@ -90,7 +90,13 @@ test("shop lists the whole stock and pack in scroll boxes, with layered shop art
     .evaluate(
       (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
     );
-  expect(columns).toBe(2);
+  // Q149b: the whole shelf (28 slots) is laid out in 4 compact columns so it fits without inner scroll at 1366x900.
+  expect(columns).toBe(4);
+  const shelfFits = await shop.locator(".stock-panel .scroll-box").evaluate((el) => ({
+    sh: el.scrollHeight,
+    ch: el.clientHeight,
+  }));
+  expect(shelfFits.sh, "shelf fits without vertical scroll at 1366x900").toBeLessThanOrEqual(shelfFits.ch + 1);
   await expect
     .poll(
       () =>
@@ -127,7 +133,12 @@ test("shop lists the whole stock and pack in scroll boxes, with layered shop art
 
   await expect(page.locator("#toast")).toBeHidden({ timeout: 6_000 });
   await page.screenshot({ path: "test-results/town-shop-desktop.png" });
+  // The scroll buttons stay wired for short windows where the shelf really overflows (e.g. 1366x600).
+  await page.setViewportSize({ width: 1366, height: 600 });
+  await page.waitForTimeout(250);
   const box = shop.locator(".scroll-box").first();
+  const boxState = await box.evaluate((el) => ({ sh: el.scrollHeight, ch: el.clientHeight }));
+  expect(boxState.sh).toBeGreaterThan(boxState.ch + 1);
   await shop
     .getByRole("button", { name: "Scroll down: Shelf", exact: true })
     .click();
@@ -135,6 +146,7 @@ test("shop lists the whole stock and pack in scroll boxes, with layered shop art
     .poll(() => box.evaluate((el) => el.scrollTop))
     .toBeGreaterThan(0);
   await page.screenshot({ path: "test-results/town-shop-scrolled.png" });
+  await page.setViewportSize({ width: 1366, height: 900 });
 });
 
 test("tray: tap, Undo, and only Confirm deal moves gold; stock stays put on return", async ({

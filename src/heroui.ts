@@ -690,6 +690,37 @@ export class HeroUi {
     });
   }
 
+  /** Phone / landscape-phone viewports show one full-width hero sheet at a time with Stats | Inventory tabs. */
+  private compactSheetViewport(): boolean {
+    return typeof window !== 'undefined' && (window.innerWidth <= 900 || window.innerHeight <= 520);
+  }
+
+  /**
+   * Q149b: Stats | Inventory switcher shown only on small screens (CSS hides it on desktop, where both
+   * halves are docked side by side). Keeps both halves reachable without overlapping full-width panels.
+   */
+  private ensureSheetTabs(host: HTMLElement, body: HTMLElement, active: 'stats' | 'inventory'): void {
+    for (const old of host.querySelectorAll<HTMLElement>(':scope > .sheet-switch-tabs')) old.remove();
+    const bar = el('div', 'sheet-switch-tabs');
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Character sheets');
+    const mk = (key: string, label: string, isActive: boolean, onclick: () => void): HTMLButtonElement => {
+      const b = el('button', `sheet-tab-btn${isActive ? ' is-active' : ''}`, label);
+      b.type = 'button';
+      b.dataset.k = key;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(isActive));
+      b.onclick = onclick;
+      return b;
+    };
+    bar.append(
+      mk('sheet-tab-stats', 'Stats', active === 'stats', () => this.openStats()),
+      mk('sheet-tab-inventory', 'Inventory', active === 'inventory', () => this.openInventory()),
+    );
+    if (body.parentElement === host) host.insertBefore(bar, body);
+    else host.append(bar);
+  }
+
   private intent(source: Sel): EquipmentIntent | null {
     return this.paperdoll.intent(source);
   }
@@ -856,6 +887,9 @@ export class HeroUi {
       this.ctx.toast(S.hero.noHero);
       return;
     }
+    if (this.compactSheetViewport() && this.isInventoryOpen) {
+      this.closeInventory();
+    }
     this.ctx.onOpen();
     this.charSheet.hidden = false;
     this.renderStats(true);
@@ -878,7 +912,7 @@ export class HeroUi {
     if (this.isStatsOpen) {
       this.closeStats();
     } else {
-      if (typeof window !== 'undefined' && window.innerWidth <= 900 && this.isInventoryOpen) {
+      if (this.compactSheetViewport() && this.isInventoryOpen) {
         this.closeInventory();
       }
       this.openStats();
@@ -886,7 +920,7 @@ export class HeroUi {
   }
 
   openInventory(): void {
-    if (typeof window !== 'undefined' && window.innerWidth <= 900 && this.isStatsOpen) {
+    if (this.compactSheetViewport() && this.isStatsOpen) {
       this.closeStats();
     }
     const h = this.ctx.sim().hero;
@@ -914,7 +948,7 @@ export class HeroUi {
     if (this.isInventoryOpen) {
       this.closeInventory();
     } else {
-      if (typeof window !== 'undefined' && window.innerWidth <= 900 && this.isStatsOpen) {
+      if (this.compactSheetViewport() && this.isStatsOpen) {
         this.closeStats();
       }
       this.openInventory();
@@ -922,7 +956,7 @@ export class HeroUi {
   }
 
   open(tab: Tab = 'pack'): void {
-    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+    if (this.compactSheetViewport()) {
       if (tab === 'hero') {
         if (this.isInventoryOpen) this.closeInventory();
       } else {
@@ -983,6 +1017,7 @@ export class HeroUi {
     const close = button(S.hero.close, 'close-char', () => this.closeStats());
     actionsWrap.append(codex, close);
     this.charHead.append(titleWrap, actionsWrap);
+    this.ensureSheetTabs(this.charSheet, this.charBody, 'stats');
 
     this.charBody.replaceChildren();
     this.charBody.append(this.renderHero(h, sim));
@@ -1027,6 +1062,7 @@ export class HeroUi {
     const codex = button('🏆 Codex', 'codex', () => this.codexUi.toggle());
     const close = button(S.hero.close, 'close-inv', () => this.closeInventory());
     this.head.append(title, goldSpan, sp, codex, close);
+    this.ensureSheetTabs(this.sheet, this.body, 'inventory');
 
     this.body.replaceChildren();
     this.feedback.textContent = this.pending ? S.hero.equipmentPending : canceled ? S.hero.dragCanceled : '';

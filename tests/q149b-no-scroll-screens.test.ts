@@ -13,6 +13,7 @@ const skillsTs = read('src/skillsscreen.ts');
 const pauseTs = read('src/pausemenu.ts');
 const codexTs = read('src/codexui.ts');
 const affTs = read('src/ui/scroll-affordance.ts');
+const heroTs = read('src/heroui.ts');
 
 function bodyOf(rule: string): string {
   const at = css.indexOf(rule);
@@ -83,7 +84,7 @@ describe('Q149b: screens fit without vertical scroll on desktop', () => {
     }
     expect(pauseTs).toContain('pause-subtabbar');
     expect(pauseTs).toContain('dataset.gamepadSub');
-    expect(pauseTs).toContain('pause-hotkey-table--2col');
+    expect(pauseTs).toContain('pause-hotkey-table--rebind');
     // Pause codex: lore / spells tabs + pager
     expect(pauseTs).toContain("{ id: 'lore', label: '📚 Lore & Rules' }");
     expect(pauseTs).toContain("{ id: 'spells', label: '✨ Spells & Spheres' }");
@@ -174,5 +175,34 @@ describe('Q149b: small-screen scroll affordance (whole cards/rows)', () => {
     expect(css).toMatch(/\.q149-branches\.q149b-overflow:not\(\.q149b-at-end\) ~ \.q149-scroll-hint\s*\{\s*display:\s*block;/);
     // Mobile skills: one column, 44px branch tabs.
     expect(css).toMatch(/@media \(max-width: 820px\), \(pointer: coarse\)\s*\{[\s\S]*?\.q149-skills-panel \.q149-nodes\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/);
+  });
+});
+
+describe('Q149b: phone / landscape hero sheets (Stats | Inventory tabs)', () => {
+  it('shows one full-width hero sheet at a time on compact viewports with a Stats | Inventory tab bar', () => {
+    expect(heroTs).toContain('compactSheetViewport()');
+    expect(heroTs).toMatch(/window\.innerWidth <= 900 \|\| window\.innerHeight <= 520/);
+    expect(heroTs).toContain("'sheet-switch-tabs'");
+    expect(heroTs).toContain('sheet-tab-stats');
+    expect(heroTs).toContain('sheet-tab-inventory');
+    // Opening one half on a compact viewport closes the other, so the two panels never overlap.
+    expect(heroTs).toMatch(/openInventory\(\): void \{[\s\S]*?if \(this\.compactSheetViewport\(\) && this\.isStatsOpen\) \{\s*this\.closeStats\(\);\s*\}/);
+    expect(heroTs).toMatch(/openStats\(\): void \{[\s\S]*?if \(this\.compactSheetViewport\(\) && this\.isInventoryOpen\) \{\s*this\.closeInventory\(\);\s*\}/);
+
+    // CSS: tab bar hidden on desktop, visible on phones/landscape; both sheets full-viewport and unclipped.
+    expect(bodyOf('.sheet-switch-tabs {')).toMatch(/display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 900px\), \(max-height: 520px\)\s*\{[\s\S]*?\.sheet-switch-tabs\s*\{[\s\S]*?display:\s*flex;/);
+    expect(css).toMatch(/body #sheet\.sheet,\s*body #char-sheet\.sheet\s*\{[\s\S]*?width:\s*100vw;[\s\S]*?max-width:\s*100vw;[\s\S]*?height:\s*100dvh;[\s\S]*?transform:\s*none;/);
+    expect(bodyOf('.sheet-tab-btn {')).toMatch(/min-height:\s*40px/);
+    // Landscape: three compact inventory columns with the large portrait filling the height.
+    expect(css).toMatch(/@media \(max-height: 520px\) and \(orientation: landscape\) and \(max-width: 1180px\)\s*\{[\s\S]*?body #sheet\.sheet \.hero-workspace\s*\{[\s\S]*?grid-template-areas:\s*"gear belt portrait"\s*"gear pack portrait";/);
+    // Hero sheet bodies must not use scroll-snap (it breaks drag auto-scroll / scrollIntoView on detail actions).
+    expect(css).not.toMatch(/scroll-snap-type:\s*y proximity;[\s\S]{0,400}#sheet-body/);
+    const snapBlock = css.slice(css.indexOf('@media (max-width: 900px), (max-height: 520px) {\n  /* Snap only'));
+    const snapEnd = snapBlock.indexOf('}', snapBlock.indexOf('scroll-snap-align: start;'));
+    const snapRules = snapBlock.slice(0, snapEnd).replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(snapRules).not.toContain('#sheet-body');
+    expect(snapRules).not.toContain('#char-sheet-body');
+    expect(snapRules).not.toContain('.town .trade-layout');
   });
 });

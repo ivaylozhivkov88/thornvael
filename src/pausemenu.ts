@@ -744,7 +744,7 @@ export class PauseMenu {
     customBox.append(customTitle, customHeaderRow);
 
     const rebindTable = document.createElement('div');
-    rebindTable.className = `pause-hotkey-table${DEFAULT_KEYBINDS.length > 10 ? ' pause-hotkey-table--2col' : ''}`;
+    rebindTable.className = `pause-hotkey-table${DEFAULT_KEYBINDS.length > 10 ? ' pause-hotkey-table--rebind' : ''}`;
 
     DEFAULT_KEYBINDS.forEach((action) => {
       const row = document.createElement('div');

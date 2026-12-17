@@ -223,26 +223,170 @@ test.describe("Q149b mobile 390x844", () => {
     }
   });
 
-  test("Inventory, Settings and Codex scroll with snap and full cards on the phone", async ({ page }) => {
+  test("Inventory stays inside the phone viewport with the large portrait and Stats | Inventory tabs", async ({ page }) => {
     await boot(page);
-    await page.evaluate(() => (window as any).__game.heroUi.openInventory());
+    await page.evaluate(() => {
+      const g = (window as any).__game;
+      g.heroUi.openInventory();
+      g.heroUi.openStats();
+    });
+    await expect(page.locator("#char-sheet")).toBeVisible();
+    await expect(page.getByTestId("hero-sheet")).toBeHidden();
+    await page.locator('#char-sheet [data-k="sheet-tab-inventory"]').click();
     await expect(page.getByTestId("hero-sheet")).toBeVisible();
+    await expect(page.locator("#char-sheet")).toBeHidden();
     await page.waitForTimeout(300);
     const inv = await page.evaluate(() => {
       const body = document.querySelector<HTMLElement>("#sheet-body")!;
-      const cs = getComputedStyle(body);
       const portrait = document.querySelector<HTMLElement>("#sheet-body .hero-portrait-panel")!.getBoundingClientRect();
       return {
-        snap: cs.scrollSnapType,
         overflows: body.scrollHeight > body.clientHeight + 1,
         overflowClass: body.classList.contains("q149b-overflow"),
         portraitWidthShare: Math.round((portrait.width / innerWidth) * 100),
+        tabs: [...document.querySelectorAll<HTMLElement>("#sheet .sheet-tab-btn")].map((b) => b.textContent),
       };
     });
     expect(inv.portraitWidthShare).toBeGreaterThanOrEqual(45);
-    if (inv.overflows) {
-      expect(inv.snap).toContain("y");
-      expect(inv.overflowClass).toBe(true);
-    }
+    expect(inv.tabs).toEqual(["Stats", "Inventory"]);
+    if (inv.overflows) expect(inv.overflowClass).toBe(true);
   });
 });
+
+for (const vp of [
+  { width: 844, height: 390 },
+  { width: 932, height: 430 },
+  { width: 780, height: 360 },
+]) {
+  test.describe(`Q149b phone landscape ${vp.width}x${vp.height}`, () => {
+    test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: true, isMobile: true });
+
+    test("Inventory + Stats open together: no horizontal clipping, tabs switch both halves, portrait fills the height", async ({
+      page,
+    }) => {
+      await boot(page);
+      await page.evaluate(() => {
+        const g = (window as any).__game;
+        g.heroUi.openInventory();
+        g.heroUi.openStats();
+      });
+      // Only one full-width panel is shown; the tab bar switches between the two halves.
+      await expect(page.locator("#char-sheet")).toBeVisible();
+      await expect(page.getByTestId("hero-sheet")).toBeHidden();
+      await expect(page.locator("#char-sheet .sheet-tab-btn")).toHaveCount(2);
+
+      const measure = () =>
+        page.evaluate(() => {
+          const visible = [...document.querySelectorAll<HTMLElement>("#sheet, #char-sheet")].filter(
+            (el) => !el.hidden,
+          );
+          const bad: string[] = [];
+          let count = 0;
+          for (const host of visible) {
+            for (const el of host.querySelectorAll<HTMLElement>("*")) {
+              const cs = getComputedStyle(el);
+              if (cs.display === "none" || cs.visibility === "hidden") continue;
+              const r = el.getBoundingClientRect();
+              if (r.width < 2 || r.height < 2) continue;
+              if (r.left < -1 || r.right > innerWidth + 1) {
+                count++;
+                if (bad.length < 6)
+                  bad.push(`${el.tagName}.${String(el.className).slice(0, 40)} x=${Math.round(r.left)} right=${Math.round(r.right)}`);
+              }
+            }
+          }
+          const rectOf = (sel: string) => {
+            const el = document.querySelector<HTMLElement>(sel);
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom };
+          };
+          return {
+            visibleCount: visible.length,
+            visibleId: visible[0]?.id,
+            docScrollW: document.documentElement.scrollWidth,
+            innerW: innerWidth,
+            innerH: innerHeight,
+            badCount: count,
+            bad,
+            tabs: rectOf(`${visible[0].id === "sheet" ? "#sheet" : "#char-sheet"} .sheet-switch-tabs`),
+            title: rectOf(`${visible[0].id === "sheet" ? "#sheet" : "#char-sheet"} .sheet-title`),
+            sheet: rectOf("#sheet"),
+            charSheet: rectOf("#char-sheet"),
+            body: rectOf(`${visible[0].id === "sheet" ? "#sheet-body" : "#char-sheet-body"}`),
+            gear: rectOf("#sheet .hero-gear-panel"),
+            belt: rectOf("#sheet .hero-belt-panel"),
+            pack: rectOf("#sheet .hero-pack-panel"),
+            portrait: rectOf("#sheet .hero-portrait-panel"),
+            doll: rectOf("#sheet .hero-doll .doll-stack"),
+          };
+        });
+
+      // 1. Inventory half (opened second call focused Stats; switch to Inventory)
+      await page.locator('#char-sheet [data-k="sheet-tab-inventory"]').click();
+      await expect(page.getByTestId("hero-sheet")).toBeVisible();
+      await expect(page.locator("#char-sheet")).toBeHidden();
+      await page.waitForTimeout(300);
+      let m = await measure();
+      expect(m.visibleCount).toBe(1);
+      expect(m.visibleId).toBe("sheet");
+      expect(m.docScrollW, "no horizontal document overflow").toBeLessThanOrEqual(m.innerW);
+      expect(m.bad, "no horizontally clipped inventory elements").toEqual([]);
+      for (const key of ["sheet", "tabs", "title", "body", "gear", "belt", "pack", "portrait", "doll"] as const) {
+        const r = m[key];
+        expect(r, `${key} present`).not.toBeNull();
+        if (!r) continue;
+        expect(r.x, `${key} left inside viewport`).toBeGreaterThanOrEqual(-1);
+        expect(r.right, `${key} right inside viewport`).toBeLessThanOrEqual(vp.width + 1);
+        expect(r.y, `${key} top inside viewport`).toBeGreaterThanOrEqual(-1);
+        expect(r.bottom, `${key} bottom inside viewport`).toBeLessThanOrEqual(vp.height + 1);
+      }
+      // Portrait stays large and crisp in the available height.
+      expect(m.doll!.h).toBeGreaterThanOrEqual(vp.height * 0.5);
+      expect(m.portrait!.w).toBeGreaterThanOrEqual(vp.width * 0.25);
+      // Compact cells stay tappable.
+      const minCell = await page.evaluate(() => {
+        const sizes = [
+          ...[...document.querySelectorAll<HTMLElement>("#sheet .hero-gear-cell > button:first-child")].map(
+            (b) => b.getBoundingClientRect(),
+          ),
+          ...[...document.querySelectorAll<HTMLElement>("#sheet .hero-potion-slot")].map((b) => b.getBoundingClientRect()),
+          ...[...document.querySelectorAll<HTMLElement>("#sheet .hero-pack-grid .hero-gear-cell > button")].map(
+            (b) => b.getBoundingClientRect(),
+          ),
+        ].filter((r) => r.width > 0 && r.height > 0);
+        return Math.min(...sizes.map((r) => Math.min(r.width, r.height)));
+      });
+      expect(minCell).toBeGreaterThanOrEqual(34);
+
+      // 2. Stats half via the tab bar
+      await page.locator('#sheet [data-k="sheet-tab-stats"]').click();
+      await expect(page.locator("#char-sheet")).toBeVisible();
+      await expect(page.getByTestId("hero-sheet")).toBeHidden();
+      await page.waitForTimeout(300);
+      m = await measure();
+      expect(m.visibleCount).toBe(1);
+      expect(m.visibleId).toBe("char-sheet");
+      expect(m.docScrollW).toBeLessThanOrEqual(m.innerW);
+      expect(m.bad, "no horizontally clipped stats elements").toEqual([]);
+      for (const key of ["charSheet", "tabs", "title", "body"] as const) {
+        const r = m[key];
+        expect(r, `${key} present`).not.toBeNull();
+        if (!r) continue;
+        expect(r.x, `${key} left`).toBeGreaterThanOrEqual(-1);
+        expect(r.right, `${key} right`).toBeLessThanOrEqual(vp.width + 1);
+        expect(r.y, `${key} top`).toBeGreaterThanOrEqual(-1);
+        expect(r.bottom, `${key} bottom`).toBeLessThanOrEqual(vp.height + 1);
+      }
+      // Both halves visible in the DOM: attributes and combat stats are reachable.
+      await expect(page.locator('#char-sheet [data-skill="0"]')).toHaveCount(1);
+      expect(await page.locator("#char-sheet .hero-attr-row").count()).toBeGreaterThanOrEqual(4);
+      expect(await page.locator("#char-sheet .combat-stat-row").count()).toBeGreaterThanOrEqual(5);
+
+      await page.screenshot({ path: `test-results/q149b-landscape-stats-${vp.width}x${vp.height}.png` });
+      await page.locator('#char-sheet [data-k="sheet-tab-inventory"]').click();
+      await expect(page.getByTestId("hero-sheet")).toBeVisible();
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: `test-results/q149b-landscape-inventory-${vp.width}x${vp.height}.png` });
+    });
+  });
+}

@@ -464,7 +464,7 @@ export class ClassSkillsUi {
       return;
     }
     const tab = target.closest<HTMLElement>('[data-q149-tab]');
-    if (tab && tab.dataset.q149Tab) {
+    if (tab?.dataset.q149Tab) {
       this.selectBranch(tab.dataset.q149Tab);
       return;
     }
