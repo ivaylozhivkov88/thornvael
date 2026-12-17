@@ -154,6 +154,68 @@ describe('Q29b bow/crossbow scale, connection and full-configuration guard', () 
     expect(bad).toEqual([]);
   }, 60000);
 
+  it('complete weapon silhouette: every bow/crossbow front keeps both limbs/tips/string (no cut lower limb, no fragmented arc)', () => {
+    const bad: string[] = [];
+    const stems = new Map<string, { dir: string; stem: string; kind: 'bow' | 'xbow'; keys: string[] }>();
+    for (const body of BODIES) for (const [key, kind] of ALL_WEAPONS) {
+      const l = layers[body]![key]!;
+      const id = `${l.dir}/${l.file}`;
+      if (!stems.has(id)) stems.set(id, { dir: l.dir!, stem: l.file.replace(/--front\.png$/, ''), kind, keys: [] });
+      stems.get(id)!.keys.push(`${body}:${key}`);
+    }
+    for (const { dir, stem, kind, keys } of stems.values()) {
+      const im = png(`${dir}/${stem}--front.png`);
+      const { w, h: H } = im;
+      const m = new Uint8Array(w * H);
+      let count = 0, x0 = w, y0 = H, x1 = -1, y1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) {
+        if (im.data[(y * w + x) * 4 + 3]! > 16) {
+          m[y * w + x] = 1; count++;
+          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+      const bh = y1 - y0 + 1;
+      // 1) largest 8-connected silhouette component must hold nearly all weapon pixels (a broken
+      //    lower limb/string detaches into small fragments -> main drops)
+      const seen = new Uint8Array(w * H);
+      let best = 0;
+      const stack: number[] = [];
+      for (let i = 0; i < m.length; i++) {
+        if (!m[i] || seen[i]) continue;
+        let n = 0; seen[i] = 1; stack.push(i);
+        while (stack.length) {
+          const j = stack.pop()!; n++;
+          const jx = j % w, jy = (j / w) | 0;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const nx = jx + dx, ny = jy + dy;
+            if (nx < 0 || nx >= w || ny < 0 || ny >= H) continue;
+            const k = ny * w + nx;
+            if (m[k] && !seen[k]) { seen[k] = 1; stack.push(k); }
+          }
+        }
+        if (n > best) best = n;
+      }
+      const mainShare = count ? best / count : 0;
+      // 2) solid alpha through the lower quarter of the bbox (lower limb/tip/prod must be present,
+      //    not eaten away into transparent gaps)
+      const yLow = y0 + Math.floor(bh * 0.75);
+      let rowsWith = 0;
+      const rowsTot = y1 - yLow + 1;
+      for (let y = yLow; y <= y1; y++) {
+        let n = 0;
+        for (let x = x0; x <= x1; x++) if (m[y * w + x]) n++;
+        if (n >= 3) rowsWith++;
+      }
+      const lowCover = rowsWith / rowsTot;
+      // 3) a bow stave is ~19-40px of alpha per px of height; a hollowed-out front falls below 18
+      const pxPerHeight = count / bh;
+      if (mainShare < 0.95 || lowCover < 0.9 || (kind === 'bow' && pxPerHeight < 18)) {
+        bad.push(`${dir}/${stem} kind=${kind} main=${mainShare.toFixed(2)} lowCover=${lowCover.toFixed(2)} pxPerH=${pxPerHeight.toFixed(1)} (${keys[0]})`);
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 90000);
+
   it('organic contours: no rectangular blocks/patch in any bow/crossbow arm or front, no magenta, no shoulder patch in front', () => {
     const bad: string[] = [];
     const stems = new Map<string, { dir: string; stem: string; kind: 'bow' | 'xbow' }>();
@@ -170,14 +232,18 @@ describe('Q29b bow/crossbow scale, connection and full-configuration guard', () 
         if (mag > 0) bad.push(`${dir}/${stem}${suf} magenta=${mag}`);
       }
       // the old rectangular shoulder/arm patch lived in the front layer; the front only holds the
-      // bow art + gripping hand, so the torso/shoulder box above the hand must be fully empty
+      // bow art + gripping hand, so the torso/shoulder box above the hand may contain only thin
+      // bow/string strokes (never a wide solid block: max horizontal alpha run <= 16px)
       const fr = png(`${dir}/${stem}--front.png`);
       const box = kind === 'bow' ? { x0: 360, x1: 410, y0: 250, y1: 335 } : { x0: 200, x1: 246, y0: 250, y1: 330 };
-      let leak = 0;
-      for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) {
-        if (fr.data[(y * fr.w + x) * 4 + 3]! > 8) leak++;
+      let widestRun = 0, leak = 0;
+      for (let y = box.y0; y <= box.y1; y++) {
+        let run = 0;
+        for (let x = box.x0; x <= box.x1; x++) {
+          if (fr.data[(y * fr.w + x) * 4 + 3]! > 8) { leak++; run++; if (run > widestRun) widestRun = run; } else run = 0;
+        }
       }
-      if (leak > 0) bad.push(`${dir}/${stem} shoulder-box pixels in front=${leak}`);
+      if (widestRun > 16 || leak > 250) bad.push(`${dir}/${stem} shoulder-box block run=${widestRun} px=${leak}`);
     }
     expect(bad).toEqual([]);
   }, 90000);

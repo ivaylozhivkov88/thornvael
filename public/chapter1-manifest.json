@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 366387218,
+ "total": 366503093,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -14485,11 +14485,11 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-bone-necro--front.png",
-   "size": 35529
+   "size": 43614
   },
   {
    "path": "townart/doll-anchored/f/bow-bone-necro.png",
-   "size": 45640
+   "size": 53313
   },
   {
    "path": "townart/doll-anchored/f/bow-bracken-wind-reader--arm.png",
@@ -14521,11 +14521,11 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-composite-recurved--front.png",
-   "size": 30924
+   "size": 36262
   },
   {
    "path": "townart/doll-anchored/f/bow-composite-recurved.png",
-   "size": 41502
+   "size": 46436
   },
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger--arm.png",
@@ -14533,11 +14533,11 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger--front.png",
-   "size": 35148
+   "size": 37833
   },
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger.png",
-   "size": 45784
+   "size": 47856
   },
   {
    "path": "townart/doll-anchored/f/bow-ember-glass-windpiercer--arm.png",
@@ -14581,11 +14581,11 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-long-yew--front.png",
-   "size": 31092
+   "size": 33334
   },
   {
    "path": "townart/doll-anchored/f/bow-long-yew.png",
-   "size": 41776
+   "size": 43728
   },
   {
    "path": "townart/doll-anchored/f/bow-salt-mirage-longbow--arm.png",
@@ -14617,11 +14617,11 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-short-hunting--front.png",
-   "size": 29977
+   "size": 32348
   },
   {
    "path": "townart/doll-anchored/f/bow-short-hunting.png",
-   "size": 40380
+   "size": 42998
   },
   {
    "path": "townart/doll-anchored/f/bow-steel-war--arm.png",
@@ -14629,11 +14629,11 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-steel-war--front.png",
-   "size": 36644
+   "size": 41022
   },
   {
    "path": "townart/doll-anchored/f/bow-steel-war.png",
-   "size": 47238
+   "size": 51025
   },
   {
    "path": "townart/doll-anchored/f/bow-tax-collectors-recurve--arm.png",
@@ -14665,11 +14665,11 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-dark-rune--front.png",
-   "size": 29018
+   "size": 27479
   },
   {
    "path": "townart/doll-anchored/f/crossbow-dark-rune.png",
-   "size": 41789
+   "size": 39710
   },
   {
    "path": "townart/doll-anchored/f/crossbow-harborwall-winch-arbalest--arm.png",
@@ -14689,11 +14689,11 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--front.png",
-   "size": 32435
+   "size": 30171
   },
   {
    "path": "townart/doll-anchored/f/crossbow-heavy-arbalest.png",
-   "size": 45178
+   "size": 42751
   },
   {
    "path": "townart/doll-anchored/f/crossbow-light-wood--arm.png",
@@ -14701,11 +14701,11 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-light-wood--front.png",
-   "size": 23063
+   "size": 27465
   },
   {
    "path": "townart/doll-anchored/f/crossbow-light-wood.png",
-   "size": 35774
+   "size": 39899
   },
   {
    "path": "townart/doll-anchored/f/crossbow-repeater--arm.png",
@@ -14713,11 +14713,11 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-repeater--front.png",
-   "size": 31475
+   "size": 30325
   },
   {
    "path": "townart/doll-anchored/f/crossbow-repeater.png",
-   "size": 44274
+   "size": 42878
   },
   {
    "path": "townart/doll-anchored/f/crossbow-toll-tower-prod--arm.png",
@@ -14937,11 +14937,11 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-bone-necro--front.png",
-   "size": 36623
+   "size": 36065
   },
   {
    "path": "townart/doll-anchored/m/bow-bone-necro.png",
-   "size": 49795
+   "size": 48648
   },
   {
    "path": "townart/doll-anchored/m/bow-bracken-wind-reader--arm.png",
@@ -14973,11 +14973,11 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-composite-recurved--front.png",
-   "size": 32128
+   "size": 30593
   },
   {
    "path": "townart/doll-anchored/m/bow-composite-recurved.png",
-   "size": 43355
+   "size": 41460
   },
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger--arm.png",
@@ -14985,11 +14985,11 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger--front.png",
-   "size": 31149
+   "size": 31472
   },
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger.png",
-   "size": 43870
+   "size": 44068
   },
   {
    "path": "townart/doll-anchored/m/bow-ember-glass-windpiercer--arm.png",
@@ -15033,11 +15033,11 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-long-yew--front.png",
-   "size": 35275
+   "size": 29973
   },
   {
    "path": "townart/doll-anchored/m/bow-long-yew.png",
-   "size": 46325
+   "size": 40514
   },
   {
    "path": "townart/doll-anchored/m/bow-salt-mirage-longbow--arm.png",
@@ -15069,11 +15069,11 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-short-hunting--front.png",
-   "size": 29897
+   "size": 31133
   },
   {
    "path": "townart/doll-anchored/m/bow-short-hunting.png",
-   "size": 41023
+   "size": 42544
   },
   {
    "path": "townart/doll-anchored/m/bow-steel-war--arm.png",
@@ -15081,11 +15081,11 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-steel-war--front.png",
-   "size": 38174
+   "size": 38903
   },
   {
    "path": "townart/doll-anchored/m/bow-steel-war.png",
-   "size": 49034
+   "size": 49297
   },
   {
    "path": "townart/doll-anchored/m/bow-tax-collectors-recurve--arm.png",
@@ -15117,11 +15117,11 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-dark-rune--front.png",
-   "size": 24331
+   "size": 33719
   },
   {
    "path": "townart/doll-anchored/m/crossbow-dark-rune.png",
-   "size": 37346
+   "size": 46159
   },
   {
    "path": "townart/doll-anchored/m/crossbow-harborwall-winch-arbalest--arm.png",
@@ -15141,11 +15141,11 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--front.png",
-   "size": 27626
+   "size": 37246
   },
   {
    "path": "townart/doll-anchored/m/crossbow-heavy-arbalest.png",
-   "size": 40669
+   "size": 49639
   },
   {
    "path": "townart/doll-anchored/m/crossbow-light-wood--arm.png",
@@ -15153,11 +15153,11 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-light-wood--front.png",
-   "size": 22471
+   "size": 33835
   },
   {
    "path": "townart/doll-anchored/m/crossbow-light-wood.png",
-   "size": 35117
+   "size": 46013
   },
   {
    "path": "townart/doll-anchored/m/crossbow-repeater--arm.png",
@@ -15165,11 +15165,11 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-repeater--front.png",
-   "size": 27499
+   "size": 39327
   },
   {
    "path": "townart/doll-anchored/m/crossbow-repeater.png",
-   "size": 40415
+   "size": 51582
   },
   {
    "path": "townart/doll-anchored/m/crossbow-toll-tower-prod--arm.png",

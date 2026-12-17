@@ -644,15 +644,40 @@ def bbox_of(mask):
         return None
     return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
 
+_anats = {}
+def anat_for(sex):
+    if sex not in _anats:
+        _anats[sex] = E.build_base_anatomy(sex)
+    return _anats[sex]
+
+def full_weapon_from_raw(sex, name, reg, is_bow):
+    """Complete weapon silhouette from the registered raw cell (lower limb/stave where it crosses
+    the leg + reconstructed bowstring), NOT the fragmented corridor mask used for the arm split."""
+    a = anat_for(sex)
+    if name in (E.BOW_NAMES if is_bow else E.XBOW_NAMES):
+        if is_bow:
+            _ua, _front, pure = E.extract_bow_clean(reg, a)
+        else:
+            _ua, _front, pure = E.extract_crossbow_clean(reg, a)
+        return pure
+    return None
+
 def build_anchored_design(sex, name, reg, is_bow, target_h):
     info = extract(reg, sex, is_bow)
     info['_reg'] = reg
     cut_row = CUT_ROW[(sex, 'left' if is_bow else 'right')]
     norm = arm_normalisation(sex, is_bow, info, cut_row)
-    bow_rgba = np.zeros_like(reg)
-    bow_rgba[info['bow_mask']] = reg[info['bow_mask']]
+    pure = full_weapon_from_raw(sex, name, reg, is_bow)
+    if pure is not None:
+        bow_rgba = pure.copy()
+        # the hand overlay (same raw coordinates, hand rows are below the remap fade) redraws the
+        # fist + handle on top of the front layer; drop the duplicate raw arm/fist pixels here
+        bow_rgba[info['arm_mask']] = 0
+    else:
+        bow_rgba = np.zeros_like(reg)
+        bow_rgba[info['bow_mask']] = reg[info['bow_mask']]
     hx, hy = info['hand']
-    H0 = bow_bbox_height(info['bow_mask'])
+    H0 = bow_bbox_height(bow_rgba[..., 3] > 0)
     if target_h and H0 > 0:
         lo, hi = 0.4, 1.0
         for _ in range(26):
