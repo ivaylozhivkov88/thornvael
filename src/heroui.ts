@@ -1,6 +1,6 @@
 import { getItemFlavor } from './missioncontent';
 import { getItemLore } from './codex';
-import { dollSet, wornDoll } from './doll';
+import { dollSet, dollSwapEffect, wornDoll } from './doll';
 import { canAllocateSkill, computePassiveBonuses, createSkillTreeState, getTotalAllocatedPoints, skillClassForHero } from './skills/engine';
 import { SKILL_CLASS_META, SKILL_ICON_FRAME, LEGACY_TRACK_ICONS, skillIconSpanAt } from './skills/icons';
 import { getSkillTreeForClass } from './skills/trees';
@@ -604,6 +604,7 @@ export class HeroUi {
   private sel: Sel | null = null;
   private sigInv = '';
   private sigStats = '';
+  private dollSig: { hero: number; sig: string; eq: number[] } | null = null;
   private skillTreeOpen = false;
   private readonly sheet = document.getElementById('sheet')!;
   private readonly head = document.getElementById('sheet-head')!;
@@ -1560,6 +1561,13 @@ export class HeroUi {
       const art = el('div', 'hero-figure hero-doll');
       art.dataset.equipmentTarget = 'doll';
       art.append(wornDoll(set, (slot) => (h.eq[slot] >= 0 ? (getItemDef(h.eq[slot]) ?? undefined) : undefined), import.meta.env.BASE_URL));
+      // Q151: live equip effect — when the worn item ids changed since the previous paint, the
+      // newly built layers pop/flash in (and only those). First paint or a hero switch stays calm.
+      const eqNow = h.eq.slice();
+      const sigNow = eqNow.join(',');
+      const prevDoll = this.dollSig;
+      this.dollSig = { hero: h.id, sig: sigNow, eq: eqNow };
+      if (prevDoll && prevDoll.hero === h.id && prevDoll.sig !== sigNow) dollSwapEffect(art, prevDoll.eq, eqNow);
       for (const o of art.querySelectorAll<HTMLElement>('[data-layer]')) {
         const eqSlot = Number(o.dataset.layer);
         const eqItem = h.eq[eqSlot];

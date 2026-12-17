@@ -238,6 +238,56 @@ export const tierFilter = (tier: number): string => TIER_FILTER[tier] ?? '';
 
 export type DollKey = { key: string; tier: number; filter?: string; slot?: number };
 
+/** Q151 live equip effect: when an item is equipped/unequipped/swapped, the new layer pops into
+ *  the hand with a short flash instead of a silent static repaint. The portrait DOM is rebuilt
+ *  on every render, so this animates the freshly-built layers in place (no extra re-render).
+ *  Returns true when an animation ran. No-op (false) when nothing changed or the platform has
+ *  no Web Animations API (tests/old engines). */
+export function dollSwapEffect(box: HTMLElement, prevEq: readonly number[], eq: readonly number[], duration = 340): boolean {
+  const changed: number[] = [];
+  for (let s = 0; s < Math.max(prevEq.length, eq.length); s++) if ((prevEq[s] ?? -1) !== (eq[s] ?? -1)) changed.push(s);
+  if (!changed.length) return false;
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return false;
+  let ran = false;
+  box.classList?.add('doll-swap');
+  for (let i = 0; i < changed.length; i++) {
+    const slot = changed[i]!;
+    const layers = Array.from(box.querySelectorAll<HTMLElement>(`[data-layer="${slot}"]`));
+    for (let n = 0; n < layers.length; n++) {
+      const layer = layers[n]!;
+      if (typeof layer.animate !== 'function') continue;
+      const delay = i * 55 + n * 35;
+      layer.animate([
+        { opacity: 0.15, transform: 'translateY(10px) scale(1.07)', filter: 'brightness(2.2) saturate(1.4)' },
+        { opacity: 1, transform: 'translateY(-2px) scale(0.985)', filter: 'brightness(1.18)', offset: 0.68 },
+        { opacity: 1, transform: 'none', filter: 'brightness(1)' },
+      ], { duration, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+      ran = true;
+    }
+  }
+  // Golden spell-flash + sweep over the whole figure; inline styles and WAAPI only (no CSS files).
+  const flash = document.createElement('div');
+  flash.className = 'doll-swap-flash';
+  flash.setAttribute('aria-hidden', 'true');
+  flash.style.cssText = 'position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;border-radius:10px;' +
+    'background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,236,170,.42) 48%,rgba(255,196,80,.12) 62%,rgba(255,196,80,0) 74%),' +
+    'radial-gradient(ellipse at 50% 44%,rgba(255,238,180,.5),rgba(255,196,80,0) 68%);';
+  box.append(flash);
+  if (typeof flash.animate === 'function') {
+    const sweep = flash.animate([
+      { opacity: 0, transform: 'translateY(-14%) scale(0.98)' },
+      { opacity: 0.95, transform: 'translateY(0) scale(1)', offset: 0.35 },
+      { opacity: 0, transform: 'translateY(10%) scale(1.02)' },
+    ], { duration: Math.round(duration * 1.35), easing: 'ease-out' });
+    sweep.addEventListener?.('finish', () => flash.remove());
+    ran = true;
+  } else {
+    flash.remove();
+  }
+  return ran;
+}
+
 /** The painted figure wearing what `defAt` reports per equipment slot. */
 export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; tier?: number } | undefined, base: string): HTMLElement {
   const keys: DollKey[] = [];

@@ -15,7 +15,7 @@ import { createRarityBadgeEl, itemIconEl } from './townicons';
 import { getRumorsByStage, loadTavernRumors, type CampaignStage, type TavernRumorEntry } from './data/text/index';
 import { getHubEvolutionStage, isCanonicalHubId } from './data/hub-evolution';
 import { equipmentLayers } from './hero-presentation';
-import { dollSet, wornDoll } from './doll';
+import { dollSet, dollSwapEffect, wornDoll } from './doll';
 import { townNpcGreeting } from './town-npcs';
 import { play, playNpcBark, playTraderBark, playTownAmbience, stopTownAmbience, playEquipSfx, blip, playSpeakerSwitchThrill, setDialogueDucking, playDialogueVoice, stopDialogueVoice } from './audio';
 import type { SteppedQuestAdapter } from './sidequests-adapter';
@@ -368,6 +368,7 @@ export class TownUi {
 
   /** Item being tried on the hero oval (drag onto the portrait, or tap the oval while an item is selected). */
   private tryOn = -1;
+  private dollSig: { hero: number; sig: string; eq: number[] } | null = null;
   private gambleSlot = -1;
 
   /** Pointer-drag an item cell onto the hero oval to try it on; a plain tap still selects as before. */
@@ -537,6 +538,13 @@ export class TownUi {
         const item = slot === trySlot ? this.tryOn : h.eq[slot];
         return item >= 0 ? (getItemDef(item) ?? undefined) : undefined;
       }, import.meta.env.BASE_URL);
+      // Q151 live equip effect: shop try-on / equip clicks animate the swapped layer in place.
+      const eqEff = h.eq.slice();
+      if (trySlot >= 0) eqEff[trySlot] = this.tryOn;
+      const sigNow = eqEff.join(',');
+      const prevDoll = this.dollSig;
+      this.dollSig = { hero: h.id, sig: sigNow, eq: eqEff };
+      if (prevDoll && prevDoll.hero === h.id && prevDoll.sig !== sigNow) dollSwapEffect(art, prevDoll.eq, eqEff);
     }
     const captionText = this.tryOn >= 0 ? `[Preview] ${getItemDef(this.tryOn)?.name ?? ''}` : S.hero.classNames[sim.hero!.cls];
     figure.append(art, doll, el('figcaption', '', captionText));
