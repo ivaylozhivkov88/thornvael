@@ -700,7 +700,9 @@ export class HeroUi {
    * halves are docked side by side). Keeps both halves reachable without overlapping full-width panels.
    */
   private ensureSheetTabs(host: HTMLElement, body: HTMLElement, active: 'stats' | 'inventory'): void {
-    for (const old of host.querySelectorAll<HTMLElement>(':scope > .sheet-switch-tabs')) old.remove();
+    if (typeof host.querySelectorAll === 'function') {
+      for (const old of host.querySelectorAll<HTMLElement>(':scope > .sheet-switch-tabs')) old.remove?.();
+    }
     const bar = el('div', 'sheet-switch-tabs');
     bar.setAttribute('role', 'tablist');
     bar.setAttribute('aria-label', 'Character sheets');
@@ -717,8 +719,8 @@ export class HeroUi {
       mk('sheet-tab-stats', 'Stats', active === 'stats', () => this.openStats()),
       mk('sheet-tab-inventory', 'Inventory', active === 'inventory', () => this.openInventory()),
     );
-    if (body.parentElement === host) host.insertBefore(bar, body);
-    else host.append(bar);
+    if (typeof host.insertBefore === 'function' && body.parentElement === host) host.insertBefore(bar, body);
+    else host.append?.(bar);
   }
 
   private intent(source: Sel): EquipmentIntent | null {
