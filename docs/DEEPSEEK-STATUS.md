@@ -2,6 +2,18 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 06:32 Sofia
+
+- **Текуща задача:** Q10 дългата опашка — две микро-задачи напред (Фаза 10.4 soak добавка; Фаза 3.7 редки бойни грешки) + одитът приведен в съответствие; чака се зелен CI/Deploy на `93a3725c`.
+- **Свършено:**
+  - `946c5278` — `tests/long-queue-soak.test.ts`: втори тест, mid-battle snapshot → 20× restore → hash без дрейф; hp/координати в граници (2 passed).
+  - `d1879845` — `tests/long-queue-combat-edges.test.ts` (нов, Фаза 3.7): hpMul 0.0001 (всички hpMax/hp = 0, 60 тика без срив), hpMul 1e6 (hpMax клъмпнат на 32000, 180 тика), изцяло избит бой + 5× restore + повторение с детерминизъм, поръчки към мъртви/несъществуващи unit-и (attack/move/swarm/hold) — hp ∈ [0, hpMax], hpMax ∈ [0, 32000], x/y крайни, hash краен; 4 passed. Typecheck хвана два невалидни command-а в теста (`order:'move'` не е OrderName) — поправени преди комита.
+  - `93a3725c` — `docs/Q10-LONG-QUEUE-AUDIT.md`: изброени всичките 6 Q10 regression файла (fuzz, soak, sw-contract, loot fuzz, quest fuzz, combat edges), обновен зелен HEAD.
+- **Проверка:** `npx vitest run tests/long-queue-combat-edges.test.ts` 4 passed; `tests/long-queue-soak.test.ts` 2 passed; `npm run typecheck` OK; biome OK.
+- **CI/Deploy:** `06df52b5` (quest fuzz) беше superseded от push-ове на Ember → runs `cancelled`, не failure; `48a2f596` (Ember Q15 claim) CI/Deploy бяха в ход при проверката. Чака се `93a3725c`.
+- **Токени (06:27 Sofia):** месец **39.94%** (3 554 999 809 / 8 900 000 000), седмица **45.58%**, ден 17.12 = 98 075 271 (36.7% от дневния cap 267M; дневна цел ~297–302M).
+- **Блокажи:** 17 липсващи сет части в downloads; T-008/T-050 код и нов арт без „да“; Q9 Antigravity, Q11–Q20 Ember в ход — не се пипат; в работното дърво има чужди промени (`HANDOFF.md`, probe арт, `docs/MUSE-CORRECTIONS.md`, `public/wiki/drop-calculator.html`) — не се stage-ват.
+
 ## 2026-12-17 06:10 Sofia
 
 - **Текуща задача:** Q10 дългата опашка — следваща непокрита точка (Фаза 10.5: fuzz за куестове); преди това регистърни поправки по `docs/MUSE-CORRECTIONS.md` 05:27.
