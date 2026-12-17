@@ -32,11 +32,19 @@ for (const name of BUILT_IN_NAMES) {
 }
 
 describe('Q11 slice 4: side-quest references resolve (giver, unlocks_after, reward items)', () => {
-  it('every giver exists in a runtime NPC registry (known act3 gap pinned below)', () => {
-    // Known gap (found by this sweep): these sq-m* givers are defined only in
-    // src/data/act3/towns.json, which no src module imports — the town UI falls back
-    // to slug words for their names. Pinned so the list cannot silently grow.
-    const KNOWN_GIVER_GAPS = new Set([
+  it('every giver exists in a runtime NPC registry', () => {
+    const bad: string[] = [];
+    for (const { f, q } of ALL) {
+      const giver = q.giver as string | undefined;
+      if (giver && !NPC_IDS.has(giver)) bad.push(`${f}:${q.id as string} giver=${giver}`);
+    }
+    expect(bad).toEqual([]);
+    // Regression pin for the act3 giver gap found by this sweep: the eight sq-m*
+    // givers used to exist only in src/data/act3/towns.json (never imported by src),
+    // so the UI fell back to slug words. They are now real npcs.json records
+    // (the registry town-npcs.ts imports) — keep them resolvable there.
+    const npcsJsonIds = new Set(load('npcs.json').map((n) => n.id as string));
+    for (const id of [
       'npc-wellwright-maren',
       'npc-corin-scout',
       'npc-venn-pilot',
@@ -45,14 +53,9 @@ describe('Q11 slice 4: side-quest references resolve (giver, unlocks_after, rewa
       'npc-mara-captain',
       'npc-rolf-gunner',
       'npc-odo-shipwright',
-    ]);
-    const bad: string[] = [];
-    for (const { f, q } of ALL) {
-      const giver = q.giver as string | undefined;
-      if (giver && !NPC_IDS.has(giver) && !KNOWN_GIVER_GAPS.has(giver)) bad.push(`${f}:${q.id as string} giver=${giver}`);
+    ]) {
+      expect(npcsJsonIds.has(id), id).toBe(true);
     }
-    expect(bad).toEqual([]);
-    for (const gap of KNOWN_GIVER_GAPS) expect(NPC_IDS.has(gap), gap).toBe(false);
   });
 
   it('every unlocks_after points at a real quest or campaign node', () => {

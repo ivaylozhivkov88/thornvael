@@ -320,5 +320,117 @@
       "There is another Vaelen, my twin, who holds the south gate with an iron fist. We no longer write.",
       "Bring me the Copper Grounding Ring from the kiln and I will show you how a storm may be taught to sit still."
     ]
+  },
+  {
+    "id": "npc-wellwright-maren",
+    "name": "Wellwright Maren",
+    "role": "wellwright",
+    "town": "town-oakhaven",
+    "look": "A broad-handed wellwright with lime-stained cuffs and a ring of bronze valve keys at her belt.",
+    "quirk": "Tests every pipe joint with the back of two fingers before she trusts it.",
+    "greeting": "Mind the cistern steps, they're wet. If the ward-rings crack, the lower pipes still need their valves opened by hand.",
+    "lines": [
+      "Three bronze pressure valves stand between Oakhaven's lower cistern and a burst pipe. Crank them open and the steam goes harmless.",
+      "I keep the well-heads the way others keep accounts: clean, capped and counted.",
+      "Trapped steam does not care whose ward it is. Neither do I, once it starts to hiss."
+    ]
+  },
+  {
+    "id": "npc-corin-scout",
+    "name": "Scout Corin",
+    "role": "scout",
+    "town": "town-oakhaven",
+    "look": "A lean spotter with mirror-polished tin at his shoulder and a tally-stick of volleys called in.",
+    "quirk": "Counts flashes aloud under his breath, even indoors.",
+    "greeting": "Quiet on the ridge talk. The mirrors do the talking out there — smash the west one first and their volleys go blind.",
+    "lines": [
+      "Hidden spotters along Split Tooth's flanks flash tin mirrors to guide arbalest volleys. Break the signal mirrors and the infantry walks blind.",
+      "I have called fire from three ridges and buried two callers. The third ridge is still mine.",
+      "A polished mirror is a soldier that never sleeps. Kill it like one."
+    ]
+  },
+  {
+    "id": "npc-venn-pilot",
+    "name": "Pilot Venn",
+    "role": "pilot",
+    "town": "town-oakhaven",
+    "look": "A weather-beaten harbor pilot with a rolled reef chart under one arm and salt in every seam.",
+    "quirk": "Reads the room the way she reads a tide-table — twice, then aloud.",
+    "greeting": "Charts first, talk second. The Sunken Citadel's chart-room holds reef soundings the ward-flood will drown by nightfall.",
+    "lines": [
+      "Before the lower ward floods chin-deep, I want the reef soundings locked inside the sea-level chart-room fetched out.",
+      "Every berth on the Iron Coast runs on soundings nobody else bothered to write down.",
+      "A drowned chart is a wreck waiting for its tide. We are not running that errand twice."
+    ]
+  },
+  {
+    "id": "npc-odo-shipwright",
+    "name": "Shipwright Odo",
+    "role": "shipwright",
+    "town": "town-oakhaven",
+    "look": "A thick-forearmed shipwright with pitch under every nail and a caulking mallet never far from hand.",
+    "quirk": "Taps hull planking twice before answering any question about them.",
+    "greeting": "Watch the pitch-pots. The brig in drydock takes one cut at her keel-chocks and slides to safe water — if we clear the throwers first.",
+    "lines": [
+      "A half-planked brig sits in Harborwatch's drydock while burning pitch rains down. Cut the keel-chocks and she floats the fire out.",
+      "I have launched eleven hulls. I do not intend to watch the twelfth burn on the stocks.",
+      "Harbor salvage and drydock work are the same trade: keep the timber out of the fire."
+    ]
+  },
+  {
+    "id": "npc-orin-artificer",
+    "name": "Artificer Orin",
+    "role": "artificer",
+    "town": "town-oakhaven",
+    "look": "A precise artificer in a prism-forge apron, brass calipers worn smooth on one thumb.",
+    "quirk": "Measures a doorway with his eyes before he walks through it.",
+    "greeting": "Mind the pylons on the pine ridge. Three rune-anchors feed the Juggernaut's core — shatter them and the regeneration starves.",
+    "lines": [
+      "Ancient rune-pylons along the pine ridge feed slow regeneration into the Elder Juggernaut's anthracite core. Smash the pylons first.",
+      "The Prism Forge runs hot because somebody has to. Usually me.",
+      "A binding anchor is just a knot. Knots can be cut."
+    ]
+  },
+  {
+    "id": "npc-tobb-sapper",
+    "name": "Sapper Tobb",
+    "role": "sapper",
+    "town": "town-oakhaven",
+    "look": "A squat sapper with a short spade and a springhouse key that has not seen oil in a month.",
+    "quirk": "Fills his canteen twice before any march, then complains about the weight.",
+    "greeting": "The garrison sneaks water-bearers down the wooded gully after dark. Cap that hidden spring and their cisterns stay low.",
+    "lines": [
+      "High-Orchard's garrison draws water from an old stone springhouse in the gully. Clear the guards, cap the spring, done.",
+      "I dug the trench their ward-rings now sit in. Do not ask how deep the gratitude runs.",
+      "Water is a supply line. Cut it like one."
+    ]
+  },
+  {
+    "id": "npc-mara-captain",
+    "name": "Captain Mara",
+    "role": "captain",
+    "town": "town-oakhaven",
+    "look": "A compact captain with a burn-scarred votive shield and ink under every fingernail.",
+    "quirk": "Keeps a copy of every order she is given, signed or not.",
+    "greeting": "Vane's debt-writs hold half the coast's shipwrights hostage. Force the manor study door and burn the box — quietly, if you can.",
+    "lines": [
+      "Baron Vane keeps a box of signed debt-writs in his study, holding dozens of coastal shipwrights to his treason. Burn them.",
+      "I hold the battery because somebody has to read the orders twice.",
+      "Paper has started more sieges than powder. This one stops tonight."
+    ]
+  },
+  {
+    "id": "npc-rolf-gunner",
+    "name": "Gunner Rolf",
+    "role": "gunner",
+    "town": "town-oakhaven",
+    "look": "A massive gunner with powder-blackened hands and a bronze trunnion-measure tucked in his belt.",
+    "quirk": "Weighs every crate he lifts by bouncing it once on his palm.",
+    "greeting": "Three bronze trunnions in that salvage crate belong to Oakhaven's seawall. Secure the crate on the north bank before the mercenary bands spend them.",
+    "lines": [
+      "Two mercenary bands are fighting over harbor salvage that includes cannon-parts meant for the seawall. Secure the northern crate first.",
+      "A trunnion does not care who lifts it. The wall cares.",
+      "I count guns the way priests count sins: carefully, and out loud."
+    ]
   }
 ]
