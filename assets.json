@@ -29977,6 +29977,12 @@
       "note": "Q117.4: Character Stats COMBAT lines (Blow damage, Defense, Hit) without external calculator"
     },
     {
+      "path": "docs/screenshots/q118-8.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q118.8) on clean build, 2026-12-17",
+      "note": "Q118.8: Create-your-hero difficulty choice with numeric explanation (Hard: foes 130% hit points, 1 draught)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
