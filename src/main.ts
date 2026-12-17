@@ -43,6 +43,7 @@ import {
   setSfx,
   stopDialogueVoice,
   suspendAudio,
+  whenCoreAudioReady,
   unloadOnDemandAudio,
   unlock,
   type MusicMode,
@@ -77,6 +78,7 @@ import {
   type MissionGame,
 } from "./mission-runtime";
 import { scatterFoes } from "./scatter";
+import { respawnFamiliesForAct } from "./sim/respawn";
 import {
   actOf,
   actProgress,
@@ -597,6 +599,22 @@ if (crowd || stress) {
 }
 sim.cb.recordFx = true;
 sim.updateFog();
+/** D2 towns are never covered by unexplored fog: reveal the whole town zone on arrival. */
+function revealTownZone(): void {
+  const zones = loadedMission?.doc.zones;
+  if (!zones?.length) return;
+  const z = zones.find((q) => q.group === 0) ?? zones.find((q) => q.id === "town");
+  if (!z) return;
+  const x0 = Math.max(0, z.x);
+  const y0 = Math.max(0, z.y);
+  const x1 = Math.min(map.w, z.x + z.w);
+  const y1 = Math.min(map.h, z.y + z.h);
+  for (let y = y0; y < y1; y++)
+    for (let x = x0; x < x1; x++) sim.explored[y * map.w + x] = 1;
+  sim.updateFog();
+  sim.fogVersion++;
+}
+if (isTownNode || (campaign && campaignId?.startsWith("town-"))) revealTownZone();
 // Authored zone objectives: a fetch item must exist before the first clear check, and a `su`
 // zone keeps its named encounter even if the map only names the family.
 authorZoneObjectives();
@@ -1193,6 +1211,20 @@ const campaignLifecycle = createCampaignLifecycle({
   centerCamera: (tx: number, ty: number) => {
     cameraFollow = true;
     renderer.centerOn(tx, ty);
+  },
+  armZoneExit: (tx: number, ty: number) => {
+    exitArmed = false;
+    exitArmAt = { x: tx + 0.5, y: ty + 0.5 };
+    const townZone = loadedMission?.doc.zones?.find((z) => z.group === 0);
+    if (
+      townZone &&
+      tx >= townZone.x &&
+      tx < townZone.x + townZone.w &&
+      ty >= townZone.y &&
+      ty < townZone.y + townZone.h
+    ) {
+      revealTownZone();
+    }
   },
   toast: (msg) => toast(msg),
   playSfx: (name, prio) => play(name, prio),
@@ -3600,15 +3632,15 @@ setInterval(() => {
   if (!hidden && !userPause && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND)
     autosave();
 }, 3000);
-function preloadKnownSpellAudio(): void {
+function preloadKnownSpellAudio(): Promise<void> {
   const hero = sim.hero;
-  if (!hero) return;
+  if (!hero) return Promise.resolve();
   const cues: string[] = [];
   for (let s = 0; s < SPELL_CAST_SFX.length; s++) {
     if (heroKnowsSpell(hero, s) && SPELL_CAST_SFX[s])
       cues.push(SPELL_CAST_SFX[s]);
   }
-  if (cues.length > 0) void preloadAudioCues(cues);
+  return cues.length > 0 ? preloadAudioCues(cues) : Promise.resolve();
 }
 
 window.addEventListener("pagehide", () => {
@@ -7078,7 +7110,7 @@ bootMark("terrain-art-start");
 loadingScreen?.setStatus("Forging terrain & summoning cohort...", 62);
 void renderer
   .init(sim)
-  .then(() => {
+  .then(async () => {
     bootMark("renderer-ready");
     loadingScreen?.setStatus("Preparing spells & unsealing world...", 88);
     ensureLootOverlay();
@@ -7165,9 +7197,26 @@ void renderer
       aim: armed === "spell" ? aimView : null,
     });
     minimap.draw(sim, renderer.viewTiles(), selected);
+    loadingScreen?.setStatus("Summoning all cohorts & attire...", 94);
+    // The loading screen must not vanish while unit sheets, portraits or the loading art
+    // itself are still being fetched: a sheet landing afterwards makes sprites pop in over
+    // an already "ready" field.
+    // Start the audio context/core SFX pool now so the first combat/death cues are decoded
+    // before the player sees the field (no late fetches after the loading screen hides).
+    unlock();
+    await renderer.finishProgressiveLoading(sim, respawnFamiliesForAct(missionAct));
+    await Promise.all([
+      preloadKnownSpellAudio(),
+      whenCoreAudioReady(8000),
+      loadingScreen?.waitForArt() ?? Promise.resolve(),
+      document.fonts?.ready ? document.fonts.ready.catch(() => undefined) : Promise.resolve(),
+    ]);
     loadingScreen?.setStatus("Ready", 100);
     bootMark("first-frame");
     loadingScreen?.hide();
+    // Hold the freshly preloaded sheets pinned briefly so respawned packs that appear in the
+    // first seconds attach their real sprites; then hand them back to the normal LRU policy.
+    window.setTimeout(() => renderer.releasePreloadPins(), 6000);
     renderer.startProgressiveLoading(sim);
     requestAnimationFrame(frame);
     // Test and debug hook: deterministic access for the Playwright smoke test and the device bench.

@@ -2039,6 +2039,16 @@ export function preloadAudioCues(names: readonly string[]): Promise<void> {
   return Promise.all(names.map(loadBuffer)).then(() => undefined).catch(() => undefined);
 }
 
+/** Resolves once the core SFX buffer pool started by `unlock()` has finished (bounded by timeout). */
+export function whenCoreAudioReady(timeoutMs = 8000): Promise<void> {
+  const p = loading;
+  if (!p) return Promise.resolve();
+  return Promise.race([
+    p.then(() => undefined, () => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, timeoutMs)),
+  ]);
+}
+
 let activeVoiceEl: HTMLAudioElement | null = null;
 let activeVoiceSource: MediaElementAudioSourceNode | null = null;
 let activeVoiceGain: GainNode | null = null;

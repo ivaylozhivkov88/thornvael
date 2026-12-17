@@ -30371,6 +30371,18 @@
       "license": "own",
       "source": "PIL composite of runtime buildDoll layers (cutout base + --arm + --front), Q29b verification 2026-12-17",
       "note": "Q29b evidence: m/f bare Heavy Arbalest before vs after (no shoulder patch, compact 235px)"
+    },
+    {
+      "path": "public/objects/nature-props.png",
+      "license": "own",
+      "source": "tools/pack-nature-props.mjs",
+      "note": "T-008 owner-painted nature props atlas (oak-a, pine-a, dead-tree-a, rock-a, ruins-a, bush-a, campfire-a) from gemini-delivery/props; RGBA shelf pack, anchor 0.5/0.9."
+    },
+    {
+      "path": "public/objects/nature-props.json",
+      "license": "own",
+      "source": "tools/pack-nature-props.mjs",
+      "note": "Pixi spritesheet metadata for public/objects/nature-props.png; 7 frames, anchor 0.5/0.9."
     }
   ],
   "townart/portrait-necromancer.png": {

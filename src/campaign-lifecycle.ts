@@ -1,4 +1,4 @@
-import { ACT1_CLEARED_FLAG, actOf, nodeOf, resolvedMissionNode, townNodeForAct, townSeed, type Campaign } from './campaign';
+import { ACT1_CLEARED_FLAG, actOf, nodeForZone, nodeOf, resolvedMissionNode, townNodeForAct, townSeed, type Campaign, type CampaignNode } from './campaign';
 import { writeRecord } from './campaignstore';
 import { extractCarryover } from './carryover';
 import { ascendCharacterToNewGamePlus, type Character } from './characters';
@@ -8,6 +8,7 @@ import type { LoadedMission } from './mapdoc';
 import { AUTO, deleteSave } from './savedb';
 import type { ZoneExitDef } from './sim/script';
 import { FP, type Sim } from './sim/sim';
+import { spawnTileForNode } from './world-zones';
 import { endingForCompletedNode } from './story';
 import { S } from './strings';
 import { takeItem } from './sim/hero';
@@ -29,6 +30,8 @@ export interface CampaignLifecycleContext {
   army: () => [number, number];
   setUserPause: (paused: boolean) => void;
   centerCamera?: (tx: number, ty: number) => void;
+  /** Keep the arrival door asleep until the hero steps off it after an in-world warp. */
+  armZoneExit?: (tx: number, ty: number) => void;
   toast: (msg: string) => void;
   playSfx: (name: string, priority: number) => void;
   closeAllOverlays: () => void;
@@ -61,6 +64,68 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       : url;
   };
 
+  /** Set query parameters in place (never appends a duplicate spawnX/spawnY/resume pair). */
+  const withQuery = (url: string, extra: Record<string, string | number>): string => {
+    const [path, query = ''] = url.split('?');
+    const sp = new URLSearchParams(query);
+    for (const [k, v] of Object.entries(extra)) sp.set(k, String(v));
+    return `${path}?${sp.toString()}`;
+  };
+
+  /** A node plays in the page's already-loaded stitched world when both belong to the same act. */
+  const sameWorldNode = (node: CampaignNode): boolean => {
+    const campaign = ctx.getCampaign();
+    const doc = ctx.getLoadedMission()?.doc;
+    const currentId = ctx.getCampaignId();
+    if (!campaign || !currentId || !doc?.zones || doc.zones.length < 2) return false;
+    try {
+      return actOf(nodeOf(campaign, currentId)) === actOf(node);
+    } catch {
+      return false;
+    }
+  };
+
+  /** Keep the address bar in sync after an in-world travel so a manual refresh lands in the same node. */
+  const syncNodeUrl = (node: CampaignNode): void => {
+    if (typeof location === 'undefined' || typeof history === 'undefined') return;
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('campaign', node.id);
+      u.searchParams.delete('spawnX');
+      u.searchParams.delete('spawnY');
+      u.searchParams.delete('resume');
+      u.searchParams.delete('tpReturn');
+      history.replaceState(history.state, '', u.toString());
+    } catch {
+      /* history unavailable */
+    }
+  };
+
+  /** Move the hero and the whole company to a tile of the open map, with no page reload. */
+  const warpHeroTo = (tx: number, ty: number): void => {
+    const sim = ctx.getSim();
+    if (!sim.hero || !ctx.alive(sim.hero.id)) return;
+    const hid = sim.hero.id;
+    sim.place(hid, tx, ty);
+    let placed = 0;
+    for (let u = 0; u < sim.count; u++) {
+      if (u === hid || sim.team[u] !== 0 || sim.hidden[u] || sim.cb.hp[u] <= 0) continue;
+      const a = (placed * 2.4) % (Math.PI * 2);
+      sim.place(u, tx + Math.cos(a) * 1.4, ty + Math.sin(a) * 1.4);
+      placed++;
+    }
+    sim.updateFog();
+    ctx.centerCamera?.(tx, ty);
+    ctx.armZoneExit?.(tx, ty);
+    ctx.closeTownUi?.();
+  };
+
+  const enterNodeInWorld = (campaign: Campaign, crec: CampaignRecord, target: CampaignNode): void => {
+    void campaign;
+    void crec;
+    void target;
+  };
+
   async function returnThroughTownPortal(): Promise<void> {
     const campaign = ctx.getCampaign();
     const crec = ctx.getCrec();
@@ -77,10 +142,23 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       : null;
     crec.progress.node = targetNode.id;
     crec.carry = carry;
+    if (sameWorldNode(targetNode)) {
+      // Same stitched act world: step back into the wilds where the portal was cast, no reload.
+      await persistRecord(crec);
+      syncNodeUrl(targetNode);
+      warpHeroTo(tp.x, tp.y);
+      return;
+    }
     ctx.suppressAutosave?.();
     await persistRecord(crec);
     await deleteSave(AUTO).catch(() => undefined);
-    location.assign(withCharParam(`${nodeUrl(targetNode)}&spawnX=${tp.x}&spawnY=${tp.y}&resume=1&session=${crec.progress.sessionSeed ?? 1234567}`));
+    const backUrl = withQuery(withCharParam(nodeUrl(targetNode)), {
+      spawnX: tp.x,
+      spawnY: tp.y,
+      resume: 1,
+      session: crec.progress.sessionSeed ?? 1234567,
+    });
+    location.assign(backUrl);
   }
 
   async function castTownPortal(): Promise<void> {
@@ -124,6 +202,14 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       const carry = extractCarryover(sim, crec.progress, townSeed(1, crec.progress.townVisits + 1), ctx.getSlots());
       crec.progress.node = townNode.id;
       crec.carry = carry;
+      if (sameWorldNode(townNode)) {
+        // Town is part of the same stitched world: warp in-place instead of reloading the page.
+        await persistRecord(crec);
+        const tile = spawnTileForNode(ctx.getLoadedMission()!.doc, actOf(townNode), townNode);
+        syncNodeUrl(townNode);
+        warpHeroTo(tile.x, tile.y);
+        return;
+      }
       ctx.suppressAutosave?.();
       await persistRecord(crec);
       await deleteSave(AUTO).catch(() => undefined);
@@ -175,6 +261,17 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
           }
           sim.updateFog();
           ctx.centerCamera?.(wp.x, wp.y);
+          ctx.armZoneExit?.(wp.x, wp.y);
+          // Keep the record/address in sync with the zone the waypoint sits in.
+          const zone = ctx.getLoadedMission()?.doc.zones?.find(
+            (z) => wp.x >= z.x && wp.x < z.x + z.w && wp.y >= z.y && wp.y < z.y + z.h,
+          );
+          const node = zone ? (zone.group === 0 ? townNodeForAct(campaign, currentAct) : nodeForZone(campaign, zone.id)) : null;
+          if (node) {
+            crec.progress.node = node.id;
+            void persistRecord(crec);
+            syncNodeUrl(node);
+          }
         }
         ctx.toast(`⚡ Warped to ${wp.name}`);
         ctx.playSfx('cast_astral', 5);
@@ -188,12 +285,25 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
           const carry = sim.hero
             ? extractCarryover(sim, crec.progress, townSeed(1, crec.progress.townVisits + 1), ctx.getSlots())
             : null;
+          if (!crec.progress.unlocked.includes(targetNode.id)) crec.progress.unlocked.push(targetNode.id);
           crec.progress.node = targetNode.id;
           crec.carry = carry;
+          if (sameWorldNode(targetNode)) {
+            // Fast travel inside the open stitched world: no page reload and no lost field state.
+            await persistRecord(crec);
+            syncNodeUrl(targetNode);
+            const tile = spawnTileForNode(ctx.getLoadedMission()!.doc, actOf(targetNode), targetNode);
+            warpHeroTo(tile.x, tile.y);
+            ctx.toast(`⚡ Travelled to ${targetNode.title}`);
+            ctx.playSfx('select_hero', 5);
+            return;
+          }
           ctx.suppressAutosave?.();
           await persistRecord(crec);
           await deleteSave(AUTO).catch(() => undefined);
-          const url = withCharParam(`${nodeUrl(targetNode)}&session=${crec.progress.sessionSeed ?? 1234567}`);
+          const url = withCharParam(withQuery(nodeUrl(targetNode), {
+            session: crec.progress.sessionSeed ?? 1234567,
+          }));
           location.assign(url);
         })();
       },
@@ -206,9 +316,6 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
   async function transitionToZone(exit: ZoneExitDef): Promise<void> {
     if (isTransitioning) return;
     isTransitioning = true;
-    ctx.setUserPause(true);
-    ctx.toast(`🚪 Travelling to adjacent zone: ${exit.label || exit.targetMap}...`);
-    ctx.playSfx('select_hero', 5);
 
     const campaign = ctx.getCampaign();
     const crec = ctx.getCrec();
@@ -220,7 +327,6 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
         const currentCleared = campaignId ? crec.progress.completed.includes(campaignId) : false;
         if (!alreadyOpen && !currentCleared) {
           isTransitioning = false;
-          ctx.setUserPause(false);
           ctx.toast(`Complete the current mission to unlock ${targetNode.title}.`);
           return;
         }
@@ -233,16 +339,42 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
         }
         crec.progress.node = targetNode.id;
         crec.carry = carry;
+        if (sameWorldNode(targetNode)) {
+          // Adjacent zone of the open stitched world: cross the door in-place. No reload,
+          // no state loss, and the hero lands on the reciprocal door tile of the next zone.
+          ctx.toast(`🚪 Entering ${targetNode.title}...`);
+          ctx.playSfx('select_hero', 5);
+          await persistRecord(crec);
+          syncNodeUrl(targetNode);
+          warpHeroTo(exit.targetX, exit.targetY);
+          isTransitioning = false;
+          ctx.setUserPause(false);
+          return;
+        }
+        ctx.setUserPause(true);
+        ctx.toast(`🚪 Travelling to adjacent zone: ${exit.label || exit.targetMap}...`);
+        ctx.playSfx('select_hero', 5);
         ctx.suppressAutosave?.();
         await persistRecord(crec);
         await deleteSave(AUTO).catch(() => undefined);
-        const url = withCharParam(`${nodeUrl(targetNode)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}&resume=1&session=${crec.progress.sessionSeed ?? 1234567}`);
+        const url = withCharParam(withQuery(nodeUrl(targetNode), {
+          spawnX: exit.targetX,
+          spawnY: exit.targetY,
+          resume: 1,
+          session: crec.progress.sessionSeed ?? 1234567,
+        }));
         location.assign(url);
         return;
       }
     }
-
-    location.assign(`./?mission=${encodeURIComponent(exit.targetMap)}&spawnX=${exit.targetX}&spawnY=${exit.targetY}&resume=1`);
+    ctx.setUserPause(true);
+    ctx.toast(`🚪 Travelling to adjacent zone: ${exit.label || exit.targetMap}...`);
+    ctx.playSfx('select_hero', 5);
+    location.assign(withQuery(`./?mission=${encodeURIComponent(exit.targetMap)}`, {
+      spawnX: exit.targetX,
+      spawnY: exit.targetY,
+      resume: 1,
+    }));
   }
 
   async function saveAndExit(): Promise<void> {

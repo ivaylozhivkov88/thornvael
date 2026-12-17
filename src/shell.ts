@@ -104,7 +104,8 @@ export async function runShell(startWorker: () => void): Promise<never> {
   let shellMusicKind: 'menu' | 'charSelect' = 'menu';
   const root = el('div');
   root.id = 'shell';
-  root.style.setProperty('--shell-bg-image', `url("${import.meta.env.BASE_URL}loadscreens/load-map1-fords.jpg")`);
+  const bgSrc = `art/slides/slide_intro_village.jpg`;
+  root.style.setProperty('--shell-bg-image', `url("${import.meta.env.BASE_URL}${bgSrc}")`);
   document.body.append(root);
 
   const musicBtn = btn('♪ Music', () => {
@@ -206,10 +207,10 @@ export async function runShell(startWorker: () => void): Promise<never> {
   let activeDispose: (() => void) | null = null;
   // Every game page learns which hero plays it, so the hero keeps what it earns (see characters.ts).
   const LOAD_ARTS = [
-    'loadscreens/load-map1-fords.jpg',
-    'loadscreens/load-map2-redmarsh.jpg',
-    'loadscreens/load-map3-coast.jpg',
-    'loadscreens/load-map4-caldera.jpg',
+    'art/slides/slide_act1_thornwick_rain.jpg',
+    'art/slides/slide_act2_redmarsh_stilts.jpg',
+    'art/slides/slide_act3_oakhaven_cliffs.jpg',
+    'art/slides/slide_act4_highcrest_spire.jpg',
   ] as const;
   const showLoadOverlay = (titleText: string, actNum: number): void => {
     const idx = Math.max(0, Math.min(3, actNum - 1));

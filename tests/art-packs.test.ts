@@ -141,12 +141,20 @@ describe('wave-2 art packs', () => {
     }
   });
 
-  it('validates 4 campaign map loading screens under 3 MiB', () => {
+  it('validates the modern loading slides used by the loading overlay (under 3 MiB each)', () => {
     for (const jpg of [
-      'public/loadscreens/load-map1-fords.jpg',
-      'public/loadscreens/load-map2-redmarsh.jpg',
-      'public/loadscreens/load-map3-coast.jpg',
-      'public/loadscreens/load-map4-caldera.jpg',
+      'public/art/slides/slide_intro_village.jpg',
+      'public/art/slides/slide_act1_thornwick_rain.jpg',
+      'public/art/slides/slide_act1_ashbrook_gate.jpg',
+      'public/art/slides/slide_act2_dry_cistern.jpg',
+      'public/art/slides/slide_act2_redmarsh_stilts.jpg',
+      'public/art/slides/slide_act3_burning_harbor.jpg',
+      'public/art/slides/slide_act3_oakhaven_cliffs.jpg',
+      'public/art/slides/slide_act4_highcrest_spire.jpg',
+      'public/art/slides/slide_act4_threshold.jpg',
+      'public/art/slides/slide_ending_a_dawn.jpg',
+      'public/art/slides/slide_ending_a_purging.jpg',
+      'public/art/slides/slide_ending_b_sovereign.jpg',
     ]) {
       assertRegisteredBinary(jpg);
     }

@@ -2,8 +2,27 @@
 import sheet from '../public/terrain/terrain.json';
 import objSheet from '../public/objects/objects.json';
 import propsWave2Sheet from '../public/props-wave2/props-wave2.json';
+import wave3Sheet from '../public/objects/wave3-objects.json';
+import storySheet from '../public/props-story/props-story.json';
+import natureSheet from '../public/objects/nature-props.json';
 import { ObjectKind, TILE, Terrain, type GameMap, type MapObject } from './map';
 import type { Region } from './mapdoc';
+
+/** Packed RGBA atlas frame (Pixi format, anchor relative to the sprite box). */
+interface PackedFrame {
+  frame: { x: number; y: number; w: number; h: number };
+  anchor?: { x: number; y: number };
+}
+interface PackedAtlas {
+  meta: { image: string };
+  frames: Record<string, PackedFrame>;
+}
+type ModernSheet = 'wave3' | 'story' | 'nature' | 'wave2';
+interface ModernRef {
+  sheet: ModernSheet;
+  key: string;
+  scale: number;
+}
 
 export interface TerrainFrame {
   x: number;
@@ -87,6 +106,110 @@ let zoneSkins: HTMLImageElement[] = [];
 let zoneNames: string[] = [];
 let objImage: HTMLImageElement | null = null;
 let propsWave2Img: HTMLImageElement | null = null;
+let wave3Img: HTMLImageElement | null = null;
+let storyImg: HTMLImageElement | null = null;
+let natureImg: HTMLImageElement | null = null;
+
+/**
+ * Old pixel `objects.png` frame names still authored in the act worlds, re-pointed at the new
+ * painted atlases (wave3-objects = ruins/rocks/camp/bones, props-story = story landmarks,
+ * nature-props = trees/bushes/campfire, props-wave2 = graves/fences/banners). The map files stay
+ * untouched; only the visual atlas changes.
+ */
+export const MODERN_OBJECT_FRAMES: Record<string, ModernRef> = {
+  'camp/palisade': { sheet: 'wave2', key: 'props/fence-wood', scale: 1.25 },
+  'camp/banner': { sheet: 'wave2', key: 'banners/thornwatch', scale: 1.0 },
+  'camp/fire': { sheet: 'nature', key: 'nature/campfire', scale: 1.4 },
+  'camp/crates': { sheet: 'wave3', key: 'camp/supply-crates', scale: 0.3 },
+  'camp/tent': { sheet: 'wave3', key: 'camp/canvas-tent', scale: 0.34 },
+  'camp/rack': { sheet: 'wave3', key: 'camp/weapon-rack', scale: 0.3 },
+  'highland/log': { sheet: 'wave2', key: 'flora/driftwood', scale: 1.2 },
+  'highland/gorse': { sheet: 'nature', key: 'nature/bush', scale: 1.15 },
+  'highland/oak': { sheet: 'nature', key: 'nature/oak', scale: 0.74 },
+  'highland/pine-a': { sheet: 'nature', key: 'nature/pine', scale: 0.74 },
+  'highland/pine-b': { sheet: 'nature', key: 'nature/pine', scale: 0.68 },
+  'highland/standing-stone': { sheet: 'story', key: 'story/boundary-obelisk', scale: 0.85 },
+  'rocks/boulder-m': { sheet: 'wave3', key: 'rocks/mossy-crag', scale: 0.28 },
+  'rocks/boulder-l': { sheet: 'wave3', key: 'rocks/granite-boulder', scale: 0.32 },
+  'rocks/cluster': { sheet: 'wave3', key: 'rocks/granite-boulder', scale: 0.26 },
+  'rocks/slab': { sheet: 'wave3', key: 'rocks/slate-outcrop', scale: 0.28 },
+  'rocks/spire': { sheet: 'wave3', key: 'rocks/sandstone-spire', scale: 0.3 },
+  'ruins/arch': { sheet: 'wave3', key: 'ruins/stone-arch', scale: 0.36 },
+  'ruins/wall': { sheet: 'wave3', key: 'ruins/crumbled-wall', scale: 0.34 },
+  'ruins/column-broken': { sheet: 'wave3', key: 'ruins/broken-pillar', scale: 0.34 },
+  'ruins/column': { sheet: 'wave3', key: 'ruins/broken-pillar', scale: 0.38 },
+  'ruins/statue': { sheet: 'story', key: 'story/cairn', scale: 0.78 },
+  'ruins/rubble': { sheet: 'wave3', key: 'ruins/altar-slab', scale: 0.28 },
+  'bones/tombstone': { sheet: 'wave2', key: 'graves/tombstone', scale: 1.0 },
+  'bones/sarcophagus': { sheet: 'wave2', key: 'graves/slab', scale: 1.45 },
+  'bones/ribcage': { sheet: 'wave3', key: 'bones/ribcage', scale: 0.32 },
+  'bones/pile': { sheet: 'wave3', key: 'bones/skull-pile', scale: 0.28 },
+  'bones/skullspike': { sheet: 'wave3', key: 'bones/impaled-banner', scale: 0.32 },
+  'volcanic/dead-a': { sheet: 'nature', key: 'nature/dead-tree', scale: 0.8 },
+  'volcanic/dead-b': { sheet: 'nature', key: 'nature/dead-tree', scale: 0.72 },
+  'volcanic/obsidian': { sheet: 'wave3', key: 'volcanic/obsidian', scale: 0.32 },
+  'volcanic/vent': { sheet: 'wave3', key: 'volcanic/vent', scale: 0.32 },
+  'volcanic/stump': { sheet: 'wave3', key: 'volcanic/stump', scale: 0.3 },
+  'volcanic/logs': { sheet: 'wave3', key: 'volcanic/logs', scale: 0.32 },
+  'desert/palm-a': { sheet: 'wave3', key: 'desert/palm-a', scale: 0.36 },
+  'desert/palm-b': { sheet: 'wave3', key: 'desert/palm-b', scale: 0.36 },
+  'desert/cactus': { sheet: 'wave3', key: 'desert/cactus', scale: 0.32 },
+  'desert/dead': { sheet: 'nature', key: 'nature/dead-tree', scale: 0.7 },
+  'desert/thorn': { sheet: 'nature', key: 'nature/bush', scale: 1.0 },
+};
+
+/** New painted decor sprinkled inside the feature-skin patches (crypt, ruinstone, highland, sand, snow). */
+export const MODERN_ZONE_DECOR: Record<string, ModernRef[]> = {
+  crypt: [
+    { sheet: 'wave3', key: 'bones/ribcage', scale: 0.3 },
+    { sheet: 'wave3', key: 'bones/skull-pile', scale: 0.26 },
+    { sheet: 'story', key: 'story/bone-totem', scale: 0.72 },
+    { sheet: 'story', key: 'story/vault', scale: 0.78 },
+    { sheet: 'story', key: 'story/tithe-vault', scale: 0.74 },
+    { sheet: 'wave2', key: 'graves/cross', scale: 1.0 },
+    { sheet: 'wave2', key: 'graves/slab', scale: 1.3 },
+  ],
+  ruinstone: [
+    { sheet: 'wave3', key: 'ruins/altar-slab', scale: 0.34 },
+    { sheet: 'wave3', key: 'ruins/crumbled-wall', scale: 0.36 },
+    { sheet: 'wave3', key: 'ruins/stone-arch', scale: 0.38 },
+    { sheet: 'story', key: 'story/vault', scale: 0.8 },
+    { sheet: 'story', key: 'story/weir', scale: 0.78 },
+    { sheet: 'story', key: 'story/boundary-obelisk', scale: 0.85 },
+    { sheet: 'story', key: 'story/tithe-vault', scale: 0.76 },
+  ],
+  highland: [
+    { sheet: 'story', key: 'story/cairn', scale: 0.8 },
+    { sheet: 'story', key: 'story/beacon', scale: 0.82 },
+    { sheet: 'story', key: 'story/ledger', scale: 0.72 },
+    { sheet: 'story', key: 'story/strongbox', scale: 0.7 },
+    { sheet: 'story', key: 'story/well', scale: 0.78 },
+    { sheet: 'nature', key: 'nature/bush', scale: 1.1 },
+    { sheet: 'nature', key: 'nature/oak', scale: 0.68 },
+  ],
+  sand: [
+    { sheet: 'wave3', key: 'desert/cactus', scale: 0.34 },
+    { sheet: 'wave3', key: 'desert/dead', scale: 0.34 },
+    { sheet: 'story', key: 'story/boundary-obelisk', scale: 0.8 },
+    { sheet: 'story', key: 'story/strongbox', scale: 0.68 },
+    { sheet: 'nature', key: 'nature/bush', scale: 0.95 },
+  ],
+  snow: [
+    { sheet: 'nature', key: 'nature/pine', scale: 0.7 },
+    { sheet: 'nature', key: 'nature/dead-tree', scale: 0.72 },
+    { sheet: 'story', key: 'story/cairn', scale: 0.76 },
+    { sheet: 'story', key: 'story/lantern', scale: 0.76 },
+  ],
+};
+const MODERN_SHEETS: Record<ModernSheet, PackedAtlas | null> = {
+  wave3: wave3Sheet as unknown as PackedAtlas,
+  story: storySheet as unknown as PackedAtlas,
+  nature: natureSheet as unknown as PackedAtlas,
+  wave2: propsWave2Sheet as unknown as PackedAtlas,
+};
+function modernImage(sheet: ModernSheet): HTMLImageElement | null {
+  return sheet === 'wave3' ? wave3Img : sheet === 'story' ? storyImg : sheet === 'nature' ? natureImg : propsWave2Img;
+}
 
 interface Wave2FrameEntry {
   frame: { x: number; y: number; w: number; h: number };
@@ -111,13 +234,6 @@ const WAVE2_ZONE_DECOR: Record<string, string[]> = {
 };
 let zoneSeed = 0;
 let themeBiome = '';
-/** Hand-authored maps place plain trees; these biomes swap in matching bare/palm trees (visual only). */
-const BIOME_TREE_FRAMES: Record<string, readonly string[]> = {
-  desert: ['desert/palm-a', 'desert/palm-b', 'desert/dead'],
-  oasis: ['desert/palm-a', 'desert/palm-b'],
-  crypt: ['volcanic/dead-a', 'volcanic/dead-b', 'desert/dead'],
-  volcanic: ['volcanic/dead-a', 'volcanic/dead-b'],
-};
 let themeRegions: readonly Region[] = [];
 
 function loadSkin(name: string): Promise<HTMLImageElement | null> {
@@ -152,22 +268,25 @@ export async function setTerrainTheme(biome: string, seed: number, regions: read
       zoneNames.push(names[i]!);
     }
   });
-  const [objRes, wave2Res] = await Promise.all([
+  const loadPacked = (url: string): Promise<HTMLImageElement | null> =>
     new Promise<HTMLImageElement | null>((resolve) => {
       const image = new Image();
       image.onload = () => resolve(image);
       image.onerror = () => resolve(null);
-      image.src = `${import.meta.env.BASE_URL}objects/${objSheet.image}`;
-    }),
-    new Promise<HTMLImageElement | null>((resolve) => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = () => resolve(null);
-      image.src = `${import.meta.env.BASE_URL}props-wave2/${propsWave2Sheet.meta.image}`;
-    }),
+      image.src = url;
+    });
+  const [objRes, wave2Res, wave3Res, storyRes, natureRes] = await Promise.all([
+    loadPacked(`${import.meta.env.BASE_URL}objects/${objSheet.image}`),
+    loadPacked(`${import.meta.env.BASE_URL}props-wave2/${propsWave2Sheet.meta.image}`),
+    loadPacked(`${import.meta.env.BASE_URL}objects/${wave3Sheet.meta.image}`),
+    loadPacked(`${import.meta.env.BASE_URL}props-story/${storySheet.meta.image}`),
+    loadPacked(`${import.meta.env.BASE_URL}objects/${natureSheet.meta.image}`),
   ]);
   objImage = objRes;
   propsWave2Img = wave2Res;
+  wave3Img = wave3Res;
+  storyImg = storyRes;
+  natureImg = natureRes;
 }
 
 function cellHash01(x: number, y: number, k: number): number {
@@ -286,6 +405,8 @@ export interface SceneryPlacement {
   obj?: boolean;
   /** Frame lives in the Wave 2 props atlas (`public/props-wave2/`). */
   wave2?: boolean;
+  /** Frame lives in one of the painted Wave 3 atlases (wave3-objects, props-story, nature-props). */
+  sheet?: ModernSheet;
   /** Draw scale of a terrain-atlas frame (default 1); x/y/w/h already include it. */
   s?: number;
   x: number;
@@ -294,8 +415,35 @@ export interface SceneryPlacement {
   h: number;
 }
 
+/** Place a frame from a modern pack with its anchor on the object's tile (base-centre 0.5/0.9). */
+function modernPlacement(map: GameMap, o: MapObject, ref: ModernRef): SceneryPlacement | null {
+  const atlas = MODERN_SHEETS[ref.sheet];
+  const f = atlas?.frames[ref.key];
+  if (!f) return null;
+  const w = Math.round(f.frame.w * ref.scale);
+  const h = Math.round(f.frame.h * ref.scale);
+  const ax = f.anchor?.x ?? 0.5;
+  const ay = f.anchor?.y ?? 0.9;
+  void map;
+  return {
+    frame: ref.key,
+    sheet: ref.sheet,
+    x: Math.round((o.x + 0.5) * TILE - w * ax),
+    y: Math.round((o.y + 1) * TILE - h * ay),
+    w,
+    h,
+  };
+}
+
 /** World pixel bounds, including canopy/roof/shadow overhang on every side. */
 export function sceneryPlacement(map: GameMap, o: MapObject): SceneryPlacement | null {
+  if (o.frame) {
+    const modern = MODERN_OBJECT_FRAMES[o.frame];
+    if (modern) {
+      const placed = modernPlacement(map, o, modern);
+      if (placed) return placed;
+    }
+  }
   if (o.frame && o.frame in objSheet.frames) {
     const f = objSheet.frames[o.frame as keyof typeof objSheet.frames];
     return {
@@ -309,15 +457,20 @@ export function sceneryPlacement(map: GameMap, o: MapObject): SceneryPlacement |
   }
   let name: string;
   if (o.kind === ObjectKind.Tree) {
-    const biomeFrames = BIOME_TREE_FRAMES[themeBiome];
-    if (biomeFrames && map.terrain[o.y * map.w + o.x] !== Terrain.Marsh) {
-      const frame = biomeFrames[terrainVariant(o.x, o.y, o.kind, biomeFrames.length)];
-      const f = objSheet.frames[frame as keyof typeof objSheet.frames];
-      if (f) {
-        return { frame, obj: true, s: TREE_SCALE, x: o.x * TILE - f.anchor[0] * TREE_SCALE, y: o.y * TILE - f.anchor[1] * TREE_SCALE, w: f.w * TREE_SCALE, h: f.h * TREE_SCALE };
-      }
-    }
+    // Painted nature atlas (T-008): oak/pine/dead-tree replace the old terrain-atlas tree pixels.
     const marsh = map.terrain[o.y * map.w + o.x] === Terrain.Marsh;
+    const biomeTrees: Record<string, readonly string[]> = {
+      desert: ['nature/dead-tree', 'nature/dead-tree'],
+      oasis: ['nature/dead-tree'],
+      crypt: ['nature/dead-tree'],
+      volcanic: ['nature/dead-tree'],
+    };
+    const pool = biomeTrees[themeBiome] ?? (marsh ? ['nature/dead-tree', 'nature/pine'] : ['nature/oak', 'nature/pine', 'nature/oak']);
+    const key = pool[terrainVariant(o.x, o.y, o.kind, pool.length)]!;
+    if (natureImg) {
+      const placed = modernPlacement(map, o, { sheet: 'nature', key, scale: key === 'nature/dead-tree' ? 0.72 : 0.76 });
+      if (placed) return placed;
+    }
     name = `tree/${marsh ? 2 : terrainVariant(o.x, o.y, o.kind, 2)}`;
   } else if (o.kind === ObjectKind.House) {
     name = `house/${terrainVariant(o.x, o.y, o.kind, 2)}`;
@@ -341,7 +494,7 @@ export function prepareScenery(map: GameMap): SceneryPlacement[] {
 
 /** Seed-derived props inside the feature zones (gravestones, bones, rubble...). Visual only. */
 function zoneDecor(map: GameMap): SceneryPlacement[] {
-  if ((!objImage && !propsWave2Img) || !zoneSkins.length) return [];
+  if ((!objImage && !propsWave2Img && !wave3Img && !storyImg && !natureImg) || !zoneSkins.length) return [];
   const fields = zoneField(map);
   const vw = map.w + 1;
   const taken = new Set<number>();
@@ -358,11 +511,42 @@ function zoneDecor(map: GameMap): SceneryPlacement[] {
       const kind = map.terrain[y * map.w + x];
       if (kind === Terrain.Water || kind === Terrain.Rock || taken.has(y * map.w + x)) continue;
       if (Math.hypot(x - 8, y - 8) < 7) continue;
+      // Painted undergrowth across open grass: bushes and occasional boulders/campfire rings.
+      if (kind === Terrain.Grass && cellHash01(x, y, 84 + zoneSeed) < 0.0045) {
+        const pick = cellHash01(x, y, 86 + zoneSeed);
+        const ref: ModernRef =
+          pick < 0.72
+            ? { sheet: 'nature', key: 'nature/bush', scale: 0.95 + cellHash01(x, y, 88) * 0.3 }
+            : pick < 0.9
+              ? { sheet: 'wave3', key: 'rocks/mossy-crag', scale: 0.26 }
+              : { sheet: 'nature', key: 'nature/campfire', scale: 1.2 };
+        if (modernImage(ref.sheet)) {
+          const placed = modernPlacement(map, { kind: ObjectKind.Tree, x, y }, ref);
+          if (placed) {
+            taken.add(y * map.w + x);
+            out.push(placed);
+            continue;
+          }
+        }
+      }
       for (let z = 0; z < fields.length; z++) {
         const wgt = fields[z]![y * vw + x]!;
         if (wgt < 0.15) continue;
         const chance = wgt > 0.55 ? 0.09 : 0.02;
         if (cellHash01(x, y, 40 + z + zoneSeed) > chance) continue;
+        // New painted story/ruin/nature props take the feature patch first.
+        const modernSet = MODERN_ZONE_DECOR[zoneNames[z]!];
+        if (modernSet?.length && cellHash01(x, y, 72 + z + zoneSeed * 0.0001) < chance) {
+          const ref = modernSet[Math.floor(cellHash01(x, y, 74 + z) * modernSet.length)]!;
+          if (modernImage(ref.sheet)) {
+            const placed = modernPlacement(map, { kind: ObjectKind.Tree, x, y }, ref);
+            if (placed) {
+              taken.add(y * map.w + x);
+              out.push(placed);
+              break;
+            }
+          }
+        }
         const w2Set = WAVE2_ZONE_DECOR[zoneNames[z]!];
         if (propsWave2Img && w2Set && cellHash01(x, y, 52 + z) < 0.38) {
           const coastPick = nearWater(x, y) && cellHash01(x, y, 53 + z) < 0.35
@@ -481,16 +665,25 @@ function paintDecals(g: CanvasRenderingContext2D, kind: number, x: number, y: nu
 const BUILDING_FRAME_TAILS = new Set([
   'wall', 'arch', 'column', 'column-broken', 'statue', 'tent', 'palisade', 'well',
   'dungeon-door', 'cave-mouth', 'healing', 'mana', 'war', 'shipwreck', 'siege-catapult',
+  'stone-arch', 'broken-pillar', 'crumbled-wall', 'altar-slab', 'canvas-tent', 'supply-crates',
+  'weapon-rack', 'campfire-ring', 'tombstone', 'cross', 'slab', 'fence-wood', 'fence-iron',
 ]);
 /** Tall props that ground themselves with a contact shadow (trees, boulders, standing stones). */
 const TALL_FRAME_TAILS = new Set([
   'oak', 'pine-a', 'pine-b', 'palm-a', 'palm-b', 'dead', 'dead-a', 'dead-b', 'gorse', 'stump',
   'cactus', 'spire', 'obsidian', 'standing-stone', 'boulder-l', 'boulder-m', 'crystal',
+  'granite-boulder', 'mossy-crag', 'sandstone-spire', 'slate-outcrop', 'obsidian-vent', 'vent', 'logs',
 ]);
 
 /** Shadow family by frame name; `null` for low ground clutter (bones, rubble, reeds) that needs none. */
 function sceneryShadowKind(frame: string): 'building' | 'tree' | null {
   if (frame.startsWith('house/') || frame.startsWith('roof/')) return 'building';
+  if (frame.startsWith('story/')) return 'building';
+  if (frame.startsWith('nature/')) {
+    const tail = frame.slice('nature/'.length);
+    if (tail === 'bush' || tail === 'campfire') return null;
+    return tail === 'rock' || tail === 'ruins' ? 'building' : 'tree';
+  }
   const slash = frame.indexOf('/');
   const tail = slash >= 0 ? frame.slice(slash + 1) : frame;
   if (BUILDING_FRAME_TAILS.has(tail)) return 'building';
@@ -732,7 +925,11 @@ export function paintTerrainChunk(
     const x = p.x - originX;
     const y = p.y - originY;
     if (x + p.w <= 0 || y + p.h <= 0 || x >= size || y >= size) continue;
-    if (p.wave2) {
+    if (p.sheet) {
+      const img = modernImage(p.sheet);
+      const f = MODERN_SHEETS[p.sheet]?.frames[p.frame];
+      if (img && f) g.drawImage(img, f.frame.x, f.frame.y, f.frame.w, f.frame.h, x, y, p.w, p.h);
+    } else if (p.wave2) {
       const f = wave2Frames[p.frame]?.frame;
       if (propsWave2Img && f) g.drawImage(propsWave2Img, f.x, f.y, f.w, f.h, x, y, f.w, f.h);
     } else if (p.obj) {

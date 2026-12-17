@@ -43,6 +43,18 @@ const ACT_BIOME_FAMILIES: Record<number, { mobs: string[]; elites: string[]; tie
   },
 };
 
+/** Every monster family the dynamic respawn can roll in this act (for artwork preloading before play). */
+export function respawnFamiliesForAct(act: number): string[] {
+  const a = (act >= 1 && act <= 4 ? act : 1) as 1 | 2 | 3 | 4;
+  const b = ACT_BIOME_FAMILIES[a]!;
+  const out = new Set<string>([...b.mobs, ...b.elites]);
+  for (const su of getSuperUniquesForAct(a)) {
+    out.add(su.family);
+    if (su.retinue) out.add(su.retinue.family);
+  }
+  return [...out];
+}
+
 /** Deterministic string hash helper for seed mixing */
 export function hashString(str: string): number {
   let hash = 0;

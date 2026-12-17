@@ -1,0 +1,183 @@
+{
+  "frames": {
+    "nature/oak": {
+      "frame": {
+        "x": 4,
+        "y": 4,
+        "w": 160,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 224
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 224
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "nature/pine": {
+      "frame": {
+        "x": 168,
+        "y": 4,
+        "w": 160,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 224
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 224
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "nature/dead-tree": {
+      "frame": {
+        "x": 332,
+        "y": 4,
+        "w": 128,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 192
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "nature/rock": {
+      "frame": {
+        "x": 4,
+        "y": 232,
+        "w": 96,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "nature/ruins": {
+      "frame": {
+        "x": 104,
+        "y": 232,
+        "w": 96,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 128
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "nature/bush": {
+      "frame": {
+        "x": 204,
+        "y": 232,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    },
+    "nature/campfire": {
+      "frame": {
+        "x": 272,
+        "y": 232,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    }
+  },
+  "meta": {
+    "app": "tools/pack-nature-props.mjs",
+    "version": "1.0",
+    "image": "nature-props.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 464,
+      "h": 364
+    },
+    "scale": "1"
+  }
+}

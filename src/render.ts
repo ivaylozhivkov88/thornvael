@@ -338,6 +338,8 @@ export class Renderer {
   private deferredCore = new Set<UnitArt>();
   private deferredExtendedFamilies = new Set<string>();
   private backgroundLoadActive = false;
+  private preloadPins: string[] = [];
+  private holdPreloadPins = false;
   private animation?: CombatAnimation;
   private readonly pose: AnimationPose = { clip: 'stand', frame: 0, age: 0, finished: false, unresolved: false };
   private fogCv!: HTMLCanvasElement;
@@ -624,7 +626,7 @@ export class Renderer {
           {
             key: `core:${artId}`,
             bytes: this.textureFootprint(atlas.source),
-            pinned: artId === this.heroArtId,
+            pinned: artId === this.heroArtId || this.holdPreloadPins,
             onEvict: () => {
               const cur = this.atlasByArt.get(artId);
               if (cur === atlas && !this.isCoreArtInUse(artId)) {
@@ -636,6 +638,10 @@ export class Renderer {
           },
           (key) => this.isVramKeyEvictable(key),
         );
+        if (this.holdPreloadPins) {
+          vram.setPinned(`core:${artId}`, true);
+          this.preloadPins.push(`core:${artId}`);
+        }
         return atlas;
       })
       .catch((err) => {
@@ -654,16 +660,20 @@ export class Renderer {
    * loading screen is gone; UnitAtlas compositing yields every ~6 ms so frames
    * stay smooth, and the draw loop swaps the real sprites in when each sheet lands.
    */
-  startProgressiveLoading(sim: Sim): void {
+  startProgressiveLoading(sim: Sim): Promise<void> {
     if (this.deferredCore.size === 0 && this.deferredExtendedFamilies.size === 0) {
       this.backgroundLoadActive = false;
-      return;
+      return Promise.resolve();
     }
     const pendingCore = new Set(this.deferredCore);
     const pendingExt = new Set(this.deferredExtendedFamilies);
     this.deferredCore.clear();
     this.deferredExtendedFamilies.clear();
     this.backgroundLoadActive = true;
+    let finishAll: () => void = () => {};
+    const allDone = new Promise<void>((resolve) => {
+      finishAll = resolve;
+    });
     const nearest = (match: (i: number) => boolean): number => {
       let cx = sim.x[0]! / FP;
       let cy = sim.y[0]! / FP;
@@ -713,6 +723,7 @@ export class Renderer {
       }
       if (!corePick && !extPick) {
         this.backgroundLoadActive = false;
+        finishAll();
         return;
       }
       if (corePick && coreDist <= extDist) {
@@ -724,6 +735,86 @@ export class Renderer {
       }
     };
     idle(step);
+    return allDone;
+  }
+
+  /** Load the sheets visible on the start screen plus the act's respawn roster before the loading screen hides. */
+  async finishProgressiveLoading(sim: Sim, families: readonly string[] = []): Promise<void> {
+    // Wider than the 20-tile critical radius so everything inside the first camera view is ready.
+    const R = 34;
+    const startTx = sim.x[0]! / FP;
+    const startTy = sim.y[0]! / FP;
+    const near = (i: number): boolean => {
+      const dx = sim.x[i]! / FP - startTx;
+      const dy = sim.y[i]! / FP - startTy;
+      return dx * dx + dy * dy <= R * R;
+    };
+    const coreNear = new Set<UnitArt>();
+    const extNear = new Set<string>();
+    for (let i = 0; i < sim.count; i++) {
+      if (sim.hidden[i] || !near(i)) continue;
+      const coreArt = this.resolveCoreArtId(sim, i);
+      if (coreArt) coreNear.add(coreArt);
+      const fam = sim.cb.family[i];
+      if (fam && this.resolveExtendedArtId(fam)) extNear.add(fam);
+    }
+    // Respawn roster families split into core-art families and extended-art families.
+    for (const fam of families) {
+      if (extNear.has(fam) || this.resolveExtendedArtId(fam)) continue;
+      const base = getSuperUniqueById(fam)?.family ?? fam;
+      const coreArt = FAMILY_ART[base];
+      if (coreArt) coreNear.add(coreArt);
+    }
+    const core = [...coreNear].filter((id) => !this.atlasByArt.has(id));
+    const ext = [...new Set([...extNear, ...families])].filter((fam) => this.resolveExtendedArtId(fam));
+    // Include every remaining deferred sheet too: with the start-radius set this is only a
+    // handful of sheets, and none of them may arrive after the loading screen is gone.
+    for (const id of this.deferredCore) if (!core.includes(id) && !this.atlasByArt.has(id)) core.push(id);
+    this.holdPreloadPins = true;
+    this.preloadPins = [];
+    const vram = this.ensureVram();
+    // Protect sheets that the synchronous init pass already loaded (hero + near start) from
+    // being evicted while the rest of the preload below competes for the VRAM budget.
+    for (const id of this.atlasByArt.keys()) {
+      vram.setPinned(`core:${id}`, true);
+      this.preloadPins.push(`core:${id}`);
+    }
+    for (const fam of this.deferredExtendedFamilies) if (!ext.includes(fam)) ext.push(fam);
+    const tasks: (() => Promise<unknown>)[] = [
+      ...core.map((id) => () => this.loadCoreAtlas(id)),
+      ...ext.map((fam) => () => this.loadExtendedFamilyAtlas(fam)),
+    ];
+    if (tasks.length === 0) {
+      this.holdPreloadPins = false;
+      return;
+    }
+    this.deferredCore.clear();
+    this.deferredExtendedFamilies.clear();
+    await runWithPool(tasks, DEFAULT_ATLAS_CONCURRENCY);
+    this.holdPreloadPins = false;
+    for (const id of core) {
+      if (this.atlasByArt.has(id) && !this.preloadPins.includes(`core:${id}`)) {
+        vram.setPinned(`core:${id}`, true);
+        this.preloadPins.push(`core:${id}`);
+      }
+    }
+    for (const fam of ext) {
+      const artId = this.resolveExtendedArtId(fam);
+      if (artId && this.extendedAtlases.has(artId) && !this.preloadPins.includes(`ext:${artId}`)) {
+        vram.setPinned(`ext:${artId}`, true);
+        this.preloadPins.push(`ext:${artId}`);
+      }
+    }
+  }
+
+  /** Release the temporary loading-screen pins once the first frame has drawn. */
+  releasePreloadPins(): void {
+    if (this.preloadPins.length === 0) return;
+    const vram = this.ensureVram();
+    for (const key of this.preloadPins) {
+      vram.setPinned(key, false, (k) => this.isVramKeyEvictable(k));
+    }
+    this.preloadPins = [];
   }
 
   /** During background loading only on-screen units may trigger an on-demand sheet load. */
@@ -790,7 +881,7 @@ export class Renderer {
           {
             key: vramKey,
             bytes: this.textureFootprint(atlas.source),
-            pinned: false,
+            pinned: this.holdPreloadPins,
             onEvict: () => {
               const cur = this.extendedAtlases.get(artId);
               if (cur === atlas && !this.isExtendedArtInUse(artId)) {
@@ -801,6 +892,10 @@ export class Renderer {
           },
           (key) => this.isVramKeyEvictable(key),
         );
+        if (this.holdPreloadPins) {
+          vram.setPinned(vramKey, true);
+          this.preloadPins.push(vramKey);
+        }
         return atlas;
       })
       .catch(() => {

@@ -9,9 +9,14 @@ export interface LoadingScene {
 
 export const LOADING_SCENES: readonly LoadingScene[] = [
   {
-    src: 'loadscreens/load-map1-fords.jpg',
-    title: 'The Border Fords',
-    subtitle: 'Act I · Thornwick & the Mist-Bound Crossing',
+    src: 'art/slides/slide_intro_village.jpg',
+    title: 'Thornvael',
+    subtitle: 'A Realm of Oath, Ash & Iron',
+  },
+  {
+    src: 'art/slides/slide_act1_thornwick_rain.jpg',
+    title: 'Thornwick in the Rain',
+    subtitle: 'The Last Market Town Before the Wilds',
   },
   {
     src: 'art/slides/slide_act1_ashbrook_gate.jpg',
@@ -19,19 +24,14 @@ export const LOADING_SCENES: readonly LoadingScene[] = [
     subtitle: 'Steel holds the line where banners fall',
   },
   {
-    src: 'loadscreens/load-map2-redmarsh.jpg',
-    title: 'The Redmarsh Wastes',
-    subtitle: 'Act II · Alkali Flats & Sunken Cisterns',
-  },
-  {
     src: 'art/slides/slide_act2_dry_cistern.jpg',
     title: 'Arcanist of the Telluric Order',
     subtitle: 'Bind flame, frost, and storm to your command',
   },
   {
-    src: 'loadscreens/load-map3-coast.jpg',
-    title: 'The Drowned Coast',
-    subtitle: 'Act III · Oakhaven Harbor & Storm Reefs',
+    src: 'art/slides/slide_act2_redmarsh_stilts.jpg',
+    title: 'The Redmarsh Wastes',
+    subtitle: 'Stilts, mist and sunken cisterns',
   },
   {
     src: 'art/slides/slide_act3_burning_harbor.jpg',
@@ -39,11 +39,49 @@ export const LOADING_SCENES: readonly LoadingScene[] = [
     subtitle: 'Ancient wards stir beneath the caldera ash',
   },
   {
-    src: 'loadscreens/load-map4-caldera.jpg',
-    title: 'The Obsidian Caldera',
-    subtitle: 'Act IV · Ironcamp & the Cinder Throne',
+    src: 'art/slides/slide_act3_oakhaven_cliffs.jpg',
+    title: 'The Drowned Coast',
+    subtitle: 'Oakhaven cliffs & storm reefs',
+  },
+  {
+    src: 'art/slides/slide_act4_highcrest_spire.jpg',
+    title: 'The Highcrest Spire',
+    subtitle: 'Act IV — Crown and Ember',
+  },
+  {
+    src: 'art/slides/slide_act4_threshold.jpg',
+    title: 'The Threshold',
+    subtitle: 'Where every oath is weighed',
+  },
+  {
+    src: 'art/slides/slide_ending_a_purging.jpg',
+    title: 'The Purging Dawn',
+    subtitle: 'A realm cleansed in fire',
+  },
+  {
+    src: 'art/slides/slide_ending_a_dawn.jpg',
+    title: 'A New Dawn',
+    subtitle: 'The chronicle endures',
+  },
+  {
+    src: 'art/slides/slide_ending_b_sovereign.jpg',
+    title: 'The Sovereign',
+    subtitle: 'Crown and ember united',
   },
 ];
+
+/** Index in LOADING_SCENES for each early scene id used by pickInitialScene. */
+const SLIDE_INDEX = {
+  intro: 0,
+  act1Thornwick: 1,
+  act1Ashbrook: 2,
+  act2Cistern: 3,
+  act2Redmarsh: 4,
+  act3Burning: 5,
+  act3Oakhaven: 6,
+  act4Highcrest: 7,
+  act4Threshold: 8,
+} as const;
 
 const DEFAULT_STATUS_LINES = [
   'Forging terrain...',
@@ -63,11 +101,16 @@ function pickInitialScene(opts: LoadingScreenOptions): number {
   const c = (opts.campaign ?? '').toLowerCase();
   const m = (opts.mission ?? '').toLowerCase();
   const b = (opts.biome ?? '').toLowerCase();
-  if (c.includes('map2') || c.includes('redmarsh') || b === 'marsh' || b === 'desert') return 2;
-  if (c.includes('map3') || c.includes('coast') || b === 'oasis') return 4;
-  if (c.includes('map4') || c.includes('caldera') || b === 'volcanic') return 6;
-  if (m.includes('mage')) return 3;
-  return 0;
+  if (c.includes('map2') || c.includes('redmarsh') || c.includes('town-redmarsh') || m.includes('act2') || m.includes('redmarsh') || b === 'marsh' || b === 'desert')
+    return SLIDE_INDEX.act2Redmarsh;
+  if (c.includes('map3') || c.includes('coast') || c.includes('town-oakhaven') || m.includes('act3') || b === 'oasis')
+    return SLIDE_INDEX.act3Oakhaven;
+  if (c.includes('map4') || c.includes('caldera') || c.includes('town-highcrest') || m.includes('act4') || b === 'volcanic')
+    return SLIDE_INDEX.act4Highcrest;
+  if (c.includes('town-thornwick') || c.includes('m01') || m.includes('act1') || m.includes('ford'))
+    return SLIDE_INDEX.act1Thornwick;
+  if (m.includes('mage')) return SLIDE_INDEX.act2Cistern;
+  return SLIDE_INDEX.intro;
 }
 
 /**
@@ -300,6 +343,29 @@ export class LoadingScreen {
 
     actions.append(retryBtn, menuBtn);
     this.errBoxEl.append(msgP, actions);
+  }
+
+  /** Wait until the current loading art has decoded (with a bounded timeout so a bad file never stalls boot). */
+  waitForArt(timeoutMs = 4000): Promise<void> {
+    const src = this.imgA.getAttribute("src");
+    if (!src) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      let done = false;
+      const finish = (): void => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(finish, timeoutMs);
+      const probe = new Image();
+      probe.onload = () => {
+        if (typeof probe.decode === "function") void probe.decode().then(finish, finish);
+        else finish();
+      };
+      probe.onerror = finish;
+      probe.src = src;
+    });
   }
 
   /** Smoothly fade out and remove the loading screen once the world is rendered. */
