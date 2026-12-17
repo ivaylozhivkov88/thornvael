@@ -29669,6 +29669,18 @@
       "license": "own",
       "source": "Playwright live check (Q28) on clean build, 2026-12-17",
       "note": "Q28 screen: main menu live"
+    },
+    {
+      "path": "docs/screenshots/q30/01-skirmish-select.png",
+      "license": "own",
+      "source": "Playwright visual sample (Q30) on clean build, 2026-12-17",
+      "note": "Q30 screen: skirmish select"
+    },
+    {
+      "path": "docs/screenshots/q30/02-skirmish-bracken-terrain.png",
+      "license": "own",
+      "source": "Playwright visual sample (Q30) on clean build, 2026-12-17",
+      "note": "Q30 screen: skirmish bracken terrain"
     }
   ],
   "townart/portrait-necromancer.png": {
