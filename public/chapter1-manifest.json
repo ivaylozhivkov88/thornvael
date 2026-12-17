@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 347792870,
+ "total": 362533043,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -10513,7 +10513,7 @@
   },
   {
    "path": "itemicons/alder-flatbow.png",
-   "size": 7040
+   "size": 5241
   },
   {
    "path": "itemicons/alder-gate-cleaver.png",
@@ -10521,7 +10521,7 @@
   },
   {
    "path": "itemicons/alder-limb-flatbow.png",
-   "size": 3102
+   "size": 5241
   },
   {
    "path": "itemicons/alder-plank-kite-shield.png",
@@ -10601,11 +10601,11 @@
   },
   {
    "path": "itemicons/ash-shortbow.png",
-   "size": 3224
+   "size": 5241
   },
   {
    "path": "itemicons/ash-spire-warbow.png",
-   "size": 3328
+   "size": 5597
   },
   {
    "path": "itemicons/ash-staff.png",
@@ -10776,8 +10776,32 @@
    "size": 4503
   },
   {
+   "path": "itemicons/boots-brigandine.png",
+   "size": 63351
+  },
+  {
+   "path": "itemicons/boots-fur.png",
+   "size": 74392
+  },
+  {
+   "path": "itemicons/boots-leather.png",
+   "size": 54618
+  },
+  {
+   "path": "itemicons/boots-metal.png",
+   "size": 61550
+  },
+  {
    "path": "itemicons/boots-of-the-shadow-dancer.png",
    "size": 26729
+  },
+  {
+   "path": "itemicons/boots-plate-gold.png",
+   "size": 92359
+  },
+  {
+   "path": "itemicons/boots-ranger.png",
+   "size": 63657
   },
   {
    "path": "itemicons/border-assessors-oak.png",
@@ -10786,6 +10810,30 @@
   {
    "path": "itemicons/border-picket-broadsword.png",
    "size": 10024
+  },
+  {
+   "path": "itemicons/bow-bone-necro.png",
+   "size": 5045
+  },
+  {
+   "path": "itemicons/bow-composite-recurved.png",
+   "size": 5301
+  },
+  {
+   "path": "itemicons/bow-elven-ranger.png",
+   "size": 5099
+  },
+  {
+   "path": "itemicons/bow-long-yew.png",
+   "size": 4529
+  },
+  {
+   "path": "itemicons/bow-short-hunting.png",
+   "size": 5241
+  },
+  {
+   "path": "itemicons/bow-steel-war.png",
+   "size": 5597
   },
   {
    "path": "itemicons/bowyers-horn-bracer.png",
@@ -10817,7 +10865,7 @@
   },
   {
    "path": "itemicons/bridge-watch-latchet.png",
-   "size": 1161
+   "size": 7053
   },
   {
    "path": "itemicons/brimstone-chapel-de-fer.png",
@@ -10957,7 +11005,7 @@
   },
   {
    "path": "itemicons/cliff-gale-selfbow.png",
-   "size": 3375
+   "size": 5099
   },
   {
    "path": "itemicons/cliff-grip-greaves.png",
@@ -10985,7 +11033,7 @@
   },
   {
    "path": "itemicons/composite-war-bow.png",
-   "size": 3337
+   "size": 5099
   },
   {
    "path": "itemicons/conclave-grounding-hat.png",
@@ -11041,11 +11089,27 @@
   },
   {
    "path": "itemicons/cranequin-sea-arbalest.png",
-   "size": 1268
+   "size": 7593
   },
   {
    "path": "itemicons/crescent-broadaxe.png",
    "size": 4385
+  },
+  {
+   "path": "itemicons/crossbow-dark-rune.png",
+   "size": 6975
+  },
+  {
+   "path": "itemicons/crossbow-heavy-arbalest.png",
+   "size": 7593
+  },
+  {
+   "path": "itemicons/crossbow-light-wood.png",
+   "size": 7053
+  },
+  {
+   "path": "itemicons/crossbow-repeater.png",
+   "size": 7583
   },
   {
    "path": "itemicons/crown-ember-coronet.png",
@@ -11070,6 +11134,10 @@
   {
    "path": "itemicons/cured-fen-hide-bundle.png",
    "size": 2206
+  },
+  {
+   "path": "itemicons/customs-tower-steel-arbalest.png",
+   "size": 7593
   },
   {
    "path": "itemicons/customs-wardens-seal.png",
@@ -11197,7 +11265,7 @@
   },
   {
    "path": "itemicons/fen-reed-longbow.png",
-   "size": 2995
+   "size": 4529
   },
   {
    "path": "itemicons/fen-scale-hauberk.png",
@@ -11465,7 +11533,7 @@
   },
   {
    "path": "itemicons/heavy-arbalest.png",
-   "size": 3925
+   "size": 7593
   },
   {
    "path": "itemicons/heavy-morningstar.png",
@@ -11601,7 +11669,7 @@
   },
   {
    "path": "itemicons/latched-poacher-prod.png",
-   "size": 4129
+   "size": 7053
   },
   {
    "path": "itemicons/leaden-parish-amulet.png",
@@ -11949,7 +12017,7 @@
   },
   {
    "path": "itemicons/recurve-bow.png",
-   "size": 3403
+   "size": 5301
   },
   {
    "path": "itemicons/redmarsh-lamellar-coat.png",
@@ -12020,6 +12088,38 @@
    "size": 1527
   },
   {
+   "path": "itemicons/robe-air-archmage.png",
+   "size": 221641
+  },
+  {
+   "path": "itemicons/robe-apprentice.png",
+   "size": 184841
+  },
+  {
+   "path": "itemicons/robe-astral-master.png",
+   "size": 211477
+  },
+  {
+   "path": "itemicons/robe-earth-druid.png",
+   "size": 207386
+  },
+  {
+   "path": "itemicons/robe-fire-mage.png",
+   "size": 205041
+  },
+  {
+   "path": "itemicons/robe-necro-acolyte.png",
+   "size": 184323
+  },
+  {
+   "path": "itemicons/robe-necro-lord.png",
+   "size": 212056
+  },
+  {
+   "path": "itemicons/robe-water-mage.png",
+   "size": 194987
+  },
+  {
    "path": "itemicons/rune-staff.png",
    "size": 3471
   },
@@ -12041,11 +12141,11 @@
   },
   {
    "path": "itemicons/salt-backed-horn-bow.png",
-   "size": 3579
+   "size": 5301
   },
   {
    "path": "itemicons/salt-bed-gastraphetes.png",
-   "size": 1332
+   "size": 7583
   },
   {
    "path": "itemicons/salt-caravan-bandolier.png",
@@ -12453,7 +12553,47 @@
   },
   {
    "path": "itemicons/shark-skin-composite-bow.png",
-   "size": 13242
+   "size": 5099
+  },
+  {
+   "path": "itemicons/shield-bone-necro.png",
+   "size": 109420
+  },
+  {
+   "path": "itemicons/shield-buckler-iron.png",
+   "size": 64029
+  },
+  {
+   "path": "itemicons/shield-heater-knight.png",
+   "size": 110345
+  },
+  {
+   "path": "itemicons/shield-kite-guard.png",
+   "size": 107909
+  },
+  {
+   "path": "itemicons/shield-round-bronze.png",
+   "size": 95809
+  },
+  {
+   "path": "itemicons/shield-round-wood.png",
+   "size": 74706
+  },
+  {
+   "path": "itemicons/shield-spiked-barbarian.png",
+   "size": 96116
+  },
+  {
+   "path": "itemicons/shield-tower-pavise.png",
+   "size": 139205
+  },
+  {
+   "path": "itemicons/shoes-mage.png",
+   "size": 27912
+  },
+  {
+   "path": "itemicons/shoes-peasant.png",
+   "size": 41565
   },
   {
    "path": "itemicons/shroud-of-the-glacial-hermit.png",
@@ -12505,7 +12645,7 @@
   },
   {
    "path": "itemicons/slag-spring-repeater.png",
-   "size": 1331
+   "size": 7583
   },
   {
    "path": "itemicons/slippers-of-the-spring-rain.png",
@@ -12781,7 +12921,7 @@
   },
   {
    "path": "itemicons/toll-post-ash-shortbow.png",
-   "size": 14806
+   "size": 5241
   },
   {
    "path": "itemicons/toll-tower-prod.png",
@@ -13265,7 +13405,7 @@
   },
   {
    "path": "itemicons/waxed-fen-yew-bow.png",
-   "size": 7300
+   "size": 5301
   },
   {
    "path": "itemicons/waxed-oilcloth-mantle.png",
@@ -13297,7 +13437,7 @@
   },
   {
    "path": "itemicons/windpiercer-greatbow.png",
-   "size": 4198
+   "size": 5597
   },
   {
    "path": "itemicons/windrunner-striders.png",
@@ -14258,6 +14398,598 @@
   {
    "path": "townart/campfire-bg.webp",
    "size": 221590
+  },
+  {
+   "path": "townart/doll-anchored/f/_left_arm_eraser.png",
+   "size": 2720
+  },
+  {
+   "path": "townart/doll-anchored/f/_right_arm_eraser.png",
+   "size": 2674
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--barbarian-harness.png",
+   "size": 92116
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--druid-wild.png",
+   "size": 86788
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial.png",
+   "size": 194844
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy.png",
+   "size": 183582
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate.png",
+   "size": 202450
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate.png",
+   "size": 186319
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-brigandine.png",
+   "size": 75936
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-fur.png",
+   "size": 86678
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-leather.png",
+   "size": 66316
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-metal.png",
+   "size": 73978
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-plate-gold.png",
+   "size": 105447
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-ranger.png",
+   "size": 75322
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-bone-necro--arm.png",
+   "size": 5594
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-bone-necro--front.png",
+   "size": 57974
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-bone-necro.png",
+   "size": 59207
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-composite-recurved--arm.png",
+   "size": 8803
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-composite-recurved--front.png",
+   "size": 49725
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-composite-recurved.png",
+   "size": 52937
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-elven-ranger--arm.png",
+   "size": 5667
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-elven-ranger--front.png",
+   "size": 49129
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-elven-ranger.png",
+   "size": 50720
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-long-yew--arm.png",
+   "size": 8809
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-long-yew--front.png",
+   "size": 51076
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-long-yew.png",
+   "size": 54250
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-short-hunting--arm.png",
+   "size": 8971
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-short-hunting--front.png",
+   "size": 42918
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-short-hunting.png",
+   "size": 46372
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-steel-war--arm.png",
+   "size": 5570
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-steel-war--front.png",
+   "size": 55516
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-steel-war.png",
+   "size": 57001
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-dark-rune--arm.png",
+   "size": 4730
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-dark-rune--front.png",
+   "size": 43400
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-dark-rune.png",
+   "size": 44897
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--arm.png",
+   "size": 4698
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--front.png",
+   "size": 47068
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-heavy-arbalest.png",
+   "size": 48628
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-light-wood--arm.png",
+   "size": 4677
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-light-wood--front.png",
+   "size": 39342
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-light-wood.png",
+   "size": 40839
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-repeater--arm.png",
+   "size": 4775
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-repeater--front.png",
+   "size": 46035
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-repeater.png",
+   "size": 47547
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-air-archmage.png",
+   "size": 240896
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-apprentice.png",
+   "size": 201657
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-astral-master.png",
+   "size": 229669
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-earth-druid.png",
+   "size": 224106
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-fire-mage.png",
+   "size": 221783
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-necro-acolyte.png",
+   "size": 201296
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-necro-lord.png",
+   "size": 228632
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-water-mage.png",
+   "size": 211831
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-bone-necro.png",
+   "size": 122014
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-buckler-iron.png",
+   "size": 74311
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-heater-knight.png",
+   "size": 121324
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-kite-guard.png",
+   "size": 122837
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-round-bronze.png",
+   "size": 107161
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-round-wood.png",
+   "size": 86161
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-spiked-barbarian.png",
+   "size": 107860
+  },
+  {
+   "path": "townart/doll-anchored/f/shield-tower-pavise.png",
+   "size": 155431
+  },
+  {
+   "path": "townart/doll-anchored/f/shoes-mage.png",
+   "size": 34408
+  },
+  {
+   "path": "townart/doll-anchored/f/shoes-peasant.png",
+   "size": 50714
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-banner.png",
+   "size": 53811
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-heavy.png",
+   "size": 54476
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-magic.png",
+   "size": 54999
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-plain.png",
+   "size": 43191
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-book.png",
+   "size": 70892
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-crystal.png",
+   "size": 54985
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-dark.png",
+   "size": 50947
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-lantern.png",
+   "size": 66239
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-crystal.png",
+   "size": 24362
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-lantern.png",
+   "size": 25984
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-rune.png",
+   "size": 23941
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-wood.png",
+   "size": 23660
+  },
+  {
+   "path": "townart/doll-anchored/m/_left_arm_eraser.png",
+   "size": 2678
+  },
+  {
+   "path": "townart/doll-anchored/m/_right_arm_eraser.png",
+   "size": 2952
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--barbarian-harness.png",
+   "size": 92116
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--druid-wild.png",
+   "size": 86788
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial.png",
+   "size": 194844
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy.png",
+   "size": 183582
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate.png",
+   "size": 202450
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate.png",
+   "size": 186319
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-brigandine.png",
+   "size": 73811
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-fur.png",
+   "size": 82131
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-leather.png",
+   "size": 67953
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-metal.png",
+   "size": 73402
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-plate-gold.png",
+   "size": 105495
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-ranger.png",
+   "size": 73584
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-bone-necro--arm.png",
+   "size": 8901
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-bone-necro--front.png",
+   "size": 60592
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-bone-necro.png",
+   "size": 64433
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-composite-recurved--arm.png",
+   "size": 9409
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-composite-recurved--front.png",
+   "size": 50517
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-composite-recurved.png",
+   "size": 54146
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-elven-ranger--arm.png",
+   "size": 8996
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-elven-ranger--front.png",
+   "size": 57973
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-elven-ranger.png",
+   "size": 61412
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-long-yew--arm.png",
+   "size": 9558
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-long-yew--front.png",
+   "size": 50939
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-long-yew.png",
+   "size": 54761
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-short-hunting--arm.png",
+   "size": 9681
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-short-hunting--front.png",
+   "size": 42997
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-short-hunting.png",
+   "size": 47101
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-steel-war--arm.png",
+   "size": 9072
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-steel-war--front.png",
+   "size": 63585
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-steel-war.png",
+   "size": 67529
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-dark-rune--arm.png",
+   "size": 5212
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-dark-rune--front.png",
+   "size": 42596
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-dark-rune.png",
+   "size": 44424
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--arm.png",
+   "size": 5608
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--front.png",
+   "size": 53385
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-heavy-arbalest.png",
+   "size": 55268
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-light-wood--arm.png",
+   "size": 5216
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-light-wood--front.png",
+   "size": 39205
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-light-wood.png",
+   "size": 41090
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-repeater--arm.png",
+   "size": 5174
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-repeater--front.png",
+   "size": 45278
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-repeater.png",
+   "size": 47111
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-air-archmage.png",
+   "size": 247777
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-apprentice.png",
+   "size": 194501
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-astral-master.png",
+   "size": 234378
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-earth-druid.png",
+   "size": 230590
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-fire-mage.png",
+   "size": 231177
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-necro-acolyte.png",
+   "size": 212592
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-necro-lord.png",
+   "size": 237162
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-water-mage.png",
+   "size": 219046
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-bone-necro.png",
+   "size": 123692
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-buckler-iron.png",
+   "size": 113238
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-heater-knight.png",
+   "size": 119669
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-kite-guard.png",
+   "size": 136244
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-round-bronze.png",
+   "size": 131581
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-round-wood.png",
+   "size": 122987
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-spiked-barbarian.png",
+   "size": 109394
+  },
+  {
+   "path": "townart/doll-anchored/m/shield-tower-pavise.png",
+   "size": 167399
+  },
+  {
+   "path": "townart/doll-anchored/m/shoes-mage.png",
+   "size": 35055
+  },
+  {
+   "path": "townart/doll-anchored/m/shoes-peasant.png",
+   "size": 47187
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-banner.png",
+   "size": 50322
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-heavy.png",
+   "size": 51416
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-magic.png",
+   "size": 50798
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-plain.png",
+   "size": 41996
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-book.png",
+   "size": 54045
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-crystal.png",
+   "size": 46033
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-dark.png",
+   "size": 45139
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-lantern.png",
+   "size": 50340
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-crystal.png",
+   "size": 33791
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-lantern.png",
+   "size": 34917
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-rune.png",
+   "size": 26630
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-wood.png",
+   "size": 27606
   },
   {
    "path": "townart/doll-new/armor--barbarian-harness.png",

@@ -25,10 +25,12 @@ export const ALPHA = 40; // alpha at or above this counts as painted
 
 const cache = new Map();
 
-/** Decode a layer PNG once; returns its RGBA bytes, size and alpha bounding box. */
-export async function readArt(file) {
-  if (cache.has(file)) return cache.get(file);
-  const { data, info } = await sharp(join(DOLL_DIR, file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+/** Decode a layer PNG once; returns its RGBA bytes, size and alpha bounding box.
+ *  `dir` is the folder under public/townart (default: the legacy `doll` folder). */
+export async function readArt(file, dir = 'doll') {
+  const rel = `${dir}/${file}`;
+  if (cache.has(rel)) return cache.get(rel);
+  const { data, info } = await sharp(join('public/townart', dir, file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const alpha = new Uint8Array(info.width * info.height);
   let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
   for (let p = 0, i = 3; p < alpha.length; p++, i += 4) {
@@ -69,7 +71,7 @@ export async function readArt(file) {
     if (b0 >= 0) { outline.push({ x, y: b0 }, { x, y: b1 }); }
   }
   art.outline = outline;
-  cache.set(file, art);
+  cache.set(rel, art);
   return art;
 }
 

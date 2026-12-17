@@ -170,7 +170,11 @@ const SHIELD_KINDS: Array<[string, RegExp]> = [
   ['buckler', /buckler/],
   ['kite', /kite/],
   ['targe', /targe/],
-  ['tower', /tower|pavise/],
+  ['tower', /tower|pavise|bulwark/],
+  ['heater', /heater|knight/],
+  ['round', /round|iron shield|aegis|galley/],
+  ['spiked', /spiked|barbarian/],
+  ['bone', /bone|necro/],
 ];
 
 const OFFHAND_KINDS: Array<[string, RegExp]> = [

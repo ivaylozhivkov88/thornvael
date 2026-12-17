@@ -289,6 +289,14 @@ function checkLayer(body, figure, key, layer, canvas, a, mask) {
   const inCanvas = box.x0 >= -0.5 && box.y0 >= -0.5 && box.x1 <= canvas.w + 0.5 && box.y1 <= canvas.h + 0.5;
   if (!inCanvas) add(6, `content leaves the canvas (${[box.x0, box.y0, box.x1, box.y1].map(Math.round).join(',')})`);
 
+  // Full-canvas anchored layers (Dual-Z batch art: bows, shields, robes, boots, spears,
+  // wands/staves) are drawn at their authored 597x800 canvas position, not on a pivot box.
+  // Their anatomy is verified by the Python Dual-Z X-ray QA (tools/paperdoll_fit_engine.py);
+  // here they keep the slot/order checks (rule 9) and the canvas bound (rule 6).
+  if (layer.x === 0 && layer.y === 0 && layer.w === 100 && layer.h === 100) {
+    return { body, figure, key, slot, box: Object.fromEntries(Object.entries(box).map(([k, v]) => [k, Math.round(v)])), fails };
+  }
+
   const head = headRect(p.head);
   const { f, pts } = paintedPoints(a, layer, canvas);
   const facePts = pts.filter((q) => q.y >= head.y0 && q.y <= head.y1 && q.x >= head.x0 && q.x <= head.x1);
@@ -391,7 +399,7 @@ for (const [figure, body] of FIGURES) {
       exempt.push({ figure, key, reason: 'legacy base-set art (hand-authored for its body, kept at its original box)' });
       continue;
     }
-    const a = await readArt(layer.file);
+    const a = await readArt(layer.file, layer.dir ?? 'doll');
     const p = anchors[body];
     results.push(checkLayer(body, figure, key, layer, p.canvas, a, await baseMask(p)));
   }

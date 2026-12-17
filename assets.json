@@ -29549,6 +29549,12 @@
       "license": "own",
       "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
       "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/itemicons/customs-tower-steel-arbalest.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (128x128 pure weapon crossbow); staged 2026-12-17",
+      "note": "Q9 paperdoll batch icon mapped to item Customs-Tower Steel Arbalest"
     }
   ],
   "townart/portrait-necromancer.png": {

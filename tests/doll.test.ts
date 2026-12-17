@@ -5,7 +5,7 @@ import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER
 describe('painted figure looks', () => {
   it('picks a weapon layer by item family for warriors', () => {
     const set = dollSet(0, false)!;
-    expect(lookFor(set, 0, 1, 'Recurve Bow')).toBe('weapon-bow');
+    expect(lookFor(set, 0, 1, 'Recurve Bow')).toBe('weapon:Recurve Bow');
     expect(lookFor(set, 0, 1, 'Woodcutter Handaxe')).toBe('weapon-axe');
     expect(lookFor(set, 0, 1, 'Heavy Morningstar')).toBe('weapon-mace');
     expect(lookFor(set, 0, 1, 'Duelist Poignard')).toBe('weapon-dagger');
@@ -13,7 +13,7 @@ describe('painted figure looks', () => {
   });
 
   it('keeps the staff for mages', () => {
-    expect(lookFor(dollSet(1, true)!, 0, 1, 'Amber Focus Wand')).toBe('weapon');
+    expect(lookFor(dollSet(1, true)!, 0, 1, 'Amber Focus Wand')).toBe('weapon:Amber Focus Wand');
     expect(weaponKind('Oak Staff')).toBeNull();
   });
 
@@ -32,6 +32,8 @@ describe('painted figure looks', () => {
     expect(lookFor(warM, 1, 4, 'Cinder-Crown Bulwark')).toBe('shield:Cinder-Crown Bulwark');
     expect(lookFor(warM, 0, 4, "Tollkeeper's Receipt")).toBe("weapon:Tollkeeper's Receipt");
     expect(lookFor(warM, 1, 2, 'Steel Kite Shield')).toBe('shield-kite');
+    expect(lookFor(warM, 1, 2, 'Knight Shield')).toBe('shield-heater');
+    expect(lookFor(warM, 1, 2, 'Iron Shield')).toBe('shield-round');
     expect(lookFor(mageF, 1, 4, "Tide-Scryer's Sphere")).toBe("offhand-mage:Tide-Scryer's Sphere");
     expect(lookFor(mageF, 1, 2, 'Astral Sphere')).toBe('offhand-mage-orb');
   });
@@ -190,6 +192,34 @@ describe('layer order', () => {
         expect([set.base, gripAt > weaponAt]).toEqual([set.base, true]);
         expect([set.base, freeAt < weaponAt]).toEqual([set.base, true]);
       }
+    } finally {
+      (globalThis as unknown as { document: unknown }).document = prevDoc;
+    }
+  });
+
+  it('draws a Dual-Z bow as eraser, arm, then front around the armor', () => {
+    const prevDoc = globalThis.document;
+    const made: Array<{ className: string; src: string; style: { cssText: string }; dataset: Record<string, string> }> = [];
+    const makeEl = () => {
+      const el = { className: '', src: '', alt: '', style: { cssText: '' }, dataset: {} as Record<string, string>, children: [] as unknown[], append() {}, querySelectorAll: () => [] };
+      made.push(el);
+      return el;
+    };
+    (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
+    try {
+      const set = dollSet(0, false)!;
+      buildDoll(set, ['weapon:Recurve Bow', 'armor:Plate Armor'], '/');
+      const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
+      const eraserAt = order.findIndex((s) => s.includes('doll-anchored/m/_left_arm_eraser.png'));
+      const armAt = order.findIndex((s) => s.includes('bow-composite-recurved--arm.png'));
+      const armorAt = order.findIndex((s) => s.includes('doll-anchored/m/armor--test-plate.png'));
+      const frontAt = order.findIndex((s) => s.includes('bow-composite-recurved--front.png'));
+      expect(eraserAt).toBeGreaterThanOrEqual(0);
+      expect(armAt).toBeGreaterThan(eraserAt);
+      expect(armorAt).toBeGreaterThan(armAt);
+      expect(frontAt).toBeGreaterThan(armorAt);
+      const eraser = made.find((el) => el.src.includes('_left_arm_eraser.png'))!;
+      expect(eraser.style.cssText).toContain('inset:0;width:100%;height:100%');
     } finally {
       (globalThis as unknown as { document: unknown }).document = prevDoc;
     }
