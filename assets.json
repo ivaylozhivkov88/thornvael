@@ -29857,6 +29857,12 @@
       "note": "Q73 screenshot: 02-journal-opens-on-button"
     },
     {
+      "path": "docs/screenshots/q99-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q99.1) on clean build, 2026-12-17",
+      "note": "Q99.1: new hero moved immediately after creation (fresh-storage run, post-move frame)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
