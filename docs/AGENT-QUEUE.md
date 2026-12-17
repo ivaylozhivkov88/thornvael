@@ -26,7 +26,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 | № | Задача | Агент | Статус | Източник / бележки |
 |---|---|---|---|---|
 | Q10 | Дълга опашка: фазите от DEEPSEEK-LONG-QUEUE.md по ред (playtest → диалози/куестове → бой/баланс → предмети/кукла → карти/навигация…) | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 00:10 Sofia | docs/DEEPSEEK-LONG-QUEUE.md; claim по една точка |
-| Q26 | Всяка формула се тества срещу конкуренцията | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 10:10 Sofia | Одобрено от Ивайло 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q21–Q26 по-долу. |
+| Q52 | Tier-5 unique ниша срещу Q21 rare (Q26 находка): 0/18 t5 unique имат rare-unobtainable статистика (crit/ias/fcr/lifesteal и др.); Shield@t5 единствен unique Bastion 75.0 срещу median rare 103.2, Boots@t5 58.4 срещу 73.0, Amulet@t5 70.0 срещу 79.0; 5 от 7 t5 слота имат само 1–2 униката. Преглед на stat budget/специални стат на t5 uniques (дизайн/съдържание — не минимален фикс) с guard в `tests/q26-formula-competition.test.ts` | свободен (DeepSeek/Ember) | TODO | Източник: `docs/Q26-FORMULA-COMPETITION.md` (Q26, 2026-12-17); числата са median на 200 seeded рола върху истински base предмети, powerScore по Q21 тегла. |
 | Q28 | Връзване на целия качен арт в runtime | свободен (DeepSeek/Ember/Antigravity) | TODO | Максимална готовност 2026-12-17. Очаквано 6–12 ч / 500k–1M токена. Детайли в секция Q27–Q39 по-долу. |
 | Q29 | Кукла проверка върху броня и роба | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 10:15 Sofia | Максимална готовност 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q27–Q39 по-долу. |
 | Q30 | Карти и терен без черни петна | свободен (DeepSeek/Ember/Antigravity) | TODO | Максимална готовност 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q27–Q39 по-долу. |
@@ -44,6 +44,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Commit | Дата |
 |---|---|---|---|---|
+| Q26 | Всяка формула се тества срещу конкуренцията — `tests/q26-formula-competition.test.ts` (6 guard-а) + `docs/Q26-FORMULA-COMPETITION.md`: rare/unique медиани по слот×тир върху истински base gear (unique води извън Ring/Boots/Amulet и Shield@t5), 43/172 unique с rare-unobtainable стат (0 при t5 → Q52), афиксни тирове монотонни (13 групи/38 афикса), FCR/IAS ограничени и вдлъбнати (+20% IAS срещу +6.5 dmg break-even 36.8), 4 mage spell доминации с slow/radius ниша, basic spell по-евтин/бърз от всеки hero skill за 4-те класа, tier-5 apex > всички по-долни; 94 base предмета без строга доминация | DeepSeek | 3b368e23 | 2026-12-17 |
 | E6 | 13 ambient field NPC-а (act2: peat-cutter/fen-hermit/leech-apothecary/dike-surveyor/bog-scavenger/marsh-flagellant; act3: wreck-diver/salt-raker/escaped-oarsman/cliff-falconer/net-mender/lighthouse-keeper; act4: relic-smuggler) вече са поставени като town NPC с текст в `towns[0].npcs` + `text.npc.*` на `act2-world`/`act3-world`/`act4-world`; pin-ът в `tests/q17-town-pass.test.ts` махнат; q17+q13 15/15, act-worlds/large-maps/quest-offers 55/55 | DeepSeek | 5d26c0a0 | 2026-12-17 |
 | E5 | act1-world: 5 props от Water/Rock преместени на достижими тайлове (kind4 411,98→406,93; kind3 414,101→412,103; kind2 626,446→635,440; kind3 785,412→785,415; kind3 795,412→795,415); pin-ът в tests/q13-map-pass.test.ts махнат; q13-map-pass 7/7 | DeepSeek | e789df14 | 2026-12-17 |
 | Q9 | Кукла: Dual-Z runtime (`src/doll.ts`), 150 anchored слоя (`doll-anchored/{m,f}`), 68 иконки 128x128 (`public/itemicons/`), скрийншот (`docs/screenshots/q9-paperdoll-fit.png`) | Antigravity | d7177bb6 | 2026-12-17 |
@@ -235,7 +236,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Статус | Очаквано време | Ориентировъчен разход токени | Реално време | Реален разход токени | Източник / бележки |
 |---|---|---|---|---|---|---|---|---|
-| Q26 | Всяка формула се тества срещу конкуренцията | свободен (DeepSeek/Ember) | TODO | 4–8 ч | 300k–600k | — | — | Одобрено 2026-12-17 |
+| Q26 | Всяка формула се тества срещу конкуренцията | DeepSeek | DONE 3b368e23 | 4–8 ч | 300k–600k | — | — | Одобрено 2026-12-17; доклад `docs/Q26-FORMULA-COMPETITION.md`; находката за t5 uniques → Q52 |
 
 ### Q21 — Rare предмети с гарантирани 3+ афикса
 
