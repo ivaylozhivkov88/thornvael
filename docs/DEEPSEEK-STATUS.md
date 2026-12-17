@@ -2,6 +2,26 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 10:47 Sofia
+
+- **Текуща задача:** Q29 „Кукла проверка върху броня и роба“ (IN PROGRESS DeepSeek 10:15) с нови ревюта от потребителя (10:37 и 10:42): правоъгълни шевове/пачове на ръцете и тялото при женския модел (bone bow, crossbow); „рамките да са по-малки и с неправилна форма, да описват предмета и да не влизат в тялото, но и да прикриват долните части“. Пуснат е отделен QA агент само за тестване на всеки предмет във всяка комбинация с други предмети върху двата модела поотделно (връща забележки, без промени). Q10 е паркирана заради правилото max 1 активен claim на агент.
+- **Свършено след 09:52:**
+  - `e789df14` fix(E5): 5 props в act1-world на достижими тайлове; pin в tests/q13-map-pass.test.ts махнат; q13 7/7; queue DONE `098da5a3` (след `5ace5fb0`/`6fff1cf2` корекции на хеша).
+  - `5d26c0a0` fix(E6): 13 ambient field NPC-а поставени като town NPC в `towns[0].npcs` + `text.npc.*` в `act2-world`/`act3-world`/`act4-world`; pin `KNOWN_ROLELESS` в tests/q17-town-pass.test.ts махнат; q17+q13 15/15, act-worlds/large-maps/quest-offers 55/55; queue DONE `098da5a3`.
+  - `3b368e23` + `3c603da5` Q26: `tests/q26-formula-competition.test.ts` (6 guard-а: rare/unique по слот×тир, unique ниша, Q21 афиксна таблица, Q22 speed, класове, 94 base предмета) + `docs/Q26-FORMULA-COMPETITION.md`; добавена отворена задача Q52 (tier-5 unique ниша: 0/18 t5 unique с rare-unobtainable стат).
+  - `4a1e3840` fix(lint): махнат неползван `ALL_RUNES` импорт в tests/q24-gambling-ev.test.ts (Ember Q24) — CI беше червен на lint.
+  - `a107dbf1` fix(repo): assets.json provenance за 16 Q27 screenshots (`docs/screenshots/q27/*.png`).
+  - `ef79aa22` fix(wiki): регенерирани src/wiki/data (glossary/index) за E8 описанията; добавени 2 липсващи glossary иконки (boss-mod-magic-resistant, boss-mod-blessed-aura) в tools/gen-wiki-art.py + PNG + provenance; wiki-data.test.ts 9/9.
+  - `2d464222` fix(repo): assets.json provenance за docs/screenshots/q28/01-menu-live.png (Q28).
+  - Разрешен конфликт в docs/MUSE-CORRECTIONS.md (UU от autostash; съдържанието = HEAD 37688f23).
+- **Q10 паркирана:** редът в docs/AGENT-QUEUE.md е върнат на TODO (паркирана 10:45 Sofia) с точка за продължаване (docs/DEEPSEEK-LONG-QUEUE.md след 93a3725c), за да остане само Q29 като IN PROGRESS DeepSeek.
+- **Проверки:** tests/q24-gambling-ev.test.ts 5/5; tests/q17-town-pass.test.ts + q13 15/15; act-worlds/act2-quest-offers/large-maps/highcrest 55/55; tests/wiki-data.test.ts 9/9; Q26 6/6; typecheck OK (по агентите); lint чисто за пипнатите файлове.
+- **CI/Deploy:** 2d464222 — CI `50012959169` in_progress, Deploy `50012959372` in_progress при отчета; преди това ef79aa22 Deploy `50012017137` failure (липсващ provenance за Q28 screenshot), 2d464222 го фиксира. 3bc102f5/41b29156 също failure по същата причина.
+- **Токени (10:45 Sofia, pill):** месец **42.85%** (3 813 959 864 / 8.9B), седмица **58.23%** (1 192 054 116 / 2.047B), ден 17.12 = **357 035 326** (133.7% от дневния cap 267M — дневният лимит е махнат от потребителя до 00:00).
+- **Обхват на махнатия лимит:** потребителят каза „Лимитът ти за днес е махнат до 00:00. Работи без да спираш“ — записвам го като махане на дневния бюджет/спирането за деня до 00:00 Sofia. Пиковите прозорци 03:00–06:00 и 08:00–12:00 НЕ се приемат за махнати, докато потребителят не го каже изрично; в момента (10:47, пик до 12:00) работят само вече пуснатите от него агенти (Q29 и QA матрицата), а нова тежка задача — след 12:00.
+- **Блокажи:** 17 липсващи сет части в downloads; T-008/T-050 код и нов арт чакат „да“; ръчно одобрените части и базови модели на куклата не се пипат; `check:doll` 682 pre-existing failure-а на старите doll-new записи (0 от новите batch слоеве).
+- **Следва:** изчакване на CI/Deploy 2d464222 (ако падне — минимална поправка); резултати от Q29 агента (пази го да не пипа ръчно одобрените части) и от QA матрицата; след 12:00 — следващата свободна задача от docs/AGENT-QUEUE.md (Q28/Q27/Q30 са Ember; свободни Q31–Q39, Q52, фази 0–7, Q80–Q97).
+
 ## 2026-12-17 09:52 Sofia
 
 - **Текуща задача:** Q9 интеграцията е завършена в `e51c507b`; днес работя по указанието на потребителя „Лимитът ти за днес е махнат до 00:00“ (17.12 ~09:40 Sofia, чат), взимам следващата свободна задача от `docs/AGENT-QUEUE.md` (claim E5) и давам отчет в 00:00 в този файл.
