@@ -7879,3 +7879,512 @@ body.hud-compact #toast button {
     inset: 0;
   }
 }
+
+/* ==========================================================================
+   Q-UX: Diablo II-style full-screen split hero screens (desktop >= 901px)
+   Left half  = Character Stats (#char-sheet)
+   Right half = Equipment paperdoll + Pack grid (#sheet)
+   Both halves fill the full game viewport height and can be open together,
+   side by side, without covering each other.
+   ========================================================================== */
+@media (min-width: 901px) {
+  body #char-sheet.sheet {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 50vw;
+    max-width: 50vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-right: 2px solid #8a6b3a;
+    border-radius: 0;
+    background:
+      radial-gradient(ellipse at 28% 0%, rgba(76, 50, 25, 0.55) 0%, transparent 56%),
+      linear-gradient(160deg, #261a11 0%, #170f0a 55%, #0d0806 100%);
+    box-shadow:
+      inset 0 0 0 1px #2a1b0e,
+      inset 0 0 46px rgba(0, 0, 0, 0.72),
+      8px 0 28px rgba(0, 0, 0, 0.55);
+    z-index: 16;
+  }
+
+  body #sheet.sheet {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: auto;
+    width: 50vw;
+    max-width: 50vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-left: 2px solid #8a6b3a;
+    border-radius: 0;
+    background:
+      radial-gradient(ellipse at 72% 0%, rgba(78, 52, 26, 0.5) 0%, transparent 56%),
+      linear-gradient(200deg, #261a11 0%, #170f0a 55%, #0d0806 100%);
+    box-shadow:
+      inset 0 0 0 1px #2a1b0e,
+      inset 0 0 46px rgba(0, 0, 0, 0.72),
+      -8px 0 28px rgba(0, 0, 0, 0.55);
+    z-index: 16;
+    touch-action: auto;
+  }
+
+  body #char-sheet.sheet > .sheet-head,
+  body #sheet.sheet > .sheet-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 18px;
+    min-height: 56px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(72, 48, 25, 0.58), rgba(20, 13, 8, 0.28));
+    border-bottom: 1px solid #8a6b3a;
+    box-shadow: 0 1px 0 #2a1a0c, inset 0 -1px 0 rgba(255, 220, 150, 0.06);
+  }
+
+  body #char-sheet.sheet > .sheet-head .sheet-head-title-wrap {
+    gap: 2px;
+  }
+
+  body #char-sheet.sheet > .sheet-head .sheet-title,
+  body #sheet.sheet > .sheet-head .sheet-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 1.6vw, 27px);
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    color: #f0d79a;
+    text-shadow: 0 2px 3px #000, 0 0 14px rgba(212, 175, 55, 0.18);
+    margin: 0;
+  }
+
+  body #char-sheet.sheet > .sheet-head .hero-sub-meta {
+    font-size: clamp(11px, 0.95vw, 14px);
+    color: #c5b99f;
+  }
+
+  body #sheet.sheet > .sheet-head .hero-gold-badge {
+    font-size: clamp(12px, 1vw, 15px);
+    color: #ffd76a;
+  }
+
+  body #char-sheet.sheet > .sheet-head button,
+  body #sheet.sheet > .sheet-head button {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: clamp(12px, 0.95vw, 14px);
+    border-radius: 4px;
+  }
+
+  body #char-sheet.sheet > #char-sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 10px 18px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #8a6b3a #120c08;
+  }
+
+  body #sheet.sheet > #sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 8px 16px;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #8a6b3a #120c08;
+    touch-action: pan-y;
+  }
+
+  /* --- Left half: Character Stats, scaled to fill the large D2 panel --- */
+  body #char-sheet.sheet .hero-stats {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    gap: clamp(6px, 0.8dvh, 12px);
+  }
+
+  body #char-sheet.sheet .hero-level-wrap {
+    margin-block: 0;
+    padding: clamp(6px, 0.9dvh, 12px) clamp(10px, 1.2vw, 16px);
+    border-color: #63482a;
+    background: linear-gradient(180deg, rgba(30, 20, 12, 0.92), rgba(12, 8, 5, 0.9));
+  }
+
+  body #char-sheet.sheet .hero-level-title {
+    font-size: clamp(12px, 1vw, 17px);
+    margin-bottom: clamp(4px, 0.6dvh, 9px);
+    gap: 4px 10px;
+  }
+
+  body #char-sheet.sheet .hero-level-title .hl-badge {
+    padding: 2px 8px;
+    border-color: #8a6b3a;
+  }
+
+  body #char-sheet.sheet .hero-gold-progress-bar {
+    height: clamp(8px, 1.1dvh, 14px);
+    border-width: 1px;
+    border-color: #8a6b3a;
+  }
+
+  body #char-sheet.sheet .hero-resource-gauges {
+    gap: clamp(8px, 1.2vw, 16px);
+  }
+
+  body #char-sheet.sheet .resource-gauge {
+    height: clamp(36px, 5.1dvh, 64px);
+    border-width: 1px;
+  }
+
+  body #char-sheet.sheet .resource-info {
+    font-size: clamp(12px, 1vw, 16px);
+    padding: 0 clamp(8px, 1vw, 14px);
+    gap: 6px;
+  }
+
+  body #char-sheet.sheet .res-title {
+    font-size: inherit;
+  }
+
+  body #char-sheet.sheet .res-sub {
+    font-size: clamp(10px, 0.78vw, 12px);
+  }
+
+  body #char-sheet.sheet .hero-char-cols {
+    gap: clamp(14px, 1.8vw, 32px);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.28fr);
+  }
+
+  body #char-sheet.sheet .section-hdr {
+    font-size: clamp(12px, 0.95vw, 17px);
+    margin-bottom: clamp(4px, 0.65dvh, 10px);
+    padding-bottom: clamp(3px, 0.35dvh, 5px);
+    letter-spacing: 0.09em;
+    color: #e6c067;
+  }
+
+  body #char-sheet.sheet .hero-attr-list,
+  body #char-sheet.sheet .combat-stats-list {
+    gap: clamp(4px, 0.55dvh, 8px);
+  }
+
+  body #char-sheet.sheet .hero-attr-row,
+  body #char-sheet.sheet .combat-stat-row {
+    min-height: clamp(36px, 5.7dvh, 62px);
+    padding: clamp(4px, 0.6dvh, 10px) clamp(8px, 0.8vw, 12px);
+    gap: clamp(8px, 0.8vw, 12px);
+    border-color: #4f3922;
+    background: linear-gradient(90deg, rgba(24, 16, 10, 0.85), rgba(12, 8, 5, 0.72));
+  }
+
+  body #char-sheet.sheet .attr-crest,
+  body #char-sheet.sheet .combat-stat-row .cstat-icon {
+    width: clamp(26px, 2.2vw, 38px);
+    height: clamp(26px, 2.2vw, 38px);
+    font-size: clamp(15px, 1.3vw, 22px);
+  }
+
+  body #char-sheet.sheet .attr-name,
+  body #char-sheet.sheet .combat-stat-row .cstat-label {
+    font-size: clamp(12px, 0.95vw, 17px);
+  }
+
+  body #char-sheet.sheet .combat-stat-row .cstat-label {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  body #char-sheet.sheet .attr-val .attr-total,
+  body #char-sheet.sheet .combat-stat-row .cstat-val {
+    font-size: clamp(12px, 0.95vw, 17px);
+  }
+
+  body #char-sheet.sheet .attr-val .attr-bonus {
+    font-size: clamp(10px, 0.8vw, 13px);
+  }
+
+  body #char-sheet.sheet .combat-stat-row .cstat-sub {
+    font-size: clamp(10px, 0.78vw, 13px);
+  }
+
+  body #char-sheet.sheet .attr-plus-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  body #char-sheet.sheet .elemental-res-grid {
+    gap: clamp(5px, 0.7vw, 10px);
+  }
+
+  body #char-sheet.sheet .res-shield-badge {
+    padding: clamp(4px, 0.9dvh, 14px) 4px;
+    gap: 2px;
+  }
+
+  body #char-sheet.sheet .res-shield-badge .badge-icon {
+    font-size: clamp(15px, 1.5vw, 24px);
+  }
+
+  body #char-sheet.sheet .res-shield-badge .badge-name {
+    font-size: clamp(10px, 0.85vw, 14px);
+    margin: 2px 0;
+  }
+
+  body #char-sheet.sheet .res-shield-badge .badge-val {
+    font-size: clamp(13px, 1.1vw, 19px);
+  }
+
+  body #char-sheet.sheet .hero-skills-strip {
+    padding: clamp(4px, 0.6dvh, 8px) clamp(8px, 1vw, 14px);
+    gap: 6px 12px;
+    flex-wrap: wrap;
+  }
+
+  body #char-sheet.sheet .skill-tree-toggle-btn {
+    min-height: clamp(34px, 4dvh, 44px) !important;
+    padding: 4px 12px !important;
+  }
+
+  body #char-sheet.sheet .skill-strip-chip {
+    font-size: clamp(11px, 0.9vw, 15px);
+    gap: 6px;
+  }
+
+  body #char-sheet.sheet .skill-chip-icon {
+    font-size: clamp(13px, 1.1vw, 17px);
+  }
+
+  body #char-sheet.sheet .skill-tree-hdr {
+    font-size: clamp(11px, 0.9vw, 14px) !important;
+  }
+
+  body #char-sheet.sheet .skill-branch-title {
+    font-size: clamp(11px, 0.85vw, 13px) !important;
+    padding-bottom: 4px !important;
+  }
+
+  body #char-sheet.sheet .skill-node-btn {
+    min-height: 34px !important;
+    font-size: clamp(11px, 0.85vw, 13px) !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+  }
+
+  body #char-sheet.sheet .class-skill-tree-drawer {
+    padding: 10px !important;
+    margin-top: 8px !important;
+  }
+
+  /* --- Right half: Equipment paperdoll above, large 8x3 pack below --- */
+  body #sheet.sheet {
+    --eq-cell: clamp(50px, 7.8dvh, 94px);
+    --pack-cell: clamp(42px, min(calc((50vw - 150px) / 8), 11.5dvh), 104px);
+  }
+
+  body #sheet.sheet .hero-workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: clamp(6px, 0.9dvh, 12px);
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  body #sheet.sheet .hero-gear-panel {
+    width: 100%;
+    padding: clamp(6px, 0.9dvh, 10px) clamp(8px, 1vw, 14px);
+    border: 1px solid #8a6b3a;
+    background: radial-gradient(ellipse at 50% 15%, #2a1d13 0%, #150f0a 72%);
+    border-radius: 6px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.55);
+  }
+
+  body #sheet.sheet .hero-gear-panel h3 {
+    margin: 0 0 clamp(4px, 0.7dvh, 8px);
+    font-size: clamp(13px, 1vw, 16px);
+    letter-spacing: 0.12em;
+  }
+
+  body #sheet.sheet .hero-gear-board.with-doll {
+    width: 100%;
+    max-width: clamp(420px, 30vw, 600px);
+    margin-inline: auto;
+    grid-template-columns: var(--eq-cell) minmax(0, 1fr) var(--eq-cell);
+    grid-template-rows: repeat(5, var(--eq-cell));
+    gap: clamp(4px, 0.6dvh, 6px);
+    padding: 0;
+    justify-content: center;
+    align-content: start;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  body #sheet.sheet .hero-gear-board.with-doll .hero-gear-cell {
+    width: var(--eq-cell);
+    height: var(--eq-cell);
+  }
+
+  body #sheet.sheet .hero-gear-board .hero-gear-cell > button:first-child {
+    width: var(--eq-cell);
+    height: var(--eq-cell);
+    min-width: 0;
+    min-height: 0;
+    border-width: 2px;
+    border-radius: 5px;
+  }
+
+  body #sheet.sheet .hero-gear-board.with-doll .hero-figure.hero-doll {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    justify-self: center;
+    border: 1px solid #6b4c28;
+    border-radius: 6px;
+    background: radial-gradient(ellipse at 50% 35%, #2b1e14 0%, #140d08 75%, #090604 100%);
+  }
+
+  body #sheet.sheet .hero-doll .doll-stack {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+    margin: 0 auto;
+  }
+
+  body #sheet.sheet .hero-gear-board .hero-slot-watermark {
+    width: clamp(26px, 3.4dvh, 40px);
+    height: clamp(26px, 3.4dvh, 40px);
+  }
+
+  body #sheet.sheet .hero-gear-board .town-item-icon {
+    width: clamp(30px, 4.4dvh, 50px);
+    height: clamp(30px, 4.4dvh, 50px);
+  }
+
+  body #sheet.sheet .hero-pack-panel {
+    padding-bottom: clamp(6px, 0.9dvh, 10px);
+  }
+
+  body #sheet.sheet .hero-pack-panel .line {
+    font-size: clamp(12px, 0.95vw, 14px);
+    min-height: 26px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+
+  body #sheet.sheet .hero-pack-grid {
+    grid-template-columns: repeat(8, var(--pack-cell));
+    grid-template-rows: repeat(3, var(--pack-cell));
+    gap: clamp(4px, 0.6dvh, 6px);
+    padding: clamp(4px, 0.55dvh, 8px);
+    justify-content: center;
+    align-content: center;
+    width: fit-content;
+    margin-inline: auto;
+    border: 1px solid #5a4025;
+    border-radius: 5px;
+    background: radial-gradient(ellipse at 50% 50%, #201710 0%, #100b07 100%);
+  }
+
+  body #sheet.sheet .hero-pack-empty,
+  body #sheet.sheet .hero-pack-grid .hero-gear-cell,
+  body #sheet.sheet .hero-pack-grid .hero-gear-cell > button {
+    width: var(--pack-cell);
+    height: var(--pack-cell);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  body #sheet.sheet .hero-pack-grid .hero-pack-empty {
+    border-radius: 4px;
+  }
+
+  body #sheet.sheet .hero-pack-grid .town-item-icon {
+    width: clamp(30px, 4.4dvh, 50px);
+    height: clamp(30px, 4.4dvh, 50px);
+  }
+
+  body #sheet.sheet .hero-pack-grid .hero-slot-watermark {
+    width: clamp(26px, 3.4dvh, 40px);
+    height: clamp(26px, 3.4dvh, 40px);
+  }
+
+  body #sheet.sheet .slot-stack-count {
+    font-size: clamp(11px, 1vw, 14px);
+    bottom: 3px;
+    right: 5px;
+  }
+
+  body #sheet.sheet .hero-return {
+    margin-top: 5px;
+    min-height: 26px;
+    font-size: 11px;
+  }
+
+  body #sheet.sheet .hero-equipment-feedback {
+    min-height: 0;
+    margin: 3px 0 0;
+    font-size: clamp(11px, 0.9vw, 13px);
+    line-height: 1.2;
+  }
+
+  body #sheet.sheet .hero-compact-detail {
+    font-size: clamp(12px, 0.95vw, 14px);
+  }
+
+  /* With the left half covered, keep the tracker visible in the open right half if alone. */
+  body:has(#char-sheet:not([hidden])) :is(#objectives, .gothic-hud-tracker) {
+    left: calc(50vw + 12px);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  body #char-sheet.sheet .hero-char-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 901px) and (max-height: 750px) {
+  body #sheet.sheet {
+    --eq-cell: clamp(46px, 7.4dvh, 94px);
+  }
+}
+
+body #btn-alt {
+  z-index: 15;
+}
+

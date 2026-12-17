@@ -7,39 +7,48 @@
   display: none !important;
 }
 
-/* Dynamic Minimap framing: adaptive to map dimensions (64x48, 512x512, 640x480) without distortion */
+/* Diablo II-style automap overlay: a transparent, pointer-transparent sketch over the live game.
+   The canvas covers the viewport so the map surrounds the hero; there is no opaque black box.
+   z-index 14 sits just above the HUD (10) and top bar (6), below sheets (16) and tooltips (20). */
 #minimap {
   position: fixed;
-  z-index: 5;
-  right: calc(var(--edge, 8px) + env(safe-area-inset-right));
-  top: var(--hud-top, calc(56px + env(safe-area-inset-top)));
-  width: clamp(140px, 18vw, 200px);
+  z-index: 14;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
   max-width: none;
-  max-height: clamp(140px, 28vh, 200px);
+  max-height: none;
   aspect-ratio: auto;
-  border: 2px solid var(--bronze, #8a6b3a);
-  border-radius: 4px;
-  background: #000;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
-  image-rendering: pixelated;
-  touch-action: none;
-  cursor: crosshair;
-  transition: width 0.22s cubic-bezier(0.2, 0, 0.2, 1),
-              max-height 0.22s cubic-bezier(0.2, 0, 0.2, 1),
-              border-color 0.22s ease,
-              box-shadow 0.22s ease;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(8, 12, 18, 0.02) 0%,
+    rgba(8, 12, 18, 0.12) 58%,
+    rgba(8, 12, 18, 0.34) 100%
+  );
+  box-shadow: none;
+  image-rendering: auto;
+  pointer-events: none;
+  touch-action: auto;
+  cursor: default;
+  opacity: 0.97;
+  transition: opacity 0.22s ease, background 0.22s ease;
 }
 
 #minimap.large {
-  width: clamp(250px, 36vw, 380px);
-  max-height: clamp(250px, 48vh, 380px);
-  border-color: var(--gold, #ffd700);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.95), 0 0 16px rgba(212, 175, 55, 0.35);
+  opacity: 1;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(8, 12, 18, 0.02) 0%,
+    rgba(8, 12, 18, 0.08) 52%,
+    rgba(8, 12, 18, 0.28) 100%
+  );
 }
 
 .btn-minimap-toggle {
   position: fixed;
-  z-index: 6;
+  z-index: 15;
   right: calc(var(--edge, 8px) + env(safe-area-inset-right) + 4px);
   top: calc(var(--hud-top, calc(56px + env(safe-area-inset-top))) + 4px);
   width: 28px;

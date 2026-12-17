@@ -2427,7 +2427,7 @@ const squadBar = new SquadBar(document.body, {
   // A single tap on the hero's own portrait opens the paperdoll ("equip by portrait").
   onOpenHero: (id) => {
     if (outcome || id !== (sim.hero?.id ?? -1) || !alive(id)) return;
-    closeCompetingModals();
+    closeCompetingModals("hero");
     heroUi.open("pack");
     blip();
   },
@@ -4503,8 +4503,9 @@ function isAnyModalOpen(): boolean {
       ? (pauseMenu as unknown as { isOpen: () => boolean }).isOpen()
       : Boolean(pauseMenu.isOpen)
     : false;
+  // The hero sheets (Character Stats / Inventory & Equipment) are non-pausing overlays, like
+  // Diablo II's character screen: time, combat and movement keep running while they are open.
   return Boolean(
-    heroUi.isOpen ||
     townUi.open ||
     saveUi.open ||
     !$("book").hidden ||
@@ -4688,7 +4689,7 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
     scene,
     enemies,
     prompt: {
-      open: isAnyModalOpen(),
+      open: isAnyModalOpen() || heroUi.isOpen,
       ...(playtestPromptTitle() ? { title: playtestPromptTitle() } : {}),
     },
     ...(playtestTownIndex() >= 0 ? playtestTownOffers(hero) : {}),
@@ -7291,6 +7292,7 @@ if (telemetry.enabled) {
 {
   const barEl = document.querySelector<HTMLElement>(".bar");
   const miniEl = document.getElementById("minimap");
+  const miniBtnEl = document.getElementById("btn-minimap-toggle");
   const sync = (): void => {
     if (barEl) {
       const r = barEl.getBoundingClientRect();
@@ -7299,8 +7301,11 @@ if (telemetry.enabled) {
         `${Math.ceil(r.bottom) + 6}px`,
       );
     }
-    if (miniEl) {
-      const mr = miniEl.getBoundingClientRect();
+    // The minimap is now a full-viewport transparent automap overlay, so anchor the ALT
+    // button and compact quest tracker to the small zoom button instead of the canvas.
+    const anchor = miniBtnEl ?? miniEl;
+    if (anchor) {
+      const mr = anchor.getBoundingClientRect();
       if (mr.height > 0) {
         document.documentElement.style.setProperty(
           "--minimap-bottom",
@@ -7309,12 +7314,13 @@ if (telemetry.enabled) {
       }
     }
   };
-  if (barEl || miniEl) {
+  if (barEl || miniEl || miniBtnEl) {
     sync();
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(sync);
       if (barEl) ro.observe(barEl);
-      if (miniEl) ro.observe(miniEl);
+      if (miniBtnEl) ro.observe(miniBtnEl);
+      else if (miniEl) ro.observe(miniEl);
     }
     window.addEventListener("resize", sync);
   }

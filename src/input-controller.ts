@@ -347,7 +347,18 @@ export function createInputController(ctx: InputControllerContext): InputControl
     if (e.target instanceof Element && (e.target.closest('input, textarea, select') || (e.target instanceof HTMLElement && e.target.isContentEditable))) return;
     if (e.target instanceof HTMLButtonElement && e.key === ' ') return;
     const inSheet = e.target instanceof Element && e.target.closest('.sheet:not([hidden]), .spellbook-modal:not([hidden])') !== null;
-    if (inSheet && e.key !== 'Escape' && e.key !== 'Pause' && e.code !== 'Pause' && e.key.toLowerCase() !== 'i' && e.key.toLowerCase() !== 's' && e.key.toLowerCase() !== 'b') return;
+    if (inSheet && e.key !== 'Escape' && e.key !== 'Pause' && e.code !== 'Pause') {
+      // The hero sheets are non-pausing Diablo II-style overlays: keep their toggle keys live
+      // and let WASD movement keep working while a sheet button holds focus.
+      const lowerKey = e.key.toLowerCase();
+      const sheetMoveKey =
+        controlMode === 'wasd' &&
+        (e.code === 'KeyW' || e.code === 'KeyA' || e.code === 'KeyS' || e.code === 'KeyD' ||
+          e.code === 'ArrowUp' || e.code === 'ArrowLeft' || e.code === 'ArrowDown' || e.code === 'ArrowRight' ||
+          lowerKey === 'w' || lowerKey === 'a' || lowerKey === 's' || lowerKey === 'd' ||
+          lowerKey === 'arrowup' || lowerKey === 'arrowleft' || lowerKey === 'arrowdown' || lowerKey === 'arrowright');
+      if (!sheetMoveKey && lowerKey !== 'i' && lowerKey !== 's' && lowerKey !== 'b' && lowerKey !== 'c') return;
+    }
     if (ctx.isHeroCreating()) return;
     if (e.key === 'Tab') {
       e.preventDefault();

@@ -49,11 +49,17 @@ describe('UI & Visual Ergonomics: Holdings Modal, HUD Quest Tracker & Minimap', 
     });
   });
 
-  describe('3. Minimap Smooth Toggle & Readability', () => {
-    it('defines smooth CSS transitions for width, max-height and glow effects', () => {
-      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*transition:\s*width\s+0\.22s/);
-      expect(gothicHudCss).toMatch(/#minimap\.large\s*\{[^}]*width:\s*clamp\(250px/);
-      expect(gothicHudCss).toMatch(/#minimap\.large\s*\{[^}]*max-height:\s*clamp\(250px/);
+  describe('3. Minimap Transparent Diablo II Automap Overlay', () => {
+    it('renders as a transparent, pointer-pass-through full-viewport overlay above the HUD', () => {
+      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*position:\s*fixed;/);
+      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*z-index:\s*14;/);
+      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*inset:\s*0;/);
+      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*pointer-events:\s*none;/);
+      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*background:\s*radial-gradient/);
+      expect(gothicHudCss).not.toMatch(/#minimap\s*\{[^}]*background:\s*#000/);
+      expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*transition:\s*opacity\s+0\.22s/);
+      expect(gothicHudCss).toMatch(/#minimap\.large\s*\{[^}]*opacity:\s*1;/);
+      expect(styleCss).toMatch(/body\s+#btn-alt\s*\{\s*z-index:\s*15;/);
     });
 
     it('provides a dedicated toggle button with >= 44x44px touch target via pseudo element', () => {

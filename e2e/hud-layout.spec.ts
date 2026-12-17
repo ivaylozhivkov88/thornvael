@@ -3,8 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 async function checkHud(page: Page): Promise<void> {
   const issues = await page.evaluate(() => {
     const issues: string[] = [];
+    // #minimap is now a transparent full-viewport Diablo II-style automap overlay above the
+    // HUD (pointer-events: none), so it is verified separately instead of by box overlap.
     const selectors =
-      ".bar button, #minimap, #btn-alt, #objectives, .squad-bar button, #gothic-hud .belt-slot, #gothic-hud .skill-slot, #gothic-hud .utility-buttons button, #hint, #stats";
+      ".bar button, #btn-alt, #objectives, .squad-bar button, #gothic-hud .belt-slot, #gothic-hud .skill-slot, #gothic-hud .utility-buttons button, #hint, #stats";
     const elements = [
       ...document.querySelectorAll<HTMLElement>(selectors),
     ].filter((el) => {
@@ -93,6 +95,22 @@ for (const viewport of [
       await page.waitForFunction(() => window.__game);
       await expect(page.locator("#gothic-hud")).toBeVisible();
       await expect(page.locator("#minimap")).toBeVisible();
+      const automap = await page.locator("#minimap").evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const hudZ = Number(getComputedStyle(document.querySelector("#gothic-hud")!).zIndex) || 0;
+        return {
+          fullViewport: r.width >= innerWidth - 1 && r.height >= innerHeight - 1,
+          pointerEvents: cs.pointerEvents,
+          zIndex: Number(cs.zIndex) || 0,
+          hudZ,
+          opaqueBlack: cs.backgroundColor === "rgb(0, 0, 0)",
+        };
+      });
+      expect(automap.fullViewport).toBe(true);
+      expect(automap.pointerEvents).toBe("none");
+      expect(automap.zIndex).toBeGreaterThan(automap.hudZ);
+      expect(automap.opaqueBlack).toBe(false);
       await expect(page.locator(".squad-bar")).toBeVisible();
       await expect(page.locator("#stats")).not.toBeEmpty();
       // Select through the actual squad-bar hero button: its location must also be usable.
