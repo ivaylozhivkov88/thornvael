@@ -30091,6 +30091,12 @@
       "note": "Q131.6: equipped Two-Handed Claymore visible both in weapon slot and on the doll preview"
     },
     {
+      "path": "docs/screenshots/q132-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q105.1 town pass, reused for Q132.1) on clean build, 2026-12-17",
+      "note": "Q132.1: town scene entered from Start with HUD intact; progress persists across reloads in town"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
