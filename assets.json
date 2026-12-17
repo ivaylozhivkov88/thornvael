@@ -29899,6 +29899,12 @@
       "note": "Q99.7: phone landscape HUD with virtual joystick (touch movement partly shown; combat not demonstrated)"
     },
     {
+      "path": "docs/screenshots/q99-8.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q99.8) on clean build, 2026-12-17",
+      "note": "Q99.8: ford combat attempt frame (enemy contact earlier; tab wedged during walk this run)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
