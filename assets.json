@@ -30157,6 +30157,12 @@
       "note": "Q145.4: breakpoint goal shows remaining amount (next +4% (4 more))"
     },
     {
+      "path": "docs/screenshots/cb1-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB1) on clean build, 2026-12-17",
+      "note": "CB1: ford campaign spawn with intro toast still cycling; hero did not move under any input method this session"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
