@@ -30031,6 +30031,12 @@
       "note": "Q120.1: Missions panel has no seed/modifier selection (player-facing run modifiers are P2)"
     },
     {
+      "path": "docs/screenshots/q121-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q118.8, reused for Q121.1) on clean build, 2026-12-17",
+      "note": "Q121.1: Create-your-hero screen has Class/Sex/Difficulty only - no hardcore/solo mode toggle or explanation"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
