@@ -57,21 +57,25 @@
   },
   "byCategory": {
     "shield": [
-      "tvitem-alder-plank-kite-shield.png",
-      "tvitem-iron-wardens-tower.png",
+      "shield-round-bronze.png",
+      "shield-heater-knight.png",
+      "shield-kite-guard.png",
+      "shield-tower-pavise.png",
+      "shield-spiked-barbarian.png",
       "tvitem-slag-scarred-citadel-aegis.png"
     ],
     "shield-kite": [
-      "tvitem-alder-plank-kite-shield.png"
+      "shield-kite-guard.png"
     ],
     "shield-tower": [
-      "tvitem-iron-wardens-tower.png"
+      "shield-tower-pavise.png"
     ],
     "shield-heater": [
-      "tvitem-slag-scarred-citadel-aegis.png"
+      "shield-heater-knight.png"
     ],
     "shield-buckler": [
-      "tvitem-slag-scarred-citadel-aegis.png"
+      "shield-buckler-iron.png",
+      "shield-round-wood.png"
     ],
     "armor-light": [
       "tvitem-alder-vanguards-brigandine.png",
@@ -87,9 +91,12 @@
       "tvitem-soot-blackened-dread-helm.png"
     ],
     "boots": [
-      "tvitem-alder-vanguards-striders.png",
-      "tvitem-boots-of-the-mist-strider.png",
-      "tvitem-sedge-runner-deerhide-boots.png"
+      "boots-leather.png",
+      "boots-metal.png",
+      "boots-plate-gold.png",
+      "boots-brigandine.png",
+      "boots-fur.png",
+      "boots-ranger.png"
     ],
     "crown": [
       "tvitem-astral-sovereigns-diadem.png",
@@ -101,12 +108,14 @@
       "tvitem-heart-of-cinders.png"
     ],
     "robe": [
-      "tvitem-astral-sovereigns-robes.png",
-      "tvitem-boreal-frost-weavers-robe.png",
-      "tvitem-constellation-loomed-robe.png",
-      "tvitem-grounded-slate-wool-robe.png",
-      "tvitem-lime-dusted-burial-habit.png",
-      "tvitem-robe-of-the-blazing-core.png"
+      "robe-apprentice.png",
+      "robe-fire-mage.png",
+      "robe-astral-master.png",
+      "robe-water-mage.png",
+      "robe-air-archmage.png",
+      "robe-earth-druid.png",
+      "robe-necro-acolyte.png",
+      "robe-necro-lord.png"
     ],
     "staff": [
       "tvitem-astral-sovereigns-spire.png",
@@ -122,6 +131,11 @@
       "tvitem-boreal-frost-weavers-band.png"
     ],
     "hat": [
+      "thorn-thicket-cap.png",
+      "hedge-tutors-hat.png",
+      "conclave-grounding-hat.png",
+      "tallow-stained-felt-hat.png",
+      "oiled-otter-pelt-cap.png",
       "tvitem-copper-threaded-scholar-hat.png"
     ],
     "wand": [
@@ -137,12 +151,23 @@
     ],
     "hammer": [
       "tvitem-crown-forged-greatmaul.png",
-      "tvitem-slag-quenched-warhammer.png"
+      "tvitem-slag-quenched-warhammer.png",
+      "obsidian-greatmaul.png"
     ],
     "crossbow": [
+      "crossbow-light-wood.png",
+      "crossbow-heavy-arbalest.png",
+      "crossbow-repeater.png",
+      "crossbow-dark-rune.png",
       "tvitem-customs-tower-steel-arbalest.png"
     ],
     "bow": [
+      "bow-long-yew.png",
+      "bow-short-hunting.png",
+      "bow-composite-recurved.png",
+      "bow-elven-ranger.png",
+      "bow-steel-war.png",
+      "bow-bone-necro.png",
       "tvitem-waxed-fen-yew-bow.png"
     ],
     "hood": [
@@ -154,7 +179,9 @@
       "tvitem-redmarsh-reavers-cleaver.png"
     ],
     "mace": [
-      "tvitem-crown-forged-greatmaul.png",
+      "harbor-boom-morningstar.png",
+      "basalt-splitter-maul.png",
+      "obsidian-doom-maul.png",
       "tvitem-slag-quenched-warhammer.png"
     ],
     "dagger": [

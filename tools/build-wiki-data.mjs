@@ -60,6 +60,9 @@ const readJson = (rel, fallback = null) => {
 };
 const BAD_ICONS = new Set(readJson('src/data/bad-itemicons.json', []));
 const GENERATED_ITEM_ICONS = readJson('src/data/generated-item-icons.json', { byName: {}, byCategory: {} });
+const ICON_ALIASES = readJson('src/data/item-icon-aliases.json', { aliases: {}, nonGearFallback: 'sh-material' });
+const aliasFor = (name) => (name ? ICON_ALIASES.aliases?.[name] : undefined);
+const NON_GEAR_FALLBACK = `itemicons/${ICON_ALIASES.nonGearFallback ?? 'sh-material'}.png`;
 const has = (rel) => {
   const m = /^itemicons\/(.+)\.png$/.exec(rel);
   if (m && BAD_ICONS.has(m[1])) return false;
@@ -67,6 +70,9 @@ const has = (rel) => {
 };
 const sharedFor = (name) => {
   const l = String(name).toLowerCase();
+  // Q150 follow-up: potions, scrolls, tomes, gems and keys have no dedicated approved art yet;
+  // they use the same approved shared fallback as the live game (no code-drawn SVG, no amulet pool).
+  if (/\b(potion|draught|elixir|scroll|tome|vial|phial|flask)\b/.test(l)) return NON_GEAR_FALLBACK;
   const t = [
     [/crossbow|arbalest/, 'crossbow'], [/bow|bough|yew/, 'bow'], [/axe|cleaver|halberd|voulge/, 'axe'],
     [/hammer|maul/, 'hammer'], [/mace|club|bludgeon|truncheon|morning|flail|scepter/, 'mace'],
@@ -826,8 +832,8 @@ export function buildWikiData() {
       id,
       where,
       ...extraSlugs.filter(Boolean).map((s) => `itemicons/${s}.png`),
+      ...(aliasFor(name) ? [`itemicons/${aliasFor(name)}.png`] : []),
       `itemicons/${slug(name)}.png`,
-      ...(String(name).startsWith('Scroll of ') ? ['itemicons/scroll-of-marrow-dart.png'] : []),
       sharedFor(name),
     );
 
@@ -1224,6 +1230,8 @@ export function buildWikiData() {
         'infobox/icon',
         `itemicons/${id}.png`,
         `itemicons/${slug(u.name)}.png`,
+        ...(aliasFor(u.name) ? [`itemicons/${aliasFor(u.name)}.png`] : []),
+        ...(u.base && aliasFor(u.base) ? [`itemicons/${aliasFor(u.base)}.png`] : []),
         ...(u.base ? [`itemicons/${slug(u.base)}.png`] : []),
         sharedFor(u.name),
       ),
@@ -1267,6 +1275,7 @@ export function buildWikiData() {
         'set',
         s.id,
         'infobox/icon',
+        ...s.pieces.flatMap((p) => [aliasFor(p.name), aliasFor(p.base)].filter(Boolean).map((a) => `itemicons/${a}.png`)),
         ...s.pieces.map((p) => `itemicons/${slug(p.name)}.png`),
         ...s.pieces.map((p) => `itemicons/${slug(p.base)}.png`),
         ...s.pieces.map((p) => sharedFor(p.name)),
@@ -1335,6 +1344,7 @@ export function buildWikiData() {
         id,
         'infobox/icon',
         ...s.pieces.map((p) => `itemicons/${slug(p.name)}.png`),
+        ...s.pieces.flatMap((p) => [aliasFor(p.name), aliasFor(p.base)].filter(Boolean).map((a) => `itemicons/${a}.png`)),
         SIM_SET_ICON[s.id] ? `itemicons/${SIM_SET_ICON[s.id]}.png` : null,
         ...s.pieces.map((p) => `itemicons/${(SET_SLOT_FALLBACK[SLOT_NAME[p.slot]] ?? 'iron-sword')}.png`),
         ...s.pieces.map((p) => sharedFor(p.name)),

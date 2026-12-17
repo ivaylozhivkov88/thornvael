@@ -1,5 +1,5 @@
 import { CLS_MAGE, Ik, ITEMS, getItemDef, ItemDef, Slot } from './sim/items';
-import { hasOwnItemIcon, iconForItemDef } from './codex';
+import { hasOwnItemIcon, iconForItemDef, NON_GEAR_ICON_FALLBACK } from './codex';
 import badItemIcons from './data/bad-itemicons.json';
 
 const BAD_ICONS = new Set<string>(badItemIcons);
@@ -326,16 +326,13 @@ function fallbackBaseItemSlug(def: ItemDef): string | null {
 }
 
 /**
- * Painted 64x64 item icon (`public/itemicons/<slug>.png`) with transparent automatic fallback
- * to the matched base item PNG (for affixed dynamic gear) or the vector `itemIcon()` SVG.
+ * Painted item icon (`public/itemicons/<slug>.png`) for every item, gear and non-gear alike, with
+ * automatic fallback to the matched base item PNG (affixed dynamic gear) or the approved shared
+ * raster fallback. Q150 follow-up: no code-drawn SVG is ever rendered for a visible item icon.
  */
 export function itemIconEl(itemOrId: number | ItemDef): HTMLElement | SVGSVGElement {
   const def = typeof itemOrId === 'number' ? getItemDef(itemOrId) : itemOrId;
-  // Q150: potions, scrolls, tomes, gems and keys draw the approved code-drawn SVG; the raster
-  // fallback pools only contain gear art and would show an amulet for a potion.
-  if (!def || def.kind !== Ik.Gear) return itemIcon(itemOrId);
-  const slug = itemIconSlug(itemOrId);
-  if (!slug) return itemIcon(itemOrId);
+  if (!def) return itemIcon(itemOrId);
   const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) ? import.meta.env.BASE_URL : './';
   const img = document.createElement('img');
   img.className = 'town-item-icon town-item-icon-img';
@@ -347,10 +344,25 @@ export function itemIconEl(itemOrId: number | ItemDef): HTMLElement | SVGSVGElem
   img.loading = 'lazy';
   img.decoding = 'async';
   img.style.pointerEvents = 'none';
+  const approved = (path: string) => `${base}${path}`;
+  const fallbackPath = `itemicons/${NON_GEAR_ICON_FALLBACK}.png`;
+  if (def.kind !== Ik.Gear) {
+    img.src = approved(iconForItemDef(def));
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = approved(fallbackPath);
+    };
+    return img;
+  }
+  const slug = itemIconSlug(itemOrId);
+  if (!slug) {
+    img.src = approved(fallbackPath);
+    return img;
+  }
   const baseSlug0 = fallbackBaseItemSlug(def);
   const baseSlug = baseSlug0 && !BAD_ICONS.has(baseSlug0) ? baseSlug0 : null;
   const hasOwnIcon = hasOwnItemIcon(def.name) && !BAD_ICONS.has(slug);
-  img.src = hasOwnIcon ? `${base}itemicons/${slug}.png` : `${base}${iconForItemDef(def)}`;
+  img.src = hasOwnIcon ? `${base}itemicons/${slug}.png` : approved(iconForItemDef(def));
   let triedBase = false;
   let triedShared = false;
   img.onerror = () => {
@@ -361,11 +373,11 @@ export function itemIconEl(itemOrId: number | ItemDef): HTMLElement | SVGSVGElem
     }
     if (!triedShared) {
       triedShared = true;
-      img.src = `${base}${iconForItemDef(def)}`;
+      img.src = approved(iconForItemDef(def));
       return;
     }
     img.onerror = null;
-    img.replaceWith?.(itemIcon(itemOrId));
+    img.src = approved(fallbackPath);
   };
   return img;
 }

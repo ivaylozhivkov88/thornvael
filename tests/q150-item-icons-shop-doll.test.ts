@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getGrailCatalog, iconForItemDef } from '../src/codex';
 import badItemIcons from '../src/data/bad-itemicons.json';
+import iconAliases from '../src/data/item-icon-aliases.json' with { type: 'json' };
 import { dollSet, lookFor } from '../src/doll';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
@@ -37,24 +38,39 @@ function iconOf(name: string): string {
 }
 
 describe('Q150: item <-> icon audit guards', () => {
-  it('every gear icon resolves to an existing, non-BAD public file', () => {
+  it('every item icon (gear and non-gear) resolves to an existing, approved (non-BAD) public PNG', () => {
     const missing: string[] = [];
     const badRefs: string[] = [];
+    const oldPlaceholders: string[] = [];
     for (const def of ITEMS as readonly ItemDef[]) {
-      if (def.kind === 0) continue;
-      // Non-gear draws the code-drawn SVG; no raster pool and no amulet fallback.
-      expect(iconForItemDef(def), def.name).toBe('');
-    }
-    for (const def of ITEMS as readonly ItemDef[]) {
-      if (def.kind !== 0) continue;
       const path = iconForItemDef(def);
       expect(path, def.name).toMatch(/^itemicons\/[a-z0-9-]+\.png$/);
       if (!existsSync(resolve(ROOT, 'public', path))) missing.push(`${def.name} -> ${path}`);
       const m = /^itemicons\/(.+)\.png$/.exec(path);
       if (m && BAD.has(m[1]!)) badRefs.push(`${def.name} -> ${path}`);
+      if (/^itemicons\/(scroll-of-|tome-of-)/.test(path)) oldPlaceholders.push(`${def.name} -> ${path}`);
+      // Q150 follow-up: non-gear has no dedicated approved art yet -> approved shared fallback, never SVG/''.
+      if (def.kind !== 0) expect(path, def.name).toBe('itemicons/sh-material.png');
     }
     expect(missing).toEqual([]);
     expect(badRefs).toEqual([]);
+    expect(oldPlaceholders).toEqual([]);
+    // Every alias in the shared table points at an existing, approved file.
+    const aliases = iconAliases as { aliases: Record<string, string>; nonGearFallback: string };
+    for (const [name, slug] of Object.entries(aliases.aliases)) {
+      expect(BAD.has(slug), `${name} -> ${slug}`).toBe(false);
+      expect(existsSync(resolve(ROOT, 'public/itemicons', `${slug}.png`)), `${name} -> ${slug}.png`).toBe(true);
+    }
+    expect(BAD.has(aliases.nonGearFallback)).toBe(false);
+    expect(existsSync(resolve(ROOT, 'public/itemicons', `${aliases.nonGearFallback}.png`))).toBe(true);
+  });
+
+  it('does not show code-drawn SVG for item icons (pixel-icon markup is img only)', async () => {
+    const src = await import('node:fs').then((fs) => fs.readFileSync(resolve(ROOT, 'src/townicons.ts'), 'utf8'));
+    const fn = src.slice(src.indexOf('export function itemIconEl'));
+    expect(fn.slice(fn.indexOf('const base ='))).not.toContain('itemIcon(');
+    expect(fn).toContain("createElement('img')");
+    expect(fn).toContain('NON_GEAR_ICON_FALLBACK');
   });
 
   it('fixes the obvious base gear icon mismatches (sword, axe, mace, mail, robe, shield, hat)', () => {
@@ -69,10 +85,10 @@ describe('Q150: item <-> icon audit guards', () => {
       'Tempered War Axe': ['itemicons/tvitem-redmarsh-reavers-cleaver.png'],
       'Crescent Broadaxe': ['itemicons/tvitem-redmarsh-reavers-cleaver.png'],
       'Berserker Decapitator': ['itemicons/tvitem-redmarsh-reavers-cleaver.png'],
-      'Spiked Cudgel': ['itemicons/tvitem-crown-forged-greatmaul.png', 'itemicons/tvitem-slag-quenched-warhammer.png'],
-      'Flanged Mace': ['itemicons/tvitem-slag-quenched-warhammer.png'],
-      'Heavy Morningstar': ['itemicons/tvitem-slag-quenched-warhammer.png'],
-      'Steel Warhammer': ['itemicons/tvitem-slag-quenched-warhammer.png'],
+      'Spiked Cudgel': ['itemicons/harbor-boom-morningstar.png'],
+      'Flanged Mace': ['itemicons/basalt-splitter-maul.png'],
+      'Heavy Morningstar': ['itemicons/harbor-boom-morningstar.png'],
+      'Steel Warhammer': ['itemicons/tvitem-crown-forged-greatmaul.png'],
       'Adamantium Needle': ['itemicons/tvitem-canva-dirk.png'],
       'Two-Handed Claymore': ['itemicons/tvitem-foundry-quenched-flamberge.png'],
       'Bastard Greatsword': ['itemicons/tvitem-foundry-quenched-flamberge.png'],
@@ -81,16 +97,28 @@ describe('Q150: item <-> icon audit guards', () => {
       'Dreadnought Zweihander': ['itemicons/tvitem-foundry-quenched-flamberge.png'],
       'Chain Mail': ['itemicons/tvitem-muster-roll-ring-mail.png', 'itemicons/tvitem-iron-wardens-hauberk.png', 'itemicons/tvitem-redmarsh-reavers-hauberk.png'],
       'Interlocking Ring Mail': ['itemicons/tvitem-muster-roll-ring-mail.png', 'itemicons/tvitem-iron-wardens-hauberk.png', 'itemicons/tvitem-redmarsh-reavers-hauberk.png'],
-      'Cloth Robe': ['itemicons/tvitem-constellation-loomed-robe.png'],
-      'Weaver Robe': ['itemicons/tvitem-constellation-loomed-robe.png'],
-      'Mage Robe': ['itemicons/tvitem-lime-dusted-burial-habit.png'],
-      'Star Robe': ['itemicons/tvitem-astral-sovereigns-robes.png'],
-      'Mystic Velvet Mantle': ['itemicons/tvitem-boreal-frost-weavers-robe.png'],
+      'Cloth Robe': ['itemicons/robe-apprentice.png'],
+      'Weaver Robe': ['itemicons/robe-water-mage.png'],
+      'Mage Robe': ['itemicons/robe-fire-mage.png'],
+      'Star Robe': ['itemicons/robe-astral-master.png'],
+      'Mystic Velvet Mantle': ['itemicons/robe-air-archmage.png'],
       'Steel Basinet': ['itemicons/tvitem-crown-forged-great-helm.png'],
       'Dread Crest Helm': ['itemicons/tvitem-alder-vanguards-sallet.png', 'itemicons/tvitem-crown-forged-great-helm.png'],
-      'Leather Cap': ['itemicons/sh-hat.png'],
-      'Steel Kite Shield': ['itemicons/tvitem-alder-plank-kite-shield.png'],
-      'Tower Shield': ['itemicons/tvitem-iron-wardens-tower.png'],
+      'Leather Cap': ['itemicons/thorn-thicket-cap.png'],
+      'Wizard Hat': ['itemicons/hedge-tutors-hat.png'],
+      'Wooden Buckler': ['itemicons/shield-round-wood.png'],
+      'Iron Shield': ['itemicons/shield-round-bronze.png'],
+      'Knight Shield': ['itemicons/shield-heater-knight.png'],
+      'Tower Shield': ['itemicons/shield-tower-pavise.png'],
+      'Steel Kite Shield': ['itemicons/shield-kite-guard.png'],
+      'Mithril Gale Buckler': ['itemicons/shield-buckler-iron.png'],
+      Sandals: ['itemicons/shoes-peasant.png'],
+      'Leather Boots': ['itemicons/boots-leather.png'],
+      'Iron Boots': ['itemicons/boots-metal.png'],
+      'Swift Boots': ['itemicons/boots-ranger.png'],
+      'Steel Greaves': ['itemicons/boots-plate-gold.png'],
+      'Scholar Slippers': ['itemicons/shoes-mage.png'],
+      'Astral Walkers': ['itemicons/tvitem-threshold-astral-walkers.png'],
       'Novice Glass Focus': ['itemicons/orb.png'],
       'Chiseled Quartz Focus': ['itemicons/orb.png'],
       'Astral Sphere': ['itemicons/orb.png'],
@@ -100,8 +128,10 @@ describe('Q150: item <-> icon audit guards', () => {
     for (const [name, allowed] of Object.entries(expected)) {
       expect(allowed, `${name}: ${iconOf(name)}`).toContain(iconOf(name));
     }
-    // A cudgel must never resolve to the staff/quarterstaff pool again (the old /pike/ bug).
-    expect(iconOf('Spiked Cudgel')).not.toMatch(/staff|spear|sh-/);
+    // A cudgel must never resolve to the staff/quarterstaff pool again (the old /pike/ bug) or a maul.
+    expect(iconOf('Spiked Cudgel')).not.toMatch(/staff|spear|sh-|greatmaul/);
+    // Leather Cap must show a leather cap, not the pointed arcane hat.
+    expect(iconOf('Leather Cap')).not.toBe('itemicons/sh-hat.png');
     // Amulets must not borrow the Ember-Weaver focus weapon painting.
     for (const name of ['Ember Charm', 'Stone Charm', 'Life Charm']) {
       expect(iconOf(name), name).not.toBe('itemicons/tvitem-ember-weavers-focus.png');

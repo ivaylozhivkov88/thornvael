@@ -6,7 +6,7 @@ import {
   equipmentPreview,
   type EquipmentSource as Sel,
 } from './hero-presentation';
-import { itemIcon } from './townicons';
+import { itemIconEl } from './townicons';
 import { playEquipSfx, playPickupRustle } from './audio';
 import { S } from './strings';
 
@@ -164,7 +164,7 @@ export class PaperdollController {
       ghost.style.pointerEvents = 'none';
       ghost.textContent = getItemDef(drag.intent.source.item)?.name ?? '';
       ghost.setAttribute('aria-hidden', 'true');
-      ghost.prepend(itemIcon(drag.intent.source.item));
+      ghost.prepend(itemIconEl(drag.intent.source.item));
       drag.ghost = ghost;
       this.host.sheet.append(ghost);
       playPickupRustle();

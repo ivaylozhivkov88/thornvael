@@ -10,9 +10,12 @@ describe('generated item icon fallbacks', () => {
   it('uses a dedicated approved icon when present, otherwise an available generated illustration for every shipped item', () => {
     for (const item of ITEMS) {
       const icon = iconForItemDef(item);
-      // Q150: non-gear (potions, scrolls, tomes) uses the code-drawn itemIcon SVG, not a raster pool.
+      // Q150 follow-up: non-gear (potions, scrolls, tomes, gems, keys) uses the approved shared
+      // raster fallback, never the code-drawn SVG and never a BAD/old placeholder.
       if (item.kind !== Ik.Gear) {
-        expect(icon, item.name).toBe('');
+        expect(icon, item.name).toBe('itemicons/sh-material.png');
+        expect(bad).not.toContain('sh-material');
+        expect(existsSync(`public/${icon}`), item.name).toBe(true);
         continue;
       }
       const slug = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -27,10 +30,11 @@ describe('generated item icon fallbacks', () => {
     const assets = JSON.parse(readFileSync('assets.json', 'utf8')) as { assets: { path: string; source?: string; note?: string }[] };
     const registered = new Map(assets.assets.map((asset) => [asset.path, asset]));
     for (const item of ITEMS) {
-      if (item.kind !== Ik.Gear) continue; // Q150: code-drawn SVG for non-gear
       const id = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      if (!bad.includes(id)) continue;
-      expect(iconForItemDef(item), item.name).toMatch(/^itemicons\/[a-z0-9-]+\.png$/);
+      if (item.kind === Ik.Gear && !bad.includes(id)) continue;
+      const icon = iconForItemDef(item);
+      expect(icon, item.name).toMatch(/^itemicons\/[a-z0-9-]+\.png$/);
+      expect(bad, `${item.name} -> ${icon}`).not.toContain(icon.replace(/^itemicons\/(.+)\.png$/, '$1'));
     }
     expect(Object.keys(generated.byName)).toHaveLength(54);
     for (const file of Object.values(generated.byName)) {

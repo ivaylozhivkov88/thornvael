@@ -1,5 +1,6 @@
 import ownItemIcons from './own-item-icons.json';
 import badItemIcons from './data/bad-itemicons.json';
+import iconAliases from './data/item-icon-aliases.json' with { type: 'json' };
 import { generatedItemIcon } from './generated-item-icons';
 import uniques1 from '../public/data/content/uniques.json' with { type: 'json' };
 import uniques2 from '../public/data/content/uniques-2.json' with { type: 'json' };
@@ -156,20 +157,16 @@ const BAD_ICONS = new Set<string>(badItemIcons);
 const OWN_ICONS = new Set<string>(ownItemIcons.filter((x) => !BAD_ICONS.has(x)));
 
 /**
- * Q150: explicit redirects to existing approved art for base gear whose own slug is a rejected
- * old placeholder. Mage off-hand focuses/spheres share the approved crystal `orb`; the spell
- * mirror reuses the approved off-hand mirror painting (its own file is an old placeholder).
+ * Q150 follow-up: explicit redirects to existing approved art for base gear whose own slug is a
+ * rejected old placeholder (or missing). The alias table lives in `item-icon-aliases.json` so the
+ * wiki builder uses the same mapping. It points at approved dedicated paintings, the Q9/antigravity
+ * batch icons (`robe-*`, `shield-*`, `boots-*`, `shoes-*`) and approved `tvitem-*`/`sh-*` pools.
  * No new art is invented and no BAD file is referenced.
  */
-const ITEM_ICON_ALIASES: Readonly<Record<string, string>> = {
-  'Novice Glass Focus': 'orb',
-  'Chiseled Quartz Focus': 'orb',
-  'Astral Sphere': 'orb',
-  'Eye of the Cosmos': 'orb',
-  'Radiant Spell-Mirror': 'mirror-of-the-astral-veil',
-  // Base leather cap: generic approved shared hat rather than the arcane scholar hat.
-  'Leather Cap': 'sh-hat',
-};
+const ITEM_ICON_ALIASES: Readonly<Record<string, string>> = iconAliases.aliases;
+/** Approved shared fallback for non-gear items (potions, scrolls, tomes, gems, keys): no dedicated
+ *  approved consumable art exists yet; `sh-material.png` is part of the approved shared pool. */
+export const NON_GEAR_ICON_FALLBACK: string = iconAliases.nonGearFallback;
 
 /** The item's own drawn icon when there is one, otherwise the given fallback. */
 function ownIcon(name: string, fallback: string): string {
@@ -227,11 +224,12 @@ function generatedIconForItemDef(def: ItemDef): string {
 
 /**
  * Q98: a dedicated approved illustration (`own-item-icons.json`) always beats the shared fallback
- * pool. Q150: non-gear items (potions, scrolls, tomes, gems, keys) use the code-drawn town SVG
- * instead of a raster pool, so `iconForItemDef` returns '' for them and callers draw `itemIcon()`.
+ * pool. Q150 follow-up: every item (gear and non-gear) resolves to an approved raster PNG; non-gear
+ * items without dedicated approved art use the approved shared fallback (`sh-material.png`) instead
+ * of a code-drawn SVG.
  */
 export function iconForItemDef(def: ItemDef): string {
-  if (def.kind !== Ik.Gear) return '';
+  if (def.kind !== Ik.Gear) return `itemicons/${NON_GEAR_ICON_FALLBACK}.png`;
   const alias = ITEM_ICON_ALIASES[def.name];
   if (alias) return `itemicons/${alias}.png`;
   return ownIcon(def.name, generatedIconForItemDef(def));
