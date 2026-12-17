@@ -61,6 +61,18 @@
       "tvitem-iron-wardens-tower.png",
       "tvitem-slag-scarred-citadel-aegis.png"
     ],
+    "shield-kite": [
+      "tvitem-alder-plank-kite-shield.png"
+    ],
+    "shield-tower": [
+      "tvitem-iron-wardens-tower.png"
+    ],
+    "shield-heater": [
+      "tvitem-slag-scarred-citadel-aegis.png"
+    ],
+    "shield-buckler": [
+      "tvitem-slag-scarred-citadel-aegis.png"
+    ],
     "armor-light": [
       "tvitem-alder-vanguards-brigandine.png",
       "tvitem-bog-tanned-leather-jerkin.png",
@@ -70,10 +82,8 @@
     ],
     "helm": [
       "tvitem-alder-vanguards-sallet.png",
-      "tvitem-astral-sovereigns-diadem.png",
       "tvitem-crown-forged-great-helm.png",
       "tvitem-ditch-walker-kettle-helm.png",
-      "tvitem-refracting-diamond-diadem.png",
       "tvitem-soot-blackened-dread-helm.png"
     ],
     "boots": [
@@ -83,15 +93,11 @@
     ],
     "crown": [
       "tvitem-astral-sovereigns-diadem.png",
-      "tvitem-crown-forged-full-plate.png",
-      "tvitem-crown-forged-great-helm.png",
-      "tvitem-crown-forged-greatmaul.png",
-      "tvitem-crown-forged-greaves.png",
+      "tvitem-boreal-frost-weavers-circlet.png",
       "tvitem-refracting-diamond-diadem.png"
     ],
     "amulet": [
       "tvitem-astral-sovereigns-eye.png",
-      "tvitem-ember-weavers-focus.png",
       "tvitem-heart-of-cinders.png"
     ],
     "robe": [
@@ -107,18 +113,15 @@
       "tvitem-galvanic-assaying-staff.png"
     ],
     "greatsword": [
-      "tvitem-border-picket-broadsword.png",
       "tvitem-foundry-quenched-flamberge.png"
     ],
     "sword-long": [
-      "tvitem-border-picket-broadsword.png",
-      "tvitem-redmarsh-reavers-cleaver.png"
+      "tvitem-border-picket-broadsword.png"
     ],
     "ring": [
       "tvitem-boreal-frost-weavers-band.png"
     ],
     "hat": [
-      "tvitem-boreal-frost-weavers-circlet.png",
       "tvitem-copper-threaded-scholar-hat.png"
     ],
     "wand": [
@@ -144,7 +147,6 @@
     ],
     "hood": [
       "tvitem-peat-stained-stalker-cowl.png",
-      "tvitem-redmarsh-reavers-visage.png",
       "tvitem-shadow-stalkers-cowl.png",
       "tvitem-wormwood-filter-cowl.png"
     ],
@@ -160,11 +162,18 @@
     ],
     "charm": [
       "tvitem-astral-sovereigns-eye.png",
-      "tvitem-ember-weavers-focus.png",
       "tvitem-heart-of-cinders.png"
     ],
     "spear": [
       "tvitem-galvanic-assaying-staff.png"
+    ],
+    "mail": [
+      "tvitem-iron-wardens-hauberk.png",
+      "tvitem-muster-roll-ring-mail.png",
+      "tvitem-redmarsh-reavers-hauberk.png"
+    ],
+    "mask": [
+      "tvitem-redmarsh-reavers-visage.png"
     ]
   }
 }

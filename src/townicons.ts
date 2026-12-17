@@ -6,7 +6,7 @@ const BAD_ICONS = new Set<string>(badItemIcons);
 import { SPELLS } from './sim/spelldata';
 import { getRarityBadge, loadUxSettings, type ItemRarityTier } from './ui-extra/settings-panel';
 
-export type ItemIconCategory = 'empty' | 'sword' | 'axe' | 'mace' | 'bow' | 'staff' | 'wand' | 'shield' | 'helm' | 'hat' | 'crown' | 'armor' | 'robe' | 'boots' | 'ring' | 'amulet' | 'healing' | 'mana' | 'elixir' | 'scroll' | 'tome';
+export type ItemIconCategory = 'empty' | 'sword' | 'axe' | 'mace' | 'bow' | 'staff' | 'wand' | 'shield' | 'helm' | 'hat' | 'crown' | 'armor' | 'robe' | 'boots' | 'ring' | 'amulet' | 'healing' | 'mana' | 'elixir' | 'scroll' | 'tome' | 'gem' | 'key';
 export type ItemIconTone = 'neutral' | 'fire' | 'water' | 'air' | 'earth' | 'astral' | 'healing' | 'mana' | 'body' | 'agility' | 'mind' | 'spirit';
 export interface ItemIconDescriptor {
   category: ItemIconCategory;
@@ -41,6 +41,9 @@ export function classifyItemIcon(itemOrId: number | ItemDef): ItemIconDescriptor
     if (item.restore > 0) return { category: 'mana', tier, tone: 'mana' };
     return empty;
   }
+  if (item.kind === Ik.Portal || item.kind === Ik.Identify) return { category: 'scroll', tier, tone: 'astral' };
+  if (item.kind === Ik.Gem) return { category: 'gem', tier, tone: 'astral' };
+  if (item.kind === Ik.Key) return { category: 'key', tier, tone: 'neutral' };
   if (item.kind !== Ik.Gear) return empty;
   let category = SLOT_ICONS[item.slot];
   if (!category) return empty;
@@ -269,6 +272,18 @@ export function itemIcon(itemOrId: number | ItemDef): SVGSVGElement {
       path('M44 29 L53 28 L53 36 L44 37 Z', bronze);
       line('M23 57 L47 52 M15 18 L14 43', '#e9d4a5');
       break;
+    case 'gem':
+      path('M20 22 L44 22 L54 34 L32 56 L10 34 Z', metal);
+      path('M20 22 L32 30 L44 22 L54 34 L32 56 L10 34 Z', accent);
+      path('M20 22 L32 30 L44 22 M10 34 L32 30 L54 34 M32 30 L32 56', 'none', '#fff4d2', 1.4);
+      line('M22 25 L27 27', '#ffffff', 1.3);
+      break;
+    case 'key':
+      ellipse(20, 22, 10, 10, bronze);
+      ellipse(20, 22, 4.5, 4.5, '#2a2118');
+      path('M26 29 L52 55 L57 50 L51 44 L47 48 L42 43 L46 39 L41 34 Z', metal);
+      line('M29 32 L50 53', '#fff0c5', 1);
+      break;
     case 'empty':
       path('M12 23 L12 12 L23 12 M41 12 L52 12 L52 23 M52 41 L52 52 L41 52 M23 52 L12 52 L12 41', 'none', '#86704d', 2);
       ellipse(32, 32, 3, 3, '#68573d');
@@ -316,8 +331,11 @@ function fallbackBaseItemSlug(def: ItemDef): string | null {
  */
 export function itemIconEl(itemOrId: number | ItemDef): HTMLElement | SVGSVGElement {
   const def = typeof itemOrId === 'number' ? getItemDef(itemOrId) : itemOrId;
+  // Q150: potions, scrolls, tomes, gems and keys draw the approved code-drawn SVG; the raster
+  // fallback pools only contain gear art and would show an amulet for a potion.
+  if (!def || def.kind !== Ik.Gear) return itemIcon(itemOrId);
   const slug = itemIconSlug(itemOrId);
-  if (!def || !slug) return itemIcon(itemOrId);
+  if (!slug) return itemIcon(itemOrId);
   const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) ? import.meta.env.BASE_URL : './';
   const img = document.createElement('img');
   img.className = 'town-item-icon town-item-icon-img';

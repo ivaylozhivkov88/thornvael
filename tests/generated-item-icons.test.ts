@@ -4,16 +4,21 @@ import sharp from 'sharp';
 import { iconForItemDef } from '../src/codex';
 import generated from '../src/data/generated-item-icons.json';
 import bad from '../src/data/bad-itemicons.json';
-import { ITEMS } from '../src/sim/items';
+import { Ik, ITEMS } from '../src/sim/items';
 
 describe('generated item icon fallbacks', () => {
   it('uses a dedicated approved icon when present, otherwise an available generated illustration for every shipped item', () => {
     for (const item of ITEMS) {
       const icon = iconForItemDef(item);
+      // Q150: non-gear (potions, scrolls, tomes) uses the code-drawn itemIcon SVG, not a raster pool.
+      if (item.kind !== Ik.Gear) {
+        expect(icon, item.name).toBe('');
+        continue;
+      }
       const slug = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const dedicated = existsSync(`public/itemicons/${slug}.png`) && !bad.includes(slug);
       if (dedicated) expect(icon, item.name).toBe(`itemicons/${slug}.png`);
-      else expect(icon, item.name).toMatch(/^itemicons\/tvitem-.+\.png$/);
+      else expect(icon, item.name).toMatch(/^itemicons\/[a-z0-9-]+\.png$/);
       expect(existsSync(`public/${icon}`), item.name).toBe(true);
     }
   });
@@ -22,9 +27,10 @@ describe('generated item icon fallbacks', () => {
     const assets = JSON.parse(readFileSync('assets.json', 'utf8')) as { assets: { path: string; source?: string; note?: string }[] };
     const registered = new Map(assets.assets.map((asset) => [asset.path, asset]));
     for (const item of ITEMS) {
-      const id = item.name.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (item.kind !== Ik.Gear) continue; // Q150: code-drawn SVG for non-gear
+      const id = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (!bad.includes(id)) continue;
-      expect(iconForItemDef(item), item.name).toMatch(/^itemicons\/tvitem-/);
+      expect(iconForItemDef(item), item.name).toMatch(/^itemicons\/[a-z0-9-]+\.png$/);
     }
     expect(Object.keys(generated.byName)).toHaveLength(54);
     for (const file of Object.values(generated.byName)) {

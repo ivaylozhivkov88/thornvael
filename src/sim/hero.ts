@@ -2183,7 +2183,7 @@ export function dropLoot(sim: Sim, t: number): void {
         return 0;
       }
       return lootRng.int(n);
-    }, lo, hi);
+    }, lo, hi, wearMaskForCls(sim.hero.cls));
     let drop = evaluateQualityHierarchy(
       baseItemId,
       monsterTier,

@@ -2,7 +2,7 @@ import { DEFS } from './sim/combat';
 import { townBark, mercContent } from './missioncontent';
 import { mercPrice } from './sim/difficulty';
 import { INV_MAX, SKILL_MAX, SKILL_NAMES, WHY_TEXT, Why, blocker, heroKnowsSpell } from './sim/hero';
-import { getItemDef, Ik, Slot } from './sim/items';
+import { getItemDef, Ik, itemClassAllowed, Slot } from './sim/items';
 import { renderItemTooltipDom } from './heroui';
 import { isSetItem } from './sim/sets';
 import type { Sim } from './sim/sim';
@@ -676,9 +676,13 @@ export class TownUi {
     for (let k = 0; k < SHELF; k++) {
       const id = shelf[k];
       if (id === undefined || id < 0) continue;
+      // Q150: never offer a class-restricted ware the hero cannot wear (also covers old saves
+      // whose shelf was rolled before the class filter).
+      const ware = getItemDef(id);
+      if (!ware || !itemClassAllowed(ware, h.cls)) continue;
       const unlimited = isUnlimited(id);
       const inTray = this.buys.includes(k);
-      const b = button(getItemDef(id)?.name ?? '', () => {
+      const b = button(ware.name ?? '', () => {
         this.hideCardTooltip();
         this.detailItem = id;
         this.addBuy(k);

@@ -81,6 +81,8 @@ describe('Q98: approved item icon wiring (runtime + wiki)', () => {
     for (const entry of catalog) {
       const m = /^itemicons\/(.+)\.png$/.exec(entry.icon ?? '');
       if (m && bad.has(m[1]!)) badRuntime.push(`${entry.key} -> ${m[0]}`);
+      // Q150: non-gear armory rows (potions/scrolls/tomes) draw the code-drawn itemIcon SVG from baseId.
+      if (!entry.icon && (entry as { baseId?: number }).baseId !== undefined && entry.key.startsWith('armory:')) continue;
       expect(entry.icon && existsSync(resolve(ROOT, 'public', entry.icon)), `${entry.key} missing icon file`).toBe(true);
     }
     expect(badRuntime).toEqual([]);

@@ -144,7 +144,8 @@ export function dollSet(cls: number, female: boolean): DollSet | null {
 const SLOT_KEY = ['weapon', 'shield', 'helm', 'armor', 'boots', null, null, null] as const;
 
 const WEAPON_KINDS: Array<[string, RegExp]> = [
-  ['spear', /spear|pike|lance|halberd|glaive/],
+  // Word-bounded spear/pike/lance: "Spiked Cudgel" must stay a mace, not a pike.
+  ['spear', /\b(spear|pike|lance|halberd|glaive)s?\b/],
   ['bow', /bow|arbalest|windpiercer/],
   ['axe', /axe|cleaver|decapitator/],
   ['mace', /mace|cudgel|morningstar|hammer|maul|club|flail/],
@@ -170,12 +171,28 @@ const SHIELD_KINDS: Array<[string, RegExp]> = [
   ['buckler', /buckler/],
   ['kite', /kite/],
   ['targe', /targe/],
-  ['tower', /tower|pavise|bulwark/],
+  ['tower', /tower|pavise|bulwark|bastion/],
   ['heater', /heater|knight/],
   ['round', /round|iron shield|aegis|galley/],
   ['spiked', /spiked|barbarian/],
   ['bone', /bone|necro/],
 ];
+
+/**
+ * Q150: base headgear that should reuse an already approved painted head layer instead of the
+ * generic plate sallet. Keys are the layer names that exist in every figure table; only the
+ * layer key changes, no art is edited.
+ */
+const HELM_LAYER_ALIASES: Readonly<Record<string, string>> = {
+  'Leather Cap': 'helm:Thorn-Thicket Cap',
+  'Scholar Hat': 'helm:Conclave Grounding Hat',
+  'Wizard Hat': "helm:Hedge-Tutor's Hat",
+  'Apprentice Circlet': "helm:High Assayer's Diadem",
+  'Archmage Diadem': "helm:High Assayer's Diadem",
+  'Sage Cowl': 'helm:Midge-Veil Hood',
+  'Stalker Hood': 'helm:Midge-Veil Hood',
+  'Shadow Mask': 'helm:Inquisition Sight-Veil',
+};
 
 const OFFHAND_KINDS: Array<[string, RegExp]> = [
   ['orb', /orb|sphere/],
@@ -193,6 +210,10 @@ export function lookFor(set: DollSet, slot: number, _tier: number, name?: string
   // logical name of the item, which wornDoll expands into 'boots-l:' and 'boots-r:'.
   if (name && k === 'boots' && set.layers[`boots:${name}`]) return `boots:${name}`;
   if (name && k === 'boots' && set.layers[`boots-l:${name}`] && set.layers[`boots-r:${name}`]) return `boots:${name}`;
+  if (name && k === 'helm') {
+    const alias = HELM_LAYER_ALIASES[name];
+    if (alias && set.layers[alias]) return alias;
+  }
   if (k === 'shield' && name) {
     if (set.layers[`offhand-mage:${name}`]) return `offhand-mage:${name}`;
     const n = name.toLowerCase();

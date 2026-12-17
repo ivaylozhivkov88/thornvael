@@ -3,7 +3,7 @@ import { MERC_CAP, partyMercIds } from '../party';
 import { UNIQUE_ARTIFACTS, rollMagicItem } from './affixes';
 import { Did, INV_MAX, SKILL_MAX, Why, addHeroXp, addItem, blocker, heroKnowsSpell, learnSpell, recalc, spellForHero, takeItem } from './hero';
 import { mercPrice } from './difficulty';
-import { getItemDef, getUnidentifiedName, DYNAMIC_ITEM_OFFSET, ITEMS, Ik, itemId, transmuteItems, type ItemDef } from './items';
+import { getItemDef, getUnidentifiedName, DYNAMIC_ITEM_OFFSET, itemClassAllowed, ITEMS, Ik, itemId, transmuteItems, type ItemDef } from './items';
 import { FP } from './path';
 import { ALL_RUNES, runeShortName } from './runes';
 import { revive } from './spells';
@@ -647,6 +647,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       }
 
       const targetSlot = cmd.v !== undefined && cmd.v >= 0 ? cmd.v : undefined;
+      const classOk = (d: ItemDef): boolean => itemClassAllowed(d, h.cls);
 
       const lootRng = sim.lootRng ?? sim.rng;
 
@@ -663,7 +664,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       if (roll >= 9980) {
         // 0.2% Unique Artifact
         wonQuality = 'unique';
-        let cand = UNIQUE_ARTIFACTS.map((u) => ({ id: itemId(u.name), def: u as ItemDef })).filter((x) => x.id >= 0);
+        let cand = UNIQUE_ARTIFACTS.map((u) => ({ id: itemId(u.name), def: u as ItemDef })).filter((x) => x.id >= 0 && classOk(x.def));
         if (targetSlot !== undefined) {
           const filtered = cand.filter((x) => x.def.slot === targetSlot);
           if (filtered.length > 0) cand = filtered;
@@ -678,7 +679,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       if (wonId < 0 && roll >= 9900) {
         // 0.8% Set Piece
         wonQuality = 'set';
-        let cand = ALL_SET_ITEMS.map((s) => ({ id: itemId(s.name), def: s as ItemDef })).filter((x) => x.id >= 0);
+        let cand = ALL_SET_ITEMS.map((s) => ({ id: itemId(s.name), def: s as ItemDef })).filter((x) => x.id >= 0 && classOk(x.def));
         if (targetSlot !== undefined) {
           const filtered = cand.filter((x) => x.def.slot === targetSlot);
           if (filtered.length > 0) cand = filtered;
@@ -695,7 +696,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
         wonQuality = 'rare';
         const cand: { id: number; def: ItemDef }[] = [];
         ITEMS.forEach((d, id) => {
-          if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d)) {
+          if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d) && classOk(d)) {
             if (d.tier >= 4 && d.tier <= 5) {
               if (targetSlot === undefined || d.slot === targetSlot) cand.push({ id, def: d });
             }
@@ -703,7 +704,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
         });
         if (cand.length === 0 && targetSlot !== undefined) {
           ITEMS.forEach((d, id) => {
-            if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d) && d.tier >= 4) cand.push({ id, def: d });
+            if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d) && d.tier >= 4 && classOk(d)) cand.push({ id, def: d });
           });
         }
         if (cand.length > 0) {
@@ -718,7 +719,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
         wonQuality = 'magic';
         const cand: { id: number; def: ItemDef }[] = [];
         ITEMS.forEach((d, id) => {
-          if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d)) {
+          if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d) && classOk(d)) {
             if (d.tier >= 1 && d.tier <= 3) {
               if (targetSlot === undefined || d.slot === targetSlot) cand.push({ id, def: d });
             }
@@ -726,7 +727,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
         });
         if (cand.length === 0 && targetSlot !== undefined) {
           ITEMS.forEach((d, id) => {
-            if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d)) cand.push({ id, def: d });
+            if (d.kind === Ik.Gear && !isUniqueItem(d) && !isSetPiece(d) && classOk(d)) cand.push({ id, def: d });
           });
         }
         if (cand.length > 0) {
@@ -739,13 +740,13 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       if (wonId < 0) {
         const pool: number[] = [];
         ITEMS.forEach((d, id) => {
-          if (d.kind === Ik.Gear && !isUniqueItem(d)) {
+          if (d.kind === Ik.Gear && !isUniqueItem(d) && classOk(d)) {
             if (targetSlot === undefined || d.slot === targetSlot) pool.push(id);
           }
         });
         if (pool.length === 0) {
           ITEMS.forEach((d, id) => {
-            if (d.kind === Ik.Gear && !isUniqueItem(d)) pool.push(id);
+            if (d.kind === Ik.Gear && !isUniqueItem(d) && classOk(d)) pool.push(id);
           });
         }
         wonId = pool[lootRng.int(pool.length)];
@@ -799,6 +800,8 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       const seen = new Set<number>();
       const slots = buyList.filter((k) => {
         if (k < 0 || k >= SHELF || shelf[k] < 0) return false;
+        const item = sim.getItemDef(shelf[k]);
+        if (!item || !itemClassAllowed(item, h.cls)) return false;
         if (isUnlimited(shelf[k])) return true;
         if (seen.has(k)) return false;
         seen.add(k);
@@ -1075,9 +1078,11 @@ export function rollStock(sim: Sim, town: number, rng: Rng = sim.lootRng ?? sim.
   }
 
   // Filter pool: unique artifacts are strictly non-purchasable and NEVER sold in shops!
+  // Q150: class-restricted gear is only offered to the classes that can wear it.
+  const cls = sim.hero?.cls;
   const pool: number[] = [];
   ITEMS.forEach((d, id) => {
-    if (isUniqueItem(d)) return;
+    if (isUniqueItem(d) || !itemClassAllowed(d, cls)) return;
     if (d.tier >= lo && d.tier <= hi) pool.push(id);
   });
 
@@ -1091,7 +1096,7 @@ export function rollStock(sim: Sim, town: number, rng: Rng = sim.lootRng ?? sim.
   const setPool: number[] = [];
 
   ITEMS.forEach((d, id) => {
-    if (isUniqueItem(d)) return;
+    if (isUniqueItem(d) || !itemClassAllowed(d, cls)) return;
     if (isSetPiece(d) && d.tier >= lo && d.tier <= hi) setPool.push(id);
     if (d.tier >= lo && d.tier <= hi) {
       if (byTier[d.tier]) byTier[d.tier].push(id);

@@ -34,6 +34,14 @@ export const CLS_NECRO = 8;
  */
 export const wearMaskForCls = (cls: number): number => (1 << cls) | (1 << kitCls(cls));
 
+/**
+ * Q150: one class rule for shop stock, gambling, loot and buying. A gear item restricted to a
+ * class mask the hero cannot wear is never offered or sold to that hero; non-gear and items
+ * without a class restriction (including ones gated only by high stat requirements) stay open.
+ */
+export const itemClassAllowed = (def: Pick<ItemDef, 'kind' | 'cls'>, cls: number | undefined): boolean =>
+  cls === undefined || def.kind !== Ik.Gear || (def.cls & wearMaskForCls(cls)) !== 0;
+
 export interface ItemDef {
   name: string;
   kind: number;

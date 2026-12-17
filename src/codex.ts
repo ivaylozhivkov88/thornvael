@@ -12,7 +12,7 @@ import {
   loadBestiary,
 } from './data/text/index';
 import { UNIQUE_ARTIFACTS } from './sim/affixes';
-import { CLS_MAGE, DYNAMIC_ITEM_OFFSET, getItemDef, ITEMS, Slot, SLOT_NAMES, type ItemDef } from './sim/items';
+import { CLS_MAGE, DYNAMIC_ITEM_OFFSET, getItemDef, Ik, ITEMS, Slot, SLOT_NAMES, type ItemDef } from './sim/items';
 import { ALL_RUNES, getRuneById, getRuneByName, runeShortName, RUNEWORDS, type RunewordDef } from './sim/runes';
 import { ALL_SETS, COMBINED_SETS, findSetByItemName, } from './sim/sets';
 import type { Sim } from './sim/sim';
@@ -155,6 +155,22 @@ const BESPOKE_UNIQUE_ICONS = new Set([
 const BAD_ICONS = new Set<string>(badItemIcons);
 const OWN_ICONS = new Set<string>(ownItemIcons.filter((x) => !BAD_ICONS.has(x)));
 
+/**
+ * Q150: explicit redirects to existing approved art for base gear whose own slug is a rejected
+ * old placeholder. Mage off-hand focuses/spheres share the approved crystal `orb`; the spell
+ * mirror reuses the approved off-hand mirror painting (its own file is an old placeholder).
+ * No new art is invented and no BAD file is referenced.
+ */
+const ITEM_ICON_ALIASES: Readonly<Record<string, string>> = {
+  'Novice Glass Focus': 'orb',
+  'Chiseled Quartz Focus': 'orb',
+  'Astral Sphere': 'orb',
+  'Eye of the Cosmos': 'orb',
+  'Radiant Spell-Mirror': 'mirror-of-the-astral-veil',
+  // Base leather cap: generic approved shared hat rather than the arcane scholar hat.
+  'Leather Cap': 'sh-hat',
+};
+
 /** The item's own drawn icon when there is one, otherwise the given fallback. */
 function ownIcon(name: string, fallback: string): string {
   const own = slugNoApos(name);
@@ -171,23 +187,31 @@ function generatedIconForItemDef(def: ItemDef): string {
   switch (def.slot) {
     case Slot.Weapon:
       if (def.cls === CLS_MAGE) return sh(lower.includes('wand') ? 'wand' : 'staff');
-      if (/crossbow|arbalest|prod/.test(lower)) return sh('crossbow');
-      if (/spear|lance|pike/.test(lower)) return sh('spear');
-      if (/bow|bough/.test(lower)) return sh('bow');
-      if (/axe|cleaver|halberd|voulge/.test(lower)) return sh('axe');
-      if (/hammer|maul/.test(lower)) return sh('hammer');
-      if (/mace|club|bludgeon|truncheon|pernach|morningstar|morning star|pillar|bec|flail/.test(lower)) return sh('mace');
-      if (/dagger|dirk|stiletto|poignard|misericorde|kriss|kris|rondel|main-gauche|knife/.test(lower)) return sh('dagger');
-      if (/claymore|zweihander|flamberge|greatsword|two-handed/.test(lower)) return sh('greatsword');
+      if (/crossbow|arbalest|\bprod\b|latchet|gastraphetes/.test(lower)) return sh('crossbow');
+      // Word-bounded "pike" so "Spiked Cudgel" is not mistaken for a pike/spear.
+      if (/\b(spear|spears|lance|lances|pike|pikes)\b/.test(lower)) return sh('spear');
+      if (/\b(bow|bows|bough)\b/.test(lower)) return sh('bow');
+      if (/axe|hatchet|cleaver|seax|francisca|halberd|voulge|decapitator/.test(lower)) return sh('axe');
+      if (/hammer|maul|sledge/.test(lower)) return sh('hammer');
+      if (/mace|cudgel|club|bludgeon|truncheon|pernach|morningstar|morning star|pillar|\bbec\b|flail/.test(lower)) return sh('mace');
+      if (/dagger|dirk|stiletto|poignard|misericorde|kriss|kris|rondel|main-gauche|knife|needle/.test(lower)) return sh('dagger');
+      if (/claymore|zweihander|flamberge|greatsword|two-handed|executioner/.test(lower)) return sh('greatsword');
       return sh('sword-long');
     case Slot.Shield:
+      if (/tower|pavise|bulwark/.test(lower)) return sh('shield-tower');
+      if (/kite/.test(lower)) return sh('shield-kite');
+      if (/buckler/.test(lower)) return sh('shield-buckler');
+      if (/heater|knight|aegis|round|iron shield|galley/.test(lower)) return sh('shield-heater');
       return sh('shield');
     case Slot.Helm:
-      if (/cowl|hood|veil|mask|wimple/.test(lower)) return sh('hood');
-      if (/hat|cap|circlet|crown|diadem/.test(lower) || def.cls === CLS_MAGE) return sh('hat');
+      if (/circlet|diadem|crown|coronet/.test(lower)) return sh('crown');
+      if (/cowl|hood|veil|wimple/.test(lower)) return sh('hood');
+      if (/mask|visor/.test(lower)) return sh('mask');
+      if (/hat|cap/.test(lower) || def.cls === CLS_MAGE) return sh('hat');
       return sh('helm');
     case Slot.Armor:
-      if (def.cls === CLS_MAGE || /robe|habit|cassock|mantle|vestment/.test(lower)) return sh('robe');
+      if (def.cls === CLS_MAGE || /robe|habit|cassock|mantle|vestment|shroud|pall/.test(lower)) return sh('robe');
+      if (/mail|chain|hauberk|ringmail/.test(lower)) return sh('mail');
       if (/jerkin|doublet|leather|quilted|brigandine/.test(lower)) return sh('armor-light');
       return sh('armor');
     case Slot.Boots:
@@ -201,14 +225,23 @@ function generatedIconForItemDef(def: ItemDef): string {
   }
 }
 
-/** Q98: a dedicated approved illustration (`own-item-icons.json`) always beats the shared fallback pool. */
+/**
+ * Q98: a dedicated approved illustration (`own-item-icons.json`) always beats the shared fallback
+ * pool. Q150: non-gear items (potions, scrolls, tomes, gems, keys) use the code-drawn town SVG
+ * instead of a raster pool, so `iconForItemDef` returns '' for them and callers draw `itemIcon()`.
+ */
 export function iconForItemDef(def: ItemDef): string {
+  if (def.kind !== Ik.Gear) return '';
+  const alias = ITEM_ICON_ALIASES[def.name];
+  if (alias) return `itemicons/${alias}.png`;
   return ownIcon(def.name, generatedIconForItemDef(def));
 }
 
 /** Fallback shared illustration for a named catalog entry that has no item def (uniques, special rows). */
 function sharedIconForName(text: string): string {
   const l = text.toLowerCase();
+  // Q150: weapon words win over accessory words ("Warden's Seal-Wand" is a wand, not a ring).
+  const weapon = /sword|blade|axe|cleaver|mace|cudgel|hammer|maul|bow|bough|arbalest|crossbow|dagger|dirk|stiletto|poignard|misericorde|needle|spear|lance|pike|staff|wand|\brod\b|crozier|baton|scepter|flail|morningstar|saw|wrench|tongs/.test(l);
   const slot =
     /shield|buckler|pavis|targe|aegis|bulwark|mirror/.test(l)
       ? Slot.Shield
@@ -218,12 +251,13 @@ function sharedIconForName(text: string): string {
           ? Slot.Armor
           : /boots|greaves|striders|treads|sabatons|slippers|clogs|moccasins|waders|buskins/.test(l)
             ? Slot.Boots
-            : /ring|band|signet|seal/.test(l)
+            : /ring|band|signet|seal/.test(l) && !weapon
               ? Slot.Ring
-              : /amulet|charm|talisman|pendant|locket|medallion|focus|orb|sphere|eye|lens/.test(l)
+              : /amulet|charm|talisman|pendant|locket|medallion|focus|orb|sphere|eye|lens/.test(l) && !weapon
                 ? Slot.Amulet
                 : Slot.Weapon;
-  return generatedIconForItemDef({ name: text, slot, cls: 0 } as ItemDef);
+  const cls = slot === Slot.Weapon && /wand|rod|staff|crozier|scepter/.test(l) ? CLS_MAGE : 0;
+  return generatedIconForItemDef({ name: text, slot, cls } as ItemDef);
 }
 
 function getStorage(): Storage | null {
@@ -521,12 +555,15 @@ export function getGrailCatalog(): readonly GrailCatalogItem[] {
     const bespoke = BESPOKE_UNIQUE_ICONS.has(u.id) && !BAD_ICONS.has(u.id) ? `itemicons/${u.id}.png` : '';
     const baseRel = u.base ? `itemicons/${slugNoApos(u.base)}.png` : '';
     const baseSlug = u.base ? slugNoApos(u.base) : '';
+    const baseDef = u.base ? ITEMS.find((it) => it.name === u.base) : undefined;
     const baseIcon =
       u.icon ??
       (bespoke ||
         (baseRel && !BAD_ICONS.has(baseSlug)
           ? baseRel
-          : sharedIconForName(`${u.base ?? ''} ${u.name}`)));
+          : baseDef
+            ? iconForItemDef(baseDef)
+            : sharedIconForName(`${u.base ?? ''} ${u.name}`)));
     const icon = ownIcon(u.name, baseIcon);
     catalog.push({
       key: `unique:${u.id}`,
@@ -631,7 +668,7 @@ export function getGrailCatalog(): readonly GrailCatalogItem[] {
       act: it.tier,
       slot: it.slot,
       clue: `Target Farm: Standard military base equipment from Act ${it.tier} vendors, weapon racks, and crates.`,
-      icon: iconForItemDef(it),
+      icon: iconForItemDef(it), // '' for non-gear: codexui draws the code-drawn itemIcon SVG
     });
   });
 

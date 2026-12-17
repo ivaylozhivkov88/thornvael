@@ -784,8 +784,11 @@ function rollLootTier(rnd: (n: number) => number, lo: number, hi: number): numbe
   return hi;
 }
 
-/** Pick a loot item for a monster whose drops range over tiers lo..hi. `rnd(n)` returns an integer in 0..n-1. */
-export function rollLoot(rnd: (n: number) => number, lo: number, hi: number): number {
+/**
+ * Pick a loot item for a monster whose drops range over tiers lo..hi. `rnd(n)` returns an integer
+ * in 0..n-1. `clsMask` (optional) keeps gear drops to items the hero's class can wear (Q150).
+ */
+export function rollLoot(rnd: (n: number) => number, lo: number, hi: number, clsMask?: number): number {
   const r = rnd(100);
   const cat = r < 55 ? 0 : r < 80 ? 1 : 2;
   const tier = rollLootTier(rnd, lo, hi);
@@ -797,11 +800,16 @@ export function rollLoot(rnd: (n: number) => number, lo: number, hi: number): nu
       }
     });
   }
-  let pool = (POOL[cat] && POOL[cat][tier]) || [];
+  const allowed = (id: number): boolean => {
+    if (clsMask === undefined) return true;
+    const d = ITEMS[id];
+    return !d || d.kind !== Ik.Gear || (d.cls & clsMask) !== 0;
+  };
+  let pool = ((POOL[cat] && POOL[cat][tier]) || []).filter(allowed);
   if (pool.length === 0) {
     pool = [];
     for (let t = 1; t <= hi; t++) {
-      if (POOL[cat] && POOL[cat][t]) pool.push(...POOL[cat][t]);
+      if (POOL[cat] && POOL[cat][t]) pool.push(...POOL[cat][t].filter(allowed));
     }
   }
   if (pool.length === 0) pool = (POOL[1] && POOL[1][1]) || [];
