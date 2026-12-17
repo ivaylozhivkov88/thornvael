@@ -432,5 +432,47 @@
       "A trunnion does not care who lifts it. The wall cares.",
       "I count guns the way priests count sins: carefully, and out loud."
     ]
+  },
+  {
+    "id": "npc-aldric-bailiff",
+    "name": "Bailiff Aldric",
+    "role": "bailiff",
+    "town": "town-oakhaven",
+    "look": "A hooded bailiff with a harbor tide-ledger chained at his belt and storm-lantern calluses on his hands.",
+    "quirk": "Checks the tide-ledger twice before any berth is granted.",
+    "greeting": "Every berth along the Iron Coast is accounted for, commander. Keep your steel clear of the seawall cranes.",
+    "lines": [
+      "Berths, cranes and tide are all in the ledger. What is not in the ledger does not float.",
+      "Oakhaven holds because somebody counts the ships before the fog counts them for us.",
+      "Keep the seawall lanes clear and the harbor will keep you."
+    ]
+  },
+  {
+    "id": "npc-elowen-scholar",
+    "name": "Ward-Scholar Elowen",
+    "role": "ward-scholar",
+    "town": "town-oakhaven",
+    "look": "A ward-scholar with chalk sigils on her cuffs and a slate tide-chart never far from her hand.",
+    "quirk": "Traces sigils twice — once for the tide, once for the ward it rides on.",
+    "greeting": "The sea-fog carries harmonic drift from the shattered beacons. Even ironwood timbers hum before a storm.",
+    "lines": [
+      "Chalk first, conclusions after. The fog has harmonics the beacons should not be making.",
+      "A tide-chart is a ward-map that admits what it does not know.",
+      "Listen to the timbers before you trust the glass."
+    ]
+  },
+  {
+    "id": "npc-toren-master",
+    "name": "Master-at-Arms Toren",
+    "role": "master-at-arms",
+    "town": "town-oakhaven",
+    "look": "A master-at-arms who tests every halberd edge against his thumb before drill.",
+    "quirk": "Falls silent at drill count three, every time, to hear the line breathe.",
+    "greeting": "Oakhaven holds the coast because we drill in the dark and fight in the fog. Fall in or step aside.",
+    "lines": [
+      "Edge, grip, footing — in that order, every morning, whatever the fog is doing.",
+      "A garrison that drills in the dark does not panic in it.",
+      "Fall in or step aside. Both are orders."
+    ]
   }
 ]

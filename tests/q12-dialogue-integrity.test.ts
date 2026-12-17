@@ -84,16 +84,19 @@ describe('Q12 slice 1: dialogue graph integrity (337 nodes)', () => {
     expect(bad).toEqual([]);
   });
 
-  it('every dialogue speaker exists in a runtime NPC registry (known orphan entries pinned)', () => {
+  it('every dialogue speaker exists in a runtime NPC registry', () => {
     const registry = npcRegistry();
-    // Known gap (found by this sweep): one entry node each for Aldric/Elowen/Toren exists
-    // in npc-dialogues (and cutscenes/missions refs), but no NPC def in any registry —
-    // matches TASKS "7 NPC без собствен диалог" (Aldric, Elowen, Toren …). Pinned, not grown.
-    const KNOWN_ORPHAN_SPEAKERS = new Set(['npc-aldric-bailiff', 'npc-elowen-scholar', 'npc-toren-master']);
     const missing = [...new Set(DIALOGUES.map((n) => n.npc).filter((x): x is string => !!x))]
-      .filter((id) => !registry.has(id) && !KNOWN_ORPHAN_SPEAKERS.has(id));
+      .filter((id) => !registry.has(id));
     expect(missing).toEqual([]);
-    for (const id of KNOWN_ORPHAN_SPEAKERS) expect(registry.has(id), id).toBe(false);
+    // Regression pin for gap (b) found by this sweep: Aldric/Elowen/Toren had a
+    // dialogue entry node but no NPC record anywhere. They are now real npcs.json
+    // records (town-oakhaven) — keep them resolvable there.
+    const npcsJson = asArray(load('public/data/content/npcs.json'));
+    const npcsJsonIds = new Set(npcsJson.map((n) => n.id as string));
+    for (const id of ['npc-aldric-bailiff', 'npc-elowen-scholar', 'npc-toren-master']) {
+      expect(npcsJsonIds.has(id), id).toBe(true);
+    }
   });
 
   it('every requires_flag is produced by some dialogue choice, mission choice, or the campaign registry', () => {
