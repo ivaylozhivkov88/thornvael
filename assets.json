@@ -29983,6 +29983,48 @@
       "note": "Q118.8: Create-your-hero difficulty choice with numeric explanation (Hard: foes 130% hit points, 1 draught)"
     },
     {
+      "path": "docs/screenshots/q119-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.1) on clean build, 2026-12-17",
+      "note": "Q119.1: Codex Sets tab - missing set parts (Iron Warden's) with tier/source/Pin Target"
+    },
+    {
+      "path": "docs/screenshots/q119-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.2) on clean build, 2026-12-17",
+      "note": "Q119.2: Codex Uniques tab - missing uniques with target-farm rumor source"
+    },
+    {
+      "path": "docs/screenshots/q119-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.3) on clean build, 2026-12-17",
+      "note": "Q119.3: Codex All tab - T1 UNIQUES rarity label + target-farm source per entry"
+    },
+    {
+      "path": "docs/screenshots/q119-5.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.5) on clean build, 2026-12-17",
+      "note": "Q119.5: Pin Target clicked - Pinned (1/3), farm goal pinned from collection hole"
+    },
+    {
+      "path": "docs/screenshots/q119-6.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.6) on clean build, 2026-12-17",
+      "note": "Q119.6: after page reload Codex still shows Pinned (1/3) and 3/601 Relics"
+    },
+    {
+      "path": "docs/screenshots/q119-7.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.7) on clean build, 2026-12-17",
+      "note": "Q119.7: Codex header 3/601 Relics (0%), Next Boon at 10% (58 more)"
+    },
+    {
+      "path": "docs/screenshots/q119-8.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.8) on clean build, 2026-12-17",
+      "note": "Q119.8: phone landscape Codex - panel wider than viewport, title/tabs clipped (known defect)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
