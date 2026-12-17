@@ -254,6 +254,14 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   box.append(img);
   type RenderEntry = { key: string; layer: DollLayer; file: string; order: number; slot?: number; tier: number; filter: string };
   const expanded: RenderEntry[] = [];
+  // Dual-Z: an item holding the weapon in a bent arm stores the old hanging forearm of the base
+  // body as an eraser silhouette. Instead of painting an opaque dark blob over the scene, the
+  // base image is swapped for a cutout of itself with that arm (and the little impasto where an
+  // old hand overlapped the hip) already removed, so the background shows through cleanly under
+  // armour, robes and on the bare body alike.
+  let cutDir: string | undefined;
+  let cutLeft = false;
+  let cutRight = false;
   for (const e of keys) {
     const k = typeof e === 'string' ? e : e.key;
     const l = set.layers[k];
@@ -262,12 +270,18 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     const filter = typeof e === 'string' ? '' : e.filter || tierFilter(e.tier);
     const slot = typeof e === 'string' ? undefined : e.slot;
     if (l.eraserFile) {
-      expanded.push({ key: k, layer: l, file: l.eraserFile, order: LAYER_ORDER.arm_eraser!, slot, tier, filter: '' });
+      cutDir = l.dir;
+      if (l.eraserFile.includes('_left_arm')) cutLeft = true;
+      if (l.eraserFile.includes('_right_arm')) cutRight = true;
     }
     if (l.armFile) {
       expanded.push({ key: k, layer: l, file: l.armFile, order: LAYER_ORDER.weapon_arm!, slot, tier, filter });
     }
     expanded.push({ key: k, layer: l, file: l.file, order: dollLayerOrder(k, set.gripHand), slot, tier, filter });
+  }
+  if ((cutLeft || cutRight) && cutDir) {
+    const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? '_left_arm_cutout.png' : '_right_arm_cutout.png';
+    img.src = `${base}townart/${cutDir}/${cut}`;
   }
   expanded.sort((a, b) => a.order - b.order);
   for (const { layer: l, file, slot, filter } of expanded) {

@@ -197,7 +197,7 @@ describe('layer order', () => {
     }
   });
 
-  it('draws a Dual-Z bow as eraser, arm, then front around the armor', () => {
+  it('draws a Dual-Z bow on the arm-cutout base as arm, then front around the armor', () => {
     const prevDoc = globalThis.document;
     const made: Array<{ className: string; src: string; style: { cssText: string }; dataset: Record<string, string> }> = [];
     const makeEl = () => {
@@ -209,17 +209,26 @@ describe('layer order', () => {
     try {
       const set = dollSet(0, false)!;
       buildDoll(set, ['weapon:Recurve Bow', 'armor:Plate Armor'], '/');
+      // the base image is swapped for the cutout with the old hanging arm removed
+      const base = made.find((el) => el.className === '' && el.src.includes('/townart/'))!;
+      expect(base.src).toContain('doll-anchored/m/_left_arm_cutout.png');
+      // no opaque eraser blob is painted over the scene
+      expect(made.some((el) => el.src.includes('_left_arm_eraser.png'))).toBe(false);
       const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
-      const eraserAt = order.findIndex((s) => s.includes('doll-anchored/m/_left_arm_eraser.png'));
       const armAt = order.findIndex((s) => s.includes('bow-composite-recurved--arm.png'));
       const armorAt = order.findIndex((s) => s.includes('doll-anchored/m/armor--test-plate.png'));
       const frontAt = order.findIndex((s) => s.includes('bow-composite-recurved--front.png'));
-      expect(eraserAt).toBeGreaterThanOrEqual(0);
-      expect(armAt).toBeGreaterThan(eraserAt);
+      expect(armAt).toBeGreaterThanOrEqual(0);
       expect(armorAt).toBeGreaterThan(armAt);
       expect(frontAt).toBeGreaterThan(armorAt);
-      const eraser = made.find((el) => el.src.includes('_left_arm_eraser.png'))!;
-      expect(eraser.style.cssText).toContain('inset:0;width:100%;height:100%');
+      // crossbow (right arm) + shield (left arm) erases both arms -> both-arm cutout
+      buildDoll(set, ['weapon:Heavy Arbalest', 'shield-kite'], '/');
+      const baseBoth = made.filter((el) => el.className === '' && el.src.includes('cutout')).pop()!;
+      expect(baseBoth.src).toContain('doll-anchored/m/_both_arm_cutout.png');
+      // shield alone -> left arm cutout
+      buildDoll(set, ['shield-kite'], '/');
+      const baseLeft = made.filter((el) => el.className === '' && el.src.includes('cutout')).pop()!;
+      expect(baseLeft.src).toContain('doll-anchored/m/_left_arm_cutout.png');
     } finally {
       (globalThis as unknown as { document: unknown }).document = prevDoc;
     }

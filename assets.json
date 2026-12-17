@@ -29681,6 +29681,48 @@
       "license": "own",
       "source": "Playwright visual sample (Q30) on clean build, 2026-12-17",
       "note": "Q30 screen: skirmish bracken terrain"
+    },
+    {
+      "path": "docs/screenshots/q29-doll-fit-fix.png",
+      "license": "own",
+      "source": "Playwright screenshot of runtime buildDoll via Vite dev server (Q29 verification), 2026-12-17",
+      "note": "Q29 paperdoll fit fix: bow/crossbow/shield over armor and robe, arm cutouts, organic arms"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/_left_arm_cutout.png",
+      "license": "own",
+      "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-m-base.png (old hanging arm removed, small hip overlap inpainted)",
+      "note": "Q29 Dual-Z arm cutout base (m) used at runtime instead of opaque eraser blob"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/_right_arm_cutout.png",
+      "license": "own",
+      "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-m-base.png (old hanging arm removed, small hip overlap inpainted)",
+      "note": "Q29 Dual-Z arm cutout base (m) used at runtime instead of opaque eraser blob"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/_both_arm_cutout.png",
+      "license": "own",
+      "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-m-base.png (old hanging arm removed, small hip overlap inpainted)",
+      "note": "Q29 Dual-Z arm cutout base (m) used at runtime instead of opaque eraser blob"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/_left_arm_cutout.png",
+      "license": "own",
+      "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-f-base.png (old hanging arm removed, small hip overlap inpainted)",
+      "note": "Q29 Dual-Z arm cutout base (f) used at runtime instead of opaque eraser blob"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/_right_arm_cutout.png",
+      "license": "own",
+      "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-f-base.png (old hanging arm removed, small hip overlap inpainted)",
+      "note": "Q29 Dual-Z arm cutout base (f) used at runtime instead of opaque eraser blob"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/_both_arm_cutout.png",
+      "license": "own",
+      "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-f-base.png (old hanging arm removed, small hip overlap inpainted)",
+      "note": "Q29 Dual-Z arm cutout base (f) used at runtime instead of opaque eraser blob"
     }
   ],
   "townart/portrait-necromancer.png": {
