@@ -29959,6 +29959,12 @@
       "note": "Q112.8: phone landscape stats panel scrolled to COMBAT - Attack Speed threshold readable"
     },
     {
+      "path": "docs/screenshots/q113-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q113.1) on clean build, 2026-12-17",
+      "note": "Q113.1: single Grimoire list (5 sphere tabs, one skill dossier) - no duplicate skill lists"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
