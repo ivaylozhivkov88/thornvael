@@ -42,4 +42,32 @@ describe('long queue phase 10.4: soak battle keeps every unit finite and bounded
     }
     expect(Number.isFinite(sim.hash())).toBe(true);
   });
+
+  it('replays a mid-battle save/load snapshot 20 times without drift', () => {
+    const map = generateMap(777);
+    const sc = battleScenario(map);
+    const ids = Array.from({ length: 20 }, (_, i) => i);
+    sc.teams = ids.map((i) => i % 2);
+    sc.kinds = ids.map((i) => (i % 4 === 0 ? Kind.Mage : i % 3 === 0 ? Kind.Archer : Kind.Warrior));
+    const sim = new Sim(map, 424242, sc.teams, { combat: true, hpMul: 50, kinds: sc.kinds });
+    placeScenario(sim, sc);
+    sim.settle();
+    sim.step([{ type: 'order', order: 'swarm', ids }]);
+    for (let t = 0; t < 120; t++) sim.step([]);
+
+    const snap = sim.snapshot();
+    for (let t = 0; t < 80; t++) sim.step([]);
+    const expectedHash = sim.hash();
+
+    for (let cycle = 0; cycle < 20; cycle++) {
+      sim.restore(structuredClone(snap));
+      for (let t = 0; t < 80; t++) sim.step([]);
+      expect(sim.hash(), `cycle ${cycle} hash drift`).toBe(expectedHash);
+    }
+    for (let u = 0; u < sim.count; u++) {
+      expect(Number.isFinite(sim.x[u])).toBe(true);
+      expect(Number.isFinite(sim.y[u])).toBe(true);
+      expect(sim.cb.hp[u]).toBeGreaterThanOrEqual(0);
+    }
+  });
 });
