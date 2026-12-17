@@ -129,18 +129,10 @@ describe('Q13: every built-in map is valid and hero-reachable', { timeout: 18000
         if (!near(seen, doc, o.x, o.y)) failures.push(`${name}: prop kind=${o.kind} at ${o.x},${o.y} unreachable`);
       }
     }
-    // Known gap E5 (queue): five props in src/worlds/act1-world.map.json sit on
-    // Water/Rock terrain (unreachable). That file is Ember-forbidden (DeepSeek
-    // handoff rule), so the fix belongs to its owner/stitch regen; the standalone
-    // ford map copies were already moved. Pinned exactly — must not grow/shrink silently.
-    const KNOWN_E5 = [
-      'act1-world: prop kind=4 at 411,98 unreachable',
-      'act1-world: prop kind=3 at 414,101 unreachable',
-      'act1-world: prop kind=2 at 626,446 unreachable',
-      'act1-world: prop kind=3 at 785,412 unreachable',
-      'act1-world: prop kind=3 at 795,412 unreachable',
-    ];
-    expect([...failures].sort()).toEqual(KNOWN_E5.sort());
+    // E5 fixed: the five props in src/worlds/act1-world.map.json that sat on
+    // Water/Rock terrain were moved onto reachable tiles, so no map has an
+    // unreachable interactive prop or town NPC any more.
+    expect(failures).toEqual([]);
     expect(npcs).toBeGreaterThan(0);
     expect(objects).toBeGreaterThan(0);
   });
