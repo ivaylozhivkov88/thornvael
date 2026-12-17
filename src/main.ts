@@ -37,6 +37,7 @@ import {
   setMusic,
   setMusicAct,
   setRegionMusicIndex,
+  setSkirmishMusic,
   setSpecialMusic,
   setAmbienceAct,
   setSfx,
@@ -70,6 +71,7 @@ import {
 import { TILE, generateMap, PropKind, type MapObject } from "./map";
 import type { LoadedMission } from "./mapdoc";
 import {
+  SKIRMISH_MAP_NAMES,
   createMission,
   loadMissionByName,
   type MissionGame,
@@ -3942,11 +3944,19 @@ $("btn-sound").onclick = () => {
 };
 let musicOn = preferences.music;
 let musicMode: MusicMode = isTownNode ? "town" : "explore";
+// Q31: skirmish arenas get their biome tracks (setSkirmishMusic was exported but never called);
+// the adaptive explore/battle switching below must not override the skirmish track.
+const isSkirmishMission = loadedMission ? SKIRMISH_MAP_NAMES.has(loadedMission.doc.name) : false;
+const skirmishBiomeKey =
+  loadedMission?.doc.regions?.find((r) => r.biome)?.biome ?? currentBiomeKey;
 const musicDir = new MusicDirector();
 // Restore intent, but start audio only inside a real player gesture (mobile autoplay).
 const startPreferredMusic = (): void => {
   unlock();
-  if (musicOn) setMusic(true, musicMode);
+  if (musicOn) {
+    if (isSkirmishMission) setSkirmishMusic(skirmishBiomeKey);
+    else setMusic(true, musicMode);
+  }
   setTimeout(() => {
     if (isAudioRunning() && (!musicOn || isMusicPlaying())) {
       window.removeEventListener("pointerdown", startPreferredMusic, true);
@@ -3971,7 +3981,8 @@ $("btn-music").onclick = () => {
   unlock();
   musicOn = !musicOn;
   writePreference("music", musicOn);
-  setMusic(musicOn, musicMode);
+  if (musicOn && isSkirmishMission) setSkirmishMusic(skirmishBiomeKey);
+  else setMusic(musicOn, musicMode);
   $("btn-music").textContent = musicOn ? S.musicOn : S.musicOff;
   toggle("btn-music", musicOn);
 };
@@ -4133,7 +4144,7 @@ function updateMusic(now: number): void {
   }
   if (mode !== musicMode) {
     musicMode = mode;
-    if (musicOn) setMusic(true, mode);
+    if (musicOn && !isSkirmishMission) setMusic(true, mode);
   }
 }
 document.addEventListener("visibilitychange", () => {
