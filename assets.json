@@ -29855,6 +29855,60 @@
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q73) on clean build, 2026-12-17",
       "note": "Q73 screenshot: 02-journal-opens-on-button"
+    },
+    {
+      "path": "docs/screenshots/q98-game-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
+      "note": "Q98 game inventory with dedicated item icons"
+    },
+    {
+      "path": "docs/screenshots/q98-wiki-item-icons.png",
+      "license": "own",
+      "source": "Playwright screenshot of wiki item page (Q98) on clean build, 2026-12-17",
+      "note": "Q98 wiki unique item page with new dedicated icon"
+    },
+    {
+      "path": "docs/screenshots/q_uix-d2-layout-desktop.png",
+      "license": "own",
+      "source": "Playwright screenshot 1920x1080 (Q147) live UI, 2026-12-17",
+      "note": "Q147 D2-style split hero screens: stats left half + equipment/pack right half"
+    },
+    {
+      "path": "docs/screenshots/q_uix-d2-layout-desktop-1366.png",
+      "license": "own",
+      "source": "Playwright screenshot 1366x768 (Q147) live UI, 2026-12-17",
+      "note": "Q147 D2-style split hero screens at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q_uix-d2-layout-mobile.png",
+      "license": "own",
+      "source": "Playwright screenshot 390x844 (Q147) live UI, 2026-12-17",
+      "note": "Q147 mobile inventory layout"
+    },
+    {
+      "path": "docs/screenshots/q_uix-d2-layout-mobile-stats.png",
+      "license": "own",
+      "source": "Playwright screenshot 390x844 (Q147) live UI, 2026-12-17",
+      "note": "Q147 mobile stats layout"
+    },
+    {
+      "path": "docs/screenshots/q_uix-automap-desktop.png",
+      "license": "own",
+      "source": "Playwright screenshot 1920x1080 (Q147) live UI, 2026-12-17",
+      "note": "Q147 transparent automap overlay desktop"
+    },
+    {
+      "path": "docs/screenshots/q_uix-automap-desktop-zoomed.png",
+      "license": "own",
+      "source": "Playwright screenshot 1920x1080 (Q147) live UI, 2026-12-17",
+      "note": "Q147 transparent automap zoomed desktop"
+    },
+    {
+      "path": "docs/screenshots/q_uix-automap-mobile.png",
+      "license": "own",
+      "source": "Playwright screenshot 390x844 (Q147) live UI, 2026-12-17",
+      "note": "Q147 transparent automap mobile"
     }
   ],
   "townart/portrait-necromancer.png": {
