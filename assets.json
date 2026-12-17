@@ -29863,6 +29863,12 @@
       "note": "Q99.1: new hero moved immediately after creation (fresh-storage run, post-move frame)"
     },
     {
+      "path": "docs/screenshots/q99-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q99.2) on clean build, 2026-12-17",
+      "note": "Q99.2: campaign ford spawn after briefing (hero unresponsive to automation input, finding)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
