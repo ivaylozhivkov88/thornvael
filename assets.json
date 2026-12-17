@@ -30163,6 +30163,24 @@
       "note": "CB1: ford campaign spawn with intro toast still cycling; hero did not move under any input method this session"
     },
     {
+      "path": "docs/screenshots/cb2-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB2) on clean build, 2026-12-17",
+      "note": "CB2: ClassSkills screen live via Skills button; header shows Town respec: 100 gold, 3 specialization tabs, rank costs"
+    },
+    {
+      "path": "docs/screenshots/cb2-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB2) on clean build, 2026-12-17",
+      "note": "CB2: town dialogue live (Market Tanner ambient bark with Close); shop/school sheets not reached (service NPCs off locked camera)"
+    },
+    {
+      "path": "docs/screenshots/cb2-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB2) on clean build, 2026-12-17",
+      "note": "CB2: Peddler Merrin walk-order toast; panel DOM text read as Missions and tools / Mission: Blood at the Ford / Town: Thornwick Market"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
