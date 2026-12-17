@@ -60,14 +60,17 @@ const FIGURES = [
 
 /** Slot draw order, lowest first. Mirrors LAYER_ORDER in src/doll.ts — `tests/doll.test.ts`
  *  parses this literal and fails if the two copies drift apart.
- *  boots < armor < gloves (free hand) < shield / offhand-mage < helm < weapon < gripping glove. */
-export const SLOT_LEVEL = { boots: 10, armor: 20, gloves: 30, shield: 40, 'offhand-mage': 40, helm: 50, weapon: 60 };
+ *  arm eraser < boots < weapon arm < armor < gloves (free hand) < shield / offhand-mage < helm < weapon < gripping glove. */
+export const SLOT_LEVEL = { arm_eraser: 5, boots: 10, weapon_arm: 15, armor: 20, gloves: 30, shield: 40, 'offhand-mage': 40, helm: 50, weapon: 60 };
 /** The gripping hand's glove is the only layer above the weapon: the fist wraps the shaft. */
 export const GRIP_GLOVE_ORDER = 65;
 
 /** Every variant layer sorts as its base slot. */
 const SLOT_ALIASES = [
+  [/^arm-eraser/, 'arm_eraser'],
   [/^boots-[lr]$/, 'boots'],
+  [/^weapon-arm/, 'weapon_arm'],
+  [/^robe-/, 'armor'],
   [/^gloves-[lr]$/, 'gloves'],
   [/^shield-/, 'shield'],
   [/^offhand-mage-/, 'offhand-mage'],
