@@ -55,6 +55,13 @@ test('skill thresholds and growth explanations are visible in Character Stats, i
   const guard = page.locator('#char-sheet [data-skill="1"]');
   await expect(guard).toContainText('Guard: Rank 10');
   await expect(guard).toHaveAttribute('aria-label', /Maximum Rank 10/);
+  // Q149: Stats renders only the hero class's legacy tracks (Warrior: Blade/Guard).
+  // Sorcery is the Mage track, so switch class before asserting it.
+  await page.evaluate(() => {
+    const g = (window as unknown as { __game: HeroGame }).__game;
+    g.sim.hero!.cls = 1;
+    g.heroUi.refresh(true);
+  });
   const sorcery = page.locator('#char-sheet [data-skill="2"]');
   await expect(sorcery).toContainText('Sorcery: Rank 0');
   await expect(sorcery).toHaveAttribute('aria-label', /0\/8 uses, 8 to Rank 1/);
