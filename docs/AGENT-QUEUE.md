@@ -26,7 +26,6 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 | № | Задача | Агент | Статус | Източник / бележки |
 |---|---|---|---|---|
 | Q10 | Дълга опашка: фазите от DEEPSEEK-LONG-QUEUE.md по ред (playtest → диалози/куестове → бой/баланс → предмети/кукла → карти/навигация…) | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 00:10 Sofia | docs/DEEPSEEK-LONG-QUEUE.md; claim по една точка |
-| E6 | 13 ambient field NPC-а нямат runtime път в играта (field-peat-cutter, field-fen-hermit, field-leech-apothecary, field-dike-surveyor, field-bog-scavenger, field-marsh-flagellant — act2; field-wreck-diver, field-salt-raker, field-escaped-oarsman, field-cliff-falconer, field-net-mender, field-lighthouse-keeper — act3; field-relic-smuggler — act4) — свържи ги с ambient spawns/разположение на карти или ги премахни изрично като wiki-only данни | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 10:05 Sofia | Източник Q17 (Ember, 2026-12-17): `field-npcs.json` няма нито един src consumer (само wiki builder); 33 от 46-те field NPC-а работят в играта, защото са авторени отделно в map towns/dialogues/quests; тези 13 са само flavor редове. Pin-нати точно в `tests/q17-town-pass.test.ts`. |
 | Q25 | Champion модификатори с една ясна заплаха и четим отговор | Ember | IN PROGRESS Ember 2026-12-17 10:03 Sofia | Одобрено от Ивайло 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q21–Q26 по-долу. |
 | Q26 | Всяка формула се тества срещу конкуренцията | свободен (DeepSeek/Ember) | TODO | Одобрено от Ивайло 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q21–Q26 по-долу. |
 | Q27 | Визуална проверка в играта за всеки екран и всеки арт | свободен (DeepSeek/Ember/Antigravity) | TODO | Максимална готовност 2026-12-17. Очаквано 6–12 ч / 500k–1M токена. Детайли в секция Q27–Q39 по-долу. |
@@ -47,6 +46,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Commit | Дата |
 |---|---|---|---|---|
+| E6 | 13 ambient field NPC-а (act2: peat-cutter/fen-hermit/leech-apothecary/dike-surveyor/bog-scavenger/marsh-flagellant; act3: wreck-diver/salt-raker/escaped-oarsman/cliff-falconer/net-mender/lighthouse-keeper; act4: relic-smuggler) вече са поставени като town NPC с текст в `towns[0].npcs` + `text.npc.*` на `act2-world`/`act3-world`/`act4-world`; pin-ът в `tests/q17-town-pass.test.ts` махнат; q17+q13 15/15, act-worlds/large-maps/quest-offers 55/55 | DeepSeek | 5d26c0a0 | 2026-12-17 |
 | E5 | act1-world: 5 props от Water/Rock преместени на достижими тайлове (kind4 411,98→406,93; kind3 414,101→412,103; kind2 626,446→635,440; kind3 785,412→785,415; kind3 795,412→795,415); pin-ът в tests/q13-map-pass.test.ts махнат; q13-map-pass 7/7 | DeepSeek | e789df14 | 2026-12-17 |
 | Q9 | Кукла: Dual-Z runtime (`src/doll.ts`), 150 anchored слоя (`doll-anchored/{m,f}`), 68 иконки 128x128 (`public/itemicons/`), скрийншот (`docs/screenshots/q9-paperdoll-fit.png`) | Antigravity | d7177bb6 | 2026-12-17 |
 | Q3 | Опашка T-012 нататък: T-012 (Ember f0095790), T-013 части 1–4, T-015 Акт IV данни (зони/босове/40 униката 09b2901b, 34 куеста e9e44065) | DeepSeek | 09b2901b, e9e44065 | 2026-12-17 |
