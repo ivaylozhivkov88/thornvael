@@ -29935,6 +29935,30 @@
       "note": "Q105.1: town scene with NPCs only; hero unresponsive in idle scene, shop dialogue not reached live"
     },
     {
+      "path": "docs/screenshots/q112-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.1) on clean build, 2026-12-17",
+      "note": "Q112.1: Character Stats COMBAT panel - Attack Speed +0% 18t swing, next +4% (4 more) -> 17t"
+    },
+    {
+      "path": "docs/screenshots/q112-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.2) on clean build, 2026-12-17",
+      "note": "Q112.2: Character Stats COMBAT panel - Faster Cast +0% 15f cast, next +9% (9 more) -> 14f"
+    },
+    {
+      "path": "docs/screenshots/q112-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.3) on clean build, 2026-12-17",
+      "note": "Q112.3: Character Stats COMBAT panel - missing amounts to next breakpoint shown in parentheses"
+    },
+    {
+      "path": "docs/screenshots/q112-8.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.8) on clean build, 2026-12-17",
+      "note": "Q112.8: phone landscape stats panel scrolled to COMBAT - Attack Speed threshold readable"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
