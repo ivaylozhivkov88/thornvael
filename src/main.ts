@@ -2762,7 +2762,10 @@ const contentText = Promise.all([
   loadMonsterCodex(),
   loadCodexLore(),
   loadDifficultyFlavor(),
-  loadAchievements((m) => toast(m)),
+  loadAchievements((m) => {
+    toast(m);
+    play("sfx_achievement", 5);
+  }),
   loadMercLines(),
   loadBarkContent(),
   loadHeroFlavor(),

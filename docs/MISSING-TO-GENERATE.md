@@ -1,0 +1,311 @@
+# MISSING-TO-GENERATE — всичко, което липсва за генериране (арт, икони, музика, звуци, ефекти)
+
+Дата: **18.12.2026** (Sofia) · Задание: Q170 одит на свързаното в живата игра + единен списък на липсващото за Muse/потребителя.
+Обхват: `public/itemicons/`, `public/townart/`, `src/doll-layers.json`, `public/audio/` (264 root + voices), `src/audio*.ts`, `public/vfx/`, `public/spellicons/`, `public/skillicons/`, `public/townnpcs/`, `public/art/slides/`, `docs/AUDIO-AUDIT.md`, `docs/Q150-ITEM-ICONS-AUDIT.md`, `docs/Q98-ITEM-ICONS-REPORT.md`, `docs/ART-AUDIT-2026-12-16.md`, `tests/q98-item-icons-wiring.fixture.json`.
+
+## Резюме с числа
+
+| Категория | Липсва за генериране | Бележка |
+|---|---:|---|
+| Item икони — non-gear (отвари/еликсири, томове, свитъци) | **58** | 8 отвари/еликсира + 10 тома + 40 свитъка; всички показват общия `itemicons/sh-material.png` |
+| Item икони — gear без собствен арт | **114** | 188 gear предмета в runtime: 74 с уникална/батч рисунка, 114 споделят 46 общи файла (`tvitem-*`, `orb.png`, `mirror-of-the-astral-veil.png`) |
+| Item икони — unique без dedicated PNG | **8** | от Q98 фикстура `uniqueMissing` (част от 114-те по-горе, но отделен приоритет) |
+| Item икони — set/unique части извън базовите 118 | **29** | от тях **17** сет части по Q150 §6 (+12 unique/сет частична употреба) |
+| Item икони — одобрени, но невключени (сираци) | **32** | 27 ръкавици/гривни от премахнатия gloves слот + 5 chronicle икони без item данни |
+| Paperdoll — липсващи собствени модели | **3** | Voss's Marrow-Needle, Horn of the Broken Ford, Ashbrook Breaker (по ART-AUDIT; в `doll-layers.json` няма такива ключове) |
+| Portrait арт | **0** | 73/73 портрета (24 merc + 49 NPC) + 47/47 mon + 8 героя съществуват; 171 wiki икони в `public/wiki/icons/` |
+| Loading slides | **0** | 12/12 модерни слайда в `public/art/slides/`, всички заредени |
+| Skill/Spell икони | **0** | skillicons атлас 48/48 кадъра (4 класа × 12), spellicons 18 кадъра в атласа |
+| Музика — липсващи теми | **12** | 12 от 16 боса нямат собствена тема (ползват `music_battle_elite`); 44 музикални файла в repo, 42 в каталога (+2 готови невключени) |
+| Звуци (SFX) — липсващи за генериране | **~52+** | 12 бос роара (само 4 имат), ~40 видови/семейни чудовищни гласа, варианти за оръжия; 17 готови звука стоят невключени |
+| VFX | **~32** | 18 bespoke spell VFX + 16 static VFX срещу 50 умения; останалите ползват school projectile/impact |
+
+**Общо липсващи неща за генериране: ~237 арт/иконни единици + 12 музикални теми + ~52+ звука + ~32 VFX.)
+
+---
+
+## 1. Item икони без одобрен dedicated арт
+
+Правила за всички икони в тази секция:
+- **Размер:** 128×128 PNG (RGBA), прозрачен фон; ако генерираш на плътен фон — чисто магента `#FF00FF` (или `#00FF00` ако предметът е магента/лилав/розов), без градиент, без сянка на пода, без рамка; flood-fill от 4-те ъгъла + despill на ръба.
+- **Стил:** като одобрените `own-item-icons` (тъмен контур, топъл/студен key light, читаем силует на 32–48 px, без текст върху иконата).
+- **Свързване:** `public/itemicons/<slug>.png` + slug в `src/own-item-icons.json`; slug-ът НЕ трябва да е в `src/data/bad-itemicons.json` (иначе `OWN_ICONS` го филтрира). За базови предмети с общ alias: махни реда от `src/data/item-icon-aliases.json` или го насочи към новия slug; за non-gear: `iconForItemDef` в `src/codex.ts` вече връща `NON_GEAR_ICON_FALLBACK`, т.е. при dedicated арт за non-gear трябва да се добави изключение/alias в `item-icon-aliases.json` (напр. `"Healing Draught": "healing-draught"`) — без да се пипа `bad-itemicons.json` освен ако slug-ът е там като стар placeholder (тогава новият файл се записва със същия slug и се маха от BAD списъка след одобрение).
+- **Wiki:** `npm run wiki:data` след добавяне; `tools/build-wiki-data.mjs` чете същите таблици.
+- **Приоритет:** P1 = неща, които играчът вижда постоянно (отвари/свитъци в инвентара и магазина, базови оръжия/брони); P2 = рядко виждани; P3 = уникати/сетове.
+
+### 1.1 Non-gear — 58 предмета (P1, всички на `itemicons/sh-material.png`)
+
+Всички тези имена са в `public/data/items.json` (kind `potion`/`learn`), без одобрен dedicated арт. Иконите им в момента са един и същ свитък `sh-material.png` — най-видимата липса в инвентар/магазин/кодекс.
+
+**Отвари/еликсири — 8 (P1):**
+
+| Име | Тип / тиър | Предложение за икона |
+|---|---|---|
+| Healing Draught | potion, t1 | червена стъклена фласка с корк |
+| Greater Healing Draught | potion, t3 | по-голяма червена фласка със златен обков |
+| Mana Draught | potion, t1 | синя стъклена фласка с корк |
+| Greater Mana Draught | potion, t3 | по-голяма синя фласка със златен обков |
+| Elixir of Body | potion, t4 | кехлибарен еликсир, мускулест/каменен мотив |
+| Elixir of Agility | potion, t4 | зелено-жълт еликсир, перо/стъпка мотив |
+| Elixir of Mind | potion, t4 | виолетов еликсир, око/звезда мотив |
+| Elixir of Spirit | potion, t4 | бяло-златист еликсир, пламък/слънце мотив |
+
+Примерни промптове:
+1. `dark fantasy RPG item icon, round glass healing potion with red liquid and cork stopper, thick dark outline, warm rim light, isolated on solid magenta #FF00FF background, 128x128, no text`
+2. `dark fantasy RPG item icon, ornate greater mana elixir, deep blue liquid in faceted glass vial with gold filigree, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no shadow`
+3. `dark fantasy RPG item icon, set of four stat elixirs: amber body, green agility, violet mind, gold spirit, each a corked vial with matching gem motif, hand-painted, solid magenta #FF00FF background, 128x128`
+
+**Томове — 10 (P2; по-голям том с кожена корица, метални ъгли, school-ен символ):**
+
+| Том | Школа | Тиър | Символ/цвят |
+|---|---|---|---|
+| Tome of Ice Storm | water | 4 | лед/синьо |
+| Tome of Healing Rain | water | 4 | капки/светло синьо |
+| Tome of Chain Lightning | air | 4 | мълния/жълто-бяло |
+| Tome of Stone Curse | earth | 4 | пукнат камък/сиво-кафяво |
+| Tome of Quake | earth | 5 | разцепена земя/кехлибар |
+| Tome of Resurrect | astral | 5 | слънце/злато |
+| Tome of Meteor | fire | 5 | огнено кълбо/оранжево |
+| Tome of Blizzard | water | 5 | снежинка/ледено синьо |
+| Tome of Thunderstorm | air | 5 | буря/виолетово-жълто |
+| Tome of Time Warp | astral | 5 | пясъчен часовник/злато |
+
+Примерни промптове:
+1. `dark fantasy RPG item icon, thick leather-bound spell tome with ice crystal emblem on cover, blue gem, metal corners, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no text`
+2. `dark fantasy RPG item icon, ancient astral tome with golden sun emblem and hourglass, worn leather, hand-painted, dark outline, solid magenta #FF00FF background, 128x128`
+
+**Свитъци — 40 (P1/P2; навит пергамент с восъчен печат и училищен цвят):**
+
+| Школа | Брой | Свитъци (тиър) |
+|---|---:|---|
+| fire | 8 | Fire Bolt (3), Fireball (4), Flame Burst (3), Ignite (3), Inferno (4), Cinder Lance (2), Peat-Gas Blast (3), Vitrify (4) |
+| water | 6 | Frost Bolt (3), Chain Frost (4), Healing (3), Grit Through Pain (2), Brine Frost (3), Grave Chill (2) |
+| air | 5 | Lightning (3), Haste (3), Gale (3), Wind Ward (3), Static Arc (2) |
+| earth | 14 | Rock Throw (3), Stone Skin (3), Poison Cloud (3), Iron Skin (4), Acid Rain (4), Shield Bash (2), Cleave Arc (2), Hamstring Cut (2), Sunder Plate (3), Whirlwind Maul (4), Executioner's Blow (4), Bodkin Shot (2), Volley of Reeds (3), Heartseeker (4) |
+| astral | 7 | Blessing (3), Weaken (3), Corpse Burst (4), Meditation (2), Mana Burn (4), Siphon Ley (2), Marrow Dart (2) |
+
+Примерни промптове:
+1. `dark fantasy RPG item icon, rolled parchment spell scroll tied with cord, red wax seal with flame sigil, warm orange glow, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no text`
+2. `dark fantasy RPG item icon, rolled parchment scroll with blue frost wax seal and ice rune, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no text`
+3. `dark fantasy RPG item icon, charred leather-bound scroll with green poison seal and cracked stone sigil, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no text`
+
+> Забележка: може да се направи по 1 базова рисунка на школа/тип и варианти, но за да изчезне `sh-material.png` напълно е нужен поне по 1 собствен PNG на предмет (58 файла).
+
+### 1.2 Gear без собствен одобрен арт — 114 предмета (P1/P2)
+
+Всички долу са runtime `ITEMS` (kind gear) и в момента показват общ/споделен одобрен файл. Формат на реда: `споделен файл (брой): имена`. Ако генерираш dedicated икона за даден предмет, сложи `public/itemicons/<slug>.png`, добави slug в `src/own-item-icons.json` и махни alias-а (ако има такъв в `item-icon-aliases.json`).
+
+**Weapon — 38**
+- `tvitem-border-picket-broadsword` (5): Rusty Sword, Iron Sword, Steel Sword, Knight Sword, Thorn Blade
+- `tvitem-galvanic-assaying-staff` (2): Oak Staff, Thorn Staff
+- `tvitem-astral-sovereigns-spire` (4): Ash Staff, Rune Staff, Star Staff, Astral Sovereign's Spire
+- `tvitem-canva-dirk` (7): Adamantium Needle, Flint Stiletto, Steel Rondel, Duelist Poignard, Main-Gauche, Shadow Dirk, Whispering Dirk of the Fen-Strider
+- `tvitem-redmarsh-reavers-cleaver` (6): Woodcutter Handaxe, Bearded Battleaxe, Tempered War Axe, Crescent Broadaxe, Berserker Decapitator, Redmarsh Reaver's Cleaver
+- `tvitem-crown-forged-greatmaul` (2): Steel Warhammer, Crown-Forged Greatmaul
+- `tvitem-foundry-quenched-flamberge` (5): Two-Handed Claymore, Bastard Greatsword, Flamberge, Executioner Blade, Dreadnought Zweihander
+- `tvitem-boreal-frost-weavers-wand` (2): Willow Wand, Boreal Frost-Weaver's Wand
+- `tvitem-drowned-belfry-yew-wand` (2): Yew Wand, Astral Archon Wand
+- `tvitem-ember-weavers-focus` (3): Amber Focus Wand, Crystal Siphon Wand, Ember-Weaver's Focus
+
+**Helm — 17**
+- `tvitem-ditch-walker-kettle-helm` (1): Iron Helm
+- `tvitem-soot-blackened-dread-helm` (1): Steel Helm
+- `tvitem-copper-threaded-scholar-hat` (1): Scholar Hat
+- `tvitem-crown-forged-great-helm` (2): Steel Basinet, Crown-Forged Great-Helm
+- `tvitem-alder-vanguards-sallet` (2): Dread Crest Helm, Alder Vanguard's Sallet
+- `tvitem-astral-sovereigns-diadem` (2): Apprentice Circlet, Astral Sovereign's Diadem
+- `tvitem-peat-stained-stalker-cowl` (1): Sage Cowl
+- `tvitem-refracting-diamond-diadem` (1): Archmage Diadem
+- `tvitem-wormwood-filter-cowl` (1): Stalker Hood
+- `tvitem-redmarsh-reavers-visage` (2): Shadow Mask, Redmarsh Reaver's Visage
+- `tvitem-iron-wardens-visor` (1): Iron Warden's Visor
+- `tvitem-shadow-stalkers-cowl` (1): Shadow-Stalker's Cowl
+- `tvitem-boreal-frost-weavers-circlet` (1): Boreal Frost-Weaver's Circlet
+
+**Armor — 14**
+- `tvitem-alder-vanguards-brigandine` (2): Padded Jerkin, Alder Vanguard's Brigandine
+- `tvitem-muster-roll-ring-mail` (2): Chain Mail, Interlocking Ring Mail
+- `tvitem-crown-forged-full-plate` (3): Plate Armor, Gothic Full Plate, Crown-Forged Full Plate
+- `tvitem-salt-cured-brigandine-coat` (1): Studded Leather Armor
+- `tvitem-bog-tanned-leather-jerkin` (1): Hardened Brigandine
+- `tvitem-iron-wardens-hauberk` (1): Iron Warden's Hauberk
+- `tvitem-robe-of-the-blazing-core` (1): Robe of the Blazing Core
+- `tvitem-redmarsh-reavers-hauberk` (1): Redmarsh Reaver's Hauberk
+- `tvitem-boreal-frost-weavers-robe` (1): Boreal Frost-Weaver's Robe
+- `tvitem-astral-sovereigns-robes` (1): Astral Sovereign's Robes
+
+**Ring — 16**
+- `tvitem-boreal-frost-weavers-band` (16): Ring of Might, Ring of Grace, Ring of Insight, Ring of Calm, Great Ring of Might, Great Ring of Grace, Great Ring of Insight, Great Ring of Calm, Copper Band, Bone Ring, Ring of Valor, Ring of the Scribe, Ring of the Champions, Ring of the High Archon, Signet of Unbroken Vigor, Boreal Frost-Weaver's Band
+
+**Amulet — 16**
+- `tvitem-astral-sovereigns-eye` (8): Ember Charm, Storm Charm, Stone Charm, Clay Talisman, Bronze Locket, Astral Medallion, Prismatic Choker, Astral Sovereign's Eye
+- `tvitem-heart-of-cinders` (8): Frost Charm, Life Charm, Mind Charm, Ward Charm, Bloodstone Pendant, Heart of the Colossus, Medallion of the Celestial Spire, Heart of Cinders
+
+**Shield/Offhand — 7**
+- `orb` (4): Novice Glass Focus, Chiseled Quartz Focus, Astral Sphere, Eye of the Cosmos
+- `mirror-of-the-astral-veil` (2): Radiant Spell-Mirror, Mirror of the Astral Veil
+- `tvitem-iron-wardens-tower` (1): Iron Warden's Tower
+
+**Boots — 6**
+- `tvitem-iron-wardens-greaves` (2): Juggernaut War Greaves, Iron Warden's Greaves
+- `tvitem-threshold-astral-walkers` (1): Astral Walkers
+- `tvitem-boots-of-the-mist-strider` (1): Boots of the Mist-Strider
+- `tvitem-alder-vanguards-striders` (1): Alder Vanguard's Striders
+- `tvitem-crown-forged-greaves` (1): Crown-Forged Greaves
+
+Примерни промптове (gear):
+1. `dark fantasy RPG item icon, worn iron longsword, notched blade, leather-wrapped grip, hand-painted, thick dark outline, isolated on solid magenta #FF00FF background, 128x128, no text`
+2. `dark fantasy RPG item icon, iron kettle helm with riveted band and weathered patina, hand-painted, thick dark outline, solid magenta #FF00FF background, 128x128, no text`
+3. `dark fantasy RPG item icon, interlocking ring mail hauberk, riveted iron rings over dark cloth, hand-painted, thick dark outline, solid magenta #FF00FF background, 128x128, no text`
+
+> Q98 фикстурата (`tests/q98-item-icons-wiring.fixture.json` → `gearMissing`, 197 имена) е по-широкият списък (118 базови от `items.json` + 79 set/unique части без собствен `<slug>.png`). След Q150 §7 голяма част от базовите вече са с батч рисунки/alias; 114-те по-горе са точният остатък, който още споделя общи файлове. Пълният `gearMissing` е валиден източник за set/unique части извън `ITEMS`.
+
+### 1.3 Unique без dedicated PNG — 8 (P2)
+
+| Unique | Базова икона в момента (Q150 §2) |
+|---|---|
+| Tollkeeper's Receipt | cleaver (base handaxe) |
+| Tax-Collector's Recurve | `ash-shortbow.png` |
+| Ash-Draft Greatbow | `windpiercer-greatbow.png` |
+| Redrock Misericorde | `canva-dirk.png` |
+| Gale-Rigging Composite | `composite-war-bow.png` |
+| Whispering Dirk of the Fen-Strider | `canva-dirk.png` |
+| Warden's Seal-Wand | `tvitem-drowned-belfry-yew-wand.png` (през базовия Astral Archon Wand) |
+| Ruptured Spire Lens | `orb.png` (през Chiseled Quartz Focus) |
+
+Пример: `dark fantasy RPG item icon, ornate unique greatbow of ash wood with brass draft-hooks and ember-red string, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no text`
+
+### 1.4 Set/unique части извън базовите 118 — 29 (от тях 17 сет части по Q150 §6) (P2)
+
+Всички са на споделен `tvitem-*`/огледало файл:
+- Iron Warden's Visor, Tower, Hauberk, Greaves
+- Ember-Weaver's Focus, Robe of the Blazing Core, Heart of Cinders
+- Shadow-Stalker's Cowl, Boots of the Mist-Strider
+- Alder Vanguard's Sallet, Brigandine, Striders
+- Redmarsh Reaver's Cleaver, Visage, Hauberk
+- Boreal Frost-Weaver's Wand, Circlet, Robe, Band
+- Crown-Forged Greatmaul, Great-Helm, Full Plate, Greaves
+- Astral Sovereign's Spire, Diadem, Robes, Eye
+- Mirror of the Astral Veil, Whispering Dirk of the Fen-Strider
+
+Пълният списък на липсващите сет части по Q98 е 44 имена в `fixture.setMissing` (17 JSON set pieces + 27 sim-set pieces); след Q150 §7 част от тях вече са с одобрени батч икони. За генератор: дай приоритет на 17-те сет части, които са в `ITEMS` (горния списък).
+
+### 1.5 Одобрени, но невключени dedicated PNG — 32 (не за генериране, за решение)
+
+- **27** остатъци от премахнатия gloves слот: `archon-handwraps`, `ash-runner-grips`, `bowyers-horn-bracer`, `brawlers-ironknuckles`, `cinder-weavers-wraps`, `gauntlets-of-the-stone-colossus`, `glove-l`, `grips-of-the-zephyr-archer`, `insulated-assay-gloves`, `iron-gauntlets`, `leather-gloves`, `net-sinker-channeler-wraps`, `novice-wraps`, `peat-ash-silk-gloves`, `punt-pole-grips`, `reinforced-vambraces`, `seawall-grip-bracers`, `shadowstrike-grips`, `silk-gloves`, `spellslingers-silk-cuffs`, `steel-gauntlets`, `studded-bracers`, `tannin-stained-wraps`, `titan-war-gauntlets`, `vanes-whisper-grips`, `velvet-channelers`, `wreck-divers-bracers` — готови PNG-та, но няма gloves слот в runtime; за да се покажат, трябва решение за нов слот/предмети.
+- **5** Act I chronicle икони без item данни: `copper-grounding-ring`, `customs-wardens-seal`, `flintbound-cuirass`, `sealed-courier-tube`, `watchmans-arming-sword`.
+- 353-те стари процедурни placeholder-а в `src/data/bad-itemicons.json` НЕ се ползват и не трябва да се връщат.
+
+---
+
+## 2. Арт и спрайтове
+
+### 2.1 Карта/град/зони
+
+Одитът на 18.12 не намери липсващи map/town арт файлове: 4 atlases (`objects`, `wave3-objects`, `nature-props`, `props-wave2`, `props-story`), 16 boss telegraph PNG-а, 48 townfolk спрайта (`public/townnpcs/townnpcs.{png,json}` — 12 роли × 4 idle кадъра), 12 loading slides, 39 spell icons, 16 static VFX, 144 spell VFX кадъра — всичко е реферирано и се рисува. `npm run check:atlases` минава (exit 0).
+
+### 2.2 Paperdoll — доказани липси
+
+- **3 unique оръжия без собствен слой в `src/doll-layers.json`:** `Voss's Marrow-Needle`, `Horn of the Broken Ford`, `Ashbrook Breaker` (проверено: няма такива ключове; по ART-AUDIT §3 липсват и 5-те оръжия, но `Fossilized Lien Wand` и `Leviathan-Rib Focus` вече съществуват). За тях: PNG 597×800 RGBA, чист `#FF00FF` фон, мащаб и anchor по `docs/PAPERDOLL-ANCHOR-CONTRACT.md`; свързване в `doll-layers.json` (8 тела).
+- **Базови оръжия с generic модели:** по ART-AUDIT §3 41 базови вида ползваха generic `weapon-bow/axe/mace/spear/dagger`. Q29b покри лъковете и арбалетите (33 ключа × 8 тела, `doll-anchored`). За останалите базови типове (меч, брадва, маса, кама, копие, пръчка) няма документиран нов собствен модел — ако още не е покрито, генерирай по 1 базов модел на тип (не на предмет).
+- **Ръкавици:** gloves слотът е премахнат визуално; 27-те готови икони горе чакат решение — не генерирай нови.
+
+### 2.3 Портрети и NPC
+
+- 0 липси: 49 NPC + 24 merc портрета в `public/townart/portraits/` (вкл. `npc-marlow-reeve`, `npc-edda-miller`, `npc-dunstan-innkeeper`, които ART-AUDIT от 16.12 бележеше като липсващи), 47 mon портрета, 8 hero портрета.
+- Единствените „нереферирани“ файлове в `public/townart/doll/` са 16 стари експериментални helm слоя (`helm--new-*`, `helm--sheet*`) — не са одобрени за runtime и не са част от този списък.
+
+---
+
+## 3. Музика
+
+### 3.1 Какво има и какво се ползва
+
+44 `.m4a` файла в `public/audio/music_*.m4a`; каталог/директор в `src/audio-catalog.ts`, `src/audio-adaptive.ts`, `src/audio.ts`. Всички 42 каталог-трака съществуват на диск. Свързани по контекст:
+- Меню: `music_main_theme` (66 s seamless loop, собственият „The Anvil's Last Chord“), `music_char_select`.
+- Град: `music_town_thornwick`, `music_town_redmarsh`, `music_town_oakhaven`, `music_town_ironcamp`, generic `music_town` (през `MUSIC_HUBS`).
+- Поле: 12 експлор теми (`music_explore_act{1..4}_*`, 3 на акт) + generic `music_explore` (през `getMusicForAct`/`setRegionMusicIndex`).
+- Бой: `music_battle_act1..4`, `music_battle_elite`, generic `music_battle`.
+- Бос: `music_boss_{morvessa,gorrathul,vesperion,ashkarath,ashkarath_phase2}`.
+- Skirmish: `music_skirmish_{forest,marsh,desert,crypt,volcanic}`.
+- Изход/финал: `music_victory`, `music_defeat`, `music_cutscene_crown`, `music_cutscene_omen`, `music_ending_crown`, `music_ending_ember`.
+- **Готови, но невключени (не генерирай наново):** `music_main_menu` (стар синт menu bed, заместен от main theme), `music_stinger_low_hp` (ниско HP ползва процедурален heartbeat `playLowHpHeartbeat`).
+
+### 3.2 Липсващи музикални теми за генериране
+
+Формат: `.m4a` AAC (или `.ogg`/`.mp3` при нужда), loop-safe (без fade към тишина в края, ~2–4 s intro/outro или seamless loop), 128–192 kbps, 60–150 s; стил: мрачно фентъзи, оркестрално-синтезирано (като съществуващите `music_*`), без вокали.
+
+| Контекст | Липсва | Защо |
+|---|---:|---|
+| Бос теми за 12 не-акт босове | **12** | `public/data/content/bosses.json` има 16 боса; само morvessa, gorrathul, vesperion, ashkarath (+phase2) имат тема. Останалите: `velen`, `grok-tar`, `mordred-the-ashen`, `krag-ironhide`, `lady-selene`, `matriarch-voss`, `elder-juggernaut`, `lord-captain-korvus`, `arch-mage-malrik`, `arch-warden-korrath`, `ember-overlord-vorak`, `baron-vane` → ползват `music_battle_elite`. |
+| Експлор варианти (по избор) | 0–12 | 3 теми на акт за 46 мисии; може да добавиш 3-та/4-та тема за акт или под-биом. |
+
+Примерни промптове:
+1. `dark fantasy orchestral boss theme, 90-120s seamless loop, low brass ostinato, taiko and anvil hits, choir pad, aggressive string ostinato, minor key, 150 bpm, no vocals, mp3/ogg 192kbps`
+2. `dark fantasy action RPG boss theme for a pale sorceress duel, eerie strings, glass harmonica motif, war drums, swell to 2/3, loopable, no vocals`
+3. `dark fantasy exploration loop, 120s seamless, sparse lute and low strings, distant horns, mountain wind ambience, melancholic, no vocals`
+
+Свързване: добави id в `MUSIC_BOSS`/`getBossMusic` (`src/audio-catalog.ts`) и файл `public/audio/<id>.m4a`; пусни `npm run manifest` (manifest чете git index) и тестовете за audio.
+
+---
+
+## 4. Звуци / SFX
+
+### 4.1 Какво има
+
+264 root `.m4a` в `public/audio/` (82 `sfx_*`, 31 spell cast/impact, 18 amb, 22 стъпки, 10+ удара/замаха, 18 UI/town, 12+ чудовища/босове) + 2249 гласови клипа. Ядрени SFX (76), 32 spell cast, музика и гласове: **0 липсващи файла** (`docs/AUDIO-AUDIT.md`). Всички са preload-нати през `src/audio.ts`/`src/audio-catalog.ts`.
+
+**Готови, но невключени в gameplay (не генерирай наново — за решаване/свързване):**
+- `sfx_achievement` — вече свързан в `src/main.ts` (Q170).
+- `sfx_game_save` — вече свързан в `src/saveui.ts` при ръчен save (Q170).
+- Останалите невключени: `sfx_chest_open`, `sfx_door_heavy`, `sfx_trap_trigger`, `sfx_secret_reveal`, `sfx_waypoint_activate`, `sfx_cooldown_ready`, `sfx_low_health`, `sfx_mana_empty`, `sfx_quest_fail`, `sfx_unit_select`, `sfx_cmd_attack/hold/move`, `amb_weather_rain`, `amb_weather_embers`, `town_market_crowd`, `town_anvil_hammer`, `town_cart_wheel`, `town_tavern_murmur`, `town_watch_bell`, `ui_button_hover`, `ui_menu_open`, `ui_menu_close`; както и 10-те стъпки `step_snow_*`, `step_ash_*`, `step_snow_ash_*`, `step_wood_plank_*`, `step_marsh_mud_*` (кодът ползва `TERRAIN_STEPS` в `audiologic.ts`, който мапва само grass/dirt/water/stone).
+- 21 spell impact файла са дублирани по съдържание (напр. blessing/mana_burn/meditation/resurrect/time_warp/weaken impact) — работят, но звучат еднакво.
+
+### 4.2 Липсващи за генериране
+
+Формат: кратки `.m4a`/`.ogg`/`.wav` (60 ms–3 s за удари/UI, 1–3 s за гласове/роари), mono за пространствени, 44.1/48 kHz; стил: органично-синтезиран dark fantasy (като съществуващите).
+
+| Категория | Липсва | Детайли / къде се свързва |
+|---|---:|---|
+| Бос роари | **12** | `SFX_BOSS_ROARS` в `audio-catalog.ts` има само morvessa/gorrathul/vesperion/ashkarath; `playBossRoar`/`getBossRoarSfx` падат към null. Добави `boss_roar_<id>.m4a` за 12-те боса от §3.2. |
+| Видови чудовищни гласове (aggro/hit/death) | **~36–40** | Има 6 семейства (`beast/undead/skeleton/caster/construct/insect`) и `mon_aggro_*`, `mon_hit_*`, `death_*`; 52 вида в bestiary ползват семейния fallback. Приоритет: уникатни видове (босове-чудовища, mimics, drakes, eater/colossus), после по-чести. Свързване: `getMonster*Sfx` в `src/audio-catalog.ts` по family/kind. |
+| Различни замахи за оръжия | **4–6** | `WEAPON_SWINGS` в `audiologic.ts`: axe/blunt/mace/hammer споделят `swing_axe_1`; нужни са `swing_axe_2`, `swing_blunt_1..2`, `swing_mace_1`, `swing_hammer_1`. |
+| Удари за mace/hammer и лък/стрела/кама | **6–8** | `WEAPON_HITS`: mace/hammer ползват `hit_blunt_1..3`; bow/arrow ползват `hit_pierce_1..2`; dagger ползва `hit_pierce`; нужни са `hit_mace_1..2`, `hit_hammer_1..2`, `hit_bow_1..2`, `hit_dagger_2..3`. |
+| Стъпки — още варианти | **0–10** | Налични са по 2–3 на терен; `step_snow_*`, `step_ash_*`, `step_wood_plank_*`, `step_marsh_mud_*` съществуват, но не се пускат (виж §4.1). Нови файлове са нужни само ако искаш 4+ варианта на терен. |
+| Miscellaneous готови за довършване | — | Повечето UI/амбиент звуци вече съществуват; не генерирай дубликати преди да се свържат невключените. |
+
+Примерни промптове:
+1. `short boss monster roar, deep guttural bellow with metal resonance, 2s, dark fantasy, no reverb tail`
+2. `short bow release and arrow whoosh impact, woody thwack, 0.4s, crisp, mono`
+3. `heavy mace swing whoosh, airy low sweep, 0.5s, mono, dark fantasy melee`
+4. `short dragon-like aggro growl, raspy bark, 0.9s, mono, game monster voice`
+5. `UI hover soft tick, subtle wooden/metal click, 80ms, quiet, non-fatiguing`
+
+Свързване: файл `public/audio/<id>.m4a` + id в `SFX_*`/`ALL_ON_DEMAND_SFX_IDS` (`src/audio-catalog.ts`), `CORE_SFX_SET` при нужда (`src/audio.ts`); `npm run manifest`.
+
+---
+
+## 5. Ефекти / VFX
+
+Има 18 bespoke spell ефекта (144 кадъра, `public/vfx/spells.json` + `spells.png`): `arcane_shield, bone_armor, bone_spear, chain_lightning, corpse_explosion, curse_iron_maiden, enchant_weapon, fireball_explosion, flame_wall, frost_nova, healing_wave, ice_shard, level_up_pillar, life_drain, meteor_impact, poison_nova, static_field, teleport` и 16 static ефекта (`public/vfx/static.json`): `arcane-shield, bone-bolt, cast-ring, chain-lightning, curse-sigil, ember-sparks, fire-explosion, fireball, flame-ring, frost-nova, healing-wave, ice-shard, level-up, necro-summon, poison-cloud, shock-impact`. Свързани през `SpellVfxLayer` / `src/render` / `src/fx/spell-vfx.ts`.
+
+**Липси (P2):** 50 умения в `public/data/spells.json` (fire 9, water 9, air 7, earth 16, astral 9) споделят тези 16–18 ефекта по школа; няма bespoke VFX за ~32 умения. Приоритет: signature умения на класовете, които нямат собствен ефект: `Shield Bash, Cleave Arc, Hamstring Cut, Sunder Plate, Grit Through Pain, Whirlwind Maul, Executioner's Blow, Bodkin Shot, Volley of Reeds, Heartseeker, Cinder Lance, Brine Frost, Peat-Gas Blast, Siphon Ley, Vitrify, Marrow Dart, Grave Chill, Healing Rain, Chain Frost, Lightning, Haste, Gale, Wind Ward, Rock Throw, Stone Curse, Stone Skin, Poison Cloud, Quake, Blessing, Weaken, Resurrect, Corpse Burst, Meditation, Inferno, Blizzard, Thunderstorm` (списък от `spells.json`; част могат да ползват общите school ефекти).
+
+Примерни промптове/спец:
+- 8-кадров horizontal/vertical sprite sheet 512×512 (64×64 клетка), прозрачен фон, additive-safe, ярък core + тъмен rim: `fire spell impact sprite sheet, 8 frames, 64x64 cells, ember burst + smoke ring, transparent background`
+- `earth spike eruption sprite sheet, 8 frames, 64x64 cells, cracked ground, dust, transparent background`
+- `arcane buff aura loop, 8 frames, golden runes orbiting, transparent background, 64x64 cells`
+
+Свързване: `public/vfx/spells.{json,png}` кадри + mapping в `src/fx/spell-vfx.ts` / `src/render/spell-vfx-layer.ts`.
+
+---
+
+## 6. Друго
+
+- **Loading/музика/икони/UI:** не липсват задължителни файлове; `public/uiskin/*` (5 PNG + css) се ползват от `uiskin.css` (зареден в `index.html`).
+- **Бележки за свързване след генериране:**
+  - Item икони: `public/itemicons/<slug>.png` → `src/own-item-icons.json` (+ alias в `src/data/item-icon-aliases.json` за базови/non-gear) → `npm run wiki:data` → тестове `tests/q98-item-icons-wiring.test.ts`, `tests/q150-item-icons-shop-doll.test.ts`, `tests/generated-item-icons.test.ts`.
+  - Non-gear: `iconForItemDef` връща fallback за всички non-gear; за да се покаже dedicated икона, добави alias в `item-icon-aliases.json` (кодът вече проверява alias преди всичко) или разшири mapping-а.
+  - Арт binary файлове: нов public файл изисква запис в `assets.json` (provenance, license `own`) и `npm run manifest`; НЕ пипай `assets.json` без одобрение.
+  - Забранени имена на игри: в текстове/промпти използвай само „D2-стил“.
+- **Отчет за одита Q170 (18.12):** всички изброени готови неща (Q29b, Q147, Q148, Q149/Q149b, Q150, Q152, Q98) са проверени в нов build (`vite preview` :4182) с Playwright и се виждат; скрийншоти: `docs/screenshots/q170-wire-*.png` (untracked).

@@ -1,3 +1,4 @@
+import { play } from './audio';
 import { encodeSave, makeSave, type SaveState } from './save';
 import { AUTO, deleteSave, getSave, importSaveText, listSaves, putAutoSave, putSave } from './savedb';
 import { S } from './strings';
@@ -91,7 +92,10 @@ export class SaveUi {
       // once per session instead of failing silently (audit risk 2).
       await (slotId === AUTO ? putAutoSave(file) : putSave(slotId, file));
       await this.persist();
-      if (!auto) this.ctx.toast(S.save.saved);
+      if (!auto) {
+        this.ctx.toast(S.save.saved);
+        play('sfx_game_save', 4);
+      }
       return true;
     } catch (e) {
       if (!auto) this.ctx.toast(`${(e as Error).message}`);
