@@ -30085,6 +30085,12 @@
       "note": "Q130.1: hero moves immediately after briefing dismissed (Q99.1 session); Q130 session itself was cut by browser disconnect"
     },
     {
+      "path": "docs/screenshots/q131-6.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q117 inventory pass, reused for Q131.6) on clean build, 2026-12-17",
+      "note": "Q131.6: equipped Two-Handed Claymore visible both in weapon slot and on the doll preview"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
