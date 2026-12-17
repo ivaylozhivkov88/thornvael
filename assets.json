@@ -30043,6 +30043,42 @@
       "note": "Q123.1: update banner (New version - reload) still visible after 3 reload clicks in preview; page itself loads"
     },
     {
+      "path": "docs/screenshots/q124-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
+      "note": "Q124.1: Codex long goal - 601 relics collection with Sets (0/101) missing parts"
+    },
+    {
+      "path": "docs/screenshots/q124-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.7 Codex pass, reused for Q124.2) on clean build, 2026-12-17",
+      "note": "Q124.2: measurable progress - 3/601 Relics (0%), Next Boon at 10% (58 more)"
+    },
+    {
+      "path": "docs/screenshots/q124-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.6 Codex pass, reused for Q124.3) on clean build, 2026-12-17",
+      "note": "Q124.3: progress persists - after reload Codex still shows Pinned (1/3), 3/601"
+    },
+    {
+      "path": "docs/screenshots/q124-4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.2 Codex pass, reused for Q124.4) on clean build, 2026-12-17",
+      "note": "Q124.4: each missing entry carries its target-farm source rumor inside the panel"
+    },
+    {
+      "path": "docs/screenshots/q124-7.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.3 Codex pass, reused for Q124.7) on clean build, 2026-12-17",
+      "note": "Q124.7: rarity label + source inline per entry - no external info needed"
+    },
+    {
+      "path": "docs/screenshots/q124-8.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.8) on clean build, 2026-12-17",
+      "note": "Q124.8: level-1 hero already sees the long Codex goal in the Stats panel"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
