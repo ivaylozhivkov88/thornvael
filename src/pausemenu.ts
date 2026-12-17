@@ -91,6 +91,65 @@ export class PauseMenu {
   private view: MenuView = 'main';
   private sphereFilter: SphereFilter = 'all';
   private mobileHelp: MobileControlsHelp | null = null;
+  // Q149b: tabbed / paginated sub-views so every pause sub-screen fits on desktop without scrolling.
+  private settingsTab: 'audio' | 'display' | 'gameplay' | 'assists' = 'audio';
+  private controlsTab: 'movement' | 'gamepad' | 'belt' | 'panels' | 'combat' | 'keybinds' = 'movement';
+  private codexTab: 'lore' | 'spells' = 'lore';
+  private gamepadSub: 0 | 1 = 0;
+  private spellPage = 0;
+  private achPage = 0;
+
+  private viewport(): { w: number; h: number } {
+    const w = typeof window !== 'undefined' && window.innerWidth ? window.innerWidth : 1366;
+    const h = typeof window !== 'undefined' && window.innerHeight ? window.innerHeight : 768;
+    return { w, h };
+  }
+
+  private createTabBar<T extends string>(
+    tabs: Array<{ id: T; label: string }>,
+    active: T,
+    onPick: (id: T) => void,
+  ): HTMLElement {
+    const bar = document.createElement('div');
+    bar.className = 'pause-tabbar';
+    bar.setAttribute('role', 'tablist');
+    for (const t of tabs) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `pause-tab-btn${t.id === active ? ' active' : ''}`;
+      b.dataset.pauseTab = t.id;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(t.id === active));
+      b.textContent = t.label;
+      b.onclick = () => onPick(t.id);
+      bar.append(b);
+    }
+    return bar;
+  }
+
+  private createPager(page: number, pages: number, onPick: (next: number) => void): HTMLElement {
+    const pager = document.createElement('div');
+    pager.className = 'pause-pager';
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'pause-pager-btn';
+    prev.dataset.pausePage = 'prev';
+    prev.textContent = '‹ Prev';
+    prev.disabled = page <= 0;
+    prev.onclick = () => onPick(Math.max(0, page - 1));
+    const label = document.createElement('span');
+    label.className = 'pause-pager-label';
+    label.textContent = `Page ${page + 1} / ${pages}`;
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'pause-pager-btn';
+    next.dataset.pausePage = 'next';
+    next.textContent = 'Next ›';
+    next.disabled = page >= pages - 1;
+    next.onclick = () => onPick(Math.min(pages - 1, page + 1));
+    pager.append(prev, label, next);
+    return pager;
+  }
 
   constructor(private readonly ctx: PauseMenuCtx) {
     applyUxSettings(loadUxSettings());
@@ -128,6 +187,9 @@ export class PauseMenu {
 
   open(initialView: MenuView = 'main'): void {
     this.view = initialView;
+    this.spellPage = 0;
+    this.achPage = 0;
+    if (initialView === 'codex') this.codexTab = 'lore';
     this.root.hidden = false;
     this.render();
   }
@@ -367,11 +429,13 @@ export class PauseMenu {
     body.append(touchBar);
 
     const sections: Array<{
+      id: 'movement' | 'gamepad' | 'belt' | 'panels' | 'combat';
       category: string;
       icon: string;
       keys: Array<{ key: string; label: string; detail: string }>;
     }> = [
       {
+        id: 'movement',
         category: 'Hero Movement & Targeting',
         icon: '🧭',
         keys: [
@@ -393,6 +457,7 @@ export class PauseMenu {
         ],
       },
       {
+        id: 'gamepad',
         category: 'Gamepad & DualSense Controller Layout',
         icon: '🎮',
         keys: [
@@ -469,6 +534,7 @@ export class PauseMenu {
         ],
       },
       {
+        id: 'belt',
         category: 'Belt & Survival',
         icon: '🧪',
         keys: [
@@ -485,6 +551,7 @@ export class PauseMenu {
         ],
       },
       {
+        id: 'panels',
         category: 'Panels & Codex Screens',
         icon: '📜',
         keys: [
@@ -526,6 +593,7 @@ export class PauseMenu {
         ],
       },
       {
+        id: 'combat',
         category: 'Combat & Spells Quickbar',
         icon: '⚡',
         keys: [
@@ -553,63 +621,101 @@ export class PauseMenu {
       },
     ];
 
+    intro.classList.toggle('pause-tab-hidden', this.controlsTab !== 'movement');
+    touchBar.classList.toggle('pause-tab-hidden', this.controlsTab !== 'movement');
+
     sections.forEach((sec) => {
       const box = document.createElement('div');
       box.className = 'pause-section-box';
+      box.dataset.panel = sec.id;
+      if (sec.id !== this.controlsTab) box.classList.add('pause-tab-hidden');
 
       const secTitle = document.createElement('h3');
       secTitle.className = 'pause-sec-title';
       secTitle.innerHTML = `<span class="sec-icon">${sec.icon}</span> ${sec.category}`;
       box.append(secTitle);
 
-      const table = document.createElement('div');
-      table.className = 'pause-hotkey-table';
+      const buildTable = (keys: typeof sec.keys, sub?: 0 | 1): HTMLElement => {
+        const table = document.createElement('div');
+        table.className = 'pause-hotkey-table';
+        if (sub !== undefined) table.dataset.sub = String(sub);
+        keys.forEach((k) => {
+          const row = document.createElement('div');
+          row.className = 'pause-hotkey-row';
 
-      sec.keys.forEach((k) => {
-        const row = document.createElement('div');
-        row.className = 'pause-hotkey-row';
+          const kbdBox = document.createElement('div');
+          kbdBox.className = 'pause-kbd-box';
 
-        const kbdBox = document.createElement('div');
-        kbdBox.className = 'pause-kbd-box';
+          // Split multi-keys like "WASD / RMB" or "1, 2, 3, 4" into nice badges
+          const keyParts = k.key.split(/(\s*[/,]\s*)/);
+          keyParts.forEach((part) => {
+            if (part === '/' || part === ',') {
+              const sep = document.createElement('span');
+              sep.className = 'kbd-sep';
+              sep.textContent = part;
+              kbdBox.append(sep);
+            } else if (part.trim()) {
+              const kbd = document.createElement('kbd');
+              kbd.className = 'gothic-kbd';
+              kbd.textContent = part.trim();
+              kbdBox.append(kbd);
+            }
+          });
 
-        // Split multi-keys like "WASD / RMB" or "1, 2, 3, 4" into nice badges
-        const keyParts = k.key.split(/(\s*[/,]\s*)/);
-        keyParts.forEach((part) => {
-          if (part === '/' || part === ',') {
-            const sep = document.createElement('span');
-            sep.className = 'kbd-sep';
-            sep.textContent = part;
-            kbdBox.append(sep);
-          } else if (part.trim()) {
-            const kbd = document.createElement('kbd');
-            kbd.className = 'gothic-kbd';
-            kbd.textContent = part.trim();
-            kbdBox.append(kbd);
-          }
+          const descBox = document.createElement('div');
+          descBox.className = 'pause-hotkey-desc';
+
+          const nameSpan = document.createElement('b');
+          nameSpan.textContent = k.label;
+
+          const detailSpan = document.createElement('span');
+          detailSpan.className = 'pause-hotkey-detail';
+          detailSpan.textContent = k.detail;
+
+          descBox.append(nameSpan, detailSpan);
+          row.append(kbdBox, descBox);
+          table.append(row);
         });
+        return table;
+      };
 
-        const descBox = document.createElement('div');
-        descBox.className = 'pause-hotkey-desc';
-
-        const nameSpan = document.createElement('b');
-        nameSpan.textContent = k.label;
-
-        const detailSpan = document.createElement('span');
-        detailSpan.className = 'pause-hotkey-detail';
-        detailSpan.textContent = k.detail;
-
-        descBox.append(nameSpan, detailSpan);
-        row.append(kbdBox, descBox);
-        table.append(row);
-      });
-
-      box.append(table);
+      if (sec.id === 'gamepad') {
+        // 19 controller bindings in one list would need a scroll: split into two compact sub-tabs.
+        const subBar = document.createElement('div');
+        subBar.className = 'pause-subtabbar';
+        const subs: Array<{ idx: 0 | 1; label: string }> = [
+          { idx: 0, label: '🕹 Sticks & Face Buttons' },
+          { idx: 1, label: '🎯 D-Pad, System & More' },
+        ];
+        subs.forEach((s) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `pause-subtab-btn${this.gamepadSub === s.idx ? ' active' : ''}`;
+          b.dataset.gamepadSub = String(s.idx);
+          b.textContent = s.label;
+          b.onclick = () => {
+            this.gamepadSub = s.idx;
+            this.render();
+          };
+          subBar.append(b);
+        });
+        box.append(subBar);
+        const first = buildTable(sec.keys.slice(0, 9), 0);
+        const second = buildTable(sec.keys.slice(9), 1);
+        if (this.gamepadSub !== 0) first.classList.add('pause-tab-hidden');
+        if (this.gamepadSub !== 1) second.classList.add('pause-tab-hidden');
+        box.append(first, second);
+      } else {
+        box.append(buildTable(sec.keys));
+      }
       body.append(box);
     });
 
     // 5. Interactive Custom Keyboard Remapping Table
     const customBox = document.createElement('div');
     customBox.className = 'pause-rebind-container';
+    customBox.dataset.panel = 'keybinds';
+    if (this.controlsTab !== 'keybinds') customBox.classList.add('pause-tab-hidden');
 
     const customTitle = document.createElement('h3');
     customTitle.className = 'pause-sec-title';
@@ -638,7 +744,7 @@ export class PauseMenu {
     customBox.append(customTitle, customHeaderRow);
 
     const rebindTable = document.createElement('div');
-    rebindTable.className = 'pause-hotkey-table';
+    rebindTable.className = `pause-hotkey-table${DEFAULT_KEYBINDS.length > 10 ? ' pause-hotkey-table--2col' : ''}`;
 
     DEFAULT_KEYBINDS.forEach((action) => {
       const row = document.createElement('div');
@@ -695,7 +801,22 @@ export class PauseMenu {
     customBox.append(rebindTable);
     body.append(customBox);
 
-    modal.append(head, body);
+    const tabbar = this.createTabBar<'movement' | 'gamepad' | 'belt' | 'panels' | 'combat' | 'keybinds'>(
+      [
+        { id: 'movement', label: '🧭 Movement' },
+        { id: 'gamepad', label: '🎮 Gamepad' },
+        { id: 'belt', label: '🧪 Belt & Loot' },
+        { id: 'panels', label: '📜 Panels & Keys' },
+        { id: 'combat', label: '⚡ Combat' },
+        { id: 'keybinds', label: '⚙️ Keybinds' },
+      ],
+      this.controlsTab,
+      (id) => {
+        this.controlsTab = id;
+        this.render();
+      },
+    );
+    modal.append(head, tabbar, body);
   }
 
   // ==========================================
@@ -704,13 +825,31 @@ export class PauseMenu {
   private renderAchievements(modal: HTMLElement): void {
     const head = this.createSubHead('🏆 Achievements');
     const body = document.createElement('div');
-    body.className = 'pause-body';
-    for (const a of achList()) {
+    body.className = 'pause-body pause-ach-body';
+    const list = achList();
+    const { h, w } = this.viewport();
+    const perPage = w <= 600 ? 8 : h >= 900 ? 14 : 10;
+    const pages = Math.max(1, Math.ceil(list.length / perPage));
+    this.achPage = Math.max(0, Math.min(pages - 1, this.achPage));
+    const start = this.achPage * perPage;
+    const listBox = document.createElement('div');
+    listBox.className = 'pause-ach-list';
+    list.forEach((a, i) => {
       const row = document.createElement('p');
-      row.className = 'pause-intro-note';
+      row.className = 'pause-intro-note pause-ach-row';
       row.style.opacity = a.got ? '1' : '0.45';
       row.textContent = `${a.got ? '✔' : '✖'} ${a.name} — ${a.desc}`;
-      body.append(row);
+      if (i < start || i >= start + perPage) row.hidden = true;
+      listBox.append(row);
+    });
+    body.append(listBox);
+    if (pages > 1) {
+      body.append(
+        this.createPager(this.achPage, pages, (next) => {
+          this.achPage = next;
+          this.render();
+        }),
+      );
     }
     modal.append(head, body);
   }
@@ -722,7 +861,8 @@ export class PauseMenu {
 
     // 1. Lore & Mechanics Guide Cards
     const loreSection = document.createElement('div');
-    loreSection.className = 'codex-lore-section';
+    loreSection.className = `codex-lore-section pause-tab-panel${this.codexTab !== 'lore' ? ' pause-tab-hidden' : ''}`;
+    loreSection.dataset.panel = 'lore';
 
     const loreCards = [
       {
@@ -812,17 +952,22 @@ export class PauseMenu {
       btn.textContent = f.label;
       btn.onclick = () => {
         this.sphereFilter = f.id;
+        this.spellPage = 0;
         this.render();
       };
       filterBar.append(btn);
     });
 
     treeHeader.append(treeTitle, filterBar);
-    body.append(treeHeader);
+    const spellsPanel = document.createElement('div');
+    spellsPanel.className = `codex-spells-panel pause-tab-panel${this.codexTab !== 'spells' ? ' pause-tab-hidden' : ''}`;
+    spellsPanel.dataset.panel = 'spells';
+    spellsPanel.append(treeHeader);
 
     // Spells Grid
     const grid = document.createElement('div');
     grid.className = 'codex-spells-grid';
+    const cards: HTMLElement[] = [];
 
     const knownMask = this.ctx.heroKnownSpells();
 
@@ -894,10 +1039,42 @@ export class PauseMenu {
 
       card.append(sHead, sStats, sEffect);
       grid.append(card);
+      cards.push(card);
     });
 
-    body.append(grid);
-    modal.append(head, body);
+    const { w } = this.viewport();
+    // The pause modal is capped at 720px tall, so 6 cards (2 x 3) always fit; phones get 4 (1 col).
+    const perPage = w <= 600 ? 4 : 6;
+    const pages = Math.max(1, Math.ceil(cards.length / perPage));
+    this.spellPage = Math.max(0, Math.min(pages - 1, this.spellPage));
+    const start = this.spellPage * perPage;
+    cards.forEach((card, i) => {
+      card.hidden = i < start || i >= start + perPage;
+    });
+    spellsPanel.append(grid);
+    if (pages > 1) {
+      spellsPanel.append(
+        this.createPager(this.spellPage, pages, (next) => {
+          this.spellPage = next;
+          this.render();
+        }),
+      );
+    }
+
+    body.append(spellsPanel);
+    const tabbar = this.createTabBar<'lore' | 'spells'>(
+      [
+        { id: 'lore', label: '📚 Lore & Rules' },
+        { id: 'spells', label: '✨ Spells & Spheres' },
+      ],
+      this.codexTab,
+      (id) => {
+        this.codexTab = id;
+        this.spellPage = 0;
+        this.render();
+      },
+    );
+    modal.append(head, tabbar, body);
   }
 
   // ==========================================
@@ -1369,8 +1546,32 @@ export class PauseMenu {
 
     assistsBox.append(castRow, navRow, fightRow, lootRow, healRow, potRow);
 
+    const boxes: Array<['audio' | 'display' | 'gameplay' | 'assists', HTMLElement]> = [
+      ['audio', audioBox],
+      ['display', displayBox],
+      ['gameplay', gameBox],
+      ['assists', assistsBox],
+    ];
+    for (const [id, box] of boxes) {
+      box.dataset.panel = id;
+      box.classList.add('pause-tab-panel');
+      if (id !== this.settingsTab) box.classList.add('pause-tab-hidden');
+    }
     body.append(audioBox, displayBox, gameBox, assistsBox);
-    modal.append(head, body);
+    const tabbar = this.createTabBar<'audio' | 'display' | 'gameplay' | 'assists'>(
+      [
+        { id: 'audio', label: '🔊 Audio' },
+        { id: 'display', label: '🖥 Display & Graphics' },
+        { id: 'gameplay', label: '🎮 Gameplay & Camera' },
+        { id: 'assists', label: '✨ Gameplay Assists' },
+      ],
+      this.settingsTab,
+      (id) => {
+        this.settingsTab = id;
+        this.render();
+      },
+    );
+    modal.append(head, tabbar, body);
   }
 
   // ==========================================

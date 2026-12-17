@@ -49,6 +49,49 @@ const replayStoryInPlace: ReplayStory = (id, onFinish) => {
 export class CodexUi {
   private overlay: HTMLElement | null = null;
   private filter: CodexFilter = 'all';
+  // Q149b: the codex is paginated (tabs already split it by tome) so no screen needs a long scroll.
+  private page = 0;
+
+  private viewport(): { w: number; h: number } {
+    const w = typeof window !== 'undefined' && window.innerWidth ? window.innerWidth : 1366;
+    const h = typeof window !== 'undefined' && window.innerHeight ? window.innerHeight : 768;
+    return { w, h };
+  }
+
+  private paginate(
+    cards: HTMLElement[],
+    perPage: number,
+    onPick: (next: number) => void,
+  ): HTMLElement | null {
+    const pages = Math.max(1, Math.ceil(cards.length / perPage));
+    this.page = Math.max(0, Math.min(pages - 1, this.page));
+    const start = this.page * perPage;
+    cards.forEach((card, i) => {
+      card.hidden = i < start || i >= start + perPage;
+    });
+    if (pages <= 1) return null;
+    const pager = document.createElement('div');
+    pager.className = 'codex-pager';
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'codex-pager-btn';
+    prev.dataset.codexPage = 'prev';
+    prev.textContent = '‹ Prev';
+    prev.disabled = this.page <= 0;
+    prev.onclick = () => onPick(Math.max(0, this.page - 1));
+    const label = document.createElement('span');
+    label.className = 'codex-pager-label';
+    label.textContent = `Page ${this.page + 1} / ${pages} · ${cards.length} entries`;
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'codex-pager-btn';
+    next.dataset.codexPage = 'next';
+    next.textContent = 'Next ›';
+    next.disabled = this.page >= pages - 1;
+    next.onclick = () => onPick(Math.min(pages - 1, this.page + 1));
+    pager.append(prev, label, next);
+    return pager;
+  }
 
   constructor(
     private readonly tipOn?: (el: HTMLElement, tip: string) => void,
@@ -62,6 +105,7 @@ export class CodexUi {
       document.body.append(this.overlay);
     }
     this.ensureStyles();
+    this.page = 0;
     this.render();
     this.overlay.hidden = false;
     const base = typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : './';
@@ -131,7 +175,7 @@ export class CodexUi {
         align-items: center;
         flex-wrap: wrap;
         gap: 8px;
-        font-size: 11px;
+        font-size: 12.5px;
         color: #c4b5a0;
       }
       .codex-boon-badge {
@@ -155,9 +199,9 @@ export class CodexUi {
         background: #261910;
         color: #d4af37;
         border: 1px solid #5e411f;
-        padding: 4px 9px;
+        padding: 5px 9px;
         border-radius: 4px;
-        font-size: 11px;
+        font-size: 12.5px;
         cursor: pointer;
         transition: all 0.15s ease;
       }
@@ -210,7 +254,7 @@ export class CodexUi {
         border: 1px solid #3d2b1a;
         padding: 4px 9px;
         border-radius: 4px;
-        font-size: 11px;
+        font-size: 12.5px;
         cursor: pointer;
         transition: all 0.15s ease;
       }
@@ -242,7 +286,7 @@ export class CodexUi {
         display: flex;
         flex-direction: column;
         gap: 4px;
-        font-size: 11px;
+        font-size: 12px;
         transition: transform 0.12s, border-color 0.12s;
       }
       .grail-card:hover {
@@ -288,7 +332,7 @@ export class CodexUi {
       }
       .grail-item-title {
         font-weight: bold;
-        font-size: 11.5px;
+        font-size: 13px;
         color: #f3e8ff;
         text-align: center;
         line-height: 1.2;
@@ -297,11 +341,11 @@ export class CodexUi {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 9.5px;
+        font-size: 11px;
         color: #9f8f7a;
       }
       .grail-perfection-badge {
-        font-size: 9px;
+        font-size: 10.5px;
         padding: 1px 5px;
         border-radius: 3px;
         font-weight: bold;
@@ -322,7 +366,7 @@ export class CodexUi {
         border: 1px solid #332438;
       }
       .grail-provenance {
-        font-size: 9px;
+        font-size: 11px;
         color: #8c7f6b;
         line-height: 1.25;
         margin-top: auto;
@@ -330,7 +374,7 @@ export class CodexUi {
         border-top: 1px dashed #2d1f14;
       }
       .grail-clue-box {
-        font-size: 9px;
+        font-size: 11px;
         color: #d4a373;
         background: rgba(30, 18, 8, 0.7);
         padding: 3px 5px;
@@ -344,8 +388,8 @@ export class CodexUi {
         background: #201726;
         border: 1px solid #4b3459;
         color: #c4b5d0;
-        padding: 2px 7px;
-        font-size: 9.5px;
+        padding: 3px 8px;
+        font-size: 11.5px;
         border-radius: 3px;
         cursor: pointer;
         align-self: center;
@@ -378,7 +422,7 @@ export class CodexUi {
         justify-content: space-between;
       }
       .codex-cinematic-badge {
-        font-size: 10px;
+        font-size: 11px;
         padding: 1px 7px;
         border-radius: 3px;
         border: 1px solid #332438;
@@ -516,14 +560,19 @@ export class CodexUi {
       btn.className = this.filter === f ? 'codex-tab active' : 'codex-tab';
       btn.onclick = () => {
         this.filter = f;
+        this.page = 0;
         this.render();
       };
       filters.append(btn);
     });
 
+    const { w: vw, h: vh } = this.viewport();
+    const lorePerPage = vw <= 700 ? 2 : vh >= 880 ? 6 : 4;
+
     if (this.filter === 'chronicles') {
       const loreList = document.createElement('div');
       loreList.className = 'codex-lore-list';
+      const loreCards: HTMLElement[] = [];
       for (const entry of S.codex.chronicles) {
         const card = document.createElement('article');
         card.className = 'codex-lore-entry';
@@ -538,6 +587,7 @@ export class CodexUi {
         p.textContent = entry.text;
         card.append(title, subTitle, p);
         loreList.append(card);
+        loreCards.push(card);
       }
       for (const e of getCodexLore()) {
         const card = document.createElement('article');
@@ -553,14 +603,21 @@ export class CodexUi {
         p.textContent = e.body;
         card.append(title, subTitle, p);
         loreList.append(card);
+        loreCards.push(card);
       }
       this.overlay.append(head, meter, filters, loreList);
+      const pager = this.paginate(loreCards, lorePerPage, (next) => {
+        this.page = next;
+        this.render();
+      });
+      if (pager) this.overlay.append(pager);
       return;
     }
 
     if (this.filter === 'bestiary') {
       const loreList = document.createElement('div');
       loreList.className = 'codex-lore-list';
+      const loreCards: HTMLElement[] = [];
       const seenNames = new Set<string>();
       const pack = getMonsterCodex();
       for (const m of pack) {
@@ -587,6 +644,7 @@ export class CodexUi {
         p.textContent = m.codex;
         card.append(title, meta, p);
         loreList.append(card);
+        loreCards.push(card);
       }
       for (const entry of getAllBestiaryLore()) {
         if (seenNames.has(entry.name.toLowerCase())) continue;
@@ -609,8 +667,14 @@ export class CodexUi {
         p.textContent = entry.lore;
         card.append(title, meta, p);
         loreList.append(card);
+        loreCards.push(card);
       }
       this.overlay.append(head, meter, filters, loreList);
+      const pager = this.paginate(loreCards, lorePerPage, (next) => {
+        this.page = next;
+        this.render();
+      });
+      if (pager) this.overlay.append(pager);
       return;
     }
 
@@ -618,6 +682,7 @@ export class CodexUi {
       const C = S.codex.cinematics;
       const list = document.createElement('div');
       list.className = 'codex-lore-list';
+      const cineCards: HTMLElement[] = [];
       const entries = getStoryCodexEntries();
       if (entries.length === 0) {
         const note = document.createElement('p');
@@ -654,8 +719,14 @@ export class CodexUi {
         body.append(badge, replayBtn);
         card.append(title, subTitle, body);
         list.append(card);
+        cineCards.push(card);
       }
       this.overlay.append(head, meter, filters, list);
+      const pager = this.paginate(cineCards, lorePerPage, (next) => {
+        this.page = next;
+        this.render();
+      });
+      if (pager) this.overlay.append(pager);
       return;
     }
 
@@ -669,6 +740,7 @@ export class CodexUi {
       return item.tome === this.filter;
     });
 
+    const gridCards: HTMLElement[] = [];
     for (const item of itemsToDisplay) {
       const isDisc = isGrailDiscovered(item.key);
       const entry = getGrailEntry(item.key);
@@ -767,8 +839,16 @@ export class CodexUi {
       }
 
       grid.append(card);
+      gridCards.push(card);
     }
 
+    const cols = vw <= 700 ? 2 : vw >= 1100 ? 4 : 3;
+    const rows = vh >= 880 ? 3 : 2;
     this.overlay.append(head, meter, filters, grid);
+    const pager = this.paginate(gridCards, cols * rows, (next) => {
+      this.page = next;
+      this.render();
+    });
+    if (pager) this.overlay.append(pager);
   }
 }

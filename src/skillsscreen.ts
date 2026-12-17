@@ -190,12 +190,25 @@ export function skillIconSpan(frame: string, base = baseUrl(), extraClass = ''):
 /** Full class Skills panel markup. Pure string builder so tests can assert classes/nodes/icons. */
 export function renderClassSkillsHtml(
   view: ClassSkillsView,
-  opts: { baseUrl?: string; showSpellbook?: boolean } = {},
+  opts: { baseUrl?: string; showSpellbook?: boolean; activeBranch?: string } = {},
 ): string {
   const base = opts.baseUrl ?? baseUrl();
   const maxTier = 5;
+  // Q149b: one branch tab at a time keeps the whole screen inside the viewport (no scroll on desktop).
+  const branchNames = view.branches.map((b) => b.name);
+  const activeBranch =
+    opts.activeBranch && branchNames.includes(opts.activeBranch)
+      ? opts.activeBranch
+      : (branchNames[0] ?? '');
+  const tabsHtml = view.branches
+    .map((branch) => {
+      const active = branch.name === activeBranch;
+      return `<button type="button" class="q149-branch-tab${active ? ' is-active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-q149-tab="${esc(branch.name)}" data-branch="${esc(branch.name)}">${esc(branch.name)}<span class="q149-tab-pts">${branch.points} pt${branch.points === 1 ? '' : 's'}</span></button>`;
+    })
+    .join('\n');
   const branchHtml = view.branches
     .map((branch) => {
+      const tabHidden = branch.name !== activeBranch ? ' is-tab-hidden' : '';
       const cards = branch.nodes
         .map((n) => {
           const stateClass = [
@@ -240,7 +253,7 @@ export function renderClassSkillsHtml(
           </article>`;
         })
         .join('\n');
-      return `<section class="q149-branch" data-branch="${esc(branch.name)}">
+      return `<section class="q149-branch${tabHidden}" data-branch="${esc(branch.name)}" data-panel="${esc(branch.name)}">
           <header class="q149-branch-head">
             <h3 class="q149-branch-name">${esc(branch.name)}</h3>
             <span class="q149-branch-pts">${branch.points} pt${branch.points === 1 ? '' : 's'} spent</span>
@@ -278,9 +291,13 @@ export function renderClassSkillsHtml(
     <div class="q149-skills-legend">
       Only ${esc(view.label)} skills · Each rank costs 1 skill point · +1 point per hero level · Tier gates: Lv ${SKILL_TIER_LEVEL_GATE.slice(0, maxTier).join(' / ')} · Town respec: ${view.respecGold} gold
     </div>
-    <div class="q149-branches" data-cls="${view.cls}">
+    <div class="q149-branch-tabs" role="tablist" aria-label="${esc(view.label)} skill branches" data-q149-tabs="${esc(view.cls)}">
+      ${tabsHtml}
+    </div>
+    <div class="q149-branches" data-cls="${view.cls}" data-scroll-region>
       ${branchHtml}
     </div>
+    <div class="q149-scroll-hint" aria-hidden="true">▾ Scroll for more skills</div>
   </div>`;
 }
 
@@ -297,6 +314,48 @@ export class ClassSkillsUi {
   private readonly opt: ClassSkillsUiOptions;
   private readonly root: HTMLElement;
   private timers: ReturnType<typeof setTimeout>[] = [];
+  private activeBranch: string | null = null;
+  private resizeBound = false;
+
+  /**
+   * Q149b: on small screens a branch's cards scroll. Give every card the same height and
+   * distribute the leftover space into the row gap so the viewport at rest (and after every
+   * scroll-snap) ends exactly on a card boundary — never a half-cut card at the bottom.
+   */
+  private layoutCards(): void {
+    if (typeof window === 'undefined' || !this.root) return;
+    const branches = this.root.querySelector<HTMLElement>('.q149-branches');
+    if (!branches) return;
+    const grid = branches.querySelector<HTMLElement>('.q149-branch:not(.is-tab-hidden) .q149-nodes');
+    if (!grid) return;
+    const nodes = [...grid.querySelectorAll<HTMLElement>('.q149-node')];
+    if (!nodes.length) return;
+    grid.style.removeProperty('--q149-card-h');
+    grid.style.removeProperty('--q149-spill');
+    for (const n of nodes) {
+      n.style.height = '';
+      n.style.minHeight = '';
+    }
+    const cs = getComputedStyle(grid);
+    // Desktop uses 3 columns (2 rows of 6 cards) and always fits by CSS; the equal-height /
+    // spill trick only applies to the single-column phone layout.
+    const cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length;
+    if (cols !== 1) return;
+    const gap = parseFloat(cs.rowGap) || 8;
+    const brCs = getComputedStyle(branches);
+    const padTop = parseFloat(brCs.paddingTop) || 0;
+    const ch = branches.clientHeight;
+    if (ch <= 0) return;
+    const cardH = Math.ceil(Math.max(...nodes.map((n) => n.getBoundingClientRect().height)));
+    const total = nodes.length;
+    if (padTop + total * cardH + (total - 1) * gap + 14 <= ch + 1) return;
+    const avail = ch - padTop;
+    const cap = Math.max(1, Math.min(total - 1, Math.floor((avail + gap) / (cardH + gap))));
+    const spill = Math.max(0, avail / cap - cardH - gap);
+    grid.style.setProperty('--q149-card-h', `${cardH}px`);
+    grid.style.setProperty('--q149-spill', `${spill}px`);
+    branches.scrollTop = 0;
+  }
 
   constructor(opt: ClassSkillsUiOptions) {
     this.opt = opt;
@@ -353,7 +412,48 @@ export class ClassSkillsUi {
       return;
     }
     const showSpellbook = Boolean(this.opt.openSpellbook) && (view.cls === 'mage' || view.cls === 'necromancer');
-    this.root.innerHTML = renderClassSkillsHtml(view, { baseUrl: baseUrl(), showSpellbook });
+    const branchNames = view.branches.map((b) => b.name);
+    if (!this.activeBranch || !branchNames.includes(this.activeBranch)) this.activeBranch = branchNames[0] ?? null;
+    this.root.innerHTML = renderClassSkillsHtml(view, {
+      baseUrl: baseUrl(),
+      showSpellbook,
+      activeBranch: this.activeBranch ?? undefined,
+    });
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        try {
+          this.layoutCards();
+        } catch {}
+      });
+    }
+    if (!this.resizeBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      this.resizeBound = true;
+      window.addEventListener('resize', () => {
+        try {
+          if (this.isOpen) this.layoutCards();
+        } catch {}
+      });
+    }
+  }
+
+  private selectBranch(branch: string): void {
+    this.activeBranch = branch;
+    const tabs = this.root.querySelectorAll<HTMLElement>('[data-q149-tab]');
+    for (const tab of tabs) {
+      const on = tab.dataset.q149Tab === branch;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    const panels = this.root.querySelectorAll<HTMLElement>('.q149-branch[data-panel]');
+    for (const panel of panels) panel.classList.toggle('is-tab-hidden', panel.dataset.panel !== branch);
+    const branches = this.root.querySelector('.q149-branches');
+    if (branches) {
+      branches.scrollTop = 0;
+      branches.classList.remove('q149b-at-end');
+    }
+    try {
+      this.layoutCards();
+    } catch {}
   }
 
   private handleClick(ev: MouseEvent): void {
@@ -361,6 +461,11 @@ export class ClassSkillsUi {
     if (!target) return;
     if (target.closest('[data-q149-close]')) {
       this.close();
+      return;
+    }
+    const tab = target.closest<HTMLElement>('[data-q149-tab]');
+    if (tab && tab.dataset.q149Tab) {
+      this.selectBranch(tab.dataset.q149Tab);
       return;
     }
     if (target.closest('[data-q149-spellbook]')) {

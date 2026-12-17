@@ -221,6 +221,7 @@ import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, St, Tk, maskHas } from "./sim/spelldata";
 import { addStatus, validTarget } from "./sim/spells";
 import { installDebugBridge } from "./debug-bridge";
+import { installScrollAffordance } from "./ui/scroll-affordance";
 import {
   botInput,
   buildSnapshot,
@@ -304,6 +305,7 @@ import {
 import { VirtualStick } from "./virtualstick";
 import { getHubEvolutionStage } from "./data/hub-evolution";
 import "./style.css";
+import "./styles/q149b-no-scroll.css";
 import "./ui/squad-bar.css";
 
 const initialParams = new URLSearchParams(location.search);
@@ -7367,6 +7369,7 @@ void renderer
     window.setTimeout(() => renderer.releasePreloadPins(), 6000);
     renderer.startProgressiveLoading(sim);
     requestAnimationFrame(frame);
+    installScrollAffordance();
     // Test and debug hook: deterministic access for the Playwright smoke test and the device bench.
     installDebugBridge({
       sim,
