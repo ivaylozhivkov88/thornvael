@@ -26,6 +26,80 @@ export const BOSS_MOD_LABELS: Record<string, string> = {
   cursed: 'Cursed',
   blessed_aura: 'Blessed Aura',
   teleporting: 'Teleporting',
+  thorns: 'Thorns',
+};
+
+/**
+ * Q25: the readable threat and answer for every champion/elite modifier.
+ * Numbers are the runtime ones (CombatState constructor stat mods and the
+ * on-hit/death effects in combat.ts) — not the wiki catalog descriptions.
+ * The nameplate shows the label before the fight; the inspect text (built
+ * from this registry) tells the player how to answer it. Every modifier the
+ * game can roll (D2R_BOSS_MODS, Super-Unique mods, thorns aura) must have
+ * an entry here — tests/q25-champion-mods.test.ts pins that coverage.
+ */
+export interface BossModThreat {
+  threat: string;
+  answer: string;
+}
+
+export const BOSS_MOD_THREATS: Record<string, BossModThreat> = {
+  extra_fast: {
+    threat: 'Attacks 30% faster and moves 30% faster (+3 accuracy/defence).',
+    answer: 'Keep distance between its swings; frost and slow effects cut its pace.',
+  },
+  extra_strong: {
+    threat: 'Empowers its whole pack (Might aura) while it lives.',
+    answer: 'Kill it first or pull the pack apart — never fight the empowered pack head-on.',
+  },
+  stone_skin: {
+    threat: '+25% HP, +4 defence and +3 absorb against physical blows; radiates Defiance.',
+    answer: 'Elemental damage bypasses armour and absorb — switch damage type.',
+  },
+  lightning_enchanted: {
+    threat: 'Every blow you land draws a 2–5 lightning counter-strike; radiates Holy Shock.',
+    answer: 'The counter is tiny and fixed — burst it down, resist Air, or strike from range.',
+  },
+  fire_enchanted: {
+    threat: '+4–6 damage, +50 Fire resistance, +15% HP; splashes 3–7 fire on its hits and explodes for 4–10 fire on death.',
+    answer: 'Use non-fire damage and step out after the kill — never stand on its corpse.',
+  },
+  cold_enchanted: {
+    threat: '+3–5 damage, +50 Water resistance, +15% HP; radiates Holy Freeze (cold pulses and slow).',
+    answer: 'Any non-water damage type; keep out of the freeze ring.',
+  },
+  spectral_hit: {
+    threat: '+5 accuracy, +3–5 damage and +40 Astral resistance.',
+    answer: 'Physical and elemental damage both land — expect its hits to connect more often.',
+  },
+  mana_burn: {
+    threat: 'Every hit it lands burns 10 of your mana.',
+    answer: 'Mana potions or mana leech answer it; a physical build barely notices.',
+  },
+  magic_resistant: {
+    threat: '+30 resistance to every element and +15% HP.',
+    answer: 'Physical damage ignores elemental resistance — hit it with your weapon.',
+  },
+  blessed_aura: {
+    threat: '+4–6 damage, +2 defence and steady regeneration; radiates Blessed Aim.',
+    answer: 'Out-damage the regeneration with sustained damage — do not nibble.',
+  },
+  cursed: {
+    threat: 'Half its hits Weaken you (−30% damage dealt) for 5 seconds.',
+    answer: 'Break contact until the weaken fades, then re-engage.',
+  },
+  teleporting: {
+    threat: 'Once, when it falls under ⅓ HP, it heals back to just under ⅓ and blinks up to 6 tiles away.',
+    answer: 'The blink fires only once — burst past the third in one blow or chase it down after.',
+  },
+  thorns: {
+    threat: 'Reflects 75% of melee physical damage back at the attacker.',
+    answer: 'Use ranged or spell damage — thorns only answers melee physical blows.',
+  },
+  boss: {
+    threat: 'Story boss: +5–8 damage, +4 defence/absorb and +80% HP over its other affixes.',
+    answer: 'Bring the full kit — resistances, potions and a second damage type.',
+  },
 };
 
 export const BOSS_SIGNATURE_ABILITIES: Record<string, { title: string; abilities: readonly string[]; summary: string }> = {
@@ -176,12 +250,17 @@ export function monsterInfo(kind: number, tier = 1, familyId = '', bossMods: rea
   const armour = PARTS.map((part, i) => `${part}: ${base.pdef[i]} armour / ${base.pabs[i]} absorption`).join('; ');
   const resistance = base.res.map((value, i) => `${ELEMENTS[i + 1]} ${value}%`).join(', ');
   const modLines = modLabels.length > 0 ? [`Elite affixes: ${modLabels.join(', ')}.`] : [];
+  // Q25: one readable threat + answer per modifier, from the same registry the guard test pins.
+  const threatLines = effectiveMods
+    .filter((m) => BOSS_MOD_THREATS[m] !== undefined)
+    .map((m) => `${BOSS_MOD_LABELS[m] ?? m}: ${BOSS_MOD_THREATS[m].threat} Answer: ${BOSS_MOD_THREATS[m].answer}`);
   const bossSpec = fam ? BOSS_SIGNATURE_ABILITIES[fam.id] : undefined;
   const signatureLines = bossSpec ? [`Signature Abilities: ${bossSpec.summary}.`, ...bossSpec.abilities.map((a) => ` • ${a}`)] : [];
   const retinueLines = su ? [`Retinue: ${su.retinue.count}x ${su.retinue.family} (${su.ai}).`] : [];
   const text = [
     `${displayName}${fam?.role ? ` — ${fam.role}` : ''} — base family stats.`,
     ...modLines,
+    ...threatLines,
     ...signatureLines,
     ...retinueLines,
     `HP ${base.hp}; mana ${base.mana}.`,
