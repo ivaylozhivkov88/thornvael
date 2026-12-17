@@ -30665,6 +30665,36 @@
       "license": "own",
       "source": "Playwright screenshot (Q152) live session 2026-12-17",
       "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q149-skills-warrior.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149) live session 2026-12-17",
+      "note": "Q149 per-class Skills screen with skillicons.png icons"
+    },
+    {
+      "path": "docs/screenshots/q149-skills-mage.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149) live session 2026-12-17",
+      "note": "Q149 per-class Skills screen with skillicons.png icons"
+    },
+    {
+      "path": "docs/screenshots/q149-skills-archer.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149) live session 2026-12-17",
+      "note": "Q149 per-class Skills screen with skillicons.png icons"
+    },
+    {
+      "path": "docs/screenshots/q149-skills-necromancer.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149) live session 2026-12-17",
+      "note": "Q149 per-class Skills screen with skillicons.png icons"
+    },
+    {
+      "path": "docs/screenshots/q149-skills-mobile.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149) live session 2026-12-17",
+      "note": "Q149 per-class Skills screen with skillicons.png icons"
     }
   ],
   "townart/portrait-necromancer.png": {
