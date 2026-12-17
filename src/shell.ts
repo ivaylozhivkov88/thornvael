@@ -17,6 +17,7 @@ import {
   type HeroPick,
 } from './flow';
 import { BUILT_IN_NAMES } from './mission-runtime';
+import { farmZoneFor } from './farm-zones';
 import {
   addCharacter,
   characterCarry,
@@ -326,6 +327,12 @@ export async function runShell(startWorker: () => void): Promise<never> {
       { key: 'skirmish-citadel-crown', name: 'S22 · Throne of Cinders', tag: 'Crownember 4P' },
       { key: 'skirmish-grand-estuary', name: 'S23 · Grand Iron Estuary', tag: 'Ironcoast 4P' },
     ];
+
+    // Q23: farm-zone designations override the generic tags (single source: farm-zones.ts).
+    for (const m of maps) {
+      const fz = farmZoneFor(m.key);
+      if (fz) m.tag = fz.tag;
+    }
 
     const goldAmounts = [100, 300, 600, 1200] as const;
     const goldLabels = ['100g Standard', '300g Adventurer', '600g Mercenary', '1200g Sovereign'] as const;
