@@ -30797,6 +30797,30 @@
       "license": "own",
       "source": "Playwright screenshot (Q149) live session 2026-12-17",
       "note": "Q149 per-class Skills screen with skillicons.png icons"
+    },
+    {
+      "path": "docs/screenshots/q150-warrior-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q150) live session 2026-12-17",
+      "note": "Q150 item-icon audit, class-filtered shop, doll layer mapping evidence"
+    },
+    {
+      "path": "docs/screenshots/q150-mage-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q150) live session 2026-12-17",
+      "note": "Q150 item-icon audit, class-filtered shop, doll layer mapping evidence"
+    },
+    {
+      "path": "docs/screenshots/q150-warrior-shop.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q150) live session 2026-12-17",
+      "note": "Q150 item-icon audit, class-filtered shop, doll layer mapping evidence"
+    },
+    {
+      "path": "docs/screenshots/q150-codex.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q150) live session 2026-12-17",
+      "note": "Q150 item-icon audit, class-filtered shop, doll layer mapping evidence"
     }
   ],
   "townart/portrait-necromancer.png": {
