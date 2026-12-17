@@ -25,7 +25,6 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Статус | Източник / бележки |
 |---|---|---|---|---|
-| Q9 | Кукла: ботуши, роби, щитове, лъкове, арбалети, къс ръкав на стари брони + T-050 fit/връзване към предмети/иконки/wiki (одобрени части и базови модели не се пипат) | Antigravity | IN PROGRESS Antigravity 2026-12-16 13:27 Sofia | TASKS.md:73 (T-050); ART-AUDIT секция 6 |
 | Q10 | Дълга опашка: фазите от DEEPSEEK-LONG-QUEUE.md по ред (playtest → диалози/куестове → бой/баланс → предмети/кукла → карти/навигация…) | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 00:10 Sofia | docs/DEEPSEEK-LONG-QUEUE.md; claim по една точка |
 | E5 | act1-world: 5 props седят върху Water/Rock (недостижими) — премести на достижими тайлове (или regen на света от коригираните карти) + опц. validate() guard за props върху blocked терен | DeepSeek | TODO | Източник Q13 срез 1 (Ember, 2026-12-17): `src/worlds/act1-world.map.json` е Ember-забранен файл, затова само pin-нат в `tests/q13-map-pass.test.ts` (kind4@411,98; kind3@414,101; kind2@626,446; kind3@785,412; kind3@795,412). Същите петна в standalone ford картата са вече преместени на достижими тайлове. При фикс pin-ът в теста се маха. |
 
@@ -33,6 +32,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Commit | Дата |
 |---|---|---|---|---|
+| Q9 | Кукла: Dual-Z runtime (`src/doll.ts`), 150 anchored слоя (`doll-anchored/{m,f}`), 68 иконки 128x128 (`public/itemicons/`), скрийншот (`docs/screenshots/q9-paperdoll-fit.png`) | Antigravity | d7177bb6 | 2026-12-17 |
 | Q3 | Опашка T-012 нататък: T-012 (Ember f0095790), T-013 части 1–4, T-015 Акт IV данни (зони/босове/40 униката 09b2901b, 34 куеста e9e44065) | DeepSeek | 09b2901b, e9e44065 | 2026-12-17 |
 | Q1 | Визии: doll-new runtime, базови модели, екипировка на куклата, черни петна по терена, нови спрайтове, скрийншоти, CI/Deploy | DeepSeek | 032790bb | 2026-12-16 |
 | Q2 | Downloads арт: 9 униката + налични сет части иконки 128x128, 3 портрета, 3 обекта, вграждане | DeepSeek | 032790bb | 2026-12-16 |
