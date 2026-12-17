@@ -30103,6 +30103,24 @@
       "note": "Q133.1: quest journal shows Act II main directive (Slay the stone-skinned Cinderling) IN PROGRESS with Navigate"
     },
     {
+      "path": "docs/screenshots/q137-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.1 Stats pass, reused for Q137.3) on clean build, 2026-12-17",
+      "note": "Q137.3: Stats panel shows next attack-speed breakpoint (next +4% (4 more) -> 17t)"
+    },
+    {
+      "path": "docs/screenshots/q137-4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q117.3 Stats pass, reused for Q137.4) on clean build, 2026-12-17",
+      "note": "Q137.4: resistances shown against the MAX 90% cap label in Stats panel"
+    },
+    {
+      "path": "docs/screenshots/q137-6.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q137.6) on clean build, 2026-12-17",
+      "note": "Q137.6: Codex shows missing set parts with target-farm sources"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
