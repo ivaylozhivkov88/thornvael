@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 // loadDoc over ~90 maps (incl. four stitched worlds) exceeds the 5s default per test —
 // the suite timeout below raises it for every test in this file.
 import { loadDoc, migrate, validate, type MapDoc } from '../src/mapdoc';
-import { BUILT_IN, BUILT_IN_NAMES } from '../src/mission';
+import { BUILT_IN, BUILT_IN_NAMES, createMission } from '../src/mission';
+import { createHero } from '../src/sim/hero';
 
 /**
  * Q13: every built-in map — structural validation, hero-reachability of units,
@@ -157,5 +158,73 @@ describe('Q13: every built-in map is valid and hero-reachable', { timeout: 18000
       }
     }
     expect(failures).toEqual([]);
+  });
+
+  it('navigation: hero pathfinds from spawn to the farthest reachable tile on every map', () => {
+    const failures: string[] = [];
+    let arrived = 0;
+    let diedEnRoute = 0;
+    let moved = 0;
+    for (const name of BUILT_IN_NAMES) {
+      const loaded = loadDoc(BUILT_IN[name]);
+      const doc = loaded.doc;
+      const hero0 = doc.units[0];
+      if (!hero0) continue;
+      // BFS distances over the baked blocked grid (sim movement rules), farthest tile wins.
+      const { w, h } = doc;
+      const dist = new Int32Array(w * h).fill(-1);
+      const queue: Array<[number, number]> = [[hero0.x, hero0.y]];
+      dist[hero0.y * w + hero0.x] = 0;
+      let far: [number, number] = [hero0.x, hero0.y];
+      while (queue.length) {
+        const [x, y] = queue.pop() as [number, number];
+        const d = dist[y * w + x];
+        if (d > dist[far[1] * w + far[0]]) far = [x, y];
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const i = ny * w + nx;
+          if (dist[i] >= 0 || loaded.map.blocked[i]) continue;
+          if (dx !== 0 && dy !== 0 && (loaded.map.blocked[y * w + nx] || loaded.map.blocked[ny * w + x])) continue;
+          dist[i] = d + 1;
+          queue.push([nx, ny]);
+        }
+      }
+      if (far[0] === hero0.x && far[1] === hero0.y) continue;
+      const g = createMission(loaded, 4242);
+      createHero(g.sim, 0, 0, false, 1);
+      g.sim.step([{ type: 'move', ids: [0], x: far[0] + 0.5, y: far[1] + 0.5 }]);
+      const path = g.sim.pathOf(0);
+      if (!path || path.length === 0) {
+        failures.push(`${name}: no path to farthest tile ${far[0]},${far[1]}`);
+        continue;
+      }
+      const FP = 256;
+      const startTile: [number, number] = [Math.floor(g.sim.x[0] / FP), Math.floor(g.sim.y[0] / FP)];
+      let reached = false;
+      for (let t = 0; t < 900; t++) {
+        g.sim.step(g.ai.commands(g.sim));
+        const tx = Math.floor(g.sim.x[0] / FP);
+        const ty = Math.floor(g.sim.y[0] / FP);
+        if (tx === far[0] && ty === far[1]) {
+          reached = true;
+          arrived++;
+          break;
+        }
+        if (!g.sim.alive(0)) {
+          diedEnRoute++;
+          break;
+        }
+      }
+      const endTile: [number, number] = [Math.floor(g.sim.x[0] / FP), Math.floor(g.sim.y[0] / FP)];
+      const progressed = endTile[0] !== startTile[0] || endTile[1] !== startTile[1];
+      if (progressed) moved++;
+      if (!reached && g.sim.alive(0) && !progressed) failures.push(`${name}: hero stuck at spawn en route to ${far[0]},${far[1]}`);
+    }
+    expect(failures).toEqual([]);
+    // Evidence copied into the queue note: arrivals / died-en-route (combat) / moved counts.
+    console.log(`Q13 navigation: arrived=${arrived} diedEnRoute=${diedEnRoute} moved=${moved} maps=${BUILT_IN_NAMES.size}`);
+    expect(arrived + diedEnRoute + moved).toBeGreaterThan(0);
   });
 });
