@@ -30121,6 +30121,18 @@
       "note": "Q137.6: Codex shows missing set parts with target-farm sources"
     },
     {
+      "path": "docs/screenshots/q142-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q129.2 class pass, reused for Q142.2) on clean build, 2026-12-17",
+      "note": "Q142.2: Mage selected - starting skills differ (Fire Bolt, Frost Bolt, Healing vs Warrior Healing)"
+    },
+    {
+      "path": "docs/screenshots/q142-5.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q112.1 Stats pass, reused for Q142.5) on clean build, 2026-12-17",
+      "note": "Q142.5: build identity visible in Stats (class skill ranks Blade/Guard/Sorcery + skill tree button)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
