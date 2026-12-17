@@ -29729,6 +29729,120 @@
       "license": "own",
       "source": "Ember Q31 live skirmish verification screenshot, 2026-12-17",
       "note": "Q31 skirmish biome music wired; provenance added by Q29 to unblock shared Deploy"
+    },
+    {
+      "path": "docs/screenshots/q32/01-menu-1280.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q32) on clean build, 2026-12-17",
+      "note": "Q32 screenshot: 01-menu-1280"
+    },
+    {
+      "path": "docs/screenshots/q32/02-briefing-dialogue-1280.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q32) on clean build, 2026-12-17",
+      "note": "Q32 screenshot: 02-briefing-dialogue-1280"
+    },
+    {
+      "path": "docs/screenshots/q32/03-stats-1280-before.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q32) on clean build, 2026-12-17",
+      "note": "Q32 screenshot: 03-stats-1280-before"
+    },
+    {
+      "path": "docs/screenshots/q32/04-stats-1920-before.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q32) on clean build, 2026-12-17",
+      "note": "Q32 screenshot: 04-stats-1920-before"
+    },
+    {
+      "path": "docs/screenshots/q32/05-stats-fixed-1920.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q32) on clean build, 2026-12-17",
+      "note": "Q32 screenshot: 05-stats-fixed-1920"
+    },
+    {
+      "path": "docs/screenshots/q32/06-showcase-1366.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q32) on clean build, 2026-12-17",
+      "note": "Q32 screenshot: 06-showcase-1366"
+    },
+    {
+      "path": "docs/screenshots/q33/01-menu-phone.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q33) on clean build, 2026-12-17",
+      "note": "Q33 screenshot: 01-menu-phone"
+    },
+    {
+      "path": "docs/screenshots/q33/02-briefing-phone.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q33) on clean build, 2026-12-17",
+      "note": "Q33 screenshot: 02-briefing-phone"
+    },
+    {
+      "path": "docs/screenshots/q33/03-dialogue-scrolled-phone.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q33) on clean build, 2026-12-17",
+      "note": "Q33 screenshot: 03-dialogue-scrolled-phone"
+    },
+    {
+      "path": "docs/screenshots/q33/04-hud-phone.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q33) on clean build, 2026-12-17",
+      "note": "Q33 screenshot: 04-hud-phone"
+    },
+    {
+      "path": "docs/screenshots/q34/act2-world.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q34) on clean build, 2026-12-17",
+      "note": "Q34 screenshot: act2-world"
+    },
+    {
+      "path": "docs/screenshots/q34/act3-world.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q34) on clean build, 2026-12-17",
+      "note": "Q34 screenshot: act3-world"
+    },
+    {
+      "path": "docs/screenshots/q34/act4-world.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q34) on clean build, 2026-12-17",
+      "note": "Q34 screenshot: act4-world"
+    },
+    {
+      "path": "docs/screenshots/q37/01-save-exit-confirm.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q37) on clean build, 2026-12-17",
+      "note": "Q37 screenshot: 01-save-exit-confirm"
+    },
+    {
+      "path": "docs/screenshots/q37/02-hub-after-save.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q37) on clean build, 2026-12-17",
+      "note": "Q37 screenshot: 02-hub-after-save"
+    },
+    {
+      "path": "docs/screenshots/q39/01-menu-final.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q39) on clean build, 2026-12-17",
+      "note": "Q39 screenshot: 01-menu-final"
+    },
+    {
+      "path": "docs/screenshots/q39/02-stats-final.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q39) on clean build, 2026-12-17",
+      "note": "Q39 screenshot: 02-stats-final"
+    },
+    {
+      "path": "docs/screenshots/q44/01-ford-briefing.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q44) on clean build, 2026-12-17",
+      "note": "Q44 screenshot: 01-ford-briefing"
+    },
+    {
+      "path": "docs/screenshots/q44/02-ford-dark-after-dialogue.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q44) on clean build, 2026-12-17",
+      "note": "Q44 screenshot: 02-ford-dark-after-dialogue"
     }
   ],
   "townart/portrait-necromancer.png": {
