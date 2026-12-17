@@ -1,9 +1,13 @@
 # CB5 — SW production A/B + ръчен/телефон списък (2026-12-17)
 
-Статус: **DONE/BLOCKED сплит** — фаза A и локалният
-offline тест са DONE и видени живо; фаза Б (production
-банер A/B) е BLOCKED, защото Deploy за `38c91f86` падна
-и производството не получи нова версия за обявяване.
+Статус: **DONE за механизма, production пресичането не е
+заснето** — фаза A, локалният offline тест и локалното
+v1→v2 SW A/B (банер → презареди → нов чънк → чист
+reload) са DONE и видени живо. Живото пресичане на самия
+production deploy не е заснето: production табът беше
+затворен от паралелна сесия по време на зеления deploy
+на `07abd738`; production steady-state след това е
+верифициран отделно (cb5-5.png).
 
 ## Фаза A — production преди deploy (живо, 2026-12-17 вечер)
 
@@ -24,18 +28,31 @@ offline тест са DONE и видени живо; фаза Б (production
   контролирано състояние) — `docs/screenshots/cb5-2.png`.
 - Контракт тестове: `sw-contract` + `offline` = 10/10.
 
-## Фаза Б — production A/B при deploy (BLOCKED)
+## Фаза Б — SW A/B (локално DONE; production пресичане не е заснето)
 
-Deploy на `38c91f86` (run `50144543104`) завърши
-**failure** в build стъпката (aнотация `src/heroui.ts:720`);
-CI на същия HEAD падна на `npm test`. Производството
-остана на `main-CUisJxfD.js` — няма нова версия, която
-SW да обяви, затова чистият банер A/B (стар build →
-deploy → reload → банер → презареди → нов build без
-банер) не можа да се изпълни. Това е същият клас проблем
-като Q123.1, но с точна причина: чака зелен Deploy на
-DeepSeek. Ретрай: отвори production таб, изчакай зелен
-Deploy, reload → очакван банер „Нова версия — презареди".
+Първи опит: production табът чакаше зеления deploy на
+`07abd738`, но табът беше затворен от паралелна сесия;
+production междувременно се обнови (steady-state
+верифициран: controlled, `main-BD4KiTXo.js`, без банер —
+`docs/screenshots/cb5-5.png`). Чистото пресичане на
+production deploy с отворен стар таб не е заснето.
+
+Локално A/B (същият origin и updategate код, v1→v2):
+1. Build `aa7005d8` (чънк `main-By02D12z.js`), preview
+   4180: SW регистриран, controlled, страницата на v1.
+2. Build сменен с `38c91f86` (чънк `main-BpG16sLt.js`)
+   на същия origin; reload → банер „Нова версия —
+   презареди" с бутон (`docs/screenshots/cb5-3.png`),
+   страницата вече тича v2 чънка, SW активен е новият.
+3. Клик „Презареди" → reload върху v2; банер текстът
+   още се вижда веднага след клика (преходен момент),
+   а след още една пълна навигация банер няма
+   (`bannerAfterReload=false`) — няма loop какъвто
+   Q123.1 видя при churn. Кадър `docs/screenshots/cb5-4.png`.
+
+Deploy бележка: `38c91f86` беше червен (CI `npm test`,
+Deploy build `src/heroui.ts:720`); `07abd738` затвори
+зеления чифт CI+Deploy (50146921886 / 50146921941).
 
 ## Ръчен / реален телефон списък (непокрито от автоматизация)
 
@@ -76,5 +93,64 @@ Deploy, reload → очакван банер „Нова версия — пре
 - Живо: production SW контрол и меню; локален offline
   fallback; контракт тестове 10/10.
 - Runtime: SW кодът е непокътнат от CB5 (нула промени).
-- Непроверено: фаза Б банер на production (BLOCKED на
-  червен Deploy `50144543104`), физически телефон, iOS.
+- Непроверено: самото production пресичане с отворен стар
+  таб (механизмът е доказан локално), физически телефон, iOS.
+
+## Допълнение — втора Ember сесия, 2026-12-17 22:49 Sofia
+
+Паралелна Ember сесия е работила в същото дърво (комит
+`5a0c8a4a` 22:13 + WT редакции 22:33–22:47) — виж реда в
+„Сблъсъци" на регистъра. Нейният A/B извод за клика на
+банера („клик → reload") не се възпроизвежда изолирано;
+собственият ѝ cb5-4 кадър отбелязва банерен текст веднага
+след клика и липса едва след още една навигация — т.е.
+презареждането е от навигацията (network-first), не от
+клика. Изолирана проверка (чист worktree на `07abd738`,
+Playwright, собствени preview портове 4181–4187):
+
+- **Фаза A**: SW controlled, precache 174 записа
+  (`workbox-precache-v2-…`), локален чънк
+  `main-DezlLmKV.js`; offline reload зарежда обвивката
+  (Single Player видим), controller=true; 11×
+  ERR_INTERNET_DISCONNECTED в конзолата при локалния
+  offline (lazy медии/аудио деградират, обвивката стои).
+  Скрийншоти `cb5-a-first.png`, `cb5-a-offline.png`.
+- **Състояние на prompt-а е зависимо от екрана**: хостът
+  `#update-banner` се създава от `mountUpdateBanner()`
+  (`src/main.ts:7022`), но модулът е спрян на
+  `await runShell(...)` (`src/main.ts:372`) през shell
+  екраните — на title/charSelect/campfire хостът липсва
+  изцяло (доказано с 25 ms polling probe). Там действа
+  shell редът `.sh-update` (само menu/map,
+  `src/shell.ts:247`). Първото зареждане на таба също
+  игнорира update сигналите (`hadController=false` в
+  `src/updategate.ts`) до следващ reload.
+- **Дефект (found+fixed)**: в мисия (след Skip на интрото,
+  `bannerHost=true`) новият SW инсталира+активира в
+  отворения таб и банерът се показва за ~5 s
+  (`cb5-b3-prompt.png`), но клик „Презареди" НЕ
+  презарежда (120 s timeout): `update(true)` само праща
+  SKIP_WAITING към waiting worker, а reload чака бъдещ
+  `controlling`, който вече е минал (SW е claim-нал при
+  install). Поправка в `src/updategate.ts`: ако няма
+  waiting worker → директен `location.reload()`
+  (навигацията е network-first). Повторен тест: банер →
+  клик → презареждане към новия build доказано
+  (transient HTML title на v2 преди main да го препокрие;
+  банерът изчезва на новата страница) — `cb5-b3-updated.png`.
+  Тестове: typecheck чист; update-banner+sw-contract 8/8.
+- **Фаза C (live)**: Pages след зеления Deploy на
+  `07abd738` — SW controlled, precache 174, чънк
+  `main-CVNRzKgv.js` (различен от локалния
+  `main-DezlLmKV.js` на същия commit; build-овете не са
+  байт-идентични между среда и CI — факт, не твърдение за
+  съдържание); offline reload зарежда обвивката, 0
+  конзолни грешки. Скрийншоти `cb5-c-live.png`,
+  `cb5-c-live-offline.png`.
+- Ръчният/телефон списък по-горе (т.1–10) остава валиден
+  и непокрит от автоматизация; към него добавям: клик на
+  банера в мисия с отворен таб по време на deploy (вече
+  покрит автоматично с поправката, но на реален телефон
+  да се повтори), и auto-apply при скрит таб (switch на
+  app) с последваща проверка, че save-ът минава през
+  смяната.

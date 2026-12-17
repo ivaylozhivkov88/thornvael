@@ -30205,6 +30205,60 @@
       "note": "CB5: SW offline fallback live - fresh navigation with offline emulation loads game shell from precache"
     },
     {
+      "path": "docs/screenshots/cb5-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5) on clean build, 2026-12-17",
+      "note": "CB5 local A/B: v2 build replaces v1 on same origin; update banner Nova verziya - prezaredi shown with reload button"
+    },
+    {
+      "path": "docs/screenshots/cb5-4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5) on clean build, 2026-12-17",
+      "note": "CB5 local A/B after banner reload click: page running v2 chunk; banner gone after next full reload"
+    },
+    {
+      "path": "docs/screenshots/cb5-5.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5) on production, 2026-12-17",
+      "note": "CB5: production steady state after green Deploy 07abd738 - SW controlled on current chunk, no banner"
+    },
+    {
+      "path": "docs/screenshots/cb5-a-first.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5 second Ember pass) on clean build, 2026-12-17",
+      "note": "CB5 phase A: local production build 07abd738, SW controlled, precache 174 entries, main-DezlLmKV.js"
+    },
+    {
+      "path": "docs/screenshots/cb5-a-offline.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5 second Ember pass) on clean build, 2026-12-17",
+      "note": "CB5 phase A: offline reload boots game shell from precache (Single Player visible), controller active"
+    },
+    {
+      "path": "docs/screenshots/cb5-b3-prompt.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5 second Ember pass) on clean build, 2026-12-17",
+      "note": "CB5 phase B: in-mission update banner shown after new SW activated in open tab (Nova verziya - prezaredi)"
+    },
+    {
+      "path": "docs/screenshots/cb5-b3-updated.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5 second Ember pass) on clean build, 2026-12-17",
+      "note": "CB5 phase B: after banner click reload with updategate fix, page on new build, banner hidden again"
+    },
+    {
+      "path": "docs/screenshots/cb5-c-live.png",
+      "license": "own",
+      "source": "Playwright screenshot from live production pass (CB5 second Ember pass), 2026-12-17",
+      "note": "CB5 phase C: GitHub Pages production after green Deploy 07abd738, SW controlled, precache 174, main-CVNRzKgv.js"
+    },
+    {
+      "path": "docs/screenshots/cb5-c-live-offline.png",
+      "license": "own",
+      "source": "Playwright screenshot from live production pass (CB5 second Ember pass), 2026-12-17",
+      "note": "CB5 phase C: production offline reload boots shell from precache, no console errors"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",

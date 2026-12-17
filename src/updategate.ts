@@ -26,7 +26,23 @@ export function registerWorker(): void {
     onNeedRefresh: markWaiting,
     onOfflineReady: () => {},
   });
-  apply = () => void update(true);
+  apply = () => {
+    void update(true);
+    // sw.ts skipWaits on install, so the new worker may already control this page
+    // before the banner is clicked: update(true) then only messages a waiting
+    // worker that does not exist, and no further 'controlling' event will fire to
+    // reload us (proven live in CB5: banner visible, click dead for 120 s). With
+    // no waiting worker there is nothing to wait for — reload now; navigation is
+    // network-first, so the fresh shell and its hashed assets come straight away.
+    if (typeof navigator !== 'undefined' && navigator.serviceWorker && typeof window !== 'undefined') {
+      void navigator.serviceWorker
+        .getRegistration()
+        .then((r) => {
+          if (!r?.waiting) window.location.reload();
+        })
+        .catch(() => window.location.reload());
+    }
+  };
   subscribeWorkerSignals();
 }
 
