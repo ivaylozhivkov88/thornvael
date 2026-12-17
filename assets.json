@@ -29917,6 +29917,12 @@
       "note": "Q100.2: act2-world town scene only; no reachable enemy contact (dormant town units)"
     },
     {
+      "path": "docs/screenshots/q100-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q100.3) on clean build, 2026-12-17",
+      "note": "Q100.3: act3-world idle/town scene only; no reachable enemy contact in automation flow"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
