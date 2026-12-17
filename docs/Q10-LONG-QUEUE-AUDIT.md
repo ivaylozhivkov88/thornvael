@@ -9,13 +9,15 @@
 ## Фаза 2 — Диалози и куестове
 - Автоматично: `tests/q12-dialogue-integrity.test.ts` (Ember Q12), `tests/dialogue-runtime.test.ts`, `tests/act1-quests*.test.ts`, `tests/act2-quests*.test.ts`, `tests/act3-quests-ledger.test.ts`, `tests/act4-quests-ledger.test.ts` (34 куеста, 136 стъпки, first-person журнали, без raw ids/шаблони), `tests/act{1,2,3,4}-real-choices.test.ts`, `tests/nightmare-hell.test.ts`.
 - T-015 (DeepSeek): `src/data/act4/{zones,bosses,uniques,quests}.json` + `tests/act4-data.test.ts` + `docs/T-015-ACT4-DATA.md`.
+- Q10 добавка: `tests/long-queue-quest-fuzz.test.ts` — 5 seed-а × 60 куеста (Act III + IV, 240 стъпки): несъвпадащи/шумови събития не напредват, всички стигат до край, journal редове без raw ids и в първо лице, награди точно веднъж, save/load roundtrip при междинно състояние, детерминизъм.
 
 ## Фаза 3 — Бой, умения и баланс
 - Автоматично: `tests/class-skills.test.ts`, `tests/t036-*.test.ts` (дървета, level gates, рангове, пасивни, аури, Warlord, имунитет само шампиони, respec), `tests/t037-levels.test.ts`, `tests/difficulty-ttk.test.ts`, `tests/boss-encounters.test.ts`, `tests/boss-balance-probe.test.ts`, `tests/boss-telegraphs.test.ts`, `tests/perf-300.test.ts`, `tests/scatter.test.ts`, `tests/ai-*.test.ts`, `tests/chokepoint-navigation.test.ts`.
-- Q10 добавка: `tests/long-queue-fuzz.test.ts` (5 seed-а × 30 тика, детерминизъм + граници), `tests/long-queue-soak.test.ts` (600 тика × 24 units, state/gradient invariants).
+- Q10 добавка: `tests/long-queue-fuzz.test.ts` (5 seed-а × 30 тика, детерминизъм + граници), `tests/long-queue-soak.test.ts` (600 тика × 24 units, state/gradient invariants; втори тест: mid-battle snapshot 20× restore без hash drift), `tests/long-queue-combat-edges.test.ts` (Фаза 3.7 — hpMul 0.0001/1e6, изцяло избит бой + 5× restore, поръчки към мъртви/несъществуващи unit-и; hp/hpMax в граници, hash краен).
 
 ## Фаза 4 — Предмети, инвентар и кукла
 - Автоматично: `tests/loot-audit.test.ts`, `tests/loot-drops.test.ts`, `tests/loot.test.ts`, `tests/affix-instance.test.ts`, `tests/uniques-act.test.ts`, `tests/sets.test.ts`, `tests/shop-equip-paperdoll.test.ts`, `tests/mobile-touch-paperdoll.test.ts`, `tests/t038-items.test.ts`, `tests/t039-visuals.test.ts`, `tests/holdings-ui.test.ts`, `tests/town-economy.test.ts`, `tests/t036-respec-town.test.ts`, `tests/t042-rarity-tint.test.ts`.
+- Q10 добавка: `tests/long-queue-loot-fuzz.test.ts` — 5 seed-а × 4 сценария (normal/champion/boss, tier 1–5, diff 0–3) × 40 рунда `dropLoot`: валидни дефиниции, крайни координати, детерминизъм, >0 дроп при champion/boss.
 - Чака: T-050 код, T-008 и нов арт без „да“ от Ивайло; Q9 (кукла) е на Antigravity.
 
 ## Фаза 5 — Карти, светове и навигация
@@ -40,12 +42,12 @@
 
 ## Фаза 10 — Регресия и повторения
 - Автоматично: CI пуска `check:repo`, `typecheck`, `validate`, `check:atlases`, `biome`, `build` и пълния `npm test` (вкл. `tests/phase4-5-regressions.test.ts` за T-023/T-044–T-049, 503 offline handler, save миграции); Deploy пуска `e2e` (Playwright).
-- Q10 добавки: `tests/long-queue-fuzz.test.ts`, `tests/long-queue-soak.test.ts`, `tests/sw-contract.test.ts`.
-- Зелен HEAD при одита: `87e386fe` (CI + Deploy success).
+- Q10 добавки: `tests/long-queue-fuzz.test.ts`, `tests/long-queue-soak.test.ts`, `tests/sw-contract.test.ts`, `tests/long-queue-loot-fuzz.test.ts`, `tests/long-queue-quest-fuzz.test.ts`, `tests/long-queue-combat-edges.test.ts`.
+- Зелен HEAD при одита: `87e386fe`; последен зелен HEAD след Q10 добавките: `5cd2a692` (CI `49943377600` / Deploy `49943377523`), после `946c5278` (soak 20× restore).
 
 ## Фаза 11 — Крайна готовност
 - Автоматични критерии: зелени CI/Deploy, 0 console/page грешки в e2e, performance тестове, wiki/smoke.
 - Ръчни критерии (чакат Ивайло/Ember/Antigravity): playthrough без debug, реални браузъри/устройства, финални визуални проверки на Q1/Q2 дефектите, 17 липсващи сет части.
 
 ## Заключение
-Всички автоматизируеми точки от Фази 1–10 имат тест или CI проверка; добавени са 3 нови Q10 regression файла (fuzz, soak, service worker контракт). Отвореното е ръчен playtest/арт/одобрения — не се пипа от DeepSeek без изрично „да“.
+Всички автоматизируеми точки от Фази 1–10 имат тест или CI проверка; Q10 добави 6 regression файла (map/combat fuzz, soak, service worker контракт, loot fuzz, quest fuzz, combat edges). Отвореното е ръчен playtest/арт/одобрения — не се пипа от DeepSeek без изрично „да“.
