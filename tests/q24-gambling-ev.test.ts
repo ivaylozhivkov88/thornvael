@@ -4,7 +4,7 @@ import { ALL_SET_ITEMS } from '../src/sim/sets';
 import { ITEMS, itemId } from '../src/sim/items';
 import { BUILTIN_GEMS } from '../src/sim/item-types';
 import { Ik } from '../src/sim/item-types';
-import { ALL_RUNES, RUNE_UPGRADE_RECIPES, getRuneById } from '../src/sim/runes';
+import { RUNE_UPGRADE_RECIPES, getRuneById } from '../src/sim/runes';
 import { gambleCost, generateTownBounties, isSetPiece, isUniqueItem, priceOf, sellPrice } from '../src/sim/town';
 import { sideQuestBonusGold } from '../src/sidequests';
 import { createMission } from '../src/mission';
