@@ -809,8 +809,11 @@ describe('ARPG Systems & Item Catalog Architecture Gate', () => {
       expect(CHAMPION_TYPES.ghostly.physicalRes).toBe(50);
     });
 
-    it('contains all 12 iconic boss affixes with distinct combat mechanics', () => {
-      expect(BOSS_AFFIXES.length).toBe(12);
+    it('contains all 12 runtime boss affixes (+2 marked catalog-only) with distinct combat mechanics', () => {
+      // E7: catalog now lists the 12 runtime-rolled affixes (magic_resistant and
+      // blessed_aura were rolled but uncatalogued) + multi_shot/aura_enchanted
+      // as explicitly catalog-only entries. Truth pin lives in e7-catalog-truth.test.ts.
+      expect(BOSS_AFFIXES.length).toBe(14);
 
       const affixIds = BOSS_AFFIXES.map((a) => a.id);
       expect(affixIds).toContain('lightning_enchanted');
@@ -823,6 +826,8 @@ describe('ARPG Systems & Item Catalog Architecture Gate', () => {
       expect(affixIds).toContain('cursed');
       expect(affixIds).toContain('teleporting');
       expect(affixIds).toContain('spectral_hit');
+      expect(affixIds).toContain('magic_resistant');
+      expect(affixIds).toContain('blessed_aura');
     });
   });
 });

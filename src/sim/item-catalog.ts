@@ -173,7 +173,11 @@ export const CATALOG_GEMS: readonly CatalogGemDef[] = [
 ];
 
 /**
- * Monster Champion Types
+ * Monster Champion Types — WIKI CATALOG ONLY (E7): combat never applies these
+ * types. The runtime "champion" is the respawn rank tag in respawn.ts
+ * (1 D2R affix + `champion` tag, ×1.25 HP at assignment); the per-modifier
+ * combat effects live in BOSS_MOD_THREATS (monster-info.ts). These numbers
+ * surface only through the wiki builder until the catalog is reconciled.
  */
 export type ChampionType =
   | 'champion' // +300% HP, +33% Damage, +300% XP
@@ -205,18 +209,20 @@ export const CHAMPION_TYPES: Record<ChampionType, ChampionModStats> = {
  * Unique Boss Affixes & Mechanics
  */
 export type BossAffixId =
-  | 'lightning_enchanted' // +75% Lightning resist, emits charged bolts when struck
-  | 'cold_enchanted' // +75% Cold resist, Frost Nova on death
-  | 'fire_enchanted' // +75% Fire resist, Corpse Explosion on death
-  | 'stone_skin' // +50% Physical resistance, +100% Defense
-  | 'extra_fast' // +20% Move Speed, +20% Attack Speed
-  | 'extra_strong' // +150% Physical Damage
-  | 'mana_burn' // Drains target mana on hit, +20% Magic resist
-  | 'cursed' // 50% chance to cast Amplify Damage / Weaken on hit
-  | 'teleporting' // Teleports away when damaged < 33% HP and heals
-  | 'spectral_hit' // Adds random elemental damage to attacks, +20% all resists
-  | 'multi_shot' // Fires 3 projectiles instead of 1 for ranged units
-  | 'aura_enchanted'; // Might / Holy Freeze / Fanaticism aura
+  | 'lightning_enchanted' // Counter-strikes 2–5 Air when struck; Holy Shock aura (no resist bonus in runtime)
+  | 'cold_enchanted' // +50% Water resist, +15% HP; Holy Freeze aura (no death effect in runtime)
+  | 'fire_enchanted' // +50% Fire resist, +15% HP; fire splash on hit, fire explosion on death
+  | 'stone_skin' // +25% HP, +4 defence, +3 absorb; Defiance aura
+  | 'extra_fast' // Attacks 30% faster (×0.7 cd), moves 30% faster, +10% HP
+  | 'extra_strong' // Might aura empowering its pack
+  | 'mana_burn' // Burns 10 mana on every landed hit (no resist bonus in runtime)
+  | 'cursed' // 50% of hits Weaken the target (−30% damage) for 5 s
+  | 'teleporting' // Once below ⅓ HP: heals to just under ⅓ and blinks up to 6 tiles away
+  | 'spectral_hit' // +5 accuracy, +3–5 damage, +40 Astral resist
+  | 'magic_resistant' // +30 resistance to every element, +15% HP (added E7: rolled at runtime, was uncatalogued)
+  | 'blessed_aura' // +4–6 damage, +2 defence, regeneration; Blessed Aim aura (added E7: rolled at runtime, was uncatalogued)
+  | 'multi_shot' // CATALOG ONLY: never assigned, no multi-projectile path in combat
+  | 'aura_enchanted'; // CATALOG ONLY: never assigned; real aura mods are blessed_aura + the elemental enchanted mods
 
 export interface BossAffixDef {
   id: BossAffixId;
@@ -225,16 +231,18 @@ export interface BossAffixDef {
 }
 
 export const BOSS_AFFIXES: readonly BossAffixDef[] = [
-  { id: 'lightning_enchanted', name: 'Lightning Enchanted', description: '+75% Lightning Resist, emits Charged Bolts on hit' },
-  { id: 'cold_enchanted', name: 'Cold Enchanted', description: '+75% Cold Resist, casts Frost Nova on death' },
-  { id: 'fire_enchanted', name: 'Fire Enchanted', description: '+75% Fire Resist, Corpse Explosion on death' },
-  { id: 'stone_skin', name: 'Stone Skin', description: '+50% Physical Resistance, +100% Defense' },
-  { id: 'extra_fast', name: 'Extra Fast', description: '+20% Movement Speed, +20% Attack Speed' },
-  { id: 'extra_strong', name: 'Extra Strong', description: '+150% Physical Damage' },
-  { id: 'mana_burn', name: 'Mana Burn', description: 'Drains target Mana on strike, +20% Magic Resist' },
-  { id: 'cursed', name: 'Cursed', description: 'Inflicts Amplify Damage hex on strike' },
-  { id: 'teleporting', name: 'Teleporting', description: 'Teleports and heals when reduced below 33% HP' },
-  { id: 'spectral_hit', name: 'Spectral Hit', description: 'Adds random elemental damage, +20% all resistances' },
-  { id: 'multi_shot', name: 'Multi-Shot', description: 'Triple projectile barrage for ranged attacks' },
-  { id: 'aura_enchanted', name: 'Aura Enchanted', description: 'Projects combat aura empowering surrounding allies' },
+  { id: 'lightning_enchanted', name: 'Lightning Enchanted', description: 'Counter-strikes for 2–5 lightning damage whenever it is struck; radiates Holy Shock' },
+  { id: 'cold_enchanted', name: 'Cold Enchanted', description: '+50% Water resistance, +15% HP; radiates Holy Freeze' },
+  { id: 'fire_enchanted', name: 'Fire Enchanted', description: '+50% Fire resistance, +15% HP; splashes fire on its hits and explodes on death' },
+  { id: 'stone_skin', name: 'Stone Skin', description: '+25% HP, +4 defence, +3 absorb; radiates Defiance' },
+  { id: 'extra_fast', name: 'Extra Fast', description: 'Attacks 30% faster and moves 30% faster, +10% HP' },
+  { id: 'extra_strong', name: 'Extra Strong', description: 'Empowers its pack (Might aura) while it lives' },
+  { id: 'mana_burn', name: 'Mana Burn', description: 'Burns 10 of your mana on every landed hit' },
+  { id: 'cursed', name: 'Cursed', description: 'Half its hits Weaken you (−30% damage) for 5 seconds' },
+  { id: 'teleporting', name: 'Teleporting', description: 'Once below ⅓ HP it heals to just under ⅓ and blinks up to 6 tiles away' },
+  { id: 'spectral_hit', name: 'Spectral Hit', description: '+5 accuracy, +3–5 damage, +40 Astral resistance' },
+  { id: 'magic_resistant', name: 'Magic Resistant', description: '+30 resistance to every element and +15% HP' },
+  { id: 'blessed_aura', name: 'Blessed Aura', description: '+4–6 damage, +2 defence and steady regeneration; radiates Blessed Aim' },
+  { id: 'multi_shot', name: 'Multi-Shot', description: 'Catalog entry only — not applied in combat' },
+  { id: 'aura_enchanted', name: 'Aura Enchanted', description: 'Catalog entry only — this id is never assigned in combat' },
 ];
