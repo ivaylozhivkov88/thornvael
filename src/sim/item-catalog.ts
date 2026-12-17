@@ -14,6 +14,7 @@
  */
 
 import { Slot, type GemQuality, type GemType } from './item-types';
+import type { EliteAffix } from './ai/elite-director';
 
 export type ItemQuality =
   | 'normal'
@@ -245,4 +246,30 @@ export const BOSS_AFFIXES: readonly BossAffixDef[] = [
   { id: 'blessed_aura', name: 'Blessed Aura', description: '+4–6 damage, +2 defence and steady regeneration; radiates Blessed Aim' },
   { id: 'multi_shot', name: 'Multi-Shot', description: 'Catalog entry only — not applied in combat' },
   { id: 'aura_enchanted', name: 'Aura Enchanted', description: 'Catalog entry only — this id is never assigned in combat' },
+];
+
+/**
+ * EliteDirector pack affixes — runtime truth per affix (E8, coordinator
+ * decision 2026-12-17: mark, don't wire). Packs spawn for every tier≥3 enemy
+ * (mission-runtime), but only some affixes reach live play: `sim.ts`
+ * stepDirectors consumes fire_aura events as real fire strikes and teleport /
+ * shield_regen as FX only. The three accessor methods behind fast/vampiric/
+ * shielded (getSpeedPct / onEliteDealDamage / damageMember) have no consumer
+ * anywhere in src — verified by grep and pinned by tests/e8-elite-affixes.test.ts,
+ * which fails if live code starts calling them without updating this catalog.
+ */
+export type EliteAffixRuntimeStatus = 'active' | 'fx-only' | 'catalog-only';
+
+export interface EliteAffixCatalogDef {
+  id: EliteAffix;
+  status: EliteAffixRuntimeStatus;
+  description: string;
+}
+
+export const ELITE_AFFIX_CATALOG: readonly EliteAffixCatalogDef[] = [
+  { id: 'fast', status: 'catalog-only', description: 'No consumer in live play: getSpeedPct (+35% pack speed) is never called.' },
+  { id: 'vampiric', status: 'catalog-only', description: 'No consumer in live play: onEliteDealDamage (20% lifesteal heal) is never called.' },
+  { id: 'shielded', status: 'catalog-only', description: 'No consumer in live play: damageMember (ward absorb) is never called, so the pack shield never absorbs or regenerates.' },
+  { id: 'teleporting', status: 'fx-only', description: 'FX only: the director blinks the pack leader copy near the hero when hurt or far away; the sim unit itself does not move.' },
+  { id: 'fire_aura', status: 'active', description: 'Active: strikes a hero within 2 tiles for 2–8 fire damage every 25 ticks (answer: fire resistance or keep distance).' },
 ];

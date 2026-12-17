@@ -148,14 +148,20 @@ export class EliteDirector {
     return critter;
   }
 
-  /** Speed multiplier in percent for a pack (135 if `fast`, else 100). */
+  /**
+   * Speed multiplier in percent for a pack (135 if `fast`, else 100).
+   * E8: no live consumer (catalog-only in ELITE_AFFIX_CATALOG, item-catalog.ts).
+   */
   getSpeedPct(packId: number): number {
     const pack = this.packs.find((p) => p.packId === packId);
     if (!pack) return 100;
     return pack.affixes.includes('fast') ? 135 : 100;
   }
 
-  /** Apply incoming damage to a pack member; absorbs with `shielded` ward first. */
+  /**
+   * Apply incoming damage to a pack member; absorbs with `shielded` ward first.
+   * E8: no live consumer (catalog-only in ELITE_AFFIX_CATALOG, item-catalog.ts).
+   */
   damageMember(packId: number, memberId: number, rawDamage: number): number {
     const pack = this.packs.find((p) => p.packId === packId);
     if (!pack) return 0;
@@ -175,7 +181,10 @@ export class EliteDirector {
     return dmg;
   }
 
-  /** Apply vampiric heal when an elite deals `dealtDamage`. */
+  /**
+   * Apply vampiric heal when an elite deals `dealtDamage`.
+   * E8: no live consumer (catalog-only in ELITE_AFFIX_CATALOG, item-catalog.ts).
+   */
   onEliteDealDamage(packId: number, memberId: number, dealtDamage: number): number {
     const pack = this.packs.find((p) => p.packId === packId);
     if (!pack || !pack.affixes.includes('vampiric') || dealtDamage <= 0) return 0;
