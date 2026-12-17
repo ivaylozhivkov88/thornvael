@@ -59,6 +59,7 @@ export interface ItemDef {
   grow: number; // attribute index + 1 raised by one for good, or 0
   spell: number; // spell taught, or -1
   sockets?: number; // sockets count (0..3)
+  affixCount?: number; // rolled affixes carried by this (generated) def; undefined on authored bases
   socketedGems?: string[]; // slotted gem names
   lifesteal?: number; // life steal percentage
   crit?: number; // critical strike chance percentage

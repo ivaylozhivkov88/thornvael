@@ -163,6 +163,7 @@ export function applyAffixes(base: ItemDef, prefix?: MagicAffix | null, suffix?:
     grow: base.grow + (prefix?.regen ?? 0) + (suffix?.regen ?? 0), // Use grow slot or stats
     res,
     attr,
+    affixCount: (prefix ? 1 : 0) + (suffix ? 1 : 0),
   };
 }
 
@@ -224,6 +225,7 @@ export function applyAffixList(base: ItemDef, affixes: readonly MagicAffix[], cu
     grow,
     res,
     attr,
+    affixCount: affixes.length,
   };
 }
 
@@ -267,6 +269,31 @@ export function rollRareItem(
         usedGroups.add(a.group);
       }
     }
+  }
+
+  // Q21: a rare guarantees 3+ affixes whenever the slot/tier pools allow it.
+  // Top up from whichever pool still has an unused group (suffix first, then
+  // prefix, alternating) until 3 are chosen or both pools are exhausted.
+  let topUpFlip = false;
+  while (chosenAffixes.length < 3) {
+    topUpFlip = !topUpFlip;
+    const pools = topUpFlip ? [MAGIC_SUFFIXES, MAGIC_PREFIXES] : [MAGIC_PREFIXES, MAGIC_SUFFIXES];
+    let added = false;
+    for (const pool of pools) {
+      const candidates = pool.filter(
+        (a) => !usedGroups.has(a.group) && tier >= a.tierMin && tier <= a.tierMax && (!a.slots || a.slots.includes(base.slot)),
+      );
+      if (candidates.length > 0) {
+        const a = rollAffix(candidates, tier, base.slot, 0, rnd);
+        if (a) {
+          chosenAffixes.push(a);
+          usedGroups.add(a.group);
+          added = true;
+        }
+        break;
+      }
+    }
+    if (!added) break;
   }
 
   const def = applyAffixList(base, chosenAffixes, rareName);
