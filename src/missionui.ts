@@ -574,8 +574,9 @@ export class MissionUi {
     private readonly host: MissionHost,
     private readonly content: MissionContent | null = null,
   ) {
-    // HUD Objectives Tracker (expanded by default on multi-zone connected world maps for clear guidance)
-    this.isObjectivesCollapsed = !(doc.zones && doc.zones.length > 1);
+    // HUD Objectives Tracker starts collapsed on every map (Q73): the expanded
+    // tracker covered the town centre on multi-zone worlds. One header click expands it.
+    this.isObjectivesCollapsed = true;
     this.goals.id = "objectives";
     this.goals.className = this.isObjectivesCollapsed
       ? "gothic-hud-tracker collapsed"
