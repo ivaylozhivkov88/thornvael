@@ -30079,6 +30079,12 @@
       "note": "Q129.6: phone landscape create screen - Class/Sex/Difficulty/Start buttons accessible"
     },
     {
+      "path": "docs/screenshots/q130-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q99.1, reused for Q130.1) on clean build, 2026-12-17",
+      "note": "Q130.1: hero moves immediately after briefing dismissed (Q99.1 session); Q130 session itself was cut by browser disconnect"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
