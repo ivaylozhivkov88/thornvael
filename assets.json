@@ -31115,6 +31115,60 @@
       "license": "own",
       "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
       "note": "Q150 approved-icons fix: Codex Armory 246 cards loaded with approved PNG icons"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-loading.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: loading"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-field.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: field"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-town.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: town"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: inventory"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-skills-warrior.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: skills-warrior"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-skills-mage.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: skills-mage"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-shop.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: shop"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-automap.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: automap"
+    },
+    {
+      "path": "docs/screenshots/q170-wire-mobile-landscape-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
+      "note": "Q170 wiring audit: mobile-landscape-inventory"
     }
   ],
   "townart/portrait-necromancer.png": {

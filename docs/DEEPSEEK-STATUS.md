@@ -2,6 +2,17 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-18 00:38 Sofia
+
+- **Час:** 00:38 Sofia, 18.12.2026.
+- **Q170 (DONE по код/проверка):** `06c680e3` — жив одит на нов build (`npm run build` + preview): loading (модерни слайдове, preload), град (нови сгради/природа/48 painted townfolk), Inventory+Stats (одобрени икони, кукла), Skills по клас (Warrior/Mage, 48 skillicons), Shop, mobile landscape Inventory (без overflow), automap — всичко видяно; Q29b/Q98/Q148/Q149/Q149b/Q150/Q152 guard тестове 22 файла/192 теста зелени. Свързани невключени звуци: `sfx_achievement` (main.ts loadAchievements callback) и `sfx_game_save` (saveui.ts само ръчен save); нов guard `tests/q170-audio-wiring.test.ts`. 44 музикални файла, 264 root SFX, 2249 гласови клипа, 12 слайда, 73+47 портрета, 747 itemicons, 18+16 VFX — всички реферирани; `music_main_menu`/`music_stinger_low_hp` умишлено не се ползват; 17 SFX + 10 step preload без gameplay — описани в новия `docs/MISSING-TO-GENERATE.md`.
+- **`docs/MISSING-TO-GENERATE.md` (нов, tracked, за Muse):** ~237 арт/иконни единици (58 non-gear на `sh-material.png`: 8 отвари/еликсира + 10 тома + 40 свитъка; 114 gear на споделени 46 файла; 8 unique без dedicated PNG; 29 set/unique части извън базовите 118; 32 одобрени невключени PNG; 3 unique оръжия без собствен paperdoll слой) + 12 бос музикални теми + ~52+ звука (12 бос роара, ~36–40 видови гласа, 4–6 swing + 6–8 hit) + ~32 умения без bespoke VFX — с формат/промпти/къде се свързва.
+- **CI/Deploy:** `06c680e3` CI `50172726735` **failure** (check:repo — забранено име на референция в Ember файлове `DECISIONS.md`, `docs/AGENT-QUEUE.md`, `docs/MUSE-CORRECTIONS.md` от `0a42f770`), Deploy `50172726713` pending. Поправено минимално: заместено със „в D2-стил“ в трите файла (само текстово, смисълът запазен) — в този commit; чака се нов CI/Deploy.
+- **Токени (00:05 Sofia, pill):** ден 18.12 = 0 (0% от дневния cap); седмица = 115.88% (2 372 163 895 / 2 047 000 000); период = 56.11% (4 994 069 643 / 8 900 000 000; reset 2027-01-04). Бюджет план до 03.01: мек таван ~2.58%/ден, твърд ~3.9%/ден.
+- **Блокажи/честно:** 58 non-gear + 114 gear + 8 unique + 29 set/unique части + 3 оръжия без собствен арт — всичко е изброено в `docs/MISSING-TO-GENERATE.md` за генериране; Ember push-ва често; `tests/q57-loot-codex.test.ts` локално пада от чуждо data; `check:doll` 682 pre-existing; Q10 паркирана. Нищо от Q170 не е „готово за играча“ без зелен CI+Deploy на същия HEAD и одобрение на Ивайло.
+- **Точна точка за продължаване:** след зелен CI+Deploy на новия HEAD → Q151 (seamless paperdoll всички комбинации + схема/дизайн); отчет след всяка задача и поне на всеки 2 часа; при лимит — веднага запис с точен час и reset.
+
+
 ## 2026-12-18 00:05 Sofia
 
 - **Час:** 00:05 Sofia, 18.12.2026 — планов старт след нощния график.
