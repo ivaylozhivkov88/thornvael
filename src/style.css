@@ -129,25 +129,39 @@ button:active {
 #rotate {
   display: none;
 }
+/* Q152: phones play in portrait too. The old full-screen divider hid the whole
+   battlefield; the hint is now a small pill that fades out after a few seconds. */
+@keyframes q152-rotate-hint {
+  0% { opacity: 0; transform: translate(-50%, -4px); }
+  6% { opacity: 0.94; transform: translate(-50%, 0); }
+  75% { opacity: 0.9; }
+  100% { opacity: 0; visibility: hidden; }
+}
 @media (orientation: portrait) and (pointer: coarse) {
   #rotate {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     position: fixed;
-    inset: 0;
-    z-index: 1000;
-    padding: 24px;
-    text-align: center;
-    background: rgba(8, 10, 14, 0.92);
+    top: calc(env(safe-area-inset-top) + 60px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(78vw, 320px);
+    z-index: 30;
+    padding: 4px 12px;
+    border: 1px solid rgba(138, 107, 58, 0.75);
+    border-radius: 999px;
+    background: rgba(8, 10, 14, 0.78);
     color: #f0e2bd;
-    font-size: 16px;
+    font: 600 10.5px/1.35 "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     pointer-events: none;
+    animation: q152-rotate-hint 4.5s ease forwards;
   }
-  /* The rotate hint does not take pointer events, so the floating stick would
-     still grab touches in portrait; park it until the phone is turned. */
-  .virtual-stick-container {
-    visibility: hidden;
+  /* The stick stays usable in portrait, parked above the bottom action bar. */
+  body.hud-compact .virtual-stick-container {
+    bottom: calc(128px + env(safe-area-inset-bottom));
   }
 }
 .tools {
@@ -8626,4 +8640,106 @@ body #sheet.sheet .hero-compact-detail {
 
 body #btn-alt {
   z-index: 15;
+}
+
+/* ==========================================================================
+   Q152: phone paperdoll priority — the hero portrait stays DOM/img based at
+   full device DPR (never touched by the canvas resolution scale) and takes a
+   large share of the screen in both portrait and landscape.
+   ========================================================================== */
+/* Q152: compact phone stick in portrait sits above the bottom action bar and
+   never overlaps it; the minimap +/- button gets a 40px visible / 44px hit box. */
+@media (orientation: portrait) and (pointer: coarse) {
+  body.hud-compact .virtual-stick-container {
+    width: 120px;
+    height: 120px;
+    bottom: calc(128px + env(safe-area-inset-bottom));
+    left: calc(10px + env(safe-area-inset-left));
+  }
+  body.hud-compact .virtual-stick-ring {
+    width: 84px;
+    height: 84px;
+  }
+  body.hud-compact .virtual-stick-thumb {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+body.hud-compact .btn-minimap-toggle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  font-size: 15px;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  body #sheet.sheet .hero-portrait-panel {
+    order: -1;
+    padding: 5px 6px;
+  }
+  body #sheet.sheet .hero-portrait-panel .hero-figure.hero-doll {
+    width: 100%;
+    height: clamp(260px, 58dvh, 640px);
+    max-height: 64dvh;
+  }
+  body #sheet.sheet .hero-doll .doll-stack {
+    width: min(100cqw, calc(100cqh * 597 / 800));
+    max-height: 100%;
+  }
+  body #sheet.sheet .hero-doll .doll-stack img {
+    image-rendering: auto;
+  }
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (max-width: 1180px) {
+  body #sheet.sheet .hero-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "gear portrait"
+      "belt portrait"
+      "pack portrait";
+    gap: 6px;
+    align-items: start;
+  }
+  body #sheet.sheet .hero-loadout-panel {
+    grid-area: gear;
+  }
+  body #sheet.sheet .hero-belt-panel {
+    grid-area: belt;
+  }
+  body #sheet.sheet .hero-pack-panel {
+    grid-area: pack;
+  }
+  body #sheet.sheet .hero-portrait-panel {
+    grid-area: portrait;
+    order: 0;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: clamp(190px, 33vw, 420px);
+    height: calc(100dvh - 62px);
+    max-height: calc(100dvh - 62px);
+    padding: 5px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  body #sheet.sheet .hero-portrait-panel .hero-figure.hero-doll {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+  body #sheet.sheet .hero-doll .doll-stack {
+    width: min(100cqw, calc(100cqh * 597 / 800));
+    max-height: 100%;
+  }
+  body #sheet.sheet .hero-doll .doll-stack img {
+    image-rendering: auto;
+  }
+  body #sheet.sheet .hero-gear-panel {
+    width: auto;
+    min-width: 0;
+  }
 }

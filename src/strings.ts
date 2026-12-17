@@ -74,7 +74,7 @@ export const S = {
     'btn-speed': 'Speed: cycle normal, half and quarter speed.',
     'btn-loose': 'Formation or Loose: move orders keep a block formation, or send every unit to the same spot. [F]',
     'btn-force': 'Force: off; move = walk past enemies without fighting (Alt on desktop); attack = attack anything, even friends, or attack-move (Ctrl on desktop).',
-    'btn-quality': 'Quality: lowers detail for a smoother frame rate. It also lowers itself when frames get slow.',
+    'btn-quality': 'Quality: Auto adapts resolution and detail to the device and to frame rate. Click to cycle Auto, Low, Medium, High, Ultra.',
   },
   armed: {
     move: 'Move: tap where to go',

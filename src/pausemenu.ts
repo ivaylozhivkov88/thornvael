@@ -31,6 +31,10 @@ export interface PauseMenuCtx {
   exitToMain: () => void;
   setQuality: (q: number) => void;
   getQuality: () => number;
+  /** Q152 adaptive graphics mode; optional so older/test contexts keep working. */
+  getGraphicsMode?: () => 'auto' | 'low' | 'medium' | 'high' | 'ultra';
+  setGraphicsMode?: (mode: 'auto' | 'low' | 'medium' | 'high' | 'ultra') => void;
+  getGraphicsInfo?: () => string;
   setWeather?: (on: boolean) => void;
   isWeatherOn?: () => boolean;
   setAutoRecenter: (on: boolean) => void;
@@ -1031,25 +1035,47 @@ export class PauseMenu {
 
     const qLabel = document.createElement('div');
     qLabel.className = 'pause-setting-label';
-    qLabel.innerHTML = '<b>Graphics Quality</b><small>Adjust rendering resolution and visual particle effects</small>';
+    qLabel.innerHTML =
+      '<b>Graphics Quality</b><small>Auto adapts resolution and detail to this device and to live frame rate; manual modes lock it</small>';
+
+    const qInfo = document.createElement('small');
+    qInfo.className = 'pause-graphics-info';
+    qInfo.style.cssText = 'display:block;margin-top:3px;opacity:.78;font-size:11px;line-height:1.3';
+    qInfo.textContent = this.ctx.getGraphicsInfo?.() ?? '';
+    if (!qInfo.textContent) qInfo.hidden = true;
+    qLabel.append(qInfo);
 
     const qButtons = document.createElement('div');
     qButtons.className = 'pause-segmented-control';
 
     const currentQ = this.ctx.getQuality();
-    const qualities: Array<{ q: number; label: string }> = [
-      { q: 0, label: 'Retro (Low)' },
-      { q: 1, label: 'Balanced (Med)' },
-      { q: 2, label: 'Crisp (High)' },
+    const currentMode =
+      this.ctx.getGraphicsMode?.() ??
+      (currentQ <= 0 ? 'low' : currentQ === 1 ? 'medium' : 'high');
+    const qualities: Array<{
+      mode: 'auto' | 'low' | 'medium' | 'high' | 'ultra';
+      q: number;
+      label: string;
+    }> = [
+      { mode: 'auto', q: currentQ, label: 'Auto' },
+      { mode: 'low', q: 0, label: 'Retro (Low)' },
+      { mode: 'medium', q: 1, label: 'Balanced (Med)' },
+      { mode: 'high', q: 2, label: 'Crisp (High)' },
+      { mode: 'ultra', q: 2, label: 'Ultra' },
     ];
 
     qualities.forEach((item) => {
       const qb = document.createElement('button');
       qb.type = 'button';
-      qb.className = `segmented-btn ${currentQ === item.q ? 'active' : ''}`;
+      qb.className = `segmented-btn ${currentMode === item.mode ? 'active' : ''}`;
       qb.textContent = item.label;
+      qb.setAttribute('aria-pressed', String(currentMode === item.mode));
       qb.onclick = () => {
-        this.ctx.setQuality(item.q);
+        if ((item.mode === 'auto' || item.mode === 'ultra') && this.ctx.setGraphicsMode) {
+          this.ctx.setGraphicsMode(item.mode);
+        } else {
+          this.ctx.setQuality(item.q);
+        }
         const next = { ...loadUxSettings(), graphicsQuality: (item.q === 0 ? 'low' : 'high') as 'low' | 'high' };
         saveUxSettings(next);
         applyUxSettings(next);

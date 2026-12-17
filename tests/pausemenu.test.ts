@@ -331,10 +331,10 @@ describe('Gothic In-Game Pause Menu & Game Codex (#pause-menu)', () => {
     const subTitle = root.querySelector('.pause-sub-title');
     expect(subTitle?.textContent).toContain('Settings (Audio & Display)');
 
-    // Quality buttons
+    // Quality buttons: Auto, Retro (Low), Balanced (Med), Crisp (High), Ultra
     const qualityButtons = root.querySelectorAll('.segmented-btn');
-    expect(qualityButtons.length).toBe(3);
-    qualityButtons[1].onclick?.();
+    expect(qualityButtons.length).toBe(5);
+    qualityButtons[2].onclick?.();
     expect(ctx.setQuality).toHaveBeenCalledWith(1);
 
     // Auto-recenter Camera toggle (and weather toggle if present)

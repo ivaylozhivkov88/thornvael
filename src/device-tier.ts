@@ -20,6 +20,8 @@ export interface DeviceProfile {
   score: number;
   reasons: string[];
   network: NetworkClass;
+  /** `prefers-reduced-motion: reduce`; runtime effect layers also read it live. */
+  reducedMotion: boolean;
 }
 
 export interface NetworkConnectionLike {
@@ -323,7 +325,19 @@ export function detectDeviceProfile(env: DetectEnv = {}): DeviceProfile {
   const tier = tierFromScore(clamped);
   reasons.push(`score: ${clamped} → tier ${tier}`);
 
-  return { form, os, gpu: rendererString ?? 'unknown', tier, score: clamped, reasons, network: net.network };
+  const reducedMotion = mm ? mm('(prefers-reduced-motion: reduce)') : false;
+  if (reducedMotion) reasons.push('prefers-reduced-motion: reduce');
+
+  return {
+    form,
+    os,
+    gpu: rendererString ?? 'unknown',
+    tier,
+    score: clamped,
+    reasons,
+    network: net.network,
+    reducedMotion,
+  };
 }
 
 /** Pick the initial quality. A slow network always starts low; score decides the rest. */

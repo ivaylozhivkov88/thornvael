@@ -320,6 +320,11 @@ export class Renderer {
   private deathAt: (number | undefined)[] = [];
   private fogTick = 0;
   quality = 2;
+  /** Q152: resolution cap and adaptive multiplier applied on top of the device DPR. */
+  private dprCap = 2;
+  private resolutionScale = 1;
+  private customResolution = false;
+  private resizeHooked = false;
   private sprites: (Sprite | UnitSprite)[] = [];
   private artStress = false;
   private baselineArtOnly = false;
@@ -1118,10 +1123,14 @@ export class Renderer {
       background: '#14100c',
       antialias: false,
       autoDensity: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      resolution: this.targetResolution(),
     });
     bootMark('pixi-init');
     this.attachContextListeners(this.app.canvas ?? this.canvas, true);
+    if (!this.resizeHooked && typeof window !== 'undefined') {
+      this.resizeHooked = true;
+      window.addEventListener('resize', this.onWindowResize);
+    }
     this.app.ticker.stop(); // main.ts drives frames
     const terrainArt = await loadTerrainArt();
     const scenery = prepareScenery(this.map);
@@ -1430,6 +1439,61 @@ export class Renderer {
     }
   }
 
+  private readonly onWindowResize = (): void => {
+    // Pixi has already resized the canvas to the new window; re-apply the capped
+    // DPR in case the move crossed displays or the browser zoom changed.
+    this.applyResolution();
+  };
+
+  private targetResolution(): number {
+    const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+    if (!this.customResolution) return [Math.min(dpr, 1), Math.min(dpr, 1.5), Math.min(dpr, 2)][this.quality] ?? 1;
+    const value = Math.min(dpr, this.dprCap) * this.resolutionScale;
+    return Math.round(Math.max(0.5, Math.min(3, value)) * 100) / 100;
+  }
+
+  private applyResolution(): void {
+    const res = this.targetResolution();
+    try {
+      if (this.app.renderer && Math.abs(this.app.renderer.resolution - res) > 0.001) {
+        this.app.renderer.resolution = res;
+        if (typeof window !== 'undefined') {
+          this.app.renderer.resize(window.innerWidth, window.innerHeight);
+        }
+      }
+    } catch {
+      // a renderer that cannot change resolution keeps the old one
+    }
+  }
+
+  /**
+   * Q152: set the DPR cap and adaptive resolution multiplier without touching
+   * effect quality. Called by the auto-tuner when only resolution should move.
+   */
+  setResolutionProfile(dprCap: number, scale: number): void {
+    this.dprCap = Number.isFinite(dprCap) ? Math.max(0.5, Math.min(3, dprCap)) : 2;
+    this.resolutionScale = Number.isFinite(scale) ? Math.max(0.4, Math.min(1, scale)) : 1;
+    this.customResolution = true;
+    this.applyResolution();
+  }
+
+  /** Q152: apply effect tier + resolution profile in one go. */
+  setGraphics(effectQuality: number, dprCap: number, scale: number): void {
+    this.dprCap = Number.isFinite(dprCap) ? Math.max(0.5, Math.min(3, dprCap)) : 2;
+    this.resolutionScale = Number.isFinite(scale) ? Math.max(0.4, Math.min(1, scale)) : 1;
+    this.customResolution = true;
+    this.setQuality(effectQuality);
+  }
+
+  /** Effective render resolution currently requested (for diagnostics/UI). */
+  get effectiveResolution(): number {
+    return this.app?.renderer ? this.app.renderer.resolution : this.targetResolution();
+  }
+
+  get resolutionProfile(): { dprCap: number; scale: number; custom: boolean } {
+    return { dprCap: this.dprCap, scale: this.resolutionScale, custom: this.customResolution };
+  }
+
   /** 0 Low, 1 Medium, 2 High: resolution, lighting, hit-point bars and floating numbers. */
   setQuality(q: number): void {
     this.quality = Math.max(0, Math.min(2, q));
@@ -1441,18 +1505,7 @@ export class Renderer {
     this.unitShadows?.setQuality(this.quality);
     this.fxEngine.setQuality(this.quality === 0 ? 'low' : 'high');
     this.fxEngine.setReducedMotion(isReducedMotionActive());
-    const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
-    const res = [1, Math.min(dpr, 1.5), Math.min(dpr, 2)][this.quality];
-    try {
-      if (this.app.renderer && this.app.renderer.resolution !== res) {
-        this.app.renderer.resolution = res;
-        if (typeof window !== 'undefined') {
-          this.app.renderer.resize(window.innerWidth, window.innerHeight);
-        }
-      }
-    } catch {
-      // a renderer that cannot change resolution keeps the old one
-    }
+    this.applyResolution();
     this.ensureLightingPass().syncQuality(this.quality, this.fxEngine.dynamicLighting.isEnabled());
   }
 

@@ -115,7 +115,7 @@ import {
 import { MissionUi, showMissionMenu } from "./missionui";
 import { Minimap } from "./minimap";
 import { AutomapOverlay } from "./automap";
-import { QUALITY_NAMES, Renderer, type View } from "./render";
+import { Renderer, type View } from "./render";
 import {
   Bot,
   MonsterAi,
@@ -262,7 +262,23 @@ import { LOW_HP_TIP, Tips, hydrateCuratedTips } from "./tips";
 import { loadLocationPlaques } from "./data/text/index";
 import { applyUxSettings, loadUxSettings } from "./ui-extra/settings-panel";
 import { readPreferences, writePreference } from "./preferences";
-import { getDeviceProfile, pickInitialQuality } from "./device-tier";
+import { getDeviceProfile } from "./device-tier";
+import {
+  type AdaptiveState,
+  createAdaptiveState,
+  effectivePreset,
+  estimateRefreshHz,
+  FrameTimeMonitor,
+  GRAPHICS_MODE_STORAGE_KEY,
+  GRAPHICS_PRESETS,
+  type GraphicsMode,
+  type GraphicsPreset,
+  LEGACY_QUALITY_STORAGE_KEY,
+  nextGraphicsMode,
+  parseGraphicsMode,
+  resolveGraphicsMode,
+  stepAdaptiveQuality,
+} from "./adaptive-quality";
 import { detectBiomeFromMap } from "./aesthetic-vfx";
 import { DoubleTap, unitsOfKind } from "./touchx";
 import { SquadBar, extractSquadMembers } from "./ui/squad-bar";
@@ -865,22 +881,31 @@ const cameraController = new CameraController({
   camY: renderer.camY,
 });
 const preferences = readPreferences();
-// A saved manual choice always wins; otherwise the hardware, form factor and
-// network decide the starting quality (YouTube-style auto).
-let qualityUserOverride = false;
+const deviceProfile = getDeviceProfile();
+// Q152: Auto by default. A URL ?quality= override is for tests/debug and never
+// persisted; a saved mode wins next, then the legacy 0..2 key from older saves.
+let storedModeRaw: string | null = null;
+let storedLegacyRaw: string | null = null;
 try {
-  qualityUserOverride = localStorage.getItem("thornvael.quality") !== null;
+  storedModeRaw = localStorage.getItem(GRAPHICS_MODE_STORAGE_KEY);
+  storedLegacyRaw = localStorage.getItem(LEGACY_QUALITY_STORAGE_KEY);
 } catch {
   // storage may be blocked
 }
-const deviceProfile = getDeviceProfile();
-const initialQuality = qualityUserOverride
-  ? preferences.quality
-  : pickInitialQuality(deviceProfile);
-renderer.quality = initialQuality;
+const urlGraphicsMode = parseGraphicsMode(params.get("quality"));
+const resolvedMode = resolveGraphicsMode(storedModeRaw, storedLegacyRaw);
+let graphicsMode: GraphicsMode = urlGraphicsMode ?? resolvedMode.mode;
+let activePreset: GraphicsPreset = effectivePreset(graphicsMode, deviceProfile);
+let adaptiveState: AdaptiveState = createAdaptiveState(activePreset);
+const initialGraphics = GRAPHICS_PRESETS[activePreset];
+renderer.setGraphics(
+  adaptiveState.effectQuality,
+  initialGraphics.dprCap,
+  adaptiveState.scale,
+);
 console.info(
   "[quality]",
-  `auto=${!qualityUserOverride} tier=${initialQuality} device=${deviceProfile.form}/${deviceProfile.os} gpu=${deviceProfile.gpu} network=${deviceProfile.network}`,
+  `mode=${graphicsMode} preset=${activePreset} fx=${adaptiveState.effectQuality} dprCap=${initialGraphics.dprCap} url=${urlGraphicsMode ?? "no"} legacy=${resolvedMode.legacy} device=${deviceProfile.form}/${deviceProfile.os} gpu=${deviceProfile.gpu} network=${deviceProfile.network} reducedMotion=${deviceProfile.reducedMotion}`,
   deviceProfile.reasons.join("; "),
 );
 renderer.setWeatherEnabled(preferences.weather);
@@ -2276,18 +2301,82 @@ function cycleForce(): void {
   $("btn-force").textContent = S.force[forceState];
   $("btn-force").classList.toggle("on", forceState > 0);
 }
-function setQuality(q: number, auto = false): void {
-  renderer.setQuality(q);
-  $("btn-quality").textContent =
-    `${S.quality}: ${QUALITY_NAMES[renderer.quality]}`;
-  if (!auto) {
-    qualityUserOverride = true;
-    try {
-      localStorage.setItem("thornvael.quality", String(renderer.quality));
-    } catch {
-      // storage may be blocked
+const FX_LABELS = ["Low", "Medium", "High"] as const;
+const frameMonitor = new FrameTimeMonitor(120);
+let refreshSamples: number[] = [];
+let refreshHz = 60;
+let refreshLocked = false;
+let fpsChip: HTMLElement | null = null;
+const showFpsChip = params.has("fps");
+
+function modeDisplayLabel(mode: GraphicsMode = graphicsMode): string {
+  if (mode === "auto") return `Auto (${GRAPHICS_PRESETS[activePreset].label})`;
+  return GRAPHICS_PRESETS[mode].label;
+}
+
+function persistGraphicsMode(): void {
+  try {
+    localStorage.setItem(GRAPHICS_MODE_STORAGE_KEY, graphicsMode);
+    if (graphicsMode === "auto") {
+      localStorage.removeItem(LEGACY_QUALITY_STORAGE_KEY);
+    } else {
+      const legacy = graphicsMode === "low" ? 0 : graphicsMode === "medium" ? 1 : 2;
+      localStorage.setItem(LEGACY_QUALITY_STORAGE_KEY, String(legacy));
+      const preset = legacy === 0 ? "low" : "high";
+      localStorage.setItem("thornvael.graphicsQuality", preset);
+      if (document.documentElement?.dataset) document.documentElement.dataset.graphicsQuality = preset;
     }
+  } catch {
+    // storage may be blocked
   }
+}
+
+function applyGraphicsState(): void {
+  const cfg = GRAPHICS_PRESETS[activePreset];
+  renderer.setGraphics(adaptiveState.effectQuality, cfg.dprCap, adaptiveState.scale);
+  const btn = document.getElementById("btn-quality");
+  if (btn) btn.textContent = `${S.quality}: ${modeDisplayLabel()}`;
+  try {
+    if (document.documentElement?.dataset) {
+      document.documentElement.dataset.graphicsPreset = activePreset;
+      document.documentElement.dataset.graphicsMode = graphicsMode;
+      document.documentElement.dataset.graphicsFps = live.fps > 0 ? String(Math.round(live.fps)) : "";
+    }
+  } catch {
+    // ignore DOM restrictions
+  }
+  updateFpsChip();
+}
+
+function setGraphicsMode(mode: GraphicsMode, persist = true): void {
+  graphicsMode = mode;
+  activePreset = effectivePreset(mode, deviceProfile);
+  adaptiveState = createAdaptiveState(activePreset);
+  frameMonitor.reset();
+  if (persist) persistGraphicsMode();
+  applyGraphicsState();
+}
+
+/** One-line readout for the pause settings screen and the optional ?fps=1 chip. */
+function graphicsInfoText(): string {
+  const fps = live.fps > 0 ? Math.round(live.fps) : null;
+  const res = renderer.effectiveResolution;
+  const fpsPart = fps === null ? "measuring" : `${fps} fps`;
+  const scalePart = graphicsMode === "auto" ? ` · scale ${adaptiveState.scale.toFixed(2)}` : "";
+  return `${modeDisplayLabel()} · ${fpsPart} · ${res.toFixed(2)}x DPR${scalePart}`;
+}
+
+function updateFpsChip(): void {
+  if (!showFpsChip || typeof document === "undefined" || !document.body) return;
+  if (!fpsChip) {
+    fpsChip = document.createElement("div");
+    fpsChip.id = "fps-chip";
+    fpsChip.style.cssText =
+      "position:fixed;left:6px;bottom:6px;z-index:40;padding:2px 7px;border-radius:4px;background:rgba(8,7,10,.72);color:#e8dcc0;font:600 11px/1.35 monospace;pointer-events:none;white-space:nowrap;letter-spacing:.02em";
+    document.body.append(fpsChip);
+  }
+  const fps = live.fps > 0 ? live.fps : 0;
+  fpsChip.textContent = `${fps.toFixed(0)} fps · ${(live.frameMs || 0).toFixed(1)} ms · ${renderer.effectiveResolution.toFixed(2)}x · ${modeDisplayLabel()} · fx ${FX_LABELS[adaptiveState.effectQuality]}`;
 }
 
 // --- quick row (spells now, items in a later phase) and the spellbook sheet ---
@@ -3179,8 +3268,11 @@ pauseMenu = new PauseMenu({
     if (campaign && isTownNode) void toMap();
     else location.assign("./");
   },
-  setQuality: (q: number) => setQuality(q),
-  getQuality: () => renderer.quality,
+  setQuality: (q: number) => setGraphicsMode(q <= 0 ? "low" : q === 1 ? "medium" : "high"),
+  getQuality: () => adaptiveState.effectQuality,
+  getGraphicsMode: () => graphicsMode,
+  setGraphicsMode: (mode: GraphicsMode) => setGraphicsMode(mode),
+  getGraphicsInfo: () => graphicsInfoText(),
   setWeather: (on: boolean) => {
     renderer.setWeatherEnabled(on);
     writePreference("weather", on);
@@ -3909,7 +4001,7 @@ $("btn-speed").onclick = cycleSpeed;
 $("btn-speed").textContent = S.speed[0];
 $("btn-loose").onclick = toggleLoose;
 $("btn-force").onclick = cycleForce;
-$("btn-quality").onclick = () => setQuality((renderer.quality + 1) % 3);
+$("btn-quality").onclick = () => setGraphicsMode(nextGraphicsMode(graphicsMode));
 for (const id of [
   "btn-loose",
   "btn-force",
@@ -4181,13 +4273,18 @@ function updateMusic(now: number): void {
 }
 document.addEventListener("visibilitychange", () => {
   hidden = document.hidden;
-  if (hidden) autosave();
-  if (hidden) suspendAudio();
-  else {
+  if (hidden) {
+    autosave();
+    suspendAudio();
+    frameMonitor.reset();
+  } else {
     resumeAudio();
     acc = 0;
     lastNow = performance.now();
+    frameMonitor.reset();
   }
+  // Q152: never carry stale slow/fast timers across a hidden tab or app switch.
+  adaptiveState = { ...adaptiveState, slowSince: null, fastSince: null };
 });
 
 // --- loop ---
@@ -4200,13 +4297,20 @@ let simSteps = 0;
 let fpsText = "";
 let lastReport = lastNow;
 let lastMini = 0;
-let slowSince = 0;
-let fastSince = 0;
-let emaDt = 16; // smoothed frame time in ms; quality drops when it stays above 36 (under about 28 fps)
 const dbg = $("debug");
 dbg.hidden = !debug;
 const f3 = new DebugPanel(document.body); // F3: tiles, paths, hit log
-let live = { fps: 0, drawMs: 0, stepMs: 0, worstMs: 0 };
+let live = {
+  fps: 0,
+  frameMs: 16,
+  drawMs: 0,
+  stepMs: 0,
+  worstMs: 0,
+  refreshHz: 60,
+  resolutionScale: 1,
+  preset: activePreset as GraphicsPreset,
+  mode: graphicsMode as GraphicsMode,
+};
 if (diag)
   void import("./diag").then((m) => m.startDiag(document.body, () => live));
 
@@ -6705,51 +6809,77 @@ function frame(): void {
   frames++;
   sumMs += cost;
   worst = Math.max(worst, dt);
-  // Quality drops by itself when the smoothed frame time stays over 36 ms for three seconds.
-  emaDt += (Math.min(dt, 60) - emaDt) * 0.05;
-  if (!hidden && !userPause && emaDt > 36 && renderer.quality > 0) {
-    slowSince = slowSince || now;
-    if (now - slowSince > 3000) {
-      setQuality(renderer.quality - 1, true);
-      toast(`${S.qualityLowered}: ${QUALITY_NAMES[renderer.quality]}`);
-      slowSince = 0;
-      fastSince = 0;
-      emaDt = 16;
+  // Q152: adaptive quality watches a rolling frame-time window. When the
+  // average/tail stays under ~80% of the display refresh it spends resolution
+  // scale first, then effect detail; a sustained smooth stretch climbs back
+  // (see adaptive-quality.ts). Hidden tabs and manual pause freeze the timers.
+  const frameActive = !hidden && !userPause;
+  const frameStats = frameActive ? frameMonitor.push(dt) : frameMonitor.stats();
+  if (!frameActive) frameMonitor.reset();
+  if (frameActive && !refreshLocked) {
+    refreshSamples.push(dt);
+    if (refreshSamples.length >= 45) {
+      refreshHz = estimateRefreshHz(refreshSamples);
+      refreshLocked = true;
+      refreshSamples = [];
     }
-  } else slowSince = 0;
-  // Recovery: after a sustained smooth stretch, climb one step. Never past a slow
-  // network's initial low and never against a manual choice.
-  const qualityCap = deviceProfile.network === "slow" ? 0 : 2;
-  if (
-    !hidden &&
-    !userPause &&
-    !qualityUserOverride &&
-    renderer.quality < qualityCap &&
-    emaDt < 19
-  ) {
-    fastSince = fastSince || now;
-    if (now - fastSince > 4000) {
-      setQuality(renderer.quality + 1, true);
-      toast(`${S.qualityRaised}: ${QUALITY_NAMES[renderer.quality]}`);
-      fastSince = 0;
-      emaDt = 16;
+  }
+  if (graphicsMode === "auto") {
+    const prevFx = adaptiveState.effectQuality;
+    const prevScale = adaptiveState.scale;
+    const stepped = stepAdaptiveQuality(adaptiveState, {
+      now,
+      avgMs: frameStats.count > 0 ? frameStats.avgMs : dt,
+      p95Ms: frameStats.count > 0 ? frameStats.p95Ms : dt,
+      active: frameActive,
+      refreshHz: refreshLocked ? refreshHz : 60,
+    });
+    adaptiveState = stepped.state;
+    if (
+      adaptiveState.effectQuality !== prevFx ||
+      adaptiveState.scale !== prevScale
+    ) {
+      applyGraphicsState();
+      if (stepped.change) {
+        const verb =
+          stepped.change.kind === "down"
+            ? S.qualityLowered
+            : S.qualityRaised;
+        toast(`${verb} ${modeDisplayLabel()} · ${adaptiveState.scale.toFixed(2)}x`);
+      }
     }
-  } else fastSince = 0;
-  if ((debug || diag) && now - lastReport >= 1000) {
-    const secs = (now - lastReport) / 1000;
+  }
+  if (now - lastReport >= 1000) {
+    const secs = Math.max(0.001, (now - lastReport) / 1000);
+    const frameAvgMs = frameStats.count > 0 ? frameStats.avgMs : 16;
     live = {
       fps: frames / secs,
-      drawMs: sumMs / frames,
+      frameMs: frameAvgMs,
+      drawMs: frames > 0 ? sumMs / frames : 0,
       stepMs: simMs / Math.max(1, simSteps),
       worstMs: worst,
+      refreshHz: refreshLocked ? refreshHz : 60,
+      resolutionScale: adaptiveState.scale,
+      preset: activePreset,
+      mode: graphicsMode,
     };
-    fpsText = `${(frames / secs).toFixed(0)} fps, draw ${(sumMs / frames).toFixed(2)} ms, sim ${(simMs / Math.max(1, simSteps)).toFixed(2)} ms/step, worst frame ${worst.toFixed(0)} ms`;
+    fpsText = `${live.fps.toFixed(0)} fps, frame ${frameAvgMs.toFixed(1)} ms, draw ${live.drawMs.toFixed(2)} ms, sim ${live.stepMs.toFixed(2)} ms/step, worst frame ${worst.toFixed(0)} ms`;
     frames = 0;
     sumMs = 0;
     simMs = 0;
     simSteps = 0;
     worst = 0;
     lastReport = now;
+    updateFpsChip();
+    try {
+      if (document.documentElement?.dataset) {
+        document.documentElement.dataset.graphicsFps = String(
+          Math.round(live.fps),
+        );
+      }
+    } catch {
+      // ignore DOM restrictions
+    }
   }
   if (f3.on) {
     const sel = selectedIds();
@@ -6757,7 +6887,7 @@ function frame(): void {
     f3.update(sim, map, ptr ? renderer.toTile(ptr[0], ptr[1]) : null, sel, now);
   }
   if (debug) {
-    dbg.textContent = `${fpsText}\nunits ${sim.count} (alive ${sim.cb.alive[0]}+${sim.cb.alive[1]}), tick ${sim.tick}, hash ${sim.hash().toString(16)}\nzoom ${renderer.zoom}, quality ${QUALITY_NAMES[renderer.quality]}, light ${sim.daylight}, moving ${sim.moving.reduce((a, b) => a + b, 0)}, audio ${audioState()}, persisted ${persisted}`;
+    dbg.textContent = `${fpsText}\nunits ${sim.count} (alive ${sim.cb.alive[0]}+${sim.cb.alive[1]}), tick ${sim.tick}, hash ${sim.hash().toString(16)}\nzoom ${renderer.zoom}, graphics ${modeDisplayLabel()} fx ${FX_LABELS[adaptiveState.effectQuality]} scale ${adaptiveState.scale.toFixed(2)} res ${renderer.effectiveResolution.toFixed(2)} refresh ${refreshHz}, light ${sim.daylight}, moving ${sim.moving.reduce((a, b) => a + b, 0)}, audio ${audioState()}, persisted ${persisted}`;
   }
   requestAnimationFrame(frame);
 }
@@ -7115,7 +7245,7 @@ void renderer
     loadingScreen?.setStatus("Preparing spells & unsealing world...", 88);
     ensureLootOverlay();
     initAltButton();
-    setQuality(renderer.quality, true);
+    applyGraphicsState();
     if (combatMode) selectAll();
     if (missionError) toast(`${S.mission.loadFailed} ${missionError}`);
     refreshMarks();
@@ -7250,7 +7380,9 @@ void renderer
         ...live,
         reportAtMs: lastReport,
         quality: renderer.quality,
-        resolution: renderer.app.renderer.resolution,
+        resolution: renderer.effectiveResolution,
+        resolutionProfile: renderer.resolutionProfile,
+        graphics: graphicsInfoText(),
         paused: hidden || userPause,
       }),
       tile: (x: number, y: number) => [

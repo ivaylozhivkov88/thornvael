@@ -119,6 +119,8 @@ export function bindQualityControl(
     const preset = q === 0 ? 'low' : 'high';
     try {
       localStorage.setItem(GRAPHICS_QUALITY_STORAGE_KEY, preset);
+      // Q152: keep the newer mode key in sync so a shell choice overrides a saved mode.
+      localStorage.setItem('thornvael.graphicsMode', preset);
     } catch {
       // Ignore storage failures.
     }
