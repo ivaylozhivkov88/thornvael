@@ -26,7 +26,6 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 | № | Задача | Агент | Статус | Източник / бележки |
 |---|---|---|---|---|
 | Q10 | Дълга опашка: фазите от DEEPSEEK-LONG-QUEUE.md по ред (playtest → диалози/куестове → бой/баланс → предмети/кукла → карти/навигация…) | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 00:10 Sofia | docs/DEEPSEEK-LONG-QUEUE.md; claim по една точка |
-| E5 | act1-world: 5 props седят върху Water/Rock (недостижими) — премести на достижими тайлове (или regen на света от коригираните карти) + опц. validate() guard за props върху blocked терен | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 09:52 Sofia | Източник Q13 срез 1 (Ember, 2026-12-17): `src/worlds/act1-world.map.json` е Ember-забранен файл, затова само pin-нат в `tests/q13-map-pass.test.ts` (kind4@411,98; kind3@414,101; kind2@626,446; kind3@785,412; kind3@795,412). Същите петна в standalone ford картата са вече преместени на достижими тайлове. При фикс pin-ът в теста се маха. |
 | E6 | 13 ambient field NPC-а нямат runtime път в играта (field-peat-cutter, field-fen-hermit, field-leech-apothecary, field-dike-surveyor, field-bog-scavenger, field-marsh-flagellant — act2; field-wreck-diver, field-salt-raker, field-escaped-oarsman, field-cliff-falconer, field-net-mender, field-lighthouse-keeper — act3; field-relic-smuggler — act4) — свържи ги с ambient spawns/разположение на карти или ги премахни изрично като wiki-only данни | DeepSeek | TODO | Източник Q17 (Ember, 2026-12-17): `field-npcs.json` няма нито един src consumer (само wiki builder); 33 от 46-те field NPC-а работят в играта, защото са авторени отделно в map towns/dialogues/quests; тези 13 са само flavor редове. Pin-нати точно в `tests/q17-town-pass.test.ts`. |
 | Q23 | Farm зони с характер (XP / boss loot / валута) | Ember | IN PROGRESS Ember 2026-12-17 09:57 Sofia | Одобрено от Ивайло 2026-12-17. Очаквано 6–12 ч / 500k–1M токена. Детайли в секция Q21–Q26 по-долу. |
 | Q24 | Gambling и злато като sink без положителна очаквана стойност | свободен (DeepSeek/Ember) | TODO | Одобрено от Ивайло 2026-12-17. Очаквано 3–6 ч / 250k–500k токена. Детайли в секция Q21–Q26 по-долу. |
@@ -50,6 +49,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Commit | Дата |
 |---|---|---|---|---|
+| E5 | act1-world: 5 props от Water/Rock преместени на достижими тайлове (kind4 411,98→406,93; kind3 414,101→412,103; kind2 626,446→635,440; kind3 785,412→785,415; kind3 795,412→795,415); pin-ът в tests/q13-map-pass.test.ts махнат; q13-map-pass 7/7 | DeepSeek | 437f5d2e | 2026-12-17 |
 | Q9 | Кукла: Dual-Z runtime (`src/doll.ts`), 150 anchored слоя (`doll-anchored/{m,f}`), 68 иконки 128x128 (`public/itemicons/`), скрийншот (`docs/screenshots/q9-paperdoll-fit.png`) | Antigravity | d7177bb6 | 2026-12-17 |
 | Q3 | Опашка T-012 нататък: T-012 (Ember f0095790), T-013 части 1–4, T-015 Акт IV данни (зони/босове/40 униката 09b2901b, 34 куеста e9e44065) | DeepSeek | 09b2901b, e9e44065 | 2026-12-17 |
 | Q1 | Визии: doll-new runtime, базови модели, екипировка на куклата, черни петна по терена, нови спрайтове, скрийншоти, CI/Deploy | DeepSeek | 032790bb | 2026-12-16 |
