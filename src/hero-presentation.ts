@@ -45,6 +45,17 @@ export function heroHudLevel(h: Pick<HeroState, 'level' | 'skill'>): {
   };
 }
 
+/**
+ * What the HUD prints on the name plate beside the portrait (CB4-Q1, Ivaylo
+ * decision 2026-12-17): the entered hero name leads; the class name is only
+ * the fallback for heroes with no entered name (bare-link starts).
+ */
+export function heroHudName(h: Pick<HeroState, 'name' | 'cls'>): string {
+  const entered = h.name?.trim();
+  if (entered) return entered;
+  return h.cls === 3 ? 'Necromancer' : h.cls === 2 ? 'Archer' : h.cls ? 'Mage' : 'Warrior';
+}
+
 /** Read-only progress for the current level; capped skills have no next threshold. */
 export function skillProgress(h: Pick<HeroState, 'skill' | 'use'>, skill: number): { level: number; used: number; needed: number | null; remaining: number } {
   const level = h.skill[skill];

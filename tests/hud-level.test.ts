@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { heroHudLevel } from '../src/hero-presentation';
+import { heroHudLevel, heroHudName } from '../src/hero-presentation';
 
 describe('HUD hero level', () => {
   it('shows the hero level, not the sum of the three skill tracks', () => {
@@ -21,5 +21,26 @@ describe('HUD hero level', () => {
   it('never prints a level below one', () => {
     expect(heroHudLevel({ level: 0, skill: [0, 0, 0] }).level).toBe(1);
     expect(heroHudLevel({ level: undefined as unknown as number, skill: [1, 0, 0] }).level).toBe(1);
+  });
+});
+
+describe('HUD hero name (CB4-Q1)', () => {
+  it('leads with the entered hero name for every class', () => {
+    for (const cls of [0, 1, 2, 3]) {
+      expect(heroHudName({ name: 'Aeliana', cls })).toBe('Aeliana');
+    }
+  });
+
+  it('trims surrounding whitespace from the entered name', () => {
+    expect(heroHudName({ name: '  Borislav  ', cls: 0 })).toBe('Borislav');
+  });
+
+  it('falls back to the class name when no name was entered', () => {
+    expect(heroHudName({ cls: 0 })).toBe('Warrior');
+    expect(heroHudName({ cls: 1 })).toBe('Mage');
+    expect(heroHudName({ cls: 2 })).toBe('Archer');
+    expect(heroHudName({ cls: 3 })).toBe('Necromancer');
+    expect(heroHudName({ name: '', cls: 2 })).toBe('Archer');
+    expect(heroHudName({ name: '   ', cls: 1 })).toBe('Mage');
   });
 });

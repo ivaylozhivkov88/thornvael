@@ -30259,6 +30259,12 @@
       "note": "CB5 phase C: production offline reload boots shell from precache, no console errors"
     },
     {
+      "path": "docs/screenshots/cb6-hud-name.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB6) on clean build, 2026-12-18",
+      "note": "CB6: HUD name plate shows entered hero name CB6Hero above LIFE bar in mission (CB4-Q1 decision)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",

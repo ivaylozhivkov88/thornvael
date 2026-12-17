@@ -1,5 +1,5 @@
 import { loadDoc } from "./mapdoc";
-import { heroHudLevel } from "./hero-presentation";
+import { heroHudLevel, heroHudName } from "./hero-presentation";
 import { createPanelDismisser } from "./ui/panel-dismiss";
 import { registerWorker } from "./updategate";
 import { mountUpdateBanner } from "./updatebanner";
@@ -1633,14 +1633,7 @@ function updateGothicHud(): void {
     }
     const heroName = document.getElementById("hud-hero-name");
     if (heroName) {
-      heroName.textContent =
-        sim.hero.cls === 3
-          ? "Necromancer"
-          : sim.hero.cls === 2
-            ? "Archer"
-            : sim.hero.cls
-              ? "Mage"
-              : "Warrior";
+      heroName.textContent = heroHudName(sim.hero);
     }
   }
 
@@ -7123,6 +7116,9 @@ tipOn($("btn-hero"), S.tips["btn-hero"]);
 function startHero(): void {
   const begin = (cls: number, female: boolean, diff: number): void => {
     createHero(sim, 0, cls, female, diff);
+    // The HUD name plate leads with the entered character name (CB4-Q1);
+    // bare-link starts have no active character and keep the class fallback.
+    if (sim.hero && activeChar?.name) sim.hero.name = activeChar.name;
     if (telemetry.enabled) {
       telemetry.event("session_start", {
         value: diff,

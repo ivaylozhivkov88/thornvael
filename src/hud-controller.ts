@@ -1,6 +1,6 @@
 import type { Sim } from './sim/sim';
 import type { HeroState } from './sim/hero';
-import { heroHudLevel } from './hero-presentation';
+import { heroHudLevel, heroHudName } from './hero-presentation';
 import { getItemDef, Ik } from './sim/items';
 import { SPELLS } from './sim/spelldata';
 import { S } from './strings';
@@ -224,7 +224,7 @@ export class HudController {
       }
       const heroName = document.getElementById('hud-hero-name');
       if (heroName) {
-        heroName.textContent = sim.hero.cls === 3 ? 'Necromancer' : sim.hero.cls === 2 ? 'Archer' : sim.hero.cls ? 'Mage' : 'Warrior';
+        heroName.textContent = heroHudName(sim.hero);
       }
     }
 
