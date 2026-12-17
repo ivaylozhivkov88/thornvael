@@ -4504,7 +4504,7 @@ function isAnyModalOpen(): boolean {
       : Boolean(pauseMenu.isOpen)
     : false;
   // The hero sheets (Character Stats / Inventory & Equipment) are non-pausing overlays, like
-  // Diablo II's character screen: time, combat and movement keep running while they are open.
+  // D2's character screen: time, combat and movement keep running while they are open.
   return Boolean(
     townUi.open ||
     saveUi.open ||

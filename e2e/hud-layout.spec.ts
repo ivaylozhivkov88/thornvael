@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function checkHud(page: Page): Promise<void> {
   const issues = await page.evaluate(() => {
     const issues: string[] = [];
-    // #minimap is now a transparent full-viewport Diablo II-style automap overlay above the
+    // #minimap is now a transparent full-viewport D2-style automap overlay above the
     // HUD (pointer-events: none), so it is verified separately instead of by box overlap.
     const selectors =
       ".bar button, #btn-alt, #objectives, .squad-bar button, #gothic-hud .belt-slot, #gothic-hud .skill-slot, #gothic-hud .utility-buttons button, #hint, #stats";

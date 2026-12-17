@@ -49,7 +49,7 @@ describe('UI & Visual Ergonomics: Holdings Modal, HUD Quest Tracker & Minimap', 
     });
   });
 
-  describe('3. Minimap Transparent Diablo II Automap Overlay', () => {
+  describe('3. Minimap Transparent D2 Automap Overlay', () => {
     it('renders as a transparent, pointer-pass-through full-viewport overlay above the HUD', () => {
       expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*position:\s*fixed;/);
       expect(gothicHudCss).toMatch(/#minimap\s*\{[^}]*z-index:\s*14;/);

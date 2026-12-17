@@ -7881,7 +7881,7 @@ body.hud-compact #toast button {
 }
 
 /* ==========================================================================
-   Q-UX: Diablo II-style full-screen split hero screens (desktop >= 901px)
+   Q-UX: D2-style full-screen split hero screens (desktop >= 901px)
    Left half  = Character Stats (#char-sheet)
    Right half = Equipment paperdoll + Pack grid (#sheet)
    Both halves fill the full game viewport height and can be open together,

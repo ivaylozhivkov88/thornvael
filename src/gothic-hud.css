@@ -7,7 +7,7 @@
   display: none !important;
 }
 
-/* Diablo II-style automap overlay: a transparent, pointer-transparent sketch over the live game.
+/* D2-style automap overlay: a transparent, pointer-transparent sketch over the live game.
    The canvas covers the viewport so the map surrounds the hero; there is no opaque black box.
    z-index 14 sits just above the HUD (10) and top bar (6), below sheets (16) and tooltips (20). */
 #minimap {

@@ -348,7 +348,7 @@ export function createInputController(ctx: InputControllerContext): InputControl
     if (e.target instanceof HTMLButtonElement && e.key === ' ') return;
     const inSheet = e.target instanceof Element && e.target.closest('.sheet:not([hidden]), .spellbook-modal:not([hidden])') !== null;
     if (inSheet && e.key !== 'Escape' && e.key !== 'Pause' && e.code !== 'Pause') {
-      // The hero sheets are non-pausing Diablo II-style overlays: keep their toggle keys live
+      // The hero sheets are non-pausing D2-style overlays: keep their toggle keys live
       // and let WASD movement keep working while a sheet button holds focus.
       const lowerKey = e.key.toLowerCase();
       const sheetMoveKey =

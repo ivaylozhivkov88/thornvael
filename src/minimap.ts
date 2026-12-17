@@ -5,7 +5,7 @@ import { MinimapPingQueue, drawMinimapPings, type MinimapPingKind } from './ui-e
 const SCALE = 3; // fallback backing pixels per tile before the first browser draw
 
 /**
- * Diablo II-style semi-transparent automap overlay.
+ * D2-style semi-transparent automap overlay.
  *
  * The canvas is a full-viewport, pointer-transparent layer drawn above the HUD: it has no
  * opaque panel background and sketches the explored world around the hero in light, translucent

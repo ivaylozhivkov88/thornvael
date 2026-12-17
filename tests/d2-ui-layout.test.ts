@@ -11,7 +11,7 @@ const mainTs = readFileSync(resolve(root, 'src/main.ts'), 'utf8');
 
 /** Text of the last top-level `@media (min-width: 901px) { ... }` block holding the D2 split sheets. */
 function d2DesktopBlock(): string {
-  const marker = 'Q-UX: Diablo II-style full-screen split hero screens';
+  const marker = 'Q-UX: D2-style full-screen split hero screens';
   const at = styleCss.indexOf(marker);
   expect(at).toBeGreaterThan(-1);
   return styleCss.slice(at);
@@ -23,7 +23,7 @@ function cssRule(css: string, selector: string): string {
   return m ? m[1] : '';
 }
 
-describe('Diablo II-style split hero screens (desktop)', () => {
+describe('D2-style split hero screens (desktop)', () => {
   it('makes Character Stats the full-height left half and Inventory & Equipment the full-height right half', () => {
     const block = d2DesktopBlock();
     const charRule = cssRule(block, 'body #char-sheet.sheet');
@@ -74,7 +74,7 @@ describe('Hero sheets do not pause the game', () => {
   });
 });
 
-describe('Diablo II-style transparent automap', () => {
+describe('D2-style transparent automap', () => {
   it('never paints an opaque black panel background in CSS', () => {
     const rule = cssRule(gothicHudCss, '#minimap');
     expect(rule).toMatch(/background:\s*radial-gradient/);
