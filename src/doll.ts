@@ -5,7 +5,7 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[] }
+export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string }
 export interface DollSet { gripHand: 'left' | 'right'; base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -24,7 +24,9 @@ const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage
  * and a "front" slot above the weapon would cover the face and the helm. Both are refused by
  * `npm run check:doll` instead of being silently ordered somewhere. */
 export const LAYER_ORDER: Readonly<Record<string, number>> = {
+  arm_eraser: 5,
   boots: 10,
+  weapon_arm: 15,
   armor: 20,
   gloves: 30,
   shield: 40,
@@ -38,7 +40,10 @@ export const GRIP_GLOVE_ORDER = 65;
 
 /** Key prefix -> base slot, for layers that exist only as a variant of a slot. */
 const SLOT_ALIASES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/^arm-eraser/, 'arm_eraser'],
   [/^boots-[lr]$/, 'boots'],
+  [/^weapon-arm/, 'weapon_arm'],
+  [/^robe-/, 'armor'],
   [/^gloves-[lr]$/, 'gloves'],
   [/^shield-/, 'shield'],
   [/^offhand-mage-/, 'offhand-mage'],
@@ -243,22 +248,31 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   img.alt = '';
   if (set.baseFilter) img.style.filter = set.baseFilter;
   box.append(img);
-  const sorted = [...keys].sort((a, b) => {
-    const ka = typeof a === 'string' ? a : a.key;
-    const kb = typeof b === 'string' ? b : b.key;
-    return dollLayerOrder(ka, set.gripHand) - dollLayerOrder(kb, set.gripHand);
-  });
-  for (const e of sorted) {
+  type RenderEntry = { key: string; layer: DollLayer; file: string; order: number; slot?: number; tier: number; filter: string };
+  const expanded: RenderEntry[] = [];
+  for (const e of keys) {
     const k = typeof e === 'string' ? e : e.key;
     const l = set.layers[k];
     if (!l) continue;
+    const tier = typeof e === 'string' ? 1 : e.tier;
+    const filter = typeof e === 'string' ? '' : e.filter || tierFilter(e.tier);
+    const slot = typeof e === 'string' ? undefined : e.slot;
+    if (l.eraserFile) {
+      expanded.push({ key: k, layer: l, file: l.eraserFile, order: LAYER_ORDER.arm_eraser!, slot, tier, filter: '' });
+    }
+    if (l.armFile) {
+      expanded.push({ key: k, layer: l, file: l.armFile, order: LAYER_ORDER.weapon_arm!, slot, tier, filter });
+    }
+    expanded.push({ key: k, layer: l, file: l.file, order: dollLayerOrder(k, set.gripHand), slot, tier, filter });
+  }
+  expanded.sort((a, b) => a.order - b.order);
+  for (const { layer: l, file, slot, filter } of expanded) {
     const o = document.createElement('img');
     o.className = 'doll-layer';
-    if (typeof e !== 'string' && e.slot !== undefined) o.dataset.layer = String(e.slot);
-    o.src = `${base}townart/${l.dir ?? 'doll'}/${l.file}`;
+    if (slot !== undefined) o.dataset.layer = String(slot);
+    o.src = `${base}townart/${l.dir ?? 'doll'}/${file}`;
     o.alt = '';
-    const f = typeof e === 'string' ? '' : e.filter || tierFilter(e.tier);
-    const filters = [set.layerFilter ?? '', f].filter(Boolean).join(' ');
+    const filters = [set.layerFilter ?? '', filter].filter(Boolean).join(' ');
     const pos = l.full || (l.x === 0 && l.y === 0 && l.w === 100 && l.h === 100)
       ? 'inset:0;width:100%;height:100%;'
       : `left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;`;
