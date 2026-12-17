@@ -5,9 +5,10 @@ import { canAllocateSkill, computePassiveBonuses, createSkillTreeState, getTotal
 import { getSkillTreeForClass } from './skills/trees';
 import type { SkillClass, SkillNodeDef, SkillTreeState } from './skills/types';
 import { DEFS, Kind, M, MODN } from './sim/combat';
+import { fcrBreakpointStatus, fhrBreakpointStatus, getIASAttackCooldown, iasNextBreakpoint } from './sim/mechanics';
 import { DIFF_NAMES, INV_MAX, SKILL_NAMES, SKILL_MAX, WHY_TEXT, blocker, derive, heroKnowsSpell, startState, totals, type HeroState } from './sim/hero';
 import { equipmentAction, equipmentPreview, skillProgress, type EquipmentSource as Sel } from './hero-presentation';
-import { ATTR_NAMES, CLS_BOTH, CLS_MAGE, CLS_WARRIOR, Cls, Ik, ItemDef, PART_NAMES, SLOT_COUNT, SLOT_NAMES, Slot, getItemDef, } from './sim/items';
+import { ATTR_NAMES, CLS_BOTH, CLS_MAGE, CLS_WARRIOR, Cls, Ik, ItemDef, PART_NAMES, SLOT_COUNT, SLOT_NAMES, Slot, getItemDef, kitCls } from './sim/items';
 import { findSetByItemName, isSetItem, type SetBonus } from './sim/sets';
 import type { Command, Sim } from './sim/sim';
 import { SPELLS } from './sim/spelldata';
@@ -1191,7 +1192,27 @@ export class HeroUi {
     rowBlock.innerHTML = `<span class="cstat-icon">🔰</span><span class="cstat-label">Chance to Block</span><span class="cstat-val">${blockChance}% <small class="cstat-sub">${hasShield ? 'Shield' : 'None'}</small></span>`;
     this.ctx.tipOn(rowBlock, hasShield ? `Shield Block chance scaling with Guard Skill and Shield Defense` : `Requires an equipped offhand shield`);
 
-    combatList.append(rowAcc, rowDmg, rowArmor, rowBlock);
+    // 5. Speed breakpoints (Q22): numbers come from the same mechanics helpers
+    // combat resolves swings/casts/recovery with — no UI-side copies of the tables.
+    const kit = kitCls(h.cls);
+    const baseCd = base.cd;
+    const iasNow = getIASAttackCooldown(baseCd, Math.max(0, d.ias));
+    const iasNext = iasNextBreakpoint(baseCd, Math.max(0, d.ias));
+    const rowIas = el('div', 'combat-stat-row');
+    rowIas.innerHTML = `<span class="cstat-icon">⚡</span><span class="cstat-label">Attack Speed</span><span class="cstat-val">+${d.ias}% <small class="cstat-sub">${iasNow}t swing${iasNext ? ` · next +${iasNext.at}% (${iasNext.at - Math.max(0, d.ias)} more) → ${iasNext.cdNext}t` : ' · maxed'}</small></span>`;
+    this.ctx.tipOn(rowIas, `Increased Attack Speed: every swing resolves in ${iasNow} ticks (base ${baseCd}t).${iasNext ? ` Reach +${iasNext.at}% IAS for ${iasNext.cdNext}t swings.` : ' No further IAS breakpoint improves the swing speed.'}`);
+
+    const fcr = fcrBreakpointStatus(kit, Math.max(0, d.fcr));
+    const rowFcr = el('div', 'combat-stat-row');
+    rowFcr.innerHTML = `<span class="cstat-icon">🔮</span><span class="cstat-label">Faster Cast</span><span class="cstat-val">+${fcr.current}% <small class="cstat-sub">${fcr.now}f cast${fcr.nextAt !== null ? ` · next +${fcr.nextAt}% (${fcr.missing} more) → ${fcr.nextFrames}f` : ' · maxed'}</small></span>`;
+    this.ctx.tipOn(rowFcr, `Faster Cast Rate breakpoint: casts take ${fcr.now} frames.${fcr.nextAt !== null ? ` +${fcr.missing}% more brings ${fcr.nextFrames}f casts.` : ' Top of the cast table reached.'}`);
+
+    const fhr = fhrBreakpointStatus(kit, Math.max(0, d.fhr));
+    const rowFhr = el('div', 'combat-stat-row');
+    rowFhr.innerHTML = `<span class="cstat-icon">🛡</span><span class="cstat-label">Hit Recovery</span><span class="cstat-val">+${fhr.current}% <small class="cstat-sub">${fhr.now}f recover${fhr.nextAt !== null ? ` · next +${fhr.nextAt}% (${fhr.missing} more) → ${fhr.nextFrames}f` : ' · maxed'}</small></span>`;
+    this.ctx.tipOn(rowFhr, `Faster Hit Recovery breakpoint: flinch recovery takes ${fhr.now} frames.${fhr.nextAt !== null ? ` +${fhr.missing}% more brings ${fhr.nextFrames}f recovery.` : ' Top of the recovery table reached.'}`);
+
+    combatList.append(rowAcc, rowDmg, rowArmor, rowBlock, rowIas, rowFcr, rowFhr);
     right.append(combatList);
 
     cols.append(left, right);

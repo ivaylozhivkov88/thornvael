@@ -149,6 +149,71 @@ export function getFCRCastCooldown(baseCd: number, fcrPercent: number, cls: numb
   return Math.max(2, Math.round(baseCd * ratio));
 }
 
+/** Where a stat sits against its breakpoint table: current value/frames and the next step up. */
+export interface BreakpointStatus {
+  /** The stat value now (percent). */
+  current: number;
+  /** Frames the stat currently buys (lower is faster). */
+  now: number;
+  /** Stat value of the next breakpoint, or null at the top of the table. */
+  nextAt: number | null;
+  /** Frames at the next breakpoint, or null at the top of the table. */
+  nextFrames: number | null;
+  /** Percent still needed to reach the next breakpoint, or null at the top. */
+  missing: number | null;
+}
+
+function tableStatus(
+  table: readonly { value: number; frames: number }[],
+  value: number,
+): BreakpointStatus {
+  const v = Math.max(0, value);
+  let now = table[table.length - 1].frames;
+  for (const bp of table) {
+    if (v >= bp.value) {
+      now = bp.frames;
+      break;
+    }
+  }
+  const next = table.filter((bp) => bp.value > v).sort((a, b) => a.value - b.value)[0];
+  return {
+    current: v,
+    now,
+    nextAt: next ? next.value : null,
+    nextFrames: next ? next.frames : null,
+    missing: next ? next.value - v : null,
+  };
+}
+
+/** FCR position vs. its frame table (same table getFCRFrames reads). */
+export function fcrBreakpointStatus(cls: number, fcrPercent: number): BreakpointStatus {
+  const table = (FCR_BREAKPOINTS[cls === 1 ? 1 : 0] ?? []).map((bp) => ({ value: bp.fcr, frames: bp.frames }));
+  return tableStatus(table, fcrPercent);
+}
+
+/** FHR position vs. its frame table (same table getFHRDurationFrames reads). */
+export function fhrBreakpointStatus(cls: number, fhrPercent: number): BreakpointStatus {
+  const table = (FHR_BREAKPOINTS[cls === 1 ? 1 : 0] ?? []).map((bp) => ({ value: bp.fhr, frames: bp.frames }));
+  return tableStatus(table, fhrPercent);
+}
+
+/**
+ * Next IAS percent at which the attack cooldown (for this base cd) actually
+ * drops a tick, or null when no reachable IAS improves it further in range.
+ * Uses the same getIASAttackCooldown combat resolves hero swings with.
+ */
+export function iasNextBreakpoint(
+  baseCd: number,
+  iasPercent: number,
+): { at: number; cdNow: number; cdNext: number } | null {
+  const cdNow = getIASAttackCooldown(baseCd, iasPercent);
+  for (let v = Math.max(0, iasPercent) + 1; v <= iasPercent + 600; v++) {
+    const cd = getIASAttackCooldown(baseCd, v);
+    if (cd < cdNow) return { at: v, cdNow, cdNext: cd };
+  }
+  return null;
+}
+
 /**
  * Calculates attack cooldown in sim ticks based on Increased Attack Speed (IAS).
  * IAS follows diminishing returns equation: EIAS = Math.floor((120 * IAS) / (120 + IAS))
