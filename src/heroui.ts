@@ -17,6 +17,7 @@ import { S } from './strings';
 import { createRarityBadgeEl, itemIconEl } from './townicons';
 import { CodexUi } from './codexui';
 import { playPickupRustle, playEquipSfx } from './audio';
+import { getBeltPotions } from './hud-controller';
 
 /** Hero, pack and creation sheets. Plain DOM buttons only, so touch, mouse and keyboard (Tab, Enter, arrows) all work the same way. */
 
@@ -1029,7 +1030,7 @@ export class HeroUi {
     this.body.replaceChildren();
     this.feedback.textContent = this.pending ? S.hero.equipmentPending : canceled ? S.hero.dragCanceled : '';
     const workspace = el('div', 'hero-workspace');
-    workspace.append(this.renderEquipment(h), this.renderPack(h));
+    workspace.append(this.renderEquipment(h), this.renderBelt(h), this.renderPack(h), this.renderPortrait(h));
     this.body.append(workspace, this.feedback);
     if (this.sel) this.body.append(this.detail(h, this.sel));
 
@@ -1215,10 +1216,7 @@ export class HeroUi {
     combatList.append(rowAcc, rowDmg, rowArmor, rowBlock, rowIas, rowFcr, rowFhr);
     right.append(combatList);
 
-    cols.append(left, right);
-    b.append(cols);
-
-    // 4. Bottom Section: Elemental Resistances (Full-width clean compact chips)
+    // 4. Right Column (below Combat): Elemental Resistances
     const resSec = el('div', 'hero-res-section');
     resSec.append(el('h3', 'section-hdr', 'Elemental Resistances (Max 90%)'));
     const resGrid = el('div', 'elemental-res-grid');
@@ -1241,9 +1239,9 @@ export class HeroUi {
       resGrid.append(badge);
     }
     resSec.append(resGrid);
-    b.append(resSec);
+    right.append(resSec);
 
-    // 5. Skills Footer Strip (Compact 1-line strip for Blade, Guard, Sorcery)
+    // 5. Left Column (below Attributes): Skills strip (Blade, Guard, Sorcery)
     const skillsStrip = el('div', 'hero-skills-strip');
     const skillIcons = ['⚔', '🛡', '🔮'];
     for (let k = 0; k < 3; k++) {
@@ -1286,7 +1284,7 @@ export class HeroUi {
       }
     };
     skillsStrip.append(treeToggle);
-    b.append(skillsStrip);
+    left.append(skillsStrip);
 
     // 6. Interactive Class Skill Tree Drawer (single outer #char-sheet-body scroll, no nested scrollbar)
     const treeDrawer = el('div', 'class-skill-tree-drawer');
@@ -1355,7 +1353,11 @@ export class HeroUi {
     }
 
     treeDrawer.append(branchesWrap);
-    b.append(treeDrawer);
+    left.append(treeDrawer);
+
+    // Two balanced columns: left = Attributes + Skills, right = Combat + Resistances.
+    cols.append(left, right);
+    b.append(cols);
 
     return b;
   }
@@ -1372,53 +1374,9 @@ export class HeroUi {
   }
 
   private renderEquipment(h: HeroState): HTMLElement {
-    const panel = el('section', 'hero-gear-panel');
+    const panel = el('section', 'hero-gear-panel hero-loadout-panel');
     panel.append(el('h3', '', S.hero.equipment));
-    const slots = el('div', 'hero-gear-board');
-    // painted figure wearing the equipped items; the drawn silhouette is the fallback
-    const set = dollSet(h.cls, h.female);
-    if (set) {
-      slots.classList.add('with-doll');
-      const art = el('div', 'hero-figure hero-doll');
-      art.dataset.equipmentTarget = 'doll';
-      art.append(wornDoll(set, (slot) => (h.eq[slot] >= 0 ? (getItemDef(h.eq[slot]) ?? undefined) : undefined), import.meta.env.BASE_URL));
-      for (const o of art.querySelectorAll<HTMLElement>('[data-layer]')) {
-        const eqSlot = Number(o.dataset.layer);
-        const eqItem = h.eq[eqSlot];
-        o.dataset.item = String(eqItem);
-        if (eqItem >= 0) {
-          o.dataset.source = `eq/${eqSlot}/${eqItem}`;
-          o.style.cursor = 'grab';
-          o.addEventListener('pointerenter', (e) => {
-            if ((e as PointerEvent).pointerType !== 'touch') this.showCardTooltip(eqItem, o);
-          });
-          o.addEventListener('pointerleave', () => this.hideCardTooltip());
-          o.oncontextmenu = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const intent = this.intent({ from: 'eq', item: eqItem, slot: eqSlot });
-            if (intent) {
-              playPickupRustle();
-              this.submit(intent);
-            }
-          };
-        }
-      }
-      art.onclick = () => {
-        if (this.sel && this.sel.from === 'inv') {
-          const intent = this.intent(this.sel);
-          const preview = intent ? this.preview(intent) : null;
-          if (intent && preview && preview.target.startsWith('eq') && !preview.why) {
-            const def = getItemDef(this.sel.item);
-            const isMetal = def ? (def.tier >= 3 || /sword|blade|iron|steel|plate|mail|shield|helm/i.test(def.name)) : true;
-            playEquipSfx(isMetal);
-            this.sel = null;
-            this.submit(intent);
-          }
-        }
-      };
-      slots.append(art);
-    } else slots.append(figure(h));
+    const slots = el('div', 'hero-gear-board hero-gear-slots');
     for (let s = 0; s < SLOT_COUNT; s++) {
       const id = h.eq[s];
       const d = id >= 0 ? getItemDef(id) : null;
@@ -1498,10 +1456,108 @@ export class HeroUi {
       const cell = id < 0 ? el('div', 'hero-gear-cell') : this.cell(bt, { from: 'eq', item: id, slot: s });
       if (id < 0) cell.append(bt);
       cell.dataset.equipmentTarget = `eq${s}`;
+      cell.dataset.slot = String(s);
       slots.append(cell);
     }
 
     panel.append(slots);
+    return panel;
+  }
+
+  /** The four HUD belt potion categories (red/blue/purple/yellow) as a click-to-drink row in the sheet. */
+  private renderBelt(h: HeroState): HTMLElement {
+    const panel = el('section', 'hero-gear-panel hero-belt-panel');
+    panel.append(el('h3', '', 'Potions'));
+    const row = el('div', 'hero-potion-row');
+    const belt = getBeltPotions(h);
+    const entries = [
+      { cls: 'icon-heal', label: 'Healing Potion', data: belt.heal },
+      { cls: 'icon-mana', label: 'Mana Potion', data: belt.mana },
+      { cls: 'icon-rejuv', label: 'Rejuvenation Potion', data: belt.greater },
+      { cls: 'icon-buff', label: 'Elixir / Buff Potion', data: belt.buff },
+    ];
+    entries.forEach((entry, idx) => {
+      const count = entry.data.count;
+      const itemDef = entry.data.id >= 0 ? getItemDef(entry.data.id) : null;
+      const name = itemDef?.name ?? entry.label;
+      const bt = el('button', `hero-potion-slot${count > 0 ? '' : ' empty'}`);
+      bt.type = 'button';
+      bt.dataset.k = `potion${idx + 1}`;
+      bt.dataset.potionKind = entry.cls.replace('icon-', '');
+      bt.setAttribute('aria-label', `${name} x${count} (belt ${idx + 1})`);
+      bt.append(el('span', 'hero-potion-key', String(idx + 1)));
+      bt.append(el('span', `belt-icon ${entry.cls}`));
+      bt.append(el('span', 'hero-potion-count', String(count)));
+      const tip = count > 0
+        ? `${name} x${count} - click to drink (belt slot ${idx + 1})`
+        : `${entry.label} - none carried`;
+      this.ctx.tipOn(bt, tip);
+      const use = (): void => {
+        if (entry.data.id >= 0 && count > 0) this.act({ type: 'hero', op: 'use', item: entry.data.id });
+        else this.ctx.toast(`No ${entry.label} available.`);
+      };
+      bt.onclick = (e) => {
+        e.stopPropagation();
+        use();
+      };
+      bt.oncontextmenu = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        use();
+      };
+      row.append(bt);
+    });
+    panel.append(row);
+    return panel;
+  }
+
+  /** Large, aspect-preserving paperdoll column beside the loadout/potions/pack column. */
+  private renderPortrait(h: HeroState): HTMLElement {
+    const panel = el('section', 'hero-portrait-panel');
+    const set = dollSet(h.cls, h.female);
+    if (set) {
+      const art = el('div', 'hero-figure hero-doll');
+      art.dataset.equipmentTarget = 'doll';
+      art.append(wornDoll(set, (slot) => (h.eq[slot] >= 0 ? (getItemDef(h.eq[slot]) ?? undefined) : undefined), import.meta.env.BASE_URL));
+      for (const o of art.querySelectorAll<HTMLElement>('[data-layer]')) {
+        const eqSlot = Number(o.dataset.layer);
+        const eqItem = h.eq[eqSlot];
+        o.dataset.item = String(eqItem);
+        if (eqItem >= 0) {
+          o.dataset.source = `eq/${eqSlot}/${eqItem}`;
+          o.style.cursor = 'grab';
+          o.addEventListener('pointerenter', (e) => {
+            if ((e as PointerEvent).pointerType !== 'touch') this.showCardTooltip(eqItem, o);
+          });
+          o.addEventListener('pointerleave', () => this.hideCardTooltip());
+          o.oncontextmenu = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const intent = this.intent({ from: 'eq', item: eqItem, slot: eqSlot });
+            if (intent) {
+              playPickupRustle();
+              this.submit(intent);
+            }
+          };
+        }
+      }
+      art.onclick = () => {
+        if (this.sel && this.sel.from === 'inv') {
+          const intent = this.intent(this.sel);
+          const preview = intent ? this.preview(intent) : null;
+          if (intent && preview && preview.target.startsWith('eq') && !preview.why) {
+            const def = getItemDef(this.sel.item);
+            const isMetal = def ? (def.tier >= 3 || /sword|blade|iron|steel|plate|mail|shield|helm/i.test(def.name)) : true;
+            playEquipSfx(isMetal);
+            this.sel = null;
+            this.submit(intent);
+          }
+        }
+      };
+      panel.append(art);
+    } else {
+      panel.append(figure(h));
+    }
     return panel;
   }
 

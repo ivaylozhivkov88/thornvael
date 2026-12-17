@@ -7882,11 +7882,319 @@ body.hud-compact #toast button {
 
 /* ==========================================================================
    Q-UX: D2-style full-screen split hero screens (desktop >= 901px)
-   Left half  = Character Stats (#char-sheet)
-   Right half = Equipment paperdoll + Pack grid (#sheet)
-   Both halves fill the full game viewport height and can be open together,
-   side by side, without covering each other.
+   Left half  = Character Stats (#char-sheet): Attributes + Skill ranks | Combat + Resistances
+   Right half = Equipment slots + Potions + Pack (left column) | Large paperdoll (right column)
+   Both halves fill the full game viewport height and can be open together.
    ========================================================================== */
+
+/* --- Right panel: default / phone / tablet stacked layout (no overflow, square cells) --- */
+body #sheet.sheet {
+  --slot-cell: clamp(46px, 13vw, 82px);
+  --potion-cell: clamp(46px, 13vw, 70px);
+  --pack-cell: clamp(42px, 13vw, 66px);
+}
+
+body #sheet.sheet .hero-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+body #sheet.sheet .hero-portrait-panel {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid #6b4c28;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 30%, #2b1e14 0%, #140d08 72%, #090604 100%);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+  min-height: 0;
+}
+
+body #sheet.sheet .hero-portrait-panel .hero-figure.hero-doll {
+  grid-area: auto;
+  width: 100%;
+  height: clamp(170px, 34dvh, 330px);
+  min-height: 0;
+  max-height: none;
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
+  container-type: size;
+}
+
+body #sheet.sheet .hero-doll .doll-stack {
+  position: relative;
+  /* Fit the 597x800 art inside the portrait box without ever stretching it:
+     width is the smaller of the box width and the box height scaled by the art ratio. */
+  width: min(100cqw, calc(100cqh * 597 / 800));
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 597 / 800;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+body #sheet.sheet .hero-doll .doll-stack > img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+body #sheet.sheet .hero-doll .doll-layer {
+  position: absolute;
+}
+
+body #sheet.sheet .hero-gear-panel {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #8a6b3a;
+  background: radial-gradient(ellipse at 50% 15%, #2a1d13 0%, #150f0a 72%);
+  border-radius: 6px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body #sheet.sheet .hero-gear-panel h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+body #sheet.sheet .hero-gear-board.hero-gear-slots {
+  display: grid;
+  grid-template-columns: repeat(3, var(--slot-cell));
+  grid-template-rows: repeat(3, var(--slot-cell));
+  gap: 5px;
+  justify-content: center;
+  align-content: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Compact 3x3 equipment grid: Helm / Armor / Amulet, Weapon / Shield / Ring, Boots centered below. */
+body #sheet.sheet .hero-gear-slots [data-slot="2"] { grid-area: 1 / 1; }
+body #sheet.sheet .hero-gear-slots [data-slot="3"] { grid-area: 1 / 2; }
+body #sheet.sheet .hero-gear-slots [data-slot="6"] { grid-area: 1 / 3; }
+body #sheet.sheet .hero-gear-slots [data-slot="0"] { grid-area: 2 / 1; }
+body #sheet.sheet .hero-gear-slots [data-slot="1"] { grid-area: 2 / 2; }
+body #sheet.sheet .hero-gear-slots [data-slot="5"] { grid-area: 2 / 3; }
+body #sheet.sheet .hero-gear-slots [data-slot="4"] { grid-area: 3 / 2; }
+
+body #sheet.sheet .hero-gear-slots .hero-gear-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--slot-cell);
+  height: var(--slot-cell);
+  min-width: 0;
+  min-height: 0;
+}
+
+body #sheet.sheet .hero-gear-slots .hero-gear-cell > button:first-child {
+  width: var(--slot-cell);
+  height: var(--slot-cell);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border-width: 2px;
+  border-radius: 5px;
+}
+
+body #sheet.sheet .hero-gear-slots .town-item-icon {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+body #sheet.sheet .hero-gear-slots .hero-slot-watermark {
+  width: 46%;
+  height: 46%;
+}
+
+body #sheet.sheet .hero-belt-panel {
+  padding: 5px 8px 7px;
+}
+
+body #sheet.sheet .hero-belt-panel h3 {
+  margin-bottom: 5px;
+}
+
+body #sheet.sheet .hero-potion-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 12px);
+}
+
+body #sheet.sheet .hero-potion-slot {
+  position: relative;
+  width: var(--potion-cell);
+  height: var(--potion-cell);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 25%, #2c1f15 0%, #18110b 100%);
+  border: 2px solid #634726;
+  border-radius: 5px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.7);
+  color: #dfd0b5;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body #sheet.sheet .hero-potion-slot.empty {
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: default;
+}
+
+body #sheet.sheet .hero-potion-slot:hover {
+  border-color: #c4994d;
+  box-shadow: inset 0 0 12px rgba(196, 153, 77, 0.25), 0 0 8px rgba(196, 153, 77, 0.4);
+}
+
+body #sheet.sheet .hero-potion-slot .belt-icon {
+  display: block;
+  width: clamp(18px, 4.2dvh, 30px);
+  height: clamp(22px, 5dvh, 36px);
+  flex-shrink: 0;
+}
+
+body #sheet.sheet .hero-potion-key {
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd76a;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+
+body #sheet.sheet .hero-potion-count {
+  position: absolute;
+  bottom: 1px;
+  right: 5px;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+
+body #sheet.sheet .hero-pack-panel .line {
+  margin-bottom: 5px;
+  font-size: clamp(12px, 0.95vw, 14px);
+}
+
+body #sheet.sheet .hero-pack-panel .line .meter {
+  min-width: 60px;
+}
+
+body #sheet.sheet .hero-pack-grid {
+  grid-template-columns: repeat(6, var(--pack-cell));
+  grid-template-rows: repeat(4, var(--pack-cell));
+  gap: 4px;
+  padding: 4px;
+  justify-content: center;
+  align-content: center;
+  width: fit-content;
+  margin-inline: auto;
+  border: 1px solid #5a4025;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 50%, #201710 0%, #100b07 100%);
+}
+
+body #sheet.sheet .hero-pack-empty,
+body #sheet.sheet .hero-pack-grid .hero-gear-cell,
+body #sheet.sheet .hero-pack-grid .hero-gear-cell > button {
+  width: var(--pack-cell);
+  height: var(--pack-cell);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+body #sheet.sheet .hero-pack-grid .town-item-icon {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+body #sheet.sheet .hero-pack-grid .hero-slot-watermark {
+  width: 46%;
+  height: 46%;
+}
+
+body #sheet.sheet .slot-stack-count {
+  font-size: clamp(11px, 1vw, 14px);
+  bottom: 3px;
+  right: 5px;
+}
+
+body #sheet.sheet .hero-return {
+  margin-top: 5px;
+  min-height: 28px;
+  font-size: 11px;
+}
+
+body #char-sheet.sheet .hero-skills-strip {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+body #char-sheet.sheet .skill-strip-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+body #sheet.sheet .hero-equipment-feedback {
+  min-height: 0;
+  margin: 3px 0 0;
+  font-size: clamp(11px, 0.9vw, 13px);
+  line-height: 1.2;
+}
+
+body #sheet.sheet .hero-compact-detail {
+  font-size: clamp(12px, 0.95vw, 14px);
+}
+
+/* --- Desktop split panels (>= 901px): full-height halves --- */
 @media (min-width: 901px) {
   body #char-sheet.sheet {
     position: fixed;
@@ -8021,7 +8329,7 @@ body.hud-compact #toast button {
     touch-action: pan-y;
   }
 
-  /* --- Left half: Character Stats, scaled to fill the large D2 panel --- */
+  /* --- Left half: Character Stats --- */
   body #char-sheet.sheet .hero-stats {
     margin-top: 0;
     padding: 0;
@@ -8079,8 +8387,26 @@ body.hud-compact #toast button {
   }
 
   body #char-sheet.sheet .hero-char-cols {
-    gap: clamp(14px, 1.8vw, 32px);
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.28fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  body #char-sheet.sheet .hero-char-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 0 8px;
+    border-right: 0;
+    border-bottom: 1px solid #5a4025;
+  }
+
+  body #char-sheet.sheet .hero-char-right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
   }
 
   body #char-sheet.sheet .section-hdr {
@@ -8098,7 +8424,7 @@ body.hud-compact #toast button {
 
   body #char-sheet.sheet .hero-attr-row,
   body #char-sheet.sheet .combat-stat-row {
-    min-height: clamp(36px, 5.7dvh, 62px);
+    min-height: clamp(36px, 5.5dvh, 60px);
     padding: clamp(4px, 0.6dvh, 10px) clamp(8px, 0.8vw, 12px);
     gap: clamp(8px, 0.8vw, 12px);
     border-color: #4f3922;
@@ -8143,31 +8469,10 @@ body.hud-compact #toast button {
     height: 44px;
   }
 
-  body #char-sheet.sheet .elemental-res-grid {
-    gap: clamp(5px, 0.7vw, 10px);
-  }
-
-  body #char-sheet.sheet .res-shield-badge {
-    padding: clamp(4px, 0.9dvh, 14px) 4px;
-    gap: 2px;
-  }
-
-  body #char-sheet.sheet .res-shield-badge .badge-icon {
-    font-size: clamp(15px, 1.5vw, 24px);
-  }
-
-  body #char-sheet.sheet .res-shield-badge .badge-name {
-    font-size: clamp(10px, 0.85vw, 14px);
-    margin: 2px 0;
-  }
-
-  body #char-sheet.sheet .res-shield-badge .badge-val {
-    font-size: clamp(13px, 1.1vw, 19px);
-  }
-
-  body #char-sheet.sheet .hero-skills-strip {
+  body #char-sheet.sheet .hero-char-left .hero-skills-strip {
+    margin-top: auto;
     padding: clamp(4px, 0.6dvh, 8px) clamp(8px, 1vw, 14px);
-    gap: 6px 12px;
+    gap: 6px 10px;
     flex-wrap: wrap;
   }
 
@@ -8206,164 +8511,33 @@ body.hud-compact #toast button {
     margin-top: 8px !important;
   }
 
-  /* --- Right half: Equipment paperdoll above, large 8x3 pack below --- */
-  body #sheet.sheet {
-    --eq-cell: clamp(50px, 7.8dvh, 94px);
-    --pack-cell: clamp(42px, min(calc((50vw - 150px) / 8), 11.5dvh), 104px);
+  body #char-sheet.sheet .hero-char-right .hero-res-section {
+    margin-top: clamp(8px, 1.2dvh, 16px);
   }
 
-  body #sheet.sheet .hero-workspace {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: clamp(6px, 0.9dvh, 12px);
-    width: 100%;
-    flex-wrap: nowrap;
+  body #char-sheet.sheet .elemental-res-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(4px, 0.5vw, 8px);
   }
 
-  body #sheet.sheet .hero-gear-panel {
-    width: 100%;
-    padding: clamp(6px, 0.9dvh, 10px) clamp(8px, 1vw, 14px);
-    border: 1px solid #8a6b3a;
-    background: radial-gradient(ellipse at 50% 15%, #2a1d13 0%, #150f0a 72%);
-    border-radius: 6px;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.55);
-  }
-
-  body #sheet.sheet .hero-gear-panel h3 {
-    margin: 0 0 clamp(4px, 0.7dvh, 8px);
-    font-size: clamp(13px, 1vw, 16px);
-    letter-spacing: 0.12em;
-  }
-
-  body #sheet.sheet .hero-gear-board.with-doll {
-    width: 100%;
-    max-width: clamp(420px, 30vw, 600px);
-    margin-inline: auto;
-    grid-template-columns: var(--eq-cell) minmax(0, 1fr) var(--eq-cell);
-    grid-template-rows: repeat(5, var(--eq-cell));
-    gap: clamp(4px, 0.6dvh, 6px);
-    padding: 0;
-    justify-content: center;
-    align-content: start;
-    overflow: visible;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-  }
-
-  body #sheet.sheet .hero-gear-board.with-doll .hero-gear-cell {
-    width: var(--eq-cell);
-    height: var(--eq-cell);
-  }
-
-  body #sheet.sheet .hero-gear-board .hero-gear-cell > button:first-child {
-    width: var(--eq-cell);
-    height: var(--eq-cell);
+  body #char-sheet.sheet .res-shield-badge {
+    padding: clamp(4px, 0.8dvh, 12px) 3px;
+    gap: 2px;
     min-width: 0;
-    min-height: 0;
-    border-width: 2px;
-    border-radius: 5px;
   }
 
-  body #sheet.sheet .hero-gear-board.with-doll .hero-figure.hero-doll {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    justify-self: center;
-    border: 1px solid #6b4c28;
-    border-radius: 6px;
-    background: radial-gradient(ellipse at 50% 35%, #2b1e14 0%, #140d08 75%, #090604 100%);
+  body #char-sheet.sheet .res-shield-badge .badge-icon {
+    font-size: clamp(14px, 1.3vw, 22px);
   }
 
-  body #sheet.sheet .hero-doll .doll-stack {
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    max-height: none;
-    margin: 0 auto;
+  body #char-sheet.sheet .res-shield-badge .badge-name {
+    font-size: clamp(9px, 0.78vw, 13px);
+    margin: 2px 0;
+    line-height: 1.1;
   }
 
-  body #sheet.sheet .hero-gear-board .hero-slot-watermark {
-    width: clamp(26px, 3.4dvh, 40px);
-    height: clamp(26px, 3.4dvh, 40px);
-  }
-
-  body #sheet.sheet .hero-gear-board .town-item-icon {
-    width: clamp(30px, 4.4dvh, 50px);
-    height: clamp(30px, 4.4dvh, 50px);
-  }
-
-  body #sheet.sheet .hero-pack-panel {
-    padding-bottom: clamp(6px, 0.9dvh, 10px);
-  }
-
-  body #sheet.sheet .hero-pack-panel .line {
-    font-size: clamp(12px, 0.95vw, 14px);
-    min-height: 26px;
-    padding: 2px 8px;
-    margin-bottom: 6px;
-  }
-
-  body #sheet.sheet .hero-pack-grid {
-    grid-template-columns: repeat(8, var(--pack-cell));
-    grid-template-rows: repeat(3, var(--pack-cell));
-    gap: clamp(4px, 0.6dvh, 6px);
-    padding: clamp(4px, 0.55dvh, 8px);
-    justify-content: center;
-    align-content: center;
-    width: fit-content;
-    margin-inline: auto;
-    border: 1px solid #5a4025;
-    border-radius: 5px;
-    background: radial-gradient(ellipse at 50% 50%, #201710 0%, #100b07 100%);
-  }
-
-  body #sheet.sheet .hero-pack-empty,
-  body #sheet.sheet .hero-pack-grid .hero-gear-cell,
-  body #sheet.sheet .hero-pack-grid .hero-gear-cell > button {
-    width: var(--pack-cell);
-    height: var(--pack-cell);
-    min-width: 0;
-    min-height: 0;
-  }
-
-  body #sheet.sheet .hero-pack-grid .hero-pack-empty {
-    border-radius: 4px;
-  }
-
-  body #sheet.sheet .hero-pack-grid .town-item-icon {
-    width: clamp(30px, 4.4dvh, 50px);
-    height: clamp(30px, 4.4dvh, 50px);
-  }
-
-  body #sheet.sheet .hero-pack-grid .hero-slot-watermark {
-    width: clamp(26px, 3.4dvh, 40px);
-    height: clamp(26px, 3.4dvh, 40px);
-  }
-
-  body #sheet.sheet .slot-stack-count {
-    font-size: clamp(11px, 1vw, 14px);
-    bottom: 3px;
-    right: 5px;
-  }
-
-  body #sheet.sheet .hero-return {
-    margin-top: 5px;
-    min-height: 26px;
-    font-size: 11px;
-  }
-
-  body #sheet.sheet .hero-equipment-feedback {
-    min-height: 0;
-    margin: 3px 0 0;
-    font-size: clamp(11px, 0.9vw, 13px);
-    line-height: 1.2;
-  }
-
-  body #sheet.sheet .hero-compact-detail {
-    font-size: clamp(12px, 0.95vw, 14px);
+  body #char-sheet.sheet .res-shield-badge .badge-val {
+    font-size: clamp(12px, 1vw, 18px);
   }
 
   /* With the left half covered, keep the tracker visible in the open right half if alone. */
@@ -8372,19 +8546,84 @@ body.hud-compact #toast button {
   }
 }
 
-@media (min-width: 901px) and (max-width: 1180px) {
+/* --- Wide desktop: two balanced stats columns + D2 right-panel composition --- */
+@media (min-width: 1181px) {
   body #char-sheet.sheet .hero-char-cols {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 0;
+  }
+
+  body #char-sheet.sheet .hero-char-left {
+    padding: 0 clamp(12px, 1.5vw, 26px) 0 0;
+    border-right: 1px solid #7a5a2b;
+    border-bottom: 0;
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.45);
+  }
+
+  body #char-sheet.sheet .hero-char-right {
+    padding: 0 0 0 clamp(12px, 1.5vw, 26px);
+  }
+
+  body #sheet.sheet {
+    --slot-cell: clamp(54px, 8.6dvh, 96px);
+    --potion-cell: clamp(48px, 6.8dvh, 76px);
+    --pack-cell: clamp(32px, calc(3.3vw - 10px), 76px);
+  }
+
+  body #sheet.sheet .hero-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 0.67fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "gear portrait"
+      "belt portrait"
+      "pack portrait";
+    gap: clamp(8px, 1dvh, 12px);
+    align-items: stretch;
+  }
+
+  body #sheet.sheet .hero-loadout-panel { grid-area: gear; }
+  body #sheet.sheet .hero-belt-panel { grid-area: belt; }
+  body #sheet.sheet .hero-pack-panel { grid-area: pack; }
+
+  body #sheet.sheet .hero-portrait-panel {
+    order: 0;
+    grid-area: portrait;
+    align-self: stretch;
+    min-height: 0;
+    padding: clamp(8px, 1.2dvh, 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body #sheet.sheet .hero-portrait-panel .hero-figure.hero-doll {
+    width: 100%;
+    height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
   }
 }
 
-@media (min-width: 901px) and (max-height: 750px) {
-  body #sheet.sheet {
-    --eq-cell: clamp(46px, 7.4dvh, 94px);
+/* --- Stacked layout on phones / tablets / narrow desktops --- */
+@media (max-width: 1180px) {
+  body #char-sheet.sheet .hero-char-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body #char-sheet.sheet .hero-char-left {
+    padding: 0 0 8px;
+    border-right: 0;
+    border-bottom: 1px solid #5a4025;
+  }
+
+  body #char-sheet.sheet .hero-char-right {
+    padding: 0;
   }
 }
 
 body #btn-alt {
   z-index: 15;
 }
-

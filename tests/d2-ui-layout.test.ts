@@ -8,6 +8,7 @@ const root = resolve(__dirname, '..');
 const styleCss = readFileSync(resolve(root, 'src/style.css'), 'utf8');
 const gothicHudCss = readFileSync(resolve(root, 'src/gothic-hud.css'), 'utf8');
 const mainTs = readFileSync(resolve(root, 'src/main.ts'), 'utf8');
+const heroUiTs = readFileSync(resolve(root, 'src/heroui.ts'), 'utf8');
 
 /** Text of the last top-level `@media (min-width: 901px) { ... }` block holding the D2 split sheets. */
 function d2DesktopBlock(): string {
@@ -26,8 +27,9 @@ function cssRule(css: string, selector: string): string {
 describe('D2-style split hero screens (desktop)', () => {
   it('makes Character Stats the full-height left half and Inventory & Equipment the full-height right half', () => {
     const block = d2DesktopBlock();
-    const charRule = cssRule(block, 'body #char-sheet.sheet');
-    const invRule = cssRule(block, 'body #sheet.sheet');
+    const desktop = block.slice(block.indexOf('@media (min-width: 901px) {'));
+    const charRule = cssRule(desktop, 'body #char-sheet.sheet');
+    const invRule = cssRule(desktop, 'body #sheet.sheet');
     expect(charRule).toMatch(/left:\s*0;/);
     expect(charRule).toMatch(/right:\s*auto;/);
     expect(charRule).toMatch(/width:\s*50vw;/);
@@ -49,12 +51,43 @@ describe('D2-style split hero screens (desktop)', () => {
     expect(invRule).toMatch(/flex-direction:\s*column;/);
   });
 
-  it('keeps the large paperdoll on top and an 8x3 pack grid below on the right half', () => {
+  it('puts equipped slots, potions and pack in the left column and the large portrait in the right column', () => {
     const block = d2DesktopBlock();
-    expect(block).toMatch(/\.hero-workspace\s*\{[^}]*flex-direction:\s*column;/);
-    expect(block).toMatch(/\.hero-gear-board\.with-doll\s*\{[^}]*grid-template-columns:\s*var\(--eq-cell\)\s+minmax\(0,\s*1fr\)\s+var\(--eq-cell\);/);
-    expect(block).toMatch(/\.hero-pack-grid\s*\{[^}]*grid-template-columns:\s*repeat\(8,\s*var\(--pack-cell\)\);/);
-    expect(block).toMatch(/\.hero-pack-grid\s*\{[^}]*grid-template-rows:\s*repeat\(3,\s*var\(--pack-cell\)\);/);
+    expect(block).toMatch(/\.hero-workspace\s*\{[^}]*display:\s*grid;[^}]*grid-template-areas:\s*"gear portrait"\s*"belt portrait"\s*"pack portrait";/s);
+    expect(block).toMatch(/\.hero-loadout-panel\s*\{\s*grid-area:\s*gear;/);
+    expect(block).toMatch(/\.hero-belt-panel\s*\{\s*grid-area:\s*belt;/);
+    expect(block).toMatch(/\.hero-pack-panel\s*\{\s*grid-area:\s*pack;/);
+    expect(block).toMatch(/\.hero-portrait-panel\s*\{[^}]*grid-area:\s*portrait;/);
+    expect(block).toMatch(/\.hero-gear-board\.hero-gear-slots\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*var\(--slot-cell\)\);/);
+    expect(block).toMatch(/\.hero-gear-board\.hero-gear-slots\s*\{[^}]*grid-template-rows:\s*repeat\(3,\s*var\(--slot-cell\)\);/);
+    expect(block).toMatch(/\.hero-pack-grid\s*\{[^}]*grid-template-columns:\s*repeat\(6,\s*var\(--pack-cell\)\);/);
+    expect(block).toMatch(/\.hero-pack-grid\s*\{[^}]*grid-template-rows:\s*repeat\(4,\s*var\(--pack-cell\)\);/);
+    // DOM: 4 potion slots mirror the HUD belt categories; portrait is rendered as its own column.
+    expect(heroUiTs).toContain("workspace.append(this.renderEquipment(h), this.renderBelt(h), this.renderPack(h), this.renderPortrait(h))");
+    expect(heroUiTs).toContain("'hero-potion-row'");
+    expect(heroUiTs).toContain('belt.heal');
+    expect(heroUiTs).toContain('belt.mana');
+    expect(heroUiTs).toContain('belt.greater');
+    expect(heroUiTs).toContain('belt.buff');
+    expect(heroUiTs).toContain("'hero-portrait-panel'");
+  });
+
+  it('keeps the paperdoll art at its native 597:800 aspect ratio without stretching', () => {
+    const block = d2DesktopBlock();
+    expect(block).toMatch(/\.hero-portrait-panel \.hero-figure\.hero-doll\s*\{[^}]*container-type:\s*size;/);
+    expect(block).toMatch(/\.hero-doll \.doll-stack\s*\{[^}]*width:\s*min\(100cqw,\s*calc\(100cqh \* 597 \/ 800\)\);/);
+    expect(block).toMatch(/\.hero-doll \.doll-stack\s*\{[^}]*aspect-ratio:\s*597 \/ 800;/);
+    expect(block).toMatch(/\.hero-doll \.doll-stack > img:first-child\s*\{[^}]*object-fit:\s*contain;/);
+  });
+
+  it('splits Character Stats into Attributes+Skills (left) and Combat+Resistances (right) with a divider', () => {
+    const block = d2DesktopBlock();
+    expect(block).toMatch(/\.hero-char-cols\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.82fr\)\s+minmax\(0,\s*1\.18fr\);/);
+    expect(block).toMatch(/\.hero-char-left\s*\{[^}]*border-right:\s*1px solid/);
+    expect(block).toMatch(/\.hero-char-left \.hero-skills-strip\s*\{[^}]*margin-top:\s*auto;/);
+    expect(block).toMatch(/\.hero-char-right \.hero-res-section\s*\{[^}]*margin-top:/);
+    expect(heroUiTs).toMatch(/right\.append\(combatList\);[\s\S]*right\.append\(resSec\);/);
+    expect(heroUiTs).toMatch(/left\.append\(attrList\);[\s\S]*left\.append\(skillsStrip\);[\s\S]*left\.append\(treeDrawer\);[\s\S]*cols\.append\(left, right\);/);
   });
 });
 
