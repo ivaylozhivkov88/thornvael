@@ -1868,13 +1868,18 @@
   color: #c4994d;
   font-weight: 500;
   flex: 1;
+  min-width: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .combat-stat-row .cstat-val {
   font-size: 11px;
   font-weight: 700;
   color: #fff;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: right;
+  min-width: 0;
 }
 .combat-stat-row .cstat-sub {
   font-size: 9px;
