@@ -30467,6 +30467,84 @@
       "license": "own",
       "source": "Playwright screenshot (Q148) seamless return to town, 2026-12-17",
       "note": "Q148 return to town without reload"
+    },
+    {
+      "path": "docs/screenshots/q152-desktop.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-landscape.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-settings.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-hud-before-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-hud-after-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-hud-after-480x1040.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-hud-after-844x390.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-sheet-before-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-sheet-after-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-sheet-after-480x1040.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-sheet-after-844x390.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
+    },
+    {
+      "path": "docs/screenshots/q152-mobile-sheet-low-throttled.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q152) live session 2026-12-17",
+      "note": "Q152 adaptive graphics/FPS + mobile HUD + full-DPR paperdoll evidence"
     }
   ],
   "townart/portrait-necromancer.png": {
