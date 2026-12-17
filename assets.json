@@ -29887,6 +29887,12 @@
       "note": "Q99.5: Healing assigned to quickbar F6/F7/F8 in the Grimoire (choice shown + applied)"
     },
     {
+      "path": "docs/screenshots/q99-6.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q99.6) on clean build, 2026-12-17",
+      "note": "Q99.6: Grimoire opened and Healing bound before any mission briefing (skill choice precedes long dialogue)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
