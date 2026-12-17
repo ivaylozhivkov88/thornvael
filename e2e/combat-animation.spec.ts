@@ -66,6 +66,8 @@ test('spellbook casts drive the observer; a real insufficient-mana refusal creat
   await boot(page, 'mage'); await selectHero(page);
   const cast = async () => {
     await page.locator('#btn-spells-hud').click();
+    // Q149: the HUD Skills button opens the hero's class screen; casters have a Spellbook shortcut there.
+    await page.locator('#class-skills-modal [data-q149-spellbook]').click();
     // Healing (Water / Cryomancy school) is learned by a fresh hero; Fireball is not.
     await page.locator('.spellbook-modal .sphere-tab-btn').filter({ hasText: 'Cryomancy' }).click();
     await page.locator('.spellbook-modal .spell-tree-node').filter({ has: page.locator('.node-name', { hasText: /^Healing$/ }) }).click();

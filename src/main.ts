@@ -293,6 +293,7 @@ import {
 } from "./hud-controller";
 import { discoverBossTrophy, discoverItem, onDiscovery } from "./codex";
 import { SpellbookUi } from "./spellbookui";
+import { ClassSkillsUi } from "./skillsscreen";
 import { PauseMenu } from "./pausemenu";
 import { initMobileHud } from "./ui/mobile-hud";
 import {
@@ -349,6 +350,7 @@ void loadLocationPlaques(import.meta.env.BASE_URL).catch(() => undefined);
 
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 let spellbookUi!: SpellbookUi;
+let classSkillsUi!: ClassSkillsUi;
 const params = initialParams;
 /** Zone-to-zone travel reloads the page, so the mission intro must not play a second time. */
 const seamlessEntry = params.has("resume");
@@ -1339,12 +1341,13 @@ function toggleMinimap(): void {
   }
 }
 
-function closeCompetingModals(except?: "hero" | "spellbook" | "quest"): void {
+function closeCompetingModals(except?: "hero" | "spellbook" | "quest" | "skills"): void {
   if (except !== "hero" && heroUi.isOpen) heroUi.close();
   if (except !== "spellbook") {
     if (spellbookUi?.isOpen) spellbookUi.close();
     if (!bookEl.hidden) closeBook();
   }
+  if (except !== "skills" && classSkillsUi?.isOpen) classSkillsUi.close();
   if (except !== "quest") {
     if (missionUi?.isJournalOpen()) missionUi.closeJournal();
     const qm = document.getElementById("quest-modal");
@@ -1727,7 +1730,7 @@ function initGothicHud(): void {
   const btnInv = document.getElementById("btn-inv");
   if (btnInv) btnInv.onclick = () => heroUi.toggleInventory();
   const btnSpells = document.getElementById("btn-spells-hud");
-  if (btnSpells) btnSpells.onclick = () => openBook(-1);
+  if (btnSpells) btnSpells.onclick = () => classSkillsUi.toggle();
   const btnChar = document.getElementById("btn-char");
   if (btnChar) btnChar.onclick = () => heroUi.toggleStats();
   const btnAlt = document.getElementById("btn-alt-loot");
@@ -2208,9 +2211,13 @@ const inputController = createInputController({
   closeTownUi: () => townUi.close(),
   isSaveOpen: () => saveUi.open,
   closeSaveUi: () => saveUi.close(),
-  isBookOpen: () => !$("book").hidden,
-  closeBook,
+  isBookOpen: () => !$("book").hidden || Boolean(classSkillsUi?.isOpen),
+  closeBook: () => {
+    closeBook();
+    classSkillsUi?.close();
+  },
   openBook,
+  openSkillsMenu: () => classSkillsUi.toggle(),
   isHeroUiOpen: () => heroUi.isOpen,
   closeHeroUi: () => heroUi.close(),
   toggleHeroStats: () => heroUi.toggleStats(),
@@ -2671,6 +2678,17 @@ spellbookUi = new SpellbookUi({
   },
 });
 
+// Q149: the HUD Skills button opens the hero's own class skill tree (not the 5-sphere grimoire).
+classSkillsUi = new ClassSkillsUi({
+  sim: () => sim,
+  queue,
+  toast,
+  onOpen: () => {
+    closeCompetingModals("skills");
+  },
+  openSpellbook: () => spellbookUi.open(),
+});
+
 const bookEl = $("book");
 function openBook(slot = -1): void {
   heroUi.close();
@@ -2687,7 +2705,7 @@ function closeBook(): void {
 
 $("btn-spells").onclick = () => spellbookUi.toggle();
 const btnSpellsHud = document.getElementById("btn-spells-hud");
-if (btnSpellsHud) btnSpellsHud.onclick = () => spellbookUi.toggle();
+if (btnSpellsHud) btnSpellsHud.onclick = () => classSkillsUi.toggle();
 const menuSpells = document.getElementById("menu-spells");
 if (menuSpells) {
   menuSpells.onclick = () => {

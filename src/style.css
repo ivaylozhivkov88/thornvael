@@ -2,6 +2,7 @@
 @import "./gothic-hud.css";
 @import "./styles/skirmish-menu.css";
 @import "./styles/victory-modal.css";
+@import "./styles/q149-skills.css";
 
 :root {
   color-scheme: dark;

@@ -96,6 +96,7 @@ export interface InputControllerContext {
   isBookOpen: () => boolean;
   closeBook: () => void;
   openBook: (spellId: number) => void;
+  openSkillsMenu?: () => void;
   isHeroUiOpen: () => boolean;
   closeHeroUi: () => void;
   toggleHeroStats: () => void;
@@ -481,7 +482,8 @@ export function createInputController(ctx: InputControllerContext): InputControl
       ctx.toggleQuestLog();
     } else if (keyLower === 't' && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
-      ctx.openBook(-1);
+      if (ctx.openSkillsMenu) ctx.openSkillsMenu();
+      else ctx.openBook(-1);
     } else if ((keybindManager.matches('character', e.code, e.key) || keyLower === 'c') && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
       ctx.toggleHeroStats();

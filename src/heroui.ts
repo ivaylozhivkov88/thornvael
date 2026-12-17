@@ -2,6 +2,7 @@ import { getItemFlavor } from './missioncontent';
 import { getItemLore } from './codex';
 import { dollSet, wornDoll } from './doll';
 import { canAllocateSkill, computePassiveBonuses, createSkillTreeState, getTotalAllocatedPoints, skillClassForHero } from './skills/engine';
+import { SKILL_CLASS_META, SKILL_ICON_FRAME, LEGACY_TRACK_ICONS, skillIconSpanAt } from './skills/icons';
 import { getSkillTreeForClass } from './skills/trees';
 import type { SkillClass, SkillNodeDef, SkillTreeState } from './skills/types';
 import { DEFS, Kind, M, MODN } from './sim/combat';
@@ -1241,21 +1242,24 @@ export class HeroUi {
     resSec.append(resGrid);
     right.append(resSec);
 
-    // 5. Left Column (below Attributes): Skills strip (Blade, Guard, Sorcery)
+    // 5. Left Column (below Attributes): class-only legacy skill tracks with atlas icons
+    // (Q149: no foreign tracks for the class, no placeholder glyphs).
+    const treeCls: SkillClass = skillClassForHero(h.cls);
+    const classMeta = SKILL_CLASS_META[treeCls];
     const skillsStrip = el('div', 'hero-skills-strip');
-    const skillIcons = ['⚔', '🛡', '🔮'];
-    for (let k = 0; k < 3; k++) {
+    skillsStrip.dataset.skillClass = treeCls;
+    for (const k of classMeta.legacyTracks) {
       const { level, used, needed, remaining } = skillProgress(h, k);
       const chip = el('div', 'skill-strip-chip');
       chip.dataset.skill = String(k);
-      chip.innerHTML = `<span class="skill-chip-icon">${skillIcons[k]}</span> <span class="skill-chip-name">${SKILL_NAMES[k]}:</span> <b class="skill-chip-rank">Rank ${level}</b>`;
+      const iconFrame = LEGACY_TRACK_ICONS[treeCls][k] ?? '';
+      chip.innerHTML = `${skillIconSpanAt(iconFrame, 20, 'q149-chip-ico')} <span class="skill-chip-name">${SKILL_NAMES[k]}:</span> <b class="skill-chip-rank">Rank ${level}</b>`;
       const tip = needed === null
         ? `${SKILL_NAMES[k]}: Mastered (Maximum Rank ${SKILL_MAX})`
         : `${SKILL_NAMES[k]}: Rank ${level} (${used}/${needed} uses, ${remaining} to Rank ${level + 1})`;
       this.ctx.tipOn(chip, tip);
       skillsStrip.append(chip);
     }
-    const treeCls: SkillClass = skillClassForHero(h.cls);
     const hExt = h as HeroState & { classSkills?: Record<string, number> };
     const savedRanks = hExt.classSkills ?? {};
     const baseTreeState: SkillTreeState = createSkillTreeState(treeCls, h.level ?? 1, savedRanks);
@@ -1304,8 +1308,7 @@ export class HeroUi {
     if (treePassives.firePowPct) passiveSummary.push(`+${treePassives.firePowPct}% Fire`);
     if (treePassives.waterPowPct) passiveSummary.push(`+${treePassives.waterPowPct}% Cold`);
     if (treePassives.maxMana) passiveSummary.push(`+${treePassives.maxMana} Mana`);
-    const treeTitle =
-      treeCls === 'warrior' ? '⚔ Warrior' : treeCls === 'mage' ? '🔮 Mage' : treeCls === 'archer' ? '🏹 Archer' : '💀 Necromancer';
+    const treeTitle = classMeta.label;
     treeHdr.innerHTML = `<strong>${treeTitle} Skill Tree</strong><span>Points: <b>${treeState.availablePoints}</b>${passiveSummary.length ? ` · <small>${passiveSummary.join(', ')}</small>` : ''}</span>`;
     treeDrawer.append(treeHdr);
 
@@ -1336,7 +1339,7 @@ export class HeroUi {
         nb.dataset.skillNode = node.id;
         nb.disabled = !check.ok;
         nb.style.cssText = `min-height:26px; min-width:auto; width:100%; display:flex; justify-content:space-between; align-items:center; gap:4px; padding:2px 5px; font-size:10px; text-align:left; border-radius:3px; border:1px solid ${check.ok ? '#c89b3c' : curRank > 0 ? '#6e5633' : '#3a2b1c'}; background:${curRank > 0 ? '#2b2013' : '#19120b'}; color:${curRank > 0 ? '#ffe5a3' : '#bfa888'}; cursor:${check.ok ? 'pointer' : 'default'};`;
-        nb.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${node.name}</span><b>${curRank}/${node.maxRank}</b>`;
+        nb.innerHTML = `${skillIconSpanAt(SKILL_ICON_FRAME[node.id] ?? '', 20, 'q149-tree-ico')}<span style="flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${node.name}</span><b>${curRank}/${node.maxRank}</b>`;
         // Active nodes without a legacyId have no cast path (Q6): say so instead of
         // letting the desc promise damage nobody can trigger.
         const castNote = node.type === 'active' && !node.legacyId ? ' [No castable skill yet]' : '';
