@@ -262,6 +262,10 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   let cutDir: string | undefined;
   let cutLeft = false;
   let cutRight = false;
+  const hasOffhand = keys.some((e) => {
+    const slot = dollSlotOf(typeof e === 'string' ? e : e.key);
+    return slot === 'shield' || slot === 'offhand-mage';
+  });
   for (const e of keys) {
     const k = typeof e === 'string' ? e : e.key;
     const l = set.layers[k];
@@ -275,7 +279,10 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
       if (l.eraserFile.includes('_right_arm')) cutRight = true;
     }
     if (l.armFile) {
-      expanded.push({ key: k, layer: l, file: l.armFile, order: LAYER_ORDER.weapon_arm!, slot, tier, filter });
+      // A bow/crossbow arm is painted under armour sleeves (z=15); when a shield is also worn,
+      // the gripping hand/arm must stay above the shield so it does not poke through its face.
+      const armOrder = hasOffhand ? LAYER_ORDER.shield! + 1 : LAYER_ORDER.weapon_arm!;
+      expanded.push({ key: k, layer: l, file: l.armFile, order: armOrder, slot, tier, filter });
     }
     expanded.push({ key: k, layer: l, file: l.file, order: dollLayerOrder(k, set.gripHand), slot, tier, filter });
   }

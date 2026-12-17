@@ -166,6 +166,93 @@ describe('Q29 Dual-Z doll fit guard', () => {
     }
   });
 
+  it('all shields are solid (no interior holes) and the m kite shield has no body slivers at its rim', () => {
+    const shields = ['shield-buckler-iron', 'shield-round-wood', 'shield-round-bronze', 'shield-heater-knight', 'shield-kite-guard', 'shield-tower-pavise', 'shield-spiked-barbarian', 'shield-bone-necro'];
+    const bad: string[] = [];
+    for (const sex of ['m', 'f']) {
+      for (const n of shields) {
+        const { data, w, h } = decodePng(`doll-anchored/${sex}/${n}.png`);
+        const solid = new Uint8Array(w * h);
+        for (let i = 0; i < w * h; i++) solid[i] = data[i * 4 + 3]! >= 128 ? 1 : 0;
+        // flood transparent pixels from the border; anything transparent not reached is an interior hole
+        const outside = new Uint8Array(w * h);
+        const q: number[] = [];
+        const push = (x: number, y: number) => {
+          const i = y * w + x;
+          if (!outside[i] && !solid[i]) { outside[i] = 1; q.push(i); }
+        };
+        for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+        for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+        while (q.length) {
+          const i = q.pop()!; const x = i % w, y = (i / w) | 0;
+          if (x > 0) push(x - 1, y); if (x < w - 1) push(x + 1, y);
+          if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
+        }
+        let holes = 0;
+        for (let i = 0; i < w * h; i++) if (!solid[i] && !outside[i]) holes++;
+        if (holes > 12) bad.push(`${sex}/${n} interior holes=${holes}`);
+        if (sex === 'm' && n === 'shield-kite-guard') {
+          // former rectangular hole area must be solid shield paint now
+          for (const [x, y] of [[360, 270], [370, 280], [350, 260]] as const) {
+            if (data[(y * w + x) * 4 + 3]! < 200) bad.push(`m kite hole at ${x},${y}`);
+          }
+          // left sliver zone outside the rim (x < 318, y 240..420) must be essentially empty
+          let sliver = 0;
+          for (let y = 240; y <= 420; y++) for (let x = 0; x < 306; x++) if (data[(y * w + x) * 4 + 3]! > 0) sliver++;
+          if (sliver > 20) bad.push(`m kite left slivers=${sliver}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('bow/crossbow front layers carry no bright orange colorkey fringe (m greatbow + f bow regression)', () => {
+    const bad: string[] = [];
+    for (const sex of ['m', 'f']) {
+      for (const f of ['bow-steel-war--front.png', 'bow-short-hunting--front.png', 'bow-bone-necro--front.png', 'crossbow-heavy-arbalest--front.png', 'crossbow-dark-rune--front.png']) {
+        const { data, w, h } = decodePng(`doll-anchored/${sex}/${f}`);
+        let bright = 0;
+        for (let i = 0; i < w * h; i++) {
+          const a = data[i * 4 + 3]!, r = data[i * 4]!, g = data[i * 4 + 1]!, b = data[i * 4 + 2]!;
+          if (a > 0 && a < 250 && r > 190 && r - b > 110 && g > 60) bright++;
+        }
+        if (bright > 80) bad.push(`${sex}/${f} bright fringe px=${bright}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('bow/crossbow arm sits above the shield when a shield is worn (no hand poking through the shield face)', () => {
+    const prevDoc = globalThis.document;
+    const made: Array<{ className: string; src: string; style: { cssText: string }; dataset: Record<string, string> }> = [];
+    const makeEl = () => {
+      const el = { className: '', src: '', alt: '', style: { cssText: '' }, dataset: {} as Record<string, string>, children: [] as unknown[], append() {}, querySelectorAll: () => [] };
+      made.push(el);
+      return el;
+    };
+    (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
+    try {
+      const set = dollSet(0, true)!;
+      buildDoll(set, ['weapon:Ash Shortbow', 'shield-kite', 'armor:Mystic Velvet Mantle'], '/');
+      const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
+      const shieldAt = order.findIndex((s) => s.includes('shield-kite-guard.png'));
+      const armAt = order.findIndex((s) => s.includes('bow-short-hunting--arm.png'));
+      const frontAt = order.findIndex((s) => s.includes('bow-short-hunting--front.png'));
+      expect(shieldAt).toBeGreaterThanOrEqual(0);
+      expect(armAt).toBeGreaterThan(shieldAt);
+      expect(frontAt).toBeGreaterThan(armAt);
+      // without a shield the arm stays under the armour sleeve
+      made.length = 0;
+      buildDoll(set, ['weapon:Ash Shortbow', 'armor:Mystic Velvet Mantle'], '/');
+      const order2 = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
+      const armorAt = order2.findIndex((s) => s.includes('robe-air-archmage.png'));
+      const armAt2 = order2.findIndex((s) => s.includes('bow-short-hunting--arm.png'));
+      expect(armorAt).toBeGreaterThan(armAt2);
+    } finally {
+      (globalThis as unknown as { document: unknown }).document = prevDoc;
+    }
+  });
+
   it('runtime swaps the base for the arm cutout and keeps arm < armor < front order', () => {
     const prevDoc = globalThis.document;
     const made: Array<{ className: string; src: string; style: { cssText: string }; dataset: Record<string, string> }> = [];
