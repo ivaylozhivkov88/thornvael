@@ -29723,6 +29723,12 @@
       "license": "own",
       "source": "tools/q29_fix_doll_fit.py from public/townart/doll-new/warrior-f-base.png (old hanging arm removed, small hip overlap inpainted)",
       "note": "Q29 Dual-Z arm cutout base (f) used at runtime instead of opaque eraser blob"
+    },
+    {
+      "path": "docs/screenshots/q31/01-skirmish-music.png",
+      "license": "own",
+      "source": "Ember Q31 live skirmish verification screenshot, 2026-12-17",
+      "note": "Q31 skirmish biome music wired; provenance added by Q29 to unblock shared Deploy"
     }
   ],
   "townart/portrait-necromancer.png": {
