@@ -2,6 +2,18 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 22:47 Sofia
+
+- **Час:** 22:47 Sofia, 17.12.2026.
+- **Текуща задача:** приключени Q150 и Q149b (зелен CI+Deploy на един HEAD `07abd738`); следва Q151 (seamless paperdoll всички комбинации + схема/дизайн) — пуска се сега.
+- **Q150 (DONE):** `d15950e0` + `aa7005d8` + `726477e3` — item↔икони одит и поправки; само одобрен арт (никакви code-drawn SVG/placeholder-и), нова alias таблица `src/data/item-icon-aliases.json` (роби/щитове/ботуши/шапки/оръжия), 58 non-gear consumables на одобрения shared pool `sh-material.png` (няма одобрен dedicated арт — точен списък в `docs/Q150-ITEM-ICONS-AUDIT.md` §7); `itemClassAllowed` филтрира class-restricted предмети в rollStock/buy/townui/gamble/dropLoot (Warrior не вижда Cloth Robe Mage Only); кукла mapping (Spiked Cudgel mace, всички щитове на 8 фигури, шапки към одобрени слоеве); m/f кукла проверени на нов build — 0 разминавания (`q150-doll-m.png`, `q150-doll-f.png`); 40/40 теста ×2, tsc/lint/build чисти; живи скрийншоти `q150-approved-icons-{inventory,shop,codex}.png`.
+- **Q149b (DONE):** `cdb75743` + `38c91f86` + `2b884c8f` — всички екрани без скрол на normal desktop (Skills табове по клони 2×3, Settings 4 таба, Controls 6 таба + gamepad под-табове, Codex pager/2 колони, Achievements страници, Shop 28 слота 4×7, Tavern, Inventory+Stats компактен D2 split; 1024×768/1280×720/1366×768/1920×1080 измерени 0 overflow); мобилно — scroll snap + fade + цял ред/карта и hint; **телефон landscape фикс:** `compactSheetViewport()` + табове Stats | Inventory, full-viewport листове без хоризонтално изрязване (844×390/932×430/780×360/390×844 проверени); поправени 7 e2e регресии (preferences таб, keybinds 3-колонна таблица, snap scope, hero-equipment/town-fidelity); пълен `npm run e2e` 86/86 локално, 12 нови unit теста, tsc/lint/build чисти; скрийншоти `q149b-after5-*`, `q149b-after6-skills-390x844.png`, `q149b-phone-landscape-*`.
+- **CI/Deploy (потвърдено зелен на един HEAD):** `07abd738` — CI `50146921886` **success**, Deploy `50146921941` **success** (съдържа целия Q149b + Q150 код). Текущ HEAD `5a0c8a4a` (Ember) — CI `50147405918` success, Deploy `50147405939` in_progress. По-старият `38c91f86` беше червен (CI `50144543133` / Deploy `50144543104` failure — mock insertBefore), поправен в `2b884c8f`.
+- **Токени (22:43 Sofia, pill):** ден 17.12 = **1 514 132 700** (567.09% от дневния cap 267M — дневният лимит е махнат само за днес до 00:00 Sofia; утре 18.12 старите лимити се връщат, пик 03:00–06:00 и 08:00–12:00 само лека работа); седмица = **114.76%** (2 349 151 490 / 2 047 000 000); период (месец) = **55.85%** (4 971 057 238 / 8 900 000 000; reset 2027-01-04).
+- **Блокажи/честно:** 58 non-gear (отвари/еликсири/свитъци/томове) и 139 gear предмета все още без собствен одобрен dedicated арт — ползват одобрени shared пулове (за non-gear всички показват `sh-material.png`); 8 unique без dedicated PNG; 17 липсващи сет части в downloads; T-008/T-050 код и нов арт чакат „да“ от Ивайло; `tests/q57-loot-codex.test.ts` пада локално от чуждо/Ember data състояние; Ember push-ва често; e2e ~20 мин; `check:doll` 682 pre-existing failure-а; Q10 паркирана. „Готово за играча“ — само след зелен CI+Deploy на същия HEAD (вече `07abd738` е зелен) + видяно на нов build + одобрение на Ивайло.
+- **Точна точка за продължаване:** Q151 (seamless paperdoll: ВСИЧКИ комбинации предмети × оръжия на двата модела m/f, персонален списък на проблемите + схема/дизайн + имплементация/guard тестове) — пуска се след този отчет; после Q10/Q52 по опашката. Отчет след всяка завършена задача и поне на всеки 2 часа; при лимит — веднага запис с точен час и reset.
+
+
 ## 2026-12-17 20:52 Sofia
 
 - **Час:** 20:52 Sofia, 17.12.2026.

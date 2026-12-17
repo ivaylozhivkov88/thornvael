@@ -30929,6 +30929,138 @@
       "license": "own",
       "source": "Playwright screenshot (Q150) live session 2026-12-17",
       "note": "Q150 item-icon audit, class-filtered shop, doll layer mapping evidence"
+    },
+    {
+      "path": "docs/screenshots/q149b-before-skills-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b before: Skills screen required vertical scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-skills-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Skills branch tabs fit without scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after6-skills-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: mobile Skills two full cards visible with scroll hint (no cut row)"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-settings-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Settings tabs fit without scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-pause-controls-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Pause Controls tabs fit without scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-pause-codex-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Pause Codex paged spells fit without scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-sheet-both-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: D2 split Inventory & Equipment + Character Stats fits without scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-sheet-both-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: mobile Inventory & Equipment + Character Stats layout"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-shop-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Shop shelf 28 items visible without inner scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-codex-hero-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Codex Hall of Relics paged grid fits without scroll at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-after-shop-390x844.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: mobile Shop layout"
+    },
+    {
+      "path": "docs/screenshots/q149b-after5-quests-1366x768.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b after: Quests modal fits at 1366x768"
+    },
+    {
+      "path": "docs/screenshots/q149b-phone-landscape-844x390-before.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b phone landscape before: Inventory & Equipment clipped horizontally"
+    },
+    {
+      "path": "docs/screenshots/q149b-phone-landscape-844x390-after.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b phone landscape after: Stats | Inventory tabs full-width no horizontal clipping"
+    },
+    {
+      "path": "docs/screenshots/q149b-phone-landscape-932x430-after.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b phone landscape after at 932x430"
+    },
+    {
+      "path": "docs/screenshots/q149b-phone-landscape-780x360-after.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b phone landscape after at 780x360"
+    },
+    {
+      "path": "docs/screenshots/q149b-phone-landscape-390x844-after.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q149b phone portrait after at 390x844"
+    },
+    {
+      "path": "docs/screenshots/q150-doll-m.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q150 approved icons: male Warrior paperdoll with corrected items (mace, ring-mail, cap, shield, boots) on fresh build"
+    },
+    {
+      "path": "docs/screenshots/q150-doll-f.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q150 approved icons: female Mage paperdoll with corrected items (robe, witchhat, orb, wand) on fresh build"
+    },
+    {
+      "path": "docs/screenshots/q150-approved-icons-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q150 approved-icons fix: Warrior equipment/pack with approved PNG icons (no SVG) on fresh build"
+    },
+    {
+      "path": "docs/screenshots/q150-approved-icons-shop.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q150 approved-icons fix: shop shelf with approved PNG icons (no SVG)"
+    },
+    {
+      "path": "docs/screenshots/q150-approved-icons-codex.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q149b/Q150) live session 2026-12-17",
+      "note": "Q150 approved-icons fix: Codex Armory 246 cards loaded with approved PNG icons"
     }
   ],
   "townart/portrait-necromancer.png": {
