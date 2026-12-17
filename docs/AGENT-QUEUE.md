@@ -27,6 +27,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 |---|---|---|---|---|
 | Q10 | Дълга опашка: фазите от DEEPSEEK-LONG-QUEUE.md по ред (playtest → диалози/куестове → бой/баланс → предмети/кукла → карти/навигация…) | DeepSeek | TODO (паркирана 2026-12-17 10:45 Sofia — max 1 активен claim на агент; продължава след Q29; точка: docs/DEEPSEEK-LONG-QUEUE.md след 93a3725c) | docs/DEEPSEEK-LONG-QUEUE.md; claim по една точка |
 | Q52 | Tier-5 unique ниша срещу Q21 rare (Q26 находка): 0/18 t5 unique имат rare-unobtainable статистика (crit/ias/fcr/lifesteal и др.); Shield@t5 единствен unique Bastion 75.0 срещу median rare 103.2, Boots@t5 58.4 срещу 73.0, Amulet@t5 70.0 срещу 79.0; 5 от 7 t5 слота имат само 1–2 униката. Преглед на stat budget/специални стат на t5 uniques (дизайн/съдържание — не минимален фикс) с guard в `tests/q26-formula-competition.test.ts` 
+| Q98 | Свързване на предметите в играта с новите одобрени изображения + wiki: всички dedicated иконки в `public/itemicons/` да стигат до всеки предмет (игра: инвентар/магазин/codex/tooltip) и wiki (item/uniques/sets) да показва собствените иконки вместо `tvitem-*` fallback | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 12:05 Sofia | По искане на Ивайло (12:00 Sofia); повдигнато от Q52/Q41-одита: 403 dedicated иконки не са в icon mapping-а, 174 wiki item страници с fallback при наличен собствен файл |
 ## Готови
 
 | № | Задача | Агент | Commit | Дата |
