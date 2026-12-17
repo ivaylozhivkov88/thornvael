@@ -29965,6 +29965,18 @@
       "note": "Q113.1: single Grimoire list (5 sphere tabs, one skill dossier) - no duplicate skill lists"
     },
     {
+      "path": "docs/screenshots/q117-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q117.3) on clean build, 2026-12-17",
+      "note": "Q117.3: Character Stats resistances row with MAX 90% cap label"
+    },
+    {
+      "path": "docs/screenshots/q117-4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q117.4) on clean build, 2026-12-17",
+      "note": "Q117.4: Character Stats COMBAT lines (Blow damage, Defense, Hit) without external calculator"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
