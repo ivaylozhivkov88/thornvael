@@ -910,6 +910,8 @@ GLOSSARY_SPECS: List[Tuple[str, str, str, Tuple[int, int, int], Tuple[int, int, 
     ("boss-mod-spectral-hit", "hex", "wand", (112, 234, 214), (222, 255, 246), SILVER_METAL),
     ("boss-mod-multi-shot", "hex", "bow", (236, 184, 76), (255, 238, 172), BRONZE_METAL),
     ("boss-mod-aura-enchanted", "hex", "crown", (248, 206, 78), (255, 248, 196), GOLD_METAL),
+    ("boss-mod-magic-resistant", "hex", "shield", (128, 152, 232), (226, 236, 255), SILVER_METAL),
+    ("boss-mod-blessed-aura", "hex", "star", (255, 226, 128), (255, 250, 214), GOLD_METAL),
     # 1 Cube
     ("crafting-cube", "plate", "cube", (226, 174, 78), (118, 224, 255), GOLD_METAL),
 ]

@@ -29651,6 +29651,18 @@
       "license": "own",
       "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
       "note": "Q27 screen: shop interact"
+    },
+    {
+      "path": "public/wiki/icons/glossary-boss-mod-magic-resistant.png",
+      "license": "own",
+      "source": "tools/gen-wiki-art.py",
+      "note": "Glossary lexicon plate for glossary-boss-mod-magic-resistant"
+    },
+    {
+      "path": "public/wiki/icons/glossary-boss-mod-blessed-aura.png",
+      "license": "own",
+      "source": "tools/gen-wiki-art.py",
+      "note": "Glossary lexicon plate for glossary-boss-mod-blessed-aura"
     }
   ],
   "townart/portrait-necromancer.png": {
