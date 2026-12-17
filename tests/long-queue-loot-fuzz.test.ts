@@ -35,8 +35,8 @@ function runDrops(seed: number, sc: Scenario): number[] {
   createHero(sim, 0, 0, false, sc.diff);
   sim.hero!.diff = sc.diff;
   sim.cb.tier[1] = sc.tier;
-  sim.cb.family[1] = 'gnoll';
-  sim.cb.bossMods[1] = sc.mods;
+  (sim.cb.family as unknown as string[])[1] = 'gnoll';
+  (sim.cb.bossMods as unknown as string[][])[1] = sc.mods;
   const seen: number[] = [];
   for (let round = 0; round < 40; round++) {
     sim.cb.bI.fill(0);
