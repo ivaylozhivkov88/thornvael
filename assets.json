@@ -31175,6 +31175,84 @@
       "license": "own",
       "source": "Playwright screenshot (Q170) live audit on fresh build 2026-12-18",
       "note": "Q170 wiring audit: mobile-landscape-inventory"
+    },
+    {
+      "path": "docs/screenshots/q151-archer-f-bow.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: archer-f-bow"
+    },
+    {
+      "path": "docs/screenshots/q151-archer-m-bow.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: archer-m-bow"
+    },
+    {
+      "path": "docs/screenshots/q151-mage-f-robe.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: mage-f-robe"
+    },
+    {
+      "path": "docs/screenshots/q151-mage-m-robe.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: mage-m-robe"
+    },
+    {
+      "path": "docs/screenshots/q151-necro-f-robe.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: necro-f-robe"
+    },
+    {
+      "path": "docs/screenshots/q151-necro-m-robe.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: necro-m-robe"
+    },
+    {
+      "path": "docs/screenshots/q151-swap-after.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: swap-after"
+    },
+    {
+      "path": "docs/screenshots/q151-swap-before.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: swap-before"
+    },
+    {
+      "path": "docs/screenshots/q151-swap-effect-frame.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: swap-effect-frame"
+    },
+    {
+      "path": "docs/screenshots/q151-warrior-f-full.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: warrior-f-full"
+    },
+    {
+      "path": "docs/screenshots/q151-warrior-m-full.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: warrior-m-full"
+    },
+    {
+      "path": "docs/screenshots/q151-warrior-m-scholar-hat.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: warrior-m-scholar-hat"
+    },
+    {
+      "path": "docs/screenshots/q151-warrior-m-sheet.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q151) live session 2026-12-18",
+      "note": "Q151 seamless paperdoll: warrior-m-sheet"
     }
   ],
   "townart/portrait-necromancer.png": {

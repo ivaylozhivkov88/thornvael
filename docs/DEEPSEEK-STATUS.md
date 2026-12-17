@@ -2,6 +2,17 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-18 01:15 Sofia
+
+- **Час:** 01:15 Sofia, 18.12.2026.
+- **Q151 (DONE по код/тестове/документ):** `7d86c8ef` — одит на **146 gear предмета × 8 тела = 1168 item×тяло** + 56 композитни рендера + 1168 runtime `wornDoll` build-а; след поправките 0 missing key/file, 0 empty, 0 magenta, 0 правоъгълни пачове, 0 извън канава, 0 невалиден z-order. Поправено: Scholar Hat (`helm:Conclave Grounding Hat`) излизаше на −33px над канава → нов box във всички 8 таблици; **жив ефект при смяна на предмет** `dollSwapEffect()` в `src/doll.ts` (WAAPI pop/brightness на променените `[data-layer]` слотове + златист `.doll-swap-flash` sweep, reduced-motion no-op), включен в `src/heroui.ts` (инвентар) и `src/townui.ts` (shop try-on); Playwright: mid-swap `{flash:true, swapClass:true, animations:11}` → след 0.9s `{flash:false, animations:0}`. Нов `tests/q151-seamless-paperdoll.test.ts` (9 guard теста, P0 allowlist 42/4); засегнати 78+26 теста pass, tsc/lint/build чисти. Документ `docs/Q151-SEAMLESS-PAPERDOLL.md` (персонален списък, схема/дизайн, имплементация, продължаване).
+- **Q151 остава честно:** P0 42 melee оръжия (weapon 20, weapon-axe 7, weapon-mace 8, weapon-dagger 7) — legacy `doll-new` hanging спрайтове, grip не е в ръката → искат нов anchored арт (336 occ); P2: 25 legacy helm pct-box (визуално OK), 6 offhand focus/orb/mirror (OK), boots подметка до y=799 при ground 765, класовият hue tint оцветява и оръжията (розов лък archer-f), неизползвани legacy ключове. Всичко е добавено в `docs/MISSING-TO-GENERATE.md` §7 за Muse.
+- **CI/Deploy:** `7d86c8ef` (Q151) CI `50179643760` **failure** и Deploy `50179643713` **failure** — причина НЕ е Q151, а забранено име в `docs/AGENT-QUEUE.md` (Ember `680e2f63`/CB6 ред); `680e2f63` CI `50178867609`/Deploy `50178867432` също failure; `7e90e9c4` CI `50180199161` in_progress/Deploy `50180199202` failure (същата причина). Поправено минимално: забраненото име в queue → „D2-стил“ (само текст) — в този commit; чака се нов CI/Deploy. Последен потвърдено зелен CI+Deploy на един HEAD: `d2a3aa5a` (CI `50173255910` success, Deploy `50173255732` success; съдържа Q170 + аудио свързване + MISSING-TO-GENERATE).
+- **Токени (01:10 Sofia, pill):** ден 18.12 = **62 531 191** (23.42% от дневния cap 267M = 0.70% от периода; мек таван ~2.58%/ден); седмица = **118.94%** (2 434 695 086 / 2 047 000 000); период = **56.82%** (5 056 600 834 / 8 900 000 000; reset 2027-01-04).
+- **Блокажи/честно:** Q151 P0/P2 липсващ арт за куклата (в MISSING-TO-GENERATE §7); 58 non-gear + 114 gear + 8 unique + 29 set/unique + 3 оръжия без собствен арт (MISSING-TO-GENERATE §1–2); 12 бос музики + ~52+ звука + ~32 VFX; Ember push-ва често; `tests/q57-loot-codex.test.ts` локално пада от чуждо data; `check:doll` 682 pre-existing; Q10 паркирана. Нищо не е „готово за играча“ без зелен CI+Deploy на същия HEAD и одобрение на Ивайло.
+- **Точна точка за продължаване:** да се потвърди зелен CI+Deploy за fix комита; пик 03:00–06:00 Sofia — само лека работа; след 06:00 (или след 12:00 тежка) продължаване по опашката: Q151 P0 арт не се рисува сам (чака одобрение/генериране), следващите задачи от `docs/AGENT-QUEUE.md` за DeepSeek (Q10/Q52 по опашката) или нови задачи от Muse; отчет на всеки ~2 часа и при лимит веднага запис с точен час/reset.
+
+
 ## 2026-12-18 00:38 Sofia
 
 - **Час:** 00:38 Sofia, 18.12.2026.

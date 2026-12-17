@@ -309,3 +309,18 @@
   - Арт binary файлове: нов public файл изисква запис в `assets.json` (provenance, license `own`) и `npm run manifest`; НЕ пипай `assets.json` без одобрение.
   - Забранени имена на игри: в текстове/промпти използвай само „D2-стил“.
 - **Отчет за одита Q170 (18.12):** всички изброени готови неща (Q29b, Q147, Q148, Q149/Q149b, Q150, Q152, Q98) са проверени в нов build (`vite preview` :4182) с Playwright и се виждат; скрийншоти: `docs/screenshots/q170-wire-*.png` (untracked).
+
+## 7. Q151 — липсващ арт за куклата (paperdoll, 18.12.2026)
+
+Пълен списък и дизайн: `docs/Q151-SEAMLESS-PAPERDOLL.md` (секции 3, 4, 4.8, 7).
+
+### P0 — 42 melee оръжия без anchored Dual-Z слоеве (всички 8 тела, 336 item×тяло)
+- `weapon` 20 предмета, `weapon-axe` 7, `weapon-mace` 8, `weapon-dagger` 7 — в момента legacy `doll-new` hanging спрайтове (дръжката не е в ръката; визуално „висят“ до тялото).
+- Нужно: anchored арт по модела на Q29b лъковете — за всяко оръжие и за всяко от 8-те тела (`warrior/mage/archer/necromancer` × m/f): `public/townart/doll-anchored/{m,f}/<slug>--arm.png`, `<slug>--front.png`, combined `<slug>.png`, cutout/eraser ако е нужно; канава 597×800, grip в дланта, прозрачен фон (chroma-key magenta #FF00FF при генериране), мащаб melee ~35–50% от височината на тялото; mapping в `src/doll-layers.json` (arm z=15/41, front z=60, ръкавица z=65).
+- Алтернатива (ако няма нов арт): потвърждение да останат като позволен legacy allowlist (42/4 в `tests/q151-seamless-paperdoll.test.ts`).
+
+### P2 — козметични / опционални (не блокират)
+- 25 helm item-а legacy pct-box (200 occ, визуално OK) — при желание anchored helm слоеве.
+- 6 offhand focus/orb/mirror (48 occ, визуално OK) — anchored offhand арт.
+- Boots подметка до y=799 при ground 765 (леко потъване) — ground-line корекция или нови boots спрайтове.
+- Класовият hue tint оцветява и оръжията (напр. розов лък при archer-f) — решение: спиране на tint за оръжия или отделен tint канал.
