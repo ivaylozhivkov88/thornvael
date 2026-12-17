@@ -29893,6 +29893,12 @@
       "note": "Q99.6: Grimoire opened and Healing bound before any mission briefing (skill choice precedes long dialogue)"
     },
     {
+      "path": "docs/screenshots/q99-7.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q99.7) on clean build, 2026-12-17",
+      "note": "Q99.7: phone landscape HUD with virtual joystick (touch movement partly shown; combat not demonstrated)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
