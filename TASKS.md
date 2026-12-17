@@ -247,3 +247,9 @@
 **T-041 · DeepSeek · Атлас strongbox/beacon/lantern/mill** · S, след T-033. · ГОТОВО 15.12.2026 (към `public/props-story/props-story.png` + `.json` добавени още 4 кадъра — общо 15, 488×468; `assets.json` provenance бележките обновени; `check:atlases` 0, `typecheck` 0, `vitest` зелен)
 
 **T-042 · DeepSeek/Muse · Wiki свързване** · XL. Вътрешно, статус не готова; squad език махане; класови магии; трудности отключване поред 99 Hell; spell rank max 5 tier gates; VFX свързване; 48 skill icons; бройки; текстове мотивация/баланс/THE LEDGER/лабиринт gated; props-story страници; предмети икони рядкост tint.
+
+## Корекция 17.12.2026 23:46 (Muse)
+
+- Q150/Q149b DONE (зелен CI+Deploy на `07abd738`); Q151 е следваща по отчета 22:47, но в `docs/AGENT-QUEUE.md` още е TODO без claim — claim преди работа, максимум 1 IN PROGRESS на агент.
+- Ember: CB1/CB2 BLOCKED частично, CB3 DONE, CB4 въпроси CB4-Q1/Q2/Q3 чакат Ивайло, CB5 сплит, CB-END чака; Q52/Q81/Q82 отворени.
+- Бюджет: днес 1 514 132 700 (лимит махнат само за 17.12), седмица 114.76%, период 55.85%; утре старите лимити (~3%/ден, мек 3.2% довършване, твърд 5%, пик 03–06/08–12 без тежка работа).
