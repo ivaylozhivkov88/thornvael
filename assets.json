@@ -30383,6 +30383,36 @@
       "license": "own",
       "source": "tools/pack-nature-props.mjs",
       "note": "Pixi spritesheet metadata for public/objects/nature-props.png; 7 frames, anchor 0.5/0.9."
+    },
+    {
+      "path": "docs/screenshots/q148-loading.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q148) of live loading screen with modern slides, 2026-12-17",
+      "note": "Q148 modern loading screen"
+    },
+    {
+      "path": "docs/screenshots/q148-town-before.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q148) before town art wiring, 2026-12-17",
+      "note": "Q148 town before map art/townfolk wiring"
+    },
+    {
+      "path": "docs/screenshots/q148-town-after.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q148) after town art/townfolk wiring, 2026-12-17",
+      "note": "Q148 town after wiring (buildings/trees/bushes/townfolk)"
+    },
+    {
+      "path": "docs/screenshots/q148-travel-outskirts.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q148) seamless travel to Outskirts, 2026-12-17",
+      "note": "Q148 quest toast travel without reload + correct spawn"
+    },
+    {
+      "path": "docs/screenshots/q148-travel-return-town.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q148) seamless return to town, 2026-12-17",
+      "note": "Q148 return to town without reload"
     }
   ],
   "townart/portrait-necromancer.png": {
