@@ -29911,6 +29911,12 @@
       "note": "Q100.1: automation flow did not reach a combat scene (idle scene; hit reaction not captured)"
     },
     {
+      "path": "docs/screenshots/q100-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q100.2) on clean build, 2026-12-17",
+      "note": "Q100.2: act2-world town scene only; no reachable enemy contact (dormant town units)"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
