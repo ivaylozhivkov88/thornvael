@@ -29555,6 +29555,102 @@
       "license": "own",
       "source": "tools/paperdoll_fit_engine.py batch icon (128x128 pure weapon crossbow); staged 2026-12-17",
       "note": "Q9 paperdoll batch icon mapped to item Customs-Tower Steel Arbalest"
+    },
+    {
+      "path": "docs/screenshots/q27/01-main-menu.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: main menu"
+    },
+    {
+      "path": "docs/screenshots/q27/02-single-player.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: single player"
+    },
+    {
+      "path": "docs/screenshots/q27/04-hero-showcase.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: hero showcase"
+    },
+    {
+      "path": "docs/screenshots/q27/05a-act1-intro.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: act 1 intro"
+    },
+    {
+      "path": "docs/screenshots/q27/06-town-or-start.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: town or start"
+    },
+    {
+      "path": "docs/screenshots/q27/08-inventory.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: inventory"
+    },
+    {
+      "path": "docs/screenshots/q27/09-hero-stats.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: hero stats"
+    },
+    {
+      "path": "docs/screenshots/q27/10-codex.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: codex"
+    },
+    {
+      "path": "docs/screenshots/q27/11-skills.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: skills"
+    },
+    {
+      "path": "docs/screenshots/q27/12-quests.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: quests"
+    },
+    {
+      "path": "docs/screenshots/q27/13-combat-move.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: combat move"
+    },
+    {
+      "path": "docs/screenshots/q27/14-waypoints-map.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: waypoints map"
+    },
+    {
+      "path": "docs/screenshots/q27/15-pause-menu.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: pause menu"
+    },
+    {
+      "path": "docs/screenshots/q27/16-town.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: town"
+    },
+    {
+      "path": "docs/screenshots/q27/16b-town-collapsed.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: town collapsed"
+    },
+    {
+      "path": "docs/screenshots/q27/17-shop-interact.png",
+      "license": "own",
+      "source": "Playwright visual pass (Q27) on clean build, 2026-12-17",
+      "note": "Q27 screen: shop interact"
     }
   ],
   "townart/portrait-necromancer.png": {
