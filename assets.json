@@ -28451,6 +28451,1104 @@
       "license": "own",
       "source": "D:\\downloads Gemini_Generated_Image (19) cutout",
       "note": "Original Thornvael NPC portrait 384x512"
+    },
+    {
+      "path": "docs/screenshots/q9-paperdoll-fit.png",
+      "license": "own",
+      "source": "Playwright screenshot of /thornvael/doll-test.html (Q9 verification), 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll live screenshot"
+    },
+    {
+      "path": "public/itemicons/boots-brigandine.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/boots-fur.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/boots-leather.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/boots-metal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/boots-plate-gold.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/boots-ranger.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/bow-bone-necro.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/bow-composite-recurved.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/bow-elven-ranger.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/bow-long-yew.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/bow-short-hunting.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/bow-steel-war.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/crossbow-dark-rune.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/crossbow-heavy-arbalest.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/crossbow-light-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/crossbow-repeater.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-air-archmage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-apprentice.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-astral-master.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-earth-druid.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-fire-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-necro-acolyte.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-necro-lord.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/robe-water-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-bone-necro.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-buckler-iron.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-heater-knight.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-kite-guard.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-round-bronze.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-round-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-spiked-barbarian.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shield-tower-pavise.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shoes-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/itemicons/shoes-peasant.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py batch icon (project art, 128x128 weapon-only or cut layer); staged by Antigravity 2026-12-17",
+      "note": "Q9 paperdoll batch icon"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/_left_arm_eraser.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/_right_arm_eraser.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--barbarian-harness.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--druid-wild.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--golden-imperial.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--leather-heavy.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--scrap-plate.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--test-plate.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/boots-brigandine.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/boots-fur.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/boots-leather.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/boots-metal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/boots-plate-gold.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/boots-ranger.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-bone-necro--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-bone-necro--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-bone-necro.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-composite-recurved--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-composite-recurved--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-composite-recurved.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-elven-ranger--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-elven-ranger--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-elven-ranger.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-long-yew--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-long-yew--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-long-yew.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-short-hunting--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-short-hunting--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-short-hunting.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-steel-war--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-steel-war--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-steel-war.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-dark-rune--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-dark-rune--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-dark-rune.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-heavy-arbalest--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-heavy-arbalest--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-heavy-arbalest.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-light-wood--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-light-wood--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-light-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-repeater--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-repeater--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-repeater.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-air-archmage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-apprentice.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-astral-master.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-earth-druid.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-fire-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-necro-acolyte.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-necro-lord.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-water-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-bone-necro.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-buckler-iron.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-heater-knight.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-kite-guard.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-round-bronze.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-round-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-spiked-barbarian.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shield-tower-pavise.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shoes-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/shoes-peasant.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/spear-banner.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/spear-heavy.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/spear-magic.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/spear-plain.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/staff-book.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/staff-crystal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/staff-dark.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/staff-lantern.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/wand-crystal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/wand-lantern.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/wand-rune.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/wand-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/_left_arm_eraser.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/_right_arm_eraser.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--barbarian-harness.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--druid-wild.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--golden-imperial.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--leather-heavy.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--scrap-plate.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--test-plate.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/boots-brigandine.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/boots-fur.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/boots-leather.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/boots-metal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/boots-plate-gold.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/boots-ranger.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-bone-necro--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-bone-necro--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-bone-necro.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-composite-recurved--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-composite-recurved--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-composite-recurved.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-elven-ranger--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-elven-ranger--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-elven-ranger.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-long-yew--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-long-yew--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-long-yew.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-short-hunting--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-short-hunting--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-short-hunting.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-steel-war--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-steel-war--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-steel-war.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-dark-rune--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-dark-rune--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-dark-rune.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-heavy-arbalest--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-heavy-arbalest--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-heavy-arbalest.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-light-wood--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-light-wood--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-light-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-repeater--arm.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-repeater--front.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-repeater.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-air-archmage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-apprentice.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-astral-master.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-earth-druid.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-fire-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-necro-acolyte.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-necro-lord.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-water-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-bone-necro.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-buckler-iron.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-heater-knight.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-kite-guard.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-round-bronze.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-round-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-spiked-barbarian.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shield-tower-pavise.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shoes-mage.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/shoes-peasant.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/spear-banner.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/spear-heavy.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/spear-magic.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/spear-plain.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/staff-book.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/staff-crystal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/staff-dark.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/staff-lantern.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/wand-crystal.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/wand-lantern.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/wand-rune.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/wand-wood.png",
+      "license": "own",
+      "source": "tools/paperdoll_fit_engine.py Dual-Z batch extraction from project art sheets; staged by Antigravity 2026-12-17",
+      "note": "Q9 Dual-Z paperdoll layer (project art)"
     }
   ],
   "townart/portrait-necromancer.png": {
