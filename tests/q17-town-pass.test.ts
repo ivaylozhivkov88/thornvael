@@ -129,26 +129,10 @@ describe('Q17: every town and NPC', { timeout: 600000 }, () => {
       if (!speakers.has(id) && !givers.has(id) && !placed.has(id)) roleless.push(id);
     }
     console.log(`Q17 role-less NPCs: ${JSON.stringify(roleless)}`);
-    // Known gap E6 (queue): 13 ambient field NPCs (act2/3 flavor batch with
-    // line_first/line_repeat) exist only in field-npcs.json — that file has no
-    // runtime consumer in src (wiki builder only), they are not givers, speakers,
-    // or placed on any map. Pinned exactly; wiring them into ambient spawns is E6.
-    const KNOWN_ROLELESS = [
-      'field-bog-scavenger',
-      'field-cliff-falconer',
-      'field-dike-surveyor',
-      'field-escaped-oarsman',
-      'field-fen-hermit',
-      'field-leech-apothecary',
-      'field-lighthouse-keeper',
-      'field-marsh-flagellant',
-      'field-net-mender',
-      'field-peat-cutter',
-      'field-relic-smuggler',
-      'field-salt-raker',
-      'field-wreck-diver',
-    ];
-    expect([...roleless].sort()).toEqual(KNOWN_ROLELESS);
+    // E6 fixed: the 13 ambient field NPCs (act2/3/4 flavor batch) are placed as
+    // town NPCs with their line_first text in the act world maps, so they now
+    // render/interact in the game and no registered NPC is role-less.
+    expect(roleless).toEqual([]);
   });
 
   it('shop service: enter rolls a priced shelf, buy charges priceOf, sell pays sellPrice', () => {
