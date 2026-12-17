@@ -30133,6 +30133,12 @@
       "note": "Q142.5: build identity visible in Stats (class skill ranks Blade/Guard/Sorcery + skill tree button)"
     },
     {
+      "path": "docs/screenshots/q143-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q118.8 create pass, reused for Q143.1) on clean build, 2026-12-17",
+      "note": "Q143.1: difficulty choice with explanation before start; higher tiers also change resists/immunity/drops in sim calibrations"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
