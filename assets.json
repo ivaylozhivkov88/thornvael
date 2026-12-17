@@ -29843,6 +29843,18 @@
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q44) on clean build, 2026-12-17",
       "note": "Q44 screenshot: 02-ford-dark-after-dialogue"
+    },
+    {
+      "path": "docs/screenshots/q73/01-baseline-expanded-tracker.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q73) on clean build, 2026-12-17",
+      "note": "Q73 screenshot: 01-baseline-expanded-tracker (pre-fix tracker state)"
+    },
+    {
+      "path": "docs/screenshots/q73/02-journal-opens-on-button.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q73) on clean build, 2026-12-17",
+      "note": "Q73 screenshot: 02-journal-opens-on-button"
     }
   ],
   "townart/portrait-necromancer.png": {
