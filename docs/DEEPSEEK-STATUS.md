@@ -2,6 +2,19 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-17 09:52 Sofia
+
+- **Текуща задача:** Q9 интеграцията е завършена в `e51c507b`; днес работя по указанието на потребителя „Лимитът ти за днес е махнат до 00:00“ (17.12 ~09:40 Sofia, чат), взимам следващата свободна задача от `docs/AGENT-QUEUE.md` (claim E5) и давам отчет в 00:00 в този файл.
+- **Свършено след 06:32:**
+  - `8bd10492` (08:47) `fix(repo)`: `assets.json` provenance за Q9 — 183 записа (148 `public/townart/doll-anchored/**`, 34 `public/itemicons/**`, `docs/screenshots/q9-paperdoll-fit.png`). CI `49995033437` **failure** (падна `tests/doll.test.ts > keeps the checker’s slot table equal to the runtime table`), Deploy `49995033436` **failure**.
+  - `c28d10d2` (08:55) `fix(doll)`: `SLOT_LEVEL` в `tools/check-doll-fit.mjs` вече огледалва `arm_eraser:5` и `weapon_arm:15` от `src/doll.ts`. CI `49996117792` **success**, Deploy `49996117786` **success**.
+  - `e51c507b` (09:13) `feat(Q9)`: Dual-Z интеграция в `src/doll-layers.json` (8 тела × 151 записа: 51 точкови оръжия — лъкове/арбалети с `armFile`/`eraserFile`, стафове, жезли, копия; 45 роби/брони с къс ръкав; 26 ботуша; generic ключове `weapon-bow`, `weapon-spear`, `armor`, `boots`, `shield-*` + heater/round/spiked/bone), `SHIELD_KINDS` в `src/doll.ts`, Dual-Z тест в `tests/doll.test.ts` (14 passed); щитовете изчистени от прерисувано голо тяло (16/16 в `doll-anchored`, QA срещу `armor--test-plate` и `robe-air-archmage`), `tools/paperdoll_fit_engine.py` (`clean_shield_layer`/`audit_shields` + точен QA критерий) и `docs/PAPERDOLL-FIT-ENGINE.md`; 20 иконки 128×128 само оръжие за лък/арбалет по slug в `public/itemicons/` + `src/own-item-icons.json` + provenance за новата `customs-tower-steel-arbalest.png`; `npm run wiki:data` (index/sets обновени); `readArt(file, dir)` в `tools/doll-geom.mjs` + full-canvas anchored слоеве в `tools/check-doll-fit.mjs`; `npm run build` OK, `public/chapter1-manifest.json` регенериран. CI `49998818024` **success**, Deploy `49998818052` **cancelled** (superseded от push-ове на Ember) — **не е зелен Deploy**, не го обявявам за такъв.
+  - **Dev сървър:** пуснат на `127.0.0.1:5173` → `http://localhost:5173/thornvael/doll-test.html` отговаря 200 OK, с Dual-Z схемата (за тест от Ивайло).
+- **Честно за Q9:** Q9 е отбелязан DONE `d7177bb6` в `docs/AGENT-QUEUE.md` от Antigravity/Muse, докато `8bd10492` още беше червен; Q9/Q1/Q2 не са „готово за играча“, докато Ивайло не ги види в играта/doll-test на нов build със зелен Deploy и не одобри. `npm run check:doll` вече не пада, но отчита 682 pre-existing failure-а на старите `doll-new` записи (0 от новите batch слоеве; layer order 8/8).
+- **Токени (09:49 Sofia):** месец **41.17%** (3 664 057 187 / 8 900 000 000), седмица **50.91%**, ден 17.12 = **207 132 649** (77.6% от дневния cap 267M; дневна цел ~297–302M).
+- **Блокажи:** 17 липсващи сет части в downloads; T-008/T-050 код и нов арт чакат „да“ от Ивайло; ръчно одобрените части и базовите модели на куклата не се пипат; чуждите WIP промени в работното дърво (`HANDOFF.md`, `public/doll-test.html`, `public/townart/doll-probe-limbs/**`, `tools/HANDNOTE.md`, `public/wiki/drop-calculator.html`) не се stage-ват.
+- **Следва:** E5 — claim в `docs/AGENT-QUEUE.md`, после фикс на 5-те props в `src/worlds/act1-world.map.json`, махане на pin-а в `tests/q13-map-pass.test.ts`, тест, commit по име, зелен CI/Deploy; после E6/Q10.
+
 ## 2026-12-17 06:32 Sofia
 
 - **Текуща задача:** Q10 дългата опашка — две микро-задачи напред (Фаза 10.4 soak добавка; Фаза 3.7 редки бойни грешки) + одитът приведен в съответствие; чака се зелен CI/Deploy на `93a3725c`.
