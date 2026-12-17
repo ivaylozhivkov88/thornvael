@@ -29663,6 +29663,12 @@
       "license": "own",
       "source": "tools/gen-wiki-art.py",
       "note": "Glossary lexicon plate for glossary-boss-mod-blessed-aura"
+    },
+    {
+      "path": "docs/screenshots/q28/01-menu-live.png",
+      "license": "own",
+      "source": "Playwright live check (Q28) on clean build, 2026-12-17",
+      "note": "Q28 screen: main menu live"
     }
   ],
   "townart/portrait-necromancer.png": {
