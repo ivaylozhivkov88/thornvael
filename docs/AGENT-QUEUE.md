@@ -27,7 +27,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 |---|---|---|---|---|
 | Q10 | Дълга опашка: фазите от DEEPSEEK-LONG-QUEUE.md по ред (playtest → диалози/куестове → бой/баланс → предмети/кукла → карти/навигация…) | DeepSeek | IN PROGRESS DeepSeek 2026-12-17 00:10 Sofia | docs/DEEPSEEK-LONG-QUEUE.md; claim по една точка |
 | E6 | 13 ambient field NPC-а нямат runtime път в играта (field-peat-cutter, field-fen-hermit, field-leech-apothecary, field-dike-surveyor, field-bog-scavenger, field-marsh-flagellant — act2; field-wreck-diver, field-salt-raker, field-escaped-oarsman, field-cliff-falconer, field-net-mender, field-lighthouse-keeper — act3; field-relic-smuggler — act4) — свържи ги с ambient spawns/разположение на карти или ги премахни изрично като wiki-only данни | DeepSeek | TODO | Източник Q17 (Ember, 2026-12-17): `field-npcs.json` няма нито един src consumer (само wiki builder); 33 от 46-те field NPC-а работят в играта, защото са авторени отделно в map towns/dialogues/quests; тези 13 са само flavor редове. Pin-нати точно в `tests/q17-town-pass.test.ts`. |
-| Q24 | Gambling и злато като sink без положителна очаквана стойност | свободен (DeepSeek/Ember) | TODO | Одобрено от Ивайло 2026-12-17. Очаквано 3–6 ч / 250k–500k токена. Детайли в секция Q21–Q26 по-долу. |
+| Q24 | Gambling и злато като sink без положителна очаквана стойност | Ember | IN PROGRESS Ember 2026-12-17 10:01 Sofia | Одобрено от Ивайло 2026-12-17. Очаквано 3–6 ч / 250k–500k токена. Детайли в секция Q21–Q26 по-долу. |
 | Q25 | Champion модификатори с една ясна заплаха и четим отговор | свободен (DeepSeek/Ember) | TODO | Одобрено от Ивайло 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q21–Q26 по-долу. |
 | Q26 | Всяка формула се тества срещу конкуренцията | свободен (DeepSeek/Ember) | TODO | Одобрено от Ивайло 2026-12-17. Очаквано 4–8 ч / 300k–600k токена. Детайли в секция Q21–Q26 по-долу. |
 | Q27 | Визуална проверка в играта за всеки екран и всеки арт | свободен (DeepSeek/Ember/Antigravity) | TODO | Максимална готовност 2026-12-17. Очаквано 6–12 ч / 500k–1M токена. Детайли в секция Q27–Q39 по-долу. |
@@ -228,7 +228,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 
 | № | Задача | Агент | Статус | Очаквано време | Ориентировъчен разход токени | Реално време | Реален разход токени | Източник / бележки |
 |---|---|---|---|---|---|---|---|---|
-| Q24 | Gambling и злато като sink без положителна очаквана стойност | свободен (DeepSeek/Ember) | TODO | 3–6 ч | 250k–500k | — | — | Одобрено 2026-12-17 |
+| Q24 | Gambling и злато като sink без положителна очаквана стойност | Ember | IN PROGRESS Ember 2026-12-17 10:01 Sofia | 3–6 ч | 250k–500k | — | — | Одобрено 2026-12-17; claim 10:01 Sofia |
 | Q25 | Champion модификатори с една ясна заплаха и четим отговор | свободен (DeepSeek/Ember) | TODO | 4–8 ч | 300k–600k | — | — | Одобрено 2026-12-17 |
 | Q26 | Всяка формула се тества срещу конкуренцията | свободен (DeepSeek/Ember) | TODO | 4–8 ч | 300k–600k | — | — | Одобрено 2026-12-17 |
 
