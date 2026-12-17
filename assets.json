@@ -30097,6 +30097,12 @@
       "note": "Q132.1: town scene entered from Start with HUD intact; progress persists across reloads in town"
     },
     {
+      "path": "docs/screenshots/q133-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q133.1) on clean build, 2026-12-17",
+      "note": "Q133.1: quest journal shows Act II main directive (Slay the stone-skinned Cinderling) IN PROGRESS with Navigate"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
