@@ -30037,6 +30037,12 @@
       "note": "Q121.1: Create-your-hero screen has Class/Sex/Difficulty only - no hardcore/solo mode toggle or explanation"
     },
     {
+      "path": "docs/screenshots/q123-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q123.1) on clean build, 2026-12-17",
+      "note": "Q123.1: update banner (New version - reload) still visible after 3 reload clicks in preview; page itself loads"
+    },
+    {
       "path": "docs/screenshots/q98-game-inventory.png",
       "license": "own",
       "source": "Playwright screenshot of live inventory (Q98) on clean build, 2026-12-17",
