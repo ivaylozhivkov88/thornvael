@@ -30193,6 +30193,18 @@
       "note": "CB3: codex sheet fits 844x390 landscape phone (rect 25..819 of 844, scrollWidth == clientWidth)"
     },
     {
+      "path": "docs/screenshots/cb5-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5) on production, 2026-12-17",
+      "note": "CB5 phase A: production menu SW-controlled on main-CUisJxfD.js before 38c91f86 deploy; no update banner (same version)"
+    },
+    {
+      "path": "docs/screenshots/cb5-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB5) on clean build, 2026-12-17",
+      "note": "CB5: SW offline fallback live - fresh navigation with offline emulation loads game shell from precache"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
