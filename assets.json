@@ -30043,6 +30043,42 @@
       "note": "Q123.1: update banner (New version - reload) still visible after 3 reload clicks in preview; page itself loads"
     },
     {
+      "path": "docs/screenshots/q129-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q129.1) on clean build, 2026-12-17",
+      "note": "Q129.1: game opens to the create/menu screen without error (3/3 fresh navigations)"
+    },
+    {
+      "path": "docs/screenshots/q129-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q129.2) on clean build, 2026-12-17",
+      "note": "Q129.2: class choice Mage selected - description and attributes update live"
+    },
+    {
+      "path": "docs/screenshots/q129-3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q129.3) on clean build, 2026-12-17",
+      "note": "Q129.3: hero started (Warrior female in Stats); create screen has no name text field"
+    },
+    {
+      "path": "docs/screenshots/q129-4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q118.8 fresh profile, reused for Q129.4) on clean build, 2026-12-17",
+      "note": "Q129.4: with cleared storage the game shows Create-your-hero (no save to continue); with a save Start enters the game"
+    },
+    {
+      "path": "docs/screenshots/q129-5.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q129.5) on clean build, 2026-12-17",
+      "note": "Q129.5: Sound toggled off persists after reload (pause menu shows Sound: off); no language setting in menu"
+    },
+    {
+      "path": "docs/screenshots/q129-6.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (Q129.6) on clean build, 2026-12-17",
+      "note": "Q129.6: phone landscape create screen - Class/Sex/Difficulty/Start buttons accessible"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
