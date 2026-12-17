@@ -623,15 +623,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -667,26 +669,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/m",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -733,15 +739,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -766,26 +774,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -821,15 +833,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -964,15 +978,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -986,15 +1002,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -1030,15 +1048,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -1052,15 +1072,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -1107,15 +1129,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/m",
@@ -3772,15 +3796,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -3816,26 +3842,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/f",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -3882,15 +3912,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -3915,26 +3947,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -3970,15 +4006,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -4113,15 +4151,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -4135,15 +4175,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -4179,15 +4221,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -4201,15 +4245,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -4256,15 +4302,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/f",
@@ -6921,15 +6969,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -6965,26 +7015,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/m",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -7031,15 +7085,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -7064,26 +7120,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -7119,15 +7179,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -7262,15 +7324,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -7284,15 +7348,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -7328,15 +7394,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -7350,15 +7418,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -7405,15 +7475,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/m",
@@ -10070,15 +10142,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -10114,26 +10188,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/f",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -10180,15 +10258,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -10213,26 +10293,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -10268,15 +10352,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -10411,15 +10497,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -10433,15 +10521,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -10477,15 +10567,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -10499,15 +10591,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -10554,15 +10648,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/f",
@@ -13219,15 +13315,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -13263,26 +13361,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/m",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -13329,15 +13431,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -13362,26 +13466,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -13417,15 +13525,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -13560,15 +13670,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -13582,15 +13694,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -13626,15 +13740,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -13648,15 +13764,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -13703,15 +13821,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/m",
@@ -16357,15 +16477,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -16401,26 +16523,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/f",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -16467,15 +16593,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -16500,26 +16628,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -16555,15 +16687,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -16698,15 +16832,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -16720,15 +16856,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -16764,15 +16902,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -16786,15 +16926,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -16841,15 +16983,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/f",
@@ -19495,15 +19639,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -19539,26 +19685,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/m",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -19605,15 +19755,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -19638,26 +19790,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -19693,15 +19849,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -19836,15 +19994,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/m",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -19858,15 +20018,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -19902,15 +20064,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -19924,15 +20088,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/m",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -19979,15 +20145,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/m",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/m",
@@ -22644,15 +22812,17 @@
    "dir": "doll-new"
   },
   "weapon:Ash-Draft Greatbow": {
-   "file": "weapon--ash-draft-greatbow.png",
-   "x": 30.13,
-   "y": 32,
-   "w": 8.73,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-ash-draft-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ash-draft-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Basalt-Splitter Maul": {
    "file": "weapon--basalt-splitter-maul.png",
@@ -22688,26 +22858,30 @@
    "dir": "doll-new"
   },
   "weapon:Bracken Wind-Reader": {
-   "file": "weapon--bracken-wind-reader.png",
-   "x": 27.72,
-   "y": 49.5,
-   "w": 7.78,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "weapon:Caldera Glass Greatbow": {
-   "file": "weapon--caldera-glass-greatbow.png",
-   "x": 28.53,
-   "y": 32,
-   "w": 11.94,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-bracken-wind-reader--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-bracken-wind-reader--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon:Caldera Glass Greatbow": {
+   "dir": "doll-anchored/f",
+   "file": "bow-caldera-glass-greatbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50,
+   "armFile": "bow-caldera-glass-greatbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Caldera Trench-Flamberge": {
    "file": "weapon--caldera-trench-flamberge.png",
@@ -22754,15 +22928,17 @@
    "dir": "doll-new"
   },
   "weapon:Ember-Glass Windpiercer": {
-   "file": "weapon--ember-glass-windpiercer.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-ember-glass-windpiercer--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-ember-glass-windpiercer--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Expelled Fellow's Staff": {
    "file": "weapon--expelled-fellows-staff.png",
@@ -22787,26 +22963,30 @@
    "dir": "doll-new"
   },
   "weapon:Fen-Poacher's Yew": {
-   "file": "weapon--fen-poachers-yew.png",
-   "x": 28.77,
-   "y": 49.5,
-   "w": 6.73,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-fen-poachers-yew--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-fen-poachers-yew--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gale-Rigging Composite": {
-   "file": "weapon--gale-rigging-composite.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-gale-rigging-composite--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-gale-rigging-composite--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Gallows-Root Crozier": {
    "file": "weapon--gallows-root-crozier.png",
@@ -22842,15 +23022,17 @@
    "dir": "doll-new"
   },
   "weapon:Harborwall Winch-Arbalest": {
-   "file": "weapon--harborwall-winch-arbalest.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 19.53,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
    "file": "weapon--healer-seras-amputation-saw.png",
@@ -22985,15 +23167,17 @@
    "dir": "doll-new"
   },
   "weapon:Salt-Mirage Longbow": {
-   "file": "weapon--salt-mirage-longbow.png",
-   "x": 30.27,
-   "y": 32,
-   "w": 8.45,
-   "h": 36,
+   "dir": "doll-anchored/f",
+   "file": "bow-salt-mirage-longbow--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
    "file": "weapon--salt-oath-yew-rod.png",
@@ -23007,15 +23191,17 @@
    "dir": "doll-new"
   },
   "weapon:Sedge-Bank Recurve": {
-   "file": "weapon--sedge-bank-recurve.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-sedge-bank-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-sedge-bank-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Silt-Picker's Willow": {
    "file": "weapon--silt-pickers-willow.png",
@@ -23051,15 +23237,17 @@
    "dir": "doll-new"
   },
   "weapon:Tax-Collector's Recurve": {
-   "file": "weapon--tax-collectors-recurve.png",
-   "x": 26.99,
-   "y": 49.5,
-   "w": 8.51,
-   "h": 28,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-tax-collectors-recurve--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-tax-collectors-recurve--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Thornwick Mint Focus": {
    "file": "weapon--thornwick-mint-focus.png",
@@ -23073,15 +23261,17 @@
    "dir": "doll-new"
   },
   "weapon:Toll-Tower Prod": {
-   "file": "weapon--toll-tower-prod.png",
-   "x": 28.43,
-   "y": 27,
-   "w": 12.14,
-   "h": 46,
+   "dir": "doll-anchored/f",
+   "file": "crossbow-toll-tower-prod--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
    "file": "weapon--tollkeepers-receipt.png",
@@ -23128,15 +23318,17 @@
    "dir": "doll-new"
   },
   "weapon:Willow-Creek String": {
-   "file": "weapon--willow-creek-string.png",
-   "x": 5.5,
-   "y": 49.5,
-   "w": 30,
-   "h": 22.39,
-   "rot": 180,
+   "dir": "doll-anchored/f",
+   "file": "bow-willow-creek-string--front.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
    "ox": 50,
    "oy": 50,
-   "dir": "doll-new"
+   "armFile": "bow-willow-creek-string--arm.png",
+   "eraserFile": "_left_arm_eraser.png"
   },
   "armor": {
    "dir": "doll-anchored/f",

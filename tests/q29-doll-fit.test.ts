@@ -144,7 +144,7 @@ describe('Q29 Dual-Z doll fit guard', () => {
       if (mag > 0) bad.push(`${rel} magenta px=${mag}`);
     }
     expect(bad).toEqual([]);
-  });
+  }, 30000);
 
   it('regression: f bone-necro bow and f crossbow arms are full organic arms (no rectangular cut near bicep/wrist)', () => {
     // Previously the female bone bow arm was a 24px straight horizontal cut at y=315 and the

@@ -29909,6 +29909,468 @@
       "license": "own",
       "source": "Playwright screenshot 390x844 (Q147) live UI, 2026-12-17",
       "note": "Q147 transparent automap mobile"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-fen-poachers-yew--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Fen-Poacher's Yew"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-fen-poachers-yew--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Fen-Poacher's Yew"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-fen-poachers-yew.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Fen-Poacher's Yew"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-fen-poachers-yew--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Fen-Poacher's Yew"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-fen-poachers-yew--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Fen-Poacher's Yew"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-fen-poachers-yew.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Fen-Poacher's Yew"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-bracken-wind-reader--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Bracken Wind-Reader"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-bracken-wind-reader--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Bracken Wind-Reader"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-bracken-wind-reader.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Bracken Wind-Reader"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-bracken-wind-reader--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Bracken Wind-Reader"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-bracken-wind-reader--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Bracken Wind-Reader"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-bracken-wind-reader.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Bracken Wind-Reader"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-tax-collectors-recurve--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Tax-Collector's Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-tax-collectors-recurve--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Tax-Collector's Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-tax-collectors-recurve.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Tax-Collector's Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-tax-collectors-recurve--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Tax-Collector's Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-tax-collectors-recurve--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Tax-Collector's Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-tax-collectors-recurve.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Tax-Collector's Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-gale-rigging-composite--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Gale-Rigging Composite"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-gale-rigging-composite--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Gale-Rigging Composite"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-gale-rigging-composite.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Gale-Rigging Composite"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-gale-rigging-composite--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Gale-Rigging Composite"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-gale-rigging-composite--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Gale-Rigging Composite"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-gale-rigging-composite.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Gale-Rigging Composite"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-willow-creek-string--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Willow-Creek String"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-willow-creek-string--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Willow-Creek String"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-willow-creek-string.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Willow-Creek String"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-willow-creek-string--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Willow-Creek String"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-willow-creek-string--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Willow-Creek String"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-willow-creek-string.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Willow-Creek String"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-sedge-bank-recurve--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Sedge-Bank Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-sedge-bank-recurve--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Sedge-Bank Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-sedge-bank-recurve.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Sedge-Bank Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-sedge-bank-recurve--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Sedge-Bank Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-sedge-bank-recurve--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Sedge-Bank Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-sedge-bank-recurve.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Sedge-Bank Recurve"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-ember-glass-windpiercer--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ember-Glass Windpiercer"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-ember-glass-windpiercer--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ember-Glass Windpiercer"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-ember-glass-windpiercer.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ember-Glass Windpiercer"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-ember-glass-windpiercer--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ember-Glass Windpiercer"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-ember-glass-windpiercer--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ember-Glass Windpiercer"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-ember-glass-windpiercer.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ember-Glass Windpiercer"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-ash-draft-greatbow--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ash-Draft Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-ash-draft-greatbow--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ash-Draft Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-ash-draft-greatbow.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ash-Draft Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-ash-draft-greatbow--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ash-Draft Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-ash-draft-greatbow--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ash-Draft Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-ash-draft-greatbow.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Ash-Draft Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-caldera-glass-greatbow--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Caldera Glass Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-caldera-glass-greatbow--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Caldera Glass Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-caldera-glass-greatbow.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Caldera Glass Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-caldera-glass-greatbow--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Caldera Glass Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-caldera-glass-greatbow--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Caldera Glass Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-caldera-glass-greatbow.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Caldera Glass Greatbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-salt-mirage-longbow--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Salt-Mirage Longbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-salt-mirage-longbow--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Salt-Mirage Longbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/bow-salt-mirage-longbow.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Salt-Mirage Longbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-salt-mirage-longbow--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Salt-Mirage Longbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-salt-mirage-longbow--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Salt-Mirage Longbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/bow-salt-mirage-longbow.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z bow layer (project art): Salt-Mirage Longbow"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-toll-tower-prod--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Toll-Tower Prod"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-toll-tower-prod--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Toll-Tower Prod"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-toll-tower-prod.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Toll-Tower Prod"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-toll-tower-prod--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Toll-Tower Prod"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-toll-tower-prod--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Toll-Tower Prod"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-toll-tower-prod.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Toll-Tower Prod"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-harborwall-winch-arbalest--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Harborwall Winch-Arbalest"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-harborwall-winch-arbalest--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Harborwall Winch-Arbalest"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/crossbow-harborwall-winch-arbalest.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Harborwall Winch-Arbalest"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-harborwall-winch-arbalest--arm.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Harborwall Winch-Arbalest"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-harborwall-winch-arbalest--front.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Harborwall Winch-Arbalest"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/crossbow-harborwall-winch-arbalest.png",
+      "license": "own",
+      "source": "tools/q29b_rebuild_bows.py (registered raw arm + hand from project art sheets; bow art from public/townart/doll-new, scaled/rotated onto the grip), 2026-12-17",
+      "note": "Q29b Dual-Z crossbow layer (project art): Harborwall Winch-Arbalest"
+    },
+    {
+      "path": "docs/screenshots/q29-bows-fixed.png",
+      "license": "own",
+      "source": "PIL composite of runtime buildDoll layers (cutout base + --arm + --front), Q29b verification 2026-12-17",
+      "note": "Q29b evidence: the 4 reported bare-body bow cases fixed (m/f, Windpiercer Greatbow + Bone-Necro bow)"
+    },
+    {
+      "path": "docs/screenshots/q29-bows-fixed-m.png",
+      "license": "own",
+      "source": "PIL composite of runtime buildDoll layers (cutout base + --arm + --front), Q29b verification 2026-12-17",
+      "note": "Q29b evidence: warrior-m bare Windpiercer Greatbow + Bone-Necro bow before/after"
+    },
+    {
+      "path": "docs/screenshots/q29-bows-fixed-f.png",
+      "license": "own",
+      "source": "PIL composite of runtime buildDoll layers (cutout base + --arm + --front), Q29b verification 2026-12-17",
+      "note": "Q29b evidence: warrior-f bare Bone-Necro bow + Windpiercer Greatbow before/after"
+    },
+    {
+      "path": "docs/screenshots/q29-bow-scale-fix.png",
+      "license": "own",
+      "source": "PIL composite of runtime buildDoll layers (cutout base + --arm + --front), Q29b verification 2026-12-17",
+      "note": "Q29b evidence: warrior-m bare Windpiercer Greatbow scale/arm before vs after (573px -> 405px)"
+    },
+    {
+      "path": "docs/screenshots/q29-crossbow-fix.png",
+      "license": "own",
+      "source": "PIL composite of runtime buildDoll layers (cutout base + --arm + --front), Q29b verification 2026-12-17",
+      "note": "Q29b evidence: m/f bare Heavy Arbalest before vs after (no shoulder patch, compact 235px)"
     }
   ],
   "townart/portrait-necromancer.png": {
