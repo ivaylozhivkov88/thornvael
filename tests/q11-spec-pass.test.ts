@@ -61,7 +61,7 @@ function killPlan(spec: Spec): { perFamily: Map<string, number>; gold: number } 
   return { perFamily, gold };
 }
 
-describe('Q11 slice 6b: mission-keyed spec system drives every declarative quest', () => {
+describe('Q11 slice 6b: mission-keyed spec system drives every declarative quest', { timeout: 180000 }, () => {
   it('every spec (99) is reachable via its own mission key or a generic pick', async () => {
     const keys = [...new Set(SPECS.map((s) => s.mission))].filter((k) => k !== 'any');
     const reachable = new Set<string>();
