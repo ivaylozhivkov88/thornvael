@@ -87,6 +87,13 @@ describe('Pillar 5: Mobile Touch Paperdoll Ergonomics & UI Viewport Containment'
             }
           }
         },
+        insertBefore: (child: any, ref: any) => {
+          if (child && typeof child === 'object') child.parentElement = el;
+          const idx = ref ? el.children.indexOf(ref) : -1;
+          if (idx >= 0) el.children.splice(idx, 0, child);
+          else el.children.push(child);
+          return child;
+        },
         replaceChildren: (...children: any[]) => {
           el.children = [];
           for (const c of children) {

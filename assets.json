@@ -30181,6 +30181,18 @@
       "note": "CB2: Peddler Merrin walk-order toast; panel DOM text read as Missions and tools / Mission: Blood at the Ford / Town: Thornwick Market"
     },
     {
+      "path": "docs/screenshots/cb3-1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB3) on clean build, 2026-12-17",
+      "note": "CB3: Hall of Relics codex sheet fits 390x844 phone portrait (sheet rect 8..383 of 390, no horizontal clipping)"
+    },
+    {
+      "path": "docs/screenshots/cb3-2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB3) on clean build, 2026-12-17",
+      "note": "CB3: codex sheet fits 844x390 landscape phone (rect 25..819 of 844, scrollWidth == clientWidth)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
