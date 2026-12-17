@@ -313,3 +313,14 @@
 - Town-генерираните куестове (13 типа) се покриват от `tests/town.test.ts` ("every quest type is paid") и Q4 икономическите guard-ове.
 - Bounty договорите (super-uniques) се покриват от `tests/veterancy-bounties-runewords.test.ts`.
 - Ръчният проход на всеки куест (приемане→цели→награда→save/load) остава за следващите Q11 срезове; този файл е checklist-ът.
+
+## Резултат от автоматизирания проход (срезове 1–6, 2026-12-17)
+
+Проходът е изпълнен на runtime ниво през истинските in-game пътища (не през памет):
+
+- **47 stepped куеста** (`tests/q11-adapter-pass.test.ts`, срез 6): приемане с разговор при giver-а точно както в `main.ts` (`SteppedQuestAdapter.talk`), всяка цел по ред през собствения ѝ тригер чрез adapter API (`onFoeKilled`/`resolvePendingCollects`/`onCollectItem`/`onEscortSafe`/`choose`), насоки на всяка стъпка (`takenQuests.task` + журнал), награди събрани през `onAdvance` и сверени с `state.totalGold`, пост-състояние (completed, giver без маркер, повторен разговор не предлага отново). Choice-куестовете са минати по двата клона. Отказ: няма decline/abandon API в runtime-а (talk = приемане); walk-away е проверен — разговор с непознат NPC не приема нищо и `!` маркерът остава. Провал: само escort-куестовете имат провал (fall-behind) — 4-те са минати през reset → re-arm при giver → завършване. Save/load по средата: `save()` → нов adapter със запазеното → довършване; златото и completedStepIds съвпадат с непрекъснатия run за всеки от 47-те.
+- **56 декларативни + всички 99 spec-а** (`tests/q11-spec-pass.test.ts`, срез 6b): през mission-keyed системата `startSideQuests`/`sqTrack`/`sqFinish` — всеки spec е достижим през собствения си mission ключ или generic pick; целите (kill_family/kill_any/hold_gold/win_mission) са подадени и spec-ът завършва само при победа, никога при загуба; бонусът е в Q4 тавана 250.
+- **46 campaign мисии**: smoke проход на всички 90 карти (срез 3) + campaign-act1..4 тестове (180 теста в батча със smoke/gate/adapter/runtime) — зареждане, chain-гейтове, act transitions, zone→node резолюция.
+- **Gap (a) затворен** (`734d3273`): 8-те sq-m* giver-а вече са записи в `npcs.json`.
+
+**Честно непроверено (НЕ е минато):** визуалният in-game проход през браузър — пикселите на маркерите (`!`/`?` са проверени като логика в adapter-а, не като рендер), journal панелът на екран и усещането от играта. В тази среда няма интерактивна браузър сесия за ръчен клик-проход; посоченото по-горе е покрито на кодово ниво през същите функции, които UI извиква. Куест не е отбелязан за визуално минат без доказателство.
