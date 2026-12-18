@@ -120,7 +120,7 @@ export function App({ updateReady, onApplyUpdate }: Props) {
             {progress.hasSave ? progress.heroLabel : 'No save detected · Full wiki shown'}
           </div>
           <div class="wiki-internal-status" role="note">
-            Internal wiki · Status: not ready
+            Internal wiki · Status: not ready. Thornvael is still in development.
           </div>
           <nav class="wiki-nav">
             {WIKI_SECTIONS.map((sec) => (
