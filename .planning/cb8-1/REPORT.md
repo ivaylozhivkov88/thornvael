@@ -1,6 +1,8 @@
 # CB8 — B Kokoro clips wired into the runtime (18.12.2026)
 
-Статус: **DONE (wildcard — виж честните остатъци долу)** — 1183-те B гласови
+Статус: **DONE** — commit `39996c31`, CI `50282491250` success + Deploy
+`50282491344` success на същия HEAD (потвърдени с gh); виж честните
+остатъци долу. 1183-те B гласови
 клипа вече са в runtime индекса и се пускат от съществуващите UI моменти
 (radio, quest talk, boss engage/phase/death, town bark fallback). Claim:
 CB8 `IN PROGRESS Ember 2026-12-18 12:47 Sofia` (ред в `docs/AGENT-QUEUE.md`,
