@@ -27,7 +27,13 @@ try {
         const r = el.getBoundingClientRect();
         return { x: r.x, y: r.y, width: r.width, height: r.height, inViewport: r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight };
       };
-      return { inventoryButton: bounds('#btn-inv'), sheet: bounds('[data-testid="hero-sheet"]'), packTitle: bounds('.hero-pack-panel h3') };
+      const buttons = [...document.querySelectorAll('.hud-btn')].flatMap(el => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden') return [];
+        return [{ id: el.id, width: r.width, height: r.height, inViewport: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }];
+      });
+      const title = document.querySelector('.hero-pack-panel h3');
+      return { inventoryButton: bounds('#btn-inv'), sheet: bounds('[data-testid="hero-sheet"]'), packTitle: bounds('.hero-pack-panel h3'), titleOverflow: title ? title.scrollWidth > title.clientWidth : null, smallButtons: buttons.filter(b => b.width < 44 || b.height < 44 || !b.inViewport) };
     });
     console.log(JSON.stringify({ width, height, ...layout }));
   }

@@ -330,3 +330,7 @@ Q10 фаза 5 т.6: виж docs/Q10-ZONE-RELOAD-REVIEW.md. Следва фаз�
 Q10: Codex поема фаза 6 т.1 в 2026-12-18 23:41 Sofia.
 
 Q10 фаза 6 т.1: виж docs/Q10-DEVICE-REVIEW.md. Следва т.2.
+
+Q10: Codex поема фаза 6 т.2 в 2026-12-18 23:43 Sofia.
+
+Q10 фаза 6 т.2: виж docs/Q10-HUD-SIZE-REVIEW.md. Следва т.3.
