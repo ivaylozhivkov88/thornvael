@@ -6,6 +6,7 @@ import {
   decide,
   emptyKeys,
   exitRearmStep,
+  exitRearmKeys,
   navFailure,
   nextSweepPoint,
   packCentroids,
@@ -57,6 +58,7 @@ describe("zone resolution", () => {
     const step = exitRearmStep(world, origin, { armed: false, origin });
     expect(step).not.toBeNull();
     expect(Math.hypot(step!.x - origin.x, step!.y - origin.y)).toBeCloseTo(6);
+    expect(exitRearmKeys(origin, step).right).toBe(true);
     expect(exitRearmStep(world, origin, { armed: true, origin })).toBeNull();
     expect(exitRearmStep(world, { x: 80, y: 20 }, { armed: false, origin })).toBeNull();
   });

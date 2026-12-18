@@ -69,6 +69,10 @@ export declare function exitRearmStep(
   hero: { x: number; y: number } | null,
   state?: { armed: boolean; origin: { x: number; y: number } | null } | null,
 ): { x: number; y: number } | null;
+export declare function exitRearmKeys(
+  hero: { x: number; y: number } | null,
+  step: { x: number; y: number } | null,
+): BotKeys;
 
 export declare function zoneRoute(
   zones: Zone[] | Map<string, Zone>,

@@ -27,6 +27,7 @@ import {
   closeTownPanel,
   decide,
   exitRearmStep,
+  exitRearmKeys,
   navFailure,
   nextSweepPoint,
   nextZoneTarget,
@@ -2943,13 +2944,8 @@ async function main() {
     if (rearm && !(snapshot.enemies ?? []).some((foe) => foe.dist <= 10)) {
       // Leaving a landing tile enables exits again. A short in-zone move
       // avoids asking the pathfinder to cross the entire world from the door.
-      await setKeys({});
-      const key = `rearm:${rearm.x.toFixed(1)},${rearm.y.toFixed(1)}`;
-      if (key !== lastMoveKey || now - lastMoveAt > 2500) {
-        lastMoveKey = key;
-        lastMoveAt = now;
-        await moveTo(page, rearm.x, rearm.y);
-      }
+      lastMoveKey = '';
+      await setKeys(exitRearmKeys(hero, rearm));
       await sleep(250);
       continue;
     }
