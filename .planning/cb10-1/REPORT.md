@@ -1,6 +1,7 @@
 # CB10 — Остатъчен playtest пас (CB9 остатъци, 18.12.2026)
 
-Статус: **DONE/BLOCKED сплит** — преверификациите са направени живо на
+Статус: **DONE/BLOCKED сплит** — commit `d9ba565a`, CI `50320477898`
+success + Deploy `50320477815` success; преверификациите са направени живо на
 свеж build (`main-DbihmHbd`); shop player-path и dungeon node са честно
 BLOCKED под автоматизация (причини долу). Claim: CB10 `IN PROGRESS Ember
 2026-12-18 16:38 Sofia` (в същия docs commit като Codex-upload записа).
