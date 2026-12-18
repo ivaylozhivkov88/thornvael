@@ -1,5 +1,5 @@
 import { Container, Graphics, Particle, ParticleContainer, Rectangle, Texture } from 'pixi.js';
-import { AdvancedBloomFilter } from 'pixi-filters';
+import type { AdvancedBloomFilter } from 'pixi-filters';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
 import { FP } from './sim/sim';
@@ -245,6 +245,7 @@ export class VfxSystem {
   private cameraRumble = 0;
   private quality = 2; // 0 Low, 1 Medium, 2 High
   private bloom: AdvancedBloomFilter | null = null; // PX1: air-layer bloom, quality-gated
+  private bloomLoading = false;
 
   // Previous projectile alive state to detect projectile hit transitions
   private prevProjAlive = new Uint8Array(256);
@@ -549,12 +550,26 @@ export class VfxSystem {
    * strength/threshold change per tier so no shader recompiles on switches.
    */
   private applyBloomForQuality(): void {
-    if (this.quality === 0) {
+    // pixi-filters is imported lazily: its top level touches `document`, which
+    // breaks the node-side unit tests that import this module without a DOM.
+    if (this.quality === 0 || typeof document === 'undefined') {
       this.airLayer.filters = null;
       return;
     }
     if (!this.bloom) {
-      this.bloom = new AdvancedBloomFilter({ threshold: 0.45, bloomScale: 1.1, brightness: 1, quality: 3 });
+      if (!this.bloomLoading) {
+        this.bloomLoading = true;
+        void import('pixi-filters')
+          .then(({ AdvancedBloomFilter }) => {
+            this.bloom = new AdvancedBloomFilter({ threshold: 0.45, bloomScale: 1.1, brightness: 1, quality: 3 });
+            this.bloomLoading = false;
+            this.applyBloomForQuality();
+          })
+          .catch(() => {
+            this.bloomLoading = false;
+          });
+      }
+      return;
     }
     if (this.quality === 1) {
       this.bloom.threshold = 0.55;
