@@ -260,3 +260,8 @@ Q10 фаза 3 т.3: 16/16 теста успешни след корекция �
 - Проверка преди push: typecheck чист; `playtest-flow` + q10 тестове 55/55 + balance-bands 2/2 + skill-metadata 1/1; check:repo passed (8524). **Пропуснат беше пълният пакет** — CI на `756bb9a0` падна: `offline` (manifest размер 180882≠181397), `q12-runtime-pass` и `town-dialogue-nodes` (337≠339). Причина: двата dialogue комита добавят точно 2 Fenwick node-а (`dlg-fenwick-ford-retort`, `dlg-fenwick-ford-terms`) и +515 байта на `npc-dialogues.json`, а pin-овете не бяха обновени. CI `50329454877` failure, Deploy `50329454935` failure на същия HEAD.
 - Ember поправка `34bcda84`: pin-ове 337→339 в двата теста + `npm run manifest` регенериране (само `npc-dialogues.json` размер и общия total +515). Локално: трите теста 21/21, typecheck, check:repo. Push след края на Deploy-а: CI `50330983907` **success**, Deploy `50330983660` **success**. Main е зелен отново.
 - Файловете на стека: `docs/Q10-ACT1-WARRIOR-PLAYTEST.md`, `docs/Q10-DIALOGUE-REVIEW.md`, `docs/Q10-NPC-LOCATIONS.md`, `docs/Q10-QUEST-IDENTITY.md`, `docs/Q10-CAMPAIGN-TRANSITIONS.md`, `docs/Q10-DIFFICULTY-CYCLES.md`, `docs/Q10-SKILL-METADATA.md`, `public/data/content/npc-dialogues.json`, `tools/playtest-*`, `tests/playtest-flow.test.ts`, `tests/q10-*.test.ts` (7 нови файла). Локалната линия `51de1b27` продължава да стои локална.
+## Q10 / фаза 1, т.1 — IN PROGRESS
+
+Codex поема проверката на Акт I. Използва се отделен локален отчет.
+
+Q10 фаза 3 т.4: поправен е автоматичният Hell имунитет на босове според T-036. 30/30 теста успешни. Доклад docs/Q10-CHAMPION-IMMUNITY.md.

@@ -809,11 +809,11 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
   } else {
     const isFoe = sim.team[t] !== 0;
     const tgtRank = getMonsterRank(sim, t);
-    const isChampionOrBoss = tgtRank === 'champion' || tgtRank === 'boss' || tgtRank === 'superUnique';
+    const isChampion = tgtRank === 'champion';
     const auraResDelta = getSalvationResistBonus(sim, t) + (isUnitUnderConviction(sim, t) ? -30 : 0);
     const baseRes = d.res[elem - 1] + cb.mod[mo + M.Res + elem - 1] + auraResDelta;
     const diff = sim.hero?.diff ?? (sim as unknown as { difficultyMode?: string | number }).difficultyMode;
-    const res = calculateCalibratedResist(baseRes, elem, t, isFoe, isChampionOrBoss, diff);
+    const res = calculateCalibratedResist(baseRes, elem, t, isFoe, isChampion, diff);
     // Reference order and caps: players top out at 75% (+maxRes up to 95%) resist, foes at 95%; 100 is true immunity; below -100 is clamped.
     const capRes = sim.team[t] === 0 ? Math.min(95, 75 + (tgtHeroDeriv?.maxRes[elem - 1] ?? 0)) : 95;
     dmg = res >= 100 ? 0 : Math.max(0, mitigateDamage(dmg, { resist: Math.min(capRes, res) }));

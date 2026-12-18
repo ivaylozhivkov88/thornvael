@@ -17,7 +17,7 @@ function openField(w = 16, h = 16): GameMap {
   };
 }
 
-describe('T-036 piece 6: Hell elemental immunity only for champions and bosses', () => {
+describe('T-036 piece 6: Hell elemental immunity only for champions', () => {
   it('gives Hell champions their aligned immunity, but not elites or normal tier-3 foes', () => {
     const sim = new Sim(openField(), 77, [0, 1, 2, 3], {
       kinds: [Kind.Golem, Kind.Golem, Kind.Golem, Kind.Golem],
@@ -43,5 +43,17 @@ describe('T-036 piece 6: Hell elemental immunity only for champions and bosses',
     const normalBefore = sim.cb.hp[3];
     strike(sim, 3, 80, 80, Elem.Earth, 99, 0);
     expect(sim.cb.hp[3]).toBeLessThan(normalBefore);
+  });
+
+  it('does not grant the aligned immunity to bosses', () => {
+    const sim = new Sim(openField(), 78, [0, 1], {
+      kinds: [Kind.Hero, Kind.Golem], bossMods: [[], ['boss']], hpMul: 10, combat: true,
+    });
+    createHero(sim, 0, Cls.Warrior, false, 3);
+    sim.place(0, 5, 5);
+    sim.place(1, 6, 5);
+    const before = sim.cb.hp[1];
+    strike(sim, 1, 80, 80, Elem.Water, 99, 0);
+    expect(sim.cb.hp[1]).toBeLessThan(before);
   });
 });
