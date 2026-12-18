@@ -25,10 +25,10 @@
 | Музика — липсващи теми | **12** | НЕ — музика | 12 от 16 боса нямат собствена тема (ползват `music_battle_elite`); 44 музикални файла в repo, 42 в каталога (+2 готови невключени) |
 | Звуци (SFX) — липсващи за генериране | **~52+** | НЕ — роари/чудовищни гласове/SFX | 12 бос роара (само 4 имат), ~40 видови/семейни чудовищни гласа, варианти за оръжия; 17 готови звука стоят невключени |
 | VFX | **~32** | НЕ — VFX | 18 bespoke spell VFX + 16 static VFX срещу 50 умения; останалите ползват school projectile/impact |
-| **Говорни клипове — липсващи (Kokoro)** | **1655** | **ДА — TTS говор** | 472 задължителни (runtime вече ги търси: map NPC 13, mcs intro 72, mc intro 36, mt briefing 8, boss baron-vane 6, npc-dialogues 337) + 1183 говорни линии без wiring (quest 259, boss phase 140, tutorial 34, NPC reactions 106, town barks 200, radio 444). Пълен списък: §8 и [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md). |
+| **Говорни клипове — липсващи (Kokoro)** | **0** | **ДА — TTS говор** | Всички 1655 са генерирани; B 1183 са свързани в runtime от CB8 (quest 259, boss phase/death/taunt 140, radio 444 — доказани живо; tutorial 34 индексирани без UI playback момент; reactions 106 + town barks 200 навързани като fallback bark, живо недостигнати заради greeting приоритет). Пълен списък: §8 и [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md). |
 
 **Общо липсващи неща за генериране: ~127 арт/иконни единици за генериране (58 non-gear + 32 rings/amulets + 8 unique без dedicated PNG + 29 set/unique части; има припокривания между списъците) + 60 gear missing-model без икона за генериране (чакат модел) + 12 музикални теми + ~52+ звука + ~32 VFX.)**
-**Kokoro (TTS) — говорни клипове: 1655 липсващи (472 задължителни + 1183 за wiring); съществуващи: 2248 `.m4a` клипа (1640 root + 608 hero), от които hero 608/608 пълни, 376 root сираци, 27 остарели `mc_*` в индекса; 0 генерирани от този одит.**
+**Kokoro (TTS) — говорни клипове: 0 липсващи (1655 генерирани; B свързан от CB8, виж §8.3); съществуващи: 3902 `.m4a` клипа (3294 root + 608 hero), всички валидирани AAC 24kHz mono от CB8 (ffprobe, 0 невалидни); runtime индексът реферира 2891 root клипа.**
 
 ---
 
@@ -237,13 +237,13 @@
 
 ### 4.1 Какво има
 
-264 root `.m4a` в `public/audio/` (82 `sfx_*`, 31 spell cast/impact, 18 amb, 22 стъпки, 10+ удара/замаха, 18 UI/town, 12+ чудовища/босове) + 2249 гласови клипа. Ядрени SFX (76), 32 spell cast, музика и гласове: **0 липсващи файла** (`docs/AUDIO-AUDIT.md`). Всички са preload-нати през `src/audio.ts`/`src/audio-catalog.ts`.
+264 root `.m4a` в `public/audio/` (82 `sfx_*`, 31 spell cast/impact, 18 amb, 22 стъпки, 10+ удара/замаха, 18 UI/town, 12+ чудовища/босове) + 3902 гласови клипа (3294 root + 608 hero, CB8 преброяване). Ядрени SFX (76), 32 spell cast, музика и гласове: **0 липсващи файла** (`docs/AUDIO-AUDIT.md`). Всички са preload-нати през `src/audio.ts`/`src/audio-catalog.ts`.
 
 **Готови, но невключени в gameplay (не генерирай наново — за решаване/свързване):**
 - `sfx_achievement` — вече свързан в `src/main.ts` (Q170).
 - `sfx_game_save` — вече свързан в `src/saveui.ts` при ръчен save (Q170).
 - Останалите невключени: `sfx_chest_open`, `sfx_door_heavy`, `sfx_trap_trigger`, `sfx_secret_reveal`, `sfx_waypoint_activate`, `sfx_cooldown_ready`, `sfx_low_health`, `sfx_mana_empty`, `sfx_quest_fail`, `sfx_unit_select`, `sfx_cmd_attack/hold/move`, `amb_weather_rain`, `amb_weather_embers`, `town_market_crowd`, `town_anvil_hammer`, `town_cart_wheel`, `town_tavern_murmur`, `town_watch_bell`, `ui_button_hover`, `ui_menu_open`, `ui_menu_close`; както и 10-те стъпки `step_snow_*`, `step_ash_*`, `step_snow_ash_*`, `step_wood_plank_*`, `step_marsh_mud_*` (кодът ползва `TERRAIN_STEPS` в `audiologic.ts`, който мапва само grass/dirt/water/stone).
-- 21 spell impact файла са дублирани по съдържание (напр. blessing/mana_burn/meditation/resurrect/time_warp/weaken impact) — работят, но звучат еднакво.
+- По SHA-256 проверка (FREE-AUDIT, преповерена от CB9): само 1 група от 6 spell impact файла са идентични по съдържание (blessing/mana_burn/meditation/resurrect/time_warp/weaken) — работят, но звучат еднакво. Твърдението за 21 дублирани беше грешно.
 
 ### 4.2 Липсващи за генериране
 
@@ -319,12 +319,12 @@
 
 > **Kokoro: ДА — само говорни клипове (TTS).** Kokoro НЕ е за музика, бос роари, чудовищни гласове, SFX, арт, икони или VFX (виж маркерите в §1–§5 и §7). Тук са всички липсващи **говорни** реплики; **нищо не е генерирано** в този одит и аудио файловете не са пипани.
 
-**Пълни данни за генериране (текст + говорител + глас/тон + име на файл за всяка реплика): [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md)** — 1655 реда, групирани като A.1–A.6 (задължителни) и B.1–B.8 (без wiring).
+**Пълни данни за генериране (текст + говорител + глас/тон + име на файл за всяка реплика): [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md)** — 1655 реда, групирани като A.1–A.6 (задължителни) и B.1–B.8 (свързани от CB8, виж §8.3).
 
 ### 8.1 Метод на одита
 - Сверени са `src/voice-clips.ts` (`VOICE_CLIP_IDS`, `MAP_VOICE_INDEX`, `BARK_VOICE_INDEX`, `TEXT_VOICE_INDEX`), `src/audio-catalog.ts` (`resolveDialogueVoiceClip`/`resolveBarkVoiceClip`), `src/herovoice.ts` + `public/audio/voices/hero/index.json`, `tools/generate-all-voices.py` (`collect_clips()`), `tools/voice-cast.json` и всички текстови източници (`src/missions/*.map.json`, `src/worlds/*.map.json`, `src/data/text/barks.json`, `public/data/content/*.json`, `src/story.ts`, `src/townui.ts`).
 - За всяка реплика е изчислен същият hash (`normalizeVoiceHashKey`) и е търсен в `TEXT_VOICE_INDEX`, плюс lookup по `MAP_VOICE_INDEX`/`BARK_VOICE_INDEX`; отделно е проверен очакваният `clipId` от генератора срещу файловете на диска.
-- Брои се по срещания на реплики; `.m4a` файловете в `public/audio/voices/` са **2248** (+ `hero/index.json` = 2249 файла).
+- Брои се по срещания на реплики; `.m4a` файловете в `public/audio/voices/` са **3294 root + 608 hero = 3902** (+ `hero/index.json` = 3903 файла; CB8/CB9 преброяване).
 
 ### 8.2 Числа
 | Група | Липсващи | Тип |
@@ -354,6 +354,6 @@
 ### 8.3 Конвенция за имена и гласове
 - Файловете са `public/audio/voices/<clipId>.m4a` (mono AAC-LC, 24 kHz, 48–56 kbps, през `tools/generate-all-voices.py --engine kokoro`).
 - Гласовете са от съществуващия каст: `tools/voice-cast.json` (`tools/voice_cast.py` → `canon(speaker)`) дава точния Kokoro глас, скорост, semitone shift и ехо/бос FX за всеки познат герой/NPC/бос; за нови говорители — `KOKORO_CAST`/`pick_profile` в `tools/generate-all-voices.py`. В таблиците в `KOKORO-VOICE-AUDIT.md` всяка реплика има колона „Глас/тон (Kokoro)“ с глас, скорост, роля и профил.
-- Задължителните A.1–A.5 вече се събират от `collect_clips()` на генератора (просто `--engine kokoro` за липсващите ID; за A.4/A.3 остарелите — `--force` или изтрий стария файл). A.6 и B.1–B.8 още НЕ са в `collect_clips()` — добави ги там (за да влязат в `src/voice-clips.ts` hash индекса и `assets.json`), после регенерирай; за B.1–B.8 на съответните UI места (quest talk панел, tutorial toast, radio toast, NPC reaction, town bark) трябва да се извика `resolveDialogueVoiceClip`/`playDialogueVoice`, защото сега кодът не ги пуска като глас.
+- Задължителните A.1–A.5 вече се събират от `collect_clips()` на генератора (просто `--engine kokoro` за липсващите ID; за A.4/A.3 остарелите — `--force` или изтрий стария файл). A.6 е добавен в `149f98f1`; B.1–B.8 са добавени от CB8 (`collect_clips` секция 7 от `tools/kokoro-missing-voices.json`, индекс 2891 клипа) и са навързани на UI местата: radio toast, quest talk (briefing/accept/complete), boss engage/phase/death, town bark + NPC reaction fallback. Изключения, записани честно в CB8 доклада: B.5 tutorial клиповете са само индексирани/resolvable (runtime tutorial текстовете са различни и няма per-lesson playback момент); B.6/B.7 живо недостигнати, защото authored greeting взима приоритет при всички роли на Thornwick.
 - `npc-dialogues.json` изборите (`choices[].label`) са отговори на играча и не са в списъка; `enemy-barks.json` (невербални `*съскане*` текстове), `class-banter`, `merc-party-banter`, `merc-hire-dialogues`, `tavern-rumors`, `lore-books` също не са в списъка (не са свързани към глас / не са реплики за TTS).
 - Пълният списък с точни текстове, говорители, глас/тон и имена на файлове е в [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md).

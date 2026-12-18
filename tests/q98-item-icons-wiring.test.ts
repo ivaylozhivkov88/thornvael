@@ -25,14 +25,9 @@ const own = new Set<string>(ownItemIcons);
 const usable = (n: string) => iconFiles.has(n) && !bad.has(n);
 const dedicatedFiles = [...iconFiles].filter((n) => !/^tvitem-|^sh-|^(scroll-of|tome-of)/.test(n) && usable(n));
 
-/** Own list entries that were already hidden by BAD_ICONS before Q98 (kept out of the runtime set). */
-const LEGACY_OWN_BAD = [
-  'gale-rigging-composite',
-  'notarized-bone-awl-wand',
-  'ruptured-spire-lens',
-  'wardens-seal-wand',
-  'whispering-dirk-of-the-fen-strider',
-];
+/** CB9: the 5 legacy own/BAD overlaps were removed from own-item-icons.json (runtime unchanged:
+ *  BAD_ICONS already filtered them out of OWN_ICONS). No own/bad overlap may regrow. */
+const LEGACY_OWN_BAD: string[] = [];
 
 interface WikiEntryLite {
   t: string;

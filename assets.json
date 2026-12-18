@@ -30289,6 +30289,66 @@
       "note": "CB8: quest talk with Peddler Merrin (Two Pence Short) in live build; sq__sq59_two_pence_short__accept.m4a fetched (206) (B.2 runtime playback)"
     },
     {
+      "path": "docs/screenshots/cb9-town-spawn.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: Thornwick Outskirts spawn after intro dialogue; quest tracker collapsed to one row, journal overlay hidden (Q27 finding 2 re-verified)"
+    },
+    {
+      "path": "docs/screenshots/cb9-pause.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: GAME PAUSED menu with all entries visible and fitting (Q27/Q48 pause submenus opening point)"
+    },
+    {
+      "path": "docs/screenshots/cb9-pause-settings.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: pause Settings (Audio & Display) submenu fits without clipping"
+    },
+    {
+      "path": "docs/screenshots/cb9-pause-controls2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: pause Controls & Hotkeys submenu fits without clipping"
+    },
+    {
+      "path": "docs/screenshots/cb9-pause-achievements.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: pause Achievements submenu opened in live build (44 of 304 seeded on fresh profile, as in Q27)"
+    },
+    {
+      "path": "docs/screenshots/cb9-pause-savesub.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: pause Save Game / Load Game submenu opened in live build"
+    },
+    {
+      "path": "docs/screenshots/cb9-hud-quests.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: HUD [Q] Quests button opens the Chronicle journal panel (Q27 finding 1 re-verified as fixed)"
+    },
+    {
+      "path": "docs/screenshots/cb9-ford-after.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 2026-12-18",
+      "note": "CB9: standalone ?mission=ford reaches Field Decision without dark-screen wedge (Q44 not reproduced); large empty field under choices still visible (Q27 finding 3)"
+    },
+    {
+      "path": "docs/screenshots/cb9-mobile.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 390x844 touch, 2026-12-18",
+      "note": "CB9: phone viewport mission HUD with virtual joystick visible, no horizontal overflow (scrollWidth==clientWidth==390)"
+    },
+    {
+      "path": "docs/screenshots/cb9-mobile-inventory.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB9) on fresh vite build (main-BWVH3QKh), 390x844 touch, 2026-12-18",
+      "note": "CB9: phone Inventory & Equipment sheet fits viewport width exactly (390/390) after tap-open (Q49 phone inventory now covered)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",

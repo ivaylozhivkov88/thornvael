@@ -17,6 +17,10 @@ const dirs = ['src/fx', 'src/items', 'src/skills', 'src/sim/ai'];
 for (const d of dirs) {
   const normD = d.replace(/\//g, path.sep);
   console.log(`=== Checking ${d} ===`);
+  if (!fs.existsSync(d)) {
+    console.log(`(skipped: ${d} does not exist)`);
+    continue;
+  }
   const filesInD = fs.readdirSync(d).filter(f => f.endsWith('.ts') || f.endsWith('.tsx'));
   for (const f of filesInD) {
     const base = f.replace(/\.tsx?$/, '');
