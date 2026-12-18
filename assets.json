@@ -30349,6 +30349,492 @@
       "note": "CB9: phone Inventory & Equipment sheet fits viewport width exactly (390/390) after tap-open (Q49 phone inventory now covered)"
     },
     {
+      "path": "docs/free-playtest/01-start.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/02-singleplayer.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/03-create.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/04-name.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/05-class.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/06-after-sp.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/07-intro-2.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/07-intro.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/08-world.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/09-hero-list.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/10-connected-world.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/11-home.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/12-heroes.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/13-home-continue.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/14-world-open.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/15-quests.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/16-inventory.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/17-stats.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/18-skills.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/21-world-idle.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/22-inventory-clean.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/23-stats-clean.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/24-skills-clean.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/25-pausemenu.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/26-waypoints.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/27-play-start.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/28-after-wasd.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/29-approach.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/30-fight-2.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/30-fight-5.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/31-after-clicks.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/32-rmb-spell.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/33-encounter-popup.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/34-click-distant-enemy.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/35-melee-before.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/36-melee-click.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/37-melee-mid.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/38-after-melee.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/39-arrive-town.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/40-town-idle.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/44-home-debug.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/45-after-continue-debug.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/46-town-arrive2.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/47-talk-vane.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/48-vane-end.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/49-merrin.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/50-home-now.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/51-world-resumed.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/52-merrin-arrived.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/53-merrin-shop.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/54-town-direct.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-1.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-10.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-11.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-2.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-3.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-4.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-5.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-6.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-7.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-8.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-hit-9.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-interact-735-350.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/55-town-interact-762-350.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/57-after-save-exit.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/59-home-before-saveexit.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/60-home-after-saveexit.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/62-home-fresh.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/63-after-continue.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/64-after-continue-closed.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/65-town-school.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/65-town-shop.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/65-town-tavern.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/65-walk-north.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/66-walk-closer.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/67-shop-attempt.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/68-town-ground-click.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/69-town-after-wasd.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/70-town-diag-after-close.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/71-town-diag-after-w.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
+      "path": "docs/free-playtest/72-town-after-esc.png",
+      "license": "own",
+      "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
+      "note": "FREE-PLAYTEST Act 1 manual pass screenshot (provenance added by Ember CB10 upload so check:repo passes)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
