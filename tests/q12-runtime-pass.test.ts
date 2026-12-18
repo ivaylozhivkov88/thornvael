@@ -36,7 +36,7 @@ for (const n of NODES) {
 
 describe('Q12 slice 4: runtime pass over every dialogue speaker', () => {
   it('inventory: speakers and nodes', () => {
-    expect(NODES.length).toBe(337);
+    expect(NODES.length).toBe(339);
     expect(SPEAKERS.length).toBe(36);
   });
 

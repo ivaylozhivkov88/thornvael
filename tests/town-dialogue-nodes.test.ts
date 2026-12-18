@@ -152,7 +152,7 @@ describe("C-12 npc-dialogues.json in the town dialogue UI", () => {
     // A-13 added twelve hand-over nodes for sq62-sq65; Act II waves 1-2a added the
     // Redmarsh givers and their quest nodes; wave 2b added the last ten contracts
     // plus three field-giver entry nodes, and T-032's three signet-ring nodes.
-    expect(nodes).toHaveLength(337);
+    expect(nodes).toHaveLength(339);
     const reached = reachableDialogueNodeIds(nodes);
     const unreached = nodes.filter((n) => !reached.has(n.id)).map((n) => n.id);
     expect(unreached).toEqual([]);
