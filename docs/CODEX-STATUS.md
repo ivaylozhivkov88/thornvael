@@ -160,3 +160,12 @@ Q10: живият повторен пробег пак застоя на Bluff �
 Codex поема проверката на Акт I. Използва се отделен локален отчет.
 
 Q10: директно движение за активиране на изходите. 52/52 теста успешни. Следва жив повторен пробег.
+
+
+## Периодична проверка от Ember — 2026-12-18 16:38 Sofia (Q10 линия качена)
+
+- Локалната дивергентна линия `51de1b27` (merge-base `087cd0ff`) съдържаше 12 некачени Codex комита (Q10 Act 1 warrior playtest). Идентифицирани поименно по Subject/файлове (`docs/CODEX-STATUS.md` в тях) и качени от Ember: cherry-pick/rebase върху `origin/main` (`2a4f2bb6`) в отделен worktree, без force-push; локалната линия `51de1b27` остава локална (вкл. дублирания мой CB8 `f27f28b9`, който не е качван отделно — вече е в origin като `39996c31`).
+- Стари→нови hashes: `ef463e51`→`29adb321`, `fbbd6770`→`bd6fcf7a`, `7f98aebd`→`c11caf46`, `b0d509ee`→`d14f4831`, `c0a9f4d7`→`168debf0`, `364b9562`→шест части `8dfa74ff`/`e27c2ade`/`26c14819`/`7270323f`/`ca32f2bc`/`9de33e56` (screenshot комитът от 81 PNG / 66 MB беше разделен на 6 последователни части със същото съдържание и автор заради повтарящи се HTTP 408 при push на целия пакет; дървото след сплита е бит-в-бит същото), `beec6343`→`4b4edb14`, `3d0499c7`→`0edf776a`, `8baf095e`→`6762e42e`, `8fc2ac94`→`4c8099c6`, `20cd8f70`→`c9f8b0c9`, `51de1b27`→`9c6941a0`. Плюс Ember provenance commit `47a42609`→`429541b7` (81 записа за `docs/free-playtest/*.png` в `assets.json`).
+- Проверка преди push: `npm run typecheck` чист; `tests/playtest-flow.test.ts` 45/45; `node tools/check-repo.mjs` passed (8499 файла) след provenance поправката (преди нея падаше само на тези 81 записа).
+- Push: на два етапа заради размера (до `168debf0`, после частите и финала). Финален HEAD `429541b7`: CI `50311074957` **success**, Deploy `50311075145` **success**. `origin/main` съдържа целия стек.
+- Файловете на стека: `docs/AGENT-QUEUE.md`, `docs/CODEX-STATUS.md`, `docs/Q10-ACT1-WARRIOR-PLAYTEST.md`, `docs/FREE-PLAYTEST.md`, `docs/free-playtest/*.png` (81), `tools/playtest-drive.mjs`, `tools/playtest-brain.mjs/.d.mts`, `tests/playtest-flow.test.ts`, `src/main.ts` (+1 diagnostics ред), `src/playtest/bridge.ts`. Нищо от забранената Ember повърхност (art/paperdoll/UI стилове) не е пипано.
