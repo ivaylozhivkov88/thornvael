@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 403179816,
+ "total": 403352067,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -12465,7 +12465,7 @@
   },
   {
    "path": "itemicons/amber-focus-wand.png",
-   "size": 3164
+   "size": 6739
   },
   {
    "path": "itemicons/amulet-of-the-blood-altar.png",
@@ -12485,7 +12485,7 @@
   },
   {
    "path": "itemicons/apprentice-circlet.png",
-   "size": 4058
+   "size": 7330
   },
   {
    "path": "itemicons/arbiters-velvet-mantle.png",
@@ -12493,7 +12493,7 @@
   },
   {
    "path": "itemicons/archmage-diadem.png",
-   "size": 5058
+   "size": 7330
   },
   {
    "path": "itemicons/archon-handwraps.png",
@@ -12525,7 +12525,7 @@
   },
   {
    "path": "itemicons/ash-staff.png",
-   "size": 3017
+   "size": 5853
   },
   {
    "path": "itemicons/ash-urn-reliquary.png",
@@ -12553,7 +12553,7 @@
   },
   {
    "path": "itemicons/astral-archon-wand.png",
-   "size": 3417
+   "size": 6739
   },
   {
    "path": "itemicons/astral-medallion.png",
@@ -12857,7 +12857,7 @@
   },
   {
    "path": "itemicons/chain-mail.png",
-   "size": 3895
+   "size": 13751
   },
   {
    "path": "itemicons/charred-birch-twig.png",
@@ -13045,7 +13045,7 @@
   },
   {
    "path": "itemicons/crystal-siphon-wand.png",
-   "size": 3493
+   "size": 5333
   },
   {
    "path": "itemicons/cured-fen-hide-bundle.png",
@@ -13325,7 +13325,7 @@
   },
   {
    "path": "itemicons/gothic-full-plate.png",
-   "size": 4013
+   "size": 14040
   },
   {
    "path": "itemicons/gravel-bar-waders.png",
@@ -13425,7 +13425,7 @@
   },
   {
    "path": "itemicons/hardened-brigandine.png",
-   "size": 3187
+   "size": 15750
   },
   {
    "path": "itemicons/healer-seras-amputation-saw.png",
@@ -13513,7 +13513,7 @@
   },
   {
    "path": "itemicons/interlocking-ring-mail.png",
-   "size": 4077
+   "size": 13751
   },
   {
    "path": "itemicons/iron-boots.png",
@@ -13561,7 +13561,7 @@
   },
   {
    "path": "itemicons/juggernaut-war-greaves.png",
-   "size": 4109
+   "size": 11485
   },
   {
    "path": "itemicons/juggernauts-ribcage.png",
@@ -13749,7 +13749,7 @@
   },
   {
    "path": "itemicons/oak-staff.png",
-   "size": 2977
+   "size": 6650
   },
   {
    "path": "itemicons/oakhaven-aqua-vitae.png",
@@ -13821,7 +13821,7 @@
   },
   {
    "path": "itemicons/padded-jerkin.png",
-   "size": 2624
+   "size": 12839
   },
   {
    "path": "itemicons/parish-probate-wand.png",
@@ -13873,7 +13873,7 @@
   },
   {
    "path": "itemicons/plate-armor.png",
-   "size": 3915
+   "size": 14040
   },
   {
    "path": "itemicons/plated-sabaton-boots.png",
@@ -14037,7 +14037,7 @@
   },
   {
    "path": "itemicons/rune-staff.png",
-   "size": 3471
+   "size": 6168
   },
   {
    "path": "itemicons/ruptured-spire-lens.png",
@@ -14053,7 +14053,7 @@
   },
   {
    "path": "itemicons/sage-cowl.png",
-   "size": 3812
+   "size": 20221
   },
   {
    "path": "itemicons/salt-backed-horn-bow.png",
@@ -14137,7 +14137,7 @@
   },
   {
    "path": "itemicons/scholar-hat.png",
-   "size": 3628
+   "size": 14612
   },
   {
    "path": "itemicons/scholar-slippers.png",
@@ -14461,7 +14461,7 @@
   },
   {
    "path": "itemicons/shadow-mask.png",
-   "size": 3703
+   "size": 18167
   },
   {
    "path": "itemicons/shadowstrike-grips.png",
@@ -14633,7 +14633,7 @@
   },
   {
    "path": "itemicons/stalker-hood.png",
-   "size": 3463
+   "size": 20221
   },
   {
    "path": "itemicons/star-iron-ingot.png",
@@ -14645,7 +14645,7 @@
   },
   {
    "path": "itemicons/star-staff.png",
-   "size": 3658
+   "size": 6659
   },
   {
    "path": "itemicons/steel-basinet.png",
@@ -14693,7 +14693,7 @@
   },
   {
    "path": "itemicons/studded-leather-armor.png",
-   "size": 3092
+   "size": 12839
   },
   {
    "path": "itemicons/sun-visored-steel-helm.png",
@@ -14777,7 +14777,7 @@
   },
   {
    "path": "itemicons/thorn-staff.png",
-   "size": 3341
+   "size": 5853
   },
   {
    "path": "itemicons/thorn-thicket-cap.png",
@@ -15385,7 +15385,7 @@
   },
   {
    "path": "itemicons/yew-wand.png",
-   "size": 3505
+   "size": 8558
   },
   {
    "path": "itemicons/zephyr-bough-of-the-tempest.png",

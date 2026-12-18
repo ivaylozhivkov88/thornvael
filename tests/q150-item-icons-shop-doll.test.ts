@@ -95,8 +95,9 @@ describe('Q150: item <-> icon audit guards', () => {
       Flamberge: ['itemicons/tvitem-foundry-quenched-flamberge.png'],
       'Executioner Blade': ['itemicons/tvitem-foundry-quenched-flamberge.png'],
       'Dreadnought Zweihander': ['itemicons/tvitem-foundry-quenched-flamberge.png'],
-      'Chain Mail': ['itemicons/tvitem-muster-roll-ring-mail.png', 'itemicons/tvitem-iron-wardens-hauberk.png', 'itemicons/tvitem-redmarsh-reavers-hauberk.png'],
-      'Interlocking Ring Mail': ['itemicons/tvitem-muster-roll-ring-mail.png', 'itemicons/tvitem-iron-wardens-hauberk.png', 'itemicons/tvitem-redmarsh-reavers-hauberk.png'],
+      // CB7: Chain Mail / Interlocking Ring Mail icons are cut from their doll armor layers.
+      'Chain Mail': ['itemicons/chain-mail.png'],
+      'Interlocking Ring Mail': ['itemicons/interlocking-ring-mail.png'],
       'Cloth Robe': ['itemicons/robe-apprentice.png'],
       'Weaver Robe': ['itemicons/robe-water-mage.png'],
       'Mage Robe': ['itemicons/robe-fire-mage.png'],

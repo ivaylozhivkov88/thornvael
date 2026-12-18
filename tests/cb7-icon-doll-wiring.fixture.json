@@ -1,0 +1,209 @@
+[
+ {
+  "item": "Oak Staff",
+  "slug": "oak-staff",
+  "icon": "itemicons/oak-staff.png",
+  "source": "public/townart/doll-anchored/m/staff-book.png",
+  "sourceSha256": "2b8ad562b4f62c40c48ba52168b2d71d5be07fc0e79fba077b785eb9b06a92a7",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Ash Staff",
+  "slug": "ash-staff",
+  "icon": "itemicons/ash-staff.png",
+  "source": "public/townart/doll-anchored/m/staff-dark.png",
+  "sourceSha256": "c441c329f02aa7d98ec29acc0f073ffaeb056d62f8fd7890336795a1ee6b27ae",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Rune Staff",
+  "slug": "rune-staff",
+  "icon": "itemicons/rune-staff.png",
+  "source": "public/townart/doll-anchored/m/staff-crystal.png",
+  "sourceSha256": "cb13503eace890a6b196f547f8a7b05313db09b6f61f86bb266c1544690df5a2",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Star Staff",
+  "slug": "star-staff",
+  "icon": "itemicons/star-staff.png",
+  "source": "public/townart/doll-anchored/m/staff-lantern.png",
+  "sourceSha256": "8ac807ac5b58b7ec879a05bc60d160312b9309591c26d02ce39780b87076e9fc",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Thorn Staff",
+  "slug": "thorn-staff",
+  "icon": "itemicons/thorn-staff.png",
+  "source": "public/townart/doll-anchored/m/staff-dark.png",
+  "sourceSha256": "c441c329f02aa7d98ec29acc0f073ffaeb056d62f8fd7890336795a1ee6b27ae",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Yew Wand",
+  "slug": "yew-wand",
+  "icon": "itemicons/yew-wand.png",
+  "source": "public/townart/doll-anchored/m/wand-rune.png",
+  "sourceSha256": "62cd30771f0ea89f37fe3bc2b2ed3b1e804ec797234a6107807cbebe5b314cfb",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Amber Focus Wand",
+  "slug": "amber-focus-wand",
+  "icon": "itemicons/amber-focus-wand.png",
+  "source": "public/townart/doll-anchored/m/wand-crystal.png",
+  "sourceSha256": "96ecb07e353c3a1a912c714b6b6f6e6e8efd3c1816ae3403408a4349adb42a48",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Crystal Siphon Wand",
+  "slug": "crystal-siphon-wand",
+  "icon": "itemicons/crystal-siphon-wand.png",
+  "source": "public/townart/doll-anchored/m/wand-lantern.png",
+  "sourceSha256": "61d8d65451ac7a11a424757668ade97529a28e0270089972a74e132063fd3fa5",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Astral Archon Wand",
+  "slug": "astral-archon-wand",
+  "icon": "itemicons/astral-archon-wand.png",
+  "source": "public/townart/doll-anchored/m/wand-crystal.png",
+  "sourceSha256": "96ecb07e353c3a1a912c714b6b6f6e6e8efd3c1816ae3403408a4349adb42a48",
+  "method": "skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Padded Jerkin",
+  "slug": "padded-jerkin",
+  "icon": "itemicons/padded-jerkin.png",
+  "source": "public/townart/doll-anchored/m/armor--leather-heavy--cutout.png",
+  "sourceSha256": "18c770a75e85d0d1f8fc9c810be6062f57abda2bc752127f643c483a85e55fb0",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Chain Mail",
+  "slug": "chain-mail",
+  "icon": "itemicons/chain-mail.png",
+  "source": "public/townart/doll-anchored/m/armor--scrap-plate--cutout.png",
+  "sourceSha256": "77b06fb835946dcb03654d4151d9e7b49b9dd2b754e3e2d1f58736de16319c34",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Plate Armor",
+  "slug": "plate-armor",
+  "icon": "itemicons/plate-armor.png",
+  "source": "public/townart/doll-anchored/m/armor--test-plate--cutout.png",
+  "sourceSha256": "ec6c54d37a3ba25a7a30095f6f2a3391a143abb85e32e9c930589efbb0c27df6",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Interlocking Ring Mail",
+  "slug": "interlocking-ring-mail",
+  "icon": "itemicons/interlocking-ring-mail.png",
+  "source": "public/townart/doll-anchored/m/armor--scrap-plate--cutout.png",
+  "sourceSha256": "77b06fb835946dcb03654d4151d9e7b49b9dd2b754e3e2d1f58736de16319c34",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Gothic Full Plate",
+  "slug": "gothic-full-plate",
+  "icon": "itemicons/gothic-full-plate.png",
+  "source": "public/townart/doll-anchored/m/armor--test-plate--cutout.png",
+  "sourceSha256": "ec6c54d37a3ba25a7a30095f6f2a3391a143abb85e32e9c930589efbb0c27df6",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Studded Leather Armor",
+  "slug": "studded-leather-armor",
+  "icon": "itemicons/studded-leather-armor.png",
+  "source": "public/townart/doll-anchored/m/armor--leather-heavy--cutout.png",
+  "sourceSha256": "18c770a75e85d0d1f8fc9c810be6062f57abda2bc752127f643c483a85e55fb0",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Hardened Brigandine",
+  "slug": "hardened-brigandine",
+  "icon": "itemicons/hardened-brigandine.png",
+  "source": "public/townart/doll-anchored/m/armor--barbarian-harness--cutout.png",
+  "sourceSha256": "785b5cbebcb0d006431e669c15e4dd0f7c1e87d146aedf9f23661e2e67d54f20",
+  "method": "alpha bbox crop of cutout layer (warrior-m), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Juggernaut War Greaves",
+  "slug": "juggernaut-war-greaves",
+  "icon": "itemicons/juggernaut-war-greaves.png",
+  "source": "public/townart/doll-anchored/m/boots-plate-gold.png",
+  "sourceSha256": "bdd852e994711059c4151913b170df40fc872b26b1c173150f2563f92b4f735e",
+  "method": "alpha bbox crop of worn boots layer (warrior-m), pad+resize 128",
+  "aliasBefore": "tvitem-iron-wardens-greaves"
+ },
+ {
+  "item": "Scholar Hat",
+  "slug": "scholar-hat",
+  "icon": "itemicons/scholar-hat.png",
+  "source": "public/townart/doll-new/helm--witchhat-rope.png",
+  "sourceSha256": "9138917ceb9b1f0b193c5eb96203e4fa0efd1067572cb5c7698271a4b9896b3b",
+  "method": "alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Apprentice Circlet",
+  "slug": "apprentice-circlet",
+  "icon": "itemicons/apprentice-circlet.png",
+  "source": "public/townart/doll-new/helm--circlet.png",
+  "sourceSha256": "4af164e15c0aa56a148bdb57cbc9acba06a685665bde1e9de185043bb38a2093",
+  "method": "alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Archmage Diadem",
+  "slug": "archmage-diadem",
+  "icon": "itemicons/archmage-diadem.png",
+  "source": "public/townart/doll-new/helm--circlet.png",
+  "sourceSha256": "4af164e15c0aa56a148bdb57cbc9acba06a685665bde1e9de185043bb38a2093",
+  "method": "alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Sage Cowl",
+  "slug": "sage-cowl",
+  "icon": "itemicons/sage-cowl.png",
+  "source": "public/townart/doll/helm--midge-veil-hood.png",
+  "sourceSha256": "dd633543457684fa0d70ad08677a775a9259e027835a4791aa2a930901a5be34",
+  "method": "alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Stalker Hood",
+  "slug": "stalker-hood",
+  "icon": "itemicons/stalker-hood.png",
+  "source": "public/townart/doll/helm--midge-veil-hood.png",
+  "sourceSha256": "dd633543457684fa0d70ad08677a775a9259e027835a4791aa2a930901a5be34",
+  "method": "alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128",
+  "aliasBefore": null
+ },
+ {
+  "item": "Shadow Mask",
+  "slug": "shadow-mask",
+  "icon": "itemicons/shadow-mask.png",
+  "source": "public/townart/doll/helm--inquisition-sight-veil.png",
+  "sourceSha256": "64b6d29c31bafaa58814df1e632f8a951919656a3a72698eaf2fa3cd82956c69",
+  "method": "alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128",
+  "aliasBefore": null
+ }
+]

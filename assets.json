@@ -5613,20 +5613,20 @@
     {
       "path": "public/itemicons/amber-focus-wand.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/wand-crystal.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-crystal.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/apprentice-circlet.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-new/helm--circlet.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-new/helm--circlet.png (alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128)"
     },
     {
       "path": "public/itemicons/archmage-diadem.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-new/helm--circlet.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-new/helm--circlet.png (alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128)"
     },
     {
       "path": "public/itemicons/archon-handwraps.png",
@@ -5643,14 +5643,14 @@
     {
       "path": "public/itemicons/ash-staff.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/staff-dark.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-dark.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/astral-archon-wand.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/wand-crystal.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-crystal.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/astral-medallion.png",
@@ -5709,8 +5709,8 @@
     {
       "path": "public/itemicons/chain-mail.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--scrap-plate--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--scrap-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/chiseled-quartz-focus.png",
@@ -5757,8 +5757,8 @@
     {
       "path": "public/itemicons/crystal-siphon-wand.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/wand-lantern.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-lantern.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/dragon-leather-mantle.png",
@@ -5853,8 +5853,8 @@
     {
       "path": "public/itemicons/gothic-full-plate.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--test-plate--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--test-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/greased-archers-gloves.png",
@@ -5901,8 +5901,8 @@
     {
       "path": "public/itemicons/hardened-brigandine.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--barbarian-harness--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--barbarian-harness--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/healing-draught.png",
@@ -5931,8 +5931,8 @@
     {
       "path": "public/itemicons/interlocking-ring-mail.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--scrap-plate--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--scrap-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/iron-boots.png",
@@ -5967,8 +5967,8 @@
     {
       "path": "public/itemicons/juggernaut-war-greaves.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/boots-plate-gold.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/boots-plate-gold.png (alpha bbox crop of worn boots layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/knight-shield.png",
@@ -6063,8 +6063,8 @@
     {
       "path": "public/itemicons/oak-staff.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/staff-book.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-book.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/obsidian-greatmaul.png",
@@ -6075,14 +6075,14 @@
     {
       "path": "public/itemicons/padded-jerkin.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--leather-heavy--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--leather-heavy--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/plate-armor.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--test-plate--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--test-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/prismatic-choker.png",
@@ -6159,8 +6159,8 @@
     {
       "path": "public/itemicons/rune-staff.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/staff-crystal.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-crystal.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/rusty-sword.png",
@@ -6171,8 +6171,8 @@
     {
       "path": "public/itemicons/sage-cowl.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll/helm--midge-veil-hood.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll/helm--midge-veil-hood.png (alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128)"
     },
     {
       "path": "public/itemicons/sandals.png",
@@ -6183,8 +6183,8 @@
     {
       "path": "public/itemicons/scholar-hat.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-new/helm--witchhat-rope.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-new/helm--witchhat-rope.png (alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128)"
     },
     {
       "path": "public/itemicons/scholar-slippers.png",
@@ -6435,8 +6435,8 @@
     {
       "path": "public/itemicons/shadow-mask.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll/helm--inquisition-sight-veil.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll/helm--inquisition-sight-veil.png (alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128)"
     },
     {
       "path": "public/itemicons/shadowstrike-grips.png",
@@ -6465,8 +6465,8 @@
     {
       "path": "public/itemicons/stalker-hood.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll/helm--midge-veil-hood.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll/helm--midge-veil-hood.png (alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128)"
     },
     {
       "path": "public/itemicons/star-robe.png",
@@ -6477,8 +6477,8 @@
     {
       "path": "public/itemicons/star-staff.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/staff-lantern.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-lantern.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/steel-basinet.png",
@@ -6549,8 +6549,8 @@
     {
       "path": "public/itemicons/studded-leather-armor.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/armor--leather-heavy--cutout.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--leather-heavy--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/swift-boots.png",
@@ -6573,8 +6573,8 @@
     {
       "path": "public/itemicons/thorn-staff.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/staff-dark.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-dark.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/itemicons/titan-war-gauntlets.png",
@@ -6729,8 +6729,8 @@
     {
       "path": "public/itemicons/yew-wand.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "public/townart/doll-anchored/m/wand-rune.png",
+      "note": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-rune.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     {
       "path": "public/audio/bark_smith.m4a",
@@ -30265,6 +30265,12 @@
       "note": "CB6: HUD name plate shows entered hero name CB6Hero above LIFE bar in mission (CB4-Q1 decision)"
     },
     {
+      "path": "docs/screenshots/cb7-inventory-doll.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB7) on fresh vite build (main-DKvcn2e1), 2026-12-18",
+      "note": "CB7: Inventory & Equipment on mage-m doll wearing Scholar Hat/Plate Armor/Juggernaut Greaves/Oak Staff layers; equipment+pack icons are the CB7 cuts from those same doll layers (inventory = doll)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
@@ -36490,7 +36496,7 @@
     "amber-focus-wand.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-crystal.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "amulet-of-the-blood-altar.png": {
       "license": "own",
@@ -36515,7 +36521,7 @@
     "apprentice-circlet.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-new/helm--circlet.png (alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128)"
     },
     "arbiters-velvet-mantle.png": {
       "license": "own",
@@ -36525,7 +36531,7 @@
     "archmage-diadem.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-new/helm--circlet.png (alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128)"
     },
     "archon-handwraps.png": {
       "license": "own",
@@ -36565,7 +36571,7 @@
     "ash-staff.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-dark.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "ash-urn-reliquary.png": {
       "license": "own",
@@ -36595,7 +36601,7 @@
     "astral-archon-wand.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-crystal.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "astral-medallion.png": {
       "license": "own",
@@ -36895,7 +36901,7 @@
     "chain-mail.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--scrap-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "charred-birch-twig.png": {
       "license": "own",
@@ -37105,7 +37111,7 @@
     "crystal-siphon-wand.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-lantern.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "cured-fen-hide-bundle.png": {
       "license": "own",
@@ -37430,7 +37436,7 @@
     "gothic-full-plate.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--test-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "gravel-bar-waders.png": {
       "license": "own",
@@ -37555,7 +37561,7 @@
     "hardened-brigandine.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--barbarian-harness--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "healer-seras-amputation-saw.png": {
       "license": "own",
@@ -37660,7 +37666,7 @@
     "interlocking-ring-mail.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--scrap-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "iron-boots.png": {
       "license": "own",
@@ -37715,7 +37721,7 @@
     "juggernaut-war-greaves.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/boots-plate-gold.png (alpha bbox crop of worn boots layer (warrior-m), pad+resize 128)"
     },
     "juggernauts-ribcage.png": {
       "license": "own",
@@ -37930,7 +37936,7 @@
     "oak-staff.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-book.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "oakhaven-aqua-vitae.png": {
       "license": "own",
@@ -38020,7 +38026,7 @@
     "padded-jerkin.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--leather-heavy--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "parish-probate-wand.png": {
       "license": "own",
@@ -38080,7 +38086,7 @@
     "plate-armor.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--test-plate--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "plated-sabaton-boots.png": {
       "license": "own",
@@ -38245,7 +38251,7 @@
     "rune-staff.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-crystal.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "ruptured-spire-lens.png": {
       "license": "own",
@@ -38270,7 +38276,7 @@
     "sage-cowl.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll/helm--midge-veil-hood.png (alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128)"
     },
     "salt-backed-horn-bow.png": {
       "license": "own",
@@ -38375,7 +38381,7 @@
     "scholar-hat.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-new/helm--witchhat-rope.png (alpha bbox crop of helm sprite (doll-new, resolved via helm alias), pad+resize 128)"
     },
     "scholar-slippers.png": {
       "license": "own",
@@ -38650,7 +38656,7 @@
     "shadow-mask.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll/helm--inquisition-sight-veil.png (alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128)"
     },
     "shadowstrike-grips.png": {
       "license": "own",
@@ -38800,7 +38806,7 @@
     "stalker-hood.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll/helm--midge-veil-hood.png (alpha bbox crop of helm sprite (doll/, resolved via helm alias), pad+resize 128)"
     },
     "star-iron-ingot.png": {
       "license": "own",
@@ -38815,7 +38821,7 @@
     "star-staff.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-lantern.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "steel-basinet.png": {
       "license": "own",
@@ -38875,7 +38881,7 @@
     "studded-leather-armor.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/armor--leather-heavy--cutout.png (alpha bbox crop of cutout layer (warrior-m), pad+resize 128)"
     },
     "sun-visored-steel-helm.png": {
       "license": "own",
@@ -38980,7 +38986,7 @@
     "thorn-staff.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/staff-dark.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "thorn-thicket-cap.png": {
       "license": "own",
@@ -39400,7 +39406,7 @@
     "yew-wand.png": {
       "license": "own",
       "generator": "script",
-      "notes": "generated icon"
+      "notes": "CB7: 128x128 icon cut from doll layer public/townart/doll-anchored/m/wand-rune.png (skin-mask hand removal + alpha bbox crop from doll-anchored layer (warrior-m), pad+resize 128)"
     },
     "zephyr-bough-of-the-tempest.png": {
       "license": "own",
