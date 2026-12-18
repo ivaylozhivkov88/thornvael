@@ -133,6 +133,13 @@ export function exitRearmStep(zones, hero, state) {
   return { x: origin.x + (dx / distance) * step, y: origin.y + (dy / distance) * step };
 }
 
+/** Direct movement for the short landing step when a long path cannot start. */
+export function exitRearmKeys(hero, step) {
+  const keys = emptyKeys();
+  if (hero && step) moveToward(keys, hero, step.x, step.y, 0.5);
+  return keys;
+}
+
 /** Shortest zone path over `doors`; null when the target is unreachable. */
 export function zoneRoute(zones, fromId, toId) {
   const index = zones instanceof Map ? zones : zoneIndex(zones);
