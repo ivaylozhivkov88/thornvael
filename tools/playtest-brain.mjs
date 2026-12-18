@@ -82,7 +82,7 @@ function distanceToZone(zone, point) {
  * `previousId` keeps the zone the hero came from until they are clearly inside
  * the next one, which stops the town/road/wilderness decision from oscillating.
  */
-export function resolveZone(zones, point, reportedId = null, previousId = null, tolerance = 16) {
+export function resolveZone(zones, point, reportedId = null, previousId = null, tolerance = 16, arrival = null) {
   if (!point) return null;
   const index = zones instanceof Map ? zones : zoneIndex(zones);
   if (reportedId && index.has(reportedId)) {
@@ -92,6 +92,13 @@ export function resolveZone(zones, point, reportedId = null, previousId = null, 
   }
   for (const zone of index.values()) {
     if (inside(zone, point)) return zone.id;
+  }
+  // A road can land the hero in a gap outside the destination's rectangle.
+  // Keep the arrival zone while the hero is still near that landing point.
+  if (arrival && Math.hypot(point.x - arrival.x, point.y - arrival.y) <= tolerance) {
+    for (const zone of index.values()) {
+      if (inside(zone, arrival)) return zone.id;
+    }
   }
   if (previousId && index.has(previousId)) {
     const previous = index.get(previousId);

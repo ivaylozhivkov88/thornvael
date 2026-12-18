@@ -62,6 +62,7 @@ export declare function resolveZone(
   reportedId?: string | null,
   previousId?: string | null,
   tolerance?: number,
+  arrival?: { x: number; y: number } | null,
 ): string | null;
 
 export declare function zoneRoute(
