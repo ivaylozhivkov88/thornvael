@@ -10,7 +10,6 @@ const layers = JSON.parse(readFileSync('src/doll-layers.json', 'utf8')) as Recor
 const BODIES = ['warrior-m', 'warrior-f', 'mage-m', 'mage-f', 'archer-m', 'archer-f', 'necromancer-m', 'necromancer-f'];
 const SHIELDS = ['shield-buckler-iron', 'shield-round-wood', 'shield-round-bronze', 'shield-heater-knight', 'shield-kite-guard', 'shield-tower-pavise', 'shield-spiked-barbarian', 'shield-bone-necro'];
 const CONVEX = ['shield-heater-knight', 'shield-kite-guard', 'shield-tower-pavise', 'shield-spiked-barbarian', 'shield-bone-necro'];
-const SHIELD_KEYS = ['shield-buckler', 'shield-targe', 'shield-round', 'shield-heater', 'shield-kite', 'shield-tower', 'shield-spiked', 'shield-bone'];
 
 function decodePng(rel: string): { data: Uint8Array; w: number; h: number } {
   const buf = readFileSync(`${TOWNART}/${rel}`);
