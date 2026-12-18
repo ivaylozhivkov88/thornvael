@@ -31253,6 +31253,174 @@
       "license": "own",
       "source": "Playwright screenshot (Q151) live session 2026-12-18",
       "note": "Q151 seamless paperdoll: warrior-m-sheet"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--barbarian-harness--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--druid-wild--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--golden-imperial--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--leather-heavy--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--scrap-plate--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/armor--test-plate--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-air-archmage--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-apprentice--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-astral-master--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-earth-druid--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-fire-mage--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-necro-acolyte--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-necro-lord--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/m/robe-water-mage--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/m/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--barbarian-harness--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--druid-wild--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--golden-imperial--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--leather-heavy--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--scrap-plate--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/armor--test-plate--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-air-archmage--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-apprentice--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-astral-master--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-earth-druid--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-fire-mage--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-necro-acolyte--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-necro-lord--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "public/townart/doll-anchored/f/robe-water-mage--cutout.png",
+      "license": "own",
+      "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
+      "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
     }
   ],
   "townart/portrait-necromancer.png": {
