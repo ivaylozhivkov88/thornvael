@@ -45,6 +45,15 @@ describe('A-06 stitched act world exits', () => {
     expect(town?.targetMap).toBe('town-thornwick');
   });
 
+  it('the town node exposes the outbound road at the authored gate', () => {
+    const townExits = activeWorldExits(world, campaign, 'town-thornwick');
+    expect(townExits.find((e) => e.x === 55 && e.y === 21)).toMatchObject({
+      targetMap: 'm01-blood-at-the-ford',
+      targetX: 66,
+      targetY: 21,
+    });
+  });
+
   it('does not override an authored exits list', () => {
     const authored = [{ ...exits[0], targetMap: 'custom' }];
     expect(ensureConnectedWorldExits({ ...world, exits: authored }, campaign, 'm02-whispers-in-the-fen')).toBe(
