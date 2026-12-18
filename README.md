@@ -93,7 +93,7 @@ TypeScript with a deterministic fixed-timestep simulation (`src/sim/`), PixiJS v
 
 ## Roadmap
 
-- **Act I** — playable end to end: Thornwick, the border road, the fen, Ravenwatch and the Ashbrook retreat. Playtest in progress.
+- **Act I** — Thornwick, the border road, the fen, Ravenwatch and the Ashbrook retreat are connected. End-to-end playtesting is in progress.
 - **Acts II–IV** — the Redmarsh Wastes, the Iron Coast and the Obsidian Caldera are in development (maps, hubs, quests and bosses in progress).
 - **Polish** — balance, boss tuning, UI and performance work continue alongside the act builds. No dates promised.
 
