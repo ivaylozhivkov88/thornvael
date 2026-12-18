@@ -1,6 +1,10 @@
 # CB7 — Икони на gear = модел на куклата (18.12.2026)
 
-Статус: **DONE (код+тестове+жива снимка; CI+Deploy се потвърждават на commit-а)** —
+Статус: **DONE** — commit `0b23ca3a`, CI `50253324935` success + Deploy
+`50253324972` success на същия HEAD (потвърдени с gh). След това Ember
+качи проверените локални Codex комитове `e17bb556`+`fdea32b4` (CI
+`50258626551` + Deploy `50258626455` success на `fdea32b4`); записът е в
+реда CB7 на `docs/AGENT-QUEUE.md`. —
 23 gear предмета вече показват собствена икона, изрязана от същия doll слой,
 който куклата рисува; никой doll слой/paperdoll файл не е пипан (източниците
 са READ-ONLY, hash-ове в `tests/cb7-icon-doll-wiring.fixture.json`).
