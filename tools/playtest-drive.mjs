@@ -660,13 +660,6 @@ function chooseGearUpgrade(shop, equipped, gold, reserve = 150, minGain = 0.08) 
   return best;
 }
 
-/** Attribute for the unspent points: Body (warrior), Agility (archer), Mind (casters). */
-function statAttrForClass(cls) {
-  if (cls === 2) return 1;
-  if (cls === 1 || cls === 3) return 2;
-  return 0;
-}
-
 /**
  * Spend unspent attribute and class-skill points through the bridge (the same
  * `hero stat` / `hero class_skill` orders the Hero screen sends). Stat points
