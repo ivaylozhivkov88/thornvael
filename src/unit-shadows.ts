@@ -44,7 +44,9 @@ export class UnitShadowsLayer {
     const drawDirectional = this.quality >= 1;
 
     for (let i = 0; i < sim.count; i++) {
-      if (sim.cb.hp[i] <= 0) continue;
+      // Q171: hidden ambient/off-stage units have no sprite on screen — never leave their shadow
+      // ellipse behind as a detached black oval on open grass.
+      if (sim.cb.hp[i] <= 0 || sim.hidden[i]) continue;
       const x = sim.x[i] / FP;
       const y = sim.y[i] / FP;
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;

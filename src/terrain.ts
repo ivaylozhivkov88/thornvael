@@ -661,33 +661,26 @@ function paintDecals(g: CanvasRenderingContext2D, kind: number, x: number, y: nu
   }
 }
 
-/** Frame-name tails (after the biome prefix) that read as a building: longer, flatter cast shadow + foundation AO. */
-const BUILDING_FRAME_TAILS = new Set([
-  'wall', 'arch', 'column', 'column-broken', 'statue', 'tent', 'palisade', 'well',
-  'dungeon-door', 'cave-mouth', 'healing', 'mana', 'war', 'shipwreck', 'siege-catapult',
-  'stone-arch', 'broken-pillar', 'crumbled-wall', 'altar-slab', 'canvas-tent', 'supply-crates',
-  'weapon-rack', 'campfire-ring', 'tombstone', 'cross', 'slab', 'fence-wood', 'fence-iron',
+/**
+ * Q171: only genuinely big structures get a cast shadow + foundation AO. Modern atlas keys
+ * (`camp/canvas-tent`, `story/granary`, `ruins/crumbled-wall`, ...) are listed explicitly so small
+ * story landmarks (cairn, ledger, strongbox, lantern, well) and ground clutter (rocks, crates,
+ * bones, fences, altars) no longer paint giant black ovals across open grass.
+ */
+const BUILDING_FRAMES = new Set([
+  'house/0', 'house/1', 'roof/0', 'roof/1',
+  'camp/canvas-tent', 'ruins/crumbled-wall', 'ruins/stone-arch',
+  'ruins/broken-pillar', 'story/vault', 'story/tithe-vault', 'story/granary', 'story/kiln',
+  'story/mill', 'story/portcullis', 'props/dungeon-door', 'props/cave-mouth', 'props/siege-catapult',
+  'props/well', 'coast/shipwreck',
 ]);
-/** Tall props that ground themselves with a contact shadow (trees, boulders, standing stones). */
-const TALL_FRAME_TAILS = new Set([
-  'oak', 'pine-a', 'pine-b', 'palm-a', 'palm-b', 'dead', 'dead-a', 'dead-b', 'gorse', 'stump',
-  'cactus', 'spire', 'obsidian', 'standing-stone', 'boulder-l', 'boulder-m', 'crystal',
-  'granite-boulder', 'mossy-crag', 'sandstone-spire', 'slate-outcrop', 'obsidian-vent', 'vent', 'logs',
-]);
-
-/** Shadow family by frame name; `null` for low ground clutter (bones, rubble, reeds) that needs none. */
-function sceneryShadowKind(frame: string): 'building' | 'tree' | null {
-  if (frame.startsWith('house/') || frame.startsWith('roof/')) return 'building';
-  if (frame.startsWith('story/')) return 'building';
-  if (frame.startsWith('nature/')) {
-    const tail = frame.slice('nature/'.length);
-    if (tail === 'bush' || tail === 'campfire') return null;
-    return tail === 'rock' || tail === 'ruins' ? 'building' : 'tree';
-  }
-  const slash = frame.indexOf('/');
-  const tail = slash >= 0 ? frame.slice(slash + 1) : frame;
-  if (BUILDING_FRAME_TAILS.has(tail)) return 'building';
-  if (frame.startsWith('tree/') || TALL_FRAME_TAILS.has(tail)) return 'tree';
+/**
+ * Shadow family by frame name; `null` for everything except big buildings.
+ * Trees/palms already carry a baked contact shadow in the painted atlases, so the old
+ * procedural ellipse only produced detached black ovals on open grass (Q171).
+ */
+export function sceneryShadowKind(frame: string): 'building' | 'tree' | null {
+  if (BUILDING_FRAMES.has(frame)) return 'building';
   return null;
 }
 
@@ -731,9 +724,9 @@ function drawCastShadow(g: CanvasRenderingContext2D, p: SceneryPlacement, kind: 
   const dy = p.h * 0.07;
   const cx = fp.cx + dx;
   const cy = fp.baseY + dy - fp.w * 0.12;
-  const rx = kind === 'building' ? p.w * 0.62 : p.w * 0.46;
-  const ry = kind === 'building' ? p.w * 0.26 : p.w * 0.3;
-  const alpha = kind === 'building' ? 0.15 : 0.13;
+  const rx = kind === 'building' ? p.w * 0.5 : p.w * 0.3;
+  const ry = kind === 'building' ? p.w * 0.2 : p.w * 0.2;
+  const alpha = kind === 'building' ? 0.09 : 0.06;
   g.save();
   g.globalCompositeOperation = 'source-over';
   g.translate(cx, cy);
@@ -752,16 +745,16 @@ function drawCastShadow(g: CanvasRenderingContext2D, p: SceneryPlacement, kind: 
 /** Foundation AO: soft dark halo hugging the base of buildings (never tinted, never on water). */
 function drawFoundationAO(g: CanvasRenderingContext2D, p: SceneryPlacement): void {
   const fp = sceneryFootprint(p, 'building');
-  const rx = fp.w * 0.62;
-  const ry = fp.w * 0.24;
+  const rx = fp.w * 0.56;
+  const ry = fp.w * 0.2;
   const cy = fp.baseY - ry * 0.5;
   g.save();
   g.globalCompositeOperation = 'source-over';
   g.translate(fp.cx, cy);
   g.scale(1, ry / rx);
   const grad = g.createRadialGradient(0, 0, 0, 0, 0, rx);
-  grad.addColorStop(0, 'rgba(6,8,10,0.18)');
-  grad.addColorStop(0.6, 'rgba(6,8,10,0.08)');
+  grad.addColorStop(0, 'rgba(6,8,10,0.11)');
+  grad.addColorStop(0.6, 'rgba(6,8,10,0.05)');
   grad.addColorStop(1, 'rgba(6,8,10,0)');
   g.beginPath();
   g.arc(0, 0, rx, 0, Math.PI * 2);
