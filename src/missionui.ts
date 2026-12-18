@@ -568,6 +568,7 @@ export class MissionUi {
    * right after the short intro. Cleared on the first real movement or timeout.
    */
   private startWatch: { x: number; y: number; until: number } | null = null;
+  private spawnDeferPending = false;
 
   constructor(
     private readonly doc: MapDoc,
@@ -2070,9 +2071,23 @@ export class MissionUi {
     return this.startWatchActive(sim);
   }
 
+  /**
+   * Seamless (Continue) entry: defer this session's spawn burst of scripted
+   * messages to dispatch cards instead of modal dialogue, so continuing lands
+   * straight in the world with no intro replay (A1FIX finding 3). The watch
+   * arms on the first update, when a sim is available to snapshot the spawn tile.
+   */
+  armSpawnDeferral(): void {
+    this.spawnDeferPending = true;
+  }
+
   /** Called a few times a second: handles dialogue queue and live HUD objectives */
   update(sim: Sim): void {
     this.lastSim = sim;
+    if (this.spawnDeferPending) {
+      this.spawnDeferPending = false;
+      this.beginStartWatch();
+    }
     const st = sim.script?.st;
     if (!st) return;
 

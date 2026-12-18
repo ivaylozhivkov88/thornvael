@@ -7378,7 +7378,12 @@ void renderer
           heroPresent ? startHero() : (userPause = false),
         );
       }
-    } else if (heroPresent) startHero();
+    } else if (heroPresent) {
+      // Continuation entry (?resume=1): no briefing, and the spawn burst of
+      // scripted beats arrives as dispatch cards, not modal dialogue (A1FIX 3).
+      if (seamlessEntry) missionUi?.armSpawnDeferral();
+      startHero();
+    }
     preloadKnownSpellAudio();
     void saveUi.greet(resumed !== null);
     if (battle) {

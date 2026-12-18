@@ -30427,6 +30427,24 @@
       "note": "A1FIX finding 1 AFTER FIX: same route on build main-BdHhZrML, paused=false and W moves the hero immediately, no Esc needed"
     },
     {
+      "path": "docs/screenshots/a1fix2-hub.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX findings 2-3) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 2 verify: hub after Save & Exit shows Hero Level 2 matching in-game Lv2 (stale Lv1 already fixed upstream)"
+    },
+    {
+      "path": "docs/screenshots/a1fix2-changehero.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX findings 2-3) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 2 verify: Change Hero lists one hero row (Level 2) + games-finished info; no duplicate hero rows"
+    },
+    {
+      "path": "docs/screenshots/a1fix3-after-continue.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX findings 2-3) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 3 AFTER FIX: Continue Campaign lands straight in Thornwick world (resume=1), arrival beat as dispatch card, W moves immediately; before-state in docs/free-playtest/63-after-continue.png"
+    },
+    {
       "path": "docs/free-playtest/01-start.png",
       "license": "own",
       "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",

@@ -68,11 +68,11 @@ describe('campaign screen flow', () => {
   });
   it('resumes Act 1 directly in the connected act1-world without a node-grid detour', () => {
     let rec = newRecord(camp, { cls: 0, female: false }, 1);
-    expect(resumeCampaignUrl(camp, rec)).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford');
+    expect(resumeCampaignUrl(camp, rec)).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford&resume=1');
     rec = afterMission(camp, rec, camp.start, true, carryFor(rec, 100), last);
     rec = saveAndExitRecord(camp, rec, rec.carry);
     expect(rec.progress.node).toBe('town-thornwick');
-    expect(resumeCampaignUrl(camp, rec)).toBe('./?mission=act1-world&campaign=m02-whispers-in-the-fen&spawnX=14&spawnY=14');
+    expect(resumeCampaignUrl(camp, rec)).toBe('./?mission=act1-world&campaign=m02-whispers-in-the-fen&spawnX=14&spawnY=14&resume=1');
   });
 });
 
@@ -109,7 +109,7 @@ describe('quest progress', () => {
     expect(saved.carry?.hero.xp).toBe(1500);
     expect(saved.carry?.hero.level).toBe(3);
     expect(saved.carry?.mercs[0].hpPct).toBe(100);
-    expect(resumeCampaignUrl(camp, saved)).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford&spawnX=14&spawnY=14');
+    expect(resumeCampaignUrl(camp, saved)).toBe('./?mission=act1-world&campaign=m01-blood-at-the-ford&spawnX=14&spawnY=14&resume=1');
   });
 });
 

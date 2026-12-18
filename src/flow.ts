@@ -92,16 +92,19 @@ export function heroParam(cls: number, female: boolean, diff: number): string {
  */
 export function resumeCampaignUrl(c: Campaign, rec: CampaignRecord): string {
   const current = nodeOf(c, rec.progress.node);
+  // `resume=1` marks a continuation entry: main.ts skips the mission briefing /
+  // arrival scene there, so Continue lands straight in the world (A1FIX finding 3).
+  // The intro still plays on a fresh campaign start, which never uses this URL.
   if (actOf(current) === 1) {
     if (current.kind === 'town') {
       const activeMission =
         c.nodes.find((n) => actOf(n) === 1 && n.kind === 'mission' && rec.progress.unlocked.includes(n.id) && !rec.progress.completed.includes(n.id)) ??
         nodeOf(c, c.start);
-      return `${nodeUrl(activeMission)}&spawnX=${ACT1_TOWN_SPAWN.x}&spawnY=${ACT1_TOWN_SPAWN.y}`;
+      return `${nodeUrl(activeMission)}&spawnX=${ACT1_TOWN_SPAWN.x}&spawnY=${ACT1_TOWN_SPAWN.y}&resume=1`;
     }
-    return nodeUrl(current);
+    return `${nodeUrl(current)}&resume=1`;
   }
-  return nodeUrl(current);
+  return `${nodeUrl(current)}&resume=1`;
 }
 
 /**
