@@ -148,7 +148,7 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
     }
   });
 
-  it('1b. unique niche: rare-unobtainable stats exist on uniques, but none of the tier-5 uniques carries one', () => {
+  it('1b. unique niche: rare-unobtainable stats follow the approved tier counts', () => {
     const specialCount = (d: ItemDef): number =>
       ((d.crit ?? 0) > 0 ? 1 : 0) +
       ((d.ias ?? 0) > 0 ? 1 : 0) +
@@ -173,13 +173,9 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
         expect(fields[forbidden], `${a.name}.${forbidden}`).toBeUndefined();
       }
     }
-    expect(withSpecial.length).toBe(43);
+    expect(withSpecial.length).toBe(54);
     expect(UNIQUES.length).toBe(172);
-    expect(byTier).toEqual([11, 7, 12, 13, 0]);
-    // Pinned gap from docs/Q26-FORMULA-COMPETITION.md (queued as Q52): no tier-5
-    // unique rolls any rare-unobtainable stat, while the singleton tier-5
-    // shield unique already loses the median-power race to rares.
-    expect(byTier[4]).toBe(0);
+    expect(byTier).toEqual([11, 7, 12, 13, 11]);
   });
 
   it('2. Q21 affix tiers: every group is strictly monotone and rare median > magic mean in every slot/tier', () => {
