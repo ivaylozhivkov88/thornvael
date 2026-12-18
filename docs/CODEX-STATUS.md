@@ -414,3 +414,7 @@ Q10 фаза 10 т.1: виж docs/Q10-REGRESSION-BUILD.md. Следва т.2.
 Q10: Codex поема фаза 10 т.2 в 2026-12-19 00:09 Sofia.
 
 Q10 фаза 10 т.2: виж docs/Q10-REGRESSION-LIST.md. Следва т.3.
+
+Q10: Codex поема фаза 10 т.3 в 2026-12-19 00:11 Sofia.
+
+Q10 фаза 10 т.3: виж docs/Q10-REGRESSION-REPEAT.md. Следва т.4.
