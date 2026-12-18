@@ -18,7 +18,7 @@ export interface DifficultyCalibration {
   readonly monsterDmgMult: number;
   /** Flat bonus to all elemental resistances (+0 normal, +25 Nightmare, +50 Hell) */
   readonly allResistBonus: number;
-  /** Champions and bosses gain elemental immunity (100% resistance) in Hell */
+  /** Champions gain elemental immunity (100% resistance) in Hell. */
   readonly championElementalImmunity: boolean;
   /** Multiplier for unique artifact drop rates */
   readonly uniqueDropMult: number;
@@ -85,7 +85,7 @@ export function getDifficultyCalibration(diff: number | string | undefined): Dif
 
 /**
  * Returns the effective elemental resistance after applying difficulty calibration bonuses.
- * In Hell difficulty, champions and bosses gain elemental immunity (100% resistance)
+ * In Hell difficulty, champions gain elemental immunity (100% resistance)
  * on their aligned primary element.
  */
 export function calculateCalibratedResist(
@@ -93,7 +93,7 @@ export function calculateCalibratedResist(
   elem: number, // 1..5: Fire, Water, Air, Earth, Astral
   unitId: number,
   isFoe: boolean,
-  isChampionOrBoss: boolean,
+  isChampion: boolean,
   diff: number | string | undefined,
 ): number {
   if (!isFoe || diff === undefined || diff === 0 || diff === 1 || diff === 'normal') {
@@ -103,7 +103,7 @@ export function calculateCalibratedResist(
   const cal = getDifficultyCalibration(diff);
   let res = baseRes + cal.allResistBonus;
 
-  if (cal.championElementalImmunity && isChampionOrBoss) {
+  if (cal.championElementalImmunity && isChampion) {
     // Deterministic elemental immunity based on unit id (1: Fire, 2: Water, 3: Air, 4: Earth, 5: Astral)
     const immuneElem = (unitId % 5) + 1;
     if (elem === immuneElem) {
