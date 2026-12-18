@@ -68,6 +68,7 @@ export declare function exitRearmStep(
   zones: Zone[] | Map<string, Zone>,
   hero: { x: number; y: number } | null,
   state?: { armed: boolean; origin: { x: number; y: number } | null } | null,
+  attempt?: number,
 ): { x: number; y: number } | null;
 export declare function exitRearmKeys(
   hero: { x: number; y: number } | null,

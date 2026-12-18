@@ -27,7 +27,6 @@ import {
   closeTownPanel,
   decide,
   exitRearmStep,
-  exitRearmKeys,
   navFailure,
   nextSweepPoint,
   nextZoneTarget,
@@ -1221,6 +1220,9 @@ async function main() {
   let lastKeys = '';
   let lastMoveKey = '';
   let lastMoveAt = 0;
+  let rearmOrigin = '';
+  let rearmStarted = 0;
+  let rearmAttempt = -1;
   let nextDebug = 0;
   let nextTrace = 0;
   let nextProbe = 0;
@@ -2940,12 +2942,23 @@ async function main() {
       // Hold a little mana back for the next pack rather than emptying the pool.
       manaReserve: Math.max(0, Math.round((hero.mana ?? 0) * 0.1)),
     };
-    const rearm = exitRearmStep(zones, hero, snapshot.exitState);
+    const originKey = snapshot.exitState?.armed === false ? JSON.stringify(snapshot.exitState.origin) : '';
+    if (originKey !== rearmOrigin) {
+      rearmOrigin = originKey;
+      rearmStarted = now;
+      rearmAttempt = -1;
+    }
+    const attempt = Math.floor((now - rearmStarted) / 2500);
+    const rearm = exitRearmStep(zones, hero, snapshot.exitState, attempt);
     if (rearm && !(snapshot.enemies ?? []).some((foe) => foe.dist <= 10)) {
       // Leaving a landing tile enables exits again. A short in-zone move
       // avoids asking the pathfinder to cross the entire world from the door.
-      lastMoveKey = '';
-      await setKeys(exitRearmKeys(hero, rearm));
+      await setKeys({});
+      if (attempt !== rearmAttempt) {
+        rearmAttempt = attempt;
+        lastMoveKey = '';
+        await moveTo(page, rearm.x, rearm.y);
+      }
       await sleep(250);
       continue;
     }

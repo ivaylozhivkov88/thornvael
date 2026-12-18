@@ -117,7 +117,7 @@ export function resolveZone(zones, point, reportedId = null, previousId = null, 
 }
 
 /** Walk into the landing zone so the game can arm its road exits. */
-export function exitRearmStep(zones, hero, state) {
+export function exitRearmStep(zones, hero, state, attempt = 0) {
   if (!hero || !state || state.armed || !state.origin) return null;
   const origin = state.origin;
   if (Math.hypot(hero.x - origin.x, hero.y - origin.y) > 3) return null;
@@ -130,7 +130,14 @@ export function exitRearmStep(zones, hero, state) {
   const distance = Math.hypot(dx, dy);
   if (distance <= 3) return null;
   const step = Math.min(6, distance);
-  return { x: origin.x + (dx / distance) * step, y: origin.y + (dy / distance) * step };
+  const candidates = [
+    { x: origin.x + (dx / distance) * step, y: origin.y + (dy / distance) * step },
+    ...Array.from({ length: 8 }, (_, i) => ({
+      x: origin.x + Math.cos(i * Math.PI / 4) * 6,
+      y: origin.y + Math.sin(i * Math.PI / 4) * 6,
+    })),
+  ].filter((p) => inside(zone, p));
+  return candidates.length ? candidates[attempt % candidates.length] : null;
 }
 
 /** Direct movement for the short landing step when a long path cannot start. */
