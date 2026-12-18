@@ -1,4 +1,5 @@
 import { Container, Graphics, Particle, ParticleContainer, Rectangle, Texture } from 'pixi.js';
+import { AdvancedBloomFilter } from 'pixi-filters';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
 import { FP } from './sim/sim';
@@ -243,6 +244,7 @@ export class VfxSystem {
   private screenFlashColor = 0xe0f2fe;
   private cameraRumble = 0;
   private quality = 2; // 0 Low, 1 Medium, 2 High
+  private bloom: AdvancedBloomFilter | null = null; // PX1: air-layer bloom, quality-gated
 
   // Previous projectile alive state to detect projectile hit transitions
   private prevProjAlive = new Uint8Array(256);
@@ -255,6 +257,7 @@ export class VfxSystem {
     this.groundLayer.addChild(this.groundGfx);
     this.airLayer.addChild(this.airGfx);
     this.initPools();
+    this.applyBloomForQuality();
   }
 
   private initPools(): void {
@@ -536,6 +539,31 @@ export class VfxSystem {
 
   setQuality(q: number): void {
     this.quality = Math.max(0, Math.min(2, q));
+    this.applyBloomForQuality();
+  }
+
+  /**
+   * PX1: AdvancedBloom on the air layer only (spells/projectiles/impacts glow;
+   * the ground layer stays unfiltered). Low = off, Medium = reduced strength
+   * with a higher threshold, High = full. One cached filter instance; only
+   * strength/threshold change per tier so no shader recompiles on switches.
+   */
+  private applyBloomForQuality(): void {
+    if (this.quality === 0) {
+      this.airLayer.filters = null;
+      return;
+    }
+    if (!this.bloom) {
+      this.bloom = new AdvancedBloomFilter({ threshold: 0.45, bloomScale: 1.1, brightness: 1, quality: 3 });
+    }
+    if (this.quality === 1) {
+      this.bloom.threshold = 0.55;
+      this.bloom.bloomScale = 0.7;
+    } else {
+      this.bloom.threshold = 0.45;
+      this.bloom.bloomScale = 1.1;
+    }
+    this.airLayer.filters = [this.bloom];
   }
 
   /** Spawn an individual pooled particle */
@@ -2158,6 +2186,8 @@ export class VfxSystem {
     this.airParticles = null;
     this.groundGfx.destroy();
     this.airGfx.destroy();
+    this.bloom?.destroy();
+    this.bloom = null;
     this.groundLayer.destroy({ children: true });
     this.airLayer.destroy({ children: true });
     this.ironSkins.clear();
