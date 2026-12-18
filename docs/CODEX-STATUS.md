@@ -398,3 +398,7 @@ Q10 фаза 9 т.2: виж docs/Q10-WIKI-TERMS.md. Следва т.3.
 Q10: Codex поема фаза 9 т.3 в 2026-12-19 00:05 Sofia.
 
 Q10 фаза 9 т.3: виж docs/Q10-WIKI-STATUS.md. Следва т.4.
+
+Q10: Codex поема фаза 9 т.4 в 2026-12-19 00:07 Sofia.
+
+Q10 фаза 9 т.4: добавени са записи в STATE, TASKS, DECISIONS и ART_REGISTER. Следва т.5.
