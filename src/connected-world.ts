@@ -257,7 +257,7 @@ export class WaypointTravelModal {
         btn.append(icon, labelBox);
 
         btn.onclick = () => {
-          this.close();
+          this.close(ctx.onClose);
           ctx.onTeleport!(wp);
         };
         list.append(btn);
@@ -298,7 +298,7 @@ export class WaypointTravelModal {
         btn.append(icon, labelBox);
 
         btn.onclick = () => {
-          this.close();
+          this.close(ctx.onClose);
           ctx.onTravel(node);
         };
         list.append(btn);
@@ -345,7 +345,7 @@ export class WaypointTravelModal {
       btn.append(icon, labelBox);
 
       btn.onclick = () => {
-        this.close();
+        this.close(ctx.onClose);
         ctx.onTravel(node);
       };
 

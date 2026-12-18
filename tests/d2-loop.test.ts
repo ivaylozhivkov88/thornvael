@@ -474,6 +474,10 @@ describe("D2R Game Loop & Connected World", () => {
       destBtn.click();
       expect(onTravel).toHaveBeenCalled();
       expect(onTravel.mock.calls[0][0].id).toBe("m02-whispers-in-the-fen");
+      // Leaving via travel must run the close callback too (the lifecycle pauses
+      // while the panel is open and unpauses on close; skipping it froze the hero
+      // after a waypoint warp with no visible pause menu — A1FIX finding 1).
+      expect(onClose).toHaveBeenCalled();
       expect(modal.isOpen).toBe(false);
     });
 
@@ -488,20 +492,34 @@ describe("D2R Game Loop & Connected World", () => {
 
       const modal = new WaypointTravelModal();
       const onTravel = vi.fn();
-      modal.open({
+      const onTeleport = vi.fn();
+      const onClose = vi.fn();
+      const ctx = {
         campaign: CAMPAIGN_MOCK,
         rec,
-        currentAct: 1,
+        currentAct: 1 as const,
         currentNodeId: "town-thornwick",
         worldWaypoints: [
           { id: "wp-town", name: "Thornwick", x: 10, y: 10, activated: true },
         ],
-        onTeleport: vi.fn(),
+        onTeleport,
         onTravel,
-        onClose: vi.fn(),
-      });
+        onClose,
+      };
+      modal.open(ctx);
 
       const root = document.getElementById("waypoint-modal")!;
+      // World-waypoint fast travel also runs the close callback (unpause invariant).
+      const warpBtn = Array.from(
+        root.querySelectorAll<HTMLButtonElement>(".waypoint-btn"),
+      ).find((b) => b.textContent?.includes("Fast-Travel"));
+      expect(warpBtn).toBeDefined();
+      warpBtn!.click();
+      expect(onTeleport).toHaveBeenCalled();
+      expect(onClose).toHaveBeenCalled();
+      expect(modal.isOpen).toBe(false);
+
+      modal.open(ctx);
       const travelBtn = Array.from(
         root.querySelectorAll<HTMLButtonElement>(".waypoint-btn"),
       ).find((b) => b.textContent?.includes("Whispers in the Fen"));
@@ -511,6 +529,7 @@ describe("D2R Game Loop & Connected World", () => {
       travelBtn!.click();
       expect(onTravel).toHaveBeenCalled();
       expect(onTravel.mock.calls[0][0].id).toBe("m02-whispers-in-the-fen");
+      expect(onClose).toHaveBeenCalledTimes(2);
       expect(modal.isOpen).toBe(false);
     });
   });

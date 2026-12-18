@@ -30403,6 +30403,30 @@
       "note": "CB10: Act IV Highcrest Citadel scene via ?mission=m36-256 renders textured terrain, no wedge"
     },
     {
+      "path": "docs/screenshots/a1fix1-waypoints.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX finding 1) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 1: Waypoint Network panel with Thornwick Market (Town Hub) travel entry"
+    },
+    {
+      "path": "docs/screenshots/a1fix1-before-arrival.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX finding 1) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 1 BEFORE FIX: arrival at Thornwick Market via waypoint, hero frozen (paused=true, no menu) on build main-Bm493vbM"
+    },
+    {
+      "path": "docs/screenshots/a1fix1-before-after-w.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX finding 1) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 1 BEFORE FIX: W held 1.5s after arrival, hero position unchanged (frozen)"
+    },
+    {
+      "path": "docs/screenshots/a1fix1-after-w.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX finding 1) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 1 AFTER FIX: same route on build main-BdHhZrML, paused=false and W moves the hero immediately, no Esc needed"
+    },
+    {
       "path": "docs/free-playtest/01-start.png",
       "license": "own",
       "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",

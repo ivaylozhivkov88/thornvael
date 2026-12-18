@@ -294,6 +294,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
             syncNodeUrl(targetNode);
             const tile = spawnTileForNode(ctx.getLoadedMission()!.doc, actOf(targetNode), targetNode);
             warpHeroTo(tile.x, tile.y);
+            ctx.setUserPause(false);
             ctx.toast(`⚡ Travelled to ${targetNode.title}`);
             ctx.playSfx('select_hero', 5);
             return;
