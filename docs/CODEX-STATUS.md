@@ -363,3 +363,7 @@ Q10 фаза 6 т.3: виж docs/Q10-CONTROLS-REVIEW.md. Следва т.4.
 Q10: Codex поема фаза 6 т.4 в 2026-12-18 23:44 Sofia.
 
 Q10 фаза 6 т.4: виж docs/Q10-CONTRAST-REVIEW.md. Следва т.5.
+
+Q10: Codex поема фаза 6 т.5 в 2026-12-18 23:46 Sofia.
+
+Q10 фаза 6 т.5: виж docs/Q10-PWA-REVIEW.md. Следва т.6.
