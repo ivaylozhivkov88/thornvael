@@ -1,5 +1,6 @@
 import { Container, DisplacementFilter, type Filter, Graphics, Particle, ParticleContainer, Rectangle, Sprite, Texture } from 'pixi.js';
 import type { AdvancedBloomFilter, ShockwaveFilter } from 'pixi-filters';
+import { ErosionFilter } from './erosion-filter';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
 import { FP } from './sim/sim';
@@ -68,6 +69,28 @@ export function shockwaveTuningForQuality(q: number): ShockwaveQualityTuning {
   if (q <= 0) return { enabled: false, amplitude: 0, displacement: 0, maxConcurrent: 0 };
   if (q === 1) return { enabled: true, amplitude: 0.55, displacement: 0.5, maxConcurrent: 2 };
   return { enabled: true, amplitude: 1, displacement: 1, maxConcurrent: MAX_SHOCKWAVES };
+}
+
+/** PX3: one sprite puff inside an erosion burst. */
+interface ErosionPuff {
+  sprite: Sprite;
+  vx: number;
+  vy: number;
+  rotSpeed: number;
+  scale0: number;
+  scale1: number;
+}
+
+/** PX3: a pooled impact burst whose puffs dissolve by noise erosion, not fade. */
+interface ErosionBurst {
+  active: boolean;
+  container: Container | null;
+  filter: ErosionFilter | null;
+  puffs: ErosionPuff[];
+  elapsed: number; // seconds
+  life: number; // seconds
+  tintHot: number;
+  tintCool: number;
 }
 
 interface ShockwaveSlot {
@@ -301,6 +324,10 @@ export class VfxSystem {
   private displacementTexture: Texture | null = null;
   private readonly displacement = { active: false, x: 0, y: 0, elapsed: 0, duration: 0, radius: 0, energy: 1 };
   private readonly filterAreaRect = new Rectangle(0, 0, 0, 0);
+
+  // PX3: erosion bursts — pooled puff containers with a per-burst ErosionFilter
+  // (noise dissolve instead of alpha fade for impact smoke / energy).
+  private readonly erosionBursts: ErosionBurst[] = [];
   private viewZoom = 1;
   private viewCamX = 0;
   private viewCamY = 0;
@@ -1202,6 +1229,7 @@ export class VfxSystem {
       fb.radius = 46;
     }
     this.triggerShockwave(tx, ty, 104, 0.7, 0.44);
+    this.spawnErosionBurst(tx, ty, { tint: 0x2e2520, edgeColor: 0xff8c00, count: 6, lifeMs: 1000 });
     this.screenFlash = Math.max(this.screenFlash, this.quality === 0 ? 0.12 : 0.26);
     this.screenFlashDecay = 0.004;
 
@@ -1210,9 +1238,7 @@ export class VfxSystem {
       const ang = Math.random() * Math.PI * 2;
       const spd = 40 + Math.random() * 110;
       this.spawnParticle(TEX_SPARK, tx, ty, Math.cos(ang) * spd, Math.sin(ang) * spd * 0.7, 0xff8c00, 0.8, 0.2, 0.45, 1, 0, 0, 0, 0.94);
-      if (i % 2 === 0) {
-        this.spawnParticle(TEX_SMOKE, tx, ty, Math.cos(ang) * (spd * 0.4), Math.sin(ang) * (spd * 0.4) - 15, 0x2e2520, 0.7, 1.8, 0.6, 0.55, 0, 0, 0, 0.96);
-      }
+      // PX3: impact smoke comes from the erosion burst above, not fade particles.
     }
   }
 
@@ -1258,6 +1284,7 @@ export class VfxSystem {
       fn.radiusPx = radTiles * TILE;
     }
     this.triggerShockwave(gx, gy, radTiles * TILE * 1.05, 0.95, 0.58);
+    this.spawnErosionBurst(gx, gy, { tint: 0x3d2817, edgeColor: 0xff7700, count: 7, lifeMs: 1150, baseScale: 1.9 });
     this.cameraRumble = Math.max(this.cameraRumble, 3.5);
     this.triggerScreenFlash(0.25, 0.006, 0xffeedd);
 
@@ -1266,9 +1293,7 @@ export class VfxSystem {
       const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.3;
       const spd = 60 + Math.random() * 80;
       this.spawnParticle(TEX_SPARK, gx, gy, Math.cos(ang) * spd, Math.sin(ang) * (spd * 0.65), 0xff7700, 0.9, 0.2, 0.45, 1, 0, 0, 0, 0.94);
-      if (i % 2 === 0) {
-        this.spawnParticle(TEX_SMOKE, gx, gy, Math.cos(ang) * (spd * 0.4), Math.sin(ang) * (spd * 0.4) - 15, 0x3d2817, 0.8, 1.6, 0.55, 0.6, 0, 0, 0, 0.95);
-      }
+      // PX3: impact smoke comes from the erosion burst above, not fade particles.
     }
   }
 
@@ -1316,6 +1341,106 @@ export class VfxSystem {
     this.refreshAirFilters();
   }
 
+  /**
+   * PX3: spawn an erosion burst — a small pool of smoke/energy puff sprites in
+   * their own filtered container. The burst's ErosionFilter threshold rises
+   * over its life so puffs are eaten by noise holes (erosion) instead of
+   * fading uniformly. Reusable with different tints/edges via options.
+   * No-op without a DOM/atlas (unit tests) or once disposed.
+   */
+  spawnErosionBurst(
+    x: number,
+    y: number,
+    opts: { tint: number; edgeColor: number; count?: number; lifeMs?: number; baseScale?: number; tintCool?: number },
+  ): void {
+    if (this.disposed || typeof document === 'undefined') return;
+    const smokeTex = this.subTextures[TEX_SMOKE];
+    if (!smokeTex) return;
+    let burst = this.erosionBursts.find((b) => !b.active) ?? null;
+    if (!burst) {
+      if (this.erosionBursts.length >= 6) {
+        burst = this.erosionBursts.reduce((oldest, b) => (b.elapsed / b.life > oldest.elapsed / oldest.life ? b : oldest));
+      } else {
+        burst = { active: false, container: null, filter: null, puffs: [], elapsed: 0, life: 1, tintHot: 0xffffff, tintCool: 0x8a7f8c };
+        this.erosionBursts.push(burst);
+      }
+    }
+    if (!burst.container) {
+      burst.container = new Container();
+      burst.filter = new ErosionFilter({ threshold: 0, tint: 0xffffff, edgeWidth: 0.14, scale: 2.5 });
+      burst.container.filters = [burst.filter];
+      this.airLayer.addChild(burst.container);
+    }
+    // Clear sprites from any previous use of this slot.
+    burst.container.removeChildren().forEach((c) => c.destroy());
+    burst.puffs = [];
+    const qScale = this.quality === 0 ? 0.55 : this.quality === 1 ? 0.8 : 1;
+    const count = Math.max(3, Math.round((opts.count ?? 6) * qScale));
+    const baseScale = opts.baseScale ?? 1.6;
+    for (let i = 0; i < count; i++) {
+      const sprite = new Sprite(smokeTex);
+      sprite.anchor.set(0.5);
+      sprite.tint = opts.tint;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = Math.random() * 18;
+      sprite.position.set(Math.cos(ang) * dist, Math.sin(ang) * dist * 0.6);
+      sprite.rotation = Math.random() * Math.PI * 2;
+      const scale0 = baseScale * (0.65 + Math.random() * 0.7);
+      sprite.scale.set(scale0);
+      burst.container.addChild(sprite);
+      burst.puffs.push({
+        sprite,
+        vx: Math.cos(ang) * (14 + Math.random() * 30),
+        vy: Math.sin(ang) * (8 + Math.random() * 14) - 16,
+        rotSpeed: (Math.random() - 0.5) * 1.6,
+        scale0,
+        scale1: scale0 * 2.3,
+      });
+    }
+    burst.active = true;
+    burst.elapsed = 0;
+    burst.life = Math.max(0.3, (opts.lifeMs ?? 1100) / 1000);
+    burst.tintHot = 0xffffff;
+    burst.tintCool = opts.tintCool ?? 0x8a7f8c;
+    burst.filter!.setEdgeColor(opts.edgeColor);
+    burst.filter!.threshold = 0;
+    burst.container.position.set(x, y);
+    burst.container.visible = true;
+  }
+
+  private updateErosionBursts(dt: number): void {
+    for (const burst of this.erosionBursts) {
+      if (!burst.active || !burst.container || !burst.filter) continue;
+      burst.elapsed += dt;
+      const t = burst.elapsed / burst.life;
+      if (t >= 1) {
+        burst.active = false;
+        burst.container.visible = false;
+        continue;
+      }
+      for (const puff of burst.puffs) {
+        const drag = Math.exp(-2.0 * dt);
+        puff.vx *= drag;
+        puff.vy = puff.vy * drag - 6 * dt;
+        puff.sprite.position.x += puff.vx * dt;
+        puff.sprite.position.y += puff.vy * dt;
+        puff.sprite.rotation += puff.rotSpeed * dt;
+        const s = puff.scale0 + (puff.scale1 - puff.scale0) * (1 - (1 - t) * (1 - t));
+        puff.sprite.scale.set(s);
+      }
+      // Erosion front: intact for the first 15% of life, then eaten to ~0.95.
+      const e = Math.max(0, (t - 0.15) / 0.85);
+      burst.filter.threshold = Math.pow(Math.min(1, e), 1.25) * 0.95;
+      // Cooling tint: hot white → cool smoke tone over the burst life.
+      const hot = burst.tintHot;
+      const cool = burst.tintCool;
+      const r = Math.round(((hot >> 16) & 255) + (((cool >> 16) & 255) - ((hot >> 16) & 255)) * t);
+      const g = Math.round(((hot >> 8) & 255) + (((cool >> 8) & 255) - ((hot >> 8) & 255)) * t);
+      const b = Math.round((hot & 255) + ((cool & 255) - (hot & 255)) * t);
+      burst.filter.setTint((r << 16) | (g << 8) | b);
+    }
+  }
+
   /** PX2: earth / ground-strike shockwave (earth novas, slams). */
   triggerGroundStrike(gx: number, gy: number, radTiles = 2.5): void {
     this.triggerShockwave(gx, gy, radTiles * TILE * 1.05, 0.9, 0.56);
@@ -1336,11 +1461,12 @@ export class VfxSystem {
       st.y = gy;
       st.elapsed = 0;
     }
+    // PX3: void-energy smoke erodes by noise instead of fading (shards below stay).
+    this.spawnErosionBurst(gx, gy - 8, { tint: 0x1f1438, edgeColor: 0xa855f7, count: 6, lifeMs: 900, tintCool: 0x6b5b8f });
     const count = this.quality === 0 ? 8 : 14;
     for (let i = 0; i < count; i++) {
       const ang = (i / count) * Math.PI * 2;
       const spd = 30 + Math.random() * 50;
-      this.spawnParticle(TEX_SMOKE, gx, gy - 8, Math.cos(ang) * spd, Math.sin(ang) * (spd * 0.5) - 10, 0x1f1438, 0.9, 1.8, 0.45, 0.85, 0, 0, 0, 0.92);
       this.spawnParticle(TEX_SHARD, gx, gy - 8, Math.cos(ang) * (spd * 1.2), Math.sin(ang) * (spd * 0.6), 0xa855f7, 0.8, 0.2, 0.35, 1, 0, ang, 4, 0.95);
     }
   }
@@ -1504,6 +1630,9 @@ export class VfxSystem {
 
     // 10d. PX2 Shockwave + Displacement
     this.updateShockwaves(dt);
+
+    // 10e. PX3 Erosion bursts (noise dissolve on impact smoke/energy)
+    this.updateErosionBursts(dt);
 
     // 11. Chain Lightning Forked Arcs
     this.updateChainLightnings(dt);
@@ -1798,6 +1927,8 @@ export class VfxSystem {
           this.cameraRumble = 4;
           // PX2: meteor ground shockwave + refraction
           this.triggerShockwave(m.targetX, m.targetY, m.radiusPx * 1.05, 1, 0.72);
+          // PX3: meteor impact dust/smoke erodes by noise over the crater's life.
+          this.spawnErosionBurst(m.targetX, m.targetY, { tint: 0x2a1a12, edgeColor: 0xff6a00, count: 8, lifeMs: 1500, baseScale: 2.1 });
           // Spawn big burst of embers
           const emberCount = this.quality === 2 ? 40 : this.quality === 1 ? 24 : 12;
           for (let e = 0; e < emberCount; e++) {
@@ -2542,6 +2673,15 @@ export class VfxSystem {
     this.airGfx.destroy();
     this.bloom?.destroy();
     this.bloom = null;
+    for (const burst of this.erosionBursts) {
+      burst.filter?.destroy();
+      burst.filter = null;
+      burst.container?.destroy({ children: true });
+      burst.container = null;
+      burst.puffs = [];
+      burst.active = false;
+    }
+    this.erosionBursts.length = 0;
     this.airLayer.filters = null;
     this.airLayer.filterArea = undefined;
     for (const s of this.shockwaves) s.filter?.destroy();
