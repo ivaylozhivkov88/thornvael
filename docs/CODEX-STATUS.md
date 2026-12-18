@@ -169,3 +169,8 @@ Q10: директно движение за активиране на изход
 - Проверка преди push: `npm run typecheck` чист; `tests/playtest-flow.test.ts` 45/45; `node tools/check-repo.mjs` passed (8499 файла) след provenance поправката (преди нея падаше само на тези 81 записа).
 - Push: на два етапа заради размера (до `168debf0`, после частите и финала). Финален HEAD `429541b7`: CI `50311074957` **success**, Deploy `50311075145` **success**. `origin/main` съдържа целия стек.
 - Файловете на стека: `docs/AGENT-QUEUE.md`, `docs/CODEX-STATUS.md`, `docs/Q10-ACT1-WARRIOR-PLAYTEST.md`, `docs/FREE-PLAYTEST.md`, `docs/free-playtest/*.png` (81), `tools/playtest-drive.mjs`, `tools/playtest-brain.mjs/.d.mts`, `tests/playtest-flow.test.ts`, `src/main.ts` (+1 diagnostics ред), `src/playtest/bridge.ts`. Нищо от забранената Ember повърхност (art/paperdoll/UI стилове) не е пипано.
+## Q10 / фаза 1, т.1 — IN PROGRESS
+
+Codex поема проверката на Акт I. Използва се отделен локален отчет.
+
+Q10: директното движение не преодоля застояването на Bluff. Следват алтернативни посоки.
