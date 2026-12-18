@@ -387,3 +387,7 @@ Q10 фаза 7 т.3: виж docs/Q10-SAVE-SLOTS.md. Следва т.4.
 Q10: Codex поема фаза 7 т.4 в 2026-12-18 23:53 Sofia.
 
 Q10 фаза 7 т.4: виж docs/Q10-INTERRUPTION-REVIEW.md. Следва т.5.
+
+Q10: Codex поема фаза 7 т.5 в 2026-12-18 23:57 Sofia.
+
+Q10 фаза 7 т.5: виж docs/Q10-SAVE-MESSAGES.md. Следва фаза 8.
