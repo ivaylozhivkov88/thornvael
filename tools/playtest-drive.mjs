@@ -1609,14 +1609,12 @@ async function main() {
         )
         .catch(() => null);
       if (loading !== false) {
-        blindTicks = 0;
         await sleep(1000);
         continue;
       }
       // While a mission briefing is up the page can answer but expose no hero;
       // click the briefing like a player instead of calling the page dead.
       if (await dismissBriefing(page)) {
-        blindTicks = 0;
         await sleep(600);
         continue;
       }
@@ -1633,7 +1631,6 @@ async function main() {
       continue;
     }
     blindSince = 0;
-    blindTicks = 0;
     const now = Date.now();
     noteMission(page.url());
     const hero = snapshot.hero;
