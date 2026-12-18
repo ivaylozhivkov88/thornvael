@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-18 02:12 Sofia
+
+- **Час:** 02:12 Sofia, 18.12.2026.
+- **Зелен CI + Deploy на един HEAD:** `72f3cfc4` — CI `50180561404` **success**, Deploy `50180561107` **success** (съдържа Q151 `7d86c8ef`, Q170 `06c680e3`, поправките на забраненото име и `MISSING-TO-GENERATE` §7). Q151 вече е реално в живия build; `f429847a` (само queue ред Q151 DONE) е push-нат след него.
+- **Q170:** DONE — одит/свързване на всичко готово + `sfx_achievement`/`sfx_game_save` + `tests/q170-audio-wiring.test.ts` + `docs/MISSING-TO-GENERATE.md` (за Muse); 9 скрийншота с provenance.
+- **Q151:** DONE по код/документ/guard тестове — `docs/Q151-SEAMLESS-PAPERDOLL.md` (персонален списък, схема/дизайн, живият swap effect, продължаване); 146 gear × 8 тела = 1168 оценки, 0 missing/magenta/пачове/z-order; Scholar Hat fix; `dollSwapEffect()` в инвентар и shop try-on; guard 9 теста + 78+26 засегнати pass; 13 скрийншота с provenance. Остават P0 42 melee legacy hanging оръжия (искат нов anchored арт) и P2 козметични — описани в `docs/MISSING-TO-GENERATE.md` §7.
+- **Токени (01:10 Sofia, pill):** ден 18.12 = 62 531 191 (0.70% от периода; мек таван ~2.58%/ден); седмица = 118.94%; период = 56.82% (reset 2027-01-04).
+- **Следващ старт:** 06:00 Sofia (евтин прозорец 06:00–08:00 преди пик 08:00–12:00) — следваща неclaim-ната задача за DeepSeek от `docs/AGENT-QUEUE.md` (Q10/Q52 по реда), една микро-задача; отчет и при нужда насрочване за 12:00. Пик 03:00–06:00 и 08:00–12:00 — само лека работа.
+
+
 ## 2026-12-18 01:15 Sofia
 
 - **Час:** 01:15 Sofia, 18.12.2026.
