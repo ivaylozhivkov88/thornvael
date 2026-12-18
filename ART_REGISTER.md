@@ -137,3 +137,7 @@ dungeon-door, cave-mouth, signpost одобрени от Ивайло 12.12, з�
 ## Корекция 17.12.2026 23:46 (Muse)
 
 - Q150 DONE (зелен CI+Deploy на `07abd738`): само одобрен арт, code-drawn SVG махнати; 58 non-gear на одобрения shared `sh-material.png`, 139 gear без dedicated арт на одобрени shared пулове, 8 unique без dedicated PNG (списък: `docs/Q150-ITEM-ICONS-AUDIT.md` §7). Нищо не се мести на „одобрен“ от агент.
+
+## Codex — Q10, 19.12.2026
+
+Проверени са файловите препратки на куклата. Не са променяни или одобрявани нови художествени ресурси. Позиционните отклонения са описани в `docs/Q10-PAPERDOLL-REVIEW.md`.
