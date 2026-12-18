@@ -27,6 +27,7 @@ import {
   closeTownPanel,
   decide,
   exitRearmStep,
+  gateApproach,
   navFailure,
   nextSweepPoint,
   nextZoneTarget,
@@ -3023,11 +3024,14 @@ async function main() {
       await setKeys(decision.keys);
     } else if (objective && shouldPath(objective, hero)) {
       await setKeys({});
-      const key = `${objective.x.toFixed(1)},${objective.y.toFixed(1)}`;
+      const approach = objective.label?.startsWith('gate:') && now - goalSince > 5000
+        ? gateApproach(objective, 1 + Math.floor((now - goalSince - 5000) / 2500))
+        : objective;
+      const key = `${approach.x.toFixed(1)},${approach.y.toFixed(1)}`;
       if (key !== lastMoveKey || now - lastMoveAt > 2500) {
         lastMoveKey = key;
         lastMoveAt = now;
-        await moveTo(page, objective.x, objective.y);
+        await moveTo(page, approach.x, approach.y);
       }
     } else {
       await setKeys(decision.keys);

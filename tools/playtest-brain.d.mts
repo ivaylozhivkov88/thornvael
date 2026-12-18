@@ -64,6 +64,7 @@ export declare function resolveZone(
   tolerance?: number,
   arrival?: { x: number; y: number } | null,
 ): string | null;
+export declare function gateApproach(goal: { x: number; y: number }, attempt?: number): { x: number; y: number };
 export declare function exitRearmStep(
   zones: Zone[] | Map<string, Zone>,
   hero: { x: number; y: number } | null,

@@ -7,6 +7,7 @@ import {
   emptyKeys,
   exitRearmStep,
   exitRearmKeys,
+  gateApproach,
   navFailure,
   nextSweepPoint,
   packCentroids,
@@ -21,6 +22,18 @@ import {
   zoneRoute,
   zoneSweep,
 } from "../tools/playtest-brain.mjs";
+
+describe("gate approach", () => {
+  it("cycles through distinct tiles inside the exit trigger", () => {
+    const goal = { x: 720.5, y: 171.5 };
+    const points = Array.from({ length: 9 }, (_, i) => gateApproach(goal, i));
+    expect(new Set(points.map((p) => `${p.x},${p.y}`)).size).toBe(9);
+    for (const p of points) {
+      expect(Math.hypot(Math.floor(p.x) - 720, Math.floor(p.y) - 171)).toBeLessThanOrEqual(1.8);
+    }
+    expect(gateApproach(goal, 9)).toEqual(points[0]);
+  });
+});
 
 const world = [
   {

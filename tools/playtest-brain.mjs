@@ -116,6 +116,13 @@ export function resolveZone(zones, point, reportedId = null, previousId = null, 
   return best?.id ?? null;
 }
 
+/** Try nearby tiles inside the exit trigger when the center is obstructed. */
+export function gateApproach(goal, attempt = 0) {
+  const offsets = [[0, 0], [-1, 0], [0, -1], [1, 0], [0, 1], [-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const [dx, dy] = offsets[((attempt % offsets.length) + offsets.length) % offsets.length];
+  return { x: Math.floor(goal.x) + 0.5 + dx, y: Math.floor(goal.y) + 0.5 + dy };
+}
+
 /** Walk into the landing zone so the game can arm its road exits. */
 export function exitRearmStep(zones, hero, state, attempt = 0) {
   if (!hero || !state || state.armed || !state.origin) return null;
