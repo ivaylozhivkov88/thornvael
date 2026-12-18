@@ -30349,6 +30349,60 @@
       "note": "CB9: phone Inventory & Equipment sheet fits viewport width exactly (390/390) after tap-open (Q49 phone inventory now covered)"
     },
     {
+      "path": "docs/screenshots/cb10-hero-select.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: hero-select screen; subtitle passes behind the hero figure (Q27 finding 4 reproduced)"
+    },
+    {
+      "path": "docs/screenshots/cb10-town.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: Thornwick Outskirts town scene after intro dialogue dismissal (tracker collapsed)"
+    },
+    {
+      "path": "docs/screenshots/cb10-shop-walk.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: shop centre off-camera at spawn; walk via edge taps does not reach it (automation limit, CB9 finding 7)"
+    },
+    {
+      "path": "docs/screenshots/cb10-minimap.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: minimap attempt state during shop navigation try"
+    },
+    {
+      "path": "docs/screenshots/cb10-shop-minimap.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: after minimap click attempt the shop centre is still off-screen (no camera move)"
+    },
+    {
+      "path": "docs/screenshots/cb10-pause-controller.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: pause Controller Skill Assignment panel overflows the 1280x800 viewport (new layout defect for shell UI owner)"
+    },
+    {
+      "path": "docs/screenshots/cb10-map-act2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: Act II Redmarsh Outpost scene via ?mission=m12-128 renders textured terrain, no wedge"
+    },
+    {
+      "path": "docs/screenshots/cb10-map-act3.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: Act III scene via ?mission=m24-192 loads and renders (game alive)"
+    },
+    {
+      "path": "docs/screenshots/cb10-map-act4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB10) on fresh vite build (main-DbihmHbd), 2026-12-18",
+      "note": "CB10: Act IV Highcrest Citadel scene via ?mission=m36-256 renders textured terrain, no wedge"
+    },
+    {
       "path": "docs/free-playtest/01-start.png",
       "license": "own",
       "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
