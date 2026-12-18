@@ -2784,6 +2784,9 @@ async function main() {
             `${goal.label} no closer for ${slowSecs}s at ${hero.x.toFixed(1)},${hero.y.toFixed(1)}` +
             (goalDist !== null ? ` (${goalDist.toFixed(1)}t to goal)` : '') +
             `; mode ${mode}; hp ${Math.round((hero.maxHp > 0 ? hero.hp / hero.maxHp : 1) * 100)}%` +
+            (goal.label.startsWith('gate:') && snapshot.exitState
+              ? `; exits armed=${snapshot.exitState.armed} origin=${JSON.stringify(snapshot.exitState.origin)}`
+              : '') +
             (nearestFoe ? `; nearest foe ${nearestFoe.dist}t (${nearestFoe.rank ?? 'normal'})` : '; no foe within 20t') +
             (nearBag ? `; bag ${nearBag.dist}t` : '') +
             (inFight ? '; in fight' : '') +

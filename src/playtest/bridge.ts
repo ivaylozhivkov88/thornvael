@@ -156,6 +156,8 @@ export interface SnapshotPrompt {
 }
 
 export interface PlaytestSnapshot {
+  /** Read-only road transition state for diagnosing missed exits. */
+  exitState?: { armed: boolean; origin: { x: number; y: number } | null };
   hero: SnapshotHero | null;
   zone: { id: string; name: string } | null;
   scene: string;
@@ -174,6 +176,7 @@ export interface PlaytestSnapshot {
 }
 
 export interface RawSnapshot {
+  exitState?: { armed: boolean; origin: { x: number; y: number } | null };
   hero: SnapshotHero | null;
   zone: { id: string; name: string } | null;
   scene: string;
@@ -292,6 +295,7 @@ export function buildSnapshot(
   return {
     hero: hero ? { ...hero } : null,
     zone: raw.zone ? { ...raw.zone } : null,
+    ...(raw.exitState ? { exitState: { ...raw.exitState, origin: raw.exitState.origin ? { ...raw.exitState.origin } : null } } : {}),
     scene: raw.scene,
     enemies: enemies.slice(0, Math.max(0, limit)),
     prompt:
