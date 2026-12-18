@@ -27,6 +27,12 @@ export interface BossContent {
   /** Authored special attacks; each phase surge plays one, cycling the list. */
   special_callouts?: BossCallout[];
   loot_flavor?: string;
+  /** boss-dialogue.json phase_lines (CB8 voice wiring; played at phase surges). */
+  dialoguePhaseLines?: string[];
+  /** boss-dialogue.json death_line (CB8 voice wiring; played on death). */
+  deathLine?: string;
+  /** boss-dialogue.json taunt_class by hero class name (CB8 voice wiring; played on engage). */
+  tauntByClass?: Record<string, string>;
 }
 
 /**
@@ -320,12 +326,25 @@ export async function loadMissionContent(
         special_callouts: boss.special_callouts ?? [],
         loot_flavor: boss.loot_flavor,
       };
-      const bl = (bossLines as { boss?: string; intro?: string }[]).find((b) => b.boss === bossKey);
+      const bl = (
+        bossLines as {
+          boss?: string;
+          intro?: string;
+          phase_lines?: string[];
+          death_line?: string;
+          taunt_class?: Record<string, string>;
+        }[]
+      ).find((b) => b.boss === bossKey);
       if (bl?.intro)
         (base0.intro_scene as Scene[]).push({
           speaker: bossKey ?? 'boss',
           line: bl.intro,
         });
+      // CB8: boss-dialogue phase/death/taunt lines are voiced by the runtime at
+      // the phase surge, death and first-engage moments (main.ts boss runtime).
+      if (bl?.phase_lines?.length) base0.boss.dialoguePhaseLines = bl.phase_lines;
+      if (bl?.death_line) base0.boss.deathLine = bl.death_line;
+      if (bl?.taunt_class) base0.boss.tauntByClass = bl.taunt_class;
       const reaction = boss.hero_reaction ? [{ speaker: 'hero', line: boss.hero_reaction }] : [];
       base0.victory_epilogue = [...(base0.victory_epilogue ?? []), ...(boss.death_scene ?? []), ...reaction];
     }
@@ -632,6 +651,79 @@ export function townBark(townName: string): string | undefined {
     return false;
   });
   return pick(list)?.line;
+}
+
+/** NPC reaction lines (content/npc-reactions.json, CB8 voice wiring). */
+export interface NpcReaction {
+  id: string;
+  npc_kind: string;
+  class: string | null;
+  female: boolean | null;
+  requires?: string;
+  line: string;
+}
+let npcReactions: NpcReaction[] = [];
+let reactionBossMission: Record<string, string> = {};
+let reactionsLoaded = false;
+/** Loads npc-reactions.json plus the boss->mission map its `boss_*_slain` requirements need. Optional. */
+export async function loadNpcReactions(): Promise<void> {
+  if (reactionsLoaded) return;
+  reactionsLoaded = true;
+  try {
+    const base = import.meta.env.BASE_URL;
+    const r = await fetch(`${base}data/content/npc-reactions.json`);
+    if (r.ok) npcReactions = (await r.json()) as NpcReaction[];
+  } catch {
+    /* optional */
+  }
+  try {
+    const base = import.meta.env.BASE_URL;
+    const r = await fetch(`${base}data/content/bosses.json`);
+    if (r.ok) {
+      const bosses = (await r.json()) as Record<string, { mission?: string }>;
+      for (const [key, b] of Object.entries(bosses)) if (b?.mission) reactionBossMission[key] = b.mission;
+    }
+  } catch {
+    /* optional */
+  }
+}
+
+function reactionRequirementMet(
+  req: string | undefined,
+  completed: readonly string[],
+  flags: Readonly<Record<string, unknown>>,
+  currentAct: number,
+): boolean {
+  if (!req) return true;
+  const act = /^act_(\d)_started$/.exec(req);
+  if (act) return currentAct >= Number(act[1]);
+  const miss = /^(m\d\d)_completed$/.exec(req);
+  if (miss) return completed.some((c) => c === miss[1] || c.startsWith(`${miss[1]}-`));
+  const boss = /^boss_(.+)_slain$/.exec(req);
+  if (boss) {
+    const mission = reactionBossMission[boss[1]];
+    return mission ? completed.some((c) => c === mission || c.startsWith(`${mission.split('-')[0]}-`)) : false;
+  }
+  if (req.startsWith('flag_')) return flags[req.slice(5)] === true || flags[req] === true;
+  return false;
+}
+
+/** First npc-reactions.json line matching the NPC kind, hero class/gender and its requirement. */
+export function findNpcReaction(
+  kindCandidates: readonly string[],
+  heroClass: string,
+  heroFemale: boolean,
+  completed: readonly string[],
+  flags: Readonly<Record<string, unknown>>,
+  currentAct: number,
+): NpcReaction | undefined {
+  return npcReactions.find(
+    (r) =>
+      kindCandidates.includes(r.npc_kind) &&
+      (r.class == null || r.class === heroClass) &&
+      (r.female == null || r.female === heroFemale) &&
+      reactionRequirementMet(r.requires, completed, flags, currentAct),
+  );
 }
 
 /** Help pages and credits lines (content/help-pages.json, content/credits-and-menu.json). */
