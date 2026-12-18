@@ -31421,6 +31421,126 @@
       "license": "own",
       "source": "Q82 derived cutout of the approved doll-anchored armour/robe layer (tools/q82_clean_shields.py; erased-arm mask from doll-anchored/f/_left_arm_cutout.png)",
       "note": "Q82 shield arm-cutout armour layer (project art, alpha-cleaned derivative)"
+    },
+    {
+      "path": "docs/screenshots/q82-shield-armor-m.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q82 shield over armor male: clean rim/no remnants"
+    },
+    {
+      "path": "docs/screenshots/q82-shield-armor-f.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q82 shield over armor female: clean rim/no remnants"
+    },
+    {
+      "path": "docs/screenshots/q82-shield-white-robe-m.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q82 shield over white robe male: clean rim/no remnants"
+    },
+    {
+      "path": "docs/screenshots/q82-shield-white-robe-f.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q82 shield over white robe female: clean rim/no remnants"
+    },
+    {
+      "path": "docs/screenshots/q82-shield-matrix.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q82 matrix of shields × armor/robes × m/f"
+    },
+    {
+      "path": "docs/screenshots/q82-mage-wand-fix.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q82 Mage female wand/staff mapping + scale fix on doll"
+    },
+    {
+      "path": "docs/screenshots/q171-local-town-w3.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 town after despill magenta + shadow ovals fix"
+    },
+    {
+      "path": "docs/screenshots/q171-local-town-crop.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 town crop: no magenta fringe, no black shadow blobs"
+    },
+    {
+      "path": "docs/screenshots/q171-local-slide.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 intro cutscene full modern slide (no letterbox/crop)"
+    },
+    {
+      "path": "docs/screenshots/q171-local-loading.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 loading screen modern slide"
+    },
+    {
+      "path": "docs/screenshots/q171-local-champ-archer.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 champion select archer clean cutout portrait"
+    },
+    {
+      "path": "docs/screenshots/q171-local-town-afterinv.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 narrator hidden behind Inventory after open"
+    },
+    {
+      "path": "docs/screenshots/q171-local-town-inv.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 narrator overlap before/after check"
+    },
+    {
+      "path": "docs/screenshots/q171-portraits-repo.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 8 champion portraits repo cutouts on red background"
+    },
+    {
+      "path": "docs/screenshots/q171-despill-check.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 atlas despill verification contact sheet"
+    },
+    {
+      "path": "docs/screenshots/q171-slides-contact.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 slides contact sheet"
+    },
+    {
+      "path": "docs/screenshots/q171-live-champ-4.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 live champion select before fix (cached old assets)"
+    },
+    {
+      "path": "docs/screenshots/q171-live-begin-0.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 live intro before fix (cropped old box)"
+    },
+    {
+      "path": "docs/screenshots/q171-live-ingame-0.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 live in-game before fix (magenta fringe + shadows)"
+    },
+    {
+      "path": "docs/screenshots/q171-live-afterwait.png",
+      "license": "own",
+      "source": "Playwright screenshot (Q82/Q171) live session 2026-12-18",
+      "note": "Q171 live after deploy/cache wait"
     }
   ],
   "townart/portrait-necromancer.png": {
