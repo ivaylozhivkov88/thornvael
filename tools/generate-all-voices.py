@@ -453,6 +453,17 @@ def collect_clips() -> tuple[
                 cid = f'bd_{slugify(bkey)}_intro'
                 add_clip(cid, intro, bkey, f'Boss intro line for {bkey}')
 
+    # 4c. NPC town dialogue nodes (npc-dialogues.json) -> dlg__<short id>
+    npc_dlg_path = os.path.join(CONTENT_DIR, 'npc-dialogues.json')
+    if os.path.exists(npc_dlg_path):
+        for node in json.load(open(npc_dlg_path, encoding='utf-8')):
+            nid = str(node.get('id', '')).strip()
+            ntxt = str(node.get('text', '')).strip()
+            if not nid or not ntxt:
+                continue
+            short = nid[4:] if nid.startswith('dlg-') else nid
+            add_clip(f'dlg__{slugify(short)}', ntxt, nid, f'Town dialogue node {nid}')
+
     # 5. Town Lore dialogues & Barkeep greetings
     for cid, sp, line in TOWN_LORE_LINES:
         add_clip(cid, line, sp, f'Thornwick town dialogue line ({sp})')

@@ -5,14 +5,18 @@
 
 > **Легенда — Kokoro (добавено 18.12.2026):** Kokoro е **текст-към-говор (TTS)** и може да генерира **само говорни клипове** (NPC реплики, бойни викове с думи, разказвач, tutorial, radio). **Kokoro: ДА** = само секция **8** (говорни клипове). **Kokoro: НЕ** = музика, бос роари, чудовищни гласове, SFX, арт, икони, спрайтове, VFX — те остават за генериране с други инструменти. Колоната `Kokoro?` в резюмето и маркерите по секции го показват изрично.
 
+> **Ръчно генериране (всичко не-Kokoro):** музика, бос роари, чудовищни гласове, SFX, VFX, икони, спрайтове и paperdoll липси са събрани на едно място с **индивидуален промпт за всяка единица** в [`docs/GENERATE-MYSELF.md`](GENERATE-MYSELF.md) (462 единици / 462 промпта).
+
 ## Резюме с числа
 
 | Категория | Липсва за генериране | Kokoro? | Бележка |
 |---|---:|---|---|
 | Item икони — non-gear (отвари/еликсири, томове, свитъци) | **58** | НЕ — арт/икона | 8 отвари/еликсира + 10 тома + 40 свитъка; всички показват общия `itemicons/sh-material.png` |
-| Item икони — gear без собствен арт | **114** | НЕ — арт/икона | 188 gear предмета в runtime: 74 с уникална/батч рисунка, 114 споделят 46 общи файла (`tvitem-*`, `orb.png`, `mirror-of-the-astral-veil.png`) |
-| Item икони — unique без dedicated PNG | **8** | НЕ — арт/икона | от Q98 фикстура `uniqueMissing` (част от 114-те по-горе, но отделен приоритет) |
-| Item икони — set/unique части извън базовите 118 | **29** | НЕ — арт/икона | от тях **17** сет части по Q150 §6 (+12 unique/сет частична употреба) |
+| Item икони — rings/amulets без dedicated арт (за генериране) | **32** | НЕ — арт/икона | 16 пръстена + 16 амулета; всички без собствен doll слой, споделят 3 файла (`tvitem-boreal-frost-weavers-band`, `tvitem-astral-sovereigns-eye`, `tvitem-heart-of-cinders`). С non-gear: **90** за генериране |
+| Item икони — CB7 навързани от doll слоеве (готово, не липсва) | **0** | НЕ — готово | CB7 изряза **23** икони от doll слоеве (`tests/cb7-icon-doll-wiring.fixture.json`): 9 оръжия + 7 брони + 1 ботуши + 6 helm през alias слой; махнати от alias/BAD, добавени в own списъка |
+| Item икони — gear missing-model (НЕ за генериране на икони) | **60** | НЕ — чака модел | 30 оръжия + 11 helm + 8 щит/offhand + 7 брони + 4 ботуши без точен doll слой и без собствена икона; иконата е споделена, моделът на куклата е generic — чака одобрение/нов модел (Q81/Q82 зона), не нова икона |
+| Item икони — unique без dedicated PNG | **8** | НЕ — арт/икона | от Q98 фикстура `uniqueMissing` (отделен приоритет; Warden's Seal-Wand вече ползва CB7 иконата на базовия Astral Archon Wand) |
+| Item икони — set/unique части извън базовите 118 | **29** | НЕ — арт/икона | от тях **17** сет части по Q150 §6 (+12 unique/сет частична употреба); всички са в missing-model или rings/amulets списъците по-горе |
 | Item икони — одобрени, но невключени (сираци) | **32** | НЕ — арт/икона | 27 ръкавици/гривни от премахнатия gloves слот + 5 chronicle икони без item данни |
 | Paperdoll — липсващи собствени модели | **3** | НЕ — арт/paperdoll | Voss's Marrow-Needle, Horn of the Broken Ford, Ashbrook Breaker (по ART-AUDIT; в `doll-layers.json` няма такива ключове) |
 | Portrait арт | **0** | НЕ — арт/портрет | 73/73 портрета (24 merc + 49 NPC) + 47/47 mon + 8 героя съществуват; 171 wiki икони в `public/wiki/icons/` |
@@ -23,7 +27,7 @@
 | VFX | **~32** | НЕ — VFX | 18 bespoke spell VFX + 16 static VFX срещу 50 умения; останалите ползват school projectile/impact |
 | **Говорни клипове — липсващи (Kokoro)** | **1655** | **ДА — TTS говор** | 472 задължителни (runtime вече ги търси: map NPC 13, mcs intro 72, mc intro 36, mt briefing 8, boss baron-vane 6, npc-dialogues 337) + 1183 говорни линии без wiring (quest 259, boss phase 140, tutorial 34, NPC reactions 106, town barks 200, radio 444). Пълен списък: §8 и [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md). |
 
-**Общо липсващи неща за генериране: ~237 арт/иконни единици + 12 музикални теми + ~52+ звука + ~32 VFX.)**
+**Общо липсващи неща за генериране: ~127 арт/иконни единици за генериране (58 non-gear + 32 rings/amulets + 8 unique без dedicated PNG + 29 set/unique части; има припокривания между списъците) + 60 gear missing-model без икона за генериране (чакат модел) + 12 музикални теми + ~52+ звука + ~32 VFX.)**
 **Kokoro (TTS) — говорни клипове: 1655 липсващи (472 задължителни + 1183 за wiring); съществуващи: 2248 `.m4a` клипа (1640 root + 608 hero), от които hero 608/608 пълни, 376 root сираци, 27 остарели `mc_*` в индекса; 0 генерирани от този одит.**
 
 ---
@@ -97,74 +101,42 @@
 
 > Забележка: може да се направи по 1 базова рисунка на школа/тип и варианти, но за да изчезне `sh-material.png` напълно е нужен поне по 1 собствен PNG на предмет (58 файла).
 
-### 1.2 Gear без собствен одобрен арт — 114 предмета (P1/P2)
+### 1.2 Gear икони след CB7 — навързани, за генериране, missing-model (18.12.2026)
 
-Всички долу са runtime `ITEMS` (kind gear) и в момента показват общ/споделен одобрен файл. Формат на реда: `споделен файл (брой): имена`. Ако генерираш dedicated икона за даден предмет, сложи `public/itemicons/<slug>.png`, добави slug в `src/own-item-icons.json` и махни alias-а (ако има такъв в `item-icon-aliases.json`).
+> **CB7 решение (Ivaylo): нови gear икони НЕ се генерират.** Иконата и моделът на куклата трябва да са един и същ предмет. Gear без собствен модел чака одобрение за модел — за него НЕ се генерира отделна икона. За генериране остават само: non-gear (§1.1, 58) + rings/amulets без dedicated арт (32) = **90**.
 
-**Weapon — 38**
-- `tvitem-border-picket-broadsword` (5): Rusty Sword, Iron Sword, Steel Sword, Knight Sword, Thorn Blade
-- `tvitem-galvanic-assaying-staff` (2): Oak Staff, Thorn Staff
-- `tvitem-astral-sovereigns-spire` (4): Ash Staff, Rune Staff, Star Staff, Astral Sovereign's Spire
-- `tvitem-canva-dirk` (7): Adamantium Needle, Flint Stiletto, Steel Rondel, Duelist Poignard, Main-Gauche, Shadow Dirk, Whispering Dirk of the Fen-Strider
-- `tvitem-redmarsh-reavers-cleaver` (6): Woodcutter Handaxe, Bearded Battleaxe, Tempered War Axe, Crescent Broadaxe, Berserker Decapitator, Redmarsh Reaver's Cleaver
-- `tvitem-crown-forged-greatmaul` (2): Steel Warhammer, Crown-Forged Greatmaul
-- `tvitem-foundry-quenched-flamberge` (5): Two-Handed Claymore, Bastard Greatsword, Flamberge, Executioner Blade, Dreadnought Zweihander
-- `tvitem-boreal-frost-weavers-wand` (2): Willow Wand, Boreal Frost-Weaver's Wand
-- `tvitem-drowned-belfry-yew-wand` (2): Yew Wand, Astral Archon Wand
-- `tvitem-ember-weavers-focus` (3): Amber Focus Wand, Crystal Siphon Wand, Ember-Weaver's Focus
+Проверени числа (runtime `iconForItemDef` × точни ключове в `src/doll-layers.json`, 18.12 след CB7):
+- 188 gear предмета: **72** със собствен slug икона (`own-item-icons.json`, вкл. 23-те CB7 изрязания) + **21** с alias към единствена dedicated рисунка = **93** със собствена/единствена рисунка.
+- **95** без собствена рисунка: 32 rings/amulets (за генериране) + 60 missing-model + 3 с точен doll слой без собствен slug (Swift Boots и Windrunner Striders вече ползват `boots-ranger.png` — същото изкуство като слоя; Willow Wand има точен слой `wand-wood.png`, но изрязването без ръка уврежда дървото — оставен на споделената икона до одобрено решение).
 
-**Helm — 17**
-- `tvitem-ditch-walker-kettle-helm` (1): Iron Helm
-- `tvitem-soot-blackened-dread-helm` (1): Steel Helm
-- `tvitem-copper-threaded-scholar-hat` (1): Scholar Hat
-- `tvitem-crown-forged-great-helm` (2): Steel Basinet, Crown-Forged Great-Helm
-- `tvitem-alder-vanguards-sallet` (2): Dread Crest Helm, Alder Vanguard's Sallet
-- `tvitem-astral-sovereigns-diadem` (2): Apprentice Circlet, Astral Sovereign's Diadem
-- `tvitem-peat-stained-stalker-cowl` (1): Sage Cowl
-- `tvitem-refracting-diamond-diadem` (1): Archmage Diadem
-- `tvitem-wormwood-filter-cowl` (1): Stalker Hood
-- `tvitem-redmarsh-reavers-visage` (2): Shadow Mask, Redmarsh Reaver's Visage
-- `tvitem-iron-wardens-visor` (1): Iron Warden's Visor
-- `tvitem-shadow-stalkers-cowl` (1): Shadow-Stalker's Cowl
-- `tvitem-boreal-frost-weavers-circlet` (1): Boreal Frost-Weaver's Circlet
+**CB7 — навързани с изрязване от doll слой (23, готово):** иконата е копие/кроп от същия слой, който куклата рисува; източниците в `public/townart/` не са пипани (hash-ове в `tests/cb7-icon-doll-wiring.fixture.json`).
+- Оръжия (9, skin-mask махане на ръката + alpha bbox кроп от `doll-anchored/m`): Oak Staff (`staff-book`), Ash Staff + Thorn Staff (`staff-dark`), Rune Staff (`staff-crystal`), Star Staff (`staff-lantern`), Yew Wand (`wand-rune`), Amber Focus Wand + Astral Archon Wand (`wand-crystal`), Crystal Siphon Wand (`wand-lantern`).
+- Брони (7, alpha bbox кроп на cutout слоя): Padded Jerkin + Studded Leather Armor (`armor--leather-heavy--cutout`), Chain Mail + Interlocking Ring Mail (`armor--scrap-plate--cutout`), Plate Armor + Gothic Full Plate (`armor--test-plate--cutout`), Hardened Brigandine (`armor--barbarian-harness--cutout`).
+- Ботуши (1): Juggernaut War Greaves (`boots-plate-gold`) — махнат alias към `tvitem-iron-wardens-greaves`.
+- Helm (6, през съществуващия helm alias слой): Scholar Hat (`helm--witchhat-rope`), Apprentice Circlet + Archmage Diadem (`helm--circlet`), Sage Cowl + Stalker Hood (`helm--midge-veil-hood`), Shadow Mask (`helm--inquisition-sight-veil`).
+- Всички 23 slug-а са махнати от `src/data/bad-itemicons.json` (330 остават) и добавени в `src/own-item-icons.json` (267 общо).
 
-**Armor — 14**
-- `tvitem-alder-vanguards-brigandine` (2): Padded Jerkin, Alder Vanguard's Brigandine
-- `tvitem-muster-roll-ring-mail` (2): Chain Mail, Interlocking Ring Mail
-- `tvitem-crown-forged-full-plate` (3): Plate Armor, Gothic Full Plate, Crown-Forged Full Plate
-- `tvitem-salt-cured-brigandine-coat` (1): Studded Leather Armor
-- `tvitem-bog-tanned-leather-jerkin` (1): Hardened Brigandine
-- `tvitem-iron-wardens-hauberk` (1): Iron Warden's Hauberk
-- `tvitem-robe-of-the-blazing-core` (1): Robe of the Blazing Core
-- `tvitem-redmarsh-reavers-hauberk` (1): Redmarsh Reaver's Hauberk
-- `tvitem-boreal-frost-weavers-robe` (1): Boreal Frost-Weaver's Robe
-- `tvitem-astral-sovereigns-robes` (1): Astral Sovereign's Robes
-
-**Ring — 16**
+**За генериране — Rings (16) и Amulets (16):** нямат doll слой и собствена икона; споделят 3 файла.
 - `tvitem-boreal-frost-weavers-band` (16): Ring of Might, Ring of Grace, Ring of Insight, Ring of Calm, Great Ring of Might, Great Ring of Grace, Great Ring of Insight, Great Ring of Calm, Copper Band, Bone Ring, Ring of Valor, Ring of the Scribe, Ring of the Champions, Ring of the High Archon, Signet of Unbroken Vigor, Boreal Frost-Weaver's Band
-
-**Amulet — 16**
 - `tvitem-astral-sovereigns-eye` (8): Ember Charm, Storm Charm, Stone Charm, Clay Talisman, Bronze Locket, Astral Medallion, Prismatic Choker, Astral Sovereign's Eye
 - `tvitem-heart-of-cinders` (8): Frost Charm, Life Charm, Mind Charm, Ward Charm, Bloodstone Pendant, Heart of the Colossus, Medallion of the Celestial Spire, Heart of Cinders
 
-**Shield/Offhand — 7**
-- `orb` (4): Novice Glass Focus, Chiseled Quartz Focus, Astral Sphere, Eye of the Cosmos
-- `mirror-of-the-astral-veil` (2): Radiant Spell-Mirror, Mirror of the Astral Veil
-- `tvitem-iron-wardens-tower` (1): Iron Warden's Tower
+Примерни промптове (rings/amulets):
+1. `dark fantasy RPG item icon, heavy iron signet ring with ember gem, hand-painted, thick dark outline, isolated on solid magenta #FF00FF background, 128x128, no text`
+2. `dark fantasy RPG item icon, astral amulet with glowing teal eye gem on worn chain, hand-painted, thick dark outline, isolated on solid magenta #FF00FF background, 128x128, no text`
 
-**Boots — 6**
-- `tvitem-iron-wardens-greaves` (2): Juggernaut War Greaves, Iron Warden's Greaves
-- `tvitem-threshold-astral-walkers` (1): Astral Walkers
-- `tvitem-boots-of-the-mist-strider` (1): Boots of the Mist-Strider
-- `tvitem-alder-vanguards-striders` (1): Alder Vanguard's Striders
-- `tvitem-crown-forged-greaves` (1): Crown-Forged Greaves
+**Missing-model — НЕ се генерира икона (60):** предметът няма точен собствен слой за никое тяло (`resolved` е generic вид), а иконата му е споделена. Първо трябва одобрен/нов модел; иконата после се реже от него като CB7. Групиране по generic слоя, който куклата ползва в момента (`lookFor` warrior-m):
+- `weapon` (10): Rusty Sword, Iron Sword, Steel Sword, Knight Sword, Thorn Blade, Two-Handed Claymore, Bastard Greatsword, Flamberge, Executioner Blade, Dreadnought Zweihander
+- `weapon-axe` (6): Woodcutter Handaxe, Bearded Battleaxe, Tempered War Axe, Crescent Broadaxe, Berserker Decapitator, Redmarsh Reaver's Cleaver
+- `weapon-dagger` (7): Adamantium Needle, Flint Stiletto, Steel Rondel, Duelist Poignard, Main-Gauche, Shadow Dirk, Whispering Dirk of the Fen-Strider
+- `weapon-mace` (4): Spiked Cudgel, Heavy Morningstar, Steel Warhammer, Crown-Forged Greatmaul
+- `weapon-wand` (3): Ember-Weaver's Focus, Boreal Frost-Weaver's Wand, Astral Sovereign's Spire
+- `helm` (11): Iron Helm, Steel Helm, Steel Basinet, Dread Crest Helm, Iron Warden's Visor, Shadow-Stalker's Cowl, Alder Vanguard's Sallet, Redmarsh Reaver's Visage, Boreal Frost-Weaver's Circlet, Crown-Forged Great-Helm, Astral Sovereign's Diadem
+- щит/offhand (8): Knight Shield (`shield-heater`), Aegis of the Citadel (`shield-round`), Iron Warden's Tower (`shield-tower`), Novice Glass Focus + Chiseled Quartz Focus + Eye of the Cosmos (`offhand-mage-focus`), Astral Sphere (`offhand-mage-orb`), Radiant Spell-Mirror (`offhand-mage-mirror`)
+- `armor` generic (7): Iron Warden's Hauberk, Robe of the Blazing Core, Alder Vanguard's Brigandine, Redmarsh Reaver's Hauberk, Boreal Frost-Weaver's Robe, Crown-Forged Full Plate, Astral Sovereign's Robes
+- `boots` generic (4): Iron Warden's Greaves, Boots of the Mist-Strider, Alder Vanguard's Striders, Crown-Forged Greaves
 
-Примерни промптове (gear):
-1. `dark fantasy RPG item icon, worn iron longsword, notched blade, leather-wrapped grip, hand-painted, thick dark outline, isolated on solid magenta #FF00FF background, 128x128, no text`
-2. `dark fantasy RPG item icon, iron kettle helm with riveted band and weathered patina, hand-painted, thick dark outline, solid magenta #FF00FF background, 128x128, no text`
-3. `dark fantasy RPG item icon, interlocking ring mail hauberk, riveted iron rings over dark cloth, hand-painted, thick dark outline, solid magenta #FF00FF background, 128x128, no text`
-
-> Q98 фикстурата (`tests/q98-item-icons-wiring.fixture.json` → `gearMissing`, 197 имена) е по-широкият списък (118 базови от `items.json` + 79 set/unique части без собствен `<slug>.png`). След Q150 §7 голяма част от базовите вече са с батч рисунки/alias; 114-те по-горе са точният остатък, който още споделя общи файлове. Пълният `gearMissing` е валиден източник за set/unique части извън `ITEMS`.
+> Q98 фикстурата (`tests/q98-item-icons-wiring.fixture.json` → `gearMissing`) е обновена с CB7: 197 → **174** имена без собствен `<slug>.png` (118 базови от `items.json` + set/unique части). Това е по-широкият списък „без собствен файл“; за генериране от него остават само non-gear и rings/amulets по-горе, останалото е missing-model или вече навързано през alias/батч рисунка.
 
 ### 1.3 Unique без dedicated PNG — 8 (P2)
 
@@ -176,7 +148,7 @@
 | Redrock Misericorde | `canva-dirk.png` |
 | Gale-Rigging Composite | `composite-war-bow.png` |
 | Whispering Dirk of the Fen-Strider | `canva-dirk.png` |
-| Warden's Seal-Wand | `tvitem-drowned-belfry-yew-wand.png` (през базовия Astral Archon Wand) |
+| Warden's Seal-Wand | `astral-archon-wand.png` (CB7 изрязана от doll слоя на базовия Astral Archon Wand) |
 | Ruptured Spire Lens | `orb.png` (през Chiseled Quartz Focus) |
 
 Пример: `dark fantasy RPG item icon, ornate unique greatbow of ash wood with brass draft-hooks and ember-red string, hand-painted, dark outline, solid magenta #FF00FF background, 128x128, no text`
@@ -200,7 +172,7 @@
 
 - **27** остатъци от премахнатия gloves слот: `archon-handwraps`, `ash-runner-grips`, `bowyers-horn-bracer`, `brawlers-ironknuckles`, `cinder-weavers-wraps`, `gauntlets-of-the-stone-colossus`, `glove-l`, `grips-of-the-zephyr-archer`, `insulated-assay-gloves`, `iron-gauntlets`, `leather-gloves`, `net-sinker-channeler-wraps`, `novice-wraps`, `peat-ash-silk-gloves`, `punt-pole-grips`, `reinforced-vambraces`, `seawall-grip-bracers`, `shadowstrike-grips`, `silk-gloves`, `spellslingers-silk-cuffs`, `steel-gauntlets`, `studded-bracers`, `tannin-stained-wraps`, `titan-war-gauntlets`, `vanes-whisper-grips`, `velvet-channelers`, `wreck-divers-bracers` — готови PNG-та, но няма gloves слот в runtime; за да се покажат, трябва решение за нов слот/предмети.
 - **5** Act I chronicle икони без item данни: `copper-grounding-ring`, `customs-wardens-seal`, `flintbound-cuirass`, `sealed-courier-tube`, `watchmans-arming-sword`.
-- 353-те стари процедурни placeholder-а в `src/data/bad-itemicons.json` НЕ се ползват и не трябва да се връщат.
+- 330-те стари процедурни placeholder-а в `src/data/bad-itemicons.json` НЕ се ползват и не трябва да се връщат (CB7 махна 23 slug-а от BAD и замени файловете им с реални 128×128 изрязания от doll слоеве).
 
 ---
 
@@ -318,7 +290,7 @@
 
 - **Loading/музика/икони/UI:** не липсват задължителни файлове; `public/uiskin/*` (5 PNG + css) се ползват от `uiskin.css` (зареден в `index.html`).
 - **Бележки за свързване след генериране:**
-  - Item икони: `public/itemicons/<slug>.png` → `src/own-item-icons.json` (+ alias в `src/data/item-icon-aliases.json` за базови/non-gear) → `npm run wiki:data` → тестове `tests/q98-item-icons-wiring.test.ts`, `tests/q150-item-icons-shop-doll.test.ts`, `tests/generated-item-icons.test.ts`.
+  - Item икони: `public/itemicons/<slug>.png` → `src/own-item-icons.json` (+ alias в `src/data/item-icon-aliases.json` за базови/non-gear) → `npm run wiki:data` → тестове `tests/q98-item-icons-wiring.test.ts`, `tests/q150-item-icons-shop-doll.test.ts`, `tests/generated-item-icons.test.ts`, `tests/cb7-icon-doll-wiring.test.ts` (guard: икона = кроп от същия doll слой, източникът е непокътнат по hash).
   - Non-gear: `iconForItemDef` връща fallback за всички non-gear; за да се покаже dedicated икона, добави alias в `item-icon-aliases.json` (кодът вече проверява alias преди всичко) или разшири mapping-а.
   - Арт binary файлове: нов public файл изисква запис в `assets.json` (provenance, license `own`) и `npm run manifest`; НЕ пипай `assets.json` без одобрение.
   - Забранени имена на игри: в текстове/промпти използвай само „D2-стил“.
