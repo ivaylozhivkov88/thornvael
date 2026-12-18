@@ -30445,6 +30445,12 @@
       "note": "A1FIX finding 3 AFTER FIX: Continue Campaign lands straight in Thornwick world (resume=1), arrival beat as dispatch card, W moves immediately; before-state in docs/free-playtest/63-after-continue.png"
     },
     {
+      "path": "docs/screenshots/a1fix4-nameplate.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (A1FIX finding 4) on fresh vite build, 2026-12-18",
+      "note": "A1FIX finding 4 AFTER FIX: hero overhead nameplate shows entered hero name (AuditorProbe) instead of class label Warrior"
+    },
+    {
       "path": "docs/free-playtest/01-start.png",
       "license": "own",
       "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",

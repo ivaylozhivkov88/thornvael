@@ -106,6 +106,10 @@ describe('ARPG In-World Overhead Monster Nameplates & Affix Titles', () => {
     expect(heroPlate.nameColor).toBe(0xffdf78);
     expect(heroPlate.affixes).toBe('');
 
+    // A hero with an entered name shows it, matching the HUD plate (A1FIX finding 4).
+    sim.hero!.name = 'Auditor';
+    expect(getUnitPlateData(sim, 0).name).toBe('Auditor');
+
     // Archer ally
     const allyPlate = getUnitPlateData(sim, 1);
     expect(allyPlate.isEnemy).toBe(false);

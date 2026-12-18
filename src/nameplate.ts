@@ -31,7 +31,10 @@ export function getUnitPlateData(sim: Sim, i: number): UnitPlateData {
   if (isMine) {
     let name = 'Ally';
     if (isHero || kind === Kind.Hero) {
-      name = sim.hero ? (['Warrior', 'Battle Mage', 'Archer', 'Necromancer'][sim.hero.cls] ?? 'Warrior') : 'Hero';
+      // The entered hero name leads (heroHudName's rule); the class name is only
+      // the fallback for bare-link starts with no name (A1FIX finding 4).
+      const entered = sim.hero?.name?.trim();
+      name = entered || (sim.hero ? (['Warrior', 'Battle Mage', 'Archer', 'Necromancer'][sim.hero.cls] ?? 'Warrior') : 'Hero');
     } else if (kind === Kind.Archer) {
       name = 'Rogue Archer';
     } else if (kind === Kind.Golem) {
