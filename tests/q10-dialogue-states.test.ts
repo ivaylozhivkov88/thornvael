@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 const nodes = JSON.parse(readFileSync('public/data/content/npc-dialogues.json', 'utf8')) as {
   id: string;
   text: string;
-  choices?: { label: string }[];
+  choices?: { label: string; next: string }[];
 }[];
 const normalize = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 
@@ -24,5 +24,13 @@ describe('Q10 dialogue review', () => {
       const labels = (node.choices ?? []).map(c => normalize(c.label));
       expect(new Set(labels).size, node.id).toBe(labels.length);
     }
+  });
+
+  it('gives both Fenwick responses their own reply', () => {
+    const node = nodes.find(n => n.id === 'dlg-fenwick-ford-strongbox');
+    const replies = node?.choices?.map(c => nodes.find(n => n.id === c.next)) ?? [];
+    expect(replies).toHaveLength(2);
+    expect(replies.every(Boolean)).toBe(true);
+    expect(new Set(replies.map(n => n!.text)).size).toBe(2);
   });
 });
