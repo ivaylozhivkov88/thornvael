@@ -343,3 +343,7 @@ Q10 фаза 5 т.4: виж docs/Q10-ATMOSPHERE-REVIEW.md. Следва т.5.
 Q10: Codex поема фаза 5 т.5 в 2026-12-18 23:38 Sofia.
 
 Q10 фаза 5 т.5: виж docs/Q10-PERFORMANCE-REVIEW.md. Следва т.6.
+
+Q10: Codex поема фаза 5 т.6 в 2026-12-18 23:40 Sofia.
+
+Q10 фаза 5 т.6: виж docs/Q10-ZONE-RELOAD-REVIEW.md. Следва фаза 6.
