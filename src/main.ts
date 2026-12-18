@@ -4901,6 +4901,7 @@ function readPlaytestSnapshot(): PlaytestSnapshot {
         }
       : null,
     zone: zoneId && zoneName ? { id: zoneId, name: zoneName } : null,
+    exitState: { armed: exitArmed, origin: exitArmAt ? { ...exitArmAt } : null },
     scene,
     enemies,
     prompt: {
