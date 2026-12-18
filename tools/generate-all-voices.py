@@ -462,7 +462,12 @@ def collect_clips() -> tuple[
             if not nid or not ntxt:
                 continue
             short = nid[4:] if nid.startswith('dlg-') else nid
-            add_clip(f'dlg__{slugify(short)}', ntxt, nid, f'Town dialogue node {nid}')
+            cid = f'dlg__{slugify(short)}'
+            # Index only nodes whose clip exists on disk so TEXT_VOICE_INDEX never points at a missing file
+            # (voice-coverage guard); once all clips are generated every node is indexed.
+            if not os.path.exists(os.path.join(VOICES_DIR, f'{cid}.m4a')):
+                continue
+            add_clip(cid, ntxt, nid, f'Town dialogue node {nid}')
 
     # 5. Town Lore dialogues & Barkeep greetings
     for cid, sp, line in TOWN_LORE_LINES:

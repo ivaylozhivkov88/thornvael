@@ -53,7 +53,11 @@ def main() -> None:
             r['profile'] = None
             r['shift'] = 0
             r['bossFx'] = False
-    data = {'source': 'docs/KOKORO-VOICE-AUDIT.md', 'count': len(rows), 'rows': rows}
+    extra_path = os.path.join(ROOT, 'tools', 'kokoro-extra-a3.json')
+    extra = json.load(open(extra_path, encoding='utf-8'))['rows'] if os.path.exists(extra_path) else []
+    have = {r['file'] for r in rows}
+    rows.extend(r for r in extra if r['file'] not in have)
+    data = {'source': 'docs/KOKORO-VOICE-AUDIT.md + tools/kokoro-extra-a3.json', 'count': len(rows), 'rows': rows}
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write('\n')

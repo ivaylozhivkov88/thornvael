@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 371682723,
+ "total": 403179816,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -2268,6 +2268,30 @@
    "size": 40043
   },
   {
+   "path": "audio/voices/boss_baron_vane_pre_01_narrator.m4a",
+   "size": 53441
+  },
+  {
+   "path": "audio/voices/boss_baron_vane_pre_02_baron_vane.m4a",
+   "size": 58799
+  },
+  {
+   "path": "audio/voices/boss_baron_vane_pre_03_npc_orson_quartermaster.m4a",
+   "size": 67772
+  },
+  {
+   "path": "audio/voices/boss_baron_vane_pre_04_baron_vane.m4a",
+   "size": 49897
+  },
+  {
+   "path": "audio/voices/boss_baron_vane_pre_05_hero.m4a",
+   "size": 41517
+  },
+  {
+   "path": "audio/voices/boss_baron_vane_pre_06_baron_vane.m4a",
+   "size": 38359
+  },
+  {
    "path": "audio/voices/boss_elder_juggernaut_pre_01_narrator.m4a",
    "size": 58647
   },
@@ -2722,6 +2746,1354 @@
   {
    "path": "audio/voices/cs_act4_start_08_narrator.m4a",
    "size": 56959
+  },
+  {
+   "path": "audio/voices/dlg__aldric_oakhaven_entry.m4a",
+   "size": 74323
+  },
+  {
+   "path": "audio/voices/dlg__bram_entry_act_1_2.m4a",
+   "size": 72872
+  },
+  {
+   "path": "audio/voices/dlg__bram_entry_act_3.m4a",
+   "size": 71800
+  },
+  {
+   "path": "audio/voices/dlg__bram_entry_act_4.m4a",
+   "size": 63135
+  },
+  {
+   "path": "audio/voices/dlg__bram_favored_customer.m4a",
+   "size": 52030
+  },
+  {
+   "path": "audio/voices/dlg__bram_final_reckoning.m4a",
+   "size": 37075
+  },
+  {
+   "path": "audio/voices/dlg__bram_firepots_quest_after.m4a",
+   "size": 51804
+  },
+  {
+   "path": "audio/voices/dlg__bram_firepots_quest_before.m4a",
+   "size": 69080
+  },
+  {
+   "path": "audio/voices/dlg__bram_firepots_quest_during.m4a",
+   "size": 49993
+  },
+  {
+   "path": "audio/voices/dlg__bram_hidden_stash.m4a",
+   "size": 62454
+  },
+  {
+   "path": "audio/voices/dlg__bram_old_debts.m4a",
+   "size": 61906
+  },
+  {
+   "path": "audio/voices/dlg__bram_quest_after.m4a",
+   "size": 62606
+  },
+  {
+   "path": "audio/voices/dlg__bram_quest_before.m4a",
+   "size": 68894
+  },
+  {
+   "path": "audio/voices/dlg__bram_quest_during.m4a",
+   "size": 64104
+  },
+  {
+   "path": "audio/voices/dlg__bram_regional_intel.m4a",
+   "size": 53555
+  },
+  {
+   "path": "audio/voices/dlg__bram_road_pledge.m4a",
+   "size": 42756
+  },
+  {
+   "path": "audio/voices/dlg__bram_signet_lie.m4a",
+   "size": 120829
+  },
+  {
+   "path": "audio/voices/dlg__bram_signet_ring.m4a",
+   "size": 144460
+  },
+  {
+   "path": "audio/voices/dlg__bram_smokers_quest_after.m4a",
+   "size": 51732
+  },
+  {
+   "path": "audio/voices/dlg__bram_smokers_quest_before.m4a",
+   "size": 61771
+  },
+  {
+   "path": "audio/voices/dlg__bram_smokers_quest_during.m4a",
+   "size": 56586
+  },
+  {
+   "path": "audio/voices/dlg__bram_supplies_talk.m4a",
+   "size": 64667
+  },
+  {
+   "path": "audio/voices/dlg__bram_vinegar_quest_after.m4a",
+   "size": 53817
+  },
+  {
+   "path": "audio/voices/dlg__bram_vinegar_quest_before.m4a",
+   "size": 53277
+  },
+  {
+   "path": "audio/voices/dlg__bram_vinegar_quest_during.m4a",
+   "size": 52748
+  },
+  {
+   "path": "audio/voices/dlg__cairn_pilgrim_quest_after.m4a",
+   "size": 50954
+  },
+  {
+   "path": "audio/voices/dlg__cairn_pilgrim_quest_before.m4a",
+   "size": 76627
+  },
+  {
+   "path": "audio/voices/dlg__cairn_pilgrim_quest_during.m4a",
+   "size": 49498
+  },
+  {
+   "path": "audio/voices/dlg__cistern_entry_act_2.m4a",
+   "size": 72675
+  },
+  {
+   "path": "audio/voices/dlg__cistern_well_quest_after.m4a",
+   "size": 53564
+  },
+  {
+   "path": "audio/voices/dlg__cistern_well_quest_before.m4a",
+   "size": 80416
+  },
+  {
+   "path": "audio/voices/dlg__cistern_well_quest_during.m4a",
+   "size": 50535
+  },
+  {
+   "path": "audio/voices/dlg__drover_entry_act_2.m4a",
+   "size": 74577
+  },
+  {
+   "path": "audio/voices/dlg__drover_mirrors_quest_after.m4a",
+   "size": 54036
+  },
+  {
+   "path": "audio/voices/dlg__drover_mirrors_quest_before.m4a",
+   "size": 93888
+  },
+  {
+   "path": "audio/voices/dlg__drover_mirrors_quest_during.m4a",
+   "size": 56368
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_greeting_high.m4a",
+   "size": 75001
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_greeting_low.m4a",
+   "size": 74147
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_greeting_neutral.m4a",
+   "size": 86079
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_quest_after.m4a",
+   "size": 49875
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_quest_before.m4a",
+   "size": 49875
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_quest_during.m4a",
+   "size": 49875
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_topic_ale.m4a",
+   "size": 60800
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_topic_mercs.m4a",
+   "size": 66387
+  },
+  {
+   "path": "audio/voices/dlg__dunstan_topic_patrons.m4a",
+   "size": 62995
+  },
+  {
+   "path": "audio/voices/dlg__durn_quest_after.m4a",
+   "size": 51435
+  },
+  {
+   "path": "audio/voices/dlg__durn_quest_before.m4a",
+   "size": 62627
+  },
+  {
+   "path": "audio/voices/dlg__durn_quest_during.m4a",
+   "size": 49017
+  },
+  {
+   "path": "audio/voices/dlg__edda_greeting_high.m4a",
+   "size": 72138
+  },
+  {
+   "path": "audio/voices/dlg__edda_greeting_low.m4a",
+   "size": 74707
+  },
+  {
+   "path": "audio/voices/dlg__edda_greeting_neutral.m4a",
+   "size": 79667
+  },
+  {
+   "path": "audio/voices/dlg__edda_quest_after.m4a",
+   "size": 46353
+  },
+  {
+   "path": "audio/voices/dlg__edda_quest_before.m4a",
+   "size": 68347
+  },
+  {
+   "path": "audio/voices/dlg__edda_quest_during.m4a",
+   "size": 43344
+  },
+  {
+   "path": "audio/voices/dlg__edda_topic_grain.m4a",
+   "size": 59505
+  },
+  {
+   "path": "audio/voices/dlg__edda_topic_mill.m4a",
+   "size": 65769
+  },
+  {
+   "path": "audio/voices/dlg__edda_topic_timber.m4a",
+   "size": 59710
+  },
+  {
+   "path": "audio/voices/dlg__elda_ironcamp_entry.m4a",
+   "size": 66780
+  },
+  {
+   "path": "audio/voices/dlg__elias_entry_act_1_2.m4a",
+   "size": 70039
+  },
+  {
+   "path": "audio/voices/dlg__elias_entry_act_3.m4a",
+   "size": 69057
+  },
+  {
+   "path": "audio/voices/dlg__elias_entry_act_4.m4a",
+   "size": 69597
+  },
+  {
+   "path": "audio/voices/dlg__elias_favored_customer.m4a",
+   "size": 43855
+  },
+  {
+   "path": "audio/voices/dlg__elias_final_reckoning.m4a",
+   "size": 43035
+  },
+  {
+   "path": "audio/voices/dlg__elias_hidden_stash.m4a",
+   "size": 55742
+  },
+  {
+   "path": "audio/voices/dlg__elias_old_debts.m4a",
+   "size": 50526
+  },
+  {
+   "path": "audio/voices/dlg__elias_regional_intel.m4a",
+   "size": 61242
+  },
+  {
+   "path": "audio/voices/dlg__elias_road_pledge.m4a",
+   "size": 49964
+  },
+  {
+   "path": "audio/voices/dlg__elias_supplies_talk.m4a",
+   "size": 64717
+  },
+  {
+   "path": "audio/voices/dlg__elowen_oakhaven_entry.m4a",
+   "size": 77649
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_entry_act_1_2.m4a",
+   "size": 65809
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_entry_act_3.m4a",
+   "size": 70520
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_entry_act_4.m4a",
+   "size": 77180
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_favored_customer.m4a",
+   "size": 54237
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_final_reckoning.m4a",
+   "size": 41183
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_ford_rescue.m4a",
+   "size": 91792
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_ford_strongbox.m4a",
+   "size": 88054
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_greeting_high.m4a",
+   "size": 61095
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_greeting_low.m4a",
+   "size": 61884
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_greeting_neutral.m4a",
+   "size": 66890
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_hidden_stash.m4a",
+   "size": 59583
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_old_debts.m4a",
+   "size": 64814
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_quest_after.m4a",
+   "size": 54737
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_quest_before.m4a",
+   "size": 78458
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_quest_during.m4a",
+   "size": 73733
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_regional_intel.m4a",
+   "size": 55877
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_road_pledge.m4a",
+   "size": 45345
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_supplies_talk.m4a",
+   "size": 64414
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_topic_fens.m4a",
+   "size": 52437
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_topic_river.m4a",
+   "size": 57595
+  },
+  {
+   "path": "audio/voices/dlg__fenwick_topic_smugglers.m4a",
+   "size": 59385
+  },
+  {
+   "path": "audio/voices/dlg__garrick_bren_followup.m4a",
+   "size": 53296
+  },
+  {
+   "path": "audio/voices/dlg__garrick_entry_act_1_2.m4a",
+   "size": 76236
+  },
+  {
+   "path": "audio/voices/dlg__garrick_entry_act_3.m4a",
+   "size": 75343
+  },
+  {
+   "path": "audio/voices/dlg__garrick_entry_act_4.m4a",
+   "size": 72085
+  },
+  {
+   "path": "audio/voices/dlg__garrick_favored_customer.m4a",
+   "size": 53508
+  },
+  {
+   "path": "audio/voices/dlg__garrick_final_reckoning.m4a",
+   "size": 39818
+  },
+  {
+   "path": "audio/voices/dlg__garrick_ford_orders.m4a",
+   "size": 104583
+  },
+  {
+   "path": "audio/voices/dlg__garrick_ford_rescue.m4a",
+   "size": 104826
+  },
+  {
+   "path": "audio/voices/dlg__garrick_ford_strongbox.m4a",
+   "size": 92061
+  },
+  {
+   "path": "audio/voices/dlg__garrick_greeting_high.m4a",
+   "size": 61864
+  },
+  {
+   "path": "audio/voices/dlg__garrick_greeting_low.m4a",
+   "size": 70303
+  },
+  {
+   "path": "audio/voices/dlg__garrick_greeting_neutral.m4a",
+   "size": 69944
+  },
+  {
+   "path": "audio/voices/dlg__garrick_greywood_beacon_dark.m4a",
+   "size": 90500
+  },
+  {
+   "path": "audio/voices/dlg__garrick_greywood_beacon_lit.m4a",
+   "size": 99054
+  },
+  {
+   "path": "audio/voices/dlg__garrick_hidden_stash.m4a",
+   "size": 71103
+  },
+  {
+   "path": "audio/voices/dlg__garrick_old_debts.m4a",
+   "size": 68874
+  },
+  {
+   "path": "audio/voices/dlg__garrick_quest_after.m4a",
+   "size": 56794
+  },
+  {
+   "path": "audio/voices/dlg__garrick_quest_before.m4a",
+   "size": 94172
+  },
+  {
+   "path": "audio/voices/dlg__garrick_quest_during.m4a",
+   "size": 56544
+  },
+  {
+   "path": "audio/voices/dlg__garrick_regional_intel.m4a",
+   "size": 76468
+  },
+  {
+   "path": "audio/voices/dlg__garrick_road_pledge.m4a",
+   "size": 45874
+  },
+  {
+   "path": "audio/voices/dlg__garrick_supplies_talk.m4a",
+   "size": 66233
+  },
+  {
+   "path": "audio/voices/dlg__garrick_topic_alder.m4a",
+   "size": 63654
+  },
+  {
+   "path": "audio/voices/dlg__garrick_topic_ravenwatch.m4a",
+   "size": 56085
+  },
+  {
+   "path": "audio/voices/dlg__garrick_topic_watch.m4a",
+   "size": 66999
+  },
+  {
+   "path": "audio/voices/dlg__hale_beacons_quest_after.m4a",
+   "size": 71118
+  },
+  {
+   "path": "audio/voices/dlg__hale_beacons_quest_before.m4a",
+   "size": 85930
+  },
+  {
+   "path": "audio/voices/dlg__hale_beacons_quest_during.m4a",
+   "size": 66653
+  },
+  {
+   "path": "audio/voices/dlg__hale_entry_act_2.m4a",
+   "size": 81981
+  },
+  {
+   "path": "audio/voices/dlg__hale_glyphs_quest_after.m4a",
+   "size": 68548
+  },
+  {
+   "path": "audio/voices/dlg__hale_glyphs_quest_before.m4a",
+   "size": 95822
+  },
+  {
+   "path": "audio/voices/dlg__hale_glyphs_quest_during.m4a",
+   "size": 57434
+  },
+  {
+   "path": "audio/voices/dlg__hale_milestone_quest_after.m4a",
+   "size": 61591
+  },
+  {
+   "path": "audio/voices/dlg__hale_milestone_quest_before.m4a",
+   "size": 80235
+  },
+  {
+   "path": "audio/voices/dlg__hale_milestone_quest_during.m4a",
+   "size": 74724
+  },
+  {
+   "path": "audio/voices/dlg__hale_rawhide_quest_after.m4a",
+   "size": 74460
+  },
+  {
+   "path": "audio/voices/dlg__hale_rawhide_quest_before.m4a",
+   "size": 102945
+  },
+  {
+   "path": "audio/voices/dlg__hale_rawhide_quest_during.m4a",
+   "size": 60808
+  },
+  {
+   "path": "audio/voices/dlg__herbalist_quest_after.m4a",
+   "size": 47612
+  },
+  {
+   "path": "audio/voices/dlg__herbalist_quest_before.m4a",
+   "size": 62135
+  },
+  {
+   "path": "audio/voices/dlg__herbalist_quest_during.m4a",
+   "size": 47044
+  },
+  {
+   "path": "audio/voices/dlg__hobb_entry_act_1_2.m4a",
+   "size": 76559
+  },
+  {
+   "path": "audio/voices/dlg__hobb_entry_act_3.m4a",
+   "size": 73186
+  },
+  {
+   "path": "audio/voices/dlg__hobb_entry_act_4.m4a",
+   "size": 80640
+  },
+  {
+   "path": "audio/voices/dlg__hobb_favored_customer.m4a",
+   "size": 55706
+  },
+  {
+   "path": "audio/voices/dlg__hobb_final_reckoning.m4a",
+   "size": 49076
+  },
+  {
+   "path": "audio/voices/dlg__hobb_greeting_high.m4a",
+   "size": 68359
+  },
+  {
+   "path": "audio/voices/dlg__hobb_greeting_low.m4a",
+   "size": 60651
+  },
+  {
+   "path": "audio/voices/dlg__hobb_greeting_neutral.m4a",
+   "size": 66183
+  },
+  {
+   "path": "audio/voices/dlg__hobb_greywood_ashes.m4a",
+   "size": 92719
+  },
+  {
+   "path": "audio/voices/dlg__hobb_greywood_iron.m4a",
+   "size": 96367
+  },
+  {
+   "path": "audio/voices/dlg__hobb_hidden_stash.m4a",
+   "size": 61709
+  },
+  {
+   "path": "audio/voices/dlg__hobb_muster_after.m4a",
+   "size": 63059
+  },
+  {
+   "path": "audio/voices/dlg__hobb_muster_before.m4a",
+   "size": 98409
+  },
+  {
+   "path": "audio/voices/dlg__hobb_muster_during.m4a",
+   "size": 50043
+  },
+  {
+   "path": "audio/voices/dlg__hobb_old_debts.m4a",
+   "size": 69372
+  },
+  {
+   "path": "audio/voices/dlg__hobb_quest_after.m4a",
+   "size": 46921
+  },
+  {
+   "path": "audio/voices/dlg__hobb_quest_before.m4a",
+   "size": 58605
+  },
+  {
+   "path": "audio/voices/dlg__hobb_quest_during.m4a",
+   "size": 48179
+  },
+  {
+   "path": "audio/voices/dlg__hobb_regional_intel.m4a",
+   "size": 67296
+  },
+  {
+   "path": "audio/voices/dlg__hobb_road_pledge.m4a",
+   "size": 52059
+  },
+  {
+   "path": "audio/voices/dlg__hobb_supplies_talk.m4a",
+   "size": 71775
+  },
+  {
+   "path": "audio/voices/dlg__hobb_topic_armor.m4a",
+   "size": 51177
+  },
+  {
+   "path": "audio/voices/dlg__hobb_topic_forge.m4a",
+   "size": 61800
+  },
+  {
+   "path": "audio/voices/dlg__hobb_topic_gnolls.m4a",
+   "size": 58858
+  },
+  {
+   "path": "audio/voices/dlg__kors_entry_act_1_2.m4a",
+   "size": 76533
+  },
+  {
+   "path": "audio/voices/dlg__kors_entry_act_3.m4a",
+   "size": 88076
+  },
+  {
+   "path": "audio/voices/dlg__kors_entry_act_4.m4a",
+   "size": 68526
+  },
+  {
+   "path": "audio/voices/dlg__kors_favored_customer.m4a",
+   "size": 46771
+  },
+  {
+   "path": "audio/voices/dlg__kors_final_reckoning.m4a",
+   "size": 45497
+  },
+  {
+   "path": "audio/voices/dlg__kors_hidden_stash.m4a",
+   "size": 61487
+  },
+  {
+   "path": "audio/voices/dlg__kors_old_debts.m4a",
+   "size": 68060
+  },
+  {
+   "path": "audio/voices/dlg__kors_regional_intel.m4a",
+   "size": 64001
+  },
+  {
+   "path": "audio/voices/dlg__kors_road_pledge.m4a",
+   "size": 50171
+  },
+  {
+   "path": "audio/voices/dlg__kors_supplies_talk.m4a",
+   "size": 74260
+  },
+  {
+   "path": "audio/voices/dlg__lyra_entry_act_1_2.m4a",
+   "size": 72512
+  },
+  {
+   "path": "audio/voices/dlg__lyra_entry_act_3.m4a",
+   "size": 70424
+  },
+  {
+   "path": "audio/voices/dlg__lyra_entry_act_4.m4a",
+   "size": 74710
+  },
+  {
+   "path": "audio/voices/dlg__lyra_favored_customer.m4a",
+   "size": 45325
+  },
+  {
+   "path": "audio/voices/dlg__lyra_final_reckoning.m4a",
+   "size": 42379
+  },
+  {
+   "path": "audio/voices/dlg__lyra_hidden_stash.m4a",
+   "size": 52514
+  },
+  {
+   "path": "audio/voices/dlg__lyra_old_debts.m4a",
+   "size": 62741
+  },
+  {
+   "path": "audio/voices/dlg__lyra_regional_intel.m4a",
+   "size": 66981
+  },
+  {
+   "path": "audio/voices/dlg__lyra_road_pledge.m4a",
+   "size": 45067
+  },
+  {
+   "path": "audio/voices/dlg__lyra_supplies_talk.m4a",
+   "size": 66406
+  },
+  {
+   "path": "audio/voices/dlg__marlow_greeting_high.m4a",
+   "size": 84600
+  },
+  {
+   "path": "audio/voices/dlg__marlow_greeting_low.m4a",
+   "size": 75205
+  },
+  {
+   "path": "audio/voices/dlg__marlow_greeting_neutral.m4a",
+   "size": 88724
+  },
+  {
+   "path": "audio/voices/dlg__marlow_quest_after.m4a",
+   "size": 65864
+  },
+  {
+   "path": "audio/voices/dlg__marlow_quest_before.m4a",
+   "size": 65864
+  },
+  {
+   "path": "audio/voices/dlg__marlow_quest_during.m4a",
+   "size": 65864
+  },
+  {
+   "path": "audio/voices/dlg__marlow_topic_mint.m4a",
+   "size": 65697
+  },
+  {
+   "path": "audio/voices/dlg__marlow_topic_refugees.m4a",
+   "size": 71510
+  },
+  {
+   "path": "audio/voices/dlg__marlow_topic_tithe.m4a",
+   "size": 70057
+  },
+  {
+   "path": "audio/voices/dlg__marta_bren_forced.m4a",
+   "size": 133210
+  },
+  {
+   "path": "audio/voices/dlg__marta_bren_treated.m4a",
+   "size": 141968
+  },
+  {
+   "path": "audio/voices/dlg__marta_entry_act_1_2.m4a",
+   "size": 111905
+  },
+  {
+   "path": "audio/voices/dlg__marta_entry_act_3.m4a",
+   "size": 122911
+  },
+  {
+   "path": "audio/voices/dlg__marta_entry_act_4.m4a",
+   "size": 134194
+  },
+  {
+   "path": "audio/voices/dlg__marta_favored_customer.m4a",
+   "size": 88835
+  },
+  {
+   "path": "audio/voices/dlg__marta_final_reckoning.m4a",
+   "size": 69716
+  },
+  {
+   "path": "audio/voices/dlg__marta_greeting_high.m4a",
+   "size": 102688
+  },
+  {
+   "path": "audio/voices/dlg__marta_greeting_low.m4a",
+   "size": 98591
+  },
+  {
+   "path": "audio/voices/dlg__marta_greeting_neutral.m4a",
+   "size": 113294
+  },
+  {
+   "path": "audio/voices/dlg__marta_hidden_stash.m4a",
+   "size": 106062
+  },
+  {
+   "path": "audio/voices/dlg__marta_old_debts.m4a",
+   "size": 92323
+  },
+  {
+   "path": "audio/voices/dlg__marta_quest_after.m4a",
+   "size": 71708
+  },
+  {
+   "path": "audio/voices/dlg__marta_quest_before.m4a",
+   "size": 142488
+  },
+  {
+   "path": "audio/voices/dlg__marta_quest_during.m4a",
+   "size": 70358
+  },
+  {
+   "path": "audio/voices/dlg__marta_regional_intel.m4a",
+   "size": 109068
+  },
+  {
+   "path": "audio/voices/dlg__marta_road_pledge.m4a",
+   "size": 86309
+  },
+  {
+   "path": "audio/voices/dlg__marta_supplies_talk.m4a",
+   "size": 128766
+  },
+  {
+   "path": "audio/voices/dlg__marta_topic_ailments.m4a",
+   "size": 102403
+  },
+  {
+   "path": "audio/voices/dlg__marta_topic_kilns.m4a",
+   "size": 95959
+  },
+  {
+   "path": "audio/voices/dlg__marta_topic_remedies.m4a",
+   "size": 85539
+  },
+  {
+   "path": "audio/voices/dlg__orla_ironcamp_entry.m4a",
+   "size": 77734
+  },
+  {
+   "path": "audio/voices/dlg__peatcutter_quest_after.m4a",
+   "size": 38182
+  },
+  {
+   "path": "audio/voices/dlg__peatcutter_quest_before.m4a",
+   "size": 53656
+  },
+  {
+   "path": "audio/voices/dlg__peatcutter_quest_during.m4a",
+   "size": 44079
+  },
+  {
+   "path": "audio/voices/dlg__peddler_entry_act_1_2.m4a",
+   "size": 115958
+  },
+  {
+   "path": "audio/voices/dlg__peddler_greeting_neutral.m4a",
+   "size": 75136
+  },
+  {
+   "path": "audio/voices/dlg__peddler_quest_after.m4a",
+   "size": 70504
+  },
+  {
+   "path": "audio/voices/dlg__peddler_quest_before.m4a",
+   "size": 98432
+  },
+  {
+   "path": "audio/voices/dlg__peddler_quest_during.m4a",
+   "size": 75486
+  },
+  {
+   "path": "audio/voices/dlg__peddler_topic_hounds.m4a",
+   "size": 87965
+  },
+  {
+   "path": "audio/voices/dlg__peddler_topic_salt.m4a",
+   "size": 81961
+  },
+  {
+   "path": "audio/voices/dlg__pip_entry_act_1_2.m4a",
+   "size": 70567
+  },
+  {
+   "path": "audio/voices/dlg__pip_entry_act_3.m4a",
+   "size": 79775
+  },
+  {
+   "path": "audio/voices/dlg__pip_entry_act_4.m4a",
+   "size": 63226
+  },
+  {
+   "path": "audio/voices/dlg__pip_favored_customer.m4a",
+   "size": 45289
+  },
+  {
+   "path": "audio/voices/dlg__pip_final_reckoning.m4a",
+   "size": 41538
+  },
+  {
+   "path": "audio/voices/dlg__pip_hidden_stash.m4a",
+   "size": 62490
+  },
+  {
+   "path": "audio/voices/dlg__pip_old_debts.m4a",
+   "size": 49834
+  },
+  {
+   "path": "audio/voices/dlg__pip_regional_intel.m4a",
+   "size": 55610
+  },
+  {
+   "path": "audio/voices/dlg__pip_road_pledge.m4a",
+   "size": 43661
+  },
+  {
+   "path": "audio/voices/dlg__pip_supplies_talk.m4a",
+   "size": 64283
+  },
+  {
+   "path": "audio/voices/dlg__rowan_entry_act_1_2.m4a",
+   "size": 73948
+  },
+  {
+   "path": "audio/voices/dlg__rowan_entry_act_3.m4a",
+   "size": 61860
+  },
+  {
+   "path": "audio/voices/dlg__rowan_entry_act_4.m4a",
+   "size": 59662
+  },
+  {
+   "path": "audio/voices/dlg__rowan_favored_customer.m4a",
+   "size": 37638
+  },
+  {
+   "path": "audio/voices/dlg__rowan_final_reckoning.m4a",
+   "size": 43625
+  },
+  {
+   "path": "audio/voices/dlg__rowan_hidden_stash.m4a",
+   "size": 58309
+  },
+  {
+   "path": "audio/voices/dlg__rowan_old_debts.m4a",
+   "size": 58755
+  },
+  {
+   "path": "audio/voices/dlg__rowan_regional_intel.m4a",
+   "size": 69735
+  },
+  {
+   "path": "audio/voices/dlg__rowan_road_pledge.m4a",
+   "size": 40878
+  },
+  {
+   "path": "audio/voices/dlg__rowan_supplies_talk.m4a",
+   "size": 55629
+  },
+  {
+   "path": "audio/voices/dlg__runner_entry_act_1_2.m4a",
+   "size": 123071
+  },
+  {
+   "path": "audio/voices/dlg__runner_greeting_neutral.m4a",
+   "size": 97702
+  },
+  {
+   "path": "audio/voices/dlg__runner_quest_after.m4a",
+   "size": 59793
+  },
+  {
+   "path": "audio/voices/dlg__runner_quest_before.m4a",
+   "size": 70601
+  },
+  {
+   "path": "audio/voices/dlg__runner_quest_during.m4a",
+   "size": 66479
+  },
+  {
+   "path": "audio/voices/dlg__runner_topic_garrick.m4a",
+   "size": 73974
+  },
+  {
+   "path": "audio/voices/dlg__runner_topic_hobb.m4a",
+   "size": 49108
+  },
+  {
+   "path": "audio/voices/dlg__sera_entry_act_1_2.m4a",
+   "size": 74645
+  },
+  {
+   "path": "audio/voices/dlg__sera_entry_act_3.m4a",
+   "size": 84118
+  },
+  {
+   "path": "audio/voices/dlg__sera_entry_act_4.m4a",
+   "size": 84018
+  },
+  {
+   "path": "audio/voices/dlg__sera_favored_customer.m4a",
+   "size": 54768
+  },
+  {
+   "path": "audio/voices/dlg__sera_final_reckoning.m4a",
+   "size": 48271
+  },
+  {
+   "path": "audio/voices/dlg__sera_hidden_stash.m4a",
+   "size": 62811
+  },
+  {
+   "path": "audio/voices/dlg__sera_old_debts.m4a",
+   "size": 65860
+  },
+  {
+   "path": "audio/voices/dlg__sera_regional_intel.m4a",
+   "size": 67689
+  },
+  {
+   "path": "audio/voices/dlg__sera_road_pledge.m4a",
+   "size": 47689
+  },
+  {
+   "path": "audio/voices/dlg__sera_supplies_talk.m4a",
+   "size": 59230
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_bitumen_quest_after.m4a",
+   "size": 69583
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_bitumen_quest_before.m4a",
+   "size": 72821
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_bitumen_quest_during.m4a",
+   "size": 50861
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_entry_act_2.m4a",
+   "size": 74745
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_horns_quest_after.m4a",
+   "size": 66634
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_horns_quest_before.m4a",
+   "size": 78309
+  },
+  {
+   "path": "audio/voices/dlg__surveyor_horns_quest_during.m4a",
+   "size": 54624
+  },
+  {
+   "path": "audio/voices/dlg__tomas_entry_act_2.m4a",
+   "size": 89735
+  },
+  {
+   "path": "audio/voices/dlg__tomas_keys_quest_after.m4a",
+   "size": 36278
+  },
+  {
+   "path": "audio/voices/dlg__tomas_keys_quest_before.m4a",
+   "size": 66931
+  },
+  {
+   "path": "audio/voices/dlg__tomas_keys_quest_during.m4a",
+   "size": 54742
+  },
+  {
+   "path": "audio/voices/dlg__tomas_timbers_quest_after.m4a",
+   "size": 51657
+  },
+  {
+   "path": "audio/voices/dlg__tomas_timbers_quest_before.m4a",
+   "size": 68333
+  },
+  {
+   "path": "audio/voices/dlg__tomas_timbers_quest_during.m4a",
+   "size": 52009
+  },
+  {
+   "path": "audio/voices/dlg__toren_oakhaven_entry.m4a",
+   "size": 87948
+  },
+  {
+   "path": "audio/voices/dlg__tull_assay_quest_after.m4a",
+   "size": 42826
+  },
+  {
+   "path": "audio/voices/dlg__tull_assay_quest_before.m4a",
+   "size": 79410
+  },
+  {
+   "path": "audio/voices/dlg__tull_assay_quest_during.m4a",
+   "size": 53854
+  },
+  {
+   "path": "audio/voices/dlg__tull_brine_quest_after.m4a",
+   "size": 54709
+  },
+  {
+   "path": "audio/voices/dlg__tull_brine_quest_before.m4a",
+   "size": 63819
+  },
+  {
+   "path": "audio/voices/dlg__tull_brine_quest_during.m4a",
+   "size": 65301
+  },
+  {
+   "path": "audio/voices/dlg__tull_entry_act_1_2.m4a",
+   "size": 79132
+  },
+  {
+   "path": "audio/voices/dlg__tull_entry_act_3.m4a",
+   "size": 82398
+  },
+  {
+   "path": "audio/voices/dlg__tull_entry_act_4.m4a",
+   "size": 77363
+  },
+  {
+   "path": "audio/voices/dlg__tull_favored_customer.m4a",
+   "size": 52835
+  },
+  {
+   "path": "audio/voices/dlg__tull_final_reckoning.m4a",
+   "size": 45296
+  },
+  {
+   "path": "audio/voices/dlg__tull_hidden_stash.m4a",
+   "size": 73278
+  },
+  {
+   "path": "audio/voices/dlg__tull_old_debts.m4a",
+   "size": 59939
+  },
+  {
+   "path": "audio/voices/dlg__tull_quest_after.m4a",
+   "size": 68617
+  },
+  {
+   "path": "audio/voices/dlg__tull_quest_before.m4a",
+   "size": 80108
+  },
+  {
+   "path": "audio/voices/dlg__tull_quest_during.m4a",
+   "size": 69142
+  },
+  {
+   "path": "audio/voices/dlg__tull_regional_intel.m4a",
+   "size": 68660
+  },
+  {
+   "path": "audio/voices/dlg__tull_road_pledge.m4a",
+   "size": 53148
+  },
+  {
+   "path": "audio/voices/dlg__tull_supplies_talk.m4a",
+   "size": 71391
+  },
+  {
+   "path": "audio/voices/dlg__tull_waterskins_quest_after.m4a",
+   "size": 61398
+  },
+  {
+   "path": "audio/voices/dlg__tull_waterskins_quest_before.m4a",
+   "size": 65659
+  },
+  {
+   "path": "audio/voices/dlg__tull_waterskins_quest_during.m4a",
+   "size": 46790
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_greeting_high.m4a",
+   "size": 79703
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_greeting_low.m4a",
+   "size": 71367
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_greeting_neutral.m4a",
+   "size": 75620
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_quest_after.m4a",
+   "size": 53989
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_quest_before.m4a",
+   "size": 56781
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_quest_during.m4a",
+   "size": 48707
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_topic_kilns_lore.m4a",
+   "size": 70921
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_topic_south.m4a",
+   "size": 63601
+  },
+  {
+   "path": "audio/voices/dlg__vaelen_topic_wards.m4a",
+   "size": 68885
+  },
+  {
+   "path": "audio/voices/dlg__vance_ironcamp_entry.m4a",
+   "size": 71392
+  },
+  {
+   "path": "audio/voices/dlg__veyra_ironcamp_entry.m4a",
+   "size": 66024
+  },
+  {
+   "path": "audio/voices/dlg__vok_entry_act_1_2.m4a",
+   "size": 89246
+  },
+  {
+   "path": "audio/voices/dlg__vok_entry_act_3.m4a",
+   "size": 91088
+  },
+  {
+   "path": "audio/voices/dlg__vok_entry_act_4.m4a",
+   "size": 87083
+  },
+  {
+   "path": "audio/voices/dlg__vok_favored_customer.m4a",
+   "size": 51245
+  },
+  {
+   "path": "audio/voices/dlg__vok_final_reckoning.m4a",
+   "size": 46154
+  },
+  {
+   "path": "audio/voices/dlg__vok_hidden_stash.m4a",
+   "size": 58537
+  },
+  {
+   "path": "audio/voices/dlg__vok_old_debts.m4a",
+   "size": 61120
+  },
+  {
+   "path": "audio/voices/dlg__vok_regional_intel.m4a",
+   "size": 75798
+  },
+  {
+   "path": "audio/voices/dlg__vok_road_pledge.m4a",
+   "size": 54292
+  },
+  {
+   "path": "audio/voices/dlg__vok_supplies_talk.m4a",
+   "size": 75165
+  },
+  {
+   "path": "audio/voices/dlg__zahra_blind_quest_after.m4a",
+   "size": 59709
+  },
+  {
+   "path": "audio/voices/dlg__zahra_blind_quest_before.m4a",
+   "size": 80819
+  },
+  {
+   "path": "audio/voices/dlg__zahra_blind_quest_during.m4a",
+   "size": 40029
+  },
+  {
+   "path": "audio/voices/dlg__zahra_canopic_quest_after.m4a",
+   "size": 52463
+  },
+  {
+   "path": "audio/voices/dlg__zahra_canopic_quest_before.m4a",
+   "size": 77743
+  },
+  {
+   "path": "audio/voices/dlg__zahra_canopic_quest_during.m4a",
+   "size": 55250
+  },
+  {
+   "path": "audio/voices/dlg__zahra_chimes_quest_after.m4a",
+   "size": 48617
+  },
+  {
+   "path": "audio/voices/dlg__zahra_chimes_quest_before.m4a",
+   "size": 65114
+  },
+  {
+   "path": "audio/voices/dlg__zahra_chimes_quest_during.m4a",
+   "size": 56921
+  },
+  {
+   "path": "audio/voices/dlg__zahra_entry_act_1_2.m4a",
+   "size": 79206
+  },
+  {
+   "path": "audio/voices/dlg__zahra_entry_act_3.m4a",
+   "size": 89068
+  },
+  {
+   "path": "audio/voices/dlg__zahra_entry_act_4.m4a",
+   "size": 76382
+  },
+  {
+   "path": "audio/voices/dlg__zahra_favored_customer.m4a",
+   "size": 55352
+  },
+  {
+   "path": "audio/voices/dlg__zahra_final_reckoning.m4a",
+   "size": 42785
+  },
+  {
+   "path": "audio/voices/dlg__zahra_hidden_stash.m4a",
+   "size": 75012
+  },
+  {
+   "path": "audio/voices/dlg__zahra_old_debts.m4a",
+   "size": 71109
+  },
+  {
+   "path": "audio/voices/dlg__zahra_quartz_quest_after.m4a",
+   "size": 68258
+  },
+  {
+   "path": "audio/voices/dlg__zahra_quartz_quest_before.m4a",
+   "size": 58258
+  },
+  {
+   "path": "audio/voices/dlg__zahra_quartz_quest_during.m4a",
+   "size": 47675
+  },
+  {
+   "path": "audio/voices/dlg__zahra_regional_intel.m4a",
+   "size": 61621
+  },
+  {
+   "path": "audio/voices/dlg__zahra_road_pledge.m4a",
+   "size": 41606
+  },
+  {
+   "path": "audio/voices/dlg__zahra_rubbings_quest_after.m4a",
+   "size": 71423
+  },
+  {
+   "path": "audio/voices/dlg__zahra_rubbings_quest_before.m4a",
+   "size": 82016
+  },
+  {
+   "path": "audio/voices/dlg__zahra_rubbings_quest_during.m4a",
+   "size": 69001
+  },
+  {
+   "path": "audio/voices/dlg__zahra_signet_ring.m4a",
+   "size": 154747
+  },
+  {
+   "path": "audio/voices/dlg__zahra_supplies_talk.m4a",
+   "size": 76806
   },
   {
    "path": "audio/voices/hero/archer-female/attack-0.m4a",
@@ -5372,6 +6744,10 @@
    "size": 30979
   },
   {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_bog_scavenger.m4a",
+   "size": 53327
+  },
+  {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_bram.m4a",
    "size": 33930
   },
@@ -5392,8 +6768,16 @@
    "size": 33284
   },
   {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_dike_surveyor.m4a",
+   "size": 62271
+  },
+  {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_drover.m4a",
    "size": 25186
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_fen_hermit.m4a",
+   "size": 56340
   },
   {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_fisher.m4a",
@@ -5432,12 +6816,24 @@
    "size": 42234
   },
   {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_leech_apothecary.m4a",
+   "size": 51225
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_marsh_flagellant.m4a",
+   "size": 54258
+  },
+  {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_miller.m4a",
    "size": 88912
   },
   {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_outrider.m4a",
    "size": 24803
+  },
+  {
+   "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_peat_cutter.m4a",
+   "size": 55584
   },
   {
    "path": "audio/voices/map__act_ii_into_the_redmarsh__npc_reeve.m4a",
@@ -5492,12 +6888,20 @@
    "size": 29080
   },
   {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_cliff_falconer.m4a",
+   "size": 56699
+  },
+  {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_cooper.m4a",
    "size": 33296
   },
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_elowen.m4a",
    "size": 35066
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_escaped_oarsman.m4a",
+   "size": 56936
   },
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_fisher.m4a",
@@ -5532,8 +6936,16 @@
    "size": 32583
   },
   {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_lighthouse_keeper.m4a",
+   "size": 50767
+  },
+  {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_miller.m4a",
    "size": 88650
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_net_mender.m4a",
+   "size": 60673
   },
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_pier_e.m4a",
@@ -5546,6 +6958,10 @@
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_reeve.m4a",
    "size": 97386
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_salt_raker.m4a",
+   "size": 60318
   },
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_scribe.m4a",
@@ -5566,6 +6982,10 @@
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_toren.m4a",
    "size": 31802
+  },
+  {
+   "path": "audio/voices/map__act_iii_the_iron_coast__npc_wreck_diver.m4a",
+   "size": 57536
   },
   {
    "path": "audio/voices/map__act_iii_the_iron_coast__npc_ysolde.m4a",
@@ -5658,6 +7078,10 @@
   {
    "path": "audio/voices/map__act_iv_crown_and_ember__npc_reeve.m4a",
    "size": 97584
+  },
+  {
+   "path": "audio/voices/map__act_iv_crown_and_ember__npc_relic_smuggler.m4a",
+   "size": 62918
   },
   {
    "path": "audio/voices/map__act_iv_crown_and_ember__npc_scribe.m4a",
@@ -8680,24 +10104,40 @@
    "size": 29636
   },
   {
+   "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_06_npc_garrick_captain.m4a",
+   "size": 56650
+  },
+  {
+   "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_07_field_scout_bren.m4a",
+   "size": 65995
+  },
+  {
+   "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_08_hero.m4a",
+   "size": 56060
+  },
+  {
+   "path": "audio/voices/mc_m03_nightfall_at_ravenwatch_intro_09_the_ledger.m4a",
+   "size": 73047
+  },
+  {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_01_narrator.m4a",
    "size": 52971
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_02_npc_marta_alchemist.m4a",
-   "size": 84781
+   "size": 114255
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_03_npc_garrick_captain.m4a",
-   "size": 42687
+   "size": 78645
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_04_npc_hobb_smith.m4a",
-   "size": 36702
+   "size": 52472
   },
   {
    "path": "audio/voices/mc_m04_the_sunken_sanctum_intro_05_hero.m4a",
-   "size": 26668
+   "size": 67092
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_01_narrator.m4a",
@@ -8705,11 +10145,15 @@
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_02_npc_garrick_captain.m4a",
-   "size": 52606
+   "size": 99491
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_03_npc_fenwick_ferryman.m4a",
    "size": 46175
+  },
+  {
+   "path": "audio/voices/mc_m05_lantern_passage_intro_04_field_courier_corin.m4a",
+   "size": 61403
   },
   {
    "path": "audio/voices/mc_m05_lantern_passage_intro_04_npc_garrick_captain.m4a",
@@ -8720,12 +10164,24 @@
    "size": 29289
   },
   {
+   "path": "audio/voices/mc_m05_lantern_passage_intro_05_npc_garrick_captain.m4a",
+   "size": 50507
+  },
+  {
+   "path": "audio/voices/mc_m05_lantern_passage_intro_06_hero.m4a",
+   "size": 29289
+  },
+  {
    "path": "audio/voices/mc_m06_greywood_supply_intro_01_narrator.m4a",
    "size": 49823
   },
   {
    "path": "audio/voices/mc_m06_greywood_supply_intro_02_npc_hobb_smith.m4a",
-   "size": 57425
+   "size": 95970
+  },
+  {
+   "path": "audio/voices/mc_m06_greywood_supply_intro_03_field_quartermaster_tarn.m4a",
+   "size": 55997
   },
   {
    "path": "audio/voices/mc_m06_greywood_supply_intro_03_npc_marta_alchemist.m4a",
@@ -8736,7 +10192,19 @@
    "size": 46689
   },
   {
+   "path": "audio/voices/mc_m06_greywood_supply_intro_04_npc_marta_alchemist.m4a",
+   "size": 82437
+  },
+  {
    "path": "audio/voices/mc_m06_greywood_supply_intro_05_hero.m4a",
+   "size": 33877
+  },
+  {
+   "path": "audio/voices/mc_m06_greywood_supply_intro_05_npc_garrick_captain.m4a",
+   "size": 46486
+  },
+  {
+   "path": "audio/voices/mc_m06_greywood_supply_intro_06_hero.m4a",
    "size": 33877
   },
   {
@@ -8745,7 +10213,7 @@
   },
   {
    "path": "audio/voices/mc_m07_split_vanguard_intro_02_npc_marta_alchemist.m4a",
-   "size": 100448
+   "size": 138965
   },
   {
    "path": "audio/voices/mc_m07_split_vanguard_intro_03_npc_garrick_captain.m4a",
@@ -8758,6 +10226,10 @@
   {
    "path": "audio/voices/mc_m07_split_vanguard_intro_05_hero.m4a",
    "size": 30918
+  },
+  {
+   "path": "audio/voices/mc_m07_split_vanguard_intro_06_the_ledger.m4a",
+   "size": 105098
   },
   {
    "path": "audio/voices/mc_m08_alder_bridge_intro_01_narrator.m4a",
@@ -8780,6 +10252,14 @@
    "size": 32470
   },
   {
+   "path": "audio/voices/mc_m08_alder_bridge_intro_05_npc_fenwick_ferryman.m4a",
+   "size": 52804
+  },
+  {
+   "path": "audio/voices/mc_m08_alder_bridge_intro_06_hero.m4a",
+   "size": 32470
+  },
+  {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_01_narrator.m4a",
    "size": 54601
   },
@@ -8789,7 +10269,7 @@
   },
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_03_npc_marta_alchemist.m4a",
-   "size": 99255
+   "size": 152373
   },
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_04_npc_garrick_captain.m4a",
@@ -8798,6 +10278,10 @@
   {
    "path": "audio/voices/mc_m09_ironhide_hunt_intro_05_hero.m4a",
    "size": 31272
+  },
+  {
+   "path": "audio/voices/mc_m09_ironhide_hunt_intro_06_the_ledger.m4a",
+   "size": 66346
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_01_narrator.m4a",
@@ -8809,11 +10293,11 @@
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_03_npc_marta_alchemist.m4a",
-   "size": 95486
+   "size": 126277
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_04_npc_garrick_captain.m4a",
-   "size": 27305
+   "size": 62555
   },
   {
    "path": "audio/voices/mc_m10_undervault_links_intro_05_hero.m4a",
@@ -8825,19 +10309,35 @@
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_02_npc_garrick_captain.m4a",
-   "size": 45902
+   "size": 45450
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_03_morvessa.m4a",
    "size": 43687
   },
   {
+   "path": "audio/voices/mc_m11_ashbrook_retreat_intro_03_npc_marta_alchemist.m4a",
+   "size": 112719
+  },
+  {
+   "path": "audio/voices/mc_m11_ashbrook_retreat_intro_04_npc_hobb_smith.m4a",
+   "size": 54989
+  },
+  {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_04_npc_marta_alchemist.m4a",
    "size": 74249
   },
   {
+   "path": "audio/voices/mc_m11_ashbrook_retreat_intro_05_npc_fenwick_ferryman.m4a",
+   "size": 34026
+  },
+  {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_05_npc_hobb_smith.m4a",
    "size": 50560
+  },
+  {
+   "path": "audio/voices/mc_m11_ashbrook_retreat_intro_06_hero.m4a",
+   "size": 36828
   },
   {
    "path": "audio/voices/mc_m11_ashbrook_retreat_intro_06_morvessa.m4a",
@@ -8901,7 +10401,7 @@
   },
   {
    "path": "audio/voices/mc_m14_scattered_scouts_intro_02_field_warden_hale.m4a",
-   "size": 56957
+   "size": 59606
   },
   {
    "path": "audio/voices/mc_m14_scattered_scouts_intro_03_npc_tull_water_seller.m4a",
@@ -8964,6 +10464,14 @@
    "size": 60725
   },
   {
+   "path": "audio/voices/mc_m17_mire_convoy_intro_02_npc_durn_wagonmaster.m4a",
+   "size": 67282
+  },
+  {
+   "path": "audio/voices/mc_m17_mire_convoy_intro_03_npc_bram_quartermaster.m4a",
+   "size": 60348
+  },
+  {
    "path": "audio/voices/mc_m17_mire_convoy_intro_03_npc_tull_water_seller.m4a",
    "size": 57626
   },
@@ -8972,7 +10480,19 @@
    "size": 37026
   },
   {
+   "path": "audio/voices/mc_m17_mire_convoy_intro_04_npc_tull_water_seller.m4a",
+   "size": 56717
+  },
+  {
+   "path": "audio/voices/mc_m17_mire_convoy_intro_05_field_warden_hale.m4a",
+   "size": 37026
+  },
+  {
    "path": "audio/voices/mc_m17_mire_convoy_intro_05_hero.m4a",
+   "size": 33823
+  },
+  {
+   "path": "audio/voices/mc_m17_mire_convoy_intro_06_hero.m4a",
    "size": 33823
   },
   {
@@ -8981,7 +10501,7 @@
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_02_npc_bram_quartermaster.m4a",
-   "size": 55451
+   "size": 55616
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_03_npc_tull_water_seller.m4a",
@@ -8993,7 +10513,7 @@
   },
   {
    "path": "audio/voices/mc_m18_granary_raid_intro_05_hero.m4a",
-   "size": 30575
+   "size": 54316
   },
   {
    "path": "audio/voices/mc_m19_hexer_capture_intro_01_narrator.m4a",
@@ -9004,6 +10524,10 @@
    "size": 83563
   },
   {
+   "path": "audio/voices/mc_m19_hexer_capture_intro_03_matriarch_voss.m4a",
+   "size": 40943
+  },
+  {
    "path": "audio/voices/mc_m19_hexer_capture_intro_03_npc_zahra_scholar.m4a",
    "size": 53149
   },
@@ -9012,7 +10536,19 @@
    "size": 36780
   },
   {
+   "path": "audio/voices/mc_m19_hexer_capture_intro_04_npc_zahra_scholar.m4a",
+   "size": 55274
+  },
+  {
    "path": "audio/voices/mc_m19_hexer_capture_intro_05_hero.m4a",
+   "size": 24926
+  },
+  {
+   "path": "audio/voices/mc_m19_hexer_capture_intro_05_npc_bram_quartermaster.m4a",
+   "size": 35982
+  },
+  {
+   "path": "audio/voices/mc_m19_hexer_capture_intro_06_hero.m4a",
    "size": 24926
   },
   {
@@ -9024,6 +10560,14 @@
    "size": 44925
   },
   {
+   "path": "audio/voices/mc_m20_deep_quarry_intro_02_npc_gorin_miner.m4a",
+   "size": 53865
+  },
+  {
+   "path": "audio/voices/mc_m20_deep_quarry_intro_03_npc_bram_quartermaster.m4a",
+   "size": 46628
+  },
+  {
    "path": "audio/voices/mc_m20_deep_quarry_intro_03_npc_zahra_scholar.m4a",
    "size": 54188
   },
@@ -9032,7 +10576,19 @@
    "size": 39095
   },
   {
+   "path": "audio/voices/mc_m20_deep_quarry_intro_04_npc_zahra_scholar.m4a",
+   "size": 54720
+  },
+  {
+   "path": "audio/voices/mc_m20_deep_quarry_intro_05_field_miner_tomas.m4a",
+   "size": 39095
+  },
+  {
    "path": "audio/voices/mc_m20_deep_quarry_intro_05_hero.m4a",
+   "size": 32269
+  },
+  {
+   "path": "audio/voices/mc_m20_deep_quarry_intro_06_hero.m4a",
    "size": 32269
   },
   {
@@ -9060,12 +10616,24 @@
    "size": 52318
   },
   {
+   "path": "audio/voices/mc_m22_fleeing_column_intro_02_commander_vorn.m4a",
+   "size": 87990
+  },
+  {
    "path": "audio/voices/mc_m22_fleeing_column_intro_02_field_warden_hale.m4a",
    "size": 59050
   },
   {
+   "path": "audio/voices/mc_m22_fleeing_column_intro_03_field_warden_hale.m4a",
+   "size": 60074
+  },
+  {
    "path": "audio/voices/mc_m22_fleeing_column_intro_03_npc_tull_water_seller.m4a",
    "size": 59150
+  },
+  {
+   "path": "audio/voices/mc_m22_fleeing_column_intro_04_npc_tull_water_seller.m4a",
+   "size": 58537
   },
   {
    "path": "audio/voices/mc_m22_fleeing_column_intro_04_npc_zahra_scholar.m4a",
@@ -9073,6 +10641,14 @@
   },
   {
    "path": "audio/voices/mc_m22_fleeing_column_intro_05_hero.m4a",
+   "size": 37847
+  },
+  {
+   "path": "audio/voices/mc_m22_fleeing_column_intro_05_npc_zahra_scholar.m4a",
+   "size": 50268
+  },
+  {
+   "path": "audio/voices/mc_m22_fleeing_column_intro_06_hero.m4a",
    "size": 37847
   },
   {
@@ -9126,6 +10702,18 @@
   {
    "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_05_hero.m4a",
    "size": 47052
+  },
+  {
+   "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_06_npc_aldric_bailiff.m4a",
+   "size": 72924
+  },
+  {
+   "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_07_hero.m4a",
+   "size": 52949
+  },
+  {
+   "path": "audio/voices/mc_m24_pledge_at_oakhaven_intro_08_npc_kors_shipwright.m4a",
+   "size": 34193
   },
   {
    "path": "audio/voices/mc_m25_cinder_wards_intro_01_narrator.m4a",
@@ -9204,6 +10792,10 @@
    "size": 31571
   },
   {
+   "path": "audio/voices/mc_m30_starved_bastion_intro_04_hero.m4a",
+   "size": 81828
+  },
+  {
    "path": "audio/voices/mc_m31_riverlock_crossing_intro_01_narrator.m4a",
    "size": 87990
   },
@@ -9238,6 +10830,10 @@
   {
    "path": "audio/voices/mc_m33_high_stakes_gambit_intro_03_hero.m4a",
    "size": 33740
+  },
+  {
+   "path": "audio/voices/mc_m33_high_stakes_gambit_intro_04_npc_orson_quartermaster.m4a",
+   "size": 73649
   },
   {
    "path": "audio/voices/mc_m34_clashing_banners_intro_01_narrator.m4a",
@@ -9808,8 +11404,296 @@
    "size": 56164
   },
   {
+   "path": "audio/voices/mcs_m24_pledge_at_oakhaven_intro_01_narrator.m4a",
+   "size": 52303
+  },
+  {
+   "path": "audio/voices/mcs_m24_pledge_at_oakhaven_intro_02_npc_kors_shipwright.m4a",
+   "size": 50829
+  },
+  {
+   "path": "audio/voices/mcs_m24_pledge_at_oakhaven_intro_03_npc_lyra_warden.m4a",
+   "size": 36553
+  },
+  {
+   "path": "audio/voices/mcs_m24_pledge_at_oakhaven_intro_04_hero.m4a",
+   "size": 35726
+  },
+  {
+   "path": "audio/voices/mcs_m24_pledge_at_oakhaven_intro_05_npc_pip_mudlark.m4a",
+   "size": 34454
+  },
+  {
+   "path": "audio/voices/mcs_m24_pledge_at_oakhaven_intro_06_narrator.m4a",
+   "size": 49120
+  },
+  {
+   "path": "audio/voices/mcs_m27_field_infirmary_intro_01_narrator.m4a",
+   "size": 43478
+  },
+  {
+   "path": "audio/voices/mcs_m27_field_infirmary_intro_02_npc_sera_healer.m4a",
+   "size": 38308
+  },
+  {
+   "path": "audio/voices/mcs_m27_field_infirmary_intro_03_npc_lyra_warden.m4a",
+   "size": 41585
+  },
+  {
+   "path": "audio/voices/mcs_m27_field_infirmary_intro_04_hero.m4a",
+   "size": 45689
+  },
+  {
+   "path": "audio/voices/mcs_m27_field_infirmary_intro_05_npc_sera_healer.m4a",
+   "size": 43295
+  },
+  {
+   "path": "audio/voices/mcs_m27_field_infirmary_intro_06_narrator.m4a",
+   "size": 50428
+  },
+  {
+   "path": "audio/voices/mcs_m28_sunken_citadel_intro_01_narrator.m4a",
+   "size": 51888
+  },
+  {
+   "path": "audio/voices/mcs_m28_sunken_citadel_intro_02_npc_pip_mudlark.m4a",
+   "size": 38503
+  },
+  {
+   "path": "audio/voices/mcs_m28_sunken_citadel_intro_03_npc_sera_healer.m4a",
+   "size": 42336
+  },
+  {
+   "path": "audio/voices/mcs_m28_sunken_citadel_intro_04_npc_kors_shipwright.m4a",
+   "size": 48662
+  },
+  {
+   "path": "audio/voices/mcs_m28_sunken_citadel_intro_05_hero.m4a",
+   "size": 49522
+  },
+  {
+   "path": "audio/voices/mcs_m28_sunken_citadel_intro_06_narrator.m4a",
+   "size": 44211
+  },
+  {
+   "path": "audio/voices/mcs_m33_high_stakes_gambit_intro_01_narrator.m4a",
+   "size": 54362
+  },
+  {
+   "path": "audio/voices/mcs_m33_high_stakes_gambit_intro_02_npc_pip_mudlark.m4a",
+   "size": 35938
+  },
+  {
+   "path": "audio/voices/mcs_m33_high_stakes_gambit_intro_03_npc_lyra_warden.m4a",
+   "size": 46267
+  },
+  {
+   "path": "audio/voices/mcs_m33_high_stakes_gambit_intro_04_hero.m4a",
+   "size": 47586
+  },
+  {
+   "path": "audio/voices/mcs_m33_high_stakes_gambit_intro_05_npc_sera_healer.m4a",
+   "size": 49491
+  },
+  {
+   "path": "audio/voices/mcs_m33_high_stakes_gambit_intro_06_narrator.m4a",
+   "size": 49305
+  },
+  {
+   "path": "audio/voices/mcs_m34_clashing_banners_intro_01_narrator.m4a",
+   "size": 46936
+  },
+  {
+   "path": "audio/voices/mcs_m34_clashing_banners_intro_02_npc_lyra_warden.m4a",
+   "size": 43789
+  },
+  {
+   "path": "audio/voices/mcs_m34_clashing_banners_intro_03_npc_sera_healer.m4a",
+   "size": 38742
+  },
+  {
+   "path": "audio/voices/mcs_m34_clashing_banners_intro_04_hero.m4a",
+   "size": 40002
+  },
+  {
+   "path": "audio/voices/mcs_m34_clashing_banners_intro_05_npc_kors_shipwright.m4a",
+   "size": 26559
+  },
+  {
+   "path": "audio/voices/mcs_m34_clashing_banners_intro_06_narrator.m4a",
+   "size": 50469
+  },
+  {
+   "path": "audio/voices/mcs_m35_burning_harbor_intro_01_narrator.m4a",
+   "size": 56547
+  },
+  {
+   "path": "audio/voices/mcs_m35_burning_harbor_intro_02_npc_kors_shipwright.m4a",
+   "size": 41287
+  },
+  {
+   "path": "audio/voices/mcs_m35_burning_harbor_intro_03_npc_lyra_warden.m4a",
+   "size": 41848
+  },
+  {
+   "path": "audio/voices/mcs_m35_burning_harbor_intro_04_hero.m4a",
+   "size": 27974
+  },
+  {
+   "path": "audio/voices/mcs_m35_burning_harbor_intro_05_npc_pip_mudlark.m4a",
+   "size": 30176
+  },
+  {
+   "path": "audio/voices/mcs_m35_burning_harbor_intro_06_narrator.m4a",
+   "size": 42489
+  },
+  {
+   "path": "audio/voices/mcs_m36_heartland_march_intro_01_narrator.m4a",
+   "size": 53261
+  },
+  {
+   "path": "audio/voices/mcs_m36_heartland_march_intro_02_npc_vok_forgemaster.m4a",
+   "size": 49116
+  },
+  {
+   "path": "audio/voices/mcs_m36_heartland_march_intro_03_npc_rowan_commander.m4a",
+   "size": 41430
+  },
+  {
+   "path": "audio/voices/mcs_m36_heartland_march_intro_04_hero.m4a",
+   "size": 54680
+  },
+  {
+   "path": "audio/voices/mcs_m36_heartland_march_intro_05_npc_vok_forgemaster.m4a",
+   "size": 46477
+  },
+  {
+   "path": "audio/voices/mcs_m36_heartland_march_intro_06_narrator.m4a",
+   "size": 46490
+  },
+  {
+   "path": "audio/voices/mcs_m37_shattered_beacons_intro_01_narrator.m4a",
+   "size": 48293
+  },
+  {
+   "path": "audio/voices/mcs_m37_shattered_beacons_intro_02_npc_elias_penitent.m4a",
+   "size": 38074
+  },
+  {
+   "path": "audio/voices/mcs_m37_shattered_beacons_intro_03_field_ash_scout.m4a",
+   "size": 42389
+  },
+  {
+   "path": "audio/voices/mcs_m37_shattered_beacons_intro_04_npc_rowan_commander.m4a",
+   "size": 38512
+  },
+  {
+   "path": "audio/voices/mcs_m37_shattered_beacons_intro_05_hero.m4a",
+   "size": 35504
+  },
+  {
+   "path": "audio/voices/mcs_m37_shattered_beacons_intro_06_narrator.m4a",
+   "size": 39085
+  },
+  {
+   "path": "audio/voices/mcs_m39_flight_of_malrik_intro_01_narrator.m4a",
+   "size": 50210
+  },
+  {
+   "path": "audio/voices/mcs_m39_flight_of_malrik_intro_02_npc_elias_penitent.m4a",
+   "size": 42001
+  },
+  {
+   "path": "audio/voices/mcs_m39_flight_of_malrik_intro_03_hero.m4a",
+   "size": 35686
+  },
+  {
+   "path": "audio/voices/mcs_m39_flight_of_malrik_intro_04_npc_elias_penitent.m4a",
+   "size": 35695
+  },
+  {
+   "path": "audio/voices/mcs_m39_flight_of_malrik_intro_05_npc_rowan_commander.m4a",
+   "size": 37537
+  },
+  {
+   "path": "audio/voices/mcs_m39_flight_of_malrik_intro_06_narrator.m4a",
+   "size": 42493
+  },
+  {
+   "path": "audio/voices/mcs_m41_gauntlet_of_iron_intro_01_narrator.m4a",
+   "size": 52151
+  },
+  {
+   "path": "audio/voices/mcs_m41_gauntlet_of_iron_intro_02_npc_rowan_commander.m4a",
+   "size": 39253
+  },
+  {
+   "path": "audio/voices/mcs_m41_gauntlet_of_iron_intro_03_npc_vok_forgemaster.m4a",
+   "size": 43273
+  },
+  {
+   "path": "audio/voices/mcs_m41_gauntlet_of_iron_intro_04_field_ash_scout.m4a",
+   "size": 41132
+  },
+  {
+   "path": "audio/voices/mcs_m41_gauntlet_of_iron_intro_05_hero.m4a",
+   "size": 35148
+  },
+  {
+   "path": "audio/voices/mcs_m41_gauntlet_of_iron_intro_06_narrator.m4a",
+   "size": 52272
+  },
+  {
+   "path": "audio/voices/mcs_m44_threshold_choice_intro_01_narrator.m4a",
+   "size": 54433
+  },
+  {
+   "path": "audio/voices/mcs_m44_threshold_choice_intro_02_npc_elias_penitent.m4a",
+   "size": 34628
+  },
+  {
+   "path": "audio/voices/mcs_m44_threshold_choice_intro_03_npc_rowan_commander.m4a",
+   "size": 34201
+  },
+  {
+   "path": "audio/voices/mcs_m44_threshold_choice_intro_04_hero.m4a",
+   "size": 52190
+  },
+  {
+   "path": "audio/voices/mcs_m44_threshold_choice_intro_05_npc_vok_forgemaster.m4a",
+   "size": 34826
+  },
+  {
+   "path": "audio/voices/mcs_m44_threshold_choice_intro_06_narrator.m4a",
+   "size": 47183
+  },
+  {
+   "path": "audio/voices/mcs_m45_crown_of_order_intro_01_narrator.m4a",
+   "size": 47695
+  },
+  {
+   "path": "audio/voices/mcs_m45_crown_of_order_intro_02_npc_elias_penitent.m4a",
+   "size": 47435
+  },
+  {
+   "path": "audio/voices/mcs_m45_crown_of_order_intro_03_npc_rowan_commander.m4a",
+   "size": 30478
+  },
+  {
+   "path": "audio/voices/mcs_m45_crown_of_order_intro_04_npc_vok_forgemaster.m4a",
+   "size": 27757
+  },
+  {
+   "path": "audio/voices/mcs_m45_crown_of_order_intro_05_hero.m4a",
+   "size": 34309
+  },
+  {
+   "path": "audio/voices/mcs_m45_crown_of_order_intro_06_narrator.m4a",
+   "size": 49534
+  },
+  {
    "path": "audio/voices/mt_m01_blood_at_the_ford_briefing.m4a",
-   "size": 125196
+   "size": 132840
   },
   {
    "path": "audio/voices/mt_m02_whispers_in_the_fen_briefing.m4a",
@@ -9833,23 +11717,23 @@
   },
   {
    "path": "audio/voices/mt_m07_split_vanguard_briefing.m4a",
-   "size": 129863
+   "size": 149149
   },
   {
    "path": "audio/voices/mt_m08_alder_bridge_briefing.m4a",
-   "size": 120889
+   "size": 127880
   },
   {
    "path": "audio/voices/mt_m09_ironhide_hunt_briefing.m4a",
-   "size": 127488
+   "size": 116729
   },
   {
    "path": "audio/voices/mt_m10_undervault_links_briefing.m4a",
-   "size": 116273
+   "size": 139833
   },
   {
    "path": "audio/voices/mt_m11_ashbrook_retreat_briefing.m4a",
-   "size": 115164
+   "size": 117264
   },
   {
    "path": "audio/voices/mt_m12_redmarsh_border_briefing.m4a",
@@ -9861,7 +11745,7 @@
   },
   {
    "path": "audio/voices/mt_m14_scattered_scouts_briefing.m4a",
-   "size": 109864
+   "size": 112705
   },
   {
    "path": "audio/voices/mt_m15_outpost_palisade_briefing.m4a",
@@ -9877,7 +11761,7 @@
   },
   {
    "path": "audio/voices/mt_m18_granary_raid_briefing.m4a",
-   "size": 126478
+   "size": 155811
   },
   {
    "path": "audio/voices/mt_m19_hexer_capture_briefing.m4a",
@@ -9990,6 +11874,38 @@
   {
    "path": "audio/voices/mt_m46_ember_reckoning_briefing.m4a",
    "size": 102158
+  },
+  {
+   "path": "audio/voices/sq__sq07_the_canyon_audit__brief.m4a",
+   "size": 193300
+  },
+  {
+   "path": "audio/voices/sq__sq08_rubbings_in_blood__brief.m4a",
+   "size": 205269
+  },
+  {
+   "path": "audio/voices/sq__sq09_the_bitter_well__brief.m4a",
+   "size": 172903
+  },
+  {
+   "path": "audio/voices/sq__sq10_granary_smokers__brief.m4a",
+   "size": 206949
+  },
+  {
+   "path": "audio/voices/sq__sq11_canopic_tar__brief.m4a",
+   "size": 183474
+  },
+  {
+   "path": "audio/voices/sq__sq12_empty_waterskins__brief.m4a",
+   "size": 185689
+  },
+  {
+   "path": "audio/voices/sq__sq13_the_triage_wagon__brief.m4a",
+   "size": 175691
+  },
+  {
+   "path": "audio/voices/sq__sq14_the_mountain_convoy__brief.m4a",
+   "size": 172074
   },
   {
    "path": "audio/voices/story__act_1__a1_1.m4a",
