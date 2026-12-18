@@ -1,4 +1,6 @@
 export declare const KEYS: readonly string[];
+export declare function healingStockPlan(count: number, gold: number, price: number): number;
+export declare function survivalStatOrder(cls: number, count: number): number[];
 export declare const ATTACK_RANGE: number;
 
 export interface BotSnapshot {

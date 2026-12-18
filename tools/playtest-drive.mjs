@@ -28,6 +28,8 @@ import {
   decide,
   exitRearmStep,
   gateApproach,
+  healingStockPlan,
+  survivalStatOrder,
   navFailure,
   nextSweepPoint,
   nextZoneTarget,
@@ -674,21 +676,23 @@ function statAttrForClass(cls) {
 async function spendHeroPoints(page, hero, caps, stats, log) {
   if (!hero) return;
   if (caps.stats && (hero.statPoints ?? 0) > 0) {
-    const attr = statAttrForClass(hero.cls);
     const budget = Math.min(hero.statPoints ?? 0, 10);
     let spent = 0;
-    for (let i = 0; i < budget; i++) {
+    const allocation = {};
+    for (const attr of survivalStatOrder(hero.cls, budget)) {
       const result = await action(page, 'spendStat', [attr]);
       if (!result?.ok) break;
       spent += 1;
+      allocation[attr] = (allocation[attr] ?? 0) + 1;
     }
     if (spent > 0) {
       stats.statSpent += spent;
-      log(`  ✦ spent ${spent} stat point(s) on ${['Body', 'Agility', 'Mind', 'Spirit'][attr]}`);
+      const detail = Object.entries(allocation).map(([attr, n]) => `${['Body', 'Agility', 'Mind', 'Spirit'][Number(attr)]} +${n}`).join(', ');
+      log(`  ✦ spent ${spent} stat point(s): ${detail}`);
       await event(page, 'stat_spend', {
         zone: undefined,
         value: spent,
-        detail: `${['Body', 'Agility', 'Mind', 'Spirit'][attr]} +${spent}`,
+        detail,
       });
     }
   }
@@ -780,6 +784,21 @@ async function restock(page, log, sellSlots = [], buyDraughts = true) {
     }
   }
 
+  // Secure healing supplies before spending on equipment. Unlimited stock can
+  // be purchased in one deal, with the same price and inventory rules as the shop.
+  if (buyDraughts) {
+    const shelf = await readSnapshot(page);
+    const draught = shelf?.shop?.find((item) => /^(?:Healing Draught)$/i.test(item.name));
+    if (draught && shelf?.hero) {
+      const quantity = healingStockPlan(shelf.hero.potions ?? 0, shelf.hero.gold ?? 0, draught.price);
+      if (quantity > 0) {
+        const bought = await action(page, 'buyItems', [Array(quantity).fill(draught.slot)]);
+        if (bought?.ok) log(`  🧪 bought ${quantity} healing draught(s) for ${bought.cost} gold`);
+        await sleep(400);
+      }
+    }
+  }
+
   // Gear next: one real upgrade per slot, bought and worn immediately so the
   // next fight uses it. The comparison is the bridge's own score, not a guess.
   const gearBought = [];
@@ -809,20 +828,6 @@ async function restock(page, log, sellSlots = [], buyDraughts = true) {
     await sleep(350);
   }
 
-  let picked = 0;
-  if (buyDraughts) {
-    const draught = panel.getByRole('button', { name: /healing draught/i }).first();
-    for (let i = 0; i < 4; i++) {
-      if ((await draught.count()) === 0) break;
-      if (!(await click(page, draught, 1500))) break;
-      picked += 1;
-      await sleep(150);
-    }
-    if (picked > 0) {
-      await click(page, panel.getByRole('button', { name: /confirm deal/i }), 2000);
-      await sleep(400);
-    }
-  }
   const closed = await closeTownPanelOrFail(page, log, 'shop panel');
   if (!closed) return { ...empty, sold, soldGold, gearBought, gearEquipped, gearSpent, softlock: true };
   await sleep(400);
@@ -1933,7 +1938,7 @@ async function main() {
       const townHpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
       const shops = nearestShopSpot(hero);
       const canBuy = (hero.gold ?? 0) >= 100;
-      const wantsDraughts = (hero.potions ?? 0) < 5 && canBuy;
+      const wantsDraughts = (hero.potions ?? 0) < 6 && canBuy;
       const emptyBelt = (hero.potions ?? 0) === 0 && canBuy;
       // A hub visit is capped: once the run has spent 90 seconds total in Thornwick, every visit
       // is a walk-through. Accepts, the tour and optional shopping stop; only a potion run with an
@@ -1941,7 +1946,7 @@ async function main() {
       // reloads town→zone), which let one visit run 8.6 minutes; the per-zone accumulator does
       // not. Town ate 6.2–16 minutes of earlier 45-minute runs.
       const townTimeUp = (zoneMsByZone.get('town') ?? 0) > 90_000;
-      const shopAllowed = !townTimeUp || emptyBelt;
+      const shopAllowed = !townTimeUp || wantsDraughts;
       // Remember the shelf: outside town it is the only way to know whether a
       // walk home would buy anything, without guessing at item tiers.
       if (Array.isArray(snapshot.shop)) townGearShelf = snapshot.shop;
@@ -2646,7 +2651,6 @@ async function main() {
         now - lastHubTripAt > 90_000;
       if (questTrip) lastHubTripAt = now;
       const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
-      const outOfPotions = (hero.potions ?? 0) <= 0;
       // A worthwhile upgrade known from the last town visit pulls the hero back
       // to the shop, but only once the zone in hand is finished and no foe is
       // close: shopping is never worth walking away from a fight mid-swing.
@@ -2662,17 +2666,15 @@ async function main() {
         !supplyTrip &&
         now - lastGearTripAt > 120_000;
       if (gearTrip) lastGearTripAt = now;
-      // Refill only when the belt is empty and health is starting to sag; a
-      // healthy hero with an empty belt keeps clearing instead of walking home.
+      // Refill before the last draught when health is already slipping.
       // A nearly-secured zone is worth one more push before the walk to town.
       const zoneNearlyDone = zoneLiving !== null && zoneLiving <= 8 && hpRatio >= 0.3;
       if (
         !supplyTrip &&
-        !zoneNearlyDone &&
-        outOfPotions &&
-        hpRatio < 0.45 &&
-        (hero.gold ?? 0) >= 60 &&
-        now > shopDisabledUntil
+        (hero.potions ?? 0) < 6 &&
+        (hero.gold ?? 0) >= 100 &&
+        now > shopDisabledUntil &&
+        ((!zoneNearlyDone && hpRatio < 0.6) || ((zoneDone || zoneNearlyDone) && !nearFoe && now - lastShopAt > 120_000))
       ) {
         supplyTrip = true;
       }
