@@ -64,6 +64,11 @@ export declare function resolveZone(
   tolerance?: number,
   arrival?: { x: number; y: number } | null,
 ): string | null;
+export declare function exitRearmStep(
+  zones: Zone[] | Map<string, Zone>,
+  hero: { x: number; y: number } | null,
+  state?: { armed: boolean; origin: { x: number; y: number } | null } | null,
+): { x: number; y: number } | null;
 
 export declare function zoneRoute(
   zones: Zone[] | Map<string, Zone>,

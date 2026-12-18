@@ -5,6 +5,7 @@ import {
   closeTownPanel,
   decide,
   emptyKeys,
+  exitRearmStep,
   navFailure,
   nextSweepPoint,
   packCentroids,
@@ -51,6 +52,14 @@ const world = [
 ];
 
 describe("zone resolution", () => {
+  it("steps inside the landing zone before using another exit", () => {
+    const origin = { x: 66.5, y: 20.5 };
+    const step = exitRearmStep(world, origin, { armed: false, origin });
+    expect(step).not.toBeNull();
+    expect(Math.hypot(step!.x - origin.x, step!.y - origin.y)).toBeCloseTo(6);
+    expect(exitRearmStep(world, origin, { armed: true, origin })).toBeNull();
+    expect(exitRearmStep(world, { x: 80, y: 20 }, { armed: false, origin })).toBeNull();
+  });
   it("trusts the reported zone while the hero stands inside it", () => {
     expect(resolveZone(world, { x: 10, y: 10 }, "town")).toBe("town");
   });

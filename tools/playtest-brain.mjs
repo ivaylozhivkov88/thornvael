@@ -116,6 +116,23 @@ export function resolveZone(zones, point, reportedId = null, previousId = null, 
   return best?.id ?? null;
 }
 
+/** Walk into the landing zone so the game can arm its road exits. */
+export function exitRearmStep(zones, hero, state) {
+  if (!hero || !state || state.armed || !state.origin) return null;
+  const origin = state.origin;
+  if (Math.hypot(hero.x - origin.x, hero.y - origin.y) > 3) return null;
+  const zone = zoneAt(zones, origin);
+  if (!zone) return null;
+  const cx = zone.x + zone.w / 2;
+  const cy = zone.y + zone.h / 2;
+  const dx = cx - origin.x;
+  const dy = cy - origin.y;
+  const distance = Math.hypot(dx, dy);
+  if (distance <= 3) return null;
+  const step = Math.min(6, distance);
+  return { x: origin.x + (dx / distance) * step, y: origin.y + (dy / distance) * step };
+}
+
 /** Shortest zone path over `doors`; null when the target is unreachable. */
 export function zoneRoute(zones, fromId, toId) {
   const index = zones instanceof Map ? zones : zoneIndex(zones);

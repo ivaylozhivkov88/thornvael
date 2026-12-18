@@ -26,6 +26,7 @@ import {
   chooseSale,
   closeTownPanel,
   decide,
+  exitRearmStep,
   navFailure,
   nextSweepPoint,
   nextZoneTarget,
@@ -2938,6 +2939,20 @@ async function main() {
       // Hold a little mana back for the next pack rather than emptying the pool.
       manaReserve: Math.max(0, Math.round((hero.mana ?? 0) * 0.1)),
     };
+    const rearm = exitRearmStep(zones, hero, snapshot.exitState);
+    if (rearm && !(snapshot.enemies ?? []).some((foe) => foe.dist <= 10)) {
+      // Leaving a landing tile enables exits again. A short in-zone move
+      // avoids asking the pathfinder to cross the entire world from the door.
+      await setKeys({});
+      const key = `rearm:${rearm.x.toFixed(1)},${rearm.y.toFixed(1)}`;
+      if (key !== lastMoveKey || now - lastMoveAt > 2500) {
+        lastMoveKey = key;
+        lastMoveAt = now;
+        await moveTo(page, rearm.x, rearm.y);
+      }
+      await sleep(250);
+      continue;
+    }
     const decision = decide({ ...view, objective }, kitCtx);
     if (decision.reason === 'prompt') {
       if (await dismissZoneEventPanel(page, snapshot)) {
