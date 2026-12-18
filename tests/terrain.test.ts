@@ -195,22 +195,36 @@ describe('procedural terrain contract', () => {
     expect(fills.length).toBeGreaterThan(0);
     expect(Math.max(...fills)).toBeLessThan(sprite);
     expect(c.ops.slice(0, sprite).some((o) => o.kind === 'rect')).toBe(true);
-    // House: cast shadow + foundation AO. Tree: cast shadow only.
-    expect(c.gradients).toHaveLength(3);
+    // Q171 building-only shadows: House gets cast shadow + foundation AO; the tree keeps only
+    // its painted atlas contact shadow (no detached procedural ellipse).
+    expect(c.gradients).toHaveLength(2);
     expect(c.gradients.every((g) => g.kind === 'radial')).toBe(true);
     expect(c.gradients.map((g) => g.stops[g.stops.length - 1]![1])).toEqual([
-      'rgba(8,10,14,0)', 'rgba(6,8,10,0)', 'rgba(8,10,14,0)',
+      'rgba(8,10,14,0)', 'rgba(6,8,10,0)',
     ]);
+    // Soft, never black: every gradient's peak alpha stays <= 0.12.
+    for (const g of c.gradients) {
+      const peak = Number(/rgba\([^)]*,\s*([\d.]+)\)/.exec(g.stops[0]![1])?.[1]);
+      expect(peak).toBeGreaterThan(0);
+      expect(peak).toBeLessThanOrEqual(0.12);
+    }
+    // The house cast-shadow radius stays grounded (soft footprint, not a huge blob).
+    const shadow = c.gradients[0]!;
+    expect(shadow.args[5]).toBeGreaterThan(0);
+    expect(shadow.args[5]).toBeLessThan(house.w * 0.7);
   });
 
   it('skips cast shadows on water', () => {
     const m = map();
-    m.objects = [{ kind: ObjectKind.Tree, x: 5, y: 5 }];
+    // Q171: use an actual building frame (trees no longer paint procedural cast shadows).
+    m.objects = [{ kind: ObjectKind.House, x: 5, y: 5 }];
     const scenery = prepareScenery(m);
+    expect(scenery[0]!.frame.startsWith('house/')).toBe(true);
     const land = canvas();
     paintTerrainChunk(land.g, m, 0, 0, image, scenery);
-    expect(land.gradients).toHaveLength(1);
-    for (let x = 2; x <= 8; x++) m.terrain[6 * m.w + x] = Terrain.Water;
+    expect(land.gradients.length).toBeGreaterThan(0);
+    // House at y=5 has its base on row 8 (sprite bottom 5*TILE + 96*1.6 - 32*1.6 = 262.4px).
+    for (let x = 2; x <= 12; x++) m.terrain[8 * m.w + x] = Terrain.Water;
     const water = canvas();
     paintTerrainChunk(water.g, m, 0, 0, image, scenery);
     expect(water.gradients).toHaveLength(0);
