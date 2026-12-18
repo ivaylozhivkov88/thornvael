@@ -32215,6 +32215,18 @@
       "note": "Q171 live after deploy/cache wait"
     },
     {
+      "path": "docs/screenshots/px2-live-shockwave.png",
+      "license": "own",
+      "source": "Frame extracted from Playwright video of the live vite preview build (PX2, DeepSeek), 2026-12-18",
+      "note": "PX2: Meteor falling + hero-centered FireNova/Fireball burst in the live build while PX2 shockwave + displacement filters are active on the PX1 air layer (High quality: bloom + shockwave + displacement in airLayer.filters)"
+    },
+    {
+      "path": "docs/screenshots/px2-live-shockwave-2.png",
+      "license": "own",
+      "source": "Frame extracted from Playwright video of the live vite preview build (PX2, DeepSeek), 2026-12-18",
+      "note": "PX2: explosion burst moment in the live build (same run, FireNova/Fireball triggers); PX2 shockwave + displacement filters active on the air layer"
+    },
+    {
       "path": "public/audio/voices/map__act_ii_into_the_redmarsh__npc_bog_scavenger.m4a",
       "license": "own",
       "source": "Kokoro-82M local TTS (tools/generate-missing-voices.py) 2026-12-18",

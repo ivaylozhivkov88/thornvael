@@ -7465,6 +7465,7 @@ void renderer
       previewArt: () => renderer.previewArt(),
       artMetrics: () => renderer.artMetrics(),
       setTelegraphs: (list: Parameters<typeof renderer.setBossTelegraphs>[0]) => renderer.setBossTelegraphs(list),
+      vfx: () => renderer.vfx,
       stats: () => ({
         ...live,
         reportAtMs: lastReport,

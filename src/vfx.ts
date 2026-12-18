@@ -1,9 +1,18 @@
-import { Container, Graphics, Particle, ParticleContainer, Rectangle, Texture } from 'pixi.js';
-import type { AdvancedBloomFilter } from 'pixi-filters';
+import { Container, DisplacementFilter, type Filter, Graphics, Particle, ParticleContainer, Rectangle, Sprite, Texture } from 'pixi.js';
+import type { AdvancedBloomFilter, ShockwaveFilter } from 'pixi-filters';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
 import { FP } from './sim/sim';
 import { TILE } from './map';
+
+// pixi-filters is imported lazily: its top level touches `document`, which breaks
+// node-side unit tests that import this module without a DOM (same guard as PX1).
+type PixiFiltersModule = typeof import('pixi-filters');
+let pixiFiltersPromise: Promise<PixiFiltersModule> | null = null;
+function loadPixiFilters(): Promise<PixiFiltersModule> {
+  if (!pixiFiltersPromise) pixiFiltersPromise = import('pixi-filters');
+  return pixiFiltersPromise;
+}
 
 /**
  * AAA Visual Effects System for Thornvael apex spells (indices 24–31):
@@ -37,6 +46,40 @@ const MAX_FROST_NOVAS = 6;
 const MAX_FIRE_NOVAS = 6;
 const MAX_SHADOW_TELEPORTS = 6;
 const MAX_CHAIN_LIGHTNINGS = 6;
+
+// PX2: shockwave + displacement pool (filters on the VFX air layer, quality-gated)
+const MAX_SHOCKWAVES = 4;
+const DISPLACEMENT_MAP_SIZE = 128;
+const SHOCKWAVE_BASE_AMPLITUDE = 24;
+const SHOCKWAVE_BASE_DISPLACEMENT = 44;
+
+export interface ShockwaveQualityTuning {
+  /** Low = off, Medium = reduced, High = full */
+  readonly enabled: boolean;
+  /** Multiplier on shockwave distortion amplitude (px) */
+  readonly amplitude: number;
+  /** Multiplier on displacement refraction offset (px) */
+  readonly displacement: number;
+  /** Maximum simultaneous shockwave rings */
+  readonly maxConcurrent: number;
+}
+
+export function shockwaveTuningForQuality(q: number): ShockwaveQualityTuning {
+  if (q <= 0) return { enabled: false, amplitude: 0, displacement: 0, maxConcurrent: 0 };
+  if (q === 1) return { enabled: true, amplitude: 0.55, displacement: 0.5, maxConcurrent: 2 };
+  return { enabled: true, amplitude: 1, displacement: 1, maxConcurrent: MAX_SHOCKWAVES };
+}
+
+interface ShockwaveSlot {
+  active: boolean;
+  x: number;
+  y: number;
+  elapsed: number; // seconds
+  duration: number; // seconds
+  radius: number; // max radius in world pixels
+  energy: number; // 0..1 impact weight
+  filter: ShockwaveFilter | null;
+}
 
 interface FireNovaEffect {
   active: boolean;
@@ -114,6 +157,7 @@ interface MeteorEffect {
   impactTime: number; // 520ms
   totalTime: number; // 2200ms
   rockRot: number;
+  impacted: boolean;
 }
 
 interface BlizzardEffect {
@@ -246,6 +290,22 @@ export class VfxSystem {
   private quality = 2; // 0 Low, 1 Medium, 2 High
   private bloom: AdvancedBloomFilter | null = null; // PX1: air-layer bloom, quality-gated
   private bloomLoading = false;
+  private disposed = false;
+
+  // PX2: shockwave + displacement on the air layer, quality-gated (Low off, Medium reduced, High full)
+  private shockwaveTuning = shockwaveTuningForQuality(2);
+  private shockFilterLoading = false;
+  private readonly shockwaves: ShockwaveSlot[] = [];
+  private displacementFilter: DisplacementFilter | null = null;
+  private displacementSprite: Sprite | null = null;
+  private displacementTexture: Texture | null = null;
+  private readonly displacement = { active: false, x: 0, y: 0, elapsed: 0, duration: 0, radius: 0, energy: 1 };
+  private readonly filterAreaRect = new Rectangle(0, 0, 0, 0);
+  private viewZoom = 1;
+  private viewCamX = 0;
+  private viewCamY = 0;
+  private viewW = 0;
+  private viewH = 0;
 
   // Previous projectile alive state to detect projectile hit transitions
   private prevProjAlive = new Uint8Array(256);
@@ -258,7 +318,55 @@ export class VfxSystem {
     this.groundLayer.addChild(this.groundGfx);
     this.airLayer.addChild(this.airGfx);
     this.initPools();
+    this.initShockwavePool();
     this.applyBloomForQuality();
+  }
+
+  private initShockwavePool(): void {
+    for (let i = 0; i < MAX_SHOCKWAVES; i++) {
+      this.shockwaves.push({
+        active: false,
+        x: 0,
+        y: 0,
+        elapsed: 0,
+        duration: 0.55,
+        radius: 120,
+        energy: 1,
+        filter: null,
+      });
+    }
+    this.ensureShockwaveFilters();
+  }
+
+  /** PX2: lazily build the pooled ShockwaveFilter instances once pixi-filters is loaded. */
+  private ensureShockwaveFilters(): void {
+    if (typeof document === 'undefined' || this.shockFilterLoading) return;
+    if (this.shockwaves.length === 0 || this.shockwaves.every((s) => s.filter !== null)) return;
+    this.shockFilterLoading = true;
+    void loadPixiFilters()
+      .then(({ ShockwaveFilter }) => {
+        this.shockFilterLoading = false;
+        if (this.disposed || this.shockwaves.length === 0) return;
+        for (const s of this.shockwaves) {
+          if (s.filter) continue;
+          const filter = new ShockwaveFilter({
+            center: { x: 0, y: 0 },
+            speed: 800,
+            amplitude: SHOCKWAVE_BASE_AMPLITUDE,
+            wavelength: 64,
+            brightness: 1,
+            radius: 160,
+            time: 0,
+          });
+          // Logical screen pixels for every quality tier (independent of devicePixelRatio).
+          filter.resolution = 1;
+          s.filter = filter;
+        }
+        this.refreshAirFilters();
+      })
+      .catch(() => {
+        this.shockFilterLoading = false;
+      });
   }
 
   private initPools(): void {
@@ -289,7 +397,7 @@ export class VfxSystem {
     }
 
     for (let i = 0; i < MAX_METEORS; i++) {
-      this.meteors.push({ active: false, targetX: 0, targetY: 0, radiusPx: 96, elapsed: 0, impactTime: 520, totalTime: 2200, rockRot: 0 });
+      this.meteors.push({ active: false, targetX: 0, targetY: 0, radiusPx: 96, elapsed: 0, impactTime: 520, totalTime: 2200, rockRot: 0, impacted: false });
     }
 
     for (let i = 0; i < MAX_BLIZZARDS; i++) {
@@ -536,10 +644,64 @@ export class VfxSystem {
     } catch {
       // In tests or non-WebGL environments ParticleContainer may fall back
     }
+    this.initDisplacementMap();
+  }
+
+  /** PX2: procedural radial ring displacement map (RG = outward push, neutral 0.5; B unused). */
+  private initDisplacementMap(): void {
+    if (typeof document === 'undefined' || this.displacementFilter) return;
+    const size = DISPLACEMENT_MAP_SIZE;
+    const cv = document.createElement('canvas');
+    cv.width = size;
+    cv.height = size;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    const img = g.createImageData(size, size);
+    const half = (size - 1) / 2;
+    const ringR = 0.62;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = (x - half) / half;
+        const dy = (y - half) / half;
+        const r = Math.hypot(dx, dy);
+        let v = 0;
+        if (r > 0.001 && r < 1) {
+          const band = (r - ringR) / 0.22;
+          const falloff = Math.max(0, 1 - band * band);
+          const edgeFade = Math.min(1, (1 - r) / 0.18);
+          v = falloff * falloff * edgeFade;
+        }
+        const nx = r > 0.001 ? dx / r : 0;
+        const ny = r > 0.001 ? dy / r : 0;
+        const idx = (y * size + x) * 4;
+        img.data[idx] = Math.round(127.5 + nx * v * 127.5);
+        img.data[idx + 1] = Math.round(127.5 + ny * v * 127.5);
+        img.data[idx + 2] = 128;
+        img.data[idx + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    this.displacementTexture = Texture.from(cv);
+    const sprite = new Sprite(this.displacementTexture);
+    sprite.anchor.set(0.5);
+    sprite.alpha = 0; // never drawn; only supplies its world transform + map to the filter
+    sprite.eventMode = 'none';
+    sprite.width = 128;
+    sprite.height = 128;
+    this.airLayer.addChild(sprite);
+    this.displacementSprite = sprite;
+    this.displacementFilter = new DisplacementFilter({ sprite, scale: 0, resolution: 1 });
+    this.displacementFilter.enabled = false;
+    this.refreshAirFilters();
   }
 
   setQuality(q: number): void {
     this.quality = Math.max(0, Math.min(2, q));
+    this.shockwaveTuning = shockwaveTuningForQuality(this.quality);
+    if (!this.shockwaveTuning.enabled) {
+      for (const s of this.shockwaves) s.active = false;
+      this.displacement.active = false;
+    }
     this.applyBloomForQuality();
   }
 
@@ -553,22 +715,24 @@ export class VfxSystem {
     // pixi-filters is imported lazily: its top level touches `document`, which
     // breaks the node-side unit tests that import this module without a DOM.
     if (this.quality === 0 || typeof document === 'undefined') {
-      this.airLayer.filters = null;
+      this.refreshAirFilters();
       return;
     }
     if (!this.bloom) {
       if (!this.bloomLoading) {
         this.bloomLoading = true;
-        void import('pixi-filters')
+        void loadPixiFilters()
           .then(({ AdvancedBloomFilter }) => {
-            this.bloom = new AdvancedBloomFilter({ threshold: 0.45, bloomScale: 1.1, brightness: 1, quality: 3 });
             this.bloomLoading = false;
+            if (this.disposed) return;
+            this.bloom = new AdvancedBloomFilter({ threshold: 0.45, bloomScale: 1.1, brightness: 1, quality: 3 });
             this.applyBloomForQuality();
           })
           .catch(() => {
             this.bloomLoading = false;
           });
       }
+      this.refreshAirFilters();
       return;
     }
     if (this.quality === 1) {
@@ -578,7 +742,44 @@ export class VfxSystem {
       this.bloom.threshold = 0.45;
       this.bloom.bloomScale = 1.1;
     }
-    this.airLayer.filters = [this.bloom];
+    this.refreshAirFilters();
+  }
+
+  /**
+   * PX2: rebuild the air-layer filter chain from PX1 bloom + active PX2
+   * shockwave rings + displacement. Low keeps the layer unfiltered (null);
+   * the ground layer is never filtered.
+   */
+  private refreshAirFilters(): void {
+    const chain: Filter[] = [];
+    const tuning = this.shockwaveTuning;
+    if (this.quality > 0 && this.bloom) chain.push(this.bloom);
+    if (tuning.enabled) {
+      for (const s of this.shockwaves) {
+        if (s.active && s.filter && !chain.includes(s.filter)) chain.push(s.filter);
+      }
+    }
+    const dispOn = tuning.enabled && this.displacement.active && this.displacementFilter !== null;
+    if (this.displacementFilter) this.displacementFilter.enabled = dispOn;
+    if (dispOn && this.displacementFilter) chain.push(this.displacementFilter);
+    if (chain.length === 0) {
+      this.airLayer.filters = null;
+      this.airLayer.filterArea = undefined;
+      return;
+    }
+    this.airLayer.filters = chain;
+    this.updateFilterArea();
+  }
+
+  /** PX2: filter area = visible camera rect in world-local pixels, so shockwave centers map 1:1 to screen px. */
+  private updateFilterArea(): void {
+    if (this.viewW <= 0 || this.viewH <= 0) return;
+    const z = this.viewZoom > 0 ? this.viewZoom : 1;
+    this.filterAreaRect.x = this.viewCamX / z;
+    this.filterAreaRect.y = this.viewCamY / z;
+    this.filterAreaRect.width = this.viewW / z;
+    this.filterAreaRect.height = this.viewH / z;
+    this.airLayer.filterArea = this.filterAreaRect;
   }
 
   /** Spawn an individual pooled particle */
@@ -735,6 +936,8 @@ export class VfxSystem {
           this.triggerFireNova(gx, gy, rad);
         } else if (e.el === 2) { // Elem.Water
           this.triggerFrostNova(gx, gy, rad);
+        } else if (e.el === 4) { // Elem.Earth: ground strike
+          this.triggerGroundStrike(gx, gy, rad);
         }
       }
       // Electric sparks from lightning enchanted (type 6, Elem.Air)
@@ -772,6 +975,7 @@ export class VfxSystem {
         m.radiusPx = radTiles * TILE;
         m.elapsed = 0;
         m.rockRot = Math.random() * Math.PI * 2;
+        m.impacted = false;
         break;
       }
     }
@@ -997,6 +1201,7 @@ export class VfxSystem {
       fb.elapsed = 0;
       fb.radius = 46;
     }
+    this.triggerShockwave(tx, ty, 104, 0.7, 0.44);
     this.screenFlash = Math.max(this.screenFlash, this.quality === 0 ? 0.12 : 0.26);
     this.screenFlashDecay = 0.004;
 
@@ -1027,6 +1232,7 @@ export class VfxSystem {
       fn.elapsed = 0;
       fn.radiusPx = radTiles * TILE;
     }
+    this.triggerShockwave(gx, gy, radTiles * TILE, 0.65, 0.5);
     const count = this.quality === 0 ? 8 : 16;
     for (let i = 0; i < count; i++) {
       const ang = (i / count) * Math.PI * 2;
@@ -1051,6 +1257,7 @@ export class VfxSystem {
       fn.elapsed = 0;
       fn.radiusPx = radTiles * TILE;
     }
+    this.triggerShockwave(gx, gy, radTiles * TILE * 1.05, 0.95, 0.58);
     this.cameraRumble = Math.max(this.cameraRumble, 3.5);
     this.triggerScreenFlash(0.25, 0.006, 0xffeedd);
 
@@ -1063,6 +1270,55 @@ export class VfxSystem {
         this.spawnParticle(TEX_SMOKE, gx, gy, Math.cos(ang) * (spd * 0.4), Math.sin(ang) * (spd * 0.4) - 15, 0x3d2817, 0.8, 1.6, 0.55, 0.6, 0, 0, 0, 0.95);
       }
     }
+  }
+
+  /**
+   * PX2: shockwave ring + refraction displacement at an impact point.
+   * `radiusPx` is the wave's reach in world pixels; `energy` scales amplitude.
+   * Low quality ignores the call (no filters), Medium reduces it, High is full.
+   */
+  triggerShockwave(x: number, y: number, radiusPx: number, energy = 1, duration = 0.55): void {
+    const tuning = this.shockwaveTuning;
+    if (!tuning.enabled) return;
+    if (this.shockwaves.some((s) => s.filter === null)) this.ensureShockwaveFilters();
+    let slot: ShockwaveSlot | null = null;
+    let activeCount = 0;
+    for (const s of this.shockwaves) {
+      if (s.active) activeCount++;
+      else if (!slot) slot = s;
+    }
+    if (activeCount >= tuning.maxConcurrent) {
+      let oldest: ShockwaveSlot | null = null;
+      for (const s of this.shockwaves) {
+        if (s.active && (!oldest || s.elapsed / s.duration > oldest.elapsed / oldest.duration)) oldest = s;
+      }
+      slot = oldest;
+    }
+    if (!slot) return;
+    slot.active = true;
+    slot.x = x;
+    slot.y = y;
+    slot.elapsed = 0;
+    slot.duration = Math.max(0.12, duration);
+    slot.radius = Math.max(24, radiusPx);
+    slot.energy = Math.max(0.2, Math.min(1, energy));
+    if (slot.filter) slot.filter.time = 0;
+    if (this.displacementFilter && this.displacementSprite) {
+      const disp = this.displacement;
+      disp.active = true;
+      disp.x = x;
+      disp.y = y;
+      disp.elapsed = 0;
+      disp.duration = Math.max(0.16, duration * 1.15);
+      disp.radius = slot.radius;
+      disp.energy = slot.energy;
+    }
+    this.refreshAirFilters();
+  }
+
+  /** PX2: earth / ground-strike shockwave (earth novas, slams). */
+  triggerGroundStrike(gx: number, gy: number, radTiles = 2.5): void {
+    this.triggerShockwave(gx, gy, radTiles * TILE * 1.05, 0.9, 0.56);
   }
 
   /** Teleport Distortion: Void ripples and shadowy distortion on champion teleport */
@@ -1197,6 +1453,11 @@ export class VfxSystem {
     viewH: number,
   ): void {
     const dt = Math.min(0.1, dtMs / 1000);
+    this.viewZoom = zoom > 0 ? zoom : 1;
+    this.viewCamX = camX;
+    this.viewCamY = camY;
+    this.viewW = viewW;
+    this.viewH = viewH;
 
     // Clear graphics frames before arrival bursts draw
     this.groundGfx.clear();
@@ -1240,6 +1501,9 @@ export class VfxSystem {
 
     // 10c. Shadow Teleportation Distortion
     this.updateShadowTeleports(dt);
+
+    // 10d. PX2 Shockwave + Displacement
+    this.updateShockwaves(dt);
 
     // 11. Chain Lightning Forked Arcs
     this.updateChainLightnings(dt);
@@ -1527,10 +1791,13 @@ export class VfxSystem {
           continue;
         }
 
-        // Just impacted
-        if (m.elapsed - m.impactTime <= dt * 1000 * 1.5) {
+        // Just impacted (once per cast, even when a slow frame crosses the impact time)
+        if (!m.impacted) {
+          m.impacted = true;
           // Camera shake
           this.cameraRumble = 4;
+          // PX2: meteor ground shockwave + refraction
+          this.triggerShockwave(m.targetX, m.targetY, m.radiusPx * 1.05, 1, 0.72);
           // Spawn big burst of embers
           const emberCount = this.quality === 2 ? 40 : this.quality === 1 ? 24 : 12;
           for (let e = 0; e < emberCount; e++) {
@@ -2083,6 +2350,77 @@ export class VfxSystem {
     }
   }
 
+  // --- 10d. PX2 SHOCKWAVE + DISPLACEMENT ---
+  private updateShockwaves(dt: number): void {
+    const tuning = this.shockwaveTuning;
+    let chainDirty = false;
+    if (!tuning.enabled) {
+      for (const s of this.shockwaves) {
+        if (s.active) {
+          s.active = false;
+          chainDirty = true;
+        }
+      }
+      if (this.displacement.active) {
+        this.displacement.active = false;
+        chainDirty = true;
+      }
+      if (chainDirty) this.refreshAirFilters();
+      return;
+    }
+    const z = this.viewZoom > 0 ? this.viewZoom : 1;
+    let anyActive = false;
+    for (const s of this.shockwaves) {
+      if (!s.active) continue;
+      anyActive = true;
+      s.elapsed += dt;
+      const t = s.elapsed / s.duration;
+      if (t >= 1) {
+        s.active = false;
+        chainDirty = true;
+        continue;
+      }
+      const f = s.filter;
+      if (!f) continue;
+      const fade = Math.pow(1 - t, 1.25);
+      // ShockwaveFilter: uCenter is in filter-texture pixels (resolution 1 = logical screen px).
+      f.centerX = s.x * z - this.viewCamX;
+      f.centerY = s.y * z - this.viewCamY;
+      f.time = s.elapsed;
+      f.speed = s.radius / s.duration;
+      f.radius = s.radius * 1.15;
+      f.wavelength = Math.max(24, s.radius * 0.6);
+      f.amplitude = SHOCKWAVE_BASE_AMPLITUDE * (0.55 + 0.45 * s.energy) * fade * tuning.amplitude;
+      f.brightness = 1;
+      f.enabled = true;
+    }
+    const disp = this.displacement;
+    if (disp.active && this.displacementFilter && this.displacementSprite) {
+      anyActive = true;
+      disp.elapsed += dt;
+      const t = disp.elapsed / disp.duration;
+      if (t >= 1) {
+        disp.active = false;
+        chainDirty = true;
+        this.displacementFilter.enabled = false;
+      } else {
+        const grow = 0.4 + 0.6 * Math.sqrt(t);
+        const sp = this.displacementSprite;
+        sp.x = disp.x;
+        sp.y = disp.y;
+        sp.width = disp.radius * 2.2 * grow;
+        sp.height = disp.radius * 2.2 * grow;
+        const fade = Math.pow(1 - t, 1.5);
+        const offset = SHOCKWAVE_BASE_DISPLACEMENT * disp.energy * fade * tuning.displacement;
+        this.displacementFilter.scale.x = offset;
+        this.displacementFilter.scale.y = offset;
+        this.displacementFilter.enabled = true;
+      }
+    }
+    if (chainDirty) this.refreshAirFilters();
+    else if (anyActive) this.updateFilterArea();
+  }
+
   // --- 10c. SHADOW TELEPORTS ---
   private updateShadowTeleports(dt: number): void {
     const ag = this.airGfx;
@@ -2191,6 +2529,7 @@ export class VfxSystem {
   }
 
   destroy(): void {
+    this.disposed = true;
     for (const sub of this.subTextures) sub.destroy(false);
     this.subTextures = [];
     this.atlasTexture?.destroy(true);
@@ -2203,6 +2542,19 @@ export class VfxSystem {
     this.airGfx.destroy();
     this.bloom?.destroy();
     this.bloom = null;
+    this.airLayer.filters = null;
+    this.airLayer.filterArea = undefined;
+    for (const s of this.shockwaves) s.filter?.destroy();
+    this.shockwaves.length = 0;
+    this.displacementFilter?.destroy();
+    this.displacementFilter = null;
+    if (this.displacementSprite) {
+      this.airLayer.removeChild(this.displacementSprite);
+      this.displacementSprite.destroy();
+      this.displacementSprite = null;
+    }
+    this.displacementTexture?.destroy(true);
+    this.displacementTexture = null;
     this.groundLayer.destroy({ children: true });
     this.airLayer.destroy({ children: true });
     this.ironSkins.clear();
