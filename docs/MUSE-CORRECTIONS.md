@@ -435,3 +435,22 @@ Muse определя нивото на мислене за всяка зада�
 - STATE.md/TASKS.md изостават от реалността (одитът го потвърждава) — това е Codex CX4, без пренаписване на историята.
 
 Критерий: свеж DeepSeek отчет в main + CB7 DONE в опашката + CODEX-STATUS в main, всеки с commit; „готово за играча“ само за видяното в зеления build `0b23ca3a`, без нови твърдения без скрийншот.
+
+## 2026-12-18 11:10 Sofia — Codex: тестовата среда е оправена офлайн; готов промпт
+
+**Оперативно (DeepSeek, 18.12.2026 ~11:10 Sofia):** локалната Vitest среда в `D:\ROM 2 clone\game` е оправена офлайн, без мрежа и без `npm ci`. `node_modules` е пълен от работното дърво/локалния npm кеш: `vitest` 5.0.5, `vite` 8.3.5, `typescript` 7.0.2, `sharp` 0.35.5 (+ `@img/colour` 1.1.0, `@img/sharp-win32-x64` 0.35.5, nested `semver` 7.8.6), `preact` 11.2.0, `tslib` 2.9.1, `@emnapi/runtime` 1.11.3, `playwright`/`@playwright/test`. Липсващите пакети са извлечени от `C:\Users\SD\AppData\Local\npm-cache` локално (без нито една мрежова заявка). `tests/terrain.test.ts` минава офлайн 11/11; пълният пакет се пуска с долната команда. `npm ci`/`npm install` НЕ се пускат — кешът не е пълен за lock-а и `npm ci` би изтрил готовия `node_modules`.
+
+**Готов промпт за Codex (копирай оттук):**
+
+```text
+Codex — тестовата среда в D:\ROM 2 clone\game вече е оправена офлайн (18.12.2026 11:10 Sofia).
+Какво е оправено: node_modules е пълен на диска във работното дърво — vitest 5.0.5, vite 8.3.5, typescript 7.0.2, sharp 0.35.5 + @img/colour + @img/sharp-win32-x64 + nested semver, preact, tslib, @emnapi/runtime, playwright. Нищо не се тегли от мрежата.
+Как да пускаш тестовете (без npm ci / npm install — те биха изтрили node_modules и падат офлайн):
+  PowerShell: $env:npm_config_offline='true'; npx --no-install vitest run --maxWorkers=1
+  или директно: node node_modules\vitest\vitest.mjs run --maxWorkers=1
+  единичен файл: npx --no-install vitest run tests/<име>.test.ts
+  typecheck: npm run typecheck;  build: npm run build;  repo check: npm run check:repo
+Ако някой пакет липсва: не пускай npm install/npm ci и не търси мрежа — запиши в docs/CODEX-STATUS.md кой пакет липсва и продължи с друго.
+Git: .git/index в твоя sandbox е read-only — НЕ прави git add/commit/push и не пипай индекса. Остави промените в работното дърво и напиши в docs/CODEX-STATUS.md точния списък файлове за качване (поименно). Push и commit правят DeepSeek или Ember, не ти. Никога git add -A.
+Следващи задачи: първо CX5 — пусни пълния Vitest пакет на чистия HEAD с горната команда, запиши в docs/CODEX-STATUS.md общ брой файлове/тестове, паданията поименно (и дали са от мръсното работно дърво) и че средата е офлайн; после CX6 (одит на припокриванията в docs/*-AUDIT.md, само предложения без промени по код). Claim-вай по една задача в docs/AGENT-QUEUE.md и не пипай: Kokoro/гласови клипове (public/audio/voices, tools/generate-missing-voices.py, kokoro-*), docs/GENERATE-MYSELF.md, docs/KOKORO-VOICE-AUDIT.md, docs/MISSING-TO-GENERATE.md, public/itemicons (новите икони), арт/UI стилове/paperdoll/doll слоеве, src/terrain.ts/render. Ако задача иска нещо от тези зони — паркирай я с бележка.
+```

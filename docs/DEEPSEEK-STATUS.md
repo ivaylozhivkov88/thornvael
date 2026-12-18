@@ -2,6 +2,18 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-18 11:32 Sofia
+
+- **Час:** 11:32 Sofia, 18.12.2026 (пик 08:00–12:00; днешен бюджет 3.54% от периода при твърд 3.9% — спиране за деня след зеления Deploy).
+- **Задача Codex (изпълнена):** локални Codex комитове: `87f45a45` и `e17bb556` вече бяха в `origin/main`; некачен беше само `ceb14796` (`docs: record CX5 test environment failure`, само `docs/CODEX-STATUS.md`) → rebase върху `origin/main` → **`03199be3`**, push-нат (CI `50262166902` success, Deploy `50262166828` success; нищо чуждо не е включвано).
+- **Тестова среда офлайн (оправена):** `node_modules` в работното дърво беше непълен (24 топ-нива/40 MB, без vitest/tsc/sharp). Възстановен от `.cx5-head-fdea32b4/node_modules` (257 MB/263 топ-нива) + липсващите пакети извлечени локално от npm кеша (без мрежа): `sharp 0.35.5`, `@img/colour 1.1.0`, `@img/sharp-win32-x64 0.35.5`, nested `semver 7.8.6`, `preact 11.2.0`, `tslib 2.9.1`, `@emnapi/runtime 1.11.3`. Без `npm ci`/`npm install` (биха изтрили node_modules и падат офлайн). Проверки: `vitest run tests/terrain.test.ts` офлайн **11/11**; пълен `npm test -- --maxWorkers=1` офлайн: **362 файла — 359 passed / 3 failed; 2693 passed / 4 failed / 1 skipped** (1149 s): `offline.test.ts` manifest срещу мръсното работно дърво, `q57-loot-codex.test.ts` 2 (Ember data, pre-existing локално), `q151-seamless-paperdoll.test.ts` 1 (падна веднъж под товар; самостоятелно 9/9 pass) — нито един от липсващи зависимости/мрежа; чистият HEAD се проверява от CI.
+- **`docs/MUSE-CORRECTIONS.md`:** добавен готов промпт за Codex (11:10 Sofia) — какво е оправено, точни offline команди за тестове, без `npm ci`, `.git/index` read-only в неговия sandbox → без git add/commit/push от него (push правят DeepSeek/Ember), следващи задачи CX5 (пълен Vitest на чист HEAD) → CX6 (одит на припокриванията), забранени зони (Kokoro/voice, GENERATE-MYSELF, MISSING-TO-GENERATE, нови itemicons, арт/UI/paperdoll/doll, terrain/render).
+- **Kokoro B клипове (генерирани всички):** 4 фонови shard-а (KOKORO_THREADS=2, workers=1) — **1175/1175 нови** (+8 предишни = **1183/1183 B**; **A 493/493**; общо **1676/1676** липсващи говорни клипа генерирани), 0 грешки; 1175 нови `.m4a` валидни (16–210 KB, 55.4 MB). Добавени 1175 нови + 501 обновени provenance записа в `assets.json`; `npm run manifest` → `public/chapter1-manifest.json` (6412 файла, 461 478 767 bytes); stage поименно по списък. **Остава:** B клиповете (1183) още НЕ са вързани в runtime (`src/voice-clips.ts` покрива A 493/493); B wiring е следваща задача.
+- **`docs/GENERATE-MYSELF.md`:** 462 единици / 462 индивидуални промпта (всяко нещо с обяснение + собствен промпт), линкнат от `MISSING-TO-GENERATE.md`; Kokoro клиповете не са в него.
+- **Токени (11:29 Sofia, pill):** ден 18.12 = **314 721 740** (117.87% от дневния cap 267M = **3.54%** от периода; мек таван 2.58%, твърд 3.9%); седмица = **131.26%** (2 686 885 635 / 2 047 000 000); период = **59.65%** (5 308 791 383 / 8 900 000 000; reset 2027-01-04).
+- **Точна точка за продължаване:** след push на този commit — изчакване зелен CI+Deploy на същия HEAD и спиране за деня. Утре **00:05 Sofia (19.12)** automation: новите 57 item икони (PDF + 5 листа в `D:\downloads`) и пълният преглед на всички `doll-test` комбинации (без новите скрол/пръстени/амулети); после B wiring (1183 клипа) и Q10/Q52 по опашката. Отчет на всеки ~2 часа; при лимит — веднага запис с точен час и reset.
+
+
 ## 2026-12-18 08:25 Sofia
 
 - **Час:** 08:25 Sofia, 18.12.2026 — пик 08:00–12:00 (само лека работа до 12:00).
