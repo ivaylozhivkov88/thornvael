@@ -50,6 +50,19 @@ const IDLE_HUNT_RANGE = 16;
 const SPELL_MIN_RANGE = 2.2;
 /** Heal spells are only worth the mana below this health fraction. */
 const HEAL_AT = 0.55;
+
+/** Buy a reserve of healing draughts while keeping gold for other supplies. */
+export function healingStockPlan(count, gold, price) {
+  if (![count, gold, price].every(Number.isFinite) || price <= 0) return 0;
+  return Math.max(0, Math.min(12 - Math.max(0, Math.floor(count)), Math.floor((gold - 50) / price)));
+}
+
+/** Keep the class's primary attribute while investing in health. */
+export function survivalStatOrder(cls, count) {
+  const primary = cls === 2 ? 1 : cls === 1 || cls === 3 ? 2 : 0;
+  return Array.from({ length: Math.max(0, Math.floor(count)) }, (_, i) =>
+    primary === 0 || i % 3 === 0 ? 0 : primary);
+}
 /** Keep this much gold back when hiring, so a draught run is still possible. */
 export const MERC_RESERVE_GOLD = 60;
 

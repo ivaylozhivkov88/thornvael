@@ -8,6 +8,8 @@ import {
   exitRearmStep,
   exitRearmKeys,
   gateApproach,
+  healingStockPlan,
+  survivalStatOrder,
   navFailure,
   nextSweepPoint,
   packCentroids,
@@ -22,6 +24,21 @@ import {
   zoneRoute,
   zoneSweep,
 } from "../tools/playtest-brain.mjs";
+
+describe('survival supplies', () => {
+  it('fills healing stock within the available gold budget', () => {
+    expect(healingStockPlan(3, 500, 20)).toBe(9);
+    expect(healingStockPlan(10, 70, 20)).toBe(1);
+    expect(healingStockPlan(12, 500, 20)).toBe(0);
+    expect(healingStockPlan(0, 40, 20)).toBe(0);
+    expect(healingStockPlan(0, 500, 0)).toBe(0);
+  });
+  it('invests in body while retaining class attributes', () => {
+    expect(survivalStatOrder(0, 4)).toEqual([0, 0, 0, 0]);
+    expect(survivalStatOrder(1, 5)).toEqual([0, 2, 2, 0, 2]);
+    expect(survivalStatOrder(2, 3)).toEqual([0, 1, 1]);
+  });
+});
 
 describe("gate approach", () => {
   it("cycles through distinct tiles inside the exit trigger", () => {
