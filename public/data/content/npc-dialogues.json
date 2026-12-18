@@ -3263,7 +3263,7 @@
     "id": "dlg-marlow-quest-during",
     "npc": "npc-marlow-reeve",
     "node": "quest_during",
-    "text": "'The reeve's slate is full of old grievances and unpaid tolls. Bring me news of the frontier and I will see it entered fairly.'",
+    "text": "'When you return from the frontier, bring your news straight to my slate. I have enough grievances to sort already.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -3275,7 +3275,7 @@
     "id": "dlg-marlow-quest-after",
     "npc": "npc-marlow-reeve",
     "node": "quest_after",
-    "text": "'The reeve's slate is full of old grievances and unpaid tolls. Bring me news of the frontier and I will see it entered fairly.'",
+    "text": "'Your news from the frontier is entered on my slate. What other matter brings you here?'",
     "choices": [
       {
         "label": "Ask about another matter.",
@@ -3637,7 +3637,7 @@
     "id": "dlg-dunstan-quest-during",
     "npc": "npc-dunstan-innkeeper",
     "node": "quest_during",
-    "text": "'The inn cellar is emptier than my patience. Keep the roads clear and there is always a bowl of stew for you.'",
+    "text": "'The roads still need clearing. Mind your step out there, and come back for your stew.'",
     "choices": [
       {
         "label": "Return to the field.",
@@ -3649,7 +3649,7 @@
     "id": "dlg-dunstan-quest-after",
     "npc": "npc-dunstan-innkeeper",
     "node": "quest_after",
-    "text": "'The inn cellar is emptier than my patience. Keep the roads clear and there is always a bowl of stew for you.'",
+    "text": "'You've done your part to keep the roads clear. Sit down, there is a bowl of stew for you.'",
     "choices": [
       {
         "label": "Ask about another matter.",
