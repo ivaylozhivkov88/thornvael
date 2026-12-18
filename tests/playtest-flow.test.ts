@@ -82,6 +82,15 @@ describe("zone resolution", () => {
     );
   });
 
+  it("uses the landing zone after a road transition in the town corridor", () => {
+    expect(resolveZone(world, { x: 59.1, y: 21.5 }, null, "town", 16, { x: 66.5, y: 21.5 }))
+      .toBe("m01-outskirts");
+    expect(resolveZone(world, { x: 64, y: 20 }, null, "town", 16, { x: 55.5, y: 20.5 }))
+      .toBe("town");
+    expect(resolveZone(world, { x: 80, y: 20 }, null, "town", 16, { x: 55.5, y: 20.5 }))
+      .toBe("m01-outskirts");
+  });
+
   it("returns null with no zones at all", () => {
     expect(resolveZone([], { x: 1, y: 1 }, null)).toBeNull();
   });

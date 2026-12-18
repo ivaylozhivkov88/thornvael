@@ -1777,7 +1777,7 @@ async function main() {
     }
 
     // ------------------------------------------------------- death / respawn
-    const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone);
+    const zoneId = resolveZone(zones, hero, snapshot.zone?.id ?? null, lastZone, 16, snapshot.exitState?.origin ?? null);
     const zone = zoneId ? zones.get(zoneId) : null;
     // Loop-wide: the authored objective of the zone the hero stands in outranks quest trips,
     // town shopping, and trash-loot detours (used well below the per-zone block).
