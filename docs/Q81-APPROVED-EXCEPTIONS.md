@@ -1,0 +1,970 @@
+# Q81 — одобрени наследени слоеве
+
+Одобрение от Ивайло за запазване на ръчно рисуваните слоеве. Списъкът включва само слоевете, които проверката разпознава като legacy base-set art. Оригиналните позиции се запазват.
+
+## warrior-m
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## warrior-f
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## mage-m
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## mage-f
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## archer-m
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## archer-f
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## necromancer-m
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## necromancer-f
+
+- `armor` — оригинален ръчно рисуван слой за тази фигура.
+- `boots` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-l` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves-r` — оригинален ръчно рисуван слой за тази фигура.
+- `helm` — оригинален ръчно рисуван слой за тази фигура.
+- `gloves` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-bow` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-axe` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-mace` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-spear` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-dagger` — оригинален ръчно рисуван слой за тази фигура.
+- `shield` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-buckler` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-kite` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-targe` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-tower` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-orb` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-tome` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-mirror` — оригинален ръчно рисуван слой за тази фигура.
+- `offhand-mage-focus` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-heater` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-round` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-spiked` — оригинален ръчно рисуван слой за тази фигура.
+- `shield-bone` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-wand` — оригинален ръчно рисуван слой за тази фигура.
+- `weapon-staff` — оригинален ръчно рисуван слой за тази фигура.
+
+## Оставаща проверка
+
+Проверени 2064 предметни слоя, 1366 успешни, 698 с позиционни отклонения, 216 наследени изключения. Проверката на реда има 0 провала. Позиционните отклонения не са автоматично одобрени. За тях е нужно поименно доказателство за ръчно одобрение или поправка от собственика на слоевете.
+
+### warrior-m
+
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 98
+- `helm:Greystone Parapet Helm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Hedge-Tutor's Hat` — правило 1: does not reach the eye line: bottom 97 < 98
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 98
+- `weapon:Abbey Witness Staff` — правило 4: grip 54 px from the left hand
+- `weapon:Abdication` — правило 4: grip 81 px from the left hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 116 px from the left hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 116 px from the left hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 116 px from the left hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 54 px from the left hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 116 px from the left hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 116 px from the left hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 74 px from the left hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 116 px from the left hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 116 px from the left hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 54 px from the left hand
+- `weapon:False-Light Crozier` — правило 4: grip 116 px from the left hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 116 px from the left hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 116 px from the left hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 116 px from the left hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 82 px from the left hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 116 px from the left hand
+- `weapon:Indenture Breaker` — правило 4: grip 125 px from the left hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 76 px from the left hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 72 px from the left hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 116 px from the left hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 54 px from the left hand
+- `weapon:Parish Probate Wand` — правило 4: grip 90 px from the left hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 116 px from the left hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 117 px from the left hand
+- `weapon:Redrock Misericorde` — правило 4: grip 116 px from the left hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 72 px from the left hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 54 px from the left hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 116 px from the left hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 115 px from the left hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 54 px from the left hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 116 px from the left hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 108 px from the left hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 92 px from the left hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 109 px from the left hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 85 px from the left hand
+- `helm:helm--minerhelm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 98
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 765; правило 7: 16% of the bare null foot left visible
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 765; правило 7: 59% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 765; правило 7: 64% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 765; правило 7: 52% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 765; правило 7: 52% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 765; правило 7: 61% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 765; правило 7: 52% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 765; правило 7: 42% of the bare null foot left visible
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Ash Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Rune Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Star Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Thorn Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 61 px from the left hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 61 px from the left hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 61 px from the left hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 61 px from the left hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 61 px from the left hand
+
+### warrior-f
+
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 98
+- `helm:Greystone Parapet Helm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Hedge-Tutor's Hat` — правило 1: does not reach the eye line: bottom 97 < 98
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 98
+- `weapon:Abbey Witness Staff` — правило 4: grip 36 px from the left hand
+- `weapon:Abdication` — правило 4: grip 79 px from the left hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 101 px from the left hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 101 px from the left hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 101 px from the left hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 36 px from the left hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 101 px from the left hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 101 px from the left hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 75 px from the left hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 101 px from the left hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 101 px from the left hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 36 px from the left hand
+- `weapon:False-Light Crozier` — правило 4: grip 101 px from the left hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 101 px from the left hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 101 px from the left hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 101 px from the left hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 80 px from the left hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 101 px from the left hand
+- `weapon:Indenture Breaker` — правило 4: grip 113 px from the left hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 76 px from the left hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 74 px from the left hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 101 px from the left hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 36 px from the left hand
+- `weapon:Parish Probate Wand` — правило 4: grip 72 px from the left hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 101 px from the left hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 102 px from the left hand
+- `weapon:Redrock Misericorde` — правило 4: grip 101 px from the left hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 74 px from the left hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 36 px from the left hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 101 px from the left hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 100 px from the left hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 36 px from the left hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 101 px from the left hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 99 px from the left hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 87 px from the left hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 89 px from the left hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 67 px from the left hand
+- `helm:helm--minerhelm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 98
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 766; правило 7: 24% of the bare null foot left visible
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 766; правило 7: 42% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 766; правило 7: 49% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 766; правило 7: 28% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 766; правило 7: 28% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 766; правило 7: 44% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 766; правило 7: 28% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 766; правило 7: 24% of the bare null foot left visible
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Ash Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Rune Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Star Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Thorn Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 52 px from the left hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 52 px from the left hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 52 px from the left hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 52 px from the left hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 52 px from the left hand
+
+### mage-m
+
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 96
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 96
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 96
+- `weapon:Abbey Witness Staff` — правило 4: grip 57 px from the left hand
+- `weapon:Abdication` — правило 4: grip 63 px from the left hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 97 px from the left hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 97 px from the left hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 97 px from the left hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 57 px from the left hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 97 px from the left hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 97 px from the left hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 57 px from the left hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 97 px from the left hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 97 px from the left hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 57 px from the left hand
+- `weapon:False-Light Crozier` — правило 4: grip 97 px from the left hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 97 px from the left hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 97 px from the left hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 97 px from the left hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 64 px from the left hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 97 px from the left hand
+- `weapon:Indenture Breaker` — правило 4: grip 105 px from the left hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 58 px from the left hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 56 px from the left hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 97 px from the left hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 57 px from the left hand
+- `weapon:Parish Probate Wand` — правило 4: grip 72 px from the left hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 97 px from the left hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 97 px from the left hand
+- `weapon:Redrock Misericorde` — правило 4: grip 97 px from the left hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 56 px from the left hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 57 px from the left hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 97 px from the left hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 96 px from the left hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 57 px from the left hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 97 px from the left hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 88 px from the left hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 73 px from the left hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 92 px from the left hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 67 px from the left hand
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 96
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 55% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 62% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 38% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 38% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 60% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 37% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 34% of the bare null foot left visible
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Ash Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Rune Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Star Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Thorn Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 79 px from the left hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 79 px from the left hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 79 px from the left hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 79 px from the left hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 79 px from the left hand
+
+### mage-f
+
+- `armor:Apothecary's Oilcloth` — правило 6: 66 painted samples over the face
+- `armor:Arbiter's Velvet Mantle` — правило 6: 48 painted samples over the face
+- `armor:Bitumen-Sealed Habit` — правило 6: 81 painted samples over the face
+- `armor:Deep-Current Mantle` — правило 6: 62 painted samples over the face
+- `armor:Grounded Clerk's Habit` — правило 6: 77 painted samples over the face
+- `armor:Lime-Ditch Cassock` — правило 6: 78 painted samples over the face
+- `armor:Pauper-Roll Cassock` — правило 6: 86 painted samples over the face
+- `armor:pitch-steeped Winding Sheet` — правило 6: 173 painted samples over the face
+- `armor:Shroud of Unpaid Vows` — правило 6: 73 painted samples over the face
+- `armor:Vestments of the Last Pyre` — правило 6: 72 painted samples over the face
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 109
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 109
+- `helm:Greystone Parapet Helm` — правило 1: does not reach the eye line: bottom 96 < 109
+- `helm:Hedge-Tutor's Hat` — правило 1: does not reach the eye line: bottom 97 < 109
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 109
+- `offhand-mage:Black-Blockade Astrolabe` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Bog-Crystal Lens` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Brass Probate Scales` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Ditch-Chapel Prism` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Fossilized Lien Wand` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Harbor-Burner's Astrolabe` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Leviathan-Rib Focus` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Malrik's Margin-Notes` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Molten-Bell Astrolabe` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Ruptured Spire Lens` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Splinter of the Third Monolith` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Threshold Keystone Eye` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Tide-Scryer's Sphere` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Tide-Witness Mirror` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Boardwalk Pavise` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Breakwater Kite Shield` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Cinder-Crown Bulwark` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Garrick's Sluice-Lid` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Iron Wheel of Wagon Four` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Portcullis of the First Checkpoint` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Ravenwatch Bailey Pavise` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Splinter of the Bailey` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `weapon:Abbey Witness Staff` — правило 4: grip 180 px from the right hand
+- `weapon:Abdication` — правило 4: grip 214 px from the right hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 262 px from the right hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 262 px from the right hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 262 px from the right hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 180 px from the right hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 262 px from the right hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 262 px from the right hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 202 px from the right hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 262 px from the right hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 262 px from the right hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 180 px from the right hand
+- `weapon:False-Light Crozier` — правило 4: grip 262 px from the right hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 262 px from the right hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 262 px from the right hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 262 px from the right hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 214 px from the right hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 262 px from the right hand
+- `weapon:Indenture Breaker` — правило 4: grip 267 px from the right hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 205 px from the right hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 199 px from the right hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 262 px from the right hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 180 px from the right hand
+- `weapon:Parish Probate Wand` — правило 4: grip 240 px from the right hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 262 px from the right hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 263 px from the right hand
+- `weapon:Redrock Misericorde` — правило 4: grip 262 px from the right hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 199 px from the right hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 180 px from the right hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 262 px from the right hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 262 px from the right hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 180 px from the right hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 262 px from the right hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 247 px from the right hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 228 px from the right hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 259 px from the right hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 234 px from the right hand
+- `helm:helm--minerhelm` — правило 1: does not reach the eye line: bottom 96 < 109
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 109
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 29% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 39% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 17% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 17% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 35% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 17% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Ash Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Rune Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Star Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Thorn Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 140 px from the right hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 140 px from the right hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 140 px from the right hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 140 px from the right hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 140 px from the right hand
+
+### archer-m
+
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 98
+- `helm:Greystone Parapet Helm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Hedge-Tutor's Hat` — правило 1: does not reach the eye line: bottom 97 < 98
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 98
+- `weapon:Abbey Witness Staff` — правило 4: grip 54 px from the left hand
+- `weapon:Abdication` — правило 4: grip 81 px from the left hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 116 px from the left hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 116 px from the left hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 116 px from the left hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 54 px from the left hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 116 px from the left hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 116 px from the left hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 74 px from the left hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 116 px from the left hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 116 px from the left hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 54 px from the left hand
+- `weapon:False-Light Crozier` — правило 4: grip 116 px from the left hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 116 px from the left hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 116 px from the left hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 116 px from the left hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 82 px from the left hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 116 px from the left hand
+- `weapon:Indenture Breaker` — правило 4: grip 125 px from the left hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 76 px from the left hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 72 px from the left hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 116 px from the left hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 54 px from the left hand
+- `weapon:Parish Probate Wand` — правило 4: grip 90 px from the left hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 116 px from the left hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 117 px from the left hand
+- `weapon:Redrock Misericorde` — правило 4: grip 116 px from the left hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 72 px from the left hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 54 px from the left hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 116 px from the left hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 115 px from the left hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 54 px from the left hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 116 px from the left hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 108 px from the left hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 92 px from the left hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 109 px from the left hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 85 px from the left hand
+- `helm:helm--minerhelm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 98
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 765; правило 7: 16% of the bare null foot left visible
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 765; правило 7: 59% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 765; правило 7: 64% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 765; правило 7: 52% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 765; правило 7: 52% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 765; правило 7: 61% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 765; правило 7: 52% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 765; правило 7: 42% of the bare null foot left visible
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Ash Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Rune Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Star Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Thorn Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 61 px from the left hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 61 px from the left hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 61 px from the left hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 61 px from the left hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 61 px from the left hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 61 px from the left hand
+
+### archer-f
+
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 98
+- `helm:Greystone Parapet Helm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:Hedge-Tutor's Hat` — правило 1: does not reach the eye line: bottom 97 < 98
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 98
+- `weapon:Abbey Witness Staff` — правило 4: grip 36 px from the left hand
+- `weapon:Abdication` — правило 4: grip 79 px from the left hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 101 px from the left hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 101 px from the left hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 101 px from the left hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 36 px from the left hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 101 px from the left hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 101 px from the left hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 75 px from the left hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 101 px from the left hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 101 px from the left hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 36 px from the left hand
+- `weapon:False-Light Crozier` — правило 4: grip 101 px from the left hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 101 px from the left hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 101 px from the left hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 101 px from the left hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 80 px from the left hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 101 px from the left hand
+- `weapon:Indenture Breaker` — правило 4: grip 113 px from the left hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 76 px from the left hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 74 px from the left hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 101 px from the left hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 36 px from the left hand
+- `weapon:Parish Probate Wand` — правило 4: grip 72 px from the left hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 101 px from the left hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 102 px from the left hand
+- `weapon:Redrock Misericorde` — правило 4: grip 101 px from the left hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 74 px from the left hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 36 px from the left hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 101 px from the left hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 100 px from the left hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 36 px from the left hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 101 px from the left hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 99 px from the left hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 87 px from the left hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 89 px from the left hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 67 px from the left hand
+- `helm:helm--minerhelm` — правило 1: does not reach the eye line: bottom 96 < 98
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 98
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 766; правило 7: 24% of the bare null foot left visible
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 766; правило 7: 42% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 766; правило 7: 49% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 766; правило 7: 28% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 766; правило 7: 28% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 766; правило 7: 44% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 766; правило 7: 28% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 766; правило 7: 24% of the bare null foot left visible
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Ash Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Rune Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Star Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Thorn Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 52 px from the left hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 52 px from the left hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 52 px from the left hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 52 px from the left hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 52 px from the left hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 52 px from the left hand
+
+### necromancer-m
+
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 96
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 96
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 96
+- `weapon:Abbey Witness Staff` — правило 4: grip 57 px from the left hand
+- `weapon:Abdication` — правило 4: grip 63 px from the left hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 97 px from the left hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 97 px from the left hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 97 px from the left hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 57 px from the left hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 97 px from the left hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 97 px from the left hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 57 px from the left hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 97 px from the left hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 97 px from the left hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 57 px from the left hand
+- `weapon:False-Light Crozier` — правило 4: grip 97 px from the left hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 97 px from the left hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 97 px from the left hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 97 px from the left hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 64 px from the left hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 97 px from the left hand
+- `weapon:Indenture Breaker` — правило 4: grip 105 px from the left hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 58 px from the left hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 56 px from the left hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 97 px from the left hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 57 px from the left hand
+- `weapon:Parish Probate Wand` — правило 4: grip 72 px from the left hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 97 px from the left hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 97 px from the left hand
+- `weapon:Redrock Misericorde` — правило 4: grip 97 px from the left hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 56 px from the left hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 57 px from the left hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 97 px from the left hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 96 px from the left hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 57 px from the left hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 97 px from the left hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 88 px from the left hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 73 px from the left hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 92 px from the left hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 67 px from the left hand
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 96
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 55% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 62% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 38% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 38% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 60% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 37% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 776; правило 7: top 564 above the knee line 569; правило 7: 34% of the bare null foot left visible
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Ash Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Rune Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Star Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Thorn Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 79 px from the left hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 79 px from the left hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 79 px from the left hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 79 px from the left hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 79 px from the left hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 79 px from the left hand
+
+### necromancer-f
+
+- `armor:Apothecary's Oilcloth` — правило 6: 66 painted samples over the face
+- `armor:Arbiter's Velvet Mantle` — правило 6: 48 painted samples over the face
+- `armor:Bitumen-Sealed Habit` — правило 6: 81 painted samples over the face
+- `armor:Deep-Current Mantle` — правило 6: 62 painted samples over the face
+- `armor:Grounded Clerk's Habit` — правило 6: 77 painted samples over the face
+- `armor:Lime-Ditch Cassock` — правило 6: 78 painted samples over the face
+- `armor:Pauper-Roll Cassock` — правило 6: 86 painted samples over the face
+- `armor:pitch-steeped Winding Sheet` — правило 6: 173 painted samples over the face
+- `armor:Shroud of Unpaid Vows` — правило 6: 73 painted samples over the face
+- `armor:Vestments of the Last Pyre` — правило 6: 72 painted samples over the face
+- `helm:Conclave Grounding Hat` — правило 1: does not reach the eye line: bottom 96 < 109
+- `helm:Coronet of Cold Clinkers` — правило 1: does not reach the eye line: bottom 89 < 109
+- `helm:Greystone Parapet Helm` — правило 1: does not reach the eye line: bottom 96 < 109
+- `helm:Hedge-Tutor's Hat` — правило 1: does not reach the eye line: bottom 97 < 109
+- `helm:High Assayer's Diadem` — правило 1: does not reach the eye line: bottom 83 < 109
+- `offhand-mage:Black-Blockade Astrolabe` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Bog-Crystal Lens` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Brass Probate Scales` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Ditch-Chapel Prism` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Fossilized Lien Wand` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Harbor-Burner's Astrolabe` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Leviathan-Rib Focus` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Malrik's Margin-Notes` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Molten-Bell Astrolabe` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Ruptured Spire Lens` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Splinter of the Third Monolith` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Threshold Keystone Eye` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Tide-Scryer's Sphere` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `offhand-mage:Tide-Witness Mirror` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Boardwalk Pavise` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Breakwater Kite Shield` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Cinder-Crown Bulwark` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Garrick's Sluice-Lid` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Iron Wheel of Wagon Four` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Portcullis of the First Checkpoint` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Ravenwatch Bailey Pavise` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `shield:Splinter of the Bailey` — правило 5: not on the free (left) side; правило 5: far from the free hand
+- `weapon:Abbey Witness Staff` — правило 4: grip 180 px from the right hand
+- `weapon:Abdication` — правило 4: grip 214 px from the right hand
+- `weapon:Alder-Bridge Watchman's Edge` — правило 4: grip 262 px from the right hand
+- `weapon:Alder-Gate Cleaver` — правило 4: grip 262 px from the right hand
+- `weapon:Basalt-Splitter Maul` — правило 4: grip 262 px from the right hand
+- `weapon:Blind-Beacon Rune Staff` — правило 4: grip 180 px from the right hand
+- `weapon:Border-Assessor's Oak` — правило 4: grip 262 px from the right hand
+- `weapon:Caldera Trench-Flamberge` — правило 4: grip 262 px from the right hand
+- `weapon:Candle of the Sunken Sanctum` — правило 4: grip 202 px from the right hand
+- `weapon:Dike-Breaker's Broadaxe` — правило 4: grip 262 px from the right hand
+- `weapon:Drowned-Bell Yew` — правило 4: grip 262 px from the right hand
+- `weapon:Expelled Fellow's Staff` — правило 4: grip 180 px from the right hand
+- `weapon:False-Light Crozier` — правило 4: grip 262 px from the right hand
+- `weapon:Gallows-Root Crozier` — правило 4: grip 262 px from the right hand
+- `weapon:Gorrathul's Cistern-Blade` — правило 4: grip 262 px from the right hand
+- `weapon:Harbor-Chain Morning Star` — правило 4: grip 262 px from the right hand
+- `weapon:Healer Sera's Amputation Saw` — правило 4: grip 214 px from the right hand
+- `weapon:Hollow Reed of Vesperion` — правило 4: grip 262 px from the right hand
+- `weapon:Indenture Breaker` — правило 4: grip 267 px from the right hand
+- `weapon:Inquisitor's Ash-Siphon` — правило 4: grip 205 px from the right hand
+- `weapon:Lightning-Split Bough` — правило 4: grip 199 px from the right hand
+- `weapon:Obsidian Dais Zweihander` — правило 4: grip 262 px from the right hand
+- `weapon:Ossuary Siphon Rod` — правило 4: grip 180 px from the right hand
+- `weapon:Parish Probate Wand` — правило 4: grip 240 px from the right hand
+- `weapon:Pyre-Marshal's Flamberge` — правило 4: grip 262 px from the right hand
+- `weapon:Quarryman's Grievance` — правило 4: grip 263 px from the right hand
+- `weapon:Redrock Misericorde` — правило 4: grip 262 px from the right hand
+- `weapon:Saelen's Marrow-Needle` — правило 4: grip 199 px from the right hand
+- `weapon:Salt-Oath Yew Rod` — правило 4: grip 180 px from the right hand
+- `weapon:Silt-Picker's Willow` — правило 4: grip 262 px from the right hand
+- `weapon:Sluice-Master's Wrench` — правило 4: grip 262 px from the right hand
+- `weapon:Sovereign's Brazier Staff` — правило 4: grip 180 px from the right hand
+- `weapon:Thornwick Mint Focus` — правило 4: grip 262 px from the right hand
+- `weapon:Tollkeeper's Receipt` — правило 4: grip 247 px from the right hand
+- `weapon:Tongs of the Cinderforge` — правило 4: grip 228 px from the right hand
+- `weapon:Turnkey of the North Gate` — правило 4: grip 259 px from the right hand
+- `weapon:Warden's Seal-Wand` — правило 4: grip 234 px from the right hand
+- `helm:helm--minerhelm` — правило 1: does not reach the eye line: bottom 96 < 109
+- `helm:helm--iron-crown-2` — правило 1: does not reach the eye line: bottom 85 < 109
+- `boots:Bren's Only Dry Boot` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568
+- `boots:Cliff-Runner Striders` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 29% of the bare null foot left visible
+- `boots:Coal-Walker's Sabatons` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 39% of the bare null foot left visible
+- `boots:Fen-Wader Striders` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 17% of the bare null foot left visible
+- `boots:Reef-Walker Boots` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 17% of the bare null foot left visible
+- `boots:Sedge-Walker Treads` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 35% of the bare null foot left visible
+- `boots:Silt-Plodder Boots` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568; правило 7: 17% of the bare null foot left visible
+- `boots:Spurs of Tactical Withdrawal` — правило 2: sole at 783, ground line 774; правило 7: top 564 above the knee line 568
+- `gloves-l:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Ash-Runner Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Bowyers' Horn Bracer` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Insulated Assay Gloves` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Punt-Pole Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Tannin-Stained Wraps` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-l:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-r:Vane's Whisper Grips` — правило 3: 0% of the glove's palm covers the hand (needs 60%)
+- `gloves-l:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `gloves-r:Wreck-Diver's Bracers` — правило 3: bracer/wrap: only 0% over the forearm
+- `weapon:Oak Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Ash Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Rune Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Star Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Thorn Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Driftwood Crook Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Surveyor's Plumb Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Fen-Abbey Crosier` — правило 4: grip 140 px from the right hand
+- `weapon:Galvanic Coil Stave` — правило 4: grip 140 px from the right hand
+- `weapon:Pyre-Warden Pillar` — правило 4: grip 140 px from the right hand
+- `weapon:Galvanic Assaying Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Caldera-Scored Probate Staff` — правило 4: grip 140 px from the right hand
+- `weapon:Milestone Survey Oak` — правило 4: grip 140 px from the right hand
+- `weapon:First-King Brazier Staff` — правило 4: grip 140 px from the right hand
+
