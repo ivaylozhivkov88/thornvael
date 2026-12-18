@@ -126,6 +126,10 @@ export interface SteppedQuestDef {
   town?: string;
   unlocks_after?: string;
   briefing?: string;
+  /** Giver's spoken acceptance line (side-quests*.json; CB8 quest-talk voice/display). */
+  accept_line?: string;
+  /** Giver's spoken completion line (side-quests*.json; CB8 quest-talk voice/display). */
+  complete_line?: string;
   objective?: string;
   steps: QuestStepDef[];
 }

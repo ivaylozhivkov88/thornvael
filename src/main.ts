@@ -2784,7 +2784,14 @@ let lastBossLineAt = 0,
 let bossRuntimeUnit = -1,
   bossRuntimePhase = -1,
   bossRuntimeSearched = false,
-  bossRuntimeDropped = false;
+  bossRuntimeDropped = false,
+  bossRuntimeTaunted = false;
+/** CB8: voice a mission-radio line through the TEXT_VOICE_INDEX resolver (B.8 clips). */
+function playRadioVoice(line: string | null): void {
+  if (!line) return;
+  const clip = resolveDialogueVoiceClip("Radio dispatch", line);
+  if (clip) playDialogueVoice(clip);
+}
 let telemetryBossMusic: string | null = null;
 let radioFoes0 = 0,
   radioHalf = false,
@@ -2801,13 +2808,18 @@ if (loadedMission && contentKey && !isTownNode) {
   bossRuntimePhase = -1;
   bossRuntimeSearched = false;
   bossRuntimeDropped = false;
+  bossRuntimeTaunted = false;
   radioFoes0 = 0;
   radioHalf = false;
   radioLow = false;
 }
 if (loadedMission && contentKey)
   void missionRadio(contentKey, "start").then((l) => {
-    if (l) setTimeout(() => toast(`Radio: ${l}`), 2500);
+    if (l)
+      setTimeout(() => {
+        toast(`Radio: ${l}`);
+        playRadioVoice(l);
+      }, 2500);
   });
 if (loadedMission && contentKey)
   void loadMissionHints(contentKey).then((h) => {
@@ -2975,6 +2987,7 @@ const townUi = new TownUi({
   onShopLeave: cancelShopEntry,
   onTrade: (trade) => emitShopTrade(trade),
   completedMissions: () => crec?.progress.completed ?? [],
+  campaignAct: () => missionAct,
   hubId: () => (isTownNode ? (campaignId ?? undefined) : undefined),
   dialogueFlags: () => crec?.progress.flags ?? {},
   grantDialogueFlag: (flag) => {
@@ -3089,7 +3102,18 @@ function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
   if (due) queue({ type: "reward", gold, xp, items });
   const names = items.map((id) => `, ${jsonUnique(id)!.def.name}`).join("");
   const paid = due ? `\n\nReward: ${gold} gold, ${xp} XP${names}` : "";
-  openPanel(name, `${talk.title}\n\n${talk.text}${paid}`);
+  // CB8: giver's authored accept/complete lines (side-quests*.json) are shown
+  // with the talk text and voiced; otherwise the displayed text itself resolves.
+  const def = steppedQuests.getState().defs[talk.questId];
+  const extraLine = talk.offer
+    ? def?.accept_line
+    : steppedQuests.isCompleted(talk.questId)
+      ? def?.complete_line
+      : undefined;
+  const shownText = extraLine ? `${talk.text}\n\n${extraLine}` : talk.text;
+  openPanel(name, `${talk.title}\n\n${shownText}${paid}`);
+  const questClip = resolveDialogueVoiceClip(name, extraLine ?? talk.text);
+  if (questClip) playDialogueVoice(questClip);
   (talk.options ?? []).forEach((label, i) => {
     const btn = document.createElement("button");
     btn.className = "tv-btn";
@@ -4229,9 +4253,16 @@ function updateMusic(now: number): void {
       }
       if (missionName)
         void missionRadio(contentKey, "win").then((l) => {
-          if (l) toast(`Radio: ${l}`);
+          if (l) {
+            toast(`Radio: ${l}`);
+            playRadioVoice(l);
+          }
           void missionRadio(contentKey, "victory_flavour").then((v) => {
-            if (v) setTimeout(() => toast(`Radio: ${v}`), 3500);
+            if (v)
+              setTimeout(() => {
+                toast(`Radio: ${v}`);
+                playRadioVoice(v);
+              }, 3500);
           });
         });
       const vb = heroBark("victory", 0);
@@ -4348,6 +4379,20 @@ function updateBossRuntime(): void {
         getSuperUniqueForUnit(sim, i)?.id === boss.id
       ) {
         bossRuntimeUnit = i;
+        if (!bossRuntimeTaunted) {
+          bossRuntimeTaunted = true;
+          const taunt =
+            boss.tauntByClass?.[
+              ["warrior", "mage", "archer", "necromancer"][
+                activeChar?.cls ?? sim.hero?.cls ?? 0
+              ] ?? "warrior"
+            ];
+          if (taunt) {
+            toast(`"${taunt}"`);
+            const clip = resolveDialogueVoiceClip(boss.id, taunt);
+            if (clip) playDialogueVoice(clip);
+          }
+        }
         break;
       }
     }
@@ -4363,6 +4408,10 @@ function updateBossRuntime(): void {
         toast(`☠ ${boss.title ?? boss.id}`);
         dropLog.pushQuest(line);
       }
+      if (boss.deathLine) {
+        const clip = resolveDialogueVoiceClip(boss.id, boss.deathLine);
+        if (clip) playDialogueVoice(clip);
+      }
     }
     return;
   }
@@ -4374,6 +4423,11 @@ function updateBossRuntime(): void {
     const phase = boss.phases[p];
     if (!phase) continue;
     if (phase.line) toast(`"${phase.line}"`);
+    const phaseVoice = boss.dialoguePhaseLines?.[p];
+    if (phaseVoice) {
+      const clip = resolveDialogueVoiceClip(boss.id, phaseVoice);
+      if (clip) playDialogueVoice(clip);
+    }
     // The authored special attack for this surge: shout before it, confirm on hit.
     const callout = bossCalloutAt(boss.special_callouts, p);
     if (callout) {
@@ -4501,7 +4555,10 @@ function updateStats(): void {
       if (!radioHalf && radioFoes0 >= 6 && aliveFoes <= radioFoes0 / 2) {
         radioHalf = true;
         void missionRadio(contentKey, "half_cleared").then((l) => {
-          if (l) toast(`Radio: ${l}`);
+          if (l) {
+            toast(`Radio: ${l}`);
+            playRadioVoice(l);
+          }
         });
         if (missionContent?.optional_choice?.when === "mid") missionUi?.offerOptionalChoice();
       }
@@ -4509,7 +4566,10 @@ function updateStats(): void {
       if (!radioLow && alive(0) && hh < 0.3) {
         radioLow = true;
         void missionRadio(contentKey, "low_hp").then((l) => {
-          if (l) toast(`Radio: ${l}`);
+          if (l) {
+            toast(`Radio: ${l}`);
+            playRadioVoice(l);
+          }
         });
       }
     }
@@ -4632,7 +4692,10 @@ function finish(kind: "win" | "lose", text?: string): void {
     }
     if (missionName)
       void missionRadio(contentKey, "lose").then((l) => {
-        if (l) toast(`Radio: ${l}`);
+        if (l) {
+          toast(`Radio: ${l}`);
+          playRadioVoice(l);
+        }
       });
     showDefeatScreen(fx ? [text, fx].filter(Boolean).join("\n\n") : text);
   }

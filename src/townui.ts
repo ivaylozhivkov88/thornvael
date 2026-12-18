@@ -1,5 +1,5 @@
 import { DEFS } from './sim/combat';
-import { townBark, mercContent } from './missioncontent';
+import { findNpcReaction, loadNpcReactions, townBark, mercContent } from './missioncontent';
 import { mercPrice } from './sim/difficulty';
 import { INV_MAX, SKILL_MAX, SKILL_NAMES, WHY_TEXT, Why, blocker, heroKnowsSpell } from './sim/hero';
 import { getItemDef, Ik, itemClassAllowed, Slot } from './sim/items';
@@ -70,6 +70,8 @@ export interface TownUiCtx {
   dialogueFlags?: () => Readonly<Record<string, boolean | string | number>>;
   /** Persists a choice's sets_flag through the campaign flag registry. */
   grantDialogueFlag?: (flag: string) => void;
+  /** Current campaign act (1-4), for npc-reactions `act_N_started` requirements (CB8). */
+  campaignAct?: () => number;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
@@ -148,6 +150,7 @@ export class TownUi {
 
   private bark: string | undefined;
   constructor(private readonly ctx: TownUiCtx) {
+    void loadNpcReactions();
     this.root = el('div', 'sheet town');
     this.root.dataset.testid = 'town-panel';
     this.root.setAttribute('role', 'dialog');
@@ -203,7 +206,43 @@ export class TownUi {
     this.setMood(0);
     const townName = this.ctx.sim().towns[this.town].def.name;
     const npcGreet = townNpcGreeting(townName, role, this.town % 2);
-    this.bark = npcGreet.line && npcGreet.npc ? `${npcGreet.npc.name}: ${npcGreet.line}` : townBark(townName);
+    // CB8: when there is no authored greeting, show a matching npc-reaction
+    // line (npc-reactions.json) else a town bark; both are voiced via the
+    // TEXT_VOICE_INDEX resolver. Role greetings below still play their own
+    // clips afterwards and take over the dialogue bus.
+    let barkVoiceText: string | undefined;
+    if (npcGreet.line && npcGreet.npc) {
+      this.bark = `${npcGreet.npc.name}: ${npcGreet.line}`;
+    } else {
+      const hero = this.ctx.sim().hero;
+      const kindCandidates = [
+        ...(npcGreet.npc?.role ? [npcGreet.npc.role] : []),
+        ...(role === Role.Shop ? ['smith', 'merchant', 'forgemaster'] : []),
+        ...(role === Role.Tavern ? ['innkeeper'] : []),
+        ...(role === Role.School ? ['alchemist', 'scholar', 'mage'] : []),
+      ];
+      const reaction = hero
+        ? findNpcReaction(
+            kindCandidates,
+            ['warrior', 'mage', 'archer', 'necromancer'][hero.cls] ?? '',
+            hero.female,
+            this.ctx.completedMissions?.() ?? [],
+            this.ctx.dialogueFlags?.() ?? {},
+            this.ctx.campaignAct?.() ?? 1,
+          )
+        : undefined;
+      if (reaction) {
+        this.bark = reaction.line;
+        barkVoiceText = reaction.line;
+      } else {
+        this.bark = townBark(townName);
+        barkVoiceText = this.bark;
+      }
+      if (barkVoiceText) {
+        const clip = resolveDialogueVoiceClip('Town', barkVoiceText);
+        if (clip) playDialogueVoice(clip);
+      }
+    }
     if (!this.tavernRumors.length && typeof fetch === 'function') {
       const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) ? import.meta.env.BASE_URL : './';
       void loadTavernRumors(base).then((p) => {

@@ -30271,6 +30271,24 @@
       "note": "CB7: Inventory & Equipment on mage-m doll wearing Scholar Hat/Plate Armor/Juggernaut Greaves/Oak Staff layers; equipment+pack icons are the CB7 cuts from those same doll layers (inventory = doll)"
     },
     {
+      "path": "docs/screenshots/cb8-radio.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB8) on fresh vite build (main-C8ZhmYj0), 2026-12-18",
+      "note": "CB8: Act I intro dialogue in live build; radio_m01_start.m4a fetched (206) with Radio toast in DOM at the same moment (B.8 runtime playback)"
+    },
+    {
+      "path": "docs/screenshots/cb8-town.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB8) on fresh vite build (main-C8ZhmYj0), 2026-12-18",
+      "note": "CB8: Thornwick Market Shop panel open in live build (townUi.enter via bridge); greeting bark plays bark__npc_hobb_smith_greet_1 (townbark/react fallback wired but greet takes precedence here)"
+    },
+    {
+      "path": "docs/screenshots/cb8-quest.png",
+      "license": "own",
+      "source": "Playwright screenshot from live game pass (CB8) on fresh vite build (main-C8ZhmYj0), 2026-12-18",
+      "note": "CB8: quest talk with Peddler Merrin (Two Pence Short) in live build; sq__sq59_two_pence_short__accept.m4a fetched (206) (B.2 runtime playback)"
+    },
+    {
       "path": "docs/screenshots/q124-1.png",
       "license": "own",
       "source": "Playwright screenshot from live game pass (Q119.1 Codex pass, reused for Q124.1) on clean build, 2026-12-17",
