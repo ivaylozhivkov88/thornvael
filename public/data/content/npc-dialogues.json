@@ -5767,10 +5767,34 @@
     "choices": [
       {
         "label": "Then say it to my back.",
-        "next": "end"
+        "next": "dlg-fenwick-ford-retort"
       },
       {
         "label": "Keep the tolls honest and we will get along.",
+        "next": "dlg-fenwick-ford-terms"
+      }
+    ]
+  },
+  {
+    "id": "dlg-fenwick-ford-retort",
+    "npc": "npc-fenwick-ferryman",
+    "node": "ford_retort",
+    "text": "'Gladly. I can make myself heard over the river when I have to.'",
+    "choices": [
+      {
+        "label": "Leave the dock.",
+        "next": "end"
+      }
+    ]
+  },
+  {
+    "id": "dlg-fenwick-ford-terms",
+    "npc": "npc-fenwick-ferryman",
+    "node": "ford_terms",
+    "text": "'Honest tolls it is. A ferryman who says otherwise has to answer to me.'",
+    "choices": [
+      {
+        "label": "Agreed.",
         "next": "end"
       }
     ]
