@@ -33,7 +33,27 @@ try {
         return [{ id: el.id, width: r.width, height: r.height, inViewport: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }];
       });
       const title = document.querySelector('.hero-pack-panel h3');
-      return { inventoryButton: bounds('#btn-inv'), sheet: bounds('[data-testid="hero-sheet"]'), packTitle: bounds('.hero-pack-panel h3'), titleOverflow: title ? title.scrollWidth > title.clientWidth : null, smallButtons: buttons.filter(b => b.width < 44 || b.height < 44 || !b.inViewport) };
+      const rgba = color => {
+        const values = color.match(/[\d.]+/g)?.map(Number);
+        return values && values.length >= 3 ? [values[0], values[1], values[2], values[3] ?? 1] : null;
+      };
+      const luminance = rgb => rgb.slice(0, 3).map(v => {
+        const c = v / 255;
+        return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+      }).reduce((sum, c, i) => sum + c * [.2126, .7152, .0722][i], 0);
+      let background = [0, 0, 0], remaining = 1, titleContrast = null;
+      for (let el = title; el && remaining > .001; el = el.parentElement) {
+        const style = getComputedStyle(el), color = rgba(style.backgroundColor);
+        if (style.backgroundImage !== 'none' || !color) break;
+        for (let i = 0; i < 3; i++) background[i] += remaining * color[3] * color[i];
+        remaining *= 1 - color[3];
+      }
+      const foreground = title && rgba(getComputedStyle(title).color);
+      if (foreground && remaining <= .001) {
+        const a = luminance(foreground), b = luminance(background);
+        titleContrast = Number(((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2));
+      }
+      return { inventoryButton: bounds('#btn-inv'), sheet: bounds('[data-testid="hero-sheet"]'), packTitle: bounds('.hero-pack-panel h3'), titleOverflow: title ? title.scrollWidth > title.clientWidth : null, titleContrast, smallButtons: buttons.filter(b => b.width < 44 || b.height < 44 || !b.inViewport) };
     });
     console.log(JSON.stringify({ width, height, ...layout }));
   }
