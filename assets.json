@@ -4017,8 +4017,8 @@
     {
       "path": "public/itemicons/scroll-of-iron-skin.png",
       "license": "own",
-      "source": "tools/gen-item-icons.py",
-      "note": "Procedural item icon from base-items.json"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 9: Scroll of Iron Skin - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/refined-harbor-steel-bar.png",
@@ -5787,26 +5787,26 @@
     {
       "path": "public/itemicons/elixir-of-agility.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 6: Elixir of Agility - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/elixir-of-body.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 5: Elixir of Body - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/elixir-of-mind.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 7: Elixir of Mind - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/elixir-of-spirit.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 8: Elixir of Spirit - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/ember-charm.png",
@@ -5889,14 +5889,14 @@
     {
       "path": "public/itemicons/greater-healing-draught.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 2: Greater Healing Draught - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/greater-mana-draught.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 4: Greater Mana Draught - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/hardened-brigandine.png",
@@ -5907,8 +5907,8 @@
     {
       "path": "public/itemicons/healing-draught.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 1: Healing Draught - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/heart-of-the-colossus.png",
@@ -6021,8 +6021,8 @@
     {
       "path": "public/itemicons/mana-draught.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 3: Mana Draught - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/medallion-of-the-celestial-spire.png",
@@ -6195,236 +6195,236 @@
     {
       "path": "public/itemicons/scroll-of-acid-rain.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 10: Scroll of Acid Rain - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-blessing.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 4: Scroll of Blessing - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-bodkin-shot.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 1: Scroll of Bodkin Shot - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-brine-frost.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 15: Scroll of Brine Frost - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-chain-frost.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 12: Scroll of Chain Frost - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-cinder-lance.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 8: Scroll of Cinder Lance - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-cleave-arc.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 12: Scroll of Cleave Arc - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-corpse-burst.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 6: Scroll of Corpse Burst - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-executioners-blow.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 16: Scroll of Executioner's Blow - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-fire-bolt.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 3: Scroll of Fire Bolt - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-fireball.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 4: Scroll of Fireball - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-flame-burst.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 5: Scroll of Flame Burst - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-frost-bolt.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 11: Scroll of Frost Bolt - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-gale.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 3: Scroll of Gale - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-grave-chill.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 16: Scroll of Grave Chill - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-grit-through-pain.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 14: Scroll of Grit Through Pain - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-hamstring-cut.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 13: Scroll of Hamstring Cut - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-haste.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 2: Scroll of Haste - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-healing.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 13: Scroll of Healing - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-heartseeker.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 3: Scroll of Heartseeker - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-ignite.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 6: Scroll of Ignite - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-inferno.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 7: Scroll of Inferno - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-lightning.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 1: Scroll of Lightning - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-mana-burn.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 8: Scroll of Mana Burn - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-marrow-dart.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 10: Scroll of Marrow Dart - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-meditation.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 7: Scroll of Meditation - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-peat-gas-blast.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 9: Scroll of Peat-Gas Blast - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-poison-cloud.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 8: Scroll of Poison Cloud - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-rock-throw.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 6: Scroll of Rock Throw - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-shield-bash.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 11: Scroll of Shield Bash - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-siphon-ley.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 9: Scroll of Siphon Ley - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-static-arc.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 5: Scroll of Static Arc - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-stone-skin.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 7: Scroll of Stone Skin - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-sunder-plate.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 14: Scroll of Sunder Plate - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-vitrify.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 10: Scroll of Vitrify - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/scroll-of-volley-of-reeds.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 2: Scroll of Volley of Reeds - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-weaken.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (40).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 4 cell 5: Scroll of Weaken - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-whirlwind-maul.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 15: Scroll of Whirlwind Maul - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/scroll-of-wind-ward.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (39).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 3 cell 4: Scroll of Wind Ward - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, magenta key)"
     },
     {
       "path": "public/itemicons/shadow-dirk.png",
@@ -6591,62 +6591,62 @@
     {
       "path": "public/itemicons/tome-of-blizzard.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 16: Tome of Blizzard - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-chain-lightning.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 11: Tome of Chain Lightning - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-healing-rain.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 10: Tome of Healing Rain - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-ice-storm.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 9: Tome of Ice Storm - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-meteor.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 15: Tome of Meteor - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-quake.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 13: Tome of Quake - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-resurrect.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 14: Tome of Resurrect - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-stone-curse.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (37).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 1 cell 12: Tome of Stone Curse - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-thunderstorm.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 1: Tome of Thunderstorm - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tome-of-time-warp.png",
       "license": "own",
-      "source": "tools/gen-art-wave3.py",
-      "note": "Wave 3 procedural 64x64 base item icon (fills missing items.json / base-items slug)"
+      "source": "User-supplied Gemini item icon sheet D:\\downloads\\Gemini_Generated_Image (38).jpeg (16-per-sheet prompts PDF)",
+      "note": "Gemini sheet 2 cell 2: Tome of Time Warp - 128x128 transparent cutout (tools/cut-icon-sheet.py, Lab/chroma flood fill + edge despill, green key)"
     },
     {
       "path": "public/itemicons/tower-shield.png",

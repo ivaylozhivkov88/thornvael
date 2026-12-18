@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 461479282,
+ "total": 462375912,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -17817,19 +17817,19 @@
   },
   {
    "path": "itemicons/elixir-of-agility.png",
-   "size": 4149
+   "size": 12075
   },
   {
    "path": "itemicons/elixir-of-body.png",
-   "size": 4162
+   "size": 12010
   },
   {
    "path": "itemicons/elixir-of-mind.png",
-   "size": 4083
+   "size": 12751
   },
   {
    "path": "itemicons/elixir-of-spirit.png",
-   "size": 4139
+   "size": 12843
   },
   {
    "path": "itemicons/ember-charm.png",
@@ -18061,11 +18061,11 @@
   },
   {
    "path": "itemicons/greater-healing-draught.png",
-   "size": 4246
+   "size": 19042
   },
   {
    "path": "itemicons/greater-mana-draught.png",
-   "size": 3699
+   "size": 19685
   },
   {
    "path": "itemicons/greaves-of-the-mountain-ram.png",
@@ -18133,7 +18133,7 @@
   },
   {
    "path": "itemicons/healing-draught.png",
-   "size": 3851
+   "size": 17556
   },
   {
    "path": "itemicons/heart-of-the-cinder-throne.png",
@@ -18357,7 +18357,7 @@
   },
   {
    "path": "itemicons/mana-draught.png",
-   "size": 3597
+   "size": 17666
   },
   {
    "path": "itemicons/mantle-of-the-storm-caller.png",
@@ -18857,47 +18857,47 @@
   },
   {
    "path": "itemicons/scroll-of-acid-rain.png",
-   "size": 4449
+   "size": 20345
   },
   {
    "path": "itemicons/scroll-of-blessing.png",
-   "size": 4376
+   "size": 19377
   },
   {
    "path": "itemicons/scroll-of-bodkin-shot.png",
-   "size": 4286
+   "size": 18651
   },
   {
    "path": "itemicons/scroll-of-brine-frost.png",
-   "size": 4374
+   "size": 19368
   },
   {
    "path": "itemicons/scroll-of-chain-frost.png",
-   "size": 4461
+   "size": 19340
   },
   {
    "path": "itemicons/scroll-of-cinder-lance.png",
-   "size": 4256
+   "size": 18220
   },
   {
    "path": "itemicons/scroll-of-cleave-arc.png",
-   "size": 4286
+   "size": 20479
   },
   {
    "path": "itemicons/scroll-of-corpse-burst.png",
-   "size": 4468
+   "size": 19036
   },
   {
    "path": "itemicons/scroll-of-executioners-blow.png",
-   "size": 4451
+   "size": 20425
   },
   {
    "path": "itemicons/scroll-of-fire-bolt.png",
-   "size": 4334
+   "size": 20623
   },
   {
    "path": "itemicons/scroll-of-fireball.png",
-   "size": 4406
+   "size": 21167
   },
   {
    "path": "itemicons/scroll-of-fissure-ward.png",
@@ -18905,119 +18905,119 @@
   },
   {
    "path": "itemicons/scroll-of-flame-burst.png",
-   "size": 4334
+   "size": 20482
   },
   {
    "path": "itemicons/scroll-of-frost-bolt.png",
-   "size": 4374
+   "size": 19169
   },
   {
    "path": "itemicons/scroll-of-gale.png",
-   "size": 4398
+   "size": 20170
   },
   {
    "path": "itemicons/scroll-of-grave-chill.png",
-   "size": 4301
+   "size": 18962
   },
   {
    "path": "itemicons/scroll-of-grit-through-pain.png",
-   "size": 4301
+   "size": 18470
   },
   {
    "path": "itemicons/scroll-of-hamstring-cut.png",
-   "size": 4286
+   "size": 20476
   },
   {
    "path": "itemicons/scroll-of-haste.png",
-   "size": 4398
+   "size": 20280
   },
   {
    "path": "itemicons/scroll-of-healing.png",
-   "size": 4374
+   "size": 19276
   },
   {
    "path": "itemicons/scroll-of-heartseeker.png",
-   "size": 4460
+   "size": 18602
   },
   {
    "path": "itemicons/scroll-of-ignite.png",
-   "size": 4334
+   "size": 21509
   },
   {
    "path": "itemicons/scroll-of-inferno.png",
-   "size": 4427
+   "size": 18629
   },
   {
    "path": "itemicons/scroll-of-iron-skin.png",
-   "size": 2223
+   "size": 20363
   },
   {
    "path": "itemicons/scroll-of-lightning.png",
-   "size": 4398
+   "size": 20921
   },
   {
    "path": "itemicons/scroll-of-mana-burn.png",
-   "size": 4442
+   "size": 19184
   },
   {
    "path": "itemicons/scroll-of-marrow-dart.png",
-   "size": 4300
+   "size": 19020
   },
   {
    "path": "itemicons/scroll-of-meditation.png",
-   "size": 4300
+   "size": 19249
   },
   {
    "path": "itemicons/scroll-of-peat-gas-blast.png",
-   "size": 4334
+   "size": 19069
   },
   {
    "path": "itemicons/scroll-of-poison-cloud.png",
-   "size": 4360
+   "size": 20135
   },
   {
    "path": "itemicons/scroll-of-rock-throw.png",
-   "size": 4360
+   "size": 20759
   },
   {
    "path": "itemicons/scroll-of-shield-bash.png",
-   "size": 4286
+   "size": 20425
   },
   {
    "path": "itemicons/scroll-of-siphon-ley.png",
-   "size": 4300
+   "size": 19206
   },
   {
    "path": "itemicons/scroll-of-static-arc.png",
-   "size": 4322
+   "size": 20218
   },
   {
    "path": "itemicons/scroll-of-stone-skin.png",
-   "size": 4360
+   "size": 20178
   },
   {
    "path": "itemicons/scroll-of-sunder-plate.png",
-   "size": 4360
+   "size": 20254
   },
   {
    "path": "itemicons/scroll-of-vitrify.png",
-   "size": 4418
+   "size": 19172
   },
   {
    "path": "itemicons/scroll-of-volley-of-reeds.png",
-   "size": 4360
+   "size": 18701
   },
   {
    "path": "itemicons/scroll-of-weaken.png",
-   "size": 4376
+   "size": 19287
   },
   {
    "path": "itemicons/scroll-of-whirlwind-maul.png",
-   "size": 4436
+   "size": 20401
   },
   {
    "path": "itemicons/scroll-of-wind-ward.png",
-   "size": 4398
+   "size": 20228
   },
   {
    "path": "itemicons/sea-wall-anchor-charm.png",
@@ -19553,43 +19553,43 @@
   },
   {
    "path": "itemicons/tome-of-blizzard.png",
-   "size": 5303
+   "size": 25126
   },
   {
    "path": "itemicons/tome-of-chain-lightning.png",
-   "size": 5270
+   "size": 23448
   },
   {
    "path": "itemicons/tome-of-healing-rain.png",
-   "size": 5201
+   "size": 23511
   },
   {
    "path": "itemicons/tome-of-ice-storm.png",
-   "size": 5264
+   "size": 24334
   },
   {
    "path": "itemicons/tome-of-meteor.png",
-   "size": 5092
+   "size": 23795
   },
   {
    "path": "itemicons/tome-of-quake.png",
-   "size": 5177
+   "size": 23327
   },
   {
    "path": "itemicons/tome-of-resurrect.png",
-   "size": 5389
+   "size": 24264
   },
   {
    "path": "itemicons/tome-of-stone-curse.png",
-   "size": 5141
+   "size": 23360
   },
   {
    "path": "itemicons/tome-of-thunderstorm.png",
-   "size": 5353
+   "size": 24637
   },
   {
    "path": "itemicons/tome-of-time-warp.png",
-   "size": 5326
+   "size": 24283
   },
   {
    "path": "itemicons/tongs-of-the-cinderforge.png",

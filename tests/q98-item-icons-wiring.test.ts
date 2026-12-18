@@ -137,7 +137,7 @@ describe('Q98: approved item icon wiring (runtime + wiki)', () => {
     expect(nonItemDedicated).toEqual(fixture.nonItemDedicated);
 
     // Snapshot sizes pinned for readability; changing art requires updating the fixture deliberately.
-    expect(gearMissing).toHaveLength(174); // CB7: 23 doll-layer cuts moved from missing to own icons
+    expect(gearMissing).toHaveLength(116); // CB7: 23 doll-layer cuts; 2026-12-19: 58 non-gear Gemini sheet icons moved to own icons
     expect(uniqueMissing).toHaveLength(8);
     expect(setMissing).toHaveLength(44);
     expect(nonItemDedicated).toHaveLength(67);

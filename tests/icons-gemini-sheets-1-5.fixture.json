@@ -1,0 +1,591 @@
+{
+  "totalCells": 80,
+  "wiredCount": 58,
+  "gearKeptCount": 22,
+  "wired": [
+    {
+      "sheet": 1,
+      "cell": 1,
+      "name": "Healing Draught",
+      "slug": "healing-draught",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 2,
+      "name": "Greater Healing Draught",
+      "slug": "greater-healing-draught",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 3,
+      "name": "Mana Draught",
+      "slug": "mana-draught",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 4,
+      "name": "Greater Mana Draught",
+      "slug": "greater-mana-draught",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 5,
+      "name": "Elixir of Body",
+      "slug": "elixir-of-body",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 6,
+      "name": "Elixir of Agility",
+      "slug": "elixir-of-agility",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 7,
+      "name": "Elixir of Mind",
+      "slug": "elixir-of-mind",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 8,
+      "name": "Elixir of Spirit",
+      "slug": "elixir-of-spirit",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 9,
+      "name": "Tome of Ice Storm",
+      "slug": "tome-of-ice-storm",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 10,
+      "name": "Tome of Healing Rain",
+      "slug": "tome-of-healing-rain",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 11,
+      "name": "Tome of Chain Lightning",
+      "slug": "tome-of-chain-lightning",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 12,
+      "name": "Tome of Stone Curse",
+      "slug": "tome-of-stone-curse",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 13,
+      "name": "Tome of Quake",
+      "slug": "tome-of-quake",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 14,
+      "name": "Tome of Resurrect",
+      "slug": "tome-of-resurrect",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 15,
+      "name": "Tome of Meteor",
+      "slug": "tome-of-meteor",
+      "key": "green"
+    },
+    {
+      "sheet": 1,
+      "cell": 16,
+      "name": "Tome of Blizzard",
+      "slug": "tome-of-blizzard",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 1,
+      "name": "Tome of Thunderstorm",
+      "slug": "tome-of-thunderstorm",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 2,
+      "name": "Tome of Time Warp",
+      "slug": "tome-of-time-warp",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 3,
+      "name": "Scroll of Fire Bolt",
+      "slug": "scroll-of-fire-bolt",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 4,
+      "name": "Scroll of Fireball",
+      "slug": "scroll-of-fireball",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 5,
+      "name": "Scroll of Flame Burst",
+      "slug": "scroll-of-flame-burst",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 6,
+      "name": "Scroll of Ignite",
+      "slug": "scroll-of-ignite",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 7,
+      "name": "Scroll of Inferno",
+      "slug": "scroll-of-inferno",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 8,
+      "name": "Scroll of Cinder Lance",
+      "slug": "scroll-of-cinder-lance",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 9,
+      "name": "Scroll of Peat-Gas Blast",
+      "slug": "scroll-of-peat-gas-blast",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 10,
+      "name": "Scroll of Vitrify",
+      "slug": "scroll-of-vitrify",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 11,
+      "name": "Scroll of Frost Bolt",
+      "slug": "scroll-of-frost-bolt",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 12,
+      "name": "Scroll of Chain Frost",
+      "slug": "scroll-of-chain-frost",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 13,
+      "name": "Scroll of Healing",
+      "slug": "scroll-of-healing",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 14,
+      "name": "Scroll of Grit Through Pain",
+      "slug": "scroll-of-grit-through-pain",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 15,
+      "name": "Scroll of Brine Frost",
+      "slug": "scroll-of-brine-frost",
+      "key": "green"
+    },
+    {
+      "sheet": 2,
+      "cell": 16,
+      "name": "Scroll of Grave Chill",
+      "slug": "scroll-of-grave-chill",
+      "key": "green"
+    },
+    {
+      "sheet": 3,
+      "cell": 1,
+      "name": "Scroll of Lightning",
+      "slug": "scroll-of-lightning",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 2,
+      "name": "Scroll of Haste",
+      "slug": "scroll-of-haste",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 3,
+      "name": "Scroll of Gale",
+      "slug": "scroll-of-gale",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 4,
+      "name": "Scroll of Wind Ward",
+      "slug": "scroll-of-wind-ward",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 5,
+      "name": "Scroll of Static Arc",
+      "slug": "scroll-of-static-arc",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 6,
+      "name": "Scroll of Rock Throw",
+      "slug": "scroll-of-rock-throw",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 7,
+      "name": "Scroll of Stone Skin",
+      "slug": "scroll-of-stone-skin",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 8,
+      "name": "Scroll of Poison Cloud",
+      "slug": "scroll-of-poison-cloud",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 9,
+      "name": "Scroll of Iron Skin",
+      "slug": "scroll-of-iron-skin",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 10,
+      "name": "Scroll of Acid Rain",
+      "slug": "scroll-of-acid-rain",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 11,
+      "name": "Scroll of Shield Bash",
+      "slug": "scroll-of-shield-bash",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 12,
+      "name": "Scroll of Cleave Arc",
+      "slug": "scroll-of-cleave-arc",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 13,
+      "name": "Scroll of Hamstring Cut",
+      "slug": "scroll-of-hamstring-cut",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 14,
+      "name": "Scroll of Sunder Plate",
+      "slug": "scroll-of-sunder-plate",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 15,
+      "name": "Scroll of Whirlwind Maul",
+      "slug": "scroll-of-whirlwind-maul",
+      "key": "magenta"
+    },
+    {
+      "sheet": 3,
+      "cell": 16,
+      "name": "Scroll of Executioner's Blow",
+      "slug": "scroll-of-executioners-blow",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 1,
+      "name": "Scroll of Bodkin Shot",
+      "slug": "scroll-of-bodkin-shot",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 2,
+      "name": "Scroll of Volley of Reeds",
+      "slug": "scroll-of-volley-of-reeds",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 3,
+      "name": "Scroll of Heartseeker",
+      "slug": "scroll-of-heartseeker",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 4,
+      "name": "Scroll of Blessing",
+      "slug": "scroll-of-blessing",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 5,
+      "name": "Scroll of Weaken",
+      "slug": "scroll-of-weaken",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 6,
+      "name": "Scroll of Corpse Burst",
+      "slug": "scroll-of-corpse-burst",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 7,
+      "name": "Scroll of Meditation",
+      "slug": "scroll-of-meditation",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 8,
+      "name": "Scroll of Mana Burn",
+      "slug": "scroll-of-mana-burn",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 9,
+      "name": "Scroll of Siphon Ley",
+      "slug": "scroll-of-siphon-ley",
+      "key": "magenta"
+    },
+    {
+      "sheet": 4,
+      "cell": 10,
+      "name": "Scroll of Marrow Dart",
+      "slug": "scroll-of-marrow-dart",
+      "key": "magenta"
+    }
+  ],
+  "gearKept": [
+    {
+      "sheet": 4,
+      "cell": 11,
+      "name": "Rusty Sword",
+      "slug": "rusty-sword",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 4,
+      "cell": 12,
+      "name": "Iron Sword",
+      "slug": "iron-sword",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 4,
+      "cell": 13,
+      "name": "Steel Sword",
+      "slug": "steel-sword",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 4,
+      "cell": 14,
+      "name": "Knight Sword",
+      "slug": "knight-sword",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 4,
+      "cell": 15,
+      "name": "Thorn Blade",
+      "slug": "thorn-blade",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 4,
+      "cell": 16,
+      "name": "Oak Staff",
+      "slug": "oak-staff",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 1,
+      "name": "Thorn Staff",
+      "slug": "thorn-staff",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 2,
+      "name": "Ash Staff",
+      "slug": "ash-staff",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 3,
+      "name": "Rune Staff",
+      "slug": "rune-staff",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 4,
+      "name": "Star Staff",
+      "slug": "star-staff",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 5,
+      "name": "Astral Sovereign's Spire",
+      "slug": "astral-sovereigns-spire",
+      "key": "magenta",
+      "kind": "set-piece"
+    },
+    {
+      "sheet": 5,
+      "cell": 6,
+      "name": "Adamantium Needle",
+      "slug": "adamantium-needle",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 7,
+      "name": "Flint Stiletto",
+      "slug": "flint-stiletto",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 8,
+      "name": "Steel Rondel",
+      "slug": "steel-rondel",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 9,
+      "name": "Duelist Poignard",
+      "slug": "duelist-poignard",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 10,
+      "name": "Main-Gauche",
+      "slug": "main-gauche",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 11,
+      "name": "Shadow Dirk",
+      "slug": "shadow-dirk",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 12,
+      "name": "Whispering Dirk of the Fen-Strider",
+      "slug": "whispering-dirk-of-the-fen-strider",
+      "key": "magenta",
+      "kind": "set-piece"
+    },
+    {
+      "sheet": 5,
+      "cell": 13,
+      "name": "Woodcutter Handaxe",
+      "slug": "woodcutter-handaxe",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 14,
+      "name": "Bearded Battleaxe",
+      "slug": "bearded-battleaxe",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 15,
+      "name": "Tempered War Axe",
+      "slug": "tempered-war-axe",
+      "key": "magenta",
+      "kind": "gear"
+    },
+    {
+      "sheet": 5,
+      "cell": 16,
+      "name": "Crescent Broadaxe",
+      "slug": "crescent-broadaxe",
+      "key": "magenta",
+      "kind": "gear"
+    }
+  ]
+}

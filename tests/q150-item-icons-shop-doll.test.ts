@@ -2,7 +2,7 @@ import './setup';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getGrailCatalog, iconForItemDef } from '../src/codex';
+import { getGrailCatalog, hasOwnItemIcon, iconForItemDef } from '../src/codex';
 import badItemIcons from '../src/data/bad-itemicons.json';
 import iconAliases from '../src/data/item-icon-aliases.json' with { type: 'json' };
 import { dollSet, lookFor } from '../src/doll';
@@ -48,9 +48,11 @@ describe('Q150: item <-> icon audit guards', () => {
       if (!existsSync(resolve(ROOT, 'public', path))) missing.push(`${def.name} -> ${path}`);
       const m = /^itemicons\/(.+)\.png$/.exec(path);
       if (m && BAD.has(m[1]!)) badRefs.push(`${def.name} -> ${path}`);
-      if (/^itemicons\/(scroll-of-|tome-of-)/.test(path)) oldPlaceholders.push(`${def.name} -> ${path}`);
-      // Q150 follow-up: non-gear has no dedicated approved art yet -> approved shared fallback, never SVG/''.
-      if (def.kind !== 0) expect(path, def.name).toBe('itemicons/sh-material.png');
+      // Old scroll/tome placeholders are only rejected when they are not a dedicated approved own icon;
+      // the 2026-12-19 Gemini sheets replaced all 50 with own art.
+      if (/^itemicons\/(scroll-of-|tome-of-)/.test(path) && !hasOwnItemIcon(def.name)) oldPlaceholders.push(`${def.name} -> ${path}`);
+      // Non-gear uses its dedicated approved icon when present, otherwise the approved shared fallback.
+      if (def.kind !== 0 && !hasOwnItemIcon(def.name)) expect(path, def.name).toBe('itemicons/sh-material.png');
     }
     expect(missing).toEqual([]);
     expect(badRefs).toEqual([]);

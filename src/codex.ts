@@ -225,11 +225,11 @@ function generatedIconForItemDef(def: ItemDef): string {
 /**
  * Q98: a dedicated approved illustration (`own-item-icons.json`) always beats the shared fallback
  * pool. Q150 follow-up: every item (gear and non-gear) resolves to an approved raster PNG; non-gear
- * items without dedicated approved art use the approved shared fallback (`sh-material.png`) instead
- * of a code-drawn SVG.
+ * items with dedicated approved art (potions, scrolls, tomes) use their own icon, the rest use the
+ * approved shared fallback (`sh-material.png`) instead of a code-drawn SVG.
  */
 export function iconForItemDef(def: ItemDef): string {
-  if (def.kind !== Ik.Gear) return `itemicons/${NON_GEAR_ICON_FALLBACK}.png`;
+  if (def.kind !== Ik.Gear) return ownIcon(def.name, `itemicons/${NON_GEAR_ICON_FALLBACK}.png`);
   const alias = ITEM_ICON_ALIASES[def.name];
   if (alias) return `itemicons/${alias}.png`;
   return ownIcon(def.name, generatedIconForItemDef(def));

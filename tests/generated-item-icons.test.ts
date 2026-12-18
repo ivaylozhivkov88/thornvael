@@ -10,16 +10,17 @@ describe('generated item icon fallbacks', () => {
   it('uses a dedicated approved icon when present, otherwise an available generated illustration for every shipped item', () => {
     for (const item of ITEMS) {
       const icon = iconForItemDef(item);
-      // Q150 follow-up: non-gear (potions, scrolls, tomes, gems, keys) uses the approved shared
-      // raster fallback, never the code-drawn SVG and never a BAD/old placeholder.
+      const slug = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const dedicated = existsSync(`public/itemicons/${slug}.png`) && !bad.includes(slug);
+      // Non-gear (potions, scrolls, tomes) uses its dedicated approved raster icon when present,
+      // otherwise the approved shared fallback — never the code-drawn SVG or a BAD/old placeholder.
       if (item.kind !== Ik.Gear) {
-        expect(icon, item.name).toBe('itemicons/sh-material.png');
+        if (dedicated) expect(icon, item.name).toBe(`itemicons/${slug}.png`);
+        else expect(icon, item.name).toBe('itemicons/sh-material.png');
         expect(bad).not.toContain('sh-material');
         expect(existsSync(`public/${icon}`), item.name).toBe(true);
         continue;
       }
-      const slug = item.name.toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const dedicated = existsSync(`public/itemicons/${slug}.png`) && !bad.includes(slug);
       if (dedicated) expect(icon, item.name).toBe(`itemicons/${slug}.png`);
       else expect(icon, item.name).toMatch(/^itemicons\/[a-z0-9-]+\.png$/);
       expect(existsSync(`public/${icon}`), item.name).toBe(true);
