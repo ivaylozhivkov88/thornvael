@@ -371,3 +371,7 @@ Q10 фаза 6 т.5: виж docs/Q10-PWA-REVIEW.md. Следва т.6.
 Q10: Codex поема фаза 6 т.6 в 2026-12-18 23:48 Sofia.
 
 Q10 фаза 6 т.6: виж docs/Q10-BROWSER-REVIEW.md. Следва фаза 7.
+
+Q10: Codex поема фаза 7 т.1 в 2026-12-18 23:50 Sofia.
+
+Q10 фаза 7 т.1: виж docs/Q10-SAVE-SITUATIONS.md. Следва т.2.
