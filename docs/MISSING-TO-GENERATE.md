@@ -3,28 +3,34 @@
 Дата: **18.12.2026** (Sofia) · Задание: Q170 одит на свързаното в живата игра + единен списък на липсващото за Muse/потребителя.
 Обхват: `public/itemicons/`, `public/townart/`, `src/doll-layers.json`, `public/audio/` (264 root + voices), `src/audio*.ts`, `public/vfx/`, `public/spellicons/`, `public/skillicons/`, `public/townnpcs/`, `public/art/slides/`, `docs/AUDIO-AUDIT.md`, `docs/Q150-ITEM-ICONS-AUDIT.md`, `docs/Q98-ITEM-ICONS-REPORT.md`, `docs/ART-AUDIT-2026-12-16.md`, `tests/q98-item-icons-wiring.fixture.json`.
 
+> **Легенда — Kokoro (добавено 18.12.2026):** Kokoro е **текст-към-говор (TTS)** и може да генерира **само говорни клипове** (NPC реплики, бойни викове с думи, разказвач, tutorial, radio). **Kokoro: ДА** = само секция **8** (говорни клипове). **Kokoro: НЕ** = музика, бос роари, чудовищни гласове, SFX, арт, икони, спрайтове, VFX — те остават за генериране с други инструменти. Колоната `Kokoro?` в резюмето и маркерите по секции го показват изрично.
+
 ## Резюме с числа
 
-| Категория | Липсва за генериране | Бележка |
-|---|---:|---|
-| Item икони — non-gear (отвари/еликсири, томове, свитъци) | **58** | 8 отвари/еликсира + 10 тома + 40 свитъка; всички показват общия `itemicons/sh-material.png` |
-| Item икони — gear без собствен арт | **114** | 188 gear предмета в runtime: 74 с уникална/батч рисунка, 114 споделят 46 общи файла (`tvitem-*`, `orb.png`, `mirror-of-the-astral-veil.png`) |
-| Item икони — unique без dedicated PNG | **8** | от Q98 фикстура `uniqueMissing` (част от 114-те по-горе, но отделен приоритет) |
-| Item икони — set/unique части извън базовите 118 | **29** | от тях **17** сет части по Q150 §6 (+12 unique/сет частична употреба) |
-| Item икони — одобрени, но невключени (сираци) | **32** | 27 ръкавици/гривни от премахнатия gloves слот + 5 chronicle икони без item данни |
-| Paperdoll — липсващи собствени модели | **3** | Voss's Marrow-Needle, Horn of the Broken Ford, Ashbrook Breaker (по ART-AUDIT; в `doll-layers.json` няма такива ключове) |
-| Portrait арт | **0** | 73/73 портрета (24 merc + 49 NPC) + 47/47 mon + 8 героя съществуват; 171 wiki икони в `public/wiki/icons/` |
-| Loading slides | **0** | 12/12 модерни слайда в `public/art/slides/`, всички заредени |
-| Skill/Spell икони | **0** | skillicons атлас 48/48 кадъра (4 класа × 12), spellicons 18 кадъра в атласа |
-| Музика — липсващи теми | **12** | 12 от 16 боса нямат собствена тема (ползват `music_battle_elite`); 44 музикални файла в repo, 42 в каталога (+2 готови невключени) |
-| Звуци (SFX) — липсващи за генериране | **~52+** | 12 бос роара (само 4 имат), ~40 видови/семейни чудовищни гласа, варианти за оръжия; 17 готови звука стоят невключени |
-| VFX | **~32** | 18 bespoke spell VFX + 16 static VFX срещу 50 умения; останалите ползват school projectile/impact |
+| Категория | Липсва за генериране | Kokoro? | Бележка |
+|---|---:|---|---|
+| Item икони — non-gear (отвари/еликсири, томове, свитъци) | **58** | НЕ — арт/икона | 8 отвари/еликсира + 10 тома + 40 свитъка; всички показват общия `itemicons/sh-material.png` |
+| Item икони — gear без собствен арт | **114** | НЕ — арт/икона | 188 gear предмета в runtime: 74 с уникална/батч рисунка, 114 споделят 46 общи файла (`tvitem-*`, `orb.png`, `mirror-of-the-astral-veil.png`) |
+| Item икони — unique без dedicated PNG | **8** | НЕ — арт/икона | от Q98 фикстура `uniqueMissing` (част от 114-те по-горе, но отделен приоритет) |
+| Item икони — set/unique части извън базовите 118 | **29** | НЕ — арт/икона | от тях **17** сет части по Q150 §6 (+12 unique/сет частична употреба) |
+| Item икони — одобрени, но невключени (сираци) | **32** | НЕ — арт/икона | 27 ръкавици/гривни от премахнатия gloves слот + 5 chronicle икони без item данни |
+| Paperdoll — липсващи собствени модели | **3** | НЕ — арт/paperdoll | Voss's Marrow-Needle, Horn of the Broken Ford, Ashbrook Breaker (по ART-AUDIT; в `doll-layers.json` няма такива ключове) |
+| Portrait арт | **0** | НЕ — арт/портрет | 73/73 портрета (24 merc + 49 NPC) + 47/47 mon + 8 героя съществуват; 171 wiki икони в `public/wiki/icons/` |
+| Loading slides | **0** | НЕ — арт/слайдове | 12/12 модерни слайда в `public/art/slides/`, всички заредени |
+| Skill/Spell икони | **0** | НЕ — арт/икона | skillicons атлас 48/48 кадъра (4 класа × 12), spellicons 18 кадъра в атласа |
+| Музика — липсващи теми | **12** | НЕ — музика | 12 от 16 боса нямат собствена тема (ползват `music_battle_elite`); 44 музикални файла в repo, 42 в каталога (+2 готови невключени) |
+| Звуци (SFX) — липсващи за генериране | **~52+** | НЕ — роари/чудовищни гласове/SFX | 12 бос роара (само 4 имат), ~40 видови/семейни чудовищни гласа, варианти за оръжия; 17 готови звука стоят невключени |
+| VFX | **~32** | НЕ — VFX | 18 bespoke spell VFX + 16 static VFX срещу 50 умения; останалите ползват school projectile/impact |
+| **Говорни клипове — липсващи (Kokoro)** | **1655** | **ДА — TTS говор** | 472 задължителни (runtime вече ги търси: map NPC 13, mcs intro 72, mc intro 36, mt briefing 8, boss baron-vane 6, npc-dialogues 337) + 1183 говорни линии без wiring (quest 259, boss phase 140, tutorial 34, NPC reactions 106, town barks 200, radio 444). Пълен списък: §8 и [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md). |
 
-**Общо липсващи неща за генериране: ~237 арт/иконни единици + 12 музикални теми + ~52+ звука + ~32 VFX.)
+**Общо липсващи неща за генериране: ~237 арт/иконни единици + 12 музикални теми + ~52+ звука + ~32 VFX.)**
+**Kokoro (TTS) — говорни клипове: 1655 липсващи (472 задължителни + 1183 за wiring); съществуващи: 2248 `.m4a` клипа (1640 root + 608 hero), от които hero 608/608 пълни, 376 root сираци, 27 остарели `mc_*` в индекса; 0 генерирани от този одит.**
 
 ---
 
 ## 1. Item икони без одобрен dedicated арт
+
+> **Kokoro: НЕ** — арт/икони (Kokoro е TTS и не генерира изображения).
 
 Правила за всички икони в тази секция:
 - **Размер:** 128×128 PNG (RGBA), прозрачен фон; ако генерираш на плътен фон — чисто магента `#FF00FF` (или `#00FF00` ако предметът е магента/лилав/розов), без градиент, без сянка на пода, без рамка; flood-fill от 4-те ъгъла + despill на ръба.
@@ -200,6 +206,8 @@
 
 ## 2. Арт и спрайтове
 
+> **Kokoro: НЕ** — арт, спрайтове, картинки (Kokoro е TTS).
+
 ### 2.1 Карта/град/зони
 
 Одитът на 18.12 не намери липсващи map/town арт файлове: 4 atlases (`objects`, `wave3-objects`, `nature-props`, `props-wave2`, `props-story`), 16 boss telegraph PNG-а, 48 townfolk спрайта (`public/townnpcs/townnpcs.{png,json}` — 12 роли × 4 idle кадъра), 12 loading slides, 39 spell icons, 16 static VFX, 144 spell VFX кадъра — всичко е реферирано и се рисува. `npm run check:atlases` минава (exit 0).
@@ -218,6 +226,8 @@
 ---
 
 ## 3. Музика
+
+> **Kokoro: НЕ — музика.** Kokoro е текст-към-говор и не генерира музикални теми; те са за друг инструмент/човек.
 
 ### 3.1 Какво има и какво се ползва
 
@@ -250,6 +260,8 @@
 ---
 
 ## 4. Звуци / SFX
+
+> **Kokoro: НЕ — роари/чудовищни гласове/SFX.** Kokoro е TTS и не прави бос роари, чудовищни гласове или звукови ефекти; те са за друг инструмент/човек.
 
 ### 4.1 Какво има
 
@@ -287,6 +299,8 @@
 
 ## 5. Ефекти / VFX
 
+> **Kokoro: НЕ — VFX.**
+
 Има 18 bespoke spell ефекта (144 кадъра, `public/vfx/spells.json` + `spells.png`): `arcane_shield, bone_armor, bone_spear, chain_lightning, corpse_explosion, curse_iron_maiden, enchant_weapon, fireball_explosion, flame_wall, frost_nova, healing_wave, ice_shard, level_up_pillar, life_drain, meteor_impact, poison_nova, static_field, teleport` и 16 static ефекта (`public/vfx/static.json`): `arcane-shield, bone-bolt, cast-ring, chain-lightning, curse-sigil, ember-sparks, fire-explosion, fireball, flame-ring, frost-nova, healing-wave, ice-shard, level-up, necro-summon, poison-cloud, shock-impact`. Свързани през `SpellVfxLayer` / `src/render` / `src/fx/spell-vfx.ts`.
 
 **Липси (P2):** 50 умения в `public/data/spells.json` (fire 9, water 9, air 7, earth 16, astral 9) споделят тези 16–18 ефекта по школа; няма bespoke VFX за ~32 умения. Приоритет: signature умения на класовете, които нямат собствен ефект: `Shield Bash, Cleave Arc, Hamstring Cut, Sunder Plate, Grit Through Pain, Whirlwind Maul, Executioner's Blow, Bodkin Shot, Volley of Reeds, Heartseeker, Cinder Lance, Brine Frost, Peat-Gas Blast, Siphon Ley, Vitrify, Marrow Dart, Grave Chill, Healing Rain, Chain Frost, Lightning, Haste, Gale, Wind Ward, Rock Throw, Stone Curse, Stone Skin, Poison Cloud, Quake, Blessing, Weaken, Resurrect, Corpse Burst, Meditation, Inferno, Blizzard, Thunderstorm` (списък от `spells.json`; част могат да ползват общите school ефекти).
@@ -312,6 +326,8 @@
 
 ## 7. Q151 — липсващ арт за куклата (paperdoll, 18.12.2026)
 
+> **Kokoro: НЕ — paperdoll арт.**
+
 Пълен списък и дизайн: `docs/Q151-SEAMLESS-PAPERDOLL.md` (секции 3, 4, 4.8, 7).
 
 ### P0 — 42 melee оръжия без anchored Dual-Z слоеве (всички 8 тела, 336 item×тяло)
@@ -324,3 +340,48 @@
 - 6 offhand focus/orb/mirror (48 occ, визуално OK) — anchored offhand арт.
 - Boots подметка до y=799 при ground 765 (леко потъване) — ground-line корекция или нови boots спрайтове.
 - Класовият hue tint оцветява и оръжията (напр. розов лък при archer-f) — решение: спиране на tint за оръжия или отделен tint канал.
+
+---
+
+## 8. Kokoro — говорни клипове (Kokoro: ДА)
+
+> **Kokoro: ДА — само говорни клипове (TTS).** Kokoro НЕ е за музика, бос роари, чудовищни гласове, SFX, арт, икони или VFX (виж маркерите в §1–§5 и §7). Тук са всички липсващи **говорни** реплики; **нищо не е генерирано** в този одит и аудио файловете не са пипани.
+
+**Пълни данни за генериране (текст + говорител + глас/тон + име на файл за всяка реплика): [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md)** — 1655 реда, групирани като A.1–A.6 (задължителни) и B.1–B.8 (без wiring).
+
+### 8.1 Метод на одита
+- Сверени са `src/voice-clips.ts` (`VOICE_CLIP_IDS`, `MAP_VOICE_INDEX`, `BARK_VOICE_INDEX`, `TEXT_VOICE_INDEX`), `src/audio-catalog.ts` (`resolveDialogueVoiceClip`/`resolveBarkVoiceClip`), `src/herovoice.ts` + `public/audio/voices/hero/index.json`, `tools/generate-all-voices.py` (`collect_clips()`), `tools/voice-cast.json` и всички текстови източници (`src/missions/*.map.json`, `src/worlds/*.map.json`, `src/data/text/barks.json`, `public/data/content/*.json`, `src/story.ts`, `src/townui.ts`).
+- За всяка реплика е изчислен същият hash (`normalizeVoiceHashKey`) и е търсен в `TEXT_VOICE_INDEX`, плюс lookup по `MAP_VOICE_INDEX`/`BARK_VOICE_INDEX`; отделно е проверен очакваният `clipId` от генератора срещу файловете на диска.
+- Брои се по срещания на реплики; `.m4a` файловете в `public/audio/voices/` са **2248** (+ `hero/index.json` = 2249 файла).
+
+### 8.2 Числа
+| Група | Липсващи | Тип |
+|---|---:|---|
+| **A. Задължителни — runtime вече ги търси, чува се тишина / fallback bark** | **472** | |
+| A.1 Map NPC реплики (Act II/III/IV world maps) | 13 | `map__*__npc_*` |
+| A.2 Mission intro cutscene-scripts (briefing intro) — 12 мисии × 6 | 72 | `mcs_*` |
+| A.3 Missions `intro_scene` (22 нови + 14 остарели текста) | 36 | `mc_*` |
+| A.4 Mission-texts briefings (остарели текстове; файловете съществуват) | 8 | `mt_*_briefing` |
+| A.5 Boss pre-fight — `baron-vane` | 6 | `boss_baron_vane_pre_*` |
+| A.6 NPC town dialogue nodes (`npc-dialogues.json`) | 337 | `dlg__*` (нова конвенция) |
+| **B. Говорни линии в данните без глас и без wiring (Kokoro: ДА, първо свързване)** | **1183** | |
+| B.1 Quest briefings/summaries (48 briefing + 55 summary) | 103 | `sq__*__brief` |
+| B.2 Quest accept lines | 78 | `sq__*__accept` |
+| B.3 Quest complete lines | 78 | `sq__*__complete` |
+| B.4 Boss phase / death / class taunt lines (`boss-dialogue.json`) | 140 | `boss_*_phase_*`, `boss_*_death`, `boss_*_taunt_*` |
+| B.5 Tutorial hints (`tutorial.json`, 34 стъпки) | 34 | `tut_<step>_<hint_key>` |
+| B.6 NPC reactions (`npc-reactions.json`) | 106 | `react__*` |
+| B.7 Town ambient barks (`town-barks.json`) | 200 | `townbark__NNN` |
+| B.8 Mission radio (`mission-radio*.json`) | 444 | `radio_<mission>_<field>` |
+| **ОБЩО липсващи говорни клипове** | **1655** | 472 + 1183 |
+
+**Какво вече е налично (0 липси):** геройски бойни викове/реплики **608/608** (8 героя × 76 = 552 barks + 8 intro + 24 town_greeting + 24 refusal); barks 264/264; акт cutscenes 64/64; boss-dialogue intro 25/25; story slides 12/12; town lore fallback 17/17; map briefing/msg 232/232; boss pre-fight 62/68; mission-texts 38/46; intro_scene 179/215; cutscene-scripts 98/170; npc-dialogues 0/337.
+
+**Сираци/остарели файлове:** 376 root `.m4a` не са реферирани никъде (стари map slug файлове от преименувани карти/размери); още 27 стари `mc_*` intro клипа са в индекса, но текстът им вече не съществува в играта; **22** съществуващи клипа са с остарял текст (8 `mt_*` briefing + 14 `mc_*` intro) и още **1** map ред (`map__lantern_passage__msg_4`) — те се презаписват със същото име. Runtime индексът реферира 1264 root + 608 hero = 1872 `.m4a`.
+
+### 8.3 Конвенция за имена и гласове
+- Файловете са `public/audio/voices/<clipId>.m4a` (mono AAC-LC, 24 kHz, 48–56 kbps, през `tools/generate-all-voices.py --engine kokoro`).
+- Гласовете са от съществуващия каст: `tools/voice-cast.json` (`tools/voice_cast.py` → `canon(speaker)`) дава точния Kokoro глас, скорост, semitone shift и ехо/бос FX за всеки познат герой/NPC/бос; за нови говорители — `KOKORO_CAST`/`pick_profile` в `tools/generate-all-voices.py`. В таблиците в `KOKORO-VOICE-AUDIT.md` всяка реплика има колона „Глас/тон (Kokoro)“ с глас, скорост, роля и профил.
+- Задължителните A.1–A.5 вече се събират от `collect_clips()` на генератора (просто `--engine kokoro` за липсващите ID; за A.4/A.3 остарелите — `--force` или изтрий стария файл). A.6 и B.1–B.8 още НЕ са в `collect_clips()` — добави ги там (за да влязат в `src/voice-clips.ts` hash индекса и `assets.json`), после регенерирай; за B.1–B.8 на съответните UI места (quest talk панел, tutorial toast, radio toast, NPC reaction, town bark) трябва да се извика `resolveDialogueVoiceClip`/`playDialogueVoice`, защото сега кодът не ги пуска като глас.
+- `npc-dialogues.json` изборите (`choices[].label`) са отговори на играча и не са в списъка; `enemy-barks.json` (невербални `*съскане*` текстове), `class-banter`, `merc-party-banter`, `merc-hire-dialogues`, `tavern-rumors`, `lore-books` също не са в списъка (не са свързани към глас / не са реплики за TTS).
+- Пълният списък с точни текстове, говорители, глас/тон и имена на файлове е в [`docs/KOKORO-VOICE-AUDIT.md`](KOKORO-VOICE-AUDIT.md).
