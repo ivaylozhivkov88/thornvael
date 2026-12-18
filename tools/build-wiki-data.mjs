@@ -3465,6 +3465,20 @@ export function buildWikiData() {
     }
   }
 
+  // Wiki wording follows the single hero and optional hired mercenaries.
+  // Keep the underlying campaign and item text intact.
+  const wikiWording = JSON.parse(readFileSync(P('tools', 'wiki-wording.json'), 'utf8'));
+  const revise = value => {
+    if (typeof value === 'string') return wikiWording.reduce((s, [from, to]) => s.replaceAll(from, to), value);
+    if (Array.isArray(value)) return value.map(revise);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, revise(v)]));
+    return value;
+  };
+  for (const category of cats) for (const entry of out[category] ?? []) {
+    entry.summary = revise(entry.summary);
+    entry.sections = revise(entry.sections);
+  }
+
   const index = [];
   const counts = {};
   for (const c of cats) {
