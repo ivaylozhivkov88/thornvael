@@ -30451,6 +30451,12 @@
       "note": "A1FIX finding 4 AFTER FIX: hero overhead nameplate shows entered hero name (AuditorProbe) instead of class label Warrior"
     },
     {
+      "path": "docs/screenshots/px1-burst-final2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live combat pass (PX1) on fresh vite build with forced High quality, 2026-12-18",
+      "note": "PX1: melee combat vs Briar Hound with AdvancedBloom active on VFX air layer (quality=2); hit burst + gold popup rendered clean, no page errors"
+    },
+    {
       "path": "docs/free-playtest/01-start.png",
       "license": "own",
       "source": "Manual playtest screenshots by free DeepSeek (docs/FREE-PLAYTEST.md), 2026-12-18; uploaded via Codex Q10 line by Ember",
