@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 366503093,
+ "total": 371682723,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -14420,24 +14420,48 @@
    "size": 2857
   },
   {
+   "path": "townart/doll-anchored/f/armor--barbarian-harness--cutout.png",
+   "size": 88980
+  },
+  {
    "path": "townart/doll-anchored/f/armor--barbarian-harness.png",
    "size": 92116
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--druid-wild--cutout.png",
+   "size": 83843
   },
   {
    "path": "townart/doll-anchored/f/armor--druid-wild.png",
    "size": 86788
   },
   {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--cutout.png",
+   "size": 188316
+  },
+  {
    "path": "townart/doll-anchored/f/armor--golden-imperial.png",
    "size": 194844
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--cutout.png",
+   "size": 178989
   },
   {
    "path": "townart/doll-anchored/f/armor--leather-heavy.png",
    "size": 183582
   },
   {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--cutout.png",
+   "size": 197686
+  },
+  {
    "path": "townart/doll-anchored/f/armor--scrap-plate.png",
    "size": 202450
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--cutout.png",
+   "size": 184860
   },
   {
    "path": "townart/doll-anchored/f/armor--test-plate.png",
@@ -14732,32 +14756,64 @@
    "size": 56675
   },
   {
+   "path": "townart/doll-anchored/f/robe-air-archmage--cutout.png",
+   "size": 237479
+  },
+  {
    "path": "townart/doll-anchored/f/robe-air-archmage.png",
    "size": 240896
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-apprentice--cutout.png",
+   "size": 196502
   },
   {
    "path": "townart/doll-anchored/f/robe-apprentice.png",
    "size": 201657
   },
   {
+   "path": "townart/doll-anchored/f/robe-astral-master--cutout.png",
+   "size": 221851
+  },
+  {
    "path": "townart/doll-anchored/f/robe-astral-master.png",
    "size": 229669
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-earth-druid--cutout.png",
+   "size": 219036
   },
   {
    "path": "townart/doll-anchored/f/robe-earth-druid.png",
    "size": 224106
   },
   {
+   "path": "townart/doll-anchored/f/robe-fire-mage--cutout.png",
+   "size": 213708
+  },
+  {
    "path": "townart/doll-anchored/f/robe-fire-mage.png",
    "size": 221783
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-necro-acolyte--cutout.png",
+   "size": 195822
   },
   {
    "path": "townart/doll-anchored/f/robe-necro-acolyte.png",
    "size": 201296
   },
   {
+   "path": "townart/doll-anchored/f/robe-necro-lord--cutout.png",
+   "size": 225914
+  },
+  {
    "path": "townart/doll-anchored/f/robe-necro-lord.png",
    "size": 228632
+  },
+  {
+   "path": "townart/doll-anchored/f/robe-water-mage--cutout.png",
+   "size": 205520
   },
   {
    "path": "townart/doll-anchored/f/robe-water-mage.png",
@@ -14765,7 +14821,7 @@
   },
   {
    "path": "townart/doll-anchored/f/shield-bone-necro.png",
-   "size": 117183
+   "size": 104273
   },
   {
    "path": "townart/doll-anchored/f/shield-buckler-iron.png",
@@ -14773,11 +14829,11 @@
   },
   {
    "path": "townart/doll-anchored/f/shield-heater-knight.png",
-   "size": 95249
+   "size": 85437
   },
   {
    "path": "townart/doll-anchored/f/shield-kite-guard.png",
-   "size": 116186
+   "size": 104793
   },
   {
    "path": "townart/doll-anchored/f/shield-round-bronze.png",
@@ -14789,11 +14845,11 @@
   },
   {
    "path": "townart/doll-anchored/f/shield-spiked-barbarian.png",
-   "size": 103276
+   "size": 95431
   },
   {
    "path": "townart/doll-anchored/f/shield-tower-pavise.png",
-   "size": 150087
+   "size": 134758
   },
   {
    "path": "townart/doll-anchored/f/shoes-mage.png",
@@ -14872,24 +14928,48 @@
    "size": 2790
   },
   {
+   "path": "townart/doll-anchored/m/armor--barbarian-harness--cutout.png",
+   "size": 88722
+  },
+  {
    "path": "townart/doll-anchored/m/armor--barbarian-harness.png",
    "size": 92116
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--druid-wild--cutout.png",
+   "size": 83262
   },
   {
    "path": "townart/doll-anchored/m/armor--druid-wild.png",
    "size": 86788
   },
   {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--cutout.png",
+   "size": 187655
+  },
+  {
    "path": "townart/doll-anchored/m/armor--golden-imperial.png",
    "size": 194844
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--cutout.png",
+   "size": 177576
   },
   {
    "path": "townart/doll-anchored/m/armor--leather-heavy.png",
    "size": 183582
   },
   {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--cutout.png",
+   "size": 196166
+  },
+  {
    "path": "townart/doll-anchored/m/armor--scrap-plate.png",
    "size": 202450
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--cutout.png",
+   "size": 183659
   },
   {
    "path": "townart/doll-anchored/m/armor--test-plate.png",
@@ -15184,32 +15264,64 @@
    "size": 57017
   },
   {
+   "path": "townart/doll-anchored/m/robe-air-archmage--cutout.png",
+   "size": 242928
+  },
+  {
    "path": "townart/doll-anchored/m/robe-air-archmage.png",
    "size": 247777
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-apprentice--cutout.png",
+   "size": 187401
   },
   {
    "path": "townart/doll-anchored/m/robe-apprentice.png",
    "size": 194501
   },
   {
+   "path": "townart/doll-anchored/m/robe-astral-master--cutout.png",
+   "size": 224353
+  },
+  {
    "path": "townart/doll-anchored/m/robe-astral-master.png",
    "size": 234378
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-earth-druid--cutout.png",
+   "size": 223483
   },
   {
    "path": "townart/doll-anchored/m/robe-earth-druid.png",
    "size": 230590
   },
   {
+   "path": "townart/doll-anchored/m/robe-fire-mage--cutout.png",
+   "size": 220660
+  },
+  {
    "path": "townart/doll-anchored/m/robe-fire-mage.png",
    "size": 231177
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-necro-acolyte--cutout.png",
+   "size": 205983
   },
   {
    "path": "townart/doll-anchored/m/robe-necro-acolyte.png",
    "size": 212592
   },
   {
+   "path": "townart/doll-anchored/m/robe-necro-lord--cutout.png",
+   "size": 234123
+  },
+  {
    "path": "townart/doll-anchored/m/robe-necro-lord.png",
    "size": 237162
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-water-mage--cutout.png",
+   "size": 211675
   },
   {
    "path": "townart/doll-anchored/m/robe-water-mage.png",
@@ -15217,7 +15329,7 @@
   },
   {
    "path": "townart/doll-anchored/m/shield-bone-necro.png",
-   "size": 119992
+   "size": 108953
   },
   {
    "path": "townart/doll-anchored/m/shield-buckler-iron.png",
@@ -15225,11 +15337,11 @@
   },
   {
    "path": "townart/doll-anchored/m/shield-heater-knight.png",
-   "size": 101158
+   "size": 78859
   },
   {
    "path": "townart/doll-anchored/m/shield-kite-guard.png",
-   "size": 122725
+   "size": 109434
   },
   {
    "path": "townart/doll-anchored/m/shield-round-bronze.png",
@@ -15241,11 +15353,11 @@
   },
   {
    "path": "townart/doll-anchored/m/shield-spiked-barbarian.png",
-   "size": 104642
+   "size": 94091
   },
   {
    "path": "townart/doll-anchored/m/shield-tower-pavise.png",
-   "size": 160932
+   "size": 148879
   },
   {
    "path": "townart/doll-anchored/m/shoes-mage.png",

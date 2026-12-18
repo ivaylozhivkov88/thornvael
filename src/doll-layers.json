@@ -23,6 +23,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -34,6 +35,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -55,6 +57,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -76,6 +79,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -127,6 +131,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -138,6 +143,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -159,6 +165,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -180,6 +187,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1144,6 +1152,7 @@
   "armor": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1188,6 +1197,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1744,10 +1754,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -1755,10 +1765,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -1766,10 +1776,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -1777,10 +1787,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -1788,10 +1798,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2104,10 +2114,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2115,10 +2125,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2126,10 +2136,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2137,10 +2147,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2148,10 +2158,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2185,10 +2195,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2229,10 +2239,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2253,10 +2263,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2299,10 +2309,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -2345,6 +2355,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2356,6 +2367,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2367,6 +2379,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2378,6 +2391,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2389,6 +2403,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2400,6 +2415,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2411,6 +2427,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2422,6 +2439,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2433,6 +2451,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2444,6 +2463,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2455,6 +2475,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2466,6 +2487,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2477,6 +2499,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2488,6 +2511,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2499,6 +2523,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2510,6 +2535,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2521,6 +2547,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2532,6 +2559,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2543,6 +2571,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2554,6 +2583,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2565,6 +2595,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2576,6 +2607,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2587,6 +2619,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2598,6 +2631,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2609,6 +2643,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2620,6 +2655,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2631,6 +2667,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2642,6 +2679,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2653,6 +2691,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2664,6 +2703,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2675,6 +2715,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2686,6 +2727,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2697,6 +2739,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2708,6 +2751,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2719,6 +2763,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2730,6 +2775,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2741,6 +2787,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2752,6 +2799,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2763,6 +2811,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2774,6 +2823,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2785,6 +2835,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2796,6 +2847,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2807,6 +2859,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2818,6 +2871,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2829,6 +2883,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3170,6 +3225,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/m",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/m",
+   "file": "staff-crystal.png",
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "warrior-f": {
@@ -3196,6 +3273,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3207,6 +3285,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3228,6 +3307,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3249,6 +3329,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3300,6 +3381,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3311,6 +3393,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3332,6 +3415,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3353,6 +3437,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4317,6 +4402,7 @@
   "armor": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4361,6 +4447,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4917,10 +5004,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -4928,10 +5015,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -4939,10 +5026,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -4950,10 +5037,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -4961,10 +5048,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5277,10 +5364,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5288,10 +5375,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5299,10 +5386,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5310,10 +5397,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5321,10 +5408,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5358,10 +5445,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5402,10 +5489,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5426,10 +5513,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5472,10 +5559,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -5518,6 +5605,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5529,6 +5617,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5540,6 +5629,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5551,6 +5641,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5562,6 +5653,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5573,6 +5665,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5584,6 +5677,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5595,6 +5689,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5606,6 +5701,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5617,6 +5713,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5628,6 +5725,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5639,6 +5737,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5650,6 +5749,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5661,6 +5761,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5672,6 +5773,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5683,6 +5785,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5694,6 +5797,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5705,6 +5809,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5716,6 +5821,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5727,6 +5833,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5738,6 +5845,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5749,6 +5857,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5760,6 +5869,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5771,6 +5881,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5782,6 +5893,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5793,6 +5905,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5804,6 +5917,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5815,6 +5929,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5826,6 +5941,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5837,6 +5953,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5848,6 +5965,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5859,6 +5977,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5870,6 +5989,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5881,6 +6001,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5892,6 +6013,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5903,6 +6025,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5914,6 +6037,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5925,6 +6049,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5936,6 +6061,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5947,6 +6073,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5958,6 +6085,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5969,6 +6097,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5980,6 +6109,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5991,6 +6121,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6002,6 +6133,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6343,6 +6475,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/f",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/f",
+   "file": "staff-crystal.png",
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "mage-m": {
@@ -6369,6 +6523,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6380,6 +6535,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6401,6 +6557,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6422,6 +6579,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6473,6 +6631,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6484,6 +6643,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6505,6 +6665,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6526,6 +6687,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -7490,6 +7652,7 @@
   "armor": {
    "dir": "doll-anchored/m",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -7534,6 +7697,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8090,10 +8254,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8101,10 +8265,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8112,10 +8276,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8123,10 +8287,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8134,10 +8298,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8450,10 +8614,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8461,10 +8625,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8472,10 +8636,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8483,10 +8647,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8494,10 +8658,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8531,10 +8695,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8575,10 +8739,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8599,10 +8763,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8645,10 +8809,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -8691,6 +8855,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8702,6 +8867,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8713,6 +8879,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8724,6 +8891,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8735,6 +8903,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8746,6 +8915,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8757,6 +8927,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8768,6 +8939,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8779,6 +8951,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8790,6 +8963,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8801,6 +8975,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8812,6 +8987,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8823,6 +8999,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8834,6 +9011,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8845,6 +9023,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8856,6 +9035,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8867,6 +9047,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8878,6 +9059,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8889,6 +9071,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8900,6 +9083,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8911,6 +9095,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8922,6 +9107,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8933,6 +9119,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8944,6 +9131,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8955,6 +9143,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8966,6 +9155,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8977,6 +9167,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8988,6 +9179,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8999,6 +9191,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9010,6 +9203,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9021,6 +9215,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9032,6 +9227,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9043,6 +9239,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9054,6 +9251,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9065,6 +9263,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9076,6 +9275,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9087,6 +9287,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9098,6 +9299,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9109,6 +9311,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9120,6 +9323,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9131,6 +9335,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9142,6 +9347,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9153,6 +9359,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9164,6 +9371,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9175,6 +9383,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9516,6 +9725,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/m",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/m",
+   "file": "staff-crystal.png",
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "mage-f": {
@@ -9542,6 +9773,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9553,6 +9785,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9574,6 +9807,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9595,6 +9829,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9646,6 +9881,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9657,6 +9893,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9678,6 +9915,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -9699,6 +9937,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10663,6 +10902,7 @@
   "armor": {
    "dir": "doll-anchored/f",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10707,6 +10947,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11263,10 +11504,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11274,10 +11515,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11285,10 +11526,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11296,10 +11537,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11307,10 +11548,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11623,10 +11864,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11634,10 +11875,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11645,10 +11886,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11656,10 +11897,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11667,10 +11908,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11704,10 +11945,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11748,10 +11989,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11772,10 +12013,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11818,10 +12059,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -11864,6 +12105,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11875,6 +12117,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11886,6 +12129,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11897,6 +12141,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11908,6 +12153,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11919,6 +12165,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11930,6 +12177,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11941,6 +12189,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11952,6 +12201,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11963,6 +12213,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11974,6 +12225,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11985,6 +12237,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11996,6 +12249,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12007,6 +12261,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12018,6 +12273,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12029,6 +12285,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12040,6 +12297,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12051,6 +12309,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12062,6 +12321,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12073,6 +12333,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12084,6 +12345,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12095,6 +12357,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12106,6 +12369,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12117,6 +12381,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12128,6 +12393,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12139,6 +12405,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12150,6 +12417,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12161,6 +12429,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12172,6 +12441,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12183,6 +12453,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12194,6 +12465,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12205,6 +12477,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12216,6 +12489,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12227,6 +12501,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12238,6 +12513,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12249,6 +12525,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12260,6 +12537,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12271,6 +12549,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12282,6 +12561,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12293,6 +12573,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12304,6 +12585,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12315,6 +12597,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12326,6 +12609,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12337,6 +12621,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12348,6 +12633,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12689,6 +12975,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/f",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/f",
+   "file": "staff-crystal.png",
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "archer-m": {
@@ -12715,6 +13023,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12726,6 +13035,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12747,6 +13057,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12768,6 +13079,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12819,6 +13131,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12830,6 +13143,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12851,6 +13165,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12872,6 +13187,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13836,6 +14152,7 @@
   "armor": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13880,6 +14197,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14425,10 +14743,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14436,10 +14754,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14447,10 +14765,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14458,10 +14776,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14469,10 +14787,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14785,10 +15103,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14796,10 +15114,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14807,10 +15125,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14818,10 +15136,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14829,10 +15147,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14866,10 +15184,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14910,10 +15228,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14934,10 +15252,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -14980,10 +15298,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -15026,6 +15344,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15037,6 +15356,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15048,6 +15368,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15059,6 +15380,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15070,6 +15392,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15081,6 +15404,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15092,6 +15416,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15103,6 +15428,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15114,6 +15440,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15125,6 +15452,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15136,6 +15464,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15147,6 +15476,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15158,6 +15488,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15169,6 +15500,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15180,6 +15512,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15191,6 +15524,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15202,6 +15536,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15213,6 +15548,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15224,6 +15560,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15235,6 +15572,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15246,6 +15584,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15257,6 +15596,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15268,6 +15608,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15279,6 +15620,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15290,6 +15632,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15301,6 +15644,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15312,6 +15656,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15323,6 +15668,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15334,6 +15680,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15345,6 +15692,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15356,6 +15704,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15367,6 +15716,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15378,6 +15728,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15389,6 +15740,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15400,6 +15752,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15411,6 +15764,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15422,6 +15776,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15433,6 +15788,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15444,6 +15800,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15455,6 +15812,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15466,6 +15824,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15477,6 +15836,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15488,6 +15848,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15499,6 +15860,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15510,6 +15872,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15851,6 +16214,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/m",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/m",
+   "file": "staff-crystal.png",
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "archer-f": {
@@ -15877,6 +16262,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15888,6 +16274,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15909,6 +16296,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15930,6 +16318,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15981,6 +16370,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15992,6 +16382,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -16013,6 +16404,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -16034,6 +16426,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -16998,6 +17391,7 @@
   "armor": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17042,6 +17436,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17587,10 +17982,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17598,10 +17993,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17609,10 +18004,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17620,10 +18015,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17631,10 +18026,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17947,10 +18342,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17958,10 +18353,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17969,10 +18364,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17980,10 +18375,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -17991,10 +18386,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -18028,10 +18423,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -18072,10 +18467,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -18096,10 +18491,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -18142,10 +18537,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -18188,6 +18583,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18199,6 +18595,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18210,6 +18607,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18221,6 +18619,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18232,6 +18631,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18243,6 +18643,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18254,6 +18655,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18265,6 +18667,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18276,6 +18679,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18287,6 +18691,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18298,6 +18703,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18309,6 +18715,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18320,6 +18727,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18331,6 +18739,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18342,6 +18751,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18353,6 +18763,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18364,6 +18775,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18375,6 +18787,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18386,6 +18799,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18397,6 +18811,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18408,6 +18823,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18419,6 +18835,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18430,6 +18847,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18441,6 +18859,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18452,6 +18871,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18463,6 +18883,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18474,6 +18895,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18485,6 +18907,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18496,6 +18919,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18507,6 +18931,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18518,6 +18943,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18529,6 +18955,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18540,6 +18967,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18551,6 +18979,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18562,6 +18991,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18573,6 +19003,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18584,6 +19015,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18595,6 +19027,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18606,6 +19039,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18617,6 +19051,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18628,6 +19063,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18639,6 +19075,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18650,6 +19087,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18661,6 +19099,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18672,6 +19111,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19013,6 +19453,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/f",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/f",
+   "file": "staff-crystal.png",
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "necromancer-m": {
@@ -19039,6 +19501,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19050,6 +19513,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19071,6 +19535,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19092,6 +19557,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19143,6 +19609,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19154,6 +19621,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19175,6 +19643,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19196,6 +19665,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20160,6 +20630,7 @@
   "armor": {
    "dir": "doll-anchored/m",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20204,6 +20675,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20760,10 +21232,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -20771,10 +21243,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -20782,10 +21254,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -20793,10 +21265,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -20804,10 +21276,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21120,10 +21592,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21131,10 +21603,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21142,10 +21614,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21153,10 +21625,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21164,10 +21636,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21201,10 +21673,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21245,10 +21717,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21269,10 +21741,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/m",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21315,10 +21787,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/m",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -21361,6 +21833,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21372,6 +21845,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21383,6 +21857,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21394,6 +21869,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21405,6 +21881,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21416,6 +21893,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21427,6 +21905,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21438,6 +21917,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21449,6 +21929,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21460,6 +21941,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21471,6 +21953,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21482,6 +21965,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21493,6 +21977,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21504,6 +21989,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21515,6 +22001,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21526,6 +22013,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21537,6 +22025,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21548,6 +22037,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21559,6 +22049,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21570,6 +22061,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21581,6 +22073,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21592,6 +22085,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21603,6 +22097,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21614,6 +22109,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21625,6 +22121,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21636,6 +22133,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21647,6 +22145,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21658,6 +22157,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21669,6 +22169,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21680,6 +22181,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21691,6 +22193,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21702,6 +22205,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21713,6 +22217,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21724,6 +22229,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21735,6 +22241,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21746,6 +22253,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21757,6 +22265,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/m",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21768,6 +22277,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21779,6 +22289,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21790,6 +22301,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/m",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21801,6 +22313,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/m",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21812,6 +22325,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21823,6 +22337,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/m",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21834,6 +22349,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21845,6 +22361,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/m",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22186,6 +22703,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/m",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/m",
+   "file": "staff-crystal.png",
+   "x": 5.28,
+   "y": 10.18,
+   "w": 79,
+   "h": 79,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  },
  "necromancer-f": {
@@ -22212,6 +22751,7 @@
   "armor:Ashen Citadel Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22223,6 +22763,7 @@
   "armor:Barnacle-Crusted Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22244,6 +22785,7 @@
   "armor:Cinder-Wing Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22265,6 +22807,7 @@
   "armor:Gorse-Thorn Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22316,6 +22859,7 @@
   "armor:Salt-Scoured Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22327,6 +22871,7 @@
   "armor:Salt-Viper Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22348,6 +22893,7 @@
   "armor:Sovereign Wyrmscale": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22369,6 +22915,7 @@
   "armor:Vok's Fissure-Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23333,6 +23880,7 @@
   "armor": {
    "dir": "doll-anchored/f",
    "file": "armor--druid-wild.png",
+   "cutFile": "armor--druid-wild--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23377,6 +23925,7 @@
   "armor:Dragon Leather Mantle": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23933,10 +24482,10 @@
   "weapon:Oak Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -23944,10 +24493,10 @@
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -23955,10 +24504,10 @@
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -23966,10 +24515,10 @@
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -23977,10 +24526,10 @@
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24293,10 +24842,10 @@
   "weapon:Driftwood Crook Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24304,10 +24853,10 @@
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24315,10 +24864,10 @@
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24326,10 +24875,10 @@
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24337,10 +24886,10 @@
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24374,10 +24923,10 @@
   "weapon:Galvanic Assaying Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-crystal.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24418,10 +24967,10 @@
   "weapon:Caldera-Scored Probate Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-dark.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24442,10 +24991,10 @@
   "weapon:Milestone Survey Oak": {
    "dir": "doll-anchored/f",
    "file": "staff-book.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24488,10 +25037,10 @@
   "weapon:First-King Brazier Staff": {
    "dir": "doll-anchored/f",
    "file": "staff-lantern.png",
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
    "rot": 0,
    "ox": 50,
    "oy": 50
@@ -24534,6 +25083,7 @@
   "armor:Padded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24545,6 +25095,7 @@
   "armor:Chain Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24556,6 +25107,7 @@
   "armor:Plate Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24567,6 +25119,7 @@
   "armor:Cloth Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24578,6 +25131,7 @@
   "armor:Mage Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24589,6 +25143,7 @@
   "armor:Star Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24600,6 +25155,7 @@
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24611,6 +25167,7 @@
   "armor:Gothic Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24622,6 +25179,7 @@
   "armor:Studded Leather Armor": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24633,6 +25191,7 @@
   "armor:Hardened Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24644,6 +25203,7 @@
   "armor:Wyrmscale Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--golden-imperial.png",
+   "cutFile": "armor--golden-imperial--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24655,6 +25215,7 @@
   "armor:Weaver Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-water-mage.png",
+   "cutFile": "robe-water-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24666,6 +25227,7 @@
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24677,6 +25239,7 @@
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24688,6 +25251,7 @@
   "armor:Mortuary Linen Tunic": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24699,6 +25263,7 @@
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24710,6 +25275,7 @@
   "armor:Salt-Cured Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24721,6 +25287,7 @@
   "armor:Redmarsh Lamellar Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24732,6 +25299,7 @@
   "armor:Wardstone Scholar Coat": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24743,6 +25311,7 @@
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24754,6 +25323,7 @@
   "armor:Scriptorium Funeral Pall": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-lord.png",
+   "cutFile": "robe-necro-lord--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24765,6 +25335,7 @@
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24776,6 +25347,7 @@
   "armor:Leyline Conduit Vestment": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24787,6 +25359,7 @@
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24798,6 +25371,7 @@
   "armor:Fissure-Tempered Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24809,6 +25383,7 @@
   "armor:Bog-Tanned Leather Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24820,6 +25395,7 @@
   "armor:Salt-Cured Brigandine Coat": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24831,6 +25407,7 @@
   "armor:Grounded Slate-Wool Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24842,6 +25419,7 @@
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-astral-master.png",
+   "cutFile": "robe-astral-master--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24853,6 +25431,7 @@
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24864,6 +25443,7 @@
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24875,6 +25455,7 @@
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24886,6 +25467,7 @@
   "armor:Charred-Plate Velvet Shroud": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24897,6 +25479,7 @@
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24908,6 +25491,7 @@
   "armor:Homespun Hedge Cassock": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24919,6 +25503,7 @@
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24930,6 +25515,7 @@
   "armor:Lime-Dusted Burial Habit": {
    "dir": "doll-anchored/f",
    "file": "robe-necro-acolyte.png",
+   "cutFile": "robe-necro-acolyte--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24941,6 +25527,7 @@
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-apprentice.png",
+   "cutFile": "robe-apprentice--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24952,6 +25539,7 @@
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24963,6 +25551,7 @@
   "armor:Seal-Hide Studded Jerkin": {
    "dir": "doll-anchored/f",
    "file": "armor--leather-heavy.png",
+   "cutFile": "armor--leather-heavy--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24974,6 +25563,7 @@
   "armor:Salt-Weighted Velvet Mantle": {
    "dir": "doll-anchored/f",
    "file": "robe-air-archmage.png",
+   "cutFile": "robe-air-archmage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24985,6 +25575,7 @@
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/f",
    "file": "armor--test-plate.png",
+   "cutFile": "armor--test-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24996,6 +25587,7 @@
   "armor:Unscorched Ash-Silk Robe": {
    "dir": "doll-anchored/f",
    "file": "robe-fire-mage.png",
+   "cutFile": "robe-fire-mage--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -25007,6 +25599,7 @@
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/f",
    "file": "armor--scrap-plate.png",
+   "cutFile": "armor--scrap-plate--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -25018,6 +25611,7 @@
   "armor:Flintbound Cuirass": {
    "dir": "doll-anchored/f",
    "file": "armor--barbarian-harness.png",
+   "cutFile": "armor--barbarian-harness--cutout.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -25359,6 +25953,28 @@
    "ox": 50,
    "oy": 50,
    "eraserFile": "_left_arm_eraser.png"
+  },
+  "weapon-wand": {
+   "dir": "doll-anchored/f",
+   "file": "wand-rune.png",
+   "x": 0,
+   "y": 0,
+   "w": 100,
+   "h": 100,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
+  },
+  "weapon-staff": {
+   "dir": "doll-anchored/f",
+   "file": "staff-crystal.png",
+   "x": 8.54,
+   "y": 16.91,
+   "w": 66,
+   "h": 66,
+   "rot": 0,
+   "ox": 50,
+   "oy": 50
   }
  }
 }

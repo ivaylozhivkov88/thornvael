@@ -14,7 +14,8 @@ describe('painted figure looks', () => {
 
   it('keeps the staff for mages', () => {
     expect(lookFor(dollSet(1, true)!, 0, 1, 'Amber Focus Wand')).toBe('weapon:Amber Focus Wand');
-    expect(weaponKind('Oak Staff')).toBeNull();
+    expect(weaponKind('Oak Staff')).toBe('staff');
+    expect(weaponKind("Boreal Frost-Weaver's Wand")).toBe('wand');
   });
 
   it('colours non-plate armour by material', () => {

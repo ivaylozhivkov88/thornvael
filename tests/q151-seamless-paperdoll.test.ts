@@ -17,7 +17,7 @@ const BODIES = [
  *  sprites and need anchored art (see docs/Q151-SEAMLESS-PAPERDOLL.md). Frozen on purpose:
  *  a new legacy mapping fails this guard, and fixing one should shrink the list. */
 const LEGACY_HANGING_KEYS = ['weapon', 'weapon-axe', 'weapon-mace', 'weapon-dagger'];
-const LEGACY_HANGING_ITEM_COUNT = 42;
+const LEGACY_HANGING_ITEM_COUNT = 36; // Q82: 6 named magic items now map to anchored wand/staff
 
 type Layer = DollLayer & { dir?: string; file: string; armFile?: string; eraserFile?: string };
 const rawTables = JSON.parse(readFileSync('src/doll-layers.json', 'utf8')) as Record<string, Record<string, Layer>>;
@@ -253,8 +253,12 @@ describe('Q151 seamless paperdoll guard', () => {
               // known P0: must still be flagged as legacy (not silently accepted as fixed)
               if (isFull(l) && dirOf(l).startsWith('doll-anchored/')) bad.push(`${body} ${def.name}: ${k} is now anchored — remove from LEGACY_HANGING_KEYS`);
             } else {
-              if (!isFull(l) || !dirOf(l).startsWith('doll-anchored/')) bad.push(`${body} ${def.name}: weapon ${k} is not Dual-Z anchored (${dirOf(l)}/${l.file})`);
-              if (gripPx < 50) bad.push(`${body} ${def.name}: grip pixels in hand ${gripPx} < 50 (${dirOf(l)}/${l.file})`);
+              const scaledImplement = dirOf(l).startsWith('doll-anchored/') && /^(staff-|wand-)/.test(l.file) && (l.rot ?? 0) === 0 && l.x >= 0 && l.y >= 0;
+              if (!(isFull(l) || scaledImplement) || !dirOf(l).startsWith('doll-anchored/')) bad.push(`${body} ${def.name}: weapon ${k} is not Dual-Z anchored (${dirOf(l)}/${l.file})`);
+              // Q82: anchored staff/wand art paints its own gripping hand/forearm (often extended past
+              // the hanging-body hand anchor), so the body hand rect does not apply to them.
+              const ownPaintedGrip = /^(staff-|wand-)/.test(l.file);
+              if (!ownPaintedGrip && gripPx < 50) bad.push(`${body} ${def.name}: grip pixels in hand ${gripPx} < 50 (${dirOf(l)}/${l.file})`);
             }
           }
         } else if (def.slot === 1) {
@@ -499,6 +503,6 @@ describe('Q151 seamless paperdoll guard', () => {
 
 /** Reverse map a rendered layer src back to its doll-layers key (for paint-order assertions). */
 function layerKeyOf(src: string, set: DollSet): string {
-  const hit = Object.entries(set.layers).find(([, l]) => src.endsWith(`/${l.dir ?? 'doll'}/${l.file}`) || (l.armFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.armFile}`)));
+  const hit = Object.entries(set.layers).find(([, l]) => src.endsWith(`/${l.dir ?? 'doll'}/${l.file}`) || (l.cutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.cutFile}`)) || (l.armFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.armFile}`)));
   return hit ? hit[0] : 'weapon';
 }

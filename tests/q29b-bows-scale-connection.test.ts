@@ -311,7 +311,7 @@ describe('Q29b bow/crossbow scale, connection and full-configuration guard', () 
           made.length = 0;
           buildDoll(set, [key, 'armor:Plate Armor', 'shield-kite'], '/');
           const imgs = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
-          const armorAt = imgs.findIndex((s) => s.includes('armor--test-plate.png'));
+          const armorAt = imgs.findIndex((s) => s.includes('armor--test-plate'));
           const frontAt = imgs.findIndex((s) => s.includes('--front.png') && s.includes(key.startsWith('weapon:') ? '' : ''));
           const armAt = imgs.findIndex((s) => s.includes('--arm.png'));
           const shieldAt = imgs.findIndex((s) => s.includes('shield-kite-guard.png'));

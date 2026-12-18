@@ -270,7 +270,7 @@ describe('Q29 Dual-Z doll fit guard', () => {
       expect(made.some((el) => el.src.includes('_arm_eraser.png'))).toBe(false);
       const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
       const armAt = order.findIndex((s) => s.includes('bow-short-hunting--arm.png'));
-      const armorAt = order.findIndex((s) => s.includes('robe-air-archmage.png'));
+      const armorAt = order.findIndex((s) => s.includes('robe-air-archmage'));
       const frontAt = order.findIndex((s) => s.includes('bow-short-hunting--front.png'));
       expect(armAt).toBeGreaterThanOrEqual(0);
       expect(armorAt).toBeGreaterThan(armAt);
