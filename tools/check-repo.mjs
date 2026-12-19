@@ -153,6 +153,20 @@ for (const f of files.filter((x) => x.startsWith('tools/') && /\.(mjs|js)$/.test
   }
   if (!existsSync(scriptPath)) fail(`${scriptPath}: missing — the GS4 queue-registry check script is required`);
 }
+// REPO-10 (GS5): the testing.strict-by-type contract must stay documented —
+// visual tasks block without live-game screenshot evidence on a new build,
+// combat/paperdoll use the full standard, the rest only warns.
+{
+  const docPath = 'docs/TESTING-STRICT.md';
+  if (!existsSync(docPath)) {
+    fail(`${docPath}: missing — the GS5 testing.strict contract is required`);
+  } else {
+    const doc = readFileSync(docPath, 'utf8');
+    for (const marker of ['Блокиращо', 'Пълен стандарт', 'check-testing-strict.mjs']) {
+      if (!doc.includes(marker)) fail(`${docPath}: missing required testing.strict marker "${marker}"`);
+    }
+  }
+}
 
 if (errors.length) {
   console.error('Repo check FAILED:\n' + errors.map((e) => ' - ' + e).join('\n'));
