@@ -1,6 +1,7 @@
 import { Container, DisplacementFilter, type Filter, Graphics, Particle, ParticleContainer, Rectangle, Sprite, Texture } from 'pixi.js';
 import type { AdvancedBloomFilter, GodrayFilter, MotionBlurFilter, ShockwaveFilter } from 'pixi-filters';
 import { ErosionFilter } from './erosion-filter';
+import { CHARGE_ORB_SPELLS, ChargeOrbRuntime } from './fx/charge-orb-vfx';
 import { SHADOW_BOLT_SPELLS, ShadowBoltRuntime } from './fx/thornvael-vfx';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
@@ -288,6 +289,11 @@ export class VfxSystem {
   private readonly boltMassGfx = new Graphics();
   private readonly boltAddGfx = new Graphics();
   readonly shadowBoltVfx = new ShadowBoltRuntime();
+  // VFX2: charge orb/aura role-separated draw targets (same pattern as VFX1).
+  private readonly orbGroundGfx = new Graphics();
+  private readonly orbMassGfx = new Graphics();
+  private readonly orbAddGfx = new Graphics();
+  readonly chargeOrbVfx = new ChargeOrbRuntime();
   private groundParticles: ParticleContainer | null = null;
   private airParticles: ParticleContainer | null = null;
 
@@ -359,11 +365,15 @@ export class VfxSystem {
 
   constructor() {
     this.boltAddGfx.blendMode = 'add';
+    this.orbAddGfx.blendMode = 'add';
     this.groundLayer.addChild(this.groundGfx);
     this.groundLayer.addChild(this.boltGroundGfx);
+    this.groundLayer.addChild(this.orbGroundGfx);
     this.airLayer.addChild(this.airGfx);
     this.airLayer.addChild(this.boltMassGfx);
     this.airLayer.addChild(this.boltAddGfx);
+    this.airLayer.addChild(this.orbMassGfx);
+    this.airLayer.addChild(this.orbAddGfx);
     this.initPools();
     this.initShockwavePool();
     this.applyBloomForQuality();
@@ -746,6 +756,7 @@ export class VfxSystem {
     this.quality = Math.max(0, Math.min(2, q));
     this.shockwaveTuning = shockwaveTuningForQuality(this.quality);
     this.shadowBoltVfx.setQuality(this.quality);
+    this.chargeOrbVfx.setQuality(this.quality);
     if (!this.shockwaveTuning.enabled) {
       for (const s of this.shockwaves) s.active = false;
       this.displacement.active = false;
@@ -1003,6 +1014,11 @@ export class VfxSystem {
           // Time Warp (self)
           const uid = this.findNearestUnit(sim, e.x, e.y);
           if (uid >= 0) this.triggerTimeWarp(uid, cx, cy);
+        }
+
+        // VFX2: charge orb gathers at the hand on self-buff casts (Meditation/Time Warp).
+        if (CHARGE_ORB_SPELLS.has(sid)) {
+          this.triggerChargeOrb(cx, cy);
         }
 
         // VFX1: astral bolt (shadow bolt / energy wave) from the caster's hand to its target.
@@ -1659,6 +1675,9 @@ export class VfxSystem {
     this.boltGroundGfx.clear();
     this.boltMassGfx.clear();
     this.boltAddGfx.clear();
+    this.orbGroundGfx.clear();
+    this.orbMassGfx.clear();
+    this.orbAddGfx.clear();
 
     // Detect projectile arrival transitions
     this.detectProjectileArrivals(sim);
@@ -1731,6 +1750,7 @@ export class VfxSystem {
 
     // 12b. VFX1: pooled shadow bolt / energy wave (data-driven layers, seeded)
     this.updateShadowBolts(dtMs);
+    this.updateChargeOrbs(dtMs);
 
     // 13. Screen-space Flash on overlay
     this.drawScreenFlash(overlayGfx, viewW, viewH);
@@ -2768,11 +2788,47 @@ export class VfxSystem {
   /** SKILL §12: accessibility setting to reduce/disable local flashes. */
   setReducedFlash(on: boolean): void {
     this.shadowBoltVfx.setReducedFlash(on);
+    this.chargeOrbVfx.setReducedFlash(on);
   }
 
   /** Reduced-effects fallback (prefers-reduced-motion): quieter ground, fewer fragments, no flash. */
   setReducedMotion(on: boolean): void {
     this.shadowBoltVfx.setReducedMotion(on);
+    this.chargeOrbVfx.setReducedMotion(on);
+  }
+
+  /** VFX2: charge orb gathers at the caster's hand from a tile center (world px). */
+  triggerChargeOrb(cx: number, cy: number, seed?: number): boolean {
+    return this.chargeOrbVfx.trigger(cx, cy, seed);
+  }
+
+  /** VFX2: update + draw pooled charge orb ops into the role-separated graphics. */
+  private updateChargeOrbs(dtMs: number): void {
+    this.chargeOrbVfx.update(dtMs);
+    const rt = this.chargeOrbVfx;
+    for (let i = 0; i < rt.opCount; i++) {
+      const op = rt.ops[i];
+      if (!op) continue;
+      const g =
+        op.group === 'ground' ? this.orbGroundGfx : op.group === 'mass' ? this.orbMassGfx : this.orbAddGfx;
+      switch (op.kind) {
+        case 'fillCircle':
+          g.circle(op.x, op.y, op.r).fill({ color: op.color, alpha: op.alpha });
+          break;
+        case 'strokeCircle':
+          g.circle(op.x, op.y, op.r).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+        case 'fillEllipse':
+          g.ellipse(op.x, op.y, op.rx, op.ry).fill({ color: op.color, alpha: op.alpha });
+          break;
+        case 'strokeEllipse':
+          g.ellipse(op.x, op.y, op.rx, op.ry).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+        case 'line':
+          g.moveTo(op.x0, op.y0).lineTo(op.x1, op.y1).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+      }
+    }
   }
 
   /** VFX1: update + draw pooled shadow bolt ops into the role-separated graphics. */
@@ -2819,6 +2875,10 @@ export class VfxSystem {
     this.boltGroundGfx.destroy();
     this.boltMassGfx.destroy();
     this.boltAddGfx.destroy();
+    this.chargeOrbVfx.clear();
+    this.orbGroundGfx.destroy();
+    this.orbMassGfx.destroy();
+    this.orbAddGfx.destroy();
     this.bloom?.destroy();
     this.bloom = null;
     this.godrayFilter?.destroy();

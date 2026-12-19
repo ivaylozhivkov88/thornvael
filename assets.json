@@ -30612,6 +30612,18 @@
       "source": "Playwright screenshot from RDY5 combat readability audit on fresh vite build, 2026-12-19",
       "note": "RDY5: additive hit-flash silhouette frozen on one hound (bright red-white) distinct from the brown pack"
     },
+    {
+      "path": "docs/screenshots/vfx2-charge-early.png",
+      "license": "own",
+      "source": "Playwright screenshot from live VFX2 pilot proof on fresh vite build, 2026-12-19",
+      "note": "VFX2: charge orb at the mage hand — dark protected core with inner cuts, torn rim shell with gaps, hero face readable"
+    },
+    {
+      "path": "docs/screenshots/vfx2-burst1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live VFX2 pilot proof on fresh vite build, 2026-12-19",
+      "note": "VFX2: second charge orb (re-armed) same phase — rim cells and dark core read clearly at game zoom"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
