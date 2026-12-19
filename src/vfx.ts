@@ -1,5 +1,5 @@
 import { Container, DisplacementFilter, type Filter, Graphics, Particle, ParticleContainer, Rectangle, Sprite, Texture } from 'pixi.js';
-import type { AdvancedBloomFilter, ShockwaveFilter } from 'pixi-filters';
+import type { AdvancedBloomFilter, GodrayFilter, MotionBlurFilter, ShockwaveFilter } from 'pixi-filters';
 import { ErosionFilter } from './erosion-filter';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
@@ -323,6 +323,16 @@ export class VfxSystem {
   private displacementSprite: Sprite | null = null;
   private displacementTexture: Texture | null = null;
   private readonly displacement = { active: false, x: 0, y: 0, elapsed: 0, duration: 0, radius: 0, energy: 1 };
+
+  // PX5: Godray + MotionBlur over the air layer during apex moments (quality-gated, off on Low)
+  private godrayFilter: GodrayFilter | null = null;
+  private motionBlurFilter: MotionBlurFilter | null = null;
+  private apexFilterLoading = false;
+  private apexGodrayOn = false;
+  private meteorFalling = false;
+  private prevMeteorFalling = false;
+  private meteorVelX = 0;
+  private meteorVelY = 0;
   private readonly filterAreaRect = new Rectangle(0, 0, 0, 0);
 
   // PX3: erosion bursts — pooled puff containers with a per-burst ErosionFilter
@@ -729,6 +739,7 @@ export class VfxSystem {
       for (const s of this.shockwaves) s.active = false;
       this.displacement.active = false;
     }
+    if (this.quality > 0) this.ensureApexFilters();
     this.applyBloomForQuality();
   }
 
@@ -772,6 +783,24 @@ export class VfxSystem {
     this.refreshAirFilters();
   }
 
+  /** PX5: lazily build Godray + MotionBlur instances once pixi-filters is loaded (DOM-guarded like PX1/PX2). */
+  private ensureApexFilters(): void {
+    if (typeof document === 'undefined' || this.apexFilterLoading) return;
+    if (this.godrayFilter && this.motionBlurFilter) return;
+    this.apexFilterLoading = true;
+    void loadPixiFilters()
+      .then(({ GodrayFilter, MotionBlurFilter }) => {
+        this.apexFilterLoading = false;
+        if (this.disposed) return;
+        this.godrayFilter ??= new GodrayFilter({ angle: 35, gain: 0.55, lacunarity: 2.5, time: 0, alpha: 0.85 });
+        this.motionBlurFilter ??= new MotionBlurFilter({ velocity: { x: 0, y: 0 }, kernelSize: 5 });
+        this.refreshAirFilters();
+      })
+      .catch(() => {
+        this.apexFilterLoading = false;
+      });
+  }
+
   /**
    * PX2: rebuild the air-layer filter chain from PX1 bloom + active PX2
    * shockwave rings + displacement. Low keeps the layer unfiltered (null);
@@ -789,6 +818,14 @@ export class VfxSystem {
     const dispOn = tuning.enabled && this.displacement.active && this.displacementFilter !== null;
     if (this.displacementFilter) this.displacementFilter.enabled = dispOn;
     if (dispOn && this.displacementFilter) chain.push(this.displacementFilter);
+    // PX5: apex-moment godrays + meteor motion blur at the end of the chain (off on Low).
+    if (this.quality > 0 && this.apexGodrayOn && this.godrayFilter && !chain.includes(this.godrayFilter)) {
+      this.godrayFilter.gain = this.quality === 1 ? 0.32 : 0.55;
+      chain.push(this.godrayFilter);
+    }
+    if (this.quality > 0 && this.meteorFalling && this.motionBlurFilter && !chain.includes(this.motionBlurFilter)) {
+      chain.push(this.motionBlurFilter);
+    }
     if (chain.length === 0) {
       this.airLayer.filters = null;
       this.airLayer.filterArea = undefined;
@@ -994,6 +1031,7 @@ export class VfxSystem {
   // ---- Spell Specific Triggers ----
 
   triggerMeteor(gx: number, gy: number, radTiles: number): void {
+    if (this.quality > 0) this.ensureApexFilters();
     for (const m of this.meteors) {
       if (!m.active) {
         m.active = true;
@@ -1037,6 +1075,7 @@ export class VfxSystem {
   }
 
   triggerThunderstorm(sim: Sim, casterFx: number, casterFy: number): void {
+    if (this.quality > 0) this.ensureApexFilters();
     const k = TILE / FP;
     const cx = casterFx * k;
     const cy = casterFy * k;
@@ -1634,6 +1673,24 @@ export class VfxSystem {
     // 10e. PX3 Erosion bursts (noise dissolve on impact smoke/energy)
     this.updateErosionBursts(dt);
 
+    // 10f. PX5 apex moments: godrays while meteor/thunderstorm plays, motion blur on the fall
+    {
+      const apexOn =
+        this.meteors.some((m) => m.active) || this.thunderstorms.some((s) => s.active);
+      const apexChanged = apexOn !== this.apexGodrayOn;
+      const fallingChanged = this.meteorFalling !== this.prevMeteorFalling;
+      this.prevMeteorFalling = this.meteorFalling;
+      this.apexGodrayOn = apexOn;
+      if (this.motionBlurFilter && this.meteorFalling) {
+        const s = this.quality === 1 ? 0.6 : 1;
+        const v = this.motionBlurFilter.velocity as { x: number; y: number };
+        v.x = this.meteorVelX * s;
+        v.y = this.meteorVelY * s;
+      }
+      if (apexChanged || fallingChanged) this.refreshAirFilters();
+      if (apexOn && this.godrayFilter) this.godrayFilter.time += dt * 0.7;
+    }
+
     // 11. Chain Lightning Forked Arcs
     this.updateChainLightnings(dt);
 
@@ -1878,6 +1935,7 @@ export class VfxSystem {
   private updateMeteors(dt: number): void {
     const gg = this.groundGfx;
     const ag = this.airGfx;
+    this.meteorFalling = false;
 
     for (const m of this.meteors) {
       if (!m.active) continue;
@@ -1899,6 +1957,14 @@ export class VfxSystem {
         const rockHeight = 240 * (1 - t * t);
         const rockX = m.targetX + 110 * (1 - t);
         const rockY = m.targetY - rockHeight;
+        // PX5: track the first falling meteor's screen velocity for MotionBlur.
+        // Fixed 60fps step so blur strength is frame-rate independent.
+        if (!this.meteorFalling) {
+          this.meteorFalling = true;
+          const frameScale = 1000 / 60 / m.impactTime;
+          this.meteorVelX = -110 * frameScale;
+          this.meteorVelY = Math.min(12, 480 * t * frameScale);
+        }
         m.rockRot += dt * 10;
 
         // Rock core & flame envelope
@@ -2673,6 +2739,10 @@ export class VfxSystem {
     this.airGfx.destroy();
     this.bloom?.destroy();
     this.bloom = null;
+    this.godrayFilter?.destroy();
+    this.godrayFilter = null;
+    this.motionBlurFilter?.destroy();
+    this.motionBlurFilter = null;
     for (const burst of this.erosionBursts) {
       burst.filter?.destroy();
       burst.filter = null;

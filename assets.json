@@ -30462,6 +30462,18 @@
    "source": "Playwright screenshot from live combat pass (PX3) on fresh vite build with forced High quality, 2026-12-19",
    "note": "PX3: mage fireball impact on Briar Hound — erosion smoke burst + shockwave + bloom rendering clean, 0 page errors"
   },
+    {
+      "path": "docs/screenshots/px5-fall.png",
+      "license": "own",
+      "source": "Playwright screenshot (PX5 live check via __game.vfx() debug hook, PX2 precedent) on fresh vite build, 2026-12-19",
+      "note": "PX5: GodrayFilter rays over the VFX air layer during meteor fall (debug-hook triggerMeteor, High quality)"
+    },
+    {
+      "path": "docs/screenshots/px5-impact.png",
+      "license": "own",
+      "source": "Playwright screenshot (PX5 live check via __game.vfx() debug hook, PX2 precedent) on fresh vite build, 2026-12-19",
+      "note": "PX5: meteor impact embers with MotionBlur streaks + godrays (High quality, 0 page errors)"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
