@@ -453,3 +453,5 @@ Q10 фаза 10 т.4: виж docs/Q10-SOAK.md. Следва т.5.
 - Push на `e85613dc`: CI `50460034028` **success** + Deploy `50460034042` **success** на същия HEAD. Main е зелен. `origin/codex/slice-10-2` е изцяло съдържащ се в origin/main (ancestor проверен) — нищо за качване оттам.
 
 Q10 фаза 10 т.5: 38/38 seeded fuzz теста за карти, битка, drop и куестове. Офлайн възстановени липсващи локални зависимости от кеша. Следва фаза 11.
+
+Q10 phase 11 readiness assessment: docs/Q10-READINESS.md. Final acceptance remains blocked pending live playthroughs, devices and CI/Deploy.
