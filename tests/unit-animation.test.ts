@@ -68,7 +68,11 @@ describe('UnitSprite combat clip dispatch', () => {
       const info = s.inspect();
       expect(info.frame).toBe(frameName('hero', clip, (d + 12) & 15, 1));
       expect(info).toMatchObject({ requestedClip: clip, resolvedClip: clip, fallback: false, sources: 1, filters: false });
-      expect(s.width).toBeCloseTo(64); expect(s.height).toBeCloseTo(64);
+      // SPR2 secondary motion deliberately modulates scale on attack/cast/hurt
+      // frames (squash/stretch ±6%); the logical size must stay in that band,
+      // not pop between clips/facings beyond it.
+      expect(s.width).toBeGreaterThan(57); expect(s.width).toBeLessThan(71);
+      expect(s.height).toBeGreaterThan(57); expect(s.height).toBeLessThan(71);
       expect(info.source).toBe(a.source.source.uid);
     }
     s.destroy(); a.source.destroy(true);

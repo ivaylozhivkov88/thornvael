@@ -30480,6 +30480,18 @@
       "source": "Playwright screenshot from live pass (SPR1) on fresh vite build, zoomed camera, 2026-12-19",
       "note": "SPR1: soft radial-gradient contact shadows under hero and companion (no hard ellipse rim), sized per unit"
     },
+    {
+      "path": "docs/screenshots/spr2-walk.png",
+      "license": "own",
+      "source": "Playwright screenshot from live pass (SPR2) on fresh vite build, 2026-12-19",
+      "note": "SPR2: hero walking north with walk bob/lean secondary motion over existing frames (zoomed)"
+    },
+    {
+      "path": "docs/screenshots/spr2-attack1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live pass (SPR2) on fresh vite build, 2026-12-19",
+      "note": "SPR2: hero mid-attack vs Briar Hounds — attack squash/stretch frame, feet grounded, no distortion"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",

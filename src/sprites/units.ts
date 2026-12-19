@@ -523,6 +523,48 @@ export class UnitAtlas {
   hasClip(clip: string): boolean { return (this.animations[clip] ?? 0) > 0; }
 }
 
+export interface SecondaryMotion {
+  scaleX: number;
+  scaleY: number;
+}
+
+/**
+ * SPR2: procedural secondary motion over the existing animation frames —
+ * idle breathing (scaleY ±1.5%), walk bob/lean, attack anticipation +
+ * stretch, hurt recoil. Pure function of (pose, tick, phase) so it is
+ * unit-testable off-DOM; UnitSprite applies it to its container scale.
+ */
+export function secondaryMotion(
+  pose: { clip: string; frame: number } | undefined,
+  tick: number,
+  moving: boolean,
+  phase = 0,
+): SecondaryMotion {
+  const clip = pose?.clip ?? (moving ? 'walk' : 'stand');
+  const frame = pose?.frame ?? 0;
+  switch (clip) {
+    case 'stand': {
+      const sway = Math.sin(tick * 0.08 + phase);
+      return { scaleX: 1 + 0.006 * sway, scaleY: 1 + 0.015 * sway };
+    }
+    case 'walk': {
+      const s = Math.sin(tick * 0.42 + phase);
+      return { scaleX: 1 + 0.012 * s, scaleY: 1 - 0.018 * Math.abs(s) };
+    }
+    case 'attack':
+    case 'cast': {
+      if (frame <= 0) return { scaleX: 1.05, scaleY: 0.94 };
+      if (frame === 1) return { scaleX: 0.96, scaleY: 1.06 };
+      if (frame === 2) return { scaleX: 0.98, scaleY: 1.03 };
+      return { scaleX: 1, scaleY: 1 };
+    }
+    case 'hurt':
+      return frame === 0 ? { scaleX: 1.03, scaleY: 0.92 } : { scaleX: 1, scaleY: 1 };
+    default:
+      return { scaleX: 1, scaleY: 1 };
+  }
+}
+
 export class UnitSprite extends Container {
   readonly layers = Array.from({ length: 4 }, () => new Sprite());
   private frameKey = '';
@@ -536,6 +578,12 @@ export class UnitSprite extends Container {
   private helmetSprite: HelmetSprite | null = null;
   private helmetForm: HelmetForm | null = null;
   private helmetTint = 0;
+  // SPR2: base scale captured on first update (set by the renderer at spawn),
+  // breathing phase desynced per instance so a crowd does not pulse in unison.
+  private baseScaleX = 0;
+  private baseScaleY = 0;
+  private static nextMotionPhase = 0;
+  private readonly motionPhase = (UnitSprite.nextMotionPhase++ % 8) * 0.7;
 
   constructor(readonly atlas: UnitAtlas, readonly bossDef?: BossSpriteDef, readonly heroicScale = 1) {
     super();
@@ -644,6 +692,21 @@ export class UnitSprite extends Container {
     if (this.helmetSprite && this.helmetForm) {
       const helmetTint = stone ? 0x8a8a8a : effectiveTint > 0 ? effectiveTint : (this.helmetTint || 0xffffff);
       this.helmetSprite.update(this.resolvedClip, dir, n, helmetTint);
+    }
+
+    // SPR2: secondary motion over the existing frames (breathing / bob /
+    // squash-and-stretch / recoil). Stone units stay rigid.
+    if (this.baseScaleX <= 0 && this.scale.x > 0) {
+      this.baseScaleX = this.scale.x;
+      this.baseScaleY = this.scale.y;
+    }
+    if (this.baseScaleX > 0) {
+      if (stone) {
+        this.scale.set(this.baseScaleX, this.baseScaleY);
+      } else {
+        const motion = secondaryMotion(pose, tick, moving, this.motionPhase);
+        this.scale.set(this.baseScaleX * motion.scaleX, this.baseScaleY * motion.scaleY);
+      }
     }
   }
 
