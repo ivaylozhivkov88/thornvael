@@ -371,11 +371,6 @@ export class ShadowBoltRuntime {
     this.opCount = 0;
   }
 
-  private maxConcurrent(): number {
-    if (this.quality === 0) return 0;
-    return this.quality === 1 ? 2 : MAX_SHADOW_BOLTS;
-  }
-
   /**
    * Start the effect from caster tile center to target tile center.
    * Origin is the hero hand, target is the enemy center, ground contact is the

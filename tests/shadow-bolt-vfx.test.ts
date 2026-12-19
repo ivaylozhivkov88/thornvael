@@ -9,7 +9,7 @@ import {
 } from '../src/fx/thornvael-vfx';
 import { VfxSystem } from '../src/vfx';
 
-export const VFX1_SEED = 1;
+const VFX1_SEED = 1;
 
 function snap(rt: ShadowBoltRuntime): ShadowBoltOp[] {
   return rt.ops.slice(0, rt.opCount).map((o) => ({ ...o }));
