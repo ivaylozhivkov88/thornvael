@@ -30528,6 +30528,30 @@
       "source": "Playwright screenshot from live campaign pass (SPR4) on fresh vite build, 2026-12-19",
       "note": "SPR4: gold OutlineFilter around the hero (centre) at zoom; the Greywood companion to the left has no outline, 0 page errors"
     },
+    {
+      "path": "docs/screenshots/rdy1-menu.png",
+      "license": "own",
+      "source": "Playwright screenshot from live Act 1 playtest path (RDY1) on fresh vite build, 2026-12-19",
+      "note": "RDY1: main menu of live build main-BcXm77RG (Act 1 playtest path step 1)"
+    },
+    {
+      "path": "docs/screenshots/rdy1-town.png",
+      "license": "own",
+      "source": "Playwright screenshot from live Act 1 playtest path (RDY1) on fresh vite build, 2026-12-19",
+      "note": "RDY1: Thornwick Outskirts spawn after hero creation — hero + Greywood companion, quest pinned"
+    },
+    {
+      "path": "docs/screenshots/rdy1-combat-start.png",
+      "license": "own",
+      "source": "Playwright screenshot from live Act 1 playtest path (RDY1) on fresh vite build, 2026-12-19",
+      "note": "RDY1: first combat victory vs Briar Hounds — Cold Iron Receipt achievement toast, Mana Draught loot, gold rising"
+    },
+    {
+      "path": "docs/screenshots/rdy1-combat-mid.png",
+      "license": "own",
+      "source": "Playwright screenshot from live Act 1 playtest path (RDY1) on fresh vite build, 2026-12-19",
+      "note": "RDY1: named loot drop Alder Vanguard's Sallet after the fight, foes counter dropping"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
