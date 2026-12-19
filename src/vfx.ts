@@ -1,6 +1,7 @@
 import { Container, DisplacementFilter, type Filter, Graphics, Particle, ParticleContainer, Rectangle, Sprite, Texture } from 'pixi.js';
 import type { AdvancedBloomFilter, GodrayFilter, MotionBlurFilter, ShockwaveFilter } from 'pixi-filters';
 import { ErosionFilter } from './erosion-filter';
+import { SHADOW_BOLT_SPELLS, ShadowBoltRuntime } from './fx/thornvael-vfx';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
 import { FP } from './sim/sim';
@@ -282,6 +283,11 @@ export class VfxSystem {
   readonly airLayer = new Container();
   private readonly groundGfx = new Graphics();
   private readonly airGfx = new Graphics();
+  // VFX1: role-separated draw targets — ground (normal), dark pigment mass (normal), additive core/rim/flash.
+  private readonly boltGroundGfx = new Graphics();
+  private readonly boltMassGfx = new Graphics();
+  private readonly boltAddGfx = new Graphics();
+  readonly shadowBoltVfx = new ShadowBoltRuntime();
   private groundParticles: ParticleContainer | null = null;
   private airParticles: ParticleContainer | null = null;
 
@@ -352,8 +358,12 @@ export class VfxSystem {
   private prevProjY = new Int32Array(256);
 
   constructor() {
+    this.boltAddGfx.blendMode = 'add';
     this.groundLayer.addChild(this.groundGfx);
+    this.groundLayer.addChild(this.boltGroundGfx);
     this.airLayer.addChild(this.airGfx);
+    this.airLayer.addChild(this.boltMassGfx);
+    this.airLayer.addChild(this.boltAddGfx);
     this.initPools();
     this.initShockwavePool();
     this.applyBloomForQuality();
@@ -735,6 +745,7 @@ export class VfxSystem {
   setQuality(q: number): void {
     this.quality = Math.max(0, Math.min(2, q));
     this.shockwaveTuning = shockwaveTuningForQuality(this.quality);
+    this.shadowBoltVfx.setQuality(this.quality);
     if (!this.shockwaveTuning.enabled) {
       for (const s of this.shockwaves) s.active = false;
       this.displacement.active = false;
@@ -989,6 +1000,21 @@ export class VfxSystem {
           // Time Warp (self)
           const uid = this.findNearestUnit(sim, e.x, e.y);
           if (uid >= 0) this.triggerTimeWarp(uid, cx, cy);
+        }
+
+        // VFX1: astral bolt (shadow bolt / energy wave) from the caster's hand to its target.
+        if (SHADOW_BOLT_SPELLS.has(sid) && sim.cb.pAlive) {
+          let target = -1;
+          for (let p = 0; p < sim.cb.pAlive.length; p++) {
+            if (!sim.cb.pAlive[p] || sim.cb.pS[p] !== sid + 1) continue;
+            if (Math.abs(sim.cb.pX[p] - e.x) < FP * 2 && Math.abs(sim.cb.pY[p] - e.y) < FP * 2) {
+              target = sim.cb.pT[p];
+              break;
+            }
+          }
+          if (target >= 0 && target < sim.count && sim.cb.hp[target] > 0) {
+            this.triggerShadowBolt(cx, cy, sim.x[target] * k, sim.y[target] * k);
+          }
         }
       }
       // Area blast / nova events (type 5): e.g. death novas
@@ -1627,6 +1653,9 @@ export class VfxSystem {
     // Clear graphics frames before arrival bursts draw
     this.groundGfx.clear();
     this.airGfx.clear();
+    this.boltGroundGfx.clear();
+    this.boltMassGfx.clear();
+    this.boltAddGfx.clear();
 
     // Detect projectile arrival transitions
     this.detectProjectileArrivals(sim);
@@ -1696,6 +1725,9 @@ export class VfxSystem {
 
     // 12. Update Active Particles in ParticleContainers
     this.updateParticles(dt);
+
+    // 12b. VFX1: pooled shadow bolt / energy wave (data-driven layers, seeded)
+    this.updateShadowBolts(dtMs);
 
     // 13. Screen-space Flash on overlay
     this.drawScreenFlash(overlayGfx, viewW, viewH);
@@ -2725,8 +2757,52 @@ export class VfxSystem {
     this.atlasTexture?.source?.update();
   }
 
+  /** VFX1: shadow bolt / energy wave from caster tile center to target tile center (world px). */
+  triggerShadowBolt(ox: number, oy: number, tx: number, ty: number, seed?: number): boolean {
+    return this.shadowBoltVfx.trigger(ox, oy, tx, ty, seed);
+  }
+
+  /** SKILL §12: accessibility setting to reduce/disable local flashes. */
+  setReducedFlash(on: boolean): void {
+    this.shadowBoltVfx.setReducedFlash(on);
+  }
+
+  /** Reduced-effects fallback (prefers-reduced-motion): quieter ground, fewer fragments, no flash. */
+  setReducedMotion(on: boolean): void {
+    this.shadowBoltVfx.setReducedMotion(on);
+  }
+
+  /** VFX1: update + draw pooled shadow bolt ops into the role-separated graphics. */
+  private updateShadowBolts(dtMs: number): void {
+    this.shadowBoltVfx.update(dtMs);
+    const rt = this.shadowBoltVfx;
+    for (let i = 0; i < rt.opCount; i++) {
+      const op = rt.ops[i];
+      const g =
+        op.group === 'ground' ? this.boltGroundGfx : op.group === 'mass' ? this.boltMassGfx : this.boltAddGfx;
+      switch (op.kind) {
+        case 'fillCircle':
+          g.circle(op.x, op.y, op.r).fill({ color: op.color, alpha: op.alpha });
+          break;
+        case 'strokeCircle':
+          g.circle(op.x, op.y, op.r).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+        case 'fillEllipse':
+          g.ellipse(op.x, op.y, op.rx, op.ry).fill({ color: op.color, alpha: op.alpha });
+          break;
+        case 'strokeEllipse':
+          g.ellipse(op.x, op.y, op.rx, op.ry).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+        case 'line':
+          g.moveTo(op.x0, op.y0).lineTo(op.x1, op.y1).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+      }
+    }
+  }
+
   destroy(): void {
     this.disposed = true;
+    this.shadowBoltVfx.clear();
     for (const sub of this.subTextures) sub.destroy(false);
     this.subTextures = [];
     this.atlasTexture?.destroy(true);
@@ -2737,6 +2813,9 @@ export class VfxSystem {
     this.airParticles = null;
     this.groundGfx.destroy();
     this.airGfx.destroy();
+    this.boltGroundGfx.destroy();
+    this.boltMassGfx.destroy();
+    this.boltAddGfx.destroy();
     this.bloom?.destroy();
     this.bloom = null;
     this.godrayFilter?.destroy();

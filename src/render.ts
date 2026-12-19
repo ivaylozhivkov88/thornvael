@@ -2066,6 +2066,8 @@ export class Renderer {
     if (this.fxEngine.getConfig().reducedMotion !== reducedMotion) {
       this.fxEngine.setReducedMotion(reducedMotion);
     }
+    // VFX1: same reduced-motion switch disables the shadow-bolt local flash and lowers its fragments.
+    this.vfx?.setReducedMotion(reducedMotion);
     // The legacy feel layer owns the floater pool that draws the numbers, so it
     // needs the same two switches (RB-05: low quality caps concurrency, reduced
     // motion flattens the rise) instead of only detecting them in its constructor.

@@ -30457,6 +30457,30 @@
    "note": "PX1: melee combat vs Briar Hound with AdvancedBloom active on VFX air layer (quality=2); hit burst + gold popup rendered clean, no page errors"
   },
   {
+   "path": "docs/screenshots/vfx1-live-travel.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Vite dev build (VFX1 shadow bolt, DeepSeek), 2026-12-19",
+   "note": "VFX1 live travel: bright core along the hand->target axis with protected dark pigment mass, gaps and two outer folds (seed 1, High quality)"
+  },
+  {
+   "path": "docs/screenshots/vfx1-live-impact.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Vite dev build (VFX1 shadow bolt, DeepSeek), 2026-12-19",
+   "note": "VFX1 live impact: local <=2-frame flash / core collapse, fold-back dark mass, ground ring + dust at the target feet"
+  },
+  {
+   "path": "docs/screenshots/vfx1-live-release.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Vite dev build (VFX1 shadow bolt, DeepSeek), 2026-12-19",
+   "note": "VFX1 live release: dark pigment cells eroding/cooling over the target, ground ring finishing"
+  },
+  {
+   "path": "docs/screenshots/vfx1-overlay-50.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Vite dev build (VFX1 shadow bolt, DeepSeek), 2026-12-19",
+   "note": "50% average blend of the live travel + impact frames (same camera/seed) as overlay diagnostic; NOT a concept overlay because no Ivanaylo concept image exists in the repo"
+  },
+  {
    "path": "docs/screenshots/px3-cast0-0.png",
    "license": "own",
    "source": "Playwright screenshot from live combat pass (PX3) on fresh vite build with forced High quality, 2026-12-19",
