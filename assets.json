@@ -30582,6 +30582,24 @@
       "source": "Playwright screenshot from RDY2 visual audit on fresh vite build, 2026-12-19",
       "note": "RDY2 audit High: meteor impact with motion-blur streak, battlefield readable after tuning"
     },
+    {
+      "path": "docs/screenshots/rdy4-spawn-intro.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY4 orientation audit on fresh vite build, 2026-12-19",
+      "note": "RDY4: zone intro card at spawn (Thornwick Outskirts title + text over the scene, transient by design)"
+    },
+    {
+      "path": "docs/screenshots/rdy4-after-wait.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY4 orientation audit on fresh vite build, 2026-12-19",
+      "note": "RDY4: same spot after ~9s idle — intro card faded on its own, scene fully playable"
+    },
+    {
+      "path": "docs/screenshots/rdy4-town-walk.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY4 orientation audit on fresh vite build, 2026-12-19",
+      "note": "RDY4: walking west — explored-area view, hero nameplate readable, quest distance tag 142m"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
