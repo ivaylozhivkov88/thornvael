@@ -455,3 +455,12 @@ Q10 фаза 10 т.4: виж docs/Q10-SOAK.md. Следва т.5.
 Q10 фаза 10 т.5: 38/38 seeded fuzz теста за карти, битка, drop и куестове. Офлайн възстановени липсващи локални зависимости от кеша. Следва фаза 11.
 
 Q10 phase 11 readiness assessment: docs/Q10-READINESS.md. Final acceptance remains blocked pending live playthroughs, devices and CI/Deploy.
+
+
+## Периодична проверка от Ember — 2026-12-19 ~13:20 Sofia (Q10 линия №5)
+
+- Нови некачени Codex комитове от локалната дивергентна линия (над вече качените №1–№4): `7c942647` (q10-seeded-fuzz), `3c03e763` (q10-readiness-review), `500bcf79` (q52-reconcile-approved-completion), `b4dfa527` (q81-reconcile-approved-completion) → пикнути като `7c9b1306`/`4d527b57`/`2f5de59d` (3 комита) върху `origin/main` в отделен worktree; старият доклад за ръчен playtest (`364b9562`) е вече в origin от качване №1.
+- `7c942647` НЕ е пикнат отделно: съдържанието му (Q10 клетка „Фаза 10 т.5“ + същият статус ред за fuzz) беше вече superseded в origin от координаторския запис `1c6a3bd6` (+ по-новия BLOCKED Фаза 11 ред) — проверено по diff, нулева загуба.
+- Конфликти само в `docs/AGENT-QUEUE.md`: за редовете, променени от самия комит (Q10/Q52/Q81), е взета Codex версията, останалите редове са origin; финален diff на регистъра срещу origin = само Q10/Q52/Q81 клетките + новия `docs/Q10-READINESS.md`. Първият опит за resolvers беше в грешна директория и вкара конфликтни маркери в локалните комитове — стекът беше нулиран (`reset --hard`) и пикнат наново чисто, преди какъвто и да е push.
+- Проверка преди push: check:repo passed (8682); стекът е docs-only (3 файла), typecheck не е приложим (npm shim в свежия worktree не стартира — няма кодови файлове в стека, CI validate покрива пълния набор).
+- Push на `2f5de59d`: собствената CI/Deploy двойка е отменена от supersession (VFX1 пилот `96011b70` отгоре); нейният CI падна на 2 biome грешки в пилотните файлове на VFX1 — Ember фикс `ca6ad391` (махнат неизползван `maxConcurrent()`, махнат `export` на тест seed), CI `50478175915` success на `ca6ad391`. Финално зелено доказателство: Deploy `50478306071` success на наследника `d722c4c9` (съдържа целия №5 стек) + CI `50479672264` success на `bf9f8d3c`. `origin/codex/slice-10-2` остава изцяло съдържащ се в origin/main.
