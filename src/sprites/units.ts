@@ -565,6 +565,12 @@ export function secondaryMotion(
   }
 }
 
+/** SPR3: per-tick decay of the additive hit-flash silhouette (0.82/tick, clamped). */
+export function hitFlashDecay(alpha: number, ticks: number): number {
+  const d = Math.max(0, Math.min(3, ticks));
+  return alpha * Math.pow(0.82, d);
+}
+
 export class UnitSprite extends Container {
   readonly layers = Array.from({ length: 4 }, () => new Sprite());
   private frameKey = '';
@@ -584,6 +590,12 @@ export class UnitSprite extends Container {
   private baseScaleY = 0;
   private static nextMotionPhase = 0;
   private readonly motionPhase = (UnitSprite.nextMotionPhase++ % 8) * 0.7;
+  // SPR3: additive hit-flash silhouette (mirrors layer 0, decays per tick).
+  private flashSprite: Sprite | null = null;
+  private flashAlpha = 0;
+  private flashLastTick = -1;
+  private prevResolvedClip = '';
+  private prevFrameN = -1;
 
   constructor(readonly atlas: UnitAtlas, readonly bossDef?: BossSpriteDef, readonly heroicScale = 1) {
     super();
@@ -663,6 +675,38 @@ export class UnitSprite extends Container {
       this.atlas.get(key).forEach((tex, i) => { this.layers[i].texture = tex; });
       this.frameKey = key;
     }
+
+    // SPR3: additive hit-flash silhouette. Triggered when the hurt clip starts
+    // (frame 0 entry), decays per sim tick. It is a pure overlay: layer tints
+    // (palette and status colour) are never replaced, so a poisoning/burning
+    // unit keeps its status colour under the flash.
+    if (!this.flashSprite) {
+      this.flashSprite = new Sprite(this.layers[0]!.texture);
+      this.flashSprite.anchor.set(0.5, 0.85);
+      this.flashSprite.blendMode = 'add';
+      this.flashSprite.tint = 0xffffff;
+      this.flashSprite.visible = false;
+      this.addChild(this.flashSprite);
+    }
+    const hurtStart = this.resolvedClip === 'hurt' && n === 0 && (this.prevResolvedClip !== 'hurt' || this.prevFrameN !== 0);
+    if (hurtStart && !stone) {
+      this.flashAlpha = 0.85;
+      this.flashLastTick = tick;
+    }
+    if (this.flashAlpha > 0.02 && !stone) {
+      const dtTicks = this.flashLastTick >= 0 ? tick - this.flashLastTick : 0;
+      this.flashAlpha = hitFlashDecay(this.flashAlpha, dtTicks);
+      this.flashLastTick = tick;
+    }
+    if (this.flashAlpha <= 0.02 || stone) this.flashAlpha = 0;
+    this.flashSprite.visible = this.flashAlpha > 0.02;
+    if (this.flashSprite.visible) {
+      this.flashSprite.texture = this.layers[0]!.texture;
+      this.flashSprite.scale.copyFrom(this.layers[0]!.scale);
+      this.flashSprite.alpha = this.flashAlpha;
+    }
+    this.prevResolvedClip = this.resolvedClip;
+    this.prevFrameN = n;
 
     const effectiveTint = this.bossDef && statusTint === 0 ? this.bossDef.auraTint : statusTint;
     const pk = `${team}:${armour}:${level}:${stone}:${effectiveTint}:${isHeroUnit}:${weaponType}:${armourItemTint}`;

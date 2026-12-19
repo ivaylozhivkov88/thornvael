@@ -30492,6 +30492,12 @@
       "source": "Playwright screenshot from live pass (SPR2) on fresh vite build, 2026-12-19",
       "note": "SPR2: hero mid-attack vs Briar Hounds — attack squash/stretch frame, feet grounded, no distortion"
     },
+    {
+      "path": "docs/screenshots/spr3-strike2.png",
+      "license": "own",
+      "source": "Playwright screenshot from live melee pass (SPR3) on fresh vite build, 2026-12-19",
+      "note": "SPR3: melee strikes on Briar Hounds with additive hit-flash active in UnitSprite; damage numbers/swing arcs render clean, 0 page errors"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
