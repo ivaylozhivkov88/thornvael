@@ -30624,6 +30624,18 @@
       "source": "Playwright screenshot from live VFX2 pilot proof on fresh vite build, 2026-12-19",
       "note": "VFX2: second charge orb (re-armed) same phase — rim cells and dark core read clearly at game zoom"
     },
+    {
+      "path": "docs/screenshots/vfx3-burst1.png",
+      "license": "own",
+      "source": "Playwright screenshot from live VFX3 pilot proof on fresh vite build, 2026-12-19",
+      "note": "VFX3: ground blast early frame — low ring expanding from contact point, dark dust puffs with ground visible through gaps"
+    },
+    {
+      "path": "docs/screenshots/vfx3-burst4.png",
+      "license": "own",
+      "source": "Playwright screenshot from live VFX3 pilot proof on fresh vite build, 2026-12-19",
+      "note": "VFX3: ground blast late frame — puffs eroded by noise threshold, ring calm, ground readable throughout"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",

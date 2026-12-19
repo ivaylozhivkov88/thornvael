@@ -2,6 +2,7 @@ import { Container, DisplacementFilter, type Filter, Graphics, Particle, Particl
 import type { AdvancedBloomFilter, GodrayFilter, MotionBlurFilter, ShockwaveFilter } from 'pixi-filters';
 import { ErosionFilter } from './erosion-filter';
 import { CHARGE_ORB_SPELLS, ChargeOrbRuntime } from './fx/charge-orb-vfx';
+import { GroundBlastRuntime } from './fx/ground-blast-vfx';
 import { SHADOW_BOLT_SPELLS, ShadowBoltRuntime } from './fx/thornvael-vfx';
 import type { Sim } from './sim/sim';
 import { St, } from './sim/spelldata';
@@ -294,6 +295,10 @@ export class VfxSystem {
   private readonly orbMassGfx = new Graphics();
   private readonly orbAddGfx = new Graphics();
   readonly chargeOrbVfx = new ChargeOrbRuntime();
+  // VFX3: ground blast role-separated draw targets (same pattern as VFX1/VFX2).
+  private readonly blastGroundGfx = new Graphics();
+  private readonly blastAddGfx = new Graphics();
+  readonly groundBlastVfx = new GroundBlastRuntime();
   private groundParticles: ParticleContainer | null = null;
   private airParticles: ParticleContainer | null = null;
 
@@ -366,14 +371,17 @@ export class VfxSystem {
   constructor() {
     this.boltAddGfx.blendMode = 'add';
     this.orbAddGfx.blendMode = 'add';
+    this.blastAddGfx.blendMode = 'add';
     this.groundLayer.addChild(this.groundGfx);
     this.groundLayer.addChild(this.boltGroundGfx);
     this.groundLayer.addChild(this.orbGroundGfx);
+    this.groundLayer.addChild(this.blastGroundGfx);
     this.airLayer.addChild(this.airGfx);
     this.airLayer.addChild(this.boltMassGfx);
     this.airLayer.addChild(this.boltAddGfx);
     this.airLayer.addChild(this.orbMassGfx);
     this.airLayer.addChild(this.orbAddGfx);
+    this.airLayer.addChild(this.blastAddGfx);
     this.initPools();
     this.initShockwavePool();
     this.applyBloomForQuality();
@@ -757,6 +765,7 @@ export class VfxSystem {
     this.shockwaveTuning = shockwaveTuningForQuality(this.quality);
     this.shadowBoltVfx.setQuality(this.quality);
     this.chargeOrbVfx.setQuality(this.quality);
+    this.groundBlastVfx.setQuality(this.quality);
     if (!this.shockwaveTuning.enabled) {
       for (const s of this.shockwaves) s.active = false;
       this.displacement.active = false;
@@ -985,6 +994,8 @@ export class VfxSystem {
             }
           }
           this.triggerFireballImpact(gx, gy);
+          // VFX3: ground blast dust ring under the fireball impact.
+          this.triggerGroundBlast(gx, gy);
         } else if (sid === 5 || sid === 6) {
           // Frost Nova / Ice Storm
           let gx = cx, gy = cy, radTiles = 3.5;
@@ -1043,6 +1054,8 @@ export class VfxSystem {
         const rad = e.v ? e.v / 10 : 2.5;
         if (e.el === 1) { // Elem.Fire
           this.triggerFireNova(gx, gy, rad);
+          // VFX3: ground blast at the fire area contact point.
+          this.triggerGroundBlast(gx, gy);
         } else if (e.el === 2) { // Elem.Water
           this.triggerFrostNova(gx, gy, rad);
         } else if (e.el === 4) { // Elem.Earth: ground strike
@@ -1678,6 +1691,8 @@ export class VfxSystem {
     this.orbGroundGfx.clear();
     this.orbMassGfx.clear();
     this.orbAddGfx.clear();
+    this.blastGroundGfx.clear();
+    this.blastAddGfx.clear();
 
     // Detect projectile arrival transitions
     this.detectProjectileArrivals(sim);
@@ -1751,6 +1766,7 @@ export class VfxSystem {
     // 12b. VFX1: pooled shadow bolt / energy wave (data-driven layers, seeded)
     this.updateShadowBolts(dtMs);
     this.updateChargeOrbs(dtMs);
+    this.updateGroundBlasts(dtMs);
 
     // 13. Screen-space Flash on overlay
     this.drawScreenFlash(overlayGfx, viewW, viewH);
@@ -2789,12 +2805,47 @@ export class VfxSystem {
   setReducedFlash(on: boolean): void {
     this.shadowBoltVfx.setReducedFlash(on);
     this.chargeOrbVfx.setReducedFlash(on);
+    this.groundBlastVfx.setReducedFlash(on);
   }
 
   /** Reduced-effects fallback (prefers-reduced-motion): quieter ground, fewer fragments, no flash. */
   setReducedMotion(on: boolean): void {
     this.shadowBoltVfx.setReducedMotion(on);
     this.chargeOrbVfx.setReducedMotion(on);
+    this.groundBlastVfx.setReducedMotion(on);
+  }
+
+  /** VFX3: ground blast at a contact point (world px). */
+  triggerGroundBlast(gx: number, gy: number, seed?: number): boolean {
+    return this.groundBlastVfx.trigger(gx, gy, seed);
+  }
+
+  /** VFX3: update + draw pooled ground blast ops into the role-separated graphics. */
+  private updateGroundBlasts(dtMs: number): void {
+    this.groundBlastVfx.update(dtMs);
+    const rt = this.groundBlastVfx;
+    for (let i = 0; i < rt.opCount; i++) {
+      const op = rt.ops[i];
+      if (!op) continue;
+      const g = op.group === 'ground' ? this.blastGroundGfx : this.blastAddGfx;
+      switch (op.kind) {
+        case 'fillCircle':
+          g.circle(op.x, op.y, op.r).fill({ color: op.color, alpha: op.alpha });
+          break;
+        case 'strokeCircle':
+          g.circle(op.x, op.y, op.r).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+        case 'fillEllipse':
+          g.ellipse(op.x, op.y, op.rx, op.ry).fill({ color: op.color, alpha: op.alpha });
+          break;
+        case 'strokeEllipse':
+          g.ellipse(op.x, op.y, op.rx, op.ry).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+        case 'line':
+          g.moveTo(op.x0, op.y0).lineTo(op.x1, op.y1).stroke({ color: op.color, width: op.width, alpha: op.alpha });
+          break;
+      }
+    }
   }
 
   /** VFX2: charge orb gathers at the caster's hand from a tile center (world px). */
@@ -2879,6 +2930,9 @@ export class VfxSystem {
     this.orbGroundGfx.destroy();
     this.orbMassGfx.destroy();
     this.orbAddGfx.destroy();
+    this.groundBlastVfx.clear();
+    this.blastGroundGfx.destroy();
+    this.blastAddGfx.destroy();
     this.bloom?.destroy();
     this.bloom = null;
     this.godrayFilter?.destroy();
