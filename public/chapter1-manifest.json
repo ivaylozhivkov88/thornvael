@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 462375912,
+ "total": 464219856,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -22844,6 +22844,86 @@
    "size": 47187
   },
   {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/f/bow-bone-necro.png",
+   "size": 5045
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/f/bow-composite-recurved.png",
+   "size": 5301
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/f/bow-elven-ranger.png",
+   "size": 5099
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/f/bow-long-yew.png",
+   "size": 4529
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/f/bow-short-hunting.png",
+   "size": 5241
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/f/bow-steel-war.png",
+   "size": 5597
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/m/bow-bone-necro.png",
+   "size": 5281
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/m/bow-composite-recurved.png",
+   "size": 4992
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/m/bow-elven-ranger.png",
+   "size": 4297
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/m/bow-long-yew.png",
+   "size": 4099
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/m/bow-short-hunting.png",
+   "size": 4988
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-bows-anchored/icons/m/bow-steel-war.png",
+   "size": 5189
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/f/crossbow-dark-rune.png",
+   "size": 6975
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/f/crossbow-heavy-arbalest.png",
+   "size": 7593
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/f/crossbow-light-wood.png",
+   "size": 7053
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/f/crossbow-repeater.png",
+   "size": 7583
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/m/crossbow-dark-rune.png",
+   "size": 8013
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/m/crossbow-heavy-arbalest.png",
+   "size": 8645
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/m/crossbow-light-wood.png",
+   "size": 8662
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-crossbows-anchored/icons/m/crossbow-repeater.png",
+   "size": 9633
+  },
+  {
    "path": "townart/doll-probe-limbs/batch-robes-anchored/f/robe-air-archmage.png",
    "size": 232683
   },
@@ -22970,6 +23050,70 @@
   {
    "path": "townart/doll-probe-limbs/batch-robes-anchored/m/robe-water-mage.png",
    "size": 218330
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-bone-necro.png",
+   "size": 109420
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-buckler-iron.png",
+   "size": 64029
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-heater-knight.png",
+   "size": 110345
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-kite-guard.png",
+   "size": 107909
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-round-bronze.png",
+   "size": 95809
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-round-wood.png",
+   "size": 74706
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-spiked-barbarian.png",
+   "size": 96116
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/f/shield-tower-pavise.png",
+   "size": 139205
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-bone-necro.png",
+   "size": 111152
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-buckler-iron.png",
+   "size": 102829
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-heater-knight.png",
+   "size": 106613
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-kite-guard.png",
+   "size": 120327
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-round-bronze.png",
+   "size": 121230
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-round-wood.png",
+   "size": 111849
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-spiked-barbarian.png",
+   "size": 97937
+  },
+  {
+   "path": "townart/doll-probe-limbs/batch-shields-anchored/icons/m/shield-tower-pavise.png",
+   "size": 150653
   },
   {
    "path": "townart/doll-probe-limbs/batch-spears-anchored/f/spear-banner.png",

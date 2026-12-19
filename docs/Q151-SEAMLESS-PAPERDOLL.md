@@ -181,3 +181,18 @@ Guard тест: **9 теста, 0 fails** (`tests/q151-seamless-paperdoll.test.t
 1. **P0 (арт + mapping)**: anchored melee оръжия (sword/axe/mace/dagger) за `{m,f}`; после `lookFor` да ги ползва и да се намали `LEGACY_HANGING_KEYS` / `LEGACY_HANGING_ITEM_COUNT` в `tests/q151-seamless-paperdoll.test.ts` (42 → 0). Дотогава guard-ът пази срещу нови legacy mapping-и.
 2. **P2**: anchored helm/offhand слоеве; boot подметка на ground 765; опция оръжията да не се tint-ват от класовия `layerFilter`; чистене на неизползваните legacy ключове (8 boots, 8 shields, 37 weapons, 10 armors, 64 gloves).
 3. **Хигиена**: унифициране на `handL/handR` именуването (viewer vs character) и обновяване на `tools/check-doll-fit.mjs` за full-canvas Dual-Z слоеве (иначе `npm run check:doll` продължава да дава хиляди false positives).
+
+## 8. 19.12.2026 — пълен преглед на одобрените предмети и комбинации в `doll-test`
+
+- **Обхват:** 8 щита × 14 брони (6 ръчно намествани `armor--*` + 8 роби) × 10 каски × 8 ботуши × 60 ръка+оръжия × 2 тела (мъж/жена) = **537 600 комбинации**. Всички са валидирани програмно в `tests/q151-doll-test-approved.test.ts`; на живо (Playwright, vite 5174) са снимани 200 соло + 512 композита (14×8 щита×брони×2 + 60 оръжия×2 в тоалет + 168 fan), **0 счупени/празни слоя, 0 console/404 грешки**.
+- **Премахнати legacy/fallback неща от `public/doll-test.html`:** старият `weapon` списък (49), `gloves-l/r` (16), legacy `handweapon` извън одобрения списък (9 м / 8 ж), `offhand` (0), `anchored` toggle, маскиран базов модел + `occluder`, `weaponFront` z-toggle. Тялото вече е точно 100 ключа на пол (8+14+10+8+60) — без стари предмети.
+- **Mapping/anchors/cutouts поправки:**
+  - Всички anchored слоеве сочат към одобрения `public/townart/doll-anchored/{m,f}/**` вместо старите probe-limbs копия (10 остарели щита, `bow-bone-necro`, `crossbow-dark-rune` и ерейзерите бяха различни от одобрения арт).
+  - 17 оръжия с арт само за един пол (10 женски на мъж, 7 мъжки на жена) са mapping-нати с anchor трансформация на ръката (`mappedFrom`) — вече всички 60 работят и на двете тела; 0 празни ръце (преди 17).
+  - Scholar Hat (`helm--witchhat-rope`) синхронизиран с Q151 поправката (`x 40.55 y 0 w 19.2 h 12.2 rot -2.5`) — вече не излиза над канава.
+  - 4-те жезъла използват Q82 мащаба (м 79%, ж 66%); копия/жезли/копия-оръжия са full-canvas като в играта.
+  - Щит/лък → базов `_left_arm_cutout.png`, арбалет → `_right_arm_cutout.png`, арбалет+щит → `_both_arm_cutout.png`; при щит броните/робите ползват `*--cutout.png` (224/224 комбинации); 0 eraser слоеве.
+  - Детерминиран z-order (boots 30 < weapon_arm 40/65 с щит < armor 50 < shield 60 < helm 70 < weapon 80) — независим от реда на екипиране; лък+щит вече е разрешена комбинация (arm над щита, като Q29).
+- **Guard/проверки:** нов `tests/q151-doll-test-approved.test.ts` (4 теста, ~5 s, вкл. пълната 537 600 комбинаторика и 227 layer файла); 9 свързани файла / 80 теста passed; `npx tsc --noEmit` 0; `npm run build` OK; `node tools/check-repo.mjs` passed.
+- **Арт/доказателства:** 36 нови grid икони за щитове/лъкове/арбалети (`public/townart/doll-probe-limbs/batch-{shields,bows,crossbows}-anchored/icons/{m,f}/**`) с provenance в `assets.json`; 12 живи скрийншота `docs/screenshots/q151-dolltest-*.png` (страница, 4 ключови тоалета, 6 contact sheet-а за всички групи).
+- **`check:doll`:** 1366/2064 pass, 698 failing — всички са pre-existing legacy pct-box записи/false positives (0 в новия anchored pipeline; преди 698/отчет 682), не са нови грешки.
