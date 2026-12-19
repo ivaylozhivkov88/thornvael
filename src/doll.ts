@@ -5,7 +5,7 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string }
+export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string; bowCutFile?: string }
 export interface DollSet { gripHand: 'left' | 'right'; base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -338,6 +338,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   let cutDir: string | undefined;
   let cutLeft = false;
   let cutRight = false;
+  let hasFittedBow = false;
   const hasOffhand = keys.some((e) => {
     const slot = dollSlotOf(typeof e === 'string' ? e : e.key);
     return slot === 'shield' || slot === 'offhand-mage';
@@ -350,6 +351,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     cutDir = l.dir;
     if (l.eraserFile.includes('_left_arm')) cutLeft = true;
     if (l.eraserFile.includes('_right_arm')) cutRight = true;
+    if (l.armFile?.startsWith('bow-') && l.armFile.endsWith('--fit--arm.png')) hasFittedBow = true;
   }
   // Q82: when a shield removes the hanging arm from the base, the armour/robe painting of that
   // same sleeve must go too — otherwise a floating gauntlet/sleeve pokes out around the shield
@@ -369,11 +371,11 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
       const armOrder = hasOffhand ? LAYER_ORDER.shield! + 1 : LAYER_ORDER.weapon_arm!;
       expanded.push({ key: k, layer: l, file: l.armFile, order: armOrder, slot, tier, filter, paintedArm: true });
     }
-    const mainFile = useArmorCut && l.cutFile ? l.cutFile : l.file;
+    const mainFile = hasFittedBow && !hasOffhand && l.bowCutFile ? l.bowCutFile : useArmorCut && l.cutFile ? l.cutFile : l.file;
     expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter, paintedArm: Boolean(l.armFile) });
   }
   if ((cutLeft || cutRight) && cutDir) {
-    const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? '_left_arm_cutout.png' : '_right_arm_cutout.png';
+    const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? (hasFittedBow ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : '_right_arm_cutout.png';
     img.src = `${base}townart/${cutDir}/${cut}`;
   }
   expanded.sort((a, b) => a.order - b.order);

@@ -13,7 +13,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${url}?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,${sex},medium&playtest=1`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${url}?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=archer,${sex},medium&playtest=1`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__game?.sim?.hero, { timeout: 240000 });
     await page.locator('#tv-loading-screen').waitFor({ state: 'hidden', timeout: 240000 });
     for (let i = 0; i < 40; i++) {
@@ -26,16 +26,27 @@ try {
     const cases = [[112, 'Ash Shortbow'], [113, 'Recurve Bow'], [114, 'Composite War Bow'], [116, 'Windpiercer Greatbow']];
     const longbow = await page.evaluate(() => {
       const sim = window.__game.sim;
-      sim.step([{ type: 'reward', gold: 0, xp: 0, items: ['fen-reed-longbow'] }]);
-      return sim.hero.inv.find(entry => sim.getItemDef(entry.item)?.name === 'Fen-Reed Longbow')?.item;
+      sim.step([{ type: 'reward', gold: 0, xp: 0, items: ['uniq-mirage-hunters-bow'] }]);
+      return sim.hero.inv.find(entry => sim.getItemDef(entry.item)?.name === 'Salt-Mirage Longbow')?.item;
     });
-    if (longbow !== undefined) cases.push([longbow, 'Fen-Reed Longbow']);
+    if (longbow === undefined) throw Error('Missing existing Salt-Mirage Longbow reward');
+    cases.push([longbow, 'Salt-Mirage Longbow']);
     for (const [id, name] of cases) {
-      await page.evaluate(id => {
+      const rule = await page.evaluate(id => {
         const sim = window.__game.sim;
-        sim.hero.eq[0] = id;
-        sim.hero.eq[1] = -1;
+        const h = sim.hero;
+        h.attr = h.attr.map(() => 100);
+        h.eq[0] = -1;
+        h.eq[1] = 10;
+        h.inv = [{ item: id, n: 1 }];
+        sim.now({ type: 'hero', op: 'equip', item: id });
+        const bowEquipped = h.eq[0] === id && h.eq[1] === -1 && h.inv.some(x => x.item === 10);
+        sim.now({ type: 'hero', op: 'equip', item: 10 });
+        const shieldEquipped = h.eq[1] === 10 && h.eq[0] === -1 && h.inv.some(x => x.item === id);
+        sim.now({ type: 'hero', op: 'equip', item: id });
+        return { bowEquipped, shieldEquipped, final: [...h.eq] };
       }, id);
+      if (!rule.bowEquipped || !rule.shieldEquipped) throw Error(`${name} normal equip conflict failed: ${JSON.stringify(rule)}`);
       await page.locator('#btn-inv').click({ timeout: 5000 });
       const stack = page.locator('.doll-stack:visible').first();
       await stack.locator('img[src*="--front.png"]').waitFor();

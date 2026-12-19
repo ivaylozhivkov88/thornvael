@@ -209,7 +209,7 @@ describe('Q29 Dual-Z doll fit guard', () => {
   it('bow/crossbow front layers carry no bright orange colorkey fringe (m greatbow + f bow regression)', () => {
     const bad: string[] = [];
     for (const sex of ['m', 'f']) {
-      for (const f of ['bow-steel-war--front.png', 'bow-short-hunting--front.png', 'bow-bone-necro--front.png', 'crossbow-heavy-arbalest--front.png', 'crossbow-dark-rune--front.png']) {
+      for (const f of ['bow-steel-war--front.png', 'bow-short-hunting--fit--front.png', 'bow-bone-necro--front.png', 'crossbow-heavy-arbalest--front.png', 'crossbow-dark-rune--front.png']) {
         const { data, w, h } = decodePng(`doll-anchored/${sex}/${f}`);
         let bright = 0;
         for (let i = 0; i < w * h; i++) {
@@ -236,8 +236,8 @@ describe('Q29 Dual-Z doll fit guard', () => {
       buildDoll(set, ['weapon:Ash Shortbow', 'shield-kite', 'armor:Mystic Velvet Mantle'], '/');
       const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
       const shieldAt = order.findIndex((s) => s.includes('shield-kite-guard.png'));
-      const armAt = order.findIndex((s) => s.includes('bow-short-hunting--arm.png'));
-      const frontAt = order.findIndex((s) => s.includes('bow-short-hunting--front.png'));
+      const armAt = order.findIndex((s) => s.includes('bow-short-hunting--fit--arm.png'));
+      const frontAt = order.findIndex((s) => s.includes('bow-short-hunting--fit--front.png'));
       expect(shieldAt).toBeGreaterThanOrEqual(0);
       expect(armAt).toBeGreaterThan(shieldAt);
       expect(frontAt).toBeGreaterThan(armAt);
@@ -246,7 +246,7 @@ describe('Q29 Dual-Z doll fit guard', () => {
       buildDoll(set, ['weapon:Ash Shortbow', 'armor:Mystic Velvet Mantle'], '/');
       const order2 = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
       const armorAt = order2.findIndex((s) => s.includes('robe-air-archmage.png'));
-      const armAt2 = order2.findIndex((s) => s.includes('bow-short-hunting--arm.png'));
+      const armAt2 = order2.findIndex((s) => s.includes('bow-short-hunting--fit--arm.png'));
       expect(armorAt).toBeGreaterThan(armAt2);
     } finally {
       (globalThis as unknown as { document: unknown }).document = prevDoc;
@@ -266,12 +266,12 @@ describe('Q29 Dual-Z doll fit guard', () => {
       const set = dollSet(0, true)!;
       buildDoll(set, ['weapon:Ash Shortbow', 'armor:Mystic Velvet Mantle', 'boots:boots-plate-gold'], '/');
       const base = made.find((el) => el.className === '' && el.src.includes('/townart/'))!;
-      expect(base.src).toContain('doll-anchored/f/_left_arm_cutout.png');
+      expect(base.src).toContain('doll-anchored/f/_left_arm_bow_fit_cutout.png');
       expect(made.some((el) => el.src.includes('_arm_eraser.png'))).toBe(false);
       const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
-      const armAt = order.findIndex((s) => s.includes('bow-short-hunting--arm.png'));
+      const armAt = order.findIndex((s) => s.includes('bow-short-hunting--fit--arm.png'));
       const armorAt = order.findIndex((s) => s.includes('robe-air-archmage'));
-      const frontAt = order.findIndex((s) => s.includes('bow-short-hunting--front.png'));
+      const frontAt = order.findIndex((s) => s.includes('bow-short-hunting--fit--front.png'));
       expect(armAt).toBeGreaterThanOrEqual(0);
       expect(armorAt).toBeGreaterThan(armAt);
       expect(frontAt).toBeGreaterThan(armorAt);

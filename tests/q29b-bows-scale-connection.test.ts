@@ -265,7 +265,9 @@ describe('Q29b bow/crossbow scale, connection and full-configuration guard', () 
         checked.add(id);
         const arm = png(id);
         const front = png(`${l.dir}/${l.file}`);
-        const cut = cuts[kind];
+        const cut = l.armFile?.endsWith('--fit--arm.png') && kind === 'bow'
+          ? png(`doll-anchored/${sex}/_left_arm_bow_fit_cutout.png`)
+          : cuts[kind];
         // top row of the removed hanging base arm on this side
         let cutRow = -1;
         for (let y = 240; y < 400 && cutRow < 0; y++) {
@@ -320,7 +322,8 @@ describe('Q29b bow/crossbow scale, connection and full-configuration guard', () 
           }
           const base = made.find((el) => el.className === '' && el.src.includes('/townart/'))!;
           // bow + shield both erase the left arm; crossbow (right) + shield (left) erase both
-          const cutName = kind === 'bow' ? '_left_arm_cutout.png' : '_both_arm_cutout.png';
+          const fitted = set.layers[key]?.armFile?.endsWith('--fit--arm.png');
+          const cutName = kind === 'bow' ? (fitted ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : '_both_arm_cutout.png';
           if (!base.src.endsWith(cutName)) bad.push(`${body} ${key} base=${base.src}`);
           made.length = 0;
           buildDoll(set, [key, 'armor:Plate Armor'], '/');
