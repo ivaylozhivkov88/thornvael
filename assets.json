@@ -30474,6 +30474,12 @@
       "source": "Playwright screenshot (PX5 live check via __game.vfx() debug hook, PX2 precedent) on fresh vite build, 2026-12-19",
       "note": "PX5: meteor impact embers with MotionBlur streaks + godrays (High quality, 0 page errors)"
     },
+    {
+      "path": "docs/screenshots/spr1-shadow-zoom.png",
+      "license": "own",
+      "source": "Playwright screenshot from live pass (SPR1) on fresh vite build, zoomed camera, 2026-12-19",
+      "note": "SPR1: soft radial-gradient contact shadows under hero and companion (no hard ellipse rim), sized per unit"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
