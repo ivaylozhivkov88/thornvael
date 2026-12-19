@@ -118,14 +118,20 @@ describe('Hero Gear Visual Fidelity & Dynamic Armor / Weapon Overhaul', () => {
     const atlas = heroAtlasFixture();
     const standard = new UnitSprite(atlas, undefined, 1.0);
     standard.update(0, false, 0, 0, 0, 1, false);
-    expect(standard.width).toBeCloseTo(64);
-    expect(standard.height).toBeCloseTo(64);
+    // SPR2 breathing modulates scale by up to ±1.5% (height) / ±0.6% (width);
+    // the heroic-scale contract is the ratio, within that band.
+    expect(standard.width).toBeGreaterThan(64 * 0.98);
+    expect(standard.width).toBeLessThan(64 * 1.02);
+    expect(standard.height).toBeGreaterThan(64 * 0.98);
+    expect(standard.height).toBeLessThan(64 * 1.02);
 
     const heroic = new UnitSprite(atlas, undefined, 1.35);
     heroic.update(0, false, 0, 0, 0, 1, false);
     expect(heroic.heroicScale).toBe(1.35);
-    expect(heroic.width).toBeCloseTo(64 * 1.35);
-    expect(heroic.height).toBeCloseTo(64 * 1.35);
+    expect(heroic.width).toBeGreaterThan(64 * 1.35 * 0.98);
+    expect(heroic.width).toBeLessThan(64 * 1.35 * 1.02);
+    expect(heroic.height).toBeGreaterThan(64 * 1.35 * 0.98);
+    expect(heroic.height).toBeLessThan(64 * 1.35 * 1.02);
 
     // Subject of ~28px scaled by (64 / 48) * 1.35 = ~50.4px (heroic 44-54px range)
     const effectiveHeight = 28 * (64 / 48) * 1.35;
