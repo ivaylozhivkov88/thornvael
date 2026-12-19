@@ -1,0 +1,62 @@
+{
+  "scenario": "act1-thornwick-outskirts-arrival",
+  "seed": 20261219,
+  "scenarioTicks": 2400,
+  "hero": {
+    "x": 188.43,
+    "y": 74.97,
+    "hp": 23,
+    "maxHp": 120,
+    "level": 2,
+    "xp": 210,
+    "gold": 363,
+    "packStacks": 2
+  },
+  "zone": "m01-outskirts",
+  "zonesVisited": [
+    "town",
+    "m01-outskirts"
+  ],
+  "heroTilesMoved": 184.14,
+  "maxFrozenTicks": 0,
+  "maxPathStuck": 0,
+  "kills": 4,
+  "aliveFoes": 7,
+  "checkpoints": [
+    {
+      "tick": 1,
+      "x": 14.63,
+      "y": 14.51,
+      "zone": "town"
+    },
+    {
+      "tick": 401,
+      "x": 50.09,
+      "y": 20.09,
+      "zone": "town"
+    },
+    {
+      "tick": 801,
+      "x": 80.09,
+      "y": 20.09,
+      "zone": "m01-outskirts"
+    },
+    {
+      "tick": 2400,
+      "x": 188.43,
+      "y": 74.97,
+      "zone": "m01-outskirts"
+    }
+  ],
+  "simHash": 3551819045,
+  "invariants": {
+    "heroAlive": true,
+    "finiteState": true,
+    "heroMoved": true,
+    "notFrozen": true,
+    "enteredOutskirts": true,
+    "combatHappened": true,
+    "noPathStuck": true,
+    "tickAdvanced": true
+  }
+}

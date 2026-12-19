@@ -1,0 +1,15 @@
+{
+  "scenario": "live-thornwick-arrival",
+  "seed": 20261219,
+  "checks": {
+    "loaded": true,
+    "tickAdvanced": true,
+    "notPaused": true,
+    "heroMoved": true,
+    "noPageErrors": true
+  },
+  "heroStart": [
+    14.5,
+    14.5
+  ]
+}
