@@ -2,6 +2,21 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-19 06:35 Sofia
+
+- **Час/бюджет:** 06:35 Sofia, 19.12.2026 (евтин прозорец 06:00–08:00). Pill (06:24): период **64.60%** (5 749 563 691 / 8.9B), ден **202 296 288** (75.77% от дневния cap 267M ≈ **2.27%** от периода), седмица **152.79%**. Работено в чист worktree `C:\Users\SD\AppData\Local\Temp\opencode\bwire-wt` от `origin/main` (`99ea3613`, rebased върху `8ab4bfa4`).
+- **Задача: B Kokoro wiring — довършване.** Проверих `origin/main`: CB8 (`39996c31`) вече е сложил 1183/1183 B клипа в runtime индекса (`VOICE_CLIP_IDS`, `TEXT_VOICE_INDEX`) и е вързал radio toast, quest talk, boss phase/death/taunt и town bark + reaction fallback; A 493/493 и B 1183/1183 файла са на диска (>512 B). Затворих реалните останали дупки:
+  - **B.1 quest brief/summary (103):** 55 от 103 side-quest-а (side-quests-3/4) имат `summary` вместо `briefing`; `SteppedQuestAdapter` ги показваше като `steps[0].journal` и B.1 клипът им никога не се пускаше. Добавено `summary` в `SteppedQuestDef`, `talk()` и `takenQuests()` вече ползват `briefing ?? summary ?? steps[0].journal` → 103/103 B.1 клипа резолвват от реалния quest текст.
+  - **B.1→B.2/B.3 последователност:** `playDialogueVoice(clip, followUps)` вече пуска опашка (следващият клип тръгва при `ended`; ново/стоп я отменя). `showQuestTalk` пуска първо briefing/summary клипа, после accept/complete клипа (преди accept_line изместваше briefing изцяло).
+  - **B.5 tutorial (34):** Field Lessons в Help & Guide вече имат бутон „🔊 Play lesson voice“ (резолвва `tut_<step>_<hint_key>` от `content/tutorial.json`), 34/34 достижими в UI.
+  - **B.8 radio (444):** освен досегашните start/win/lose/half_cleared/low_hp/victory_flavour, вързани са и **boss_spawn** (при откриване на боса, преди taunt) и **boss_low** (първи път под 33% HP) — още 30 клипа. `mid`/`danger`/`reinforce` (138) остават индексирани/resolvable, без отделен runtime тригер (липсва събитие в симулацията; не измислях поведение).
+- **Guard тестове:** разширен `tests/cb8-kokoro-b-wiring.test.ts` — 9 теста: 1183 B id-та/файлове, A 493 непокътнати, всеки B ред резолвва до съществуващ клип (собствен или идентичен текст-близнак), 103/103 side-quest brief/summary + 78 accept + 78 complete през реалния `SteppedQuestAdapter.talk`/`takenQuests`, 34/34 tutorial, 444/444 radio, 140 boss-dialogue. `tests/audio-combat-crossfade.test.ts` +1 тест за опашката на гласа.
+- **Проверки:** `npx tsc --noEmit` 0; targeted vitest 67/67; пълен `npm run test` 375 файла/2752 passed + 1 skipped, 1 flaky timeout `tests/q151-seamless-paperdoll.test.ts` (минава 9/9 самостоятелно — натоварване, не е пипан); `npm run build` OK; `npm run check:repo` passed (8614 файла). Жив smoke (vite preview 4176 + Playwright, temp spec изтрит): Help → 34 бутона, клик → `tut_1_selection.m4a` **206**; нова кампания → Skip → `radio_m01_start.m4a` **206** и `boss_grok_tar_taunt_warrior.m4a` **206**; **0** console/page errors; скрийншоти в temp.
+- **Commit:** `c65c9cfa` `feat(voice): complete B Kokoro wiring (summary briefs, tutorial replay, boss spawn/low radio)` (8 файла, без пипане на `.m4a`/`assets.json`/manifest).
+- **CI/Deploy:** CI `50443066964` **success**, Deploy `50443066955` **success** на `c65c9cfa` (зелени на един и същ HEAD; Deploy e2e ~23 мин, но мина).
+- **Pill накрая (07:10 Sofia):** период **64.70%** (5 758 114 253 / 8.9B), ден **210 846 850** (78.97% от дневния cap 267M ≈ **2.37%** от периода), седмица **153.21%**; за задачата +~0.1% от периода (8.5M токена от 06:24 до 07:10).
+- **Остава/честно:** 56 legacy side-quest-а без `steps[]` не влизат в `SteppedQuestAdapter` (само индексирани/resolvable, както и преди); B.6/B.7 реакциите се пускат само при липса на authored greeting (приоритетът на greeting е запазен); `mid`/`danger`/`reinforce` radio редовете чакат реален runtime тригер; телефон не е тестван на живо.
+
 ## 2026-12-19 02:56 Sofia
 
 - **Час/бюджет:** 02:56 Sofia, 19.12.2026 (преди пик 03:00–06:00; след зеления Deploy спирам). Pill: период **63.64%** (5 664 146 723 / 8 900 000 000), ден **116 879 320** (43.78% от дневния cap 267M ≈ **1.31%** от периода), седмица **148.62%**.
