@@ -30600,6 +30600,18 @@
       "source": "Playwright screenshot from RDY4 orientation audit on fresh vite build, 2026-12-19",
       "note": "RDY4: walking west — explored-area view, hero nameplate readable, quest distance tag 142m"
     },
+    {
+      "path": "docs/screenshots/rdy5-before-cast.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY5 combat readability audit on fresh vite build, 2026-12-19",
+      "note": "RDY5: mage vs Briar Hounds — floating damage numbers readable over the pack"
+    },
+    {
+      "path": "docs/screenshots/rdy5-slot2-after.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY5 combat readability audit on fresh vite build, 2026-12-19",
+      "note": "RDY5: additive hit-flash silhouette frozen on one hound (bright red-white) distinct from the brown pack"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
