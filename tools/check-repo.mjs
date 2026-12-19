@@ -123,6 +123,21 @@ for (const f of files.filter((x) => x.startsWith('tools/') && /\.(mjs|js)$/.test
   }
 }
 
+// REPO-08 (GS3): the task-artifact rule must stay documented — every task
+// ends with a written artifact; a stopped task leaves a timestamped
+// continuation point in its queue row (docs/TASK-ARTIFACT.md).
+{
+  const docPath = 'docs/TASK-ARTIFACT.md';
+  if (!existsSync(docPath)) {
+    fail(`${docPath}: missing — the GS3 task-artifact rule is required`);
+  } else {
+    const doc = readFileSync(docPath, 'utf8');
+    for (const marker of ['точка за продължаване', 'IN PROGRESS', 'check-task-artifacts.mjs']) {
+      if (!doc.includes(marker)) fail(`${docPath}: missing required artifact marker "${marker}"`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error('Repo check FAILED:\n' + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);
