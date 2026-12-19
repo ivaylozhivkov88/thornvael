@@ -842,7 +842,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -850,7 +850,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -1081,7 +1081,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1089,7 +1089,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -1902,7 +1902,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1910,7 +1910,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -1993,7 +1993,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2001,12 +2001,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2014,12 +2014,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2027,12 +2027,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2040,12 +2040,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2053,7 +2053,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -2181,7 +2181,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2189,7 +2189,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -4111,7 +4111,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4119,7 +4119,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -4350,7 +4350,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4358,7 +4358,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -5171,7 +5171,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5179,7 +5179,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -5262,7 +5262,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5270,12 +5270,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5283,12 +5283,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5296,12 +5296,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5309,12 +5309,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5322,7 +5322,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -5450,7 +5450,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5458,7 +5458,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -7361,7 +7361,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -7369,7 +7369,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -7600,7 +7600,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -7608,7 +7608,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -8421,7 +8421,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8429,7 +8429,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -8512,7 +8512,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8520,12 +8520,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8533,12 +8533,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8546,12 +8546,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8559,12 +8559,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8572,7 +8572,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -8700,7 +8700,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8708,7 +8708,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -10630,7 +10630,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10638,7 +10638,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -10869,7 +10869,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10877,7 +10877,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -11690,7 +11690,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11698,7 +11698,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -11781,7 +11781,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11789,12 +11789,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11802,12 +11802,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11815,12 +11815,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11828,12 +11828,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11841,7 +11841,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -11969,7 +11969,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11977,7 +11977,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -13880,7 +13880,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13888,7 +13888,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -14119,7 +14119,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14127,7 +14127,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -14929,7 +14929,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14937,7 +14937,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -15020,7 +15020,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15028,12 +15028,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15041,12 +15041,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15054,12 +15054,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15067,12 +15067,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15080,7 +15080,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -15208,7 +15208,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15216,7 +15216,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -17138,7 +17138,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17146,7 +17146,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -17377,7 +17377,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17385,7 +17385,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -18187,7 +18187,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18195,7 +18195,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -18278,7 +18278,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18286,12 +18286,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18299,12 +18299,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18312,12 +18312,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18325,12 +18325,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18338,7 +18338,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -18466,7 +18466,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18474,7 +18474,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -20377,7 +20377,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20385,7 +20385,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -20616,7 +20616,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20624,7 +20624,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -21437,7 +21437,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21445,7 +21445,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -21528,7 +21528,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21536,12 +21536,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21549,12 +21549,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21562,12 +21562,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21575,12 +21575,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21588,7 +21588,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -21716,7 +21716,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/m",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21724,7 +21724,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {
@@ -23646,7 +23646,7 @@
   },
   "weapon:Harborwall Winch-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-harborwall-winch-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23654,7 +23654,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-harborwall-winch-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Healer Sera's Amputation Saw": {
@@ -23885,7 +23885,7 @@
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-toll-tower-prod--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23893,7 +23893,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-toll-tower-prod--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Tollkeeper's Receipt": {
@@ -24706,7 +24706,7 @@
   },
   "weapon:Heavy Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24714,7 +24714,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Windpiercer Greatbow": {
@@ -24797,7 +24797,7 @@
   },
   "weapon:Latched Poacher Prod": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24805,12 +24805,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Bridge-Watch Latchet": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-light-wood--front.png",
+   "file": "crossbow-light-wood--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24818,12 +24818,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-light-wood--arm.png",
+   "armFile": "crossbow-light-wood--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Salt-Bed Gastraphetes": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24831,12 +24831,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Cranequin Sea-Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24844,12 +24844,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Slag-Spring Repeater": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-repeater--front.png",
+   "file": "crossbow-repeater--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24857,7 +24857,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-repeater--arm.png",
+   "armFile": "crossbow-repeater--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Charred Birch Twig": {
@@ -24985,7 +24985,7 @@
   },
   "weapon:Customs-Tower Steel Arbalest": {
    "dir": "doll-anchored/f",
-   "file": "crossbow-heavy-arbalest--front.png",
+   "file": "crossbow-heavy-arbalest--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24993,7 +24993,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "crossbow-heavy-arbalest--arm.png",
+   "armFile": "crossbow-heavy-arbalest--fit--arm.png",
    "eraserFile": "_right_arm_eraser.png"
   },
   "weapon:Galvanic Assaying Staff": {

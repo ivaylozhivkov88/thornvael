@@ -736,7 +736,8 @@ export function getItemDef(id: number): ItemDef | undefined {
 
 /** Bows and crossbows need both hands: no shield can be worn while one is wielded. */
 export function isTwoHandedRanged(item: ItemDef | undefined): boolean {
-  return item !== undefined && item.slot === Slot.Weapon && /bow|arbalest|crossbow|windpiercer/i.test(item.name);
+  return item !== undefined && item.slot === Slot.Weapon &&
+    /bow|arbalest|crossbow|windpiercer|bracken wind-reader|fen-poacher's yew|gale-rigging composite|sedge-bank recurve|tax-collector's recurve|toll-tower prod|willow-creek string|latched poacher prod|bridge-watch latchet|salt-bed gastraphetes|slag-spring repeater/i.test(`${item.name} ${item.trueName ?? ''}`);
 }
 
 const LIST: ItemDef[] = [];
