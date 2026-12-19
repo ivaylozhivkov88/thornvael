@@ -424,3 +424,5 @@ Q10: Codex поема фаза 10 т.4 в 2026-12-19 00:12 Sofia.
 Q10 фаза 10 т.4: виж docs/Q10-SOAK.md. Следва т.5.
 
 Q10 фаза 10 т.5: 38/38 seeded fuzz теста за карти, битка, drop и куестове. Офлайн възстановени липсващи локални зависимости от кеша. Следва фаза 11.
+
+Q10 phase 11 readiness assessment: docs/Q10-READINESS.md. Final acceptance remains blocked pending live playthroughs, devices and CI/Deploy.
