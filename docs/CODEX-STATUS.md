@@ -465,3 +465,5 @@ Q10 phase 11 readiness assessment: docs/Q10-READINESS.md. Final acceptance remai
 - Проверка преди push: check:repo passed (8682); стекът е docs-only (3 файла), typecheck не е приложим (npm shim в свежия worktree не стартира — няма кодови файлове в стека, CI validate покрива пълния набор).
 - Push на `2f5de59d`: собствената CI/Deploy двойка е отменена от supersession (VFX1 пилот `96011b70` отгоре); нейният CI падна на 2 biome грешки в пилотните файлове на VFX1 — Ember фикс `ca6ad391` (махнат неизползван `maxConcurrent()`, махнат `export` на тест seed), CI `50478175915` success на `ca6ad391`. Финално зелено доказателство: Deploy `50478306071` success на наследника `d722c4c9` (съдържа целия №5 стек) + CI `50479672264` success на `bf9f8d3c`. `origin/codex/slice-10-2` остава изцяло съдържащ се в origin/main.
 Q10: Codex resumes Act I navigation and live playthrough.
+
+Q10: stopped at 78% five-hour usage. Main-story run 20.3 min, 33 kills, zero deaths, four objectives complete, Bluff open. See docs/Q10-ACT1-WARRIOR-PLAYTEST.md and .planning/q10-codex-main-story/run.json.
