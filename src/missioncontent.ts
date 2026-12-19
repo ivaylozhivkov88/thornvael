@@ -1,4 +1,5 @@
 import { heroEnding } from './herovoice';
+import { resolveDialogueVoiceClip } from './audio-catalog';
 /** Flavour text for campaign missions (Gemini packs 4a/4b, imported to public/data/content/missions.json). Optional: the game plays without it. */
 export interface Scene {
   speaker: string;
@@ -731,6 +732,8 @@ export interface HelpPage {
   id: string;
   title: string;
   body: string;
+  /** Kokoro field-lesson clip resolved from the same text (B.5 tutorial hints). */
+  voiceClip?: string;
 }
 let helpPages: HelpPage[] = [];
 let creditLines: { key: string; text: string }[] = [];
@@ -757,6 +760,7 @@ export async function loadHelpAndCredits(): Promise<void> {
           id: `tutorial-${s.step}`,
           title: `Field Lesson ${s.step}: ${s.title}`,
           body: s.text,
+          voiceClip: resolveDialogueVoiceClip('Tutorial', `${s.title}. ${s.text}`) ?? undefined,
         })),
       );
     }

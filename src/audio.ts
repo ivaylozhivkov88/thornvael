@@ -2052,9 +2052,13 @@ export function whenCoreAudioReady(timeoutMs = 8000): Promise<void> {
 let activeVoiceEl: HTMLAudioElement | null = null;
 let activeVoiceSource: MediaElementAudioSourceNode | null = null;
 let activeVoiceGain: GainNode | null = null;
+let dialogueVoiceQueue: string[] = [];
+let dialogueVoiceToken = 0;
 
-/** Stops any currently playing human dialogue voiceover stream cleanly. */
+/** Stops any currently playing human dialogue voiceover stream cleanly (and drops queued follow-ups). */
 export function stopDialogueVoice(): void {
+  dialogueVoiceToken++;
+  dialogueVoiceQueue = [];
   if (activeVoiceEl) {
     try {
       activeVoiceEl.pause();
@@ -2073,9 +2077,7 @@ export function stopDialogueVoice(): void {
   }
 }
 
-/** Streams a neural human voiceover line from `public/audio/voices/<clipId>.m4a` on the UI/dialogue bus. */
-export function playDialogueVoice(clipId: string): void {
-  stopDialogueVoice();
+function startDialogueVoice(clipId: string, token: number): void {
   if (!clipId || !sfxOn || !voiceActingPref || backgrounded || typeof Audio === 'undefined') return;
   if (canAutoUnlock()) unlock();
   try {
@@ -2083,12 +2085,26 @@ export function playDialogueVoice(clipId: string): void {
     const el = new Audio(url);
     el.preload = 'auto';
     activeVoiceEl = el;
-    const cleanup = (): void => {
-      if (activeVoiceEl === el) stopDialogueVoice();
+    const finish = (): void => {
+      if (token !== dialogueVoiceToken) return;
+      if (activeVoiceEl === el) {
+        activeVoiceEl = null;
+        if (activeVoiceSource) {
+          try { activeVoiceSource.disconnect(); } catch { /* ignore */ }
+          activeVoiceSource = null;
+        }
+        if (activeVoiceGain) {
+          try { activeVoiceGain.disconnect(); } catch { /* ignore */ }
+          activeVoiceGain = null;
+        }
+      }
+      const next = dialogueVoiceQueue.shift();
+      if (next) startDialogueVoice(next, token);
+      else stopDialogueVoice();
     };
     if (typeof el.addEventListener === 'function') {
-      el.addEventListener('error', cleanup, { once: true });
-      el.addEventListener('ended', cleanup, { once: true });
+      el.addEventListener('error', finish, { once: true });
+      el.addEventListener('ended', finish, { once: true });
     }
     if (ctx && ctx.state !== 'closed' && uiBus) {
       try {
@@ -2104,8 +2120,15 @@ export function playDialogueVoice(clipId: string): void {
     }
     void Promise.resolve(el.play()).catch(() => undefined);
   } catch {
-    stopDialogueVoice();
+    if (token === dialogueVoiceToken) stopDialogueVoice();
   }
+}
+
+/** Streams a neural human voiceover line from `public/audio/voices/<clipId>.m4a`; `followUps` play in order as each ends. */
+export function playDialogueVoice(clipId: string, followUps: readonly string[] = []): void {
+  stopDialogueVoice();
+  dialogueVoiceQueue = followUps.filter(Boolean);
+  startDialogueVoice(clipId, dialogueVoiceToken);
 }
 
 /** Plays a D4 dark-fantasy NPC bark cue and optionally ducks music during dialogue. */

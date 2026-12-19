@@ -2785,7 +2785,8 @@ let bossRuntimeUnit = -1,
   bossRuntimePhase = -1,
   bossRuntimeSearched = false,
   bossRuntimeDropped = false,
-  bossRuntimeTaunted = false;
+  bossRuntimeTaunted = false,
+  bossRuntimeLow = false;
 /** CB8: voice a mission-radio line through the TEXT_VOICE_INDEX resolver (B.8 clips). */
 function playRadioVoice(line: string | null): void {
   if (!line) return;
@@ -2809,6 +2810,7 @@ if (loadedMission && contentKey && !isTownNode) {
   bossRuntimeSearched = false;
   bossRuntimeDropped = false;
   bossRuntimeTaunted = false;
+  bossRuntimeLow = false;
   radioFoes0 = 0;
   radioHalf = false;
   radioLow = false;
@@ -3112,8 +3114,12 @@ function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
       : undefined;
   const shownText = extraLine ? `${talk.text}\n\n${extraLine}` : talk.text;
   openPanel(name, `${talk.title}\n\n${shownText}${paid}`);
-  const questClip = resolveDialogueVoiceClip(name, extraLine ?? talk.text);
-  if (questClip) playDialogueVoice(questClip);
+  // CB8/Kokoro: voice the briefing/summary first, then the giver's accept/complete line.
+  const clips = [
+    resolveDialogueVoiceClip(name, talk.text),
+    extraLine ? resolveDialogueVoiceClip(name, extraLine) : null,
+  ].filter((c, i, a): c is string => Boolean(c) && a.indexOf(c) === i);
+  if (clips.length) playDialogueVoice(clips[0], clips.slice(1));
   (talk.options ?? []).forEach((label, i) => {
     const btn = document.createElement("button");
     btn.className = "tv-btn";
@@ -4387,11 +4393,21 @@ function updateBossRuntime(): void {
                 activeChar?.cls ?? sim.hero?.cls ?? 0
               ] ?? "warrior"
             ];
-          if (taunt) {
-            toast(`"${taunt}"`);
-            const clip = resolveDialogueVoiceClip(boss.id, taunt);
-            if (clip) playDialogueVoice(clip);
-          }
+          const tauntClip = taunt ? resolveDialogueVoiceClip(boss.id, taunt) : null;
+          if (taunt) toast(`"${taunt}"`);
+          // CB8/Kokoro B.8: the mission's boss_spawn radio line precedes the taunt when authored.
+          const playTaunt = (): void => {
+            if (tauntClip) playDialogueVoice(tauntClip);
+          };
+          if (contentKey) {
+            void missionRadio(contentKey, "boss_spawn").then((l) => {
+              if (!l) return playTaunt();
+              toast(`Radio: ${l}`);
+              const spawnClip = resolveDialogueVoiceClip("Radio dispatch", l);
+              if (spawnClip) playDialogueVoice(spawnClip, tauntClip ? [tauntClip] : []);
+              else playTaunt();
+            });
+          } else playTaunt();
         }
         break;
       }
@@ -4416,7 +4432,18 @@ function updateBossRuntime(): void {
     return;
   }
   const maxHp = Math.max(1, sim.cb.hpMax[unit] ?? 1);
-  const phaseIdx = bossPhaseAtHp(boss.phases, (hp * 100) / maxHp);
+  const hpPct = (hp * 100) / maxHp;
+  // CB8/Kokoro B.8: one boss_low radio line the first time the boss drops into its last third.
+  if (!bossRuntimeLow && hpPct <= 33) {
+    bossRuntimeLow = true;
+    if (contentKey)
+      void missionRadio(contentKey, "boss_low").then((l) => {
+        if (!l) return;
+        toast(`Radio: ${l}`);
+        playRadioVoice(l);
+      });
+  }
+  const phaseIdx = bossPhaseAtHp(boss.phases, hpPct);
   if (phaseIdx <= bossRuntimePhase) return;
   const heroId = sim.hero?.id ?? 0;
   for (let p = Math.max(0, bossRuntimePhase + 1); p <= phaseIdx; p++) {

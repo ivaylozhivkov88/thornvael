@@ -126,6 +126,8 @@ export interface SteppedQuestDef {
   town?: string;
   unlocks_after?: string;
   briefing?: string;
+  /** side-quests-3/4 prose summary shown in place of `briefing` (CB8/Kokoro B.1 voice). */
+  summary?: string;
   /** Giver's spoken acceptance line (side-quests*.json; CB8 quest-talk voice/display). */
   accept_line?: string;
   /** Giver's spoken completion line (side-quests*.json; CB8 quest-talk voice/display). */

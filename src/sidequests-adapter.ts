@@ -218,7 +218,7 @@ export class SteppedQuestAdapter {
     if (accepted.advanced) this.onAdvance?.([accepted]);
     if (!this.isTaken(next)) return null;
     const def = this.state.defs[next];
-    return { ...this.outcome(next, def.briefing ?? def.steps[0].journal, [], null), offer: true };
+    return { ...this.outcome(next, def.briefing ?? def.summary ?? def.steps[0].journal, [], null), offer: true };
   }
 
   /** Answers a choice step; turns the quest in at once if the same NPC takes the result. */
@@ -278,7 +278,7 @@ export class SteppedQuestAdapter {
         return {
           id: q,
           title: def.title,
-          briefing: def.briefing ?? '',
+          briefing: def.briefing ?? def.summary ?? '',
           done: def.steps.filter((s, i) => i > 0 && prog.completedStepIds.includes(s.id)).map((s) => s.journal),
           task: this.task(q, npcName),
           completed: prog.completed,

@@ -112,7 +112,10 @@ class MediaMock {
   pause = vi.fn(() => {
     this.paused = true;
   });
-  addEventListener = vi.fn();
+  listeners: Record<string, (() => void)[]> = {};
+  addEventListener = vi.fn((type: string, cb: () => void) => {
+    (this.listeners[type] ??= []).push(cb);
+  });
   removeAttribute = vi.fn();
   load = vi.fn();
   constructor(public src: string) {
@@ -351,6 +354,35 @@ describe('Adaptive Audio & Dynamic Combat Transitions', () => {
     const voiceGain = ContextMock.all[0].gainNodes.slice(beforeCount).find((g) => g.connectedTo.includes(uiBus));
     expect(voiceGain).toBeDefined();
     expect(voiceGain?.gain.value).toBeCloseTo(1.6, 5);
+    audio.stopDialogueVoice();
+  });
+
+  it('plays queued dialogue clips in order (B.1 briefing then B.2 accept) only after the previous one ends', async () => {
+    audio.unlock();
+    await audio.whenLoaded();
+    await settle();
+
+    const before = MediaMock.all.length;
+    audio.playDialogueVoice('sq__sq59_two_pence_short__brief', ['sq__sq59_two_pence_short__accept']);
+    expect(MediaMock.all.slice(before).map((m) => m.src)).toEqual(['/audio/voices/sq__sq59_two_pence_short__brief.m4a']);
+
+    MediaMock.all[before].listeners.ended?.forEach((cb) => cb());
+    expect(MediaMock.all.slice(before).map((m) => m.src)).toEqual([
+      '/audio/voices/sq__sq59_two_pence_short__brief.m4a',
+      '/audio/voices/sq__sq59_two_pence_short__accept.m4a',
+    ]);
+
+    // A new line (or explicit stop) cancels any pending follow-up from the interrupted sequence.
+    const before2 = MediaMock.all.length;
+    audio.playDialogueVoice('sq__sq59_two_pence_short__brief', ['sq__sq59_two_pence_short__accept']);
+    audio.playDialogueVoice('radio_m01_start');
+    const last = MediaMock.all[MediaMock.all.length - 1];
+    expect(MediaMock.all.slice(before2).map((m) => m.src)).toEqual([
+      '/audio/voices/sq__sq59_two_pence_short__brief.m4a',
+      '/audio/voices/radio_m01_start.m4a',
+    ]);
+    last.listeners.ended?.forEach((cb) => cb());
+    expect(MediaMock.all.length).toBe(before2 + 2);
     audio.stopDialogueVoice();
   });
 });

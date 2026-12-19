@@ -1,4 +1,4 @@
-import { attachBlurMuteListeners, isMusicPlaying, resumeAudio, setCharSelectMusic, setMainMenuMusic, setMusic, suspendAudio, unlock } from './audio';
+import { attachBlurMuteListeners, isMusicPlaying, playDialogueVoice, resumeAudio, setCharSelectMusic, setMainMenuMusic, setMusic, suspendAudio, unlock } from './audio';
 import { actOf, actProgress, nodeOf, type CampaignNode } from './campaign';
 import { loadCampaign, readRecord, writeRecord } from './campaignstore';
 import {
@@ -956,7 +956,14 @@ Items, skills and levels carry over.`));
     col.append(el('h2', '', 'Help & Guide'));
     const list = el('div', 'sh-help');
     list.style.cssText = 'max-width: 620px; max-height: 58dvh; overflow-y: auto; text-align: left;';
-    for (const p of getHelpPages()) list.append(el('h3', '', p.title), el('p', 'note', p.body));
+    for (const p of getHelpPages()) {
+      list.append(el('h3', '', p.title), el('p', 'note', p.body));
+      // CB8/Kokoro B.5: field-lesson hints can be replayed with their generated voice clip.
+      if (p.voiceClip) {
+        const clip = p.voiceClip;
+        list.append(btn('🔊 Play lesson voice', () => playDialogueVoice(clip), 'sh-small'));
+      }
+    }
     if (!getHelpPages().length) list.append(el('p', 'note', 'No help pages loaded.'));
     const touchBtn = btn('📱 Touch & Mobile Controls', () => new MobileControlsHelp().open(), 'sh-small');
     const row = el('div', 'sh-row');
