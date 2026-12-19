@@ -472,3 +472,12 @@ Q10 roadmap playtest: claimed under Muse corrections 12:36 and 12:38 from origin
 2026-12-18 PROP1 — IN PROGRESS Codex: approved doll-test combinations, runtime integration and live verification (user direction).
 
 PROP1, 2026-12-19: fitted string geometry for 6 bows and 4 crossbows × both models, 32 real inventory/shop retest frames and 32 reproduced baseline frames, 38 tests passed, TypeScript clean. Continue individual legal equipment contexts and remaining approved catalog. See docs/PROP1-STATUS.md.
+
+
+## Периодична проверка от Ember — 2026-12-19 ~23:10 Sofia (Q10/PROP1 линия №6)
+
+- Нови некачени Codex комитове от локалната дивергентна линия (над вече качените №1–№5): `bc6a38e9` (q10-route-and-pause-recovery), `83cd7301` (q10-playtest-limit-handoff), `366cd2fd` (q10-roadmap-claim), `f7c9d2d7` (PROP1-bow-grip-and-shop-preview), `86511f3c` (PROP1-clean-bow-elbow-and-old-robe-hand), `97ac07a9` (PROP1-align-ranged-strings-and-crossbow-grips) → пикнути като `d105a62d`/`1dcf3050`/`859c9bba`/`291a97f7`/`a41594a0`/`085cbfe2` върху `origin/main` в отделен worktree `cb15-wt`. `7c942647` (q10-seeded-fuzz) и старият playtest доклад (`364b9562`) не са пиквани — вече съдържат се в origin (№5/№1).
+- Конфликти само в `docs/AGENT-QUEUE.md` (Q10 ред — взета Codex версията за редовете, променени от самия комит) и tail-а на този файл (обединение).
+- Ember добавки преди push: (1) provenance fix `2aecd9e7` — 64 нови PNG-а от PROP1 комитмите (doll-anchored fit слоеве + скрийншоти) без `assets.json` записи; първият push падна честно на check:repo и на `q29-doll-fit` гварда; (2) despill fix `b29030bb` — изчистени оранжеви colorkey fringe пиксели (146 m + 127 f) в двата `bow-short-hunting--fit--front.png`, точно флагнатите от теста пиксели, към осветено сиво.
+- Проверка: check:repo passed (8792); typecheck чист (два tsconfig, през node — npm shim в свежия worktree беше счупен); vitest playtest-brain + playtest-flow + q151-seamless-paperdoll 89/89 и q29-doll-fit 7/7 след despill; biome 2.6.8 по пипнатите файлове — само warnings.
+- Push на `b29030bb`: CI `50536832245` success + Deploy `50536832117` success на един HEAD. Main е зелен. `origin/codex/slice-10-2` остава изцяло съдържащ се в origin/main.
