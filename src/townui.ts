@@ -2,7 +2,7 @@ import { DEFS } from './sim/combat';
 import { findNpcReaction, loadNpcReactions, townBark, mercContent } from './missioncontent';
 import { mercPrice } from './sim/difficulty';
 import { INV_MAX, SKILL_MAX, SKILL_NAMES, WHY_TEXT, Why, blocker, heroKnowsSpell } from './sim/hero';
-import { getItemDef, Ik, itemClassAllowed, Slot } from './sim/items';
+import { getItemDef, Ik, isTwoHandedRanged, itemClassAllowed, Slot } from './sim/items';
 import { renderItemTooltipDom } from './heroui';
 import { isSetItem } from './sim/sets';
 import type { Sim } from './sim/sim';
@@ -541,8 +541,16 @@ export class TownUi {
     image.alt = S.hero.classNames[sim.hero!.cls];
     const h = sim.hero!;
     const trySlot = this.tryOn >= 0 ? (getItemDef(this.tryOn)?.slot ?? -1) : -1;
+    const eqEff = h.eq.slice();
+    if (trySlot >= 0) {
+      eqEff[trySlot] = this.tryOn;
+      // Match the actual equip rule when previewing incompatible weapon/offhand gear.
+      if (trySlot === Slot.Weapon && isTwoHandedRanged(getItemDef(this.tryOn))) eqEff[Slot.Shield] = -1;
+      if (trySlot === Slot.Shield && isTwoHandedRanged(getItemDef(h.eq[Slot.Weapon]))) eqEff[Slot.Weapon] = -1;
+    }
     const doll = el('div', 'doll-badges');
     for (const layer of equipmentLayers(h)) {
+      if (eqEff[layer.slot] < 0) continue;
       const swapped = layer.slot === trySlot;
       const badge = el('span', `doll-badge${swapped ? ' preview-override' : ''}`);
       badge.style.cursor = 'pointer';
@@ -574,12 +582,10 @@ export class TownUi {
     let art: HTMLElement = image;
     if (set) {
       art = wornDoll(set, (slot) => {
-        const item = slot === trySlot ? this.tryOn : h.eq[slot];
+        const item = eqEff[slot];
         return item >= 0 ? (getItemDef(item) ?? undefined) : undefined;
       }, import.meta.env.BASE_URL);
       // Q151 live equip effect: shop try-on / equip clicks animate the swapped layer in place.
-      const eqEff = h.eq.slice();
-      if (trySlot >= 0) eqEff[trySlot] = this.tryOn;
       const sigNow = eqEff.join(',');
       const prevDoll = this.dollSig;
       this.dollSig = { hero: h.id, sig: sigNow, eq: eqEff };

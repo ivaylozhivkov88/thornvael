@@ -328,7 +328,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   img.alt = '';
   if (set.baseFilter) img.style.filter = set.baseFilter;
   box.append(img);
-  type RenderEntry = { key: string; layer: DollLayer; file: string; order: number; slot?: number; tier: number; filter: string };
+  type RenderEntry = { key: string; layer: DollLayer; file: string; order: number; slot?: number; tier: number; filter: string; paintedArm?: boolean };
   const expanded: RenderEntry[] = [];
   // Dual-Z: an item holding the weapon in a bent arm stores the old hanging forearm of the base
   // body as an eraser silhouette. Instead of painting an opaque dark blob over the scene, the
@@ -367,23 +367,25 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
       // A bow/crossbow arm is painted under armour sleeves (z=15); when a shield is also worn,
       // the gripping hand/arm must stay above the shield so it does not poke through its face.
       const armOrder = hasOffhand ? LAYER_ORDER.shield! + 1 : LAYER_ORDER.weapon_arm!;
-      expanded.push({ key: k, layer: l, file: l.armFile, order: armOrder, slot, tier, filter });
+      expanded.push({ key: k, layer: l, file: l.armFile, order: armOrder, slot, tier, filter, paintedArm: true });
     }
     const mainFile = useArmorCut && l.cutFile ? l.cutFile : l.file;
-    expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter });
+    expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter, paintedArm: Boolean(l.armFile) });
   }
   if ((cutLeft || cutRight) && cutDir) {
     const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? '_left_arm_cutout.png' : '_right_arm_cutout.png';
     img.src = `${base}townart/${cutDir}/${cut}`;
   }
   expanded.sort((a, b) => a.order - b.order);
-  for (const { layer: l, file, slot, filter } of expanded) {
+  for (const { layer: l, file, slot, filter, paintedArm } of expanded) {
     const o = document.createElement('img');
     o.className = 'doll-layer';
     if (slot !== undefined) o.dataset.layer = String(slot);
     o.src = `${base}townart/${l.dir ?? 'doll'}/${file}`;
     o.alt = '';
-    const filters = [set.layerFilter ?? '', filter].filter(Boolean).join(' ');
+    // Dual-Z weapon art includes exposed skin on both the arm and front layer.
+    // Match the body colouring so tier tints cannot change the colour of the gripping hand.
+    const filters = paintedArm ? (set.baseFilter ?? '') : [set.layerFilter ?? '', filter].filter(Boolean).join(' ');
     const pos = l.full || (l.x === 0 && l.y === 0 && l.w === 100 && l.h === 100)
       ? 'inset:0;width:100%;height:100%;'
       : `left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;`;
