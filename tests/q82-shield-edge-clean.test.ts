@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { buildDoll, dollLayerOrder, dollSet, lookFor } from '../src/doll';
-import { ITEMS, Slot } from '../src/sim/items';
+import { ITEMS, isTwoHandedRanged, Slot } from '../src/sim/items';
 
 const TOWNART = 'public/townart';
 type L = { dir?: string; file: string; cutFile?: string; eraserFile?: string; armFile?: string; x: number; y: number; w: number; h: number; rot?: number };
@@ -334,7 +334,8 @@ describe('Q82 mage/warrior/archer/necro weapon mapping and scale: no wand/staff 
       const cls = body.startsWith('warrior') ? 0 : body.startsWith('mage') ? 1 : body.startsWith('archer') ? 2 : 3;
       const set = dollSet(cls, female)!;
       for (const it of ITEMS) {
-        if (it.slot !== Slot.Weapon || !MAGIC_NAME.test(it.name)) continue;
+        // Bows whose names contain "bough" (Zephyr-Bough of the Tempest) are ranged weapons, not wands/staves.
+        if (it.slot !== Slot.Weapon || isTwoHandedRanged(it) || !MAGIC_NAME.test(it.name)) continue;
         checked++;
         const key = lookFor(set, Slot.Weapon, it.tier, it.name);
         const l = key ? set.layers[key] : null;
