@@ -107,6 +107,22 @@ for (const f of files.filter((x) => x.startsWith('tools/') && /\.(mjs|js)$/.test
   }
 }
 
+// REPO-07 (GS1): the handoff-card contract must stay intact — every DONE claim
+// ends with built/missing/broken/not assessed per criterion, commit + green
+// Deploy on one HEAD, and the honest "Not yet played by a person" line.
+{
+  const cardPath = 'docs/HANDOFF-CARD.md';
+  if (!existsSync(cardPath)) {
+    fail(`${cardPath}: missing — the GS1 handoff-card template is required`);
+  } else {
+    const card = readFileSync(cardPath, 'utf8');
+    for (const marker of ['built', 'missing', 'broken', 'not assessed', 'Not yet played by a person']) {
+      if (!card.includes(marker)) fail(`${cardPath}: missing required handoff marker "${marker}"`);
+    }
+    if (!/^## Пример/m.test(card)) fail(`${cardPath}: missing the filled worked example (## Пример)`);
+  }
+}
+
 if (errors.length) {
   console.error('Repo check FAILED:\n' + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);
