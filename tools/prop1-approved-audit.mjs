@@ -13,11 +13,12 @@ try {
   const catalog = await page.evaluate(() => Object.fromEntries(Object.keys(DATA.labels).map(slot => [slot, DATA.items[slot]])));
   const errors = [];
   const matrix = [];
-  const comboSlot = process.argv[2] === '--bow-combos';
+  const comboSlot = ['--bow-combos', '--ranged-combos'].includes(process.argv[2]);
+  const ranged = process.argv[2] === '--ranged-combos';
   for (const body of ['warrior-m', 'warrior-f']) {
     await page.evaluate(body => select(body), body);
     const cases = comboSlot
-      ? catalog.handweapon.filter(name => name.startsWith('bow-')).flatMap(name => [
+      ? catalog.handweapon.filter(name => name.startsWith('bow-') || (ranged && name.startsWith('crossbow-'))).flatMap(name => [
           { handweapon: name },
           ...catalog.armor.map(armor => ({ handweapon: name, armor })),
           ...catalog.helm.map(helm => ({ handweapon: name, helm })),
@@ -41,7 +42,7 @@ try {
         await page.locator(`.doll[data-body="${body}"]`).screenshot({ path });
     }
   }
-  writeFileSync(`${out}/${comboSlot ? 'bow-combinations' : 'items'}-matrix.json`, JSON.stringify(matrix, null, 2));
+  writeFileSync(`${out}/${ranged ? 'ranged-combinations' : comboSlot ? 'bow-combinations' : 'items'}-matrix.json`, JSON.stringify(matrix, null, 2));
   console.log(JSON.stringify({ catalog, errors }, null, 2));
 } finally {
   await browser.close();

@@ -432,3 +432,6 @@ Q10: Codex resumes Act I navigation and live playthrough.
 Q10: stopped at 78% five-hour usage. Main-story run 20.3 min, 33 kills, zero deaths, four objectives complete, Bluff open. See docs/Q10-ACT1-WARRIOR-PLAYTEST.md and .planning/q10-codex-main-story/run.json.
 
 Q10 roadmap playtest: claimed under Muse corrections 12:36 and 12:38 from origin/main (2087d6c7).
+2026-12-18 PROP1 — IN PROGRESS Codex: approved doll-test combinations, runtime integration and live verification (user direction).
+
+PROP1, 2026-12-19: fitted string geometry for 6 bows and 4 crossbows × both models, 32 real inventory/shop retest frames and 32 reproduced baseline frames, 38 tests passed, TypeScript clean. Continue individual legal equipment contexts and remaining approved catalog. See docs/PROP1-STATUS.md.

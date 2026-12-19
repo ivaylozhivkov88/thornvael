@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameMap } from '../src/map';
 import { Kind } from '../src/sim/combat';
 import { addItem, createHero, type HeroState } from '../src/sim/hero';
-import { Cls, ITEMS, Slot, itemId } from '../src/sim/items';
+import { Cls, ITEMS, Slot, itemId, isTwoHandedRanged } from '../src/sim/items';
 import { Sim, type Command } from '../src/sim/sim';
 
 function field(w: number, h: number): GameMap {
@@ -26,6 +26,16 @@ const give = (sim: Sim, name: string): void => {
 const inPack = (h: HeroState, name: string): boolean => h.inv.some((s) => ITEMS[s.item].name === name);
 
 describe('two-handed ranged weapons and shields', () => {
+  it('recognizes authored ranged names which omit bow or arbalest', () => {
+    const base = ITEMS[itemId('Recurve Bow')];
+    for (const name of [
+      'Bracken Wind-Reader', "Fen-Poacher's Yew", 'Gale-Rigging Composite', 'Sedge-Bank Recurve',
+      "Tax-Collector's Recurve", 'Toll-Tower Prod', 'Willow-Creek String', 'Latched Poacher Prod',
+      'Bridge-Watch Latchet', 'Salt-Bed Gastraphetes', 'Slag-Spring Repeater',
+    ]) expect(isTwoHandedRanged({ ...base, name })).toBe(true);
+    expect(isTwoHandedRanged({ ...base, name: 'Unknown weapon', trueName: 'Toll-Tower Prod' })).toBe(true);
+    expect(isTwoHandedRanged(ITEMS[itemId('Steel Sword')])).toBe(false);
+  });
   it('equipping a bow sends the worn shield back to the pack', () => {
     const sim = world();
     give(sim, 'Wooden Buckler');

@@ -339,6 +339,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   let cutLeft = false;
   let cutRight = false;
   let hasFittedBow = false;
+  let hasFittedCrossbow = false;
   const hasOffhand = keys.some((e) => {
     const slot = dollSlotOf(typeof e === 'string' ? e : e.key);
     return slot === 'shield' || slot === 'offhand-mage';
@@ -352,6 +353,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     if (l.eraserFile.includes('_left_arm')) cutLeft = true;
     if (l.eraserFile.includes('_right_arm')) cutRight = true;
     if (l.armFile?.startsWith('bow-') && l.armFile.endsWith('--fit--arm.png')) hasFittedBow = true;
+    if (l.armFile?.startsWith('crossbow-') && l.armFile.endsWith('--fit--arm.png')) hasFittedCrossbow = true;
   }
   // Q82: when a shield removes the hanging arm from the base, the armour/robe painting of that
   // same sleeve must go too — otherwise a floating gauntlet/sleeve pokes out around the shield
@@ -375,7 +377,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter, paintedArm: Boolean(l.armFile) });
   }
   if ((cutLeft || cutRight) && cutDir) {
-    const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? (hasFittedBow ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : '_right_arm_cutout.png';
+    const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? (hasFittedBow ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : (hasFittedCrossbow ? '_right_arm_crossbow_fit_cutout.png' : '_right_arm_cutout.png');
     img.src = `${base}townart/${cutDir}/${cut}`;
   }
   expanded.sort((a, b) => a.order - b.order);
