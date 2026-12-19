@@ -23,6 +23,7 @@
     "curve": "node tools/mission-curve.mjs",
     "check:doll": "node tools/check-doll-fit.mjs",
     "playtest:regression": "node tools/run-gs2-regression.mjs",
+    "check:queue": "node tools/check-queue-registry.mjs",
     "check": "npm run typecheck && npm run check:repo && npm run check:atlases && npm run check:doll"
   },
   "devDependencies": {

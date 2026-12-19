@@ -138,6 +138,22 @@ for (const f of files.filter((x) => x.startsWith('tools/') && /\.(mjs|js)$/.test
   }
 }
 
+// REPO-09 (GS4): the queue-registry rule must stay documented and the
+// check-queue-registry.mjs report script must exist (docs/QUEUE-REGISTRY.md).
+{
+  const docPath = 'docs/QUEUE-REGISTRY.md';
+  const scriptPath = 'tools/check-queue-registry.mjs';
+  if (!existsSync(docPath)) {
+    fail(`${docPath}: missing — the GS4 queue-registry rule is required`);
+  } else {
+    const doc = readFileSync(docPath, 'utf8');
+    for (const marker of ['DONE-MISSING-EVIDENCE', 'BROKEN-ROW', 'RENUMBERED', 'check-queue-registry.mjs']) {
+      if (!doc.includes(marker)) fail(`${docPath}: missing required queue-registry marker "${marker}"`);
+    }
+  }
+  if (!existsSync(scriptPath)) fail(`${scriptPath}: missing — the GS4 queue-registry check script is required`);
+}
+
 if (errors.length) {
   console.error('Repo check FAILED:\n' + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);
