@@ -28,7 +28,7 @@
 
 ## Доказателство
 
-- Build/commit: `VFX1-CODE-COMMIT` (виж `docs/AGENT-QUEUE.md` реда VFX1 и `docs/DEEPSEEK-STATUS.md` за CI/Deploy run ID-та; зелени на един HEAD).
+- Build/commit: `96011b70 (+ `ca6ad391` biome fix, `d722c4c9` format)` (виж `docs/AGENT-QUEUE.md` реда VFX1 и `docs/DEEPSEEK-STATUS.md` за CI/Deploy run ID-та; зелени на един HEAD).
 - Жива игра: Vite dev build `vfx1-wt` на порт 5175, Playwright Chromium 1280×800, `?mission=act1-world&campaign=m01-blood-at-the-ford&hero=mage,m,medium&playtest=1&quality=2`, High quality; героят получи Mana Burn (sid 30) и истински cast order към преместен на 5 плочки враг (реален `sim` cast pipeline → `observeFx` → `ShadowBoltRuntime`); реалният часовник на рендера е забавен ×0.03 в harness-а, за да хване кадрите в headless SwiftShader. 0 console/page errors.
   - `docs/screenshots/vfx1-live-travel.png` — travel (age ~202 ms): ярко ядро по оста ръка→цел + тъмна виолетова маса с гънки/пролуки, 21 ops.
   - `docs/screenshots/vfx1-live-impact.png` — impact (age ~389 ms): локален flash/колапс в целта, fold-back, ground ring/прах, 41 ops.
@@ -40,7 +40,7 @@
 ## Предавателна карта — VFX1 (GS1)
 
 - Задача / claim: VFX1, DeepSeek, 2026-12-19 12:12 Sofia
-- Commit: `VFX1-CODE-COMMIT`; CI/Deploy: виж `docs/AGENT-QUEUE.md` (зелени на един HEAD)
+- Commit: `96011b70 (+ `ca6ad391` biome fix, `d722c4c9` format)`; CI/Deploy: виж `docs/AGENT-QUEUE.md` (зелени на един HEAD)
 
 | Критерий | Статус | Доказателство / бележка |
 |---|---|---|
