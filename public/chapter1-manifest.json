@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 464219856,
+ "total": 469595218,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -21020,12 +21020,20 @@
    "size": 208975
   },
   {
+   "path": "townart/doll-anchored/f/_left_arm_bow_fit_cutout.png",
+   "size": 221505
+  },
+  {
    "path": "townart/doll-anchored/f/_left_arm_cutout.png",
    "size": 221497
   },
   {
    "path": "townart/doll-anchored/f/_left_arm_eraser.png",
    "size": 2776
+  },
+  {
+   "path": "townart/doll-anchored/f/_right_arm_crossbow_fit_cutout.png",
+   "size": 221450
   },
   {
    "path": "townart/doll-anchored/f/_right_arm_cutout.png",
@@ -21124,6 +21132,14 @@
    "size": 22527
   },
   {
+   "path": "townart/doll-anchored/f/bow-bone-necro--fit--arm.png",
+   "size": 22533
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-bone-necro--fit--front.png",
+   "size": 48082
+  },
+  {
    "path": "townart/doll-anchored/f/bow-bone-necro--front.png",
    "size": 43614
   },
@@ -21160,6 +21176,14 @@
    "size": 24807
   },
   {
+   "path": "townart/doll-anchored/f/bow-composite-recurved--fit--arm.png",
+   "size": 25521
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-composite-recurved--fit--front.png",
+   "size": 40155
+  },
+  {
    "path": "townart/doll-anchored/f/bow-composite-recurved--front.png",
    "size": 36262
   },
@@ -21170,6 +21194,14 @@
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger--arm.png",
    "size": 22993
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-elven-ranger--fit--arm.png",
+   "size": 23810
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-elven-ranger--fit--front.png",
+   "size": 41383
   },
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger--front.png",
@@ -21220,6 +21252,14 @@
    "size": 25068
   },
   {
+   "path": "townart/doll-anchored/f/bow-long-yew--fit--arm.png",
+   "size": 25782
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-long-yew--fit--front.png",
+   "size": 38869
+  },
+  {
    "path": "townart/doll-anchored/f/bow-long-yew--front.png",
    "size": 33334
   },
@@ -21256,6 +21296,14 @@
    "size": 24917
   },
   {
+   "path": "townart/doll-anchored/f/bow-short-hunting--fit--arm.png",
+   "size": 25692
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-short-hunting--fit--front.png",
+   "size": 37660
+  },
+  {
    "path": "townart/doll-anchored/f/bow-short-hunting--front.png",
    "size": 32348
   },
@@ -21266,6 +21314,14 @@
   {
    "path": "townart/doll-anchored/f/bow-steel-war--arm.png",
    "size": 23072
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-steel-war--fit--arm.png",
+   "size": 23042
+  },
+  {
+   "path": "townart/doll-anchored/f/bow-steel-war--fit--front.png",
+   "size": 45912
   },
   {
    "path": "townart/doll-anchored/f/bow-steel-war--front.png",
@@ -21304,6 +21360,14 @@
    "size": 21272
   },
   {
+   "path": "townart/doll-anchored/f/crossbow-dark-rune--fit--arm.png",
+   "size": 22023
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-dark-rune--fit--front.png",
+   "size": 29047
+  },
+  {
    "path": "townart/doll-anchored/f/crossbow-dark-rune--front.png",
    "size": 27479
   },
@@ -21328,6 +21392,14 @@
    "size": 21856
   },
   {
+   "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--fit--arm.png",
+   "size": 22565
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--fit--front.png",
+   "size": 31483
+  },
+  {
    "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--front.png",
    "size": 30171
   },
@@ -21340,6 +21412,14 @@
    "size": 21358
   },
   {
+   "path": "townart/doll-anchored/f/crossbow-light-wood--fit--arm.png",
+   "size": 22113
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-light-wood--fit--front.png",
+   "size": 28895
+  },
+  {
    "path": "townart/doll-anchored/f/crossbow-light-wood--front.png",
    "size": 27465
   },
@@ -21350,6 +21430,14 @@
   {
    "path": "townart/doll-anchored/f/crossbow-repeater--arm.png",
    "size": 21417
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-repeater--fit--arm.png",
+   "size": 22284
+  },
+  {
+   "path": "townart/doll-anchored/f/crossbow-repeater--fit--front.png",
+   "size": 30859
   },
   {
    "path": "townart/doll-anchored/f/crossbow-repeater--front.png",
@@ -21370,6 +21458,130 @@
   {
    "path": "townart/doll-anchored/f/crossbow-toll-tower-prod.png",
    "size": 56675
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-axe--fit.png",
+   "size": 24324
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-battle_axe_v2--fit.png",
+   "size": 24776
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-battle_hatchet--fit.png",
+   "size": 28272
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-claymore_v2--fit.png",
+   "size": 27093
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-cleaver_v2--fit.png",
+   "size": 25099
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-cleaver--fit.png",
+   "size": 21224
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-club--fit.png",
+   "size": 22789
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-curved_dagger--fit.png",
+   "size": 20726
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-dagger--fit.png",
+   "size": 23334
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-falchion--fit.png",
+   "size": 26503
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-hatchet--fit.png",
+   "size": 24460
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-kukri--fit.png",
+   "size": 20928
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-light_hammer--fit.png",
+   "size": 24481
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-light_sword--fit.png",
+   "size": 26135
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-mace_v2--fit.png",
+   "size": 24083
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-mace--fit.png",
+   "size": 26630
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-rapier--fit.png",
+   "size": 23544
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-sabre--fit.png",
+   "size": 21899
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-short_spear_2--fit.png",
+   "size": 23349
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-short_spear--fit.png",
+   "size": 23257
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-short_sword--fit.png",
+   "size": 21459
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-small_axe--fit.png",
+   "size": 24724
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-spear_v2--fit.png",
+   "size": 21637
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-spiked_club_v2--fit.png",
+   "size": 29028
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-spiked_mace--fit.png",
+   "size": 28398
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-stiletto--fit.png",
+   "size": 15075
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-sword--fit.png",
+   "size": 22078
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-trident--fit.png",
+   "size": 26404
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-war_club--fit.png",
+   "size": 20944
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-war_sickle--fit.png",
+   "size": 24609
+  },
+  {
+   "path": "townart/doll-anchored/f/melee-warhammer--fit.png",
+   "size": 25362
   },
   {
    "path": "townart/doll-anchored/f/robe-air-archmage--cutout.png",
@@ -21528,12 +21740,20 @@
    "size": 219222
   },
   {
+   "path": "townart/doll-anchored/m/_left_arm_bow_fit_cutout.png",
+   "size": 231194
+  },
+  {
    "path": "townart/doll-anchored/m/_left_arm_cutout.png",
    "size": 231181
   },
   {
    "path": "townart/doll-anchored/m/_left_arm_eraser.png",
    "size": 2771
+  },
+  {
+   "path": "townart/doll-anchored/m/_right_arm_crossbow_fit_cutout.png",
+   "size": 231497
   },
   {
    "path": "townart/doll-anchored/m/_right_arm_cutout.png",
@@ -21632,6 +21852,14 @@
    "size": 25410
   },
   {
+   "path": "townart/doll-anchored/m/bow-bone-necro--fit--arm.png",
+   "size": 25876
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-bone-necro--fit--front.png",
+   "size": 38402
+  },
+  {
    "path": "townart/doll-anchored/m/bow-bone-necro--front.png",
    "size": 36065
   },
@@ -21668,6 +21896,14 @@
    "size": 25603
   },
   {
+   "path": "townart/doll-anchored/m/bow-composite-recurved--fit--arm.png",
+   "size": 26320
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-composite-recurved--fit--front.png",
+   "size": 34097
+  },
+  {
    "path": "townart/doll-anchored/m/bow-composite-recurved--front.png",
    "size": 30593
   },
@@ -21678,6 +21914,14 @@
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger--arm.png",
    "size": 24645
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-elven-ranger--fit--arm.png",
+   "size": 25261
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-elven-ranger--fit--front.png",
+   "size": 36730
   },
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger--front.png",
@@ -21728,6 +21972,14 @@
    "size": 25747
   },
   {
+   "path": "townart/doll-anchored/m/bow-long-yew--fit--arm.png",
+   "size": 26550
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-long-yew--fit--front.png",
+   "size": 34784
+  },
+  {
    "path": "townart/doll-anchored/m/bow-long-yew--front.png",
    "size": 29973
   },
@@ -21764,6 +22016,14 @@
    "size": 26073
   },
   {
+   "path": "townart/doll-anchored/m/bow-short-hunting--fit--arm.png",
+   "size": 26923
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-short-hunting--fit--front.png",
+   "size": 35727
+  },
+  {
    "path": "townart/doll-anchored/m/bow-short-hunting--front.png",
    "size": 31133
   },
@@ -21774,6 +22034,14 @@
   {
    "path": "townart/doll-anchored/m/bow-steel-war--arm.png",
    "size": 24278
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-steel-war--fit--arm.png",
+   "size": 24962
+  },
+  {
+   "path": "townart/doll-anchored/m/bow-steel-war--fit--front.png",
+   "size": 39369
   },
   {
    "path": "townart/doll-anchored/m/bow-steel-war--front.png",
@@ -21812,6 +22080,14 @@
    "size": 21915
   },
   {
+   "path": "townart/doll-anchored/m/crossbow-dark-rune--fit--arm.png",
+   "size": 22633
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-dark-rune--fit--front.png",
+   "size": 35306
+  },
+  {
    "path": "townart/doll-anchored/m/crossbow-dark-rune--front.png",
    "size": 33719
   },
@@ -21836,6 +22112,14 @@
    "size": 22046
   },
   {
+   "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--fit--arm.png",
+   "size": 21696
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--fit--front.png",
+   "size": 37712
+  },
+  {
    "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--front.png",
    "size": 37246
   },
@@ -21848,6 +22132,14 @@
    "size": 21746
   },
   {
+   "path": "townart/doll-anchored/m/crossbow-light-wood--fit--arm.png",
+   "size": 21598
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-light-wood--fit--front.png",
+   "size": 34205
+  },
+  {
    "path": "townart/doll-anchored/m/crossbow-light-wood--front.png",
    "size": 33835
   },
@@ -21858,6 +22150,14 @@
   {
    "path": "townart/doll-anchored/m/crossbow-repeater--arm.png",
    "size": 22104
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-repeater--fit--arm.png",
+   "size": 22774
+  },
+  {
+   "path": "townart/doll-anchored/m/crossbow-repeater--fit--front.png",
+   "size": 39486
   },
   {
    "path": "townart/doll-anchored/m/crossbow-repeater--front.png",
@@ -21880,12 +22180,132 @@
    "size": 57017
   },
   {
+   "path": "townart/doll-anchored/m/melee-axe--fit.png",
+   "size": 26839
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-battle_axe_v2--fit.png",
+   "size": 26851
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-claymore_v2--fit.png",
+   "size": 28256
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-cleaver_v2--fit.png",
+   "size": 25785
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-cleaver--fit.png",
+   "size": 24758
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-club--fit.png",
+   "size": 26624
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-dagger--fit.png",
+   "size": 19098
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-double_axe--fit.png",
+   "size": 33176
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-falchion--fit.png",
+   "size": 27004
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-flanged_mace--fit.png",
+   "size": 21994
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-halberd--fit.png",
+   "size": 29977
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-hatchet--fit.png",
+   "size": 25295
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-heavy_hammer--fit.png",
+   "size": 26276
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-knight_sword--fit.png",
+   "size": 27719
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-kukri--fit.png",
+   "size": 21001
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-mace_v2--fit.png",
+   "size": 24533
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-mace--fit.png",
+   "size": 24616
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-rapier--fit.png",
+   "size": 24652
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-sabre--fit.png",
+   "size": 26559
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-short_sword--fit.png",
+   "size": 24057
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-spear_v2--fit.png",
+   "size": 20648
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-spiked_club_v2--fit.png",
+   "size": 26445
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-stiletto--fit.png",
+   "size": 17931
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-sword--fit.png",
+   "size": 25412
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-tomahawk--fit.png",
+   "size": 24868
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-trident--fit.png",
+   "size": 23920
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-war_pick--fit.png",
+   "size": 24182
+  },
+  {
+   "path": "townart/doll-anchored/m/melee-warhammer--fit.png",
+   "size": 25367
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-air-archmage--bow-fit.png",
+   "size": 247588
+  },
+  {
    "path": "townart/doll-anchored/m/robe-air-archmage--cutout.png",
    "size": 242928
   },
   {
    "path": "townart/doll-anchored/m/robe-air-archmage.png",
    "size": 247777
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-apprentice--bow-fit.png",
+   "size": 194260
   },
   {
    "path": "townart/doll-anchored/m/robe-apprentice--cutout.png",
@@ -21896,12 +22316,20 @@
    "size": 194501
   },
   {
+   "path": "townart/doll-anchored/m/robe-astral-master--bow-fit.png",
+   "size": 234276
+  },
+  {
    "path": "townart/doll-anchored/m/robe-astral-master--cutout.png",
    "size": 224353
   },
   {
    "path": "townart/doll-anchored/m/robe-astral-master.png",
    "size": 234378
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-earth-druid--bow-fit.png",
+   "size": 230325
   },
   {
    "path": "townart/doll-anchored/m/robe-earth-druid--cutout.png",
@@ -21912,12 +22340,20 @@
    "size": 230590
   },
   {
+   "path": "townart/doll-anchored/m/robe-fire-mage--bow-fit.png",
+   "size": 230862
+  },
+  {
    "path": "townart/doll-anchored/m/robe-fire-mage--cutout.png",
    "size": 220660
   },
   {
    "path": "townart/doll-anchored/m/robe-fire-mage.png",
    "size": 231177
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-necro-acolyte--bow-fit.png",
+   "size": 212280
   },
   {
    "path": "townart/doll-anchored/m/robe-necro-acolyte--cutout.png",
@@ -21928,12 +22364,20 @@
    "size": 212592
   },
   {
+   "path": "townart/doll-anchored/m/robe-necro-lord--bow-fit.png",
+   "size": 236856
+  },
+  {
    "path": "townart/doll-anchored/m/robe-necro-lord--cutout.png",
    "size": 234123
   },
   {
    "path": "townart/doll-anchored/m/robe-necro-lord.png",
    "size": 237162
+  },
+  {
+   "path": "townart/doll-anchored/m/robe-water-mage--bow-fit.png",
+   "size": 218681
   },
   {
    "path": "townart/doll-anchored/m/robe-water-mage--cutout.png",
