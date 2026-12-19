@@ -2,6 +2,20 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-19 12:52 Sofia
+
+- **Час/бюджет:** 12:52 Sofia, 19.12.2026 (извън пик). Pill (12:49): период **66.10%** (5 882 836 748 / 8.9B), ден **335 569 345** (≈**3.77%** от периода; твърд таван 3.9% ≈ 347M), седмица **159.30%**. Работено в worktree `C:\Users\SD\AppData\Local\Temp\opencode\wire1-wt` от `origin/main`; claim WIRE1 `2f5bb492` (12:18 Sofia).
+- **Задача: WIRE1 — Kokoro B.8 radio тригери mid / danger / reinforce (138 клипа).** Всичките 46 мисии × 3 вида вече имат runtime тригер:
+  - Нов `src/mission-radio-triggers.ts`: `MissionRadioTriggers` (всяко по веднъж на мисия, reset при старт) + `objectiveProgress`. **mid** = поне половината от authored `obj.N` цели (`script.st.sub[i] === 2`); за мисии с 1 обектив (m08 + стегнатите светове на Акт II–IV) = свалена първа четвърт от началните врагове (праг 0.75, преди `half_cleared` 0.50). **danger** = ≥4 живи активни врага в радиус 6 плочки около жив герой. **reinforce** = броят активни (живи, не-hidden) врагове расте след началния кадър — script `phaseInGroup`/outpost repop (реална нова вълна/засада).
+  - `src/main.ts`: в mission tick храни tracker-а с живите sim данни и пуска `missionRadio(contentKey, kind)` → `toast("Radio: ...")` → `playRadioVoice(l)` → `resolveDialogueVoiceClip("Radio dispatch", line)` → `playDialogueVoice(clip)`; reset в началото на мисия.
+  - **Тест:** `tests/wire1-radio-triggers.test.ts` 7/7 — 138/138 клипа (46×3) резолвват до `radio_<m>_<kind>` в `VOICE_CLIP_IDS` с файл >512 B; tracker-ът пуска mid/danger/reinforce точно веднъж при реалните събития за всяка от 46-те мисии; fallback за 1 обектив; danger изисква жив герой; main.ts е вързан (regex guard).
+  - **Проверки:** `tsc --noEmit` 0; targeted vitest `wire1-radio-triggers` + `cb8-kokoro-b-wiring` = 2 файла/16 теста passed; `biome lint` на новите файлове чист (след `biome check --write`).
+  - **Жив smoke (локален preview :4178 от dist на worktree, Playwright, m01 ford):** реални runtime тостове `Radio: Gnoll pack on the flank!...` (danger при 4+ врага до героя) и `Radio: More briar hounds are breaking through...` (reinforce при влизане в ambush кутията → `phaseInGroup`), 0 page errors; скрийншоти `C:\Users\SD\AppData\Local\Temp\opencode\wire1-smoke-danger.png` и `wire1-smoke.png` (temp, не в repo). `mid` е доказан с тест, не е наблюдаван на живо в smoke.
+  - **Честно:** телефонът не е тестван — **Not yet played by a person** на телефон. `mid` за 1-обективни мисии (m08, Акт II–IV светове) няма междинен обектив и ползва 25%-ния праг; `danger` е при 4+ врага в 6 плочки, не при нисък HP (там е `low_hp`).
+  - **Commits:** `2f5bb492` (claim WIRE1) + `1e6f0c26` feat (3 файла: `src/mission-radio-triggers.ts`, `tests/wire1-radio-triggers.test.ts`, `src/main.ts`) + `e7ed7cc4` biome format; rebased на `origin/main` → HEAD `d722c4c9`.
+  - **CI/Deploy:** чака се зелен CI+Deploy на `d722c4c9` (предишните на `1e6f0c26` бяха cancelled от чужди push-ове; CI на `96011b70` падна в biome на VFX1, поправен в `ca6ad391`). DONE WIRE1 се слага след зелен CI+Deploy на HEAD, съдържащ `d722c4c9`.
+  - **Остава:** зелен CI+Deploy на `d722c4c9` (или наследник) → ред WIRE1 в `docs/AGENT-QUEUE.md` на DONE; телефонна проверка от човек (Not yet played by a person); `mid` live наблюдение (по избор).
+
 ## 2026-12-19 06:35 Sofia
 
 - **Час/бюджет:** 06:35 Sofia, 19.12.2026 (евтин прозорец 06:00–08:00). Pill (06:24): период **64.60%** (5 749 563 691 / 8.9B), ден **202 296 288** (75.77% от дневния cap 267M ≈ **2.27%** от периода), седмица **152.79%**. Работено в чист worktree `C:\Users\SD\AppData\Local\Temp\opencode\bwire-wt` от `origin/main` (`99ea3613`, rebased върху `8ab4bfa4`).
