@@ -16,7 +16,7 @@
  * documented `__playtest.snapshot/act/moveTo/event` helpers plus real DOM clicks
  * and key presses.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -1595,6 +1595,10 @@ async function main() {
   /** Goal of the previous iteration: the stuck dump names the hole before the new goal is chosen. */
   let objective = null;
   while (Date.now() < endAt) {
+    if (existsSync(join(args.out, 'stop-requested'))) {
+      stats.ending = 'stopped';
+      break;
+    }
     const snapshot = await readSnapshot(page);
     liveSnap = snapshot;
     if (!snapshot?.hero) {

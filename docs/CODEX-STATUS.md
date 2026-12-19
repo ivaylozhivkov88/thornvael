@@ -428,3 +428,5 @@ Q10 фаза 10 т.5: 38/38 seeded fuzz теста за карти, битка, 
 Q10 phase 11 readiness assessment: docs/Q10-READINESS.md. Final acceptance remains blocked pending live playthroughs, devices and CI/Deploy.
 
 Q10: Codex resumes Act I navigation and live playthrough.
+
+Q10: stopped at 78% five-hour usage. Main-story run 20.3 min, 33 kills, zero deaths, four objectives complete, Bluff open. See docs/Q10-ACT1-WARRIOR-PLAYTEST.md and .planning/q10-codex-main-story/run.json.
