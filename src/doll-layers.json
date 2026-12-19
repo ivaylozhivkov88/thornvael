@@ -987,7 +987,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -995,7 +995,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -1593,7 +1593,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1601,7 +1601,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -1863,7 +1863,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1871,12 +1871,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1884,12 +1884,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1897,7 +1897,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -1915,7 +1915,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1923,12 +1923,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1936,12 +1936,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1949,12 +1949,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1962,12 +1962,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1975,12 +1975,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1988,7 +1988,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -2168,7 +2168,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2176,7 +2176,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -2249,7 +2249,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2257,7 +2257,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -2284,7 +2284,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2292,7 +2292,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -2341,7 +2341,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2349,7 +2349,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -2398,7 +2398,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
@@ -2410,7 +2411,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
@@ -2422,7 +2424,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
@@ -2494,7 +2497,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-water-mage--bow-fit.png"
   },
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
@@ -2506,7 +2510,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
@@ -2530,7 +2535,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
@@ -2578,7 +2584,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
@@ -2602,7 +2609,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-lord--bow-fit.png"
   },
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
@@ -2626,7 +2634,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
@@ -2686,7 +2695,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
@@ -2698,7 +2708,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
@@ -2710,7 +2721,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
@@ -2722,7 +2734,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
@@ -2746,7 +2759,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
@@ -2770,7 +2784,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
@@ -2794,7 +2809,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
@@ -2806,7 +2822,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
@@ -2842,7 +2859,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
@@ -2866,7 +2884,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
@@ -4237,7 +4256,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4245,7 +4264,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -4843,7 +4862,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4851,7 +4870,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -5113,7 +5132,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5121,12 +5140,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5134,12 +5153,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5147,7 +5166,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -5165,7 +5184,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5173,12 +5192,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5186,12 +5205,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5199,12 +5218,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5212,12 +5231,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5225,12 +5244,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5238,7 +5257,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -5418,7 +5437,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5426,7 +5445,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -5499,7 +5518,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5507,7 +5526,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -5534,7 +5553,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5542,7 +5561,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -5591,7 +5610,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5599,7 +5618,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -7487,7 +7506,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -7495,7 +7514,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -8093,7 +8112,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8101,7 +8120,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -8363,7 +8382,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8371,12 +8390,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8384,12 +8403,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8397,7 +8416,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -8415,7 +8434,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8423,12 +8442,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8436,12 +8455,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8449,12 +8468,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8462,12 +8481,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8475,12 +8494,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8488,7 +8507,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -8668,7 +8687,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8676,7 +8695,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -8749,7 +8768,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8757,7 +8776,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -8784,7 +8803,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8792,7 +8811,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -8841,7 +8860,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8849,7 +8868,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -8898,7 +8917,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
@@ -8910,7 +8930,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
@@ -8922,7 +8943,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
@@ -8994,7 +9016,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-water-mage--bow-fit.png"
   },
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
@@ -9006,7 +9029,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
@@ -9030,7 +9054,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
@@ -9078,7 +9103,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
@@ -9102,7 +9128,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-lord--bow-fit.png"
   },
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
@@ -9126,7 +9153,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
@@ -9186,7 +9214,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
@@ -9198,7 +9227,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
@@ -9210,7 +9240,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
@@ -9222,7 +9253,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
@@ -9246,7 +9278,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
@@ -9270,7 +9303,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
@@ -9294,7 +9328,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
@@ -9306,7 +9341,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
@@ -9342,7 +9378,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
@@ -9366,7 +9403,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
@@ -10737,7 +10775,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10745,7 +10783,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -11343,7 +11381,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11351,7 +11389,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -11613,7 +11651,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11621,12 +11659,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11634,12 +11672,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11647,7 +11685,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -11665,7 +11703,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11673,12 +11711,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11686,12 +11724,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11699,12 +11737,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11712,12 +11750,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11725,12 +11763,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11738,7 +11776,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -11918,7 +11956,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -11926,7 +11964,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -11999,7 +12037,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12007,7 +12045,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -12034,7 +12072,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12042,7 +12080,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -12091,7 +12129,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12099,7 +12137,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -13987,7 +14025,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13995,7 +14033,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -14593,7 +14631,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14601,7 +14639,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -14852,7 +14890,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14860,12 +14898,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14873,12 +14911,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14886,7 +14924,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -14904,7 +14942,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14912,12 +14950,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14925,12 +14963,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14938,12 +14976,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14951,12 +14989,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14964,12 +15002,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -14977,7 +15015,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -15157,7 +15195,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15165,7 +15203,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -15238,7 +15276,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15246,7 +15284,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -15273,7 +15311,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15281,7 +15319,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -15330,7 +15368,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15338,7 +15376,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -15387,7 +15425,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
@@ -15399,7 +15438,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
@@ -15411,7 +15451,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
@@ -15483,7 +15524,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-water-mage--bow-fit.png"
   },
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
@@ -15495,7 +15537,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
@@ -15519,7 +15562,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
@@ -15567,7 +15611,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
@@ -15591,7 +15636,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-lord--bow-fit.png"
   },
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
@@ -15615,7 +15661,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
@@ -15675,7 +15722,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
@@ -15687,7 +15735,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
@@ -15699,7 +15748,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
@@ -15711,7 +15761,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
@@ -15735,7 +15786,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
@@ -15759,7 +15811,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
@@ -15783,7 +15836,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
@@ -15795,7 +15849,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
@@ -15831,7 +15886,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
@@ -15855,7 +15911,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
@@ -17226,7 +17283,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17234,7 +17291,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -17832,7 +17889,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17840,7 +17897,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -18091,7 +18148,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18099,12 +18156,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18112,12 +18169,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18125,7 +18182,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -18143,7 +18200,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18151,12 +18208,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18164,12 +18221,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18177,12 +18234,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18190,12 +18247,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18203,12 +18260,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18216,7 +18273,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -18396,7 +18453,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18404,7 +18461,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -18477,7 +18534,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18485,7 +18542,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -18512,7 +18569,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18520,7 +18577,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -18569,7 +18626,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -18577,7 +18634,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -20465,7 +20522,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20473,7 +20530,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -21071,7 +21128,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21079,7 +21136,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -21341,7 +21398,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21349,12 +21406,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21362,12 +21419,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21375,7 +21432,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -21393,7 +21450,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21401,12 +21458,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21414,12 +21471,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21427,12 +21484,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21440,12 +21497,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21453,12 +21510,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21466,7 +21523,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -21646,7 +21703,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21654,7 +21711,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -21727,7 +21784,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21735,7 +21792,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -21762,7 +21819,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/m",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21770,7 +21827,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -21819,7 +21876,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/m",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21827,7 +21884,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {
@@ -21876,7 +21933,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Mage Robe": {
    "dir": "doll-anchored/m",
@@ -21888,7 +21946,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Star Robe": {
    "dir": "doll-anchored/m",
@@ -21900,7 +21959,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Interlocking Ring Mail": {
    "dir": "doll-anchored/m",
@@ -21972,7 +22032,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-water-mage--bow-fit.png"
   },
   "armor:Mystic Velvet Mantle": {
    "dir": "doll-anchored/m",
@@ -21984,7 +22045,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Patched Canvas Doublet": {
    "dir": "doll-anchored/m",
@@ -22008,7 +22070,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Fen-Scale Hauberk": {
    "dir": "doll-anchored/m",
@@ -22056,7 +22119,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Oakhaven Plate Cuirass": {
    "dir": "doll-anchored/m",
@@ -22080,7 +22144,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-lord--bow-fit.png"
   },
   "armor:Obsidian Bastion Plate": {
    "dir": "doll-anchored/m",
@@ -22104,7 +22169,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Muster-Roll Ring Mail": {
    "dir": "doll-anchored/m",
@@ -22164,7 +22230,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Constellation-Loomed Robe": {
    "dir": "doll-anchored/m",
@@ -22176,7 +22243,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-astral-master--bow-fit.png"
   },
   "armor:Tallow-Sealed Mortuary Cassock": {
    "dir": "doll-anchored/m",
@@ -22188,7 +22256,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Oath-Bound Velvet Habit": {
    "dir": "doll-anchored/m",
@@ -22200,7 +22269,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Brine-Sealed Brigandine": {
    "dir": "doll-anchored/m",
@@ -22224,7 +22294,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Ferryman's Tarred Jerkin": {
    "dir": "doll-anchored/m",
@@ -22248,7 +22319,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Pitch-Boiled Ring Mail": {
    "dir": "doll-anchored/m",
@@ -22272,7 +22344,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-necro-acolyte--bow-fit.png"
   },
   "armor:Waxed Oilcloth Mantle": {
    "dir": "doll-anchored/m",
@@ -22284,7 +22357,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-apprentice--bow-fit.png"
   },
   "armor:Whale-Oiled Brigandine": {
    "dir": "doll-anchored/m",
@@ -22320,7 +22394,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-air-archmage--bow-fit.png"
   },
   "armor:Mica-Layered Full Plate": {
    "dir": "doll-anchored/m",
@@ -22344,7 +22419,8 @@
    "h": 100,
    "rot": 0,
    "ox": 50,
-   "oy": 50
+   "oy": 50,
+   "bowCutFile": "robe-fire-mage--bow-fit.png"
   },
   "armor:Mire-Watch Ring Mail": {
    "dir": "doll-anchored/m",
@@ -23715,7 +23791,7 @@
   },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-salt-mirage-longbow--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23723,7 +23799,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-salt-mirage-longbow--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Oath Yew Rod": {
@@ -24321,7 +24397,7 @@
   },
   "weapon-bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24329,7 +24405,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon-axe": {
@@ -24591,7 +24667,7 @@
   },
   "weapon:Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24599,12 +24675,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Recurve Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24612,12 +24688,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Composite War Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24625,7 +24701,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Heavy Arbalest": {
@@ -24643,7 +24719,7 @@
   },
   "weapon:Windpiercer Greatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24651,12 +24727,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Alder-Limb Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24664,12 +24740,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Fen-Reed Longbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-long-yew--front.png",
+   "file": "bow-long-yew--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24677,12 +24753,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-long-yew--arm.png",
+   "armFile": "bow-long-yew--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Salt-Backed Horn Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24690,12 +24766,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Cliff-Gale Selfbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24703,12 +24779,12 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Ash-Spire Warbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-steel-war--front.png",
+   "file": "bow-steel-war--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24716,7 +24792,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-steel-war--arm.png",
+   "armFile": "bow-steel-war--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Latched Poacher Prod": {
@@ -24896,7 +24972,7 @@
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-composite-recurved--front.png",
+   "file": "bow-composite-recurved--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24904,7 +24980,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-composite-recurved--arm.png",
+   "armFile": "bow-composite-recurved--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Customs-Tower Steel Arbalest": {
@@ -24977,7 +25053,7 @@
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24985,7 +25061,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Milestone Survey Oak": {
@@ -25012,7 +25088,7 @@
   },
   "weapon:Shark-Skin Composite Bow": {
    "dir": "doll-anchored/f",
-   "file": "bow-elven-ranger--front.png",
+   "file": "bow-elven-ranger--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -25020,7 +25096,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-elven-ranger--arm.png",
+   "armFile": "bow-elven-ranger--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "weapon:Leviathan-Tooth Focus Wand": {
@@ -25069,7 +25145,7 @@
   },
   "weapon:Alder Flatbow": {
    "dir": "doll-anchored/f",
-   "file": "bow-short-hunting--front.png",
+   "file": "bow-short-hunting--fit--front.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -25077,7 +25153,7 @@
    "rot": 0,
    "ox": 50,
    "oy": 50,
-   "armFile": "bow-short-hunting--arm.png",
+   "armFile": "bow-short-hunting--fit--arm.png",
    "eraserFile": "_left_arm_eraser.png"
   },
   "armor:Padded Jerkin": {

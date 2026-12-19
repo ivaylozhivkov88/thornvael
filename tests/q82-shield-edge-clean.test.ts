@@ -234,7 +234,7 @@ describe('Q82 shields on armor and white robes: no body/rim remnants, clean cuto
       const set = dollSet(0, true)!;
       buildDoll(set, ['weapon:Ash Shortbow', 'shield-kite', 'armor:Mystic Velvet Mantle'], '/');
       const srcs = dom.made.filter((e) => e.className === 'doll-layer').map((e) => e.src);
-      expect(srcs.findIndex((s) => s.includes('bow-short-hunting--arm.png'))).toBeGreaterThan(srcs.findIndex((s) => s.includes('shield-kite-guard.png')));
+      expect(srcs.findIndex((s) => s.includes('bow-short-hunting--fit--arm.png'))).toBeGreaterThan(srcs.findIndex((s) => s.includes('shield-kite-guard.png')));
       expect(dollLayerOrder('weapon-arm', set.gripHand)).toBe(15);
       expect(dollLayerOrder('shield-kite', set.gripHand)).toBe(40);
     } finally {

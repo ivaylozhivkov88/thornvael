@@ -212,13 +212,13 @@ describe('layer order', () => {
       buildDoll(set, ['weapon:Recurve Bow', 'armor:Plate Armor'], '/');
       // the base image is swapped for the cutout with the old hanging arm removed
       const base = made.find((el) => el.className === '' && el.src.includes('/townart/'))!;
-      expect(base.src).toContain('doll-anchored/m/_left_arm_cutout.png');
+      expect(base.src).toContain('doll-anchored/m/_left_arm_bow_fit_cutout.png');
       // no opaque eraser blob is painted over the scene
       expect(made.some((el) => el.src.includes('_left_arm_eraser.png'))).toBe(false);
       const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
-      const armAt = order.findIndex((s) => s.includes('bow-composite-recurved--arm.png'));
+      const armAt = order.findIndex((s) => s.includes('bow-composite-recurved--fit--arm.png'));
       const armorAt = order.findIndex((s) => s.includes('doll-anchored/m/armor--test-plate.png'));
-      const frontAt = order.findIndex((s) => s.includes('bow-composite-recurved--front.png'));
+      const frontAt = order.findIndex((s) => s.includes('bow-composite-recurved--fit--front.png'));
       expect(armAt).toBeGreaterThanOrEqual(0);
       expect(armorAt).toBeGreaterThan(armAt);
       expect(frontAt).toBeGreaterThan(armorAt);

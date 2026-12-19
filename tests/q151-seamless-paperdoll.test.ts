@@ -411,7 +411,7 @@ describe('Q151 seamless paperdoll guard', () => {
           }
           if (label === 'bow' || label === 'bow+shield') {
             const base = made.find((e) => e.className === '' && e.src.includes('/townart/'));
-            if (!base || !/_(left|right|both)_arm_cutout\.png$/.test(base.src)) bad.push(`${body} ${label}: base not swapped for arm cutout (${base?.src})`);
+            if (!base || !/_(left|right|both)_arm(?:_bow_fit)?_cutout\.png$/.test(base.src)) bad.push(`${body} ${label}: base not swapped for arm cutout (${base?.src})`);
           }
           if (label === 'bow+shield') {
             const shieldAt = srcs.findIndex((s) => s.includes('shield-kite-guard'));
@@ -511,6 +511,6 @@ describe('Q151 seamless paperdoll guard', () => {
 
 /** Reverse map a rendered layer src back to its doll-layers key (for paint-order assertions). */
 function layerKeyOf(src: string, set: DollSet): string {
-  const hit = Object.entries(set.layers).find(([, l]) => src.endsWith(`/${l.dir ?? 'doll'}/${l.file}`) || (l.cutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.cutFile}`)) || (l.armFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.armFile}`)));
+  const hit = Object.entries(set.layers).find(([, l]) => src.endsWith(`/${l.dir ?? 'doll'}/${l.file}`) || (l.cutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.cutFile}`)) || (l.bowCutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.bowCutFile}`)) || (l.armFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.armFile}`)));
   return hit ? hit[0] : 'weapon';
 }
