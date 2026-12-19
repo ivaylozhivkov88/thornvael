@@ -74,6 +74,13 @@ describe("playtest brain", () => {
     expect(out.keys.attack).toBe(false);
   });
 
+  it("uses a healing draught earlier when a named boss is nearby", () => {
+    const hero = { x: 10, y: 10, hp: 65, maxHp: 100, potions: 2 };
+    const foe = { x: 12, y: 10, hp: 500, family: "thornmaw", dist: 2 };
+    expect(decide(snap({ hero, enemies: [{ ...foe, rank: "superUnique" }] })).drink).toBe(true);
+    expect(decide(snap({ hero, enemies: [{ ...foe, rank: "normal" }] })).drink).toBe(false);
+  });
+
   it("returns idle with no objective and no foes", () => {
     const out = decide(snap());
     expect(out.reason).toBe("idle");
