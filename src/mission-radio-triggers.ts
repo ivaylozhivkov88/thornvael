@@ -81,11 +81,7 @@ export class MissionRadioTriggers {
     // single-objective missions — the opening quarter of the enemy force broken.
     if (s.objectivesTotal >= 2) {
       if (s.objectivesDone > 0 && s.objectivesDone * 2 >= s.objectivesTotal) mark('mid');
-    } else if (
-      s.foesAlive > 0 &&
-      this.foesStart >= 4 &&
-      s.foesAlive <= this.foesStart * MID_FALLBACK_FOES_FRACTION
-    ) {
+    } else if (s.foesAlive > 0 && this.foesStart >= 4 && s.foesAlive <= this.foesStart * MID_FALLBACK_FOES_FRACTION) {
       mark('mid');
     }
 

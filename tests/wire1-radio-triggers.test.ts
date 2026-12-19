@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { resolveDialogueVoiceClip } from '../src/audio-catalog';
 import {
   DANGER_NEARBY_FOES,
-  MissionRadioTriggers,
   type MissionRadioSnapshot,
+  MissionRadioTriggers,
   objectiveProgress,
 } from '../src/mission-radio-triggers';
 import { VOICE_CLIP_IDS } from '../src/voice-clips';
@@ -72,21 +72,18 @@ describe('WIRE1: Kokoro B.8 mid / danger / reinforce runtime triggers', () => {
       // 2) Half the authored objectives are done: mission midpoint.
       for (const kind of t.update(snap({ foesAlive: 5, foesActive: 5, objectivesDone: 1 }))) fired.push(kind);
       // 3) A pack closes on the living hero: danger.
-      for (const kind of t.update(snap({ foesAlive: 5, foesActive: 5, objectivesDone: 1, nearbyFoes: DANGER_NEARBY_FOES })))
+      for (const kind of t.update(
+        snap({ foesAlive: 5, foesActive: 5, objectivesDone: 1, nearbyFoes: DANGER_NEARBY_FOES }),
+      ))
         fired.push(kind);
       expect(fired.sort(), mission).toEqual(['danger', 'mid', 'reinforce']);
       // Each fired kind resolves to the mission's real B.8 clip.
       for (const kind of fired as ('mid' | 'danger' | 'reinforce')[]) {
         const text = radioLine(mission, kind)!;
-        expect(resolveDialogueVoiceClip('Radio dispatch', text), `${mission} ${kind}`).toBe(
-          `radio_${mission}_${kind}`,
-        );
+        expect(resolveDialogueVoiceClip('Radio dispatch', text), `${mission} ${kind}`).toBe(`radio_${mission}_${kind}`);
       }
       // Nothing repeats on later frames.
-      expect(
-        t.update(snap({ foesAlive: 2, foesActive: 2, objectivesDone: 2, nearbyFoes: 9 })),
-        mission,
-      ).toEqual([]);
+      expect(t.update(snap({ foesAlive: 2, foesActive: 2, objectivesDone: 2, nearbyFoes: 9 })), mission).toEqual([]);
     }
   });
 
@@ -145,7 +142,16 @@ describe('WIRE1: Kokoro B.8 mid / danger / reinforce runtime triggers', () => {
       /function playRadioVoice\(line: string \| null\): void \{[\s\S]{0,220}?resolveDialogueVoiceClip\("Radio dispatch", line\)[\s\S]{0,80}?playDialogueVoice\(clip\)/,
     );
     // The existing wired kinds stay intact.
-    for (const kind of ['start', 'win', 'lose', 'half_cleared', 'low_hp', 'victory_flavour', 'boss_spawn', 'boss_low']) {
+    for (const kind of [
+      'start',
+      'win',
+      'lose',
+      'half_cleared',
+      'low_hp',
+      'victory_flavour',
+      'boss_spawn',
+      'boss_low',
+    ]) {
       expect(main, kind).toContain(`"${kind}"`);
     }
   });
