@@ -212,6 +212,11 @@ import {
   setMercAct,
 } from "./missioncontent";
 import {
+  DANGER_RADIUS_TILES,
+  MissionRadioTriggers,
+  objectiveProgress,
+} from "./mission-radio-triggers";
+import {
   applyChoiceEffect,
   applyMissionStartEffects,
   type ChoiceSide,
@@ -2797,6 +2802,8 @@ let telemetryBossMusic: string | null = null;
 let radioFoes0 = 0,
   radioHalf = false,
   radioLow = false;
+/** WIRE1/Kokoro B.8: mid / danger / reinforce radio triggers (each once per mission). */
+const radioTriggers = new MissionRadioTriggers();
 /** Choice gold/recruit effects wait for the next script tick so start-of-mission triggers (purse) land first. */
 let pendingChoiceEffect: ChoiceSide | null = null;
 let pendingChoiceReadyTick = 0;
@@ -2814,6 +2821,7 @@ if (loadedMission && contentKey && !isTownNode) {
   radioFoes0 = 0;
   radioHalf = false;
   radioLow = false;
+  radioTriggers.reset();
 }
 if (loadedMission && contentKey)
   void missionRadio(contentKey, "start").then((l) => {
@@ -4597,6 +4605,39 @@ function updateStats(): void {
             toast(`Radio: ${l}`);
             playRadioVoice(l);
           }
+        });
+      }
+      // WIRE1/Kokoro B.8: mid (mission midpoint), danger (a pack closes on the
+      // hero) and reinforce (staged/outpost enemy group arrives) from live state.
+      const obj = objectiveProgress(loadedMission?.doc.text ?? {}, sim.script?.st.sub);
+      const heroId = sim.hero?.id ?? 0;
+      const heroAlive =
+        sim.hero !== undefined && heroId >= 0 && heroId < sim.count && sim.cb.hp[heroId] > 0;
+      const heroHpPct = sim.cb.hp[0] > 0 ? hh : 0;
+      let foesActive = 0;
+      let nearbyFoes = 0;
+      const dangerR2 = (DANGER_RADIUS_TILES * FP) ** 2;
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.team[i] !== 1 || sim.cb.hp[i] <= 0 || sim.hidden[i]) continue;
+        foesActive++;
+        if (heroAlive) {
+          const dx = sim.x[i] - sim.x[heroId];
+          const dy = sim.y[i] - sim.y[heroId];
+          if (dx * dx + dy * dy <= dangerR2) nearbyFoes++;
+        }
+      }
+      for (const kind of radioTriggers.update({
+        foesAlive: aliveFoes,
+        foesActive,
+        objectivesDone: obj.done,
+        objectivesTotal: obj.total,
+        heroHpPct,
+        nearbyFoes,
+      })) {
+        void missionRadio(contentKey, kind).then((l) => {
+          if (!l) return;
+          toast(`Radio: ${l}`);
+          playRadioVoice(l);
         });
       }
     }
