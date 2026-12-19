@@ -2,6 +2,14 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-20 00:05 Sofia
+
+- **Час/бюджет:** 00:05 Sofia, 20.12.2026 (евтин прозорец). Pill: month **51.13%** (4 550 600 085 / 8.9B), ден **0**, седмица **94.22%**, resetAt 2027-01-04. **ВАЖНО:** в 19.12 23:30 pill беше month **67.53%** (≈6.01B); след 23:48 сумата в `opencode.db` е 4 551 706 143 (34 346 assistant съобщения) → DB е изчистен/подмладен и pill-ът подценява с ~16.4%. За бюджет ползвам реалния базис **~67.5%** (R≈32.5%): до 03.01 17:00 остават 14.7 дни → **D ≈ 2.21%/ден** (≈197M токена/ден, ≈$2.21), твърд дневен таван 3.9% (≈347M). Дневният токен отчет от DB за 20.12 е точен (започва от 0).
+- **Завършено 19.12 (финал):** VFX1 shadow bolt (`96011b70` + fix/biome `ca6ad391`/`d722c4c9`, `docs/VFX1-SHADOW-BOLT.md`, 9 guard теста, 64/64 targeted, жив smoke 0 console грешки, `docs/screenshots/vfx1-*.png`) и WIRE1 Kokoro B radio (`src/mission-radio-triggers.ts` + `src/main.ts`, 138/138 клипа mid/danger/reinforce с реални тригери, `tests/wire1-radio-triggers.test.ts` 7/7, 16/16 с cb8, жив Playwright smoke). Зелен чифт за двата: **CI `50482132089` success + Deploy `50482132070` success на `c2cf3780`** (наследник, съдържащ `9e4069da`/`4a72e1ed`); комити `2f5bb492`, `1e6f0c26`, `e7ed7cc4`, `4a72e1ed`. Честно: телефонът Not yet played by a person; mid за 1-обективни мисии е с 25%-праг; danger не е low-HP.
+- **Локални Codex комити (00:05):** `1aa75a8b PROP1-fit-approved-melee-and-remove-preview-matte` (64 нови `melee-*--fit.png` + `docs/PROP1-STATUS.md`) е **без `assets.json` provenance** → НЕ е качен; чака provenance (Codex/Ember) или upload фикс. `364b9562` и `7c942647` вече са в origin (дубликат/качен).
+- **Опашка:** WIRE1 DONE; WIRE2 е запазена за Codex Sol; WIRE3/WIRE4/WIRE5/WIRE6 свободни (по реда след WIRE2; WIRE4/PROP1 check:doll се застъпва с PROP1 Codex); VFX2/VFX3 Ember; BLEND1 Ember (блокиран: няма Blender/FBX); GS4 DONE `3113372b`; GS5 в origin `73ee217f`; PROP1 при Codex Sol. Следваща моя точка: без дублиране на Codex Sol — поемане на WIRE3/WIRE4 (doll legacy + check:doll) или WIRE6 (cross-sex fit одит) след WIRE2, после VFX остатъци.
+- **Точна точка за продължаване:** 20.12 00:05 — дневен лимит ~2.2% (~197M); пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; насрочване за 06:00/12:00; отчет/проверки на всеки ~2 часа.
+
 ## 2026-12-19 12:52 Sofia
 
 - **Час/бюджет:** 12:52 Sofia, 19.12.2026 (извън пик). Pill (12:49): период **66.10%** (5 882 836 748 / 8.9B), ден **335 569 345** (≈**3.77%** от периода; твърд таван 3.9% ≈ 347M), седмица **159.30%**. Работено в worktree `C:\Users\SD\AppData\Local\Temp\opencode\wire1-wt` от `origin/main`; claim WIRE1 `2f5bb492` (12:18 Sofia).
