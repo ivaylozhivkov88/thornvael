@@ -388,10 +388,10 @@ export function travelStalled(input) {
 }
 
 /**
- * Walk targets for a zone route. Each hop aims at the gate the *destination*
- * zone keeps for the zone behind it, so the leg always lies ahead on the road
- * (the from-zone's gate can already be behind the hero when falling back). The
- * last leg is the destination centre. A doorless hop falls back to that centre.
+ * Walk targets for a zone route. Each hop aims at the departure gate in the
+ * current zone. The engine triggers a transition there and lands the hero at
+ * the reciprocal gate, which may be hundreds of tiles away.
+ * The last leg is the destination centre.
  */
 export function routeLegs(zones, route) {
   const index = zones instanceof Map ? zones : zoneIndex(zones);
@@ -403,7 +403,7 @@ export function routeLegs(zones, route) {
     const from = index.get(route[i]);
     const to = index.get(route[i + 1]);
     if (!from || !to) return [];
-    const door = (to.doors ?? []).find((d) => d.to === from.id);
+    const door = (from.doors ?? []).find((d) => d.to === to.id);
     if (!door) continue; // the final centre leg covers a doorless hop
     legs.push({
       x: door.x + 0.5,
@@ -416,11 +416,11 @@ export function routeLegs(zones, route) {
   return legs;
 }
 
-/** Drop legs the hero already stands on, so pathing does not jog backwards. */
+/** Drop reached centres. Gates stay active until the reported zone changes. */
 export function trimLegs(legs, hero, arrive = 1.8) {
   if (!hero || !Array.isArray(legs)) return [];
   let start = 0;
-  while (start < legs.length && Math.hypot(legs[start].x - hero.x, legs[start].y - hero.y) < arrive) {
+  while (start < legs.length && !legs[start].label?.startsWith('gate:') && Math.hypot(legs[start].x - hero.x, legs[start].y - hero.y) < arrive) {
     start += 1;
   }
   return legs.slice(start);
@@ -970,7 +970,8 @@ export function decide(snap, ctx = {}) {
   const objective = ctx.objective ?? snap.objective ?? null;
   const nearest = enemies.find((e) => Number.isFinite(e.x) && Number.isFinite(e.y)) ?? null;
   const hpRatio = hero.maxHp > 0 ? hero.hp / hero.maxHp : 1;
-  const drink = hpRatio < LOW_HP && (hero.potions ?? 0) > 0;
+  const bossNearby = enemies.some(e => (e.rank === 'boss' || e.rank === 'superUnique') && Math.hypot(e.x - hero.x, e.y - hero.y) <= 12);
+  const drink = hpRatio < (bossNearby ? 0.75 : LOW_HP) && (hero.potions ?? 0) > 0;
   const danger = nearest ? Math.hypot(nearest.x - hero.x, nearest.y - hero.y) : Number.POSITIVE_INFINITY;
 
   // Retreat beats everything: at critical health, or told to fall back (low

@@ -153,21 +153,21 @@ describe("routing", () => {
     expect(zoneRoute(world, "town", "m99")).toBeNull();
   });
 
-  it("walks the destination gate, then the destination centre", () => {
+  it("walks the departure gate, then the destination centre", () => {
     expect(routeLegs(world, ["town", "m01-outskirts"])).toEqual([
-      { x: 66.5, y: 20.5, label: "gate:town→m01-outskirts" },
+      { x: 55.5, y: 20.5, label: "gate:town→m01-outskirts" },
       { x: 86, y: 20, label: "centre:m01-outskirts" },
     ]);
     expect(routeLegs(world, ["town", "m01-outskirts", "m01-willows"])).toEqual([
-      { x: 66.5, y: 20.5, label: "gate:town→m01-outskirts" },
-      { x: 110.5, y: 20.5, label: "gate:m01-outskirts→m01-willows" },
+      { x: 55.5, y: 20.5, label: "gate:town→m01-outskirts" },
+      { x: 105.5, y: 20.5, label: "gate:m01-outskirts→m01-willows" },
       { x: 130, y: 20, label: "centre:m01-willows" },
     ]);
   });
 
-  it("falls back to a gate behind when walking back to town", () => {
+  it("uses the current zone departure gate when walking back to town", () => {
     expect(routeLegs(world, ["m01-outskirts", "town"])).toEqual([
-      { x: 55.5, y: 20.5, label: "gate:m01-outskirts→town" },
+      { x: 66.5, y: 20.5, label: "gate:m01-outskirts→town" },
       { x: 28, y: 22, label: "centre:town" },
     ]);
   });
@@ -188,9 +188,10 @@ describe("routing", () => {
     expect(routeLegs(world, null)).toEqual([]);
   });
 
-  it("trims legs the hero is already standing on", () => {
+  it("keeps a departure gate until the zone changes", () => {
     const legs = routeLegs(world, ["town", "m01-outskirts", "m01-willows"]);
-    expect(trimLegs(legs, { x: 66.6, y: 20.4 }).map((l) => l.label)).toEqual([
+    expect(trimLegs(legs, { x: 55.6, y: 20.4 }).map((l) => l.label)).toEqual([
+      "gate:town→m01-outskirts",
       "gate:m01-outskirts→m01-willows",
       "centre:m01-willows",
     ]);

@@ -426,3 +426,5 @@ Q10 фаза 10 т.4: виж docs/Q10-SOAK.md. Следва т.5.
 Q10 фаза 10 т.5: 38/38 seeded fuzz теста за карти, битка, drop и куестове. Офлайн възстановени липсващи локални зависимости от кеша. Следва фаза 11.
 
 Q10 phase 11 readiness assessment: docs/Q10-READINESS.md. Final acceptance remains blocked pending live playthroughs, devices and CI/Deploy.
+
+Q10: Codex resumes Act I navigation and live playthrough.

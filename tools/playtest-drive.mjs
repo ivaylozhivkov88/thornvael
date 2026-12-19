@@ -70,6 +70,7 @@ function parseArgs(argv) {
     else if (arg === '--out') out.out = resolve(String(next()));
     else if (arg === '--headful') out.headful = true;
     else if (arg === '--debug') out.debug = true;
+    else if (arg === '--main-story') out.mainStory = true;
     else if (arg === '--help' || arg === '-h') out.help = true;
   }
   return out;
@@ -375,14 +376,7 @@ async function dismissZoneEventPanel(page, snapshot) {
   }
   if (!/^A Moment on the Road:/i.test(label ?? '')) return false;
   if (!(await page.locator('#panel').isVisible().catch(() => false))) return false;
-  await page.keyboard.press('Escape').catch(() => {});
-  await sleep(150);
-  const stillOpen = await page
-    .locator('#panel')
-    .isVisible()
-    .catch(() => false);
-  if (stillOpen) await click(page, page.locator('#panel-close'), 1200);
-  return true;
+  return await click(page, page.locator('#panel-close'), 1200);
 }
 
 /** One real click; true when something was clicked. Never blocks the run. */
@@ -997,7 +991,7 @@ async function hireMercTown(page, log, budget = 200) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log('Usage: node tools/playtest-drive.mjs [--url URL] [--minutes N] [--out DIR] [--headful] [--debug]');
+    console.log('Usage: node tools/playtest-drive.mjs [--url URL] [--minutes N] [--out DIR] [--headful] [--debug] [--main-story]');
     return;
   }
   const base = args.url.replace(/\/+$/, '');
@@ -1347,6 +1341,7 @@ async function main() {
     }));
   /** Accept and turn-in jobs the hub NPCs are waiting for right now. */
   const questJobs = () => {
+    if (args.mainStory) return [];
     const jobs = questPlan({
       quests: questsSinceAccept().filter((quest) => (quest.act ?? 1) === 1 && !questBlocked.has(quest.id)),
       npcs: townNpcs,
@@ -1385,7 +1380,7 @@ async function main() {
           slainByZone: stats.killsByZone,
           familyByZone,
           slainByFamily: stats.killsByZoneFamily,
-          needs: questNeeds(),
+          needs: args.mainStory ? [] : questNeeds(),
           maxQuestHops: QUEST_MAX_HOPS,
         });
     if (!pick?.zoneId) return null;
@@ -1659,6 +1654,16 @@ async function main() {
     // own button is clicked here; the talk loop owns the conversation.
     if (await dismissBriefing(page)) {
       await sleep(600);
+      continue;
+    }
+    // A card can close itself just before Escape reaches the game. In that
+    // case Escape opens the pause menu, whose buttons consume movement input.
+    // Resume using the ordinary UI action before planning another move.
+    if (await click(page, page.getByRole('button', { name: /^Resume Game/ }), 1200)) {
+      await setKeys({});
+      lastMoveKey = '';
+      log('  resumed from an open pause menu');
+      await sleep(250);
       continue;
     }
     // A road-event card is a modal for the input layer even when the snapshot's
@@ -2376,11 +2381,9 @@ async function main() {
           });
         }
       }
-      // Act I is a finite list: when every m01 zone's authored objective is settled (cleared, or
-      // explicitly skipped with a reason), there is nothing left to prove. Run 6 finished all five
-      // by minute 22 and then farmed respawned trash for 20 minutes at the warcamp→m02 door, which
-      // only opens from the campaign map. End cleanly instead of padding the kill count.
-      const actZones = [...zones.keys()].filter((id) => id.startsWith('m01-'));
+      // The stitched world contains m01 subzones and m02 through m11.
+      // A skipped objective is an incomplete run, even if the remaining ones are settled.
+      const actZones = zoneList.filter((zone) => zone.objective).map((zone) => zone.id);
       const settled = actZones.filter((id) => {
         // Cleared zones are not a safe signal here: a campaign-node clear event can legitimately
         // cover the whole group. The per-zone objective lifecycle is the truth.
@@ -2388,7 +2391,8 @@ async function main() {
         return Boolean(st && (st.done || st.skipped));
       });
       if (actZones.length > 0 && settled.length === actZones.length) {
-        stats.ending = 'objectives-complete';
+        const allDone = actZones.every((id) => objectiveState.get(id)?.done);
+        stats.ending = allDone ? 'objectives-complete' : 'objectives-incomplete';
         await event(page, 'run_complete', {
           zone: zoneId ?? undefined,
           detail:
@@ -2635,7 +2639,7 @@ async function main() {
       // out of the outskirts twice in the first two minutes to accept/turn in quests and never
       // killed the marked unit; the task is the zone's objective, not the quest log.
       const turnInReady = questJobs().some((job) => job.kind === 'turnin');
-      const needFirstHub = !zoneObjectiveOpen && hubTripDue && now - stats.startAt > 20_000;
+      const needFirstHub = !args.mainStory && !zoneObjectiveOpen && hubTripDue && now - stats.startAt > 20_000;
       // A ready turn-in is worth a walk home, but not in the first minutes of a
       // fresh zone: run 15 entered the willows, saw a finished sq49 and warped
       // out after 17 s, then spent the next four minutes walking back down the
@@ -2966,6 +2970,11 @@ async function main() {
       continue;
     }
     const decision = decide({ ...view, objective }, kitCtx);
+    // Apply the healing action before any potentially slow path or UI action.
+    if (decision.drink && now - drinkAt > 1600) {
+      drinkAt = now;
+      await page.keyboard.press('1').catch(() => {});
+    }
     if (decision.reason === 'prompt') {
       if (await dismissZoneEventPanel(page, snapshot)) {
         await setKeys({});
@@ -2984,7 +2993,10 @@ async function main() {
       await sleep(300);
       continue;
     }
-    if (decision.retreat && retreatTo) {
+    if (decision.retreat && !retreatTo) {
+      lastMoveKey = '';
+      await setKeys(decision.keys);
+    } else if (decision.retreat && retreatTo) {
       // Falling back is travel too: use the engine's pathing so walls and
       // houses do not trap the walker at a door.
       await setKeys({});
@@ -3037,11 +3049,6 @@ async function main() {
       }
     } else {
       await setKeys(decision.keys);
-    }
-
-    if (decision.drink && now - drinkAt > 1600) {
-      drinkAt = now;
-      await page.keyboard.press('1').catch(() => {});
     }
 
     // ---- class kit: skills first (no mana cost surprises), then a spell.
