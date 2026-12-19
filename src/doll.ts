@@ -5,7 +5,7 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string; bowCutFile?: string }
+export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string; bowCutFile?: string; paintedSkin?: boolean }
 export interface DollSet { gripHand: 'left' | 'right'; base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -374,7 +374,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
       expanded.push({ key: k, layer: l, file: l.armFile, order: armOrder, slot, tier, filter, paintedArm: true });
     }
     const mainFile = hasFittedBow && !hasOffhand && l.bowCutFile ? l.bowCutFile : useArmorCut && l.cutFile ? l.cutFile : l.file;
-    expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter, paintedArm: Boolean(l.armFile) });
+    expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter, paintedArm: Boolean(l.armFile || l.paintedSkin) });
   }
   if ((cutLeft || cutRight) && cutDir) {
     const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? (hasFittedBow ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : (hasFittedCrossbow ? '_right_arm_crossbow_fit_cutout.png' : '_right_arm_cutout.png');
@@ -387,7 +387,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     if (slot !== undefined) o.dataset.layer = String(slot);
     o.src = `${base}townart/${l.dir ?? 'doll'}/${file}`;
     o.alt = '';
-    // Dual-Z weapon art includes exposed skin on both the arm and front layer.
+    // Dual-Z and fitted melee art include exposed skin in their weapon layers.
     // Match the body colouring so tier tints cannot change the colour of the gripping hand.
     const filters = paintedArm ? (set.baseFilter ?? '') : [set.layerFilter ?? '', filter].filter(Boolean).join(' ');
     const pos = l.full || (l.x === 0 && l.y === 0 && l.w === 100 && l.h === 100)

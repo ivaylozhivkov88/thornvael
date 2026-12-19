@@ -3,13 +3,17 @@ import { readFileSync } from 'node:fs';
 import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
 
 describe('painted figure looks', () => {
-  it('picks a weapon layer by item family for warriors', () => {
+  it('picks the fitted weapon layer for existing warrior items', () => {
     const set = dollSet(0, false)!;
     expect(lookFor(set, 0, 1, 'Recurve Bow')).toBe('weapon:Recurve Bow');
-    expect(lookFor(set, 0, 1, 'Woodcutter Handaxe')).toBe('weapon-axe');
-    expect(lookFor(set, 0, 1, 'Heavy Morningstar')).toBe('weapon-mace');
-    expect(lookFor(set, 0, 1, 'Duelist Poignard')).toBe('weapon-dagger');
-    expect(lookFor(set, 0, 1, 'Flamberge')).toBe('weapon');
+    expect(lookFor(set, 0, 1, 'Woodcutter Handaxe')).toBe('weapon:Woodcutter Handaxe');
+    expect(lookFor(set, 0, 1, 'Heavy Morningstar')).toBe('weapon:Heavy Morningstar');
+    expect(lookFor(set, 0, 1, 'Duelist Poignard')).toBe('weapon:Duelist Poignard');
+    expect(lookFor(set, 0, 1, 'Flamberge')).toBe('weapon:Flamberge');
+    expect(set.layers['weapon:Woodcutter Handaxe'].file).toBe('melee-hatchet--fit.png');
+    expect(set.layers['weapon:Heavy Morningstar'].file).toBe('melee-mace--fit.png');
+    expect(set.layers['weapon:Duelist Poignard'].file).toBe('melee-dagger--fit.png');
+    expect(set.layers['weapon:Flamberge'].file).toBe('melee-claymore_v2--fit.png');
   });
 
   it('keeps the staff for mages', () => {
