@@ -803,7 +803,10 @@ export class VfxSystem {
       .then(({ GodrayFilter, MotionBlurFilter }) => {
         this.apexFilterLoading = false;
         if (this.disposed) return;
-        this.godrayFilter ??= new GodrayFilter({ angle: 35, gain: 0.55, lacunarity: 2.5, time: 0, alpha: 0.85 });
+        // RDY2 audit: at game zoom the godray output veils the whole screen
+        // black (input layer is mostly transparent); alpha/gain tuned down so
+        // rays read as light shafts without hiding the battlefield.
+        this.godrayFilter ??= new GodrayFilter({ angle: 35, gain: 0.2, lacunarity: 2.5, time: 0, alpha: 0.15 });
         this.motionBlurFilter ??= new MotionBlurFilter({ velocity: { x: 0, y: 0 }, kernelSize: 5 });
         this.refreshAirFilters();
       })
@@ -831,7 +834,7 @@ export class VfxSystem {
     if (dispOn && this.displacementFilter) chain.push(this.displacementFilter);
     // PX5: apex-moment godrays + meteor motion blur at the end of the chain (off on Low).
     if (this.quality > 0 && this.apexGodrayOn && this.godrayFilter && !chain.includes(this.godrayFilter)) {
-      this.godrayFilter.gain = this.quality === 1 ? 0.32 : 0.55;
+      this.godrayFilter.gain = this.quality === 1 ? 0.12 : 0.2;
       chain.push(this.godrayFilter);
     }
     if (this.quality > 0 && this.meteorFalling && this.motionBlurFilter && !chain.includes(this.motionBlurFilter)) {

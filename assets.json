@@ -30552,6 +30552,36 @@
       "source": "Playwright screenshot from live Act 1 playtest path (RDY1) on fresh vite build, 2026-12-19",
       "note": "RDY1: named loot drop Alder Vanguard's Sallet after the fight, foes counter dropping"
     },
+    {
+      "path": "docs/screenshots/rdy2-low.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY2 visual audit on fresh vite build, 2026-12-19",
+      "note": "RDY2 audit Low: melee combat vs Briar Hounds, no bloom chain, SPR shadow/outline visible"
+    },
+    {
+      "path": "docs/screenshots/rdy2-medium.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY2 visual audit on fresh vite build, 2026-12-19",
+      "note": "RDY2 audit Medium: combat frame with bloom chain active (probe airFilters=4)"
+    },
+    {
+      "path": "docs/screenshots/rdy2-high.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY2 visual audit on fresh vite build, 2026-12-19",
+      "note": "RDY2 audit High: combat with bloom + red erosion puffs under hounds, gold hero outline"
+    },
+    {
+      "path": "docs/screenshots/rdy2-high-meteor.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY2 visual audit on fresh vite build, 2026-12-19",
+      "note": "RDY2 audit High: meteor fall after godray tuning (alpha 0.15) — scene readable, no black veil"
+    },
+    {
+      "path": "docs/screenshots/rdy2-high-impact.png",
+      "license": "own",
+      "source": "Playwright screenshot from RDY2 visual audit on fresh vite build, 2026-12-19",
+      "note": "RDY2 audit High: meteor impact with motion-blur streak, battlefield readable after tuning"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
