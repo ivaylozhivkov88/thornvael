@@ -394,6 +394,14 @@ describe('Q151 seamless paperdoll guard', () => {
           for (let i = 1; i < orders.length; i++) if (orders[i]! < orders[i - 1]!) bad.push(`${body} ${label}: layer order not sorted (${orders.join(',')})`);
           for (const l of layers) if (!existsSrc(l.src)) bad.push(`${body} ${label}: broken src ${l.src}`);
           const srcs = layers.map((e) => e.src);
+          if (label === 'bow' || label === 'bow+shield') {
+            for (const layer of layers.filter((e) => /--(?:arm|front)\.png$/.test(e.src))) {
+              const expected = set.baseFilter ? `filter:${set.baseFilter};` : '';
+              if (expected ? !layer.style.cssText.includes(expected) : layer.style.cssText.includes('filter:')) {
+                bad.push(`${body} ${label}: painted skin tinted independently of body (${layer.src})`);
+              }
+            }
+          }
           if (bySlot.has(3) && bySlot.has(2)) {
             const armorIdx = srcs.findIndex((s) => s.includes('/doll-anchored/') && (s.includes('/armor--') || s.includes('/robe-')));
             const helmIdx = srcs.findIndex((s) => /helm--/.test(s));
