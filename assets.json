@@ -42635,6 +42635,390 @@
    "license": "own",
    "source": "Playwright screenshot from live game pass (WIRE1) on fresh vite build (local preview 4187), 2026-12-19",
    "note": "WIRE1: mid trigger live in m01 - alive foes 723->533 (<75%) -> radio_m01_mid.m4a fetched + Radio toast in DOM"
+  },
+  {
+   "path": "docs/screenshots/prop1-approved-bows-live.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bone-bow-fixed-f.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bow-grips-after.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bow-grips-before.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bow-source-before-after-f.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bow-source-before-after-m.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bows-live-before-after-f.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-bows-live-before-after-m.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-crossbow-source-before-after-f.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-crossbow-source-before-after-m.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-crossbows-live-before-after-f.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "docs/screenshots/prop1-crossbows-live-before-after-m.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/_left_arm_bow_fit_cutout.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/_right_arm_crossbow_fit_cutout.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-bone-necro--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-bone-necro--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-composite-recurved--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-composite-recurved--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-elven-ranger--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-elven-ranger--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-long-yew--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-long-yew--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-short-hunting--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-short-hunting--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-steel-war--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/bow-steel-war--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-dark-rune--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-dark-rune--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-heavy-arbalest--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-heavy-arbalest--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-light-wood--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-light-wood--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-repeater--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/crossbow-repeater--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/_left_arm_bow_fit_cutout.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/_right_arm_crossbow_fit_cutout.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-bone-necro--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-bone-necro--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-composite-recurved--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-composite-recurved--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-elven-ranger--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-elven-ranger--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-long-yew--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-long-yew--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-short-hunting--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-short-hunting--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-steel-war--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/bow-steel-war--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-dark-rune--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-dark-rune--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-heavy-arbalest--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-heavy-arbalest--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-light-wood--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-light-wood--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-repeater--fit--arm.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/crossbow-repeater--fit--front.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-air-archmage--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-apprentice--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-astral-master--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-earth-druid--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-fire-mage--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-necro-acolyte--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-necro-lord--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/robe-water-mage--bow-fit.png",
+   "license": "own",
+   "source": "Created by Codex PROP1/Q10 commits picked in Ember Codex upload №6, 2026-12-19",
+   "note": "PROP1 Codex: doll bow-grip fit layer (picked in Codex upload №6)"
   }
  ],
  "townart/portrait-necromancer.png": {
