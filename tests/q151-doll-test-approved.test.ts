@@ -126,11 +126,15 @@ describe('Q151 doll-test approved list and full combination review', () => {
     for (const b of BODIES) {
       const sex = SEX(b);
       const table = DATA.bodies[b]!;
-      // Q151 fixed Scholar Hat box (identical to src/doll-layers.json helm:Conclave Grounding Hat)
+      // WIRE3: Scholar Hat (and every approved helm) now uses the anchored 597x800 layer in both
+      // src/doll-layers.json and the doll-test page, preserving the approved head placement.
       for (const t of ['warrior-m', 'warrior-f', 'mage-m', 'mage-f']) {
         const g = LAYERS[t]!['helm:Conclave Grounding Hat']!;
+        expect([g.dir, g.file, g.x, g.y, g.w, g.h, g.rot ?? 0], `${b} ${t}`).toEqual([`doll-anchored/${t.endsWith('-f') ? 'f' : 'm'}`, 'helm-witchhat-rope--fit.png', 0, 0, 100, 100, 0]);
+      }
+      {
         const p = table['helm:helm--witchhat-rope']!;
-        expect([p.file, p.x, p.y, p.w, p.h, p.rot, p.scale], `${b} ${t}`).toEqual([`townart/doll-new/${g.file}`, g.x, g.y, g.w, g.h, g.rot, 1]);
+        expect([p.file, p.x, p.y, p.w, p.h, p.rot ?? 0, p.scale], `${b} Scholar Hat page`).toEqual([`townart/doll-anchored/${sex}/helm-witchhat-rope--fit.png`, 0, 0, 100, 100, 0, 1]);
       }
       // Q82 staff scale boxes match the game table
       for (const staff of ['staff-crystal', 'staff-lantern', 'staff-book', 'staff-dark']) {
@@ -160,11 +164,12 @@ describe('Q151 doll-test approved list and full combination review', () => {
         const l = table[`handweapon:${w}`]!;
         expect([l.file, l.armFile, l.armCut, l.x, l.y, l.w, l.h], `${b} ${w}`).toEqual([`townart/doll-anchored/${sex}/${w}--front.png`, `townart/doll-anchored/${sex}/${w}--arm.png`, 'right', 0, 0, 100, 100]);
       }
-      // helms stay in the doll-new approved batch and inside the 597x800 canvas on the head
+      // WIRE3: helms use the anchored 597x800 full-canvas layers and stay inside the canvas on the head
       const a = ANCHORS[b]!;
       for (const name of DATA.items.helm!) {
         const l = table[`helm:${name}`]!;
-        expect(l.file, `${b} ${name}`).toBe(`townart/doll-new/${name}.png`);
+        const fit = `helm-${name.replace(/^helm--/, '')}--fit.png`;
+        expect([l.file, l.x, l.y, l.w, l.h, l.rot ?? 0, l.scale], `${b} ${name}`).toEqual([`townart/doll-anchored/${sex}/${fit}`, 0, 0, 100, 100, 0, 1]);
         const box = contentBox(l, png(l.file), a.canvas);
         expect(box.y0, `${b} ${name} top`).toBeGreaterThanOrEqual(-0.5);
         expect(box.x0, `${b} ${name} left`).toBeGreaterThanOrEqual(0);

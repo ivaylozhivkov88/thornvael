@@ -43373,6 +43373,210 @@
    "license": "own",
    "source": "Created by Codex PROP1 commits picked in Ember Codex upload №7, 2026-12-20",
    "note": "PROP1 Codex: doll melee-grip fit layer (picked in Codex upload №7)"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-cagehelm--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-circlet--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-goggles--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-inquisition-sight-veil--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-iron-crown--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-iron-crown-2--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-midge-veil-hood--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-minerhelm--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-ossuary-keepers-cowl--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-peat-sinkers-cowl--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-sallet--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-scriptorium-veil-cowl--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-thorn-thicket-cap--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-visor--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-witchhat-belt--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/helm-witchhat-rope--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-cagehelm--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-circlet--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-goggles--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-inquisition-sight-veil--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-iron-crown--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-iron-crown-2--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-midge-veil-hood--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-minerhelm--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-ossuary-keepers-cowl--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-peat-sinkers-cowl--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-sallet--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-scriptorium-veil-cowl--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-thorn-thicket-cap--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-visor--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-witchhat-belt--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/helm-witchhat-rope--fit.png",
+   "license": "own",
+   "source": "tools/wire3-fit-approved-helms.py from approved legacy pct-box helm sprite (source art unchanged)",
+   "note": "WIRE3: full-canvas 597x800 anchored render of approved helm layer"
+  },
+  {
+   "path": "docs/screenshots/wire3-migrated-m.png",
+   "license": "own",
+   "source": "Playwright contact sheet from live game (WIRE3) on vite dev 5189 from worktree, 2026-12-20",
+   "note": "WIRE3: male paperdoll in live inventory - Iron Helm + Leather Cap (anchored helms), Colossus of the Fallen Dynasty (claymore_v2 fit), Blood-Drinker's Crescent (war_sickle fit)"
+  },
+  {
+   "path": "docs/screenshots/wire3-migrated-f.png",
+   "license": "own",
+   "source": "Playwright contact sheet from live game (WIRE3) on vite dev 5189 from worktree, 2026-12-20",
+   "note": "WIRE3: female paperdoll in live inventory - Wizard Hat + Shadow Mask (anchored helms), Colossus of the Fallen Dynasty (claymore_v2 fit), Blood-Drinker's Crescent (war_sickle fit)"
   }
  ],
  "townart/portrait-necromancer.png": {

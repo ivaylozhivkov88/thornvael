@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 469595218,
+ "total": 470280612,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -21460,6 +21460,70 @@
    "size": 56675
   },
   {
+   "path": "townart/doll-anchored/f/helm-cagehelm--fit.png",
+   "size": 35393
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-circlet--fit.png",
+   "size": 9105
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-goggles--fit.png",
+   "size": 11811
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-inquisition-sight-veil--fit.png",
+   "size": 26792
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-iron-crown--fit.png",
+   "size": 8737
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-iron-crown-2--fit.png",
+   "size": 9067
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-midge-veil-hood--fit.png",
+   "size": 28939
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-minerhelm--fit.png",
+   "size": 16616
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-ossuary-keepers-cowl--fit.png",
+   "size": 29738
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-peat-sinkers-cowl--fit.png",
+   "size": 31173
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-sallet--fit.png",
+   "size": 17966
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-scriptorium-veil-cowl--fit.png",
+   "size": 28807
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-thorn-thicket-cap--fit.png",
+   "size": 19401
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-visor--fit.png",
+   "size": 28102
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-witchhat-belt--fit.png",
+   "size": 22378
+  },
+  {
+   "path": "townart/doll-anchored/f/helm-witchhat-rope--fit.png",
+   "size": 15418
+  },
+  {
    "path": "townart/doll-anchored/f/melee-axe--fit.png",
    "size": 24324
   },
@@ -22178,6 +22242,70 @@
   {
    "path": "townart/doll-anchored/m/crossbow-toll-tower-prod.png",
    "size": 57017
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-cagehelm--fit.png",
+   "size": 35393
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-circlet--fit.png",
+   "size": 9105
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-goggles--fit.png",
+   "size": 11811
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-inquisition-sight-veil--fit.png",
+   "size": 27980
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-iron-crown--fit.png",
+   "size": 8737
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-iron-crown-2--fit.png",
+   "size": 9067
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-midge-veil-hood--fit.png",
+   "size": 29807
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-minerhelm--fit.png",
+   "size": 16616
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-ossuary-keepers-cowl--fit.png",
+   "size": 30773
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-peat-sinkers-cowl--fit.png",
+   "size": 32819
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-sallet--fit.png",
+   "size": 17966
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-scriptorium-veil-cowl--fit.png",
+   "size": 29966
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-thorn-thicket-cap--fit.png",
+   "size": 20013
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-visor--fit.png",
+   "size": 28102
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-witchhat-belt--fit.png",
+   "size": 22378
+  },
+  {
+   "path": "townart/doll-anchored/m/helm-witchhat-rope--fit.png",
+   "size": 15418
   },
   {
    "path": "townart/doll-anchored/m/melee-axe--fit.png",

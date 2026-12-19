@@ -17,7 +17,7 @@ const BODIES = [
  *  sprites and need anchored art (see docs/Q151-SEAMLESS-PAPERDOLL.md). Frozen on purpose:
  *  a new legacy mapping fails this guard, and fixing one should shrink the list. */
 const LEGACY_HANGING_KEYS = ['weapon', 'weapon-axe', 'weapon-mace', 'weapon-dagger'];
-const LEGACY_HANGING_ITEM_COUNT = 2; // PROP1: ambiguous Colossus and male sickle art still lack a confirmed current style
+const LEGACY_HANGING_ITEM_COUNT = 0; // WIRE3: all fitted melee weapons (including Colossus and Blood-Drinker's Crescent) now use anchored art
 
 type Layer = DollLayer & { dir?: string; file: string; armFile?: string; eraserFile?: string };
 const rawTables = JSON.parse(readFileSync('src/doll-layers.json', 'utf8')) as Record<string, Record<string, Layer>>;
@@ -320,7 +320,7 @@ describe('Q151 seamless paperdoll guard', () => {
       }
     }
     expect(sites.size).toBe(LEGACY_HANGING_ITEM_COUNT);
-    expect([...sites].sort()).toEqual(["Blood-Drinker's Crescent -> weapon", 'Colossus of the Fallen Dynasty -> weapon']);
+    expect([...sites].sort()).toEqual([]);
     expect(count).toBe(LEGACY_HANGING_ITEM_COUNT * BODIES.length);
     // and every one of those keys is really the legacy percent-box art (the reason it is P0)
     for (const k of LEGACY_HANGING_KEYS) {
@@ -332,12 +332,12 @@ describe('Q151 seamless paperdoll guard', () => {
     }
   });
 
-  it('all boots/armors/shields/focus items use the anchored 597x800 pipeline (no legacy pct boxes)', () => {
+  it('all boots/armors/shields/helms/focus items use the anchored 597x800 pipeline (no legacy pct boxes)', () => {
     const bad: string[] = [];
     for (const [cls, female, body] of BODIES) {
       const set = dollSet(cls, female)!;
       for (const def of GEAR) {
-        if (![Slot.Armor, Slot.Boots, Slot.Shield].includes(def.slot as 1 | 3 | 4)) continue;
+        if (![Slot.Armor, Slot.Boots, Slot.Helm, Slot.Shield].includes(def.slot as 1 | 2 | 3 | 4)) continue;
         for (const k of keysFor(set, def)) {
           const l = set.layers[k]!;
           if (def.slot === Slot.Shield && k.startsWith('offhand-mage')) continue; // legacy offhand sprites: P2, still anchored to free hand
@@ -363,6 +363,41 @@ describe('Q151 seamless paperdoll guard', () => {
       }
     }
   });
+
+  it('WIRE3: every helm item and the two remaining legacy melee uniques resolve to fitted anchored layers', () => {
+    const bad: string[] = [];
+    for (const [cls, female, body] of BODIES) {
+      const set = dollSet(cls, female)!;
+      const a = anchorOf(body);
+      for (const def of GEAR.filter((d) => d.slot === Slot.Helm)) {
+        const k = lookFor(set, def.slot, def.tier, def.name)!;
+        const l = set.layers[k]!;
+        const rel = `${dirOf(l)}/${l.file}`;
+        if (!isFull(l) || !dirOf(l).startsWith('doll-anchored/')) bad.push(`${body} ${def.name}: helm not anchored (${rel})`);
+        if (!/^helm-.*--fit\.png$/.test(l.file)) bad.push(`${body} ${def.name}: helm file ${rel}`);
+        if (!existsSync(`${TOWNART}/${rel}`)) { bad.push(`${body} ${def.name}: missing ${rel}`); continue; }
+        const im = png(rel);
+        if (im.w !== 597 || im.h !== 800) bad.push(`${body} ${def.name}: ${rel} dims ${im.w}x${im.h}`);
+        const b = contentBox(l, im, a.canvas);
+        if (b.y0 < -1 || b.x0 < -1 || b.x1 > a.canvas.w + 1 || b.y1 > a.canvas.h + 1) bad.push(`${body} ${def.name}: helm outside canvas`);
+        if (Math.abs((b.x0 + b.x1) / 2 - a.head.centerX) > a.head.width * 0.3) bad.push(`${body} ${def.name}: helm off-centre`);
+        if (b.y1 < a.head.top + 20 || b.y1 > a.head.bottom + 45) bad.push(`${body} ${def.name}: helm off the head`);
+      }
+      for (const name of ["Colossus of the Fallen Dynasty", "Blood-Drinker's Crescent"]) {
+        const k = lookFor(set, Slot.Weapon, 5, name)!;
+        const l = set.layers[k]!;
+        const rel = `${dirOf(l)}/${l.file}`;
+        if (!isFull(l) || !dirOf(l).startsWith('doll-anchored/') || !/^melee-.*--fit\.png$/.test(l.file)) bad.push(`${body} ${name}: melee not anchored (${rel})`);
+        if (!existsSync(`${TOWNART}/${rel}`)) { bad.push(`${body} ${name}: missing ${rel}`); continue; }
+        const im = png(rel);
+        if (im.w !== 597 || im.h !== 800) bad.push(`${body} ${name}: ${rel} dims ${im.w}x${im.h}`);
+        let grip = 0;
+        for (let y = 410; y < 445; y++) for (let x = 180; x < 222; x++) if (im.data[(y * im.w + x) * 4 + 3]! > 100) grip++;
+        if (grip < 400) bad.push(`${body} ${name}: fitted hand overlap ${grip} < 400`);
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 60000);
 
   it('runtime: every item composes on every body and full outfits keep boots < armor < shield/offhand < helm < weapon', () => {
     const prevDoc = globalThis.document;
@@ -431,8 +466,8 @@ describe('Q151 seamless paperdoll guard', () => {
           }
           if (bySlot.has(3) && bySlot.has(2)) {
             const armorIdx = srcs.findIndex((s) => s.includes('/doll-anchored/') && (s.includes('/armor--') || s.includes('/robe-')));
-            const helmIdx = srcs.findIndex((s) => /helm--/.test(s));
-            const weaponIdx = srcs.map((s, i) => (s.includes('weapon--') || s.includes('--front.png') || s.includes('staff-') || s.includes('wand-') || s.includes('spear-') ? i : -1)).filter((i) => i >= 0).pop() ?? -1;
+            const helmIdx = srcs.findIndex((s) => /\/helm-[^/]+--fit\.png$/.test(s));
+            const weaponIdx = srcs.map((s, i) => (s.includes('/melee-') || s.includes('weapon--') || s.includes('--front.png') || s.includes('staff-') || s.includes('wand-') || s.includes('spear-') ? i : -1)).filter((i) => i >= 0).pop() ?? -1;
             if (armorIdx >= 0 && helmIdx >= 0 && !(armorIdx < helmIdx)) bad.push(`${body} ${label}: armor ${armorIdx} not under helm ${helmIdx}`);
             if (weaponIdx >= 0 && helmIdx >= 0 && !(weaponIdx > helmIdx)) bad.push(`${body} ${label}: weapon ${weaponIdx} not over helm ${helmIdx}`);
           }
