@@ -36,10 +36,13 @@
 
 ## Доказателство
 
-- `node tools/check-queue-registry.mjs` на живата опашка (base `HEAD~1`):
-  `Rows: 90 (active+done); broken rows: 1; legacy done extra-column rows: 40`,
-  предупреждение само `BROKEN-ROW Q52` (реалният счупен ред), 0 предупреждения за
-  нови DONE редове; `--strict` връща 1 заради Q52.
+- `node tools/check-queue-registry.mjs` на живата опашка (код commit `3113372b`,
+  база `HEAD~1`): `Rows: 90 (active+done); broken rows: 1`, предупреждение
+  `BROKEN-ROW Q52` (реалният счупен ред), 0 предупреждения за нови DONE редове.
+  На по-късния `origin/main` `b712d054` скриптът хваща и новодобавените
+  `RDY1`–`RDY8` редове, на които липсва 5-тата колона „Източник / бележки“
+  (4 клетки вместо 5) — истински счупени редове, не се пипат от GS4.
+  `--strict` връща 1 заради тези legacy/чужди редове.
 - Негативни проверки: `tests/gs4-queue-registry.test.ts` (7/7 pass) — изтрит ред →
   `DELETED`, преномериран → `RENUMBERED`, преизползван ID → `REUSED-ID`, Q52-стил
   ред → `BROKEN-ROW` (report exit 0, `--strict` exit 1), нов DONE без commit/CI →
@@ -58,7 +61,7 @@
 | Предупреждение при счупен ред (като Q52) | built | `BROKEN-ROW Q52` на живата опашка; тест за Q52-стил ред (exit 0 report, exit 1 `--strict`) |
 | DONE само със commit + зелен CI+Deploy на един HEAD | built | `DONE-MISSING-EVIDENCE` за нов/променен DONE ред без двете доказателства; legacy редовете са отчетени, не блокирани |
 | Guard в CI срещу изтриване на правилото | built | REPO-09 в `tools/check-repo.mjs`; `check:repo` минава |
-| Проверено на реален регистър | built | `node tools/check-queue-registry.mjs` на `docs/AGENT-QUEUE.md`: хваща реалния Q52 ред, 0 фалшиви за нови редове |
+| Проверено на реален регистър | built | `node tools/check-queue-registry.mjs` на `docs/AGENT-QUEUE.md`: хваща реалния Q52 ред (и новите RDY1–RDY8 без 5-та колона), 0 фалшиви за нови DONE редове |
 | Автоматично блокиране на push при предупреждение | missing | report-only по подразбиране, за да не спира други агенти; `--strict` е налична локално/за бъдещ CI job |
 | Визуално доказателство | not assessed | неприложимо — процесен/регистър guard, няма игрална/UI промяна |
 
@@ -73,7 +76,8 @@ Not yet played by a person: не — промяната е процесен guar
   два run-а базата трябва да се подаде изрично (`--base origin/main`).
 - Разпознаването на DONE доказателството е текстово (`commit hash` + `CI` +
   `Deploy` + успех) в самия ред, не се сверява с GitHub API за run id-тата.
-- Старият Q52 ред не е поправен тук (извън обхвата на GS4) — само се хваща.
+- Старият Q52 ред и новите RDY1–RDY8 редове без 5-та колона не са поправени тук
+  (извън обхвата на GS4) — само се хващат и се отчитат.
 
 ## Една конкретна следваща корекция
 
