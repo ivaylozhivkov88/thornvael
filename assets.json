@@ -42515,6 +42515,18 @@
    "license": "own",
    "source": "Playwright screenshot of public/doll-test.html live (vite 5174), 2026-12-19 Q151 doll-test review",
    "note": "Q151 doll-test contact sheet: all 8 boots x 2 bodies"
+  },
+  {
+   "path": "docs/screenshots/wire1-radio-danger.png",
+   "license": "own",
+   "source": "Playwright screenshot from live game pass (WIRE1) on fresh vite build (local preview 4187), 2026-12-19",
+   "note": "WIRE1: danger trigger live in m01 - 4 foes near hero -> radio_m01_danger.m4a fetched + Radio toast in DOM"
+  },
+  {
+   "path": "docs/screenshots/wire1-radio-mid.png",
+   "license": "own",
+   "source": "Playwright screenshot from live game pass (WIRE1) on fresh vite build (local preview 4187), 2026-12-19",
+   "note": "WIRE1: mid trigger live in m01 - alive foes 723->533 (<75%) -> radio_m01_mid.m4a fetched + Radio toast in DOM"
   }
  ],
  "townart/portrait-necromancer.png": {
