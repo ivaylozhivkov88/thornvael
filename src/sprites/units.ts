@@ -571,6 +571,31 @@ export function hitFlashDecay(alpha: number, ticks: number): number {
   return alpha * Math.pow(0.82, d);
 }
 
+// SPR4: outline marking for the hero and bosses only (regular monsters and
+// townsfolk stay unfiltered — a filter per unit costs a render pass each).
+// pixi-filters is loaded lazily for the same DOM reason as PX1 in vfx.ts:
+// its top level touches `document`, which breaks node-side unit tests.
+export interface OutlineSpec {
+  thickness: number;
+  color: number;
+  alpha: number;
+  quality: number;
+}
+
+export function outlineSpecFor(isHeroUnit: boolean, bossDef?: BossSpriteDef): OutlineSpec | null {
+  if (bossDef) return { thickness: 3, color: bossDef.signatureColor, alpha: 1, quality: 0.15 };
+  if (isHeroUnit) return { thickness: 2, color: 0xf2c14e, alpha: 0.9, quality: 0.15 };
+  return null;
+}
+
+type OutlineFilterInstance = InstanceType<typeof import('pixi-filters')['OutlineFilter']>;
+type PixiFiltersModule = typeof import('pixi-filters');
+let pixiFiltersPromise: Promise<PixiFiltersModule> | null = null;
+function loadPixiFilters(): Promise<PixiFiltersModule> {
+  if (!pixiFiltersPromise) pixiFiltersPromise = import('pixi-filters');
+  return pixiFiltersPromise;
+}
+
 export class UnitSprite extends Container {
   readonly layers = Array.from({ length: 4 }, () => new Sprite());
   private frameKey = '';
@@ -596,6 +621,11 @@ export class UnitSprite extends Container {
   private flashLastTick = -1;
   private prevResolvedClip = '';
   private prevFrameN = -1;
+  // SPR4: lazily-created OutlineFilter (hero/bosses only), applied to the
+  // container so layers, helmet and the SPR3 flash are outlined together.
+  private outlineFilter: OutlineFilterInstance | null = null;
+  private outlineRequested = false;
+  private outlineDestroyed = false;
 
   constructor(readonly atlas: UnitAtlas, readonly bossDef?: BossSpriteDef, readonly heroicScale = 1) {
     super();
@@ -644,6 +674,29 @@ export class UnitSprite extends Container {
     this.weaponType = weaponType;
     this.armorTier = armour;
     const isHeroUnit = this.atlas.unit === 'hero' || isHero;
+
+    // SPR4: request the outline filter once for hero/boss units. The import
+    // failure case (no DOM in node tests) is swallowed permanently — no retry
+    // loop per frame. Quality gating and the current-target outline need a
+    // render.ts hook (forbidden file), left as a documented remainder.
+    const spec = outlineSpecFor(isHeroUnit, this.bossDef);
+    if (spec && !this.outlineRequested && !this.outlineDestroyed) {
+      this.outlineRequested = true;
+      const wanted = spec;
+      void loadPixiFilters()
+        .then((mod) => {
+          if (this.outlineDestroyed || this.outlineFilter) return;
+          this.outlineFilter = new mod.OutlineFilter({
+            thickness: wanted.thickness,
+            color: wanted.color,
+            alpha: wanted.alpha,
+            quality: wanted.quality,
+          });
+          this.filters = [this.outlineFilter];
+        })
+        .catch(() => { /* keep outlineRequested set: never retry per frame */ });
+    }
+    if (!spec && this.filters) this.filters = null;
 
     // Weapon type visual adjust: Staff attack dispatches cast animation; Bow uses ranged cadence
     let req = pose?.clip ?? (moving ? 'walk' : 'stand');
@@ -754,6 +807,14 @@ export class UnitSprite extends Container {
     }
   }
 
+  override destroy(options?: Parameters<Container['destroy']>[0]): void {
+    this.outlineDestroyed = true;
+    this.outlineFilter?.destroy();
+    this.outlineFilter = null;
+    if (this.filters) this.filters = null;
+    super.destroy(options);
+  }
+
   /** Read-only diagnostics for browser regression tests and the art budget spike. */
   inspect() {
     return {
@@ -768,6 +829,7 @@ export class UnitSprite extends Container {
       sources: new Set(this.layers.map((s) => s.texture.source.uid)).size,
       source: this.atlas.source.source.uid,
       filters: this.layers.some((s) => !!s.filters),
+      outline: !!this.outlineFilter,
       visible: this.visible,
       weaponType: this.weaponType,
       armorTier: this.armorTier,

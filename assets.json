@@ -30498,6 +30498,12 @@
       "source": "Playwright screenshot from live melee pass (SPR3) on fresh vite build, 2026-12-19",
       "note": "SPR3: melee strikes on Briar Hounds with additive hit-flash active in UnitSprite; damage numbers/swing arcs render clean, 0 page errors"
     },
+    {
+      "path": "docs/screenshots/spr4-hero.png",
+      "license": "own",
+      "source": "Playwright screenshot from live campaign pass (SPR4) on fresh vite build, 2026-12-19",
+      "note": "SPR4: gold OutlineFilter around the hero (centre) at zoom; the Greywood companion to the left has no outline, 0 page errors"
+    },
   {
    "path": "docs/free-playtest/01-start.png",
    "license": "own",
