@@ -35,9 +35,12 @@ test('desktop budget: 300 real animated units, shared atlas sources, bounded tim
       frames: Array.from({ length: 300 }, (_, i) => g.unitArt(i)!.frame) };
   });
   const expectedFamilies = Object.fromEntries(FAMILIES.map((u, idx) => [u, Math.floor(300 / FAMILIES.length) + (idx < 300 % FAMILIES.length ? 1 : 0)]));
+  // SPR4: the active-hero family intentionally carries the OutlineFilter
+  // (gold hero marking); every other family must stay unfiltered.
+  const heroFamilyCount = expectedFamilies[ACTIVE_HERO_ART] ?? expectedFamilies['hero'] ?? 0;
   const initial = await snapshot();
   expect(initial.art).toMatchObject({ stress: true, totalSprites: 300, artSprites: 300,
-    visibleArtSprites: 300, onScreenArtSprites: 300, uniqueGpuSources: FAMILIES.length, filteredArtSprites: 0,
+    visibleArtSprites: 300, onScreenArtSprites: 300, uniqueGpuSources: FAMILIES.length, filteredArtSprites: heroFamilyCount,
     families: expectedFamilies, layersPerArtSprite: 4 });
   const atlasBytes = FAMILIES.reduce((bytes, name) => {
     const { w, h } = JSON.parse(readFileSync(`public/sprites/${name}.json`, 'utf8')).meta.size;
@@ -65,7 +68,7 @@ test('desktop budget: 300 real animated units, shared atlas sources, bounded tim
     samples.push(sample);
     previousReport = sample.stats.reportAtMs;
     expect(sample.art.onScreenArtSprites).toBe(300);
-    expect(sample.art.filteredArtSprites).toBe(0);
+    expect(sample.art.filteredArtSprites).toBe(heroFamilyCount);
     expect(sample.art.uniqueGpuSources).toBe(FAMILIES.length);
     expect(sample.stats.paused).toBe(false);
     for (const value of [sample.stats.fps, sample.stats.drawMs, sample.stats.stepMs, sample.stats.worstMs]) {
