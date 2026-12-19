@@ -32,6 +32,7 @@ describe('two-handed ranged weapons and shields', () => {
       'Bracken Wind-Reader', "Fen-Poacher's Yew", 'Gale-Rigging Composite', 'Sedge-Bank Recurve',
       "Tax-Collector's Recurve", 'Toll-Tower Prod', 'Willow-Creek String', 'Latched Poacher Prod',
       'Bridge-Watch Latchet', 'Salt-Bed Gastraphetes', 'Slag-Spring Repeater',
+      'Zephyr-Bough of the Tempest', 'Turnkey of the North Gate',
     ]) expect(isTwoHandedRanged({ ...base, name })).toBe(true);
     expect(isTwoHandedRanged({ ...base, name: 'Unknown weapon', trueName: 'Toll-Tower Prod' })).toBe(true);
     expect(isTwoHandedRanged(ITEMS[itemId('Steel Sword')])).toBe(false);

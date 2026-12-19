@@ -1,5 +1,5 @@
 import './setup';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import { dollLayerOrder, dollSet, dollSlotOf, dollSwapEffect, lookFor, weaponKind, wornDoll, type DollLayer, type DollSet } from '../src/doll';
@@ -17,7 +17,7 @@ const BODIES = [
  *  sprites and need anchored art (see docs/Q151-SEAMLESS-PAPERDOLL.md). Frozen on purpose:
  *  a new legacy mapping fails this guard, and fixing one should shrink the list. */
 const LEGACY_HANGING_KEYS = ['weapon', 'weapon-axe', 'weapon-mace', 'weapon-dagger'];
-const LEGACY_HANGING_ITEM_COUNT = 36; // Q82: 6 named magic items now map to anchored wand/staff
+const LEGACY_HANGING_ITEM_COUNT = 2; // PROP1: ambiguous Colossus and male sickle art still lack a confirmed current style
 
 type Layer = DollLayer & { dir?: string; file: string; armFile?: string; eraserFile?: string };
 const rawTables = JSON.parse(readFileSync('src/doll-layers.json', 'utf8')) as Record<string, Record<string, Layer>>;
@@ -75,6 +75,19 @@ function png(rel: string): Png {
 }
 
 const isFull = (l: Layer) => Boolean(l.full || (l.x === 0 && l.y === 0 && l.w === 100 && l.h === 100));
+it('fitted melee art is transparent outside the painted hand and weapon', () => {
+  for (const sex of ['m', 'f']) {
+    const dir = `doll-anchored/${sex}`;
+    for (const file of readdirSync(`${TOWNART}/${dir}`).filter(file => /^melee-.*--fit\.png$/.test(file))) {
+      const { data } = png(`${dir}/${file}`);
+      let mattePixels = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3]! > 200 && Math.abs(data[i]! - 32) <= 2 && Math.abs(data[i + 1]! - 32) <= 2 && Math.abs(data[i + 2]! - 42) <= 2) mattePixels++;
+      }
+      expect(mattePixels, `${sex}/${file} preview backdrop pixels`).toBeLessThan(12);
+    }
+  }
+});
 const dirOf = (l: Layer) => l.dir ?? 'doll';
 
 function maxStraightEdge(im: Png): { h: number; v: number } {
@@ -242,7 +255,10 @@ describe('Q151 seamless paperdoll guard', () => {
         const b = contentBox(l, im, a.canvas);
         const bh = b.y1 - b.y0, bw = b.x1 - b.x0, cx = (b.x0 + b.x1) / 2;
         if (def.slot === 0) {
-          if (bh < 140 || bh > 660) bad.push(`${body} ${def.name}: weapon height ${Math.round(bh)}px outside 140..660`);
+          // The approved short stiletto and dagger paints are intentionally
+          // smaller than the older generic 140px weapon sprites.
+          const minHeight = /^melee-(dagger|stiletto)--fit\.png$/.test(l.file) ? 120 : 140;
+          if (bh < minHeight || bh > 660) bad.push(`${body} ${def.name}: weapon height ${Math.round(bh)}px outside ${minHeight}..660`);
           if (bw > 340) bad.push(`${body} ${def.name}: weapon width ${Math.round(bw)}px > 340`);
           if (k.includes('bow') || /bow|arbalest/i.test(l.file)) {
             if (!l.armFile || !l.eraserFile) bad.push(`${body} ${def.name}: bow/xbow without arm+eraser (Dual-Z)`);
@@ -258,7 +274,17 @@ describe('Q151 seamless paperdoll guard', () => {
               // Q82: anchored staff/wand art paints its own gripping hand/forearm (often extended past
               // the hanging-body hand anchor), so the body hand rect does not apply to them.
               const ownPaintedGrip = /^(staff-|wand-)/.test(l.file);
-              if (!ownPaintedGrip && gripPx < 50) bad.push(`${body} ${def.name}: grip pixels in hand ${gripPx} < 50 (${dirOf(l)}/${l.file})`);
+              if (l.paintedSkin && /^melee-.*--fit\.png$/.test(l.file)) {
+                // Every current class uses the approved warrior base. Its
+                // hanging hand is actually at x=180..221, y=410..444 on the
+                // 597×800 canvas; the older per-class anchor points lie farther
+                // down/right and previously counted the preview matte as grip.
+                let fittedGrip = 0;
+                for (let y = 410; y < 445; y++) for (let x = 180; x < 222; x++) {
+                  if (im.data[(y * im.w + x) * 4 + 3]! > 100) fittedGrip++;
+                }
+                if (fittedGrip < 400) bad.push(`${body} ${def.name}: approved hand overlap ${fittedGrip} < 400`);
+              } else if (!ownPaintedGrip && gripPx < 50) bad.push(`${body} ${def.name}: grip pixels in hand ${gripPx} < 50 (${dirOf(l)}/${l.file})`);
             }
           }
         } else if (def.slot === 1) {
@@ -294,6 +320,7 @@ describe('Q151 seamless paperdoll guard', () => {
       }
     }
     expect(sites.size).toBe(LEGACY_HANGING_ITEM_COUNT);
+    expect([...sites].sort()).toEqual(["Blood-Drinker's Crescent -> weapon", 'Colossus of the Fallen Dynasty -> weapon']);
     expect(count).toBe(LEGACY_HANGING_ITEM_COUNT * BODIES.length);
     // and every one of those keys is really the legacy percent-box art (the reason it is P0)
     for (const k of LEGACY_HANGING_KEYS) {
@@ -445,13 +472,17 @@ describe('Q151 seamless paperdoll guard', () => {
         }
       }
     }
-    // base weapons resolve to their family keys (Spiked Cudgel stays a mace, axes/mauls/daggers correct)
+    // Authored base names now resolve to the fitted layer while preserving the
+    // semantic weapon family used by the rest of the item UI.
     const set = dollSet(0, false)!;
-    expect(lookFor(set, Slot.Weapon, 1, 'Spiked Cudgel')).toBe('weapon-mace');
-    expect(lookFor(set, Slot.Weapon, 2, 'Bearded Battleaxe')).toBe('weapon-axe');
-    expect(lookFor(set, Slot.Weapon, 4, 'Steel Warhammer')).toBe('weapon-mace');
-    expect(lookFor(set, Slot.Weapon, 4, 'Adamantium Needle')).toBe('weapon-dagger');
-    expect(lookFor(set, Slot.Weapon, 3, 'Flamberge')).toBe('weapon');
+    expect(lookFor(set, Slot.Weapon, 1, 'Spiked Cudgel')).toBe('weapon:Spiked Cudgel');
+    expect(lookFor(set, Slot.Weapon, 2, 'Bearded Battleaxe')).toBe('weapon:Bearded Battleaxe');
+    expect(lookFor(set, Slot.Weapon, 4, 'Steel Warhammer')).toBe('weapon:Steel Warhammer');
+    expect(lookFor(set, Slot.Weapon, 4, 'Adamantium Needle')).toBe('weapon:Adamantium Needle');
+    expect(lookFor(set, Slot.Weapon, 3, 'Flamberge')).toBe('weapon:Flamberge');
+    expect(weaponKind('Spiked Cudgel')).toBe('mace');
+    expect(weaponKind('Bearded Battleaxe')).toBe('axe');
+    expect(weaponKind('Adamantium Needle')).toBe('dagger');
     expect(lookFor(set, Slot.Weapon, 5, 'Windpiercer Greatbow')).toBe('weapon:Windpiercer Greatbow');
     expect(bad).toEqual([]);
   });

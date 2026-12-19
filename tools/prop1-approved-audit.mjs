@@ -15,6 +15,9 @@ try {
   const matrix = [];
   const comboSlot = ['--bow-combos', '--ranged-combos'].includes(process.argv[2]);
   const ranged = process.argv[2] === '--ranged-combos';
+  const rope = process.argv[2] === '--rope-contexts';
+  const melee = process.argv[2] === '--melee-combos';
+  const equipment = process.argv[2] === '--equipment-combos';
   for (const body of ['warrior-m', 'warrior-f']) {
     await page.evaluate(body => select(body), body);
     const cases = comboSlot
@@ -23,6 +26,16 @@ try {
           ...catalog.armor.map(armor => ({ handweapon: name, armor })),
           ...catalog.helm.map(helm => ({ handweapon: name, helm })),
           ...catalog.boots.map(boots => ({ handweapon: name, boots })),
+        ])
+      : rope ? catalog.handweapon.filter(name => name.startsWith('bow-') || name.startsWith('crossbow-')).map(handweapon => ({ handweapon, helm: 'helm--witchhat-rope' }))
+      : melee ? catalog.handweapon.filter(name => !name.startsWith('bow-') && !name.startsWith('crossbow-')).flatMap(name => [
+          { handweapon: name },
+          ...catalog.armor.map(armor => ({ handweapon: name, armor })),
+          ...catalog.shield.map(shield => ({ handweapon: name, shield })),
+        ])
+      : equipment ? catalog.armor.flatMap(armor => [
+          { armor }, ...catalog.helm.map(helm => ({ armor, helm })), ...catalog.boots.map(boots => ({ armor, boots })),
+          ...catalog.shield.map(shield => ({ armor, shield })),
         ])
       : Object.entries(catalog).flatMap(([slot, names]) => names.filter(name => !process.argv[2] || name.startsWith(process.argv[2])).map(name => ({ [slot]: name })));
     for (const outfit of cases) {
@@ -42,7 +55,7 @@ try {
         await page.locator(`.doll[data-body="${body}"]`).screenshot({ path });
     }
   }
-  writeFileSync(`${out}/${ranged ? 'ranged-combinations' : comboSlot ? 'bow-combinations' : 'items'}-matrix.json`, JSON.stringify(matrix, null, 2));
+  writeFileSync(`${out}/${ranged ? 'ranged-combinations' : rope ? 'rope-combinations' : comboSlot ? 'bow-combinations' : melee ? 'melee-combinations' : equipment ? 'equipment-combinations' : 'items'}-matrix.json`, JSON.stringify(matrix, null, 2));
   console.log(JSON.stringify({ catalog, errors }, null, 2));
 } finally {
   await browser.close();
