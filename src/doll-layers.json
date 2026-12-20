@@ -1186,7 +1186,7 @@
   },
   "boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1343,7 +1343,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1354,7 +1354,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1365,7 +1365,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1376,7 +1376,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1387,7 +1387,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1398,7 +1398,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1409,7 +1409,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -1420,7 +1420,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2785,7 +2785,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2796,7 +2796,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2807,7 +2807,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2818,7 +2818,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2829,7 +2829,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2840,7 +2840,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2851,7 +2851,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2862,7 +2862,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2873,7 +2873,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2884,7 +2884,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2895,7 +2895,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2906,7 +2906,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2917,7 +2917,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2928,7 +2928,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2939,7 +2939,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2950,7 +2950,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2961,7 +2961,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2972,7 +2972,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2983,7 +2983,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -2994,7 +2994,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3005,7 +3005,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3016,7 +3016,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3027,7 +3027,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3038,7 +3038,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3049,7 +3049,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -3060,7 +3060,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4804,7 +4804,7 @@
   },
   "boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4961,7 +4961,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4972,7 +4972,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4983,7 +4983,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -4994,7 +4994,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5005,7 +5005,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5016,7 +5016,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5027,7 +5027,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -5038,7 +5038,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6384,7 +6384,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6395,7 +6395,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6406,7 +6406,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6417,7 +6417,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6428,7 +6428,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6439,7 +6439,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6450,7 +6450,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6461,7 +6461,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6472,7 +6472,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6483,7 +6483,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6494,7 +6494,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6505,7 +6505,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6516,7 +6516,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6527,7 +6527,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6538,7 +6538,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6549,7 +6549,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6560,7 +6560,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6571,7 +6571,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6582,7 +6582,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6593,7 +6593,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6604,7 +6604,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6615,7 +6615,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6626,7 +6626,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6637,7 +6637,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6648,7 +6648,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -6659,7 +6659,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8403,7 +8403,7 @@
   },
   "boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8560,7 +8560,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8571,7 +8571,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8582,7 +8582,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8593,7 +8593,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8604,7 +8604,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8615,7 +8615,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8626,7 +8626,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -8637,7 +8637,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10002,7 +10002,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10013,7 +10013,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10024,7 +10024,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10035,7 +10035,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10046,7 +10046,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10057,7 +10057,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10068,7 +10068,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10079,7 +10079,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10090,7 +10090,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10101,7 +10101,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10112,7 +10112,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10123,7 +10123,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10134,7 +10134,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10145,7 +10145,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10156,7 +10156,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10167,7 +10167,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10178,7 +10178,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10189,7 +10189,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10200,7 +10200,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10211,7 +10211,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10222,7 +10222,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10233,7 +10233,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10244,7 +10244,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10255,7 +10255,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10266,7 +10266,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -10277,7 +10277,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12021,7 +12021,7 @@
   },
   "boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12178,7 +12178,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12189,7 +12189,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12200,7 +12200,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12211,7 +12211,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12222,7 +12222,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12233,7 +12233,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12244,7 +12244,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -12255,7 +12255,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13601,7 +13601,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13612,7 +13612,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13623,7 +13623,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13634,7 +13634,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13645,7 +13645,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13656,7 +13656,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13667,7 +13667,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13678,7 +13678,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13689,7 +13689,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13700,7 +13700,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13711,7 +13711,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13722,7 +13722,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13733,7 +13733,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13744,7 +13744,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13755,7 +13755,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13766,7 +13766,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13777,7 +13777,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13788,7 +13788,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13799,7 +13799,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13810,7 +13810,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13821,7 +13821,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13832,7 +13832,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13843,7 +13843,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13854,7 +13854,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13865,7 +13865,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -13876,7 +13876,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15620,7 +15620,7 @@
   },
   "boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15777,7 +15777,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15788,7 +15788,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15799,7 +15799,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15810,7 +15810,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15821,7 +15821,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15832,7 +15832,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15843,7 +15843,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -15854,7 +15854,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17208,7 +17208,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17219,7 +17219,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17230,7 +17230,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17241,7 +17241,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17252,7 +17252,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17263,7 +17263,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17274,7 +17274,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17285,7 +17285,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17296,7 +17296,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17307,7 +17307,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17318,7 +17318,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17329,7 +17329,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17340,7 +17340,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17351,7 +17351,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17362,7 +17362,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17373,7 +17373,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17384,7 +17384,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17395,7 +17395,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17406,7 +17406,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17417,7 +17417,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17428,7 +17428,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17439,7 +17439,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17450,7 +17450,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17461,7 +17461,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17472,7 +17472,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -17483,7 +17483,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19227,7 +19227,7 @@
   },
   "boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19384,7 +19384,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19395,7 +19395,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19406,7 +19406,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19417,7 +19417,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19428,7 +19428,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19439,7 +19439,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19450,7 +19450,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -19461,7 +19461,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20796,7 +20796,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20807,7 +20807,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20818,7 +20818,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20829,7 +20829,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20840,7 +20840,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20851,7 +20851,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20862,7 +20862,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20873,7 +20873,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20884,7 +20884,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20895,7 +20895,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20906,7 +20906,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20917,7 +20917,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20928,7 +20928,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20939,7 +20939,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20950,7 +20950,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20961,7 +20961,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20972,7 +20972,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20983,7 +20983,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -20994,7 +20994,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21005,7 +21005,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21016,7 +21016,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21027,7 +21027,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21038,7 +21038,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21049,7 +21049,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21060,7 +21060,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -21071,7 +21071,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22815,7 +22815,7 @@
   },
   "boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22972,7 +22972,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22983,7 +22983,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -22994,7 +22994,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23005,7 +23005,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23016,7 +23016,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23027,7 +23027,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23038,7 +23038,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -23049,7 +23049,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24414,7 +24414,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24425,7 +24425,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24436,7 +24436,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24447,7 +24447,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24458,7 +24458,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24469,7 +24469,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24480,7 +24480,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24491,7 +24491,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24502,7 +24502,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24513,7 +24513,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24524,7 +24524,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/m",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24535,7 +24535,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24546,7 +24546,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24557,7 +24557,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24568,7 +24568,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24579,7 +24579,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24590,7 +24590,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24601,7 +24601,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24612,7 +24612,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24623,7 +24623,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24634,7 +24634,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24645,7 +24645,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/m",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24656,7 +24656,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/m",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24667,7 +24667,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/m",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24678,7 +24678,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/m",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -24689,7 +24689,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/m",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26433,7 +26433,7 @@
   },
   "boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26590,7 +26590,7 @@
   },
   "boots:boots-leather": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26601,7 +26601,7 @@
   },
   "boots:boots-metal": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26612,7 +26612,7 @@
   },
   "boots:shoes-peasant": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26623,7 +26623,7 @@
   },
   "boots:shoes-mage": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26634,7 +26634,7 @@
   },
   "boots:boots-ranger": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26645,7 +26645,7 @@
   },
   "boots:boots-fur": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26656,7 +26656,7 @@
   },
   "boots:boots-brigandine": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -26667,7 +26667,7 @@
   },
   "boots:boots-plate-gold": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28013,7 +28013,7 @@
   },
   "boots:Sandals": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28024,7 +28024,7 @@
   },
   "boots:Leather Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28035,7 +28035,7 @@
   },
   "boots:Iron Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28046,7 +28046,7 @@
   },
   "boots:Swift Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28057,7 +28057,7 @@
   },
   "boots:Steel Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28068,7 +28068,7 @@
   },
   "boots:Juggernaut War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28079,7 +28079,7 @@
   },
   "boots:Tracker Treads": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28090,7 +28090,7 @@
   },
   "boots:Windrunner Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28101,7 +28101,7 @@
   },
   "boots:Scholar Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28112,7 +28112,7 @@
   },
   "boots:Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28123,7 +28123,7 @@
   },
   "boots:Bog-Clogged Clogs": {
    "dir": "doll-anchored/f",
-   "file": "shoes-peasant.png",
+   "file": "shoes-peasant--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28134,7 +28134,7 @@
   },
   "boots:Tallow-Rubbed Buskins": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28145,7 +28145,7 @@
   },
   "boots:Hobnailed Ford Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-metal.png",
+   "file": "boots-metal--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28156,7 +28156,7 @@
   },
   "boots:Fen-Stalker Moccasins": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28167,7 +28167,7 @@
   },
   "boots:Salt-Crust Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28178,7 +28178,7 @@
   },
   "boots:Plated Sabaton Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28189,7 +28189,7 @@
   },
   "boots:Cliff-Grip Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28200,7 +28200,7 @@
   },
   "boots:Crypt-Dust Slippers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28211,7 +28211,7 @@
   },
   "boots:Molten-Tread Sabatons": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28222,7 +28222,7 @@
   },
   "boots:Threshold-Step Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28233,7 +28233,7 @@
   },
   "boots:Basalt-Splitter Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-plate-gold.png",
+   "file": "boots-plate-gold--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28244,7 +28244,7 @@
   },
   "boots:Sedge-Runner Deerhide Boots": {
    "dir": "doll-anchored/f",
-   "file": "boots-fur.png",
+   "file": "boots-fur--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28255,7 +28255,7 @@
   },
   "boots:Threshold Astral Walkers": {
    "dir": "doll-anchored/f",
-   "file": "shoes-mage.png",
+   "file": "shoes-mage--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28266,7 +28266,7 @@
   },
   "boots:Gravel-Bar Waders": {
    "dir": "doll-anchored/f",
-   "file": "boots-leather.png",
+   "file": "boots-leather--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28277,7 +28277,7 @@
   },
   "boots:Salt-Pitted War Greaves": {
    "dir": "doll-anchored/f",
-   "file": "boots-brigandine.png",
+   "file": "boots-brigandine--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,
@@ -28288,7 +28288,7 @@
   },
   "boots:Kelp-Grip Reef Striders": {
    "dir": "doll-anchored/f",
-   "file": "boots-ranger.png",
+   "file": "boots-ranger--fit.png",
    "x": 0,
    "y": 0,
    "w": 100,

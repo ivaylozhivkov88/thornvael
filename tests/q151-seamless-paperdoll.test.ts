@@ -88,6 +88,35 @@ it('fitted melee art is transparent outside the painted hand and weapon', () => 
     }
   }
 });
+it('fitted footwear removes canvas-edge debris while preserving the original boots', () => {
+  for (const sex of ['m', 'f']) {
+    const dir = `doll-anchored/${sex}`;
+    const files = readdirSync(`${TOWNART}/${dir}`).filter(file => /^(?:boots|shoes)-.*--fit\.png$/.test(file));
+    expect(files).toHaveLength(8);
+    for (const file of files) {
+      const source = png(`${dir}/${file.replace('--fit', '')}`);
+      const fitted = png(`${dir}/${file}`);
+      let debris = 0;
+      let changed = 0;
+      let mattePixels = 0;
+      for (let y = 0; y < fitted.h; y++) {
+        for (let x = 0; x < fitted.w; x++) {
+          const offset = (y * fitted.w + x) * 4;
+          if (x < 180 || x >= 440 || y >= 780) {
+            if (fitted.data[offset + 3] !== 0) debris++;
+          } else {
+            const matte = Math.abs(source.data[offset]! - 32) <= 2 && Math.abs(source.data[offset + 1]! - 32) <= 2 && Math.abs(source.data[offset + 2]! - 42) <= 2;
+            if (matte && fitted.data[offset + 3]! > 0) mattePixels++;
+            if (fitted.data.subarray(offset, offset + 4).some((value, i) => value !== source.data[offset + i]) && !(matte && fitted.data[offset + 3] === 0)) changed++;
+          }
+        }
+      }
+      expect(debris, `${sex}/${file} edge debris`).toBe(0);
+      expect(mattePixels, `${sex}/${file} preview matte`).toBeLessThan(12);
+      expect(changed, `${sex}/${file} changed boot pixels`).toBe(0);
+    }
+  }
+});
 const dirOf = (l: Layer) => l.dir ?? 'doll';
 
 function maxStraightEdge(im: Png): { h: number; v: number } {
