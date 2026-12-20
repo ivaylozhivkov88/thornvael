@@ -6,15 +6,16 @@ import type { EliteDirector, EliteTickEvent } from './ai/elite-director';
 import type { WorldEventsDirector } from './ai/shrines-events';
 import type { SkirmishModeController } from './ai/skirmish-modes';
 import { CombatState, DEFS, Elem, Ord, POOLS, enemyNear, lootPos, nearestLoot, strike, think, toGuard, type CombatSnap } from './combat';
-import { Did, INV_MAX, addHeroXp, addItem, cloneHero, dropBag, hashHero, heroCommand, type HeroCommand, type HeroState } from './hero';
+import { Did, INV_MAX, addHeroXp, addItem, cloneHero, dropBag, hashHero, heroCommand, recalc, type HeroCommand, type HeroState } from './hero';
 import { NST, SPELLS, St, Tk } from './spelldata';
 import { isCorpse, knows, resolveTarget, revive } from './spells';
 import { FP, Pather, invalidateRegions, isChokepoint, lineClear, regionsOf } from './path';
 import { Rng } from './rng';
 import { ADVENTURE_OBJECT_KINDS, interactAdventureObject, type ScriptRuntime, type ScriptState } from './script';
 import { buildTowns, checkQuests, cloneTown, hashTown, newTownState, townCommand, type TownCommand, type TownDef, type TownRt, type TownState } from './town';
-import { jsonUnique } from './affixes';
+import { ACT1_CHRONICLE_UNIQUES, jsonUnique } from './affixes';
 import { DYNAMIC_ITEM_OFFSET, getItemDef, itemId, registerDynamicItem, unregisterDynamicItem, type ItemDef, type ItemInstance } from './items';
+import { Slot } from './item-types';
 import { stepAuraSystem } from './auras';
 import { applyGroupFormation, type FormationScratch } from './formation';
 import { FlatSpatialHash } from './spatial-hash';
@@ -238,10 +239,32 @@ export class Sim {
 
   /** An instance carried over from an earlier map: keep its id and serial from being issued again. */
   adoptInstance(inst: ItemInstance): void {
+    inst = this.repairChronicleInstance(inst);
     this.instances.set(inst.id, inst);
     registerDynamicItem(inst.id, inst.def);
     if (inst.serial !== undefined) this.usedSerials.add(inst.serial);
     this.nextInstanceId = Math.max(this.nextInstanceId, inst.id + 1);
+  }
+
+  private repairChronicleInstance(inst: ItemInstance): ItemInstance {
+    if (inst.quality !== 'unique' || inst.def.slot !== Slot.Weapon) return inst;
+    const canonical = ACT1_CHRONICLE_UNIQUES.find(def => def.name === inst.def.name && def.slot !== Slot.Weapon);
+    return canonical ? { ...inst, def: { ...inst.def, slot: canonical.slot } } : inst;
+  }
+
+  /** Older saves could equip a content-only ring, amulet or cuirass as a weapon. */
+  repairChronicleEquipment(): boolean {
+    const hero = this.hero;
+    if (!hero) return false;
+    const id = hero.eq[Slot.Weapon];
+    const inst = this.instances.get(id);
+    if (!inst || inst.quality !== 'unique') return false;
+    const canonical = ACT1_CHRONICLE_UNIQUES.find(def => def.name === inst.def.name && def.slot !== Slot.Weapon);
+    if (!canonical || inst.def.slot !== canonical.slot) return false;
+    hero.eq[Slot.Weapon] = -1;
+    if (hero.eq[canonical.slot] < 0) hero.eq[canonical.slot] = id;
+    else if (addItem(hero, id) !== 0 && !dropBag(this, id)) hero.inv.push({ item: id, n: 1 });
+    return true;
   }
 
   createItemInstance(baseId: number, quality: 'magic' | 'rare' | string, def: ItemDef): ItemInstance {
@@ -1517,13 +1540,15 @@ export class Sim {
     this.instances.clear();
     this.usedSerials.clear();
     if (s.instances) {
-      for (const inst of s.instances) {
+      for (const saved of s.instances) {
+        const inst = this.repairChronicleInstance(saved);
         this.instances.set(inst.id, inst);
         if (inst.serial !== undefined) this.usedSerials.add(inst.serial);
         registerDynamicItem(inst.id, inst.def);
       }
     }
     if (s.nextInstanceId) this.nextInstanceId = s.nextInstanceId;
+    if (this.repairChronicleEquipment()) recalc(this);
     if (this.directors && s.directors) {
       this.directors.townOnly = s.directors.townOnly;
       this.directors.elites.restore(s.directors.elites);

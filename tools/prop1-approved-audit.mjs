@@ -18,6 +18,7 @@ try {
   const rope = process.argv[2] === '--rope-contexts';
   const melee = process.argv[2] === '--melee-combos';
   const equipment = process.argv[2] === '--equipment-combos';
+  const shields = process.argv[2] === '--shield-combos';
   for (const body of ['warrior-m', 'warrior-f']) {
     await page.evaluate(body => select(body), body);
     const cases = comboSlot
@@ -33,6 +34,10 @@ try {
           ...catalog.armor.map(armor => ({ handweapon: name, armor })),
           ...catalog.shield.map(shield => ({ handweapon: name, shield })),
         ])
+      : shields ? [
+          ...catalog.armor.flatMap(armor => catalog.shield.map(shield => ({ armor, shield }))),
+          ...catalog.handweapon.filter(name => !name.startsWith('bow-') && !name.startsWith('crossbow-')).flatMap(handweapon => catalog.shield.map(shield => ({ handweapon, shield }))),
+        ]
       : equipment ? catalog.armor.flatMap(armor => [
           { armor }, ...catalog.helm.map(helm => ({ armor, helm })), ...catalog.boots.map(boots => ({ armor, boots })),
           ...catalog.shield.map(shield => ({ armor, shield })),

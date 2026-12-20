@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { CampaignNode } from '../src/campaign';
 import type { MapDoc } from '../src/mapdoc';
 import { ALL_UNIQUE_ARTIFACTS, jsonUnique } from '../src/sim/affixes';
+import { Slot } from '../src/sim/item-types';
 import { zoneIdForNode } from '../src/world-zones';
 
 const ROOT = resolve(__dirname, '..');
@@ -53,6 +54,13 @@ describe('every mission has a reward', () => {
 });
 
 describe('unique item pools', () => {
+  it('uses the declared slot of content-only chronicle reward bases', () => {
+    expect(jsonUnique('uniq-copper-grounding-ring')?.def.slot).toBe(Slot.Ring);
+    expect(jsonUnique('uniq-alder-flatbow')?.def.slot).toBe(Slot.Weapon);
+    expect(jsonUnique('uniq-watchmans-arming-sword')?.def.slot).toBe(Slot.Weapon);
+    expect(jsonUnique('uniq-flintbound-cuirass')?.def.slot).toBe(Slot.Armor);
+    expect(jsonUnique('uniq-leaden-parish-amulet')?.def.slot).toBe(Slot.Amulet);
+  });
   it('uniques.json, uniques-2.json and uniques-3.json all resolve through jsonUnique', () => {
     let total = 0;
     for (const f of ['uniques.json', 'uniques-2.json', 'uniques-3.json']) {

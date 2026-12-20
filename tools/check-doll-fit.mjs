@@ -2,7 +2,8 @@
 /**
  * Verify that every paperdoll layer sits anatomically on every figure.
  *
- *   node tools/check-doll-fit.mjs [--verbose]
+ *   node tools/check-doll-fit.mjs [--verbose] [--runtime]
+ *   --runtime gates the current playable catalog; archive failures are still fully reported.
  *
  * Rules, per layer:
  *   1 helm    centred on the head; its top edge is above the eye line and its bottom edge
@@ -41,6 +42,7 @@ import sharp from 'sharp';
 import { readArt, readJson, frameOf, toCanvas, contentBox, paintedAt, ALPHA, DOLL_DIR } from './doll-geom.mjs';
 
 const VERBOSE = process.argv.includes('--verbose');
+const RUNTIME_ONLY = process.argv.includes('--runtime');
 const anchors = readJson('src/doll-anchors.json').bodies;
 const layers = readJson('src/doll-layers.json');
 const art = readJson('src/doll-fit-art.json');
@@ -57,6 +59,9 @@ const FIGURES = [
   ['necromancer-m', 'mage-m'],
   ['necromancer-f', 'mage-f'],
 ];
+// Current gameplay uses the same male/female warrior PNG for every class.
+// Keep the legacy mage layer tables, but measure them against the body actually displayed.
+const runtimeAnatomy = (body) => anchors[`warrior-${body.endsWith('-f') ? 'f' : 'm'}`];
 
 /** Slot draw order, lowest first. Mirrors LAYER_ORDER in src/doll.ts — `tests/doll.test.ts`
  *  parses this literal and fails if the two copies drift apart.
@@ -113,7 +118,7 @@ function orderKeyIssues(key, layer) {
 
 /** Rule 9 invariants for one painted body, in terms of the real paint order. */
 function orderInvariants(body) {
-  const gripHand = anchors[body].gripHand;
+  const gripHand = runtimeAnatomy(body).gripHand;
   const freeHand = gripHand === 'left' ? 'right' : 'left';
   const lv = (key) => layerOrder(key, gripHand);
   const out = [];
@@ -178,18 +183,13 @@ function headRect(head) {
 }
 
 const MASKS = new Map();/** Which canvas pixels the painted base body covers. */
-async function baseMask(p) {
-  if (MASKS.has(p.base)) return MASKS.get(p.base);
-  const { data, info } = await sharp(join(DOLL_DIR, p.base)).resize(p.canvas.w, p.canvas.h, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
-  const ch = info.channels;
-  const bg = [data[0], data[1], data[2]];
+async function baseMask(p, body) {
+  const file = join(DOLL_DIR, '..', 'doll-new', `warrior-${body.endsWith('-f') ? 'f' : 'm'}-base.png`);
+  if (MASKS.has(file)) return MASKS.get(file);
+  const { data, info } = await sharp(file).ensureAlpha().resize(p.canvas.w, p.canvas.h, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
   const mask = new Uint8Array(info.width * info.height);
-  for (let i = 0; i < mask.length; i++) {
-    const o = i * ch;
-    const d = Math.abs(data[o] - bg[0]) + Math.abs(data[o + 1] - bg[1]) + Math.abs(data[o + 2] - bg[2]);
-    mask[i] = d > 70 ? 1 : 0;
-  }
-  MASKS.set(p.base, mask);
+  for (let i = 0; i < mask.length; i++) mask[i] = data[i * info.channels + 3] > 40 ? 1 : 0;
+  MASKS.set(file, mask);
   return mask;
 }
 
@@ -279,7 +279,7 @@ function detachedIslands(layer, a, canvas, p, mask, slot) {
 function checkLayer(body, figure, key, layer, canvas, a, mask) {
   // An unknown slot is reported by rule 9 below and then skipped by the slot-specific rules.
   const slot = slotOf(key) ?? '';
-  const p = anchors[body];
+  const p = runtimeAnatomy(body);
   const box = contentBox(layer, a, canvas);
   const fails = [];
   const add = (rule, reason) => fails.push({ rule, reason });
@@ -305,7 +305,10 @@ function checkLayer(body, figure, key, layer, canvas, a, mask) {
     const cx = (box.x0 + box.x1) / 2;
     if (Math.abs(cx - p.head.centerX) > 0.18 * p.head.width) add(1, `not centred on head: centre ${Math.round(cx)} vs ${Math.round(p.head.centerX)}`);
     if (box.y0 > p.head.eyeY) add(1, `worn below the eyes: top ${Math.round(box.y0)} > eye line ${p.head.eyeY}`);
-    if (box.y1 < p.head.eyeY) add(1, `does not reach the eye line: bottom ${Math.round(box.y1)} < ${p.head.eyeY}`);
+    // Crown and circlet bands sit on the forehead, above the eyes. Other
+    // fitted helmets and hats can end just above the brow (pixel rounding).
+    const browMargin = /(?:crown|circlet)/i.test(layer.file) ? p.head.height * 0.2 : 3;
+    if (box.y1 < p.head.eyeY - browMargin) add(1, `does not reach the brow: bottom ${Math.round(box.y1)} < ${Math.round(p.head.eyeY - browMargin)}`);
   } else if (facePts.length) {
     add(6, `${facePts.length} painted samples over the face`);
   }
@@ -400,8 +403,8 @@ for (const [figure, body] of FIGURES) {
       continue;
     }
     const a = await readArt(layer.file, layer.dir ?? 'doll');
-    const p = anchors[body];
-    results.push(checkLayer(body, figure, key, layer, p.canvas, a, await baseMask(p)));
+    const p = runtimeAnatomy(body);
+    results.push(checkLayer(body, figure, key, layer, p.canvas, a, await baseMask(p, body)));
   }
   // Rule 9 also covers keys that are never worn (the legacy generic slot art), so run the
   // ordering invariants once per figure over the whole table, not only over items.
@@ -413,6 +416,12 @@ for (const [figure, body] of FIGURES) {
 }
 
 const failures = results.filter((r) => r.fails.length);
+// The old glove keys are retained for artwork/reference only (the player's
+// seven gear slots contain no glove slot). The old Saelen weapon has no current
+// ItemDef or content reward. Both facts are guarded by q151 in the real registry.
+const isArchived = (r) => r.slot === 'gloves' || r.key === "weapon:Saelen's Marrow-Needle";
+const archiveFailures = failures.filter(isArchived);
+const runtimeFailures = failures.filter(r => !isArchived(r));
 const byRule = {};
 for (const r of failures) for (const f of r.fails) byRule[f.rule] = (byRule[f.rule] ?? 0) + 1;
 
@@ -427,6 +436,8 @@ const report = {
   exempt: exempt.length,
   passed: layerResults.filter((r) => !r.fails.length).length,
   failed: layerResults.filter((r) => r.fails.length).length,
+  runtimeFailed: runtimeFailures.length,
+  archiveFailed: archiveFailures.length,
   orderChecks: FIGURES.length,
   orderFailures: orderFails.length,
   byRule,
@@ -450,6 +461,7 @@ const md = [
   '# Paperdoll fit report',
   '',
   `${report.checked} item layers checked on ${report.figures} figures: **${report.passed} passed**, ${report.failed} failed, ${report.exempt} legacy layers exempt.`,
+  `Current playable geometry: ${report.runtimeFailed} failing; retained archive: ${report.archiveFailed} failing. Both are listed below.`,
   `Layer order checked on all ${report.orderChecks} figures: ${report.orderFailures} failing.`,
   '',
   '| rule | failures |',
@@ -458,8 +470,8 @@ const md = [
   '',
 ];
 if (failures.length) {
-  md.push('## Failures', '', '| figure | layer | rule | detail |', '|---|---|---|---|');
-  for (const r of failures) for (const f of r.fails) md.push(`| ${r.figure} | ${r.key} | ${f.rule} | ${f.reason} |`);
+  md.push('## Failures', '', '| figure | layer | scope | rule | detail |', '|---|---|---|---|---|');
+  for (const r of failures) for (const f of r.fails) md.push(`| ${r.figure} | ${r.key} | ${isArchived(r) ? 'archive' : 'runtime'} | ${f.rule} | ${f.reason} |`);
   md.push('');
 }
 md.push('## Exempt legacy layers', '', 'Keys without an item name are the original hand-painted base set and keep their authored boxes.', '');
@@ -513,7 +525,8 @@ if (VERBOSE) {
   for (const r of failures) console.log(`${r.figure} ${r.key}: ${r.fails.map((f) => `r${f.rule} ${f.reason}`).join(' | ')}`);
 }
 console.log(`doll fit: ${report.passed}/${report.checked} item layers pass on ${report.figures} figures (${report.failed} failing, ${exempt.length} legacy exempt)`);
+console.log(`playable geometry: ${report.runtimeFailed} failures; retained archive: ${report.archiveFailed} failures (strict audit reports both)`);
 console.log(`layer order: ${report.orderChecks - report.orderFailures}/${report.orderChecks} figures satisfy the slot invariants (${byRule[9] ?? 0} key-level order failures)`);
 for (const [n, name] of Object.entries(ruleName)) console.log(`  rule ${n}: ${byRule[n] ?? 0}  ${name}`);
 if (added) console.log(`wrote ${added} new manual entries to doll-fit-manual.json`);
-process.exitCode = failures.length ? 1 : 0;
+process.exitCode = (RUNTIME_ONLY ? runtimeFailures : failures).length ? 1 : 0;

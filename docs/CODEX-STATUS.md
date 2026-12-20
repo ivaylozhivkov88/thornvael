@@ -503,3 +503,7 @@ PROP1, 20.12.2026 11:13 Sofia — claim renewed. Оригинални цвето
 ## 2026-12-20 18:26 Sofia — Codex отпада от опашката (Ивайло)
 
 Ивайло: „Codex отпада от опашката, оправи файловете, виж какво има негово недовършено и да го дадеме на deepseek“. Codex вече не е изпълнител в `docs/AGENT-QUEUE.md` и не claim-ва нови задачи. Освободени claim-ове и прехвърлено на платен DeepSeek: Q10 (беше IN PROGRESS Codex), PROP1 остатък (работата е в main до качване №8, зелен чифт на `01ccfd0e`; некаченият `c7f858e3` magic implements се преработва от DeepSeek по бележката в `docs/MUSE-CORRECTIONS.md` от 2026-12-20 ~12:45), WIRE2 и RDY6–RDY8 (бяха запазени за Codex Sol). Следващата задача за DeepSeek е в `docs/MUSE-CORRECTIONS.md`, секция 2026-12-20 18:26 Sofia. Историята в този файл се запазва, работа не е трита.
+
+PROP1, 20.12.2026 12:04 Sofia — IN PROGRESS, acceptance BLOCKED: 36335756 (melee), 2db7b8be (original colors), 2849a766 (footwear/fringe), magic local commit next. 42/42 tests, 298 remaining check:doll failures, CI/Deploy pending. 75% 5h / 12% weekly last measurement, natural reset 16:08 Sofia. Exact commands and remaining contexts in PROP1-STATUS.md; resume PROP1 after reset.
+
+PROP1, 20.12.2026 — IN PROGRESS, acceptance BLOCKED. 68 tests, live 62 unique + 54 base retargets, current geometry 0 fails, strict archive 120. Remaining boot/armour layering and final live contexts, missing approved art, CI/Deploy. 97% 5h / 31% weekly; reset 21:13 Sofia. Continue from docs/PROP1-STATUS.md.

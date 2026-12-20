@@ -13,9 +13,16 @@ const rewards = readdirSync('public/data/content').filter(file => /^uniques.*\.j
   return Array.isArray(data) ? data.map(item => ({ id: item.id, name: item.name, cls: item.cls ?? item.class })) : [];
 });
 const mode = process.argv.includes('--colors') ? 'colors' : process.argv.includes('--uniques') ? 'uniques' : process.argv.includes('--boots') ? 'boots' : 'base';
+const selectArg = process.argv.find(arg => arg.startsWith('--select='));
+const selectedNames = selectArg ? JSON.parse(readFileSync(selectArg.slice('--select='.length), 'utf8')) : null;
+const label = process.argv.find(arg => arg.startsWith('--label='))?.slice('--label='.length) ?? mode;
+const includeJewelry = process.argv.includes('--jewelry');
+const magicNames = Object.entries(JSON.parse(readFileSync('src/doll-layers.json', 'utf8'))['warrior-m'])
+  .filter(([key, layer]) => key.startsWith('weapon:') && /^(?:staff|spear|wand)-/.test(layer.file))
+  .map(([key]) => key.slice(7));
 const results = [];
 
-async function capture(stack, file) {
+async function capture(stack, file, allowBare = false) {
   await stack.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   await stack.page().waitForTimeout(650);
   const filters = await stack.locator('img').evaluateAll(imgs => imgs.flatMap(img => {
@@ -29,7 +36,8 @@ async function capture(stack, file) {
   if (filters.length) throw Error(`Color filter remains in ${file}: ${JSON.stringify(filters)}`);
   await stack.screenshot({ path: `${out}/${file}.png` });
   const sources = await stack.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')));
-  if (sources.length < 2) throw Error(`Missing equipped image: ${file}`);
+  if (sources.length < (allowBare ? 1 : 2)) throw Error(`Missing equipped image: ${file}`);
+  if (allowBare && sources.length !== 1) throw Error(`Jewelry incorrectly paints a body layer: ${file}`);
   if (mode === 'boots' && sources.some(src => /(?:boots|shoes)-[^/]*--fit\.png$/.test(src))) {
     const original = sources.map(src => /(?:boots|shoes)-[^/]*--fit\.png$/.test(src) ? src.replace('--fit.png', '.png') : src);
     const change = async next => stack.locator('img').evaluateAll(async (imgs, paths) => {
@@ -58,7 +66,7 @@ try {
         await overlay.locator('button.commander-choice-btn:visible, button.gothic-continue-btn:visible').first().click();
         await page.waitForTimeout(300);
       }
-      const cases = await page.evaluate(({ mode, rewards, role }) => {
+      const cases = await page.evaluate(({ mode, rewards, role, magicNames, selectedNames, includeJewelry }) => {
         const sim = window.__game.sim;
         const h = sim.hero;
         const cls = ['warrior', 'mage', 'archer', 'necromancer'].indexOf(role);
@@ -66,7 +74,8 @@ try {
         const found = [];
         const take = (id, name) => {
           const d = sim.getItemDef(id);
-          if (d?.kind === 0 && d.slot < 5 && (d.cls & mask)) {
+          if (d?.kind === 0 && d.slot >= 0 && d.slot < (includeJewelry ? 7 : 5) && (d.cls & mask)) {
+            if (selectedNames && !selectedNames.includes(name)) return;
             found.push({ id, name, slot: d.slot });
           }
         };
@@ -86,6 +95,7 @@ try {
           }
         } else {
           for (const reward of rewards) {
+            if (selectedNames && !selectedNames.includes(reward.name)) continue;
             if (reward.cls && reward.cls !== role && !(role === 'warrior' && reward.cls === 'both')) continue;
             h.inv = [];
             sim.step([{ type: 'reward', gold: 0, xp: 0, items: [reward.id] }]);
@@ -95,7 +105,7 @@ try {
           }
         }
         return found;
-      }, { mode, rewards, role });
+      }, { mode, rewards, role, magicNames, selectedNames, includeJewelry });
       for (const c of cases.filter(c => c.missing)) results.push({ role, sex, ...c });
       for (const item of cases.filter(c => !c.missing)) {
         const equipped = await page.evaluate(({ id, slot }) => {
@@ -108,9 +118,9 @@ try {
           return h.eq[slot] === id;
         }, item);
         if (!equipped) { results.push({ role, sex, ...item, equipFailed: true }); continue; }
-        const tag = `${mode}-${role}-${sex}-${item.id}`;
+        const tag = `${label}-${role}-${sex}-${item.id}`;
         await page.locator('#btn-inv').click({ timeout: 5000 });
-        const inventory = await capture(page.locator('.doll-stack:visible').first(), `${tag}-inventory`);
+        const inventory = await capture(page.locator('.doll-stack:visible').first(), `${tag}-inventory`, item.slot >= 5);
         await page.locator('[data-k="close-inv"]').click({ timeout: 5000 });
         const entered = await page.evaluate(id => {
           const { sim, townUi } = window.__game;
@@ -134,11 +144,11 @@ try {
         await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 12 });
         await page.mouse.up();
         await page.locator('.hero-portrait.trying').waitFor();
-        const shop = await capture(page.locator('.hero-portrait .doll-stack'), `${tag}-shop`);
+        const shop = await capture(page.locator('.hero-portrait .doll-stack'), `${tag}-shop`, item.slot >= 5);
         await page.evaluate(() => window.__game.townUi.close());
         const same = JSON.stringify(inventory) === JSON.stringify(shop);
         results.push({ role, sex, ...item, inventory, shop, same, tag });
-        writeFileSync(`${out}/${mode}.json`, JSON.stringify(results, null, 2));
+        writeFileSync(`${out}/${label}.json`, JSON.stringify(results, null, 2));
       }
       console.log(JSON.stringify({ role, sex, tested: cases.length, errors }));
       await page.close();

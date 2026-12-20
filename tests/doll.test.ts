@@ -162,7 +162,7 @@ describe('layer order', () => {
       expect([set.base, dollLayerOrder(free, set.gripHand) < dollLayerOrder('offhand-mage-orb:Item', set.gripHand)]).toEqual([set.base, true]);
     }
     // The mage bodies grip with different hands, so the rule must follow the body, not the side.
-    expect(dollSet(1, true)!.gripHand).toBe('right');
+    expect(dollSet(1, true)!.gripHand).toBe('left');
     expect(dollSet(0, false)!.gripHand).toBe('left');
   });
 

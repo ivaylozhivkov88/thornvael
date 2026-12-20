@@ -5,6 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { dollLayerOrder, dollSet, dollSlotOf, dollSwapEffect, lookFor, weaponKind, wornDoll, type DollLayer, type DollSet } from '../src/doll';
 import { iconForItemDef } from '../src/codex';
 import { getItemDef, ITEMS, itemId, Slot, type ItemDef } from '../src/sim/items';
+import { ACT1_CHRONICLE_UNIQUES, ALL_UNIQUE_ARTIFACTS } from '../src/sim/affixes';
+import { SLOT_COUNT } from '../src/sim/item-types';
 
 const TOWNART = 'public/townart';
 const SLOT_NAME = ['Weapon', 'Shield', 'Helm', 'Armor', 'Boots', 'Ring', 'Amulet'];
@@ -193,9 +195,16 @@ function keysFor(set: DollSet, def: ItemDef): string[] {
 const GEAR = (ITEMS as readonly ItemDef[]).filter((d) => d.kind === 0 && d.slot >= 0 && d.slot <= 4);
 
 describe('Q151 seamless paperdoll guard', () => {
+  it('keeps archive-only geometry outside the playable gear registry', () => {
+    const active = [...ITEMS, ...ALL_UNIQUE_ARTIFACTS, ...ACT1_CHRONICLE_UNIQUES];
+    expect(SLOT_COUNT).toBe(7);
+    expect(active.some(def => def.kind === 0 && def.slot >= SLOT_COUNT)).toBe(false);
+    expect(active.some(def => def.name === "Saelen's Marrow-Needle")).toBe(false);
+  });
   it('all gear items x 8 bodies resolve to an existing, non-empty layer with the right slot prefix and z-level', () => {
     const bad: string[] = [];
     let checked = 0;
+    const alphaCounts = new Map<string, number>();
     const EXPECT_LEVEL: Record<string, number> = { boots: 10, armor: 20, shield: 40, 'offhand-mage': 40, helm: 50, weapon: 60 };
     for (const [cls, female, body] of BODIES) {
       const set = dollSet(cls, female)!;
@@ -217,9 +226,13 @@ describe('Q151 seamless paperdoll guard', () => {
           if (expected !== undefined && order !== expected) bad.push(`${body} ${def.name}: ${k} order ${order} != ${expected}`);
           const rel = `${dirOf(l)}/${l.file}`;
           if (!existsSync(`${TOWNART}/${rel}`)) { bad.push(`${body} ${def.name}: missing file ${rel}`); continue; }
-          const im = png(rel);
-          let alpha = 0;
-          for (let i = 3; i < im.data.length; i += 4) if (im.data[i]! > 40) alpha++;
+          let alpha = alphaCounts.get(rel);
+          if (alpha === undefined) {
+            const im = png(rel);
+            alpha = 0;
+            for (let i = 3; i < im.data.length; i += 4) if (im.data[i]! > 40) alpha++;
+            alphaCounts.set(rel, alpha);
+          }
           if (alpha < 60) bad.push(`${body} ${def.name}: empty layer ${rel} alpha=${alpha}`);
         }
       }

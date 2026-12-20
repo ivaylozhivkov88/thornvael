@@ -6,6 +6,7 @@ import { jsonUnique } from '../src/sim/affixes';
 import { Kind } from '../src/sim/combat';
 import { INV_MAX, createHero } from '../src/sim/hero';
 import { getItemDef, itemId } from '../src/sim/items';
+import { Slot } from '../src/sim/item-types';
 import { Sim } from '../src/sim/sim';
 
 function field(w = 24, h = 24): GameMap {
@@ -48,6 +49,34 @@ const named = (sim: Sim) =>
   sim.hero!.inv.filter((s) => getItemDef(s.item)?.name === jsonUnique(ID)!.def.name).map((s) => s.item);
 
 describe('the reward command grants uniques', () => {
+  it('repairs a saved chronicle reward that used to occupy the weapon slot', () => {
+    const sim = world();
+    const canonical = jsonUnique('uniq-copper-grounding-ring')!.def;
+    const old = sim.createItemInstance(0, 'unique', { ...canonical, slot: Slot.Weapon });
+    sim.hero!.eq[Slot.Weapon] = old.id;
+    sim.hero!.eq[Slot.Ring] = -1;
+    const restored = world();
+    restored.restore(sim.snapshot());
+    expect(restored.hero!.eq[Slot.Weapon]).toBe(-1);
+    expect(restored.hero!.eq[Slot.Ring]).toBe(old.id);
+    expect(restored.getItemDef(old.id)).toEqual(canonical);
+    expect(restored.instances.get(old.id)?.serial).toBe(old.serial);
+  });
+
+  it('does not replace existing gear when correcting an old chronicle slot during carryover', () => {
+    const sim = world();
+    const canonical = jsonUnique('uniq-leaden-parish-amulet')!.def;
+    const old = sim.createItemInstance(0, 'unique', { ...canonical, slot: Slot.Weapon });
+    const worn = sim.createItemInstance(0, 'unique', { ...canonical, name: 'Existing amulet' });
+    sim.hero!.eq[Slot.Weapon] = old.id;
+    sim.hero!.eq[Slot.Amulet] = worn.id;
+    const next = world(8);
+    applyCarryover(next, extractCarryover(sim, { completed: [] } as never, 1));
+    expect(next.hero!.eq[Slot.Weapon]).toBe(-1);
+    expect(next.hero!.eq[Slot.Amulet]).toBe(worn.id);
+    expect(next.hero!.inv.some(entry => entry.item === old.id)).toBe(true);
+    expect(next.getItemDef(old.id)?.slot).toBe(Slot.Amulet);
+  });
   it('puts the item in the pack, deterministically', () => {
     const a = world();
     const b = world();
