@@ -197,7 +197,9 @@ def clean_front(front, arm, sex, bow):
     draw = ImageDraw.Draw(string)
     draw.line((x0*scale, y0*scale, x1*scale, y1*scale), fill=(136, 117, 84, 235), width=5)
     draw.line((x0*scale, y0*scale, x1*scale, y1*scale), fill=(211, 192, 150, 240), width=2)
-    front.alpha_composite(string.resize(front.size, Image.Resampling.LANCZOS))
+    # Box downsampling preserves the painted rope hue at partially covered
+    # pixels. Lanczos ringing introduced orange colorkey-like edge artefacts.
+    front.alpha_composite(string.resize(front.size, Image.Resampling.BOX))
     return front
 
 
@@ -236,7 +238,7 @@ def clean_crossbow_front(front, sex, crossbow):
     line = [(x * scale, y * scale) for x, y in (left, latch, right)]
     draw.line(line, fill=(123, 101, 72, 235), width=5)
     draw.line(line, fill=(196, 176, 134, 235), width=2)
-    front.alpha_composite(string.resize(front.size, Image.Resampling.LANCZOS))
+    front.alpha_composite(string.resize(front.size, Image.Resampling.BOX))
     return front
 
 

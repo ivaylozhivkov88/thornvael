@@ -12,7 +12,7 @@ const rewards = readdirSync('public/data/content').filter(file => /^uniques.*\.j
   const data = JSON.parse(readFileSync(`public/data/content/${file}`, 'utf8'));
   return Array.isArray(data) ? data.map(item => ({ id: item.id, name: item.name, cls: item.cls ?? item.class })) : [];
 });
-const mode = process.argv.includes('--colors') ? 'colors' : process.argv.includes('--uniques') ? 'uniques' : 'base';
+const mode = process.argv.includes('--colors') ? 'colors' : process.argv.includes('--uniques') ? 'uniques' : process.argv.includes('--boots') ? 'boots' : 'base';
 const results = [];
 
 async function capture(stack, file) {
@@ -30,11 +30,21 @@ async function capture(stack, file) {
   await stack.screenshot({ path: `${out}/${file}.png` });
   const sources = await stack.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')));
   if (sources.length < 2) throw Error(`Missing equipped image: ${file}`);
+  if (mode === 'boots' && sources.some(src => /(?:boots|shoes)-[^/]*--fit\.png$/.test(src))) {
+    const original = sources.map(src => /(?:boots|shoes)-[^/]*--fit\.png$/.test(src) ? src.replace('--fit.png', '.png') : src);
+    const change = async next => stack.locator('img').evaluateAll(async (imgs, paths) => {
+      imgs.forEach((img, i) => { img.src = paths[i]; });
+      await Promise.all(imgs.map(img => img.decode()));
+    }, next);
+    await change(original);
+    await stack.screenshot({ path: `${out}/${file}-before.png` });
+    await change(sources);
+  }
   return sources;
 }
 
 try {
-  for (const role of ['warrior', 'mage', 'archer', 'necromancer']) {
+  for (const role of mode === 'boots' ? ['warrior', 'mage'] : ['warrior', 'mage', 'archer', 'necromancer']) {
     for (const sex of ['m', 'f']) {
       const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
       const errors = [];
@@ -64,6 +74,7 @@ try {
           for (let id = 0; id < 1000; id++) {
             const d = sim.getItemDef(id);
             if (!d) continue;
+            if (mode === 'boots' && d.slot !== 4) continue;
             if (mode === 'colors') {
               if (['Padded Jerkin', 'Swift Boots', 'Ash Shortbow'].includes(d.name)) take(id, d.name);
               continue;
