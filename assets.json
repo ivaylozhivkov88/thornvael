@@ -43769,6 +43769,18 @@
    "license": "own",
    "source": "Created by Codex PROP1 commits picked in Ember Codex upload №8, 2026-12-20",
    "note": "PROP1 Codex: doll fitted approved footwear layer (canvas-edge debris + preview matte removed) (picked in Codex upload №8)"
+  },
+  {
+   "path": "docs/screenshots/prop2-quest-tracker-act1.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Act 1 m01 (vite dev 5187 from worktree, 2026-12-20, PROP2)",
+   "note": "PROP2: HUD quest tracker folded at top-left shows the full next step 'Clear Thornwick Outskirts: Slay Briar Matron and take the Ford Ledger' (not clipped to 320px)"
+  },
+  {
+   "path": "docs/screenshots/prop2-quest-tracker-act1-expanded.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Act 1 m01 (vite dev 5187 from worktree, 2026-12-20, PROP2)",
+   "note": "PROP2: same live Act 1 HUD with quest tracker expanded - title and both objectives (main + optional wanderers) readable"
   }
  ],
  "townart/portrait-necromancer.png": {
