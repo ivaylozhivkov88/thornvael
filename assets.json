@@ -43577,6 +43577,30 @@
    "license": "own",
    "source": "Playwright contact sheet from live game (WIRE3) on vite dev 5189 from worktree, 2026-12-20",
    "note": "WIRE3: female paperdoll in live inventory - Wizard Hat + Shadow Mask (anchored helms), Colossus of the Fallen Dynasty (claymore_v2 fit), Blood-Drinker's Crescent (war_sickle fit)"
+  },
+  {
+   "path": "docs/screenshots/wire6-cross-sex-fit-m.png",
+   "license": "own",
+   "source": "Playwright screenshot of public/doll-test.html live (vite dev 5188 from worktree), 2026-12-20 WIRE6 cross-sex fit review",
+   "note": "WIRE6 fit sheet: 10 cross-sex mapped weapons on the male body (art from batch-weapons/f/): short_spear, curved_dagger, battle_hatchet, spiked_mace, war_sickle, light_sword, short_spear_2, small_axe, light_hammer, war_club"
+  },
+  {
+   "path": "docs/screenshots/wire6-cross-sex-fit-f.png",
+   "license": "own",
+   "source": "Playwright screenshot of public/doll-test.html live (vite dev 5188 from worktree), 2026-12-20 WIRE6 cross-sex fit review",
+   "note": "WIRE6 fit sheet: 7 cross-sex mapped weapons on the female body (art from batch-weapons/m/): double_axe, war_pick, halberd, flanged_mace, knight_sword, heavy_hammer, tomahawk"
+  },
+  {
+   "path": "docs/screenshots/wire6-closeup-m.png",
+   "license": "own",
+   "source": "Playwright close-up crop of live doll-test WIRE6 screenshots (vite dev 5188 from worktree), 2026-12-20",
+   "note": "WIRE6 grip close-up: 10 cross-sex mapped weapons on the male body, hand anchor on handle"
+  },
+  {
+   "path": "docs/screenshots/wire6-closeup-f.png",
+   "license": "own",
+   "source": "Playwright close-up crop of live doll-test WIRE6 screenshots (vite dev 5188 from worktree), 2026-12-20",
+   "note": "WIRE6 grip close-up: 7 cross-sex mapped weapons on the female body, hand anchor on handle"
   }
  ],
  "townart/portrait-necromancer.png": {
