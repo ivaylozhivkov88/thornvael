@@ -281,7 +281,9 @@ describe('Q151 seamless paperdoll guard', () => {
       for (const def of GEAR) for (const k of keysFor(set, def)) {
         const l = set.layers[k]!;
         const im = png(`${dirOf(l)}/${l.file}`);
-        const b = contentBox(l, im, a.canvas);
+        const frontBox = contentBox(l, im, a.canvas);
+        const armBox = l.bodyCutFile && l.armFile ? contentBox(l, png(`${dirOf(l)}/${l.armFile}`), a.canvas) : frontBox;
+        const b = { x0: Math.min(frontBox.x0, armBox.x0), y0: Math.min(frontBox.y0, armBox.y0), x1: Math.max(frontBox.x1, armBox.x1), y1: Math.max(frontBox.y1, armBox.y1) };
         const bh = b.y1 - b.y0, bw = b.x1 - b.x0, cx = (b.x0 + b.x1) / 2;
         if (def.slot === 0) {
           // The approved short stiletto and dagger paints are intentionally
@@ -447,7 +449,11 @@ describe('Q151 seamless paperdoll guard', () => {
           const layers = made.filter((e) => e.className === 'doll-layer');
           if (label === 'bare') { if (layers.length !== 0) bad.push(`${body} bare: ${layers.length} layers`); continue; }
           const hasOff = bySlot.has(1);
-          const orders = layers.map((e) => e.src.includes('--arm.png') ? (hasOff ? 41 : 15) : dollLayerOrder(layerKeyOf(e.src, set), set.gripHand));
+          const orders = layers.map((e) => {
+            if (!e.src.includes('--arm.png')) return dollLayerOrder(layerKeyOf(e.src, set), set.gripHand);
+            const magic = Object.values(set.layers).some(l => l.bodyCutFile && l.armFile && e.src.endsWith(`/${l.armFile}`));
+            return hasOff && !magic ? 41 : 15;
+          });
           for (let i = 1; i < orders.length; i++) if (orders[i]! < orders[i - 1]!) bad.push(`${body} ${label}: layer order not sorted (${orders.join(',')})`);
           for (const l of layers) if (!existsSrc(l.src)) bad.push(`${body} ${label}: broken src ${l.src}`);
           const srcs = layers.map((e) => e.src);

@@ -12,7 +12,10 @@ const rewards = readdirSync('public/data/content').filter(file => /^uniques.*\.j
   const data = JSON.parse(readFileSync(`public/data/content/${file}`, 'utf8'));
   return Array.isArray(data) ? data.map(item => ({ id: item.id, name: item.name, cls: item.cls ?? item.class })) : [];
 });
-const mode = process.argv.includes('--colors') ? 'colors' : process.argv.includes('--uniques') ? 'uniques' : process.argv.includes('--boots') ? 'boots' : 'base';
+const mode = process.argv.includes('--colors') ? 'colors' : process.argv.includes('--uniques') ? 'uniques' : process.argv.includes('--boots') ? 'boots' : process.argv.includes('--magic') ? 'magic' : 'base';
+const magicNames = Object.entries(JSON.parse(readFileSync('src/doll-layers.json', 'utf8'))['warrior-m'])
+  .filter(([key, layer]) => key.startsWith('weapon:') && /^(?:staff|spear|wand)-/.test(layer.file))
+  .map(([key]) => key.slice(7));
 const results = [];
 
 async function capture(stack, file) {
@@ -58,7 +61,7 @@ try {
         await overlay.locator('button.commander-choice-btn:visible, button.gothic-continue-btn:visible').first().click();
         await page.waitForTimeout(300);
       }
-      const cases = await page.evaluate(({ mode, rewards, role }) => {
+      const cases = await page.evaluate(({ mode, rewards, role, magicNames }) => {
         const sim = window.__game.sim;
         const h = sim.hero;
         const cls = ['warrior', 'mage', 'archer', 'necromancer'].indexOf(role);
@@ -75,6 +78,7 @@ try {
             const d = sim.getItemDef(id);
             if (!d) continue;
             if (mode === 'boots' && d.slot !== 4) continue;
+            if (mode === 'magic' && !magicNames.includes(d.name)) continue;
             if (mode === 'colors') {
               if (['Padded Jerkin', 'Swift Boots', 'Ash Shortbow'].includes(d.name)) take(id, d.name);
               continue;
@@ -95,7 +99,7 @@ try {
           }
         }
         return found;
-      }, { mode, rewards, role });
+      }, { mode, rewards, role, magicNames });
       for (const c of cases.filter(c => c.missing)) results.push({ role, sex, ...c });
       for (const item of cases.filter(c => !c.missing)) {
         const equipped = await page.evaluate(({ id, slot }) => {

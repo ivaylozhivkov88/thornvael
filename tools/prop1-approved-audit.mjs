@@ -17,6 +17,7 @@ try {
   const ranged = process.argv[2] === '--ranged-combos';
   const rope = process.argv[2] === '--rope-contexts';
   const melee = process.argv[2] === '--melee-combos';
+  const magic = process.argv[2] === '--magic-combos';
   const equipment = process.argv[2] === '--equipment-combos';
   for (const body of ['warrior-m', 'warrior-f']) {
     await page.evaluate(body => select(body), body);
@@ -28,7 +29,7 @@ try {
           ...catalog.boots.map(boots => ({ handweapon: name, boots })),
         ])
       : rope ? catalog.handweapon.filter(name => name.startsWith('bow-') || name.startsWith('crossbow-')).map(handweapon => ({ handweapon, helm: 'helm--witchhat-rope' }))
-      : melee ? catalog.handweapon.filter(name => !name.startsWith('bow-') && !name.startsWith('crossbow-')).flatMap(name => [
+      : melee || magic ? catalog.handweapon.filter(name => magic ? /^(staff|spear|wand)-/.test(name) : !name.startsWith('bow-') && !name.startsWith('crossbow-')).flatMap(name => [
           { handweapon: name },
           ...catalog.armor.map(armor => ({ handweapon: name, armor })),
           ...catalog.shield.map(shield => ({ handweapon: name, shield })),
@@ -55,7 +56,7 @@ try {
         await page.locator(`.doll[data-body="${body}"]`).screenshot({ path });
     }
   }
-  writeFileSync(`${out}/${ranged ? 'ranged-combinations' : rope ? 'rope-combinations' : comboSlot ? 'bow-combinations' : melee ? 'melee-combinations' : equipment ? 'equipment-combinations' : 'items'}-matrix.json`, JSON.stringify(matrix, null, 2));
+  writeFileSync(`${out}/${ranged ? 'ranged-combinations' : rope ? 'rope-combinations' : comboSlot ? 'bow-combinations' : melee ? 'melee-combinations' : magic ? 'magic-combinations' : equipment ? 'equipment-combinations' : 'items'}-matrix.json`, JSON.stringify(matrix, null, 2));
   console.log(JSON.stringify({ catalog, errors }, null, 2));
 } finally {
   await browser.close();

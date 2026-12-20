@@ -439,3 +439,5 @@ PROP1, 2026-12-19: fitted string geometry for 6 bows and 4 crossbows × both mod
 PROP1, 2026-12-20 — IN PROGRESS Codex: reset resumed, 32 melee × both models × inventory/shop post-matte retest, 128 frames visually reviewed. Continue legal combos and remaining gear. See docs/PROP1-STATUS.md.
 
 PROP1, 20.12.2026 11:13 Sofia — claim renewed. Оригинални цветове: 48 live frames, 48 guard tests, tsc clean, local commit pending. CI/Deploy чакат качване. Следва отстраняване на доказан canvas-edge остатък от обувките и индивидуален live retest на оставащото оборудване.
+
+PROP1, 20.12.2026 12:04 Sofia — IN PROGRESS, acceptance BLOCKED: 36335756 (melee), 2db7b8be (original colors), 2849a766 (footwear/fringe), magic local commit next. 42/42 tests, 298 remaining check:doll failures, CI/Deploy pending. 75% 5h / 12% weekly last measurement, natural reset 16:08 Sofia. Exact commands and remaining contexts in PROP1-STATUS.md; resume PROP1 after reset.

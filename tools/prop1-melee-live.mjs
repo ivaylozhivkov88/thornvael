@@ -1,14 +1,15 @@
 import { chromium } from 'playwright';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const out = '.planning/prop1-live/melee-live';
+const magic = process.argv.includes('--magic');
+const out = `.planning/prop1-live/${magic ? 'magic-contexts' : 'melee-live'}`;
 mkdirSync(out, { recursive: true });
 const chrome = join(process.env.LOCALAPPDATA ?? '', 'ms-playwright', 'chromium_headless_shell-1255', 'chrome-headless-shell-win64', 'chrome-headless-shell.exe');
 const executablePath = process.env.PROP1_CHROMIUM ?? (existsSync(chrome) ? chrome : undefined);
 const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
 const url = process.env.PROP1_URL ?? 'http://localhost:5173/thornvael/';
-const names = [
+const meleeNames = [
   'Rusty Sword', 'Iron Sword', 'Steel Sword', 'Knight Sword', 'Thorn Blade', 'Adamantium Needle',
   'Woodcutter Handaxe', 'Bearded Battleaxe', 'Tempered War Axe', 'Crescent Broadaxe', 'Berserker Decapitator',
   'Spiked Cudgel', 'Flanged Mace', 'Heavy Morningstar', 'Steel Warhammer', 'Obsidian Greatmaul',
@@ -17,10 +18,16 @@ const names = [
   "Redmarsh Reaver's Cleaver", 'Cleaver of the Bog Troll', 'Crown-Forged Greatmaul',
   'Hammer of the Earth-Breaker', 'Obsidian Doom-Maul', 'Whispering Dirk of the Fen-Strider',
 ];
+const names = magic ? Object.entries(JSON.parse(readFileSync('src/doll-layers.json', 'utf8'))['mage-m'])
+  .filter(([key, layer]) => key.startsWith('weapon:') && layer.bodyCutFile)
+  .map(([key]) => key.slice(7)) : meleeNames;
 const gearContexts = process.argv.includes('--contexts') ? [
   [1, 10], [1, 11], [1, 12], [1, 13], [1, 76], [1, 117], [1, 118],
   [3, 19], [3, 20], [3, 21], [3, 78], [3, 131], [3, 132], [3, 133], [3, 134], [3, 135],
 ] : [[-1, -1]];
+if (magic && process.argv.includes('--contexts')) {
+  gearContexts.splice(0, gearContexts.length, [1,119], [1,120], [1,121], [1,122], [1,123], [3,19], [3,22], [3,23], [3,24], [3,78], [3,133], [3,134], [3,135], [3,136], [3,137]);
+}
 const results = [];
 
 async function clearIntro(page) {
@@ -35,7 +42,7 @@ async function clearIntro(page) {
 }
 
 async function capture(stack, file) {
-  await stack.locator('img[src*="/melee-"]').waitFor();
+  await stack.locator(magic ? 'img[src*="--fit--front.png"]' : 'img[src*="/melee-"]').waitFor();
   await stack.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   await stack.page().waitForTimeout(650);
   await stack.screenshot({ path: `${out}/${file}.png` });
@@ -47,11 +54,14 @@ try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${url}?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,${sex},medium&playtest=1`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${url}?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=${magic ? 'mage' : 'warrior'},${sex},medium&playtest=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
     await clearIntro(page);
     const weapons = await page.evaluate(names => {
       const sim = window.__game.sim;
-      return names.map(name => ({ name, id: Array.from({ length: 1000 }, (_, i) => i).find(id => sim.getItemDef(id)?.name === name) }));
+      return names.map(name => ({ name, id: Array.from({ length: 1000 }, (_, i) => i).find(id => {
+        const def = sim.getItemDef(id);
+        return def?.name === name && Boolean(def.cls & (sim.hero.cls === 1 ? 2 : 1));
+      }) }));
     }, names);
     const missing = weapons.filter(c => c.id === undefined);
     if (missing.length) console.log(JSON.stringify({ sex, missing }));
