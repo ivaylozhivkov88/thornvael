@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
+import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, materialFilter, weaponKind } from '../src/doll';
 
 describe('painted figure looks', () => {
   it('picks the fitted weapon layer for existing warrior items', () => {
@@ -43,7 +43,7 @@ describe('painted figure looks', () => {
     expect(lookFor(mageF, 1, 2, 'Astral Sphere')).toBe('offhand-mage-orb');
   });
 
-  it('renders both left and right unique glove layers in wornDoll', () => {
+  it('renders both left and right glove layers in buildDoll', () => {
     const prevDoc = globalThis.document;
     const created: Array<{ className: string; src: string; alt: string; style: { cssText: string }; children: unknown[]; append: (...n: unknown[]) => void; querySelectorAll: (s: string) => unknown[] }> = [];
     const makeEl = () => {
@@ -66,10 +66,10 @@ describe('painted figure looks', () => {
     (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
     try {
       const warM = dollSet(0, false)!;
-      const doll = wornDoll(warM, (slot) => (slot === 7 ? { name: "Bowyers' Horn Bracer", tier: 4 } : undefined), '/') as unknown as ReturnType<typeof makeEl>;
+      const doll = buildDoll(warM, ['gloves-l', 'gloves-r'], '/') as unknown as ReturnType<typeof makeEl>;
       const srcs = (doll.querySelectorAll('.doll-layer') as Array<ReturnType<typeof makeEl>>).map((el) => el.src);
-      expect(srcs.some((s) => s.includes('gloves--bowyers-horn-bracer-l--warrior-m.png'))).toBe(true);
-      expect(srcs.some((s) => s.includes('gloves--bowyers-horn-bracer-r--warrior-m.png'))).toBe(true);
+      expect(srcs.some((s) => s.includes('gloves--glove-l--warrior-m.png'))).toBe(true);
+      expect(srcs.some((s) => s.includes('gloves--glove-r--warrior-m.png'))).toBe(true);
     } finally {
       (globalThis as unknown as { document: unknown }).document = prevDoc;
     }
@@ -98,7 +98,7 @@ describe('painted figure looks', () => {
     (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
     try {
       const warM = dollSet(0, false)!;
-      const key = Object.keys(warM.layers).find((k) => k.startsWith('weapon:') && warM.layers[k].rot);
+      const key = Object.keys(warM.layers).find((k) => warM.layers[k].rot);
       expect(key).toBeDefined();
       buildDoll(warM, [key!], '/');
       const styled = created.filter((el) => el.className === 'doll-layer' && el.style.cssText.includes('rotate'));
@@ -133,7 +133,7 @@ describe('layer order', () => {
     for (const [key, slot] of cases) expect([key, dollSlotOf(key)]).toEqual([key, slot]);
     // An item name after the colon never changes the slot, and the same holds for a pair key.
     expect(dollSlotOf('shield-kite:Steel Kite Shield')).toBe('shield');
-    expect(dollSlotOf('gloves-r:Ash-Runner Grips')).toBe('gloves');
+    expect(dollSlotOf('gloves-r:Item')).toBe('gloves');
     expect(dollSlotOf('weapon-axe:Berserker Axe')).toBe('weapon');
   });
 
@@ -183,17 +183,18 @@ describe('layer order', () => {
     (globalThis as unknown as { document: unknown }).document = { createElement: makeEl };
     try {
       for (const set of ALL_SETS) {
-        const gripName = "Ash-Runner Grips";
+        const gripKey = `gloves-${set.gripHand[0]}`;
+        const freeKey = `gloves-${set.gripHand === 'left' ? 'r' : 'l'}`;
         const weapon = set.layers['weapon'];
         expect(weapon).toBeDefined();
-        const glove = set.layers[`gloves-${set.gripHand[0]}:${gripName}`];
+        const glove = set.layers[gripKey];
         expect([set.base, Boolean(glove)]).toEqual([set.base, true]);
         made.length = 0;
-        buildDoll(set, [`gloves-${set.gripHand === 'left' ? 'r' : 'l'}:${gripName}`, `gloves-${set.gripHand[0]}:${gripName}`, 'weapon'], '/');
+        buildDoll(set, [freeKey, gripKey, 'weapon'], '/');
         const order = made.filter((el) => el.className === 'doll-layer').map((el) => el.src);
         const weaponAt = order.findIndex((s) => s.includes('weapon--'));
-        const gripAt = order.findIndex((s) => s.includes(`gloves--ash-runner-grips-${set.gripHand[0]}--`));
-        const freeAt = order.findIndex((s) => s.includes(`gloves--ash-runner-grips-${set.gripHand === 'left' ? 'r' : 'l'}--`));
+        const gripAt = order.findIndex((s) => s.includes(`gloves--glove-${set.gripHand[0]}--`));
+        const freeAt = order.findIndex((s) => s.includes(`gloves--glove-${set.gripHand === 'left' ? 'r' : 'l'}--`));
         expect([set.base, gripAt > weaponAt]).toEqual([set.base, true]);
         expect([set.base, freeAt < weaponAt]).toEqual([set.base, true]);
       }

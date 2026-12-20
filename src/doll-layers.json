@@ -408,34 +408,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48.5,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48.5,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 53.12,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -614,8 +592,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -690,8 +668,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/m",
@@ -701,8 +679,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/m",
@@ -799,8 +777,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/m",
@@ -810,8 +788,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/m",
@@ -847,8 +825,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -945,8 +923,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -1022,17 +1000,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
    "file": "bow-long-yew--fit--front.png",
@@ -1102,8 +1069,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/m",
@@ -1126,8 +1093,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
@@ -1269,7 +1236,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1280,7 +1247,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1291,7 +1258,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1299,10 +1266,10 @@
   },
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-m.png",
-   "x": 32.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1310,10 +1277,10 @@
   },
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-m.png",
-   "x": 32.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1324,7 +1291,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1332,10 +1299,10 @@
   },
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-m.png",
-   "x": 32.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1343,54 +1310,10 @@
   },
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
-   "x": 32.5,
+   "x": 33,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-m.png",
-   "x": 60.5,
-   "y": 46.47,
-   "w": 9,
-   "h": 9.53,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-m.png",
-   "x": 61.47,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-m.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -1412,116 +1335,6 @@
    "x": 31.24,
    "y": 45.5,
    "w": 6.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-m.png",
-   "x": 61.44,
-   "y": 45.5,
-   "w": 7.12,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-m.png",
-   "x": 31.12,
-   "y": 45.5,
-   "w": 6.76,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-m.png",
-   "x": 30,
-   "y": 47.05,
-   "w": 9,
-   "h": 8.96,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-m.png",
-   "x": 61.15,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-m.png",
-   "x": 30.67,
-   "y": 45.5,
-   "w": 7.67,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-m.png",
-   "x": 62.22,
-   "y": 45.5,
-   "w": 5.55,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-m.png",
-   "x": 31.26,
-   "y": 45.5,
-   "w": 6.49,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -1818,8 +1631,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
@@ -1829,8 +1642,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
@@ -1840,8 +1653,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
@@ -1851,8 +1664,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
@@ -1862,8 +1675,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/m",
@@ -2178,8 +1991,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
@@ -2189,8 +2002,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
@@ -2200,8 +2013,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
@@ -2211,8 +2024,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
@@ -2222,8 +2035,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
@@ -2259,8 +2072,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/m",
@@ -2303,8 +2116,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
@@ -2327,8 +2140,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/m",
@@ -2373,8 +2186,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/m",
@@ -3323,8 +3136,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -3761,8 +3574,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/m",
@@ -4213,34 +4026,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 52.62,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -4419,8 +4210,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -4495,8 +4286,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/f",
@@ -4506,8 +4297,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/f",
@@ -4604,8 +4395,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/f",
@@ -4615,8 +4406,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/f",
@@ -4652,8 +4443,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -4750,8 +4541,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -4827,17 +4618,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
    "file": "bow-long-yew--fit--front.png",
@@ -4907,8 +4687,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/f",
@@ -4931,8 +4711,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
@@ -5071,10 +4851,10 @@
   },
   "boots:Bren's Only Dry Boot": {
    "file": "boots--brens-only-dry-boot--warrior-f.png",
-   "x": 34.5,
+   "x": 33,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5082,10 +4862,10 @@
   },
   "boots:Cliff-Runner Striders": {
    "file": "boots--cliff-runner-striders--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5096,7 +4876,7 @@
    "x": 34.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5104,10 +4884,10 @@
   },
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5115,10 +4895,10 @@
   },
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5126,10 +4906,10 @@
   },
   "boots:Sedge-Walker Treads": {
    "file": "boots--sedge-walker-treads--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5137,10 +4917,10 @@
   },
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5148,54 +4928,10 @@
   },
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
-   "x": 34.5,
+   "x": 31,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-f.png",
-   "x": 30,
-   "y": 46.18,
-   "w": 9,
-   "h": 9.82,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-f.png",
-   "x": 61.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-f.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -5217,116 +4953,6 @@
    "x": 30.99,
    "y": 45.5,
    "w": 7.02,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-f.png",
-   "x": 62.17,
-   "y": 45.5,
-   "w": 6.65,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-f.png",
-   "x": 30.69,
-   "y": 45.5,
-   "w": 7.61,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-f.png",
-   "x": 30.78,
-   "y": 45.5,
-   "w": 7.45,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-f.png",
-   "x": 61.56,
-   "y": 45.5,
-   "w": 7.89,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-f.png",
-   "x": 30.35,
-   "y": 45.5,
-   "w": 8.3,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-f.png",
-   "x": 61.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-f.png",
-   "x": 30.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-f.png",
-   "x": 62.57,
-   "y": 45.5,
-   "w": 5.85,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-f.png",
-   "x": 31.72,
-   "y": 45.5,
-   "w": 5.55,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -5623,8 +5249,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
@@ -5634,8 +5260,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
@@ -5645,8 +5271,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
@@ -5656,8 +5282,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
@@ -5667,8 +5293,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/f",
@@ -5983,8 +5609,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
@@ -5994,8 +5620,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
@@ -6005,8 +5631,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
@@ -6016,8 +5642,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
@@ -6027,8 +5653,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
@@ -6064,8 +5690,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/f",
@@ -6108,8 +5734,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
@@ -6132,8 +5758,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/f",
@@ -6178,8 +5804,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/f",
@@ -7109,8 +6735,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -7547,8 +7173,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/f",
@@ -7999,34 +7625,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48.5,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48.5,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 53.12,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8205,8 +7809,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -8281,8 +7885,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/m",
@@ -8292,8 +7896,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/m",
@@ -8390,8 +7994,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/m",
@@ -8401,8 +8005,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/m",
@@ -8438,8 +8042,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -8536,8 +8140,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -8613,17 +8217,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
    "file": "bow-long-yew--fit--front.png",
@@ -8693,8 +8286,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/m",
@@ -8717,8 +8310,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
@@ -8858,9 +8451,9 @@
   "boots:Bren's Only Dry Boot": {
    "file": "boots--brens-only-dry-boot--warrior-m.png",
    "x": 32.5,
-   "y": 70.5,
+   "y": 71.38,
    "w": 35,
-   "h": 27.5,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8868,10 +8461,10 @@
   },
   "boots:Cliff-Runner Striders": {
    "file": "boots--cliff-runner-striders--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 36,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8880,9 +8473,9 @@
   "boots:Coal-Walker's Sabatons": {
    "file": "boots--coal-walkers-sabatons--warrior-m.png",
    "x": 32.5,
-   "y": 70.5,
+   "y": 71.38,
    "w": 35,
-   "h": 27.5,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8890,10 +8483,10 @@
   },
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 35,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8901,10 +8494,10 @@
   },
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 35,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8913,9 +8506,9 @@
   "boots:Sedge-Walker Treads": {
    "file": "boots--sedge-walker-treads--warrior-m.png",
    "x": 32.5,
-   "y": 70.5,
+   "y": 71.38,
    "w": 35,
-   "h": 27.5,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8923,10 +8516,10 @@
   },
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 35,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -8934,54 +8527,10 @@
   },
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-m.png",
-   "x": 60.5,
-   "y": 46.47,
-   "w": 9,
-   "h": 9.53,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-m.png",
-   "x": 61.47,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-m.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "x": 22,
+   "y": 71.38,
+   "w": 28,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -9003,116 +8552,6 @@
    "x": 31.24,
    "y": 45.5,
    "w": 6.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-m.png",
-   "x": 61.44,
-   "y": 45.5,
-   "w": 7.12,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-m.png",
-   "x": 31.12,
-   "y": 45.5,
-   "w": 6.76,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-m.png",
-   "x": 30,
-   "y": 47.05,
-   "w": 9,
-   "h": 8.96,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-m.png",
-   "x": 61.15,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-m.png",
-   "x": 30.67,
-   "y": 45.5,
-   "w": 7.67,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-m.png",
-   "x": 62.22,
-   "y": 45.5,
-   "w": 5.55,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-m.png",
-   "x": 31.26,
-   "y": 45.5,
-   "w": 6.49,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -9409,8 +8848,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
@@ -9420,8 +8859,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
@@ -9431,8 +8870,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
@@ -9442,8 +8881,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
@@ -9453,8 +8892,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/m",
@@ -9769,8 +9208,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
@@ -9780,8 +9219,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
@@ -9791,8 +9230,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
@@ -9802,8 +9241,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
@@ -9813,8 +9252,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
@@ -9850,8 +9289,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/m",
@@ -9894,8 +9333,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
@@ -9918,8 +9357,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/m",
@@ -9964,8 +9403,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/m",
@@ -10914,8 +10353,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -11352,8 +10791,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/m",
@@ -11804,34 +11243,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 52.62,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12010,8 +11427,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -12086,8 +11503,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/f",
@@ -12097,8 +11514,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/f",
@@ -12195,8 +11612,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/f",
@@ -12206,8 +11623,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/f",
@@ -12243,8 +11660,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -12341,8 +11758,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -12418,17 +11835,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
    "file": "bow-long-yew--fit--front.png",
@@ -12498,8 +11904,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/f",
@@ -12522,8 +11928,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
@@ -12663,9 +12069,9 @@
   "boots:Bren's Only Dry Boot": {
    "file": "boots--brens-only-dry-boot--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12673,10 +12079,10 @@
   },
   "boots:Cliff-Runner Striders": {
    "file": "boots--cliff-runner-striders--warrior-f.png",
-   "x": 34.5,
-   "y": 70.5,
+   "x": 38,
+   "y": 75.25,
    "w": 35,
-   "h": 27.5,
+   "h": 21.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12684,10 +12090,10 @@
   },
   "boots:Coal-Walker's Sabatons": {
    "file": "boots--coal-walkers-sabatons--warrior-f.png",
-   "x": 34.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 38,
+   "y": 75.25,
+   "w": 36,
+   "h": 21.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12696,9 +12102,9 @@
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12707,9 +12113,9 @@
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12717,10 +12123,10 @@
   },
   "boots:Sedge-Walker Treads": {
    "file": "boots--sedge-walker-treads--warrior-f.png",
-   "x": 34.5,
-   "y": 70.5,
+   "x": 38,
+   "y": 75.25,
    "w": 35,
-   "h": 27.5,
+   "h": 21.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12729,9 +12135,9 @@
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12740,53 +12146,9 @@
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-f.png",
-   "x": 30,
-   "y": 46.18,
-   "w": 9,
-   "h": 9.82,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-f.png",
-   "x": 61.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-f.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -12808,116 +12170,6 @@
    "x": 30.99,
    "y": 45.5,
    "w": 7.02,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-f.png",
-   "x": 62.17,
-   "y": 45.5,
-   "w": 6.65,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-f.png",
-   "x": 30.69,
-   "y": 45.5,
-   "w": 7.61,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-f.png",
-   "x": 30.78,
-   "y": 45.5,
-   "w": 7.45,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-f.png",
-   "x": 61.56,
-   "y": 45.5,
-   "w": 7.89,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-f.png",
-   "x": 30.35,
-   "y": 45.5,
-   "w": 8.3,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-f.png",
-   "x": 61.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-f.png",
-   "x": 30.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-f.png",
-   "x": 62.57,
-   "y": 45.5,
-   "w": 5.85,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-f.png",
-   "x": 31.72,
-   "y": 45.5,
-   "w": 5.55,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -13214,8 +12466,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
@@ -13225,8 +12477,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
@@ -13236,8 +12488,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
@@ -13247,8 +12499,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
@@ -13258,8 +12510,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/f",
@@ -13574,8 +12826,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
@@ -13585,8 +12837,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
@@ -13596,8 +12848,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
@@ -13607,8 +12859,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
@@ -13618,8 +12870,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
@@ -13655,8 +12907,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/f",
@@ -13699,8 +12951,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
@@ -13723,8 +12975,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/f",
@@ -13769,8 +13021,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/f",
@@ -14700,8 +13952,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -15138,8 +14390,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/f",
@@ -15590,34 +14842,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48.5,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48.5,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 53.12,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -15796,8 +15026,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -15872,8 +15102,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/m",
@@ -15883,8 +15113,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/m",
@@ -15981,8 +15211,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/m",
@@ -15992,8 +15222,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/m",
@@ -16029,8 +15259,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -16127,8 +15357,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -16204,17 +15434,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
    "file": "bow-long-yew--fit--front.png",
@@ -16284,8 +15503,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/m",
@@ -16308,8 +15527,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
@@ -16451,7 +15670,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16462,7 +15681,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16473,7 +15692,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16481,10 +15700,10 @@
   },
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-m.png",
-   "x": 32.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16492,10 +15711,10 @@
   },
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-m.png",
-   "x": 32.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16506,7 +15725,7 @@
    "x": 32.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16514,10 +15733,10 @@
   },
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-m.png",
-   "x": 32.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16525,54 +15744,10 @@
   },
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
-   "x": 32.5,
+   "x": 33,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-m.png",
-   "x": 60.5,
-   "y": 46.47,
-   "w": 9,
-   "h": 9.53,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-m.png",
-   "x": 61.47,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-m.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "w": 46,
+   "h": 25.13,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -16594,116 +15769,6 @@
    "x": 31.24,
    "y": 45.5,
    "w": 6.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-m.png",
-   "x": 61.44,
-   "y": 45.5,
-   "w": 7.12,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-m.png",
-   "x": 31.12,
-   "y": 45.5,
-   "w": 6.76,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-m.png",
-   "x": 30,
-   "y": 47.05,
-   "w": 9,
-   "h": 8.96,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-m.png",
-   "x": 61.15,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-m.png",
-   "x": 30.67,
-   "y": 45.5,
-   "w": 7.67,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-m.png",
-   "x": 62.22,
-   "y": 45.5,
-   "w": 5.55,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-m.png",
-   "x": 31.26,
-   "y": 45.5,
-   "w": 6.49,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -16989,8 +16054,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
@@ -17000,8 +16065,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
@@ -17011,8 +16076,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
@@ -17022,8 +16087,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
@@ -17033,8 +16098,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/m",
@@ -17349,8 +16414,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
@@ -17360,8 +16425,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
@@ -17371,8 +16436,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
@@ -17382,8 +16447,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
@@ -17393,8 +16458,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
@@ -17430,8 +16495,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/m",
@@ -17474,8 +16539,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
@@ -17498,8 +16563,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/m",
@@ -17544,8 +16609,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/m",
@@ -18494,8 +17559,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -18932,8 +17997,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 42.4,
+   "oy": 57.84
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/m",
@@ -19384,34 +18449,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 52.62,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -19590,8 +18633,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -19666,8 +18709,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/f",
@@ -19677,8 +18720,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/f",
@@ -19775,8 +18818,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/f",
@@ -19786,8 +18829,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/f",
@@ -19823,8 +18866,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -19921,8 +18964,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -19998,17 +19041,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
    "file": "bow-long-yew--fit--front.png",
@@ -20078,8 +19110,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/f",
@@ -20102,8 +19134,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
@@ -20242,10 +19274,10 @@
   },
   "boots:Bren's Only Dry Boot": {
    "file": "boots--brens-only-dry-boot--warrior-f.png",
-   "x": 34.5,
+   "x": 33,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20253,10 +19285,10 @@
   },
   "boots:Cliff-Runner Striders": {
    "file": "boots--cliff-runner-striders--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20267,7 +19299,7 @@
    "x": 34.5,
    "y": 70.5,
    "w": 35,
-   "h": 27.5,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20275,10 +19307,10 @@
   },
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20286,10 +19318,10 @@
   },
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20297,10 +19329,10 @@
   },
   "boots:Sedge-Walker Treads": {
    "file": "boots--sedge-walker-treads--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20308,10 +19340,10 @@
   },
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-f.png",
-   "x": 34.5,
+   "x": 35,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20319,54 +19351,10 @@
   },
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
-   "x": 34.5,
+   "x": 31,
    "y": 70.5,
-   "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-f.png",
-   "x": 30,
-   "y": 46.18,
-   "w": 9,
-   "h": 9.82,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-f.png",
-   "x": 61.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-f.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "w": 46,
+   "h": 25.25,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -20388,116 +19376,6 @@
    "x": 30.99,
    "y": 45.5,
    "w": 7.02,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-f.png",
-   "x": 62.17,
-   "y": 45.5,
-   "w": 6.65,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-f.png",
-   "x": 30.69,
-   "y": 45.5,
-   "w": 7.61,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-f.png",
-   "x": 30.78,
-   "y": 45.5,
-   "w": 7.45,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-f.png",
-   "x": 61.56,
-   "y": 45.5,
-   "w": 7.89,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-f.png",
-   "x": 30.35,
-   "y": 45.5,
-   "w": 8.3,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-f.png",
-   "x": 61.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-f.png",
-   "x": 30.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-f.png",
-   "x": 62.57,
-   "y": 45.5,
-   "w": 5.85,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-f.png",
-   "x": 31.72,
-   "y": 45.5,
-   "w": 5.55,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -20783,8 +19661,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
@@ -20794,8 +19672,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
@@ -20805,8 +19683,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
@@ -20816,8 +19694,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
@@ -20827,8 +19705,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/f",
@@ -21143,8 +20021,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
@@ -21154,8 +20032,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
@@ -21165,8 +20043,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
@@ -21176,8 +20054,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
@@ -21187,8 +20065,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
@@ -21224,8 +20102,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/f",
@@ -21268,8 +20146,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
@@ -21292,8 +20170,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/f",
@@ -21338,8 +20216,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/f",
@@ -22269,8 +21147,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -22707,8 +21585,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 40.36,
+   "oy": 56.86
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/f",
@@ -23159,34 +22037,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48.5,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48.5,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 53.12,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -23365,8 +22221,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -23441,8 +22297,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/m",
@@ -23452,8 +22308,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/m",
@@ -23550,8 +22406,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/m",
@@ -23561,8 +22417,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/m",
@@ -23598,8 +22454,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -23696,8 +22552,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -23773,17 +22629,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/m",
    "file": "bow-long-yew--fit--front.png",
@@ -23853,8 +22698,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/m",
@@ -23877,8 +22722,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/m",
@@ -24018,9 +22863,9 @@
   "boots:Bren's Only Dry Boot": {
    "file": "boots--brens-only-dry-boot--warrior-m.png",
    "x": 32.5,
-   "y": 70.5,
+   "y": 71.38,
    "w": 35,
-   "h": 27.5,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24028,10 +22873,10 @@
   },
   "boots:Cliff-Runner Striders": {
    "file": "boots--cliff-runner-striders--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 36,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24040,9 +22885,9 @@
   "boots:Coal-Walker's Sabatons": {
    "file": "boots--coal-walkers-sabatons--warrior-m.png",
    "x": 32.5,
-   "y": 70.5,
+   "y": 71.38,
    "w": 35,
-   "h": 27.5,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24050,10 +22895,10 @@
   },
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 35,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24061,10 +22906,10 @@
   },
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 35,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24073,9 +22918,9 @@
   "boots:Sedge-Walker Treads": {
    "file": "boots--sedge-walker-treads--warrior-m.png",
    "x": 32.5,
-   "y": 70.5,
+   "y": 71.38,
    "w": 35,
-   "h": 27.5,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24083,10 +22928,10 @@
   },
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 35,
+   "y": 71.38,
+   "w": 46,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24094,54 +22939,10 @@
   },
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-m.png",
-   "x": 32.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-m.png",
-   "x": 60.5,
-   "y": 46.47,
-   "w": 9,
-   "h": 9.53,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-m.png",
-   "x": 61.47,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-m.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "x": 22,
+   "y": 71.38,
+   "w": 28,
+   "h": 25.62,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -24163,116 +22964,6 @@
    "x": 31.24,
    "y": 45.5,
    "w": 6.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-m.png",
-   "x": 61.44,
-   "y": 45.5,
-   "w": 7.12,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-m.png",
-   "x": 31.12,
-   "y": 45.5,
-   "w": 6.76,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-m.png",
-   "x": 30,
-   "y": 46.45,
-   "w": 9,
-   "h": 9.55,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-m.png",
-   "x": 60.82,
-   "y": 45.5,
-   "w": 8.35,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-m.png",
-   "x": 30,
-   "y": 47.05,
-   "w": 9,
-   "h": 8.96,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-m.png",
-   "x": 61.15,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-m.png",
-   "x": 30.67,
-   "y": 45.5,
-   "w": 7.67,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-m.png",
-   "x": 62.22,
-   "y": 45.5,
-   "w": 5.55,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-m.png",
-   "x": 31.26,
-   "y": 45.5,
-   "w": 6.49,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -24569,8 +23260,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/m",
@@ -24580,8 +23271,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/m",
@@ -24591,8 +23282,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/m",
@@ -24602,8 +23293,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/m",
@@ -24613,8 +23304,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/m",
@@ -24929,8 +23620,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/m",
@@ -24940,8 +23631,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/m",
@@ -24951,8 +23642,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/m",
@@ -24962,8 +23653,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/m",
@@ -24973,8 +23664,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/m",
@@ -25010,8 +23701,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/m",
@@ -25054,8 +23745,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/m",
@@ -25078,8 +23769,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/m",
@@ -25124,8 +23815,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/m",
@@ -26074,8 +24765,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -26512,8 +25203,8 @@
    "w": 79,
    "h": 79,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 38.8,
+   "oy": 59.34
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/m",
@@ -26964,34 +25655,12 @@
    "oy": 50,
    "dir": "doll-new"
   },
-  "offhand-mage:Fossilized Lien Wand": {
-   "file": "offhand-mage--fossilized-lien-wand.png",
-   "x": 48,
-   "y": 36.05,
-   "w": 28,
-   "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "offhand-mage:Harbor-Burner's Astrolabe": {
    "file": "offhand-mage--harbor-burners-astrolabe.png",
    "x": 48,
    "y": 36.05,
    "w": 28,
    "h": 20.9,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "offhand-mage:Leviathan-Rib Focus": {
-   "file": "offhand-mage--leviathan-rib-focus.png",
-   "x": 52.62,
-   "y": 39.5,
-   "w": 18.76,
-   "h": 14,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27170,8 +25839,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Abdication": {
    "file": "melee-claymore_v2--fit.png",
@@ -27246,8 +25915,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Border-Assessor's Oak": {
    "dir": "doll-anchored/f",
@@ -27257,8 +25926,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Bracken Wind-Reader": {
    "dir": "doll-anchored/f",
@@ -27355,8 +26024,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:False-Light Crozier": {
    "dir": "doll-anchored/f",
@@ -27366,8 +26035,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Fen-Poacher's Yew": {
    "dir": "doll-anchored/f",
@@ -27403,8 +26072,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Gorrathul's Cistern-Blade": {
    "file": "melee-cleaver_v2--fit.png",
@@ -27501,8 +26170,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Obsidian Dais Zweihander": {
    "file": "melee-claymore_v2--fit.png",
@@ -27578,17 +26247,6 @@
    "oy": 50,
    "paintedSkin": true
   },
-  "weapon:Saelen's Marrow-Needle": {
-   "file": "weapon--saelens-marrow-needle.png",
-   "x": 29.18,
-   "y": 49.5,
-   "w": 6.32,
-   "h": 28,
-   "rot": 180,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
   "weapon:Salt-Mirage Longbow": {
    "dir": "doll-anchored/f",
    "file": "bow-long-yew--fit--front.png",
@@ -27658,8 +26316,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Tax-Collector's Recurve": {
    "dir": "doll-anchored/f",
@@ -27682,8 +26340,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Toll-Tower Prod": {
    "dir": "doll-anchored/f",
@@ -27823,9 +26481,9 @@
   "boots:Bren's Only Dry Boot": {
    "file": "boots--brens-only-dry-boot--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27833,10 +26491,10 @@
   },
   "boots:Cliff-Runner Striders": {
    "file": "boots--cliff-runner-striders--warrior-f.png",
-   "x": 34.5,
-   "y": 70.5,
+   "x": 38,
+   "y": 75.25,
    "w": 35,
-   "h": 27.5,
+   "h": 21.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27844,10 +26502,10 @@
   },
   "boots:Coal-Walker's Sabatons": {
    "file": "boots--coal-walkers-sabatons--warrior-f.png",
-   "x": 34.5,
-   "y": 70.5,
-   "w": 35,
-   "h": 27.5,
+   "x": 38,
+   "y": 75.25,
+   "w": 36,
+   "h": 21.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27856,9 +26514,9 @@
   "boots:Fen-Wader Striders": {
    "file": "boots--fen-wader-striders--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27867,9 +26525,9 @@
   "boots:Reef-Walker Boots": {
    "file": "boots--reef-walker-boots--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27877,10 +26535,10 @@
   },
   "boots:Sedge-Walker Treads": {
    "file": "boots--sedge-walker-treads--warrior-f.png",
-   "x": 34.5,
-   "y": 70.5,
+   "x": 38,
+   "y": 75.25,
    "w": 35,
-   "h": 27.5,
+   "h": 21.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27889,9 +26547,9 @@
   "boots:Silt-Plodder Boots": {
    "file": "boots--silt-plodder-boots--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27900,53 +26558,9 @@
   "boots:Spurs of Tactical Withdrawal": {
    "file": "boots--spurs-of-tactical-withdrawal--warrior-f.png",
    "x": 34.5,
-   "y": 70.5,
+   "y": 71.25,
    "w": 35,
-   "h": 27.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Ash-Runner Grips": {
-   "file": "gloves--ash-runner-grips-r--warrior-f.png",
-   "x": 30,
-   "y": 46.18,
-   "w": 9,
-   "h": 9.82,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-l--warrior-f.png",
-   "x": 61.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Bowyers' Horn Bracer": {
-   "file": "gloves--bowyers-horn-bracer-r--warrior-f.png",
-   "x": 30.97,
-   "y": 45.5,
-   "w": 7.06,
-   "h": 10.5,
+   "h": 25.5,
    "rot": 0,
    "ox": 50,
    "oy": 50,
@@ -27968,116 +26582,6 @@
    "x": 30.99,
    "y": 45.5,
    "w": 7.02,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-l--warrior-f.png",
-   "x": 62.17,
-   "y": 45.5,
-   "w": 6.65,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Insulated Assay Gloves": {
-   "file": "gloves--insulated-assay-gloves-r--warrior-f.png",
-   "x": 30.69,
-   "y": 45.5,
-   "w": 7.61,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-l--warrior-f.png",
-   "x": 61.24,
-   "y": 45.5,
-   "w": 8.52,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Punt-Pole Grips": {
-   "file": "gloves--punt-pole-grips-r--warrior-f.png",
-   "x": 30.78,
-   "y": 45.5,
-   "w": 7.45,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-l--warrior-f.png",
-   "x": 61.56,
-   "y": 45.5,
-   "w": 7.89,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Tannin-Stained Wraps": {
-   "file": "gloves--tannin-stained-wraps-r--warrior-f.png",
-   "x": 30.35,
-   "y": 45.5,
-   "w": 8.3,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-l--warrior-f.png",
-   "x": 61.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Vane's Whisper Grips": {
-   "file": "gloves--vanes-whisper-grips-r--warrior-f.png",
-   "x": 30.65,
-   "y": 45.5,
-   "w": 7.69,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-l:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-l--warrior-f.png",
-   "x": 62.57,
-   "y": 45.5,
-   "w": 5.85,
-   "h": 10.5,
-   "rot": 0,
-   "ox": 50,
-   "oy": 50,
-   "dir": "doll-new"
-  },
-  "gloves-r:Wreck-Diver's Bracers": {
-   "file": "gloves--wreck-divers-bracers-r--warrior-f.png",
-   "x": 31.72,
-   "y": 45.5,
-   "w": 5.55,
    "h": 10.5,
    "rot": 0,
    "ox": 50,
@@ -28374,8 +26878,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Ash Staff": {
    "dir": "doll-anchored/f",
@@ -28385,8 +26889,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Rune Staff": {
    "dir": "doll-anchored/f",
@@ -28396,8 +26900,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Star Staff": {
    "dir": "doll-anchored/f",
@@ -28407,8 +26911,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Thorn Staff": {
    "dir": "doll-anchored/f",
@@ -28418,8 +26922,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Willow Wand": {
    "dir": "doll-anchored/f",
@@ -28734,8 +27238,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Surveyor's Plumb Staff": {
    "dir": "doll-anchored/f",
@@ -28745,8 +27249,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Fen-Abbey Crosier": {
    "dir": "doll-anchored/f",
@@ -28756,8 +27260,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Galvanic Coil Stave": {
    "dir": "doll-anchored/f",
@@ -28767,8 +27271,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Pyre-Warden Pillar": {
    "dir": "doll-anchored/f",
@@ -28778,8 +27282,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Waxed Fen-Yew Bow": {
    "dir": "doll-anchored/f",
@@ -28815,8 +27319,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Pre-Schism Leyline Wand": {
    "dir": "doll-anchored/f",
@@ -28859,8 +27363,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Toll-Post Ash Shortbow": {
    "dir": "doll-anchored/f",
@@ -28883,8 +27387,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Drowned-Belfry Yew Wand": {
    "dir": "doll-anchored/f",
@@ -28929,8 +27433,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Fossilized Lien Wand": {
    "dir": "doll-anchored/f",
@@ -29860,8 +28364,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Rusty Sword": {
    "file": "melee-short_sword--fit.png",
@@ -30298,8 +28802,8 @@
    "w": 66,
    "h": 66,
    "rot": 0,
-   "ox": 50,
-   "oy": 50
+   "ox": 83.76,
+   "oy": 58
   },
   "weapon:Zephyr-Bough of the Tempest": {
    "dir": "doll-anchored/f",
