@@ -43823,6 +43823,78 @@
    "license": "own",
    "source": "Playwright screenshot of live Thornvael Thornwick Market shop (vite dev 5182 from worktree, 1280x720, 2026-12-20, PROP7)",
    "note": "PROP7: the only live potion path for the player - shop Shelf Buy with unlimited Healing Draught (25) and Mana Draught (30), and the starting draughts in Your pack Sell; no brewing/alchemy station exists in game"
+  },
+  {
+   "path": "docs/screenshots/prop1-content-gear-before-after-f.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-content-gear-before-after-m.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-f-0.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-f-1.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-f-2.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-f-3.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-f-4.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-m-0.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-m-1.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-m-2.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-m-3.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
+  },
+  {
+   "path": "docs/screenshots/prop1-magic-contexts-m-4.png",
+   "license": "own",
+   "source": "Created by Codex PROP1 commit e9834db4 (picked in Codex upload №9, 2026-12-20)",
+   "note": "PROP1 Codex: live screenshot evidence (picked in Codex upload №9)"
   }
  ],
  "townart/portrait-necromancer.png": {
