@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import { iconForItemDef } from '../src/codex';
 import badItemIcons from '../src/data/bad-itemicons.json';
+import iconAliases from '../src/data/item-icon-aliases.json';
 import ownItemIcons from '../src/own-item-icons.json';
 import { Ik, ITEMS } from '../src/sim/items';
 
@@ -25,6 +26,9 @@ interface SheetFixture {
 const fixture = JSON.parse(readFileSync('tests/icons-gemini-sheets-1-5.fixture.json', 'utf8')) as SheetFixture;
 const BAD = new Set<string>(badItemIcons);
 const OWN = new Set<string>(ownItemIcons);
+const ALIASES = iconAliases.aliases as Record<string, string>;
+/** Pre-existing CB7 doll-cut staves (sheets 4-5 gear cells only share their slugs; they were not wired). */
+const LEGACY_GEAR_OWN_SLUGS = new Set(['oak-staff', 'thorn-staff', 'ash-staff', 'rune-staff', 'star-staff']);
 const assets = JSON.parse(readFileSync('assets.json', 'utf8')) as {
   assets: { path: string; license: string; source?: string; note?: string }[];
 };
@@ -183,5 +187,49 @@ describe('Gemini item icon sheets 1-5 (58 non-gear icons wired, sweeps all 50 sp
     expect(iconForItemDef(byName.get('Adamantium Needle')!)).toBe('itemicons/tvitem-canva-dirk.png');
     expect(iconForItemDef(byName.get('Woodcutter Handaxe')!)).toBe('itemicons/tvitem-redmarsh-reavers-cleaver.png');
     expect(iconForItemDef(byName.get('Whispering Dirk of the Fen-Strider')!)).toBe('itemicons/tvitem-canva-dirk.png');
+  });
+
+  it('WIRE5: none of the 22 gear cells is wired as a separate icon (no alias, no new own slug, no Gemini provenance)', () => {
+    const gear = fixture.gearKept;
+    const gearSlugs = new Set(gear.map((e) => e.slug));
+    const gearNames = new Set(gear.map((e) => e.name));
+    const byName = new Map(ITEMS.map((d) => [d.name, d]));
+
+    // No gear cell from sheets 4-5 is reachable through item-icon-aliases.json (neither as key nor as target).
+    for (const [from, to] of Object.entries(ALIASES)) {
+      expect(gearNames.has(from), `gear cell ${from} must not have an alias`).toBe(false);
+      expect(gearSlugs.has(to), `alias ${from} must not point at gear cell ${to}`).toBe(false);
+    }
+
+    for (const e of gear) {
+      // Only the 5 pre-existing CB7 doll-cut staves may share a slug with own-item-icons.json.
+      if (OWN.has(e.slug)) {
+        expect(LEGACY_GEAR_OWN_SLUGS.has(e.slug), `${e.name} gear cell was added to own-item-icons.json`).toBe(true);
+        const ownAsset = assetByPath.get(`public/itemicons/${e.slug}.png`);
+        expect(ownAsset?.note ?? '', `${e.name} own icon provenance`).toContain('CB7');
+        expect(ownAsset?.note ?? '', `${e.name} own icon provenance`).not.toContain('Gemini');
+      }
+      const def = byName.get(e.name);
+      expect(def, e.name).toBeDefined();
+      // Whatever icon the gear item resolves to must come from legacy/approved art, never from this sheet batch.
+      const icon = iconForItemDef(def!);
+      const iconAsset = assetByPath.get(`public/${icon}`);
+      const provenance = `${iconAsset?.source ?? ''} ${iconAsset?.note ?? ''}`;
+      expect(provenance, `${e.name} now resolves to a Gemini sheet icon (${icon})`).not.toMatch(/item icon sheet|Gemini sheet/i);
+    }
+
+    // The Gemini-sheet batch in assets.json is exactly the 58 wired non-gear cells, all from sheets 1-5;
+    // nothing from gear cells or the pending sheets 6-12 has been added.
+    const geminiAssets = assets.assets.filter((a) => /Gemini sheet/i.test(a.note ?? ''));
+    expect(geminiAssets).toHaveLength(58);
+    const geminiSlugs = geminiAssets.map((a) => a.path.replace(/^public\/itemicons\//, '').replace(/\.png$/, '')).sort();
+    expect(geminiSlugs).toEqual(fixture.wired.map((e) => e.slug).sort());
+    for (const a of geminiAssets) {
+      const m = /^Gemini sheet (\d+) cell (\d+): (.+)$/.exec(a.note ?? '');
+      expect(m, `${a.path} provenance note`).not.toBeNull();
+      expect(Number(m![1]), `${a.path} sheet`).toBeGreaterThanOrEqual(1);
+      expect(Number(m![1]), `${a.path} sheet`).toBeLessThanOrEqual(5);
+      expect(gearNames.has(m![3]!), `${a.path} is a gear cell`).toBe(false);
+    }
   });
 });
