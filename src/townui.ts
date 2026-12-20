@@ -11,6 +11,7 @@ import { MAX_SHOP_REFRESHES, OFFERS, isUnlimited, QuestType, reviveFee, ROLE_COU
 import { computeItemComparison, getCompatibleRunewordsForItem } from './town';
 import { VETERAN_RANKS, templeResurrectionCost } from './sim/mercs';
 import { S } from './strings';
+import { respecCost } from './skills/engine';
 import { createRarityBadgeEl, itemIconEl } from './townicons';
 import { getRumorsByStage, loadTavernRumors, type CampaignStage, type TavernRumorEntry } from './data/text/index';
 import { getHubEvolutionStage, isCanonicalHubId } from './data/hub-evolution';
@@ -105,6 +106,46 @@ export function questText(sim: Sim, q: Quest): string {
 /** Moods of the shopkeeper: index into S.town.keeper and a CSS class. */
 const MOOD = ['greet', 'pleased', 'sorry', 'farewell', 'thinking', 'pleased', 'sorry'] as const;
 
+const SPELL_STATUS_NAMES: Record<number, string> = {
+  0: 'Bless', 1: 'Shield', 2: 'Haste', 3: 'Slow', 4: 'Poison', 5: 'Burn', 6: 'Stone', 7: 'Weaken',
+};
+
+/** One-line explanation of what a spell does, built from its live SPELLS numbers. */
+export function spellLessonSummary(id: number): string {
+  const sp = SPELLS[id];
+  if (!sp) return '';
+  const parts: string[] = [];
+  if (sp.min || sp.max) parts.push(`${sp.heal ? 'Heals' : 'Damage'} ${sp.min}–${sp.max}`);
+  if (sp.st !== undefined && sp.st >= 0) {
+    const st = SPELL_STATUS_NAMES[sp.st] ?? '';
+    if (st) parts.push(`${st}${sp.dur ? ` ${sp.dur}s` : ''}`);
+  }
+  if (sp.val && (sp.st === undefined || sp.st < 0)) parts.push(`+${sp.val}`);
+  if (sp.radius && sp.radius > 0) parts.push(`radius ${sp.radius}`);
+  if (sp.count && sp.count > 1) parts.push(`${sp.count} targets`);
+  parts.push(`Mana ${sp.cost}`);
+  return parts.join(' · ');
+}
+
+const SKILL_HELP: readonly string[] = [
+  'Blade: +5% weapon damage per rank.',
+  'Guard: +1 absorb for every 3 ranks.',
+  'Sorcery: +4 spell power per rank.',
+];
+
+/** What a training rank gives, shown on the trainer buttons and in the confirmation panel. */
+export function skillTrainHelp(k: number): string {
+  return SKILL_HELP[k] ?? '';
+}
+
+/** Cost and refundable points for the school respec button (mirrors sim/town respec). */
+export function schoolRespecOffer(h: { level?: number; classSkills?: Record<string, number>; skillRespecs?: number }): { cost: number; spent: number; can: boolean } {
+  const spent = Object.values(h.classSkills ?? {}).reduce((n, v) => n + (v > 0 ? v : 0), 0);
+  return { cost: respecCost(h.level ?? 1, h.skillRespecs ?? 0), spent, can: spent > 0 };
+}
+
+type SchoolPending = { kind: 'learn' | 'train'; v: number } | { kind: 'respec' };
+
 export class TownUi {
   private readonly root: HTMLElement;
   private town = -1;
@@ -128,6 +169,7 @@ export class TownUi {
   private lastLoreSpeakerIdx = -1;
   private shopUndoBtn: HTMLButtonElement | null = null;
   private shopBuyBtn: HTMLButtonElement | null = null;
+  private pendingSchool: SchoolPending | null = null;
   private tavernRumors: TavernRumorEntry[] = [];
   private steppedQuests: SteppedQuestAdapter | null = null;
   private dialogueNodes: DialogueNode[] = [];
@@ -194,6 +236,7 @@ export class TownUi {
     this.buys = [];
     this.sells = [];
     this.picks = [];
+    this.pendingSchool = null;
     clearTimeout(this.exitTimer);
     this.previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.inertSiblings = [...document.body.children]
@@ -699,6 +742,7 @@ export class TownUi {
     const bill = el('div', 'bill');
     bill.append(el('span', '', `${S.town.balance}: ${t.bal >= 0 ? '+' : ''}${t.bal}`), el('b', t.after < 0 ? 'neg' : '', `${S.town.after}: ${t.after}`));
     tray.append(sides, bill);
+    if (t.after < 0) tray.append(el('p', 'trade-warn', S.town.notEnough.replace('{n}', String(-t.after))));
     return tray;
   }
   private decorateItem(b: HTMLButtonElement, id: number): void {
@@ -724,7 +768,7 @@ export class TownUi {
     const shelf = sim.town.stock[this.town];
     const keeper = this.scene('shop');
     const stockPanel = el('section', 'stock-panel');
-    stockPanel.append(el('h3', '', S.town.shelf));
+    stockPanel.append(el('h3', '', `${S.town.shelf} · ${S.town.buyTag}`));
     const sg = el('div', 'grid shelf');
     for (let k = 0; k < SHELF; k++) {
       const id = shelf[k];
@@ -753,7 +797,7 @@ export class TownUi {
     }
     stockPanel.append(this.scrollBox(sg, 'shelf'));
     const packPanel = el('section', 'pack-panel');
-    packPanel.append(el('h3', '', S.town.yourPack));
+    packPanel.append(el('h3', '', `${S.town.yourPack} · ${S.town.sellTag}`));
     const pg = el('div', 'grid pack');
     for (let k = 0; k < h.inv.length; k++) {
       const s = h.inv[k];
@@ -1148,9 +1192,72 @@ export class TownUi {
 
   // ---- school ----
 
+  private schoolConfirm(sim: Sim, h: Sim['hero'] & {}): HTMLElement | null {
+    const p = this.pendingSchool;
+    if (!p) return null;
+    const gold = sim.cb.gold[0];
+    let cost = 0;
+    let title = '';
+    let note = '';
+    let run: () => void = () => {};
+    if (p.kind === 'learn') {
+      const sp = SPELLS[p.v];
+      if (!sp) return null;
+      cost = spellPrice(p.v);
+      title = S.town.learnConfirm.replace('{spell}', sp.name).replace('{cost}', String(cost));
+      note = spellLessonSummary(p.v);
+      run = () => this.cmd('learn', p.v);
+    } else if (p.kind === 'train') {
+      const lvl = h.skill[p.v] ?? 0;
+      if (lvl >= SKILL_MAX) return null;
+      cost = trainPrice(lvl);
+      title = S.town.trainConfirm
+        .replace('{skill}', SKILL_NAMES[p.v] ?? '')
+        .replace('{rank}', String(lvl + 1))
+        .replace('{cost}', String(cost));
+      note = skillTrainHelp(p.v);
+      run = () => this.cmd('train', p.v);
+    } else {
+      const offer = schoolRespecOffer(h);
+      if (!offer.can) return null;
+      cost = offer.cost;
+      title = S.town.respecConfirm.replace('{points}', String(offer.spent)).replace('{cost}', String(cost));
+      note = S.town.respecHelp;
+      run = () => this.cmd('respec');
+    }
+    const short = cost - gold;
+    const box = el('div', 'school-confirm');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', S.town.confirm);
+    box.append(el('p', 'school-confirm-text', title), el('p', 'school-confirm-note', note));
+    if (short > 0) box.append(el('p', 'trade-warn', S.town.notEnough.replace('{n}', String(short))));
+    const actions = el('div', 'school-confirm-actions');
+    const ok = button(`${S.town.confirm} — ${cost} ${S.town.gold.toLowerCase()}`, () => {
+      const g0 = sim.cb.gold[0];
+      run();
+      const spent = g0 - sim.cb.gold[0];
+      if (spent > 0) playTraderBark('alchemist', 'buy');
+      this.setMood(spent > 0 ? 1 : 2);
+      this.pendingSchool = null;
+      this.ctx.changed();
+      this.render();
+    });
+    ok.className = 'school-confirm-ok';
+    ok.disabled = short > 0;
+    const cancel = button(S.town.cancel, () => {
+      this.pendingSchool = null;
+      this.render();
+    });
+    cancel.className = 'school-confirm-cancel';
+    actions.append(ok, cancel);
+    box.append(actions);
+    return box;
+  }
+
   private renderSchool(sim: Sim): void {
     const h = sim.hero!;
     const def = sim.towns[this.town].def;
+    const gold = sim.cb.gold[0];
     const banner = el('div', 'school-banner');
     const crest = el('div', 'school-crest', '✦');
     const copy = el('div', 'school-copy');
@@ -1167,20 +1274,22 @@ export class TownUi {
     );
     banner.append(crest, copy, this.portrait(sim));
     this.root.append(banner);
+    const confirm = this.schoolConfirm(sim, h);
+    if (confirm) this.root.append(confirm);
     this.root.append(el('h3', '', S.town.spells));
     const sl = el('div', 'items');
     for (const s of def.spells ?? []) {
       const known = heroKnowsSpell(h, s);
+      const cost = spellPrice(s);
+      const short = !known && cost > gold;
+      const summary = spellLessonSummary(s);
       const b = button(SPELLS[s].name, () => {
-        const g0 = sim.cb.gold[0];
-        this.cmd('learn', s);
-        if (sim.cb.gold[0] < g0) playTraderBark('alchemist', 'buy');
-        this.setMood(1);
-        this.ctx.changed();
+        this.pendingSchool = { kind: 'learn', v: s };
         this.render();
-      }, known ? S.town.known : `${S.town.learn}: ${spellPrice(s)}`);
+      }, known ? S.town.known : short ? `${S.town.learn}: ${cost} · ${S.town.needMore.replace('{n}', String(cost - gold))}` : `${S.town.learn}: ${cost}`);
       b.disabled = known;
-      if (!known && spellPrice(s) > sim.cb.gold[0]) b.classList.add('no');
+      if (short) b.classList.add('no');
+      b.title = `${SPELLS[s].name} — ${summary} · ${cost} ${S.town.gold}`;
       sl.append(b);
     }
     this.root.append(sl);
@@ -1189,19 +1298,34 @@ export class TownUi {
     SKILL_NAMES.forEach((name, k) => {
       const lvl = h.skill[k];
       const max = lvl >= SKILL_MAX;
+      const cost = trainPrice(lvl);
+      const short = !max && cost > gold;
+      const help = skillTrainHelp(k);
       const b = button(`${name} ${lvl}`, () => {
-        const g0 = sim.cb.gold[0];
-        this.cmd('train', k);
-        if (sim.cb.gold[0] < g0) playTraderBark('alchemist', 'buy');
-        this.setMood(1);
-        this.ctx.changed();
+        this.pendingSchool = { kind: 'train', v: k };
         this.render();
-      }, max ? S.town.maxed : `${S.town.train}: ${trainPrice(lvl)}`);
+      }, max ? S.town.maxed : short ? `${S.town.train}: ${cost} · ${S.town.needMore.replace('{n}', String(cost - gold))}` : `${S.town.train}: ${cost}`);
       b.disabled = max;
-      if (!max && trainPrice(lvl) > sim.cb.gold[0]) b.classList.add('no');
+      if (short) b.classList.add('no');
+      b.title = `${name} — ${help} (${cost} ${S.town.gold})`;
       tl.append(b);
     });
     this.root.append(tl);
+    this.root.append(el('h3', '', S.town.respec));
+    const rl = el('div', 'items');
+    const offer = schoolRespecOffer(h);
+    const rShort = offer.can && offer.cost > gold;
+    const rb = button(S.town.respecBtn, () => {
+      this.pendingSchool = { kind: 'respec' };
+      this.render();
+    }, offer.can
+      ? `${offer.cost} ${S.town.gold.toLowerCase()} · ${rShort ? S.town.needMore.replace('{n}', String(offer.cost - gold)) : S.town.respecRefund.replace('{n}', String(offer.spent))}`
+      : S.town.respecNone);
+    rb.disabled = !offer.can;
+    if (rShort) rb.classList.add('no');
+    rb.title = `${S.town.respecHelp} (${offer.cost} ${S.town.gold})`;
+    rl.append(rb);
+    this.root.append(rl);
 
     // Temple Resurrection for Fallen Veterans
     const fallenVets = sim.town.fallenVeterans ?? [];

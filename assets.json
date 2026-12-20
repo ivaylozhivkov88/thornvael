@@ -43799,6 +43799,18 @@
    "license": "own",
    "source": "Playwright screenshot of live Thornvael Act 1 world m01 (vite dev 5185 from worktree, 1280x720, 2026-12-20, PROP4)",
    "note": "PROP4: Hollow Knight elite (Extra Strong - Magic Resistant) in the wild with its gold nameplate, health bar and cyan affixes visible before combat and without hovering"
+  },
+  {
+   "path": "docs/screenshots/prop5-shop.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael market town shop (vite dev 5191 from worktree, 1280x720, 2026-12-20, PROP5)",
+   "note": "PROP5: shop with Shelf - Buy and Your pack - Sell headings, To buy/To sell trays, and a red 'Not enough gold - need 850 more' warning when the selected buy exceeds gold"
+  },
+  {
+   "path": "docs/screenshots/prop5-trainer.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael market town school/trainer (vite dev 5191 from worktree, 1280x720, 2026-12-20, PROP5)",
+   "note": "PROP5: school trainer with a confirmation panel before spending gold - Learn Fireball for 400 gold? plus its Damage 18-28 / radius 2 / Mana 14 explanation and Confirm/Cancel buttons"
   }
  ],
  "townart/portrait-necromancer.png": {

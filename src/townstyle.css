@@ -776,6 +776,14 @@
 }
 #sheet .hero-gear-cell button.no { border-style: dashed; }
 
+.sheet.town.town--school {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet.town.town--school > :not(.sheet-head) {
+  flex: 0 0 auto;
+  overflow: visible;
+}
 .sheet.town--school .school-banner {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) 96px;
@@ -845,6 +853,36 @@
   gap: 2px;
   min-height: 48px;
   text-align: center;
+}
+.sheet.town--school .school-confirm {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 2px ridge var(--town-brass);
+  border-radius: 6px;
+  background: linear-gradient(110deg, #191713d9, #302c22e8 52%, #191713e8);
+}
+.sheet.town--school .school-confirm-text {
+  margin: 0;
+  color: var(--town-gold);
+  font: 15px/1.35 Georgia, serif;
+}
+.sheet.town--school .school-confirm-note {
+  margin: 0;
+  color: var(--town-paper);
+  font-size: 12px;
+}
+.sheet.town--school .school-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sheet.town--school .school-confirm-actions button { min-width: 140px; }
+.sheet:is(.town--shop, .town--school) .trade-warn {
+  margin: 4px 0 0;
+  color: #ffb4a3;
+  font-size: 12px;
 }
 
 /* ---- Item Rarities & Prestige Visuals (gothic relic aesthetic) ---- */
