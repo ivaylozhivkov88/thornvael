@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, weaponKind, wornDoll } from '../src/doll';
+import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, weaponKind } from '../src/doll';
 
 describe('painted figure looks', () => {
   it('picks the fitted weapon layer for existing warrior items', () => {
