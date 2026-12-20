@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { getGrailCatalog, iconForItemDef } from '../src/codex';
 import badItemIcons from '../src/data/bad-itemicons.json';
 import iconAliases from '../src/data/item-icon-aliases.json' with { type: 'json' };
-import { dollSet, lookFor } from '../src/doll';
+import { dollSet, lookFor, weaponKind } from '../src/doll';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
 import { createHero } from '../src/sim/hero';
@@ -334,13 +334,16 @@ describe('Q150: doll layer mapping matches the equipped item type', () => {
   });
 
   it('maps weapons by their real family (Spiked Cudgel is a mace, not a spear; axes/hammers/daggers)', () => {
+    expect(weaponKind('Spiked Cudgel')).toBe('mace');
+    expect(weaponKind('Bearded Battleaxe')).toBe('axe');
+    expect(weaponKind('Steel Warhammer')).toBe('mace');
     for (const [cls, female] of ALL_SETS) {
       const set = dollSet(cls, female)!;
-      expect(lookFor(set, Slot.Weapon, 1, 'Spiked Cudgel'), `${cls}`).toBe('weapon-mace');
-      expect(lookFor(set, Slot.Weapon, 2, 'Bearded Battleaxe'), `${cls}`).toBe('weapon-axe');
-      expect(lookFor(set, Slot.Weapon, 4, 'Steel Warhammer'), `${cls}`).toBe('weapon-mace');
-      expect(lookFor(set, Slot.Weapon, 4, 'Adamantium Needle'), `${cls}`).toBe('weapon-dagger');
-      expect(lookFor(set, Slot.Weapon, 3, 'Flamberge'), `${cls}`).toBe('weapon');
+      for (const [name, file] of [['Spiked Cudgel', 'melee-spiked_club_v2--fit.png'], ['Bearded Battleaxe', 'melee-axe--fit.png'], ['Steel Warhammer', 'melee-warhammer--fit.png'], ['Adamantium Needle', 'melee-stiletto--fit.png'], ['Flamberge', 'melee-claymore_v2--fit.png']]) {
+        const key = lookFor(set, Slot.Weapon, 1, name!);
+        expect(key, `${cls} ${name}`).toBe(`weapon:${name}`);
+        expect(set.layers[key!]!.file, `${cls} ${name}`).toBe(file);
+      }
       expect(lookFor(set, Slot.Weapon, 5, 'Windpiercer Greatbow'), `${cls}`).toBe('weapon:Windpiercer Greatbow');
     }
   });

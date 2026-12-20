@@ -101,7 +101,7 @@ const SETS: Record<string, DollSet> = {
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'mage-f': {
-    gripHand: 'right',
+    gripHand: 'left',
     base: 'doll-new/warrior-f-base.png',
     layers: { ...EXTRA_LAYERS['mage-f'] },
   },
@@ -121,7 +121,7 @@ const SETS: Record<string, DollSet> = {
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'necromancer-f': {
-    gripHand: 'right',
+    gripHand: 'left',
     base: 'doll-new/warrior-f-base.png',
     layers: { ...EXTRA_LAYERS['mage-f'] },
   },

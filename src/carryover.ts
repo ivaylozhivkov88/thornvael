@@ -82,6 +82,7 @@ export function applyCarryover(sim: Sim, co: CarryoverState): number {
   const id = sim.hero?.id ?? hero.id;
   hero.id = id;
   sim.hero = hero;
+  sim.repairChronicleEquipment();
   sim.cb.gold[0] = co.gold;
   const forHire = new Set(sim.towns.flatMap((t) => (t.def.mercs ?? []).map((m) => m.unit)));
   const reserve: number[] = [];

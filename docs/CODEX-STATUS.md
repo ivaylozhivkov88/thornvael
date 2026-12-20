@@ -441,3 +441,5 @@ PROP1, 2026-12-20 — IN PROGRESS Codex: reset resumed, 32 melee × both models 
 PROP1, 20.12.2026 11:13 Sofia — claim renewed. Оригинални цветове: 48 live frames, 48 guard tests, tsc clean, local commit pending. CI/Deploy чакат качване. Следва отстраняване на доказан canvas-edge остатък от обувките и индивидуален live retest на оставащото оборудване.
 
 PROP1, 20.12.2026 12:04 Sofia — IN PROGRESS, acceptance BLOCKED: 36335756 (melee), 2db7b8be (original colors), 2849a766 (footwear/fringe), magic local commit next. 42/42 tests, 298 remaining check:doll failures, CI/Deploy pending. 75% 5h / 12% weekly last measurement, natural reset 16:08 Sofia. Exact commands and remaining contexts in PROP1-STATUS.md; resume PROP1 after reset.
+
+PROP1, 20.12.2026 — IN PROGRESS, acceptance BLOCKED. 68 tests, live 62 unique + 54 base retargets, current geometry 0 fails, strict archive 120. Remaining boot/armour layering and final live contexts, missing approved art, CI/Deploy. 97% 5h / 31% weekly; reset 21:13 Sofia. Continue from docs/PROP1-STATUS.md.

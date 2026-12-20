@@ -3,6 +3,7 @@ import uniques1 from '../../public/data/content/uniques.json' with { type: 'json
 import uniques2 from '../../public/data/content/uniques-2.json' with { type: 'json' };
 import uniques3 from '../../public/data/content/uniques-3.json' with { type: 'json' };
 import uniquesAct1Chronicle from '../../public/data/content/uniques-act1-chronicle.json' with { type: 'json' };
+import contentBaseItems from '../../public/data/content/base-items.json' with { type: 'json' };
 import { ATTR_NAMES, CLS_ARCHER, CLS_BOTH, CLS_MAGE, CLS_NECRO, CLS_WARRIOR, Ik, type ItemDef, PART_NAMES, Slot, SLOT_NAMES } from './item-types';
 
 /**
@@ -616,6 +617,15 @@ const ATTRS_LOWER = ATTR_NAMES.map((s) => s.toLowerCase());
 const BASE_ITEMS_BY_NAME = new Map<string, RawJsonItemEntry>(
   ((itemsData as { items: RawJsonItemEntry[] }).items ?? []).map((it) => [it.name.toLowerCase(), it]),
 );
+const CONTENT_BASE_SLOTS = new Map(contentBaseItems.map((it) => [it.name.toLowerCase(), it.slot]));
+
+/** Content-only chronicle bases still declare their equipment slot. */
+function uniqueBaseSlot(baseName: string): number {
+  const raw = CONTENT_BASE_SLOTS.get(baseName.toLowerCase());
+  const slot = raw === 'chest' ? 'armor' : raw === 'helmet' ? 'helm' : raw;
+  const index = slot === undefined ? -1 : SLOTS_LOWER.indexOf(slot);
+  return index < 0 ? Slot.Weapon : index;
+}
 
 function mapClsMask(cls?: string): number {
   const c = (cls ?? 'both').toLowerCase();
@@ -795,7 +805,7 @@ function buildUniqueFromJson(u: RawJsonUniqueEntry): ItemDef {
   return {
     name: u.name,
     kind: Ik.Gear,
-    slot: base?.slot ?? Slot.Weapon,
+    slot: base?.slot ?? uniqueBaseSlot(u.base),
     tier,
     w: base?.w ?? 1,
     cls: mapClsMask(u.cls ?? u.class),
