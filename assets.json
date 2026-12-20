@@ -43817,6 +43817,12 @@
    "license": "own",
    "source": "Playwright screenshot of live Thornvael Waypoint Network modal in Thornwick town (vite dev 5183 from worktree, 1280x720, 2026-12-20, PROP6)",
    "note": "PROP6: free Waypoint Network modal listing Thornwick (Town Hub) at (28,22), Thornwick Outskirts (mislabeled Town Hub, initially locked waypoint shown as town), and Blood at the Ford mission; live round-trip town -> mission -> town verified"
+  },
+  {
+   "path": "docs/screenshots/prop7-alchemy-path.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Thornwick Market shop (vite dev 5182 from worktree, 1280x720, 2026-12-20, PROP7)",
+   "note": "PROP7: the only live potion path for the player - shop Shelf Buy with unlimited Healing Draught (25) and Mana Draught (30), and the starting draughts in Your pack Sell; no brewing/alchemy station exists in game"
   }
  ],
  "townart/portrait-necromancer.png": {
