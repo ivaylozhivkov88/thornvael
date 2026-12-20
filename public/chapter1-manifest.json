@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 470280612,
+ "total": 471365756,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -21092,24 +21092,48 @@
    "size": 186319
   },
   {
+   "path": "townart/doll-anchored/f/boots-brigandine--fit.png",
+   "size": 75964
+  },
+  {
    "path": "townart/doll-anchored/f/boots-brigandine.png",
    "size": 75936
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-fur--fit.png",
+   "size": 86673
   },
   {
    "path": "townart/doll-anchored/f/boots-fur.png",
    "size": 86678
   },
   {
+   "path": "townart/doll-anchored/f/boots-leather--fit.png",
+   "size": 66343
+  },
+  {
    "path": "townart/doll-anchored/f/boots-leather.png",
    "size": 66316
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-metal--fit.png",
+   "size": 74002
   },
   {
    "path": "townart/doll-anchored/f/boots-metal.png",
    "size": 73978
   },
   {
+   "path": "townart/doll-anchored/f/boots-plate-gold--fit.png",
+   "size": 105481
+  },
+  {
    "path": "townart/doll-anchored/f/boots-plate-gold.png",
    "size": 105447
+  },
+  {
+   "path": "townart/doll-anchored/f/boots-ranger--fit.png",
+   "size": 75339
   },
   {
    "path": "townart/doll-anchored/f/boots-ranger.png",
@@ -21137,7 +21161,7 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-bone-necro--fit--front.png",
-   "size": 48082
+   "size": 44532
   },
   {
    "path": "townart/doll-anchored/f/bow-bone-necro--front.png",
@@ -21181,7 +21205,7 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-composite-recurved--fit--front.png",
-   "size": 40155
+   "size": 37008
   },
   {
    "path": "townart/doll-anchored/f/bow-composite-recurved--front.png",
@@ -21201,7 +21225,7 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger--fit--front.png",
-   "size": 41383
+   "size": 38363
   },
   {
    "path": "townart/doll-anchored/f/bow-elven-ranger--front.png",
@@ -21257,7 +21281,7 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-long-yew--fit--front.png",
-   "size": 38869
+   "size": 35227
   },
   {
    "path": "townart/doll-anchored/f/bow-long-yew--front.png",
@@ -21301,7 +21325,7 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-short-hunting--fit--front.png",
-   "size": 37660
+   "size": 33833
   },
   {
    "path": "townart/doll-anchored/f/bow-short-hunting--front.png",
@@ -21321,7 +21345,7 @@
   },
   {
    "path": "townart/doll-anchored/f/bow-steel-war--fit--front.png",
-   "size": 45912
+   "size": 42229
   },
   {
    "path": "townart/doll-anchored/f/bow-steel-war--front.png",
@@ -21365,7 +21389,7 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-dark-rune--fit--front.png",
-   "size": 29047
+   "size": 28112
   },
   {
    "path": "townart/doll-anchored/f/crossbow-dark-rune--front.png",
@@ -21397,7 +21421,7 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--fit--front.png",
-   "size": 31483
+   "size": 30463
   },
   {
    "path": "townart/doll-anchored/f/crossbow-heavy-arbalest--front.png",
@@ -21417,7 +21441,7 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-light-wood--fit--front.png",
-   "size": 28895
+   "size": 28078
   },
   {
    "path": "townart/doll-anchored/f/crossbow-light-wood--front.png",
@@ -21437,7 +21461,7 @@
   },
   {
    "path": "townart/doll-anchored/f/crossbow-repeater--fit--front.png",
-   "size": 30859
+   "size": 30473
   },
   {
    "path": "townart/doll-anchored/f/crossbow-repeater--front.png",
@@ -21744,8 +21768,16 @@
    "size": 134758
   },
   {
+   "path": "townart/doll-anchored/f/shoes-mage--fit.png",
+   "size": 34397
+  },
+  {
    "path": "townart/doll-anchored/f/shoes-mage.png",
    "size": 34408
+  },
+  {
+   "path": "townart/doll-anchored/f/shoes-peasant--fit.png",
+   "size": 50744
   },
   {
    "path": "townart/doll-anchored/f/shoes-peasant.png",
@@ -21876,24 +21908,48 @@
    "size": 186319
   },
   {
+   "path": "townart/doll-anchored/m/boots-brigandine--fit.png",
+   "size": 73794
+  },
+  {
    "path": "townart/doll-anchored/m/boots-brigandine.png",
    "size": 73811
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-fur--fit.png",
+   "size": 82083
   },
   {
    "path": "townart/doll-anchored/m/boots-fur.png",
    "size": 82131
   },
   {
+   "path": "townart/doll-anchored/m/boots-leather--fit.png",
+   "size": 67911
+  },
+  {
    "path": "townart/doll-anchored/m/boots-leather.png",
    "size": 67953
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-metal--fit.png",
+   "size": 73378
   },
   {
    "path": "townart/doll-anchored/m/boots-metal.png",
    "size": 73402
   },
   {
+   "path": "townart/doll-anchored/m/boots-plate-gold--fit.png",
+   "size": 105444
+  },
+  {
    "path": "townart/doll-anchored/m/boots-plate-gold.png",
    "size": 105495
+  },
+  {
+   "path": "townart/doll-anchored/m/boots-ranger--fit.png",
+   "size": 73541
   },
   {
    "path": "townart/doll-anchored/m/boots-ranger.png",
@@ -21921,7 +21977,7 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-bone-necro--fit--front.png",
-   "size": 38402
+   "size": 36491
   },
   {
    "path": "townart/doll-anchored/m/bow-bone-necro--front.png",
@@ -21965,7 +22021,7 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-composite-recurved--fit--front.png",
-   "size": 34097
+   "size": 31548
   },
   {
    "path": "townart/doll-anchored/m/bow-composite-recurved--front.png",
@@ -21985,7 +22041,7 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger--fit--front.png",
-   "size": 36730
+   "size": 33458
   },
   {
    "path": "townart/doll-anchored/m/bow-elven-ranger--front.png",
@@ -22041,7 +22097,7 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-long-yew--fit--front.png",
-   "size": 34784
+   "size": 31651
   },
   {
    "path": "townart/doll-anchored/m/bow-long-yew--front.png",
@@ -22085,7 +22141,7 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-short-hunting--fit--front.png",
-   "size": 35727
+   "size": 32605
   },
   {
    "path": "townart/doll-anchored/m/bow-short-hunting--front.png",
@@ -22105,7 +22161,7 @@
   },
   {
    "path": "townart/doll-anchored/m/bow-steel-war--fit--front.png",
-   "size": 39369
+   "size": 38502
   },
   {
    "path": "townart/doll-anchored/m/bow-steel-war--front.png",
@@ -22149,7 +22205,7 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-dark-rune--fit--front.png",
-   "size": 35306
+   "size": 34272
   },
   {
    "path": "townart/doll-anchored/m/crossbow-dark-rune--front.png",
@@ -22181,7 +22237,7 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--fit--front.png",
-   "size": 37712
+   "size": 36703
   },
   {
    "path": "townart/doll-anchored/m/crossbow-heavy-arbalest--front.png",
@@ -22201,7 +22257,7 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-light-wood--fit--front.png",
-   "size": 34205
+   "size": 33607
   },
   {
    "path": "townart/doll-anchored/m/crossbow-light-wood--front.png",
@@ -22221,7 +22277,7 @@
   },
   {
    "path": "townart/doll-anchored/m/crossbow-repeater--fit--front.png",
-   "size": 39486
+   "size": 38862
   },
   {
    "path": "townart/doll-anchored/m/crossbow-repeater--front.png",
@@ -22548,8 +22604,16 @@
    "size": 148879
   },
   {
+   "path": "townart/doll-anchored/m/shoes-mage--fit.png",
+   "size": 35047
+  },
+  {
    "path": "townart/doll-anchored/m/shoes-mage.png",
    "size": 35055
+  },
+  {
+   "path": "townart/doll-anchored/m/shoes-peasant--fit.png",
+   "size": 47149
   },
   {
    "path": "townart/doll-anchored/m/shoes-peasant.png",
