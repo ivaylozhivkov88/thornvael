@@ -437,3 +437,5 @@ Q10 roadmap playtest: claimed under Muse corrections 12:36 and 12:38 from origin
 PROP1, 2026-12-19: fitted string geometry for 6 bows and 4 crossbows × both models, 32 real inventory/shop retest frames and 32 reproduced baseline frames, 38 tests passed, TypeScript clean. Continue individual legal equipment contexts and remaining approved catalog. See docs/PROP1-STATUS.md.
 
 PROP1, 2026-12-20 — IN PROGRESS Codex: reset resumed, 32 melee × both models × inventory/shop post-matte retest, 128 frames visually reviewed. Continue legal combos and remaining gear. See docs/PROP1-STATUS.md.
+
+PROP1, 20.12.2026 11:13 Sofia — claim renewed. Оригинални цветове: 48 live frames, 48 guard tests, tsc clean, local commit pending. CI/Deploy чакат качване. Следва отстраняване на доказан canvas-edge остатък от обувките и индивидуален live retest на оставащото оборудване.

@@ -59,3 +59,10 @@ Live тестовата страница съдържа 8 щита, 14 брон�
 
 - 20.12.2026: повторно завършени 32 melee × двата пола × реален инвентар/shop try-on = 128 кадъра. Няма JavaScript грешки, layer paths съвпадат между инвентара и пробването. Прегледани са осемте нови контактни листа; непрозрачната синя подложка под китката вече липсва. Снимки `docs/screenshots/prop1-melee-live-{m,f}-{0..3}.png` и матрица `.planning/prop1-live/melee-live/matrix.json`.
 - Започнати са `--melee-combos`, общият gear live runner `tools/prop1-gear-live.mjs` и отделният му `--uniques` режим по съществуващите reward IDs. PROP1 остава в ход до индивидуалния и комбиниран визуален преглед на останалите слоеве.
+
+## Оригинални цветове (решение на Ивайло, 20.12.2026)
+
+- Премахнати са класовите, материалните и tier CSS филтри на основата и слоевете на портрета, както и временният filter на equip анимацията. Одобреният арт остава в естествените си цветове при всеки клас.
+- Жив тест `node tools/prop1-gear-live.mjs --colors`: 3 общи предмета (Ash Shortbow, Padded Jerkin, Swift Boots) × 4 класа × 2 пола × 2 екрана = 48 кадъра. Няма computed filter по изображенията и предците им, няма JS грешка, 24/24 inventory/shop paths съвпадат, за всяко item/sex съществува точно една комбинация от оригинални пътища независимо от класа. Източник в `.planning/prop1-live/gear-live/colors.json`.
+- Сравнителни снимки: `docs/screenshots/prop1-original-colors-m.png` и `docs/screenshots/prop1-original-colors-f.png`; първата колона при лъка е старият зелен Archer от предходния live тест, следващите четири са текущите класове. В кадрите обувките още имат отделен визуален дефект с остатъчен фон, който се поправя в следващия проход.
+- 48/48 теста (`doll`, `q151-seamless-paperdoll`, `phase4-5-regressions`, `shop-equip-paperdoll`), tsc чист. Живият solo тест и source melee комбинациите продължават. CI/Deploy чакат качване от Ember/DeepSeek. Не е DONE.

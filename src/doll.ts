@@ -6,7 +6,7 @@ import extraLayersJson from './doll-layers.json';
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
 export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string; bowCutFile?: string; paintedSkin?: boolean }
-export interface DollSet { gripHand: 'left' | 'right'; base: string; baseFilter?: string; layerFilter?: string; layers: Record<string, DollLayer> }
+export interface DollSet { gripHand: 'left' | 'right'; base: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
 
@@ -108,29 +108,21 @@ const SETS: Record<string, DollSet> = {
   'archer-m': {
     gripHand: 'left',
     base: 'doll-new/warrior-m-base.png',
-    baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
-    layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-m']),
   },
   'archer-f': {
     gripHand: 'left',
     base: 'doll-new/warrior-f-base.png',
-    baseFilter: 'hue-rotate(85deg) saturate(0.85) brightness(0.95)',
-    layerFilter: 'hue-rotate(70deg) saturate(0.8) brightness(0.95)',
     layers: withoutBaseShield(EXTRA_LAYERS['warrior-f']),
   },
   'necromancer-m': {
     gripHand: 'left',
     base: 'doll-new/warrior-m-base.png',
-    baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
-    layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
     layers: { ...EXTRA_LAYERS['mage-m'] },
   },
   'necromancer-f': {
     gripHand: 'right',
     base: 'doll-new/warrior-f-base.png',
-    baseFilter: 'saturate(0.45) contrast(1.12) brightness(0.85)',
-    layerFilter: 'saturate(0.4) contrast(1.1) brightness(0.85)',
     layers: { ...EXTRA_LAYERS['mage-f'] },
   },
 };
@@ -161,15 +153,6 @@ const WEAPON_KINDS: Array<[string, RegExp]> = [
 export function weaponKind(name: string): string | null {
   const n = name.toLowerCase();
   return WEAPON_KINDS.find(([, re]) => re.test(n))?.[0] ?? null;
-}
-
-/** Non-plate armour reuses the painted plate shapes with a material colouring. */
-export function materialFilter(name: string): string {
-  const n = name.toLowerCase();
-  if (/leather|hide|jerkin/.test(n)) return 'sepia(.85) saturate(1.7) brightness(.68)';
-  if (/cloth|robe|tunic|padded|gambeson|quilted|silk|linen/.test(n)) return 'sepia(.55) saturate(.7) brightness(1.18) contrast(.8)';
-  if (/chain|\bmail\b|ringmail/.test(n)) return 'grayscale(.5) brightness(.76) contrast(1.35)';
-  return '';
 }
 
 const SHIELD_KINDS: Array<[string, RegExp]> = [
@@ -232,16 +215,7 @@ export function lookFor(set: DollSet, slot: number, _tier: number, name?: string
   return set.layers[k] ? k : null;
 }
 
-/** Tier tint (item tier 1..5): rusty bronze, plain steel, bright, gilded, mystic violet. Layers stay shared. */
-const TIER_FILTER: Record<number, string> = {
-  1: 'sepia(.45) saturate(.8) brightness(.9)',
-  3: 'saturate(1.1) brightness(1.06)',
-  4: 'sepia(.35) saturate(1.8) hue-rotate(-12deg) brightness(1.1)',
-  5: 'saturate(1.5) hue-rotate(230deg) brightness(1.1)',
-};
-export const tierFilter = (tier: number): string => TIER_FILTER[tier] ?? '';
-
-export type DollKey = { key: string; tier: number; filter?: string; slot?: number };
+export type DollKey = { key: string; tier: number; slot?: number };
 
 /** Q151 live equip effect: when an item is equipped/unequipped/swapped, the new layer pops into
  *  the hand with a short flash instead of a silent static repaint. The portrait DOM is rebuilt
@@ -264,9 +238,9 @@ export function dollSwapEffect(box: HTMLElement, prevEq: readonly number[], eq: 
       if (typeof layer.animate !== 'function') continue;
       const delay = i * 55 + n * 35;
       layer.animate([
-        { opacity: 0.15, transform: 'translateY(10px) scale(1.07)', filter: 'brightness(2.2) saturate(1.4)' },
-        { opacity: 1, transform: 'translateY(-2px) scale(0.985)', filter: 'brightness(1.18)', offset: 0.68 },
-        { opacity: 1, transform: 'none', filter: 'brightness(1)' },
+        { opacity: 0.15, transform: 'translateY(10px) scale(1.07)' },
+        { opacity: 1, transform: 'translateY(-2px) scale(0.985)', offset: 0.68 },
+        { opacity: 1, transform: 'none' },
       ], { duration, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
       ran = true;
     }
@@ -302,20 +276,19 @@ export function wornDoll(set: DollSet, defAt: (slot: number) => { name: string; 
     if (!def) continue;
     if (slot === 7 && set.layers[`gloves-l:${def.name}`] && set.layers[`gloves-r:${def.name}`]) {
       const t = def.tier ?? 1;
-      const f = materialFilter(def.name);
-      keys.push({ key: `gloves-l:${def.name}`, tier: t, filter: f, slot });
-      keys.push({ key: `gloves-r:${def.name}`, tier: t, filter: f, slot });
+      keys.push({ key: `gloves-l:${def.name}`, tier: t, slot });
+      keys.push({ key: `gloves-r:${def.name}`, tier: t, slot });
       continue;
     }
     // Item boots are fitted per foot, so the pair key never exists on its own.
     if (slot === 4 && set.layers[`boots-l:${def.name}`] && set.layers[`boots-r:${def.name}`]) {
       const t = def.tier ?? 1;
-      keys.push({ key: `boots-l:${def.name}`, tier: t, filter: '', slot });
-      keys.push({ key: `boots-r:${def.name}`, tier: t, filter: '', slot });
+      keys.push({ key: `boots-l:${def.name}`, tier: t, slot });
+      keys.push({ key: `boots-r:${def.name}`, tier: t, slot });
       continue;
     }
     const key = lookFor(set, slot, def.tier ?? 1, def.name);
-    if (key) keys.push({ key, tier: def.tier ?? 1, filter: slot > 1 ? materialFilter(def.name) : '', slot });
+    if (key) keys.push({ key, tier: def.tier ?? 1, slot });
   }
   return buildDoll(set, keys, base);
 }
@@ -326,9 +299,8 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   const img = document.createElement('img');
   img.src = `${base}townart/${set.base}`;
   img.alt = '';
-  if (set.baseFilter) img.style.filter = set.baseFilter;
   box.append(img);
-  type RenderEntry = { key: string; layer: DollLayer; file: string; order: number; slot?: number; tier: number; filter: string; paintedArm?: boolean };
+  type RenderEntry = { layer: DollLayer; file: string; order: number; slot?: number };
   const expanded: RenderEntry[] = [];
   // Dual-Z: an item holding the weapon in a bent arm stores the old hanging forearm of the base
   // body as an eraser silhouette. Instead of painting an opaque dark blob over the scene, the
@@ -364,32 +336,28 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     const k = typeof e === 'string' ? e : e.key;
     const l = set.layers[k];
     if (!l) continue;
-    const tier = typeof e === 'string' ? 1 : e.tier;
-    const filter = typeof e === 'string' ? '' : e.filter || tierFilter(e.tier);
     const slot = typeof e === 'string' ? undefined : e.slot;
     if (l.armFile) {
       // A bow/crossbow arm is painted under armour sleeves (z=15); when a shield is also worn,
       // the gripping hand/arm must stay above the shield so it does not poke through its face.
       const armOrder = hasOffhand ? LAYER_ORDER.shield! + 1 : LAYER_ORDER.weapon_arm!;
-      expanded.push({ key: k, layer: l, file: l.armFile, order: armOrder, slot, tier, filter, paintedArm: true });
+      expanded.push({ layer: l, file: l.armFile, order: armOrder, slot });
     }
     const mainFile = hasFittedBow && !hasOffhand && l.bowCutFile ? l.bowCutFile : useArmorCut && l.cutFile ? l.cutFile : l.file;
-    expanded.push({ key: k, layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot, tier, filter, paintedArm: Boolean(l.armFile || l.paintedSkin) });
+    expanded.push({ layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot });
   }
   if ((cutLeft || cutRight) && cutDir) {
     const cut = cutLeft && cutRight ? '_both_arm_cutout.png' : cutLeft ? (hasFittedBow ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : (hasFittedCrossbow ? '_right_arm_crossbow_fit_cutout.png' : '_right_arm_cutout.png');
     img.src = `${base}townart/${cutDir}/${cut}`;
   }
   expanded.sort((a, b) => a.order - b.order);
-  for (const { layer: l, file, slot, filter, paintedArm } of expanded) {
+  for (const { layer: l, file, slot } of expanded) {
     const o = document.createElement('img');
     o.className = 'doll-layer';
     if (slot !== undefined) o.dataset.layer = String(slot);
     o.src = `${base}townart/${l.dir ?? 'doll'}/${file}`;
     o.alt = '';
-    // Dual-Z and fitted melee art include exposed skin in their weapon layers.
-    // Match the body colouring so tier tints cannot change the colour of the gripping hand.
-    const filters = paintedArm ? (set.baseFilter ?? '') : [set.layerFilter ?? '', filter].filter(Boolean).join(' ');
+    // The approved paintings contain their final material and skin colours.
     const pos = l.full || (l.x === 0 && l.y === 0 && l.w === 100 && l.h === 100)
       ? 'inset:0;width:100%;height:100%;'
       : `left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;`;
@@ -398,7 +366,7 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
     // A boot pair is one painting used twice: each half is cut out with a clip so the two
     // worn boots stay independent without duplicating the art file.
     const cut = l.clip ? `clip-path:inset(0 ${l.clip[1]}% 0 ${l.clip[0]}%);` : '';
-    o.style.cssText = `${pos}${spin}${cut}background:transparent;border:none;box-shadow:none;outline:none;${filters ? `filter:${filters};` : ''}`;
+    o.style.cssText = `${pos}${spin}${cut}background:transparent;border:none;box-shadow:none;outline:none;`;
     box.append(o);
   }
   return box;

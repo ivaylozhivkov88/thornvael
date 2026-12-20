@@ -388,9 +388,8 @@ describe('Phase 4/5 Pessimist Reviewer Fixes', () => {
     const necroF = dollSet(3, true)!;
     expect(archerM.layers.shield).toBeUndefined();
     expect(archerF.layers.shield).toBeUndefined();
-    expect(archerM.baseFilter).toBeTruthy();
-    expect(necroM.baseFilter).toBeTruthy();
-    expect(archerM.baseFilter).not.toBe(necroM.baseFilter);
+    expect(archerM.base).toBe(dollSet(0, false)!.base);
+    expect(necroM.base).toBe(dollSet(1, false)!.base);
     expect(archerF.base).not.toBe(archerM.base);
     expect(necroF.base).not.toBe(necroM.base);
 

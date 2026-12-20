@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, materialFilter, weaponKind, wornDoll } from '../src/doll';
+import { buildDoll, dollLayerOrder, dollSet, dollSlotOf, GRIP_GLOVE_ORDER, LAYER_ORDER, lookFor, weaponKind, wornDoll } from '../src/doll';
 
 describe('painted figure looks', () => {
   it('picks the fitted weapon layer for existing warrior items', () => {
@@ -20,12 +20,6 @@ describe('painted figure looks', () => {
     expect(lookFor(dollSet(1, true)!, 0, 1, 'Amber Focus Wand')).toBe('weapon:Amber Focus Wand');
     expect(weaponKind('Oak Staff')).toBe('staff');
     expect(weaponKind("Boreal Frost-Weaver's Wand")).toBe('wand');
-  });
-
-  it('colours non-plate armour by material', () => {
-    expect(materialFilter('Leather Jerkin')).not.toBe('');
-    expect(materialFilter('Chain Mail')).not.toBe(materialFilter('Leather Jerkin'));
-    expect(materialFilter('Plate Armor')).toBe('');
   });
 
   it('resolves unique paperdoll layers and generic shield/offhand kinds', () => {
