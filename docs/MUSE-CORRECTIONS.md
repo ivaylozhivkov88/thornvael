@@ -768,3 +768,19 @@ Roadmap на Ивайло, дословно по смисъл: **отива, б�
 - Падат 4 съществуващи guard теста (не остарели очаквания, а реални правила): `tests/q82-shield-edge-clean.test.ts` (2 теста: „staves are scaled down (<= 47% canvas)“ и runtime regression за wand/staff слоеве), `tests/wire4-check-doll.test.ts` („every anchored staff layer declares its pivot on the gripping hand (rule 4)“ — 200 слоя с pivot 82–92 px от ръката), `tests/q151-doll-test-approved.test.ts` (Q82 staff scale boxes срещу `doll-test` страницата).
 
 Задача за Codex: преработи magic fit така, че staff/spear/wand да запазят предишния мащаб и позиция на хвата (съответно `ox`/`oy` на хващащата ръка по пол/тяло, както при WIRE4), а `--fit--front`/`--fit--arm`/`--body-cutout`/`--both-cutout` да са генерирани в същата координатна система (или мащабирани заедно с cutout-ите), без да променя размера спрямо одобрените преди кадри. След поправка: `tests/q82-shield-edge-clean.test.ts`, `tests/wire4-check-doll.test.ts`, `tests/q151-doll-test-approved.test.ts`, `tests/q151-seamless-paperdoll.test.ts` и `tests/doll.test.ts` да минават без промяна на очакванията им, плюс нов before/after live кадър за мъж и жена. Междувременно старите `staff-*.png`/`wand-*.png`/`spear-*.png` и старите pct-box стойности в `src/doll-layers.json` остават в сила.
+
+## 2026-12-20 18:26 Sofia — СЛЕДВАЩА ЗАДАЧА за DeepSeek: Codex отпада от опашката, недовършеното му минава на DeepSeek
+
+Ивайло, 2026-12-20 18:26 Sofia: „Codex отпада от опашката, оправи файловете, виж какво има негово недовършено и да го дадеме на deepseek“. Codex вече не е изпълнител и не claim-ва задачи. Claim-овете му са освободени в `docs/AGENT-QUEUE.md`, работата му не се трие. Недовършеното на Codex към този момент, сверено с регистъра и commit-ите:
+
+- **PROP1 (активна работа, редът беше TODO):** работата е в main до качване №8, зелен CI+Deploy чифт на `01ccfd0e`. Остатък: (1) некаченият локален комит `c7f858e3` (magic implements) — преработи magic fit по бележката от 2026-12-20 ~12:45 по-горе: staff/spear/wand запазват предишния мащаб и позиция на хвата (`ox`/`oy` по WIRE4), без регресия на размера, guard тестовете q82/wire4/q151 зелени; (2) индивидуален live retest на останалото оборудване и legal комбинации по `docs/PROP1-STATUS.md`; (3) `check:doll` класификация — реалните грешки поправени, остарелите правила коригирани честно; (4) критерият на реда: скрийншоти град/руина/пещера + кукла мъж/жена от жив build след поправките + зелен CI+Deploy.
+- **Q10 (беше IN PROGRESS Codex):** roadmap playtest на Акт I, 28 куеста по ред — разговори, куестове, покупки, отвари, награди, доказателства; точка за продължаване в реда на опашката и `docs/Q10-ACT1-WARRIOR-PLAYTEST.md`. Claim по една точка.
+- **WIRE2, RDY6, RDY7, RDY8 (бяха запазени за Codex Sol, TODO):** обхватът и критериите са в редовете им в `docs/AGENT-QUEUE.md`, непроменени.
+
+**СЛЕДВАЩА ЗАДАЧА — платен DeepSeek, една задача в ход, claim веднага:**
+
+1. Първо claim-ни **PROP1** и довърши остатъка по точките горе, в този ред: magic fit преработка → live retest на останалото оборудване → `check:doll` класификация → скрийншоти по критерия. Всичко вързано в живия build, иначе честен BLOCKED с причина. Без нов арт, без промяна на одобрени ръчни части, без UI стилове извън обхвата на реда.
+2. После по ред на опашката: **WIRE2 → RDY6 → RDY7 → RDY8 → Q10** (Q10 по една точка), всяка с claim, тестове и зелен CI+Deploy чифт с вписани run ID-та.
+3. Ember продължава по общата опашка както досега; Codex редове не се чакат и не се claim-ват от Codex.
+
+Критерий: PROP1 редът става DONE с commit и зелен CI+Deploy чифт или честен BLOCKED с точна точка; след това WIRE2/RDY6–RDY8/Q10 вървят при DeepSeek по една, без висящ Codex claim в регистъра.
