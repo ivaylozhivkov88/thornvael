@@ -491,3 +491,10 @@ PROP1, 2026-12-19: fitted string geometry for 6 bows and 4 crossbows × both mod
 PROP1, 2026-12-20 — IN PROGRESS Codex: reset resumed, 32 melee × both models × inventory/shop post-matte retest, 128 frames visually reviewed. Continue legal combos and remaining gear. See docs/PROP1-STATUS.md.
 
 PROP1, 20.12.2026 11:13 Sofia — claim renewed. Оригинални цветове: 48 live frames, 48 guard tests, tsc clean, local commit pending. CI/Deploy чакат качване. Следва отстраняване на доказан canvas-edge остатък от обувките и индивидуален live retest на оставащото оборудване.
+
+## Поредна Codex доставка в Ember — 2026-12-20 ~12:50 Sofia (upload №8)
+
+- Качени локалните Codex комити `36335756` (melee post-matte retest + `tools/prop1-gear-live.mjs`), `2db7b8be` (оригинални цветове за всички класове, без филтри в `src/doll.ts`) и `2849a766` (изчистени обувки `--fit` 16 PNG и преизчислени bow/crossbow тетиви с Box resampling), върху `origin/main` в отделен worktree `upload8-wt`. Конфликти: само tail на `docs/CODEX-STATUS.md` (обединение), `tests/doll.test.ts` (импорт) и `src/doll-layers.json` (WIRE4 `ox`/`oy` срещу новите magic слоеве — отпадна заедно с `c7f858e3`). `public/townart/doll-anchored/{m,f}/bow-short-hunting--fit--front.png` взети от Codex (Box вместо Lanczos, замества despill от `b29030bb`).
+- `c7f858e3` (PROP1-fit-magic-implements-and-transparent-grip) НЕ е качен: new full-canvas 100×100 слоеве с `ox/oy 50` правят staff/wand реално по-големи (мъж ~56–57%, жена ~67–69% от канваса вместо ≤47%) и чупят 4 guard теста (`q82` ×2, `wire4` rule 4, `q151-doll-test-approved`). Подробности и задача за Codex в `docs/MUSE-CORRECTIONS.md` (секция 12:45 Sofia).
+- Ember добавки: provenance 28 нови PNG записа в `assets.json` (16 обувки `--fit` + 12 скрийншота: 8 melee live, 2 original colors, 2 boots before/after); `public/chapter1-manifest.json` след `npm run manifest`; предупреждение за Codex в `docs/MUSE-CORRECTIONS.md`.
+- Проверки: `check:repo` passed, `tsc --noEmit` чист, targeted vitest (doll, q151, q151-approved, phase4-5, wire4, wire6, q29, q29b, q150, q82, shop-equip, two-handed, cb7, mobile-touch) 112/112; CI/Deploy run ID-та се вписват след push.
