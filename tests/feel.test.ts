@@ -24,7 +24,7 @@ describe('CombatFeelSystem (Milestone 1)', () => {
   });
 
   it('triggers and queries hit-stop micro-freeze duration', () => {
-    const feel = new CombatFeelSystem(32, 32);
+    const feel = new CombatFeelSystem(32, 32, 'high');
     expect(feel.isFrozen(1000)).toBe(false);
 
     feel.triggerHitStop(45, 1000);
@@ -52,7 +52,7 @@ describe('CombatFeelSystem (Milestone 1)', () => {
   });
 
   it('adds styled damage floaters with crit popping', () => {
-    const feel = new CombatFeelSystem(32, 32);
+    const feel = new CombatFeelSystem(32, 32, 'high');
     feel.addDamageFloater('45!', 100, 100, 0xffd700, true, false, 1000);
     feel.addDamageFloater('-22', 100, 100, 0xff4444, false, true, 1000);
 

@@ -92,7 +92,7 @@ describe('Thornvael Combat Juice & Biome Atmosphere', () => {
     });
 
     it('triggers hit-stop micro-freeze (2-4 frames) + trauma + radial loot pop on boss death', () => {
-      const feel = new CombatFeelSystem(64, 64);
+      const feel = new CombatFeelSystem(64, 64, 'high');
       const now = 5000;
       feel.onMonsterDeath(300, 300, 'morvessa', true, true, now);
 

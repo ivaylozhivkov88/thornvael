@@ -25,6 +25,51 @@ export { renderVanguardAura, renderUnitAuras };
  * - Status effect particles (Poison rising bubbles, Burn embers)
  */
 
+/**
+ * PROP3: hit-stop tuning (Prophecia lesson 3). A heavy/crit hit briefly freezes
+ * the simulation clock so the existing SPR2/SPR3 attack/hurt frames, the SPR3
+ * flash and the hurt clip land as one readable beat; light hits never freeze.
+ * Sizes are ~2-5 frames at 60 fps and never block input - queued orders simply
+ * wait out the freeze.
+ */
+export const HIT_STOP = {
+  /** Critical hit (render.ts attack hit + crit damage number): ~5 frames @60fps. */
+  critMs: 85,
+  /** Heavy non-crit flinch hit: ~3.3 frames @60fps. */
+  heavyMs: 55,
+  /** Crit floater fallback when it is the only trigger (e.g. HUD floater). */
+  critFloaterMs: 45,
+  /** Boss death cinematic micro-freeze. */
+  bossDeathMs: 70,
+  /** Low graphics quality caps the freeze to 2 frames (matches FX_PRESETS.low.hitStopMaxFrames). */
+  lowQualityCapMs: 33,
+  /** Upper bound for any single hit-stop request on high quality. */
+  maxMs: 85,
+} as const;
+
+export type HitStopKind = 'crit' | 'heavy' | 'critFloater' | 'bossDeath';
+
+const HIT_STOP_RAW_MS: Readonly<Record<HitStopKind, number>> = {
+  crit: HIT_STOP.critMs,
+  heavy: HIT_STOP.heavyMs,
+  critFloater: HIT_STOP.critFloaterMs,
+  bossDeath: HIT_STOP.bossDeathMs,
+};
+
+/**
+ * Resolve the hit-stop freeze length in ms for a hit kind.
+ * Reduced motion disables the freeze entirely; low quality caps it to 2 frames.
+ */
+export function resolveHitStopMs(
+  kind: HitStopKind,
+  opts: { quality?: FxQuality; reducedMotion?: boolean } = {},
+): number {
+  if (opts.reducedMotion) return 0;
+  const raw = HIT_STOP_RAW_MS[kind];
+  const cap = opts.quality === 'low' ? HIT_STOP.lowQualityCapMs : HIT_STOP.maxMs;
+  return Math.min(raw, cap);
+}
+
 export interface DamageFloater {
   text: string;
   color: number;
@@ -227,9 +272,15 @@ export class CombatFeelSystem {
     this.quality = quality;
   }
 
-  /** Flatten the rise/pop curves for reduced-motion users. */
+  /** Flatten the rise/pop curves for reduced-motion users and drop any active freeze. */
   setReducedMotion(reducedMotion: boolean): void {
     this.reducedMotion = reducedMotion;
+    if (reducedMotion) this.freezeUntil = 0;
+  }
+
+  /** Hit-stop length (ms) for a hit kind under the current quality/reduced-motion state. */
+  hitStopMs(kind: HitStopKind): number {
+    return resolveHitStopMs(kind, { quality: this.quality, reducedMotion: this.reducedMotion });
   }
 
   /** Live numbers on screen (test/diagnostics). */
@@ -264,13 +315,21 @@ export class CombatFeelSystem {
     this.trauma = Math.min(1.0, this.trauma + amount);
   }
 
-  /** Trigger hit-stop visual freeze for duration ms. */
-  triggerHitStop(ms: number, now: number): void {
-    this.freezeUntil = Math.max(this.freezeUntil, now + ms);
+  /**
+   * Trigger the hit-stop freeze for duration ms (clamped by quality; ignored under
+   * reducedMotion). Repeated triggers take the max end time instead of stacking.
+   * Returns the freeze length actually applied (0 when disabled).
+   */
+  triggerHitStop(ms: number, now: number): number {
+    if (this.reducedMotion || ms <= 0) return 0;
+    const cap = this.quality === 'low' ? HIT_STOP.lowQualityCapMs : HIT_STOP.maxMs;
+    const applied = Math.min(cap, ms);
+    this.freezeUntil = Math.max(this.freezeUntil, now + applied);
+    return applied;
   }
 
   isFrozen(now: number): boolean {
-    return now < this.freezeUntil;
+    return !this.reducedMotion && now < this.freezeUntil;
   }
 
   /** Spawn directional blood splatters on physical hit. */
@@ -458,7 +517,7 @@ export class CombatFeelSystem {
 
     if (isCrit && !isStatus) {
       this.addTrauma(0.35);
-      this.triggerHitStop(45, now);
+      this.triggerHitStop(HIT_STOP.critFloaterMs, now);
     } else if (isHero) {
       this.addTrauma(0.2);
     }
@@ -566,7 +625,7 @@ export class CombatFeelSystem {
   /** Trigger boss death: crisp hit-stop (slow-mo 2-4 frames) + heavy screen shake + radial loot pop */
   triggerBossDeathPop(x: number, y: number, count = 12, now = performance.now()): void {
     // 2-4 frames micro-freeze (slow-mo hit-stop)
-    this.triggerHitStop(70, now);
+    this.triggerHitStop(HIT_STOP.bossDeathMs, now);
     // Heavy cinematic screen shake
     this.addTrauma(0.85);
 

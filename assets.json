@@ -43781,6 +43781,18 @@
    "license": "own",
    "source": "Playwright screenshot of live Thornvael Act 1 m01 (vite dev 5187 from worktree, 2026-12-20, PROP2)",
    "note": "PROP2: same live Act 1 HUD with quest tracker expanded - title and both objectives (main + optional wanderers) readable"
+  },
+  {
+   "path": "docs/screenshots/prop3-hitstop-heavy-hit.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Act 1 m01 seeded duel, warrior vs briar-hound (vite dev 5186 from worktree, 2026-12-20, PROP3)",
+   "note": "PROP3: critical hit (164) freeze frame - Briar Hound in SPR2/SPR3 hurt clip frame 1 with blood spray and crit number while the sim clock is paused ~85ms"
+  },
+  {
+   "path": "docs/screenshots/prop3-hitstop-reel-recovery.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Act 1 m01 seeded duel, warrior vs briar-hound (vite dev 5186 from worktree, 2026-12-20, PROP3)",
+   "note": "PROP3: same exchange ~110ms later - recovery into stand/attack with the gold crit number 164! readable"
   }
  ],
  "townart/portrait-necromancer.png": {

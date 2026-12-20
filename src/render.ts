@@ -52,7 +52,7 @@ export {
 };
 import { CombatAnimation, type AnimationPose } from './sprites/combat-animation';
 import { VfxSystem } from './vfx';
-import { CombatFeelSystem } from './feel';
+import { CombatFeelSystem, HIT_STOP } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
 import { isReducedMotionActive, updateAtmosphere } from './atmosphere';
 import { AtmosphereLayers } from './atmosphere-layers';
@@ -1661,10 +1661,10 @@ export class Renderer {
 
           if (isCrit) {
             this.feel?.addTrauma(0.4);
-            this.feel?.triggerHitStop(85, now);
+            this.feel?.triggerHitStop(HIT_STOP.critMs, now);
           } else if (isFlinch) {
             this.feel?.addTrauma(0.24);
-            this.feel?.triggerHitStop(55, now);
+            this.feel?.triggerHitStop(HIT_STOP.heavyMs, now);
           } else if (isHero) {
             this.feel?.addTrauma(0.2);
           }
