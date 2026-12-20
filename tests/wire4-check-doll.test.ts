@@ -33,12 +33,12 @@ const anchors = JSON.parse(readFileSync('src/doll-anchors.json', 'utf8')).bodies
 const FIGURE_BASE: Record<string, string> = {
   'warrior-m': 'warrior-m',
   'warrior-f': 'warrior-f',
-  'mage-m': 'mage-m',
-  'mage-f': 'mage-f',
+  'mage-m': 'warrior-m',
+  'mage-f': 'warrior-f',
   'archer-m': 'warrior-m',
   'archer-f': 'warrior-f',
-  'necromancer-m': 'mage-m',
-  'necromancer-f': 'mage-f',
+  'necromancer-m': 'warrior-m',
+  'necromancer-f': 'warrior-f',
 };
 
 /** WIRE4 stale records removed from src/doll-layers.json: no current item (ITEMS, set items, or

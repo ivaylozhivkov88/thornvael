@@ -1,6 +1,8 @@
 # Paperdoll fit report
 
-1064 item layers checked on 8 figures: **1058 passed**, 6 failed, 144 legacy layers exempt.
+2464 item layers checked on 8 figures: **2464 passed**, 0 failed, 216 legacy layers exempt.
+Current playable geometry: 0 failing; retained archive: 0 failing. Both are listed below.
+Layer order checked on all 8 figures: 0 failing.
 
 | rule | failures |
 |---|---|
@@ -10,19 +12,9 @@
 | 4. weapon in the gripping hand | 0 |
 | 5. shield/offhand on the free side | 0 |
 | 6. inside canvas / nothing over the face | 0 |
-| 7. boot covers knee to floor with no gap | 4 |
-| 8. no floating fragment (every island touches the body) | 2 |
-
-## Failures
-
-| figure | layer | rule | detail |
-|---|---|---|---|
-| warrior-m | armor:Cinder-Wing Mantle | 8 | 90 px island at (214-216, 263-275) touches nothing |
-| warrior-m | boots-l:Coal-Walker's Sabatons | 7 | top 555 above the knee line 561 |
-| warrior-m | boots-l:Sedge-Walker Treads | 7 | top 559 above the knee line 561 |
-| archer-m | armor:Cinder-Wing Mantle | 8 | 90 px island at (214-216, 263-275) touches nothing |
-| archer-m | boots-l:Coal-Walker's Sabatons | 7 | top 555 above the knee line 561 |
-| archer-m | boots-l:Sedge-Walker Treads | 7 | top 559 above the knee line 561 |
+| 7. boot covers knee to floor with no gap | 0 |
+| 8. no floating fragment (every island touches the body) | 0 |
+| 9. layer order: known slots, slot table only, gripping glove over the weapon | 0 |
 
 ## Exempt legacy layers
 

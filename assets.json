@@ -44183,6 +44183,954 @@
    "license": "own",
    "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
    "note": "PROP1: magic implement fit derivative (arm/front split or body cutout); source art unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--test-plate--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--scrap-plate--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/armor--golden-imperial--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--test-plate--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--scrap-plate--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-leather.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-leather--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-ranger.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-ranger--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-plate-gold.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-plate-gold--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-fur.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-fur--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-metal.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-metal--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-brigandine.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-boots-brigandine--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-shoes-peasant.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-shoes-peasant--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-shoes-mage.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/armor--golden-imperial--leg-shoes-mage--cutout.png",
+   "license": "own",
+   "source": "tools/prop1-fit-armor-legcut.py derived from approved armour and boot art (PROP1 boot-aware leg cutout, 2026-12-21)",
+   "note": "PROP1: armour leg cutout matching equipped boot silhouette; originals unchanged"
+  },
+  {
+   "path": "docs/screenshots/prop1-final-town-m.png",
+   "license": "own",
+   "source": "Playwright live build capture 2026-12-21 (PROP1 final live retest, 1280x720, 0 console/page errors)",
+   "note": "PROP1 final: town scene + male doll inventory after magic/boots/anchor fixes"
+  },
+  {
+   "path": "docs/screenshots/prop1-final-town-f.png",
+   "license": "own",
+   "source": "Playwright live build capture 2026-12-21 (PROP1 final live retest, 1280x720, 0 console/page errors)",
+   "note": "PROP1 final: town scene + female doll inventory after magic/boots/anchor fixes"
+  },
+  {
+   "path": "docs/screenshots/prop1-final-ruin-m.png",
+   "license": "own",
+   "source": "Playwright live build capture 2026-12-21 (PROP1 final live retest, 1280x720, 0 console/page errors)",
+   "note": "PROP1 final: ruin scene + male doll inventory after magic/boots/anchor fixes"
+  },
+  {
+   "path": "docs/screenshots/prop1-final-ruin-f.png",
+   "license": "own",
+   "source": "Playwright live build capture 2026-12-21 (PROP1 final live retest, 1280x720, 0 console/page errors)",
+   "note": "PROP1 final: ruin scene + female doll inventory after magic/boots/anchor fixes"
+  },
+  {
+   "path": "docs/screenshots/prop1-final-cave-m.png",
+   "license": "own",
+   "source": "Playwright live build capture 2026-12-21 (PROP1 final live retest, 1280x720, 0 console/page errors)",
+   "note": "PROP1 final: cave scene + male doll inventory after magic/boots/anchor fixes"
+  },
+  {
+   "path": "docs/screenshots/prop1-final-cave-f.png",
+   "license": "own",
+   "source": "Playwright live build capture 2026-12-21 (PROP1 final live retest, 1280x720, 0 console/page errors)",
+   "note": "PROP1 final: cave scene + female doll inventory after magic/boots/anchor fixes"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/staff-book.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/staff-crystal.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/staff-dark.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/staff-lantern.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/spear-banner.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/spear-heavy.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/spear-magic.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/spear-plain.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/wand-crystal.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/wand-lantern.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/wand-rune.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/m/wand-wood.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/staff-book.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/staff-crystal.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/staff-dark.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/staff-lantern.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/spear-banner.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/spear-heavy.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/spear-magic.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/spear-plain.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/wand-crystal.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/wand-lantern.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/wand-rune.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/townart/doll-anchored/f/wand-wood.png--fit.png",
+   "license": "own",
+   "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
+   "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
   }
  ],
  "townart/portrait-necromancer.png": {

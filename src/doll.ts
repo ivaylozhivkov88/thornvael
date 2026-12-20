@@ -5,7 +5,7 @@ import extraLayersJson from './doll-layers.json';
  * generated renders (tools/make-doll-layers.py or tools/extract-layer.py). Percent boxes are relative to the base image, or full-canvas (inset: 0).
  * `rot` rotates the layer about (`ox`,`oy`) percent of its own box - the anatomical point a
  * fitted layer pivots on, e.g. a weapon's grip or a helmet's brim. */
-export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string; bowCutFile?: string; bodyCutFile?: string; bothCutFile?: string; paintedSkin?: boolean }
+export interface DollLayer { file: string; dir?: string; x: number; y: number; w: number; h: number; full?: boolean; rot?: number; ox?: number; oy?: number; clip?: number[]; armFile?: string; eraserFile?: string; cutFile?: string; bowCutFile?: string; bodyCutFile?: string; bothCutFile?: string; legCutFiles?: Record<string, string>; legCutCutFiles?: Record<string, string>; legClipY?: number; paintedSkin?: boolean }
 export interface DollSet { gripHand: 'left' | 'right'; base: string; layers: Record<string, DollLayer> }
 
 const EXTRA_LAYERS = extraLayersJson as Record<'warrior-m' | 'warrior-f' | 'mage-m' | 'mage-f', Record<string, DollLayer>>;
@@ -314,6 +314,8 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   let hasFittedCrossbow = false;
   let bodyCutFile: string | undefined;
   let bothCutFile: string | undefined;
+  let bootStem: string | undefined;
+  let bootClipY: number | undefined;
   const hasOffhand = keys.some((e) => {
     const slot = dollSlotOf(typeof e === 'string' ? e : e.key);
     return slot === 'shield' || slot === 'offhand-mage';
@@ -322,6 +324,10 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
   for (const e of keys) {
     const k = typeof e === 'string' ? e : e.key;
     const l = set.layers[k];
+    if (l && /^boots(?:-[lr])?:/.test(k)) {
+      bootStem = l.file.replace(/--fit\.png$|\.png$/, '');
+      bootClipY = l.legClipY;
+    }
     if (!l?.eraserFile) continue;
     cutDir = l.dir;
     if (l.eraserFile.includes('_left_arm')) cutLeft = true;
@@ -349,13 +355,15 @@ export function buildDoll(set: DollSet, keys: Array<string | DollKey>, base: str
       const armOrder = hasOffhand ? LAYER_ORDER.shield! + 1 : LAYER_ORDER.weapon_arm!;
       expanded.push({ layer: l, file: l.armFile, order: armOrder, slot });
     }
-    const mainFile = hasFittedBow && !hasOffhand && l.bowCutFile ? l.bowCutFile : useArmorCut && l.cutFile ? l.cutFile : l.file;
+    const legFile = bootStem && l.legCutFiles ? (useArmorCut ? l.legCutCutFiles?.[bootStem] : l.legCutFiles[bootStem]) : undefined;
+    const mainFile = legFile ?? (hasFittedBow && !hasOffhand && l.bowCutFile ? l.bowCutFile : useArmorCut && l.cutFile ? l.cutFile : l.file);
     expanded.push({ layer: l, file: mainFile, order: dollLayerOrder(k, set.gripHand), slot });
   }
   if ((cutLeft || cutRight) && cutDir) {
     const cut = cutLeft && cutRight ? (bothCutFile ?? '_both_arm_cutout.png') : cutLeft ? (hasFittedBow ? '_left_arm_bow_fit_cutout.png' : '_left_arm_cutout.png') : (bodyCutFile ?? (hasFittedCrossbow ? '_right_arm_crossbow_fit_cutout.png' : '_right_arm_cutout.png'));
     img.src = `${base}townart/${cutDir}/${cut}`;
   }
+  if (bootClipY) img.style.cssText = `clip-path:inset(0 0 ${(((800 - bootClipY) / 800) * 100).toFixed(3)}% 0);`;
   expanded.sort((a, b) => a.order - b.order);
   for (const { layer: l, file, slot } of expanded) {
     const o = document.createElement('img');

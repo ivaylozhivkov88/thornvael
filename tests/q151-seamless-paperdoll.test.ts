@@ -613,6 +613,6 @@ describe('Q151 seamless paperdoll guard', () => {
 
 /** Reverse map a rendered layer src back to its doll-layers key (for paint-order assertions). */
 function layerKeyOf(src: string, set: DollSet): string {
-  const hit = Object.entries(set.layers).find(([, l]) => src.endsWith(`/${l.dir ?? 'doll'}/${l.file}`) || (l.cutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.cutFile}`)) || (l.bowCutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.bowCutFile}`)) || (l.armFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.armFile}`)));
+  const hit = Object.entries(set.layers).find(([, l]) => src.endsWith(`/${l.dir ?? 'doll'}/${l.file}`) || (l.cutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.cutFile}`)) || (l.bowCutFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.bowCutFile}`)) || (l.armFile && src.endsWith(`/${l.dir ?? 'doll'}/${l.armFile}`)) || Object.values(l.legCutFiles ?? {}).some((f) => src.endsWith(`/${l.dir ?? 'doll'}/${f}`)) || Object.values(l.legCutCutFiles ?? {}).some((f) => src.endsWith(`/${l.dir ?? 'doll'}/${f}`)));
   return hit ? hit[0] : 'weapon';
 }

@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 471365756,
+ "total": 507487276,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -21064,12 +21064,140 @@
    "size": 188316
   },
   {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-brigandine--cutout.png",
+   "size": 191938
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-brigandine.png",
+   "size": 192616
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-fur--cutout.png",
+   "size": 192475
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-fur.png",
+   "size": 193144
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-leather--cutout.png",
+   "size": 192537
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-leather.png",
+   "size": 193208
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-metal--cutout.png",
+   "size": 192445
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-metal.png",
+   "size": 193119
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-plate-gold--cutout.png",
+   "size": 191589
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-plate-gold.png",
+   "size": 192255
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-ranger--cutout.png",
+   "size": 192420
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-boots-ranger.png",
+   "size": 193090
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-shoes-mage--cutout.png",
+   "size": 193670
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-shoes-mage.png",
+   "size": 194344
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-shoes-peasant--cutout.png",
+   "size": 193203
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--golden-imperial--leg-shoes-peasant.png",
+   "size": 193879
+  },
+  {
    "path": "townart/doll-anchored/f/armor--golden-imperial.png",
    "size": 194844
   },
   {
    "path": "townart/doll-anchored/f/armor--leather-heavy--cutout.png",
    "size": 178989
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-brigandine--cutout.png",
+   "size": 179863
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-brigandine.png",
+   "size": 181142
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-fur--cutout.png",
+   "size": 180047
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-fur.png",
+   "size": 181319
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-leather--cutout.png",
+   "size": 180080
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-leather.png",
+   "size": 181351
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-metal--cutout.png",
+   "size": 180016
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-metal.png",
+   "size": 181289
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-plate-gold--cutout.png",
+   "size": 179705
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-plate-gold.png",
+   "size": 180995
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-ranger--cutout.png",
+   "size": 180011
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-boots-ranger.png",
+   "size": 181284
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-shoes-mage--cutout.png",
+   "size": 181574
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-shoes-mage.png",
+   "size": 182849
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant--cutout.png",
+   "size": 180942
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant.png",
+   "size": 182197
   },
   {
    "path": "townart/doll-anchored/f/armor--leather-heavy.png",
@@ -21080,12 +21208,140 @@
    "size": 197686
   },
   {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-brigandine--cutout.png",
+   "size": 198004
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-brigandine.png",
+   "size": 199556
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-fur--cutout.png",
+   "size": 198348
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-fur.png",
+   "size": 199882
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-leather--cutout.png",
+   "size": 198404
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-leather.png",
+   "size": 199939
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-metal--cutout.png",
+   "size": 198296
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-metal.png",
+   "size": 199823
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-plate-gold--cutout.png",
+   "size": 197660
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-plate-gold.png",
+   "size": 199213
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-ranger--cutout.png",
+   "size": 198268
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-boots-ranger.png",
+   "size": 199796
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-shoes-mage--cutout.png",
+   "size": 200177
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-shoes-mage.png",
+   "size": 201626
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-shoes-peasant--cutout.png",
+   "size": 199470
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--scrap-plate--leg-shoes-peasant.png",
+   "size": 200990
+  },
+  {
    "path": "townart/doll-anchored/f/armor--scrap-plate.png",
    "size": 202450
   },
   {
    "path": "townart/doll-anchored/f/armor--test-plate--cutout.png",
    "size": 184860
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-brigandine--cutout.png",
+   "size": 182709
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-brigandine.png",
+   "size": 183820
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-fur--cutout.png",
+   "size": 183065
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-fur.png",
+   "size": 184187
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-leather--cutout.png",
+   "size": 183088
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-leather.png",
+   "size": 184210
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-metal--cutout.png",
+   "size": 183057
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-metal.png",
+   "size": 184179
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-plate-gold--cutout.png",
+   "size": 182456
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-plate-gold.png",
+   "size": 183564
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-ranger--cutout.png",
+   "size": 182954
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-boots-ranger.png",
+   "size": 184065
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-shoes-mage--cutout.png",
+   "size": 184595
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-shoes-mage.png",
+   "size": 185731
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-shoes-peasant--cutout.png",
+   "size": 183985
+  },
+  {
+   "path": "townart/doll-anchored/f/armor--test-plate--leg-shoes-peasant.png",
+   "size": 185121
   },
   {
    "path": "townart/doll-anchored/f/armor--test-plate.png",
@@ -21784,52 +22040,196 @@
    "size": 50714
   },
   {
+   "path": "townart/doll-anchored/f/spear-banner--body-cutout.png",
+   "size": 222016
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-banner--both-cutout.png",
+   "size": 221018
+  },
+  {
    "path": "townart/doll-anchored/f/spear-banner.png",
    "size": 53811
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-banner.png--fit.png",
+   "size": 53817
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-heavy--body-cutout.png",
+   "size": 222029
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-heavy--both-cutout.png",
+   "size": 221028
   },
   {
    "path": "townart/doll-anchored/f/spear-heavy.png",
    "size": 54476
   },
   {
+   "path": "townart/doll-anchored/f/spear-heavy.png--fit.png",
+   "size": 54478
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-magic--body-cutout.png",
+   "size": 222015
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-magic--both-cutout.png",
+   "size": 221019
+  },
+  {
    "path": "townart/doll-anchored/f/spear-magic.png",
    "size": 54999
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-magic.png--fit.png",
+   "size": 54998
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-plain--body-cutout.png",
+   "size": 222020
+  },
+  {
+   "path": "townart/doll-anchored/f/spear-plain--both-cutout.png",
+   "size": 221016
   },
   {
    "path": "townart/doll-anchored/f/spear-plain.png",
    "size": 43191
   },
   {
+   "path": "townart/doll-anchored/f/spear-plain.png--fit.png",
+   "size": 43179
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-book--body-cutout.png",
+   "size": 221874
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-book--both-cutout.png",
+   "size": 220874
+  },
+  {
    "path": "townart/doll-anchored/f/staff-book.png",
    "size": 70892
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-book.png--fit.png",
+   "size": 70891
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-crystal--body-cutout.png",
+   "size": 221879
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-crystal--both-cutout.png",
+   "size": 220877
   },
   {
    "path": "townart/doll-anchored/f/staff-crystal.png",
    "size": 54985
   },
   {
+   "path": "townart/doll-anchored/f/staff-crystal.png--fit.png",
+   "size": 54986
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-dark--body-cutout.png",
+   "size": 221871
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-dark--both-cutout.png",
+   "size": 220872
+  },
+  {
    "path": "townart/doll-anchored/f/staff-dark.png",
    "size": 50947
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-dark.png--fit.png",
+   "size": 50924
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-lantern--body-cutout.png",
+   "size": 221914
+  },
+  {
+   "path": "townart/doll-anchored/f/staff-lantern--both-cutout.png",
+   "size": 220921
   },
   {
    "path": "townart/doll-anchored/f/staff-lantern.png",
    "size": 66239
   },
   {
+   "path": "townart/doll-anchored/f/staff-lantern.png--fit.png",
+   "size": 66237
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-crystal--body-cutout.png",
+   "size": 222082
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-crystal--both-cutout.png",
+   "size": 221088
+  },
+  {
    "path": "townart/doll-anchored/f/wand-crystal.png",
    "size": 24362
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-crystal.png--fit.png",
+   "size": 24372
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-lantern--body-cutout.png",
+   "size": 222054
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-lantern--both-cutout.png",
+   "size": 221060
   },
   {
    "path": "townart/doll-anchored/f/wand-lantern.png",
    "size": 25984
   },
   {
+   "path": "townart/doll-anchored/f/wand-lantern.png--fit.png",
+   "size": 25974
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-rune--body-cutout.png",
+   "size": 222097
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-rune--both-cutout.png",
+   "size": 221100
+  },
+  {
    "path": "townart/doll-anchored/f/wand-rune.png",
    "size": 23941
   },
   {
+   "path": "townart/doll-anchored/f/wand-rune.png--fit.png",
+   "size": 23948
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-wood--body-cutout.png",
+   "size": 222102
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-wood--both-cutout.png",
+   "size": 221113
+  },
+  {
    "path": "townart/doll-anchored/f/wand-wood.png",
    "size": 23660
+  },
+  {
+   "path": "townart/doll-anchored/f/wand-wood.png--fit.png",
+   "size": 23644
   },
   {
    "path": "townart/doll-anchored/m/_both_arm_cutout.png",
@@ -21880,12 +22280,140 @@
    "size": 187655
   },
   {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-brigandine--cutout.png",
+   "size": 191920
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-brigandine.png",
+   "size": 193260
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-fur--cutout.png",
+   "size": 191968
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-fur.png",
+   "size": 193307
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-leather--cutout.png",
+   "size": 191920
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-leather.png",
+   "size": 193260
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-metal--cutout.png",
+   "size": 191933
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-metal.png",
+   "size": 193270
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-plate-gold--cutout.png",
+   "size": 190910
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-plate-gold.png",
+   "size": 192255
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-ranger--cutout.png",
+   "size": 191930
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-boots-ranger.png",
+   "size": 193263
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-shoes-mage--cutout.png",
+   "size": 193051
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-shoes-mage.png",
+   "size": 194392
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-shoes-peasant--cutout.png",
+   "size": 192674
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--golden-imperial--leg-shoes-peasant.png",
+   "size": 194020
+  },
+  {
    "path": "townart/doll-anchored/m/armor--golden-imperial.png",
    "size": 194844
   },
   {
    "path": "townart/doll-anchored/m/armor--leather-heavy--cutout.png",
    "size": 177576
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-brigandine--cutout.png",
+   "size": 178756
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-brigandine.png",
+   "size": 181414
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-fur--cutout.png",
+   "size": 178878
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-fur.png",
+   "size": 181532
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-leather--cutout.png",
+   "size": 178756
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-leather.png",
+   "size": 181414
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-metal--cutout.png",
+   "size": 178818
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-metal.png",
+   "size": 181473
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-plate-gold--cutout.png",
+   "size": 178297
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-plate-gold.png",
+   "size": 180995
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-ranger--cutout.png",
+   "size": 178785
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-boots-ranger.png",
+   "size": 181442
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-shoes-mage--cutout.png",
+   "size": 180275
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-shoes-mage.png",
+   "size": 182918
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant--cutout.png",
+   "size": 179789
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant.png",
+   "size": 182392
   },
   {
    "path": "townart/doll-anchored/m/armor--leather-heavy.png",
@@ -21896,12 +22424,140 @@
    "size": 196166
   },
   {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-brigandine--cutout.png",
+   "size": 196920
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-brigandine.png",
+   "size": 200027
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-fur--cutout.png",
+   "size": 197126
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-fur.png",
+   "size": 200239
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-leather--cutout.png",
+   "size": 196920
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-leather.png",
+   "size": 200027
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-metal--cutout.png",
+   "size": 196963
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-metal.png",
+   "size": 200075
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-plate-gold--cutout.png",
+   "size": 196079
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-plate-gold.png",
+   "size": 199213
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-ranger--cutout.png",
+   "size": 196949
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-boots-ranger.png",
+   "size": 200059
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-shoes-mage--cutout.png",
+   "size": 198723
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-shoes-mage.png",
+   "size": 201714
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-shoes-peasant--cutout.png",
+   "size": 198124
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--scrap-plate--leg-shoes-peasant.png",
+   "size": 201182
+  },
+  {
    "path": "townart/doll-anchored/m/armor--scrap-plate.png",
    "size": 202450
   },
   {
    "path": "townart/doll-anchored/m/armor--test-plate--cutout.png",
    "size": 183659
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-brigandine--cutout.png",
+   "size": 181925
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-brigandine.png",
+   "size": 184296
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-fur--cutout.png",
+   "size": 181961
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-fur.png",
+   "size": 184335
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-leather--cutout.png",
+   "size": 181925
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-leather.png",
+   "size": 184296
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-metal--cutout.png",
+   "size": 181898
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-metal.png",
+   "size": 184268
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-plate-gold--cutout.png",
+   "size": 181219
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-plate-gold.png",
+   "size": 183564
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-ranger--cutout.png",
+   "size": 181874
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-boots-ranger.png",
+   "size": 184244
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-shoes-mage--cutout.png",
+   "size": 183452
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-shoes-mage.png",
+   "size": 185837
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-shoes-peasant--cutout.png",
+   "size": 182906
+  },
+  {
+   "path": "townart/doll-anchored/m/armor--test-plate--leg-shoes-peasant.png",
+   "size": 185301
   },
   {
    "path": "townart/doll-anchored/m/armor--test-plate.png",
@@ -22620,52 +23276,196 @@
    "size": 47187
   },
   {
+   "path": "townart/doll-anchored/m/spear-banner--body-cutout.png",
+   "size": 231808
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-banner--both-cutout.png",
+   "size": 230412
+  },
+  {
    "path": "townart/doll-anchored/m/spear-banner.png",
    "size": 50322
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-banner.png--fit.png",
+   "size": 50324
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-heavy--body-cutout.png",
+   "size": 231800
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-heavy--both-cutout.png",
+   "size": 230410
   },
   {
    "path": "townart/doll-anchored/m/spear-heavy.png",
    "size": 51416
   },
   {
+   "path": "townart/doll-anchored/m/spear-heavy.png--fit.png",
+   "size": 51406
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-magic--body-cutout.png",
+   "size": 231804
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-magic--both-cutout.png",
+   "size": 230405
+  },
+  {
    "path": "townart/doll-anchored/m/spear-magic.png",
    "size": 50798
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-magic.png--fit.png",
+   "size": 50779
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-plain--body-cutout.png",
+   "size": 231816
+  },
+  {
+   "path": "townart/doll-anchored/m/spear-plain--both-cutout.png",
+   "size": 230427
   },
   {
    "path": "townart/doll-anchored/m/spear-plain.png",
    "size": 41996
   },
   {
+   "path": "townart/doll-anchored/m/spear-plain.png--fit.png",
+   "size": 41970
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-book--body-cutout.png",
+   "size": 231789
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-book--both-cutout.png",
+   "size": 230389
+  },
+  {
    "path": "townart/doll-anchored/m/staff-book.png",
    "size": 54045
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-book.png--fit.png",
+   "size": 54028
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-crystal--body-cutout.png",
+   "size": 231787
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-crystal--both-cutout.png",
+   "size": 230393
   },
   {
    "path": "townart/doll-anchored/m/staff-crystal.png",
    "size": 46033
   },
   {
+   "path": "townart/doll-anchored/m/staff-crystal.png--fit.png",
+   "size": 46041
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-dark--body-cutout.png",
+   "size": 231807
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-dark--both-cutout.png",
+   "size": 230406
+  },
+  {
    "path": "townart/doll-anchored/m/staff-dark.png",
    "size": 45139
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-dark.png--fit.png",
+   "size": 45143
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-lantern--body-cutout.png",
+   "size": 231811
+  },
+  {
+   "path": "townart/doll-anchored/m/staff-lantern--both-cutout.png",
+   "size": 230422
   },
   {
    "path": "townart/doll-anchored/m/staff-lantern.png",
    "size": 50340
   },
   {
+   "path": "townart/doll-anchored/m/staff-lantern.png--fit.png",
+   "size": 50343
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-crystal--body-cutout.png",
+   "size": 232514
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-crystal--both-cutout.png",
+   "size": 231154
+  },
+  {
    "path": "townart/doll-anchored/m/wand-crystal.png",
    "size": 33791
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-crystal.png--fit.png",
+   "size": 33793
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-lantern--body-cutout.png",
+   "size": 232474
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-lantern--both-cutout.png",
+   "size": 231112
   },
   {
    "path": "townart/doll-anchored/m/wand-lantern.png",
    "size": 34917
   },
   {
+   "path": "townart/doll-anchored/m/wand-lantern.png--fit.png",
+   "size": 34921
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-rune--body-cutout.png",
+   "size": 232251
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-rune--both-cutout.png",
+   "size": 230903
+  },
+  {
    "path": "townart/doll-anchored/m/wand-rune.png",
    "size": 26630
   },
   {
+   "path": "townart/doll-anchored/m/wand-rune.png--fit.png",
+   "size": 26621
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-wood--body-cutout.png",
+   "size": 232328
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-wood--both-cutout.png",
+   "size": 231003
+  },
+  {
    "path": "townart/doll-anchored/m/wand-wood.png",
    "size": 27606
+  },
+  {
+   "path": "townart/doll-anchored/m/wand-wood.png--fit.png",
+   "size": 27597
   },
   {
    "path": "townart/doll-new/armor--barbarian-harness.png",
