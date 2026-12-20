@@ -489,3 +489,5 @@ PROP1, 2026-12-19: fitted string geometry for 6 bows and 4 crossbows × both mod
 - Проверка: `check:repo` passed (8855), `tsc --noEmit` чист, vitest doll/q151/two-handed/shop-equip 39/39 и q150/q82 23/23; пълният CI validate мина. Push на `f1da52a8`: CI `50547552948` success + Deploy `50547552968` success на един HEAD.
 
 PROP1, 2026-12-20 — IN PROGRESS Codex: reset resumed, 32 melee × both models × inventory/shop post-matte retest, 128 frames visually reviewed. Continue legal combos and remaining gear. See docs/PROP1-STATUS.md.
+
+PROP1, 20.12.2026 11:13 Sofia — claim renewed. Оригинални цветове: 48 live frames, 48 guard tests, tsc clean, local commit pending. CI/Deploy чакат качване. Следва отстраняване на доказан canvas-edge остатък от обувките и индивидуален live retest на оставащото оборудване.

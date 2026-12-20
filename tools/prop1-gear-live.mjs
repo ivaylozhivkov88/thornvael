@@ -12,12 +12,21 @@ const rewards = readdirSync('public/data/content').filter(file => /^uniques.*\.j
   const data = JSON.parse(readFileSync(`public/data/content/${file}`, 'utf8'));
   return Array.isArray(data) ? data.map(item => ({ id: item.id, name: item.name, cls: item.cls ?? item.class })) : [];
 });
-const mode = process.argv.includes('--uniques') ? 'uniques' : 'base';
+const mode = process.argv.includes('--colors') ? 'colors' : process.argv.includes('--uniques') ? 'uniques' : 'base';
 const results = [];
 
 async function capture(stack, file) {
   await stack.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   await stack.page().waitForTimeout(650);
+  const filters = await stack.locator('img').evaluateAll(imgs => imgs.flatMap(img => {
+    const active = [];
+    for (let element = img; element; element = element.parentElement) {
+      const filter = getComputedStyle(element).filter;
+      if (filter !== 'none') active.push({ element: element.className, filter });
+    }
+    return active;
+  }));
+  if (filters.length) throw Error(`Color filter remains in ${file}: ${JSON.stringify(filters)}`);
   await stack.screenshot({ path: `${out}/${file}.png` });
   const sources = await stack.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')));
   if (sources.length < 2) throw Error(`Missing equipped image: ${file}`);
@@ -30,7 +39,7 @@ try {
       const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.goto(`${url}?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=${role},${sex},medium&playtest=1`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${url}?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=${role},${sex},medium&playtest=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
       await page.waitForFunction(() => window.__game?.sim?.hero, undefined, { timeout: 240000 });
       await page.locator('#tv-loading-screen').waitFor({ state: 'hidden', timeout: 240000 });
       for (let i = 0; i < 40; i++) {
@@ -51,10 +60,14 @@ try {
             found.push({ id, name, slot: d.slot });
           }
         };
-        if (mode === 'base') {
+        if (mode !== 'uniques') {
           for (let id = 0; id < 1000; id++) {
             const d = sim.getItemDef(id);
             if (!d) continue;
+            if (mode === 'colors') {
+              if (['Padded Jerkin', 'Swift Boots', 'Ash Shortbow'].includes(d.name)) take(id, d.name);
+              continue;
+            }
             if (role === 'archer' && !(d.cls & 4)) continue;
             if (role === 'necromancer' && !(d.cls & 8)) continue;
             if (role === 'mage' && d.cls === 3) continue;
@@ -84,7 +97,7 @@ try {
           return h.eq[slot] === id;
         }, item);
         if (!equipped) { results.push({ role, sex, ...item, equipFailed: true }); continue; }
-        const tag = `${role}-${sex}-${item.id}`;
+        const tag = `${mode}-${role}-${sex}-${item.id}`;
         await page.locator('#btn-inv').click({ timeout: 5000 });
         const inventory = await capture(page.locator('.doll-stack:visible').first(), `${tag}-inventory`);
         await page.locator('[data-k="close-inv"]').click({ timeout: 5000 });

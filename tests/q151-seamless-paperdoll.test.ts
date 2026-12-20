@@ -426,6 +426,7 @@ describe('Q151 seamless paperdoll guard', () => {
           const wantImgs = keys.length + keys.filter((k) => set.layers[k]?.armFile).length;
           if (imgs.length !== wantImgs) bad.push(`${body} ${def.name}: ${imgs.length} images, expected ${wantImgs}`);
           for (const im of imgs) if (!existsSrc(im.src)) bad.push(`${body} ${def.name}: broken src ${im.src}`);
+          for (const im of made) if (im.style.cssText.includes('filter:')) bad.push(`${body} ${def.name}: approved painting tinted (${im.src})`);
           if (box.children.length < 2) bad.push(`${body} ${def.name}: doll has no base+layers`);
         }
         // 2) full outfits (real item names from the registry)
@@ -456,14 +457,7 @@ describe('Q151 seamless paperdoll guard', () => {
           for (let i = 1; i < orders.length; i++) if (orders[i]! < orders[i - 1]!) bad.push(`${body} ${label}: layer order not sorted (${orders.join(',')})`);
           for (const l of layers) if (!existsSrc(l.src)) bad.push(`${body} ${label}: broken src ${l.src}`);
           const srcs = layers.map((e) => e.src);
-          if (label === 'bow' || label === 'bow+shield') {
-            for (const layer of layers.filter((e) => /--(?:arm|front)\.png$/.test(e.src))) {
-              const expected = set.baseFilter ? `filter:${set.baseFilter};` : '';
-              if (expected ? !layer.style.cssText.includes(expected) : layer.style.cssText.includes('filter:')) {
-                bad.push(`${body} ${label}: painted skin tinted independently of body (${layer.src})`);
-              }
-            }
-          }
+          for (const layer of made) if (layer.style.cssText.includes('filter:')) bad.push(`${body} ${label}: approved painting tinted (${layer.src})`);
           if (bySlot.has(3) && bySlot.has(2)) {
             const armorIdx = srcs.findIndex((s) => s.includes('/doll-anchored/') && (s.includes('/armor--') || s.includes('/robe-')));
             const helmIdx = srcs.findIndex((s) => /\/helm-[^/]+--fit\.png$/.test(s));
