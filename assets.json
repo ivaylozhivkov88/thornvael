@@ -43793,6 +43793,12 @@
    "license": "own",
    "source": "Playwright screenshot of live Thornvael Act 1 m01 seeded duel, warrior vs briar-hound (vite dev 5186 from worktree, 2026-12-20, PROP3)",
    "note": "PROP3: same exchange ~110ms later - recovery into stand/attack with the gold crit number 164! readable"
+  },
+  {
+   "path": "docs/screenshots/prop4-elite-visible.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Act 1 world m01 (vite dev 5185 from worktree, 1280x720, 2026-12-20, PROP4)",
+   "note": "PROP4: Hollow Knight elite (Extra Strong - Magic Resistant) in the wild with its gold nameplate, health bar and cyan affixes visible before combat and without hovering"
   }
  ],
  "townart/portrait-necromancer.png": {

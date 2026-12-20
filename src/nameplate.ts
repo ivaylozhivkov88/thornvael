@@ -247,7 +247,7 @@ export class OverheadNameplateLayer {
   private readonly pool: PlateEntry[] = [];
   private readonly activeUnitIds = new Set<number>();
 
-  constructor(poolSize = 4) {
+  constructor(poolSize = 8) {
     for (let i = 0; i < poolSize; i++) {
       const entry = new PlateEntry();
       this.pool.push(entry);
@@ -303,6 +303,40 @@ export class OverheadNameplateLayer {
             if (targetUnitIds.length >= 2) break; // keep display focused
           }
         }
+      }
+    }
+
+    // 4. Visible elites/champions in the wild: show name, bar and affixes before
+    // the fight starts, without requiring a hover (PROP4). Hover/target/selected
+    // keep priority; nearest-to-hero fills the remaining pool slots.
+    if (targetUnitIds.length < this.pool.length) {
+      const heroId = sim.hero?.id ?? -1;
+      const hx = heroId >= 0 ? sim.x[heroId] : 0;
+      const hy = heroId >= 0 ? sim.y[heroId] : 0;
+      const candidates: Array<{ id: number; d: number }> = [];
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.team[i] === 0 || sim.cb.hp[i] <= 0) continue;
+        if (targetUnitIds.includes(i)) continue;
+        const mods = sim.cb.bossMods[i];
+        const famId = sim.cb.family[i] ?? '';
+        const isElite =
+          (mods?.length ?? 0) > 0 ||
+          (sim.cb.tier[i] ?? 1) >= 5 ||
+          (famId !== '' && (!!getSuperUniqueById(famId) || !!bossSpriteDef(famId)));
+        if (!isElite) continue;
+        const s = sprites[i];
+        if (!s || !s.visible) continue;
+        const sx = s.x * zoom - camX;
+        const sy = s.y * zoom - camY;
+        if (sx < -60 || sx > viewW + 60 || sy < -80 || sy > viewH + 80) continue;
+        const dx = sim.x[i] - hx;
+        const dy = sim.y[i] - hy;
+        candidates.push({ id: i, d: dx * dx + dy * dy });
+      }
+      candidates.sort((a, b) => a.d - b.d);
+      for (const c of candidates) {
+        if (targetUnitIds.length >= this.pool.length) break;
+        targetUnitIds.push(c.id);
       }
     }
 
