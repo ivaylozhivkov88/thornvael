@@ -22,7 +22,7 @@ type Layer = {
 };
 
 /** key -> source sex whose art is reused on the other body. */
-export const CROSS_SEX_MAPPED: ReadonlyArray<readonly ['warrior-m' | 'warrior-f', string, 'm' | 'f']> = [
+const CROSS_SEX_MAPPED: ReadonlyArray<readonly ['warrior-m' | 'warrior-f', string, 'm' | 'f']> = [
   // female art reused on the male body (male has no own art)
   ['warrior-m', 'short_spear', 'f'],
   ['warrior-m', 'curved_dagger', 'f'],
