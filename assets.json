@@ -43811,6 +43811,12 @@
    "license": "own",
    "source": "Playwright screenshot of live Thornvael market town school/trainer (vite dev 5191 from worktree, 1280x720, 2026-12-20, PROP5)",
    "note": "PROP5: school trainer with a confirmation panel before spending gold - Learn Fireball for 400 gold? plus its Damage 18-28 / radius 2 / Mana 14 explanation and Confirm/Cancel buttons"
+  },
+  {
+   "path": "docs/screenshots/prop6-waypoints.png",
+   "license": "own",
+   "source": "Playwright screenshot of live Thornvael Waypoint Network modal in Thornwick town (vite dev 5183 from worktree, 1280x720, 2026-12-20, PROP6)",
+   "note": "PROP6: free Waypoint Network modal listing Thornwick (Town Hub) at (28,22), Thornwick Outskirts (mislabeled Town Hub, initially locked waypoint shown as town), and Blood at the Ford mission; live round-trip town -> mission -> town verified"
   }
  ],
  "townart/portrait-necromancer.png": {
