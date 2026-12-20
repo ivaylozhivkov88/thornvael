@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-20 07:45 Sofia
+
+- **Час/бюджет:** 07:45 Sofia, 20.12.2026 (евтин прозорец до 08:00; лека одитна задача). Pill (07:36): month **51.91%** (4 620 001 485 / 8.9B), ден **69 401 400** (≈**0.78%** от периода; 25.99% от дневния cap 267M), седмица **97.61%**, resetAt 2027-01-04. Worktree `C:\Users\SD\AppData\Local\Temp\opencode\wire5-wt` от origin/main @ `5304c747`; клон `feat/wire5-gear-audit`.
+- **Задача: WIRE5 — Gear икони (НЕ се връзват): потвърди инвентара.** Потвърдени числа на `origin/main`: **58** свързани non-gear икони (8 отвари/еликсира + 10 тома + 40 свитъка = всичките 50 spell item-а) от листове 1–4; **22** gear клетки от листове 4–5, нарязани само в temp и НЕвързани; **99** икони в листове 6–12, негенерирани (чакат арт от Ивайло; PDF 12 листа/179 клетки − 80 доставени = 99).
+- **Проверки:** commit `34a7dc33` пипа точно 58 `public/itemicons/*.png` (0 gear slug-а); всичките 58 са в `src/own-item-icons.json` (262→320), не са в `src/data/bad-itemicons.json` (330→272), с 58 Gemini sheet записа в `assets.json` (sheet 1:16, 2:16, 3:16, 4:10), резолвват се през `iconForItemDef` и wiki. 22-те gear клетки: 0 в `item-icon-aliases.json` (ключове/стойности), 0 нови own слъга (само 5-те pre-existing CB7 doll-cut пръчки с CB7 provenance), 16 в BAD, 21 стари tracked legacy PNG непокътнати (SHA-256 различни от temp cut), `astral-sovereigns-spire` без собствен PNG → одобрен `tvitem-astral-sovereigns-spire.png`; всички 22 gear предмета резолвват към не-Gemini арт (gear икона = кукла/одобрен арт). Temp staging: `C:\Users\SD\AppData\Local\Temp\opencode\icons-cut5\` = 80 PNG (58+22) + `meta.json`; не са местени в repo. `D:\downloads`: max `Gemini_Generated_Image (41)`, 0 файла за листове 6–12; в `assets.json` 0 sheet 6–12 записа. Реален дефект в mapping/provenance не е намерен; поправки по mapping не са нужни.
+- **Guard тест:** разширен `tests/icons-gemini-sheets-1-5.test.ts` с 5-ти тест `WIRE5` (22-те gear клетки не са в alias таблицата; own само 5-те CB7 пръчки с CB7 provenance; всички 22 gear предмета → не-Gemini арт; Gemini sheet записите в `assets.json` са точно 58-те wired non-gear от листове 1–5, нула gear/листове 6–12). Targeted: 5 файла / **33 passed** (`icons-gemini-sheets-1-5`, `generated-item-icons`, `q98-item-icons-wiring`, `q150-item-icons-shop-doll`, `cb7-icon-doll-wiring`); `tsc --noEmit` 0; `node tools/check-repo.mjs` passed.
+- **Файлове/Commit:** `e82e57f2` (`tests/icons-gemini-sheets-1-5.test.ts`, `docs/WIRE5-GEAR-ICONS-AUDIT.md`) + docs commit (този запис + `docs/AGENT-QUEUE.md` WIRE5 DONE). Без промяна по арт/`public/**`/mapping за gear; `npm run manifest` не е нужен.
+- **CI/Deploy:** чака се зелен чифт на финалния docs HEAD (run ID-тата са в отчета на агента).
+- **Остава (честно):** 99 икони от листове 6–12 чакат арт от Ивайло (агентите не генерират); 22-те gear клетки остават само в temp и не се връзват (решение: gear икона = кукла).
+
 ## 2026-12-20 06:45 Sofia
 
 - **Час/бюджет:** 06:45 Sofia, 20.12.2026 (евтин прозорец до 08:00). Pill (06:45): month **51.85%** (4 614 650 810 / 8.9B), ден **64 050 725** (≈**0.72%** от периода; 23.99% от дневния cap 267M), седмица **97.35%**, resetAt 2027-01-04. Worktree `C:\Users\SD\AppData\Local\Temp\opencode\wire4-wt` от origin/main @ `504333e6`; claim `f9614d86`.
