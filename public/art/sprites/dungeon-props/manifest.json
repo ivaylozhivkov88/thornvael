@@ -1,0 +1,266 @@
+{
+  "source": "Gemini_Generated_Image_1fb91d26d859cb81.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x4",
+  "items": [
+    {
+      "name": "altar",
+      "cell_index": 0,
+      "bbox": [
+        67,
+        84,
+        446,
+        459
+      ],
+      "trimmed_size": [
+        379,
+        375
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f6afb9c3574a2785419a3a458ec7411083974eaba79b4fd4ac00a1c9ccb77122"
+    },
+    {
+      "name": "sarcophagus",
+      "cell_index": 1,
+      "bbox": [
+        52,
+        121,
+        462,
+        451
+      ],
+      "trimmed_size": [
+        410,
+        330
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f67945937b1d52f02c0d27c11cdc90502fbcd1668c1a968c8326379fe520d567"
+    },
+    {
+      "name": "cage",
+      "cell_index": 2,
+      "bbox": [
+        146,
+        0,
+        379,
+        466
+      ],
+      "trimmed_size": [
+        233,
+        466
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "1e78e51028a49359cf0ba757a8008cce08d8fde709bab62e9359cfc0da2a3a36"
+    },
+    {
+      "name": "wall-torch",
+      "cell_index": 3,
+      "bbox": [
+        194,
+        75,
+        344,
+        461
+      ],
+      "trimmed_size": [
+        150,
+        386
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "c4bb14182de5d919d8b04996716d9ac7d74d8707a1125a3d76701f6d72aea084"
+    },
+    {
+      "name": "bookshelf",
+      "cell_index": 4,
+      "bbox": [
+        114,
+        46,
+        398,
+        484
+      ],
+      "trimmed_size": [
+        284,
+        438
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "81c3caf1c9c708df387153d8bf4a7a175f4a9b2dbb618cad42bae8410145c6f5"
+    },
+    {
+      "name": "war-table",
+      "cell_index": 5,
+      "bbox": [
+        36,
+        138,
+        478,
+        456
+      ],
+      "trimmed_size": [
+        442,
+        318
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "ff56414a4ca9bb856e606c7d91eaea25d0b8646c2800fc232037999138c60cc2"
+    },
+    {
+      "name": "throne",
+      "cell_index": 6,
+      "bbox": [
+        114,
+        31,
+        395,
+        485
+      ],
+      "trimmed_size": [
+        281,
+        454
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "17d6e62a11c917819f734265b19442f99e32e0261ac58fcd8b6cec9899e9852c"
+    },
+    {
+      "name": "portal",
+      "cell_index": 7,
+      "bbox": [
+        56,
+        53,
+        444,
+        476
+      ],
+      "trimmed_size": [
+        388,
+        423
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "5f2b5705e2e6ce14db875a4f75c2ba16929d19fa244c7aea96fb7904531c0d14"
+    },
+    {
+      "name": "crystals",
+      "cell_index": 8,
+      "bbox": [
+        106,
+        82,
+        407,
+        446
+      ],
+      "trimmed_size": [
+        301,
+        364
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "795e6d25c8955aeded4fea2e23c4f37fca0f4b018deee38f5cd6e9ea73753f4e"
+    },
+    {
+      "name": "bones",
+      "cell_index": 9,
+      "bbox": [
+        43,
+        143,
+        469,
+        437
+      ],
+      "trimmed_size": [
+        426,
+        294
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a68ce6c16c7ce4cfd75b5294f1265d0e99c3cc2e7f75e8402f467cbeffbfcd2e"
+    },
+    {
+      "name": "treasure-chest",
+      "cell_index": 10,
+      "bbox": [
+        73,
+        74,
+        430,
+        456
+      ],
+      "trimmed_size": [
+        357,
+        382
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "529cd0d93dd4dfd9d1a1e47c82855807907129c015671f6b0b32ffad581555d1"
+    },
+    {
+      "name": "spike-trap",
+      "cell_index": 11,
+      "bbox": [
+        40,
+        135,
+        471,
+        426
+      ],
+      "trimmed_size": [
+        431,
+        291
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "6e34709f01bb9cb780a39d8922a4e4f15d82fb9fe02cbe108b85ed80d0a05a4b"
+    },
+    {
+      "name": "alchemy-table",
+      "cell_index": 12,
+      "bbox": [
+        47,
+        107,
+        466,
+        472
+      ],
+      "trimmed_size": [
+        419,
+        365
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "2c6a3c67d4f6bfacd0d26e0c5b455d556415810b5834738d09474c7a14326d63"
+    },
+    {
+      "name": "armor-stand",
+      "cell_index": 13,
+      "bbox": [
+        78,
+        49,
+        440,
+        473
+      ],
+      "trimmed_size": [
+        362,
+        424
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "3278f695c91e93902ccd292be652137d08f4f3a78611dc815df8422874d098dd"
+    },
+    {
+      "name": "chains",
+      "cell_index": 14,
+      "bbox": [
+        127,
+        44,
+        394,
+        450
+      ],
+      "trimmed_size": [
+        267,
+        406
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "abe6e07c372371f88fc53942027c467eb74a67d0fa3f8e8b65f53a943539879d"
+    },
+    {
+      "name": "statue",
+      "cell_index": 15,
+      "bbox": [
+        154,
+        41,
+        358,
+        473
+      ],
+      "trimmed_size": [
+        204,
+        432
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "cda2e77620fd1245b2435457aefa66c792d476d2e2980ee2f77ec443f0222eb4"
+    }
+  ]
+}
