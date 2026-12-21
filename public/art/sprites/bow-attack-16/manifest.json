@@ -1,0 +1,486 @@
+{
+  "male": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "male-bow-attack-s.png",
+      "bbox_in_cell": [
+        172,
+        20,
+        349,
+        500
+      ],
+      "trimmed_size": [
+        177,
+        480
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "male-bow-attack-sse.png",
+      "bbox_in_cell": [
+        162,
+        20,
+        374,
+        499
+      ],
+      "trimmed_size": [
+        212,
+        479
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "male-bow-attack-se.png",
+      "bbox_in_cell": [
+        154,
+        21,
+        405,
+        500
+      ],
+      "trimmed_size": [
+        251,
+        479
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "male-bow-attack-ese.png",
+      "bbox_in_cell": [
+        148,
+        21,
+        428,
+        500
+      ],
+      "trimmed_size": [
+        280,
+        479
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "male-bow-attack-e.png",
+      "bbox_in_cell": [
+        152,
+        21,
+        435,
+        501
+      ],
+      "trimmed_size": [
+        283,
+        480
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "male-bow-attack-ene.png",
+      "bbox_in_cell": [
+        154,
+        19,
+        427,
+        501
+      ],
+      "trimmed_size": [
+        273,
+        482
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "male-bow-attack-ne.png",
+      "bbox_in_cell": [
+        170,
+        19,
+        402,
+        498
+      ],
+      "trimmed_size": [
+        232,
+        479
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "male-bow-attack-nne.png",
+      "bbox_in_cell": [
+        167,
+        19,
+        361,
+        498
+      ],
+      "trimmed_size": [
+        194,
+        479
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "male-bow-attack-n.png",
+      "bbox_in_cell": [
+        164,
+        19,
+        352,
+        499
+      ],
+      "trimmed_size": [
+        188,
+        480
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "male-bow-attack-nnw.png",
+      "bbox_in_cell": [
+        136,
+        19,
+        359,
+        500
+      ],
+      "trimmed_size": [
+        223,
+        481
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "male-bow-attack-nw.png",
+      "bbox_in_cell": [
+        102,
+        19,
+        349,
+        500
+      ],
+      "trimmed_size": [
+        247,
+        481
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "male-bow-attack-wnw.png",
+      "bbox_in_cell": [
+        84,
+        19,
+        345,
+        499
+      ],
+      "trimmed_size": [
+        261,
+        480
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "male-bow-attack-w.png",
+      "bbox_in_cell": [
+        78,
+        20,
+        346,
+        499
+      ],
+      "trimmed_size": [
+        268,
+        479
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "male-bow-attack-wsw.png",
+      "bbox_in_cell": [
+        78,
+        22,
+        359,
+        501
+      ],
+      "trimmed_size": [
+        281,
+        479
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "male-bow-attack-sw.png",
+      "bbox_in_cell": [
+        93,
+        22,
+        363,
+        501
+      ],
+      "trimmed_size": [
+        270,
+        479
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "male-bow-attack-ssw.png",
+      "bbox_in_cell": [
+        137,
+        21,
+        338,
+        500
+      ],
+      "trimmed_size": [
+        201,
+        479
+      ]
+    }
+  ],
+  "female": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "female-bow-attack-s.png",
+      "bbox_in_cell": [
+        173,
+        20,
+        349,
+        500
+      ],
+      "trimmed_size": [
+        176,
+        480
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "female-bow-attack-sse.png",
+      "bbox_in_cell": [
+        163,
+        21,
+        374,
+        500
+      ],
+      "trimmed_size": [
+        211,
+        479
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "female-bow-attack-se.png",
+      "bbox_in_cell": [
+        154,
+        21,
+        404,
+        499
+      ],
+      "trimmed_size": [
+        250,
+        478
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "female-bow-attack-ese.png",
+      "bbox_in_cell": [
+        149,
+        21,
+        428,
+        500
+      ],
+      "trimmed_size": [
+        279,
+        479
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "female-bow-attack-e.png",
+      "bbox_in_cell": [
+        152,
+        21,
+        434,
+        501
+      ],
+      "trimmed_size": [
+        282,
+        480
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "female-bow-attack-ene.png",
+      "bbox_in_cell": [
+        154,
+        19,
+        427,
+        500
+      ],
+      "trimmed_size": [
+        273,
+        481
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "female-bow-attack-ne.png",
+      "bbox_in_cell": [
+        170,
+        19,
+        402,
+        498
+      ],
+      "trimmed_size": [
+        232,
+        479
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "female-bow-attack-nne.png",
+      "bbox_in_cell": [
+        168,
+        20,
+        361,
+        498
+      ],
+      "trimmed_size": [
+        193,
+        478
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "female-bow-attack-n.png",
+      "bbox_in_cell": [
+        164,
+        19,
+        352,
+        499
+      ],
+      "trimmed_size": [
+        188,
+        480
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "female-bow-attack-nnw.png",
+      "bbox_in_cell": [
+        137,
+        19,
+        358,
+        500
+      ],
+      "trimmed_size": [
+        221,
+        481
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "female-bow-attack-nw.png",
+      "bbox_in_cell": [
+        102,
+        19,
+        348,
+        499
+      ],
+      "trimmed_size": [
+        246,
+        480
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "female-bow-attack-wnw.png",
+      "bbox_in_cell": [
+        84,
+        18,
+        345,
+        499
+      ],
+      "trimmed_size": [
+        261,
+        481
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "female-bow-attack-w.png",
+      "bbox_in_cell": [
+        78,
+        20,
+        345,
+        499
+      ],
+      "trimmed_size": [
+        267,
+        479
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "female-bow-attack-wsw.png",
+      "bbox_in_cell": [
+        79,
+        22,
+        359,
+        501
+      ],
+      "trimmed_size": [
+        280,
+        479
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "female-bow-attack-sw.png",
+      "bbox_in_cell": [
+        92,
+        22,
+        363,
+        501
+      ],
+      "trimmed_size": [
+        271,
+        479
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "female-bow-attack-ssw.png",
+      "bbox_in_cell": [
+        138,
+        21,
+        337,
+        501
+      ],
+      "trimmed_size": [
+        199,
+        480
+      ]
+    }
+  ]
+}
