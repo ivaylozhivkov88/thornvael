@@ -1,0 +1,967 @@
+{
+  "count": 48,
+  "cell_px": 400,
+  "background": "magenta #FF00FF chroma-keyed to transparent",
+  "icons": [
+    {
+      "name": "short-sword",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        0,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        24,
+        32,
+        361,
+        382
+      ],
+      "png_bytes": 93948,
+      "sha256": "de63dda58207252f7e51c3189a312e1c4d78e63055379c792e248bd9b69d170a"
+    },
+    {
+      "name": "long-sword",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        1,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        20,
+        21,
+        374,
+        389
+      ],
+      "png_bytes": 88476,
+      "sha256": "75185fa65ec628f66c0f570dac6e9af57cf0c01c97bc1e0db7d0d472547b209f"
+    },
+    {
+      "name": "battle-axe",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        2,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        22,
+        26,
+        374,
+        379
+      ],
+      "png_bytes": 111952,
+      "sha256": "4d8a0f654dbc07c30cbd95ce67dd00eba9fab5e013ade8da57c771c3c1f11461"
+    },
+    {
+      "name": "war-hammer",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        3,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        20,
+        25,
+        376,
+        379
+      ],
+      "png_bytes": 116262,
+      "sha256": "3a48d2d7047c9eb18a84404858806b9d13b9b4e40e0a1f9116404d51a88a3800"
+    },
+    {
+      "name": "dagger",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        0,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        30,
+        28,
+        362,
+        374
+      ],
+      "png_bytes": 92873,
+      "sha256": "2c45745b512814a8b660ef14517cc169ab01ffce41d873ea22ed049310b9c802"
+    },
+    {
+      "name": "longbow",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        1,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        26,
+        17,
+        372,
+        386
+      ],
+      "png_bytes": 73258,
+      "sha256": "25eeb607834ff47d26a0f3da4f05d8de667e8516d2f18e962470f2cc92e19256"
+    },
+    {
+      "name": "crossbow",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        2,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        26,
+        32,
+        374,
+        384
+      ],
+      "png_bytes": 133334,
+      "sha256": "e6d5ab054922b580517e1f056aeed9c6ab939c7169ba7337a7fe9f63fc590f7e"
+    },
+    {
+      "name": "staff",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        3,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        26,
+        21,
+        371,
+        384
+      ],
+      "png_bytes": 101044,
+      "sha256": "b0df8255fe23b220e5aa100317b48e4ae6f1d36a337c8a4e9d5ecaea6d86ba6c"
+    },
+    {
+      "name": "wand",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        0,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        39,
+        31,
+        360,
+        368
+      ],
+      "png_bytes": 69800,
+      "sha256": "6ab2154938a86e706a63e7016bb187a0c98287cdd6f5731d6dbc9d1337963c9b"
+    },
+    {
+      "name": "spear",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        1,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        23,
+        18,
+        374,
+        379
+      ],
+      "png_bytes": 65109,
+      "sha256": "95543b928f2b585fed908600951258bce5ebeba455ee65524b281613cd17f423"
+    },
+    {
+      "name": "mace",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        2,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        33,
+        31,
+        375,
+        377
+      ],
+      "png_bytes": 98443,
+      "sha256": "a1ecdf91a6464a87582c4838aec0ad97db816598aadffb551b589fb4e015da78"
+    },
+    {
+      "name": "flail",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        3,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        20,
+        30,
+        359,
+        374
+      ],
+      "png_bytes": 127887,
+      "sha256": "ff539e3f82feb36d0e7be1f1b13ba4161bc89f803af0cfc81b581adc8d284731"
+    },
+    {
+      "name": "two-handed-sword",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        0,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        18,
+        15,
+        378,
+        382
+      ],
+      "png_bytes": 109258,
+      "sha256": "8c867b969cd52f6b96687d5a65fe1ecd13956f6a52aacdaedffb5684a99e86b9"
+    },
+    {
+      "name": "rapier",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        1,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        19,
+        16,
+        377,
+        378
+      ],
+      "png_bytes": 67067,
+      "sha256": "135e429213439691981aa971868a312c11c5edb1e0aaa62cbbcdbca94624f9a3"
+    },
+    {
+      "name": "halberd",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        2,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        20,
+        12,
+        380,
+        379
+      ],
+      "png_bytes": 93426,
+      "sha256": "81bfe51e43c792cb4a7afe7eee2c584412cb97808dbbc0b1449d4d8ca8820ad8"
+    },
+    {
+      "name": "scythe",
+      "sheet": "icons-sheet1-weapons.webp",
+      "cell": [
+        3,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        36,
+        16,
+        364,
+        381
+      ],
+      "png_bytes": 101435,
+      "sha256": "37cac3b993edca2c030ac2f19f6b0b2fc2825c2b6e79213103bd0306b89cd1a8"
+    },
+    {
+      "name": "leather-armor",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        0,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        82,
+        34,
+        328,
+        376
+      ],
+      "png_bytes": 165689,
+      "sha256": "202fd3d17ae0828963c1f6a31302cdced54686baa9d2aebf4bf78aec7e37e3a8"
+    },
+    {
+      "name": "chainmail",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        1,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        42,
+        47,
+        359,
+        375
+      ],
+      "png_bytes": 213276,
+      "sha256": "822d3362e3c3e84deee67cc7aed7a0704f2f2785da543bb1c3273e5a2e3c6900"
+    },
+    {
+      "name": "plate-armor",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        2,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        49,
+        32,
+        357,
+        382
+      ],
+      "png_bytes": 199978,
+      "sha256": "89a2cfcb410e6751e81bffaa9deffcb200fae6595e1c250ab7fe34232635f08a"
+    },
+    {
+      "name": "robe",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        3,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        61,
+        33,
+        339,
+        397
+      ],
+      "png_bytes": 156084,
+      "sha256": "55777de9e99b1fc61cc259705f757ca31ec74c8e4fd4284142e942a9cccc312d"
+    },
+    {
+      "name": "cloak",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        0,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        42,
+        33,
+        354,
+        385
+      ],
+      "png_bytes": 136068,
+      "sha256": "3f031e02851b68724e2bb4a20a1e755d03aa7d027f50daf9b8ecafbb1681f349"
+    },
+    {
+      "name": "helmet",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        1,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        91,
+        43,
+        315,
+        371
+      ],
+      "png_bytes": 138125,
+      "sha256": "67ad7918cfa8b3303cc437479cd8b40a27ac51fd28776a5ea38b0d8490cffe51"
+    },
+    {
+      "name": "hood",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        2,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        77,
+        46,
+        345,
+        383
+      ],
+      "png_bytes": 98698,
+      "sha256": "f3176f045cde81a72020abcf0d6819d939c7ada4f70f74b9edc38b59977ae6b6"
+    },
+    {
+      "name": "crown",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        3,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        47,
+        78,
+        350,
+        337
+      ],
+      "png_bytes": 131729,
+      "sha256": "ae61bd709b4f7c748403a7d28a690e865da74027776f933e2b2bfde0a2e192e5"
+    },
+    {
+      "name": "shield",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        0,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        81,
+        43,
+        316,
+        372
+      ],
+      "png_bytes": 141867,
+      "sha256": "179b23239b08d2d45732a62340f389771888225ecb2a31a384de93cd398204f9"
+    },
+    {
+      "name": "tower-shield",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        1,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        100,
+        29,
+        296,
+        384
+      ],
+      "png_bytes": 119522,
+      "sha256": "e0adf39e70298e84ac1ab21564e14ecad7ae864e50c2a014542dcc3d8111ebf7"
+    },
+    {
+      "name": "boots",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        2,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        37,
+        50,
+        335,
+        362
+      ],
+      "png_bytes": 134623,
+      "sha256": "63d0124de8b4c0f9749b72633d2f3984a97d4f8869fe07fdcffe494efea4c21e"
+    },
+    {
+      "name": "gloves",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        3,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        36,
+        64,
+        356,
+        358
+      ],
+      "png_bytes": 161830,
+      "sha256": "a445f42fc5788da0613d861ef7ea618f49334344b73e078be907c7c93c23aff7"
+    },
+    {
+      "name": "belt",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        0,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        44,
+        96,
+        347,
+        323
+      ],
+      "png_bytes": 114979,
+      "sha256": "8e54b87af16ffafc67835bbdb0f27d88bc2aeb7ab4220ff25fd119cff9626797"
+    },
+    {
+      "name": "amulet",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        1,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        112,
+        30,
+        287,
+        363
+      ],
+      "png_bytes": 63674,
+      "sha256": "b24c364ffe7253783185dba7c1c2a11e8c734f261ee1e4c741d1d4c2341d91e1"
+    },
+    {
+      "name": "ring",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        2,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        92,
+        80,
+        301,
+        318
+      ],
+      "png_bytes": 105601,
+      "sha256": "4ab6dd0695c1c561b26484f6c054776f44d46e0e4b3292d6f06d2649eeeebe71"
+    },
+    {
+      "name": "earring",
+      "sheet": "icons-sheet2-armor.webp",
+      "cell": [
+        3,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        158,
+        36,
+        230,
+        360
+      ],
+      "png_bytes": 44918,
+      "sha256": "e7abb2dd067fbf6428479c192ff40e507d91dbbfc7727705a571d2d4a5659bac"
+    },
+    {
+      "name": "health-potion",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        0,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        88,
+        46,
+        308,
+        374
+      ],
+      "png_bytes": 150527,
+      "sha256": "87a6a68c5a27910986165876ac2d1f7a403dd3f4dacd34e9874745a7369a4052"
+    },
+    {
+      "name": "mana-potion",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        1,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        84,
+        46,
+        294,
+        372
+      ],
+      "png_bytes": 152626,
+      "sha256": "950562636f597508570cd0541c25fb513ade1ea49ef9e538484f974ef9e4043d"
+    },
+    {
+      "name": "antidote",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        2,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        82,
+        49,
+        305,
+        371
+      ],
+      "png_bytes": 147617,
+      "sha256": "816717a5f728a6d3b675099374118be51244ee18e18e67dbfc4774780d298cec"
+    },
+    {
+      "name": "scroll",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        3,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        38,
+        57,
+        354,
+        363
+      ],
+      "png_bytes": 131760,
+      "sha256": "fdd0151c2fa5666a5398180d4463d69145d63848c42e8e0071b1ce93f14a5815"
+    },
+    {
+      "name": "tome",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        0,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        44,
+        58,
+        351,
+        356
+      ],
+      "png_bytes": 195197,
+      "sha256": "5eb88b69c8ac1faf3877c1974431c9b4eb90691d8c79ba6460d3b2cfdc6edd92"
+    },
+    {
+      "name": "gem-red",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        1,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        71,
+        68,
+        328,
+        333
+      ],
+      "png_bytes": 121239,
+      "sha256": "ea4084e9c9b2688e692aa1c34a6b9dad36b61d2bde5d16a6f64e3113f8d5aa5d"
+    },
+    {
+      "name": "gem-blue",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        2,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        72,
+        68,
+        328,
+        333
+      ],
+      "png_bytes": 121738,
+      "sha256": "24c1f88327fde1f093936f98e1e105782638d57a67820e5347a0cced1c13d308"
+    },
+    {
+      "name": "gem-green",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        3,
+        1
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        71,
+        68,
+        327,
+        400
+      ],
+      "png_bytes": 119389,
+      "sha256": "f5268f71455697a3b8b4da93a7161413656f85775bd1370b41d53c47a77984da"
+    },
+    {
+      "name": "gold-coins",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        0,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        51,
+        83,
+        359,
+        322
+      ],
+      "png_bytes": 156372,
+      "sha256": "baa32494021bfdcb2d02df589a66095132c5d979e62ce89536e85a015883e86e"
+    },
+    {
+      "name": "key",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        1,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        65,
+        50,
+        348,
+        351
+      ],
+      "png_bytes": 109091,
+      "sha256": "955d7df3b9ef34d05caf546fcb10aa2934759a235069f2d393c9372f5be94e93"
+    },
+    {
+      "name": "lockpick",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        2,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        68,
+        46,
+        339,
+        371
+      ],
+      "png_bytes": 73596,
+      "sha256": "d1e65c20fa31a1f65eae028bca7433a74c1ee630de8475fded4478222a4b8b3b"
+    },
+    {
+      "name": "torch",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        3,
+        2
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        62,
+        0,
+        307,
+        383
+      ],
+      "png_bytes": 121527,
+      "sha256": "8bec3fcbf03db111ed8f2478a30f6aba02f784c781cf86bc84c681db2aee84ad"
+    },
+    {
+      "name": "rope",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        0,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        53,
+        58,
+        346,
+        355
+      ],
+      "png_bytes": 162986,
+      "sha256": "fa4e4d96ac606d1408cfff83ce34ee7b6d4eaa6b92ba6970fb2b2443559fa3e4"
+    },
+    {
+      "name": "bread",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        1,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        42,
+        78,
+        347,
+        317
+      ],
+      "png_bytes": 173940,
+      "sha256": "799e31bc2ca2a33c960e3584b794ad35fd460a835fa287e33486866e0f46331c"
+    },
+    {
+      "name": "meat",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        2,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        22,
+        62,
+        348,
+        340
+      ],
+      "png_bytes": 167662,
+      "sha256": "d8690e70ad270134b27338a7b212470c036d36620ddb12d49b0f8372e68121bc"
+    },
+    {
+      "name": "elixir",
+      "sheet": "icons-sheet3-consumables.webp",
+      "cell": [
+        3,
+        3
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "content_bbox": [
+        74,
+        19,
+        308,
+        359
+      ],
+      "png_bytes": 177441,
+      "sha256": "17e1ed4aa00036e62d5069c0a36260ee0921abf1e0b7c25d214e2a3c4f20a980"
+    }
+  ]
+}
