@@ -1,0 +1,41 @@
+{
+  "count": 6,
+  "tracks": [
+    {
+      "file": "menu-theme.mp3",
+      "duration_s": 75.0,
+      "bytes": 1801866,
+      "sha256": "9a37e1ddf7d08caddaee2294b1df840cda653c9ae376f76ecf4ccd507d00b646"
+    },
+    {
+      "file": "town-thornwick.mp3",
+      "duration_s": 72.0,
+      "bytes": 1729768,
+      "sha256": "d1124284c2967cf8db3484019279db8b8f507e893fd52cc87c57b0de66c84ebc"
+    },
+    {
+      "file": "town-ravenwatch.mp3",
+      "duration_s": 78.0,
+      "bytes": 1873337,
+      "sha256": "fb06f5d783e9590138254c4c3126c60909801e9fc279327e7a5f2e117c68aaa8"
+    },
+    {
+      "file": "combat-act1.mp3",
+      "duration_s": 72.0,
+      "bytes": 1729768,
+      "sha256": "3017d450a45d82cb10a9aa96aef55fc28125a5d76380b49229434d8aed70b059"
+    },
+    {
+      "file": "dungeon-ambient.mp3",
+      "duration_s": 80.0,
+      "bytes": 1921611,
+      "sha256": "21c703f1525e78311925f15bda45e58d74d32d042152fc14440e6cb717132d03"
+    },
+    {
+      "file": "victory-sting.mp3",
+      "duration_s": 5.0,
+      "bytes": 121670,
+      "sha256": "2e065a58eeec2341b220930681ccb530c828faa0be097aa64620945cae667d27"
+    }
+  ]
+}
