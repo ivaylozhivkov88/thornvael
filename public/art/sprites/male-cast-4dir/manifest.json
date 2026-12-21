@@ -1,0 +1,238 @@
+{
+  "source": "Gemini_Generated_Image_28aa13ce2b4ffefd.jpeg",
+  "cell": 512,
+  "sheet": "male-cast-4dir",
+  "rows_order": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "frames": "gather -> channel peak (hands high) -> release forward -> recover",
+  "rows": {
+    "south": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            167,
+            68,
+            346,
+            500
+          ],
+          "trimmed_size": [
+            179,
+            432
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            123,
+            21,
+            388,
+            500
+          ],
+          "trimmed_size": [
+            265,
+            479
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            136,
+            77,
+            375,
+            502
+          ],
+          "trimmed_size": [
+            239,
+            425
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            167,
+            66,
+            345,
+            500
+          ],
+          "trimmed_size": [
+            178,
+            434
+          ]
+        }
+      ]
+    },
+    "east": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            163,
+            72,
+            348,
+            502
+          ],
+          "trimmed_size": [
+            185,
+            430
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            132,
+            20,
+            380,
+            502
+          ],
+          "trimmed_size": [
+            248,
+            482
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            118,
+            77,
+            417,
+            498
+          ],
+          "trimmed_size": [
+            299,
+            421
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            164,
+            66,
+            350,
+            501
+          ],
+          "trimmed_size": [
+            186,
+            435
+          ]
+        }
+      ]
+    },
+    "north": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            167,
+            72,
+            345,
+            498
+          ],
+          "trimmed_size": [
+            178,
+            426
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            122,
+            26,
+            389,
+            500
+          ],
+          "trimmed_size": [
+            267,
+            474
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            145,
+            79,
+            386,
+            496
+          ],
+          "trimmed_size": [
+            241,
+            417
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            169,
+            69,
+            342,
+            498
+          ],
+          "trimmed_size": [
+            173,
+            429
+          ]
+        }
+      ]
+    },
+    "west": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            165,
+            71,
+            349,
+            502
+          ],
+          "trimmed_size": [
+            184,
+            431
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            131,
+            18,
+            379,
+            501
+          ],
+          "trimmed_size": [
+            248,
+            483
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            94,
+            77,
+            395,
+            497
+          ],
+          "trimmed_size": [
+            301,
+            420
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            163,
+            65,
+            348,
+            500
+          ],
+          "trimmed_size": [
+            185,
+            435
+          ]
+        }
+      ]
+    }
+  }
+}
