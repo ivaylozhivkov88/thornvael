@@ -1,0 +1,598 @@
+{
+  "set": "staff-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "gather",
+    "raise",
+    "cast",
+    "followthrough"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "gather",
+        "file": "female-staff-attack-s-1.png",
+        "trimmed_file": "female-staff-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          54,
+          108,
+          377,
+          496
+        ],
+        "trimmed_size": [
+          323,
+          388
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-staff-attack-s-2.png",
+        "trimmed_file": "female-staff-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          29,
+          9,
+          380,
+          498
+        ],
+        "trimmed_size": [
+          351,
+          489
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "cast",
+        "file": "female-staff-attack-s-3.png",
+        "trimmed_file": "female-staff-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          121,
+          100,
+          373,
+          497
+        ],
+        "trimmed_size": [
+          252,
+          397
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-staff-attack-s-4.png",
+        "trimmed_file": "female-staff-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          174,
+          105,
+          448,
+          496
+        ],
+        "trimmed_size": [
+          274,
+          391
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "gather",
+        "file": "female-staff-attack-e-1.png",
+        "trimmed_file": "female-staff-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          74,
+          106,
+          432,
+          492
+        ],
+        "trimmed_size": [
+          358,
+          386
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-staff-attack-e-2.png",
+        "trimmed_file": "female-staff-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          37,
+          10,
+          369,
+          490
+        ],
+        "trimmed_size": [
+          332,
+          480
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "cast",
+        "file": "female-staff-attack-e-3.png",
+        "trimmed_file": "female-staff-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          54,
+          114,
+          504,
+          490
+        ],
+        "trimmed_size": [
+          450,
+          376
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-staff-attack-e-4.png",
+        "trimmed_file": "female-staff-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          103,
+          469,
+          486
+        ],
+        "trimmed_size": [
+          337,
+          383
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "gather",
+        "file": "female-staff-attack-n-1.png",
+        "trimmed_file": "female-staff-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          106,
+          463,
+          492
+        ],
+        "trimmed_size": [
+          337,
+          386
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-staff-attack-n-2.png",
+        "trimmed_file": "female-staff-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          13,
+          484,
+          496
+        ],
+        "trimmed_size": [
+          354,
+          483
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "cast",
+        "file": "female-staff-attack-n-3.png",
+        "trimmed_file": "female-staff-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          72,
+          112,
+          473,
+          484
+        ],
+        "trimmed_size": [
+          401,
+          372
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-staff-attack-n-4.png",
+        "trimmed_file": "female-staff-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          99,
+          457,
+          494
+        ],
+        "trimmed_size": [
+          327,
+          395
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "gather",
+        "file": "female-staff-attack-w-1.png",
+        "trimmed_file": "female-staff-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          81,
+          106,
+          439,
+          492
+        ],
+        "trimmed_size": [
+          358,
+          386
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-staff-attack-w-2.png",
+        "trimmed_file": "female-staff-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          46,
+          12,
+          394,
+          490
+        ],
+        "trimmed_size": [
+          348,
+          478
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "cast",
+        "file": "female-staff-attack-w-3.png",
+        "trimmed_file": "female-staff-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          9,
+          114,
+          456,
+          488
+        ],
+        "trimmed_size": [
+          447,
+          374
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-staff-attack-w-4.png",
+        "trimmed_file": "female-staff-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          45,
+          102,
+          378,
+          488
+        ],
+        "trimmed_size": [
+          333,
+          386
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "gather",
+        "file": "male-staff-attack-s-1.png",
+        "trimmed_file": "male-staff-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          53,
+          107,
+          378,
+          496
+        ],
+        "trimmed_size": [
+          325,
+          389
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-staff-attack-s-2.png",
+        "trimmed_file": "male-staff-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          29,
+          9,
+          380,
+          498
+        ],
+        "trimmed_size": [
+          351,
+          489
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "cast",
+        "file": "male-staff-attack-s-3.png",
+        "trimmed_file": "male-staff-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          121,
+          102,
+          373,
+          497
+        ],
+        "trimmed_size": [
+          252,
+          395
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-staff-attack-s-4.png",
+        "trimmed_file": "male-staff-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          174,
+          106,
+          447,
+          496
+        ],
+        "trimmed_size": [
+          273,
+          390
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "gather",
+        "file": "male-staff-attack-e-1.png",
+        "trimmed_file": "male-staff-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          74,
+          106,
+          431,
+          492
+        ],
+        "trimmed_size": [
+          357,
+          386
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-staff-attack-e-2.png",
+        "trimmed_file": "male-staff-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          37,
+          13,
+          368,
+          490
+        ],
+        "trimmed_size": [
+          331,
+          477
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "cast",
+        "file": "male-staff-attack-e-3.png",
+        "trimmed_file": "male-staff-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          54,
+          114,
+          503,
+          490
+        ],
+        "trimmed_size": [
+          449,
+          376
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-staff-attack-e-4.png",
+        "trimmed_file": "male-staff-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          103,
+          469,
+          486
+        ],
+        "trimmed_size": [
+          337,
+          383
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "gather",
+        "file": "male-staff-attack-n-1.png",
+        "trimmed_file": "male-staff-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          107,
+          463,
+          492
+        ],
+        "trimmed_size": [
+          337,
+          385
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-staff-attack-n-2.png",
+        "trimmed_file": "male-staff-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          13,
+          484,
+          496
+        ],
+        "trimmed_size": [
+          354,
+          483
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "cast",
+        "file": "male-staff-attack-n-3.png",
+        "trimmed_file": "male-staff-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          72,
+          112,
+          472,
+          484
+        ],
+        "trimmed_size": [
+          400,
+          372
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-staff-attack-n-4.png",
+        "trimmed_file": "male-staff-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          99,
+          456,
+          494
+        ],
+        "trimmed_size": [
+          326,
+          395
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "gather",
+        "file": "male-staff-attack-w-1.png",
+        "trimmed_file": "male-staff-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          82,
+          107,
+          439,
+          492
+        ],
+        "trimmed_size": [
+          357,
+          385
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-staff-attack-w-2.png",
+        "trimmed_file": "male-staff-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          46,
+          13,
+          394,
+          490
+        ],
+        "trimmed_size": [
+          348,
+          477
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "cast",
+        "file": "male-staff-attack-w-3.png",
+        "trimmed_file": "male-staff-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          11,
+          114,
+          456,
+          488
+        ],
+        "trimmed_size": [
+          445,
+          374
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-staff-attack-w-4.png",
+        "trimmed_file": "male-staff-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          45,
+          102,
+          379,
+          488
+        ],
+        "trimmed_size": [
+          334,
+          386
+        ]
+      }
+    ]
+  }
+}
