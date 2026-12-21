@@ -27,19 +27,24 @@ In the wiring commit include the decoded MP3 files and remove the
 | malakor | music_boss_malakor.mp3 | Beneath_the_Crushing_Tide.mp3 | 77.9s |
 | matriarch-voss | music_boss_matriarch-voss.mp3 | beneath_the_hanging_silk.mp3 | 72.6s |
 
-Note: krag-ironhide is 179.8s, longer than the 60-90s brief.
+Note: krag-ironhide is 179.8s (about 3 minutes), longer than the
+60-90s brief for the other themes. Wire it as delivered;
+trim/loop-point only with Ivaylo's approval. Its base64 is split
+into `music_boss_krag-ironhide.mp3.part1.b64` ... `part3.b64`
+(upload size limit); the decode script reassembles it.
 
 ## Prompt for DeepSeek
 
 ```text
 Thornvael: 12 of 12 boss themes are in main,
 public/audio/boss-themes/. Read README.md there first.
-Files are base64 text in b64/*.b64. Run once:
-python public/audio/boss-themes/decode_boss_themes.py
+Files are base64 text in b64/*.b64 (krag-ironhide in 3 parts).
+Run once: python public/audio/boss-themes/decode_boss_themes.py
 Wire each theme to its boss battle, looping seamlessly:
 arch-mage, arch-warden, captain-draven, elder-juggernaut,
 ember-overlord, high-tide-oracle, inquisitor, ironclad-leviathan,
 krag-ironhide, lady-selene, malakor, matriarch-voss.
+Note: krag-ironhide is 179.8s, longer than the 60-90s brief.
 Do not jump the wiring slices A-F order or RDY8 -> Q10 -> TP1
 without Ivaylo ordering.
 When wiring: include decoded MP3 in the commit and remove .b64
