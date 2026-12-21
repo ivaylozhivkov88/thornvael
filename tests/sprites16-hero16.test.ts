@@ -183,7 +183,7 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
     expect(() => normalizeDir16Manifest({}, 'female')).toThrow(/missing female/);
   });
 
-  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 960 full-body frames', () => {
+  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 992 full-body frames', () => {
     let minHeight = Infinity;
     let maxHeight = 0;
     for (const setDef of Object.values(HERO16_SETS)) {
@@ -320,7 +320,7 @@ describe('sprites16: weapon and body-armor classification', () => {
     expect(hero16Attack4Set({ name: 'Ash Shortbow' })).toBe('bow-attack-4dir');
     expect(hero16Attack4Set({ name: 'Heavy Arbalest' })).toBe('crossbow-attack-4dir');
     expect(hero16Attack4Set({ name: 'Oak Staff' })).toBe('staff-attack-4dir');
-    expect(hero16Attack4Set({ name: 'Willow Wand' })).toBeNull();
+    expect(hero16Attack4Set({ name: 'Willow Wand' })).toBe('wand-attack-4dir');
     expect(hero16Attack4Set(null)).toBeNull();
   });
 
@@ -378,7 +378,7 @@ describe('sprites16: weapon and body-armor classification', () => {
       'crossbow-16', 'crossbow-attack-16', 'crossbow-attack-4dir', 'dagger-attack-16', 'dagger-attack-4dir', 'helmet-16',
       'lava-armor-16', 'mace-16', 'mace-attack-16', 'mace-attack-4dir', 'robe-16', 'roman-armor-16', 'shield-16',
       'staff-16', 'staff-attack-16', 'staff-attack-4dir', 'sword-16', 'sword-attack-16', 'sword-attack-4dir',
-      'veil-robe-16', 'wand-16', 'wand-attack-16',
+      'veil-robe-16', 'wand-16', 'wand-attack-16', 'wand-attack-4dir',
     ]);
     for (const setDef of Object.values(HERO16_SETS)) {
       const folder = resolve(artDir, setDef.folder);
@@ -551,17 +551,21 @@ describe('sprites16: per-slot layer composition', () => {
       'helmet:helmet-16:female:piece',
       'shield:shield-16:female:piece',
     ]);
-    // Staff now has a 4-dir cast animation; wand still uses its static 16-dir attack pose.
+    // Staff and wand now have 4-dir cast/flick animations too.
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Oak Staff' }, attack: true }))).toEqual([
       'weapon-attack-4dir:staff-attack-4dir:female:full',
     ]);
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }))).toEqual([
+      'weapon-attack-4dir:wand-attack-4dir:female:full',
+    ]);
+    // Without wand-attack-4dir the static wand-attack-16 set is the fallback; without both the carrying stack stays.
+    const noWand4: Record<string, (typeof HERO16_SETS)[string]> = { ...HERO16_SETS };
+    delete noWand4['wand-attack-4dir'];
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWand4))).toEqual([
       'weapon-attack:wand-attack-16:female:full',
     ]);
-    // If a weapon kind has no attack set shipped (registry without wand-attack-16), the carrying stack stays.
-    const noWandAttack: Record<string, (typeof HERO16_SETS)[string]> = { ...HERO16_SETS };
-    delete noWandAttack['wand-attack-16'];
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWandAttack))).toEqual([
+    delete noWand4['wand-attack-16'];
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWand4))).toEqual([
       'weapon:wand-16:female:full',
       'armor:armor-16:female:piece',
       'boots:boots-16:female:piece',

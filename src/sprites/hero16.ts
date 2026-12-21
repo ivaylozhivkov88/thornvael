@@ -198,6 +198,7 @@ export const HERO16_SET_LIST: readonly Dir16SetDef[] = [
   { id: 'staff-attack-4dir', slot: 'weapon-attack-4dir', kind: 'staff', folder: 'staff-attack-4dir', manifest: 'manifest.json', prefix: 'staff-attack' },
   { id: 'wand-16', slot: 'weapon', kind: 'wand', folder: 'wand-16', manifest: 'manifest.json', prefix: 'wand' },
   { id: 'wand-attack-16', slot: 'weapon-attack', kind: 'wand', folder: 'wand-attack-16', manifest: 'manifest.json', prefix: 'wand-attack' },
+  { id: 'wand-attack-4dir', slot: 'weapon-attack-4dir', kind: 'wand', folder: 'wand-attack-4dir', manifest: 'manifest.json', prefix: 'wand-attack' },
   { id: 'armor-16', slot: 'armor', folder: 'armor-16', manifest: 'manifest.json', prefix: 'armor', piece: true },
   { id: 'robe-16', slot: 'robe', folder: 'robe-16', manifest: 'manifest.json', prefix: 'robe', piece: true },
   { id: 'lava-armor-16', slot: 'lava-armor', folder: 'lava-armor-16', manifest: 'manifest.json', prefix: 'lava-armor', piece: true },
