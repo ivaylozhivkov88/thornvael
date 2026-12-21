@@ -1,0 +1,354 @@
+{
+  "ground-tiles": {
+    "source": "Gemini_Generated_Image_7c9c25fc9f1718ef.jpeg",
+    "sheet_size": [
+      2048,
+      2048
+    ],
+    "cell": [
+      512,
+      512
+    ],
+    "grid": "4x4",
+    "transparency": false,
+    "magenta": false,
+    "tiles": [
+      {
+        "index": 1,
+        "name": "cobblestone-worn",
+        "file": "cobblestone-worn.png",
+        "row": 1,
+        "col": 1,
+        "cell": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 444663,
+        "sha256": "dacaf89314a615c26d314607347bf39e216dd07e5db4c532eca657befd340aa0",
+        "edge_diff_left_right": 11.84,
+        "edge_diff_top_bottom": 10.92
+      },
+      {
+        "index": 2,
+        "name": "cobblestone-clean",
+        "file": "cobblestone-clean.png",
+        "row": 1,
+        "col": 2,
+        "cell": [
+          512,
+          0,
+          1024,
+          512
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 406106,
+        "sha256": "008bf75650cab2947e2f847b6d13c83c8d2c763cbc12579f1067c122f90207c4",
+        "edge_diff_left_right": 10.89,
+        "edge_diff_top_bottom": 11.46
+      },
+      {
+        "index": 3,
+        "name": "cobblestone-moss",
+        "file": "cobblestone-moss.png",
+        "row": 1,
+        "col": 3,
+        "cell": [
+          1024,
+          0,
+          1536,
+          512
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 467319,
+        "sha256": "b2c905f4bd79f8d9d644d45e67792e6fce1f2d057a88735f8d984f630db31425",
+        "edge_diff_left_right": 9.42,
+        "edge_diff_top_bottom": 13.49
+      },
+      {
+        "index": 4,
+        "name": "cobblestone-broken",
+        "file": "cobblestone-broken.png",
+        "row": 1,
+        "col": 4,
+        "cell": [
+          1536,
+          0,
+          2048,
+          512
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 461466,
+        "sha256": "967a3b3b8d51ac6f90eee3bfdbca839f31766995597b74a6b5f1331b51dcbfb8",
+        "edge_diff_left_right": 12.35,
+        "edge_diff_top_bottom": 10.62
+      },
+      {
+        "index": 5,
+        "name": "dirt-road",
+        "file": "dirt-road.png",
+        "row": 2,
+        "col": 1,
+        "cell": [
+          0,
+          512,
+          512,
+          1024
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 445897,
+        "sha256": "323290005a9a7eceb9414d53fbcf3e53394f73882cd535b8248c90b0788bafee",
+        "edge_diff_left_right": 8.8,
+        "edge_diff_top_bottom": 10.79
+      },
+      {
+        "index": 6,
+        "name": "dirt-ruts",
+        "file": "dirt-ruts.png",
+        "row": 2,
+        "col": 2,
+        "cell": [
+          512,
+          512,
+          1024,
+          1024
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 462228,
+        "sha256": "7d41fa3eabfb01cd41f7cedc47066e33fae098e55e33970071c45fff770db41b",
+        "edge_diff_left_right": 12.86,
+        "edge_diff_top_bottom": 13.03
+      },
+      {
+        "index": 7,
+        "name": "dirt-muddy",
+        "file": "dirt-muddy.png",
+        "row": 2,
+        "col": 3,
+        "cell": [
+          1024,
+          512,
+          1536,
+          1024
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 436633,
+        "sha256": "12ebb566afd7b63f5f1517e96a7701c23c110b23931dc9ba6f77bead89b8fb55",
+        "edge_diff_left_right": 11.1,
+        "edge_diff_top_bottom": 14.05
+      },
+      {
+        "index": 8,
+        "name": "gravel-path",
+        "file": "gravel-path.png",
+        "row": 2,
+        "col": 4,
+        "cell": [
+          1536,
+          512,
+          2048,
+          1024
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 554585,
+        "sha256": "712a086ab825f3a7dfa650b5ead6de63aacda0e4ce45386d428933a1b7dbebf8",
+        "edge_diff_left_right": 17.94,
+        "edge_diff_top_bottom": 18.39
+      },
+      {
+        "index": 9,
+        "name": "grass-dark",
+        "file": "grass-dark.png",
+        "row": 3,
+        "col": 1,
+        "cell": [
+          0,
+          1024,
+          512,
+          1536
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 446157,
+        "sha256": "5dcf001d6c4769a2a3194e4b7aba18401e11f8b939b1d74dcb94f626041aaf91",
+        "edge_diff_left_right": 8.48,
+        "edge_diff_top_bottom": 11.51
+      },
+      {
+        "index": 10,
+        "name": "grass-stones",
+        "file": "grass-stones.png",
+        "row": 3,
+        "col": 2,
+        "cell": [
+          512,
+          1024,
+          1024,
+          1536
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 486212,
+        "sha256": "db9ad76d773706cdf21b2bbf4a016a9bc8f3a045c00134f61caa7c6b0b8662bb",
+        "edge_diff_left_right": 9.59,
+        "edge_diff_top_bottom": 11.52
+      },
+      {
+        "index": 11,
+        "name": "grass-flowers",
+        "file": "grass-flowers.png",
+        "row": 3,
+        "col": 3,
+        "cell": [
+          1024,
+          1024,
+          1536,
+          1536
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 494511,
+        "sha256": "d32e04573f0ea27644d4f00abde21ecbe9b0f6897044f8f4a75315f6bde0ecea",
+        "edge_diff_left_right": 10.24,
+        "edge_diff_top_bottom": 11.73
+      },
+      {
+        "index": 12,
+        "name": "grass-dry",
+        "file": "grass-dry.png",
+        "row": 3,
+        "col": 4,
+        "cell": [
+          1536,
+          1024,
+          2048,
+          1536
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 561656,
+        "sha256": "df918ed5997c069397fbdc1f320103c58393d0959ba34b98d18b54b8b0cd8375",
+        "edge_diff_left_right": 18.49,
+        "edge_diff_top_bottom": 18.62
+      },
+      {
+        "index": 13,
+        "name": "stone-slabs",
+        "file": "stone-slabs.png",
+        "row": 4,
+        "col": 1,
+        "cell": [
+          0,
+          1536,
+          512,
+          2048
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 421224,
+        "sha256": "cb0c84cb4430dd710b23bc3d17ec5bd086678e3b32003e344801e685e8d9d108",
+        "edge_diff_left_right": 8.93,
+        "edge_diff_top_bottom": 11.01
+      },
+      {
+        "index": 14,
+        "name": "wooden-planks",
+        "file": "wooden-planks.png",
+        "row": 4,
+        "col": 2,
+        "cell": [
+          512,
+          1536,
+          1024,
+          2048
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 359444,
+        "sha256": "01e9d0b65bb0903d41cbb615c9bbc7b8e2e5b34c251e3760243f838f8437ddcd",
+        "edge_diff_left_right": 11.69,
+        "edge_diff_top_bottom": 18.71
+      },
+      {
+        "index": 15,
+        "name": "straw-floor",
+        "file": "straw-floor.png",
+        "row": 4,
+        "col": 3,
+        "cell": [
+          1024,
+          1536,
+          1536,
+          2048
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 607316,
+        "sha256": "c62e722f0e271ba91a9cbae83043bbabbea3fa2690ef7591e8ad7c80f4bac601",
+        "edge_diff_left_right": 21.1,
+        "edge_diff_top_bottom": 20.86
+      },
+      {
+        "index": 16,
+        "name": "ash-ground",
+        "file": "ash-ground.png",
+        "row": 4,
+        "col": 4,
+        "cell": [
+          1536,
+          1536,
+          2048,
+          2048
+        ],
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 477761,
+        "sha256": "92a9cb0b7511d9c2d6cc156f59a44fd9fed4f6a50f78e5909928455d772ae45f",
+        "edge_diff_left_right": 15.13,
+        "edge_diff_top_bottom": 11.79
+      }
+    ]
+  }
+}
