@@ -1,0 +1,598 @@
+{
+  "set": "axe-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "windup",
+    "raise",
+    "strike",
+    "followthrough"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-axe-attack-s-1.png",
+        "trimmed_file": "female-axe-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          108,
+          70,
+          362,
+          502
+        ],
+        "trimmed_size": [
+          254,
+          432
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-axe-attack-s-2.png",
+        "trimmed_file": "female-axe-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          12,
+          388,
+          502
+        ],
+        "trimmed_size": [
+          262,
+          490
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-axe-attack-s-3.png",
+        "trimmed_file": "female-axe-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          197,
+          109,
+          386,
+          502
+        ],
+        "trimmed_size": [
+          189,
+          393
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-axe-attack-s-4.png",
+        "trimmed_file": "female-axe-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          159,
+          111,
+          412,
+          501
+        ],
+        "trimmed_size": [
+          253,
+          390
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-axe-attack-e-1.png",
+        "trimmed_file": "female-axe-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          107,
+          68,
+          406,
+          500
+        ],
+        "trimmed_size": [
+          299,
+          432
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-axe-attack-e-2.png",
+        "trimmed_file": "female-axe-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          104,
+          18,
+          378,
+          496
+        ],
+        "trimmed_size": [
+          274,
+          478
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-axe-attack-e-3.png",
+        "trimmed_file": "female-axe-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          63,
+          115,
+          485,
+          493
+        ],
+        "trimmed_size": [
+          422,
+          378
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-axe-attack-e-4.png",
+        "trimmed_file": "female-axe-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          90,
+          112,
+          440,
+          494
+        ],
+        "trimmed_size": [
+          350,
+          382
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-axe-attack-n-1.png",
+        "trimmed_file": "female-axe-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          152,
+          68,
+          412,
+          499
+        ],
+        "trimmed_size": [
+          260,
+          431
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-axe-attack-n-2.png",
+        "trimmed_file": "female-axe-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          120,
+          12,
+          373,
+          494
+        ],
+        "trimmed_size": [
+          253,
+          482
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-axe-attack-n-3.png",
+        "trimmed_file": "female-axe-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          103,
+          438,
+          501
+        ],
+        "trimmed_size": [
+          312,
+          398
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-axe-attack-n-4.png",
+        "trimmed_file": "female-axe-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          107,
+          107,
+          312,
+          500
+        ],
+        "trimmed_size": [
+          205,
+          393
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-axe-attack-w-1.png",
+        "trimmed_file": "female-axe-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          102,
+          68,
+          383,
+          495
+        ],
+        "trimmed_size": [
+          281,
+          427
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-axe-attack-w-2.png",
+        "trimmed_file": "female-axe-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          134,
+          16,
+          408,
+          494
+        ],
+        "trimmed_size": [
+          274,
+          478
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-axe-attack-w-3.png",
+        "trimmed_file": "female-axe-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          28,
+          114,
+          448,
+          491
+        ],
+        "trimmed_size": [
+          420,
+          377
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-axe-attack-w-4.png",
+        "trimmed_file": "female-axe-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          70,
+          110,
+          420,
+          493
+        ],
+        "trimmed_size": [
+          350,
+          383
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-axe-attack-s-1.png",
+        "trimmed_file": "male-axe-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          107,
+          70,
+          362,
+          502
+        ],
+        "trimmed_size": [
+          255,
+          432
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-axe-attack-s-2.png",
+        "trimmed_file": "male-axe-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          12,
+          388,
+          502
+        ],
+        "trimmed_size": [
+          262,
+          490
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-axe-attack-s-3.png",
+        "trimmed_file": "male-axe-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          195,
+          108,
+          386,
+          502
+        ],
+        "trimmed_size": [
+          191,
+          394
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-axe-attack-s-4.png",
+        "trimmed_file": "male-axe-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          158,
+          110,
+          413,
+          501
+        ],
+        "trimmed_size": [
+          255,
+          391
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-axe-attack-e-1.png",
+        "trimmed_file": "male-axe-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          107,
+          68,
+          406,
+          500
+        ],
+        "trimmed_size": [
+          299,
+          432
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-axe-attack-e-2.png",
+        "trimmed_file": "male-axe-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          103,
+          18,
+          378,
+          496
+        ],
+        "trimmed_size": [
+          275,
+          478
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-axe-attack-e-3.png",
+        "trimmed_file": "male-axe-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          62,
+          115,
+          485,
+          493
+        ],
+        "trimmed_size": [
+          423,
+          378
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-axe-attack-e-4.png",
+        "trimmed_file": "male-axe-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          90,
+          112,
+          440,
+          494
+        ],
+        "trimmed_size": [
+          350,
+          382
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-axe-attack-n-1.png",
+        "trimmed_file": "male-axe-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          152,
+          68,
+          413,
+          500
+        ],
+        "trimmed_size": [
+          261,
+          432
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-axe-attack-n-2.png",
+        "trimmed_file": "male-axe-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          119,
+          12,
+          373,
+          495
+        ],
+        "trimmed_size": [
+          254,
+          483
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-axe-attack-n-3.png",
+        "trimmed_file": "male-axe-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          102,
+          438,
+          502
+        ],
+        "trimmed_size": [
+          312,
+          400
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-axe-attack-n-4.png",
+        "trimmed_file": "male-axe-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          106,
+          105,
+          314,
+          500
+        ],
+        "trimmed_size": [
+          208,
+          395
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-axe-attack-w-1.png",
+        "trimmed_file": "male-axe-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          102,
+          67,
+          384,
+          496
+        ],
+        "trimmed_size": [
+          282,
+          429
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-axe-attack-w-2.png",
+        "trimmed_file": "male-axe-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          134,
+          16,
+          408,
+          494
+        ],
+        "trimmed_size": [
+          274,
+          478
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-axe-attack-w-3.png",
+        "trimmed_file": "male-axe-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          28,
+          114,
+          448,
+          492
+        ],
+        "trimmed_size": [
+          420,
+          378
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-axe-attack-w-4.png",
+        "trimmed_file": "male-axe-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          70,
+          110,
+          420,
+          494
+        ],
+        "trimmed_size": [
+          350,
+          384
+        ]
+      }
+    ]
+  }
+}
