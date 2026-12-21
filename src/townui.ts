@@ -278,7 +278,7 @@ export class TownUi {
         this.bark = reaction.line;
         barkVoiceText = reaction.line;
       } else {
-        this.bark = townBark(townName);
+        this.bark = townBark(townName, this.ctx.campaignAct?.() ?? 1);
         barkVoiceText = this.bark;
       }
       if (barkVoiceText) {

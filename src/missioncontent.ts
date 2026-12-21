@@ -634,6 +634,7 @@ export async function loadCodexLore(): Promise<void> {
 
 /** Town ambient lines (content/town-barks.json), keyed by town name. */
 let townBarks: { town: string; kind: string; line: string }[] = [];
+const ACT_HUB_SLUGS = ['thornwick', 'redmarsh', 'oakhaven', 'ironcamp'] as const;
 export async function loadTownBarks(): Promise<void> {
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/content/town-barks.json`);
@@ -642,15 +643,24 @@ export async function loadTownBarks(): Promise<void> {
     /* optional */
   }
 }
-/** One random ambient line for the town whose display name matches (UI-only randomness). */
-export function townBark(townName: string): string | undefined {
+/**
+ * One random ambient line for the town whose display name matches (UI-only randomness).
+ * Mission towns (e.g. "Outer Bastion") have no barks of their own, so when no town
+ * matches they borrow the current act's hub-town pool: this keeps the authored-
+ * greeting-else-reaction-else-town-bark fallback reachable outside the four hubs.
+ */
+export function townBark(townName: string, act = 1): string | undefined {
   const key = townName.toLowerCase();
-  const list = townBarks.filter((b) => {
+  let list = townBarks.filter((b) => {
     const slug = b.town.replace('town-', '');
     if (key.includes(slug)) return true;
     if (slug === 'ironcamp' && (key.includes('highcrest') || key.includes('citadel'))) return true;
     return false;
   });
+  if (list.length === 0) {
+    const index = Math.max(0, Math.min(ACT_HUB_SLUGS.length - 1, Math.floor(act) - 1));
+    list = townBarks.filter((b) => b.town === `town-${ACT_HUB_SLUGS[index]}`);
+  }
   return pick(list)?.line;
 }
 
