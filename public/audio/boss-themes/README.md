@@ -20,6 +20,8 @@ In the wiring commit include the decoded MP3 files and remove the
 | elder-juggernaut | music_boss_elder-juggernaut.mp3 | The_Mountain_Awakens.mp3 | 76.8s |
 | ember-overlord | music_boss_ember-overlord.mp3 | Throne_of_Unending_Flame.mp3 | 76.6s |
 | high-tide-oracle | music_boss_high-tide-oracle.mp3 | Tides_of_the_Ancient_Oracle.mp3 | 56.8s |
+| ironclad-leviathan | music_boss_ironclad-leviathan.mp3 | Tread_of_the_Titan.mp3 | 77.3s |
+| malakor | music_boss_malakor.mp3 | Beneath_the_Crushing_Tide.mp3 | 77.9s |
 | matriarch-voss | music_boss_matriarch-voss.mp3 | beneath_the_hanging_silk.mp3 | 72.6s |
 
 ## Prompt for DeepSeek
