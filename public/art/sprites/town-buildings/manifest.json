@@ -1,0 +1,302 @@
+{
+  "source": "Gemini_Generated_Image_9848d01bcca01f46.jpeg",
+  "sheet_size": [
+    2048,
+    2048
+  ],
+  "cell_size": [
+    512,
+    512
+  ],
+  "grid": "4x4 left-to-right top-to-bottom",
+  "items": [
+    {
+      "name": "inn",
+      "cell": [
+        0,
+        0
+      ],
+      "bbox_in_cell": [
+        45,
+        67,
+        486,
+        456
+      ],
+      "trimmed_size": [
+        441,
+        389
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "forge",
+      "cell": [
+        0,
+        1
+      ],
+      "bbox_in_cell": [
+        49,
+        27,
+        463,
+        462
+      ],
+      "trimmed_size": [
+        414,
+        435
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "general-store",
+      "cell": [
+        0,
+        2
+      ],
+      "bbox_in_cell": [
+        40,
+        114,
+        472,
+        459
+      ],
+      "trimmed_size": [
+        432,
+        345
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "cottage",
+      "cell": [
+        0,
+        3
+      ],
+      "bbox_in_cell": [
+        49,
+        124,
+        459,
+        444
+      ],
+      "trimmed_size": [
+        410,
+        320
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "timber-house",
+      "cell": [
+        1,
+        0
+      ],
+      "bbox_in_cell": [
+        52,
+        67,
+        461,
+        464
+      ],
+      "trimmed_size": [
+        409,
+        397
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "guard-tower",
+      "cell": [
+        1,
+        1
+      ],
+      "bbox_in_cell": [
+        150,
+        78,
+        365,
+        465
+      ],
+      "trimmed_size": [
+        215,
+        387
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "chapel",
+      "cell": [
+        1,
+        2
+      ],
+      "bbox_in_cell": [
+        76,
+        49,
+        434,
+        469
+      ],
+      "trimmed_size": [
+        358,
+        420
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "apothecary",
+      "cell": [
+        1,
+        3
+      ],
+      "bbox_in_cell": [
+        27,
+        89,
+        464,
+        451
+      ],
+      "trimmed_size": [
+        437,
+        362
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "bakery",
+      "cell": [
+        2,
+        0
+      ],
+      "bbox_in_cell": [
+        49,
+        116,
+        463,
+        444
+      ],
+      "trimmed_size": [
+        414,
+        328
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "stable",
+      "cell": [
+        2,
+        1
+      ],
+      "bbox_in_cell": [
+        36,
+        124,
+        475,
+        444
+      ],
+      "trimmed_size": [
+        439,
+        320
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "warehouse",
+      "cell": [
+        2,
+        2
+      ],
+      "bbox_in_cell": [
+        35,
+        114,
+        475,
+        441
+      ],
+      "trimmed_size": [
+        440,
+        327
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "mayor-house",
+      "cell": [
+        2,
+        3
+      ],
+      "bbox_in_cell": [
+        33,
+        48,
+        480,
+        457
+      ],
+      "trimmed_size": [
+        447,
+        409
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "ruined-house",
+      "cell": [
+        3,
+        0
+      ],
+      "bbox_in_cell": [
+        40,
+        88,
+        473,
+        457
+      ],
+      "trimmed_size": [
+        433,
+        369
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "watchtower",
+      "cell": [
+        3,
+        1
+      ],
+      "bbox_in_cell": [
+        145,
+        45,
+        369,
+        462
+      ],
+      "trimmed_size": [
+        224,
+        417
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "mill",
+      "cell": [
+        3,
+        2
+      ],
+      "bbox_in_cell": [
+        45,
+        92,
+        475,
+        441
+      ],
+      "trimmed_size": [
+        430,
+        349
+      ],
+      "magenta_opaque_px": 0
+    },
+    {
+      "name": "gatehouse",
+      "cell": [
+        3,
+        3
+      ],
+      "bbox_in_cell": [
+        38,
+        74,
+        472,
+        442
+      ],
+      "trimmed_size": [
+        434,
+        368
+      ],
+      "magenta_opaque_px": 0
+    }
+  ]
+}
