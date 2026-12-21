@@ -1,0 +1,264 @@
+{
+  "townsfolk-npcs": {
+    "source": "Gemini_Generated_Image_0519e709fec7d3a2.jpeg",
+    "cell": 512,
+    "npcs": [
+      {
+        "index": 1,
+        "name": "blacksmith",
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          149,
+          23,
+          415,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 481,
+        "width": 266
+      },
+      {
+        "index": 2,
+        "name": "innkeeper",
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          154,
+          44,
+          422,
+          502
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 502,
+        "height": 458,
+        "width": 268
+      },
+      {
+        "index": 3,
+        "name": "merchant",
+        "row": 1,
+        "col": 3,
+        "bbox": [
+          151,
+          37,
+          360,
+          503
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 503,
+        "height": 466,
+        "width": 209
+      },
+      {
+        "index": 4,
+        "name": "guard",
+        "row": 1,
+        "col": 4,
+        "bbox": [
+          119,
+          17,
+          404,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 487,
+        "width": 285
+      },
+      {
+        "index": 5,
+        "name": "priest",
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          166,
+          30,
+          350,
+          502
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 502,
+        "height": 472,
+        "width": 184
+      },
+      {
+        "index": 6,
+        "name": "herbalist",
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          155,
+          40,
+          402,
+          502
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 502,
+        "height": 462,
+        "width": 247
+      },
+      {
+        "index": 7,
+        "name": "stable-boy",
+        "row": 2,
+        "col": 3,
+        "bbox": [
+          145,
+          46,
+          340,
+          502
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 502,
+        "height": 456,
+        "width": 195
+      },
+      {
+        "index": 8,
+        "name": "fisher",
+        "row": 2,
+        "col": 4,
+        "bbox": [
+          144,
+          21,
+          392,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 483,
+        "width": 248
+      },
+      {
+        "index": 9,
+        "name": "tailor",
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          167,
+          20,
+          382,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 484,
+        "width": 215
+      },
+      {
+        "index": 10,
+        "name": "miner",
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          151,
+          39,
+          409,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 465,
+        "width": 258
+      },
+      {
+        "index": 11,
+        "name": "baker",
+        "row": 3,
+        "col": 3,
+        "bbox": [
+          152,
+          21,
+          397,
+          503
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 503,
+        "height": 482,
+        "width": 245
+      },
+      {
+        "index": 12,
+        "name": "scribe",
+        "row": 3,
+        "col": 4,
+        "bbox": [
+          122,
+          54,
+          358,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 450,
+        "width": 236
+      },
+      {
+        "index": 13,
+        "name": "hunter",
+        "row": 4,
+        "col": 1,
+        "bbox": [
+          142,
+          20,
+          397,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 484,
+        "width": 255
+      },
+      {
+        "index": 14,
+        "name": "grandmother",
+        "row": 4,
+        "col": 2,
+        "bbox": [
+          146,
+          66,
+          380,
+          502
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 502,
+        "height": 436,
+        "width": 234
+      },
+      {
+        "index": 15,
+        "name": "noble",
+        "row": 4,
+        "col": 3,
+        "bbox": [
+          148,
+          20,
+          348,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 484,
+        "width": 200
+      },
+      {
+        "index": 16,
+        "name": "beggar",
+        "row": 4,
+        "col": 4,
+        "bbox": [
+          166,
+          39,
+          348,
+          504
+        ],
+        "magenta_pixels_opaque": 0,
+        "feet_y": 504,
+        "height": 465,
+        "width": 182
+      }
+    ]
+  }
+}
