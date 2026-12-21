@@ -5,28 +5,32 @@
 <h1 align="center">THORNVAEL</h1>
 
 <p align="center">
-  A dark-fantasy tactical RPG in development: one hero who can hire mercenaries. Runs in the browser and installs as an app.<br>
-  One continuous act map, a four-act campaign, and original art, music and writing throughout.
+  <b>Every account comes due.</b><br>
+  A dark-fantasy tactical RPG about debt, hired swords, and towns that write everything down.
+</p>
+
+<p align="center">
+  You play one hero. You do not travel with chosen companions — you hire mercenaries,
+  pay them, command them in battle, and live with the cost when they fall.
 </p>
 
 <p align="center">
   <a href="https://github.com/ivaylozhivkov88/thornvael/actions/workflows/ci.yml"><img src="https://github.com/ivaylozhivkov88/thornvael/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/ivaylozhivkov88/thornvael/actions/workflows/deploy.yml"><img src="https://github.com/ivaylozhivkov88/thornvael/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/PixiJS-v8-e72264" alt="PixiJS v8">
   <img src="https://img.shields.io/badge/licence-original%20work-c8a35a" alt="Original work">
 </p>
 
 <p align="center">
-  <b>In development — not yet ready to play.</b>
+  <b>In development — not yet ready to play.</b><br>
+  <sub>Original art, music and writing throughout. Runs in the browser, installs as an app.</sub>
 </p>
 
 ---
 
-## Screenshots
-
 <p align="center">
-  <img src="docs/media/gameplay.gif" alt="Real gameplay: Thornwick market and a gnoll skirmish in the outskirts" width="660"><br>
+  <img src="docs/media/gameplay.gif" alt="Real gameplay: Thornwick market and a gnoll skirmish in the outskirts" width="760"><br>
   <sub>Recorded in-game at 1280×720: the Thornwick market run, then a gnoll pack in the outskirts.</sub>
 </p>
 
@@ -37,20 +41,62 @@
 | ![Combat in the outskirts](docs/media/shot-combat.png) | |
 | **Combat** — a real-time pack fight in the Thornwick Outskirts. | |
 
-## Features
+## What it is
 
-- **One continuous act map.** Each act is a single stitched world of regions joined by roads and gates; every region is a real map with its own weather, terrain and encounters. Waypoints let you travel back.
-- **A four-act campaign.** The Border Fords, the Redmarsh Wastes, the Iron Coast and the Obsidian Caldera, each with its own hub city, factions and act boss.
-- **Four hero classes, eight archetypes.** Warrior, Mage, Archer and Necromancer, each with a male and a female hero, distinct stats, starting gear and voice.
-- **Skill trees and synergies.** Class trees with ranked skills, elemental schools and synergy bonuses, plus a spellbook UI and rebindable hotkeys.
-- **Loot with depth.** Affixes, rare and unique items, item sets with set bonuses, runes and gems, crafting recipes and a salvage loop.
-- **Mercenaries.** Hire, equip and level companions in the tavern; they fight beside you, banter, and can be raised after death.
-- **Town hubs.** Shop, tavern and school in every hub: enchanted stock and rerolls, rumours and bounty contracts, spell training and gambling.
-- **Quests and dialogue.** A stepped quest system (talk, fetch, kill, escort, choice) with branching NPC dialogue, flags and journal entries.
-- **Bosses with phases.** Multi-phase act bosses and super-uniques with their own barks, mechanics and tuning per difficulty.
-- **Four difficulties**, from a forgiving first run to a hell-tier grind, with difficulty-aware loot, prices and enemy stats.
-- **Installable and offline.** A PWA with a service worker, installable on desktop and mobile, playable offline after the first load.
-- **Playtest telemetry.** The `?playtest=1` build exposes a small read-only snapshot/act bridge so a scripted bot can play the real game and record what happens.
+Thornvael is a browser dark-fantasy tactical RPG/RTS built around one idea:
+**your party is a payroll.** Other RPGs give you destined companions.
+Thornvael gives you a ledger — contracts, wages, debts, and a company of
+hired swords who fight where you stand them and die when you stand them wrong.
+
+- **One hero, hired company.** Hire, equip and command mercenaries;
+  positioning matters as much as damage.
+- **One continuous act map.** Each act is a single stitched world of regions
+  joined by roads and gates, with waypoints back.
+- **Paperdoll heroes.** Equipment shows on the portrait and the sprite —
+  weapon, armour, helm, shield and boots combine by slot.
+- **Loot with depth.** Affixes, rare and unique items, sets, runes and gems,
+  crafting and salvage.
+- **Towns that keep accounts.** Shop, tavern and school in every hub:
+  enchanted stock, rumours, bounty contracts, spell training, gambling.
+
+## The four acts
+
+| Act | Land | Hub |
+|---|---|---|
+| I | The Border Fords — Thornwick, the fen, Ravenwatch, Ashbrook | Thornwick |
+| II | The Redmarsh Wastes — desert and swamp | in development |
+| III | The Iron Coast — citadel and shore | in development |
+| IV | The Obsidian Caldera — lava and ash | in development |
+
+Act I currently holds **11 main quests and 13 side quests** in the data,
+with end-to-end playtesting in progress. Acts II–IV are in development:
+maps, hubs, quests and bosses in progress.
+
+## Classes
+
+| Class | How they lead |
+|---|---|
+| **Warrior** | From the front — the most forgiving first hero. |
+| **Mage** | Ends arguments at range; less room for mistakes. |
+| **Archer** | Picks the moment; a wider spellbook than it first looks. |
+| **Necromancer** | The uncomfortable one — death magic, and Mage spells besides. |
+
+Each class has a male and a female hero. The spellbook holds **50 spells**;
+the skill trees hold **61 nodes** across the four classes, with ranked
+skills, elemental schools and synergies. Balance work is ongoing — not
+every active node is castable yet, and the game says so on screen.
+
+## Status
+
+Honest status, December 2026:
+
+- **Act I** is connected and being playtested end to end as a new player.
+- **Art and audio** — hero sprites in 16 directions, enemies, bosses,
+  townsfolk, props, icons, portraits, boss themes, roars and effects —
+  are produced and being wired into the live build slice by slice.
+- **Known blockers** from playtesting (navigation, save/Continue identity,
+  skill execution) are queued and fixed in order, with screenshots as proof.
+- **Not yet ready to play.** No release date is promised here.
 
 ## How to run
 
@@ -63,7 +109,8 @@ npm run build      # typecheck + production bundle (with the PWA service worker)
 npm run preview    # serve the production build
 ```
 
-Other useful scripts: `npm test` (Vitest), `npm run e2e` (Playwright), `npm run typecheck`, `npm run check:repo`, `npm run validate`.
+Other scripts: `npm test` (Vitest), `npm run e2e` (Playwright),
+`npm run typecheck`, `npm run check:repo`, `npm run validate`.
 
 ## Controls
 
@@ -78,40 +125,38 @@ Other useful scripts: `npm test` (Vitest), `npm run e2e` (Playwright), `npm run 
 | **M** | Toggle the minimap |
 | **Esc** | Pause menu and options |
 
-Hotkeys are rebindable from the pause menu, and gamepads are supported.
+Hotkeys are rebindable from the pause menu. Gamepads are supported.
+On touch devices a joystick appears; on desktop it is click only.
 
-## Tech & docs
+## Tech
 
-TypeScript with a deterministic fixed-timestep simulation (`src/sim/`), PixiJS v8 rendering, Preact + DOM for the UI shell, Vite for the build and `vite-plugin-pwa` for the offline app. Tests are Vitest (unit and headless simulation) and Playwright (end-to-end and PWA smoke).
+TypeScript with a deterministic fixed-timestep simulation (`src/sim/`),
+PixiJS v8 rendering, Preact + DOM for the UI shell, Vite for the build and
+`vite-plugin-pwa` for the offline app. Tests are Vitest (unit and headless
+simulation) and Playwright (end-to-end and PWA smoke). Deployed with
+GitHub Pages.
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — the layered architecture and data formats
-- [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) — the visual direction
-- [`docs/MAP-FORMAT.md`](docs/MAP-FORMAT.md) — the map document format
+## Docs and development
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — layered architecture and data formats
+- [`docs/ART-BIBLE.md`](docs/ART-BIBLE.md) — visual direction
+- [`docs/MAP-FORMAT.md`](docs/MAP-FORMAT.md) — map document format
 - [`docs/DATA-FORMAT.md`](docs/DATA-FORMAT.md) — content and item data
+- [`docs/AGENT-QUEUE.md`](docs/AGENT-QUEUE.md) — the shared agent work queue
+- [`QUESTS.md`](QUESTS.md) and [`DECISIONS.md`](DECISIONS.md) — design record
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to work on the project
 - [`THIRD_PARTY.md`](THIRD_PARTY.md) — third-party provenance
 
-## Roadmap
+Development is coordinated through repo files: a claim queue, status
+reports, and corrections — every "done" means seen in the game on a new
+build, with the commit named.
 
-- **Act I** — Thornwick, the border road, the fen, Ravenwatch and the Ashbrook retreat are connected. End-to-end playtesting is in progress.
-- **Acts II–IV** — the Redmarsh Wastes, the Iron Coast and the Obsidian Caldera are in development (maps, hubs, quests and bosses in progress).
-- **Polish** — balance, boss tuning, UI and performance work continue alongside the act builds. No dates promised.
+## Credits
 
-## Feedback
+- **Ivaylo Zhivkov / IZ Studio** — design, direction, art approval, code.
+- **Ivan** — external playtesting, audits, texts, art sheets, music and sound drafts.
+- Agent team — implementation, verification and queue work, coordinated in-repo.
 
-Found a bug or have a suggestion? Please open an issue:
-<https://github.com/ivaylozhivkov88/thornvael/issues>
-
-A good report includes what happened, what you expected, the steps to reproduce it,
-your browser and device, and a screenshot if you can. For save-related problems,
-attach the file from **Saves → Export all saves** in the game — it carries the save
-records needed to reproduce the problem. Issues are public; please don't paste
-personal information into them.
-
-## Credits and rights
-
-Every asset in this repository — art, sprites, terrain, music, sound, text, maps and data — is original work made for Thornvael, or comes from the sources listed in [`THIRD_PARTY.md`](THIRD_PARTY.md). Names of other games, studios and their characters are never used. See [`NAMING_POLICY.md`](NAMING_POLICY.md).
-
----
-
-<p align="center"><sub><b>Work in progress.</b> Built in the open — expect rough edges and changing balance.</sub></p>
+<p align="center">
+  <sub>Read what you sign. Pay your company. Check your pack.</sub>
+</p>
