@@ -1,0 +1,598 @@
+{
+  "set": "dagger-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "windup",
+    "raise",
+    "strike",
+    "followthrough"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-dagger-attack-s-1.png",
+        "trimmed_file": "female-dagger-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          158,
+          61,
+          363,
+          494
+        ],
+        "trimmed_size": [
+          205,
+          433
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-dagger-attack-s-2.png",
+        "trimmed_file": "female-dagger-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          69,
+          407,
+          493
+        ],
+        "trimmed_size": [
+          281,
+          424
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-dagger-attack-s-3.png",
+        "trimmed_file": "female-dagger-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          44,
+          78,
+          455,
+          486
+        ],
+        "trimmed_size": [
+          411,
+          408
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-dagger-attack-s-4.png",
+        "trimmed_file": "female-dagger-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          144,
+          43,
+          375,
+          495
+        ],
+        "trimmed_size": [
+          231,
+          452
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-dagger-attack-e-1.png",
+        "trimmed_file": "female-dagger-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          134,
+          64,
+          377,
+          494
+        ],
+        "trimmed_size": [
+          243,
+          430
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-dagger-attack-e-2.png",
+        "trimmed_file": "female-dagger-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          68,
+          72,
+          422,
+          488
+        ],
+        "trimmed_size": [
+          354,
+          416
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-dagger-attack-e-3.png",
+        "trimmed_file": "female-dagger-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          22,
+          78,
+          505,
+          486
+        ],
+        "trimmed_size": [
+          483,
+          408
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-dagger-attack-e-4.png",
+        "trimmed_file": "female-dagger-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          139,
+          42,
+          373,
+          493
+        ],
+        "trimmed_size": [
+          234,
+          451
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-dagger-attack-n-1.png",
+        "trimmed_file": "female-dagger-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          150,
+          61,
+          363,
+          491
+        ],
+        "trimmed_size": [
+          213,
+          430
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-dagger-attack-n-2.png",
+        "trimmed_file": "female-dagger-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          74,
+          72,
+          418,
+          483
+        ],
+        "trimmed_size": [
+          344,
+          411
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-dagger-attack-n-3.png",
+        "trimmed_file": "female-dagger-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          28,
+          78,
+          504,
+          482
+        ],
+        "trimmed_size": [
+          476,
+          404
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-dagger-attack-n-4.png",
+        "trimmed_file": "female-dagger-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          160,
+          45,
+          356,
+          492
+        ],
+        "trimmed_size": [
+          196,
+          447
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-dagger-attack-w-1.png",
+        "trimmed_file": "female-dagger-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          134,
+          64,
+          378,
+          494
+        ],
+        "trimmed_size": [
+          244,
+          430
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-dagger-attack-w-2.png",
+        "trimmed_file": "female-dagger-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          90,
+          71,
+          445,
+          487
+        ],
+        "trimmed_size": [
+          355,
+          416
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-dagger-attack-w-3.png",
+        "trimmed_file": "female-dagger-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          7,
+          78,
+          492,
+          486
+        ],
+        "trimmed_size": [
+          485,
+          408
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-dagger-attack-w-4.png",
+        "trimmed_file": "female-dagger-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          138,
+          42,
+          371,
+          494
+        ],
+        "trimmed_size": [
+          233,
+          452
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-dagger-attack-s-1.png",
+        "trimmed_file": "male-dagger-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          158,
+          60,
+          364,
+          495
+        ],
+        "trimmed_size": [
+          206,
+          435
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-dagger-attack-s-2.png",
+        "trimmed_file": "male-dagger-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          68,
+          408,
+          494
+        ],
+        "trimmed_size": [
+          282,
+          426
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-dagger-attack-s-3.png",
+        "trimmed_file": "male-dagger-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          44,
+          78,
+          454,
+          486
+        ],
+        "trimmed_size": [
+          410,
+          408
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-dagger-attack-s-4.png",
+        "trimmed_file": "male-dagger-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          144,
+          42,
+          376,
+          495
+        ],
+        "trimmed_size": [
+          232,
+          453
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-dagger-attack-e-1.png",
+        "trimmed_file": "male-dagger-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          134,
+          63,
+          377,
+          494
+        ],
+        "trimmed_size": [
+          243,
+          431
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-dagger-attack-e-2.png",
+        "trimmed_file": "male-dagger-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          67,
+          71,
+          421,
+          488
+        ],
+        "trimmed_size": [
+          354,
+          417
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-dagger-attack-e-3.png",
+        "trimmed_file": "male-dagger-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          22,
+          77,
+          504,
+          486
+        ],
+        "trimmed_size": [
+          482,
+          409
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-dagger-attack-e-4.png",
+        "trimmed_file": "male-dagger-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          139,
+          41,
+          373,
+          493
+        ],
+        "trimmed_size": [
+          234,
+          452
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-dagger-attack-n-1.png",
+        "trimmed_file": "male-dagger-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          150,
+          60,
+          362,
+          491
+        ],
+        "trimmed_size": [
+          212,
+          431
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-dagger-attack-n-2.png",
+        "trimmed_file": "male-dagger-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          74,
+          72,
+          418,
+          483
+        ],
+        "trimmed_size": [
+          344,
+          411
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-dagger-attack-n-3.png",
+        "trimmed_file": "male-dagger-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          27,
+          78,
+          504,
+          483
+        ],
+        "trimmed_size": [
+          477,
+          405
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-dagger-attack-n-4.png",
+        "trimmed_file": "male-dagger-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          160,
+          44,
+          357,
+          492
+        ],
+        "trimmed_size": [
+          197,
+          448
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-dagger-attack-w-1.png",
+        "trimmed_file": "male-dagger-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          134,
+          63,
+          378,
+          494
+        ],
+        "trimmed_size": [
+          244,
+          431
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-dagger-attack-w-2.png",
+        "trimmed_file": "male-dagger-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          90,
+          72,
+          445,
+          487
+        ],
+        "trimmed_size": [
+          355,
+          415
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-dagger-attack-w-3.png",
+        "trimmed_file": "male-dagger-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          7,
+          76,
+          492,
+          487
+        ],
+        "trimmed_size": [
+          485,
+          411
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-dagger-attack-w-4.png",
+        "trimmed_file": "male-dagger-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          138,
+          41,
+          371,
+          494
+        ],
+        "trimmed_size": [
+          233,
+          453
+        ]
+      }
+    ]
+  }
+}
