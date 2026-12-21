@@ -1,0 +1,40 @@
+{
+ "count": 5,
+ "files": [
+  {
+   "name": "loading-act2",
+   "file": "loading-act2.webp",
+   "bytes": 784434,
+   "sha256": "2046f9a205a86b41c5cb4c39f7a168c126eb05fa1ab6e33737f37efba704cc74",
+   "b64": "b64/loading-act2.webp.b64"
+  },
+  {
+   "name": "loading-act3",
+   "file": "loading-act3.webp",
+   "bytes": 476012,
+   "sha256": "f75d0e84981b24d98e950d6f44edfbed7a3cb7c3794ceaa21aaffc06f1b51d49",
+   "b64": "b64/loading-act3.webp.b64"
+  },
+  {
+   "name": "loading-act4",
+   "file": "loading-act4.webp",
+   "bytes": 607024,
+   "sha256": "656ba1a36933ce308d024aff2cd22a1ad78e296282837b617313eb574d8bf086",
+   "b64": "b64/loading-act4.webp.b64"
+  },
+  {
+   "name": "loading-ravenwatch",
+   "file": "loading-ravenwatch.webp",
+   "bytes": 560576,
+   "sha256": "944ff9a4af336a8b3d87489a2a1f5d5d35ed485cc8e8430bbd9611f1e790a1fc",
+   "b64": "b64/loading-ravenwatch.webp.b64"
+  },
+  {
+   "name": "loading-thornwick",
+   "file": "loading-thornwick.webp",
+   "bytes": 669634,
+   "sha256": "a33cb3013d307cec599303d34b6b346d049778def4851a6cc5bd2b2098632347",
+   "b64": "b64/loading-thornwick.webp.b64"
+  }
+ ]
+}
