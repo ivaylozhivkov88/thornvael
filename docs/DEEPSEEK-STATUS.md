@@ -307,6 +307,14 @@
 - **Токени (01:10 Sofia, pill):** период **62.75%** (5 584 634 470 / 8 900 000 000), ден 19.12 = **37 367 067** (0.42% от периода; 14.0% от дневния cap 267M), седмица 144.7% (2 962 728 722 / 2 047 000 000); мек лимит днес D=2.40% (≈213M), твърд 3.9%.
 - **Точна точка за продължаване:** след green CI+Deploy на docs HEAD — следващата задача от плана: пълен преглед на `doll-test` комбинациите (без новите скрол/пръстени/амулети); после B wiring (1183 клипа) и Q10/Q52. Gear клетките от листове 4–5 (22) стоят нарязани само в temp `C:\Users\SD\AppData\Local\Temp\opencode\icons-cut5\`; листове 6–12 от PDF-а (99 икони) още не са генерирани/дадени.
 
+## 2026-12-22 00:06 Sofia
+
+- **Час:** 00:06 Sofia, 22.12.2026 — STEP 0 (червен CI първи, преди slice A). Ивайло изрично отмени дневния лимит за 22.12 („работи докато свършиш всичко, дори да е над дневния лимит“); пази се само месечният/провайдърски краен лимит.
+- **Токени (00:05 Sofia, pill):** ден 22.12 = ~0.4M (начало, ден 0.4M започнал); период = **56.23%** по pill-а (реален ~72.6% заради чистенето на `opencode.db` на 19.12); reset 2027-01-04.
+- **Червено на `a3619997`:** CI run `50895379782` **failure**, Deploy run `50895379648` **failure**. Точна грешка от `npm run check:repo` (потвърдена локално и от `gh run view --log-failed`): `public/art/sprites/mercenaries/README.md: contains a forbidden original name (Paladin)` и `public/art/sprites/mercenaries/manifest.json: contains a forbidden original name (Paladin)` (REPO-02/04 banned regex). Други грешки няма — `assets.json`/provenance и manifest-ите са наред.
+- **Поправка:** `public/art/sprites/mercenaries/manifest.json` — `name` `paladin` → `crusader`; `public/art/sprites/mercenaries/README.md` (2 места) — `paladin` → `crusader`; `git mv` на `public/art/sprites/mercenaries/b64/paladin-trimmed.png.b64` → `b64/crusader-trimmed.png.b64` (съдържание непроменено, нищо не е изтрито, без wiring/промяна на арт). Локално `node tools/check-repo.mjs` → `Repo check passed (12234 files)`.
+- **Fix commit:** _(ще бъде допълнено след push и зелен CI+Deploy)_
+
 ## 2026-12-18 11:32 Sofia
 
 - **Час:** 11:32 Sofia, 18.12.2026 (пик 08:00–12:00; днешен бюджет 3.54% от периода при твърд 3.9% — спиране за деня след зеления Deploy).

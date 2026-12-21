@@ -12,7 +12,7 @@ python public/art/sprites/mercenaries/decode_sprites.py
 ```
 
 Result: 16 transparent trimmed PNG — swordswoman, axeman, archer,
-crossbowman, battle-mage, necromancer, rogue, spearman, paladin,
+crossbowman, battle-mage, necromancer, rogue, spearman, crusader,
 barbarian, druid, knight, assassin, warlock, ranger, veteran
 (each `<name>-trimmed.png`) plus `mercenaries-contact.jpg`.
 Original cell 512x512; `manifest.json` gives each bbox in the
@@ -27,7 +27,7 @@ public/art/sprites/mercenaries/. Read README.md there first.
 Files are base64 text in b64/*.b64. Run once:
 python public/art/sprites/mercenaries/decode_sprites.py
 16 transparent PNG: swordswoman, axeman, archer, crossbowman,
-battle-mage, necromancer, rogue, spearman, paladin, barbarian,
+battle-mage, necromancer, rogue, spearman, crusader, barbarian,
 druid, knight, assassin, warlock, ranger, veteran (each
 <name>-trimmed.png), original cell 512x512. manifest.json gives
 bbox in the original cell - restore uniform frame and bottom
