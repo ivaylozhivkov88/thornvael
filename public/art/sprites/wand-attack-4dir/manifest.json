@@ -1,0 +1,598 @@
+{
+  "set": "wand-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "windup",
+    "raise",
+    "flick",
+    "followthrough"
+  ],
+  "sprites": {
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-wand-attack-s-1.png",
+        "trimmed_file": "male-wand-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          144,
+          79,
+          349,
+          500
+        ],
+        "trimmed_size": [
+          205,
+          421
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-wand-attack-s-2.png",
+        "trimmed_file": "male-wand-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          165,
+          17,
+          366,
+          502
+        ],
+        "trimmed_size": [
+          201,
+          485
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "flick",
+        "file": "male-wand-attack-s-3.png",
+        "trimmed_file": "male-wand-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          133,
+          106,
+          374,
+          501
+        ],
+        "trimmed_size": [
+          241,
+          395
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-wand-attack-s-4.png",
+        "trimmed_file": "male-wand-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          205,
+          111,
+          408,
+          502
+        ],
+        "trimmed_size": [
+          203,
+          391
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-wand-attack-e-1.png",
+        "trimmed_file": "male-wand-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          142,
+          74,
+          392,
+          500
+        ],
+        "trimmed_size": [
+          250,
+          426
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-wand-attack-e-2.png",
+        "trimmed_file": "male-wand-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          14,
+          374,
+          496
+        ],
+        "trimmed_size": [
+          260,
+          482
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "flick",
+        "file": "male-wand-attack-e-3.png",
+        "trimmed_file": "male-wand-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          56,
+          118,
+          500,
+          495
+        ],
+        "trimmed_size": [
+          444,
+          377
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-wand-attack-e-4.png",
+        "trimmed_file": "male-wand-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          106,
+          110,
+          444,
+          496
+        ],
+        "trimmed_size": [
+          338,
+          386
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-wand-attack-n-1.png",
+        "trimmed_file": "male-wand-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          76,
+          371,
+          499
+        ],
+        "trimmed_size": [
+          203,
+          423
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-wand-attack-n-2.png",
+        "trimmed_file": "male-wand-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          14,
+          363,
+          500
+        ],
+        "trimmed_size": [
+          233,
+          486
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "flick",
+        "file": "male-wand-attack-n-3.png",
+        "trimmed_file": "male-wand-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          86,
+          117,
+          502,
+          500
+        ],
+        "trimmed_size": [
+          416,
+          383
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-wand-attack-n-4.png",
+        "trimmed_file": "male-wand-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          99,
+          108,
+          301,
+          500
+        ],
+        "trimmed_size": [
+          202,
+          392
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-wand-attack-w-1.png",
+        "trimmed_file": "male-wand-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          119,
+          76,
+          370,
+          501
+        ],
+        "trimmed_size": [
+          251,
+          425
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-wand-attack-w-2.png",
+        "trimmed_file": "male-wand-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          146,
+          14,
+          398,
+          497
+        ],
+        "trimmed_size": [
+          252,
+          483
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "flick",
+        "file": "male-wand-attack-w-3.png",
+        "trimmed_file": "male-wand-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          12,
+          116,
+          454,
+          495
+        ],
+        "trimmed_size": [
+          442,
+          379
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-wand-attack-w-4.png",
+        "trimmed_file": "male-wand-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          64,
+          106,
+          379,
+          498
+        ],
+        "trimmed_size": [
+          315,
+          392
+        ]
+      }
+    ],
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-wand-attack-s-1.png",
+        "trimmed_file": "female-wand-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          144,
+          79,
+          349,
+          500
+        ],
+        "trimmed_size": [
+          205,
+          421
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-wand-attack-s-2.png",
+        "trimmed_file": "female-wand-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          165,
+          16,
+          366,
+          502
+        ],
+        "trimmed_size": [
+          201,
+          486
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "flick",
+        "file": "female-wand-attack-s-3.png",
+        "trimmed_file": "female-wand-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          106,
+          374,
+          501
+        ],
+        "trimmed_size": [
+          242,
+          395
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-wand-attack-s-4.png",
+        "trimmed_file": "female-wand-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          206,
+          110,
+          409,
+          501
+        ],
+        "trimmed_size": [
+          203,
+          391
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-wand-attack-e-1.png",
+        "trimmed_file": "female-wand-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          142,
+          74,
+          392,
+          500
+        ],
+        "trimmed_size": [
+          250,
+          426
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-wand-attack-e-2.png",
+        "trimmed_file": "female-wand-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          14,
+          374,
+          496
+        ],
+        "trimmed_size": [
+          260,
+          482
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "flick",
+        "file": "female-wand-attack-e-3.png",
+        "trimmed_file": "female-wand-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          57,
+          118,
+          500,
+          495
+        ],
+        "trimmed_size": [
+          443,
+          377
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-wand-attack-e-4.png",
+        "trimmed_file": "female-wand-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          106,
+          110,
+          444,
+          495
+        ],
+        "trimmed_size": [
+          338,
+          385
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-wand-attack-n-1.png",
+        "trimmed_file": "female-wand-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          75,
+          371,
+          498
+        ],
+        "trimmed_size": [
+          203,
+          423
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-wand-attack-n-2.png",
+        "trimmed_file": "female-wand-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          131,
+          13,
+          363,
+          500
+        ],
+        "trimmed_size": [
+          232,
+          487
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "flick",
+        "file": "female-wand-attack-n-3.png",
+        "trimmed_file": "female-wand-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          86,
+          116,
+          503,
+          499
+        ],
+        "trimmed_size": [
+          417,
+          383
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-wand-attack-n-4.png",
+        "trimmed_file": "female-wand-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          100,
+          108,
+          301,
+          500
+        ],
+        "trimmed_size": [
+          201,
+          392
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-wand-attack-w-1.png",
+        "trimmed_file": "female-wand-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          119,
+          74,
+          370,
+          500
+        ],
+        "trimmed_size": [
+          251,
+          426
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-wand-attack-w-2.png",
+        "trimmed_file": "female-wand-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          146,
+          13,
+          398,
+          497
+        ],
+        "trimmed_size": [
+          252,
+          484
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "flick",
+        "file": "female-wand-attack-w-3.png",
+        "trimmed_file": "female-wand-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          10,
+          116,
+          453,
+          495
+        ],
+        "trimmed_size": [
+          443,
+          379
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-wand-attack-w-4.png",
+        "trimmed_file": "female-wand-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          63,
+          106,
+          378,
+          498
+        ],
+        "trimmed_size": [
+          315,
+          392
+        ]
+      }
+    ]
+  }
+}
