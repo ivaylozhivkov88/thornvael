@@ -1,0 +1,266 @@
+{
+  "source": "Gemini_Generated_Image_893face6c958b034.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x4",
+  "items": [
+    {
+      "name": "ruin-arch",
+      "cell_index": 0,
+      "bbox": [
+        37,
+        68,
+        477,
+        473
+      ],
+      "trimmed_size": [
+        440,
+        405
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a09e6aed3c04e31b3049a6838e0f029f0a0501825c1b666892fa480d1218e18b"
+    },
+    {
+      "name": "cactus",
+      "cell_index": 1,
+      "bbox": [
+        144,
+        56,
+        369,
+        478
+      ],
+      "trimmed_size": [
+        225,
+        422
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "b3dfcd19cfe3c0b65422d2bc53e5bbeb37f1599240a95a45143ae078b98eb140"
+    },
+    {
+      "name": "beast-bones",
+      "cell_index": 2,
+      "bbox": [
+        35,
+        138,
+        483,
+        436
+      ],
+      "trimmed_size": [
+        448,
+        298
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "252716c44835900362151c62c9f63080285c9071136c202556459aae9bbf4d49"
+    },
+    {
+      "name": "desert-tent",
+      "cell_index": 3,
+      "bbox": [
+        25,
+        124,
+        490,
+        439
+      ],
+      "trimmed_size": [
+        465,
+        315
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f1dd34cfbff16071b0fd36106bb5430a1d7cb6c3e4631da73edc60f21dfe8999"
+    },
+    {
+      "name": "clay-pots",
+      "cell_index": 4,
+      "bbox": [
+        66,
+        116,
+        449,
+        434
+      ],
+      "trimmed_size": [
+        383,
+        318
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "e358e06464b9a281a561695c05f87576afefa531015280d948a2142103e5618a"
+    },
+    {
+      "name": "palm-tree",
+      "cell_index": 5,
+      "bbox": [
+        82,
+        36,
+        438,
+        481
+      ],
+      "trimmed_size": [
+        356,
+        445
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "ec8fb34d76291061300da20a8a72ad6f32351ec41e266a2217a45fbd089b102f"
+    },
+    {
+      "name": "oasis-rocks",
+      "cell_index": 6,
+      "bbox": [
+        28,
+        125,
+        484,
+        436
+      ],
+      "trimmed_size": [
+        456,
+        311
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "001d13701c07731a639b1e9908d47f5365c9c2d6cc62b916847055938ea0508f"
+    },
+    {
+      "name": "obelisk",
+      "cell_index": 7,
+      "bbox": [
+        62,
+        46,
+        438,
+        477
+      ],
+      "trimmed_size": [
+        376,
+        431
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "c481892ce6050c4de3b5bb4ce7baaea0a53f19fc3fd64038bb5f27c554edb0e2"
+    },
+    {
+      "name": "swamp-tree",
+      "cell_index": 8,
+      "bbox": [
+        54,
+        50,
+        459,
+        478
+      ],
+      "trimmed_size": [
+        405,
+        428
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "2b5f09d7734cc888c835f475db99a1a89a933a5c6fc405422955be4e928e6b54"
+    },
+    {
+      "name": "reeds",
+      "cell_index": 9,
+      "bbox": [
+        50,
+        62,
+        451,
+        471
+      ],
+      "trimmed_size": [
+        401,
+        409
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "39ff6ae32a182cad7b112dd153fd9079d33610a919e0976b3f146950b38e6a69"
+    },
+    {
+      "name": "swamp-walkway",
+      "cell_index": 10,
+      "bbox": [
+        36,
+        119,
+        476,
+        458
+      ],
+      "trimmed_size": [
+        440,
+        339
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a708e12802f36b2a605eab93578483856dd4a017098cc46d32a6a2939ca71034"
+    },
+    {
+      "name": "stone-idol",
+      "cell_index": 11,
+      "bbox": [
+        84,
+        61,
+        422,
+        471
+      ],
+      "trimmed_size": [
+        338,
+        410
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "ceae8919ad54497e4d94d2829a560bef37810244bf7f30896c378839b2581550"
+    },
+    {
+      "name": "giant-mushroom",
+      "cell_index": 12,
+      "bbox": [
+        66,
+        61,
+        447,
+        474
+      ],
+      "trimmed_size": [
+        381,
+        413
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "963f77ddc06f6a6e59909c59f8e5f91d03caa90c5cfd57d5c15184baf253dced"
+    },
+    {
+      "name": "sunken-boat",
+      "cell_index": 13,
+      "bbox": [
+        39,
+        146,
+        476,
+        444
+      ],
+      "trimmed_size": [
+        437,
+        298
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "166c33447fad5ba4e0864fc65db8fc0adf4d4817646bc6f608ef43fa878a51c9"
+    },
+    {
+      "name": "moss-branch",
+      "cell_index": 14,
+      "bbox": [
+        33,
+        78,
+        473,
+        462
+      ],
+      "trimmed_size": [
+        440,
+        384
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "d393c4070fd51c1230e7911768fe889cff0e208b5f2ef43a130ed29026bf7e56"
+    },
+    {
+      "name": "pond-rocks",
+      "cell_index": 15,
+      "bbox": [
+        26,
+        105,
+        479,
+        452
+      ],
+      "trimmed_size": [
+        453,
+        347
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f483ac5567f33eadc22d1036df96e237df3adf642e17b6d3329f6d67d2207b4b"
+    }
+  ]
+}
