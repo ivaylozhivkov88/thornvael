@@ -1,0 +1,155 @@
+{
+  "blessing-light": {
+    "source": "Gemini_Generated_Image_-_2026-12-21T135350.265.jpeg",
+    "cell": 512,
+    "anchor": "ground ring centre approx (256,460) in 512 cell; light descends from top centre, empty middle for hero",
+    "effect": "Blessing golden light descending, one-shot (peak frame 6), frames 14-16 practically empty as generated",
+    "loop": false,
+    "frames": [
+      {
+        "frame": 1,
+        "bbox": [
+          215,
+          78,
+          297,
+          259
+        ]
+      },
+      {
+        "frame": 2,
+        "bbox": [
+          120,
+          69,
+          390,
+          471
+        ]
+      },
+      {
+        "frame": 3,
+        "bbox": [
+          110,
+          62,
+          404,
+          483
+        ]
+      },
+      {
+        "frame": 4,
+        "bbox": [
+          108,
+          56,
+          405,
+          484
+        ]
+      },
+      {
+        "frame": 5,
+        "bbox": [
+          106,
+          56,
+          406,
+          486
+        ]
+      },
+      {
+        "frame": 6,
+        "bbox": [
+          93,
+          36,
+          420,
+          493
+        ]
+      },
+      {
+        "frame": 7,
+        "bbox": [
+          107,
+          50,
+          406,
+          486
+        ]
+      },
+      {
+        "frame": 8,
+        "bbox": [
+          115,
+          64,
+          397,
+          480
+        ]
+      },
+      {
+        "frame": 9,
+        "bbox": [
+          115,
+          63,
+          397,
+          479
+        ]
+      },
+      {
+        "frame": 10,
+        "bbox": [
+          117,
+          68,
+          395,
+          478
+        ]
+      },
+      {
+        "frame": 11,
+        "bbox": [
+          117,
+          73,
+          394,
+          478
+        ]
+      },
+      {
+        "frame": 12,
+        "bbox": [
+          119,
+          82,
+          391,
+          471
+        ]
+      },
+      {
+        "frame": 13,
+        "bbox": [
+          119,
+          92,
+          393,
+          475
+        ]
+      },
+      {
+        "frame": 14,
+        "bbox": [
+          189,
+          113,
+          319,
+          338
+        ]
+      },
+      {
+        "frame": 15,
+        "bbox": [
+          202,
+          235,
+          307,
+          334
+        ]
+      },
+      {
+        "frame": 16,
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}
