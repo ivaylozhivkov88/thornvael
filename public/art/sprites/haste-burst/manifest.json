@@ -1,0 +1,150 @@
+{
+  "haste-burst": {
+    "source": "Gemini_Generated_Image_-_2026-12-21T135255.055.jpeg",
+    "cell": 512,
+    "anchor": "centre of vortex / bottom speed ring; empty centre for ally",
+    "loop": false,
+    "kind": "one-shot cast burst, grows peaks frame 6 fades, frame 16 nearly empty",
+    "frames": [
+      {
+        "frame": 1,
+        "bbox": [
+          86,
+          236,
+          426,
+          484
+        ]
+      },
+      {
+        "frame": 2,
+        "bbox": [
+          87,
+          130,
+          426,
+          485
+        ]
+      },
+      {
+        "frame": 3,
+        "bbox": [
+          84,
+          96,
+          430,
+          487
+        ]
+      },
+      {
+        "frame": 4,
+        "bbox": [
+          84,
+          100,
+          438,
+          488
+        ]
+      },
+      {
+        "frame": 5,
+        "bbox": [
+          84,
+          77,
+          432,
+          488
+        ]
+      },
+      {
+        "frame": 6,
+        "bbox": [
+          44,
+          36,
+          474,
+          496
+        ]
+      },
+      {
+        "frame": 7,
+        "bbox": [
+          50,
+          81,
+          462,
+          490
+        ]
+      },
+      {
+        "frame": 8,
+        "bbox": [
+          92,
+          119,
+          434,
+          484
+        ]
+      },
+      {
+        "frame": 9,
+        "bbox": [
+          92,
+          119,
+          434,
+          484
+        ]
+      },
+      {
+        "frame": 10,
+        "bbox": [
+          88,
+          148,
+          426,
+          483
+        ]
+      },
+      {
+        "frame": 11,
+        "bbox": [
+          87,
+          192,
+          426,
+          483
+        ]
+      },
+      {
+        "frame": 12,
+        "bbox": [
+          111,
+          230,
+          411,
+          467
+        ]
+      },
+      {
+        "frame": 13,
+        "bbox": [
+          95,
+          239,
+          411,
+          467
+        ]
+      },
+      {
+        "frame": 14,
+        "bbox": [
+          108,
+          252,
+          367,
+          463
+        ]
+      },
+      {
+        "frame": 15,
+        "bbox": [
+          159,
+          276,
+          373,
+          419
+        ]
+      },
+      {
+        "frame": 16,
+        "bbox": null
+      }
+    ]
+  }
+}
