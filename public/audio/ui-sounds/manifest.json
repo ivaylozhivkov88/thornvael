@@ -1,0 +1,89 @@
+{
+ "count": 12,
+ "files": [
+  {
+   "name": "ui_click",
+   "file": "ui_click.mp3",
+   "bytes": 4432,
+   "sha256": "4f37fa60756a592d79fce36a4d376f8dda6a956d1df83e60cf030203344e82f3",
+   "b64": "b64/ui_click.mp3.b64"
+  },
+  {
+   "name": "ui_close",
+   "file": "ui_close.mp3",
+   "bytes": 8821,
+   "sha256": "8d7c00ac0c26b4fd90e72663b311ab90940b360b61b1f54dcfbe66919005110e",
+   "b64": "b64/ui_close.mp3.b64"
+  },
+  {
+   "name": "ui_coin",
+   "file": "ui_coin.mp3",
+   "bytes": 12582,
+   "sha256": "1c75a0226488434eecc0f7e4e7c1df882622e75794cd2bd26029063f5e8b652c",
+   "b64": "b64/ui_coin.mp3.b64"
+  },
+  {
+   "name": "ui_equip",
+   "file": "ui_equip.mp3",
+   "bytes": 13836,
+   "sha256": "0092a6f785124c6a2902d848d03a9994e35b855e748a6920d8bc4a7e3e60c047",
+   "b64": "b64/ui_equip.mp3.b64"
+  },
+  {
+   "name": "ui_error",
+   "file": "ui_error.mp3",
+   "bytes": 12582,
+   "sha256": "9b6a4cc02ff71789132d76fd4b3bc9ad2ae1a7e20ed697c79785c3bc99461eec",
+   "b64": "b64/ui_error.mp3.b64"
+  },
+  {
+   "name": "ui_hover",
+   "file": "ui_hover.mp3",
+   "bytes": 3805,
+   "sha256": "938b11c73dd72451db490548737ef1e3050bf68d387289e6cec98cdcedc24b28",
+   "b64": "b64/ui_hover.mp3.b64"
+  },
+  {
+   "name": "ui_level-up",
+   "file": "ui_level-up.mp3",
+   "bytes": 44556,
+   "sha256": "26ff12d985b6c405ec6f3edc68c4a1ef6dff91a4974412d6384d94c539ef4471",
+   "b64": "b64/ui_level-up.mp3.b64"
+  },
+  {
+   "name": "ui_map-open",
+   "file": "ui_map-open.mp3",
+   "bytes": 18225,
+   "sha256": "9f89fac33181753a2242e23cce0a2c18f73204271709a1e665b10c0f344a78b6",
+   "b64": "b64/ui_map-open.mp3.b64"
+  },
+  {
+   "name": "ui_open-inventory",
+   "file": "ui_open-inventory.mp3",
+   "bytes": 12582,
+   "sha256": "68a333ed3ddd7dec011a0da17372b26339b860e8e507ed1fa809674d7cd47f00",
+   "b64": "b64/ui_open-inventory.mp3.b64"
+  },
+  {
+   "name": "ui_page-turn",
+   "file": "ui_page-turn.mp3",
+   "bytes": 15090,
+   "sha256": "b2c21750c0cc8ba63dec6eb7746eb2c62da64eeb61f3c3cf5ed8835bd10aeb3b",
+   "b64": "b64/ui_page-turn.mp3.b64"
+  },
+  {
+   "name": "ui_potion-drink",
+   "file": "ui_potion-drink.mp3",
+   "bytes": 23240,
+   "sha256": "528f17a38471715fa8690f23e9c9db55a66936adc66abe1f9b1a42f4b43e5255",
+   "b64": "b64/ui_potion-drink.mp3.b64"
+  },
+  {
+   "name": "ui_quest-complete",
+   "file": "ui_quest-complete.mp3",
+   "bytes": 40168,
+   "sha256": "ca62028535e2c6d14f088a4344ed6cfdb154357d2237e2353c04a8d7f4a136cf",
+   "b64": "b64/ui_quest-complete.mp3.b64"
+  }
+ ]
+}
