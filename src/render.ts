@@ -26,6 +26,7 @@ import {
 } from './sprites/units';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
+import { classifyHeroWeaponKind, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
 import { DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS, runWithPool } from './sprites/load-pool';
 import { ArtPreview } from './sprites/preview';
@@ -94,13 +95,8 @@ export function getHeroWeaponVisual(itemDef?: { name: string; cls?: number } | n
   return 'sword';
 }
 
-export function classifyHeroWeapon(itemDef?: { name: string; cls?: number } | null): 'sword' | 'axe' | 'staff' | 'bow' {
-  if (!itemDef) return 'sword';
-  const name = itemDef.name.toLowerCase();
-  if (name.includes('axe') || name.includes('hatchet') || name.includes('cleaver') || name.includes('halberd') || name.includes('decapitator')) return 'axe';
-  if (name.includes('bow') || name.includes('arbalest') || name.includes('arrow') || name.includes('crossbow') || name.includes('windpiercer')) return 'bow';
-  if (name.includes('staff') || name.includes('wand') || name.includes('siphon') || name.includes('focus') || (itemDef.cls === 2 && !name.includes('dagger'))) return 'staff';
-  return 'sword';
+export function classifyHeroWeapon(itemDef?: { name: string; cls?: number } | null): HeroWeaponKind {
+  return classifyHeroWeaponKind(itemDef);
 }
 
 export function getHeroArmorVisualTier(itemDef?: { name: string; tier?: number } | null): number {
@@ -2037,10 +2033,10 @@ export class Renderer {
     const handX = hx + Math.cos(weaponAng) * (7 * scale);
     const handY = hy - 14 * scale + Math.sin(weaponAng) * (4 * scale);
 
-    if (weaponKind === 'sword' || weaponKind === 'axe') {
+    if (weaponKind === 'sword' || weaponKind === 'axe' || weaponKind === 'mace') {
       const tipDist = (weaponKind === 'sword' ? 20 : 16) * scale;
       drawGlint(g, handX + Math.cos(weaponAng) * tipDist, handY + Math.sin(weaponAng) * tipDist, sim.tick, 77);
-    } else if (weaponKind === 'staff') {
+    } else if (weaponKind === 'staff' || weaponKind === 'wand') {
       const staffTipX = handX + Math.cos(weaponAng) * (24 * scale);
       const staffTipY = handY + Math.sin(weaponAng) * (24 * scale);
       const crystalPulse = 0.8 + 0.2 * Math.sin(now * 0.008);
@@ -2332,6 +2328,10 @@ export class Renderer {
         const armorDef = armorId >= 0 ? getItemDef(armorId) : undefined;
         const helmId = isHero && sim.hero ? sim.hero.eq[Slot.Helm] : -1;
         const helmDef = helmId >= 0 ? getItemDef(helmId) : undefined;
+        const shieldId = isHero && sim.hero ? sim.hero.eq[Slot.Shield] : -1;
+        const shieldDef = shieldId >= 0 ? getItemDef(shieldId) : undefined;
+        const bootsId = isHero && sim.hero ? sim.hero.eq[Slot.Boots] : -1;
+        const bootsDef = bootsId >= 0 ? getItemDef(bootsId) : undefined;
         const helmetForm = helmetFormForItem(helmDef);
         const helmetTint = helmetForm ? equipmentArmourTint(helmDef, getHeroArmorVisualTier(helmDef)) ?? 0 : 0;
         const weaponVisual = isHero ? getHeroWeaponVisual(weaponDef) : 'sword';
@@ -2341,7 +2341,22 @@ export class Renderer {
         const armourTint = armourItemTint || (HERO_ARMOUR_TINTS[Math.min(HERO_ARMOUR_TINTS.length - 1, Math.max(0, armorTier))] ?? 0x71797e);
         this.animation?.sample(sim, i, this.pose);
         const stone = !!(mask & (1 << St.Stone));
-        s.setHelmet(helmetForm, helmetTint);
+        // 16-direction slot layers: one full-body base set + derived overlay pieces for
+        // the other equipped slots (weapon > armor/robe > boots > helmet > shield base).
+        const hero16Layers = isHero && sim.hero
+          ? resolveHeroLayers({
+              sex: sim.hero.female ? 'female' : 'male',
+              weapon: weaponDef ?? null,
+              armor: armorDef ?? null,
+              helmet: helmDef ?? null,
+              shield: shieldDef ?? null,
+              boots: bootsDef ?? null,
+            })
+          : [];
+        const helmet16 = hero16Layers.some((layer) => layer.slot === 'helmet');
+        s.setHero16(hero16Layers);
+        // The legacy 96px-cell helmet overlay yields to the helmet-16 slot layer.
+        s.setHelmet(helmet16 ? null : helmetForm, helmetTint);
         s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;

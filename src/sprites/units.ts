@@ -4,6 +4,14 @@ import { animationFrame, palette, sheetDirection } from './palette';
 import type { AnimationPose } from './combat-animation';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
 import { HelmetSprite, type HelmetForm } from './helmets';
+import { Dir16Atlas } from './dir16-atlas';
+import {
+  DIR16_DISPLAY_SCALE,
+  DIR16_GROUND_OFFSET,
+  dir16SectorForSimDir,
+  dir16SectorName,
+  type HeroLayerEntry,
+} from './hero16';
 
 export const UNIT_ART = ['hero', 'hero-warrior', 'hero-warrior-mixamo', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
   'briar-hound', 'thorn-boar', 'flintback', 'mire-wisp', 'cinder-shaman', 'quill-fiend', 'necromancer'] as const;
@@ -596,6 +604,18 @@ function loadPixiFilters(): Promise<PixiFiltersModule> {
   return pixiFiltersPromise;
 }
 
+interface Hero16View {
+  entry: HeroLayerEntry;
+  sprite: Sprite;
+  atlas: Dir16Atlas | null;
+  requested: boolean;
+  sector: number;
+  frameKey: string;
+}
+
+const hero16ViewKey = (entry: Pick<HeroLayerEntry, 'setId' | 'sex' | 'piece'>): string =>
+  `${entry.setId}:${entry.sex}:${entry.piece ? 'piece' : 'full'}`;
+
 export class UnitSprite extends Container {
   readonly layers = Array.from({ length: 4 }, () => new Sprite());
   private frameKey = '';
@@ -609,6 +629,17 @@ export class UnitSprite extends Container {
   private helmetSprite: HelmetSprite | null = null;
   private helmetForm: HelmetForm | null = null;
   private helmetTint = 0;
+  // 16-direction hero slot layers (weapon first; armor/helmet sets join the same stack).
+  private hero16Root: Container | null = null;
+  private hero16Layers: readonly HeroLayerEntry[] = [];
+  private readonly hero16Views = new Map<string, Hero16View>();
+  private hero16Key = '';
+  private hero16Active = false;
+  private hero16Sector = -1;
+  private hero16Frame = '';
+  /** Test seam: unit tests swap this so 16-dir layer state can run without decoding images. */
+  static hero16Loader: (entry: HeroLayerEntry) => Promise<Dir16Atlas | null> =
+    (entry) => Dir16Atlas.load(entry.def, entry.sex, entry.piece);
   // SPR2: base scale captured on first update (set by the renderer at spawn),
   // breathing phase desynced per instance so a crowd does not pulse in unison.
   private baseScaleX = 0;
@@ -655,6 +686,72 @@ export class UnitSprite extends Container {
       this.addChild(this.helmetSprite);
     }
     this.helmetSprite.setHelmet(form, tint);
+  }
+
+  /**
+   * Set the 16-direction slot layers for this sprite (weapon now; future armor-16 /
+   * helmet-16 join the same list). An empty list keeps the legacy atlas body. Each
+   * slot is its own view, so swapping a sword for an axe replaces only the weapon
+   * layer and leaves the other slots untouched.
+   */
+  setHero16(layers: readonly HeroLayerEntry[]): void {
+    const key = layers.map(hero16ViewKey).join('|');
+    if (key === this.hero16Key) return;
+    this.hero16Key = key;
+    this.hero16Layers = layers;
+    if (!layers.length) {
+      this.hero16Active = false;
+      this.hero16Sector = -1;
+      this.hero16Frame = '';
+      if (this.hero16Root) this.hero16Root.visible = false;
+      for (const view of this.hero16Views.values()) view.sprite.visible = false;
+      for (const s of this.layers) s.visible = true;
+      return;
+    }
+    if (!this.hero16Root) {
+      this.hero16Root = new Container();
+      this.hero16Root.visible = false;
+      this.addChildAt(this.hero16Root, 0);
+    }
+    const wanted = new Set(layers.map(hero16ViewKey));
+    for (const [k, view] of this.hero16Views) {
+      if (wanted.has(k)) continue;
+      view.sprite.destroy();
+      this.hero16Views.delete(k);
+    }
+    for (const entry of layers) {
+      const k = hero16ViewKey(entry);
+      let view = this.hero16Views.get(k);
+      if (!view) {
+        const sprite = new Sprite();
+        sprite.anchor.set(0, 0);
+        sprite.visible = false;
+        this.hero16Root.addChild(sprite);
+        view = { entry, sprite, atlas: null, requested: false, sector: -1, frameKey: '' };
+        this.hero16Views.set(k, view);
+      } else {
+        view.entry = entry;
+      }
+      if (!view.atlas && !view.requested) {
+        view.requested = true;
+        const target = view;
+        void UnitSprite.hero16Loader(entry).then((atlas) => {
+          const cur = this.hero16Views.get(k);
+          if (cur !== target) return;
+          if (!atlas) { cur.requested = false; return; }
+          cur.atlas = atlas;
+          cur.frameKey = '';
+        }).catch(() => {
+          const cur = this.hero16Views.get(k);
+          if (cur === target) cur.requested = false;
+        });
+      }
+    }
+    // Re-append in slot order (armor -> weapon -> helmet) so the stack draws bottom-up.
+    for (const entry of layers) {
+      const view = this.hero16Views.get(hero16ViewKey(entry));
+      if (view && this.hero16Root.children.includes(view.sprite)) this.hero16Root.addChild(view.sprite);
+    }
   }
 
   update(
@@ -729,6 +826,44 @@ export class UnitSprite extends Container {
       this.frameKey = key;
     }
 
+    // 16-direction hero slot layers: when every active layer is loaded they replace the
+    // legacy multi-layer body; while loading (or for bow/staff/no weapon chains) it stays.
+    const hero16Ready = this.hero16Layers.length > 0 && this.hero16Layers.every((layer) => {
+      const view = this.hero16Views.get(hero16ViewKey(layer));
+      return !!view?.atlas;
+    });
+    this.hero16Active = hero16Ready;
+    if (this.hero16Root) this.hero16Root.visible = hero16Ready;
+    for (const layer of this.layers) layer.visible = !hero16Ready;
+    if (hero16Ready) {
+      const sector = dir16SectorForSimDir(dir);
+      this.hero16Sector = sector;
+      const pendingTint = this.bossDef && statusTint === 0 ? this.bossDef.auraTint : statusTint;
+      const layerTint = stone ? 0x8a8a8a : pendingTint > 0 ? pendingTint : 0xffffff;
+      const scale = DIR16_DISPLAY_SCALE;
+      let frameLabel = '';
+      for (const entry of this.hero16Layers) {
+        const view = this.hero16Views.get(hero16ViewKey(entry))!;
+        const frame = view.atlas!.frame(sector);
+        const viewKey = `${entry.setId}/${entry.sex}/${sector}`;
+        if (view.frameKey !== viewKey) {
+          view.sprite.texture = frame.texture;
+          view.sector = sector;
+          view.frameKey = viewKey;
+        }
+        view.sprite.position.set(frame.offsetX * scale, frame.offsetY * scale + DIR16_GROUND_OFFSET);
+        view.sprite.scale.set(scale, scale);
+        if (view.sprite.tint !== layerTint) view.sprite.tint = layerTint;
+        view.sprite.visible = true;
+        frameLabel = `${entry.setId}/${entry.sex}/${dir16SectorName(sector)}`;
+      }
+      this.hero16Frame = frameLabel;
+    } else {
+      this.hero16Sector = -1;
+      this.hero16Frame = '';
+      for (const view of this.hero16Views.values()) view.sprite.visible = false;
+    }
+
     // SPR3: additive hit-flash silhouette. Triggered when the hurt clip starts
     // (frame 0 entry), decays per sim tick. It is a pure overlay: layer tints
     // (palette and status colour) are never replaced, so a poisoning/burning
@@ -754,8 +889,21 @@ export class UnitSprite extends Container {
     if (this.flashAlpha <= 0.02 || stone) this.flashAlpha = 0;
     this.flashSprite.visible = this.flashAlpha > 0.02;
     if (this.flashSprite.visible) {
-      this.flashSprite.texture = this.layers[0]!.texture;
-      this.flashSprite.scale.copyFrom(this.layers[0]!.scale);
+      const lastEntry = this.hero16Layers[this.hero16Layers.length - 1];
+      const top = this.hero16Active && lastEntry
+        ? this.hero16Views.get(hero16ViewKey(lastEntry))?.sprite
+        : undefined;
+      if (top) {
+        this.flashSprite.texture = top.texture;
+        this.flashSprite.anchor.set(0, 0);
+        this.flashSprite.position.copyFrom(top.position);
+        this.flashSprite.scale.copyFrom(top.scale);
+      } else {
+        this.flashSprite.anchor.set(0.5, 0.85);
+        this.flashSprite.position.set(0, 0);
+        this.flashSprite.texture = this.layers[0]!.texture;
+        this.flashSprite.scale.copyFrom(this.layers[0]!.scale);
+      }
       this.flashSprite.alpha = this.flashAlpha;
     }
     this.prevResolvedClip = this.resolvedClip;
@@ -812,6 +960,8 @@ export class UnitSprite extends Container {
     this.outlineFilter?.destroy();
     this.outlineFilter = null;
     if (this.filters) this.filters = null;
+    this.hero16Views.clear();
+    this.hero16Layers = [];
     super.destroy(options);
   }
 
@@ -835,6 +985,23 @@ export class UnitSprite extends Container {
       armorTier: this.armorTier,
       heroicScale: this.heroicScale,
       helmet: this.helmetSprite?.inspect() ?? null,
+      hero16: this.inspectHero16(),
+    };
+  }
+
+  private inspectHero16() {
+    const lastEntry = this.hero16Layers[this.hero16Layers.length - 1];
+    const lastView = lastEntry ? this.hero16Views.get(hero16ViewKey(lastEntry)) : undefined;
+    return {
+      active: this.hero16Active,
+      layers: this.hero16Layers.map((entry) => {
+        const view = this.hero16Views.get(hero16ViewKey(entry));
+        return { slot: entry.slot, set: entry.setId, sex: entry.sex, piece: entry.piece, loaded: !!view?.atlas, sector: view?.sector ?? -1 };
+      }),
+      sector: this.hero16Sector,
+      sectorName: this.hero16Sector >= 0 ? dir16SectorName(this.hero16Sector) : null,
+      frame: this.hero16Frame,
+      source: this.hero16Active && lastView ? lastView.sprite.texture.source.uid : 0,
     };
   }
 }

@@ -1,0 +1,2279 @@
+{
+ "version": 1,
+ "cell": 512,
+ "pivotX": 256,
+ "generator": "tools/make-hero16-pieces.mjs",
+ "source": "Ivan's Gemini 16-dir sets via Muse 21.12.2026 (derived slot overlays, source art unchanged)",
+ "sets": {
+  "armor": {
+   "male": {
+    "s": {
+     "file": "male-armor-s.png",
+     "bbox": [
+      197,
+      112,
+      311,
+      312
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      114,
+      200
+     ]
+    },
+    "sse": {
+     "file": "male-armor-sse.png",
+     "bbox": [
+      197,
+      112,
+      315,
+      312
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      118,
+      200
+     ]
+    },
+    "se": {
+     "file": "male-armor-se.png",
+     "bbox": [
+      200,
+      112,
+      303,
+      312
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      103,
+      200
+     ]
+    },
+    "ese": {
+     "file": "male-armor-ese.png",
+     "bbox": [
+      203,
+      112,
+      303,
+      312
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      100,
+      200
+     ]
+    },
+    "e": {
+     "file": "male-armor-e.png",
+     "bbox": [
+      208,
+      113,
+      293,
+      312
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      85,
+      199
+     ]
+    },
+    "ene": {
+     "file": "male-armor-ene.png",
+     "bbox": [
+      201,
+      114,
+      303,
+      312
+     ],
+     "groundY": 487,
+     "trimmed_size": [
+      102,
+      198
+     ]
+    },
+    "ne": {
+     "file": "male-armor-ne.png",
+     "bbox": [
+      182,
+      114,
+      299,
+      312
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      117,
+      198
+     ]
+    },
+    "nne": {
+     "file": "male-armor-nne.png",
+     "bbox": [
+      182,
+      114,
+      313,
+      312
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      131,
+      198
+     ]
+    },
+    "n": {
+     "file": "male-armor-n.png",
+     "bbox": [
+      180,
+      114,
+      313,
+      312
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      133,
+      198
+     ]
+    },
+    "nnw": {
+     "file": "male-armor-nnw.png",
+     "bbox": [
+      180,
+      115,
+      303,
+      312
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      123,
+      197
+     ]
+    },
+    "nw": {
+     "file": "male-armor-nw.png",
+     "bbox": [
+      184,
+      115,
+      301,
+      312
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      117,
+      197
+     ]
+    },
+    "wnw": {
+     "file": "male-armor-wnw.png",
+     "bbox": [
+      206,
+      115,
+      316,
+      312
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      110,
+      197
+     ]
+    },
+    "w": {
+     "file": "male-armor-w.png",
+     "bbox": [
+      214,
+      113,
+      304,
+      312
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      90,
+      199
+     ]
+    },
+    "wsw": {
+     "file": "male-armor-wsw.png",
+     "bbox": [
+      195,
+      116,
+      311,
+      312
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      116,
+      196
+     ]
+    },
+    "sw": {
+     "file": "male-armor-sw.png",
+     "bbox": [
+      205,
+      114,
+      311,
+      312
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      106,
+      198
+     ]
+    },
+    "ssw": {
+     "file": "male-armor-ssw.png",
+     "bbox": [
+      194,
+      112,
+      311,
+      312
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      117,
+      200
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-armor-s.png",
+     "bbox": [
+      183,
+      112,
+      311,
+      302
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      128,
+      190
+     ]
+    },
+    "sse": {
+     "file": "female-armor-sse.png",
+     "bbox": [
+      197,
+      112,
+      309,
+      306
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      112,
+      194
+     ]
+    },
+    "se": {
+     "file": "female-armor-se.png",
+     "bbox": [
+      201,
+      112,
+      303,
+      297
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      102,
+      185
+     ]
+    },
+    "ese": {
+     "file": "female-armor-ese.png",
+     "bbox": [
+      203,
+      112,
+      303,
+      297
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      100,
+      185
+     ]
+    },
+    "e": {
+     "file": "female-armor-e.png",
+     "bbox": [
+      210,
+      112,
+      292,
+      310
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      82,
+      198
+     ]
+    },
+    "ene": {
+     "file": "female-armor-ene.png",
+     "bbox": [
+      203,
+      112,
+      301,
+      312
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      98,
+      200
+     ]
+    },
+    "ne": {
+     "file": "female-armor-ne.png",
+     "bbox": [
+      184,
+      112,
+      300,
+      302
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      116,
+      190
+     ]
+    },
+    "nne": {
+     "file": "female-armor-nne.png",
+     "bbox": [
+      183,
+      112,
+      318,
+      310
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      135,
+      198
+     ]
+    },
+    "n": {
+     "file": "female-armor-n.png",
+     "bbox": [
+      182,
+      112,
+      315,
+      309
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      133,
+      197
+     ]
+    },
+    "nnw": {
+     "file": "female-armor-nnw.png",
+     "bbox": [
+      182,
+      112,
+      302,
+      301
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      120,
+      189
+     ]
+    },
+    "nw": {
+     "file": "female-armor-nw.png",
+     "bbox": [
+      186,
+      112,
+      305,
+      301
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      119,
+      189
+     ]
+    },
+    "wnw": {
+     "file": "female-armor-wnw.png",
+     "bbox": [
+      207,
+      112,
+      317,
+      306
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      110,
+      194
+     ]
+    },
+    "w": {
+     "file": "female-armor-w.png",
+     "bbox": [
+      218,
+      112,
+      303,
+      310
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      85,
+      198
+     ]
+    },
+    "wsw": {
+     "file": "female-armor-wsw.png",
+     "bbox": [
+      197,
+      112,
+      307,
+      305
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      110,
+      193
+     ]
+    },
+    "sw": {
+     "file": "female-armor-sw.png",
+     "bbox": [
+      205,
+      112,
+      311,
+      299
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      106,
+      187
+     ]
+    },
+    "ssw": {
+     "file": "female-armor-ssw.png",
+     "bbox": [
+      198,
+      112,
+      311,
+      305
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      113,
+      193
+     ]
+    }
+   }
+  },
+  "helmet": {
+   "male": {
+    "s": {
+     "file": "male-helmet-s.png",
+     "bbox": [
+      230,
+      28,
+      281,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      51,
+      43
+     ]
+    },
+    "sse": {
+     "file": "male-helmet-sse.png",
+     "bbox": [
+      230,
+      29,
+      282,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      52,
+      42
+     ]
+    },
+    "se": {
+     "file": "male-helmet-se.png",
+     "bbox": [
+      229,
+      32,
+      284,
+      71
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      55,
+      39
+     ]
+    },
+    "ese": {
+     "file": "male-helmet-ese.png",
+     "bbox": [
+      230,
+      32,
+      285,
+      71
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      55,
+      39
+     ]
+    },
+    "e": {
+     "file": "male-helmet-e.png",
+     "bbox": [
+      226,
+      35,
+      287,
+      71
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      61,
+      36
+     ]
+    },
+    "ene": {
+     "file": "male-helmet-ene.png",
+     "bbox": [
+      223,
+      35,
+      282,
+      71
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      59,
+      36
+     ]
+    },
+    "ne": {
+     "file": "male-helmet-ne.png",
+     "bbox": [
+      223,
+      36,
+      279,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      56,
+      35
+     ]
+    },
+    "nne": {
+     "file": "male-helmet-nne.png",
+     "bbox": [
+      228,
+      34,
+      282,
+      71
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      54,
+      37
+     ]
+    },
+    "n": {
+     "file": "male-helmet-n.png",
+     "bbox": [
+      229,
+      34,
+      282,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      53,
+      37
+     ]
+    },
+    "nnw": {
+     "file": "male-helmet-nnw.png",
+     "bbox": [
+      228,
+      35,
+      283,
+      71
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      55,
+      36
+     ]
+    },
+    "nw": {
+     "file": "male-helmet-nw.png",
+     "bbox": [
+      227,
+      36,
+      283,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      56,
+      35
+     ]
+    },
+    "wnw": {
+     "file": "male-helmet-wnw.png",
+     "bbox": [
+      229,
+      36,
+      285,
+      71
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      56,
+      35
+     ]
+    },
+    "w": {
+     "file": "male-helmet-w.png",
+     "bbox": [
+      225,
+      36,
+      286,
+      71
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      61,
+      35
+     ]
+    },
+    "wsw": {
+     "file": "male-helmet-wsw.png",
+     "bbox": [
+      230,
+      35,
+      287,
+      71
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      57,
+      36
+     ]
+    },
+    "sw": {
+     "file": "male-helmet-sw.png",
+     "bbox": [
+      230,
+      34,
+      287,
+      71
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      57,
+      37
+     ]
+    },
+    "ssw": {
+     "file": "male-helmet-ssw.png",
+     "bbox": [
+      230,
+      30,
+      282,
+      71
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      52,
+      41
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-helmet-s.png",
+     "bbox": [
+      229,
+      29,
+      281,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      52,
+      42
+     ]
+    },
+    "sse": {
+     "file": "female-helmet-sse.png",
+     "bbox": [
+      230,
+      30,
+      283,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      53,
+      41
+     ]
+    },
+    "se": {
+     "file": "female-helmet-se.png",
+     "bbox": [
+      229,
+      32,
+      284,
+      71
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      55,
+      39
+     ]
+    },
+    "ese": {
+     "file": "female-helmet-ese.png",
+     "bbox": [
+      230,
+      33,
+      286,
+      71
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      56,
+      38
+     ]
+    },
+    "e": {
+     "file": "female-helmet-e.png",
+     "bbox": [
+      227,
+      36,
+      287,
+      71
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      60,
+      35
+     ]
+    },
+    "ene": {
+     "file": "female-helmet-ene.png",
+     "bbox": [
+      223,
+      36,
+      282,
+      71
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      59,
+      35
+     ]
+    },
+    "ne": {
+     "file": "female-helmet-ne.png",
+     "bbox": [
+      223,
+      36,
+      279,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      56,
+      35
+     ]
+    },
+    "nne": {
+     "file": "female-helmet-nne.png",
+     "bbox": [
+      229,
+      34,
+      282,
+      71
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      53,
+      37
+     ]
+    },
+    "n": {
+     "file": "female-helmet-n.png",
+     "bbox": [
+      229,
+      34,
+      282,
+      71
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      53,
+      37
+     ]
+    },
+    "nnw": {
+     "file": "female-helmet-nnw.png",
+     "bbox": [
+      228,
+      36,
+      283,
+      71
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      55,
+      35
+     ]
+    },
+    "nw": {
+     "file": "female-helmet-nw.png",
+     "bbox": [
+      228,
+      36,
+      283,
+      71
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      55,
+      35
+     ]
+    },
+    "wnw": {
+     "file": "female-helmet-wnw.png",
+     "bbox": [
+      230,
+      36,
+      286,
+      71
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      56,
+      35
+     ]
+    },
+    "w": {
+     "file": "female-helmet-w.png",
+     "bbox": [
+      225,
+      36,
+      286,
+      71
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      61,
+      35
+     ]
+    },
+    "wsw": {
+     "file": "female-helmet-wsw.png",
+     "bbox": [
+      230,
+      36,
+      287,
+      71
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      57,
+      35
+     ]
+    },
+    "sw": {
+     "file": "female-helmet-sw.png",
+     "bbox": [
+      230,
+      34,
+      287,
+      71
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      57,
+      37
+     ]
+    },
+    "ssw": {
+     "file": "female-helmet-ssw.png",
+     "bbox": [
+      230,
+      31,
+      282,
+      71
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      52,
+      40
+     ]
+    }
+   }
+  },
+  "shield": {
+   "male": {
+    "s": {
+     "file": "male-shield-s.png",
+     "bbox": [
+      177,
+      170,
+      362,
+      400
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      185,
+      230
+     ]
+    },
+    "sse": {
+     "file": "male-shield-sse.png",
+     "bbox": [
+      178,
+      154,
+      370,
+      386
+     ],
+     "groundY": 501,
+     "trimmed_size": [
+      192,
+      232
+     ]
+    },
+    "se": {
+     "file": "male-shield-se.png",
+     "bbox": [
+      174,
+      156,
+      370,
+      376
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      196,
+      220
+     ]
+    },
+    "ese": {
+     "file": "male-shield-ese.png",
+     "bbox": [
+      206,
+      161,
+      370,
+      370
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      164,
+      209
+     ]
+    },
+    "e": {
+     "file": "male-shield-e.png",
+     "bbox": [
+      122,
+      178,
+      354,
+      346
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      232,
+      168
+     ]
+    },
+    "ene": {
+     "file": "male-shield-ene.png",
+     "bbox": [
+      106,
+      186,
+      335,
+      365
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      229,
+      179
+     ]
+    },
+    "ne": {
+     "file": "male-shield-ne.png",
+     "bbox": [
+      104,
+      184,
+      304,
+      367
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      200,
+      183
+     ]
+    },
+    "nne": {
+     "file": "male-shield-nne.png",
+     "bbox": [
+      140,
+      171,
+      334,
+      396
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      194,
+      225
+     ]
+    },
+    "n": {
+     "file": "male-shield-n.png",
+     "bbox": [
+      147,
+      170,
+      334,
+      397
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      187,
+      227
+     ]
+    },
+    "nnw": {
+     "file": "male-shield-nnw.png",
+     "bbox": [
+      149,
+      170,
+      312,
+      399
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      163,
+      229
+     ]
+    },
+    "nw": {
+     "file": "male-shield-nw.png",
+     "bbox": [
+      148,
+      170,
+      309,
+      392
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      161,
+      222
+     ]
+    },
+    "wnw": {
+     "file": "male-shield-wnw.png",
+     "bbox": [
+      106,
+      188,
+      325,
+      349
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      219,
+      161
+     ]
+    },
+    "w": {
+     "file": "male-shield-w.png",
+     "bbox": [
+      184,
+      174,
+      411,
+      354
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      227,
+      180
+     ]
+    },
+    "wsw": {
+     "file": "male-shield-wsw.png",
+     "bbox": [
+      208,
+      173,
+      418,
+      357
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      210,
+      184
+     ]
+    },
+    "sw": {
+     "file": "male-shield-sw.png",
+     "bbox": [
+      204,
+      176,
+      410,
+      359
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      206,
+      183
+     ]
+    },
+    "ssw": {
+     "file": "male-shield-ssw.png",
+     "bbox": [
+      178,
+      170,
+      362,
+      399
+     ],
+     "groundY": 504,
+     "trimmed_size": [
+      184,
+      229
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-shield-s.png",
+     "bbox": [
+      179,
+      120,
+      362,
+      400
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      183,
+      280
+     ]
+    },
+    "sse": {
+     "file": "female-shield-sse.png",
+     "bbox": [
+      179,
+      147,
+      370,
+      386
+     ],
+     "groundY": 501,
+     "trimmed_size": [
+      191,
+      239
+     ]
+    },
+    "se": {
+     "file": "female-shield-se.png",
+     "bbox": [
+      175,
+      159,
+      370,
+      377
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      195,
+      218
+     ]
+    },
+    "ese": {
+     "file": "female-shield-ese.png",
+     "bbox": [
+      192,
+      146,
+      370,
+      370
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      178,
+      224
+     ]
+    },
+    "e": {
+     "file": "female-shield-e.png",
+     "bbox": [
+      122,
+      120,
+      354,
+      346
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      232,
+      226
+     ]
+    },
+    "ene": {
+     "file": "female-shield-ene.png",
+     "bbox": [
+      106,
+      120,
+      332,
+      365
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      226,
+      245
+     ]
+    },
+    "ne": {
+     "file": "female-shield-ne.png",
+     "bbox": [
+      105,
+      120,
+      303,
+      367
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      198,
+      247
+     ]
+    },
+    "nne": {
+     "file": "female-shield-nne.png",
+     "bbox": [
+      140,
+      120,
+      334,
+      421
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      194,
+      301
+     ]
+    },
+    "n": {
+     "file": "female-shield-n.png",
+     "bbox": [
+      148,
+      120,
+      334,
+      396
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      186,
+      276
+     ]
+    },
+    "nnw": {
+     "file": "female-shield-nnw.png",
+     "bbox": [
+      149,
+      120,
+      312,
+      392
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      163,
+      272
+     ]
+    },
+    "nw": {
+     "file": "female-shield-nw.png",
+     "bbox": [
+      149,
+      120,
+      308,
+      392
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      159,
+      272
+     ]
+    },
+    "wnw": {
+     "file": "female-shield-wnw.png",
+     "bbox": [
+      106,
+      120,
+      326,
+      350
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      220,
+      230
+     ]
+    },
+    "w": {
+     "file": "female-shield-w.png",
+     "bbox": [
+      184,
+      162,
+      410,
+      354
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      226,
+      192
+     ]
+    },
+    "wsw": {
+     "file": "female-shield-wsw.png",
+     "bbox": [
+      173,
+      164,
+      418,
+      357
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      245,
+      193
+     ]
+    },
+    "sw": {
+     "file": "female-shield-sw.png",
+     "bbox": [
+      203,
+      163,
+      410,
+      359
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      207,
+      196
+     ]
+    },
+    "ssw": {
+     "file": "female-shield-ssw.png",
+     "bbox": [
+      179,
+      120,
+      362,
+      399
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      183,
+      279
+     ]
+    }
+   }
+  },
+  "boots": {
+   "male": {
+    "s": {
+     "file": "male-boots-s.png",
+     "bbox": [
+      220,
+      368,
+      292,
+      494
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      72,
+      126
+     ]
+    },
+    "sse": {
+     "file": "male-boots-sse.png",
+     "bbox": [
+      217,
+      361,
+      292,
+      494
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      75,
+      133
+     ]
+    },
+    "se": {
+     "file": "male-boots-se.png",
+     "bbox": [
+      206,
+      373,
+      307,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      101,
+      123
+     ]
+    },
+    "ese": {
+     "file": "male-boots-ese.png",
+     "bbox": [
+      198,
+      371,
+      316,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      118,
+      125
+     ]
+    },
+    "e": {
+     "file": "male-boots-e.png",
+     "bbox": [
+      155,
+      379,
+      351,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      196,
+      111
+     ]
+    },
+    "ene": {
+     "file": "male-boots-ene.png",
+     "bbox": [
+      166,
+      383,
+      336,
+      487
+     ],
+     "groundY": 487,
+     "trimmed_size": [
+      170,
+      104
+     ]
+    },
+    "ne": {
+     "file": "male-boots-ne.png",
+     "bbox": [
+      195,
+      380,
+      304,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      109,
+      113
+     ]
+    },
+    "nne": {
+     "file": "male-boots-nne.png",
+     "bbox": [
+      216,
+      383,
+      291,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      75,
+      112
+     ]
+    },
+    "n": {
+     "file": "male-boots-n.png",
+     "bbox": [
+      217,
+      383,
+      292,
+      494
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      75,
+      111
+     ]
+    },
+    "nnw": {
+     "file": "male-boots-nnw.png",
+     "bbox": [
+      214,
+      378,
+      282,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      68,
+      115
+     ]
+    },
+    "nw": {
+     "file": "male-boots-nw.png",
+     "bbox": [
+      206,
+      380,
+      297,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      91,
+      113
+     ]
+    },
+    "wnw": {
+     "file": "male-boots-wnw.png",
+     "bbox": [
+      172,
+      380,
+      340,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      168,
+      110
+     ]
+    },
+    "w": {
+     "file": "male-boots-w.png",
+     "bbox": [
+      155,
+      380,
+      357,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      202,
+      110
+     ]
+    },
+    "wsw": {
+     "file": "male-boots-wsw.png",
+     "bbox": [
+      168,
+      380,
+      338,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      170,
+      110
+     ]
+    },
+    "sw": {
+     "file": "male-boots-sw.png",
+     "bbox": [
+      201,
+      373,
+      322,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      121,
+      123
+     ]
+    },
+    "ssw": {
+     "file": "male-boots-ssw.png",
+     "bbox": [
+      220,
+      378,
+      294,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      74,
+      117
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-boots-s.png",
+     "bbox": [
+      221,
+      349,
+      292,
+      494
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      71,
+      145
+     ]
+    },
+    "sse": {
+     "file": "female-boots-sse.png",
+     "bbox": [
+      217,
+      349,
+      291,
+      494
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      74,
+      145
+     ]
+    },
+    "se": {
+     "file": "female-boots-se.png",
+     "bbox": [
+      206,
+      374,
+      307,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      101,
+      122
+     ]
+    },
+    "ese": {
+     "file": "female-boots-ese.png",
+     "bbox": [
+      199,
+      374,
+      316,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      117,
+      122
+     ]
+    },
+    "e": {
+     "file": "female-boots-e.png",
+     "bbox": [
+      155,
+      379,
+      351,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      196,
+      111
+     ]
+    },
+    "ene": {
+     "file": "female-boots-ene.png",
+     "bbox": [
+      166,
+      384,
+      336,
+      487
+     ],
+     "groundY": 487,
+     "trimmed_size": [
+      170,
+      103
+     ]
+    },
+    "ne": {
+     "file": "female-boots-ne.png",
+     "bbox": [
+      196,
+      386,
+      303,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      107,
+      107
+     ]
+    },
+    "nne": {
+     "file": "female-boots-nne.png",
+     "bbox": [
+      216,
+      380,
+      291,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      75,
+      115
+     ]
+    },
+    "n": {
+     "file": "female-boots-n.png",
+     "bbox": [
+      217,
+      382,
+      292,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      75,
+      111
+     ]
+    },
+    "nnw": {
+     "file": "female-boots-nnw.png",
+     "bbox": [
+      214,
+      376,
+      282,
+      492
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      68,
+      116
+     ]
+    },
+    "nw": {
+     "file": "female-boots-nw.png",
+     "bbox": [
+      207,
+      376,
+      296,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      89,
+      117
+     ]
+    },
+    "wnw": {
+     "file": "female-boots-wnw.png",
+     "bbox": [
+      173,
+      381,
+      340,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      167,
+      109
+     ]
+    },
+    "w": {
+     "file": "female-boots-w.png",
+     "bbox": [
+      155,
+      380,
+      356,
+      489
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      201,
+      109
+     ]
+    },
+    "wsw": {
+     "file": "female-boots-wsw.png",
+     "bbox": [
+      168,
+      380,
+      338,
+      490
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      170,
+      110
+     ]
+    },
+    "sw": {
+     "file": "female-boots-sw.png",
+     "bbox": [
+      201,
+      374,
+      322,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      121,
+      122
+     ]
+    },
+    "ssw": {
+     "file": "female-boots-ssw.png",
+     "bbox": [
+      221,
+      372,
+      292,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      71,
+      123
+     ]
+    }
+   }
+  },
+  "robe": {
+   "male": {
+    "s": {
+     "file": "male-robe-s.png",
+     "bbox": [
+      172,
+      103,
+      339,
+      485
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      167,
+      382
+     ]
+    },
+    "sse": {
+     "file": "male-robe-sse.png",
+     "bbox": [
+      172,
+      101,
+      339,
+      447
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      167,
+      346
+     ]
+    },
+    "se": {
+     "file": "male-robe-se.png",
+     "bbox": [
+      158,
+      107,
+      339,
+      446
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      181,
+      339
+     ]
+    },
+    "ese": {
+     "file": "male-robe-ese.png",
+     "bbox": [
+      156,
+      105,
+      330,
+      447
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      174,
+      342
+     ]
+    },
+    "e": {
+     "file": "male-robe-e.png",
+     "bbox": [
+      154,
+      100,
+      329,
+      448
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      175,
+      348
+     ]
+    },
+    "ene": {
+     "file": "male-robe-ene.png",
+     "bbox": [
+      154,
+      100,
+      322,
+      447
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      168,
+      347
+     ]
+    },
+    "ne": {
+     "file": "male-robe-ne.png",
+     "bbox": [
+      164,
+      100,
+      336,
+      442
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      172,
+      342
+     ]
+    },
+    "nne": {
+     "file": "male-robe-nne.png",
+     "bbox": [
+      174,
+      100,
+      339,
+      441
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      165,
+      341
+     ]
+    },
+    "n": {
+     "file": "male-robe-n.png",
+     "bbox": [
+      173,
+      100,
+      340,
+      442
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      167,
+      342
+     ]
+    },
+    "nnw": {
+     "file": "male-robe-nnw.png",
+     "bbox": [
+      174,
+      100,
+      339,
+      439
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      165,
+      339
+     ]
+    },
+    "nw": {
+     "file": "male-robe-nw.png",
+     "bbox": [
+      171,
+      100,
+      333,
+      439
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      162,
+      339
+     ]
+    },
+    "wnw": {
+     "file": "male-robe-wnw.png",
+     "bbox": [
+      184,
+      100,
+      358,
+      446
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      174,
+      346
+     ]
+    },
+    "w": {
+     "file": "male-robe-w.png",
+     "bbox": [
+      178,
+      100,
+      356,
+      446
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      178,
+      346
+     ]
+    },
+    "wsw": {
+     "file": "male-robe-wsw.png",
+     "bbox": [
+      180,
+      106,
+      356,
+      445
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      176,
+      339
+     ]
+    },
+    "sw": {
+     "file": "male-robe-sw.png",
+     "bbox": [
+      173,
+      106,
+      351,
+      443
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      178,
+      337
+     ]
+    },
+    "ssw": {
+     "file": "male-robe-ssw.png",
+     "bbox": [
+      172,
+      102,
+      339,
+      445
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      167,
+      343
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-robe-s.png",
+     "bbox": [
+      172,
+      100,
+      339,
+      484
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      167,
+      384
+     ]
+    },
+    "sse": {
+     "file": "female-robe-sse.png",
+     "bbox": [
+      172,
+      100,
+      339,
+      447
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      167,
+      347
+     ]
+    },
+    "se": {
+     "file": "female-robe-se.png",
+     "bbox": [
+      158,
+      100,
+      338,
+      446
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      346
+     ]
+    },
+    "ese": {
+     "file": "female-robe-ese.png",
+     "bbox": [
+      156,
+      100,
+      330,
+      447
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      174,
+      347
+     ]
+    },
+    "e": {
+     "file": "female-robe-e.png",
+     "bbox": [
+      154,
+      100,
+      328,
+      448
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      174,
+      348
+     ]
+    },
+    "ene": {
+     "file": "female-robe-ene.png",
+     "bbox": [
+      154,
+      100,
+      321,
+      447
+     ],
+     "groundY": 490,
+     "trimmed_size": [
+      167,
+      347
+     ]
+    },
+    "ne": {
+     "file": "female-robe-ne.png",
+     "bbox": [
+      165,
+      100,
+      337,
+      442
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      172,
+      342
+     ]
+    },
+    "nne": {
+     "file": "female-robe-nne.png",
+     "bbox": [
+      174,
+      100,
+      339,
+      441
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      165,
+      341
+     ]
+    },
+    "n": {
+     "file": "female-robe-n.png",
+     "bbox": [
+      173,
+      100,
+      340,
+      441
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      167,
+      341
+     ]
+    },
+    "nnw": {
+     "file": "female-robe-nnw.png",
+     "bbox": [
+      174,
+      100,
+      339,
+      439
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      165,
+      339
+     ]
+    },
+    "nw": {
+     "file": "female-robe-nw.png",
+     "bbox": [
+      165,
+      100,
+      333,
+      438
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      168,
+      338
+     ]
+    },
+    "wnw": {
+     "file": "female-robe-wnw.png",
+     "bbox": [
+      185,
+      100,
+      358,
+      446
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      173,
+      346
+     ]
+    },
+    "w": {
+     "file": "female-robe-w.png",
+     "bbox": [
+      179,
+      100,
+      356,
+      446
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      177,
+      346
+     ]
+    },
+    "wsw": {
+     "file": "female-robe-wsw.png",
+     "bbox": [
+      181,
+      100,
+      356,
+      445
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      175,
+      345
+     ]
+    },
+    "sw": {
+     "file": "female-robe-sw.png",
+     "bbox": [
+      173,
+      100,
+      351,
+      443
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      178,
+      343
+     ]
+    },
+    "ssw": {
+     "file": "female-robe-ssw.png",
+     "bbox": [
+      172,
+      100,
+      339,
+      445
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      167,
+      345
+     ]
+    }
+   }
+  }
+ }
+}

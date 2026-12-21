@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 507487276,
+ "total": 513544094,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -20638,6 +20638,650 @@
   {
    "path": "sprites/hero.png",
    "size": 1048204
+  },
+  {
+   "path": "sprites/hero16/female-armor-e.png",
+   "size": 23861
+  },
+  {
+   "path": "sprites/hero16/female-armor-ene.png",
+   "size": 27697
+  },
+  {
+   "path": "sprites/hero16/female-armor-ese.png",
+   "size": 31666
+  },
+  {
+   "path": "sprites/hero16/female-armor-n.png",
+   "size": 35606
+  },
+  {
+   "path": "sprites/hero16/female-armor-ne.png",
+   "size": 31157
+  },
+  {
+   "path": "sprites/hero16/female-armor-nne.png",
+   "size": 34482
+  },
+  {
+   "path": "sprites/hero16/female-armor-nnw.png",
+   "size": 33671
+  },
+  {
+   "path": "sprites/hero16/female-armor-nw.png",
+   "size": 33456
+  },
+  {
+   "path": "sprites/hero16/female-armor-s.png",
+   "size": 35843
+  },
+  {
+   "path": "sprites/hero16/female-armor-se.png",
+   "size": 32709
+  },
+  {
+   "path": "sprites/hero16/female-armor-sse.png",
+   "size": 34451
+  },
+  {
+   "path": "sprites/hero16/female-armor-ssw.png",
+   "size": 35301
+  },
+  {
+   "path": "sprites/hero16/female-armor-sw.png",
+   "size": 33459
+  },
+  {
+   "path": "sprites/hero16/female-armor-w.png",
+   "size": 24094
+  },
+  {
+   "path": "sprites/hero16/female-armor-wnw.png",
+   "size": 30248
+  },
+  {
+   "path": "sprites/hero16/female-armor-wsw.png",
+   "size": 33972
+  },
+  {
+   "path": "sprites/hero16/female-boots-e.png",
+   "size": 15470
+  },
+  {
+   "path": "sprites/hero16/female-boots-ene.png",
+   "size": 15433
+  },
+  {
+   "path": "sprites/hero16/female-boots-ese.png",
+   "size": 14242
+  },
+  {
+   "path": "sprites/hero16/female-boots-n.png",
+   "size": 12810
+  },
+  {
+   "path": "sprites/hero16/female-boots-ne.png",
+   "size": 14799
+  },
+  {
+   "path": "sprites/hero16/female-boots-nne.png",
+   "size": 11998
+  },
+  {
+   "path": "sprites/hero16/female-boots-nnw.png",
+   "size": 11884
+  },
+  {
+   "path": "sprites/hero16/female-boots-nw.png",
+   "size": 13657
+  },
+  {
+   "path": "sprites/hero16/female-boots-s.png",
+   "size": 11976
+  },
+  {
+   "path": "sprites/hero16/female-boots-se.png",
+   "size": 13638
+  },
+  {
+   "path": "sprites/hero16/female-boots-sse.png",
+   "size": 13501
+  },
+  {
+   "path": "sprites/hero16/female-boots-ssw.png",
+   "size": 12012
+  },
+  {
+   "path": "sprites/hero16/female-boots-sw.png",
+   "size": 15008
+  },
+  {
+   "path": "sprites/hero16/female-boots-w.png",
+   "size": 17245
+  },
+  {
+   "path": "sprites/hero16/female-boots-wnw.png",
+   "size": 15807
+  },
+  {
+   "path": "sprites/hero16/female-boots-wsw.png",
+   "size": 15577
+  },
+  {
+   "path": "sprites/hero16/female-helmet-e.png",
+   "size": 4915
+  },
+  {
+   "path": "sprites/hero16/female-helmet-ene.png",
+   "size": 4714
+  },
+  {
+   "path": "sprites/hero16/female-helmet-ese.png",
+   "size": 5150
+  },
+  {
+   "path": "sprites/hero16/female-helmet-n.png",
+   "size": 4416
+  },
+  {
+   "path": "sprites/hero16/female-helmet-ne.png",
+   "size": 4489
+  },
+  {
+   "path": "sprites/hero16/female-helmet-nne.png",
+   "size": 4353
+  },
+  {
+   "path": "sprites/hero16/female-helmet-nnw.png",
+   "size": 4389
+  },
+  {
+   "path": "sprites/hero16/female-helmet-nw.png",
+   "size": 4431
+  },
+  {
+   "path": "sprites/hero16/female-helmet-s.png",
+   "size": 5529
+  },
+  {
+   "path": "sprites/hero16/female-helmet-se.png",
+   "size": 5243
+  },
+  {
+   "path": "sprites/hero16/female-helmet-sse.png",
+   "size": 5416
+  },
+  {
+   "path": "sprites/hero16/female-helmet-ssw.png",
+   "size": 5131
+  },
+  {
+   "path": "sprites/hero16/female-helmet-sw.png",
+   "size": 4997
+  },
+  {
+   "path": "sprites/hero16/female-helmet-w.png",
+   "size": 4773
+  },
+  {
+   "path": "sprites/hero16/female-helmet-wnw.png",
+   "size": 4462
+  },
+  {
+   "path": "sprites/hero16/female-helmet-wsw.png",
+   "size": 4907
+  },
+  {
+   "path": "sprites/hero16/female-robe-e.png",
+   "size": 70989
+  },
+  {
+   "path": "sprites/hero16/female-robe-ene.png",
+   "size": 79319
+  },
+  {
+   "path": "sprites/hero16/female-robe-ese.png",
+   "size": 83682
+  },
+  {
+   "path": "sprites/hero16/female-robe-n.png",
+   "size": 92630
+  },
+  {
+   "path": "sprites/hero16/female-robe-ne.png",
+   "size": 88212
+  },
+  {
+   "path": "sprites/hero16/female-robe-nne.png",
+   "size": 91488
+  },
+  {
+   "path": "sprites/hero16/female-robe-nnw.png",
+   "size": 89144
+  },
+  {
+   "path": "sprites/hero16/female-robe-nw.png",
+   "size": 86550
+  },
+  {
+   "path": "sprites/hero16/female-robe-s.png",
+   "size": 84921
+  },
+  {
+   "path": "sprites/hero16/female-robe-se.png",
+   "size": 89358
+  },
+  {
+   "path": "sprites/hero16/female-robe-sse.png",
+   "size": 83083
+  },
+  {
+   "path": "sprites/hero16/female-robe-ssw.png",
+   "size": 82780
+  },
+  {
+   "path": "sprites/hero16/female-robe-sw.png",
+   "size": 87168
+  },
+  {
+   "path": "sprites/hero16/female-robe-w.png",
+   "size": 71956
+  },
+  {
+   "path": "sprites/hero16/female-robe-wnw.png",
+   "size": 74837
+  },
+  {
+   "path": "sprites/hero16/female-robe-wsw.png",
+   "size": 81322
+  },
+  {
+   "path": "sprites/hero16/female-shield-e.png",
+   "size": 55423
+  },
+  {
+   "path": "sprites/hero16/female-shield-ene.png",
+   "size": 55239
+  },
+  {
+   "path": "sprites/hero16/female-shield-ese.png",
+   "size": 48246
+  },
+  {
+   "path": "sprites/hero16/female-shield-n.png",
+   "size": 56636
+  },
+  {
+   "path": "sprites/hero16/female-shield-ne.png",
+   "size": 53308
+  },
+  {
+   "path": "sprites/hero16/female-shield-nne.png",
+   "size": 65839
+  },
+  {
+   "path": "sprites/hero16/female-shield-nnw.png",
+   "size": 59545
+  },
+  {
+   "path": "sprites/hero16/female-shield-nw.png",
+   "size": 52431
+  },
+  {
+   "path": "sprites/hero16/female-shield-s.png",
+   "size": 57766
+  },
+  {
+   "path": "sprites/hero16/female-shield-se.png",
+   "size": 49153
+  },
+  {
+   "path": "sprites/hero16/female-shield-sse.png",
+   "size": 49828
+  },
+  {
+   "path": "sprites/hero16/female-shield-ssw.png",
+   "size": 55905
+  },
+  {
+   "path": "sprites/hero16/female-shield-sw.png",
+   "size": 55283
+  },
+  {
+   "path": "sprites/hero16/female-shield-w.png",
+   "size": 65444
+  },
+  {
+   "path": "sprites/hero16/female-shield-wnw.png",
+   "size": 53653
+  },
+  {
+   "path": "sprites/hero16/female-shield-wsw.png",
+   "size": 62806
+  },
+  {
+   "path": "sprites/hero16/male-armor-e.png",
+   "size": 23108
+  },
+  {
+   "path": "sprites/hero16/male-armor-ene.png",
+   "size": 28500
+  },
+  {
+   "path": "sprites/hero16/male-armor-ese.png",
+   "size": 33321
+  },
+  {
+   "path": "sprites/hero16/male-armor-n.png",
+   "size": 37483
+  },
+  {
+   "path": "sprites/hero16/male-armor-ne.png",
+   "size": 32728
+  },
+  {
+   "path": "sprites/hero16/male-armor-nne.png",
+   "size": 36203
+  },
+  {
+   "path": "sprites/hero16/male-armor-nnw.png",
+   "size": 35593
+  },
+  {
+   "path": "sprites/hero16/male-armor-nw.png",
+   "size": 34133
+  },
+  {
+   "path": "sprites/hero16/male-armor-s.png",
+   "size": 35913
+  },
+  {
+   "path": "sprites/hero16/male-armor-se.png",
+   "size": 34959
+  },
+  {
+   "path": "sprites/hero16/male-armor-sse.png",
+   "size": 36660
+  },
+  {
+   "path": "sprites/hero16/male-armor-ssw.png",
+   "size": 36862
+  },
+  {
+   "path": "sprites/hero16/male-armor-sw.png",
+   "size": 33744
+  },
+  {
+   "path": "sprites/hero16/male-armor-w.png",
+   "size": 24325
+  },
+  {
+   "path": "sprites/hero16/male-armor-wnw.png",
+   "size": 31508
+  },
+  {
+   "path": "sprites/hero16/male-armor-wsw.png",
+   "size": 35177
+  },
+  {
+   "path": "sprites/hero16/male-boots-e.png",
+   "size": 16965
+  },
+  {
+   "path": "sprites/hero16/male-boots-ene.png",
+   "size": 16098
+  },
+  {
+   "path": "sprites/hero16/male-boots-ese.png",
+   "size": 14768
+  },
+  {
+   "path": "sprites/hero16/male-boots-n.png",
+   "size": 13386
+  },
+  {
+   "path": "sprites/hero16/male-boots-ne.png",
+   "size": 15278
+  },
+  {
+   "path": "sprites/hero16/male-boots-nne.png",
+   "size": 12885
+  },
+  {
+   "path": "sprites/hero16/male-boots-nnw.png",
+   "size": 12291
+  },
+  {
+   "path": "sprites/hero16/male-boots-nw.png",
+   "size": 13669
+  },
+  {
+   "path": "sprites/hero16/male-boots-s.png",
+   "size": 12216
+  },
+  {
+   "path": "sprites/hero16/male-boots-se.png",
+   "size": 14209
+  },
+  {
+   "path": "sprites/hero16/male-boots-sse.png",
+   "size": 12596
+  },
+  {
+   "path": "sprites/hero16/male-boots-ssw.png",
+   "size": 12227
+  },
+  {
+   "path": "sprites/hero16/male-boots-sw.png",
+   "size": 15309
+  },
+  {
+   "path": "sprites/hero16/male-boots-w.png",
+   "size": 17668
+  },
+  {
+   "path": "sprites/hero16/male-boots-wnw.png",
+   "size": 16548
+  },
+  {
+   "path": "sprites/hero16/male-boots-wsw.png",
+   "size": 16503
+  },
+  {
+   "path": "sprites/hero16/male-helmet-e.png",
+   "size": 4787
+  },
+  {
+   "path": "sprites/hero16/male-helmet-ene.png",
+   "size": 4674
+  },
+  {
+   "path": "sprites/hero16/male-helmet-ese.png",
+   "size": 5047
+  },
+  {
+   "path": "sprites/hero16/male-helmet-n.png",
+   "size": 4390
+  },
+  {
+   "path": "sprites/hero16/male-helmet-ne.png",
+   "size": 4536
+  },
+  {
+   "path": "sprites/hero16/male-helmet-nne.png",
+   "size": 4291
+  },
+  {
+   "path": "sprites/hero16/male-helmet-nnw.png",
+   "size": 4423
+  },
+  {
+   "path": "sprites/hero16/male-helmet-nw.png",
+   "size": 4369
+  },
+  {
+   "path": "sprites/hero16/male-helmet-s.png",
+   "size": 5500
+  },
+  {
+   "path": "sprites/hero16/male-helmet-se.png",
+   "size": 5320
+  },
+  {
+   "path": "sprites/hero16/male-helmet-sse.png",
+   "size": 5284
+  },
+  {
+   "path": "sprites/hero16/male-helmet-ssw.png",
+   "size": 5243
+  },
+  {
+   "path": "sprites/hero16/male-helmet-sw.png",
+   "size": 5084
+  },
+  {
+   "path": "sprites/hero16/male-helmet-w.png",
+   "size": 4926
+  },
+  {
+   "path": "sprites/hero16/male-helmet-wnw.png",
+   "size": 4363
+  },
+  {
+   "path": "sprites/hero16/male-helmet-wsw.png",
+   "size": 4954
+  },
+  {
+   "path": "sprites/hero16/male-robe-e.png",
+   "size": 70209
+  },
+  {
+   "path": "sprites/hero16/male-robe-ene.png",
+   "size": 77652
+  },
+  {
+   "path": "sprites/hero16/male-robe-ese.png",
+   "size": 78434
+  },
+  {
+   "path": "sprites/hero16/male-robe-n.png",
+   "size": 91012
+  },
+  {
+   "path": "sprites/hero16/male-robe-ne.png",
+   "size": 86883
+  },
+  {
+   "path": "sprites/hero16/male-robe-nne.png",
+   "size": 89563
+  },
+  {
+   "path": "sprites/hero16/male-robe-nnw.png",
+   "size": 87558
+  },
+  {
+   "path": "sprites/hero16/male-robe-nw.png",
+   "size": 83314
+  },
+  {
+   "path": "sprites/hero16/male-robe-s.png",
+   "size": 84747
+  },
+  {
+   "path": "sprites/hero16/male-robe-se.png",
+   "size": 85556
+  },
+  {
+   "path": "sprites/hero16/male-robe-sse.png",
+   "size": 82252
+  },
+  {
+   "path": "sprites/hero16/male-robe-ssw.png",
+   "size": 83623
+  },
+  {
+   "path": "sprites/hero16/male-robe-sw.png",
+   "size": 85968
+  },
+  {
+   "path": "sprites/hero16/male-robe-w.png",
+   "size": 71349
+  },
+  {
+   "path": "sprites/hero16/male-robe-wnw.png",
+   "size": 75002
+  },
+  {
+   "path": "sprites/hero16/male-robe-wsw.png",
+   "size": 77601
+  },
+  {
+   "path": "sprites/hero16/male-shield-e.png",
+   "size": 51521
+  },
+  {
+   "path": "sprites/hero16/male-shield-ene.png",
+   "size": 49970
+  },
+  {
+   "path": "sprites/hero16/male-shield-ese.png",
+   "size": 46378
+  },
+  {
+   "path": "sprites/hero16/male-shield-n.png",
+   "size": 51383
+  },
+  {
+   "path": "sprites/hero16/male-shield-ne.png",
+   "size": 48967
+  },
+  {
+   "path": "sprites/hero16/male-shield-nne.png",
+   "size": 51671
+  },
+  {
+   "path": "sprites/hero16/male-shield-nnw.png",
+   "size": 48144
+  },
+  {
+   "path": "sprites/hero16/male-shield-nw.png",
+   "size": 47505
+  },
+  {
+   "path": "sprites/hero16/male-shield-s.png",
+   "size": 53448
+  },
+  {
+   "path": "sprites/hero16/male-shield-se.png",
+   "size": 49662
+  },
+  {
+   "path": "sprites/hero16/male-shield-sse.png",
+   "size": 50579
+  },
+  {
+   "path": "sprites/hero16/male-shield-ssw.png",
+   "size": 53075
+  },
+  {
+   "path": "sprites/hero16/male-shield-sw.png",
+   "size": 54960
+  },
+  {
+   "path": "sprites/hero16/male-shield-w.png",
+   "size": 64862
+  },
+  {
+   "path": "sprites/hero16/male-shield-wnw.png",
+   "size": 46997
+  },
+  {
+   "path": "sprites/hero16/male-shield-wsw.png",
+   "size": 57785
+  },
+  {
+   "path": "sprites/hero16/pieces.json",
+   "size": 31175
   },
   {
    "path": "sprites/hollow-king-mask.png",

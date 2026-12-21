@@ -45131,6 +45131,3600 @@
    "license": "own",
    "source": "tools/prop1-fit-approved-magic.py derived from approved 597x800 source PNG (PROP1 magic transparent grip, 2026-12-21)",
    "note": "PROP1: transparent-grip magic implement derivative; source PNG byte-unchanged"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/male-sword-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/sword-16/female-sword-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini sword 16-dir sprites via Muse 21.12.2026",
+   "note": "Sword 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/male-axe-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/axe-16/female-axe-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini axe 16-dir sprites via Muse 21.12.2026",
+   "note": "Axe 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/male-bow-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/bow-16/female-bow-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini bow 16-dir sprites via Muse 21.12.2026",
+   "note": "Bow 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/male-armor-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction hero slot sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/armor-16/female-armor-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini armor 16-dir sprites via Muse 21.12.2026",
+   "note": "Armor 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/male-helmet-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction hero slot sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/helmet-16/female-helmet-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini helmet 16-dir sprites via Muse 21.12.2026",
+   "note": "Helmet 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/male-shield-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction hero slot sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/shield-16/female-shield-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini shield 16-dir sprites via Muse 21.12.2026",
+   "note": "Shield 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/male-boots-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction hero slot sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/boots-16/female-boots-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini boots 16-dir sprites via Muse 21.12.2026",
+   "note": "Boots 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/male-robe-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction hero slot sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/robe-16/female-robe-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini robe 16-dir sprites via Muse 21.12.2026",
+   "note": "Robe 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-armor-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), male SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-armor-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived armor overlay piece (cuirass + belt + tassets region), female SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-helmet-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), male SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-helmet-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived helmet overlay piece (helmet + head above the neck line), female SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-shield-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), male SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-shield-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived shield overlay piece (kite shield wood + steel rim), female SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-boots-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), male SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-boots-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived boots overlay piece (leather boots on lower legs), female SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/male-robe-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), male SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-s.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female S; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-sse.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female SSE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-se.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female SE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-ese.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female ESE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-e.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female E; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-ene.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female ENE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-ne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female NE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-nne.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female NNE; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-n.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female N; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-nnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female NNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-nw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female NW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-wnw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female WNW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-w.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female W; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-wsw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female WSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-sw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female SW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/female-robe-ssw.png",
+   "license": "own",
+   "source": "tools/make-hero16-pieces.mjs from Ivan's Gemini 16-dir sets via Muse 21.12.2026",
+   "note": "Derived robe overlay piece (long belted robe sleeves + skirt), female SSW; mask crop only, source art unchanged"
+  },
+  {
+   "path": "docs/screenshots/sprites16-sword-m.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "16-dir hero: male warrior with sword-16 + armor-16 + helmet-16 + shield-16 + boots-16, facing S in the world (1280x720 live)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-axe-f.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "16-dir hero: female warrior with axe-16 + armor-16 + helmet-16 + shield-16 + boots-16, facing S in the world (1280x720 live)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-bow-f.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "16-dir hero: female warrior with bow-16 + armor-16 + helmet-16 + boots-16, facing E (1280x720 live)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-robe-f.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "16-dir hero: female warrior with axe-16 + robe-16 (replaces armor) + helmet-16 + shield-16 + boots-16, facing S (1280x720 live)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-switch.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "Paperdoll after switching weapon sword -> axe: armor + helmet + shield + boots layers stay equipped together with the axe (1280x720 live)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-directions.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "Contact sheet of live Playwright close-ups (1280x720 viewport, dpr 2): S/E/N/W sectors for sword+armor+helmet+shield+boots (male), axe+full (female), bow+armor+helmet+boots (female), axe+robe+helmet+shield+boots (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/male-mace-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/mace-16/female-mace-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini mace 16-dir sprites via Muse 21.12.2026",
+   "note": "Mace 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/male-crossbow-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-16/female-crossbow-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow 16-dir sprites via Muse 21.12.2026",
+   "note": "Crossbow 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/male-staff-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/staff-16/female-staff-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini staff 16-dir sprites via Muse 21.12.2026",
+   "note": "Staff 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, male SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction rotate preview GIF (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/male-wand-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction contact sheet JPG (male, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-s-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female S trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-sse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female SSE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-se-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female SE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-ese-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female ESE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-e-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female E trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-ene-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female ENE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-ne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female NE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-nne-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female NNE trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-n-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female N trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-nnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female NNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-nw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female NW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-wnw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female WNW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-w-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female W trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-wsw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female WSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-sw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female SW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-ssw-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction hero weapon sheet, female SSW trimmed PNG (512 cell restored via manifest.json)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-16-rotate.gif",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction rotate preview GIF (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/wand-16/female-wand-16-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini wand 16-dir sprites via Muse 21.12.2026",
+   "note": "Wand 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-staff-f.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "16-dir hero: female battle mage with staff-16 + robe-16 + helmet-16 + shield-16 + boots-16, facing S (1280x720 live)"
   }
  ],
  "townart/portrait-necromancer.png": {

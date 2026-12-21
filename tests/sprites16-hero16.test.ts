@@ -1,0 +1,531 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Texture, TextureSource } from 'pixi.js';
+import {
+  DIR16_CELL,
+  DIR16_DISPLAY_SCALE,
+  DIR16_GROUND_OFFSET,
+  DIR16_PIVOT_X,
+  DIR16_SECTORS,
+  DIR16_SEXES,
+  HERO16_SETS,
+  classifyBodyArmorKind,
+  classifyHeroWeaponKind,
+  dir16DisplayPlacement,
+  dir16FramePlacement,
+  dir16PieceFile,
+  dir16SectorForSimDir,
+  dir16SectorFromAngle,
+  dir16SectorName,
+  dir16TrimmedFile,
+  hero16WeaponSet,
+  normalizeDir16Manifest,
+  normalizeDir16PiecesManifest,
+  resolveHeroLayers,
+  type Dir16Sex,
+  type HeroLayerEntry,
+} from '../src/sprites/hero16';
+import { UnitAtlas, UnitSprite } from '../src/sprites/units';
+import { checkSheet, frameName, type UnitSheet } from '../src/sprites/contract';
+import type { Dir16Atlas } from '../src/sprites/dir16-atlas';
+
+const game = resolve(import.meta.dirname, '..');
+const artDir = resolve(game, 'public/art/sprites');
+const piecesDir = resolve(game, 'public/sprites/hero16');
+const rawManifest = (folder: string) => JSON.parse(readFileSync(resolve(artDir, folder, 'manifest.json'), 'utf8'));
+const rawPieces = () => JSON.parse(readFileSync(resolve(piecesDir, 'pieces.json'), 'utf8'));
+const layerSig = (layers: readonly HeroLayerEntry[]) => layers.map((l) => `${l.slot}:${l.setId}:${l.sex}:${l.piece ? 'piece' : 'full'}`);
+
+describe('sprites16: 16 direction sectors', () => {
+  it('maps sim direction indices onto the S..SSW clockwise-from-south sector order', () => {
+    const expected = [
+      [0, 'e'], [1, 'ese'], [2, 'se'], [3, 'sse'], [4, 's'], [5, 'ssw'], [6, 'sw'], [7, 'wsw'],
+      [8, 'w'], [9, 'wnw'], [10, 'nw'], [11, 'nnw'], [12, 'n'], [13, 'nne'], [14, 'ne'], [15, 'ene'],
+    ] as const;
+    for (const [dir, name] of expected) {
+      const sector = dir16SectorForSimDir(dir);
+      expect(sector).toBe(DIR16_SECTORS.indexOf(name));
+      expect(dir16SectorFromAngle((dir * 2 * Math.PI) / 16)).toBe(sector);
+      expect(dir16SectorName(sector)).toBe(name);
+    }
+    expect(new Set(Array.from({ length: 16 }, (_, d) => dir16SectorForSimDir(d))).size).toBe(16);
+  });
+
+  it('maps screen angles (+y down, 0 = east) to the facing sector', () => {
+    expect(dir16SectorName(dir16SectorFromAngle(0))).toBe('e');
+    expect(dir16SectorName(dir16SectorFromAngle(Math.PI / 2))).toBe('s');
+    expect(dir16SectorName(dir16SectorFromAngle(Math.PI))).toBe('w');
+    expect(dir16SectorName(dir16SectorFromAngle(-Math.PI / 2))).toBe('n');
+    for (let k = 0; k < 16; k++) {
+      const centre = Math.PI / 2 - (k * Math.PI) / 8;
+      expect(dir16SectorFromAngle(centre)).toBe(k);
+      expect(dir16SectorFromAngle(centre + (Math.PI / 16) * 0.9)).toBe(k);
+      expect(dir16SectorFromAngle(centre - (Math.PI / 16) * 0.9)).toBe(k);
+    }
+    expect(dir16SectorForSimDir(-12)).toBe(dir16SectorForSimDir(4));
+    expect(dir16SectorForSimDir(20)).toBe(dir16SectorForSimDir(4));
+  });
+});
+
+describe('sprites16: manifests, files and pivot normalisation', () => {
+  it('normalises every shipped manifest shape for both sexes', () => {
+    const shapes: Record<string, 'array' | 'object' | 'sprites'> = {
+      'sword-16': 'array', 'axe-16': 'object', 'bow-16': 'object', 'armor-16': 'object',
+      'shield-16': 'object', 'helmet-16': 'sprites', 'boots-16': 'sprites', 'robe-16': 'sprites',
+      'mace-16': 'sprites', 'staff-16': 'sprites', 'crossbow-16': 'sprites', 'wand-16': 'sprites',
+    };
+    for (const [folder, shape] of Object.entries(shapes)) {
+      const raw = rawManifest(folder);
+      if (shape === 'array') expect(Array.isArray(raw.male)).toBe(true);
+      if (shape === 'object') { expect(Array.isArray(raw.male)).toBe(false); expect(raw.male.s).toBeDefined(); }
+      if (shape === 'sprites') { expect(raw.sprites.male.s).toBeDefined(); expect(raw.male).toBeUndefined(); }
+      const setDef = HERO16_SETS[folder]!;
+      expect(setDef).toBeDefined();
+      for (const sex of DIR16_SEXES) {
+        const manifest = normalizeDir16Manifest(raw, sex);
+        expect(Object.keys(manifest.frames)).toHaveLength(16);
+        for (const sector of DIR16_SECTORS) {
+          const meta = manifest.frames[sector];
+          const [x0, y0, x1, y1] = meta.bbox;
+          expect(x0).toBeGreaterThanOrEqual(0);
+          expect(y0).toBeGreaterThanOrEqual(0);
+          expect(x1).toBeLessThanOrEqual(DIR16_CELL);
+          expect(y1).toBeLessThanOrEqual(DIR16_CELL);
+          expect(meta.trimmedSize).toEqual([x1 - x0, y1 - y0]);
+          const file = dir16TrimmedFile(setDef, sex, sector);
+          expect(file).toBe(`${sex}-${setDef.prefix}-${sector}-trimmed.png`);
+          expect(existsSync(resolve(artDir, folder, file))).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('rejects malformed manifests instead of silently drawing wrong cells', () => {
+    const raw = rawManifest('sword-16');
+    const broken = structuredClone(raw);
+    broken.male = broken.male.filter((e: { short: string }) => e.short !== 's');
+    expect(() => normalizeDir16Manifest(broken, 'male')).toThrow(/missing sectors/);
+    const mismatch = structuredClone(raw);
+    mismatch.male[0].trimmed_size = [1, 1];
+    expect(() => normalizeDir16Manifest(mismatch, 'male')).toThrow(/trimmed_size/);
+    const duplicate = structuredClone(raw);
+    duplicate.male[1].short = 's';
+    expect(() => normalizeDir16Manifest(duplicate, 'male')).toThrow(/duplicate/);
+    const unknown = structuredClone(raw);
+    unknown.male[0].short = 'up';
+    expect(() => normalizeDir16Manifest(unknown, 'male')).toThrow(/unknown sector/);
+    expect(() => normalizeDir16Manifest({}, 'female')).toThrow(/missing female/);
+  });
+
+  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 128 full-body frames', () => {
+    let minHeight = Infinity;
+    let maxHeight = 0;
+    for (const setDef of Object.values(HERO16_SETS)) {
+      const raw = rawManifest(setDef.folder);
+      for (const sex of DIR16_SEXES) {
+        const manifest = normalizeDir16Manifest(raw, sex);
+        for (const sector of DIR16_SECTORS) {
+          const meta = manifest.frames[sector];
+          const [x0, y0, x1, y1] = meta.bbox;
+          const p = dir16FramePlacement(meta);
+          expect(p.pivotX).toBe(DIR16_PIVOT_X);
+          expect(p.pivotX).toBe(DIR16_CELL / 2);
+          expect(p.pivotY).toBe(y1); // feet bottom is the ground line
+          expect(p.offsetX).toBe(x0 - DIR16_PIVOT_X);
+          expect(p.offsetY).toBe(y0 - y1);
+          expect([p.width, p.height]).toEqual([x1 - x0, y1 - y0]);
+          const d = dir16DisplayPlacement(meta);
+          // Feet land on the shared ground offset for every direction (no vertical jumping).
+          expect(d.y + d.height).toBeCloseTo(DIR16_GROUND_OFFSET, 6);
+          expect(d.height).toBe((y1 - y0) * DIR16_DISPLAY_SCALE);
+          expect(d.height).toBeGreaterThan(43.5);
+          expect(d.height).toBeLessThan(48);
+          minHeight = Math.min(minHeight, d.height);
+          maxHeight = Math.max(maxHeight, d.height);
+        }
+      }
+    }
+    expect(maxHeight - minHeight).toBeLessThan(4);
+  });
+
+  it('ships a derived overlay piece for every non-weapon set, aligned to the source ground line', () => {
+    const raw = rawPieces();
+    for (const setDef of Object.values(HERO16_SETS)) {
+      if (!setDef.piece) {
+        expect(setDef.slot).toBe('weapon');
+        continue;
+      }
+      const source = rawManifest(setDef.folder);
+      for (const sex of DIR16_SEXES) {
+        const sourceManifest = normalizeDir16Manifest(source, sex);
+        const pieces = normalizeDir16PiecesManifest(raw, setDef.slot, sex);
+        for (const sector of DIR16_SECTORS) {
+          const piece = pieces.frames[sector];
+          // Piece pixels live inside the source frame's cell box and share its ground line.
+          expect(piece.groundY).toBe(sourceManifest.frames[sector].bbox[3]);
+          expect(piece.bbox[0]).toBeGreaterThanOrEqual(0);
+          expect(piece.bbox[1]).toBeGreaterThanOrEqual(0);
+          expect(piece.bbox[2]).toBeLessThanOrEqual(DIR16_CELL);
+          expect(piece.bbox[3]).toBeLessThanOrEqual(DIR16_CELL);
+          expect(piece.bbox[3]).toBeLessThanOrEqual(piece.groundY!);
+          const placement = dir16FramePlacement(piece);
+          expect(placement.pivotX).toBe(DIR16_PIVOT_X);
+          expect(placement.pivotY).toBe(piece.groundY);
+          expect(placement.offsetY).toBe(piece.bbox[1] - piece.groundY!);
+          const display = dir16DisplayPlacement(piece);
+          // The piece keeps its cell position relative to the shared ground line.
+          expect(display.y).toBeCloseTo((piece.bbox[1] - piece.groundY!) * DIR16_DISPLAY_SCALE + DIR16_GROUND_OFFSET, 6);
+          expect(display.y + display.height).toBeCloseTo((piece.bbox[3] - piece.groundY!) * DIR16_DISPLAY_SCALE + DIR16_GROUND_OFFSET, 6);
+          const file = dir16PieceFile(sex, setDef.slot, sector);
+          expect(raw.sets[setDef.slot][sex][sector].file).toBe(file);
+          const bytes = readFileSync(resolve(piecesDir, file));
+          expect(bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))).toBe(true);
+        }
+      }
+    }
+    expect(() => normalizeDir16PiecesManifest(raw, 'gloves', 'male')).toThrow(/missing gloves\/male/);
+    expect(() => normalizeDir16PiecesManifest(raw, 'armor', 'female')).not.toThrow();
+  });
+});
+
+describe('sprites16: weapon and body-armor classification', () => {
+  it('classifies every weapon kind onto its set', () => {
+    for (const name of ['Rusty Sword', 'Iron Sword', 'Dreadnought Zweihander', 'Colossus Voulge', 'Executioner Blade']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('sword');
+      expect(hero16WeaponSet({ name })).toBe('sword-16');
+    }
+    for (const name of ['Woodcutter Handaxe', 'Bearded Battleaxe', 'Tempered War Axe', 'Crescent Broadaxe', 'Berserker Decapitator', 'Cleaver of the Bog Troll']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('axe');
+      expect(hero16WeaponSet({ name })).toBe('axe-16');
+    }
+    for (const name of ['Ash Shortbow', 'Composite War Bow', 'Windpiercer Greatbow']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('bow');
+      expect(hero16WeaponSet({ name })).toBe('bow-16');
+    }
+    for (const name of ['Heavy Arbalest', 'Latchet Crossbow', 'Salt-Bed Gastraphetes', 'Slag-Spring Repeater']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('crossbow');
+      expect(hero16WeaponSet({ name })).toBe('crossbow-16');
+    }
+    for (const name of ['Spiked Cudgel', 'Flanged Mace', 'Heavy Morningstar', 'Steel Warhammer', 'Obsidian Greatmaul', 'Spiked Flail']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('mace');
+      expect(hero16WeaponSet({ name })).toBe('mace-16');
+    }
+    for (const name of ['Oak Staff', 'Ash Staff', 'Rune Staff', 'Star Staff', 'Thorn Staff']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('staff');
+      expect(hero16WeaponSet({ name })).toBe('staff-16');
+    }
+    for (const name of ['Willow Wand', 'Yew Wand', 'Amber Focus Wand', 'Crystal Siphon Wand', 'Astral Archon Wand']) {
+      expect(classifyHeroWeaponKind({ name })).toBe('wand');
+      expect(hero16WeaponSet({ name })).toBe('wand-16');
+    }
+    // Any other mage-bound weapon (cls mask 2) falls back to the staff set; a dagger stays a sword.
+    expect(classifyHeroWeaponKind({ name: 'Bone Relic', cls: 2 })).toBe('staff');
+    expect(hero16WeaponSet({ name: 'Bone Relic', cls: 2 })).toBe('staff-16');
+    expect(classifyHeroWeaponKind({ name: 'Main-Gauche Dagger', cls: 2 })).toBe('sword');
+    expect(hero16WeaponSet({ name: 'Main-Gauche Dagger', cls: 2 })).toBe('sword-16');
+    // Null/undefined keep the legacy presentation default; no weapon item draws no weapon layer.
+    expect(classifyHeroWeaponKind(null)).toBe('sword');
+    expect(hero16WeaponSet(undefined)).toBeNull();
+    expect(hero16WeaponSet(null)).toBeNull();
+  });
+
+  it('routes mage robes and robe-named body armor to robe-16, steel/leather armour to armor-16', () => {
+    for (const item of [{ name: 'Cloth Robe', cls: 2 }, { name: 'Star Robe', cls: 2 }, { name: 'Mystic Velvet Mantle', cls: 2 }, { name: 'Shroud of the Glacial Hermit', cls: 2 }]) {
+      expect(classifyBodyArmorKind(item)).toBe('robe');
+    }
+    expect(classifyBodyArmorKind({ name: 'Woven Vestment', cls: 1 })).toBe('robe');
+    for (const item of [{ name: 'Plate Armor', cls: 1 }, { name: 'Chain Mail', cls: 1 }, { name: 'Padded Jerkin', cls: 3 }, { name: 'Dragon Leather Mantle', cls: 3 }, { name: 'Wyrmscale Cuirass', cls: 3 }]) {
+      expect(classifyBodyArmorKind(item)).toBe('armor');
+    }
+    expect(classifyBodyArmorKind(null)).toBe('armor');
+  });
+
+  it('only registers sets whose art (and derived pieces) actually ship', () => {
+    expect(Object.keys(HERO16_SETS).sort()).toEqual([
+      'armor-16', 'axe-16', 'boots-16', 'bow-16', 'crossbow-16', 'helmet-16',
+      'mace-16', 'robe-16', 'shield-16', 'staff-16', 'sword-16', 'wand-16',
+    ]);
+    for (const setDef of Object.values(HERO16_SETS)) {
+      const folder = resolve(artDir, setDef.folder);
+      expect(existsSync(resolve(folder, setDef.manifest))).toBe(true);
+      const raw = JSON.parse(readFileSync(resolve(folder, setDef.manifest), 'utf8'));
+      for (const sex of DIR16_SEXES) {
+        const manifest = normalizeDir16Manifest(raw, sex);
+        for (const sector of DIR16_SECTORS) expect(existsSync(resolve(folder, dir16TrimmedFile(setDef, sex, sector)))).toBe(true);
+        expect(Object.keys(manifest.frames)).toHaveLength(16);
+      }
+    }
+  });
+});
+
+describe('sprites16: per-slot layer composition', () => {
+  it('picks the weapon layer by equipped weapon and sex', () => {
+    expect(layerSig(resolveHeroLayers({ sex: 'female', weapon: { name: 'Thorn Blade' } }))).toEqual(['weapon:sword-16:female:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Tempered War Axe' } }))).toEqual(['weapon:axe-16:male:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Ash Shortbow' } }))).toEqual(['weapon:bow-16:male:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Heavy Arbalest' } }))).toEqual(['weapon:crossbow-16:male:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Spiked Cudgel' } }))).toEqual(['weapon:mace-16:male:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'female', weapon: { name: 'Oak Staff' } }))).toEqual(['weapon:staff-16:female:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'female', weapon: { name: 'Willow Wand' } }))).toEqual(['weapon:wand-16:female:full']);
+    expect(resolveHeroLayers({ sex: 'male' })).toEqual([]);
+    // A weapon kind without a shipped set keeps the legacy atlas body so the held item stays visible.
+    const onlySword = { 'sword-16': HERO16_SETS['sword-16']! };
+    expect(resolveHeroLayers({ sex: 'male', weapon: { name: 'Oak Staff' } }, onlySword)).toEqual([]);
+    expect(resolveHeroLayers({ sex: 'male', weapon: { name: 'Oak Staff' }, armor: { name: 'Plate Armor', cls: 1 }, helmet: { name: 'Iron Helm' } }, onlySword)).toEqual([]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Steel Sword' }, armor: { name: 'Plate Armor', cls: 1 } }, onlySword))).toEqual([
+      'weapon:sword-16:male:full',
+    ]);
+  });
+
+  it('stacks weapon + armor + helmet + shield + boots as one base plus overlay pieces in draw order', () => {
+    const gear = {
+      armor: { name: 'Plate Armor', cls: 1 },
+      helmet: { name: 'Iron Helm' },
+      shield: { name: 'Wooden Buckler' },
+      boots: { name: 'Leather Boots' },
+    };
+    const sword = resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' } });
+    expect(layerSig(sword)).toEqual([
+      'weapon:sword-16:female:full',
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
+    ]);
+    // Changing weapon only swaps the weapon layer; every other slot layer is identical.
+    const axe = resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Bearded Battleaxe' } });
+    expect(layerSig(axe)).toEqual([
+      'weapon:axe-16:female:full',
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
+    ]);
+    expect(axe.slice(1)).toEqual(sword.slice(1));
+    // Bow fills both hands, so a stale shield item is not drawn with it (armed, boots, helmet stay).
+    const bow = resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Composite War Bow' } });
+    expect(layerSig(bow)).toEqual([
+      'weapon:bow-16:female:full',
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+    ]);
+    // Removing a non-weapon slot drops only that layer.
+    expect(layerSig(resolveHeroLayers({ ...gear, shield: null, boots: null, sex: 'female', weapon: { name: 'Steel Sword' } }))).toEqual([
+      'weapon:sword-16:female:full', 'armor:armor-16:female:piece', 'helmet:helmet-16:female:piece',
+    ]);
+    // Robe replaces armour on the body slot (never both).
+    expect(layerSig(resolveHeroLayers({ ...gear, armor: { name: 'Cloth Robe', cls: 2 }, sex: 'male', weapon: { name: 'Steel Sword' } }))).toEqual([
+      'weapon:sword-16:male:full',
+      'robe:robe-16:male:piece',
+      'boots:boots-16:male:piece',
+      'helmet:helmet-16:male:piece',
+      'shield:shield-16:male:piece',
+    ]);
+  });
+
+  it('chooses the full-body base set when no weapon is present and keeps every other slot as a piece', () => {
+    expect(layerSig(resolveHeroLayers({ sex: 'male', armor: { name: 'Plate Armor' }, helmet: { name: 'Iron Helm' }, shield: { name: 'Wooden Buckler' }, boots: { name: 'Leather Boots' } }))).toEqual([
+      'armor:armor-16:male:full', 'boots:boots-16:male:piece', 'helmet:helmet-16:male:piece', 'shield:shield-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', boots: { name: 'Leather Boots' }, helmet: { name: 'Iron Helm' }, shield: { name: 'Wooden Buckler' } }))).toEqual([
+      'boots:boots-16:male:full', 'helmet:helmet-16:male:piece', 'shield:shield-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', helmet: { name: 'Iron Helm' }, shield: { name: 'Wooden Buckler' } }))).toEqual([
+      'helmet:helmet-16:male:full', 'shield:shield-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', shield: { name: 'Wooden Buckler' } }))).toEqual(['shield:shield-16:male:full']);
+    expect(layerSig(resolveHeroLayers({ sex: 'female', armor: { name: 'Star Robe', cls: 2 }, helmet: { name: 'Iron Helm' } }))).toEqual([
+      'robe:robe-16:female:full', 'helmet:helmet-16:female:piece',
+    ]);
+  });
+
+  it('ignores the off-hand shield for two-handed bows', () => {
+    // The game's equip rules already strip the shield when a bow is equipped; a stale pair still draws the bow.
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Ash Shortbow' }, shield: { name: 'Wooden Buckler' }, armor: { name: 'Plate Armor' } }))).toEqual([
+      'weapon:bow-16:male:full', 'armor:armor-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Heavy Arbalest' }, shield: { name: 'Wooden Buckler' }, armor: { name: 'Plate Armor' } }))).toEqual([
+      'weapon:crossbow-16:male:full', 'armor:armor-16:male:piece',
+    ]);
+    // Every one-handed weapon combines with the shield.
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Steel Sword' }, shield: { name: 'Wooden Buckler' } }))).toEqual([
+      'weapon:sword-16:male:full', 'shield:shield-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', weapon: { name: 'Tempered War Axe' }, shield: { name: 'Wooden Buckler' } }))).toEqual([
+      'weapon:axe-16:male:full', 'shield:shield-16:male:piece',
+    ]);
+    for (const [name, setId] of [['Spiked Cudgel', 'mace-16'], ['Oak Staff', 'staff-16'], ['Willow Wand', 'wand-16']] as const) {
+      expect(layerSig(resolveHeroLayers({ sex: 'female', weapon: { name }, shield: { name: 'Wooden Buckler' } }))).toEqual([
+        `weapon:${setId}:female:full`, 'shield:shield-16:female:piece',
+      ]);
+    }
+  });
+});
+
+function heroAtlasFixture(): UnitAtlas {
+  const counts = { stand: 4, walk: 8, attack: 4, cast: 4, hurt: 2, die: 4 };
+  const sheet: UnitSheet = {
+    frames: {},
+    meta: {
+      image: 'hero.png',
+      size: { w: 2048, h: 2048 },
+      thornvael: { contract: 1, unit: 'hero-warrior-mixamo', directions: 16, cell: [96, 96], anims: counts, mask: 'hero-mask.png' },
+    },
+  };
+  let k = 0;
+  for (const [clip, n] of Object.entries(counts)) {
+    for (let d = 0; d < 16; d++) {
+      for (let f = 0; f < n; f++, k++) {
+        sheet.frames[frameName('hero-warrior-mixamo', clip, d, f)] = {
+          frame: { x: (k % 21) * 96, y: Math.floor(k / 21) * 96, w: 96, h: 96 },
+          sourceSize: { w: 96, h: 96 },
+          anchor: { x: 0.5, y: 0.85 },
+        };
+      }
+    }
+  }
+  expect(checkSheet(sheet)).toEqual([]);
+  const texture = new Texture({ source: new TextureSource({ width: 2048, height: 2048 }) });
+  return Reflect.construct(UnitAtlas, ['hero-warrior-mixamo', texture, sheet]) as UnitAtlas;
+}
+
+function fakeAtlas(entry: HeroLayerEntry): Dir16Atlas {
+  const textures = Array.from({ length: 16 }, () => new Texture({ source: new TextureSource({ width: 64, height: 64 }) }));
+  return {
+    setId: entry.setId,
+    sex: entry.sex,
+    piece: entry.piece,
+    frame: (sector: number) => ({
+      texture: textures[((sector % 16) + 16) % 16]!,
+      offsetX: (sector - 4) * 10,
+      offsetY: entry.piece ? -300 : -420,
+      width: 180,
+      height: itemHeight(entry),
+      meta: { sector: dir16SectorName(sector), bbox: [0, 0, 180, itemHeight(entry)], trimmedSize: [180, itemHeight(entry)] },
+    }),
+  } as unknown as Dir16Atlas;
+}
+const itemHeight = (entry: { piece: boolean }) => (entry.piece ? 200 : 460);
+
+const originalLoader = UnitSprite.hero16Loader;
+afterEach(() => {
+  UnitSprite.hero16Loader = originalLoader;
+});
+
+async function flush(): Promise<void> {
+  await Promise.resolve();
+  await Promise.resolve();
+}
+
+describe('sprites16: UnitSprite draws the layered 16-dir stack instead of the legacy body', () => {
+  it('switches with equipped weapon and sex, follows direction sectors, and keeps every slot layer', async () => {
+    const requested: string[] = [];
+    UnitSprite.hero16Loader = async (entry) => {
+      requested.push(`${entry.setId}:${entry.sex}:${entry.piece ? 'piece' : 'full'}`);
+      return fakeAtlas(entry);
+    };
+    const atlas = heroAtlasFixture();
+    const sprite = new UnitSprite(atlas);
+
+    sprite.setHero16([]);
+    sprite.update(10, false, 4, 0, 0, 1, false, undefined, 0, true, 'sword');
+    expect(sprite.inspect().hero16.active).toBe(false);
+    expect(sprite.layers[0]!.visible).toBe(true);
+
+    // Sword + armor + helmet + shield + boots, male.
+    const gear = {
+      sex: 'male' as Dir16Sex,
+      armor: { name: 'Plate Armor', cls: 1 },
+      helmet: { name: 'Iron Helm' },
+      shield: { name: 'Wooden Buckler' },
+      boots: { name: 'Leather Boots' },
+    };
+    sprite.setHero16(resolveHeroLayers({ ...gear, weapon: { name: 'Steel Sword' } }));
+    await flush();
+    sprite.update(10, false, 4, 0, 0, 1, false, undefined, 0, true, 'sword');
+    let info = sprite.inspect().hero16;
+    expect(info.active).toBe(true);
+    expect(info.layers.map((l) => `${l.slot}:${l.set}:${l.piece}`)).toEqual([
+      'weapon:sword-16:false', 'armor:armor-16:true', 'boots:boots-16:true', 'helmet:helmet-16:true', 'shield:shield-16:true',
+    ]);
+    expect(info.layers.every((l) => l.loaded)).toBe(true);
+    expect(info.sectorName).toBe('s');
+    expect(info.frame).toBe('shield-16/male/s');
+    expect(info.source).toBeGreaterThan(0);
+    expect(sprite.layers.every((l) => !l.visible)).toBe(true);
+    expect(requested).toEqual([
+      'sword-16:male:full', 'armor-16:male:piece', 'boots-16:male:piece', 'helmet-16:male:piece', 'shield-16:male:piece',
+    ]);
+    // Base layer sits at its body height; overlay pieces align to their own offsets under the same pivot math.
+    const root = sprite.children.find((c) => c.children?.length && c.children[0]?.position);
+    const views = root?.children ?? [];
+    expect(views).toHaveLength(5);
+    expect(views[0]!.position.y).toBeCloseTo(-420 * DIR16_DISPLAY_SCALE + DIR16_GROUND_OFFSET, 5);
+    expect(views[1]!.position.y).toBeCloseTo(-300 * DIR16_DISPLAY_SCALE + DIR16_GROUND_OFFSET, 5);
+    expect(views[0]!.visible).toBe(true);
+    const firstSource = info.source;
+
+    // Direction changes re-pick the sector (sim dir 0 = east -> sector 4 'e').
+    sprite.update(11, true, 0, 0, 0, 1, false, undefined, 0, true, 'sword');
+    info = sprite.inspect().hero16;
+    expect(info.sector).toBe(4);
+    expect(info.sectorName).toBe('e');
+    expect(info.frame).toBe('shield-16/male/e');
+    expect(info.source).not.toBe(firstSource);
+
+    // Swap sword -> axe: only the weapon layer is replaced, armor/boots/helmet/shield views are reused.
+    const beforeViews = [...views];
+    sprite.setHero16(resolveHeroLayers({ ...gear, weapon: { name: 'Tempered War Axe' } }));
+    await flush();
+    sprite.update(12, false, 12, 0, 3, 1, false, undefined, 0, true, 'sword');
+    info = sprite.inspect().hero16;
+    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual([
+      'weapon:axe-16', 'armor:armor-16', 'boots:boots-16', 'helmet:helmet-16', 'shield:shield-16',
+    ]);
+    const afterViews = root?.children ?? [];
+    expect(afterViews[1]).toBe(beforeViews[1]); // armor piece view untouched
+    expect(afterViews[4]).toBe(beforeViews[4]); // shield piece view untouched
+    expect(afterViews[0]).not.toBe(beforeViews[0]); // weapon view replaced
+    expect(info.frame).toBe('shield-16/male/n');
+    expect(requested).toContain('axe-16:male:full');
+
+    // Robe replaces armor: robe piece instead of armor piece, everything else stays.
+    sprite.setHero16(resolveHeroLayers({ ...gear, armor: { name: 'Cloth Robe', cls: 2 }, weapon: { name: 'Iron Sword' } }));
+    await flush();
+    sprite.update(13, false, 12, 0, 0, 1, false, undefined, 0, true, 'sword');
+    info = sprite.inspect().hero16;
+    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual([
+      'weapon:sword-16', 'robe:robe-16', 'boots:boots-16', 'helmet:helmet-16', 'shield:shield-16',
+    ]);
+
+    // Female picks the female sheets; no weapon -> armor becomes the full-body base.
+    sprite.setHero16(resolveHeroLayers({ ...gear, armor: { name: 'Plate Armor', cls: 1 }, sex: 'female', weapon: null }));
+    await flush();
+    sprite.update(14, false, 8, 0, 0, 1, false, undefined, 0, true, 'sword');
+    info = sprite.inspect().hero16;
+    expect(info.layers.map((l) => `${l.slot}:${l.set}:${l.sex}:${l.piece}`)).toEqual([
+      'armor:armor-16:female:false', 'boots:boots-16:female:true', 'helmet:helmet-16:female:true', 'shield:shield-16:female:true',
+    ]);
+    expect(info.sectorName).toBe('w');
+
+    // Uncovered weapon kind (registry without staff-16): legacy body returns.
+    sprite.setHero16(resolveHeroLayers({ sex: 'female', weapon: { name: 'Oak Staff' } }, { 'sword-16': HERO16_SETS['sword-16']! }));
+    sprite.update(15, false, 8, 0, 0, 1, false, undefined, 0, true, 'staff');
+    info = sprite.inspect().hero16;
+    expect(info.active).toBe(false);
+    expect(info.layers).toEqual([]);
+    expect(sprite.layers.every((l) => l.visible)).toBe(true);
+
+    // Covered staff/wand/mace weapons now draw their own sets (no legacy fallback).
+    sprite.setHero16(resolveHeroLayers({ sex: 'female', weapon: { name: 'Oak Staff' }, armor: { name: 'Cloth Robe', cls: 2 } }));
+    await flush();
+    sprite.update(16, false, 6, 0, 0, 1, false, undefined, 0, true, 'staff');
+    info = sprite.inspect().hero16;
+    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual(['weapon:staff-16', 'robe:robe-16']);
+
+    sprite.destroy();
+    atlas.source.destroy(true);
+  });
+});
