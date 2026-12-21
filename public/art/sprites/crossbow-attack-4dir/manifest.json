@@ -1,0 +1,598 @@
+{
+  "set": "crossbow-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "raise",
+    "aim",
+    "fire",
+    "lower"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-crossbow-attack-s-1.png",
+        "trimmed_file": "female-crossbow-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          158,
+          52,
+          427,
+          498
+        ],
+        "trimmed_size": [
+          269,
+          446
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "aim",
+        "file": "female-crossbow-attack-s-2.png",
+        "trimmed_file": "female-crossbow-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          155,
+          58,
+          388,
+          498
+        ],
+        "trimmed_size": [
+          233,
+          440
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "fire",
+        "file": "female-crossbow-attack-s-3.png",
+        "trimmed_file": "female-crossbow-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          153,
+          58,
+          412,
+          498
+        ],
+        "trimmed_size": [
+          259,
+          440
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "lower",
+        "file": "female-crossbow-attack-s-4.png",
+        "trimmed_file": "female-crossbow-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          156,
+          53,
+          405,
+          498
+        ],
+        "trimmed_size": [
+          249,
+          445
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-crossbow-attack-e-1.png",
+        "trimmed_file": "female-crossbow-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          135,
+          56,
+          427,
+          497
+        ],
+        "trimmed_size": [
+          292,
+          441
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "aim",
+        "file": "female-crossbow-attack-e-2.png",
+        "trimmed_file": "female-crossbow-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          62,
+          434,
+          497
+        ],
+        "trimmed_size": [
+          308,
+          435
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "fire",
+        "file": "female-crossbow-attack-e-3.png",
+        "trimmed_file": "female-crossbow-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          62,
+          495,
+          497
+        ],
+        "trimmed_size": [
+          381,
+          435
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "lower",
+        "file": "female-crossbow-attack-e-4.png",
+        "trimmed_file": "female-crossbow-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          56,
+          416,
+          497
+        ],
+        "trimmed_size": [
+          284,
+          441
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-crossbow-attack-n-1.png",
+        "trimmed_file": "female-crossbow-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          98,
+          56,
+          354,
+          494
+        ],
+        "trimmed_size": [
+          256,
+          438
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "aim",
+        "file": "female-crossbow-attack-n-2.png",
+        "trimmed_file": "female-crossbow-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          172,
+          61,
+          399,
+          495
+        ],
+        "trimmed_size": [
+          227,
+          434
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "fire",
+        "file": "female-crossbow-attack-n-3.png",
+        "trimmed_file": "female-crossbow-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          61,
+          411,
+          495
+        ],
+        "trimmed_size": [
+          243,
+          434
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "lower",
+        "file": "female-crossbow-attack-n-4.png",
+        "trimmed_file": "female-crossbow-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          109,
+          56,
+          353,
+          494
+        ],
+        "trimmed_size": [
+          244,
+          438
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-crossbow-attack-w-1.png",
+        "trimmed_file": "female-crossbow-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          80,
+          59,
+          376,
+          492
+        ],
+        "trimmed_size": [
+          296,
+          433
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "aim",
+        "file": "female-crossbow-attack-w-2.png",
+        "trimmed_file": "female-crossbow-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          74,
+          62,
+          380,
+          492
+        ],
+        "trimmed_size": [
+          306,
+          430
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "fire",
+        "file": "female-crossbow-attack-w-3.png",
+        "trimmed_file": "female-crossbow-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          19,
+          62,
+          393,
+          492
+        ],
+        "trimmed_size": [
+          374,
+          430
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "lower",
+        "file": "female-crossbow-attack-w-4.png",
+        "trimmed_file": "female-crossbow-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          93,
+          59,
+          378,
+          492
+        ],
+        "trimmed_size": [
+          285,
+          433
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-crossbow-attack-s-1.png",
+        "trimmed_file": "male-crossbow-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          158,
+          50,
+          427,
+          498
+        ],
+        "trimmed_size": [
+          269,
+          448
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "aim",
+        "file": "male-crossbow-attack-s-2.png",
+        "trimmed_file": "male-crossbow-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          155,
+          57,
+          388,
+          498
+        ],
+        "trimmed_size": [
+          233,
+          441
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "fire",
+        "file": "male-crossbow-attack-s-3.png",
+        "trimmed_file": "male-crossbow-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          153,
+          56,
+          412,
+          498
+        ],
+        "trimmed_size": [
+          259,
+          442
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "lower",
+        "file": "male-crossbow-attack-s-4.png",
+        "trimmed_file": "male-crossbow-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          155,
+          50,
+          405,
+          498
+        ],
+        "trimmed_size": [
+          250,
+          448
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-crossbow-attack-e-1.png",
+        "trimmed_file": "male-crossbow-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          135,
+          55,
+          427,
+          497
+        ],
+        "trimmed_size": [
+          292,
+          442
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "aim",
+        "file": "male-crossbow-attack-e-2.png",
+        "trimmed_file": "male-crossbow-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          126,
+          62,
+          435,
+          497
+        ],
+        "trimmed_size": [
+          309,
+          435
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "fire",
+        "file": "male-crossbow-attack-e-3.png",
+        "trimmed_file": "male-crossbow-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          62,
+          496,
+          497
+        ],
+        "trimmed_size": [
+          382,
+          435
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "lower",
+        "file": "male-crossbow-attack-e-4.png",
+        "trimmed_file": "male-crossbow-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          55,
+          416,
+          497
+        ],
+        "trimmed_size": [
+          284,
+          442
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-crossbow-attack-n-1.png",
+        "trimmed_file": "male-crossbow-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          99,
+          56,
+          354,
+          494
+        ],
+        "trimmed_size": [
+          255,
+          438
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "aim",
+        "file": "male-crossbow-attack-n-2.png",
+        "trimmed_file": "male-crossbow-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          171,
+          61,
+          399,
+          496
+        ],
+        "trimmed_size": [
+          228,
+          435
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "fire",
+        "file": "male-crossbow-attack-n-3.png",
+        "trimmed_file": "male-crossbow-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          167,
+          61,
+          411,
+          496
+        ],
+        "trimmed_size": [
+          244,
+          435
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "lower",
+        "file": "male-crossbow-attack-n-4.png",
+        "trimmed_file": "male-crossbow-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          109,
+          56,
+          353,
+          495
+        ],
+        "trimmed_size": [
+          244,
+          439
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-crossbow-attack-w-1.png",
+        "trimmed_file": "male-crossbow-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          80,
+          58,
+          376,
+          492
+        ],
+        "trimmed_size": [
+          296,
+          434
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "aim",
+        "file": "male-crossbow-attack-w-2.png",
+        "trimmed_file": "male-crossbow-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          74,
+          62,
+          380,
+          492
+        ],
+        "trimmed_size": [
+          306,
+          430
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "fire",
+        "file": "male-crossbow-attack-w-3.png",
+        "trimmed_file": "male-crossbow-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          18,
+          61,
+          393,
+          492
+        ],
+        "trimmed_size": [
+          375,
+          431
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "lower",
+        "file": "male-crossbow-attack-w-4.png",
+        "trimmed_file": "male-crossbow-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          92,
+          58,
+          378,
+          492
+        ],
+        "trimmed_size": [
+          286,
+          434
+        ]
+      }
+    ]
+  }
+}
