@@ -1,0 +1,238 @@
+{
+  "source": "Gemini_Generated_Image_-_2026-12-21T134038.387.jpeg",
+  "cell": 512,
+  "sheet": "female-death-4dir",
+  "rows_order": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "frames": "fatal hit -> knees -> falling -> lying still (hold last, no loop)",
+  "rows": {
+    "south": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            104,
+            24,
+            412,
+            496
+          ],
+          "trimmed_size": [
+            308,
+            472
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            119,
+            130,
+            382,
+            476
+          ],
+          "trimmed_size": [
+            263,
+            346
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            43,
+            155,
+            470,
+            496
+          ],
+          "trimmed_size": [
+            427,
+            341
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            43,
+            198,
+            496,
+            454
+          ],
+          "trimmed_size": [
+            453,
+            256
+          ]
+        }
+      ]
+    },
+    "east": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            118,
+            30,
+            405,
+            500
+          ],
+          "trimmed_size": [
+            287,
+            470
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            118,
+            150,
+            404,
+            474
+          ],
+          "trimmed_size": [
+            286,
+            324
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            35,
+            205,
+            487,
+            456
+          ],
+          "trimmed_size": [
+            452,
+            251
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            24,
+            260,
+            496,
+            403
+          ],
+          "trimmed_size": [
+            472,
+            143
+          ]
+        }
+      ]
+    },
+    "north": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            158,
+            36,
+            423,
+            492
+          ],
+          "trimmed_size": [
+            265,
+            456
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            120,
+            130,
+            402,
+            494
+          ],
+          "trimmed_size": [
+            282,
+            364
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            38,
+            175,
+            478,
+            500
+          ],
+          "trimmed_size": [
+            440,
+            325
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            19,
+            190,
+            492,
+            464
+          ],
+          "trimmed_size": [
+            473,
+            274
+          ]
+        }
+      ]
+    },
+    "west": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            133,
+            32,
+            410,
+            496
+          ],
+          "trimmed_size": [
+            277,
+            464
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            104,
+            152,
+            392,
+            474
+          ],
+          "trimmed_size": [
+            288,
+            322
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            25,
+            212,
+            494,
+            462
+          ],
+          "trimmed_size": [
+            469,
+            250
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            17,
+            259,
+            488,
+            402
+          ],
+          "trimmed_size": [
+            471,
+            143
+          ]
+        }
+      ]
+    }
+  }
+}
