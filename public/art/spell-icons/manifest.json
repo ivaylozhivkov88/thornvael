@@ -1,0 +1,907 @@
+{
+  "count": 50,
+  "cell": "400x400",
+  "format": "transparent PNG, magenta #FF00FF chroma-key",
+  "icons": [
+    {
+      "name": "Fire Bolt",
+      "file": "fire-bolt.png",
+      "sheet": 1,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        52,
+        64,
+        388,
+        378
+      ],
+      "sha256": "dbc3dfc06b7b4755c53f1a6e98237dad1ac639694214bf8275ab5845ea462d74",
+      "bytes": 90680
+    },
+    {
+      "name": "Fireball",
+      "file": "fireball.png",
+      "sheet": 1,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        47,
+        65,
+        368,
+        386
+      ],
+      "sha256": "85b8a5a3f5c7d241e781385ac3a8f6412d8e803995909b74a08eef4bcd3fd653",
+      "bytes": 171290
+    },
+    {
+      "name": "Flame Burst",
+      "file": "flame-burst.png",
+      "sheet": 1,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        37,
+        57,
+        360,
+        378
+      ],
+      "sha256": "8b3377a390f98c825e3cc0a2f9e4b38df12500dcf998c79d6fb1ebf1f74ffd0d",
+      "bytes": 169913
+    },
+    {
+      "name": "Ignite",
+      "file": "ignite.png",
+      "sheet": 1,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        81,
+        54,
+        265,
+        383
+      ],
+      "sha256": "d4a69fde8bc8fb11fc3b884ed28b11123f47fb3f7706e6829b11ebcaa69f51eb",
+      "bytes": 65106
+    },
+    {
+      "name": "Frost Bolt",
+      "file": "frost-bolt.png",
+      "sheet": 1,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        64,
+        51,
+        370,
+        365
+      ],
+      "sha256": "82ad2d4ba96b51797436f81095ce3c7aa654f89721a6e199c23000d5ae5587f7",
+      "bytes": 114182
+    },
+    {
+      "name": "Ice Storm",
+      "file": "ice-storm.png",
+      "sheet": 1,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        55,
+        55,
+        360,
+        358
+      ],
+      "sha256": "7054a884ac76732a148efa9cdac051c0628a1c36ab119d7f5c119c7d1aa1eea1",
+      "bytes": 164318
+    },
+    {
+      "name": "Chain Frost",
+      "file": "chain-frost.png",
+      "sheet": 1,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        34,
+        52,
+        342,
+        365
+      ],
+      "sha256": "33b783f101a53ccf62946c58b1bfdee303fa319ffedbb4f52e086a02b89d6cae",
+      "bytes": 122853
+    },
+    {
+      "name": "Healing",
+      "file": "healing.png",
+      "sheet": 1,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        21,
+        42,
+        336,
+        374
+      ],
+      "sha256": "f3aa29bbebc132292af17a62576a2aebcadcc79b83c8b7350a13b188e6dd1c6b",
+      "bytes": 147390
+    },
+    {
+      "name": "Healing Rain",
+      "file": "healing-rain.png",
+      "sheet": 1,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        72,
+        32,
+        352,
+        354
+      ],
+      "sha256": "5ff7850ab15a469b4bf4565dec986d3118d123543d242e7475112488752c7467",
+      "bytes": 131138
+    },
+    {
+      "name": "Lightning",
+      "file": "lightning.png",
+      "sheet": 1,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        62,
+        37,
+        340,
+        352
+      ],
+      "sha256": "8ab11e733df33d46692414c547e554c0f81daf13f1583d2636317a245fbacdf8",
+      "bytes": 93254
+    },
+    {
+      "name": "Chain Lightning",
+      "file": "chain-lightning.png",
+      "sheet": 1,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        33,
+        38,
+        340,
+        349
+      ],
+      "sha256": "74c18fece9549702f5132bf949498a0defb7a6100ee2e3a4896012666f75b16c",
+      "bytes": 126325
+    },
+    {
+      "name": "Haste",
+      "file": "haste.png",
+      "sheet": 1,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        16,
+        35,
+        336,
+        343
+      ],
+      "sha256": "52f71e42255bb7cf7bcadfd167b535e236bb08189d36cbaf35b1a32d0c4b9b48",
+      "bytes": 146374
+    },
+    {
+      "name": "Gale",
+      "file": "gale.png",
+      "sheet": 1,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        69,
+        36,
+        370,
+        324
+      ],
+      "sha256": "2ef9730b912e48207c2b6330e1418c705cc4ac669eac8dd5eb18ae9d97b2e40d",
+      "bytes": 115178
+    },
+    {
+      "name": "Wind Ward",
+      "file": "wind-ward.png",
+      "sheet": 1,
+      "cell": "R4C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        47,
+        20,
+        353,
+        329
+      ],
+      "sha256": "2e74e6a737ae0fa8a8d33a609a29f0567271af7f974957287b9100f36bbf4b10",
+      "bytes": 150343
+    },
+    {
+      "name": "Rock Throw",
+      "file": "rock-throw.png",
+      "sheet": 1,
+      "cell": "R4C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        33,
+        48,
+        345,
+        311
+      ],
+      "sha256": "cc5ff85cbca8a0b8fe5b4288f4836bc224b9a9290ffb2cf4fcd3f0bc2e2c84be",
+      "bytes": 119531
+    },
+    {
+      "name": "Stone Curse",
+      "file": "stone-curse.png",
+      "sheet": 1,
+      "cell": "R4C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        10,
+        23,
+        327,
+        342
+      ],
+      "sha256": "e7c44d3b5d50ca6b21cf2c71647c38b8fbf2550e76e451b428b023f75a5f84a8",
+      "bytes": 167556
+    },
+    {
+      "name": "Stone Skin",
+      "file": "stone-skin.png",
+      "sheet": 2,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        31,
+        42,
+        400,
+        370
+      ],
+      "sha256": "0bc01b740e0eb76f0f762fdf99e1c92dd4f9c2402beada4542a0aeab3a739770",
+      "bytes": 226677
+    },
+    {
+      "name": "Poison Cloud",
+      "file": "poison-cloud.png",
+      "sheet": 2,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        0,
+        33,
+        372,
+        384
+      ],
+      "sha256": "c0a16ed8f6a71b41461e74cfa8ba44d3470753b840c6a5705c4b6a75c7f334af",
+      "bytes": 184435
+    },
+    {
+      "name": "Quake",
+      "file": "quake.png",
+      "sheet": 2,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        28,
+        38,
+        362,
+        376
+      ],
+      "sha256": "7d13708c51f324498d4f9fdb8fa9d45a03462c9cdc55d870ff6b14b6f57e1a13",
+      "bytes": 222088
+    },
+    {
+      "name": "Blessing",
+      "file": "blessing.png",
+      "sheet": 2,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        22,
+        29,
+        364,
+        383
+      ],
+      "sha256": "029c4359789ac0105294250c6dfd5d222664ef5b441fa522d0c3d7e2ed811ad1",
+      "bytes": 178633
+    },
+    {
+      "name": "Weaken",
+      "file": "weaken.png",
+      "sheet": 2,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        61,
+        36,
+        337,
+        385
+      ],
+      "sha256": "f0662ad81ace51e065493fe8293ce70ac40df57eb343c0755ac0dde00f1e7f95",
+      "bytes": 104391
+    },
+    {
+      "name": "Resurrect",
+      "file": "resurrect.png",
+      "sheet": 2,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        40,
+        18,
+        362,
+        381
+      ],
+      "sha256": "053f2a36742dc043c67a18a91e6205d3993f77e573cf6fc50602d4bf40dab65f",
+      "bytes": 203799
+    },
+    {
+      "name": "Corpse Burst",
+      "file": "corpse-burst.png",
+      "sheet": 2,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        25,
+        30,
+        367,
+        375
+      ],
+      "sha256": "c9c3a6b1c07deb64b50d3a47b470fb8d227f65b7a781d4cdf2aa1f1d7b357086",
+      "bytes": 234878
+    },
+    {
+      "name": "Meditation",
+      "file": "meditation.png",
+      "sheet": 2,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        30,
+        39,
+        354,
+        361
+      ],
+      "sha256": "a13fa5ec13ec1aadc3862199672e40a46e976305daa1bd9336d00bfea26a6984",
+      "bytes": 164974
+    },
+    {
+      "name": "Meteor",
+      "file": "meteor.png",
+      "sheet": 2,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        38,
+        29,
+        370,
+        367
+      ],
+      "sha256": "6e8e6686e2e745822c88f9a123ac490790cc4773871ab2db11e92f9a5c1c5a58",
+      "bytes": 161047
+    },
+    {
+      "name": "Inferno",
+      "file": "inferno.png",
+      "sheet": 2,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        33,
+        25,
+        364,
+        382
+      ],
+      "sha256": "781ed7e387c0bab6f924ae00df291710f9677cb38e78c6f6711886e0a6975d3e",
+      "bytes": 220592
+    },
+    {
+      "name": "Blizzard",
+      "file": "blizzard.png",
+      "sheet": 2,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        25,
+        33,
+        363,
+        370
+      ],
+      "sha256": "a74eeca71d857b050b6d0fc8c1c18e7ba1cdeb40fe52eb23b80405b0b5f7c69f",
+      "bytes": 222655
+    },
+    {
+      "name": "Thunderstorm",
+      "file": "thunderstorm.png",
+      "sheet": 2,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        19,
+        27,
+        361,
+        371
+      ],
+      "sha256": "28f851e88caecbe78e2b604d3efa379b3483762cede6e3f563cfa314a6c8c6be",
+      "bytes": 185567
+    },
+    {
+      "name": "Iron Skin",
+      "file": "iron-skin.png",
+      "sheet": 2,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        28,
+        32,
+        397,
+        364
+      ],
+      "sha256": "066da8b58ae9d544a8d6ca98dc03dbd402dfc3ab2b5d5a1c8d70ff90e5510c87",
+      "bytes": 190950
+    },
+    {
+      "name": "Acid Rain",
+      "file": "acid-rain.png",
+      "sheet": 2,
+      "cell": "R4C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        29,
+        23,
+        368,
+        362
+      ],
+      "sha256": "9ba3e0030738c31bbd23b0d66ef4ece53e9ae083d45127fdb42cbdc392317665",
+      "bytes": 210510
+    },
+    {
+      "name": "Mana Burn",
+      "file": "mana-burn.png",
+      "sheet": 2,
+      "cell": "R4C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        28,
+        8,
+        354,
+        363
+      ],
+      "sha256": "b18d9a41b4bbe711b3f9e973d04be938dccad9b7558b636633778ed5ec64d0ac",
+      "bytes": 171137
+    },
+    {
+      "name": "Time Warp",
+      "file": "time-warp.png",
+      "sheet": 2,
+      "cell": "R4C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        18,
+        32,
+        362,
+        364
+      ],
+      "sha256": "ead161c1f84084ed5aef8cdbbed02681f917b3ccd8454d1a098f54949a68d643",
+      "bytes": 187393
+    },
+    {
+      "name": "Shield Bash",
+      "file": "shield-bash.png",
+      "sheet": 3,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        44,
+        40,
+        382,
+        376
+      ],
+      "sha256": "1355323b21fa0d9c0e37ad73c041534ca2cb00e4792a57d805f2c7ed8c163d9a",
+      "bytes": 202273
+    },
+    {
+      "name": "Cleave Arc",
+      "file": "cleave-arc.png",
+      "sheet": 3,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        31,
+        45,
+        376,
+        364
+      ],
+      "sha256": "0609d9241ff0cb65f0eb5f9cab796392001a93ced93f746cfbd1426665f5a699",
+      "bytes": 160195
+    },
+    {
+      "name": "Hamstring Cut",
+      "file": "hamstring-cut.png",
+      "sheet": 3,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        40,
+        46,
+        355,
+        373
+      ],
+      "sha256": "604a5421b900703cc46d09f47c22bb33f7c550f3f2807c9abbb349a4cbd848da",
+      "bytes": 133475
+    },
+    {
+      "name": "Sunder Plate",
+      "file": "sunder-plate.png",
+      "sheet": 3,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        20,
+        41,
+        364,
+        372
+      ],
+      "sha256": "fdd79259a5775f648440e99591f42b1a0dbafa54de20561359154e8249e32d0d",
+      "bytes": 210532
+    },
+    {
+      "name": "Grit Through Pain",
+      "file": "grit-through-pain.png",
+      "sheet": 3,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        42,
+        34,
+        372,
+        373
+      ],
+      "sha256": "a79ee1d412dc02a9093e06df09e14fe29d4ae80891989b86d4e166792b4612f2",
+      "bytes": 231346
+    },
+    {
+      "name": "Whirlwind Maul",
+      "file": "whirlwind-maul.png",
+      "sheet": 3,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        34,
+        32,
+        371,
+        369
+      ],
+      "sha256": "cc00a34fd64281faf8235dd1e55502d01f0767859ac16cb9f67f998a771cb1cb",
+      "bytes": 221661
+    },
+    {
+      "name": "Executioner's Blow",
+      "file": "executioners-blow.png",
+      "sheet": 3,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        34,
+        34,
+        400,
+        370
+      ],
+      "sha256": "812b5cfec29f4309ff80d20c2dfed84c6e90d3289a0f52d935989c8b5c95514d",
+      "bytes": 209010
+    },
+    {
+      "name": "Bodkin Shot",
+      "file": "bodkin-shot.png",
+      "sheet": 3,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        0,
+        44,
+        361,
+        368
+      ],
+      "sha256": "4b4e7d2f5abe50b5cff8037014ba665ef0fb382fe1b69a545d53b528be39c7f3",
+      "bytes": 161512
+    },
+    {
+      "name": "Volley of Reeds",
+      "file": "volley-of-reeds.png",
+      "sheet": 3,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        47,
+        27,
+        378,
+        355
+      ],
+      "sha256": "aafdd9f963263b3fc1dd311e13c63a56372b240c85e2d5bd96b4a2bd1d0e26b4",
+      "bytes": 206719
+    },
+    {
+      "name": "Heartseeker",
+      "file": "heartseeker.png",
+      "sheet": 3,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        38,
+        34,
+        374,
+        357
+      ],
+      "sha256": "12727fac4c38eba99a0dae7e6802121bcdcb4cdb99aaa71421cb2f32cd2c62db",
+      "bytes": 206360
+    },
+    {
+      "name": "Cinder Lance",
+      "file": "cinder-lance.png",
+      "sheet": 3,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        28,
+        22,
+        365,
+        358
+      ],
+      "sha256": "9366bb9f9862aa97b7bd2ba3673d05d1b14992b0336f1715843cccb8da9a8bb5",
+      "bytes": 165814
+    },
+    {
+      "name": "Brine Frost",
+      "file": "brine-frost.png",
+      "sheet": 3,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        22,
+        28,
+        356,
+        362
+      ],
+      "sha256": "03f88764f6fbcefdb05255962eb3b63cde5aa1326bc5ff6c031c8a940872ca05",
+      "bytes": 201203
+    },
+    {
+      "name": "Static Arc",
+      "file": "static-arc.png",
+      "sheet": 3,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        39,
+        43,
+        369,
+        318
+      ],
+      "sha256": "37370d5aef0fc8615dc847aa4dd6c3ca725e9825f2cbd3cb451446a4227e5fc5",
+      "bytes": 119885
+    },
+    {
+      "name": "Peat-Gas Blast",
+      "file": "peat-gas-blast.png",
+      "sheet": 3,
+      "cell": "R4C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        30,
+        27,
+        370,
+        353
+      ],
+      "sha256": "1248539b2c91f04cb68e0639ab398d435b4c0a111465e60d7ba404ba4ea7e7bc",
+      "bytes": 209132
+    },
+    {
+      "name": "Siphon Ley",
+      "file": "siphon-ley.png",
+      "sheet": 3,
+      "cell": "R4C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        28,
+        32,
+        358,
+        353
+      ],
+      "sha256": "16c91d52a3e9d36a5a1cac10a9e2314a50a35d429dfb9b807b8ba61ab001576b",
+      "bytes": 227709
+    },
+    {
+      "name": "Vitrify",
+      "file": "vitrify.png",
+      "sheet": 3,
+      "cell": "R4C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        18,
+        27,
+        358,
+        352
+      ],
+      "sha256": "52739ea89942c5ba0fe0582f242af5aae0767d10af533988d0c438e0e14e9aa0",
+      "bytes": 234364
+    },
+    {
+      "name": "Marrow Dart",
+      "file": "marrow-dart.png",
+      "sheet": 4,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        41,
+        36,
+        345,
+        377
+      ],
+      "sha256": "5433a5feb3dc6b72d39d2aa48a7a36f4e173ed9a3fd70df7d5856f6b8b2d706f",
+      "bytes": 110145
+    },
+    {
+      "name": "Grave Chill",
+      "file": "grave-chill.png",
+      "sheet": 4,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        30,
+        22,
+        372,
+        382
+      ],
+      "sha256": "4c16abc8c495665f89cc458f47d81c292ed5392f22e711f0fd044df998716e88",
+      "bytes": 193168
+    }
+  ]
+}
