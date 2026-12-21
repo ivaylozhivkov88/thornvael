@@ -1,0 +1,598 @@
+{
+  "set": "bow-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "raise",
+    "half-draw",
+    "full-draw",
+    "release"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-bow-attack-s-1.png",
+        "trimmed_file": "female-bow-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          16,
+          323,
+          502
+        ],
+        "trimmed_size": [
+          155,
+          486
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "female-bow-attack-s-2.png",
+        "trimmed_file": "female-bow-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          169,
+          16,
+          334,
+          502
+        ],
+        "trimmed_size": [
+          165,
+          486
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "female-bow-attack-s-3.png",
+        "trimmed_file": "female-bow-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          169,
+          16,
+          337,
+          502
+        ],
+        "trimmed_size": [
+          168,
+          486
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "release",
+        "file": "female-bow-attack-s-4.png",
+        "trimmed_file": "female-bow-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          163,
+          16,
+          423,
+          502
+        ],
+        "trimmed_size": [
+          260,
+          486
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-bow-attack-e-1.png",
+        "trimmed_file": "female-bow-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          140,
+          26,
+          411,
+          500
+        ],
+        "trimmed_size": [
+          271,
+          474
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "female-bow-attack-e-2.png",
+        "trimmed_file": "female-bow-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          20,
+          413,
+          500
+        ],
+        "trimmed_size": [
+          283,
+          480
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "female-bow-attack-e-3.png",
+        "trimmed_file": "female-bow-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          122,
+          18,
+          415,
+          500
+        ],
+        "trimmed_size": [
+          293,
+          482
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "release",
+        "file": "female-bow-attack-e-4.png",
+        "trimmed_file": "female-bow-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          110,
+          21,
+          462,
+          500
+        ],
+        "trimmed_size": [
+          352,
+          479
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-bow-attack-n-1.png",
+        "trimmed_file": "female-bow-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          187,
+          18,
+          343,
+          499
+        ],
+        "trimmed_size": [
+          156,
+          481
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "female-bow-attack-n-2.png",
+        "trimmed_file": "female-bow-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          172,
+          14,
+          383,
+          499
+        ],
+        "trimmed_size": [
+          211,
+          485
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "female-bow-attack-n-3.png",
+        "trimmed_file": "female-bow-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          167,
+          14,
+          388,
+          499
+        ],
+        "trimmed_size": [
+          221,
+          485
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "release",
+        "file": "female-bow-attack-n-4.png",
+        "trimmed_file": "female-bow-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          122,
+          18,
+          355,
+          499
+        ],
+        "trimmed_size": [
+          233,
+          481
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "raise",
+        "file": "female-bow-attack-w-1.png",
+        "trimmed_file": "female-bow-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          102,
+          26,
+          370,
+          494
+        ],
+        "trimmed_size": [
+          268,
+          468
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "female-bow-attack-w-2.png",
+        "trimmed_file": "female-bow-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          99,
+          20,
+          380,
+          494
+        ],
+        "trimmed_size": [
+          281,
+          474
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "female-bow-attack-w-3.png",
+        "trimmed_file": "female-bow-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          97,
+          19,
+          386,
+          494
+        ],
+        "trimmed_size": [
+          289,
+          475
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "release",
+        "file": "female-bow-attack-w-4.png",
+        "trimmed_file": "female-bow-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          53,
+          22,
+          396,
+          494
+        ],
+        "trimmed_size": [
+          343,
+          472
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-bow-attack-s-1.png",
+        "trimmed_file": "male-bow-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          167,
+          17,
+          322,
+          502
+        ],
+        "trimmed_size": [
+          155,
+          485
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "male-bow-attack-s-2.png",
+        "trimmed_file": "male-bow-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          16,
+          335,
+          502
+        ],
+        "trimmed_size": [
+          167,
+          486
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "male-bow-attack-s-3.png",
+        "trimmed_file": "male-bow-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          16,
+          336,
+          502
+        ],
+        "trimmed_size": [
+          168,
+          486
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "release",
+        "file": "male-bow-attack-s-4.png",
+        "trimmed_file": "male-bow-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          162,
+          16,
+          423,
+          502
+        ],
+        "trimmed_size": [
+          261,
+          486
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-bow-attack-e-1.png",
+        "trimmed_file": "male-bow-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          140,
+          26,
+          411,
+          500
+        ],
+        "trimmed_size": [
+          271,
+          474
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "male-bow-attack-e-2.png",
+        "trimmed_file": "male-bow-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          129,
+          20,
+          413,
+          500
+        ],
+        "trimmed_size": [
+          284,
+          480
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "male-bow-attack-e-3.png",
+        "trimmed_file": "male-bow-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          121,
+          18,
+          415,
+          500
+        ],
+        "trimmed_size": [
+          294,
+          482
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "release",
+        "file": "male-bow-attack-e-4.png",
+        "trimmed_file": "male-bow-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          109,
+          22,
+          462,
+          500
+        ],
+        "trimmed_size": [
+          353,
+          478
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-bow-attack-n-1.png",
+        "trimmed_file": "male-bow-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          186,
+          18,
+          344,
+          499
+        ],
+        "trimmed_size": [
+          158,
+          481
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "male-bow-attack-n-2.png",
+        "trimmed_file": "male-bow-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          170,
+          14,
+          382,
+          499
+        ],
+        "trimmed_size": [
+          212,
+          485
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "male-bow-attack-n-3.png",
+        "trimmed_file": "male-bow-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          166,
+          14,
+          388,
+          499
+        ],
+        "trimmed_size": [
+          222,
+          485
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "release",
+        "file": "male-bow-attack-n-4.png",
+        "trimmed_file": "male-bow-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          120,
+          18,
+          356,
+          499
+        ],
+        "trimmed_size": [
+          236,
+          481
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "raise",
+        "file": "male-bow-attack-w-1.png",
+        "trimmed_file": "male-bow-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          102,
+          26,
+          370,
+          494
+        ],
+        "trimmed_size": [
+          268,
+          468
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "half-draw",
+        "file": "male-bow-attack-w-2.png",
+        "trimmed_file": "male-bow-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          99,
+          20,
+          380,
+          494
+        ],
+        "trimmed_size": [
+          281,
+          474
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "full-draw",
+        "file": "male-bow-attack-w-3.png",
+        "trimmed_file": "male-bow-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          97,
+          19,
+          386,
+          494
+        ],
+        "trimmed_size": [
+          289,
+          475
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "release",
+        "file": "male-bow-attack-w-4.png",
+        "trimmed_file": "male-bow-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          50,
+          22,
+          397,
+          494
+        ],
+        "trimmed_size": [
+          347,
+          472
+        ]
+      }
+    ]
+  }
+}
