@@ -113,3 +113,9 @@ Dev сървър на порт 5250 (`/thornvael/?hero=warrior,m,medium` / `warr
 - **4-dir attack анимациите:** всичките 8 сета са в main и свързани; всичките 32 сета са включени (вкл. носещ `dagger-16`). Арт забележка: east/west strike tips почти до ръба (bbox x 3/510), south/north кадри 3–4 по-тесни (lunge), височини 34.3–49.1 cell px (4dir).
 
 - Парчетата по време на атака са от носещата поза и не са пиксел-в-пиксел по завъртяните ръце/крака в swing кадрите; каската е с +36 cell px отместване, за да пасне на attack главата; щитът при bow/crossbow е изключен (дву-ръчна атака); екипировката остава видима.
+
+## Финална проверка (21.12.2026 13:05 Sofia)
+
+- Всичките 32 сета са в `main` и свързани: 16 носещи/слота (вкл. `dagger-16`), 8 `*-attack-16` и 8 `*-attack-4dir`; 1216 decoded файла (1024 PNG + 128 gif + 64 jpg), `.b64` махнати за всичките (0 остават), `assets.json` общо 9003 реда.
+- Зелен чифт на `734047d4`: **CI 50779593397 success + Deploy 50779593209 success**; `a4375210` държи слотовете (armor/robe/helmet/shield/boots) върху attack позата по време на удар, вкл. при кама.
+- Живи скрийншоти: `sprites16-attack-armored.png`, `sprites16-dagger.png`, `sprites16-attack4dir.png`, `sprites16-attack-poses.png`, `sprites16-directions.png` + сет снимките.
