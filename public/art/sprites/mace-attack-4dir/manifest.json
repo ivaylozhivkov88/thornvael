@@ -1,0 +1,598 @@
+{
+  "set": "mace-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "windup",
+    "raise",
+    "strike",
+    "followthrough"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-mace-attack-s-1.png",
+        "trimmed_file": "female-mace-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          117,
+          76,
+          356,
+          504
+        ],
+        "trimmed_size": [
+          239,
+          428
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-mace-attack-s-2.png",
+        "trimmed_file": "female-mace-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          142,
+          13,
+          375,
+          504
+        ],
+        "trimmed_size": [
+          233,
+          491
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-mace-attack-s-3.png",
+        "trimmed_file": "female-mace-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          178,
+          139,
+          396,
+          504
+        ],
+        "trimmed_size": [
+          218,
+          365
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-mace-attack-s-4.png",
+        "trimmed_file": "female-mace-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          148,
+          424,
+          492
+        ],
+        "trimmed_size": [
+          310,
+          344
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-mace-attack-e-1.png",
+        "trimmed_file": "female-mace-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          137,
+          68,
+          403,
+          502
+        ],
+        "trimmed_size": [
+          266,
+          434
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-mace-attack-e-2.png",
+        "trimmed_file": "female-mace-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          76,
+          52,
+          376,
+          492
+        ],
+        "trimmed_size": [
+          300,
+          440
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-mace-attack-e-3.png",
+        "trimmed_file": "female-mace-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          77,
+          140,
+          499,
+          490
+        ],
+        "trimmed_size": [
+          422,
+          350
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-mace-attack-e-4.png",
+        "trimmed_file": "female-mace-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          86,
+          147,
+          459,
+          490
+        ],
+        "trimmed_size": [
+          373,
+          343
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-mace-attack-n-1.png",
+        "trimmed_file": "female-mace-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          156,
+          69,
+          394,
+          498
+        ],
+        "trimmed_size": [
+          238,
+          429
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-mace-attack-n-2.png",
+        "trimmed_file": "female-mace-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          129,
+          15,
+          369,
+          499
+        ],
+        "trimmed_size": [
+          240,
+          484
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-mace-attack-n-3.png",
+        "trimmed_file": "female-mace-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          115,
+          135,
+          345,
+          500
+        ],
+        "trimmed_size": [
+          230,
+          365
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-mace-attack-n-4.png",
+        "trimmed_file": "female-mace-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          90,
+          145,
+          406,
+          490
+        ],
+        "trimmed_size": [
+          316,
+          345
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-mace-attack-w-1.png",
+        "trimmed_file": "female-mace-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          108,
+          66,
+          372,
+          500
+        ],
+        "trimmed_size": [
+          264,
+          434
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-mace-attack-w-2.png",
+        "trimmed_file": "female-mace-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          128,
+          52,
+          440,
+          493
+        ],
+        "trimmed_size": [
+          312,
+          441
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-mace-attack-w-3.png",
+        "trimmed_file": "female-mace-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          14,
+          140,
+          433,
+          494
+        ],
+        "trimmed_size": [
+          419,
+          354
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-mace-attack-w-4.png",
+        "trimmed_file": "female-mace-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          53,
+          145,
+          424,
+          493
+        ],
+        "trimmed_size": [
+          371,
+          348
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-mace-attack-s-1.png",
+        "trimmed_file": "male-mace-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          116,
+          76,
+          356,
+          504
+        ],
+        "trimmed_size": [
+          240,
+          428
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-mace-attack-s-2.png",
+        "trimmed_file": "male-mace-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          141,
+          13,
+          375,
+          504
+        ],
+        "trimmed_size": [
+          234,
+          491
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-mace-attack-s-3.png",
+        "trimmed_file": "male-mace-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          177,
+          140,
+          396,
+          504
+        ],
+        "trimmed_size": [
+          219,
+          364
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-mace-attack-s-4.png",
+        "trimmed_file": "male-mace-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          147,
+          424,
+          492
+        ],
+        "trimmed_size": [
+          310,
+          345
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-mace-attack-e-1.png",
+        "trimmed_file": "male-mace-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          136,
+          69,
+          403,
+          502
+        ],
+        "trimmed_size": [
+          267,
+          433
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-mace-attack-e-2.png",
+        "trimmed_file": "male-mace-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          75,
+          52,
+          376,
+          493
+        ],
+        "trimmed_size": [
+          301,
+          441
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-mace-attack-e-3.png",
+        "trimmed_file": "male-mace-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          77,
+          140,
+          500,
+          490
+        ],
+        "trimmed_size": [
+          423,
+          350
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-mace-attack-e-4.png",
+        "trimmed_file": "male-mace-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          86,
+          147,
+          459,
+          490
+        ],
+        "trimmed_size": [
+          373,
+          343
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-mace-attack-n-1.png",
+        "trimmed_file": "male-mace-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          155,
+          69,
+          394,
+          499
+        ],
+        "trimmed_size": [
+          239,
+          430
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-mace-attack-n-2.png",
+        "trimmed_file": "male-mace-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          129,
+          15,
+          370,
+          500
+        ],
+        "trimmed_size": [
+          241,
+          485
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-mace-attack-n-3.png",
+        "trimmed_file": "male-mace-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          115,
+          135,
+          346,
+          500
+        ],
+        "trimmed_size": [
+          231,
+          365
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-mace-attack-n-4.png",
+        "trimmed_file": "male-mace-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          90,
+          145,
+          406,
+          490
+        ],
+        "trimmed_size": [
+          316,
+          345
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-mace-attack-w-1.png",
+        "trimmed_file": "male-mace-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          108,
+          65,
+          372,
+          500
+        ],
+        "trimmed_size": [
+          264,
+          435
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-mace-attack-w-2.png",
+        "trimmed_file": "male-mace-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          127,
+          52,
+          439,
+          493
+        ],
+        "trimmed_size": [
+          312,
+          441
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-mace-attack-w-3.png",
+        "trimmed_file": "male-mace-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          14,
+          140,
+          434,
+          494
+        ],
+        "trimmed_size": [
+          420,
+          354
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-mace-attack-w-4.png",
+        "trimmed_file": "male-mace-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          53,
+          145,
+          424,
+          493
+        ],
+        "trimmed_size": [
+          371,
+          348
+        ]
+      }
+    ]
+  }
+}
