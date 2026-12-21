@@ -1,0 +1,238 @@
+{
+  "source": "Gemini_Generated_Image_-_2026-12-21T134506.367.jpeg",
+  "cell": 512,
+  "sheet": "male-block-parry-4dir",
+  "rows_order": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "frames": "raise guard -> absorb hit -> parry push -> recover",
+  "rows": {
+    "south": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            151,
+            44,
+            366,
+            499
+          ],
+          "trimmed_size": [
+            215,
+            455
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            120,
+            64,
+            384,
+            490
+          ],
+          "trimmed_size": [
+            264,
+            426
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            106,
+            50,
+            412,
+            498
+          ],
+          "trimmed_size": [
+            306,
+            448
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            151,
+            45,
+            364,
+            499
+          ],
+          "trimmed_size": [
+            213,
+            454
+          ]
+        }
+      ]
+    },
+    "east": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            131,
+            42,
+            367,
+            499
+          ],
+          "trimmed_size": [
+            236,
+            457
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            134,
+            64,
+            388,
+            495
+          ],
+          "trimmed_size": [
+            254,
+            431
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            90,
+            51,
+            426,
+            490
+          ],
+          "trimmed_size": [
+            336,
+            439
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            132,
+            42,
+            368,
+            499
+          ],
+          "trimmed_size": [
+            236,
+            457
+          ]
+        }
+      ]
+    },
+    "north": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            152,
+            42,
+            366,
+            494
+          ],
+          "trimmed_size": [
+            214,
+            452
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            148,
+            62,
+            360,
+            494
+          ],
+          "trimmed_size": [
+            212,
+            432
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            106,
+            50,
+            407,
+            490
+          ],
+          "trimmed_size": [
+            301,
+            440
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            152,
+            43,
+            365,
+            496
+          ],
+          "trimmed_size": [
+            213,
+            453
+          ]
+        }
+      ]
+    },
+    "west": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            146,
+            43,
+            375,
+            492
+          ],
+          "trimmed_size": [
+            229,
+            449
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            124,
+            60,
+            378,
+            490
+          ],
+          "trimmed_size": [
+            254,
+            430
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            87,
+            51,
+            427,
+            491
+          ],
+          "trimmed_size": [
+            340,
+            440
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            144,
+            43,
+            381,
+            500
+          ],
+          "trimmed_size": [
+            237,
+            457
+          ]
+        }
+      ]
+    }
+  }
+}
