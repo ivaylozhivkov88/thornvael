@@ -1,0 +1,598 @@
+{
+  "set": "sword-attack-4dir",
+  "cell": 512,
+  "rows": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "columns": [
+    "windup",
+    "raise",
+    "strike",
+    "followthrough"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-sword-attack-s-1.png",
+        "trimmed_file": "female-sword-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          122,
+          46,
+          368,
+          497
+        ],
+        "trimmed_size": [
+          246,
+          451
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-sword-attack-s-2.png",
+        "trimmed_file": "female-sword-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          136,
+          21,
+          366,
+          498
+        ],
+        "trimmed_size": [
+          230,
+          477
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-sword-attack-s-3.png",
+        "trimmed_file": "female-sword-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          107,
+          424,
+          498
+        ],
+        "trimmed_size": [
+          294,
+          391
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-sword-attack-s-4.png",
+        "trimmed_file": "female-sword-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          161,
+          109,
+          332,
+          498
+        ],
+        "trimmed_size": [
+          171,
+          389
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-sword-attack-e-1.png",
+        "trimmed_file": "female-sword-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          115,
+          43,
+          403,
+          496
+        ],
+        "trimmed_size": [
+          288,
+          453
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-sword-attack-e-2.png",
+        "trimmed_file": "female-sword-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          85,
+          15,
+          395,
+          492
+        ],
+        "trimmed_size": [
+          310,
+          477
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-sword-attack-e-3.png",
+        "trimmed_file": "female-sword-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          71,
+          113,
+          510,
+          491
+        ],
+        "trimmed_size": [
+          439,
+          378
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-sword-attack-e-4.png",
+        "trimmed_file": "female-sword-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          105,
+          113,
+          485,
+          491
+        ],
+        "trimmed_size": [
+          380,
+          378
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-sword-attack-n-1.png",
+        "trimmed_file": "female-sword-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          148,
+          45,
+          397,
+          493
+        ],
+        "trimmed_size": [
+          249,
+          448
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-sword-attack-n-2.png",
+        "trimmed_file": "female-sword-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          120,
+          22,
+          378,
+          488
+        ],
+        "trimmed_size": [
+          258,
+          466
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-sword-attack-n-3.png",
+        "trimmed_file": "female-sword-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          81,
+          102,
+          376,
+          498
+        ],
+        "trimmed_size": [
+          295,
+          396
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-sword-attack-n-4.png",
+        "trimmed_file": "female-sword-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          53,
+          101,
+          302,
+          498
+        ],
+        "trimmed_size": [
+          249,
+          397
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "female-sword-attack-w-1.png",
+        "trimmed_file": "female-sword-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          110,
+          44,
+          381,
+          496
+        ],
+        "trimmed_size": [
+          271,
+          452
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "female-sword-attack-w-2.png",
+        "trimmed_file": "female-sword-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          22,
+          404,
+          493
+        ],
+        "trimmed_size": [
+          272,
+          471
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "female-sword-attack-w-3.png",
+        "trimmed_file": "female-sword-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          3,
+          112,
+          435,
+          492
+        ],
+        "trimmed_size": [
+          432,
+          380
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "female-sword-attack-w-4.png",
+        "trimmed_file": "female-sword-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          28,
+          111,
+          406,
+          492
+        ],
+        "trimmed_size": [
+          378,
+          381
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-sword-attack-s-1.png",
+        "trimmed_file": "male-sword-attack-s-1-trimmed.png",
+        "bbox_in_cell": [
+          122,
+          46,
+          369,
+          498
+        ],
+        "trimmed_size": [
+          247,
+          452
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-sword-attack-s-2.png",
+        "trimmed_file": "male-sword-attack-s-2-trimmed.png",
+        "bbox_in_cell": [
+          136,
+          21,
+          366,
+          498
+        ],
+        "trimmed_size": [
+          230,
+          477
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-sword-attack-s-3.png",
+        "trimmed_file": "male-sword-attack-s-3-trimmed.png",
+        "bbox_in_cell": [
+          130,
+          108,
+          424,
+          498
+        ],
+        "trimmed_size": [
+          294,
+          390
+        ]
+      },
+      {
+        "direction": "south",
+        "short": "s",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-sword-attack-s-4.png",
+        "trimmed_file": "male-sword-attack-s-4-trimmed.png",
+        "bbox_in_cell": [
+          160,
+          109,
+          332,
+          498
+        ],
+        "trimmed_size": [
+          172,
+          389
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-sword-attack-e-1.png",
+        "trimmed_file": "male-sword-attack-e-1-trimmed.png",
+        "bbox_in_cell": [
+          114,
+          43,
+          404,
+          496
+        ],
+        "trimmed_size": [
+          290,
+          453
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-sword-attack-e-2.png",
+        "trimmed_file": "male-sword-attack-e-2-trimmed.png",
+        "bbox_in_cell": [
+          85,
+          15,
+          396,
+          493
+        ],
+        "trimmed_size": [
+          311,
+          478
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-sword-attack-e-3.png",
+        "trimmed_file": "male-sword-attack-e-3-trimmed.png",
+        "bbox_in_cell": [
+          70,
+          113,
+          510,
+          492
+        ],
+        "trimmed_size": [
+          440,
+          379
+        ]
+      },
+      {
+        "direction": "east",
+        "short": "e",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-sword-attack-e-4.png",
+        "trimmed_file": "male-sword-attack-e-4-trimmed.png",
+        "bbox_in_cell": [
+          105,
+          113,
+          484,
+          492
+        ],
+        "trimmed_size": [
+          379,
+          379
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-sword-attack-n-1.png",
+        "trimmed_file": "male-sword-attack-n-1-trimmed.png",
+        "bbox_in_cell": [
+          147,
+          45,
+          397,
+          494
+        ],
+        "trimmed_size": [
+          250,
+          449
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-sword-attack-n-2.png",
+        "trimmed_file": "male-sword-attack-n-2-trimmed.png",
+        "bbox_in_cell": [
+          120,
+          22,
+          378,
+          489
+        ],
+        "trimmed_size": [
+          258,
+          467
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-sword-attack-n-3.png",
+        "trimmed_file": "male-sword-attack-n-3-trimmed.png",
+        "bbox_in_cell": [
+          81,
+          101,
+          377,
+          498
+        ],
+        "trimmed_size": [
+          296,
+          397
+        ]
+      },
+      {
+        "direction": "north",
+        "short": "n",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-sword-attack-n-4.png",
+        "trimmed_file": "male-sword-attack-n-4-trimmed.png",
+        "bbox_in_cell": [
+          52,
+          101,
+          301,
+          498
+        ],
+        "trimmed_size": [
+          249,
+          397
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 1,
+        "phase": "windup",
+        "file": "male-sword-attack-w-1.png",
+        "trimmed_file": "male-sword-attack-w-1-trimmed.png",
+        "bbox_in_cell": [
+          110,
+          44,
+          381,
+          496
+        ],
+        "trimmed_size": [
+          271,
+          452
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 2,
+        "phase": "raise",
+        "file": "male-sword-attack-w-2.png",
+        "trimmed_file": "male-sword-attack-w-2-trimmed.png",
+        "bbox_in_cell": [
+          132,
+          22,
+          404,
+          493
+        ],
+        "trimmed_size": [
+          272,
+          471
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 3,
+        "phase": "strike",
+        "file": "male-sword-attack-w-3.png",
+        "trimmed_file": "male-sword-attack-w-3-trimmed.png",
+        "bbox_in_cell": [
+          3,
+          112,
+          435,
+          492
+        ],
+        "trimmed_size": [
+          432,
+          380
+        ]
+      },
+      {
+        "direction": "west",
+        "short": "w",
+        "frame": 4,
+        "phase": "followthrough",
+        "file": "male-sword-attack-w-4.png",
+        "trimmed_file": "male-sword-attack-w-4-trimmed.png",
+        "bbox_in_cell": [
+          28,
+          110,
+          407,
+          492
+        ],
+        "trimmed_size": [
+          379,
+          382
+        ]
+      }
+    ]
+  }
+}
