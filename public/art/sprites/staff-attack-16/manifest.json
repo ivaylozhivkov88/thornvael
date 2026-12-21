@@ -1,0 +1,486 @@
+{
+  "male": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "male-staff-attack-s.png",
+      "bbox_in_cell": [
+        141,
+        29,
+        374,
+        496
+      ],
+      "trimmed_size": [
+        233,
+        467
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "male-staff-attack-sse.png",
+      "bbox_in_cell": [
+        132,
+        37,
+        381,
+        496
+      ],
+      "trimmed_size": [
+        249,
+        459
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "male-staff-attack-se.png",
+      "bbox_in_cell": [
+        120,
+        38,
+        407,
+        496
+      ],
+      "trimmed_size": [
+        287,
+        458
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "male-staff-attack-ese.png",
+      "bbox_in_cell": [
+        119,
+        38,
+        432,
+        495
+      ],
+      "trimmed_size": [
+        313,
+        457
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "male-staff-attack-e.png",
+      "bbox_in_cell": [
+        142,
+        40,
+        478,
+        495
+      ],
+      "trimmed_size": [
+        336,
+        455
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "male-staff-attack-ene.png",
+      "bbox_in_cell": [
+        141,
+        39,
+        465,
+        496
+      ],
+      "trimmed_size": [
+        324,
+        457
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "male-staff-attack-ne.png",
+      "bbox_in_cell": [
+        148,
+        39,
+        477,
+        493
+      ],
+      "trimmed_size": [
+        329,
+        454
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "male-staff-attack-nne.png",
+      "bbox_in_cell": [
+        150,
+        38,
+        452,
+        493
+      ],
+      "trimmed_size": [
+        302,
+        455
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "male-staff-attack-n.png",
+      "bbox_in_cell": [
+        148,
+        30,
+        369,
+        493
+      ],
+      "trimmed_size": [
+        221,
+        463
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "male-staff-attack-nnw.png",
+      "bbox_in_cell": [
+        131,
+        37,
+        388,
+        492
+      ],
+      "trimmed_size": [
+        257,
+        455
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "male-staff-attack-nw.png",
+      "bbox_in_cell": [
+        120,
+        39,
+        395,
+        492
+      ],
+      "trimmed_size": [
+        275,
+        453
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "male-staff-attack-wnw.png",
+      "bbox_in_cell": [
+        79,
+        40,
+        390,
+        492
+      ],
+      "trimmed_size": [
+        311,
+        452
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "male-staff-attack-w.png",
+      "bbox_in_cell": [
+        34,
+        41,
+        370,
+        496
+      ],
+      "trimmed_size": [
+        336,
+        455
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "male-staff-attack-wsw.png",
+      "bbox_in_cell": [
+        35,
+        37,
+        369,
+        496
+      ],
+      "trimmed_size": [
+        334,
+        459
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "male-staff-attack-sw.png",
+      "bbox_in_cell": [
+        38,
+        36,
+        370,
+        497
+      ],
+      "trimmed_size": [
+        332,
+        461
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "male-staff-attack-ssw.png",
+      "bbox_in_cell": [
+        137,
+        30,
+        379,
+        496
+      ],
+      "trimmed_size": [
+        242,
+        466
+      ]
+    }
+  ],
+  "female": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "female-staff-attack-s.png",
+      "bbox_in_cell": [
+        139,
+        28,
+        374,
+        496
+      ],
+      "trimmed_size": [
+        235,
+        468
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "female-staff-attack-sse.png",
+      "bbox_in_cell": [
+        132,
+        36,
+        381,
+        495
+      ],
+      "trimmed_size": [
+        249,
+        459
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "female-staff-attack-se.png",
+      "bbox_in_cell": [
+        120,
+        37,
+        407,
+        495
+      ],
+      "trimmed_size": [
+        287,
+        458
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "female-staff-attack-ese.png",
+      "bbox_in_cell": [
+        119,
+        37,
+        432,
+        495
+      ],
+      "trimmed_size": [
+        313,
+        458
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "female-staff-attack-e.png",
+      "bbox_in_cell": [
+        143,
+        40,
+        479,
+        495
+      ],
+      "trimmed_size": [
+        336,
+        455
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "female-staff-attack-ene.png",
+      "bbox_in_cell": [
+        142,
+        39,
+        466,
+        495
+      ],
+      "trimmed_size": [
+        324,
+        456
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "female-staff-attack-ne.png",
+      "bbox_in_cell": [
+        148,
+        39,
+        477,
+        492
+      ],
+      "trimmed_size": [
+        329,
+        453
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "female-staff-attack-nne.png",
+      "bbox_in_cell": [
+        150,
+        38,
+        453,
+        493
+      ],
+      "trimmed_size": [
+        303,
+        455
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "female-staff-attack-n.png",
+      "bbox_in_cell": [
+        147,
+        30,
+        369,
+        492
+      ],
+      "trimmed_size": [
+        222,
+        462
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "female-staff-attack-nnw.png",
+      "bbox_in_cell": [
+        131,
+        37,
+        388,
+        492
+      ],
+      "trimmed_size": [
+        257,
+        455
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "female-staff-attack-nw.png",
+      "bbox_in_cell": [
+        121,
+        39,
+        396,
+        492
+      ],
+      "trimmed_size": [
+        275,
+        453
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "female-staff-attack-wnw.png",
+      "bbox_in_cell": [
+        79,
+        41,
+        390,
+        492
+      ],
+      "trimmed_size": [
+        311,
+        451
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "female-staff-attack-w.png",
+      "bbox_in_cell": [
+        33,
+        41,
+        370,
+        496
+      ],
+      "trimmed_size": [
+        337,
+        455
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "female-staff-attack-wsw.png",
+      "bbox_in_cell": [
+        33,
+        40,
+        369,
+        496
+      ],
+      "trimmed_size": [
+        336,
+        456
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "female-staff-attack-sw.png",
+      "bbox_in_cell": [
+        37,
+        36,
+        369,
+        496
+      ],
+      "trimmed_size": [
+        332,
+        460
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "female-staff-attack-ssw.png",
+      "bbox_in_cell": [
+        136,
+        29,
+        379,
+        496
+      ],
+      "trimmed_size": [
+        243,
+        467
+      ]
+    }
+  ]
+}
