@@ -1,0 +1,390 @@
+{
+  "male": {
+    "s": {
+      "bbox_in_cell": [
+        146,
+        34,
+        326,
+        493
+      ],
+      "trimmed_size": [
+        180,
+        459
+      ]
+    },
+    "sse": {
+      "bbox_in_cell": [
+        146,
+        35,
+        334,
+        493
+      ],
+      "trimmed_size": [
+        188,
+        458
+      ]
+    },
+    "se": {
+      "bbox_in_cell": [
+        165,
+        35,
+        332,
+        496
+      ],
+      "trimmed_size": [
+        167,
+        461
+      ]
+    },
+    "ese": {
+      "bbox_in_cell": [
+        168,
+        36,
+        333,
+        496
+      ],
+      "trimmed_size": [
+        165,
+        460
+      ]
+    },
+    "e": {
+      "bbox_in_cell": [
+        156,
+        39,
+        349,
+        489
+      ],
+      "trimmed_size": [
+        193,
+        450
+      ]
+    },
+    "ene": {
+      "bbox_in_cell": [
+        168,
+        40,
+        382,
+        486
+      ],
+      "trimmed_size": [
+        214,
+        446
+      ]
+    },
+    "ne": {
+      "bbox_in_cell": [
+        182,
+        40,
+        386,
+        493
+      ],
+      "trimmed_size": [
+        204,
+        453
+      ]
+    },
+    "nne": {
+      "bbox_in_cell": [
+        180,
+        40,
+        360,
+        494
+      ],
+      "trimmed_size": [
+        180,
+        454
+      ]
+    },
+    "n": {
+      "bbox_in_cell": [
+        179,
+        40,
+        360,
+        493
+      ],
+      "trimmed_size": [
+        181,
+        453
+      ]
+    },
+    "nnw": {
+      "bbox_in_cell": [
+        180,
+        40,
+        378,
+        492
+      ],
+      "trimmed_size": [
+        198,
+        452
+      ]
+    },
+    "nw": {
+      "bbox_in_cell": [
+        184,
+        40,
+        389,
+        492
+      ],
+      "trimmed_size": [
+        205,
+        452
+      ]
+    },
+    "wnw": {
+      "bbox_in_cell": [
+        174,
+        41,
+        384,
+        489
+      ],
+      "trimmed_size": [
+        210,
+        448
+      ]
+    },
+    "w": {
+      "bbox_in_cell": [
+        156,
+        40,
+        356,
+        488
+      ],
+      "trimmed_size": [
+        200,
+        448
+      ]
+    },
+    "wsw": {
+      "bbox_in_cell": [
+        121,
+        39,
+        338,
+        488
+      ],
+      "trimmed_size": [
+        217,
+        449
+      ]
+    },
+    "sw": {
+      "bbox_in_cell": [
+        122,
+        38,
+        333,
+        496
+      ],
+      "trimmed_size": [
+        211,
+        458
+      ]
+    },
+    "ssw": {
+      "bbox_in_cell": [
+        143,
+        35,
+        328,
+        494
+      ],
+      "trimmed_size": [
+        185,
+        459
+      ]
+    }
+  },
+  "female": {
+    "s": {
+      "bbox_in_cell": [
+        145,
+        33,
+        326,
+        493
+      ],
+      "trimmed_size": [
+        181,
+        460
+      ]
+    },
+    "sse": {
+      "bbox_in_cell": [
+        146,
+        35,
+        333,
+        493
+      ],
+      "trimmed_size": [
+        187,
+        458
+      ]
+    },
+    "se": {
+      "bbox_in_cell": [
+        163,
+        36,
+        331,
+        495
+      ],
+      "trimmed_size": [
+        168,
+        459
+      ]
+    },
+    "ese": {
+      "bbox_in_cell": [
+        166,
+        38,
+        331,
+        495
+      ],
+      "trimmed_size": [
+        165,
+        457
+      ]
+    },
+    "e": {
+      "bbox_in_cell": [
+        156,
+        40,
+        349,
+        488
+      ],
+      "trimmed_size": [
+        193,
+        448
+      ]
+    },
+    "ene": {
+      "bbox_in_cell": [
+        168,
+        40,
+        383,
+        486
+      ],
+      "trimmed_size": [
+        215,
+        446
+      ]
+    },
+    "ne": {
+      "bbox_in_cell": [
+        183,
+        40,
+        386,
+        493
+      ],
+      "trimmed_size": [
+        203,
+        453
+      ]
+    },
+    "nne": {
+      "bbox_in_cell": [
+        181,
+        40,
+        360,
+        494
+      ],
+      "trimmed_size": [
+        179,
+        454
+      ]
+    },
+    "n": {
+      "bbox_in_cell": [
+        181,
+        40,
+        360,
+        492
+      ],
+      "trimmed_size": [
+        179,
+        452
+      ]
+    },
+    "nnw": {
+      "bbox_in_cell": [
+        181,
+        40,
+        378,
+        492
+      ],
+      "trimmed_size": [
+        197,
+        452
+      ]
+    },
+    "nw": {
+      "bbox_in_cell": [
+        186,
+        40,
+        389,
+        492
+      ],
+      "trimmed_size": [
+        203,
+        452
+      ]
+    },
+    "wnw": {
+      "bbox_in_cell": [
+        174,
+        41,
+        384,
+        488
+      ],
+      "trimmed_size": [
+        210,
+        447
+      ]
+    },
+    "w": {
+      "bbox_in_cell": [
+        156,
+        40,
+        355,
+        488
+      ],
+      "trimmed_size": [
+        199,
+        448
+      ]
+    },
+    "wsw": {
+      "bbox_in_cell": [
+        121,
+        40,
+        338,
+        488
+      ],
+      "trimmed_size": [
+        217,
+        448
+      ]
+    },
+    "sw": {
+      "bbox_in_cell": [
+        123,
+        38,
+        332,
+        496
+      ],
+      "trimmed_size": [
+        209,
+        458
+      ]
+    },
+    "ssw": {
+      "bbox_in_cell": [
+        143,
+        35,
+        326,
+        494
+      ],
+      "trimmed_size": [
+        183,
+        459
+      ]
+    }
+  }
+}
