@@ -1,0 +1,266 @@
+{
+  "source": "Gemini_Generated_Image_462cbb0523de8ce0.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x4",
+  "items": [
+    {
+      "name": "lava-rock",
+      "cell_index": 0,
+      "bbox": [
+        44,
+        76,
+        473,
+        460
+      ],
+      "trimmed_size": [
+        429,
+        384
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a2567470ff9fd76edc92c032a050b814c44c8a7f5c13e55e75d2d65891eccae7"
+    },
+    {
+      "name": "obsidian",
+      "cell_index": 1,
+      "bbox": [
+        54,
+        72,
+        456,
+        472
+      ],
+      "trimmed_size": [
+        402,
+        400
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "5405be7fb887870cbd52cbdbeafe5bceb2b7d4c18c89b386e59f4a90cf880dd4"
+    },
+    {
+      "name": "ash-tree",
+      "cell_index": 2,
+      "bbox": [
+        46,
+        52,
+        449,
+        479
+      ],
+      "trimmed_size": [
+        403,
+        427
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "635eb6321fd636b56f30ac6eee91ba8ab3018ea58af9ac9ad855c01469cfcfd2"
+    },
+    {
+      "name": "ember-brazier",
+      "cell_index": 3,
+      "bbox": [
+        84,
+        69,
+        429,
+        474
+      ],
+      "trimmed_size": [
+        345,
+        405
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "553d63690b2d226db84a04e52c87e05bd758b702e282567f0c1a46cdb9595a11"
+    },
+    {
+      "name": "basalt-columns",
+      "cell_index": 4,
+      "bbox": [
+        25,
+        70,
+        485,
+        476
+      ],
+      "trimmed_size": [
+        460,
+        406
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "b7dd360ffdf3fc70ecb70f503736d43eca96112b0fc86c7081320816dc168a4a"
+    },
+    {
+      "name": "sulfur-vent",
+      "cell_index": 5,
+      "bbox": [
+        23,
+        52,
+        485,
+        474
+      ],
+      "trimmed_size": [
+        462,
+        422
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "e25d73decd7c140b097d32c7155f288f0e936d913f71ebeecffeeb455eb88873"
+    },
+    {
+      "name": "charred-house",
+      "cell_index": 6,
+      "bbox": [
+        36,
+        54,
+        487,
+        470
+      ],
+      "trimmed_size": [
+        451,
+        416
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "abfcec1eb222082b2d48af1e773a9144a815ece1a09d14787848f20d103e2c00"
+    },
+    {
+      "name": "molten-forge",
+      "cell_index": 7,
+      "bbox": [
+        27,
+        56,
+        482,
+        476
+      ],
+      "trimmed_size": [
+        455,
+        420
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f2809095921523384555b6c9b7651114c0407dcce6f349dd7196a161795ed36f"
+    },
+    {
+      "name": "volcanic-crystal",
+      "cell_index": 8,
+      "bbox": [
+        90,
+        66,
+        423,
+        460
+      ],
+      "trimmed_size": [
+        333,
+        394
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a996762bcc4ad788ad1979cce0a200735cc26d9451a9f6962854b73b1a6729a3"
+    },
+    {
+      "name": "ash-bones",
+      "cell_index": 9,
+      "bbox": [
+        24,
+        147,
+        485,
+        422
+      ],
+      "trimmed_size": [
+        461,
+        275
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "6dbd9092ba4525311cdcdfd6e3b2fd4081f6d393261e644c2e4aaa849e0376d0"
+    },
+    {
+      "name": "chain-bridge",
+      "cell_index": 10,
+      "bbox": [
+        15,
+        76,
+        503,
+        459
+      ],
+      "trimmed_size": [
+        488,
+        383
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "e1eda959731b7ed07cdac1b3db3b96e04fa5199e9eab9eb8ca7208a62177b69f"
+    },
+    {
+      "name": "magma-pool",
+      "cell_index": 11,
+      "bbox": [
+        27,
+        82,
+        484,
+        443
+      ],
+      "trimmed_size": [
+        457,
+        361
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "1fd024fbf590bcd3d84a65732bf6da620064f6d9a3f9a30db72423c56e07b022"
+    },
+    {
+      "name": "scorched-banner",
+      "cell_index": 12,
+      "bbox": [
+        130,
+        26,
+        369,
+        480
+      ],
+      "trimmed_size": [
+        239,
+        454
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "b4ec4832ad6cc7c20356ecf99871f0c5fbd89e31a7f07a48870dd5d89b12d9f1"
+    },
+    {
+      "name": "black-altar",
+      "cell_index": 13,
+      "bbox": [
+        49,
+        68,
+        463,
+        462
+      ],
+      "trimmed_size": [
+        414,
+        394
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "e70734ccce8f13f92479b4ac35402a3cf5bf57d9bfaf188d16af3833afe7c9e3"
+    },
+    {
+      "name": "cinder-nest",
+      "cell_index": 14,
+      "bbox": [
+        33,
+        106,
+        481,
+        457
+      ],
+      "trimmed_size": [
+        448,
+        351
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "37984443edc8413587d753df6d5d4a73bcd53d812da806e06223cff40794c4f4"
+    },
+    {
+      "name": "broken-siege",
+      "cell_index": 15,
+      "bbox": [
+        43,
+        54,
+        468,
+        450
+      ],
+      "trimmed_size": [
+        425,
+        396
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "5abdcc278c8690dc25bd3369628ba823db22ba8a733e30cc42ddb7f71bc5f41f"
+    }
+  ]
+}
