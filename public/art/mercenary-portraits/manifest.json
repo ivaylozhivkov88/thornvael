@@ -1,0 +1,221 @@
+{
+ "count": 24,
+ "files": [
+  {
+   "name": "Bram Tolliver",
+   "file": "bram-tolliver.png",
+   "cell": "R1C1",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 206980,
+   "sha256": "639ef5e6c66dc871a6d75bb0b70b209da8d748fcbf85cdc2c99d07a2a31f06ab",
+   "b64": "b64/bram-tolliver.png.b64"
+  },
+  {
+   "name": "Sella Marrow",
+   "file": "sella-marrow.png",
+   "cell": "R1C2",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 184836,
+   "sha256": "0433e9e6e19933e9c23b886d1975bc32f76b60cfcdbd978e20a552f85438437d",
+   "b64": "b64/sella-marrow.png.b64"
+  },
+  {
+   "name": "Odo Fenwick",
+   "file": "odo-fenwick.png",
+   "cell": "R1C3",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 206740,
+   "sha256": "6e7fd461997ca003ae786c79835af23098e4d0c1a1aebf930c3a88638a37a370",
+   "b64": "b64/odo-fenwick.png.b64"
+  },
+  {
+   "name": "Marta Quill",
+   "file": "marta-quill.png",
+   "cell": "R1C4",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 182586,
+   "sha256": "e4705f6673f3371b2867fc06de8e6ca16f6d73428500292c96fb58d3e23e60d0",
+   "b64": "b64/marta-quill.png.b64"
+  },
+  {
+   "name": "Henric Voss",
+   "file": "henric-voss.png",
+   "cell": "R2C1",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 222211,
+   "sha256": "8f4115dd307f111b1f4785f13a5f5bd98b30fa8a7d8e32e895c824a52df935c9",
+   "b64": "b64/henric-voss.png.b64"
+  },
+  {
+   "name": "Pella Rusk",
+   "file": "pella-rusk.png",
+   "cell": "R2C2",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 186877,
+   "sha256": "60cdbfc836d99201e2d93fe70500771190d987a48a69aee91abfd25778c39e33",
+   "b64": "b64/pella-rusk.png.b64"
+  },
+  {
+   "name": "Corvin Ash",
+   "file": "corvin-ash.png",
+   "cell": "R2C3",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 173511,
+   "sha256": "ce09b3399ccd1424c55acac928732b27b87b2c1bec49c406655d2e53192ca8da",
+   "b64": "b64/corvin-ash.png.b64"
+  },
+  {
+   "name": "Dunstan Hale",
+   "file": "dunstan-hale.png",
+   "cell": "R2C4",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 212915,
+   "sha256": "8fa2da0b8557c637bc6c721add6a3e3fd86f4ff1f37ea7fe6c529fb7ea6f5f52",
+   "b64": "b64/dunstan-hale.png.b64"
+  },
+  {
+   "name": "Ivo Silt",
+   "file": "ivo-silt.png",
+   "cell": "R3C1",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 248609,
+   "sha256": "ab5506a33a23e457f43d506b914a63a564a3b58243a28e88243fec49ba00d8d5",
+   "b64": "b64/ivo-silt.png.b64"
+  },
+  {
+   "name": "Agnes Thorne",
+   "file": "agnes-thorne.png",
+   "cell": "R3C2",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 245014,
+   "sha256": "6fa7c263c7b3dbabcde70ed837247a5120d111dda925d4cde0157e44c3a5f15f",
+   "b64": "b64/agnes-thorne.png.b64"
+  },
+  {
+   "name": "Pell Durn",
+   "file": "pell-durn.png",
+   "cell": "R3C3",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 221077,
+   "sha256": "a2cfc716fa515847b3ab5af57e52153b22ebc8e35a469e61d79bc8ab548da8d0",
+   "b64": "b64/pell-durn.png.b64"
+  },
+  {
+   "name": "Ysolde Marr",
+   "file": "ysolde-marr.png",
+   "cell": "R3C4",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 149222,
+   "sha256": "350b0ce7df6ba986e5eba389ddeaa3de9e99475891e6bb2f846d6884a09565a0",
+   "b64": "b64/ysolde-marr.png.b64"
+  },
+  {
+   "name": "Tam Wick",
+   "file": "tam-wick.png",
+   "cell": "R4C1",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 207487,
+   "sha256": "a5dd517bf90b184fbcba95707529d93574c531d432464bf42f8888aec6a6bd67",
+   "b64": "b64/tam-wick.png.b64"
+  },
+  {
+   "name": "Rook Sallow",
+   "file": "rook-sallow.png",
+   "cell": "R4C2",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 200799,
+   "sha256": "57970a91e73ebb37756f833913f79e135558629a1d04dbc01af6e68fac2ba5d5",
+   "b64": "b64/rook-sallow.png.b64"
+  },
+  {
+   "name": "Edda Karg",
+   "file": "edda-karg.png",
+   "cell": "R4C3",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 182010,
+   "sha256": "3e275ccd6a8680288c4dc853ee6df534e92b9d85f689d81fefa778cbe8ad2acb",
+   "b64": "b64/edda-karg.png.b64"
+  },
+  {
+   "name": "Silas Pence",
+   "file": "silas-pence.png",
+   "cell": "R4C4",
+   "sheet": "mercenary-portraits-sheet1.webp",
+   "bytes": 160760,
+   "sha256": "1be63939f5595a794bd0fad2c88fa92d9cffcc7c5a4a61452e2cda334af16f51",
+   "b64": "b64/silas-pence.png.b64"
+  },
+  {
+   "name": "Wren Hallow",
+   "file": "wren-hallow.png",
+   "cell": "R1C1",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 223434,
+   "sha256": "cc4950f36f13ebeaa7e56a76bf650358e1f7ff3040af511d0ed6621a7db31ab2",
+   "b64": "b64/wren-hallow.png.b64"
+  },
+  {
+   "name": "Berric Stone",
+   "file": "berric-stone.png",
+   "cell": "R1C2",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 203265,
+   "sha256": "603c2fb6891c22c41434d0d9f57ddaf92c622e2feda3f07397d616ffcd1aafc1",
+   "b64": "b64/berric-stone.png.b64"
+  },
+  {
+   "name": "Odile Fenn",
+   "file": "odile-fenn.png",
+   "cell": "R1C3",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 183254,
+   "sha256": "0338b0acc73248f1dc447767509e74a5a70d31057570b26e81addf250e681f42",
+   "b64": "b64/odile-fenn.png.b64"
+  },
+  {
+   "name": "Casper Lint",
+   "file": "casper-lint.png",
+   "cell": "R1C4",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 251883,
+   "sha256": "a1ec32d0fb01dc813b6da8863018a2e188b2f0b9c1e463d2700c2b80e0a76f5e",
+   "b64": "b64/casper-lint.png.b64"
+  },
+  {
+   "name": "Hulda Brask",
+   "file": "hulda-brask.png",
+   "cell": "R2C1",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 220359,
+   "sha256": "13302196feb2a5925bf5cac94a8062b601b063debf60a21524abe37429dd3720",
+   "b64": "b64/hulda-brask.png.b64"
+  },
+  {
+   "name": "Fenwick's Nephew",
+   "file": "fenwick-s-nephew.png",
+   "cell": "R2C2",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 188012,
+   "sha256": "0bf62d746226149abddc70e8547c002d1c3cbd469ec614a81cc8049304b874d4",
+   "b64": "b64/fenwick-s-nephew.png.b64"
+  },
+  {
+   "name": "Maren Quist",
+   "file": "maren-quist.png",
+   "cell": "R2C3",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 194838,
+   "sha256": "7dd15d9336ff85c9071bc2c63ea8a9580f78273187e3ef9f41d8c29e0beeb071",
+   "b64": "b64/maren-quist.png.b64"
+  },
+  {
+   "name": "Aldo Pruitt",
+   "file": "aldo-pruitt.png",
+   "cell": "R2C4",
+   "sheet": "mercenary-portraits-sheet2.webp",
+   "bytes": 194641,
+   "sha256": "12d99b0a0f4801f5e73602d9b27b2db64096a1364ae7ea8d222bd9541f0aef12",
+   "b64": "b64/aldo-pruitt.png.b64"
+  }
+ ]
+}
