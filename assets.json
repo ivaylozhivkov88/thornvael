@@ -53819,6 +53819,12 @@
    "license": "own",
    "source": "Ivan's Gemini wand-attack 4-dir attack animation via Muse 21.12.2026",
    "note": "Wand-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-attack-armored.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "Live Playwright crop (dpr 2, hero vs Gnoll): male warrior with Steel Sword + armor-16 + helmet-16 + shield-16 + boots-16 mid-attack (sword-attack-4dir strike frame e3); all equipped slot overlays stay drawn on top of the attack pose (helmet overlay shifted +36 cell px onto the attack head)"
   }
  ],
  "townart/portrait-necromancer.png": {

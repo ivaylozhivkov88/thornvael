@@ -287,41 +287,46 @@ export interface HeroLayerInput {
  * - Armor and robe are alternatives of the same body slot; never both at once.
  * - While `attack` is set, the equipped weapon kind's 4-direction 4-frame
  *   animation (`*-attack-4dir`, rows S/E/N/W, frames 1..4) wins if shipped;
- *   otherwise its static 16-direction `*-attack-16` pose is the single
- *   full-body base. Both carry only body+weapon, so idle slot pieces are not
- *   overlaid while attacking; the full slot stack returns afterwards.
+ *   otherwise its static 16-direction `*-attack-16` pose is the full-body base.
+ *   The equipped body/boots/helmet/shield overlay pieces are still stacked on
+ *   top of that attack base (shield skipped for two-handed bow/crossbow), so
+ *   armour does not vanish during the attack clip.
  */
 export function resolveHeroLayers(
   input: HeroLayerInput,
   sets: Readonly<Record<string, Dir16SetDef>> = HERO16_SETS,
 ): HeroLayerEntry[] {
   const kind = input.weapon ? classifyHeroWeaponKind(input.weapon) : undefined;
-  if (input.weapon && input.attack) {
-    const attackKind = classifyHeroAttackKind(input.weapon);
-    const attack4Set = findSet(sets, (set) => set.slot === 'weapon-attack-4dir' && set.kind === attackKind);
-    if (attack4Set) return [{ slot: attack4Set.slot, setId: attack4Set.id, def: attack4Set, sex: input.sex, piece: false }];
-    const attackSet = findSet(sets, (set) => set.slot === 'weapon-attack' && set.kind === attackKind);
-    if (attackSet) return [{ slot: attackSet.slot, setId: attackSet.id, def: attackSet, sex: input.sex, piece: false }];
-  }
-  const weaponSet = input.weapon ? findSet(sets, (set) => set.slot === 'weapon' && set.kind === kind) : undefined;
-  if (input.weapon && !weaponSet) return [];
-  const twoHanded = weaponSet?.kind === 'bow' || weaponSet?.kind === 'crossbow';
   const bodyKind = input.armor ? classifyBodyArmorKind(input.armor) : undefined;
   const bodySet = bodyKind ? findSet(sets, (set) => set.slot === bodyKind) : undefined;
   const helmetSet = input.helmet ? findSet(sets, (set) => set.slot === 'helmet') : undefined;
   const bootsSet = input.boots ? findSet(sets, (set) => set.slot === 'boots') : undefined;
-  const shieldSet = input.shield && !twoHanded ? findSet(sets, (set) => set.slot === 'shield') : undefined;
-  const baseSet = weaponSet ?? bodySet ?? bootsSet ?? helmetSet ?? shieldSet;
-  if (!baseSet) return [];
-  const layers: HeroLayerEntry[] = [{ slot: baseSet.slot, setId: baseSet.id, def: baseSet, sex: input.sex, piece: false }];
-  const overlay = (set?: Dir16SetDef) => {
-    if (set && set !== baseSet) layers.push({ slot: set.slot, setId: set.id, def: set, sex: input.sex, piece: true });
+  const shieldSet = input.shield ? findSet(sets, (set) => set.slot === 'shield') : undefined;
+  const stack = (base: Dir16SetDef | undefined, allowShield: boolean): HeroLayerEntry[] => {
+    if (!base) return [];
+    const layers: HeroLayerEntry[] = [{ slot: base.slot, setId: base.id, def: base, sex: input.sex, piece: false }];
+    const overlay = (set?: Dir16SetDef) => {
+      if (set && set !== base) layers.push({ slot: set.slot, setId: set.id, def: set, sex: input.sex, piece: true });
+    };
+    overlay(bodySet);
+    overlay(bootsSet);
+    overlay(helmetSet);
+    if (allowShield) overlay(shieldSet);
+    return layers;
   };
-  overlay(bodySet);
-  overlay(bootsSet);
-  overlay(helmetSet);
-  overlay(shieldSet);
-  return layers;
+  if (input.weapon && input.attack) {
+    const attackKind = classifyHeroAttackKind(input.weapon);
+    const allowShield = attackKind !== 'bow' && attackKind !== 'crossbow';
+    const attack4Set = findSet(sets, (set) => set.slot === 'weapon-attack-4dir' && set.kind === attackKind);
+    if (attack4Set) return stack(attack4Set, allowShield);
+    const attackSet = findSet(sets, (set) => set.slot === 'weapon-attack' && set.kind === attackKind);
+    if (attackSet) return stack(attackSet, allowShield);
+  }
+  const weaponSet = input.weapon ? findSet(sets, (set) => set.slot === 'weapon' && set.kind === kind) : undefined;
+  if (input.weapon && !weaponSet) return [];
+  const twoHanded = weaponSet?.kind === 'bow' || weaponSet?.kind === 'crossbow';
+  const baseSet = weaponSet ?? bodySet ?? bootsSet ?? helmetSet ?? shieldSet;
+  return stack(baseSet, !twoHanded);
 }
 
 export interface Dir16FrameMeta {

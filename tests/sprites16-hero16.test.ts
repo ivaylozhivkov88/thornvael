@@ -517,33 +517,41 @@ describe('sprites16: per-slot layer composition', () => {
       shield: { name: 'Wooden Buckler' },
       boots: { name: 'Leather Boots' },
     };
-    // Shipped 4-dir 4-frame animation sets take precedence over the static 16-dir attack poses.
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:sword-attack-4dir:female:full',
-    ]);
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Tempered War Axe' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:axe-attack-4dir:female:full',
-    ]);
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Spiked Cudgel' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:mace-attack-4dir:female:full',
-    ]);
+    // Shipped 4-dir 4-frame animation sets take precedence over the static 16-dir attack poses,
+    // and the equipped body/boots/helmet/shield overlay pieces stay on top of the attack base.
+    const attackStack = (baseSlot: string, baseSet: string, withShield = true) => [
+      `${baseSlot}:${baseSet}:female:full`,
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      ...(withShield ? ['shield:shield-16:female:piece'] : []),
+    ];
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'sword-attack-4dir'),
+    );
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Tempered War Axe' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'axe-attack-4dir'),
+    );
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Spiked Cudgel' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'mace-attack-4dir'),
+    );
     // Daggers carry on sword-16 (right hand) but swing with dagger-attack-4dir.
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:dagger-attack-4dir:female:full',
-    ]);
-    // Without a shipped 4-dir set the static 16-dir attack pose is still used.
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'dagger-attack-4dir'),
+    );
+    // Without a shipped 4-dir set the static 16-dir attack pose is still used (with the same slot overlays).
     const noSword4: Record<string, (typeof HERO16_SETS)[string]> = { ...HERO16_SETS };
     delete noSword4['sword-attack-4dir'];
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }, noSword4))).toEqual([
-      'weapon-attack:sword-attack-16:female:full',
-    ]);
-    // Bow/crossbow/staff now have 4-dir 4-frame attack animations too.
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Ash Shortbow' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:bow-attack-4dir:female:full',
-    ]);
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Heavy Arbalest' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:crossbow-attack-4dir:female:full',
-    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }, noSword4))).toEqual(
+      attackStack('weapon-attack', 'sword-attack-16'),
+    );
+    // Bow/crossbow now have 4-dir 4-frame attacks too, and fill both hands so no shield piece is drawn.
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Ash Shortbow' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'bow-attack-4dir', false),
+    );
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Heavy Arbalest' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'crossbow-attack-4dir', false),
+    );
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: false }))).toEqual([
       'weapon:sword-16:female:full',
       'armor:armor-16:female:piece',
@@ -551,19 +559,19 @@ describe('sprites16: per-slot layer composition', () => {
       'helmet:helmet-16:female:piece',
       'shield:shield-16:female:piece',
     ]);
-    // Staff and wand now have 4-dir cast/flick animations too.
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Oak Staff' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:staff-attack-4dir:female:full',
-    ]);
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }))).toEqual([
-      'weapon-attack-4dir:wand-attack-4dir:female:full',
-    ]);
+    // Staff and wand now have 4-dir cast/flick animations too; their shield/armour stay on top.
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Oak Staff' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'staff-attack-4dir'),
+    );
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }))).toEqual(
+      attackStack('weapon-attack-4dir', 'wand-attack-4dir'),
+    );
     // Without wand-attack-4dir the static wand-attack-16 set is the fallback; without both the carrying stack stays.
     const noWand4: Record<string, (typeof HERO16_SETS)[string]> = { ...HERO16_SETS };
     delete noWand4['wand-attack-4dir'];
-    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWand4))).toEqual([
-      'weapon-attack:wand-attack-16:female:full',
-    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWand4))).toEqual(
+      attackStack('weapon-attack', 'wand-attack-16'),
+    );
     delete noWand4['wand-attack-16'];
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWand4))).toEqual([
       'weapon:wand-16:female:full',
@@ -590,13 +598,16 @@ describe('sprites16: per-slot layer composition', () => {
     };
     const atlas = heroAtlasFixture();
     const sprite = new UnitSprite(atlas);
-    sprite.setHero16(resolveHeroLayers({ sex: 'male', weapon: { name: 'Steel Sword' }, attack: true }));
+    const gear = { sex: 'male' as Dir16Sex, armor: { name: 'Plate Armor', cls: 1 }, helmet: { name: 'Iron Helm' }, shield: { name: 'Wooden Buckler' }, boots: { name: 'Leather Boots' } };
+    sprite.setHero16(resolveHeroLayers({ ...gear, weapon: { name: 'Steel Sword' }, attack: true }));
     await flush();
     const basePose = { clip: 'attack' as const, frame: 2, age: 0, finished: false, unresolved: false };
     sprite.update(20, false, 4, 0, 0, 1, false, basePose, 0, true, 'sword');
     let info = sprite.inspect().hero16;
     expect(info.active).toBe(true);
-    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual(['weapon-attack-4dir:sword-attack-4dir']);
+    expect(info.layers.map((l) => `${l.slot}:${l.set}:${l.piece}`)).toEqual([
+      'weapon-attack-4dir:sword-attack-4dir:false', 'armor:armor-16:true', 'boots:boots-16:true', 'helmet:helmet-16:true', 'shield:shield-16:true',
+    ]);
     expect(info.frame).toBe('sword-attack-4dir/male/s1');
     for (const [age, label] of [[2, 's2'], [4, 's3'], [6, 's4']] as const) {
       sprite.update(21 + age, false, 4, 0, 0, 1, false, { ...basePose, age }, 0, true, 'sword');
@@ -605,13 +616,17 @@ describe('sprites16: per-slot layer composition', () => {
     // Sim dir 0 = east -> e row, age 4 -> strike frame 3.
     sprite.update(30, false, 0, 0, 0, 1, false, { ...basePose, age: 4 }, 0, true, 'sword');
     expect(sprite.inspect().hero16.frame).toBe('sword-attack-4dir/male/e3');
+    // Each live attack frame keeps the armour / helmet / shield / boots views visible.
+    const root = sprite.children.find((c) => c.children?.length && c.children[0]?.position);
+    expect(root?.children.filter((c) => c.visible)).toHaveLength(5);
     // Attack ends: back to the carrying sword layer + all slot pieces.
-    sprite.setHero16(resolveHeroLayers({ sex: 'male', weapon: { name: 'Steel Sword' }, armor: { name: 'Plate Armor' }, helmet: { name: 'Iron Helm' } }));
+    sprite.setHero16(resolveHeroLayers({ ...gear, weapon: { name: 'Steel Sword' } }));
     await flush();
     sprite.update(31, false, 4, 0, 0, 1, false, undefined, 0, true, 'sword');
     info = sprite.inspect().hero16;
-    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual(['weapon:sword-16', 'armor:armor-16', 'helmet:helmet-16']);
+    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual(['weapon:sword-16', 'armor:armor-16', 'boots:boots-16', 'helmet:helmet-16', 'shield:shield-16']);
     expect(requested).toContain('sword-attack-4dir:male:full');
+    expect(requested).toContain('armor-16:male:piece');
     sprite.destroy();
     atlas.source.destroy(true);
   });

@@ -845,7 +845,9 @@ export class UnitSprite extends Container {
       const layerTint = stone ? 0x8a8a8a : pendingTint > 0 ? pendingTint : 0xffffff;
       const scale = DIR16_DISPLAY_SCALE;
       const attack4Frame = pose ? dir4FrameForAttackAge(pose.age) : 1;
+      const attackStack = this.hero16Layers.some((l) => l.def.slot === 'weapon-attack' || l.def.slot === 'weapon-attack-4dir');
       let frameLabel = '';
+      let attackFrameLabel = '';
       for (const entry of this.hero16Layers) {
         const view = this.hero16Views.get(hero16ViewKey(entry))!;
         let frameIndex = sector;
@@ -862,13 +864,18 @@ export class UnitSprite extends Container {
           view.sector = sector;
           view.frameKey = viewKey;
         }
-        view.sprite.position.set(frame.offsetX * scale, frame.offsetY * scale + DIR16_GROUND_OFFSET);
+        // Attack poses stand lower than the carrying cells; shift the helmet overlay
+        // down 36 cell px (3.6 display px) so it sits on the attack-pose head.
+        const helmetShift = attackStack && entry.def.slot === 'helmet' ? 36 : 0;
+        view.sprite.position.set(frame.offsetX * scale, (frame.offsetY + helmetShift) * scale + DIR16_GROUND_OFFSET);
         view.sprite.scale.set(scale, scale);
         if (view.sprite.tint !== layerTint) view.sprite.tint = layerTint;
         view.sprite.visible = true;
-        frameLabel = `${entry.setId}/${entry.sex}/${framePart}`;
+        const label = `${entry.setId}/${entry.sex}/${framePart}`;
+        frameLabel = label;
+        if (entry.def.slot === 'weapon-attack-4dir' || entry.def.slot === 'weapon-attack') attackFrameLabel = label;
       }
-      this.hero16Frame = frameLabel;
+      this.hero16Frame = attackFrameLabel || frameLabel;
     } else {
       this.hero16Sector = -1;
       this.hero16Frame = '';
