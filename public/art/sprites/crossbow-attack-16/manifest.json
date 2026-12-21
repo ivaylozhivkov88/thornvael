@@ -1,0 +1,486 @@
+{
+  "male": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "male-crossbow-attack-s.png",
+      "bbox_in_cell": [
+        114,
+        49,
+        397,
+        497
+      ],
+      "trimmed_size": [
+        283,
+        448
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "male-crossbow-attack-sse.png",
+      "bbox_in_cell": [
+        138,
+        49,
+        412,
+        498
+      ],
+      "trimmed_size": [
+        274,
+        449
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "male-crossbow-attack-se.png",
+      "bbox_in_cell": [
+        120,
+        50,
+        415,
+        494
+      ],
+      "trimmed_size": [
+        295,
+        444
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "male-crossbow-attack-ese.png",
+      "bbox_in_cell": [
+        118,
+        50,
+        450,
+        493
+      ],
+      "trimmed_size": [
+        332,
+        443
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "male-crossbow-attack-e.png",
+      "bbox_in_cell": [
+        118,
+        56,
+        470,
+        496
+      ],
+      "trimmed_size": [
+        352,
+        440
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "male-crossbow-attack-ene.png",
+      "bbox_in_cell": [
+        118,
+        56,
+        468,
+        496
+      ],
+      "trimmed_size": [
+        350,
+        440
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "male-crossbow-attack-ne.png",
+      "bbox_in_cell": [
+        129,
+        57,
+        446,
+        494
+      ],
+      "trimmed_size": [
+        317,
+        437
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "male-crossbow-attack-nne.png",
+      "bbox_in_cell": [
+        130,
+        57,
+        434,
+        495
+      ],
+      "trimmed_size": [
+        304,
+        438
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "male-crossbow-attack-n.png",
+      "bbox_in_cell": [
+        114,
+        54,
+        376,
+        494
+      ],
+      "trimmed_size": [
+        262,
+        440
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "male-crossbow-attack-nnw.png",
+      "bbox_in_cell": [
+        78,
+        54,
+        382,
+        492
+      ],
+      "trimmed_size": [
+        304,
+        438
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "male-crossbow-attack-nw.png",
+      "bbox_in_cell": [
+        75,
+        56,
+        384,
+        493
+      ],
+      "trimmed_size": [
+        309,
+        437
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "male-crossbow-attack-wnw.png",
+      "bbox_in_cell": [
+        50,
+        56,
+        383,
+        494
+      ],
+      "trimmed_size": [
+        333,
+        438
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "male-crossbow-attack-w.png",
+      "bbox_in_cell": [
+        47,
+        55,
+        386,
+        493
+      ],
+      "trimmed_size": [
+        339,
+        438
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "male-crossbow-attack-wsw.png",
+      "bbox_in_cell": [
+        78,
+        51,
+        390,
+        498
+      ],
+      "trimmed_size": [
+        312,
+        447
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "male-crossbow-attack-sw.png",
+      "bbox_in_cell": [
+        80,
+        52,
+        388,
+        498
+      ],
+      "trimmed_size": [
+        308,
+        446
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "male-crossbow-attack-ssw.png",
+      "bbox_in_cell": [
+        125,
+        49,
+        399,
+        499
+      ],
+      "trimmed_size": [
+        274,
+        450
+      ]
+    }
+  ],
+  "female": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "female-crossbow-attack-s.png",
+      "bbox_in_cell": [
+        114,
+        50,
+        397,
+        497
+      ],
+      "trimmed_size": [
+        283,
+        447
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "female-crossbow-attack-sse.png",
+      "bbox_in_cell": [
+        139,
+        50,
+        412,
+        498
+      ],
+      "trimmed_size": [
+        273,
+        448
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "female-crossbow-attack-se.png",
+      "bbox_in_cell": [
+        120,
+        51,
+        416,
+        494
+      ],
+      "trimmed_size": [
+        296,
+        443
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "female-crossbow-attack-ese.png",
+      "bbox_in_cell": [
+        118,
+        52,
+        449,
+        493
+      ],
+      "trimmed_size": [
+        331,
+        441
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "female-crossbow-attack-e.png",
+      "bbox_in_cell": [
+        118,
+        56,
+        469,
+        496
+      ],
+      "trimmed_size": [
+        351,
+        440
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "female-crossbow-attack-ene.png",
+      "bbox_in_cell": [
+        118,
+        56,
+        468,
+        496
+      ],
+      "trimmed_size": [
+        350,
+        440
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "female-crossbow-attack-ne.png",
+      "bbox_in_cell": [
+        129,
+        57,
+        446,
+        494
+      ],
+      "trimmed_size": [
+        317,
+        437
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "female-crossbow-attack-nne.png",
+      "bbox_in_cell": [
+        130,
+        58,
+        434,
+        494
+      ],
+      "trimmed_size": [
+        304,
+        436
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "female-crossbow-attack-n.png",
+      "bbox_in_cell": [
+        114,
+        55,
+        376,
+        494
+      ],
+      "trimmed_size": [
+        262,
+        439
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "female-crossbow-attack-nnw.png",
+      "bbox_in_cell": [
+        77,
+        56,
+        382,
+        492
+      ],
+      "trimmed_size": [
+        305,
+        436
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "female-crossbow-attack-nw.png",
+      "bbox_in_cell": [
+        75,
+        56,
+        384,
+        493
+      ],
+      "trimmed_size": [
+        309,
+        437
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "female-crossbow-attack-wnw.png",
+      "bbox_in_cell": [
+        51,
+        57,
+        383,
+        494
+      ],
+      "trimmed_size": [
+        332,
+        437
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "female-crossbow-attack-w.png",
+      "bbox_in_cell": [
+        48,
+        56,
+        386,
+        493
+      ],
+      "trimmed_size": [
+        338,
+        437
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "female-crossbow-attack-wsw.png",
+      "bbox_in_cell": [
+        78,
+        52,
+        390,
+        498
+      ],
+      "trimmed_size": [
+        312,
+        446
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "female-crossbow-attack-sw.png",
+      "bbox_in_cell": [
+        80,
+        52,
+        388,
+        498
+      ],
+      "trimmed_size": [
+        308,
+        446
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "female-crossbow-attack-ssw.png",
+      "bbox_in_cell": [
+        125,
+        50,
+        399,
+        498
+      ],
+      "trimmed_size": [
+        274,
+        448
+      ]
+    }
+  ]
+}
