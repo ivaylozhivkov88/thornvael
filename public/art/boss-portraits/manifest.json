@@ -1,0 +1,113 @@
+{
+ "count": 12,
+ "files": [
+  {
+   "name": "Arch-Mage",
+   "file": "arch-mage.png",
+   "cell": "R1C1",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 297372,
+   "sha256": "e61445226adc2e20231afe2284d6673f324fcec52d20bec6ca1c6279c0891bf5",
+   "b64": "b64/arch-mage.png.b64"
+  },
+  {
+   "name": "Arch-Warden",
+   "file": "arch-warden.png",
+   "cell": "R1C2",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 259475,
+   "sha256": "02be065bf8bd9eefd71599ad905292b207d412079805430295e64944b90c280b",
+   "b64": "b64/arch-warden.png.b64"
+  },
+  {
+   "name": "Captain Draven",
+   "file": "captain-draven.png",
+   "cell": "R1C3",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 272284,
+   "sha256": "b173c07984afc07117e52105e7b92d120c5e4436704767cb4ceede0175f40385",
+   "b64": "b64/captain-draven.png.b64"
+  },
+  {
+   "name": "Elder Juggernaut",
+   "file": "elder-juggernaut.png",
+   "cell": "R1C4",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 318200,
+   "sha256": "98d1fe6f0a7def09bb075171541e929b56b62bf707bdba046d26e40164ba8834",
+   "b64": "b64/elder-juggernaut.png.b64"
+  },
+  {
+   "name": "Ember Overlord",
+   "file": "ember-overlord.png",
+   "cell": "R2C1",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 322510,
+   "sha256": "ade78e3b49b4c3c259a2fb3ba87bb1c8a7b1fc83fe30e544376e44d4c7c46fce",
+   "b64": "b64/ember-overlord.png.b64"
+  },
+  {
+   "name": "High-Tide Oracle",
+   "file": "high-tide-oracle.png",
+   "cell": "R2C2",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 281824,
+   "sha256": "6c6a0e3ba15d667fd986f5724c0c409cf0623ce3936d04a52b5a811a14a3f9f7",
+   "b64": "b64/high-tide-oracle.png.b64"
+  },
+  {
+   "name": "Inquisitor",
+   "file": "inquisitor.png",
+   "cell": "R2C3",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 180317,
+   "sha256": "21aac883ec7935dc29bc77d12516202f188ec156178e9da2cdc3444c2d87600d",
+   "b64": "b64/inquisitor.png.b64"
+  },
+  {
+   "name": "Ironclad Leviathan",
+   "file": "ironclad-leviathan.png",
+   "cell": "R2C4",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 297317,
+   "sha256": "c62f68df55fcfc9765f736aaa319d208e6901c6f64b3b08eab5efb8af3b9e46f",
+   "b64": "b64/ironclad-leviathan.png.b64"
+  },
+  {
+   "name": "Krag Ironhide",
+   "file": "krag-ironhide.png",
+   "cell": "R3C1",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 214448,
+   "sha256": "e179af8614a533e197cf3ed943e6f56077c20dfb0e1df7a64dd0672fc8c39b58",
+   "b64": "b64/krag-ironhide.png.b64"
+  },
+  {
+   "name": "Lady Selene",
+   "file": "lady-selene.png",
+   "cell": "R3C2",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 204569,
+   "sha256": "8830eedf7f5f9878e8031e3a5c3d21602dc7ab3b15f052c4934731f2a3c8a0c0",
+   "b64": "b64/lady-selene.png.b64"
+  },
+  {
+   "name": "Malakor",
+   "file": "malakor.png",
+   "cell": "R3C3",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 266900,
+   "sha256": "51d9e482a7b1a000beb8f80f35dbd78cde241a078cca60d6354c2f11b984d2c8",
+   "b64": "b64/malakor.png.b64"
+  },
+  {
+   "name": "Matriarch Voss",
+   "file": "matriarch-voss.png",
+   "cell": "R3C4",
+   "sheet": "boss-portraits-sheet1.webp",
+   "bytes": 297166,
+   "sha256": "554315bd3887968b80e3be323e4ad354215a4ac683e26c66b0394134658cd003",
+   "b64": "b64/matriarch-voss.png.b64"
+  }
+ ]
+}
