@@ -1,0 +1,235 @@
+{
+  "source": "Gemini_Generated_Image_-_2026-12-21T132831.959.jpeg",
+  "cell": 512,
+  "layout": "rows=aura, cols=frame 1-4 loop",
+  "auras": {
+    "holy-freeze": {
+      "row": 1,
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            43,
+            173,
+            470,
+            408
+          ],
+          "trimmed_size": [
+            427,
+            235
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            30,
+            151,
+            480,
+            412
+          ],
+          "trimmed_size": [
+            450,
+            261
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            23,
+            100,
+            486,
+            428
+          ],
+          "trimmed_size": [
+            463,
+            328
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            42,
+            139,
+            469,
+            408
+          ],
+          "trimmed_size": [
+            427,
+            269
+          ]
+        }
+      ]
+    },
+    "holy-shock": {
+      "row": 2,
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            54,
+            181,
+            459,
+            403
+          ],
+          "trimmed_size": [
+            405,
+            222
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            41,
+            154,
+            467,
+            414
+          ],
+          "trimmed_size": [
+            426,
+            260
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            24,
+            124,
+            489,
+            445
+          ],
+          "trimmed_size": [
+            465,
+            321
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            42,
+            170,
+            469,
+            412
+          ],
+          "trimmed_size": [
+            427,
+            242
+          ]
+        }
+      ]
+    },
+    "sanctuary": {
+      "row": 3,
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            43,
+            139,
+            471,
+            425
+          ],
+          "trimmed_size": [
+            428,
+            286
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            41,
+            137,
+            472,
+            425
+          ],
+          "trimmed_size": [
+            431,
+            288
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            24,
+            122,
+            491,
+            452
+          ],
+          "trimmed_size": [
+            467,
+            330
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            42,
+            139,
+            470,
+            425
+          ],
+          "trimmed_size": [
+            428,
+            286
+          ]
+        }
+      ]
+    },
+    "fanaticism": {
+      "row": 4,
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            49,
+            178,
+            463,
+            392
+          ],
+          "trimmed_size": [
+            414,
+            214
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            45,
+            175,
+            467,
+            403
+          ],
+          "trimmed_size": [
+            422,
+            228
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            24,
+            150,
+            486,
+            425
+          ],
+          "trimmed_size": [
+            462,
+            275
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            48,
+            178,
+            464,
+            402
+          ],
+          "trimmed_size": [
+            416,
+            224
+          ]
+        }
+      ]
+    }
+  }
+}
