@@ -1,0 +1,231 @@
+{
+  "source": "Gemini_Generated_Image_78d9811eff5af931.jpeg",
+  "cell": 512,
+  "sheet": "female-walk-4dir",
+  "rows": {
+    "south": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            176,
+            37,
+            336,
+            504
+          ],
+          "trimmed_size": [
+            160,
+            467
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            177,
+            37,
+            336,
+            504
+          ],
+          "trimmed_size": [
+            159,
+            467
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            177,
+            37,
+            337,
+            504
+          ],
+          "trimmed_size": [
+            160,
+            467
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            177,
+            37,
+            335,
+            504
+          ],
+          "trimmed_size": [
+            158,
+            467
+          ]
+        }
+      ]
+    },
+    "east": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            159,
+            37,
+            350,
+            500
+          ],
+          "trimmed_size": [
+            191,
+            463
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            186,
+            37,
+            333,
+            503
+          ],
+          "trimmed_size": [
+            147,
+            466
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            159,
+            37,
+            351,
+            500
+          ],
+          "trimmed_size": [
+            192,
+            463
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            186,
+            37,
+            333,
+            503
+          ],
+          "trimmed_size": [
+            147,
+            466
+          ]
+        }
+      ]
+    },
+    "north": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            172,
+            37,
+            339,
+            503
+          ],
+          "trimmed_size": [
+            167,
+            466
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            175,
+            37,
+            339,
+            500
+          ],
+          "trimmed_size": [
+            164,
+            463
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            172,
+            37,
+            339,
+            504
+          ],
+          "trimmed_size": [
+            167,
+            467
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            175,
+            37,
+            340,
+            500
+          ],
+          "trimmed_size": [
+            165,
+            463
+          ]
+        }
+      ]
+    },
+    "west": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            162,
+            37,
+            353,
+            500
+          ],
+          "trimmed_size": [
+            191,
+            463
+          ]
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            180,
+            37,
+            326,
+            504
+          ],
+          "trimmed_size": [
+            146,
+            467
+          ]
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            162,
+            37,
+            354,
+            500
+          ],
+          "trimmed_size": [
+            192,
+            463
+          ]
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            179,
+            37,
+            325,
+            504
+          ],
+          "trimmed_size": [
+            146,
+            467
+          ]
+        }
+      ]
+    }
+  }
+}
