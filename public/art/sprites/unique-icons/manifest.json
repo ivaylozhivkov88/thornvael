@@ -1,0 +1,266 @@
+{
+  "source": "Gemini_Generated_Image_83be5298715a96e7.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x4",
+  "items": [
+    {
+      "name": "caduceus",
+      "cell_index": 0,
+      "bbox": [
+        42,
+        28,
+        489,
+        478
+      ],
+      "trimmed_size": [
+        447,
+        450
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "21679d62e285701ba2807198e0b8e99905273afd17cb8cdeb3f846b8d676732a"
+    },
+    {
+      "name": "void-scepter",
+      "cell_index": 1,
+      "bbox": [
+        41,
+        42,
+        450,
+        479
+      ],
+      "trimmed_size": [
+        409,
+        437
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "323ec6a51e04d4d3c8ff52cc132e0406c70f604c84f936f46379ca2cc7f95786"
+    },
+    {
+      "name": "gilded-crown",
+      "cell_index": 2,
+      "bbox": [
+        52,
+        80,
+        460,
+        427
+      ],
+      "trimmed_size": [
+        408,
+        347
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "b366ce664ac21cbe6fd069643064b151ff3ec6c4e9a3ea498bb7c8bba6b6be34"
+    },
+    {
+      "name": "obsidian-maul",
+      "cell_index": 3,
+      "bbox": [
+        41,
+        40,
+        472,
+        476
+      ],
+      "trimmed_size": [
+        431,
+        436
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "e3624b173e8d7f5fbe34bce523f55a9003031388c0ec416889c4d13d9419bfd5"
+    },
+    {
+      "name": "sun-shield",
+      "cell_index": 4,
+      "bbox": [
+        89,
+        35,
+        423,
+        478
+      ],
+      "trimmed_size": [
+        334,
+        443
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "11ea9e448b518272b7e8d7c9891a8ff807111680bbcea0a6841273b01b71c644"
+    },
+    {
+      "name": "storm-mantle",
+      "cell_index": 5,
+      "bbox": [
+        39,
+        46,
+        454,
+        482
+      ],
+      "trimmed_size": [
+        415,
+        436
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "517f021cfc8b85949b7f1663b6c43d69cab2b97393464c151e8771e37ad57277"
+    },
+    {
+      "name": "earth-hammer",
+      "cell_index": 6,
+      "bbox": [
+        41,
+        37,
+        475,
+        473
+      ],
+      "trimmed_size": [
+        434,
+        436
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f4abb0291d92979ee6e39c26ee42d21b5dca5cc6310f9c4e569d5238ddfe17e9"
+    },
+    {
+      "name": "primordial-crown",
+      "cell_index": 7,
+      "bbox": [
+        49,
+        79,
+        463,
+        438
+      ],
+      "trimmed_size": [
+        414,
+        359
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "bfc454596bec596e5582ceb919e0bbb9146dcf7a954727475ac508cc81041d1a"
+    },
+    {
+      "name": "tempest-bow",
+      "cell_index": 8,
+      "bbox": [
+        35,
+        27,
+        475,
+        482
+      ],
+      "trimmed_size": [
+        440,
+        455
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "184589cf9d258386172f5fc72c6326469f1834d5d9233b2230eaebbe22acbff0"
+    },
+    {
+      "name": "prismatic-amulet",
+      "cell_index": 9,
+      "bbox": [
+        117,
+        17,
+        395,
+        478
+      ],
+      "trimmed_size": [
+        278,
+        461
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "4e52f145a053f76ed38faa14c17afffdde2dfbbcc30ad4418b4de905832d7a0c"
+    },
+    {
+      "name": "prismatic-ring",
+      "cell_index": 10,
+      "bbox": [
+        90,
+        78,
+        427,
+        436
+      ],
+      "trimmed_size": [
+        337,
+        358
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "b254f2e7045dd00ba653bf5c6929f687387f9dbf847a93077d2d77819b5d18e8"
+    },
+    {
+      "name": "shadow-boots",
+      "cell_index": 11,
+      "bbox": [
+        60,
+        61,
+        446,
+        476
+      ],
+      "trimmed_size": [
+        386,
+        415
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "36b208326ae19683ace80ab91c9b07e38630a33f68e04f41ac7e0a9c0f3e6435"
+    },
+    {
+      "name": "ironhide-amulet",
+      "cell_index": 12,
+      "bbox": [
+        102,
+        24,
+        409,
+        481
+      ],
+      "trimmed_size": [
+        307,
+        457
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "5543c3cd19c54a9f814e8954ca697e33759df61df51063f3a8018e37a96b3ba1"
+    },
+    {
+      "name": "ghost-treads",
+      "cell_index": 13,
+      "bbox": [
+        60,
+        60,
+        440,
+        475
+      ],
+      "trimmed_size": [
+        380,
+        415
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "4660eb42ccb6ef01c263def25627e79cb72219229757bd34c1645ecb11e532d6"
+    },
+    {
+      "name": "colossus-sword",
+      "cell_index": 14,
+      "bbox": [
+        41,
+        36,
+        474,
+        477
+      ],
+      "trimmed_size": [
+        433,
+        441
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "6ca38f9f5dfe54c24240c759405321c50d8e753cf52078494d43b7d61f8f44b0"
+    },
+    {
+      "name": "astral-signet",
+      "cell_index": 15,
+      "bbox": [
+        88,
+        84,
+        426,
+        431
+      ],
+      "trimmed_size": [
+        338,
+        347
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "46b893f9ae5e9f78b48a64d0c58e048e8b06aca1680d801268074155857bc7fe"
+    }
+  ]
+}
