@@ -1,0 +1,1227 @@
+{
+  "count": 61,
+  "cell": "400x400",
+  "format": "transparent PNG, magenta #FF00FF chroma-key",
+  "icons": [
+    {
+      "name": "Heavy Edge",
+      "class": "warrior",
+      "type": "passive",
+      "file": "heavy-edge.png",
+      "sheet": 1,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        61,
+        47,
+        374,
+        378
+      ],
+      "sha256": "996b95774f7e37a2ce15c0e08c0a286aae44a2e1d1dac8553155558071e11e8e",
+      "bytes": 130969
+    },
+    {
+      "name": "Cleaving Arc",
+      "class": "warrior",
+      "type": "active",
+      "file": "cleaving-arc.png",
+      "sheet": 1,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        24,
+        62,
+        363,
+        370
+      ],
+      "sha256": "bbde186d08ba4c25cf919b3d3f55cb8248e40e83b06c73e18d14bda8e6519058",
+      "bytes": 142133
+    },
+    {
+      "name": "Bloodlust",
+      "class": "warrior",
+      "type": "passive",
+      "file": "bloodlust.png",
+      "sheet": 1,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        56,
+        41,
+        330,
+        371
+      ],
+      "sha256": "8a872f722499cd9d06b6c9c3567a232f0f024a623dde27bb1fa3c701abb5578b",
+      "bytes": 142063
+    },
+    {
+      "name": "Whirlwind",
+      "class": "warrior",
+      "type": "active",
+      "file": "whirlwind.png",
+      "sheet": 1,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        20,
+        62,
+        347,
+        368
+      ],
+      "sha256": "150d9c33d81bfbbae86f5b0ff8a6a59dd92567bda3ca19da8df2a46446a5eb96",
+      "bytes": 169986
+    },
+    {
+      "name": "Executioner's Blow",
+      "class": "warrior",
+      "type": "active",
+      "file": "executioners-blow.png",
+      "sheet": 1,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        64,
+        26,
+        363,
+        374
+      ],
+      "sha256": "6b453d52886c9f3da8a630602d9a559932bcfcca69df2ecf6931028f4694c737",
+      "bytes": 167876
+    },
+    {
+      "name": "Riveted Plate",
+      "class": "warrior",
+      "type": "passive",
+      "file": "riveted-plate.png",
+      "sheet": 1,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        54,
+        38,
+        338,
+        359
+      ],
+      "sha256": "2a9fdc511e75d8265173bb37350ee9afa5cfc8d3e8d809acb9d3b5fee2fb0650",
+      "bytes": 147390
+    },
+    {
+      "name": "Shield Charge",
+      "class": "warrior",
+      "type": "active",
+      "file": "shield-charge.png",
+      "sheet": 1,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        36,
+        51,
+        351,
+        358
+      ],
+      "sha256": "24c5eb5bf0cf84877e899c55ed22e66f8646065cce8d59f7a71a72c0e396666c",
+      "bytes": 167341
+    },
+    {
+      "name": "Brace the Line",
+      "class": "warrior",
+      "type": "passive",
+      "file": "brace-the-line.png",
+      "sheet": 1,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        22,
+        23,
+        346,
+        365
+      ],
+      "sha256": "79a2ed802fa2fef920929cd9229bf87b96c2c49613edc01aba39fb647937f6fb",
+      "bytes": 143060
+    },
+    {
+      "name": "Iron Bulwark",
+      "class": "warrior",
+      "type": "active",
+      "file": "iron-bulwark.png",
+      "sheet": 1,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        56,
+        30,
+        370,
+        354
+      ],
+      "sha256": "0baacb6acfe3ab47ba383581e18036d1ba14fbf546d8733a21d51ab5672b3f0f",
+      "bytes": 182569
+    },
+    {
+      "name": "Unbreakable",
+      "class": "warrior",
+      "type": "passive",
+      "file": "unbreakable.png",
+      "sheet": 1,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        39,
+        45,
+        359,
+        347
+      ],
+      "sha256": "7da00d639a8ed79d05278e3c16022ef7f3594a3d73519adc227ddee220275cf6",
+      "bytes": 164729
+    },
+    {
+      "name": "Battle Cry",
+      "class": "warrior",
+      "type": "active",
+      "file": "battle-cry.png",
+      "sheet": 1,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        20,
+        44,
+        366,
+        351
+      ],
+      "sha256": "9b4b43f143e3c0fa91d9b989ed74871a56eafa8b353750916d6271a4be3fefa9",
+      "bytes": 212319
+    },
+    {
+      "name": "Commander's Presence",
+      "class": "warrior",
+      "type": "passive",
+      "file": "commanders-presence.png",
+      "sheet": 1,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        18,
+        33,
+        351,
+        353
+      ],
+      "sha256": "23c9af72ce79ee2833af633ad7e8023add091e2f4d55a972826f238218e22d83",
+      "bytes": 176416
+    },
+    {
+      "name": "War Banner",
+      "class": "warrior",
+      "type": "active",
+      "file": "war-banner.png",
+      "sheet": 1,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        44,
+        3,
+        377,
+        354
+      ],
+      "sha256": "b0e279ea5ea47ae9732bc3993c115b864d079b732ce5be25d216c7192a528b7a",
+      "bytes": 187175
+    },
+    {
+      "name": "Rallying Roar",
+      "class": "warrior",
+      "type": "active",
+      "file": "rallying-roar.png",
+      "sheet": 1,
+      "cell": "R4C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        26,
+        22,
+        384,
+        339
+      ],
+      "sha256": "440fc567a484858a23ca8380356a48097a7a1e502366ed31276734c8639101b0",
+      "bytes": 216450
+    },
+    {
+      "name": "Ironheart Reckoning",
+      "class": "warrior",
+      "type": "active",
+      "file": "ironheart-reckoning.png",
+      "sheet": 1,
+      "cell": "R4C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        35,
+        0,
+        354,
+        366
+      ],
+      "sha256": "3a2d73eae9d3a008ad2d98fb4fc31a304bef6e1338286f165215606e3d9923fa",
+      "bytes": 210500
+    },
+    {
+      "name": "Kindled Mastery",
+      "class": "mage",
+      "type": "passive",
+      "file": "kindled-mastery.png",
+      "sheet": 1,
+      "cell": "R4C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        32,
+        38,
+        338,
+        342
+      ],
+      "sha256": "d2f5ada4749d11482d94c87d0aea51523c1ccfa3b9f55b7e717c20d4ce2ef36a",
+      "bytes": 156739
+    },
+    {
+      "name": "Cinder Bolt",
+      "class": "mage",
+      "type": "active",
+      "file": "cinder-bolt.png",
+      "sheet": 2,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        36,
+        41,
+        370,
+        373
+      ],
+      "sha256": "c1e4a810a189a2192d3d854e06058aa71318101aec370112bcde113d668d2ccd",
+      "bytes": 158916
+    },
+    {
+      "name": "Searing Heat",
+      "class": "mage",
+      "type": "passive",
+      "file": "searing-heat.png",
+      "sheet": 2,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        59,
+        25,
+        340,
+        381
+      ],
+      "sha256": "e2d5cdb94cf02243d1848ab43de361a44ac0429f33074da0e14e5f341633a2bf",
+      "bytes": 148419
+    },
+    {
+      "name": "Fireball Volley",
+      "class": "mage",
+      "type": "active",
+      "file": "fireball-volley.png",
+      "sheet": 2,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        28,
+        44,
+        368,
+        370
+      ],
+      "sha256": "3d899adf28e3598bb3eb91870ca6e3abbd738e73c1844708cd2b7d960ef3545c",
+      "bytes": 192395
+    },
+    {
+      "name": "Meteor Shower",
+      "class": "mage",
+      "type": "active",
+      "file": "meteor-shower.png",
+      "sheet": 2,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        27,
+        34,
+        359,
+        368
+      ],
+      "sha256": "5db33a298ac2f2ea4e5a728e672645715a99fb2fd3b7d38311aec6eec78a7016",
+      "bytes": 163191
+    },
+    {
+      "name": "Permafrost",
+      "class": "mage",
+      "type": "passive",
+      "file": "permafrost.png",
+      "sheet": 2,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        32,
+        28,
+        370,
+        362
+      ],
+      "sha256": "5ae2094d8d353fb49ba25c5b4a1f4e50e9b5ca443f913180480b3710f61c361c",
+      "bytes": 179684
+    },
+    {
+      "name": "Frost Nova",
+      "class": "mage",
+      "type": "active",
+      "file": "frost-nova.png",
+      "sheet": 2,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        22,
+        53,
+        388,
+        336
+      ],
+      "sha256": "4dd4664d2611dff4ff5559892ea9c59c6affd5d82917fc3a9a91c3e721bebf96",
+      "bytes": 192198
+    },
+    {
+      "name": "Ice Armor",
+      "class": "mage",
+      "type": "active",
+      "file": "ice-armor.png",
+      "sheet": 2,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        34,
+        31,
+        364,
+        374
+      ],
+      "sha256": "7a1d2dfe2f262f54b34200bc5378f4be412bbbc5edcc237e5ed77d15ac76ad8e",
+      "bytes": 215268
+    },
+    {
+      "name": "Glacial Spike",
+      "class": "mage",
+      "type": "active",
+      "file": "glacial-spike.png",
+      "sheet": 2,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        16,
+        14,
+        361,
+        372
+      ],
+      "sha256": "ed7336e2c2dc764d1b81157ab8150d6c9da2f7f2943ba22e7857b00a8c40a24d",
+      "bytes": 202424
+    },
+    {
+      "name": "Shatter Mastery",
+      "class": "mage",
+      "type": "passive",
+      "file": "shatter-mastery.png",
+      "sheet": 2,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        44,
+        25,
+        353,
+        361
+      ],
+      "sha256": "61e1997adfe9116b5b569f673e90e13d78df2c0f528747cc2f24d9a4402ba3de",
+      "bytes": 199114
+    },
+    {
+      "name": "Astral Conduit",
+      "class": "mage",
+      "type": "passive",
+      "file": "astral-conduit.png",
+      "sheet": 2,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        31,
+        40,
+        363,
+        352
+      ],
+      "sha256": "5a8d3218914623f8a46f4d41b51121f5d57ce4eae226fd88c913bcde3139eebe",
+      "bytes": 253325
+    },
+    {
+      "name": "Phase Blink",
+      "class": "mage",
+      "type": "active",
+      "file": "phase-blink.png",
+      "sheet": 2,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        30,
+        30,
+        354,
+        363
+      ],
+      "sha256": "9bb1e229406a6c30f4995731c621fabe23f0f9c4aa260a62fd7a43fe5f532c4a",
+      "bytes": 103786
+    },
+    {
+      "name": "Soul Siphon",
+      "class": "mage",
+      "type": "active",
+      "file": "soul-siphon.png",
+      "sheet": 2,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        11,
+        37,
+        364,
+        370
+      ],
+      "sha256": "e526045cb8e67c2880ba7ba0fe82901795f018d4f16c19e794e877fbefbfe4b5",
+      "bytes": 163728
+    },
+    {
+      "name": "Chain Arc",
+      "class": "mage",
+      "type": "active",
+      "file": "chain-arc.png",
+      "sheet": 2,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        39,
+        24,
+        364,
+        352
+      ],
+      "sha256": "103803dc0d103985ac35dad730c21aa31750c4421abd9d690098036a479cc2d3",
+      "bytes": 150284
+    },
+    {
+      "name": "Shade Pact",
+      "class": "mage",
+      "type": "passive",
+      "file": "shade-pact.png",
+      "sheet": 2,
+      "cell": "R4C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        18,
+        22,
+        368,
+        356
+      ],
+      "sha256": "848d0ebd933052e1acee795b7eded9ef5bb6e0bb70eddab55a937ebe354e84c8",
+      "bytes": 209525
+    },
+    {
+      "name": "Caldera Conduit",
+      "class": "mage",
+      "type": "active",
+      "file": "caldera-conduit.png",
+      "sheet": 2,
+      "cell": "R4C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        13,
+        23,
+        373,
+        368
+      ],
+      "sha256": "877e6bc2caf4aa3a42752884239a77fa5467ad9329f2096150a08474a4b3ab00",
+      "bytes": 228994
+    },
+    {
+      "name": "Yew Tension",
+      "class": "archer",
+      "type": "passive",
+      "file": "yew-tension.png",
+      "sheet": 2,
+      "cell": "R4C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        0,
+        20,
+        344,
+        362
+      ],
+      "sha256": "d5b49cab35516c617e1478cd716c0561b8e3ebc0699542b675436fb2f98dd929",
+      "bytes": 83416
+    },
+    {
+      "name": "Barbed Volley",
+      "class": "archer",
+      "type": "active",
+      "file": "barbed-volley.png",
+      "sheet": 3,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        43,
+        45,
+        387,
+        386
+      ],
+      "sha256": "41f837b11ee2a624c00baab9c21da291ec381b1b9c85684f7ba2250ac105c256",
+      "bytes": 124301
+    },
+    {
+      "name": "Steady Draw",
+      "class": "archer",
+      "type": "passive",
+      "file": "steady-draw.png",
+      "sheet": 3,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        34,
+        53,
+        367,
+        390
+      ],
+      "sha256": "f1c7087f55171cf275fa459d06c17d1400c0adfee8ad83bb89a134dc20b054b4",
+      "bytes": 116600
+    },
+    {
+      "name": "Piercing Longshot",
+      "class": "archer",
+      "type": "active",
+      "file": "piercing-longshot.png",
+      "sheet": 3,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        12,
+        65,
+        360,
+        384
+      ],
+      "sha256": "10914e9d230ba411024326a4957101de030a8bc01498e6334e2b6d0ea4861875",
+      "bytes": 147687
+    },
+    {
+      "name": "Heartseeker Volley",
+      "class": "archer",
+      "type": "active",
+      "file": "heartseeker-volley.png",
+      "sheet": 3,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        9,
+        57,
+        348,
+        389
+      ],
+      "sha256": "fc09bf49e308d90cf1ca7c2d764f1077f05e21a88220278cc8c8d6d6942c2154",
+      "bytes": 117638
+    },
+    {
+      "name": "Fieldcraft",
+      "class": "archer",
+      "type": "passive",
+      "file": "fieldcraft.png",
+      "sheet": 3,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        54,
+        44,
+        373,
+        363
+      ],
+      "sha256": "c96264c1b4f2f6d81c01acbd327184b77e15d2eb4eca16f814406ec7510cbeb2",
+      "bytes": 170896
+    },
+    {
+      "name": "Snare Line",
+      "class": "archer",
+      "type": "active",
+      "file": "snare-line.png",
+      "sheet": 3,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        36,
+        50,
+        370,
+        364
+      ],
+      "sha256": "eab1a3df992fb39742ca4c714dc0940edb2a7cf748aeab936ac90c0d49535563",
+      "bytes": 214824
+    },
+    {
+      "name": "Weir Snares",
+      "class": "archer",
+      "type": "active",
+      "file": "weir-snares.png",
+      "sheet": 3,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        18,
+        39,
+        355,
+        373
+      ],
+      "sha256": "7ee8bb24a3e5e74fcd2f6c7dc8dbb5866144611968b30230bd1fbc34ab7a2faa",
+      "bytes": 202977
+    },
+    {
+      "name": "Caltrop Volley",
+      "class": "archer",
+      "type": "active",
+      "file": "caltrop-volley.png",
+      "sheet": 3,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        19,
+        51,
+        347,
+        365
+      ],
+      "sha256": "b9a6730ed3a3653dd7896587287fc85c82a344f3d084f3fb97dd8afd360d61d7",
+      "bytes": 110198
+    },
+    {
+      "name": "Deadfall Cage",
+      "class": "archer",
+      "type": "active",
+      "file": "deadfall-cage.png",
+      "sheet": 3,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        52,
+        23,
+        369,
+        364
+      ],
+      "sha256": "a13cd904251bd5c237cfae01fbdb5486c5240c4e197cf58c65dded2f6137647c",
+      "bytes": 211786
+    },
+    {
+      "name": "Light Step",
+      "class": "archer",
+      "type": "passive",
+      "file": "light-step.png",
+      "sheet": 3,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        43,
+        47,
+        353,
+        350
+      ],
+      "sha256": "0de7691fd3841936cfafaa3797d299b41576f5e21f8ac498bb7a27201f910407",
+      "bytes": 150828
+    },
+    {
+      "name": "Windcut Bolt",
+      "class": "archer",
+      "type": "active",
+      "file": "windcut-bolt.png",
+      "sheet": 3,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        9,
+        36,
+        359,
+        347
+      ],
+      "sha256": "820bccd2e826750e989e704643bb83cf262e7a513dc142cfbd7dfda294c0e885",
+      "bytes": 124341
+    },
+    {
+      "name": "Tailwind",
+      "class": "archer",
+      "type": "passive",
+      "file": "tailwind.png",
+      "sheet": 3,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        9,
+        39,
+        342,
+        343
+      ],
+      "sha256": "4f96787a8005f501bbd71c3513a45d20c80e8a959937d8ef99aacaca50300178",
+      "bytes": 109946
+    },
+    {
+      "name": "Gale Pin",
+      "class": "archer",
+      "type": "active",
+      "file": "gale-pin.png",
+      "sheet": 3,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        46,
+        20,
+        380,
+        341
+      ],
+      "sha256": "61da55d7717d736ff1a175b8e160d58fa27f690dd040865c10ed5de8baf34d6d",
+      "bytes": 155699
+    },
+    {
+      "name": "Tempest Fusillade",
+      "class": "archer",
+      "type": "active",
+      "file": "tempest-fusillade.png",
+      "sheet": 3,
+      "cell": "R4C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        37,
+        14,
+        369,
+        350
+      ],
+      "sha256": "3879df1311e36f21f5ee0950a827dceab1a2288f6f1f904f7609eb76bd18ed3b",
+      "bytes": 208171
+    },
+    {
+      "name": "Marrow Binding",
+      "class": "necromancer",
+      "type": "passive",
+      "file": "marrow-binding.png",
+      "sheet": 3,
+      "cell": "R4C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        33,
+        18,
+        350,
+        342
+      ],
+      "sha256": "160de04ba5e440192726955a0a1fd0a803b4166ab9b126b7a0959ba9ba4286bc",
+      "bytes": 187234
+    },
+    {
+      "name": "Grave Chill",
+      "class": "necromancer",
+      "type": "active",
+      "file": "grave-chill.png",
+      "sheet": 3,
+      "cell": "R4C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        4,
+        12,
+        347,
+        349
+      ],
+      "sha256": "48e9486e000bf54edb1fb0b99ccf2cfb9e6c507c6515e1655ba0773232ac25a3",
+      "bytes": 218822
+    },
+    {
+      "name": "Bone Lattice",
+      "class": "necromancer",
+      "type": "passive",
+      "file": "bone-lattice.png",
+      "sheet": 4,
+      "cell": "R1C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        40,
+        37,
+        380,
+        383
+      ],
+      "sha256": "66b4b98c1a5964be89bface171b9941b3f7ef48260e2cb2e9a2c8052926ddd51",
+      "bytes": 194393
+    },
+    {
+      "name": "Osseous Lance",
+      "class": "necromancer",
+      "type": "active",
+      "file": "osseous-lance.png",
+      "sheet": 4,
+      "cell": "R1C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        33,
+        34,
+        371,
+        382
+      ],
+      "sha256": "ae3d0e2ac9f8f7e7b04115850cb4db7bb3cd5633472848ee0f3c6ae2b6e3ddca",
+      "bytes": 82520
+    },
+    {
+      "name": "Ossuary Vault",
+      "class": "necromancer",
+      "type": "passive",
+      "file": "ossuary-vault.png",
+      "sheet": 4,
+      "cell": "R1C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        37,
+        36,
+        364,
+        379
+      ],
+      "sha256": "f722cf934e5686b5b8178e509cc2e1093944971779c46cfdd55b71d9dcbcbf9d",
+      "bytes": 212719
+    },
+    {
+      "name": "Miasma Graft",
+      "class": "necromancer",
+      "type": "passive",
+      "file": "miasma-graft.png",
+      "sheet": 4,
+      "cell": "R1C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        32,
+        44,
+        355,
+        377
+      ],
+      "sha256": "33332bb1affcf18ebf9f2c9c3e7cd9460a54f359f052f3a6d22fd7685cdd2346",
+      "bytes": 217826
+    },
+    {
+      "name": "Blight Bolt",
+      "class": "necromancer",
+      "type": "active",
+      "file": "blight-bolt.png",
+      "sheet": 4,
+      "cell": "R2C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        55,
+        37,
+        370,
+        370
+      ],
+      "sha256": "6081e0e17424cabde6339fba9de3a7468a76a101c30ac8bb94e3bfc4f2ae90b8",
+      "bytes": 144390
+    },
+    {
+      "name": "Quicklime Cloud",
+      "class": "necromancer",
+      "type": "active",
+      "file": "quicklime-cloud.png",
+      "sheet": 4,
+      "cell": "R2C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        43,
+        33,
+        362,
+        372
+      ],
+      "sha256": "87ac3a8b09c1f7602ddb2765905c217cb449984d9ed69a88a9efa31c875cc9a9",
+      "bytes": 177858
+    },
+    {
+      "name": "Rot Bloom",
+      "class": "necromancer",
+      "type": "active",
+      "file": "rot-bloom.png",
+      "sheet": 4,
+      "cell": "R2C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        41,
+        30,
+        355,
+        377
+      ],
+      "sha256": "03a79eb8f9f2e79ebb864e2d47acb82f95e60c3a8aa4a2358c3bd3701adec1c1",
+      "bytes": 194111
+    },
+    {
+      "name": "Plague of Tithes",
+      "class": "necromancer",
+      "type": "active",
+      "file": "plague-of-tithes.png",
+      "sheet": 4,
+      "cell": "R2C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        32,
+        31,
+        361,
+        378
+      ],
+      "sha256": "a86d03104cb3e6ee250ecbea708c5d6d692b12235fedaddcf781188780400f4c",
+      "bytes": 164318
+    },
+    {
+      "name": "Grave Poise",
+      "class": "necromancer",
+      "type": "passive",
+      "file": "grave-poise.png",
+      "sheet": 4,
+      "cell": "R3C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        43,
+        44,
+        374,
+        359
+      ],
+      "sha256": "2fd16dccac20068a1bb45a0058e873190ff4da7c03047298161a9c86cce6ced3",
+      "bytes": 86012
+    },
+    {
+      "name": "Threshold Toll",
+      "class": "necromancer",
+      "type": "active",
+      "file": "threshold-toll.png",
+      "sheet": 4,
+      "cell": "R3C2",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        73,
+        22,
+        333,
+        375
+      ],
+      "sha256": "35212eb4ac7514491fee971a4eb2b48032f7acb27ef784b5dd890799be9b6a47",
+      "bytes": 154601
+    },
+    {
+      "name": "Cold Ledger",
+      "class": "necromancer",
+      "type": "passive",
+      "file": "cold-ledger.png",
+      "sheet": 4,
+      "cell": "R3C3",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        31,
+        47,
+        361,
+        364
+      ],
+      "sha256": "4fd7d9b99329ad4f2b9b012294fd606320c9fe42b7cd4064ee3c5867b3158c1f",
+      "bytes": 194809
+    },
+    {
+      "name": "Bone Splinter",
+      "class": "necromancer",
+      "type": "active",
+      "file": "bone-splinter.png",
+      "sheet": 4,
+      "cell": "R3C4",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        34,
+        33,
+        352,
+        365
+      ],
+      "sha256": "9b0218a021d59d469575f9fd6b0602f932b88636cbd81e342475e9dc62739362",
+      "bytes": 185198
+    },
+    {
+      "name": "Rite of Ash",
+      "class": "necromancer",
+      "type": "active",
+      "file": "rite-of-ash.png",
+      "sheet": 4,
+      "cell": "R4C1",
+      "size": [
+        400,
+        400
+      ],
+      "bbox": [
+        41,
+        21,
+        374,
+        359
+      ],
+      "sha256": "0ce99375e561fae13d2885a281ebdabfd363b9578836d0fd0a07c9b185a01eed",
+      "bytes": 188535
+    }
+  ]
+}
