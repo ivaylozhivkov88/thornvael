@@ -1,0 +1,508 @@
+{
+  "set": "dagger-16",
+  "cell": 512,
+  "directions": [
+    "s",
+    "sse",
+    "se",
+    "ese",
+    "e",
+    "ene",
+    "ne",
+    "nne",
+    "n",
+    "nnw",
+    "nw",
+    "wnw",
+    "w",
+    "wsw",
+    "sw",
+    "ssw"
+  ],
+  "sprites": {
+    "female": [
+      {
+        "direction": "s",
+        "file": "female-dagger-s.png",
+        "trimmed_file": "female-dagger-s-trimmed.png",
+        "bbox_in_cell": [
+          120,
+          47,
+          330,
+          497
+        ],
+        "trimmed_size": [
+          210,
+          450
+        ]
+      },
+      {
+        "direction": "sse",
+        "file": "female-dagger-sse.png",
+        "trimmed_file": "female-dagger-sse-trimmed.png",
+        "bbox_in_cell": [
+          165,
+          47,
+          338,
+          497
+        ],
+        "trimmed_size": [
+          173,
+          450
+        ]
+      },
+      {
+        "direction": "se",
+        "file": "female-dagger-se.png",
+        "trimmed_file": "female-dagger-se-trimmed.png",
+        "bbox_in_cell": [
+          165,
+          47,
+          341,
+          497
+        ],
+        "trimmed_size": [
+          176,
+          450
+        ]
+      },
+      {
+        "direction": "ese",
+        "file": "female-dagger-ese.png",
+        "trimmed_file": "female-dagger-ese-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          47,
+          339,
+          492
+        ],
+        "trimmed_size": [
+          171,
+          445
+        ]
+      },
+      {
+        "direction": "e",
+        "file": "female-dagger-e.png",
+        "trimmed_file": "female-dagger-e-trimmed.png",
+        "bbox_in_cell": [
+          151,
+          48,
+          358,
+          484
+        ],
+        "trimmed_size": [
+          207,
+          436
+        ]
+      },
+      {
+        "direction": "ene",
+        "file": "female-dagger-ene.png",
+        "trimmed_file": "female-dagger-ene-trimmed.png",
+        "bbox_in_cell": [
+          166,
+          48,
+          404,
+          490
+        ],
+        "trimmed_size": [
+          238,
+          442
+        ]
+      },
+      {
+        "direction": "ne",
+        "file": "female-dagger-ne.png",
+        "trimmed_file": "female-dagger-ne-trimmed.png",
+        "bbox_in_cell": [
+          180,
+          48,
+          404,
+          492
+        ],
+        "trimmed_size": [
+          224,
+          444
+        ]
+      },
+      {
+        "direction": "nne",
+        "file": "female-dagger-nne.png",
+        "trimmed_file": "female-dagger-nne-trimmed.png",
+        "bbox_in_cell": [
+          179,
+          47,
+          387,
+          491
+        ],
+        "trimmed_size": [
+          208,
+          444
+        ]
+      },
+      {
+        "direction": "n",
+        "file": "female-dagger-n.png",
+        "trimmed_file": "female-dagger-n-trimmed.png",
+        "bbox_in_cell": [
+          180,
+          46,
+          382,
+          486
+        ],
+        "trimmed_size": [
+          202,
+          440
+        ]
+      },
+      {
+        "direction": "nnw",
+        "file": "female-dagger-nnw.png",
+        "trimmed_file": "female-dagger-nnw-trimmed.png",
+        "bbox_in_cell": [
+          174,
+          47,
+          343,
+          490
+        ],
+        "trimmed_size": [
+          169,
+          443
+        ]
+      },
+      {
+        "direction": "nw",
+        "file": "female-dagger-nw.png",
+        "trimmed_file": "female-dagger-nw-trimmed.png",
+        "bbox_in_cell": [
+          171,
+          47,
+          346,
+          491
+        ],
+        "trimmed_size": [
+          175,
+          444
+        ]
+      },
+      {
+        "direction": "wnw",
+        "file": "female-dagger-wnw.png",
+        "trimmed_file": "female-dagger-wnw-trimmed.png",
+        "bbox_in_cell": [
+          166,
+          47,
+          350,
+          490
+        ],
+        "trimmed_size": [
+          184,
+          443
+        ]
+      },
+      {
+        "direction": "w",
+        "file": "female-dagger-w.png",
+        "trimmed_file": "female-dagger-w-trimmed.png",
+        "bbox_in_cell": [
+          122,
+          48,
+          359,
+          486
+        ],
+        "trimmed_size": [
+          237,
+          438
+        ]
+      },
+      {
+        "direction": "wsw",
+        "file": "female-dagger-wsw.png",
+        "trimmed_file": "female-dagger-wsw-trimmed.png",
+        "bbox_in_cell": [
+          110,
+          47,
+          337,
+          491
+        ],
+        "trimmed_size": [
+          227,
+          444
+        ]
+      },
+      {
+        "direction": "sw",
+        "file": "female-dagger-sw.png",
+        "trimmed_file": "female-dagger-sw-trimmed.png",
+        "bbox_in_cell": [
+          106,
+          47,
+          338,
+          494
+        ],
+        "trimmed_size": [
+          232,
+          447
+        ]
+      },
+      {
+        "direction": "ssw",
+        "file": "female-dagger-ssw.png",
+        "trimmed_file": "female-dagger-ssw-trimmed.png",
+        "bbox_in_cell": [
+          124,
+          46,
+          331,
+          497
+        ],
+        "trimmed_size": [
+          207,
+          451
+        ]
+      }
+    ],
+    "male": [
+      {
+        "direction": "s",
+        "file": "male-dagger-s.png",
+        "trimmed_file": "male-dagger-s-trimmed.png",
+        "bbox_in_cell": [
+          119,
+          46,
+          332,
+          498
+        ],
+        "trimmed_size": [
+          213,
+          452
+        ]
+      },
+      {
+        "direction": "sse",
+        "file": "male-dagger-sse.png",
+        "trimmed_file": "male-dagger-sse-trimmed.png",
+        "bbox_in_cell": [
+          164,
+          46,
+          341,
+          498
+        ],
+        "trimmed_size": [
+          177,
+          452
+        ]
+      },
+      {
+        "direction": "se",
+        "file": "male-dagger-se.png",
+        "trimmed_file": "male-dagger-se-trimmed.png",
+        "bbox_in_cell": [
+          163,
+          46,
+          343,
+          498
+        ],
+        "trimmed_size": [
+          180,
+          452
+        ]
+      },
+      {
+        "direction": "ese",
+        "file": "male-dagger-ese.png",
+        "trimmed_file": "male-dagger-ese-trimmed.png",
+        "bbox_in_cell": [
+          166,
+          46,
+          341,
+          492
+        ],
+        "trimmed_size": [
+          175,
+          446
+        ]
+      },
+      {
+        "direction": "e",
+        "file": "male-dagger-e.png",
+        "trimmed_file": "male-dagger-e-trimmed.png",
+        "bbox_in_cell": [
+          150,
+          48,
+          361,
+          485
+        ],
+        "trimmed_size": [
+          211,
+          437
+        ]
+      },
+      {
+        "direction": "ene",
+        "file": "male-dagger-ene.png",
+        "trimmed_file": "male-dagger-ene-trimmed.png",
+        "bbox_in_cell": [
+          165,
+          48,
+          405,
+          491
+        ],
+        "trimmed_size": [
+          240,
+          443
+        ]
+      },
+      {
+        "direction": "ne",
+        "file": "male-dagger-ne.png",
+        "trimmed_file": "male-dagger-ne-trimmed.png",
+        "bbox_in_cell": [
+          177,
+          48,
+          406,
+          492
+        ],
+        "trimmed_size": [
+          229,
+          444
+        ]
+      },
+      {
+        "direction": "nne",
+        "file": "male-dagger-nne.png",
+        "trimmed_file": "male-dagger-nne-trimmed.png",
+        "bbox_in_cell": [
+          177,
+          47,
+          388,
+          492
+        ],
+        "trimmed_size": [
+          211,
+          445
+        ]
+      },
+      {
+        "direction": "n",
+        "file": "male-dagger-n.png",
+        "trimmed_file": "male-dagger-n-trimmed.png",
+        "bbox_in_cell": [
+          178,
+          47,
+          383,
+          487
+        ],
+        "trimmed_size": [
+          205,
+          440
+        ]
+      },
+      {
+        "direction": "nnw",
+        "file": "male-dagger-nnw.png",
+        "trimmed_file": "male-dagger-nnw-trimmed.png",
+        "bbox_in_cell": [
+          170,
+          47,
+          344,
+          491
+        ],
+        "trimmed_size": [
+          174,
+          444
+        ]
+      },
+      {
+        "direction": "nw",
+        "file": "male-dagger-nw.png",
+        "trimmed_file": "male-dagger-nw-trimmed.png",
+        "bbox_in_cell": [
+          168,
+          48,
+          347,
+          491
+        ],
+        "trimmed_size": [
+          179,
+          443
+        ]
+      },
+      {
+        "direction": "wnw",
+        "file": "male-dagger-wnw.png",
+        "trimmed_file": "male-dagger-wnw-trimmed.png",
+        "bbox_in_cell": [
+          165,
+          48,
+          351,
+          490
+        ],
+        "trimmed_size": [
+          186,
+          442
+        ]
+      },
+      {
+        "direction": "w",
+        "file": "male-dagger-w.png",
+        "trimmed_file": "male-dagger-w-trimmed.png",
+        "bbox_in_cell": [
+          120,
+          47,
+          360,
+          487
+        ],
+        "trimmed_size": [
+          240,
+          440
+        ]
+      },
+      {
+        "direction": "wsw",
+        "file": "male-dagger-wsw.png",
+        "trimmed_file": "male-dagger-wsw-trimmed.png",
+        "bbox_in_cell": [
+          109,
+          46,
+          340,
+          492
+        ],
+        "trimmed_size": [
+          231,
+          446
+        ]
+      },
+      {
+        "direction": "sw",
+        "file": "male-dagger-sw.png",
+        "trimmed_file": "male-dagger-sw-trimmed.png",
+        "bbox_in_cell": [
+          105,
+          45,
+          340,
+          496
+        ],
+        "trimmed_size": [
+          235,
+          451
+        ]
+      },
+      {
+        "direction": "ssw",
+        "file": "male-dagger-ssw.png",
+        "trimmed_file": "male-dagger-ssw-trimmed.png",
+        "bbox_in_cell": [
+          122,
+          44,
+          332,
+          497
+        ],
+        "trimmed_size": [
+          210,
+          453
+        ]
+      }
+    ]
+  }
+}
