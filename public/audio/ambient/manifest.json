@@ -1,0 +1,33 @@
+{
+ "count": 4,
+ "files": [
+  {
+   "name": "ambient-act2-swamp",
+   "file": "ambient-act2-swamp.mp3",
+   "bytes": 1153611,
+   "sha256": "f69be16a56f5b0f5a6aaec66afd04ca1334bdeaadd157c53c1f3cac2376315b6",
+   "b64": "b64/ambient-act2-swamp.mp3.b64"
+  },
+  {
+   "name": "ambient-act4-lava",
+   "file": "ambient-act4-lava.mp3",
+   "bytes": 1153611,
+   "sha256": "a4cdfb092041a2596ccb7674f5ac6d4817a321267bda39bfbc9ab562b68f3b21",
+   "b64": "b64/ambient-act4-lava.mp3.b64"
+  },
+  {
+   "name": "ambient-ravenwatch-wind",
+   "file": "ambient-ravenwatch-wind.mp3",
+   "bytes": 1153611,
+   "sha256": "babf88b353b5a74a0a0177c36ded949bfef7eee85fa28ecde6ec1fe50a3944cb",
+   "b64": "b64/ambient-ravenwatch-wind.mp3.b64"
+  },
+  {
+   "name": "ambient-town-market",
+   "file": "ambient-town-market.mp3",
+   "bytes": 1153611,
+   "sha256": "98ce87484682d0aca8b2b662c0b644b9685c701041776f178e153063d0195b67",
+   "b64": "b64/ambient-town-market.mp3.b64"
+  }
+ ]
+}
