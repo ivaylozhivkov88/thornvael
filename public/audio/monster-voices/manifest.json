@@ -1,0 +1,85 @@
+{
+  "count": 16,
+  "voices": [
+    {
+      "file": "voice_briar-hound.mp3",
+      "bytes": 40168,
+      "sha256": "d16261da9c55464ffdf1d9546896e7e240c1ed50e9e4ab07e5c98afdd2941c59"
+    },
+    {
+      "file": "voice_cinderling.mp3",
+      "bytes": 32644,
+      "sha256": "1f533505ed17265cd29bfa4888d224c27b767a680e68a2e2b0ae05d6a2264512"
+    },
+    {
+      "file": "voice_claw-viper.mp3",
+      "bytes": 37660,
+      "sha256": "f4d579747e9caeccc986cc90244933cd51ab9960b8f29e84a00ee878f953cd59"
+    },
+    {
+      "file": "voice_fallen-shaman.mp3",
+      "bytes": 47064,
+      "sha256": "4bdf425fed993feaf97b862e1817fce9ee94074436541f504fbdb9776e9e6723"
+    },
+    {
+      "file": "voice_gloom-stag.mp3",
+      "bytes": 47064,
+      "sha256": "832838a57d3e64903ac8617169109bac138f5f984c4d54ee7a4888054a2d5919"
+    },
+    {
+      "file": "voice_gnoll.mp3",
+      "bytes": 44556,
+      "sha256": "6e6d2c5170056e14c81f9f5f6fa162734ac64bfbcb3fa069eff544d67c78613a"
+    },
+    {
+      "file": "voice_hollow-knight.mp3",
+      "bytes": 47064,
+      "sha256": "744a56272e708c5252f1610c96a2be897e42a5d01dc9cfa7ae448a0425ae5907"
+    },
+    {
+      "file": "voice_imp.mp3",
+      "bytes": 35152,
+      "sha256": "e8fde3dbc729d80e8041be356786cae014482b82ac76cb20c672ad9503221232"
+    },
+    {
+      "file": "voice_mire-wisp.mp3",
+      "bytes": 44556,
+      "sha256": "38bbb6ee4f5de2b2a9f95328078d8180c8a915f6af464a24f629d16904ba2eca"
+    },
+    {
+      "file": "voice_pale-burrower.mp3",
+      "bytes": 42675,
+      "sha256": "47498e22bc9addb0d6434c5c60d9fd028b5c2b33e52bdcd2d11171a2fd25516e"
+    },
+    {
+      "file": "voice_quill-fiend.mp3",
+      "bytes": 30137,
+      "sha256": "3854b563775f471dd5240a46d569d6729d47d4fa4ebd6cb7878df50b15f91f34"
+    },
+    {
+      "file": "voice_rootbound.mp3",
+      "bytes": 47064,
+      "sha256": "968344a9ab047f5bf602bdac0abf67e3426758ae764753a0a4d5836caa539306"
+    },
+    {
+      "file": "voice_skeleton.mp3",
+      "bytes": 40168,
+      "sha256": "f9059bbf5039d30315b0fc369387d4d5dbd5171a697ef82c0cc288255f15b675"
+    },
+    {
+      "file": "voice_spore-matron.mp3",
+      "bytes": 49572,
+      "sha256": "1bc9da41549564c82ce0f27bbc32c69e7aa1be6adc1ef4ae9741208924c3d570"
+    },
+    {
+      "file": "voice_thorn-boar.mp3",
+      "bytes": 37660,
+      "sha256": "e8a664e41ddd7e5bd9742cb97a0a4de984d6f4a28d2bd86d5a04e6df1e26f4ae"
+    },
+    {
+      "file": "voice_zombie.mp3",
+      "bytes": 47064,
+      "sha256": "6d4acb95ec6098fc5edd0b510e01a4301510501008394f0a54d1035463139446"
+    }
+  ]
+}
