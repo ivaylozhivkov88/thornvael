@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 513544094,
+ "total": 523140634,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -20832,6 +20832,70 @@
    "size": 4907
   },
   {
+   "path": "sprites/hero16/female-lava-armor-e.png",
+   "size": 59551
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-ene.png",
+   "size": 67867
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-ese.png",
+   "size": 85192
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-n.png",
+   "size": 88013
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-ne.png",
+   "size": 82933
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-nne.png",
+   "size": 85641
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-nnw.png",
+   "size": 88650
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-nw.png",
+   "size": 81410
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-s.png",
+   "size": 94652
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-se.png",
+   "size": 84874
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-sse.png",
+   "size": 94005
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-ssw.png",
+   "size": 95021
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-sw.png",
+   "size": 82856
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-w.png",
+   "size": 63617
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-wnw.png",
+   "size": 83969
+  },
+  {
+   "path": "sprites/hero16/female-lava-armor-wsw.png",
+   "size": 84047
+  },
+  {
    "path": "sprites/hero16/female-robe-e.png",
    "size": 70989
   },
@@ -20896,6 +20960,70 @@
    "size": 81322
   },
   {
+   "path": "sprites/hero16/female-roman-armor-e.png",
+   "size": 63705
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-ene.png",
+   "size": 74983
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-ese.png",
+   "size": 91508
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-n.png",
+   "size": 92722
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-ne.png",
+   "size": 86170
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-nne.png",
+   "size": 91646
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-nnw.png",
+   "size": 94100
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-nw.png",
+   "size": 87975
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-s.png",
+   "size": 101757
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-se.png",
+   "size": 92605
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-sse.png",
+   "size": 100816
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-ssw.png",
+   "size": 100738
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-sw.png",
+   "size": 90911
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-w.png",
+   "size": 69011
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-wnw.png",
+   "size": 89242
+  },
+  {
+   "path": "sprites/hero16/female-roman-armor-wsw.png",
+   "size": 90486
+  },
+  {
    "path": "sprites/hero16/female-shield-e.png",
    "size": 55423
   },
@@ -20958,6 +21086,70 @@
   {
    "path": "sprites/hero16/female-shield-wsw.png",
    "size": 62806
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-e.png",
+   "size": 110856
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-ene.png",
+   "size": 121252
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-ese.png",
+   "size": 126171
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-n.png",
+   "size": 125832
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-ne.png",
+   "size": 122059
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-nne.png",
+   "size": 126424
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-nnw.png",
+   "size": 124997
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-nw.png",
+   "size": 123427
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-s.png",
+   "size": 137756
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-se.png",
+   "size": 133913
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-sse.png",
+   "size": 137964
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-ssw.png",
+   "size": 138497
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-sw.png",
+   "size": 138907
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-w.png",
+   "size": 111312
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-wnw.png",
+   "size": 122060
+  },
+  {
+   "path": "sprites/hero16/female-veil-robe-wsw.png",
+   "size": 137137
   },
   {
    "path": "sprites/hero16/male-armor-e.png",
@@ -21152,6 +21344,70 @@
    "size": 4954
   },
   {
+   "path": "sprites/hero16/male-lava-armor-e.png",
+   "size": 58818
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-ene.png",
+   "size": 70054
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-ese.png",
+   "size": 85883
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-n.png",
+   "size": 89081
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-ne.png",
+   "size": 83150
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-nne.png",
+   "size": 88414
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-nnw.png",
+   "size": 89749
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-nw.png",
+   "size": 83319
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-s.png",
+   "size": 95784
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-se.png",
+   "size": 85516
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-sse.png",
+   "size": 95420
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-ssw.png",
+   "size": 95481
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-sw.png",
+   "size": 82757
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-w.png",
+   "size": 63133
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-wnw.png",
+   "size": 84475
+  },
+  {
+   "path": "sprites/hero16/male-lava-armor-wsw.png",
+   "size": 84220
+  },
+  {
    "path": "sprites/hero16/male-robe-e.png",
    "size": 70209
   },
@@ -21214,6 +21470,70 @@
   {
    "path": "sprites/hero16/male-robe-wsw.png",
    "size": 77601
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-e.png",
+   "size": 62255
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-ene.png",
+   "size": 73611
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-ese.png",
+   "size": 91965
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-n.png",
+   "size": 92323
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-ne.png",
+   "size": 86176
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-nne.png",
+   "size": 91504
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-nnw.png",
+   "size": 93526
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-nw.png",
+   "size": 87141
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-s.png",
+   "size": 101993
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-se.png",
+   "size": 91663
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-sse.png",
+   "size": 101051
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-ssw.png",
+   "size": 100681
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-sw.png",
+   "size": 89792
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-w.png",
+   "size": 69607
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-wnw.png",
+   "size": 88698
+  },
+  {
+   "path": "sprites/hero16/male-roman-armor-wsw.png",
+   "size": 90203
   },
   {
    "path": "sprites/hero16/male-shield-e.png",
@@ -21280,8 +21600,72 @@
    "size": 57785
   },
   {
+   "path": "sprites/hero16/male-veil-robe-e.png",
+   "size": 111364
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-ene.png",
+   "size": 123167
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-ese.png",
+   "size": 126673
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-n.png",
+   "size": 127756
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-ne.png",
+   "size": 123676
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-nne.png",
+   "size": 129327
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-nnw.png",
+   "size": 127717
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-nw.png",
+   "size": 125125
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-s.png",
+   "size": 139640
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-se.png",
+   "size": 129399
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-sse.png",
+   "size": 138550
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-ssw.png",
+   "size": 139058
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-sw.png",
+   "size": 139126
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-w.png",
+   "size": 109000
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-wnw.png",
+   "size": 123435
+  },
+  {
+   "path": "sprites/hero16/male-veil-robe-wsw.png",
+   "size": 137739
+  },
+  {
    "path": "sprites/hero16/pieces.json",
-   "size": 31175
+   "size": 50283
   },
   {
    "path": "sprites/hollow-king-mask.png",

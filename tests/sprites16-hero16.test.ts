@@ -19,6 +19,7 @@ import {
   dir16SectorFromAngle,
   dir16SectorName,
   dir16TrimmedFile,
+  hero16AttackSet,
   hero16WeaponSet,
   normalizeDir16Manifest,
   normalizeDir16PiecesManifest,
@@ -74,6 +75,9 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
       'sword-16': 'array', 'axe-16': 'object', 'bow-16': 'object', 'armor-16': 'object',
       'shield-16': 'object', 'helmet-16': 'sprites', 'boots-16': 'sprites', 'robe-16': 'sprites',
       'mace-16': 'sprites', 'staff-16': 'sprites', 'crossbow-16': 'sprites', 'wand-16': 'sprites',
+      'lava-armor-16': 'sprites', 'roman-armor-16': 'sprites', 'veil-robe-16': 'sprites',
+      'sword-attack-16': 'array', 'axe-attack-16': 'sprites', 'mace-attack-16': 'array', 'dagger-attack-16': 'array',
+      'bow-attack-16': 'array', 'crossbow-attack-16': 'array', 'staff-attack-16': 'array', 'wand-attack-16': 'array',
     };
     for (const [folder, shape] of Object.entries(shapes)) {
       const raw = rawManifest(folder);
@@ -118,7 +122,7 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
     expect(() => normalizeDir16Manifest({}, 'female')).toThrow(/missing female/);
   });
 
-  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 128 full-body frames', () => {
+  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 736 full-body frames', () => {
     let minHeight = Infinity;
     let maxHeight = 0;
     for (const setDef of Object.values(HERO16_SETS)) {
@@ -139,21 +143,21 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
           // Feet land on the shared ground offset for every direction (no vertical jumping).
           expect(d.y + d.height).toBeCloseTo(DIR16_GROUND_OFFSET, 6);
           expect(d.height).toBe((y1 - y0) * DIR16_DISPLAY_SCALE);
-          expect(d.height).toBeGreaterThan(43.5);
-          expect(d.height).toBeLessThan(48);
+          expect(d.height).toBeGreaterThan(40.9);
+          expect(d.height).toBeLessThan(49);
           minHeight = Math.min(minHeight, d.height);
           maxHeight = Math.max(maxHeight, d.height);
         }
       }
     }
-    expect(maxHeight - minHeight).toBeLessThan(4);
+    expect(maxHeight - minHeight).toBeLessThan(7.6);
   });
 
   it('ships a derived overlay piece for every non-weapon set, aligned to the source ground line', () => {
     const raw = rawPieces();
     for (const setDef of Object.values(HERO16_SETS)) {
       if (!setDef.piece) {
-        expect(setDef.slot).toBe('weapon');
+        expect(['weapon', 'weapon-attack']).toContain(setDef.slot);
         continue;
       }
       const source = rawManifest(setDef.folder);
@@ -228,14 +232,68 @@ describe('sprites16: weapon and body-armor classification', () => {
     expect(classifyHeroWeaponKind(null)).toBe('sword');
     expect(hero16WeaponSet(undefined)).toBeNull();
     expect(hero16WeaponSet(null)).toBeNull();
+    // Unidentified drops carry the base name in trueName; match both.
+    expect(hero16WeaponSet({ name: 'Unidentified Prodigy', trueName: 'Ash Shortbow' })).toBe('bow-16');
+    expect(hero16WeaponSet({ name: 'Toll-Tower Prod' })).toBe('crossbow-16');
+    expect(hero16WeaponSet({ name: 'Bracken Wind-Reader' })).toBe('bow-16');
+    // Attack-pose mapping: shipped kinds only, extensible to future `<kind>-attack-16` sets.
+    expect(hero16AttackSet({ name: 'Steel Sword' })).toBe('sword-attack-16');
+    expect(hero16AttackSet({ name: 'Tempered War Axe' })).toBe('axe-attack-16');
+    expect(hero16AttackSet({ name: 'Spiked Cudgel' })).toBe('mace-attack-16');
+    expect(hero16AttackSet({ name: 'Shadow Dirk' })).toBe('dagger-attack-16');
+    expect(hero16AttackSet({ name: 'Flint Stiletto' })).toBe('dagger-attack-16');
+    expect(hero16AttackSet({ name: 'Main-Gauche' })).toBe('dagger-attack-16');
+    expect(hero16AttackSet({ name: 'Thorn Blade' })).toBe('sword-attack-16');
+    expect(hero16AttackSet({ name: 'Ash Shortbow' })).toBe('bow-attack-16');
+    expect(hero16AttackSet({ name: 'Heavy Arbalest' })).toBe('crossbow-attack-16');
+    expect(hero16AttackSet({ name: 'Oak Staff' })).toBe('staff-attack-16');
+    expect(hero16AttackSet({ name: 'Willow Wand' })).toBe('wand-attack-16');
+    expect(hero16AttackSet(null)).toBeNull();
   });
 
-  it('routes mage robes and robe-named body armor to robe-16, steel/leather armour to armor-16', () => {
-    for (const item of [{ name: 'Cloth Robe', cls: 2 }, { name: 'Star Robe', cls: 2 }, { name: 'Mystic Velvet Mantle', cls: 2 }, { name: 'Shroud of the Glacial Hermit', cls: 2 }]) {
+  it('routes robes, rare robes, Roman plates, lava plates and plain armour onto the five body sets', () => {
+    // Plain robes: mage class or robe-like name without high tier/rarity -> robe-16.
+    for (const item of [{ name: 'Cloth Robe', cls: 2, tier: 1 }, { name: 'Mage Robe', cls: 2, tier: 3 }, { name: 'Weaver Robe', cls: 2, tier: 2 }, { name: 'Shroud of the Glacial Hermit', cls: 2 }, { name: 'Woven Vestment', cls: 1 }]) {
       expect(classifyBodyArmorKind(item)).toBe('robe');
     }
-    expect(classifyBodyArmorKind({ name: 'Woven Vestment', cls: 1 })).toBe('robe');
-    for (const item of [{ name: 'Plate Armor', cls: 1 }, { name: 'Chain Mail', cls: 1 }, { name: 'Padded Jerkin', cls: 3 }, { name: 'Dragon Leather Mantle', cls: 3 }, { name: 'Wyrmscale Cuirass', cls: 3 }]) {
+    // Tier >= 4 or rare/set/unique robes -> hooded veil-robe-16.
+    for (const item of [
+      { name: 'Star Robe', cls: 2, tier: 5 },
+      { name: 'Mystic Velvet Mantle', cls: 2, tier: 4 },
+      { name: 'Boreal Frost-Weaver\'s Robe', cls: 2, tier: 4 },
+      { name: 'Pauper-Roll Cassock', cls: 2, rarity: 'unique' },
+      { name: 'Shroud of Unpaid Vows', cls: 2, rarity: 'unique' },
+      { name: 'Woven Vestment', cls: 1, tier: 5 },
+    ]) {
+      expect(classifyBodyArmorKind(item)).toBe('veil-robe');
+    }
+    // Golden cuirass for Roman/vanguard-themed pieces.
+    for (const item of [
+      { name: 'Alder Vanguard\'s Brigandine', cls: 3, tier: 2 },
+      { name: 'Roman Legionary Cuirass', cls: 1, tier: 4 },
+      { name: 'Imperial Eagle Plate', cls: 1, tier: 3 },
+    ]) {
+      expect(classifyBodyArmorKind(item)).toBe('roman-armor');
+    }
+    // Dark cracked lava plate for tier-5 or fire/forge/fissure-named armour.
+    for (const item of [
+      { name: 'Gothic Full Plate', cls: 1, tier: 5 },
+      { name: 'Wyrmscale Cuirass', cls: 3, tier: 5 },
+      { name: 'Crown-Forged Full Plate', cls: 1, tier: 5 },
+      { name: 'Vok\'s Fissure-Plate', cls: 1, tier: 5, rarity: 'unique' },
+      { name: 'Cinder-Wing Mantle', cls: 3, tier: 4, rarity: 'unique' },
+    ]) {
+      expect(classifyBodyArmorKind(item)).toBe('lava-armor');
+    }
+    // Everything else stays on the plain armour-16.
+    for (const item of [
+      { name: 'Plate Armor', cls: 1 },
+      { name: 'Chain Mail', cls: 1, tier: 2 },
+      { name: 'Padded Jerkin', cls: 3, tier: 1 },
+      { name: 'Dragon Leather Mantle', cls: 3, tier: 4 },
+      { name: 'Iron Warden\'s Hauberk', cls: 1, tier: 3 },
+      { name: 'Redmarsh Reaver\'s Hauberk', cls: 1, tier: 4 },
+    ]) {
       expect(classifyBodyArmorKind(item)).toBe('armor');
     }
     expect(classifyBodyArmorKind(null)).toBe('armor');
@@ -243,8 +301,9 @@ describe('sprites16: weapon and body-armor classification', () => {
 
   it('only registers sets whose art (and derived pieces) actually ship', () => {
     expect(Object.keys(HERO16_SETS).sort()).toEqual([
-      'armor-16', 'axe-16', 'boots-16', 'bow-16', 'crossbow-16', 'helmet-16',
-      'mace-16', 'robe-16', 'shield-16', 'staff-16', 'sword-16', 'wand-16',
+      'armor-16', 'axe-16', 'axe-attack-16', 'boots-16', 'bow-16', 'bow-attack-16', 'crossbow-16', 'crossbow-attack-16',
+      'dagger-attack-16', 'helmet-16', 'lava-armor-16', 'mace-16', 'mace-attack-16', 'robe-16', 'roman-armor-16',
+      'shield-16', 'staff-16', 'staff-attack-16', 'sword-16', 'sword-attack-16', 'veil-robe-16', 'wand-16', 'wand-attack-16',
     ]);
     for (const setDef of Object.values(HERO16_SETS)) {
       const folder = resolve(artDir, setDef.folder);
@@ -315,13 +374,34 @@ describe('sprites16: per-slot layer composition', () => {
     expect(layerSig(resolveHeroLayers({ ...gear, shield: null, boots: null, sex: 'female', weapon: { name: 'Steel Sword' } }))).toEqual([
       'weapon:sword-16:female:full', 'armor:armor-16:female:piece', 'helmet:helmet-16:female:piece',
     ]);
-    // Robe replaces armour on the body slot (never both).
-    expect(layerSig(resolveHeroLayers({ ...gear, armor: { name: 'Cloth Robe', cls: 2 }, sex: 'male', weapon: { name: 'Steel Sword' } }))).toEqual([
+    // Robe replaces armour on the body slot (never both); rare robes/plates pick their own body set.
+    expect(layerSig(resolveHeroLayers({ ...gear, armor: { name: 'Cloth Robe', cls: 2, tier: 1 }, sex: 'male', weapon: { name: 'Steel Sword' } }))).toEqual([
       'weapon:sword-16:male:full',
       'robe:robe-16:male:piece',
       'boots:boots-16:male:piece',
       'helmet:helmet-16:male:piece',
       'shield:shield-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, armor: { name: 'Star Robe', cls: 2, tier: 5 }, sex: 'male', weapon: { name: 'Steel Sword' } }))).toEqual([
+      'weapon:sword-16:male:full',
+      'veil-robe:veil-robe-16:male:piece',
+      'boots:boots-16:male:piece',
+      'helmet:helmet-16:male:piece',
+      'shield:shield-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, armor: { name: 'Gothic Full Plate', cls: 1, tier: 5 }, sex: 'female', weapon: { name: 'Steel Sword' } }))).toEqual([
+      'weapon:sword-16:female:full',
+      'lava-armor:lava-armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, armor: { name: "Alder Vanguard's Brigandine", cls: 3, tier: 2 }, sex: 'female', weapon: { name: 'Steel Sword' } }))).toEqual([
+      'weapon:sword-16:female:full',
+      'roman-armor:roman-armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
     ]);
   });
 
@@ -336,8 +416,75 @@ describe('sprites16: per-slot layer composition', () => {
       'helmet:helmet-16:male:full', 'shield:shield-16:male:piece',
     ]);
     expect(layerSig(resolveHeroLayers({ sex: 'male', shield: { name: 'Wooden Buckler' } }))).toEqual(['shield:shield-16:male:full']);
-    expect(layerSig(resolveHeroLayers({ sex: 'female', armor: { name: 'Star Robe', cls: 2 }, helmet: { name: 'Iron Helm' } }))).toEqual([
-      'robe:robe-16:female:full', 'helmet:helmet-16:female:piece',
+    expect(layerSig(resolveHeroLayers({ sex: 'female', armor: { name: 'Star Robe', cls: 2, tier: 5 }, helmet: { name: 'Iron Helm' } }))).toEqual([
+      'veil-robe:veil-robe-16:female:full', 'helmet:helmet-16:female:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'male', armor: { name: 'Gothic Full Plate', cls: 1, tier: 5 }, boots: { name: 'Leather Boots' } }))).toEqual([
+      'lava-armor:lava-armor-16:male:full', 'boots:boots-16:male:piece',
+    ]);
+    expect(layerSig(resolveHeroLayers({ sex: 'female', armor: { name: 'Roman Legionary Cuirass', cls: 1, tier: 4 } }))).toEqual([
+      'roman-armor:roman-armor-16:female:full',
+    ]);
+  });
+
+  it('swaps to the weapon attack-pose set during an attack and restores the full slot stack after', () => {
+    const gear = {
+      armor: { name: 'Plate Armor', cls: 1 },
+      helmet: { name: 'Iron Helm' },
+      shield: { name: 'Wooden Buckler' },
+      boots: { name: 'Leather Boots' },
+    };
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }))).toEqual([
+      'weapon-attack:sword-attack-16:female:full',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Tempered War Axe' }, attack: true }))).toEqual([
+      'weapon-attack:axe-attack-16:female:full',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Spiked Cudgel' }, attack: true }))).toEqual([
+      'weapon-attack:mace-attack-16:female:full',
+    ]);
+    // Daggers carry on sword-16 (right hand) but swing with dagger-attack-16.
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: true }))).toEqual([
+      'weapon-attack:dagger-attack-16:female:full',
+    ]);
+    // Ranged attack poses replace the whole stack too (shield already excluded for two-handed bow/crossbow).
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Ash Shortbow' }, attack: true }))).toEqual([
+      'weapon-attack:bow-attack-16:female:full',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Heavy Arbalest' }, attack: true }))).toEqual([
+      'weapon-attack:crossbow-attack-16:female:full',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: false }))).toEqual([
+      'weapon:sword-16:female:full',
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
+    ]);
+    // Staff and wand cast-poses use their attack sets too.
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Oak Staff' }, attack: true }))).toEqual([
+      'weapon-attack:staff-attack-16:female:full',
+    ]);
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }))).toEqual([
+      'weapon-attack:wand-attack-16:female:full',
+    ]);
+    // If a weapon kind has no attack set shipped (registry without wand-attack-16), the carrying stack stays.
+    const noWandAttack: Record<string, (typeof HERO16_SETS)[string]> = { ...HERO16_SETS };
+    delete noWandAttack['wand-attack-16'];
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }, noWandAttack))).toEqual([
+      'weapon:wand-16:female:full',
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
+    ]);
+    // Once the attack clip ends the full layer stack returns unchanged.
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: false }))).toEqual([
+      'weapon:sword-16:female:full',
+      'armor:armor-16:female:piece',
+      'boots:boots-16:female:piece',
+      'helmet:helmet-16:female:piece',
+      'shield:shield-16:female:piece',
     ]);
   });
 

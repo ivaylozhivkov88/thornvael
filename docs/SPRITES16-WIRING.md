@@ -1,87 +1,107 @@
 # 16-dir hero sprites — slot wiring (2026-12-21)
 
-Свързване на 16-посочните hero сетове от `public/art/sprites/<set>-16/` в живата игра като слоеве по екипировка (слот).
-Всички 12 сета са включени: **sword-16, axe-16, mace-16, bow-16, crossbow-16, staff-16, wand-16, armor-16, robe-16, helmet-16, shield-16, boots-16**.
+Свързване на 16-посочните hero сетове от `public/art/sprites/<set>-16/` в живата игра като слоеве по екипировка (слот), плюс attack-пози при удар.
 
-## Какво е свързано (файлове)
+Включени **23 сета** (всички налични в `origin/main` към 21.12 11:10):
+- Оръжия (носещи, 7): `sword-16, axe-16, mace-16, bow-16, crossbow-16, staff-16, wand-16`
+- Тяло (5 алтернативи на един слот): `armor-16, robe-16, lava-armor-16, roman-armor-16, veil-robe-16`
+- Други слотове (3): `helmet-16, shield-16, boots-16`
+- Attack-пози (8): `sword-attack-16, axe-attack-16, mace-attack-16, dagger-attack-16, bow-attack-16, crossbow-attack-16, staff-attack-16, wand-attack-16`
+
+## Файлове/модули
 
 - `src/sprites/hero16.ts` — чиста логика без Pixi/DOM:
-  - 16 сектора по 22.5°, ред **S → SSE → SE → ESE → E → ENE → NE → NNE → N → NNW → NW → WNW → W → WSW → SW → SSW** (по часовниковата стрелка от юг, както е в README-тата на сетовете).
-  - `dir16SectorForSimDir(dir)` = `(4 - dir) & 15` и `dir16SectorFromAngle(angle)` = `round((π/2 − angle)/(π/8)) mod 16` в екранни координати (**+y надолу**, 0 = изток). Проверено на живо: E гледа надясно, N е гръб, S е лице, W е ляв профил.
-  - Регистър `HERO16_SET_LIST` / `HERO16_SETS` (12 сета) + `classifyHeroWeaponKind`, `classifyBodyArmorKind`, `resolveHeroLayers`.
-  - Нормализация на манифестите (3 формата): `sword-16` (масив `{short, file, bbox_in_cell, trimmed_size}`), `axe-16` (обект по `short` с `bbox_in_cell`), `bow/armor/shield-16` (обект по `short` с `bbox`), `helmet/boots/robe/mace/crossbow/staff/wand-16` (`{sprites: {male|female: {short: {bbox_in_cell, trimmed_size, cell}}}}`). Валидира 16 сектора, bbox в 512, `trimmed_size` = bbox размер.
-- `src/sprites/dir16-atlas.ts` — зарежда манифест + 16-те trimmed PNG-а на пол/сет (пълни сетове от `public/art/sprites/<set>-16/`, парчета от `public/sprites/hero16/`), кешира текстури и дава offset по bbox.
-- `src/sprites/units.ts` — `UnitSprite.setHero16(layers)` / рисуване в `update()`: когато всички слоеве са заредени, 16-посочният стек заменя стария 4-слойен атлас; скрива/показва слоевете, мести сектора по посока, пази hit-flash и outline; `inspect().hero16` дава `{active, layers[{slot,set,sex,piece,loaded,sector}], sector, sectorName, frame, source}` за тестове/дебъг.
-- `src/render.ts` — минимална промяна (Ивайло нареди връзването): `classifyHeroWeapon` делегира на `classifyHeroWeaponKind`; в draw цикъла `resolveHeroLayers({sex, weapon, armor, helmet, shield, boots})` се подава на `s.setHero16(...)`, а старият 96px helmet overlay (`setHelmet`) се изключва само когато `helmet-16` слоят поема каската. `drawHeroGearOverlays`: glint за sword/axe/mace, кристал за staff/wand.
-- `tools/make-hero16-pieces.mjs` — офлайн генератор на производните overlay парчета (виж по-долу).
-- `tests/sprites16-hero16.test.ts` — 14 guard теста (сектори, манифести, pivot, избор на сет по оръжие/пол, композиране по слот, `UnitSprite` интеграция с фалшив loader).
-- Арт: декодирани PNG/GIF/JPG за 12-те сета (432 файла) + премахнати `b64/` (432 файла); `assets.json` редове за всички (арт + 160 производни парчета + 7 скрийншота); `public/chapter1-manifest.json` обновен от индекса.
+  - 16 сектора по 22.5°, ред **S → SSE → SE → ESE → E → ENE → NE → NNE → N → NNW → NW → WNW → W → WSW → SW → SSW** (по часовниковата стрелка от юг); `dir16SectorForSimDir(dir) = (4 - dir) & 15`, `dir16SectorFromAngle(angle) = round((π/2 − angle)/(π/8)) mod 16` (екранни координати, +y надолу, 0 = изток). Живо: E гледа надясно, N е гръб, S е лице, W е ляв профил.
+  - Регистър `HERO16_SET_LIST` / `HERO16_SETS` (23 сета), `classifyHeroWeaponKind`, `classifyHeroAttackKind`, `classifyBodyArmorKind`, `hero16WeaponSet`, `hero16AttackSet`, `resolveHeroLayers`.
+  - Нормализация на 3-те форми манифести: `sword-16` (масив `{short, file, bbox_in_cell, trimmed_size}`), `axe-16` (обект по `short`, `bbox_in_cell`), `bow/armor/shield-16` (обект по `short`, `bbox`), `mace/crossbow/staff/wand/helmet/boots/robe/lava-armor/roman-armor/veil-robe/axe-attack-16` (`{sprites:{male|female:{short:{bbox_in_cell, trimmed_size, cell}}}}`), attack-сетовете `sword/mace/dagger/bow/crossbow/staff/wand-attack-16` (масив `{male, female}` като `sword-16`). Валидира 16 сектора, bbox в 512, `trimmed_size` = bbox размер.
+- `src/sprites/dir16-atlas.ts` — зарежда манифест + 16 trimmed PNG-а на пол/сет (пълни сетове от `public/art/sprites/<set>-16/`, парчета от `public/sprites/hero16/`), кешира текстури, дава offset по bbox.
+- `src/sprites/units.ts` — `UnitSprite.setHero16(layers)` / рисуване в `update()`: когато всички слоеве са заредени, 16-посочният стек заменя стария 4-слойен атлас; крие/показва слоевете, мести сектора по посока, пази hit-flash и outline; `inspect().hero16` = `{active, layers[{slot,set,sex,piece,loaded,sector}], sector, sectorName, frame, source}`.
+- `src/render.ts` — минимална промяна: `classifyHeroWeapon` делегира на `classifyHeroWeaponKind`; draw цикълът вика `resolveHeroLayers({sex, weapon, attack, armor, helmet, shield, boots})` → `s.setHero16(...)`. `attack = pose.clip === 'attack'` (melee) или `pose.clip === 'cast'` за bow/crossbow/staff/wand. Старият 96px helmet overlay се изключва при `helmet-16` слой и при attack-поза; glint за sword/axe/mace, кристал за staff/wand.
+- `tools/make-hero16-pieces.mjs` — офлайн генератор на производните overlay парчета (8 слота × 2 пола × 16 = 256 PNG + `pieces.json`), изходният арт не се пипа.
+- `tests/sprites16-hero16.test.ts` — 15 guard теста.
+- Арт: декодирани 23×36 = 828 файла (736 PNG + 46 gif + 46 jpg); `b64/` транспортът е махнат за всички 23 сета; `assets.json` редове за всички арт файлове (828), 256 производни парчета и 11 скрийншота; `public/chapter1-manifest.json` обновен от индекса.
 
-## Оръжие → сет (по име/тип на предмета)
+## Оръжие → сет (носещ) и attack-поза
 
-| Сет | Предмети (примери) | Правило |
-|---|---|---|
-| `sword-16` | Rusty/Iron/Steel/Knight Sword, Thorn Blade, Claymore/Bastard/Executioner/Zweihander, Colossus Voulge, Main-Gauche/Dagger типове | всичко останало (вкл. polearms без axe думи) |
-| `axe-16` | Woodcutter Handaxe, Bearded Battleaxe, Tempered War Axe, Crescent Broadaxe, Berserker Decapitator, Cleaver of the Bog Troll, Hand Axe, Berserker Axe | име с `axe/hatchet/cleaver/halberd/decapitator` |
-| `mace-16` | Spiked Cudgel, Flanged Mace, Heavy Morningstar, Steel Warhammer, Obsidian Greatmaul, Spiked Flail, Heavy Mace | име с `mace/hammer/cudgel/maul/morningstar/flail` |
-| `bow-16` | Ash Shortbow, Recurve Bow, Composite War Bow, Windpiercer Greatbow, Short/Hydra Bow | име с `bow/arrow/windpiercer` (без crossbow) |
-| `crossbow-16` | Heavy Arbalest, Latchet Crossbow, Gastraphetes, Repeater | име с `crossbow/arbalest/latchet/gastraphetes/repeater` |
-| `staff-16` | Oak/Ash/Rune/Star/Thorn Staff, Oak Short Staff, Archon Staff + всеки друг mage-bound предмет (`cls === 2`, не dagger) | име с `staff` или fallback за магьоснически оръжия |
-| `wand-16` | Willow/Yew/Amber Focus/Crystal Siphon/Astral Archon Wand, Bone Wand | име с `wand/siphon/focus` |
+| Вид | Носещ сет | Attack-поза | Правило/примери |
+|---|---|---|---|
+| sword | `sword-16` | `sword-attack-16` | име по подразбиране; двуоръчни/дълги мечове, Thorn Blade, Colossus Voulge; камите носят на `sword-16` |
+| dagger | `sword-16` (дясна ръка) | `dagger-attack-16` | име с `dagger/dirk/stiletto/main-gauche/misericord/shiv/knife/kris` (Shadow Dirk, Flint Stiletto, Main-Gauche) |
+| axe | `axe-16` | `axe-attack-16` | име с `axe/hatchet/cleaver/halberd/decapitator` |
+| mace | `mace-16` | `mace-attack-16` | име с `mace/hammer/cudgel/maul/morningstar/flail` (Spiked Cudgel, Flanged Mace, Steel Warhammer) |
+| bow | `bow-16` | `bow-attack-16` | име с `bow/arrow/windpiercer` + уникатни лъкове (wind-reader, poacher's yew, recurve, composite, zephyr-bough) |
+| crossbow | `crossbow-16` | `crossbow-attack-16` | име с `crossbow/arbalest/latchet/gastraphetes/repeater` или думата `prod` |
+| staff | `staff-16` | `staff-attack-16` | име с `staff` или всеки друг mage-bound предмет (`cls === 2`, не dagger) |
+| wand | `wand-16` | `wand-attack-16` | име с `wand/siphon/focus` |
 
-Тяло (`Slot.Armor`): `robe-16` при `cls === 2` (магьоснически роби/мантии: Cloth/Mage/Star/Weaver Robe, Mystic Velvet Mantle, Mantle of the Storm-Caller, Shroud of the Glacial Hermit) или име с `robe/vestment/raiment/shroud/gown/dress`; иначе `armor-16` (Padded Jerkin, Chain Mail, Plate Armor, Wyrmscale Cuirass, Dragon Leather Mantle…). **Робата замества бронята** — двете са алтернативи на един слот „тяло“ и никога не се рисуват заедно.
-Каска → `helmet-16`; щит/offhand → `shield-16`; ботуши → `boots-16`.
+- Мачва се и `name`, и `trueName` (неидентифицирани дропове), както `isTwoHandedRanged` в `items.ts`.
+- **Attack мапинг:** `hero16AttackSet` връща `slot === 'weapon-attack' && kind === attackKind`; добавям нов attack сет = 1 запис в `HERO16_SET_LIST` (+ decode/`assets.json`/`b64`), без промени в кода. Липсващ attack сет за вида → при attack clip остава нормалният носещ стек. Камите са специално: `classifyHeroAttackKind` дава `'dagger'` за attack, а носещият сет пада към `sword-16`.
+- **Attack-поза (първа версия):** при `pose.clip === 'attack'` (melee: sword/axe/mace/dagger) или `pose.clip === 'cast'` (ranged: bow/crossbow; бъдещи staff/wand) слоят е **само един пълен attack сет** (`slot: 'weapon-attack'`, `piece: false`), за да не се влачат носещите overlay парчета в различна поза (attack артът е само тяло+оръжие, без броня/каска/щит/ботуши в отделен attack-арт). След края на attack клипа стекът се връща автоматично към носещия сет + всички слотове. За лък/арбалет attack-позата е дву-ръчна → щит не се показва (и без това `isTwoHandedRanged` го забранява). Честно: докато трае ударът, броня/роба/каска/щит/ботуши не се рисуват върху attack кадъра; това е заложено за бъдеща версия с attack-специфични overlay парчета.
+
+## Тяло (Slot.Armor) → 5 алтернативи
+
+| Сет | Кога |
+|---|---|
+| `lava-armor-16` | не-роба с tier >= 5 (Gothic Full Plate, Wyrmscale Cuirass, Crown-Forged Full Plate) или име с `lava/magma/volcan/ember/cinder/pyre/flame/fire/molten/forge/fissure/ashen` (Vok's Fissure-Plate, Cinder-Wing Mantle) |
+| `roman-armor-16` | не-роба с име `roman/legion/centurion/praetor/imperial/aurelian/eagle/laurel/gladiator/vanguard` (напр. Alder Vanguard's Brigandine — set бронята на Alder Vanguard) |
+| `veil-robe-16` | роба (`cls === 2` или име `robe/vestment/raiment/shroud/gown/dress/cassock/habit/winding sheet/veil`) с tier >= 4 или рядкост `rare/set/unique` (Star Robe, Mystic Velvet Mantle, Boreal Frost-Weaver's Robe, уникатни касock/shroud) |
+| `robe-16` | останалите роби (Cloth/Mage/Weaver Robe, Woven Vestment) |
+| `armor-16` | всичко останало (Plate Armor, Chain Mail, Padded Jerkin, Iron Warden/Redmarsh Hauberk, Dragon Leather Mantle, Studded Leather, Brigandine) |
+
+Броня и роба са алтернативи на един слот — никога не се рисуват заедно. `roman-armor` е с приоритет пред `lava-armor` при съвпадение; `veil-robe` е само за роби. Класификацията ползва `name`, `cls`, `tier`, `rarity` от `ItemDef`.
 
 ## 16 сектора и pivot
 
 - Кадърът е оригиналната 512×512 клетка; trimmed PNG-ът се рисува на `(bbox.x0 − pivotX, bbox.y0 − groundY)`.
-- **Pivot X = 256** (център на клетката): фигурите са генерирани центрирани — alpha centroid на краката е 239–272, на тялото 250–262 при всички 64 кадъра; bbox центърът мърда до ±50px заради оръжието/щита и би карал тялото да подскача при завъртане.
-- **Pivot Y = ground line = bbox y1 на кадъра** (стъпалата са на земята; при overlay парчетата `groundY` е y1 на изходния кадър от пълния сет, така че парчето пасва на общата земна линия).
-- Мащаб в 64px hero-клетката: `DIR16_DISPLAY_SCALE = 0.1` (фигура ~460px → ~46px, колкото стария 96px hero), земно отместване `DIR16_GROUND_OFFSET = 3.6` (старите стъпала седят на 5.4/96 клетка под anchor 0.85). Секторът идва от `smoothDir` (0..15) в draw цикъла — последната ненулева посока / последна посока при покой.
+- **Pivot X = 256** (център на клетката; alpha centroid на краката 239–272, на тялото 250–262 при всички кадри; bbox центърът мърда с оръжието/щита).
+- **Pivot Y = ground line = bbox y1** на кадъра (при overlay парчетата `groundY` е y1 на изходния кадър от пълния сет).
+- Мащаб в 64px hero-клетката: `DIR16_DISPLAY_SCALE = 0.1`; земно отместване `DIR16_GROUND_OFFSET = 3.6`. Височини: 41.0–48.3 cell px (≈85px герой на екран с container 1.85).
 
-## Комбиниране по слот (едновременно: оръжие + броня/роба + каска + щит + ботуши)
+## Композиране по слот (носена поза)
 
-Всеки сет е пълнотелесна фигура в една и съща поза/клетка. Затова героят се композира като **един пълен базов сет + производни overlay парчета за останалите екипирани слотове**:
+Всеки сет е пълнотелесна фигура в една поза/клетка. Героят = **един пълен базов сет** (`piece: false`) + производни overlay парчета (`piece: true`) за останалите екипирани слотове:
 
-- **База (пълно тяло, `piece: false`)** по приоритет: оръжие → тяло (броня/роба) → ботуши → каска → щит.
-- **Overlay парчета (`piece: true`)**, рисувани след базата в ред: тяло (броня/роба), ботуши, каска, **щит последен** (в W/WSW/SW секторите щитът е пред тялото).
-- Парчетата се генерират от `tools/make-hero16-pieces.mjs` в `public/sprites/hero16/<sex>-<slot>-<sector>.png` + `pieces.json` (bbox в клетката, `groundY`, `trimmed_size`); изходният арт в `public/art/sprites/` не се пипа:
-  - `armor` — кираса + колан + тасети (кожа/ръце/глава/краката се махат по цвят);
-  - `robe` — дългата роба (ръкави + пола; ръце/глава/стъпала остават от базата);
-  - `helmet` — каска + глава над шията (редове 0..70 на trimmed кадъра);
-  - `shield` — kite щитът (дърво + стоманен ръб), без тялото зад/около него;
-  - `boots` — кожените ботуши по долните крака.
-- **Смяна на оръжие** (меч↔брадва↔боздуган↔лък↔арбалет↔жезъл↔пръчка) сменя само оръжейния слой; броня/роба, каска, щит и ботуши остават в стека и в данните (`eq`).
-- **Лък/арбалет + щит:** двете са в лявата ръка, а играта вече забранява комбинацията (`isTwoHandedRanged` сваля offhand-а). Ако все пак има остарял запис с двете, визуално печели лъкът/арбалетът и щитът не се рисува.
-- **Жезъл/пръчка/боздуган + щит:** легални са (едноръчни) и се рисуват заедно (щитът е overlay върху жезъла/пръчката/боздугана).
-- **Непокрито оръжие** (вид без сет): `resolveHeroLayers` връща `[]` → остава старият атлас (4-слойно тяло + стар helmet overlay), за да не изчезне предметът в ръката. Днес всички 7 вида оръжия имат сет.
-- **Портрет/папирдол:** `src/doll.ts`/`paperdoll` и SVG портретът не са пипани — те продължават да показват всички слотове едновременно (проверено: след смяна меч→брадва слоеве 0,1,2,3,4 остават, `data-item` само на слой 0 се сменя).
-- Старият 96px `HelmetSprite` overlay се изключва, когато `helmet-16` слоят е активен (иначе щеше да рисува втора каска); в legacy режим (непокрито оръжие) продължава да работи както преди.
+- **База** по приоритет: оръжие → тяло (която и да е от 5-те) → ботуши → каска → щит.
+- **Overlay ред:** тяло (броня/роба), ботуши, каска, **щит последен** (в W/WSW/SW секторите щитът е пред тялото).
+- Парчетата в `public/sprites/hero16/<sex>-<slot>-<sector>.png` + `pieces.json` (bbox в клетката, `groundY`, `trimmed_size`):
+  - `armor` — кираса + колан + тасети; `robe` — дълга роба (ръкави+пола);
+  - `helmet` — каска + глава над шията (редове 0..70);
+  - `shield` — kite щит (дърво+стоманен ръб), без тялото зад него;
+  - `boots` — ботуши по долните крака;
+  - `lava-armor`, `roman-armor`, `veil-robe` — диференциална маска спрямо `helmet-16` кадъра на същия пол/сектор (дрехата/бронята, различна от базовото тяло; при `veil-robe` качулката е включена, лицето остава видимо).
+- **Смяна на оръжие** сменя само оръжейния слой; броня/роба, каска, щит и ботуши остават в стека и в `eq`.
+- **Лък/арбалет + щит:** играта вече забранява комбинацията (`isTwoHandedRanged`); при остарял запис визуално печели лъкът/арбалетът, щитът не се рисува. Жезъл/пръчка/боздуган + щит са легални и се рисуват заедно.
+- **Непокрито оръжие:** `resolveHeroLayers` връща `[]` → остава старият атлас. Днес всички 7 носещи вида имат сет.
+- **Портрет/папирдол:** `src/doll.ts`/paperdoll и SVG портретът не са пипани — показват всички слотове едновременно; след смяна меч→брадва слоеве 0–4 остават, сменя се само слот 0.
 
-## Жив build + скрийншоти (Playwright, viewport 1280×720, 0 console/page errors)
+## Жив build + скрийншоти (Playwright, 1280×720, 0 console/page errors)
 
-Dev сървър на порт 5250 (`/thornvael/?hero=warrior,m,medium` / `warrior,f,medium` / `mage,f,medium`), реални кадри:
+Dev сървър на порт 5250 (`/thornvael/?hero=warrior,m,medium` / `warrior,f,medium` / `mage,f,medium`):
 
 - `docs/screenshots/sprites16-sword-m.png` — мъж: меч + броня + каска + щит + ботуши, S.
 - `docs/screenshots/sprites16-axe-f.png` — жена: брадва + броня + каска + щит + ботуши, S.
 - `docs/screenshots/sprites16-bow-f.png` — жена: лък + броня + каска + ботуши (без щит), E.
 - `docs/screenshots/sprites16-robe-f.png` — жена: брадва + роба + каска + щит + ботуши, S.
 - `docs/screenshots/sprites16-staff-f.png` — магьосница: жезъл + роба + каска + щит + ботуши, S.
-- `docs/screenshots/sprites16-switch.png` — папирдол след смяна меч→брадва: броня, каска, щит и ботуши остават екипирани заедно с брадвата.
-- `docs/screenshots/sprites16-directions.png` — контакт лист от живи близки кадри (dpr 2): S/E/N/W за 4 комбинации (мъж меч+всичко, жена брадва+всичко, жена лък+броня/каска/ботуши, мъж брадва+роба+всичко).
+- `docs/screenshots/sprites16-lava-armor.png` — мъж: меч + `lava-armor-16` (Gothic Full Plate, tier 5) + каска + щит + ботуши, S.
+- `docs/screenshots/sprites16-roman-armor.png` — мъж: меч + `roman-armor-16` (Alder Vanguard's Brigandine) + каска + щит + ботуши, S.
+- `docs/screenshots/sprites16-veil-robe.png` — магьосница: жезъл + `veil-robe-16` (Star Robe, tier 5, качулка) + щит + ботуши, S.
+- `docs/screenshots/sprites16-switch.png` — папирдол след смяна меч→брадва (слоеве 0–4 остават).
+- `docs/screenshots/sprites16-directions.png` — контакт лист живи близки кадри (dpr 2): S/E/N/W за 4 комбинации.
+- `docs/screenshots/sprites16-attack-poses.png` — контакт лист замразени живи attack кадри (dpr 2, герой срещу Gnoll): sword, axe, mace, dagger, bow, crossbow, staff и wand attack-16 (един attack-base, слотовете скрити по време на удара).
 
-Проверени на живо и `inspect().hero16`: `sword/axe/mace/bow/crossbow/staff/wand` + всички слотове, `eq` непроменен при смяна на оръжие, `robe` заменя `armor`, `staff/wand/mace + shield` рисуват щита, `bow/crossbow + shield` пропускат щита, 0 грешки.
+На живо проверени: `inspect().hero16` за всички 23 сета; `sword/axe/mace/bow/crossbow/staff/wand` + слотове; `eq` непроменен при смяна на оръжие; `robe`/`veil-robe`/`lava-armor`/`roman-armor` заменят `armor`; attack клипове зареждат `*-attack-16` (всичките 8 вида) и се връщат към носещия стек; 0 console/page errors.
 
 ## Тестове / проверки
 
-- `tests/sprites16-hero16.test.ts`: 14/14 passed (сектори за всички 16 посоки и ъгли, 3-те формата манифести за 12 сета × 2 пола, pivot/ground нормализация за 192 пълни кадъра, overlay парчета за 5-те не-оръжейни слота, класификация на оръжия/роби, композиране по слот и приоритет на базата, bow/crossbow+shield, `UnitSprite` стек и подмяна само на оръжейния изглед).
+- `tests/sprites16-hero16.test.ts`: 15/15 passed (сектори и ъгли, 3-те формата манифести за 23 сета × 2 пола, pivot/ground за 736 пълни кадъра, 256 overlay парчета, класификация на оръжия/attack/тяло, композиране по слот, bow/crossbow+shield, attack смяна и връщане, `UnitSprite` стек и подмяна само на оръжейния изглед).
 - Targeted стари тестове: `sprites`, `hero-gear-visuals`, `phase10-visual-audio-fidelity`, `unit-animation`, `equipment-palette`, `hero-presentation`, `doll`, `q151-*`, `arch-decomposition`, `wire4-check-doll` — 102/102 passed (12 файла).
-- `npx tsc --noEmit` — 0 грешки; `node tools/check-repo.mjs` — passed; `node tools/make-manifest.mjs` — `chapter1-manifest.json` от индекса.
+- `tsc --noEmit` — 0 грешки; `node tools/check-repo.mjs` — passed; `node tools/make-manifest.mjs` — `chapter1-manifest.json` от индекса.
 
-## Известни арт забележки (Ивайло решава за прегенериране; артът не е пипан)
+## Известни арт забележки (Ивайло решава; артът не е пипан)
 
-- Междинни посоки са почти дубликати от генерацията (SSE≈S, NNE≈N гръб, SSW почти фронтално) при всички сетове.
-- `shield-16` **WNW** е излязъл като източно-гледащ профил (описано в README-то на сета); в W/WSW/SW щитът е пред тялото, в E/ENE/NE зад гърба.
-- `crossbow-16` кадрите са малко по-високи от останалите (~476px срещу ~446–465), земната линия е обща.
-- Overlay парчетата са маски по регион/цвят върху същите PNG-и: на 512px имат дребни несъвършенства по краищата (напр. тънки контури/акценти), които при реалния размер в игра (~85px герой, ×0.185) не се забелязват; ако Ivan прегенерира арт, `node tools/make-hero16-pieces.mjs` преизчислява парчетата.
-- В `wand-16`/`staff-16`/`mace-16` оръжието е в дясната ръка (както е описано в README-тата), в `bow-16`/`crossbow-16` — в лявата; `shield-16` е в лявата (затова bow/crossbow + shield не се комбинира визуално).
+- Междинни посоки почти дубликати (SSE≈S, NNE≈N гръб, SSW почти фронтално) при всички сетове.
+- `shield-16` **WNW** е източно-гледащ профил (описано в README-то); в W/WSW/SW щитът е пред тялото, в E/ENE/NE зад гърба.
+- `crossbow-16` кадрите са малко по-високи (~476px срещу ~446–465), земната линия е обща; `bow-attack-16` е ~48 cell px висок (най-високият кадър).
+- Overlay парчетата са маски върху същите PNG-и: на 512px имат дребни крайни несъвършенства, невидими при реалния размер в игра (~85px герой, ×0.185); ако Ivan прегенерира арт → `node tools/make-hero16-pieces.mjs`.
+- Attack-позата (първа версия) е само attack сетът (без броня/каска/щит/ботуши върху удара); след клипа стекът се връща. Всичките 8 attack сета (`sword, axe, mace, dagger, bow, crossbow, staff, wand`) са включени; бъдещ нов attack сет = 1 запис в регистъра.

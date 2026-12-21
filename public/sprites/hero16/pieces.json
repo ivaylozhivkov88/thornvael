@@ -2274,6 +2274,1368 @@
      ]
     }
    }
+  },
+  "lava-armor": {
+   "male": {
+    "s": {
+     "file": "male-lava-armor-s.png",
+     "bbox": [
+      165,
+      104,
+      345,
+      372
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "sse": {
+     "file": "male-lava-armor-sse.png",
+     "bbox": [
+      168,
+      104,
+      348,
+      372
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "se": {
+     "file": "male-lava-armor-se.png",
+     "bbox": [
+      165,
+      104,
+      348,
+      372
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      183,
+      268
+     ]
+    },
+    "ese": {
+     "file": "male-lava-armor-ese.png",
+     "bbox": [
+      162,
+      104,
+      343,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      181,
+      268
+     ]
+    },
+    "e": {
+     "file": "male-lava-armor-e.png",
+     "bbox": [
+      194,
+      104,
+      310,
+      372
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      116,
+      268
+     ]
+    },
+    "ene": {
+     "file": "male-lava-armor-ene.png",
+     "bbox": [
+      186,
+      104,
+      330,
+      372
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      144,
+      268
+     ]
+    },
+    "ne": {
+     "file": "male-lava-armor-ne.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nne": {
+     "file": "male-lava-armor-nne.png",
+     "bbox": [
+      166,
+      104,
+      347,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      181,
+      268
+     ]
+    },
+    "n": {
+     "file": "male-lava-armor-n.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nnw": {
+     "file": "male-lava-armor-nnw.png",
+     "bbox": [
+      165,
+      104,
+      346,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      181,
+      268
+     ]
+    },
+    "nw": {
+     "file": "male-lava-armor-nw.png",
+     "bbox": [
+      169,
+      104,
+      354,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      185,
+      268
+     ]
+    },
+    "wnw": {
+     "file": "male-lava-armor-wnw.png",
+     "bbox": [
+      174,
+      104,
+      352,
+      372
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "w": {
+     "file": "male-lava-armor-w.png",
+     "bbox": [
+      181,
+      104,
+      320,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      139,
+      268
+     ]
+    },
+    "wsw": {
+     "file": "male-lava-armor-wsw.png",
+     "bbox": [
+      170,
+      104,
+      348,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "sw": {
+     "file": "male-lava-armor-sw.png",
+     "bbox": [
+      167,
+      104,
+      348,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      181,
+      268
+     ]
+    },
+    "ssw": {
+     "file": "male-lava-armor-ssw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-lava-armor-s.png",
+     "bbox": [
+      165,
+      104,
+      345,
+      372
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "sse": {
+     "file": "female-lava-armor-sse.png",
+     "bbox": [
+      168,
+      104,
+      348,
+      372
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "se": {
+     "file": "female-lava-armor-se.png",
+     "bbox": [
+      166,
+      104,
+      348,
+      372
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      182,
+      268
+     ]
+    },
+    "ese": {
+     "file": "female-lava-armor-ese.png",
+     "bbox": [
+      163,
+      104,
+      342,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      179,
+      268
+     ]
+    },
+    "e": {
+     "file": "female-lava-armor-e.png",
+     "bbox": [
+      196,
+      104,
+      310,
+      372
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      114,
+      268
+     ]
+    },
+    "ene": {
+     "file": "female-lava-armor-ene.png",
+     "bbox": [
+      186,
+      104,
+      330,
+      372
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      144,
+      268
+     ]
+    },
+    "ne": {
+     "file": "female-lava-armor-ne.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nne": {
+     "file": "female-lava-armor-nne.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "n": {
+     "file": "female-lava-armor-n.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nnw": {
+     "file": "female-lava-armor-nnw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nw": {
+     "file": "female-lava-armor-nw.png",
+     "bbox": [
+      170,
+      104,
+      353,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      183,
+      268
+     ]
+    },
+    "wnw": {
+     "file": "female-lava-armor-wnw.png",
+     "bbox": [
+      174,
+      104,
+      352,
+      372
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "w": {
+     "file": "female-lava-armor-w.png",
+     "bbox": [
+      182,
+      104,
+      320,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      138,
+      268
+     ]
+    },
+    "wsw": {
+     "file": "female-lava-armor-wsw.png",
+     "bbox": [
+      170,
+      104,
+      348,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "sw": {
+     "file": "female-lava-armor-sw.png",
+     "bbox": [
+      167,
+      104,
+      348,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      181,
+      268
+     ]
+    },
+    "ssw": {
+     "file": "female-lava-armor-ssw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    }
+   }
+  },
+  "roman-armor": {
+   "male": {
+    "s": {
+     "file": "male-roman-armor-s.png",
+     "bbox": [
+      165,
+      104,
+      345,
+      372
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "sse": {
+     "file": "male-roman-armor-sse.png",
+     "bbox": [
+      168,
+      104,
+      348,
+      372
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "se": {
+     "file": "male-roman-armor-se.png",
+     "bbox": [
+      165,
+      104,
+      348,
+      372
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      183,
+      268
+     ]
+    },
+    "ese": {
+     "file": "male-roman-armor-ese.png",
+     "bbox": [
+      163,
+      104,
+      343,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "e": {
+     "file": "male-roman-armor-e.png",
+     "bbox": [
+      194,
+      104,
+      311,
+      372
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      117,
+      268
+     ]
+    },
+    "ene": {
+     "file": "male-roman-armor-ene.png",
+     "bbox": [
+      189,
+      104,
+      329,
+      372
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      140,
+      268
+     ]
+    },
+    "ne": {
+     "file": "male-roman-armor-ne.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nne": {
+     "file": "male-roman-armor-nne.png",
+     "bbox": [
+      167,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      179,
+      268
+     ]
+    },
+    "n": {
+     "file": "male-roman-armor-n.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nnw": {
+     "file": "male-roman-armor-nnw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nw": {
+     "file": "male-roman-armor-nw.png",
+     "bbox": [
+      169,
+      104,
+      353,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      184,
+      268
+     ]
+    },
+    "wnw": {
+     "file": "male-roman-armor-wnw.png",
+     "bbox": [
+      174,
+      104,
+      352,
+      372
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "w": {
+     "file": "male-roman-armor-w.png",
+     "bbox": [
+      181,
+      104,
+      320,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      139,
+      268
+     ]
+    },
+    "wsw": {
+     "file": "male-roman-armor-wsw.png",
+     "bbox": [
+      169,
+      104,
+      348,
+      372
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      179,
+      268
+     ]
+    },
+    "sw": {
+     "file": "male-roman-armor-sw.png",
+     "bbox": [
+      167,
+      104,
+      348,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      181,
+      268
+     ]
+    },
+    "ssw": {
+     "file": "male-roman-armor-ssw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 501,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-roman-armor-s.png",
+     "bbox": [
+      165,
+      104,
+      345,
+      372
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "sse": {
+     "file": "female-roman-armor-sse.png",
+     "bbox": [
+      168,
+      104,
+      348,
+      372
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "se": {
+     "file": "female-roman-armor-se.png",
+     "bbox": [
+      166,
+      104,
+      348,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      182,
+      268
+     ]
+    },
+    "ese": {
+     "file": "female-roman-armor-ese.png",
+     "bbox": [
+      163,
+      104,
+      343,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "e": {
+     "file": "female-roman-armor-e.png",
+     "bbox": [
+      196,
+      104,
+      310,
+      372
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      114,
+      268
+     ]
+    },
+    "ene": {
+     "file": "female-roman-armor-ene.png",
+     "bbox": [
+      189,
+      104,
+      329,
+      372
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      140,
+      268
+     ]
+    },
+    "ne": {
+     "file": "female-roman-armor-ne.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nne": {
+     "file": "female-roman-armor-nne.png",
+     "bbox": [
+      167,
+      104,
+      346,
+      372
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      179,
+      268
+     ]
+    },
+    "n": {
+     "file": "female-roman-armor-n.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nnw": {
+     "file": "female-roman-armor-nnw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "nw": {
+     "file": "female-roman-armor-nw.png",
+     "bbox": [
+      170,
+      104,
+      353,
+      372
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      183,
+      268
+     ]
+    },
+    "wnw": {
+     "file": "female-roman-armor-wnw.png",
+     "bbox": [
+      174,
+      104,
+      352,
+      372
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "w": {
+     "file": "female-roman-armor-w.png",
+     "bbox": [
+      182,
+      104,
+      320,
+      372
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      138,
+      268
+     ]
+    },
+    "wsw": {
+     "file": "female-roman-armor-wsw.png",
+     "bbox": [
+      170,
+      104,
+      348,
+      372
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      178,
+      268
+     ]
+    },
+    "sw": {
+     "file": "female-roman-armor-sw.png",
+     "bbox": [
+      167,
+      104,
+      347,
+      372
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    },
+    "ssw": {
+     "file": "female-roman-armor-ssw.png",
+     "bbox": [
+      166,
+      104,
+      346,
+      372
+     ],
+     "groundY": 501,
+     "trimmed_size": [
+      180,
+      268
+     ]
+    }
+   }
+  },
+  "veil-robe": {
+   "male": {
+    "s": {
+     "file": "male-veil-robe-s.png",
+     "bbox": [
+      164,
+      40,
+      346,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      182,
+      463
+     ]
+    },
+    "sse": {
+     "file": "male-veil-robe-sse.png",
+     "bbox": [
+      148,
+      40,
+      342,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      194,
+      463
+     ]
+    },
+    "se": {
+     "file": "male-veil-robe-se.png",
+     "bbox": [
+      150,
+      40,
+      349,
+      478
+     ],
+     "groundY": 504,
+     "trimmed_size": [
+      199,
+      438
+     ]
+    },
+    "ese": {
+     "file": "male-veil-robe-ese.png",
+     "bbox": [
+      160,
+      40,
+      350,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      190,
+      463
+     ]
+    },
+    "e": {
+     "file": "male-veil-robe-e.png",
+     "bbox": [
+      142,
+      40,
+      355,
+      493
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      213,
+      453
+     ]
+    },
+    "ene": {
+     "file": "male-veil-robe-ene.png",
+     "bbox": [
+      162,
+      40,
+      361,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      199,
+      456
+     ]
+    },
+    "ne": {
+     "file": "male-veil-robe-ne.png",
+     "bbox": [
+      158,
+      40,
+      360,
+      498
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      202,
+      458
+     ]
+    },
+    "nne": {
+     "file": "male-veil-robe-nne.png",
+     "bbox": [
+      164,
+      40,
+      347,
+      497
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      183,
+      457
+     ]
+    },
+    "n": {
+     "file": "male-veil-robe-n.png",
+     "bbox": [
+      164,
+      40,
+      348,
+      497
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      184,
+      457
+     ]
+    },
+    "nnw": {
+     "file": "male-veil-robe-nnw.png",
+     "bbox": [
+      160,
+      40,
+      349,
+      498
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      189,
+      458
+     ]
+    },
+    "nw": {
+     "file": "male-veil-robe-nw.png",
+     "bbox": [
+      152,
+      40,
+      347,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      195,
+      455
+     ]
+    },
+    "wnw": {
+     "file": "male-veil-robe-wnw.png",
+     "bbox": [
+      143,
+      40,
+      346,
+      494
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      203,
+      454
+     ]
+    },
+    "w": {
+     "file": "male-veil-robe-w.png",
+     "bbox": [
+      177,
+      40,
+      371,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      194,
+      455
+     ]
+    },
+    "wsw": {
+     "file": "male-veil-robe-wsw.png",
+     "bbox": [
+      165,
+      40,
+      369,
+      498
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      204,
+      458
+     ]
+    },
+    "sw": {
+     "file": "male-veil-robe-sw.png",
+     "bbox": [
+      172,
+      40,
+      365,
+      500
+     ],
+     "groundY": 501,
+     "trimmed_size": [
+      193,
+      460
+     ]
+    },
+    "ssw": {
+     "file": "male-veil-robe-ssw.png",
+     "bbox": [
+      164,
+      40,
+      347,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      183,
+      463
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-veil-robe-s.png",
+     "bbox": [
+      164,
+      40,
+      346,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      182,
+      463
+     ]
+    },
+    "sse": {
+     "file": "female-veil-robe-sse.png",
+     "bbox": [
+      148,
+      40,
+      342,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      194,
+      463
+     ]
+    },
+    "se": {
+     "file": "female-veil-robe-se.png",
+     "bbox": [
+      150,
+      40,
+      349,
+      503
+     ],
+     "groundY": 504,
+     "trimmed_size": [
+      199,
+      463
+     ]
+    },
+    "ese": {
+     "file": "female-veil-robe-ese.png",
+     "bbox": [
+      160,
+      40,
+      350,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      190,
+      463
+     ]
+    },
+    "e": {
+     "file": "female-veil-robe-e.png",
+     "bbox": [
+      142,
+      40,
+      355,
+      493
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      213,
+      453
+     ]
+    },
+    "ene": {
+     "file": "female-veil-robe-ene.png",
+     "bbox": [
+      162,
+      40,
+      361,
+      495
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      199,
+      455
+     ]
+    },
+    "ne": {
+     "file": "female-veil-robe-ne.png",
+     "bbox": [
+      159,
+      40,
+      360,
+      497
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      201,
+      457
+     ]
+    },
+    "nne": {
+     "file": "female-veil-robe-nne.png",
+     "bbox": [
+      164,
+      40,
+      347,
+      497
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      183,
+      457
+     ]
+    },
+    "n": {
+     "file": "female-veil-robe-n.png",
+     "bbox": [
+      164,
+      40,
+      348,
+      496
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      184,
+      456
+     ]
+    },
+    "nnw": {
+     "file": "female-veil-robe-nnw.png",
+     "bbox": [
+      160,
+      40,
+      349,
+      498
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      189,
+      458
+     ]
+    },
+    "nw": {
+     "file": "female-veil-robe-nw.png",
+     "bbox": [
+      152,
+      40,
+      346,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      194,
+      455
+     ]
+    },
+    "wnw": {
+     "file": "female-veil-robe-wnw.png",
+     "bbox": [
+      143,
+      40,
+      346,
+      494
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      203,
+      454
+     ]
+    },
+    "w": {
+     "file": "female-veil-robe-w.png",
+     "bbox": [
+      155,
+      40,
+      371,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      216,
+      455
+     ]
+    },
+    "wsw": {
+     "file": "female-veil-robe-wsw.png",
+     "bbox": [
+      165,
+      40,
+      369,
+      498
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      204,
+      458
+     ]
+    },
+    "sw": {
+     "file": "female-veil-robe-sw.png",
+     "bbox": [
+      173,
+      40,
+      365,
+      500
+     ],
+     "groundY": 501,
+     "trimmed_size": [
+      192,
+      460
+     ]
+    },
+    "ssw": {
+     "file": "female-veil-robe-ssw.png",
+     "bbox": [
+      164,
+      40,
+      347,
+      503
+     ],
+     "groundY": 503,
+     "trimmed_size": [
+      183,
+      463
+     ]
+    }
+   }
   }
  }
 }

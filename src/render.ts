@@ -2343,19 +2343,26 @@ export class Renderer {
         const stone = !!(mask & (1 << St.Stone));
         // 16-direction slot layers: one full-body base set + derived overlay pieces for
         // the other equipped slots (weapon > armor/robe > boots > helmet > shield base).
+        // Melee swings use the weapon's attack-pose set when one is shipped; ranged/magic
+        // attacks fire on the cast clip.
+        const hero16Kind = weaponDef ? classifyHeroWeaponKind(weaponDef) : null;
+        const hero16Cast = hero16Kind === 'bow' || hero16Kind === 'crossbow' || hero16Kind === 'staff' || hero16Kind === 'wand';
+        const hero16Attack = isHero && (this.pose.clip === 'attack' || (this.pose.clip === 'cast' && hero16Cast));
         const hero16Layers = isHero && sim.hero
           ? resolveHeroLayers({
               sex: sim.hero.female ? 'female' : 'male',
               weapon: weaponDef ?? null,
+              attack: hero16Attack,
               armor: armorDef ?? null,
               helmet: helmDef ?? null,
               shield: shieldDef ?? null,
               boots: bootsDef ?? null,
             })
           : [];
-        const helmet16 = hero16Layers.some((layer) => layer.slot === 'helmet');
+        const attack16 = hero16Layers.some((layer) => layer.slot === 'weapon-attack');
+        const helmet16 = attack16 || hero16Layers.some((layer) => layer.slot === 'helmet');
         s.setHero16(hero16Layers);
-        // The legacy 96px-cell helmet overlay yields to the helmet-16 slot layer.
+        // The legacy 96px-cell helmet overlay yields to the helmet-16 slot layer (and to the attack pose).
         s.setHelmet(helmet16 ? null : helmetForm, helmetTint);
         s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint);
         if (!stone && effectiveStatusTint === 0) {

@@ -53,24 +53,29 @@ export function dir16SectorName(sector: number): Dir16Sector {
 }
 
 export type HeroWeaponKind = 'sword' | 'axe' | 'bow' | 'crossbow' | 'staff' | 'wand' | 'mace';
+/** Attack-pose kinds: weapon kinds plus `dagger` (no dagger carry set; daggers carry on sword-16). */
+export type HeroAttackKind = HeroWeaponKind | 'dagger';
 export interface HeroWeaponInfo {
   name: string;
   cls?: number;
+  /** Original base name when a drop is unidentified (masked `name` + `trueName`). */
+  trueName?: string;
 }
 
 /**
  * Canonical hero weapon classifier (render.ts re-exports this as `classifyHeroWeapon`).
  * Kept name-based to match the existing presentation, in this order: axe words,
- * crossbows/arbalests, bows, wands/siphons/focuses, staffs, maces/hammers/cudgels,
+ * crossbows/arbalests/prods, bows, wands/siphons/focuses, staffs, maces/hammers/cudgels,
  * then any remaining mage-bound weapon (cls mask 2, not a dagger) as a staff,
- * everything else is a sword.
+ * everything else is a sword. Both `name` and `trueName` are matched, like
+ * isTwoHandedRanged in items.ts, so unidentified drops keep their base kind.
  */
 export function classifyHeroWeaponKind(itemDef?: HeroWeaponInfo | null): HeroWeaponKind {
   if (!itemDef) return 'sword';
-  const name = itemDef.name.toLowerCase();
+  const name = `${itemDef.name} ${itemDef.trueName ?? ''}`.toLowerCase();
   if (name.includes('axe') || name.includes('hatchet') || name.includes('cleaver') || name.includes('halberd') || name.includes('decapitator')) return 'axe';
-  if (name.includes('crossbow') || name.includes('arbalest') || name.includes('latchet') || name.includes('gastraphetes') || name.includes('repeater')) return 'crossbow';
-  if (name.includes('bow') || name.includes('arrow') || name.includes('windpiercer')) return 'bow';
+  if (name.includes('crossbow') || name.includes('arbalest') || name.includes('latchet') || name.includes('gastraphetes') || name.includes('repeater') || /\bprod\b/.test(name)) return 'crossbow';
+  if (name.includes('bow') || name.includes('arrow') || name.includes('windpiercer') || /wind-reader|poacher's yew|gale-rigging|recurve|willow-creek string|zephyr-bough|turnkey of the north gate/.test(name)) return 'bow';
   if (name.includes('wand') || name.includes('siphon') || name.includes('focus')) return 'wand';
   if (name.includes('staff')) return 'staff';
   if (name.includes('mace') || name.includes('hammer') || name.includes('cudgel') || name.includes('maul') || name.includes('morningstar') || name.includes('flail')) return 'mace';
@@ -78,20 +83,58 @@ export function classifyHeroWeaponKind(itemDef?: HeroWeaponInfo | null): HeroWea
   return 'sword';
 }
 
-/** Body-slot (Slot.Armor) garment kind: mage-bound robes/mantles and robe-named pieces use robe-16, the rest armor-16. */
-export function classifyBodyArmorKind(itemDef?: { name: string; cls?: number } | null): 'armor' | 'robe' {
-  if (!itemDef) return 'armor';
-  if (itemDef.cls === 2) return 'robe';
-  return /robe|vestment|raiment|shroud|gown|dress/i.test(itemDef.name) ? 'robe' : 'armor';
+/** Daggers/knives: carry on sword-16 (right-hand blade) but swing with dagger-attack-16. */
+export function classifyHeroAttackKind(itemDef?: HeroWeaponInfo | null): HeroAttackKind | null {
+  if (!itemDef) return null;
+  const kind = classifyHeroWeaponKind(itemDef);
+  if (kind !== 'sword') return kind;
+  const name = `${itemDef.name} ${itemDef.trueName ?? ''}`.toLowerCase();
+  return /dagger|\bdirk\b|stiletto|main-gauche|misericord|\bshiv\b|\bknife\b|\bkris\b/.test(name) ? 'dagger' : 'sword';
 }
 
-export type Hero16Slot = 'weapon' | 'armor' | 'robe' | 'helmet' | 'shield' | 'boots';
+export type HeroBodyKind = 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe';
+
+export interface HeroBodyInfo {
+  name: string;
+  /** Class mask: 1 warrior, 2 mage, 3 both (mage-bound items are robes). */
+  cls?: number;
+  /** Item tier 1..5. */
+  tier?: number;
+  /** Item rarity ('normal' | 'magic' | 'rare' | 'set' | 'unique' ...). */
+  rarity?: string;
+}
+
+/**
+ * Body-slot (Slot.Armor) garment kind → set slot:
+ * - Robes (mage class mask 2 or robe/vestment/shroud/habit/... names) use the
+ *   hooded `veil-robe` at tier >= 4 or rare/set/unique rarity (Boreal/Star robes,
+ *   unique cassocks and shawls), otherwise the plain `robe`.
+ * - Non-robes: `roman-armor` (golden cuirass) for Roman/vanguard-themed pieces
+ *   (incl. Alder Vanguard's Brigandine), `lava-armor` (cracked dark plate with
+ *   lava veins) for tier-5 or fire/forge/fissure-named plates (Gothic Full Plate,
+ *   Wyrmscale Cuirass, Crown-Forged, Vok's Fissure-Plate, Cinder-Wing Mantle),
+ *   otherwise `armor`.
+ */
+export function classifyBodyArmorKind(itemDef?: HeroBodyInfo | null): HeroBodyKind {
+  if (!itemDef) return 'armor';
+  const name = itemDef.name.toLowerCase();
+  const robe = itemDef.cls === 2 || /robe|vestment|raiment|shroud|gown|dress|cassock|habit|winding sheet|veil/i.test(name);
+  if (robe) {
+    const rareOrHigh = (itemDef.tier ?? 0) >= 4 || /^(rare|set|unique)$/i.test(itemDef.rarity ?? '');
+    return rareOrHigh ? 'veil-robe' : 'robe';
+  }
+  if (/roman|legion|centurion|praetor|imperial|aurelian|eagle|laurel|gladiator|vanguard/i.test(name)) return 'roman-armor';
+  if ((itemDef.tier ?? 0) >= 5 || /lava|magma|volcan|ember|cinder|pyre|flame|fire|molten|forge|fissure|ashen/i.test(name)) return 'lava-armor';
+  return 'armor';
+}
+
+export type Hero16Slot = 'weapon' | 'weapon-attack' | 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe' | 'helmet' | 'shield' | 'boots';
 
 export interface Dir16SetDef {
   id: string;
   slot: Hero16Slot;
-  /** Weapon kind drawn by a weapon set; other slots omit it. */
-  kind?: HeroWeaponKind;
+  /** Weapon kind drawn by a weapon carry/attack set; other slots omit it. */
+  kind?: HeroAttackKind;
   /** Folder under public/art/sprites/. */
   folder: string;
   manifest: string;
@@ -108,14 +151,25 @@ export interface Dir16SetDef {
  */
 export const HERO16_SET_LIST: readonly Dir16SetDef[] = [
   { id: 'sword-16', slot: 'weapon', kind: 'sword', folder: 'sword-16', manifest: 'manifest.json', prefix: 'sword' },
+  { id: 'sword-attack-16', slot: 'weapon-attack', kind: 'sword', folder: 'sword-attack-16', manifest: 'manifest.json', prefix: 'sword-attack' },
+  { id: 'dagger-attack-16', slot: 'weapon-attack', kind: 'dagger', folder: 'dagger-attack-16', manifest: 'manifest.json', prefix: 'dagger-attack' },
   { id: 'axe-16', slot: 'weapon', kind: 'axe', folder: 'axe-16', manifest: 'manifest.json', prefix: 'axe' },
+  { id: 'axe-attack-16', slot: 'weapon-attack', kind: 'axe', folder: 'axe-attack-16', manifest: 'manifest.json', prefix: 'axe-attack' },
   { id: 'mace-16', slot: 'weapon', kind: 'mace', folder: 'mace-16', manifest: 'manifest.json', prefix: 'mace' },
+  { id: 'mace-attack-16', slot: 'weapon-attack', kind: 'mace', folder: 'mace-attack-16', manifest: 'manifest.json', prefix: 'mace-attack' },
   { id: 'bow-16', slot: 'weapon', kind: 'bow', folder: 'bow-16', manifest: 'manifest.json', prefix: 'bow' },
+  { id: 'bow-attack-16', slot: 'weapon-attack', kind: 'bow', folder: 'bow-attack-16', manifest: 'manifest.json', prefix: 'bow-attack' },
   { id: 'crossbow-16', slot: 'weapon', kind: 'crossbow', folder: 'crossbow-16', manifest: 'manifest.json', prefix: 'crossbow' },
+  { id: 'crossbow-attack-16', slot: 'weapon-attack', kind: 'crossbow', folder: 'crossbow-attack-16', manifest: 'manifest.json', prefix: 'crossbow-attack' },
   { id: 'staff-16', slot: 'weapon', kind: 'staff', folder: 'staff-16', manifest: 'manifest.json', prefix: 'staff' },
+  { id: 'staff-attack-16', slot: 'weapon-attack', kind: 'staff', folder: 'staff-attack-16', manifest: 'manifest.json', prefix: 'staff-attack' },
   { id: 'wand-16', slot: 'weapon', kind: 'wand', folder: 'wand-16', manifest: 'manifest.json', prefix: 'wand' },
+  { id: 'wand-attack-16', slot: 'weapon-attack', kind: 'wand', folder: 'wand-attack-16', manifest: 'manifest.json', prefix: 'wand-attack' },
   { id: 'armor-16', slot: 'armor', folder: 'armor-16', manifest: 'manifest.json', prefix: 'armor', piece: true },
   { id: 'robe-16', slot: 'robe', folder: 'robe-16', manifest: 'manifest.json', prefix: 'robe', piece: true },
+  { id: 'lava-armor-16', slot: 'lava-armor', folder: 'lava-armor-16', manifest: 'manifest.json', prefix: 'lava-armor', piece: true },
+  { id: 'roman-armor-16', slot: 'roman-armor', folder: 'roman-armor-16', manifest: 'manifest.json', prefix: 'roman-armor', piece: true },
+  { id: 'veil-robe-16', slot: 'veil-robe', folder: 'veil-robe-16', manifest: 'manifest.json', prefix: 'veil-robe', piece: true },
   { id: 'helmet-16', slot: 'helmet', folder: 'helmet-16', manifest: 'manifest.json', prefix: 'helmet', piece: true },
   { id: 'shield-16', slot: 'shield', folder: 'shield-16', manifest: 'manifest.json', prefix: 'shield', piece: true },
   { id: 'boots-16', slot: 'boots', folder: 'boots-16', manifest: 'manifest.json', prefix: 'boots', piece: true },
@@ -131,7 +185,7 @@ function findSet(sets: Readonly<Record<string, Dir16SetDef>>, pred: (set: Dir16S
   return Object.values(sets).find(pred);
 }
 
-/** Set id for the equipped weapon, or null to keep the legacy body (no weapon, staff, or set not shipped). */
+/** Set id for the equipped weapon, or null to keep the legacy body (no weapon or set not shipped). */
 export function hero16WeaponSet(
   weaponDef?: HeroWeaponInfo | null,
   sets: Readonly<Record<string, Dir16SetDef>> = HERO16_SETS,
@@ -139,6 +193,16 @@ export function hero16WeaponSet(
   if (!weaponDef) return null;
   const kind = classifyHeroWeaponKind(weaponDef);
   return findSet(sets, (set) => set.slot === 'weapon' && set.kind === kind)?.id ?? null;
+}
+
+/** Attack-pose set id for the equipped weapon kind (`<weapon>-attack-16`), or null when none shipped yet. */
+export function hero16AttackSet(
+  weaponDef?: HeroWeaponInfo | null,
+  sets: Readonly<Record<string, Dir16SetDef>> = HERO16_SETS,
+): string | null {
+  if (!weaponDef) return null;
+  const kind = classifyHeroAttackKind(weaponDef);
+  return findSet(sets, (set) => set.slot === 'weapon-attack' && set.kind === kind)?.id ?? null;
 }
 
 export interface HeroLayerEntry {
@@ -153,8 +217,10 @@ export interface HeroLayerEntry {
 export interface HeroLayerInput {
   sex: Dir16Sex;
   weapon?: HeroWeaponInfo | null;
+  /** True while the hero is in the attack/cast pose: swap the weapon base to `<weapon>-attack-16` when shipped. */
+  attack?: boolean;
   /** Slot.Armor item (cuirass or robe; classified by classifyBodyArmorKind). */
-  armor?: { name: string; cls?: number } | null;
+  armor?: HeroBodyInfo | null;
   helmet?: { name: string } | null;
   shield?: { name: string } | null;
   boots?: { name: string } | null;
@@ -175,16 +241,26 @@ export interface HeroLayerInput {
  *   off-hand shield); a stale bow/crossbow + shield pair draws the ranged weapon
  *   and skips the shield.
  * - Armor and robe are alternatives of the same body slot; never both at once.
+ * - While `attack` is set and the equipped weapon kind has a shipped attack set,
+ *   that attack pose is drawn as the single full-body base (first version: the
+ *   attack art carries only body+weapon, so idle slot pieces are not overlaid
+ *   while swinging; the full slot stack returns when the attack clip ends).
  */
 export function resolveHeroLayers(
   input: HeroLayerInput,
   sets: Readonly<Record<string, Dir16SetDef>> = HERO16_SETS,
 ): HeroLayerEntry[] {
-  const weaponSet = input.weapon ? findSet(sets, (set) => set.slot === 'weapon' && set.kind === classifyHeroWeaponKind(input.weapon)) : undefined;
+  const kind = input.weapon ? classifyHeroWeaponKind(input.weapon) : undefined;
+  if (input.weapon && input.attack) {
+    const attackKind = classifyHeroAttackKind(input.weapon);
+    const attackSet = findSet(sets, (set) => set.slot === 'weapon-attack' && set.kind === attackKind);
+    if (attackSet) return [{ slot: attackSet.slot, setId: attackSet.id, def: attackSet, sex: input.sex, piece: false }];
+  }
+  const weaponSet = input.weapon ? findSet(sets, (set) => set.slot === 'weapon' && set.kind === kind) : undefined;
   if (input.weapon && !weaponSet) return [];
   const twoHanded = weaponSet?.kind === 'bow' || weaponSet?.kind === 'crossbow';
-  const bodySlot: Hero16Slot = input.armor && classifyBodyArmorKind(input.armor) === 'robe' ? 'robe' : 'armor';
-  const bodySet = input.armor ? findSet(sets, (set) => set.slot === bodySlot) : undefined;
+  const bodyKind = input.armor ? classifyBodyArmorKind(input.armor) : undefined;
+  const bodySet = bodyKind ? findSet(sets, (set) => set.slot === bodyKind) : undefined;
   const helmetSet = input.helmet ? findSet(sets, (set) => set.slot === 'helmet') : undefined;
   const bootsSet = input.boots ? findSet(sets, (set) => set.slot === 'boots') : undefined;
   const shieldSet = input.shield && !twoHanded ? findSet(sets, (set) => set.slot === 'shield') : undefined;
@@ -243,7 +319,10 @@ function toFrameMeta(sector: Dir16Sector, bboxRaw: unknown, trimmedRaw: unknown,
  * - `sword-16`: `{ male: [{ short, file, bbox_in_cell, trimmed_size }] }`
  * - `axe-16`: `{ male: { s: { bbox_in_cell, trimmed_size } } }`
  * - `bow-16` / `armor-16` / `shield-16`: `{ male: { s: { bbox, trimmed_size } } }`
- * - `helmet-16` / `boots-16` / `robe-16` / `mace-16` / `crossbow-16` / `staff-16` / `wand-16`:
+ * - `sword-attack-16` / `mace-attack-16` / `dagger-attack-16` / `bow-attack-16` / `crossbow-attack-16` / `staff-attack-16` / `wand-attack-16`:
+ *   `{ male: [{ short, direction, file, bbox_in_cell, trimmed_size }] }`
+ * - `helmet-16` / `boots-16` / `robe-16` / `lava-armor-16` / `roman-armor-16` / `veil-robe-16` /
+ *   `mace-16` / `crossbow-16` / `staff-16` / `wand-16` / `axe-attack-16`:
  *   `{ sprites: { male: { s: { bbox_in_cell, trimmed_size, cell } } } }`
  * All read the same here and must cover all 16 sectors with bbox/trimmed agreement.
  */

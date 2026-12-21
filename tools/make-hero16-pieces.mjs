@@ -11,6 +11,8 @@
 //   shield - kite shield (wood + steel rim) without the body behind/around it
 //   boots  - leather boots on the lower legs (bare skin removed)
 //   robe   - long belted robe (sleeves + skirt, hands/head/feet removed)
+//   lava-armor / roman-armor - body garment diffed against the helmet-16 frame (same pose/body)
+//   veil-robe - long hooded grey robe diffed against helmet-16 (hood up, face kept from base)
 // Output: public/sprites/hero16/<sex>-<slot>-<sector>.png + pieces.json.
 // Source art is never modified. Usage: node tools/make-hero16-pieces.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,7 +26,17 @@ const OUT = join(ROOT, 'public/sprites/hero16');
 const CELL = 512;
 const SECTORS = ['s', 'sse', 'se', 'ese', 'e', 'ene', 'ne', 'nne', 'n', 'nnw', 'nw', 'wnw', 'w', 'wsw', 'sw', 'ssw'];
 const SEXES = ['male', 'female'];
-const SLOTS = { armor: 'armor-16', helmet: 'helmet-16', shield: 'shield-16', boots: 'boots-16', robe: 'robe-16' };
+const SLOTS = {
+  armor: 'armor-16',
+  helmet: 'helmet-16',
+  shield: 'shield-16',
+  boots: 'boots-16',
+  robe: 'robe-16',
+  'lava-armor': 'lava-armor-16',
+  'roman-armor': 'roman-armor-16',
+  'veil-robe': 'veil-robe-16',
+};
+const SUIT_SLOTS = new Set(['lava-armor', 'roman-armor', 'veil-robe']);
 
 function fail(message) { console.error(`make-hero16-pieces: ${message}`); process.exit(1); }
 
@@ -210,7 +222,27 @@ function fillSmallHoles(mask, maxArea, maxDim) {
 const isSkinBody = (r, g, b) => r > g && r - g > 28 && r - b > 50 && r > 60; // skin + brown cloth/shorts; keeps wood/leather boots
 const isSkinArmor = (r, g, b) => r > g && g >= b && r - b > 28 && r > 70 && r - g > 8;
 
-function buildMask(cell, sector) {
+/** Differential garment mask: pixels that differ from the bare-body helmet-16 frame of the same sex/sector. */
+function buildSuitMask(cell, refCell, sector) {
+  const mask = new Uint8Array(CELL * CELL);
+  const yStart = sector === 'veil-robe' ? 40 : 104;
+  const yEnd = sector === 'veil-robe' ? 505 : 372;
+  for (let y = yStart; y < yEnd; y++) {
+    for (let x = 80; x < 440; x++) {
+      const i = idx(x, y);
+      if (cell[i + 3] < 110) continue;
+      if (refCell[i + 3] < 110) { mask[y * CELL + x] = 1; continue; }
+      const diff = (Math.abs(cell[i] - refCell[i]) + Math.abs(cell[i + 1] - refCell[i + 1]) + Math.abs(cell[i + 2] - refCell[i + 2])) / 3;
+      if (diff > 26) mask[y * CELL + x] = 1;
+    }
+  }
+  let out = minFilter(maxFilter(mask, 9), 9); // close fabric/detail gaps
+  out = maxFilter(minFilter(out, 3), 3); // drop thin body slivers
+  return components(out, 1500);
+}
+
+function buildMask(cell, sector, refCell) {
+  if (SUIT_SLOTS.has(sector)) return buildSuitMask(cell, refCell, sector);
   let mask = new Uint8Array(CELL * CELL);
   for (let y = 0; y < CELL; y++) {
     for (let x = 0; x < CELL; x++) {
@@ -304,11 +336,13 @@ for (const [sector, setId] of Object.entries(SLOTS)) {
   manifest.sets[sector] = {};
   for (const sex of SEXES) {
     const boxes = readBboxes(setId, sex);
+    const refBoxes = SUIT_SLOTS.has(sector) ? readBboxes('helmet-16', sex) : null;
     manifest.sets[sector][sex] = {};
     for (const s of SECTORS) {
       const box = boxes[s];
       const cell = await loadCell(setId, sex, s, box);
-      const mask = buildMask(cell, sector);
+      const refCell = refBoxes ? await loadCell('helmet-16', sex, s, refBoxes[s]) : null;
+      const mask = buildMask(cell, sector, refCell);
       const { png, bbox } = await pieceFromCell(cell, mask);
       const file = `${sex}-${sector}-${s}.png`;
       writeFileSync(join(OUT, file), png);
