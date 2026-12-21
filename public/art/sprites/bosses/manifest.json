@@ -1,0 +1,202 @@
+{
+  "source": "Gemini_Generated_Image_ba286db8acea09f6.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x3",
+  "items": [
+    {
+      "name": "arch-mage",
+      "cell_index": 0,
+      "bbox": [
+        71,
+        27,
+        419,
+        500
+      ],
+      "trimmed_size": [
+        348,
+        473
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "54968a2623416991b495f3fa4cfa88399ea40b5eb7b48ae73ab6da4d4cdae83c"
+    },
+    {
+      "name": "arch-warden",
+      "cell_index": 1,
+      "bbox": [
+        30,
+        20,
+        438,
+        501
+      ],
+      "trimmed_size": [
+        408,
+        481
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "094c2155723dcd93da74fcbe530103fc7705f408f7b3ee51955675a9b4247375"
+    },
+    {
+      "name": "captain-draven",
+      "cell_index": 2,
+      "bbox": [
+        118,
+        38,
+        419,
+        501
+      ],
+      "trimmed_size": [
+        301,
+        463
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "c6532444724e8e78e846be4f1bb7d998182f33d462762404503a7564266de012"
+    },
+    {
+      "name": "elder-juggernaut",
+      "cell_index": 3,
+      "bbox": [
+        24,
+        24,
+        459,
+        498
+      ],
+      "trimmed_size": [
+        435,
+        474
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "ab999b3de29e2dc13173541e0b6c05a1e6d5194e9c952962de4721c4e408415e"
+    },
+    {
+      "name": "ember-overlord",
+      "cell_index": 4,
+      "bbox": [
+        44,
+        21,
+        463,
+        499
+      ],
+      "trimmed_size": [
+        419,
+        478
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "61ce7d45bf56f5f49ea0537d4ce6d11a4acd0cbd83cff827da608d052d8f016e"
+    },
+    {
+      "name": "high-tide-oracle",
+      "cell_index": 5,
+      "bbox": [
+        87,
+        21,
+        436,
+        501
+      ],
+      "trimmed_size": [
+        349,
+        480
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "31c6f5dbd7201c14cd455d319e603b2d62040a7b6615008f0e69c888b959b07e"
+    },
+    {
+      "name": "inquisitor",
+      "cell_index": 6,
+      "bbox": [
+        94,
+        47,
+        407,
+        499
+      ],
+      "trimmed_size": [
+        313,
+        452
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a7b8bc3421006bd64e160de8b353bd5cb7f6111d47c65f3754fcf84fb07dff56"
+    },
+    {
+      "name": "ironclad-leviathan",
+      "cell_index": 7,
+      "bbox": [
+        27,
+        75,
+        491,
+        499
+      ],
+      "trimmed_size": [
+        464,
+        424
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "07c1476c826f9fa571e1d0b2cbebbc588d8f4e6ee15193904b77e298f7660c14"
+    },
+    {
+      "name": "krag-ironhide",
+      "cell_index": 8,
+      "bbox": [
+        46,
+        53,
+        501,
+        493
+      ],
+      "trimmed_size": [
+        455,
+        440
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "5f87f46a1ca31f53d79f8fa3379e7f2987f1518ba367ad3590bf94a0f10d84f0"
+    },
+    {
+      "name": "lady-selene",
+      "cell_index": 9,
+      "bbox": [
+        28,
+        34,
+        433,
+        492
+      ],
+      "trimmed_size": [
+        405,
+        458
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "9350c43a40f466d43ed43d84958341ba912f62dd633044b7fe59a0f19388d52a"
+    },
+    {
+      "name": "malakor",
+      "cell_index": 10,
+      "bbox": [
+        19,
+        37,
+        406,
+        497
+      ],
+      "trimmed_size": [
+        387,
+        460
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "ae41a87b0fcbac131f196f0656b437d04f1f4c99dd81ad264862f809fa34d6ca"
+    },
+    {
+      "name": "matriarch-voss",
+      "cell_index": 11,
+      "bbox": [
+        25,
+        76,
+        489,
+        493
+      ],
+      "trimmed_size": [
+        464,
+        417
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "7c35b7e85ccb3f12edee9517446a6268dc086911a5cfe8c70bc5e38fd85dea76"
+    }
+  ]
+}
