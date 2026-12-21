@@ -1,0 +1,266 @@
+{
+  "source": "Gemini_Generated_Image_6c9a6b1dc5694cad.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x4",
+  "items": [
+    {
+      "name": "briar-hound",
+      "cell_index": 0,
+      "bbox": [
+        30,
+        135,
+        481,
+        482
+      ],
+      "trimmed_size": [
+        451,
+        347
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "44bf087b4eae54d6d879a628737806e67fa2f6fc830dda0e5dadee989345fee5"
+    },
+    {
+      "name": "thorn-boar",
+      "cell_index": 1,
+      "bbox": [
+        24,
+        112,
+        472,
+        477
+      ],
+      "trimmed_size": [
+        448,
+        365
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "0bd5f0b65cbb40e25429247077b30ada230410a17eca726a8ef007049fafecfc"
+    },
+    {
+      "name": "gnoll",
+      "cell_index": 2,
+      "bbox": [
+        44,
+        68,
+        501,
+        482
+      ],
+      "trimmed_size": [
+        457,
+        414
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "0ea34f66bb6e190c91f4f3657210eac49258fea84b1c6d524e5d2648d9bea1f5"
+    },
+    {
+      "name": "imp",
+      "cell_index": 3,
+      "bbox": [
+        38,
+        112,
+        468,
+        479
+      ],
+      "trimmed_size": [
+        430,
+        367
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "44f4b9a7301d089806089870c08ddabb672a8a67e2b198a62187e540b15c9f20"
+    },
+    {
+      "name": "skeleton",
+      "cell_index": 4,
+      "bbox": [
+        95,
+        32,
+        430,
+        492
+      ],
+      "trimmed_size": [
+        335,
+        460
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "24d331bd738e52551971d732eaa8d38cc5206abe71d362664abbd391189a8403"
+    },
+    {
+      "name": "zombie",
+      "cell_index": 5,
+      "bbox": [
+        120,
+        50,
+        454,
+        488
+      ],
+      "trimmed_size": [
+        334,
+        438
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "56ff5b1ef1969f27845593f70cd9664a7b7aefdf7c3ae8e21c30bb5a504ececf"
+    },
+    {
+      "name": "cinderling",
+      "cell_index": 6,
+      "bbox": [
+        72,
+        150,
+        456,
+        484
+      ],
+      "trimmed_size": [
+        384,
+        334
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "71eb6de3505e45d64286875c92b74dacbd313fcbb0baaa606d5064d85847e054"
+    },
+    {
+      "name": "spore-matron",
+      "cell_index": 7,
+      "bbox": [
+        55,
+        46,
+        459,
+        488
+      ],
+      "trimmed_size": [
+        404,
+        442
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a8ca965c3fa1353ea7c18371a338c7ad5a0a9358cab57f725becc147f564c637"
+    },
+    {
+      "name": "claw-viper",
+      "cell_index": 8,
+      "bbox": [
+        70,
+        76,
+        456,
+        480
+      ],
+      "trimmed_size": [
+        386,
+        404
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "4931702984b1e48365dc4b8390b6137db09835b0528af7ce67f2c253750cd227"
+    },
+    {
+      "name": "gloom-stag",
+      "cell_index": 9,
+      "bbox": [
+        55,
+        19,
+        438,
+        500
+      ],
+      "trimmed_size": [
+        383,
+        481
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "1bdc226c02571d2e0f3396f1a64feaaf085b344cfd0c56f5f45f20d43e13e469"
+    },
+    {
+      "name": "fallen-shaman",
+      "cell_index": 10,
+      "bbox": [
+        33,
+        27,
+        431,
+        496
+      ],
+      "trimmed_size": [
+        398,
+        469
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "0f518785271f2b6f6ed23a141c8a0b5cb06812342092b242dc51e78ede1e2463"
+    },
+    {
+      "name": "quill-fiend",
+      "cell_index": 11,
+      "bbox": [
+        56,
+        109,
+        486,
+        484
+      ],
+      "trimmed_size": [
+        430,
+        375
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "88339c6276ca8ffe16013605711171a75fa55ba1f222c42b6a903ad2f4db241e"
+    },
+    {
+      "name": "rootbound",
+      "cell_index": 12,
+      "bbox": [
+        42,
+        15,
+        474,
+        490
+      ],
+      "trimmed_size": [
+        432,
+        475
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "0a49a2b581b8f40677b6cd23561cb2697725ceeda00fa67079457cc190d079ce"
+    },
+    {
+      "name": "pale-burrower",
+      "cell_index": 13,
+      "bbox": [
+        17,
+        205,
+        488,
+        478
+      ],
+      "trimmed_size": [
+        471,
+        273
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "49378be24c2cb21587e092bd8ec5215ab63a82ce8ef47509d1bca08c64fe01e7"
+    },
+    {
+      "name": "mire-wisp",
+      "cell_index": 14,
+      "bbox": [
+        86,
+        38,
+        417,
+        439
+      ],
+      "trimmed_size": [
+        331,
+        401
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "83e3b3a944e7429cc1362c5ca4e35590ca4337b86239407939cec8916008b2c5"
+    },
+    {
+      "name": "hollow-knight",
+      "cell_index": 15,
+      "bbox": [
+        28,
+        27,
+        413,
+        492
+      ],
+      "trimmed_size": [
+        385,
+        465
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "34cb25eb3d88d5e3bcfe4a170ac6d39b929b7a8b0b011edee9078eafd7fa2ee2"
+    }
+  ]
+}
