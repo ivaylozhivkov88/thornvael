@@ -117,10 +117,13 @@ export function bindQualityControl(
 ): () => void {
   const syncDocumentQuality = (q: number): void => {
     const preset = q === 0 ? 'low' : 'high';
+    // RDY6: the shell's three-tier quality must map 1:1 onto the game's graphics modes
+    // (Medium used to be written as `high`, so a Medium choice silently forced High).
+    const mode = q <= 0 ? 'low' : q === 1 ? 'medium' : 'high';
     try {
       localStorage.setItem(GRAPHICS_QUALITY_STORAGE_KEY, preset);
       // Q152: keep the newer mode key in sync so a shell choice overrides a saved mode.
-      localStorage.setItem('thornvael.graphicsMode', preset);
+      localStorage.setItem('thornvael.graphicsMode', mode);
     } catch {
       // Ignore storage failures.
     }
