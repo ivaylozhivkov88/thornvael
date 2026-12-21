@@ -67,6 +67,27 @@ function huntPrecedes(def: SteppedQuestDef, stepId: string): boolean {
 }
 
 /**
+ * Whether a tile counts as an escort's safe ground (town zone, post or waypoint camp).
+ * A town node still has to leave its own town region before the escort arms: an act world
+ * opened on a town node carries regions, so `isTownNode` alone must not mark the whole map safe.
+ */
+export function isEscortSafePlace(input: {
+  insideTown: boolean;
+  isTownNode: boolean;
+  hasRegions: boolean;
+  region?: { zone?: string; name?: string } | null;
+  nearWaypoint: boolean;
+}): boolean {
+  if (input.insideTown) return true;
+  if (input.region) {
+    if (input.region.zone === 'town' || input.region.zone?.startsWith('town') || input.region.name === 'post') return true;
+  } else if (!input.hasRegions && input.isTownNode) {
+    return true;
+  }
+  return input.nearWaypoint;
+}
+
+/**
  * Pure adapter over `src/sidequests.ts` stepped quest runtime for `main.ts` / `townui.ts` integration.
  */
 export class SteppedQuestAdapter {

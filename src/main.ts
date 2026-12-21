@@ -3,7 +3,7 @@ import { heroHudLevel, heroHudName } from "./hero-presentation";
 import { createPanelDismisser } from "./ui/panel-dismiss";
 import { registerWorker } from "./updategate";
 import { mountUpdateBanner } from "./updatebanner";
-import { SteppedQuestAdapter, type TalkOutcome } from "./sidequests-adapter";
+import { SteppedQuestAdapter, isEscortSafePlace, type TalkOutcome } from "./sidequests-adapter";
 import { grantSteppedQuestRewards } from "./sidequests-rewards";
 import type { SteppedQuestDef } from "./sidequests";
 import tutorialData from "./data/tutorial.json";
@@ -3109,7 +3109,9 @@ function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
     r.item && jsonUnique(r.item) ? [r.item] : [],
   );
   const due = gold > 0 || xp > 0 || items.length > 0;
-  if (due) queue({ type: "reward", gold, xp, items });
+  // The adapter's advance already granted this reward through onAdvance →
+  // grantSteppedQuestRewards; queuing a second reward command here paid every
+  // stepped quest turn-in twice (gold, XP and unique).
   const names = items.map((id) => `, ${jsonUnique(id)!.def.name}`).join("");
   const paid = due ? `\n\nReward: ${gold} gold, ${xp} XP${names}` : "";
   // CB8: giver's authored accept/complete lines (side-quests*.json) are shown
@@ -6501,13 +6503,16 @@ function checkEscortSafety(): void {
 
 /** True in towns, safe regions and waypoint camps: the escort tether pauses there. */
 function inEscortSafeRegion(): boolean {
-  if (isTownNode || sim.town.inside >= 0) return true;
   const hx = Math.floor(sim.x[0] / FP);
   const hy = Math.floor(sim.y[0] / FP);
   const regs = loadedMission?.doc.regions ?? [];
-  const reg = regs.length > 0 ? regionAtTile(regs, hx, hy) : undefined;
-  if (reg && (reg.zone === "town" || reg.zone?.startsWith("town") || reg.name === "post")) return true;
-  return Boolean(loadedMission?.doc.waypoints?.some((w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5));
+  return isEscortSafePlace({
+    insideTown: sim.town.inside >= 0,
+    isTownNode,
+    hasRegions: regs.length > 0,
+    region: regs.length > 0 ? regionAtTile(regs, hx, hy) : null,
+    nearWaypoint: Boolean(loadedMission?.doc.waypoints?.some((w) => Math.hypot(hx - w.x, hy - w.y) <= 3.5)),
+  });
 }
 
 // --- escorted one's leash (C-09): the NPC trails the hero and can be left behind ---
