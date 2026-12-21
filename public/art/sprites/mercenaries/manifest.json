@@ -1,0 +1,266 @@
+{
+  "source": "Gemini_Generated_Image_bc5fdfad7fbb8c1f.jpeg",
+  "cell": [
+    512,
+    512
+  ],
+  "grid": "4x4",
+  "items": [
+    {
+      "name": "swordswoman",
+      "cell_index": 0,
+      "bbox": [
+        56,
+        56,
+        402,
+        500
+      ],
+      "trimmed_size": [
+        346,
+        444
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "a069427b2770cc7d2da298fcf09092062e2f7be0975408ae7d71bed626df1ee1"
+    },
+    {
+      "name": "axeman",
+      "cell_index": 1,
+      "bbox": [
+        88,
+        39,
+        463,
+        500
+      ],
+      "trimmed_size": [
+        375,
+        461
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "57785d3851891efc11bd83d1d92d3c9e3d5ae09478fe7bbdd08afb64547aefc9"
+    },
+    {
+      "name": "archer",
+      "cell_index": 2,
+      "bbox": [
+        120,
+        58,
+        445,
+        499
+      ],
+      "trimmed_size": [
+        325,
+        441
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "7c5007379116191934d9ddf722198ee31ebc92cb04c94535cb1e5a4abe3987b9"
+    },
+    {
+      "name": "crossbowman",
+      "cell_index": 3,
+      "bbox": [
+        144,
+        40,
+        416,
+        498
+      ],
+      "trimmed_size": [
+        272,
+        458
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "e868d818954ff1c70afeddebf4228ad102d8d2c43846452ebf79453d2c073d0a"
+    },
+    {
+      "name": "battle-mage",
+      "cell_index": 4,
+      "bbox": [
+        87,
+        38,
+        372,
+        500
+      ],
+      "trimmed_size": [
+        285,
+        462
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "db4e5c7911b3517081dce81378dfdec95e977da89fc0aa98c2d7a9dce7d60d51"
+    },
+    {
+      "name": "necromancer",
+      "cell_index": 5,
+      "bbox": [
+        82,
+        33,
+        418,
+        500
+      ],
+      "trimmed_size": [
+        336,
+        467
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "1a2715dd7391b4e218a9a180423c61522cefe16ca7d8d6829dc8eee32cb8561b"
+    },
+    {
+      "name": "rogue",
+      "cell_index": 6,
+      "bbox": [
+        82,
+        66,
+        433,
+        498
+      ],
+      "trimmed_size": [
+        351,
+        432
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "bd02eb29738b606af8bcbbe59dc303ac42766c417dc27b461e20376d38136ae9"
+    },
+    {
+      "name": "spearman",
+      "cell_index": 7,
+      "bbox": [
+        94,
+        13,
+        422,
+        499
+      ],
+      "trimmed_size": [
+        328,
+        486
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "34c653ee4768878cc088f11d88c54797a630a2ea87b1df6a1dbf13f4cba22f95"
+    },
+    {
+      "name": "paladin",
+      "cell_index": 8,
+      "bbox": [
+        108,
+        40,
+        410,
+        502
+      ],
+      "trimmed_size": [
+        302,
+        462
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "0e97f987dee2bfa0e4dfcf39df982ff975faae3fb08a8ed64919e3aaf4913942"
+    },
+    {
+      "name": "barbarian",
+      "cell_index": 9,
+      "bbox": [
+        94,
+        28,
+        485,
+        501
+      ],
+      "trimmed_size": [
+        391,
+        473
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "f90a4e2daa4e1054d5132fe25c9b0b1a8ef265a8deb2a011c9ded46752255ce1"
+    },
+    {
+      "name": "druid",
+      "cell_index": 10,
+      "bbox": [
+        91,
+        29,
+        368,
+        498
+      ],
+      "trimmed_size": [
+        277,
+        469
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "6592eb2b138925ef0e94e41c74d3484e04386d8af6932e4d4784152dc9b3e7f9"
+    },
+    {
+      "name": "knight",
+      "cell_index": 11,
+      "bbox": [
+        100,
+        33,
+        427,
+        502
+      ],
+      "trimmed_size": [
+        327,
+        469
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "473a62f31cbf5e8abb59282a0fc77b4b73d3644772782c5ff968652fd9d1fec4"
+    },
+    {
+      "name": "assassin",
+      "cell_index": 12,
+      "bbox": [
+        92,
+        68,
+        432,
+        498
+      ],
+      "trimmed_size": [
+        340,
+        430
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "b57bcd83fae41ef20726193eecb67dbe434eb168c386741cc2c1568b73ceef31"
+    },
+    {
+      "name": "warlock",
+      "cell_index": 13,
+      "bbox": [
+        72,
+        33,
+        412,
+        497
+      ],
+      "trimmed_size": [
+        340,
+        464
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "0bf7ba1d07be379a7be0ced2f331646c74685c292299fb0f15dd63d581ad5ca8"
+    },
+    {
+      "name": "ranger",
+      "cell_index": 14,
+      "bbox": [
+        102,
+        49,
+        441,
+        498
+      ],
+      "trimmed_size": [
+        339,
+        449
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "72f11b9fb0d80b2fdcb44b8d54668d5c5ef270b3d682bd1e31677a215708d720"
+    },
+    {
+      "name": "veteran",
+      "cell_index": 15,
+      "bbox": [
+        101,
+        31,
+        429,
+        498
+      ],
+      "trimmed_size": [
+        328,
+        467
+      ],
+      "magenta_opaque_px": 0,
+      "sha256_trimmed": "8dc172ba54e285ac895d89aae40f40e83077771ec22b80b2360e77667a052f02"
+    }
+  ]
+}
