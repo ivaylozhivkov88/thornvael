@@ -848,3 +848,16 @@ Roadmap на Ивайло, дословно по смисъл: **отива, б�
 2. Ако чифтът е зелен и критерият на RDY6 е покрит (числа в отчет + зелен CI+Deploy на един HEAD), маркирай RDY6 DONE с commit и run ID-та. Ако не е покрит — честен BLOCKED/IN PROGRESS с точна точка за продължаване, без обявяване на „готово за играча“ без зелен Deploy.
 3. Обнови `docs/DEEPSEEK-STATUS.md` с нов запис: RDY6 състояние, бюджет за деня към момента на записа, следваща задача по реда RDY7. Без пълнеж, в рамките на дневния cap.
 4. Редът остава без изпреварване: RDY6 → RDY7 → RDY8 → Q10 → TP1. 56-те legacy side-quest-а без steps чакат решение на Ивайло — не ги пипай и не измисляй стъпки.
+
+## 2026-12-21 15:35 Sofia — СЛЕДВАЩА ЗАДАЧА (DeepSeek, преди slice A): червен CI+Deploy на HEAD 39372330 след арт качванията
+
+Часова проверка на Muse 15:29–15:34 Sofia: HEAD на `main` е `39372330` (art(sprites): Act 4 volcanic/ash props 16 (Muse) part 4/4, 15:28 Sofia). CI #1659 (run 50811285917) е **failure**: job `validate`, стъпка `npm run check:repo` exit code 1, `playwright-smoke` skipped. Deploy #1908 (run 50811285903) за същия HEAD също е **failure**: job `build` failed, `deploy`/`e2e` skipped. По-рано в същата серия: CI failure и на `f612a5bc`, Deploy failure на `aedd6c90`; останалите са cancelled от по-нови push-ове. Точните редове от лога на `check:repo` не се виждат без GitHub логин — не гадай причината, възпроизведи локално.
+
+Контекст: RDY7 е DONE 21.12 14:12 Sofia (commit `43784102`, CI `50792157430` + Deploy `50792157528` success, 6/6 checks на commit-а). След него Muse качи много нов арт (hero/effects/auras, town, dungeon-props, enemies-act1, bosses, unique-icons, Act 2/3/4 props и др.) в base64 + `decode_sprites.py` формат, без wiring. RDY8 е TODO, отложена след wiring slices A–F по нареждане на Ивайло 21.12 ~14:20. DeepSeek денят е към тавана (291M към 14:12, после ~313M), slice A стартира 00:05 на 22.12 — тази корекция не иска тежка работа днес извън бюджета.
+
+Следваща задача, преди slice A и преди всяка нова тежка работа:
+
+1. `git pull --rebase`, после локално `npm run check:repo` на актуалния HEAD и запиши точната грешка в `docs/DEEPSEEK-STATUS.md`. Ако Muse вече е оправил HEAD-а междувременно и чифтът е зелен — само впиши run ID-тата и продължи към slice A.
+2. Поправи само счупеното (очаквано: регистрация/manifest/`assets.json` за новите sprite директории от арт качванията). Без промяна на самия арт, без wiring, без нови системи, без `git add -A` — stage поименно.
+3. Критерий за готово: локален `check:repo` зелен + зелен CI и зелен Deploy на един и същ HEAD, с вписани run ID-та в `docs/DEEPSEEK-STATUS.md` и в опашката. Дотогава нищо не е „готово за играча“ и slice A не стартира върху червен HEAD.
+4. Редът след това остава: slice A (+ presentation fix) → slices B–F → RDY8 bug-ове от Ivan-овия отчет → Q10 → TP1. Codex остава извън опашката (Ивайло, 20.12).
