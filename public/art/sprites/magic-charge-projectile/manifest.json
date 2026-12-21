@@ -1,0 +1,159 @@
+{
+  "magic-charge-projectile": {
+    "source": "Gemini_Generated_Image_-_2026-12-21T134933.103.jpeg",
+    "cell": 512,
+    "anchor": "orb core at approx (290,259) in 512 cell",
+    "direction": "orb right of centre, trail streaming left, flight to the right; near-white/pale silver-blue for code tinting per school",
+    "loop": true,
+    "frames": [
+      {
+        "frame": 1,
+        "bbox": [
+          106,
+          165,
+          357,
+          349
+        ]
+      },
+      {
+        "frame": 2,
+        "bbox": [
+          85,
+          158,
+          397,
+          363
+        ]
+      },
+      {
+        "frame": 3,
+        "bbox": [
+          62,
+          151,
+          411,
+          357
+        ]
+      },
+      {
+        "frame": 4,
+        "bbox": [
+          68,
+          137,
+          421,
+          366
+        ]
+      },
+      {
+        "frame": 5,
+        "bbox": [
+          69,
+          129,
+          428,
+          392
+        ]
+      },
+      {
+        "frame": 6,
+        "bbox": [
+          18,
+          95,
+          452,
+          420
+        ]
+      },
+      {
+        "frame": 7,
+        "bbox": [
+          64,
+          133,
+          428,
+          384
+        ]
+      },
+      {
+        "frame": 8,
+        "bbox": [
+          83,
+          136,
+          401,
+          363
+        ]
+      },
+      {
+        "frame": 9,
+        "bbox": [
+          76,
+          153,
+          392,
+          355
+        ]
+      },
+      {
+        "frame": 10,
+        "bbox": [
+          110,
+          183,
+          369,
+          340
+        ]
+      },
+      {
+        "frame": 11,
+        "bbox": [
+          128,
+          187,
+          369,
+          353
+        ]
+      },
+      {
+        "frame": 12,
+        "bbox": [
+          174,
+          197,
+          352,
+          328
+        ]
+      },
+      {
+        "frame": 13,
+        "bbox": [
+          86,
+          173,
+          378,
+          345
+        ]
+      },
+      {
+        "frame": 14,
+        "bbox": [
+          59,
+          136,
+          414,
+          379
+        ]
+      },
+      {
+        "frame": 15,
+        "bbox": [
+          65,
+          138,
+          427,
+          373
+        ]
+      },
+      {
+        "frame": 16,
+        "bbox": [
+          106,
+          165,
+          356,
+          349
+        ]
+      }
+    ],
+    "core_xy": [
+      290,
+      259
+    ]
+  }
+}
