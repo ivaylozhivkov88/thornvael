@@ -1,0 +1,486 @@
+{
+  "male": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "male-sword-attack-s.png",
+      "bbox_in_cell": [
+        162,
+        62,
+        373,
+        494
+      ],
+      "trimmed_size": [
+        211,
+        432
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "male-sword-attack-sse.png",
+      "bbox_in_cell": [
+        130,
+        63,
+        411,
+        493
+      ],
+      "trimmed_size": [
+        281,
+        430
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "male-sword-attack-se.png",
+      "bbox_in_cell": [
+        110,
+        63,
+        460,
+        490
+      ],
+      "trimmed_size": [
+        350,
+        427
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "male-sword-attack-ese.png",
+      "bbox_in_cell": [
+        97,
+        63,
+        480,
+        487
+      ],
+      "trimmed_size": [
+        383,
+        424
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "male-sword-attack-e.png",
+      "bbox_in_cell": [
+        89,
+        61,
+        498,
+        489
+      ],
+      "trimmed_size": [
+        409,
+        428
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "male-sword-attack-ene.png",
+      "bbox_in_cell": [
+        86,
+        62,
+        500,
+        490
+      ],
+      "trimmed_size": [
+        414,
+        428
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "male-sword-attack-ne.png",
+      "bbox_in_cell": [
+        100,
+        62,
+        492,
+        491
+      ],
+      "trimmed_size": [
+        392,
+        429
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "male-sword-attack-nne.png",
+      "bbox_in_cell": [
+        123,
+        62,
+        470,
+        492
+      ],
+      "trimmed_size": [
+        347,
+        430
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "male-sword-attack-n.png",
+      "bbox_in_cell": [
+        133,
+        63,
+        340,
+        493
+      ],
+      "trimmed_size": [
+        207,
+        430
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "male-sword-attack-nnw.png",
+      "bbox_in_cell": [
+        57,
+        63,
+        390,
+        487
+      ],
+      "trimmed_size": [
+        333,
+        424
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "male-sword-attack-nw.png",
+      "bbox_in_cell": [
+        37,
+        63,
+        410,
+        488
+      ],
+      "trimmed_size": [
+        373,
+        425
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "male-sword-attack-wnw.png",
+      "bbox_in_cell": [
+        20,
+        62,
+        422,
+        487
+      ],
+      "trimmed_size": [
+        402,
+        425
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "male-sword-attack-w.png",
+      "bbox_in_cell": [
+        11,
+        62,
+        422,
+        489
+      ],
+      "trimmed_size": [
+        411,
+        427
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "male-sword-attack-wsw.png",
+      "bbox_in_cell": [
+        16,
+        61,
+        417,
+        490
+      ],
+      "trimmed_size": [
+        401,
+        429
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "male-sword-attack-sw.png",
+      "bbox_in_cell": [
+        25,
+        62,
+        416,
+        490
+      ],
+      "trimmed_size": [
+        391,
+        428
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "male-sword-attack-ssw.png",
+      "bbox_in_cell": [
+        168,
+        59,
+        383,
+        494
+      ],
+      "trimmed_size": [
+        215,
+        435
+      ]
+    }
+  ],
+  "female": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "female-sword-attack-s.png",
+      "bbox_in_cell": [
+        162,
+        62,
+        372,
+        494
+      ],
+      "trimmed_size": [
+        210,
+        432
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "female-sword-attack-sse.png",
+      "bbox_in_cell": [
+        130,
+        63,
+        412,
+        492
+      ],
+      "trimmed_size": [
+        282,
+        429
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "female-sword-attack-se.png",
+      "bbox_in_cell": [
+        110,
+        62,
+        460,
+        490
+      ],
+      "trimmed_size": [
+        350,
+        428
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "female-sword-attack-ese.png",
+      "bbox_in_cell": [
+        97,
+        62,
+        480,
+        486
+      ],
+      "trimmed_size": [
+        383,
+        424
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "female-sword-attack-e.png",
+      "bbox_in_cell": [
+        89,
+        62,
+        498,
+        489
+      ],
+      "trimmed_size": [
+        409,
+        427
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "female-sword-attack-ene.png",
+      "bbox_in_cell": [
+        86,
+        63,
+        500,
+        489
+      ],
+      "trimmed_size": [
+        414,
+        426
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "female-sword-attack-ne.png",
+      "bbox_in_cell": [
+        100,
+        63,
+        492,
+        491
+      ],
+      "trimmed_size": [
+        392,
+        428
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "female-sword-attack-nne.png",
+      "bbox_in_cell": [
+        123,
+        62,
+        470,
+        492
+      ],
+      "trimmed_size": [
+        347,
+        430
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "female-sword-attack-n.png",
+      "bbox_in_cell": [
+        133,
+        61,
+        340,
+        493
+      ],
+      "trimmed_size": [
+        207,
+        432
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "female-sword-attack-nnw.png",
+      "bbox_in_cell": [
+        58,
+        62,
+        389,
+        487
+      ],
+      "trimmed_size": [
+        331,
+        425
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "female-sword-attack-nw.png",
+      "bbox_in_cell": [
+        38,
+        62,
+        409,
+        487
+      ],
+      "trimmed_size": [
+        371,
+        425
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "female-sword-attack-wnw.png",
+      "bbox_in_cell": [
+        20,
+        62,
+        422,
+        487
+      ],
+      "trimmed_size": [
+        402,
+        425
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "female-sword-attack-w.png",
+      "bbox_in_cell": [
+        11,
+        62,
+        422,
+        489
+      ],
+      "trimmed_size": [
+        411,
+        427
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "female-sword-attack-wsw.png",
+      "bbox_in_cell": [
+        16,
+        62,
+        417,
+        490
+      ],
+      "trimmed_size": [
+        401,
+        428
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "female-sword-attack-sw.png",
+      "bbox_in_cell": [
+        26,
+        62,
+        416,
+        490
+      ],
+      "trimmed_size": [
+        390,
+        428
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "female-sword-attack-ssw.png",
+      "bbox_in_cell": [
+        168,
+        60,
+        383,
+        494
+      ],
+      "trimmed_size": [
+        215,
+        434
+      ]
+    }
+  ]
+}
