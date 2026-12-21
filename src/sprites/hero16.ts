@@ -78,9 +78,9 @@ export function dir4FrameIndex(sector: Dir4Sector, frame: Dir4Frame | number): n
   return DIR4_SECTORS.indexOf(sector) * 4 + Math.max(0, Math.min(3, Math.round(frame) - 1));
 }
 
-export type HeroWeaponKind = 'sword' | 'axe' | 'bow' | 'crossbow' | 'staff' | 'wand' | 'mace';
-/** Attack-pose kinds: weapon kinds plus `dagger` (no dagger carry set; daggers carry on sword-16). */
-export type HeroAttackKind = HeroWeaponKind | 'dagger';
+export type HeroWeaponKind = 'sword' | 'dagger' | 'axe' | 'bow' | 'crossbow' | 'staff' | 'wand' | 'mace';
+/** Attack-pose kinds match carrying weapon kinds (daggers have their own carry and attack sets). */
+export type HeroAttackKind = HeroWeaponKind;
 export interface HeroWeaponInfo {
   name: string;
   cls?: number;
@@ -105,17 +105,14 @@ export function classifyHeroWeaponKind(itemDef?: HeroWeaponInfo | null): HeroWea
   if (name.includes('wand') || name.includes('siphon') || name.includes('focus')) return 'wand';
   if (name.includes('staff')) return 'staff';
   if (name.includes('mace') || name.includes('hammer') || name.includes('cudgel') || name.includes('maul') || name.includes('morningstar') || name.includes('flail')) return 'mace';
-  if (itemDef.cls === 2 && !name.includes('dagger')) return 'staff';
+  if (/dagger|\bdirk\b|stiletto|main-gauche|misericord|\bshiv\b|\bknife\b|\bkris\b/.test(name)) return 'dagger';
+  if (itemDef.cls === 2) return 'staff';
   return 'sword';
 }
 
-/** Daggers/knives: carry on sword-16 (right-hand blade) but swing with dagger-attack-16. */
+/** Attack-pose kind: daggers swing with dagger-attack sets, every other kind matches its carrying kind. */
 export function classifyHeroAttackKind(itemDef?: HeroWeaponInfo | null): HeroAttackKind | null {
-  if (!itemDef) return null;
-  const kind = classifyHeroWeaponKind(itemDef);
-  if (kind !== 'sword') return kind;
-  const name = `${itemDef.name} ${itemDef.trueName ?? ''}`.toLowerCase();
-  return /dagger|\bdirk\b|stiletto|main-gauche|misericord|\bshiv\b|\bknife\b|\bkris\b/.test(name) ? 'dagger' : 'sword';
+  return itemDef ? classifyHeroWeaponKind(itemDef) : null;
 }
 
 export type HeroBodyKind = 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe';
@@ -179,6 +176,7 @@ export const HERO16_SET_LIST: readonly Dir16SetDef[] = [
   { id: 'sword-16', slot: 'weapon', kind: 'sword', folder: 'sword-16', manifest: 'manifest.json', prefix: 'sword' },
   { id: 'sword-attack-16', slot: 'weapon-attack', kind: 'sword', folder: 'sword-attack-16', manifest: 'manifest.json', prefix: 'sword-attack' },
   { id: 'sword-attack-4dir', slot: 'weapon-attack-4dir', kind: 'sword', folder: 'sword-attack-4dir', manifest: 'manifest.json', prefix: 'sword-attack' },
+  { id: 'dagger-16', slot: 'weapon', kind: 'dagger', folder: 'dagger-16', manifest: 'manifest.json', prefix: 'dagger' },
   { id: 'dagger-attack-16', slot: 'weapon-attack', kind: 'dagger', folder: 'dagger-attack-16', manifest: 'manifest.json', prefix: 'dagger-attack' },
   { id: 'dagger-attack-4dir', slot: 'weapon-attack-4dir', kind: 'dagger', folder: 'dagger-attack-4dir', manifest: 'manifest.json', prefix: 'dagger-attack' },
   { id: 'axe-16', slot: 'weapon', kind: 'axe', folder: 'axe-16', manifest: 'manifest.json', prefix: 'axe' },
@@ -373,6 +371,7 @@ function toFrameMeta(sector: Dir16Sector, bboxRaw: unknown, trimmedRaw: unknown,
  * - `bow-16` / `armor-16` / `shield-16`: `{ male: { s: { bbox, trimmed_size } } }`
  * - `sword-attack-16` / `mace-attack-16` / `dagger-attack-16` / `bow-attack-16` / `crossbow-attack-16` / `staff-attack-16` / `wand-attack-16`:
  *   `{ male: [{ short, direction, file, bbox_in_cell, trimmed_size }] }`
+ * - `dagger-16`: `{ sprites: { male: [{ short, file, trimmed_file, bbox_in_cell, trimmed_size }] } }`
  * - `helmet-16` / `boots-16` / `robe-16` / `lava-armor-16` / `roman-armor-16` / `veil-robe-16` /
  *   `mace-16` / `crossbow-16` / `staff-16` / `wand-16` / `axe-attack-16`:
  *   `{ sprites: { male: { s: { bbox_in_cell, trimmed_size, cell } } } }`
@@ -390,7 +389,7 @@ export function normalizeDir16Manifest(raw: unknown, sex: Dir16Sex): Dir16SetMan
     for (const item of block) {
       if (!item || typeof item !== 'object') throw new Error('hero16 manifest: invalid entry');
       const row = item as Record<string, unknown>;
-      rows.push({ short: row.short, bbox: row.bbox_in_cell ?? row.bbox, trimmed: row.trimmed_size });
+      rows.push({ short: row.short ?? row.direction, bbox: row.bbox_in_cell ?? row.bbox, trimmed: row.trimmed_size });
     }
   } else {
     for (const [short, item] of Object.entries(block as Record<string, unknown>)) {

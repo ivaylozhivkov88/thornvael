@@ -2033,7 +2033,7 @@ export class Renderer {
     const handX = hx + Math.cos(weaponAng) * (7 * scale);
     const handY = hy - 14 * scale + Math.sin(weaponAng) * (4 * scale);
 
-    if (weaponKind === 'sword' || weaponKind === 'axe' || weaponKind === 'mace') {
+    if (weaponKind === 'sword' || weaponKind === 'dagger' || weaponKind === 'axe' || weaponKind === 'mace') {
       const tipDist = (weaponKind === 'sword' ? 20 : 16) * scale;
       drawGlint(g, handX + Math.cos(weaponAng) * tipDist, handY + Math.sin(weaponAng) * tipDist, sim.tick, 77);
     } else if (weaponKind === 'staff' || weaponKind === 'wand') {

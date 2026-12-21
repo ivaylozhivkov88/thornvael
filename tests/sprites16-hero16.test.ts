@@ -80,19 +80,21 @@ describe('sprites16: 16 direction sectors', () => {
 
 describe('sprites16: manifests, files and pivot normalisation', () => {
   it('normalises every shipped manifest shape for both sexes', () => {
-    const shapes: Record<string, 'array' | 'object' | 'sprites'> = {
+    const shapes: Record<string, 'array' | 'object' | 'sprites' | 'sprites-array'> = {
       'sword-16': 'array', 'axe-16': 'object', 'bow-16': 'object', 'armor-16': 'object',
       'shield-16': 'object', 'helmet-16': 'sprites', 'boots-16': 'sprites', 'robe-16': 'sprites',
       'mace-16': 'sprites', 'staff-16': 'sprites', 'crossbow-16': 'sprites', 'wand-16': 'sprites',
       'lava-armor-16': 'sprites', 'roman-armor-16': 'sprites', 'veil-robe-16': 'sprites',
       'sword-attack-16': 'array', 'axe-attack-16': 'sprites', 'mace-attack-16': 'array', 'dagger-attack-16': 'array',
       'bow-attack-16': 'array', 'crossbow-attack-16': 'array', 'staff-attack-16': 'array', 'wand-attack-16': 'array',
+      'dagger-16': 'sprites-array',
     };
     for (const [folder, shape] of Object.entries(shapes)) {
       const raw = rawManifest(folder);
       if (shape === 'array') expect(Array.isArray(raw.male)).toBe(true);
       if (shape === 'object') { expect(Array.isArray(raw.male)).toBe(false); expect(raw.male.s).toBeDefined(); }
       if (shape === 'sprites') { expect(raw.sprites.male.s).toBeDefined(); expect(raw.male).toBeUndefined(); }
+      if (shape === 'sprites-array') { expect(Array.isArray(raw.sprites.male)).toBe(true); expect(raw.male).toBeUndefined(); }
       const setDef = HERO16_SETS[folder]!;
       expect(setDef).toBeDefined();
       for (const sex of DIR16_SEXES) {
@@ -183,7 +185,7 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
     expect(() => normalizeDir16Manifest({}, 'female')).toThrow(/missing female/);
   });
 
-  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 992 full-body frames', () => {
+  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 1024 full-body frames', () => {
     let minHeight = Infinity;
     let maxHeight = 0;
     for (const setDef of Object.values(HERO16_SETS)) {
@@ -262,6 +264,10 @@ describe('sprites16: weapon and body-armor classification', () => {
       expect(classifyHeroWeaponKind({ name })).toBe('sword');
       expect(hero16WeaponSet({ name })).toBe('sword-16');
     }
+    for (const name of ['Shadow Dirk', 'Flint Stiletto', 'Main-Gauche', 'Main-Gauche Dagger', "Widow's Knife"]) {
+      expect(classifyHeroWeaponKind({ name })).toBe('dagger');
+      expect(hero16WeaponSet({ name })).toBe('dagger-16');
+    }
     for (const name of ['Woodcutter Handaxe', 'Bearded Battleaxe', 'Tempered War Axe', 'Crescent Broadaxe', 'Berserker Decapitator', 'Cleaver of the Bog Troll']) {
       expect(classifyHeroWeaponKind({ name })).toBe('axe');
       expect(hero16WeaponSet({ name })).toBe('axe-16');
@@ -286,11 +292,11 @@ describe('sprites16: weapon and body-armor classification', () => {
       expect(classifyHeroWeaponKind({ name })).toBe('wand');
       expect(hero16WeaponSet({ name })).toBe('wand-16');
     }
-    // Any other mage-bound weapon (cls mask 2) falls back to the staff set; a dagger stays a sword.
+    // Any other mage-bound weapon (cls mask 2) falls back to the staff set; daggers now have their own dagger-16 carry set.
     expect(classifyHeroWeaponKind({ name: 'Bone Relic', cls: 2 })).toBe('staff');
     expect(hero16WeaponSet({ name: 'Bone Relic', cls: 2 })).toBe('staff-16');
-    expect(classifyHeroWeaponKind({ name: 'Main-Gauche Dagger', cls: 2 })).toBe('sword');
-    expect(hero16WeaponSet({ name: 'Main-Gauche Dagger', cls: 2 })).toBe('sword-16');
+    expect(classifyHeroWeaponKind({ name: 'Main-Gauche Dagger', cls: 2 })).toBe('dagger');
+    expect(hero16WeaponSet({ name: 'Main-Gauche Dagger', cls: 2 })).toBe('dagger-16');
     // Null/undefined keep the legacy presentation default; no weapon item draws no weapon layer.
     expect(classifyHeroWeaponKind(null)).toBe('sword');
     expect(hero16WeaponSet(undefined)).toBeNull();
@@ -375,7 +381,7 @@ describe('sprites16: weapon and body-armor classification', () => {
   it('only registers sets whose art (and derived pieces) actually ship', () => {
     expect(Object.keys(HERO16_SETS).sort()).toEqual([
       'armor-16', 'axe-16', 'axe-attack-16', 'axe-attack-4dir', 'boots-16', 'bow-16', 'bow-attack-16', 'bow-attack-4dir',
-      'crossbow-16', 'crossbow-attack-16', 'crossbow-attack-4dir', 'dagger-attack-16', 'dagger-attack-4dir', 'helmet-16',
+      'crossbow-16', 'crossbow-attack-16', 'crossbow-attack-4dir', 'dagger-16', 'dagger-attack-16', 'dagger-attack-4dir', 'helmet-16',
       'lava-armor-16', 'mace-16', 'mace-attack-16', 'mace-attack-4dir', 'robe-16', 'roman-armor-16', 'shield-16',
       'staff-16', 'staff-attack-16', 'staff-attack-4dir', 'sword-16', 'sword-attack-16', 'sword-attack-4dir',
       'veil-robe-16', 'wand-16', 'wand-attack-16', 'wand-attack-4dir',
@@ -553,7 +559,7 @@ describe('sprites16: per-slot layer composition', () => {
       attackStack('weapon-attack-4dir', 'crossbow-attack-4dir', false),
     );
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: false }))).toEqual([
-      'weapon:sword-16:female:full',
+      'weapon:dagger-16:female:full',
       'armor:armor-16:female:piece',
       'boots:boots-16:female:piece',
       'helmet:helmet-16:female:piece',
