@@ -8,6 +8,9 @@ import { Dir16Atlas } from './dir16-atlas';
 import {
   DIR16_DISPLAY_SCALE,
   DIR16_GROUND_OFFSET,
+  dir4FrameForAttackAge,
+  dir4FrameIndex,
+  dir4SectorForDir16Sector,
   dir16SectorForSimDir,
   dir16SectorName,
   type HeroLayerEntry,
@@ -841,11 +844,19 @@ export class UnitSprite extends Container {
       const pendingTint = this.bossDef && statusTint === 0 ? this.bossDef.auraTint : statusTint;
       const layerTint = stone ? 0x8a8a8a : pendingTint > 0 ? pendingTint : 0xffffff;
       const scale = DIR16_DISPLAY_SCALE;
+      const attack4Frame = pose ? dir4FrameForAttackAge(pose.age) : 1;
       let frameLabel = '';
       for (const entry of this.hero16Layers) {
         const view = this.hero16Views.get(hero16ViewKey(entry))!;
-        const frame = view.atlas!.frame(sector);
-        const viewKey = `${entry.setId}/${entry.sex}/${sector}`;
+        let frameIndex = sector;
+        let framePart: string = dir16SectorName(sector);
+        if (entry.def.slot === 'weapon-attack-4dir') {
+          const dir4 = dir4SectorForDir16Sector(sector);
+          frameIndex = dir4FrameIndex(dir4, attack4Frame);
+          framePart = `${dir4}${attack4Frame}`;
+        }
+        const frame = view.atlas!.frame(frameIndex);
+        const viewKey = `${entry.setId}/${entry.sex}/${framePart}`;
         if (view.frameKey !== viewKey) {
           view.sprite.texture = frame.texture;
           view.sector = sector;
@@ -855,7 +866,7 @@ export class UnitSprite extends Container {
         view.sprite.scale.set(scale, scale);
         if (view.sprite.tint !== layerTint) view.sprite.tint = layerTint;
         view.sprite.visible = true;
-        frameLabel = `${entry.setId}/${entry.sex}/${dir16SectorName(sector)}`;
+        frameLabel = `${entry.setId}/${entry.sex}/${framePart}`;
       }
       this.hero16Frame = frameLabel;
     } else {

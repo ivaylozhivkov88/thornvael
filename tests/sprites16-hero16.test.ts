@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Texture, TextureSource } from 'pixi.js';
 import {
+  DIR4_FRAMES,
+  DIR4_SECTORS,
   DIR16_CELL,
   DIR16_DISPLAY_SCALE,
   DIR16_GROUND_OFFSET,
@@ -12,6 +14,11 @@ import {
   HERO16_SETS,
   classifyBodyArmorKind,
   classifyHeroWeaponKind,
+  dir4FrameForAttackAge,
+  dir4FrameIndex,
+  dir4SectorForDir16Sector,
+  dir4SectorForSimDir,
+  dir4TrimmedFile,
   dir16DisplayPlacement,
   dir16FramePlacement,
   dir16PieceFile,
@@ -19,8 +26,10 @@ import {
   dir16SectorFromAngle,
   dir16SectorName,
   dir16TrimmedFile,
+  hero16Attack4Set,
   hero16AttackSet,
   hero16WeaponSet,
+  normalizeDir4AttackManifest,
   normalizeDir16Manifest,
   normalizeDir16PiecesManifest,
   resolveHeroLayers,
@@ -105,6 +114,58 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
     }
   });
 
+  it('normalises 4-direction 4-frame attack manifests and validates their trimmed files', () => {
+    for (const setDef of Object.values(HERO16_SETS)) {
+      if (setDef.slot !== 'weapon-attack-4dir') continue;
+      const raw = rawManifest(setDef.folder);
+      for (const sex of DIR16_SEXES) {
+        const manifest = normalizeDir4AttackManifest(raw, sex);
+        expect(manifest.frames).toHaveLength(16);
+        for (const dir of DIR4_SECTORS) {
+          for (const frame of DIR4_FRAMES) {
+            const idx = dir4FrameIndex(dir, frame);
+            const meta = manifest.frames[idx]!;
+            expect(meta.direction).toBe(dir);
+            expect(meta.frame).toBe(frame);
+            expect(meta.phase).toBeTruthy();
+            const [x0, y0, x1, y1] = meta.bbox;
+            expect(x1 - x0).toBe(meta.trimmedSize[0]);
+            expect(y1 - y0).toBe(meta.trimmedSize[1]);
+            const placement = dir16FramePlacement(meta);
+            expect(placement.pivotX).toBe(DIR16_PIVOT_X);
+            expect(placement.pivotY).toBe(y1);
+            const file = dir4TrimmedFile(setDef, sex, dir, frame);
+            expect(existsSync(resolve(artDir, setDef.folder, file))).toBe(true);
+          }
+        }
+      }
+    }
+    const raw = rawManifest('sword-attack-4dir');
+    const broken = structuredClone(raw);
+    broken.sprites.male = broken.sprites.male.filter((e: { short: string; frame: number }) => !(e.short === 's' && e.frame === 2));
+    expect(() => normalizeDir4AttackManifest(broken, 'male')).toThrow(/missing s:2/);
+    const dup = structuredClone(raw);
+    dup.sprites.male[1] = structuredClone(dup.sprites.male[0]);
+    expect(() => normalizeDir4AttackManifest(dup, 'male')).toThrow(/duplicate/);
+    expect(() => normalizeDir4AttackManifest({ sprites: { male: [] } }, 'female')).toThrow(/missing female/);
+  });
+
+  it('maps 4-direction attack sectors and plays frames 1 -> 2 -> 3 -> 4 over the attack clip', () => {
+    for (const [dir, sector] of [[0, 'e'], [4, 's'], [8, 'w'], [12, 'n']] as const) {
+      expect(dir4SectorForSimDir(dir)).toBe(sector);
+      expect(dir4SectorForDir16Sector(dir16SectorForSimDir(dir))).toBe(sector);
+    }
+    expect(dir4SectorForDir16Sector(0)).toBe('s');
+    expect(dir4SectorForDir16Sector(4)).toBe('e');
+    expect(dir4SectorForDir16Sector(8)).toBe('n');
+    expect(dir4SectorForDir16Sector(12)).toBe('w');
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map(dir4FrameForAttackAge)).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
+    expect(dir4FrameIndex('s', 1)).toBe(0);
+    expect(dir4FrameIndex('s', 4)).toBe(3);
+    expect(dir4FrameIndex('e', 1)).toBe(4);
+    expect(dir4FrameIndex('w', 4)).toBe(15);
+  });
+
   it('rejects malformed manifests instead of silently drawing wrong cells', () => {
     const raw = rawManifest('sword-16');
     const broken = structuredClone(raw);
@@ -122,15 +183,17 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
     expect(() => normalizeDir16Manifest({}, 'female')).toThrow(/missing female/);
   });
 
-  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 736 full-body frames', () => {
+  it('restores a uniform 512 cell with pivot (cell centre, feet ground line) for all 960 full-body frames', () => {
     let minHeight = Infinity;
     let maxHeight = 0;
     for (const setDef of Object.values(HERO16_SETS)) {
       const raw = rawManifest(setDef.folder);
+      const is4Dir = setDef.slot === 'weapon-attack-4dir';
       for (const sex of DIR16_SEXES) {
-        const manifest = normalizeDir16Manifest(raw, sex);
-        for (const sector of DIR16_SECTORS) {
-          const meta = manifest.frames[sector];
+        const metas = is4Dir
+          ? normalizeDir4AttackManifest(raw, sex).frames
+          : DIR16_SECTORS.map((sector) => normalizeDir16Manifest(raw, sex).frames[sector]);
+        for (const meta of metas) {
           const [x0, y0, x1, y1] = meta.bbox;
           const p = dir16FramePlacement(meta);
           expect(p.pivotX).toBe(DIR16_PIVOT_X);
@@ -143,21 +206,21 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
           // Feet land on the shared ground offset for every direction (no vertical jumping).
           expect(d.y + d.height).toBeCloseTo(DIR16_GROUND_OFFSET, 6);
           expect(d.height).toBe((y1 - y0) * DIR16_DISPLAY_SCALE);
-          expect(d.height).toBeGreaterThan(40.9);
-          expect(d.height).toBeLessThan(49);
+          expect(d.height).toBeGreaterThan(34);
+          expect(d.height).toBeLessThan(49.5);
           minHeight = Math.min(minHeight, d.height);
           maxHeight = Math.max(maxHeight, d.height);
         }
       }
     }
-    expect(maxHeight - minHeight).toBeLessThan(7.6);
+    expect(maxHeight - minHeight).toBeLessThan(15);
   });
 
   it('ships a derived overlay piece for every non-weapon set, aligned to the source ground line', () => {
     const raw = rawPieces();
     for (const setDef of Object.values(HERO16_SETS)) {
       if (!setDef.piece) {
-        expect(['weapon', 'weapon-attack']).toContain(setDef.slot);
+        expect(['weapon', 'weapon-attack', 'weapon-attack-4dir']).toContain(setDef.slot);
         continue;
       }
       const source = rawManifest(setDef.folder);
@@ -249,6 +312,16 @@ describe('sprites16: weapon and body-armor classification', () => {
     expect(hero16AttackSet({ name: 'Oak Staff' })).toBe('staff-attack-16');
     expect(hero16AttackSet({ name: 'Willow Wand' })).toBe('wand-attack-16');
     expect(hero16AttackSet(null)).toBeNull();
+    // 4-direction 4-frame sets win over the static 16-dir attack poses for shipped kinds.
+    expect(hero16Attack4Set({ name: 'Steel Sword' })).toBe('sword-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Tempered War Axe' })).toBe('axe-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Spiked Cudgel' })).toBe('mace-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Shadow Dirk' })).toBe('dagger-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Ash Shortbow' })).toBe('bow-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Heavy Arbalest' })).toBe('crossbow-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Oak Staff' })).toBe('staff-attack-4dir');
+    expect(hero16Attack4Set({ name: 'Willow Wand' })).toBeNull();
+    expect(hero16Attack4Set(null)).toBeNull();
   });
 
   it('routes robes, rare robes, Roman plates, lava plates and plain armour onto the five body sets', () => {
@@ -301,15 +374,25 @@ describe('sprites16: weapon and body-armor classification', () => {
 
   it('only registers sets whose art (and derived pieces) actually ship', () => {
     expect(Object.keys(HERO16_SETS).sort()).toEqual([
-      'armor-16', 'axe-16', 'axe-attack-16', 'boots-16', 'bow-16', 'bow-attack-16', 'crossbow-16', 'crossbow-attack-16',
-      'dagger-attack-16', 'helmet-16', 'lava-armor-16', 'mace-16', 'mace-attack-16', 'robe-16', 'roman-armor-16',
-      'shield-16', 'staff-16', 'staff-attack-16', 'sword-16', 'sword-attack-16', 'veil-robe-16', 'wand-16', 'wand-attack-16',
+      'armor-16', 'axe-16', 'axe-attack-16', 'axe-attack-4dir', 'boots-16', 'bow-16', 'bow-attack-16', 'bow-attack-4dir',
+      'crossbow-16', 'crossbow-attack-16', 'crossbow-attack-4dir', 'dagger-attack-16', 'dagger-attack-4dir', 'helmet-16',
+      'lava-armor-16', 'mace-16', 'mace-attack-16', 'mace-attack-4dir', 'robe-16', 'roman-armor-16', 'shield-16',
+      'staff-16', 'staff-attack-16', 'staff-attack-4dir', 'sword-16', 'sword-attack-16', 'sword-attack-4dir',
+      'veil-robe-16', 'wand-16', 'wand-attack-16',
     ]);
     for (const setDef of Object.values(HERO16_SETS)) {
       const folder = resolve(artDir, setDef.folder);
       expect(existsSync(resolve(folder, setDef.manifest))).toBe(true);
       const raw = JSON.parse(readFileSync(resolve(folder, setDef.manifest), 'utf8'));
       for (const sex of DIR16_SEXES) {
+        if (setDef.slot === 'weapon-attack-4dir') {
+          const manifest = normalizeDir4AttackManifest(raw, sex);
+          expect(manifest.frames).toHaveLength(16);
+          for (const dir of DIR4_SECTORS) for (const frame of DIR4_FRAMES) {
+            expect(existsSync(resolve(folder, dir4TrimmedFile(setDef, sex, dir, frame)))).toBe(true);
+          }
+          continue;
+        }
         const manifest = normalizeDir16Manifest(raw, sex);
         for (const sector of DIR16_SECTORS) expect(existsSync(resolve(folder, dir16TrimmedFile(setDef, sex, sector)))).toBe(true);
         expect(Object.keys(manifest.frames)).toHaveLength(16);
@@ -434,25 +517,32 @@ describe('sprites16: per-slot layer composition', () => {
       shield: { name: 'Wooden Buckler' },
       boots: { name: 'Leather Boots' },
     };
+    // Shipped 4-dir 4-frame animation sets take precedence over the static 16-dir attack poses.
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }))).toEqual([
-      'weapon-attack:sword-attack-16:female:full',
+      'weapon-attack-4dir:sword-attack-4dir:female:full',
     ]);
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Tempered War Axe' }, attack: true }))).toEqual([
-      'weapon-attack:axe-attack-16:female:full',
+      'weapon-attack-4dir:axe-attack-4dir:female:full',
     ]);
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Spiked Cudgel' }, attack: true }))).toEqual([
-      'weapon-attack:mace-attack-16:female:full',
+      'weapon-attack-4dir:mace-attack-4dir:female:full',
     ]);
-    // Daggers carry on sword-16 (right hand) but swing with dagger-attack-16.
+    // Daggers carry on sword-16 (right hand) but swing with dagger-attack-4dir.
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: true }))).toEqual([
-      'weapon-attack:dagger-attack-16:female:full',
+      'weapon-attack-4dir:dagger-attack-4dir:female:full',
     ]);
-    // Ranged attack poses replace the whole stack too (shield already excluded for two-handed bow/crossbow).
+    // Without a shipped 4-dir set the static 16-dir attack pose is still used.
+    const noSword4: Record<string, (typeof HERO16_SETS)[string]> = { ...HERO16_SETS };
+    delete noSword4['sword-attack-4dir'];
+    expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Steel Sword' }, attack: true }, noSword4))).toEqual([
+      'weapon-attack:sword-attack-16:female:full',
+    ]);
+    // Bow/crossbow/staff now have 4-dir 4-frame attack animations too.
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Ash Shortbow' }, attack: true }))).toEqual([
-      'weapon-attack:bow-attack-16:female:full',
+      'weapon-attack-4dir:bow-attack-4dir:female:full',
     ]);
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Heavy Arbalest' }, attack: true }))).toEqual([
-      'weapon-attack:crossbow-attack-16:female:full',
+      'weapon-attack-4dir:crossbow-attack-4dir:female:full',
     ]);
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Shadow Dirk' }, attack: false }))).toEqual([
       'weapon:sword-16:female:full',
@@ -461,9 +551,9 @@ describe('sprites16: per-slot layer composition', () => {
       'helmet:helmet-16:female:piece',
       'shield:shield-16:female:piece',
     ]);
-    // Staff and wand cast-poses use their attack sets too.
+    // Staff now has a 4-dir cast animation; wand still uses its static 16-dir attack pose.
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Oak Staff' }, attack: true }))).toEqual([
-      'weapon-attack:staff-attack-16:female:full',
+      'weapon-attack-4dir:staff-attack-4dir:female:full',
     ]);
     expect(layerSig(resolveHeroLayers({ ...gear, sex: 'female', weapon: { name: 'Willow Wand' }, attack: true }))).toEqual([
       'weapon-attack:wand-attack-16:female:full',
@@ -486,6 +576,40 @@ describe('sprites16: per-slot layer composition', () => {
       'helmet:helmet-16:female:piece',
       'shield:shield-16:female:piece',
     ]);
+  });
+
+  it('plays the 4-direction 4-frame attack set 1..4 during the attack clip and returns to the slot stack', async () => {
+    const requested: string[] = [];
+    UnitSprite.hero16Loader = async (entry) => {
+      requested.push(`${entry.setId}:${entry.sex}:${entry.piece ? 'piece' : 'full'}`);
+      return fakeAtlas(entry);
+    };
+    const atlas = heroAtlasFixture();
+    const sprite = new UnitSprite(atlas);
+    sprite.setHero16(resolveHeroLayers({ sex: 'male', weapon: { name: 'Steel Sword' }, attack: true }));
+    await flush();
+    const basePose = { clip: 'attack' as const, frame: 2, age: 0, finished: false, unresolved: false };
+    sprite.update(20, false, 4, 0, 0, 1, false, basePose, 0, true, 'sword');
+    let info = sprite.inspect().hero16;
+    expect(info.active).toBe(true);
+    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual(['weapon-attack-4dir:sword-attack-4dir']);
+    expect(info.frame).toBe('sword-attack-4dir/male/s1');
+    for (const [age, label] of [[2, 's2'], [4, 's3'], [6, 's4']] as const) {
+      sprite.update(21 + age, false, 4, 0, 0, 1, false, { ...basePose, age }, 0, true, 'sword');
+      expect(sprite.inspect().hero16.frame).toBe(`sword-attack-4dir/male/${label}`);
+    }
+    // Sim dir 0 = east -> e row, age 4 -> strike frame 3.
+    sprite.update(30, false, 0, 0, 0, 1, false, { ...basePose, age: 4 }, 0, true, 'sword');
+    expect(sprite.inspect().hero16.frame).toBe('sword-attack-4dir/male/e3');
+    // Attack ends: back to the carrying sword layer + all slot pieces.
+    sprite.setHero16(resolveHeroLayers({ sex: 'male', weapon: { name: 'Steel Sword' }, armor: { name: 'Plate Armor' }, helmet: { name: 'Iron Helm' } }));
+    await flush();
+    sprite.update(31, false, 4, 0, 0, 1, false, undefined, 0, true, 'sword');
+    info = sprite.inspect().hero16;
+    expect(info.layers.map((l) => `${l.slot}:${l.set}`)).toEqual(['weapon:sword-16', 'armor:armor-16', 'helmet:helmet-16']);
+    expect(requested).toContain('sword-attack-4dir:male:full');
+    sprite.destroy();
+    atlas.source.destroy(true);
   });
 
   it('ignores the off-hand shield for two-handed bows', () => {

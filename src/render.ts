@@ -2359,7 +2359,7 @@ export class Renderer {
               boots: bootsDef ?? null,
             })
           : [];
-        const attack16 = hero16Layers.some((layer) => layer.slot === 'weapon-attack');
+        const attack16 = hero16Layers.some((layer) => layer.slot === 'weapon-attack' || layer.slot === 'weapon-attack-4dir');
         const helmet16 = attack16 || hero16Layers.some((layer) => layer.slot === 'helmet');
         s.setHero16(hero16Layers);
         // The legacy 96px-cell helmet overlay yields to the helmet-16 slot layer (and to the attack pose).

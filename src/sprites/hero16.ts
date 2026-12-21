@@ -52,6 +52,32 @@ export function dir16SectorName(sector: number): Dir16Sector {
   return DIR16_SECTORS[((Math.round(sector) % 16) + 16) % 16]!;
 }
 
+/** 4-direction attack animation rows (S, E, N, W — 90 degree sectors). */
+export const DIR4_SECTORS = ['s', 'e', 'n', 'w'] as const;
+export type Dir4Sector = (typeof DIR4_SECTORS)[number];
+export const DIR4_FRAMES = [1, 2, 3, 4] as const;
+export type Dir4Frame = (typeof DIR4_FRAMES)[number];
+
+/** Map a 16-sector index (0 = S, 4 = E, 8 = N, 12 = W) onto the 4 attack animation rows. */
+export function dir4SectorForDir16Sector(sector: number): Dir4Sector {
+  const k = ((Math.round(sector) % 16) + 16) % 16;
+  return DIR4_SECTORS[Math.round(k / 4) % 4]!;
+}
+
+/** Map a sim direction index (0 = E, 4 = S, 8 = W, 12 = N) onto the 4 attack animation rows. */
+export function dir4SectorForSimDir(dir: number): Dir4Sector {
+  return dir4SectorForDir16Sector(dir16SectorForSimDir(dir));
+}
+
+/** 4-frame attack swing progression: age 0-7 ticks -> frames 1 (windup), 2 (raise), 3 (strike), 4 (follow-through). */
+export function dir4FrameForAttackAge(age: number): Dir4Frame {
+  return Math.min(4, 1 + Math.floor(Math.max(0, age) / 2)) as Dir4Frame;
+}
+
+export function dir4FrameIndex(sector: Dir4Sector, frame: Dir4Frame | number): number {
+  return DIR4_SECTORS.indexOf(sector) * 4 + Math.max(0, Math.min(3, Math.round(frame) - 1));
+}
+
 export type HeroWeaponKind = 'sword' | 'axe' | 'bow' | 'crossbow' | 'staff' | 'wand' | 'mace';
 /** Attack-pose kinds: weapon kinds plus `dagger` (no dagger carry set; daggers carry on sword-16). */
 export type HeroAttackKind = HeroWeaponKind | 'dagger';
@@ -128,7 +154,7 @@ export function classifyBodyArmorKind(itemDef?: HeroBodyInfo | null): HeroBodyKi
   return 'armor';
 }
 
-export type Hero16Slot = 'weapon' | 'weapon-attack' | 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe' | 'helmet' | 'shield' | 'boots';
+export type Hero16Slot = 'weapon' | 'weapon-attack' | 'weapon-attack-4dir' | 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe' | 'helmet' | 'shield' | 'boots';
 
 export interface Dir16SetDef {
   id: string;
@@ -152,17 +178,24 @@ export interface Dir16SetDef {
 export const HERO16_SET_LIST: readonly Dir16SetDef[] = [
   { id: 'sword-16', slot: 'weapon', kind: 'sword', folder: 'sword-16', manifest: 'manifest.json', prefix: 'sword' },
   { id: 'sword-attack-16', slot: 'weapon-attack', kind: 'sword', folder: 'sword-attack-16', manifest: 'manifest.json', prefix: 'sword-attack' },
+  { id: 'sword-attack-4dir', slot: 'weapon-attack-4dir', kind: 'sword', folder: 'sword-attack-4dir', manifest: 'manifest.json', prefix: 'sword-attack' },
   { id: 'dagger-attack-16', slot: 'weapon-attack', kind: 'dagger', folder: 'dagger-attack-16', manifest: 'manifest.json', prefix: 'dagger-attack' },
+  { id: 'dagger-attack-4dir', slot: 'weapon-attack-4dir', kind: 'dagger', folder: 'dagger-attack-4dir', manifest: 'manifest.json', prefix: 'dagger-attack' },
   { id: 'axe-16', slot: 'weapon', kind: 'axe', folder: 'axe-16', manifest: 'manifest.json', prefix: 'axe' },
   { id: 'axe-attack-16', slot: 'weapon-attack', kind: 'axe', folder: 'axe-attack-16', manifest: 'manifest.json', prefix: 'axe-attack' },
+  { id: 'axe-attack-4dir', slot: 'weapon-attack-4dir', kind: 'axe', folder: 'axe-attack-4dir', manifest: 'manifest.json', prefix: 'axe-attack' },
   { id: 'mace-16', slot: 'weapon', kind: 'mace', folder: 'mace-16', manifest: 'manifest.json', prefix: 'mace' },
   { id: 'mace-attack-16', slot: 'weapon-attack', kind: 'mace', folder: 'mace-attack-16', manifest: 'manifest.json', prefix: 'mace-attack' },
+  { id: 'mace-attack-4dir', slot: 'weapon-attack-4dir', kind: 'mace', folder: 'mace-attack-4dir', manifest: 'manifest.json', prefix: 'mace-attack' },
   { id: 'bow-16', slot: 'weapon', kind: 'bow', folder: 'bow-16', manifest: 'manifest.json', prefix: 'bow' },
   { id: 'bow-attack-16', slot: 'weapon-attack', kind: 'bow', folder: 'bow-attack-16', manifest: 'manifest.json', prefix: 'bow-attack' },
+  { id: 'bow-attack-4dir', slot: 'weapon-attack-4dir', kind: 'bow', folder: 'bow-attack-4dir', manifest: 'manifest.json', prefix: 'bow-attack' },
   { id: 'crossbow-16', slot: 'weapon', kind: 'crossbow', folder: 'crossbow-16', manifest: 'manifest.json', prefix: 'crossbow' },
   { id: 'crossbow-attack-16', slot: 'weapon-attack', kind: 'crossbow', folder: 'crossbow-attack-16', manifest: 'manifest.json', prefix: 'crossbow-attack' },
+  { id: 'crossbow-attack-4dir', slot: 'weapon-attack-4dir', kind: 'crossbow', folder: 'crossbow-attack-4dir', manifest: 'manifest.json', prefix: 'crossbow-attack' },
   { id: 'staff-16', slot: 'weapon', kind: 'staff', folder: 'staff-16', manifest: 'manifest.json', prefix: 'staff' },
   { id: 'staff-attack-16', slot: 'weapon-attack', kind: 'staff', folder: 'staff-attack-16', manifest: 'manifest.json', prefix: 'staff-attack' },
+  { id: 'staff-attack-4dir', slot: 'weapon-attack-4dir', kind: 'staff', folder: 'staff-attack-4dir', manifest: 'manifest.json', prefix: 'staff-attack' },
   { id: 'wand-16', slot: 'weapon', kind: 'wand', folder: 'wand-16', manifest: 'manifest.json', prefix: 'wand' },
   { id: 'wand-attack-16', slot: 'weapon-attack', kind: 'wand', folder: 'wand-attack-16', manifest: 'manifest.json', prefix: 'wand-attack' },
   { id: 'armor-16', slot: 'armor', folder: 'armor-16', manifest: 'manifest.json', prefix: 'armor', piece: true },
@@ -195,7 +228,7 @@ export function hero16WeaponSet(
   return findSet(sets, (set) => set.slot === 'weapon' && set.kind === kind)?.id ?? null;
 }
 
-/** Attack-pose set id for the equipped weapon kind (`<weapon>-attack-16`), or null when none shipped yet. */
+/** 16-direction attack-pose set id (`<weapon>-attack-16`), or null when none shipped yet. */
 export function hero16AttackSet(
   weaponDef?: HeroWeaponInfo | null,
   sets: Readonly<Record<string, Dir16SetDef>> = HERO16_SETS,
@@ -203,6 +236,16 @@ export function hero16AttackSet(
   if (!weaponDef) return null;
   const kind = classifyHeroAttackKind(weaponDef);
   return findSet(sets, (set) => set.slot === 'weapon-attack' && set.kind === kind)?.id ?? null;
+}
+
+/** 4-direction, 4-frame attack animation set id (`<weapon>-attack-4dir`), preferred over the static 16-dir attack set. */
+export function hero16Attack4Set(
+  weaponDef?: HeroWeaponInfo | null,
+  sets: Readonly<Record<string, Dir16SetDef>> = HERO16_SETS,
+): string | null {
+  if (!weaponDef) return null;
+  const kind = classifyHeroAttackKind(weaponDef);
+  return findSet(sets, (set) => set.slot === 'weapon-attack-4dir' && set.kind === kind)?.id ?? null;
 }
 
 export interface HeroLayerEntry {
@@ -241,10 +284,11 @@ export interface HeroLayerInput {
  *   off-hand shield); a stale bow/crossbow + shield pair draws the ranged weapon
  *   and skips the shield.
  * - Armor and robe are alternatives of the same body slot; never both at once.
- * - While `attack` is set and the equipped weapon kind has a shipped attack set,
- *   that attack pose is drawn as the single full-body base (first version: the
- *   attack art carries only body+weapon, so idle slot pieces are not overlaid
- *   while swinging; the full slot stack returns when the attack clip ends).
+ * - While `attack` is set, the equipped weapon kind's 4-direction 4-frame
+ *   animation (`*-attack-4dir`, rows S/E/N/W, frames 1..4) wins if shipped;
+ *   otherwise its static 16-direction `*-attack-16` pose is the single
+ *   full-body base. Both carry only body+weapon, so idle slot pieces are not
+ *   overlaid while attacking; the full slot stack returns afterwards.
  */
 export function resolveHeroLayers(
   input: HeroLayerInput,
@@ -253,6 +297,8 @@ export function resolveHeroLayers(
   const kind = input.weapon ? classifyHeroWeaponKind(input.weapon) : undefined;
   if (input.weapon && input.attack) {
     const attackKind = classifyHeroAttackKind(input.weapon);
+    const attack4Set = findSet(sets, (set) => set.slot === 'weapon-attack-4dir' && set.kind === attackKind);
+    if (attack4Set) return [{ slot: attack4Set.slot, setId: attack4Set.id, def: attack4Set, sex: input.sex, piece: false }];
     const attackSet = findSet(sets, (set) => set.slot === 'weapon-attack' && set.kind === attackKind);
     if (attackSet) return [{ slot: attackSet.slot, setId: attackSet.id, def: attackSet, sex: input.sex, piece: false }];
   }
@@ -361,6 +407,61 @@ export function normalizeDir16Manifest(raw: unknown, sex: Dir16Sex): Dir16SetMan
   return { sex, frames };
 }
 
+/**
+ * Normalise a 4-direction attack-animation manifest:
+ * `{ sprites: { male|female: [{ direction, short, frame, phase, trimmed_file, bbox_in_cell, trimmed_size }] } }`
+ * into 16 frames ordered S1..S4, E1..E4, N1..N4, W1..W4.
+ */
+export function normalizeDir4AttackManifest(raw: unknown, sex: Dir16Sex): Dir4AttackManifest {
+  if (!raw || typeof raw !== 'object') throw new Error('hero16 4dir manifest: not an object');
+  const root = raw as Record<string, unknown>;
+  const block = root.sprites && typeof root.sprites === 'object'
+    ? (root.sprites as Record<string, unknown>)[sex]
+    : root[sex];
+  if (!Array.isArray(block)) throw new Error(`hero16 4dir manifest: missing ${sex} array`);
+  const frames: Dir4FrameMeta[] = [];
+  const seen = new Set<string>();
+  for (const item of block) {
+    if (!item || typeof item !== 'object') throw new Error('hero16 4dir manifest: invalid entry');
+    const row = item as Record<string, unknown>;
+    const direction = row.short;
+    if (typeof direction !== 'string' || !(DIR4_SECTORS as readonly string[]).includes(direction)) {
+      throw new Error(`hero16 4dir manifest: unknown direction ${String(direction)}`);
+    }
+    const frame = Number(row.frame);
+    if (!Number.isInteger(frame) || frame < 1 || frame > 4) throw new Error(`hero16 4dir manifest: invalid frame ${String(row.frame)}`);
+    const key = `${direction}:${frame}`;
+    if (seen.has(key)) throw new Error(`hero16 4dir manifest: duplicate frame ${key}`);
+    seen.add(key);
+    const bbox = asNumbers(row.bbox_in_cell ?? row.bbox, 4, `bbox ${key}`) as [number, number, number, number];
+    const trimmed = asNumbers(row.trimmed_size, 2, `trimmed_size ${key}`) as [number, number];
+    if (bbox[0] < 0 || bbox[1] < 0 || bbox[2] > DIR16_CELL || bbox[3] > DIR16_CELL || bbox[2] <= bbox[0] || bbox[3] <= bbox[1]) {
+      throw new Error(`hero16 4dir manifest: bbox ${key} outside the ${DIR16_CELL} cell`);
+    }
+    if (trimmed[0] !== bbox[2] - bbox[0] || trimmed[1] !== bbox[3] - bbox[1]) {
+      throw new Error(`hero16 4dir manifest: trimmed_size ${key} disagrees with bbox`);
+    }
+    frames.push({
+      direction: direction as Dir4Sector,
+      frame: frame as Dir4Frame,
+      phase: typeof row.phase === 'string' ? row.phase : '',
+      bbox,
+      trimmedSize: trimmed,
+    });
+  }
+  for (const dir of DIR4_SECTORS) {
+    for (const frame of DIR4_FRAMES) {
+      if (!seen.has(`${dir}:${frame}`)) throw new Error(`hero16 4dir manifest: missing ${dir}:${frame}`);
+    }
+  }
+  frames.sort((a, b) => dir4FrameIndex(a.direction, a.frame) - dir4FrameIndex(b.direction, b.frame));
+  return { sex, frames };
+}
+
+export function dir4TrimmedFile(setDef: Dir16SetDef, sex: Dir16Sex, direction: Dir4Sector, frame: Dir4Frame): string {
+  return `${sex}-${setDef.prefix}-${direction}-${frame}-trimmed.png`;
+}
+
 /** Normalise `public/sprites/hero16/pieces.json` for one slot key ("armor", "helmet", ...) and sex. */
 export function normalizeDir16PiecesManifest(raw: unknown, pieceKey: string, sex: Dir16Sex): Dir16SetManifest {
   if (!raw || typeof raw !== 'object') throw new Error('hero16 pieces: not an object');
@@ -398,8 +499,22 @@ export interface Dir16FramePlacement {
   pivotY: number;
 }
 
+export interface Dir4FrameMeta {
+  direction: Dir4Sector;
+  frame: Dir4Frame;
+  phase: string;
+  bbox: readonly [number, number, number, number];
+  trimmedSize: readonly [number, number];
+}
+
+export interface Dir4AttackManifest {
+  sex: Dir16Sex;
+  /** 16 frames in atlas index order: S1..S4, E1..E4, N1..N4, W1..W4. */
+  frames: Dir4FrameMeta[];
+}
+
 /** Restores the trimmed frame onto the uniform 512 cell with pivot (256, ground line). */
-export function dir16FramePlacement(meta: Dir16FrameMeta): Dir16FramePlacement {
+export function dir16FramePlacement(meta: Pick<Dir16FrameMeta, 'bbox'> & { groundY?: number }): Dir16FramePlacement {
   const [x0, y0, x1, y1] = meta.bbox;
   const groundY = meta.groundY ?? y1;
   return {
@@ -414,7 +529,7 @@ export function dir16FramePlacement(meta: Dir16FrameMeta): Dir16FramePlacement {
 
 /** Top-left position (64px hero-cell display pixels) for a frame drawn under a UnitSprite anchor. */
 export function dir16DisplayPlacement(
-  meta: Dir16FrameMeta,
+  meta: Pick<Dir16FrameMeta, 'bbox'> & { groundY?: number },
   scale = DIR16_DISPLAY_SCALE,
 ): { x: number; y: number; width: number; height: number } {
   const p = dir16FramePlacement(meta);

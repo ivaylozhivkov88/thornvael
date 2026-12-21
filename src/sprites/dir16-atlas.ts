@@ -7,23 +7,27 @@
 import { Texture } from 'pixi.js';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
 import {
+  DIR4_FRAMES,
+  DIR4_SECTORS,
   DIR16_SECTORS,
   HERO16_PIECES_PATH,
+  dir4TrimmedFile,
   dir16FramePlacement,
   dir16PieceFile,
   dir16TrimmedFile,
+  normalizeDir4AttackManifest,
   normalizeDir16Manifest,
   normalizeDir16PiecesManifest,
+  type Dir4FrameMeta,
   type Dir16FrameMeta,
-  type Dir16Sector,
   type Dir16SetDef,
   type Dir16SetManifest,
   type Dir16Sex,
 } from './hero16';
 
 export interface Dir16Frame {
-  sector: Dir16Sector;
-  meta: Dir16FrameMeta;
+  sector: string;
+  meta: Dir16FrameMeta | Dir4FrameMeta;
   texture: Texture;
   offsetX: number;
   offsetY: number;
@@ -39,6 +43,7 @@ export class Dir16Atlas {
     readonly sex: Dir16Sex,
     readonly piece: boolean,
     frames: readonly Dir16Frame[],
+    readonly framesPerDir: 1 | 4 = 1,
   ) {
     this.frames = [...frames];
   }
@@ -76,6 +81,28 @@ export class Dir16Atlas {
     if (cached) return cached;
     const base = import.meta.env.BASE_URL;
     const promise = (async () => {
+      if (setDef.slot === 'weapon-attack-4dir') {
+        const folder = `${base}art/sprites/${setDef.folder}/`;
+        const response = await fetchWithTimeout(`${folder}${setDef.manifest}`, timeoutMs);
+        if (!response.ok) throw new Error(`hero16 4dir manifest ${setDef.id}: HTTP ${response.status}`);
+        const manifest4 = normalizeDir4AttackManifest(await response.json(), sex);
+        const frames4: Dir16Frame[] = [];
+        for (const dir of DIR4_SECTORS) {
+          for (const frameNo of DIR4_FRAMES) {
+            const meta = manifest4.frames.find((f) => f.direction === dir && f.frame === frameNo)!;
+            const file = dir4TrimmedFile(setDef, sex, dir, frameNo);
+            const im = new Image();
+            im.src = folder + file;
+            await withTimeout(im.decode(), timeoutMs, `hero16 image ${file}`);
+            const texture = Texture.from(im);
+            texture.source.scaleMode = 'linear';
+            frames4.push({ sector: dir, meta, texture, ...dir16FramePlacement(meta) });
+          }
+        }
+        const atlas4 = new Dir16Atlas(setDef.id, sex, false, frames4, 4);
+        Dir16Atlas.resolved.set(key, atlas4);
+        return atlas4;
+      }
       let manifest: Dir16SetManifest;
       let imageBase: string;
       if (piece) {
@@ -88,7 +115,7 @@ export class Dir16Atlas {
         manifest = normalizeDir16Manifest(await response.json(), sex);
         imageBase = folder;
       }
-      const frameDir = piece ? imageBase : imageBase;
+      const frameDir = imageBase;
       const frames: Dir16Frame[] = [];
       for (const sector of DIR16_SECTORS) {
         const file = piece ? dir16PieceFile(sex, setDef.slot, sector) : dir16TrimmedFile(setDef, sex, sector);

@@ -51701,6 +51701,1860 @@
    "license": "own",
    "source": "Ivan's Gemini wand-attack 16-dir sprites via Muse 21.12.2026",
    "note": "Wand-attack 16-direction contact sheet JPG (female, 16 sectors S..SSW)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/male-sword-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/sword-attack-4dir/female-sword-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini sword-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Sword-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/male-axe-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/axe-attack-4dir/female-axe-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini axe-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Axe-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/male-mace-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/mace-attack-4dir/female-mace-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini mace-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Mace-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/male-dagger-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/dagger-attack-4dir/female-dagger-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini dagger-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Dagger-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "docs/screenshots/sprites16-attack4dir.png",
+   "license": "own",
+   "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
+   "note": "Contact sheet of frozen live 4-direction 4-frame sword swing (dpr 2 crops, hero vs Gnoll): sword-attack-4dir frames 1 windup, 2 raise, 3 strike, 4 follow-through; live verified axe/mace/dagger attack-4dir sets too"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/male-bow-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/bow-attack-4dir/female-bow-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini bow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Bow-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/male-crossbow-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/crossbow-attack-4dir/female-crossbow-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini crossbow-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Crossbow-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), male W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack combined 4-direction 4-frame attack animation GIF (male)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction S (male)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction E (male)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction N (male)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction W (male)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/male-staff-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation contact sheet JPG (male)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-s-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-s-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-s-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-s-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female S frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-e-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-e-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-e-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-e-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female E frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-n-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-n-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-n-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-n-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female N frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-w-1-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 1 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-w-2-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 2 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-w-3-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 3 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-w-4-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation (windup/raise/strike/follow-through), female W frame 4 trimmed PNG"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-4dir.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack combined 4-direction 4-frame attack animation GIF (female)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-4dir-s.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction S (female)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-4dir-e.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction E (female)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-4dir-n.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction N (female)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-4dir-w.gif",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-frame attack animation GIF, direction W (female)"
+  },
+  {
+   "path": "public/art/sprites/staff-attack-4dir/female-staff-attack-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini staff-attack 4-dir attack animation via Muse 21.12.2026",
+   "note": "Staff-attack 4-direction x 4-frame attack animation contact sheet JPG (female)"
   }
  ],
  "townart/portrait-necromancer.png": {
