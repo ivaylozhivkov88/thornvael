@@ -17,6 +17,7 @@ import {
   type Dir16FrameMeta,
   type Dir16Sector,
   type Dir16SetDef,
+  type Dir16SetManifest,
   type Dir16Sex,
 } from './hero16';
 
@@ -75,7 +76,7 @@ export class Dir16Atlas {
     if (cached) return cached;
     const base = import.meta.env.BASE_URL;
     const promise = (async () => {
-      let manifest;
+      let manifest: Dir16SetManifest;
       let imageBase: string;
       if (piece) {
         manifest = normalizeDir16PiecesManifest(await Dir16Atlas.loadPiecesJson(base, timeoutMs), setDef.slot, sex);
