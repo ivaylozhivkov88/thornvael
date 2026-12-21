@@ -1,0 +1,486 @@
+{
+  "male": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "male-sword-s.png",
+      "bbox_in_cell": [
+        136,
+        34,
+        327,
+        493
+      ],
+      "trimmed_size": [
+        191,
+        459
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "male-sword-sse.png",
+      "bbox_in_cell": [
+        137,
+        34,
+        334,
+        494
+      ],
+      "trimmed_size": [
+        197,
+        460
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "male-sword-se.png",
+      "bbox_in_cell": [
+        170,
+        35,
+        333,
+        496
+      ],
+      "trimmed_size": [
+        163,
+        461
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "male-sword-ese.png",
+      "bbox_in_cell": [
+        172,
+        36,
+        333,
+        496
+      ],
+      "trimmed_size": [
+        161,
+        460
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "male-sword-e.png",
+      "bbox_in_cell": [
+        156,
+        39,
+        396,
+        488
+      ],
+      "trimmed_size": [
+        240,
+        449
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "male-sword-ene.png",
+      "bbox_in_cell": [
+        167,
+        39,
+        433,
+        486
+      ],
+      "trimmed_size": [
+        266,
+        447
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "male-sword-ne.png",
+      "bbox_in_cell": [
+        182,
+        39,
+        434,
+        494
+      ],
+      "trimmed_size": [
+        252,
+        455
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "male-sword-nne.png",
+      "bbox_in_cell": [
+        180,
+        40,
+        372,
+        494
+      ],
+      "trimmed_size": [
+        192,
+        454
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "male-sword-n.png",
+      "bbox_in_cell": [
+        180,
+        40,
+        366,
+        492
+      ],
+      "trimmed_size": [
+        186,
+        452
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "male-sword-nnw.png",
+      "bbox_in_cell": [
+        180,
+        40,
+        390,
+        492
+      ],
+      "trimmed_size": [
+        210,
+        452
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "male-sword-nw.png",
+      "bbox_in_cell": [
+        184,
+        40,
+        421,
+        492
+      ],
+      "trimmed_size": [
+        237,
+        452
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "male-sword-wnw.png",
+      "bbox_in_cell": [
+        174,
+        40,
+        421,
+        488
+      ],
+      "trimmed_size": [
+        247,
+        448
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "male-sword-w.png",
+      "bbox_in_cell": [
+        108,
+        39,
+        355,
+        488
+      ],
+      "trimmed_size": [
+        247,
+        449
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "male-sword-wsw.png",
+      "bbox_in_cell": [
+        77,
+        38,
+        338,
+        488
+      ],
+      "trimmed_size": [
+        261,
+        450
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "male-sword-sw.png",
+      "bbox_in_cell": [
+        81,
+        38,
+        333,
+        496
+      ],
+      "trimmed_size": [
+        252,
+        458
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "male-sword-ssw.png",
+      "bbox_in_cell": [
+        138,
+        35,
+        328,
+        494
+      ],
+      "trimmed_size": [
+        190,
+        459
+      ]
+    }
+  ],
+  "female": [
+    {
+      "direction": "south",
+      "short": "s",
+      "file": "female-sword-s.png",
+      "bbox_in_cell": [
+        136,
+        33,
+        326,
+        493
+      ],
+      "trimmed_size": [
+        190,
+        460
+      ]
+    },
+    {
+      "direction": "south-southeast",
+      "short": "sse",
+      "file": "female-sword-sse.png",
+      "bbox_in_cell": [
+        137,
+        34,
+        334,
+        493
+      ],
+      "trimmed_size": [
+        197,
+        459
+      ]
+    },
+    {
+      "direction": "southeast",
+      "short": "se",
+      "file": "female-sword-se.png",
+      "bbox_in_cell": [
+        171,
+        36,
+        331,
+        495
+      ],
+      "trimmed_size": [
+        160,
+        459
+      ]
+    },
+    {
+      "direction": "east-southeast",
+      "short": "ese",
+      "file": "female-sword-ese.png",
+      "bbox_in_cell": [
+        173,
+        38,
+        332,
+        495
+      ],
+      "trimmed_size": [
+        159,
+        457
+      ]
+    },
+    {
+      "direction": "east",
+      "short": "e",
+      "file": "female-sword-e.png",
+      "bbox_in_cell": [
+        156,
+        40,
+        396,
+        488
+      ],
+      "trimmed_size": [
+        240,
+        448
+      ]
+    },
+    {
+      "direction": "east-northeast",
+      "short": "ene",
+      "file": "female-sword-ene.png",
+      "bbox_in_cell": [
+        168,
+        40,
+        433,
+        486
+      ],
+      "trimmed_size": [
+        265,
+        446
+      ]
+    },
+    {
+      "direction": "northeast",
+      "short": "ne",
+      "file": "female-sword-ne.png",
+      "bbox_in_cell": [
+        183,
+        40,
+        434,
+        493
+      ],
+      "trimmed_size": [
+        251,
+        453
+      ]
+    },
+    {
+      "direction": "north-northeast",
+      "short": "nne",
+      "file": "female-sword-nne.png",
+      "bbox_in_cell": [
+        181,
+        40,
+        372,
+        494
+      ],
+      "trimmed_size": [
+        191,
+        454
+      ]
+    },
+    {
+      "direction": "north",
+      "short": "n",
+      "file": "female-sword-n.png",
+      "bbox_in_cell": [
+        181,
+        40,
+        366,
+        492
+      ],
+      "trimmed_size": [
+        185,
+        452
+      ]
+    },
+    {
+      "direction": "north-northwest",
+      "short": "nnw",
+      "file": "female-sword-nnw.png",
+      "bbox_in_cell": [
+        181,
+        40,
+        391,
+        492
+      ],
+      "trimmed_size": [
+        210,
+        452
+      ]
+    },
+    {
+      "direction": "northwest",
+      "short": "nw",
+      "file": "female-sword-nw.png",
+      "bbox_in_cell": [
+        186,
+        40,
+        421,
+        492
+      ],
+      "trimmed_size": [
+        235,
+        452
+      ]
+    },
+    {
+      "direction": "west-northwest",
+      "short": "wnw",
+      "file": "female-sword-wnw.png",
+      "bbox_in_cell": [
+        174,
+        41,
+        420,
+        488
+      ],
+      "trimmed_size": [
+        246,
+        447
+      ]
+    },
+    {
+      "direction": "west",
+      "short": "w",
+      "file": "female-sword-w.png",
+      "bbox_in_cell": [
+        109,
+        40,
+        355,
+        488
+      ],
+      "trimmed_size": [
+        246,
+        448
+      ]
+    },
+    {
+      "direction": "west-southwest",
+      "short": "wsw",
+      "file": "female-sword-wsw.png",
+      "bbox_in_cell": [
+        78,
+        40,
+        338,
+        488
+      ],
+      "trimmed_size": [
+        260,
+        448
+      ]
+    },
+    {
+      "direction": "southwest",
+      "short": "sw",
+      "file": "female-sword-sw.png",
+      "bbox_in_cell": [
+        82,
+        38,
+        332,
+        496
+      ],
+      "trimmed_size": [
+        250,
+        458
+      ]
+    },
+    {
+      "direction": "south-southwest",
+      "short": "ssw",
+      "file": "female-sword-ssw.png",
+      "bbox_in_cell": [
+        138,
+        35,
+        326,
+        495
+      ],
+      "trimmed_size": [
+        188,
+        460
+      ]
+    }
+  ]
+}
