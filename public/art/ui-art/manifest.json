@@ -1,0 +1,242 @@
+[
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Голяма панелна рамка",
+  "file": "ui-art/cell.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Tooltip плакет",
+  "file": "ui-art/tooltip.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Основен бутон",
+  "file": "ui-art/cell-2.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Вторичен бутон",
+  "file": "ui-art/cell-3.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Disabled бутон",
+  "file": "ui-art/disabled.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Кръгла рамка за иконен бутон",
+  "file": "ui-art/cell-4.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Хоризонтален разделител",
+  "file": "ui-art/cell-5.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R2C4",
+  "name": "Вертикален разделител",
+  "file": "ui-art/cell-6.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Вертикален scrollbar",
+  "file": "ui-art/scrollbar.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Checkbox рамка",
+  "file": "ui-art/checkbox.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Slider",
+  "file": "ui-art/slider.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Курсор стрелка",
+  "file": "ui-art/cell-7.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Курсор ръка",
+  "file": "ui-art/cell-8.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Курсор за атака",
+  "file": "ui-art/cell-9.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R4C3",
+  "name": "Health bar рамка",
+  "file": "ui-art/health-bar.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "ui-art",
+  "sheet": "ui-art-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Mana bar рамка",
+  "file": "ui-art/mana-bar.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
