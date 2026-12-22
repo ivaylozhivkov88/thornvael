@@ -1,0 +1,242 @@
+[
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Thornwick Toll-Keepers",
+  "file": "faction-emblems/thornwick-toll-keepers.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Ravenwatch Garrison",
+  "file": "faction-emblems/ravenwatch-garrison.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Ashbrook Siege Company",
+  "file": "faction-emblems/ashbrook-siege-company.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Greywood Charcoalmen",
+  "file": "faction-emblems/greywood-charcoalmen.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Ledger-Keepers Guild",
+  "file": "faction-emblems/ledger-keepers-guild.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Free Companies",
+  "file": "faction-emblems/free-companies.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Temple of the Pale Dawn",
+  "file": "faction-emblems/temple-of-the-pale-dawn.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R2C4",
+  "name": "The Inquisition",
+  "file": "faction-emblems/the-inquisition.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Ember Covenant",
+  "file": "faction-emblems/ember-covenant.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Tidebound Court",
+  "file": "faction-emblems/tidebound-court.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Thorn Court of the Briar Matron",
+  "file": "faction-emblems/thorn-court-of-the-briar-matron.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Ironroot Clan",
+  "file": "faction-emblems/ironroot-clan.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Mire Wardens",
+  "file": "faction-emblems/mire-wardens.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Order of the Drowned Bells",
+  "file": "faction-emblems/order-of-the-drowned-bells.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R4C3",
+  "name": "House of Crowns",
+  "file": "faction-emblems/house-of-crowns.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "faction-emblems",
+  "sheet": "faction-emblems-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Hollow Knights",
+  "file": "faction-emblems/hollow-knights.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
