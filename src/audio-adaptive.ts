@@ -1,10 +1,12 @@
 import {
-  audioAssetPath,
+  audioAssetSrc,
   getBossMusic,
   getEndingMusic,
   getMusicForAct,
   getMusicForSkirmish,
+  MENU_ORACLE_THEME_ID,
   MUSIC_MENU,
+  trackPlaybackRate,
 } from './audio-catalog';
 
 export type AudioBus = 'music' | 'sfx' | 'ambient' | 'ui';
@@ -42,6 +44,8 @@ export interface StreamingTrackHandle {
   loop: boolean;
   volume: number;
   paused: boolean;
+  /** Optional playback rate; boss themes stream at 0.8x (22.12.2026 correction). */
+  playbackRate?: number;
   play(): Promise<void> | void;
   pause(): void;
   applyTrackFade?(fadeGain: number, effectiveMusicVolume: number): void;
@@ -55,12 +59,20 @@ function defaultTrackFactory(url: string, loop: boolean): StreamingTrackHandle {
   el.loop = loop;
   el.preload = 'auto';
   el.volume = 0;
+  try { (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true; } catch { /* ignore */ }
   return {
     get src() { return el.src; },
     get loop() { return el.loop; },
     set loop(v: boolean) { el.loop = v; },
     get volume() { return el.volume; },
     set volume(v: number) { el.volume = Math.max(0, Math.min(1, v)); },
+    get playbackRate() { return el.playbackRate; },
+    set playbackRate(v: number) {
+      try {
+        el.playbackRate = Math.max(0.25, Math.min(4, v));
+        (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
+      } catch { /* ignore */ }
+    },
     get paused() { return el.paused; },
     play: () => {
       try {
@@ -338,15 +350,15 @@ export class AdaptiveAudioDirector {
   }
 
   /**
-   * Title screen: the owner's main theme (66.000 s seamless loop) instead of the old synth bed.
-   * `fadeIn` ramps a cold start over fadeDurationMs instead of snapping to full volume; every
-   * other track keeps its previous instant start so existing mixes are untouched.
+   * Title screen: High-Tide Oracle theme (paket 6, per the 22.12.2026 order) instead of the
+   * old synth bed. `fadeIn` ramps a cold start over fadeDurationMs instead of snapping to
+   * full volume; every other track keeps its previous instant start.
    */
   setMenu(nowMs = 0): void {
     this.mode = 'menu';
     this.skirmishBiome = null;
     this.specialTrackId = null;
-    this.crossfadeTo(MUSIC_MENU.mainTheme, true, nowMs, true);
+    this.crossfadeTo(MENU_ORACLE_THEME_ID, true, nowMs, true);
   }
 
   setCharSelect(nowMs = 0): void {
@@ -561,8 +573,10 @@ export class AdaptiveAudioDirector {
     this.outgoingTrackId = this.currentTrackId;
 
     this.currentTrackId = trackId;
-    const url = audioAssetPath(trackId, this.cfg.baseUrl);
+    const url = audioAssetSrc(trackId, this.cfg.baseUrl);
     const handle = this.factory(url, loop);
+    // Boss themes play at 0.8x rate (22.12.2026 correction); every other track stays 1.0x.
+    handle.playbackRate = trackPlaybackRate(trackId);
     this.currentHandle = handle;
     this.fadeStartMs = nowMs;
     // A replaced track always fades; a cold start only when the caller asks (title theme).

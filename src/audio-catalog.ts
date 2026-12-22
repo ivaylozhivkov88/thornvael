@@ -94,6 +94,95 @@ export const MUSIC_BOSS = {
   ashkarathPhase2: 'music_boss_ashkarath_phase2',
 } as const;
 
+/** Paket 6 (Ivan, 21.12.2026): boss themes in public/audio/boss-themes/*.mp3. */
+export type Paket6BossSlug =
+  | 'arch-mage'
+  | 'arch-warden'
+  | 'captain-draven'
+  | 'elder-juggernaut'
+  | 'ember-overlord'
+  | 'high-tide-oracle'
+  | 'inquisitor'
+  | 'ironclad-leviathan'
+  | 'krag-ironhide'
+  | 'lady-selene'
+  | 'malakor'
+  | 'matriarch-voss';
+
+export const PAKET6_BOSS_SLUGS: readonly Paket6BossSlug[] = [
+  'arch-mage',
+  'arch-warden',
+  'captain-draven',
+  'elder-juggernaut',
+  'ember-overlord',
+  'high-tide-oracle',
+  'inquisitor',
+  'ironclad-leviathan',
+  'krag-ironhide',
+  'lady-selene',
+  'malakor',
+  'matriarch-voss',
+];
+
+/**
+ * 22.12.2026 11:10 correction: the Arch-Mage theme is being redone and must NOT be wired.
+ * Its mp3 stays in public/audio/boss-themes/ (decoded + registered), but it is not mapped
+ * here and getBossMusic falls back to music_battle_elite for the Arch-Mage boss.
+ */
+export const PAKET6_UNWIRED_BOSS_THEMES: readonly Paket6BossSlug[] = ['arch-mage'];
+
+/** 11 wired paket-6 boss themes (all 12 minus the unwired Arch-Mage theme). */
+export const PAKET6_BOSS_THEME_SLUGS: readonly Paket6BossSlug[] = PAKET6_BOSS_SLUGS.filter(
+  (slug) => !PAKET6_UNWIRED_BOSS_THEMES.includes(slug),
+);
+
+export const PAKET6_BOSS_THEMES = Object.fromEntries(
+  PAKET6_BOSS_THEME_SLUGS.map((slug) => [slug, `music_boss_${slug}`]),
+) as Readonly<Partial<Record<Paket6BossSlug, string>>>;
+
+export const PAKET6_BOSS_ROARS = Object.fromEntries(
+  PAKET6_BOSS_SLUGS.map((slug) => [slug, `boss_roar_${slug}`]),
+) as Readonly<Record<Paket6BossSlug, string>>;
+
+/** High-Tide Oracle theme is also the main menu theme (22.12.2026 order). */
+export const MENU_ORACLE_THEME_ID: string = `music_boss_high-tide-oracle`;
+
+/**
+ * Non-default asset paths for paket 6 audio: wired boss themes live in
+ * audio/boss-themes/*.mp3 and boss roars in audio/boss-roars-sfx/roar_*.mp3.
+ * Every other id keeps the classic audio/<id>.m4a layout.
+ */
+export const AUDIO_ASSET_OVERRIDES: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(PAKET6_BOSS_THEME_SLUGS.map((slug) => [`music_boss_${slug}`, `audio/boss-themes/music_boss_${slug}.mp3`])),
+  ...Object.fromEntries(PAKET6_BOSS_SLUGS.map((slug) => [`boss_roar_${slug}`, `audio/boss-roars-sfx/roar_${slug}.mp3`])),
+};
+
+/** 22.12.2026 11:10 correction: boss themes play at 0.8x rate in game (they felt 1.25x fast). */
+export const BOSS_THEME_PLAYBACK_RATE = 0.8;
+
+/** Playback rate for a streaming music track: 0.8x for boss themes, 1.0 for everything else. */
+export function trackPlaybackRate(trackId: string | null | undefined): number {
+  return trackId && trackId.startsWith('music_boss_') ? BOSS_THEME_PLAYBACK_RATE : 1;
+}
+
+/** Match a boss id (unit family / super-unique id / bosses.json id / art slug) to a paket 6 boss slug. */
+export function paket6BossSlugForId(bossId: string): Paket6BossSlug | null {
+  const key = bossId.toLowerCase();
+  if (key.includes('arch-mage') || key.includes('archmage')) return 'arch-mage';
+  if (key.includes('arch-warden')) return 'arch-warden';
+  if (key.includes('captain-draven')) return 'captain-draven';
+  if (key.includes('elder-juggernaut')) return 'elder-juggernaut';
+  if (key.includes('ember-overlord')) return 'ember-overlord';
+  if (key.includes('high-tide-oracle')) return 'high-tide-oracle';
+  if (key.includes('inquisitor')) return 'inquisitor';
+  if (key.includes('ironclad-leviathan')) return 'ironclad-leviathan';
+  if (key.includes('krag-ironhide')) return 'krag-ironhide';
+  if (key.includes('lady-selene')) return 'lady-selene';
+  if (key.includes('malakor')) return 'malakor';
+  if (key.includes('matriarch-voss')) return 'matriarch-voss';
+  return null;
+}
+
 export const MUSIC_SKIRMISH = {
   forest: 'music_skirmish_forest',
   marsh: 'music_skirmish_marsh',
@@ -344,6 +433,13 @@ export function audioAssetPath(id: string, baseUrl = '/thornvael/'): string {
   return `${cleanBase}audio/${id}.m4a`;
 }
 
+/** Resolve any music/SFX id to its shipped URL (paket 6 overrides point at the .mp3 folders). */
+export function audioAssetSrc(id: string, baseUrl = '/thornvael/'): string {
+  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const override = AUDIO_ASSET_OVERRIDES[id];
+  return override ? `${cleanBase}${override}` : `${cleanBase}audio/${id}.m4a`;
+}
+
 export function getMusicForAct(act: number, mode: 'explore' | 'battle' | 'town', regionIndex = 0): string {
   if (mode === 'town') {
     if (act === 1) return MUSIC_HUBS.act1;
@@ -383,6 +479,10 @@ export function getBossMusic(bossId: string, phase: 1 | 2 = 1): string {
   if (key.includes('morvessa')) return MUSIC_BOSS.morvessa;
   if (key.includes('gorrathul')) return MUSIC_BOSS.gorrathul;
   if (key.includes('vesperion')) return MUSIC_BOSS.vesperion;
+  const slug = paket6BossSlugForId(key);
+  const theme = slug ? PAKET6_BOSS_THEMES[slug] : undefined;
+  if (theme) return theme;
+  // Arch-Mage has no wired theme yet (11:10 correction) -> the previous fallback track.
   return MUSIC_BATTLE.elite;
 }
 
@@ -496,6 +596,8 @@ export function getBossRoarSfx(bossId: string): string | null {
   if (b.includes('gorrathul')) return SFX_BOSS_ROARS.gorrathul;
   if (b.includes('vesperion')) return SFX_BOSS_ROARS.vesperion;
   if (b.includes('ashkarath')) return SFX_BOSS_ROARS.ashkarath;
+  const slug = paket6BossSlugForId(b);
+  if (slug) return PAKET6_BOSS_ROARS[slug];
   return null;
 }
 

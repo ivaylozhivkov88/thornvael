@@ -33,6 +33,20 @@ trim/loop-point only with Ivaylo's approval. Its base64 is split
 into `music_boss_krag-ironhide.mp3.part1.b64` ... `part3.b64`
 (upload size limit); the decode script reassembles it.
 
+## Wiring status (Slice C, 22.12.2026)
+
+- All 12 mp3 files are decoded here; `b64/` was removed. `music_boss_krag-ironhide.mp3`
+  was re-encoded 192 → 128 kbps (same 179.83 s, no trim) only to satisfy the repo's 3 MB
+  binary guard (`tools/check-repo.mjs`).
+- 11 themes are wired (all except **arch-mage**): each maps to its boss (or boss-dialogue /
+  roster id) in `src/audio-catalog.ts` and streams looping from `audio/boss-themes/*.mp3`
+  at **0.8× playbackRate** (22.12 ~11:10 correction: themes felt 1.25× too fast).
+- **arch-mage theme is NOT wired** (22.12 11:10 correction: it will be redone by Ivan).
+  The mp3 stays here and in `assets.json`; `getBossMusic('arch-mage-malrik')` uses the
+  previous fallback `music_battle_elite`. BLOCKED until the new theme arrives.
+- High-Tide Oracle theme is also the main menu theme (`MENU_ORACLE_THEME_ID`).
+- The 12 boss roars live in `public/audio/boss-roars-sfx/` and are wired (see its README).
+
 ## Prompt for DeepSeek
 
 ```text

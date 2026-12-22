@@ -30,6 +30,12 @@ import {
   loadEnemyAnimAtlas as loadPaket6EnemyAtlas,
   enemyFamilyArt,
 } from './sprites/enemy-anim';
+import {
+  BossAnimSprite,
+  type BossAnimAtlas,
+  loadBossAnimAtlas as loadPaket6BossAtlas,
+  bossSlugForDataId,
+} from './sprites/boss-anim';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { classifyHeroWeaponKind, heroBodyAnimFor, resolveHeroBodyLayers, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
@@ -330,7 +336,7 @@ export class Renderer {
   private resolutionScale = 1;
   private customResolution = false;
   private resizeHooked = false;
-  private sprites: (Sprite | UnitSprite | EnemyAnimSprite)[] = [];
+  private sprites: (Sprite | UnitSprite | EnemyAnimSprite | BossAnimSprite)[] = [];
   private artStress = false;
   private baselineArtOnly = false;
   private artPreview?: ArtPreview;
@@ -348,6 +354,10 @@ export class Renderer {
   private enemyAnimPromises = new Map<string, Promise<EnemyAnimAtlas | null>>();
   private failedEnemyAnim = new Set<string>();
   private deferredEnemyFamilies = new Set<string>();
+  private bossAnimAtlases = new Map<string, BossAnimAtlas>();
+  private bossAnimPromises = new Map<string, Promise<BossAnimAtlas | null>>();
+  private failedBossAnim = new Set<string>();
+  private deferredBossSlugs = new Set<string>();
   /** T-044: sheets that did not block the first frame, loaded in idle background slices. */
   private deferredCore = new Set<UnitArt>();
   private deferredExtendedFamilies = new Set<string>();
@@ -503,6 +513,9 @@ export class Renderer {
     for (const atlas of this.enemyAnimAtlases?.values() ?? []) {
       atlas.source?.source?.update();
     }
+    for (const atlas of this.bossAnimAtlases?.values() ?? []) {
+      atlas.source?.source?.update();
+    }
     if (this.extraAtlases) {
       for (const packed of Object.values(this.extraAtlases)) {
         packed?.baseTexture?.source?.update();
@@ -545,6 +558,11 @@ export class Renderer {
     this.enemyAnimPromises?.clear();
     this.failedEnemyAnim?.clear();
     this.deferredEnemyFamilies?.clear();
+    for (const atlas of this.bossAnimAtlases?.values() ?? []) atlas.destroy();
+    this.bossAnimAtlases?.clear();
+    this.bossAnimPromises?.clear();
+    this.failedBossAnim?.clear();
+    this.deferredBossSlugs?.clear();
     for (const atlas of this.loadedAtlases) {
       (atlas as UnitAtlas & { source?: { destroy?: (destroySource?: boolean) => void } }).source?.destroy?.(true);
     }
@@ -611,6 +629,8 @@ export class Renderer {
     const resolvedFam = rawFam ? (getSuperUniqueById(rawFam)?.family ?? rawFam) : '';
     const boss = resolvedFam ? bossSpriteDef(resolvedFam) : undefined;
     if (boss) return boss.id;
+    // Data bosses with paket-6 boss sheets use BossAnimSprite (no legacy 16-dir atlas).
+    if (rawFam && bossSlugForDataId(rawFam)) return undefined;
     // Families with paket-6 animation art use EnemyAnimSprite instead of the legacy atlas.
     if (resolvedFam && !this.baselineArtOnly && enemyFamilyArt(resolvedFam)) return undefined;
     if (resolvedFam && FAMILY_ART[resolvedFam]) return FAMILY_ART[resolvedFam];
@@ -686,16 +706,18 @@ export class Renderer {
    * stay smooth, and the draw loop swaps the real sprites in when each sheet lands.
    */
   startProgressiveLoading(sim: Sim): Promise<void> {
-    if (this.deferredCore.size === 0 && this.deferredExtendedFamilies.size === 0 && this.deferredEnemyFamilies.size === 0) {
+    if (this.deferredCore.size === 0 && this.deferredExtendedFamilies.size === 0 && this.deferredEnemyFamilies.size === 0 && this.deferredBossSlugs.size === 0) {
       this.backgroundLoadActive = false;
       return Promise.resolve();
     }
     const pendingCore = new Set(this.deferredCore);
     const pendingExt = new Set(this.deferredExtendedFamilies);
     const pendingEnemy = new Set(this.deferredEnemyFamilies);
+    const pendingBoss = new Set(this.deferredBossSlugs);
     this.deferredCore.clear();
     this.deferredExtendedFamilies.clear();
     this.deferredEnemyFamilies.clear();
+    this.deferredBossSlugs.clear();
     this.backgroundLoadActive = true;
     let finishAll: () => void = () => {};
     const allDone = new Promise<void>((resolve) => {
@@ -757,13 +779,25 @@ export class Renderer {
           enemyPick = fam;
         }
       }
-      if (!corePick && !extPick && !enemyPick) {
+      let bossPick: string | null = null;
+      let bossDist = Infinity;
+      for (const slug of pendingBoss) {
+        const d = nearest((i) => this.resolveBossAnimSlug(sim.cb.family[i]) === slug);
+        if (d < bossDist) {
+          bossDist = d;
+          bossPick = slug;
+        }
+      }
+      if (!corePick && !extPick && !enemyPick && !bossPick) {
         this.backgroundLoadActive = false;
         finishAll();
         return;
       }
-      const best = Math.min(coreDist, extDist, enemyDist);
-      if (corePick && coreDist <= best) {
+      const best = Math.min(coreDist, extDist, enemyDist, bossDist);
+      if (bossPick && bossDist <= best) {
+        pendingBoss.delete(bossPick);
+        void this.loadBossAnimAtlas(bossPick).finally(() => idle(step));
+      } else if (corePick && coreDist <= best) {
         pendingCore.delete(corePick);
         void this.loadCoreAtlas(corePick).finally(() => idle(step));
       } else if (extPick && extDist <= best) {
@@ -792,17 +826,28 @@ export class Renderer {
     const coreNear = new Set<UnitArt>();
     const extNear = new Set<string>();
     const enemyNear = new Set<string>();
+    const bossNear = new Set<string>();
     for (let i = 0; i < sim.count; i++) {
       if (sim.hidden[i] || !near(i)) continue;
       const coreArt = this.resolveCoreArtId(sim, i);
       if (coreArt) coreNear.add(coreArt);
       const fam = sim.cb.family[i];
+      const bossSlug = this.resolveBossAnimSlug(fam);
+      if (bossSlug) {
+        bossNear.add(bossSlug);
+        continue;
+      }
       const enemyFam = this.resolveEnemyAnimFamily(fam);
       if (enemyFam) enemyNear.add(enemyFam);
       else if (fam && this.resolveExtendedArtId(fam)) extNear.add(fam);
     }
     // Respawn roster families split into core-art families and extended-art families.
     for (const fam of families) {
+      const bossSlug = this.resolveBossAnimSlug(fam);
+      if (bossSlug) {
+        bossNear.add(bossSlug);
+        continue;
+      }
       const enemyFam = this.resolveEnemyAnimFamily(fam);
       if (enemyFam) {
         enemyNear.add(enemyFam);
@@ -816,7 +861,9 @@ export class Renderer {
     const core = [...coreNear].filter((id) => !this.atlasByArt.has(id));
     const ext = [...new Set([...extNear, ...families])].filter((fam) => this.resolveExtendedArtId(fam));
     for (const fam of this.deferredEnemyFamilies) enemyNear.add(fam);
+    for (const slug of this.deferredBossSlugs) bossNear.add(slug);
     const enemy = [...enemyNear].filter((fam) => !this.enemyAnimAtlases.has(fam));
+    const boss = [...bossNear].filter((slug) => !this.bossAnimAtlases.has(slug));
     // Include every remaining deferred sheet too: with the start-radius set this is only a
     // handful of sheets, and none of them may arrive after the loading screen is gone.
     for (const id of this.deferredCore) if (!core.includes(id) && !this.atlasByArt.has(id)) core.push(id);
@@ -834,17 +881,20 @@ export class Renderer {
       ...core.map((id) => () => this.loadCoreAtlas(id)),
       ...ext.map((fam) => () => this.loadExtendedFamilyAtlas(fam)),
       ...enemy.map((fam) => () => this.loadEnemyAnimAtlas(fam)),
+      ...boss.map((slug) => () => this.loadBossAnimAtlas(slug)),
     ];
     if (tasks.length === 0) {
       this.deferredCore.clear();
       this.deferredExtendedFamilies.clear();
       this.deferredEnemyFamilies.clear();
+      this.deferredBossSlugs.clear();
       this.holdPreloadPins = false;
       return;
     }
     this.deferredCore.clear();
     this.deferredExtendedFamilies.clear();
     this.deferredEnemyFamilies.clear();
+    this.deferredBossSlugs.clear();
     await runWithPool(tasks, DEFAULT_ATLAS_CONCURRENCY);
     this.holdPreloadPins = false;
     for (const id of core) {
@@ -968,6 +1018,71 @@ export class Renderer {
     return released;
   }
 
+  /** Raw family / super-unique id that resolves to a paket-6 boss art slug, if any. */
+  private resolveBossAnimSlug(famId: string | undefined): string | undefined {
+    return bossSlugForDataId(famId);
+  }
+
+  private isBossAnimInUse(slug: string): boolean {
+    const atlas = this.bossAnimAtlases.get(slug);
+    if (!atlas) return false;
+    return this.sprites.some((s) => s instanceof BossAnimSprite && s.atlas === atlas);
+  }
+
+  /** Lazily load and cache one paket-6 boss atlas (no-op in baseline art modes). */
+  async loadBossAnimAtlas(famId: string): Promise<BossAnimAtlas | null> {
+    this.ensureFxState();
+    if (this.baselineArtOnly) return null;
+    const slug = this.resolveBossAnimSlug(famId);
+    if (!slug) return null;
+    const cached = this.bossAnimAtlases.get(slug);
+    if (cached) return cached;
+    if (this.failedBossAnim.has(slug)) return null;
+    const pending = this.bossAnimPromises.get(slug);
+    if (pending) return pending;
+    const promise = loadPaket6BossAtlas(slug)
+      .then((atlas) => {
+        this.bossAnimPromises.delete(slug);
+        this.bossAnimAtlases.set(slug, atlas);
+        return atlas;
+      })
+      .catch(() => {
+        this.failedBossAnim.add(slug);
+        this.bossAnimPromises.delete(slug);
+        return null;
+      });
+    this.bossAnimPromises.set(slug, promise);
+    return promise;
+  }
+
+  /** Release paket-6 boss atlases not used by the active mission. */
+  releaseUnusedBossAnimAtlases(activeFamilies: Iterable<string>): number {
+    const keep = new Set<string>();
+    for (const fam of activeFamilies) {
+      const id = this.resolveBossAnimSlug(fam);
+      if (id) keep.add(id);
+    }
+    let released = 0;
+    for (const [slug, atlas] of [...this.bossAnimAtlases.entries()]) {
+      if (keep.has(slug)) continue;
+      if (this.isBossAnimInUse(slug)) continue;
+      atlas.destroy();
+      this.bossAnimAtlases.delete(slug);
+      released++;
+    }
+    return released;
+  }
+
+  /** Hold the roar frame on a live paket-6 boss sprite (called at intro/aggro and phase change). */
+  triggerBossRoar(unitId: number, tick: number, ticks = 24): boolean {
+    const s = this.sprites[unitId];
+    if (s instanceof BossAnimSprite) {
+      s.triggerRoar(tick, ticks);
+      return true;
+    }
+    return false;
+  }
+
   /** Lazily load and cache an extended monster family atlas on demand (no-op in art/crowd baseline modes). */
   async loadExtendedFamilyAtlas(famId: string): Promise<UnitAtlas | null> {
     this.ensureFxState();
@@ -1045,14 +1160,21 @@ export class Renderer {
     return released;
   }
 
-  private createUnitSprite(sim: Sim, i: number): { sprite: Sprite | UnitSprite | EnemyAnimSprite; baseTint: number } {
+  private createUnitSprite(sim: Sim, i: number): { sprite: Sprite | UnitSprite | EnemyAnimSprite | BossAnimSprite; baseTint: number } {
     const kind = sim.cb.kind[i];
     const rawFam = sim.cb.family[i];
     const resolvedFam = rawFam ? (getSuperUniqueById(rawFam)?.family ?? rawFam) : '';
     const boss = resolvedFam ? bossSpriteDef(resolvedFam) : undefined;
+    const bossSlug = !boss && rawFam ? this.resolveBossAnimSlug(rawFam) : undefined;
+    // Paket-6 boss animation art (2-direction, 400px cells) overrides the legacy atlas for
+    // data bosses with boss sheets (story bosses keep the old UnitAtlas path).
+    if (bossSlug && !this.baselineArtOnly) {
+      const paket6BossAtlas = this.bossAnimAtlases.get(bossSlug);
+      if (paket6BossAtlas) return { sprite: new BossAnimSprite(paket6BossAtlas, 1), baseTint: 0xffffff };
+    }
     // Paket-6 enemy animation art (2-direction, 400px cells) overrides the legacy atlas for
     // families that have decoded cells; bosses and baseline art modes keep the old path.
-    if (!boss && !this.baselineArtOnly && rawFam) {
+    if (!boss && !bossSlug && !this.baselineArtOnly && rawFam) {
       const enemyFamily = this.resolveEnemyAnimFamily(rawFam);
       const enemyAtlas = enemyFamily ? this.enemyAnimAtlases.get(enemyFamily) : undefined;
       if (enemyAtlas) {
@@ -1315,10 +1437,16 @@ export class Renderer {
 
     const neededExtended = new Set<string>();
     const neededEnemy = new Set<string>();
+    const neededBoss = new Set<string>();
     if (!this.baselineArtOnly) {
       for (let i = 0; i < sim.count; i++) {
         if (sim.hidden[i]) continue;
         const fam = sim.cb.family[i];
+        const bossSlug = this.resolveBossAnimSlug(fam);
+        if (bossSlug) {
+          neededBoss.add(bossSlug);
+          continue;
+        }
         const enemyFam = this.resolveEnemyAnimFamily(fam);
         if (enemyFam) neededEnemy.add(enemyFam);
         else if (fam && this.resolveExtendedArtId(fam)) neededExtended.add(fam);
@@ -1326,6 +1454,7 @@ export class Renderer {
     }
     this.releaseUnusedExtendedAtlases(neededExtended);
     this.releaseUnusedEnemyAnimAtlases(neededEnemy);
+    this.releaseUnusedBossAnimAtlases(neededBoss);
 
     this.heroArtId = this.resolveHeroArtId(sim);
     const neededCore = new Set<UnitArt>(this.baselineArtOnly ? ALL_UNIT_ART : [this.heroArtId]);
@@ -1341,6 +1470,7 @@ export class Renderer {
     this.deferredCore.clear();
     this.deferredExtendedFamilies.clear();
     this.deferredEnemyFamilies.clear();
+    this.deferredBossSlugs.clear();
     const START_RADIUS_TILES = 20;
     const startTx = sim.x[0]! / FP;
     const startTy = sim.y[0]! / FP;
@@ -1352,12 +1482,18 @@ export class Renderer {
     const criticalCore = new Set<UnitArt>(this.baselineArtOnly ? ALL_UNIT_ART : [this.heroArtId]);
     const criticalExtended = new Set<string>(this.baselineArtOnly ? neededExtended : []);
     const criticalEnemy = new Set<string>(this.baselineArtOnly ? [] : []);
+    const criticalBoss = new Set<string>(this.baselineArtOnly ? [] : []);
     if (!this.baselineArtOnly) {
       for (let i = 0; i < sim.count; i++) {
         if (sim.hidden[i] || !nearStart(i)) continue;
         const coreArt = this.resolveCoreArtId(sim, i);
         if (coreArt) criticalCore.add(coreArt);
         const fam = sim.cb.family[i];
+        const bossSlug = this.resolveBossAnimSlug(fam);
+        if (bossSlug) {
+          criticalBoss.add(bossSlug);
+          continue;
+        }
         const enemyFam = this.resolveEnemyAnimFamily(fam);
         if (enemyFam) criticalEnemy.add(enemyFam);
         else if (fam && this.resolveExtendedArtId(fam)) criticalExtended.add(fam);
@@ -1366,8 +1502,12 @@ export class Renderer {
     for (const unit of neededCore) if (!criticalCore.has(unit)) this.deferredCore.add(unit);
     for (const fam of neededExtended) if (!criticalExtended.has(fam)) this.deferredExtendedFamilies.add(fam);
     for (const fam of neededEnemy) if (!criticalEnemy.has(fam)) this.deferredEnemyFamilies.add(fam);
+    for (const slug of neededBoss) if (!criticalBoss.has(slug)) this.deferredBossSlugs.add(slug);
     this.backgroundLoadActive =
-      this.deferredCore.size > 0 || this.deferredExtendedFamilies.size > 0 || this.deferredEnemyFamilies.size > 0;
+      this.deferredCore.size > 0 ||
+      this.deferredExtendedFamilies.size > 0 ||
+      this.deferredEnemyFamilies.size > 0 ||
+      this.deferredBossSlugs.size > 0;
     const coreList = [...criticalCore];
     const coreSettled = await runWithPool(
       coreList.map((unit) => () => UnitAtlas.load(unit, DEFAULT_LOAD_TIMEOUT_MS)),
@@ -1395,6 +1535,12 @@ export class Renderer {
     if (!this.baselineArtOnly && criticalEnemy.size > 0) {
       await runWithPool(
         [...criticalEnemy].map((fam) => () => this.loadEnemyAnimAtlas(fam)),
+        DEFAULT_ATLAS_CONCURRENCY,
+      );
+    }
+    if (!this.baselineArtOnly && criticalBoss.size > 0) {
+      await runWithPool(
+        [...criticalBoss].map((slug) => () => this.loadBossAnimAtlas(slug)),
         DEFAULT_ATLAS_CONCURRENCY,
       );
     }
@@ -1919,7 +2065,7 @@ export class Renderer {
 
   unitArt(i: number) {
     const sprite = this.sprites[i];
-    if (sprite instanceof UnitSprite || sprite instanceof EnemyAnimSprite) return sprite.inspect();
+    if (sprite instanceof UnitSprite || sprite instanceof EnemyAnimSprite || sprite instanceof BossAnimSprite) return sprite.inspect();
     return null;
   }
 
@@ -2319,10 +2465,29 @@ export class Renderer {
       }
       if (!sim.hidden[i] && !this.baselineArtOnly && this.fallbackUnitTex && this.atlasByArt.size > 0) {
         const rawFam = cb.family[i];
-        const enemyFam = this.resolveEnemyAnimFamily(rawFam);
-        const extArtId = enemyFam ? undefined : this.resolveExtendedArtId(rawFam);
-        const coreArtId = enemyFam || extArtId ? undefined : this.resolveCoreArtId(sim, i);
-        if (enemyFam && (!(s instanceof EnemyAnimSprite) || s.atlas.family !== enemyFam)) {
+        const bossSlug = this.resolveBossAnimSlug(rawFam);
+        const enemyFam = bossSlug ? undefined : this.resolveEnemyAnimFamily(rawFam);
+        const extArtId = enemyFam || bossSlug ? undefined : this.resolveExtendedArtId(rawFam);
+        const coreArtId = enemyFam || extArtId || bossSlug ? undefined : this.resolveCoreArtId(sim, i);
+        if (bossSlug && (!(s instanceof BossAnimSprite) || s.atlas.slug !== bossSlug)) {
+          if (this.bossAnimAtlases.has(bossSlug)) {
+            const { sprite: upgraded, baseTint } = this.createUnitSprite(sim, i);
+            if (s) {
+              const childIdx = this.world.getChildIndex(s);
+              if (childIdx >= 0) this.world.addChildAt(upgraded, childIdx);
+              else this.world.addChild(upgraded);
+              this.world.removeChild(s);
+              s.destroy({ children: true });
+            } else {
+              this.world.addChild(upgraded);
+            }
+            this.sprites[i] = upgraded;
+            this.baseTint[i] = baseTint;
+            s = upgraded;
+          } else if (rawFam) {
+            if (this.shouldLoadAtlasNow(sim, i)) void this.loadBossAnimAtlas(rawFam);
+          }
+        } else if (enemyFam && (!(s instanceof EnemyAnimSprite) || s.atlas.family !== enemyFam)) {
           if (this.enemyAnimAtlases.has(enemyFam)) {
             const { sprite: upgraded, baseTint } = this.createUnitSprite(sim, i);
             if (s) {
@@ -2383,7 +2548,7 @@ export class Renderer {
 
       if (this.wasAlive[i] && dead) {
         const famId = cb.family[i];
-        const isBoss = famId ? !!bossSpriteDef(famId) : false;
+        const isBoss = famId ? !!bossSpriteDef(famId) || !!this.resolveBossAnimSlug(famId) : false;
         const isElite = (cb.bossMods[i]?.length ?? 0) > 0 || isBoss;
         const isUndead = famId === 'hollow-knight' || famId === 'restless-dead';
         this.feel?.spawnDeathGore(s.x, s.y, isElite, isUndead, famId, isBoss);
@@ -2481,6 +2646,15 @@ export class Renderer {
         this.animation?.sample(sim, i, this.pose);
         const stone = !!(mask & (1 << St.Stone));
         s.update(sim.tick, !!sim.moving[i], smoothDir, this.pose, effectiveStatusTint, stone);
+      }
+
+      if (s.visible && s instanceof BossAnimSprite) {
+        this.animation?.sample(sim, i, this.pose);
+        const stone = !!(mask & (1 << St.Stone));
+        const hp = cb.hp[i] ?? 0;
+        const hpMax = Math.max(1, cb.hpMax[i] ?? 1);
+        const bossPhase2 = hp > 0 && hp * 2 <= hpMax;
+        s.update(sim.tick, !!sim.moving[i], smoothDir, this.pose, bossPhase2, effectiveStatusTint, stone);
       }
 
       if (s.visible && s instanceof UnitSprite) {

@@ -11,6 +11,7 @@ import {
 } from './audio-adaptive';
 import {
   ALL_ON_DEMAND_SFX_IDS,
+  audioAssetSrc,
   getBossRoarSfx,
   getMercBarkSfx,
   getMonsterAggroSfx,
@@ -18,6 +19,7 @@ import {
   getMonsterHitSfx,
   getNpcBarkSfx,
   MAIN_THEME,
+  PAKET6_BOSS_ROARS,
 } from './audio-catalog';
 import { clearMediaSession, installMediaSession } from './media-session';
 
@@ -48,7 +50,7 @@ const SFX_NAMES = [
   'death_beast_1', 'death_skeleton_1',
   'ui_button_click', 'ui_trade_buy', 'ui_trade_sell', 'ui_inv_pick', 'ui_inv_equip', 'ui_inv_drop', 'sfx_quest_accept', 'sfx_quest_complete', 'sfx_level_up',
 ];
-const ON_DEMAND_SFX = new Set<string>([...ALL_ON_DEMAND_SFX_IDS, ...SPELL_CAST_SFX]);
+const ON_DEMAND_SFX = new Set<string>([...ALL_ON_DEMAND_SFX_IDS, ...SPELL_CAST_SFX, ...Object.values(PAKET6_BOSS_ROARS)]);
 const CORE_SFX_SET = new Set<string>([...SFX_NAMES, 'ambience']);
 const MAX_ON_DEMAND_BUFFERS = 48;
 const base = (): string => import.meta.env.BASE_URL ?? '/thornvael/';
@@ -362,7 +364,7 @@ function loadBuffer(name: string): Promise<void> {
     try {
       // A distinct URL keeps existing chapter caches from serving the previous bow cue.
       const file = name === 'bow' ? 'yew_release_01' : name;
-      const url = `${base()}audio/${file}.m4a`;
+      const url = audioAssetSrc(file, base());
       const res = await (ac ? fetch(url, { signal: ac.signal }) : fetch(url));
       if (res.ok === false) return;
       const data = await res.arrayBuffer();
@@ -2167,6 +2169,8 @@ export function playMonsterDeathVoice(family: string, at?: SpatialPoint): void {
   play(getMonsterDeathSfx(family), 3, at);
 }
 
+let lastBossRoar: { bossId: string; cue: string; src: string; at: number } | null = null;
+
 /** Plays a boss roar stinger and temporarily ducks music for dramatic impact. */
 export function playBossRoar(bossId: string, duckMs = 2200, at?: SpatialPoint): void {
   const cue = getBossRoarSfx(bossId);
@@ -2178,7 +2182,31 @@ export function playBossRoar(bossId: string, duckMs = 2200, at?: SpatialPoint): 
       setMusicDucking('boss_roar', false);
     }, duckMs);
   }
-  if (cue) play(cue, 6, at);
+  if (cue) {
+    lastBossRoar = { bossId, cue, src: audioAssetSrc(cue, base()), at: Date.now() };
+    play(cue, 6, at);
+  }
+}
+
+/** Read-only audio state for live probes / the debug bridge. */
+export function audioDebugSnapshot(): {
+  track: string | null;
+  special: string | null;
+  mode: string;
+  ctxState: string | null;
+  musicPlaying: boolean;
+  playbackRate: number | null;
+  lastBossRoar: { bossId: string; cue: string; src: string; at: number } | null;
+} {
+  return {
+    track: director.getCurrentTrackId(),
+    special: director.getSpecialTrackId(),
+    mode: director.getMode(),
+    ctxState: ctx?.state ?? null,
+    musicPlaying: isMusicPlaying(),
+    playbackRate: director.getActiveHandle()?.playbackRate ?? null,
+    lastBossRoar,
+  };
 }
 
 /** Plays the UI invalid/error buzz cue. */

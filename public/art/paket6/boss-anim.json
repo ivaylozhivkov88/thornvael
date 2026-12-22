@@ -1,0 +1,676 @@
+{
+ "version": 1,
+ "paket": 6,
+ "generatedBy": "tools/make-boss-anim-manifest.mjs",
+ "baseCellPx": 118,
+ "pivot": [
+  200,
+  400
+ ],
+ "cellSize": 400,
+ "source": "Ivan/Muse paket 6 boss sheets (idle/walk/attack/roar/phase2/death) 22.12.2026",
+ "decodedSheets": [
+  "bosses-attack-impact",
+  "bosses-attack-windup",
+  "bosses-death",
+  "bosses-idle",
+  "bosses-phase2",
+  "bosses-roar",
+  "bosses-walk"
+ ],
+ "slots": [
+  {
+   "slug": "arch-mage",
+   "cell": 1,
+   "scale": 1.75
+  },
+  {
+   "slug": "arch-warden",
+   "cell": 2,
+   "scale": 1.85
+  },
+  {
+   "slug": "captain-draven",
+   "cell": 3,
+   "scale": 1.7
+  },
+  {
+   "slug": "elder-juggernaut",
+   "cell": 4,
+   "scale": 2.15
+  },
+  {
+   "slug": "ember-overlord",
+   "cell": 5,
+   "scale": 2.1
+  },
+  {
+   "slug": "high-tide-oracle",
+   "cell": 6,
+   "scale": 1.6
+  },
+  {
+   "slug": "inquisitor",
+   "cell": 7,
+   "scale": 1.7
+  },
+  {
+   "slug": "ironclad-leviathan",
+   "cell": 8,
+   "scale": 2.25
+  },
+  {
+   "slug": "krag-ironhide",
+   "cell": 9,
+   "scale": 2.2
+  },
+  {
+   "slug": "lady-selene",
+   "cell": 10,
+   "scale": 1.7
+  },
+  {
+   "slug": "malakor",
+   "cell": 11,
+   "scale": 1.85
+  },
+  {
+   "slug": "matriarch-voss",
+   "cell": 12,
+   "scale": 1.9
+  }
+ ],
+ "bosses": {
+  "arch-mage": {
+   "slug": "arch-mage",
+   "cell": 1,
+   "scale": 1.75,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-01.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-01.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-01.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-01.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-01.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-01.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-01.png"
+   },
+   "dataIds": [
+    "arch-mage-malrik",
+    "arch-mage"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "bosses.json arch-mage-malrik (Act 4 m39-flight-of-malrik), no placed unit"
+  },
+  "arch-warden": {
+   "slug": "arch-warden",
+   "cell": 2,
+   "scale": 1.85,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-02.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-02.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-02.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-02.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-02.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-02.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-02.png"
+   },
+   "dataIds": [
+    "arch-warden-korrath",
+    "arch-warden"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "bosses.json arch-warden-korrath (Act 4 m45-crown-of-order), no placed unit"
+  },
+  "captain-draven": {
+   "slug": "captain-draven",
+   "cell": 3,
+   "scale": 1.7,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-03.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-03.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-03.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-03.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-03.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-03.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-03.png"
+   },
+   "dataIds": [
+    "captain-draven"
+   ],
+   "liveInMaps": null,
+   "status": "missing-data",
+   "note": "boss-dialogue / boss-extra / achievement-trigger name only; no bosses.json entry, no placed unit"
+  },
+  "elder-juggernaut": {
+   "slug": "elder-juggernaut",
+   "cell": 4,
+   "scale": 2.15,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-04.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-04.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-04.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-04.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-04.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-04.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-04.png"
+   },
+   "dataIds": [
+    "elder-juggernaut"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "bosses.json elder-juggernaut (Act 3 m32-elder-juggernaut), no placed unit"
+  },
+  "ember-overlord": {
+   "slug": "ember-overlord",
+   "cell": 5,
+   "scale": 2.1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-05.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-05.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-05.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-05.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-05.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-05.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-05.png"
+   },
+   "dataIds": [
+    "ember-overlord-vorak",
+    "ember-overlord"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "bosses.json ember-overlord-vorak (Act 4 m46-ember-reckoning), no placed unit"
+  },
+  "high-tide-oracle": {
+   "slug": "high-tide-oracle",
+   "cell": 6,
+   "scale": 1.6,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-06.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-06.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-06.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-06.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-06.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-06.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-06.png"
+   },
+   "dataIds": [
+    "high-tide-oracle"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "boss-dialogue + mission-rosters m40, no bosses.json entry / placed unit"
+  },
+  "inquisitor": {
+   "slug": "inquisitor",
+   "cell": 7,
+   "scale": 1.7,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-07.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-07.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-07.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-07.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-07.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-07.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-07.png"
+   },
+   "dataIds": [
+    "inquisitor-varro",
+    "inquisitor"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "boss-dialogue inquisitor-varro + mission-rosters m44, no bosses.json entry / placed unit"
+  },
+  "ironclad-leviathan": {
+   "slug": "ironclad-leviathan",
+   "cell": 8,
+   "scale": 2.25,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-08.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-08.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-08.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-08.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-08.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-08.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-08.png"
+   },
+   "dataIds": [
+    "ironclad-leviathan"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "boss-dialogue + mission-rosters m43, no bosses.json entry / placed unit"
+  },
+  "krag-ironhide": {
+   "slug": "krag-ironhide",
+   "cell": 9,
+   "scale": 2.2,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-09.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-09.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-09.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-09.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-09.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-09.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-09.png"
+   },
+   "dataIds": [
+    "krag-ironhide"
+   ],
+   "liveInMaps": "act1-world zone m09 (Ironhide Hunt) hand-placed boss unit / super-unique (unit 237)",
+   "status": "live",
+   "note": "act1-world zone m09 (Ironhide Hunt) hand-placed boss unit / super-unique (unit 237)"
+  },
+  "lady-selene": {
+   "slug": "lady-selene",
+   "cell": 10,
+   "scale": 1.7,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-10.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-10.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-10.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-10.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-10.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-10.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-10.png"
+   },
+   "dataIds": [
+    "lady-selene"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "bosses.json lady-selene (Act 2 m16-wardstone-rupture), no placed unit"
+  },
+  "malakor": {
+   "slug": "malakor",
+   "cell": 11,
+   "scale": 1.85,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-11.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-11.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-11.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-11.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-11.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-11.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-11.png"
+   },
+   "dataIds": [
+    "dreadlord-malakor",
+    "malakor-the-drowned",
+    "malakor"
+   ],
+   "liveInMaps": "map4-obsidian-caldera super-unique family dreadlord-malakor (data display name Lord Varakh, the Seal Keeper)",
+   "status": "live",
+   "note": "map4-obsidian-caldera super-unique family dreadlord-malakor (data display name Lord Varakh, the Seal Keeper)"
+  },
+  "matriarch-voss": {
+   "slug": "matriarch-voss",
+   "cell": 12,
+   "scale": 1.9,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-12.png",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-12.png",
+    "attack": [
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-12.png",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-12.png"
+    ],
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-12.png",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-12.png",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-12.png"
+   },
+   "dataIds": [
+    "matriarch-voss"
+   ],
+   "liveInMaps": null,
+   "status": "data-only",
+   "note": "bosses.json matriarch-voss (Act 2 m19-hexer-capture), no placed unit"
+  }
+ },
+ "bindings": {
+  "krag-ironhide": "krag-ironhide",
+  "dreadlord-malakor": "malakor",
+  "malakor-the-drowned": "malakor",
+  "malakor": "malakor",
+  "lady-selene": "lady-selene",
+  "matriarch-voss": "matriarch-voss",
+  "elder-juggernaut": "elder-juggernaut",
+  "arch-mage-malrik": "arch-mage",
+  "arch-mage": "arch-mage",
+  "arch-warden-korrath": "arch-warden",
+  "arch-warden": "arch-warden",
+  "ember-overlord-vorak": "ember-overlord",
+  "ember-overlord": "ember-overlord",
+  "captain-draven": "captain-draven",
+  "high-tide-oracle": "high-tide-oracle",
+  "inquisitor-varro": "inquisitor",
+  "inquisitor": "inquisitor",
+  "ironclad-leviathan": "ironclad-leviathan"
+ },
+ "liveInMaps": {
+  "krag-ironhide": "act1-world zone m09 (Ironhide Hunt) hand-placed boss unit / super-unique (unit 237)",
+  "malakor": "map4-obsidian-caldera super-unique family dreadlord-malakor (data display name Lord Varakh, the Seal Keeper)"
+ },
+ "dataOnly": {
+  "arch-mage": "bosses.json arch-mage-malrik (Act 4 m39-flight-of-malrik), no placed unit",
+  "arch-warden": "bosses.json arch-warden-korrath (Act 4 m45-crown-of-order), no placed unit",
+  "elder-juggernaut": "bosses.json elder-juggernaut (Act 3 m32-elder-juggernaut), no placed unit",
+  "ember-overlord": "bosses.json ember-overlord-vorak (Act 4 m46-ember-reckoning), no placed unit",
+  "lady-selene": "bosses.json lady-selene (Act 2 m16-wardstone-rupture), no placed unit",
+  "matriarch-voss": "bosses.json matriarch-voss (Act 2 m19-hexer-capture), no placed unit",
+  "high-tide-oracle": "boss-dialogue + mission-rosters m40, no bosses.json entry / placed unit",
+  "inquisitor": "boss-dialogue inquisitor-varro + mission-rosters m44, no bosses.json entry / placed unit",
+  "ironclad-leviathan": "boss-dialogue + mission-rosters m43, no bosses.json entry / placed unit"
+ },
+ "missingData": {
+  "captain-draven": "boss-dialogue / boss-extra / achievement-trigger name only; no bosses.json entry, no placed unit"
+ },
+ "noPaket6ArtBosses": [
+  "morvessa",
+  "gorrathul",
+  "vesperion",
+  "ashkarath",
+  "velen",
+  "grok-tar",
+  "mordred-the-ashen",
+  "lord-captain-korvus",
+  "baron-vane"
+ ],
+ "missingCells": [
+  {
+   "sheet": "bosses-idle",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-13.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-idle",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-14.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-idle",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-15.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-idle",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-16.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-walk",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-13.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-walk",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-14.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-walk",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-15.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-walk",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-16.png",
+   "opaque_px": 6,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-attack-windup",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-13.png",
+   "opaque_px": 37642,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-attack-windup",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-14.png",
+   "opaque_px": 45875,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-attack-windup",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-15.png",
+   "opaque_px": 48331,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-attack-windup",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-16.png",
+   "opaque_px": 37553,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-attack-impact",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-13.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-attack-impact",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-14.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-attack-impact",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-15.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-attack-impact",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-16.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-roar",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-13.png",
+   "opaque_px": 5774,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-roar",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-14.png",
+   "opaque_px": 11582,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-roar",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-15.png",
+   "opaque_px": 10874,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-roar",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-16.png",
+   "opaque_px": 583,
+   "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
+  },
+  {
+   "sheet": "bosses-phase2",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-13.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-phase2",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-14.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-phase2",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-15.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-phase2",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-16.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-death",
+   "cell": 13,
+   "file": "art/paket6/sheets/bosses-death/bosses-death-13.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-death",
+   "cell": 14,
+   "file": "art/paket6/sheets/bosses-death/bosses-death-14.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-death",
+   "cell": 15,
+   "file": "art/paket6/sheets/bosses-death/bosses-death-15.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  },
+  {
+   "sheet": "bosses-death",
+   "cell": 16,
+   "file": "art/paket6/sheets/bosses-death/bosses-death-16.png",
+   "opaque_px": 0,
+   "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
+  }
+ ],
+ "declaredSlugs": [
+  "arch-mage",
+  "arch-warden",
+  "captain-draven",
+  "elder-juggernaut",
+  "ember-overlord",
+  "high-tide-oracle",
+  "inquisitor",
+  "ironclad-leviathan",
+  "krag-ironhide",
+  "lady-selene",
+  "malakor",
+  "matriarch-voss"
+ ]
+}

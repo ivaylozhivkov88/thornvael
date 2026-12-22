@@ -5,7 +5,7 @@ import { monsterFamilyById } from './sim/data';
 import type { Sim } from './sim/sim';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { UnitSprite, bossSpriteDef } from './sprites/units';
-import { EnemyAnimSprite } from './sprites/enemy-anim';
+import { type AnimSprite, isAnimSprite } from './sprites/anim-sprite';
 
 export interface UnitPlateData {
   name: string;
@@ -262,7 +262,7 @@ export class OverheadNameplateLayer {
 
   update(
     sim: Sim,
-    sprites: readonly (Sprite | UnitSprite | EnemyAnimSprite)[],
+    sprites: readonly (Sprite | UnitSprite | AnimSprite)[],
     zoom: number,
     camX: number,
     camY: number,
@@ -347,7 +347,7 @@ export class OverheadNameplateLayer {
       const s = sprites[uid];
       if (!s || !s.visible || sim.cb.hp[uid] <= 0) continue;
 
-      const headY = s.y - (s instanceof EnemyAnimSprite ? s.headOffsetY : (s instanceof UnitSprite ? 52 : 36) * s.scale.y);
+      const headY = s.y - (isAnimSprite(s) ? s.headOffsetY : (s instanceof UnitSprite ? 52 : 36) * s.scale.y);
       const sx = Math.round(s.x * zoom - camX);
       const sy = Math.round(headY * zoom - camY);
 

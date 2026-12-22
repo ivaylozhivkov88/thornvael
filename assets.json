@@ -60125,6 +60125,948 @@
    "license": "own",
    "source": "Playwright screenshot of the Slice B preview build (paket6-b, http://127.0.0.1:5264/thornvael, production vite preview, hero=warrior,m,medium playtest=1) for paket 5+6 enemies verification, 2026-12-22",
    "note": "Act 4 Obsidian Caldera: real combat vs Doom Knight, Anvilmaw Smith, Cinderhorn and Redglass Drake with paket-6 attack/walk/cast"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-01.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-02.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-03.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-04.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-05.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-06.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-07.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-08.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-09.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-10.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-11.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-12.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-13.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-14.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-15.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-idle/bosses-idle-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-idle-16.png from bosses-idle (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-01.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-02.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-03.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-04.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-05.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-06.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-07.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-08.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-09.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-10.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-11.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-12.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-13.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-14.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-15.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-walk/bosses-walk-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-walk-16.png from bosses-walk (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-01.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-02.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-03.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-04.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-05.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-06.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-07.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-08.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-09.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-10.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-11.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-12.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-13.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-14.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-15.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-windup-16.png from bosses-attack-windup (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-01.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-02.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-03.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-04.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-05.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-06.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-07.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-08.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-09.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-10.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-11.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-12.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-13.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-14.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-15.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-attack-impact-16.png from bosses-attack-impact (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-01.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-02.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-03.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-04.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-05.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-06.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-07.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-08.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-09.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-10.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-11.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-12.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-13.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-14.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-15.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-roar/bosses-roar-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-roar-16.png from bosses-roar (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-01.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-02.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-03.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-04.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-05.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-06.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-07.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-08.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-09.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-10.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-11.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-12.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-13.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-14.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-15.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-phase2/bosses-phase2-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-phase2-16.png from bosses-phase2 (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-01.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-01.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 1 arch-mage)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-02.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-02.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 2 arch-warden)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-03.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-03.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 3 captain-draven)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-04.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-04.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 4 elder-juggernaut)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-05.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-05.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 5 ember-overlord)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-06.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-06.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 6 high-tide-oracle)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-07.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-07.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 7 inquisitor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-08.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-08.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 8 ironclad-leviathan)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-09.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-09.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 9 krag-ironhide)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-10.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-10.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 10 lady-selene)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-11.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-11.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 11 malakor)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-12.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-12.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; boss slot 12 matriarch-voss)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-13.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-13.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-14.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-14.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-15.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-15.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/art/paket6/sheets/bosses-death/bosses-death-16.png",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss animation sheets)",
+   "note": "Decoded cell bosses-death-16.png from bosses-death (paket 6 boss art, 400x400, magenta keyed to transparent; cells 13-16 unused/empty, never wired)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_arch-mage.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for arch-mage (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_arch-warden.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for arch-warden (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_captain-draven.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for captain-draven (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_elder-juggernaut.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for elder-juggernaut (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_ember-overlord.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for ember-overlord (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_high-tide-oracle.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for high-tide-oracle (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_inquisitor.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for inquisitor (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_ironclad-leviathan.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for ironclad-leviathan (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_krag-ironhide.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for krag-ironhide (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_lady-selene.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for lady-selene (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_malakor.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for malakor (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-themes/music_boss_matriarch-voss.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss themes)",
+   "note": "Boss battle theme for matriarch-voss (mp3, decoded from b64; loops in AdaptiveAudioDirector)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_arch-mage.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for arch-mage (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_arch-warden.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for arch-warden (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_captain-draven.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for captain-draven (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_elder-juggernaut.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for elder-juggernaut (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_ember-overlord.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for ember-overlord (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_high-tide-oracle.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for high-tide-oracle (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_inquisitor.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for inquisitor (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_ironclad-leviathan.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for ironclad-leviathan (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_krag-ironhide.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for krag-ironhide (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_lady-selene.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for lady-selene (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_malakor.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for malakor (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/roar_matriarch-voss.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Boss roar for matriarch-voss (procedural draft, decoded from b64; wired to intro/phase roar)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_axe-hit.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_axe-hit (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_axe-swing.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_axe-swing (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_bow-release.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_bow-release (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_crossbow-release.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_crossbow-release (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_dagger-swing.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_dagger-swing (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_mace-hit.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_mace-hit (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_mace-swing.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_mace-swing (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_staff-cast.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_staff-cast (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_sword-hit.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_sword-hit (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "public/audio/boss-roars-sfx/sfx_sword-swing.mp3",
+   "license": "own",
+   "source": "Ivan/Muse 22.12.2026 (paket 6 boss roars + weapon SFX drafts)",
+   "note": "Weapon SFX draft sfx_sword-swing (decoded from b64; wiring deferred to Slice F)"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-krag-ironhide-roar.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 1 act1-world m09 Ironhide Hunt: Krag Ironhide paket-6 boss art in its roar frame beside the hero (intro/aggro roar, music_boss_krag-ironhide at 0.8x, boss_roar_krag-ironhide)"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-krag-ironhide.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 1 act1-world m09: Krag Ironhide idle pose beside the hero after the roar window"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-krag-ironhide-fight.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 1 act1-world m09: real click attack fight against Krag Ironhide (hero attack frame, boss attack/impact frame)"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-krag-ironhide-phase2.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 1 act1-world m09: Krag Ironhide phase 2 (phase2 sheet pose, roar + theme re-trigger at 50% HP)"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-krag-ironhide-death.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 1 act1-world m09: Krag Ironhide death frame held on the corpse"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-malakor-roar.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 4 map4-obsidian-caldera: Malakor paket-6 boss art (data super-unique dreadlord-malakor) in its roar frame beside the hero (music_boss_malakor at 0.8x, boss_roar_malakor)"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-malakor.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 4 map4-obsidian-caldera: Malakor idle/walk pose beside the hero after the roar window"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-malakor-fight.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 4 map4-obsidian-caldera: real click attack fight against Malakor"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-malakor-phase2.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 4 map4-obsidian-caldera: Malakor phase 2 (phase2 sheet pose at <=50% HP)"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-boss-malakor-death.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Act 4 map4-obsidian-caldera: Malakor death frame held on the corpse"
+  },
+  {
+   "path": "docs/screenshots/paket6-c-main-menu-oracle.png",
+   "license": "own",
+   "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
+   "note": "Main menu (shell ?menu=1) with Music On: High-Tide Oracle theme streams from audio/boss-themes/music_boss_high-tide-oracle.mp3"
   }
  ],
  "townart/portrait-necromancer.png": {

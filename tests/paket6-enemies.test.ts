@@ -176,8 +176,11 @@ describe('paket 6 enemies — manifest and art wiring (Slice B)', () => {
       }
     }
     // Undecoded sheets keep their base64 (later slices); the decoder skips decoded sheets.
+    // Slice C decoded the 7 bosses-* boss animation sheets (74 - 7 = 67 b64 left).
     const b64 = readdirSync(resolve(ROOT, 'public/art/paket6/sheets/b64'));
-    expect(b64.length).toBe(74);
+    expect(b64.length).toBe(67);
+    expect(b64.some((n) => n.startsWith('bosses-'))).toBe(false);
+    expect(b64).toContain('boss-portraits-phase2.webp.b64');
     const decode = readFileSync(resolve(ROOT, 'public/art/paket6/decode.py'), 'utf8');
     expect(decode).toContain('skip');
   });

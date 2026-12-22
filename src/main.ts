@@ -46,9 +46,12 @@ import {
   whenCoreAudioReady,
   unloadOnDemandAudio,
   unlock,
+  audioDebugSnapshot,
+  playBossRoar,
   type MusicMode,
 } from "./audio";
 import {
+  getBossMusic,
   resolveBarkVoiceClip,
   resolveDialogueVoiceClip,
 } from "./audio-catalog";
@@ -2820,6 +2823,10 @@ let bossRuntimeUnit = -1,
   bossRuntimeDropped = false,
   bossRuntimeTaunted = false,
   bossRuntimeLow = false;
+/** Boss presentation state (paket 6 boss art + legacy story boss art): intro roar, phase-2 roar, theme. */
+let activeBossKey: string | null = null,
+  activeBossUnit = -1,
+  activeBossPhase = 1;
 /** CB8: voice a mission-radio line through the TEXT_VOICE_INDEX resolver (B.8 clips). */
 function playRadioVoice(line: string | null): void {
   if (!line) return;
@@ -2846,6 +2853,9 @@ if (loadedMission && contentKey && !isTownNode) {
   bossRuntimeDropped = false;
   bossRuntimeTaunted = false;
   bossRuntimeLow = false;
+  activeBossKey = null;
+  activeBossUnit = -1;
+  activeBossPhase = 1;
   radioFoes0 = 0;
   radioHalf = false;
   radioLow = false;
@@ -4347,9 +4357,11 @@ function updateMusic(now: number): void {
     );
     return;
   }
-  let boss: string | null = null;
+  let bossKey: string | null = null;
+  let bossUnit = -1;
+  let bossPhase2 = false;
   if (seen && !isTownNode) {
-    for (let i = 0; i < sim.count && !boss; i++) {
+    for (let i = 0; i < sim.count && !bossKey; i++) {
       if (
         sim.team[i] === 0 ||
         !alive(i) ||
@@ -4358,10 +4370,47 @@ function updateMusic(now: number): void {
         ]
       )
         continue;
-      const art = renderer.unitArt(i)?.unit;
-      if (art && isBossArt(art)) boss = `music_boss_${art}`;
+      const art = renderer.unitArt(i) as
+        | { kind?: string; unit?: string; boss?: string }
+        | null;
+      if (!art) continue;
+      if (art.kind === "paket6-boss") bossKey = art.boss ?? art.unit ?? null;
+      else if (art.unit && isBossArt(art.unit)) bossKey = art.unit;
+      if (bossKey) {
+        bossUnit = i;
+        const hp = sim.cb.hp[i] ?? 0;
+        const hpMax = Math.max(1, sim.cb.hpMax[i] ?? 1);
+        bossPhase2 = hp > 0 && hp * 2 <= hpMax;
+      }
     }
   }
+  // Boss presentation: intro roar + boss theme on first sight, roar + phase switch at 50% HP.
+  if (bossKey && bossKey !== activeBossKey) {
+    activeBossKey = bossKey;
+    activeBossUnit = bossUnit;
+    activeBossPhase = bossPhase2 ? 2 : 1;
+    playBossRoar(bossKey, 2200);
+    if (bossUnit >= 0) renderer.triggerBossRoar(bossUnit, sim.tick, 24);
+  } else if (bossKey && bossUnit !== activeBossUnit) {
+    activeBossUnit = bossUnit;
+    if (bossPhase2 && activeBossPhase < 2) {
+      activeBossPhase = 2;
+      playBossRoar(bossKey, 1800);
+      renderer.triggerBossRoar(bossUnit, sim.tick, 24);
+    } else if (!bossPhase2) {
+      activeBossPhase = 1;
+    }
+  } else if (bossKey && activeBossPhase === 1 && bossPhase2) {
+    activeBossPhase = 2;
+    if (activeBossUnit >= 0) renderer.triggerBossRoar(activeBossUnit, sim.tick, 24);
+    playBossRoar(bossKey, 1800);
+  }
+  if (!bossKey) {
+    activeBossKey = null;
+    activeBossUnit = -1;
+    activeBossPhase = 1;
+  }
+  const boss = bossKey ? getBossMusic(bossKey, activeBossPhase === 2 ? 2 : 1) : null;
   setSpecialMusic(boss);
   if (telemetry.enabled && boss !== telemetryBossMusic) {
     telemetry.event(boss ? "boss_start" : "boss_end", {
@@ -7589,6 +7638,8 @@ void renderer
       unitScreen: (i: number) => renderer.unitScreen(i),
       unitArt: (i: number) => renderer.unitArt(i),
       animation: (i: number) => renderer.animationPose(sim, i),
+      audioDebug: () => audioDebugSnapshot(),
+      bossPresentation: () => ({ key: activeBossKey, unit: activeBossUnit, phase: activeBossPhase }),
       step: (n = 1): number => {
         if (
           !userPause ||

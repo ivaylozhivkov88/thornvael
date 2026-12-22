@@ -45,6 +45,17 @@ All 22 sha256 hashes are distinct; same-size pairs
 (arch-mage/krag-ironhide, arch-warden/lady-selene,
 ironclad-leviathan/malakor) have different content.
 
+## Wiring status (Slice C, 22.12.2026)
+
+- All 22 mp3 files are decoded next to this README and registered in `assets.json`;
+  `b64/` was removed.
+- The **12 boss roars** are wired to their bosses (intro/aggro + phase-2 roar) through
+  `src/audio-catalog.ts` (`PAKET6_BOSS_ROARS`, `getBossRoarSfx`), fetched from
+  `audio/boss-roars-sfx/roar_<boss>.mp3`.
+- The **10 weapon SFX drafts** are decoded and registered only; their live wiring is
+  deferred to Slice F (and the paket 6 small procedural sounds are rejected per the
+  22.12 11:10 correction — not wired).
+
 ## Prompt for DeepSeek (after Ivaylo approves the drafts)
 
 Wire each roar to its boss (intro/aggro/death as fitting) and each
