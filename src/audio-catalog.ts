@@ -160,6 +160,22 @@ export const AUDIO_ASSET_OVERRIDES: Readonly<Record<string, string>> = {
   music_victory: 'audio/themes/theme-victory.mp3',
   music_defeat: 'audio/themes/theme-defeat.mp3',
   music_dungeon: 'audio/themes/theme-dungeon.mp3',
+  // 22.12.2026: top 15 exact/1:1 realistic452 SFX mappings.
+  ui_error: 'audio/realistic452/ui_error.mp3',
+  click: 'audio/realistic452/ui_click.mp3',
+  ui_button_click: 'audio/realistic452/ui_click.mp3',
+  ui_button_hover: 'audio/realistic452/ui_hover.mp3',
+  ui_menu_open: 'audio/realistic452/ui_open-inventory.mp3',
+  ui_menu_close: 'audio/realistic452/ui_close.mp3',
+  ui_inv_equip: 'audio/realistic452/ui_equip.mp3',
+  gold: 'audio/realistic452/ui_coin.mp3',
+  sfx_level_up: 'audio/realistic452/fanfare_level-up.mp3',
+  sfx_quest_complete: 'audio/realistic452/fanfare_quest-complete.mp3',
+  step_grass_1: 'audio/realistic452/step_grass.mp3',
+  step_water_1: 'audio/realistic452/step_water.mp3',
+  step_stone_1: 'audio/realistic452/step_stone.mp3',
+  step_snow_1: 'audio/realistic452/step_snow.mp3',
+  step_ash_1: 'audio/realistic452/step_ash.mp3',
 };
 
 /** 22.12.2026 11:10 correction: boss themes play at 0.8x rate in game (they felt 1.25x fast). */

@@ -380,7 +380,7 @@ describe('paket 6 bosses - themes, roars and main menu (Slice C)', () => {
     expect(Object.keys(PAKET6_BOSS_THEMES)).toEqual([...SLUGS]);
     expect(PAKET6_BOSS_THEME_SLUGS.length).toBe(12);
     expect(Object.keys(PAKET6_BOSS_ROARS)).toEqual([...SLUGS]);
-    expect(Object.keys(AUDIO_ASSET_OVERRIDES).length).toBe(30);
+    expect(Object.keys(AUDIO_ASSET_OVERRIDES).length).toBe(45);
     expect(AUDIO_ASSET_OVERRIDES['music_boss_arch-mage']).toBe('audio/boss-themes/music_boss_arch-mage.mp3');
     expect(existsSync(audio('audio/boss-themes/music_boss_arch-mage.mp3'))).toBe(true);
     expect(assets.find((a) => a.path === 'public/audio/boss-themes/music_boss_arch-mage.mp3')?.license).toBe('own');
