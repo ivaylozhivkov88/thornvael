@@ -1,0 +1,242 @@
+[
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R1C1",
+  "name": "cell-01",
+  "file": "map-markers/cell-01.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R1C2",
+  "name": "cell-02",
+  "file": "map-markers/cell-02.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R1C3",
+  "name": "cell-03",
+  "file": "map-markers/cell-03.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R1C4",
+  "name": "cell-04",
+  "file": "map-markers/cell-04.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R2C1",
+  "name": "cell-05",
+  "file": "map-markers/cell-05.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R2C2",
+  "name": "cell-06",
+  "file": "map-markers/cell-06.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R2C3",
+  "name": "cell-07",
+  "file": "map-markers/cell-07.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R2C4",
+  "name": "cell-08",
+  "file": "map-markers/cell-08.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R3C1",
+  "name": "cell-09",
+  "file": "map-markers/cell-09.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R3C2",
+  "name": "cell-10",
+  "file": "map-markers/cell-10.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R3C3",
+  "name": "cell-11",
+  "file": "map-markers/cell-11.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R3C4",
+  "name": "cell-12",
+  "file": "map-markers/cell-12.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R4C1",
+  "name": "cell-13",
+  "file": "map-markers/cell-13.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R4C2",
+  "name": "cell-14",
+  "file": "map-markers/cell-14.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R4C3",
+  "name": "cell-15",
+  "file": "map-markers/cell-15.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "map-markers",
+  "sheet": "map-markers-sheet1.webp",
+  "cell": "R4C4",
+  "name": "cell-16",
+  "file": "map-markers/cell-16.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
