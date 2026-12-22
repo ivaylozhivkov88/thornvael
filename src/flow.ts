@@ -163,7 +163,7 @@ export const nextDifficultyAfterVictory = (diff: number): number => Math.max(0, 
 /** Reset map progression into a New Game+ cycle at `nextDiff` while preserving the hero's level, stats, spells, items, and gold. */
 export function startNewGamePlusRecord(c: Campaign, rec: CampaignRecord, nextDiff: number): CampaignRecord {
   const clampedDiff = Math.max(0, Math.min(3, nextDiff));
-  const nextNgTier = (rec.progress.ngPlusTier ?? 0) + 1;
+  const nextNgTier = Math.min(2, (rec.progress.ngPlusTier ?? 0) + 1);
   const baseProgress: CampaignProgress = {
     ...newProgress(c, clampedDiff),
     ngPlusTier: nextNgTier,
