@@ -1,0 +1,37 @@
+{
+  "themes": [
+    {
+      "file": "theme-town.mp3",
+      "b64": "theme-town.mp3.b64",
+      "bytes": 1129787,
+      "sha256": "4d0268af7930fc8f935892c30405cd8bde62b3909c3c115cf9eb1a67d79b1a62",
+      "duration_s": 47.05,
+      "approved_by": "Ivaylo 2026-12-22"
+    },
+    {
+      "file": "theme-dungeon.mp3",
+      "b64": "theme-dungeon.mp3.b64",
+      "bytes": 1129787,
+      "sha256": "8ec7b900acff40827b3de04929dfc0dc52a7e926514cc089d062fa99fed0c40f",
+      "duration_s": 47.05,
+      "approved_by": "Ivaylo 2026-12-22"
+    },
+    {
+      "file": "theme-victory.mp3",
+      "b64": "theme-victory.mp3.b64",
+      "bytes": 1129787,
+      "sha256": "c96322f8486da35dbc016f6769b05fe426d29e54c8edc1bc4b8aa802fec4df38",
+      "duration_s": 47.05,
+      "approved_by": "Ivaylo 2026-12-22"
+    },
+    {
+      "file": "theme-defeat.mp3",
+      "b64": "theme-defeat.mp3.b64",
+      "bytes": 1129787,
+      "sha256": "64c721547c149fde4ec5b2bff84a62c2313f899e948967f8f14475fbdd68ec71",
+      "duration_s": 47.05,
+      "approved_by": "Ivaylo 2026-12-22"
+    }
+  ],
+  "note": "Stable Audio Open Colab, approved town/dungeon/victory/defeat; combat NOT approved, not included"
+}

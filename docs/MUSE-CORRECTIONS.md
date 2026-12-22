@@ -951,3 +951,16 @@ Roadmap на Ивайло, дословно по смисъл: **отива, б�
 - Вържи я за Arch-Mage бос битката като останалите 11 теми (loop, 0.8x ако така са вързани другите — без да се пипа High Tide Oracle, любимата мелодия на Ивайло, главно меню/сайт).
 - Готово = чуто/проверено в играта на зелен CI+Deploy на един HEAD, commit посочен, доклад в docs/DEEPSEEK-STATUS.md.
 
+## 2026-12-22 15:20 Sofia — одобрени теми town/dungeon/victory/defeat, вържи ги (DeepSeek)
+
+Ивайло прослуша и одобри едно по едно: град (town) ДА, подземие (dungeon) ДА, победа (victory) ДА, поражение (defeat) ДА. Бой (combat) НЕ е одобрена — не се качва и не се връзва, чака нова.
+
+- Качени като base64 текст в `public/audio/themes/theme-{town,dungeon,victory,defeat}.mp3.b64` + `manifest.json` + `README.md` (Stable Audio Open, Colab, 47.05s всяка, 1,129,787 bytes).
+- theme-town.mp3 sha256 4d0268af7930fc8f935892c30405cd8bde62b3909c3c115cf9eb1a67d79b1a62
+- theme-dungeon.mp3 sha256 8ec7b900acff40827b3de04929dfc0dc52a7e926514cc089d062fa99fed0c40f
+- theme-victory.mp3 sha256 c96322f8486da35dbc016f6769b05fe426d29e54c8edc1bc4b8aa802fec4df38
+- theme-defeat.mp3 sha256 64c721547c149fde4ec5b2bff84a62c2313f899e948967f8f14475fbdd68ec71
+- Декодирай всяка: `base64 -d public/audio/themes/theme-<name>.mp3.b64 > public/audio/themes/theme-<name>.mp3`, провери sha256 от manifest.json, махни `*.b64` в същия commit (приоритет заради Deploy артефакт >1GB).
+- Вържи: town = град/Thornwick ambient loop, dungeon = подземие loop, victory = победа, defeat = поражение/смърт. Заменя отхвърлените стари процедурни menu/town/combat/dungeon/victory мелодии от пакет 3, където се ползват. Combat тема НЕ се връзва оттук (няма одобрена).
+- НЕ пипай High Tide Oracle — любимата мелодия на Ивайло, главно меню и сайт остават както са.
+- Готово = чуто/проверено в играта на зелен CI+Deploy на един HEAD, commit посочен, доклад в docs/DEEPSEEK-STATUS.md.
