@@ -964,3 +964,13 @@ Roadmap на Ивайло, дословно по смисъл: **отива, б�
 - Вържи: town = град/Thornwick ambient loop, dungeon = подземие loop, victory = победа, defeat = поражение/смърт. Заменя отхвърлените стари процедурни menu/town/combat/dungeon/victory мелодии от пакет 3, където се ползват. Combat тема НЕ се връзва оттук (няма одобрена).
 - НЕ пипай High Tide Oracle — любимата мелодия на Ивайло, главно меню и сайт остават както са.
 - Готово = чуто/проверено в играта на зелен CI+Deploy на един HEAD, commit посочен, доклад в docs/DEEPSEEK-STATUS.md.
+
+## 2026-12-22 15:23 Sofia — бой тема одобрена (combat2, по-жива), вържи я (DeepSeek)
+
+Ивайло прослуша и одобри новата по-жива бойна тема (combat2, Stable Audio Open, Colab, 47.0s, 1129787 bytes, sha256 987f0fca95a76898b2b4ecb1a480b367d4c9234e1a0d19f220de9950c245a3d6). Старата combat тема беше отхвърлена и не се ползва.
+
+- Качена като `public/audio/themes/theme-combat.mp3.b64` (base64 текст, от theme-combat2.mp3) + обновени `manifest.json`/`README.md` в същата папка.
+- Декодирай: `base64 -d public/audio/themes/theme-combat.mp3.b64 > public/audio/themes/theme-combat.mp3`, провери sha256 по-горе, махни `.b64` в същия commit (приоритет заради Deploy артефакт >1GB).
+- Вържи като бойна тема (combat loop), заедно с одобрените town/dungeon/victory/defeat от предишната секция. Заменя отхвърлените стари процедурни мелодии, където се ползват.
+- НЕ пипай High Tide Oracle — любимата мелодия на Ивайло, главно меню и сайт остават както са.
+- Готово = чуто/проверено в играта на зелен CI+Deploy на един HEAD, commit посочен, доклад в docs/DEEPSEEK-STATUS.md.
