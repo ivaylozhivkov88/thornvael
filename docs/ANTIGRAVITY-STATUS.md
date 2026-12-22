@@ -7,5 +7,6 @@
 | VEL2 | **DONE** | `e04da6ab` | `docs/VEL2-SPRITE-BUDGET.md`; зелен CI+Deploy чифт на `d48d2f2c` (`51017155654` / `51017155515`) и на `eebc70c8` (`51029272150` / `51029272134`). |
 | VEL3 | IN PROGRESS (частично) | `81bf37c1` + `1f14991f` | Проверен `hero-warrior` на 4 живи скрийншота (0 console/page errors); `ashkarath`, `gnoll`, `briar-hound` остават `НЕПРОВЕРЕНО` (`sim.x.length = 747` в Act 1, но `unitArt` не върна ключ за единиците извън кадър/мъгла). |
 | VEL4 | DRAFT READY (чака одобрение от Ивайло) | в този commit | `docs/VEL4-SHOW-WITH-PROOF.md` — избран реален бос кадър `docs/screenshots/paket6-c-boss-malakor-fight.png` (`a456949d` / `5eabefc0`), 3–5 реда BG/EN чернова с честно AI разкриване; БЕЗ линк и БЕЗ playable твърдение. |
+| AT1 | **REPORT READY** | в този commit | `docs/AT1-ACT1-4-PLAYTEST.md` — Act 1–4 (`campaign.json`: 46 мисии + 4 града; `act1`–`act4-world.map.json` валидни) + Playwright smoke върху `dist/`: `hasCanvas: true`, `0 console.error`, `0 pageerror` за всички 4 акта. |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.
