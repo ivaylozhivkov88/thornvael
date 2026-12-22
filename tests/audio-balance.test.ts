@@ -223,7 +223,7 @@ describe('Soundtrack Looping & Crossfading', () => {
     audio.setMusic(true, 'battle');
     expect(audio.currentMusic()).toBe('battle');
 
-    const battleMedia = MediaMock.all.find(m => m.src.includes('music_battle.m4a'));
+    const battleMedia = MediaMock.all.find(m => m.src.includes('theme-combat.mp3'));
     expect(battleMedia).toBeDefined();
     expect(battleMedia?.loop).toBe(true);
 
@@ -236,7 +236,7 @@ describe('Soundtrack Looping & Crossfading', () => {
     // Crossfade to town track
     audio.setMusic(true, 'town');
     expect(audio.currentMusic()).toBe('town');
-    const townMedia = MediaMock.all.find(m => m.src.includes('music_town.m4a'));
+    const townMedia = MediaMock.all.find(m => m.src.includes('theme-town.mp3'));
     expect(townMedia).toBeDefined();
     expect(townMedia?.loop).toBe(true);
 

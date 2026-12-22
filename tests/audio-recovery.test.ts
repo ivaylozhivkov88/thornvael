@@ -188,13 +188,13 @@ describe('audio public lifecycle recovery', () => {
   it('recreates streaming elements for wanted music, stops old ambience, and retains the voice cap', async () => {
     audio.setMusic(true, 'battle'); await settle();
     const old = ContextMock.all[0];
-    const oldMusic = MediaMock.all.find(m => m.src.includes('music_battle'))!;
+    const oldMusic = MediaMock.all.find(m => m.src.includes('theme-combat.mp3'))!;
     const oldAmbience = old.sources.find(s => s.loop)!;
     old.state = 'closed'; audio.unlock(); await audio.whenLoaded(); await settle();
     expect(oldMusic.paused).toBe(true);
     expect(oldAmbience.stop).toHaveBeenCalledTimes(1);
     expect(audio.currentMusic()).toBe('battle');
-    const music = MediaMock.all.filter(m => m.src.includes('music_battle'));
+    const music = MediaMock.all.filter(m => m.src.includes('theme-combat.mp3'));
     expect(music).toHaveLength(2);
     expect(music[1].paused).toBe(false);
     for (let i = 0; i < 25; i++) audio.play('hit', i);
@@ -205,7 +205,7 @@ describe('audio public lifecycle recovery', () => {
 
   it('retries rejected media on gesture and keeps streaming music muted after late play', async () => {
     audio.setMusic(true, 'battle'); await settle();
-    const music = MediaMock.all.find(m => m.src.includes('music_battle'))!;
+    const music = MediaMock.all.find(m => m.src.includes('theme-combat.mp3'))!;
     const wait = deferred();
     music.play.mockImplementationOnce(async () => { await wait.promise; music.paused = false; });
     audio.unlock(); audio.setMusic(false);
@@ -217,7 +217,7 @@ describe('audio public lifecycle recovery', () => {
     audio.unlock(); await settle(); audio.unlock(); await settle();
     expect(silent.paused).toBe(false);
     expect(ContextMock.all[0].decodeAudioData).toHaveBeenCalledTimes(78); // 77 SFX plus ambience
-    expect(MediaMock.all.filter(m => m.src.includes('music_'))).toHaveLength(1);
+    expect(MediaMock.all.filter(m => m.src.includes('theme-combat.mp3'))).toHaveLength(1);
   });
 
   it('guards against offline 503/network failures and sync/async play() errors without unhandled rejections', async () => {
