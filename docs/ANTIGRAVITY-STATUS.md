@@ -20,5 +20,6 @@
 | AT11 | **REPORT READY** | в този commit | `docs/AT11-MERCENARIES-AUDIT.md` — 4/4 vitest файла, 17/17 passed (0 failed, 0 skipped, 3.25s); `merc-follow`, `party-squad`, `squad-bar`, `t036-warlord-mercs` зелени. |
 | AT12 | **REPORT READY** | в този commit | `docs/AT12-FACTIONS-AUDIT.md` — 2/2 vitest файла, 7/7 passed (0 failed, 0 skipped, 896ms); `h3-save-reputation` (2/2) и `playtest-report` (5/5), без отделни `*faction*.test.ts`. |
 | AT13 | **REPORT READY** | в този commit | `docs/AT13-MAPS-ROADS-AUDIT.md` — 27/27 vitest файла, 289/289 passed (0 failed, 0 skipped, 41.13s); Q13 navigation `arrived=30 diedEnRoute=0 moved=90 maps=90`. |
+| AT14 | **REPORT READY** | в този commit | `docs/AT14-ACCESSIBILITY-AUDIT.md` — 3/3 vitest файла, 56/57 passed (1 skipped, 0 failed, 19.67s); `prefers-reduced-motion` 12/7, `reducedFlash` 18/4, `aria-label` 87/29, `focus-visible` 11/4. |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.

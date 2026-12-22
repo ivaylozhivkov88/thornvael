@@ -99,7 +99,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 | AT11 | Antigravity тест 11 — Наемници (данни, слотове, AI тестове) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:30 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT12 | Antigravity тест 12 — Фракции (данни, репутация, тестове) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:31 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT13 | Antigravity тест 13 — Карта/пътища (world links, навигация, spawn points) | Antigravity | **REPORT READY** (`docs/AT13-MAPS-ROADS-AUDIT.md`: 27/27 vitest файла, 289/289 passed, 0 failed, 0 skipped, 41.13s; Q13 navigation `arrived=30 diedEnRoute=0 moved=90 maps=90`) | Заявка на Ивайло 2026-12-22 19:25 Sofia |
-| AT14 | Antigravity тест 14 — Достъпност (contrast, reduced motion, focus, tap targets) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:34 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
+| AT14 | Antigravity тест 14 — Достъпност (contrast, reduced motion, focus, tap targets) | Antigravity | REPORT READY — `docs/AT14-ACCESSIBILITY-AUDIT.md`: 3/3 vitest (56 passed, 1 skipped, 19.67s); `prefers-reduced-motion` 12/7, `reducedFlash` 18/4, `aria-label` 87/29, `focus-visible` 11/4 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT15 | Antigravity тест 15 — Производителност (бюджет, памет, bench тестове) | свободен | TODO — след AT14 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT16 | Antigravity тест 16 — Локализация BG/EN (липсващи/счупени ключове, „семе/семена“) | свободен | TODO — след AT15 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT17 | Antigravity тест 17 — Patreon/store текстове честност (одит срещу доказано в кода) | свободен | TODO — след AT16 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
