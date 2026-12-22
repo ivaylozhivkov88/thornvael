@@ -445,7 +445,7 @@ describe('Wave 2 Live Integration in src/audio.ts', () => {
     expect(urls.some((u) => u.includes('bark_smith.m4a'))).toBe(true);
     expect(urls.some((u) => u.includes('bark_merc_archer.m4a'))).toBe(true);
     expect(urls.some((u) => u.includes('mon_hit_construct.m4a'))).toBe(true);
-    expect(urls.some((u) => u.includes('ui_error.m4a'))).toBe(true);
+    expect(urls.some((u) => u.includes('ui_error.mp3'))).toBe(true);
 
     // NPC bark & UI error route through uiBus; monster hit uses stereo panner into sfxBus
     const connectedTargets = c.gainNodes.flatMap((g) => g.connectedTo);

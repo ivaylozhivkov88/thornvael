@@ -46,10 +46,12 @@ describe('Q148 map art wiring', () => {
     }
   });
 
-  it('loading rotation contains only modern 16:9 slides that exist on disk', () => {
-    expect(LOADING_SCENES.length).toBe(12);
+  it('loading rotation contains only modern 16:9 slides and decoded loading screens that exist on disk', () => {
+    expect(LOADING_SCENES.length).toBe(17);
     for (const scene of LOADING_SCENES) {
-      expect(scene.src.startsWith('art/slides/slide_')).toBe(true);
+      expect(
+        scene.src.startsWith('art/slides/slide_') || scene.src.startsWith('art/loading-screens/loading-'),
+      ).toBe(true);
       expect(existsSync(resolve(ROOT, 'public', scene.src)), scene.src).toBe(true);
     }
     const shell = readFileSync(resolve(ROOT, 'src/shell.ts'), 'utf8');

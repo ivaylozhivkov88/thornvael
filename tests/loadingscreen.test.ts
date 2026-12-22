@@ -86,7 +86,13 @@ describe('LoadingScreen', () => {
     (globalThis as unknown as { document: unknown }).document = doc;
     const ls = new LoadingScreen({ campaign: 'm01-blood-at-the-ford', baseUrl: '/thornvael/' });
     expect(LOADING_SCENES.length).toBeGreaterThanOrEqual(12);
-    expect(LOADING_SCENES.every((s) => s.src.startsWith('art/slides/slide_') && s.src.endsWith('.jpg'))).toBe(true);
+    expect(
+      LOADING_SCENES.every(
+        (s) =>
+          (s.src.startsWith('art/slides/slide_') && s.src.endsWith('.jpg')) ||
+          (s.src.startsWith('art/loading-screens/loading-') && s.src.endsWith('.webp')),
+      ),
+    ).toBe(true);
     expect(LOADING_SCENES.some((s) => s.src.includes('loadscreens/') || s.src.includes('load-map'))).toBe(false);
     expect(doc.body.children.length).toBe(1);
     const root = doc.body.children[0];
