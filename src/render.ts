@@ -26,7 +26,8 @@ import {
 } from './sprites/units';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
-import { classifyHeroWeaponKind, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
+import { classifyHeroWeaponKind, heroBodyAnimFor, resolveHeroBodyLayers, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
+import { preloadHeroBodySets } from './sprites/dir16-atlas';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
 import { DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS, runWithPool } from './sprites/load-pool';
 import { ArtPreview } from './sprites/preview';
@@ -158,10 +159,12 @@ const HIT_SCHOOL_BY_ELEMENT: Readonly<Record<number, SpellSchool | undefined>> =
 };
 /** Tint and size per unit kind; monsters are told apart by colour and size until the art pipeline arrives. */
 const KIND_LOOK: Record<number, { tint?: number; scale: number }> = {
-  [Kind.Warrior]: { scale: 1.35 },
-  [Kind.Archer]: { scale: 1.25 },
-  [Kind.Hero]: { tint: HERO_TINT, scale: 1.85 },
-  [Kind.Mage]: { tint: 0xc9a0ff, scale: 1.28 },
+  // Look addendum 1: the hero is the clear lead figure at default zoom; mercenaries
+  // are scaled up with him (same model, no proportion change).
+  [Kind.Warrior]: { scale: 1.65 },
+  [Kind.Archer]: { scale: 1.55 },
+  [Kind.Hero]: { tint: HERO_TINT, scale: 2.75 },
+  [Kind.Mage]: { tint: 0xc9a0ff, scale: 1.6 },
   [Kind.Gnoll]: { tint: 0xc4a35a, scale: 1.35 },
   [Kind.Golem]: { tint: 0xa8a8b0, scale: 1.85 },
   [Kind.Imp]: { tint: 0xff7a3a, scale: 1.22 },
@@ -393,6 +396,7 @@ export class Renderer {
   private contextLost = false;
   private contextTarget: EventTarget | null = null;
   private fallbackUnitTex?: Texture;
+  private heroBodyPreloaded = false;
   // Reused per-frame outputs for the camera shake chain (A-12): the getters
   // allocate a fresh object each call and run on every rendered frame.
   private readonly rumbleVec: [number, number] = [0, 0];
@@ -2234,7 +2238,8 @@ export class Renderer {
       }
       this.wasAlive[i] = !dead;
 
-      if (sim.hidden[i] || (dead && (cb.corp[i] <= 0 || (s instanceof UnitSprite && !s.atlas.hasClip('die'))))) {
+      const heroHasBodyDeath = dead && sim.hero?.id === i && cb.kind[i] === Kind.Hero;
+      if (sim.hidden[i] || (dead && (cb.corp[i] <= 0 || (s instanceof UnitSprite && !s.atlas.hasClip('die') && !heroHasBodyDeath)))) {
         s.visible = false;
         this.prevUnitValid[i] = 0;
         continue;
@@ -2348,23 +2353,40 @@ export class Renderer {
         const hero16Kind = weaponDef ? classifyHeroWeaponKind(weaponDef) : null;
         const hero16Cast = hero16Kind === 'bow' || hero16Kind === 'crossbow' || hero16Kind === 'staff' || hero16Kind === 'wand';
         const hero16Attack = isHero && (this.pose.clip === 'attack' || (this.pose.clip === 'cast' && hero16Cast));
+        const heroBodyAnim = isHero && sim.hero ? heroBodyAnimFor(this.pose.clip, !!sim.moving[i]) : null;
         const hero16Layers = isHero && sim.hero
-          ? resolveHeroLayers({
-              sex: sim.hero.female ? 'female' : 'male',
-              weapon: weaponDef ?? null,
-              attack: hero16Attack,
-              armor: armorDef ?? null,
-              helmet: helmDef ?? null,
-              shield: shieldDef ?? null,
-              boots: bootsDef ?? null,
-            })
+          ? heroBodyAnim
+            ? resolveHeroBodyLayers({
+                anim: heroBodyAnim,
+                sex: sim.hero.female ? 'female' : 'male',
+                weapon: weaponDef ?? null,
+                armor: armorDef ?? null,
+                helmet: helmDef ?? null,
+                shield: shieldDef ?? null,
+                boots: bootsDef ?? null,
+              })
+            : resolveHeroLayers({
+                sex: sim.hero.female ? 'female' : 'male',
+                weapon: weaponDef ?? null,
+                attack: hero16Attack,
+                armor: armorDef ?? null,
+                helmet: helmDef ?? null,
+                shield: shieldDef ?? null,
+                boots: bootsDef ?? null,
+              })
           : [];
         const attack16 = hero16Layers.some((layer) => layer.slot === 'weapon-attack' || layer.slot === 'weapon-attack-4dir');
         const helmet16 = attack16 || hero16Layers.some((layer) => layer.slot === 'helmet');
+        if (isHero && sim.hero && !this.heroBodyPreloaded) {
+          this.heroBodyPreloaded = true;
+          preloadHeroBodySets(sim.hero.female ? 'female' : 'male');
+        }
         s.setHero16(hero16Layers);
+        s.setHeroBody(heroBodyAnim);
         // The legacy 96px-cell helmet overlay yields to the helmet-16 slot layer (and to the attack pose).
         s.setHelmet(helmet16 ? null : helmetForm, helmetTint);
-        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint);
+        const hasted = !!(mask & (1 << St.Haste));
+        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint, hasted);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;
           if (ch[0]) ch[0].tint = 0xffffff;

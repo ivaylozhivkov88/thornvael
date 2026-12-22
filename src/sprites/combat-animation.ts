@@ -1,7 +1,7 @@
 import type { Sim } from '../sim/sim';
 import { KNOWN_HI, SPELLS, maskHas } from '../sim/spelldata';
 
-export type Clip = 'stand' | 'walk' | 'attack' | 'cast' | 'hurt' | 'die';
+export type Clip = 'stand' | 'walk' | 'attack' | 'cast' | 'hurt' | 'block' | 'die';
 
 export interface AnimationPose {
   clip: Clip;
@@ -13,8 +13,8 @@ export interface AnimationPose {
   unresolved: boolean;
 }
 
-const COUNTS: Record<Clip, number> = { stand: 4, walk: 8, attack: 4, cast: 4, hurt: 2, die: 4 };
-const TICKS: Record<Clip, number> = { stand: 10, walk: 3, attack: 2, cast: 2, hurt: 3, die: 3 };
+const COUNTS: Record<Clip, number> = { stand: 4, walk: 8, attack: 4, cast: 4, hurt: 2, block: 4, die: 4 };
+const TICKS: Record<Clip, number> = { stand: 10, walk: 3, attack: 2, cast: 2, hurt: 3, block: 2, die: 3 };
 const NONE = -1;
 /** Attack frame 02 is the impact frame; it must show on the tick damage lands. */
 export const ATTACK_IMPACT_FRAME = 2;
@@ -40,6 +40,7 @@ export class CombatAnimation {
   private edge = new Uint8Array(0); // scratch, reused each observed step
   private actionAt = new Float64Array(0);
   private hurtAt = new Float64Array(0);
+  private blockAt = new Float64Array(0);
   private deathAt = new Float64Array(0);
   private moving = new Uint8Array(0);
   private moveAt = new Float64Array(0);
@@ -52,7 +53,7 @@ export class CombatAnimation {
       this.hp = new Int16Array(n); this.cd = new Uint8Array(n);
       this.x = new Int32Array(n); this.y = new Int32Array(n);
       this.action = new Uint8Array(n); this.edge = new Uint8Array(n);
-      this.actionAt = new Float64Array(n); this.hurtAt = new Float64Array(n);
+      this.actionAt = new Float64Array(n); this.hurtAt = new Float64Array(n); this.blockAt = new Float64Array(n);
       this.deathAt = new Float64Array(n); this.moving = new Uint8Array(n);
       this.moveAt = new Float64Array(n);
     }
@@ -63,7 +64,7 @@ export class CombatAnimation {
     this.x.set(sim.x); this.y.set(sim.y);
     this.moving.set(sim.moving); this.moveAt.fill(sim.tick);
     this.action.fill(0); this.edge.fill(0);
-    this.actionAt.fill(NONE); this.hurtAt.fill(NONE); this.deathAt.fill(NONE);
+    this.actionAt.fill(NONE); this.hurtAt.fill(NONE); this.blockAt.fill(NONE); this.deathAt.fill(NONE);
     for (let i = 0; i < n; i++) {
       // Existing corpses start on their terminal frame, rather than dying again.
       if (sim.cb.hp[i] <= 0) this.deathAt[i] = sim.tick - 12;
@@ -99,6 +100,13 @@ export class CombatAnimation {
     if (this.fxCursor > cb.fx.length) this.fxCursor = 0;
     for (let f = this.fxCursor; f < cb.fx.length; f++) {
       const fx = cb.fx[f];
+      // fx type 11 = a shield turned a blow aside (combat.ts heroBlocks): play the block pose.
+      if (fx.type === 11) {
+        for (let i = 0; i < sim.count; i++) {
+          if (sim.team[i] === 0 && cb.hp[i] > 0 && sim.x[i] === fx.x && sim.y[i] === fx.y) this.blockAt[i] = sim.tick;
+        }
+        continue;
+      }
       if (fx.type !== 9 || !SPELLS[fx.v]) continue;
       let candidate = -1, count = 0;
       // Do NOT spatially filter before counting: a script teleport followed by
@@ -115,9 +123,9 @@ export class CombatAnimation {
     for (let i = 0; i < sim.count; i++) {
       if (cb.hp[i] <= 0) {
         if (this.hp[i] > 0) this.deathAt[i] = sim.tick;
-        this.action[i] = 0; this.hurtAt[i] = NONE;
+        this.action[i] = 0; this.hurtAt[i] = NONE; this.blockAt[i] = NONE;
       } else if (this.hp[i] <= 0) {
-        this.deathAt[i] = NONE; this.hurtAt[i] = NONE; this.action[i] = 0;
+        this.deathAt[i] = NONE; this.hurtAt[i] = NONE; this.blockAt[i] = NONE; this.action[i] = 0;
         this.moveAt[i] = sim.tick;
       } else {
         if (cb.hp[i] < this.hp[i]) this.hurtAt[i] = sim.tick;
@@ -145,6 +153,8 @@ export class CombatAnimation {
       clip = this.action[id] === 2 ? 'cast' : 'attack'; age = actionAge;
     } else if (this.hurtAt[id] !== NONE && sim.tick - this.hurtAt[id] < 6) {
       clip = 'hurt'; age = Math.max(0, sim.tick - this.hurtAt[id]);
+    } else if (this.blockAt[id] !== NONE && sim.tick - this.blockAt[id] < 8) {
+      clip = 'block'; age = Math.max(0, sim.tick - this.blockAt[id]);
     }
     const count = COUNTS[clip], tpf = TICKS[clip];
     out.clip = clip;

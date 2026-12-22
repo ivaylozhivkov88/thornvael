@@ -23,6 +23,7 @@ import { addStatus, autoCast, castSpell, clearAllStatuses, knows, spellHit, stat
 import { addHeroXp, derive, dropLoot, getMonsterRank, heroTick, heroUse, pickBag, respawnHero } from './hero';
 import { PART_COUNT, PART_DMG, PART_WEIGHT, Slot, getItemDef, isTwoHandedRanged, kitCls } from './items';
 import { computeHighGroundBonus } from './tactics';
+import { SHIELD_BASH_SID, unitCanUseShield } from './shield-rule';
 import { checkAndConsumeMercAutoPotion, createMercenaryRecord, registerMercenaryKill, warlordMercBonuses } from './mercs';
 import { getSuperUniqueForUnit } from './super-uniques';
 
@@ -1318,6 +1319,11 @@ function unitThink(sim: Sim, i: number): void {
     case Ord.Cast: {
       const sid = cb.aux[i];
       if ((!d.caster && cb.known[i] === 0) || !knows(sim, i, sid)) {
+        toGuard(sim, i);
+        return;
+      }
+      // Shield Bash requires a shield equipped on the hero (portrait + sprite + sim rule).
+      if (sid === SHIELD_BASH_SID && !unitCanUseShield(sim, i)) {
         toGuard(sim, i);
         return;
       }

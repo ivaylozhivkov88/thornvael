@@ -8,11 +8,15 @@ import { Dir16Atlas } from './dir16-atlas';
 import {
   DIR16_DISPLAY_SCALE,
   DIR16_GROUND_OFFSET,
+  DIR4_SECTORS,
   dir4FrameForAttackAge,
   dir4FrameIndex,
   dir4SectorForDir16Sector,
   dir16SectorForSimDir,
   dir16SectorName,
+  heroBodyFrame,
+  type Dir4FrameMeta,
+  type HeroBodyAnim,
   type HeroLayerEntry,
 } from './hero16';
 
@@ -595,7 +599,8 @@ export interface OutlineSpec {
 
 export function outlineSpecFor(isHeroUnit: boolean, bossDef?: BossSpriteDef): OutlineSpec | null {
   if (bossDef) return { thickness: 3, color: bossDef.signatureColor, alpha: 1, quality: 0.15 };
-  if (isHeroUnit) return { thickness: 2, color: 0xf2c14e, alpha: 0.9, quality: 0.15 };
+  // Look addendum 2: the hero outline is a thin, clean rim so the art stays readable inside.
+  if (isHeroUnit) return { thickness: 1, color: 0xf2c14e, alpha: 0.55, quality: 0.15 };
   return null;
 }
 
@@ -640,6 +645,8 @@ export class UnitSprite extends Container {
   private hero16Active = false;
   private hero16Sector = -1;
   private hero16Frame = '';
+  /** Active 4-dir hero body animation (walk/cast/hit-flinch/block-parry/death) or null. */
+  private heroBodyAnim: HeroBodyAnim | null = null;
   /** Test seam: unit tests swap this so 16-dir layer state can run without decoding images. */
   static hero16Loader: (entry: HeroLayerEntry) => Promise<Dir16Atlas | null> =
     (entry) => Dir16Atlas.load(entry.def, entry.sex, entry.piece);
@@ -757,6 +764,11 @@ export class UnitSprite extends Container {
     }
   }
 
+  /** Tell the sprite which 4-dir body animation (if any) the hero is playing this frame. */
+  setHeroBody(anim: HeroBodyAnim | null): void {
+    this.heroBodyAnim = anim;
+  }
+
   update(
     tick: number,
     moving: boolean,
@@ -770,6 +782,7 @@ export class UnitSprite extends Container {
     isHero = false,
     weaponType: HeroWeaponVisual = 'sword',
     armourItemTint = 0,
+    haste = false,
   ): void {
     this.weaponType = weaponType;
     this.armorTier = armour;
@@ -831,10 +844,13 @@ export class UnitSprite extends Container {
 
     // 16-direction hero slot layers: when every active layer is loaded they replace the
     // legacy multi-layer body; while loading (or for bow/staff/no weapon chains) it stays.
-    const hero16Ready = this.hero16Layers.length > 0 && this.hero16Layers.every((layer) => {
-      const view = this.hero16Views.get(hero16ViewKey(layer));
-      return !!view?.atlas;
-    });
+    const bodyBase = this.hero16Layers[0]?.def.slot === 'body-anim';
+    const hero16Ready = bodyBase
+      ? !!this.hero16Views.get(hero16ViewKey(this.hero16Layers[0]!))?.atlas
+      : this.hero16Layers.length > 0 && this.hero16Layers.every((layer) => {
+        const view = this.hero16Views.get(hero16ViewKey(layer));
+        return !!view?.atlas;
+      });
     this.hero16Active = hero16Ready;
     if (this.hero16Root) this.hero16Root.visible = hero16Ready;
     for (const layer of this.layers) layer.visible = !hero16Ready;
@@ -844,38 +860,88 @@ export class UnitSprite extends Container {
       const pendingTint = this.bossDef && statusTint === 0 ? this.bossDef.auraTint : statusTint;
       const layerTint = stone ? 0x8a8a8a : pendingTint > 0 ? pendingTint : 0xffffff;
       const scale = DIR16_DISPLAY_SCALE;
-      const attack4Frame = pose ? dir4FrameForAttackAge(pose.age) : 1;
-      const attackStack = this.hero16Layers.some((l) => l.def.slot === 'weapon-attack' || l.def.slot === 'weapon-attack-4dir');
-      let frameLabel = '';
-      let attackFrameLabel = '';
-      for (const entry of this.hero16Layers) {
-        const view = this.hero16Views.get(hero16ViewKey(entry))!;
-        let frameIndex = sector;
-        let framePart: string = dir16SectorName(sector);
-        if (entry.def.slot === 'weapon-attack-4dir') {
-          const dir4 = dir4SectorForDir16Sector(sector);
-          frameIndex = dir4FrameIndex(dir4, attack4Frame);
-          framePart = `${dir4}${attack4Frame}`;
+      if (bodyBase) {
+        // 4-dir body animation base + equipped slot overlays (weapon, armour/robe,
+        // boots, helmet, shield) drawn on the same ground pivot. The overlays follow
+        // the body's per-frame bbox drift (bob / crouch / fall) without rescaling.
+        const baseEntry = this.hero16Layers[0]!;
+        const baseView = this.hero16Views.get(hero16ViewKey(baseEntry))!;
+        const baseAtlas = baseView.atlas!;
+        const rowIndex = Math.floor((((sector % 16) + 16) % 16) / 4) % 4;
+        const dir4 = DIR4_SECTORS[rowIndex]!;
+        const anim = baseEntry.def.anim ?? this.heroBodyAnim ?? 'walk';
+        const frameNo = heroBodyFrame(anim, pose?.age ?? 0, tick, haste);
+        const frameIndex = rowIndex * 4 + (frameNo - 1);
+        const frame = baseAtlas.frame(frameIndex);
+        const refMeta = baseAtlas.frame(rowIndex * 4).meta as Dir4FrameMeta;
+        const curMeta = frame.meta as Dir4FrameMeta;
+        const followX = ((curMeta.bbox[0] + curMeta.bbox[2]) - (refMeta.bbox[0] + refMeta.bbox[2])) / 2;
+        const followY = ((curMeta.bbox[1] + curMeta.bbox[3]) - (refMeta.bbox[1] + refMeta.bbox[3])) / 2;
+        const framePart = `${dir4}${frameNo}`;
+        const viewKey = `${baseEntry.setId}/${baseEntry.sex}/${framePart}`;
+        if (baseView.frameKey !== viewKey) {
+          baseView.sprite.texture = frame.texture;
+          baseView.sector = sector;
+          baseView.frameKey = viewKey;
         }
-        const frame = view.atlas!.frame(frameIndex);
-        const viewKey = `${entry.setId}/${entry.sex}/${framePart}`;
-        if (view.frameKey !== viewKey) {
-          view.sprite.texture = frame.texture;
-          view.sector = sector;
-          view.frameKey = viewKey;
+        baseView.sprite.position.set(frame.offsetX * scale, frame.offsetY * scale + DIR16_GROUND_OFFSET);
+        baseView.sprite.scale.set(scale, scale);
+        if (baseView.sprite.tint !== layerTint) baseView.sprite.tint = layerTint;
+        baseView.sprite.visible = true;
+        const rowSector = rowIndex * 4;
+        for (const entry of this.hero16Layers.slice(1)) {
+          const view = this.hero16Views.get(hero16ViewKey(entry))!;
+          if (!view.atlas) {
+            view.sprite.visible = false;
+            continue;
+          }
+          const oframe = view.atlas.frame(rowSector);
+          const oKey = `${entry.setId}/${entry.sex}/${dir4}`;
+          if (view.frameKey !== oKey) {
+            view.sprite.texture = oframe.texture;
+            view.sector = rowSector;
+            view.frameKey = oKey;
+          }
+          view.sprite.position.set((oframe.offsetX + followX) * scale, (oframe.offsetY + followY) * scale + DIR16_GROUND_OFFSET);
+          view.sprite.scale.set(scale, scale);
+          if (view.sprite.tint !== layerTint) view.sprite.tint = layerTint;
+          view.sprite.visible = true;
         }
-        // Attack poses stand lower than the carrying cells; shift the helmet overlay
-        // down 36 cell px (3.6 display px) so it sits on the attack-pose head.
-        const helmetShift = attackStack && entry.def.slot === 'helmet' ? 36 : 0;
-        view.sprite.position.set(frame.offsetX * scale, (frame.offsetY + helmetShift) * scale + DIR16_GROUND_OFFSET);
-        view.sprite.scale.set(scale, scale);
-        if (view.sprite.tint !== layerTint) view.sprite.tint = layerTint;
-        view.sprite.visible = true;
-        const label = `${entry.setId}/${entry.sex}/${framePart}`;
-        frameLabel = label;
-        if (entry.def.slot === 'weapon-attack-4dir' || entry.def.slot === 'weapon-attack') attackFrameLabel = label;
+        this.hero16Frame = `${baseEntry.setId}/${baseEntry.sex}/${framePart}`;
+      } else {
+        const attack4Frame = pose ? dir4FrameForAttackAge(pose.age) : 1;
+        const attackStack = this.hero16Layers.some((l) => l.def.slot === 'weapon-attack' || l.def.slot === 'weapon-attack-4dir');
+        let frameLabel = '';
+        let attackFrameLabel = '';
+        for (const entry of this.hero16Layers) {
+          const view = this.hero16Views.get(hero16ViewKey(entry))!;
+          let frameIndex = sector;
+          let framePart: string = dir16SectorName(sector);
+          if (entry.def.slot === 'weapon-attack-4dir') {
+            const dir4 = dir4SectorForDir16Sector(sector);
+            frameIndex = dir4FrameIndex(dir4, attack4Frame);
+            framePart = `${dir4}${attack4Frame}`;
+          }
+          const frame = view.atlas!.frame(frameIndex);
+          const viewKey = `${entry.setId}/${entry.sex}/${framePart}`;
+          if (view.frameKey !== viewKey) {
+            view.sprite.texture = frame.texture;
+            view.sector = sector;
+            view.frameKey = viewKey;
+          }
+          // Attack poses stand lower than the carrying cells; shift the helmet overlay
+          // down 36 cell px (3.6 display px) so it sits on the attack-pose head.
+          const helmetShift = attackStack && entry.def.slot === 'helmet' ? 36 : 0;
+          view.sprite.position.set(frame.offsetX * scale, (frame.offsetY + helmetShift) * scale + DIR16_GROUND_OFFSET);
+          view.sprite.scale.set(scale, scale);
+          if (view.sprite.tint !== layerTint) view.sprite.tint = layerTint;
+          view.sprite.visible = true;
+          const label = `${entry.setId}/${entry.sex}/${framePart}`;
+          frameLabel = label;
+          if (entry.def.slot === 'weapon-attack-4dir' || entry.def.slot === 'weapon-attack') attackFrameLabel = label;
+        }
+        this.hero16Frame = attackFrameLabel || frameLabel;
       }
-      this.hero16Frame = attackFrameLabel || frameLabel;
     } else {
       this.hero16Sector = -1;
       this.hero16Frame = '';

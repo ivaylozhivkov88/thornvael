@@ -1,0 +1,959 @@
+{
+ "version": 1,
+ "cell": 512,
+ "pivotX": 256,
+ "sectors": [
+  "s",
+  "e",
+  "n",
+  "w"
+ ],
+ "generator": "tools/make-hero-body-weapons.mjs",
+ "source": "Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026 (derived 4-dir weapon overlays for hero body animations, source art unchanged)",
+ "sets": {
+  "sword": {
+   "male": {
+    "s": {
+     "file": "male-sword-s.png",
+     "bbox": [
+      137,
+      247,
+      318,
+      419
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      181,
+      172
+     ]
+    },
+    "e": {
+     "file": "male-sword-e.png",
+     "bbox": [
+      235,
+      236,
+      394,
+      404
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      159,
+      168
+     ]
+    },
+    "n": {
+     "file": "male-sword-n.png",
+     "bbox": [
+      315,
+      303,
+      366,
+      406
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      51,
+      103
+     ]
+    },
+    "w": {
+     "file": "male-sword-w.png",
+     "bbox": [
+      110,
+      241,
+      271,
+      396
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      161,
+      155
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-sword-s.png",
+     "bbox": [
+      138,
+      108,
+      305,
+      418
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      167,
+      310
+     ]
+    },
+    "e": {
+     "file": "female-sword-e.png",
+     "bbox": [
+      238,
+      254,
+      394,
+      404
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      156,
+      150
+     ]
+    },
+    "n": {
+     "file": "female-sword-n.png",
+     "bbox": [
+      226,
+      221,
+      366,
+      406
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      140,
+      185
+     ]
+    },
+    "w": {
+     "file": "female-sword-w.png",
+     "bbox": [
+      110,
+      188,
+      291,
+      396
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      181,
+      208
+     ]
+    }
+   }
+  },
+  "dagger": {
+   "male": {
+    "s": {
+     "file": "male-dagger-s.png",
+     "bbox": [
+      121,
+      138,
+      332,
+      355
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      211,
+      217
+     ]
+    },
+    "e": {
+     "file": "male-dagger-e.png",
+     "bbox": [
+      206,
+      171,
+      361,
+      478
+     ],
+     "groundY": 485,
+     "trimmed_size": [
+      155,
+      307
+     ]
+    },
+    "n": {
+     "file": "male-dagger-n.png",
+     "bbox": [
+      218,
+      232,
+      380,
+      344
+     ],
+     "groundY": 487,
+     "trimmed_size": [
+      162,
+      112
+     ]
+    },
+    "w": {
+     "file": "male-dagger-w.png",
+     "bbox": [
+      124,
+      163,
+      309,
+      462
+     ],
+     "groundY": 487,
+     "trimmed_size": [
+      185,
+      299
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-dagger-s.png",
+     "bbox": [
+      122,
+      78,
+      330,
+      354
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      208,
+      276
+     ]
+    },
+    "e": {
+     "file": "female-dagger-e.png",
+     "bbox": [
+      210,
+      158,
+      358,
+      478
+     ],
+     "groundY": 484,
+     "trimmed_size": [
+      148,
+      320
+     ]
+    },
+    "n": {
+     "file": "female-dagger-n.png",
+     "bbox": [
+      183,
+      226,
+      380,
+      343
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      197,
+      117
+     ]
+    },
+    "w": {
+     "file": "female-dagger-w.png",
+     "bbox": [
+      125,
+      202,
+      307,
+      326
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      182,
+      124
+     ]
+    }
+   }
+  },
+  "axe": {
+   "male": {
+    "s": {
+     "file": "male-axe-s.png",
+     "bbox": [
+      146,
+      305,
+      182,
+      392
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      36,
+      87
+     ]
+    },
+    "e": {
+     "file": "male-axe-e.png",
+     "bbox": [
+      235,
+      236,
+      346,
+      392
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      111,
+      156
+     ]
+    },
+    "n": {
+     "file": "male-axe-n.png",
+     "bbox": [
+      328,
+      310,
+      359,
+      390
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      31,
+      80
+     ]
+    },
+    "w": {
+     "file": "male-axe-w.png",
+     "bbox": [
+      157,
+      241,
+      271,
+      376
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      114,
+      135
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-axe-s.png",
+     "bbox": [
+      146,
+      109,
+      306,
+      392
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      160,
+      283
+     ]
+    },
+    "e": {
+     "file": "female-axe-e.png",
+     "bbox": [
+      238,
+      254,
+      346,
+      392
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      108,
+      138
+     ]
+    },
+    "n": {
+     "file": "female-axe-n.png",
+     "bbox": [
+      226,
+      225,
+      359,
+      389
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      133,
+      164
+     ]
+    },
+    "w": {
+     "file": "female-axe-w.png",
+     "bbox": [
+      157,
+      189,
+      291,
+      376
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      134,
+      187
+     ]
+    }
+   }
+  },
+  "mace": {
+   "male": {
+    "s": {
+     "file": "male-mace-s.png",
+     "bbox": [
+      114,
+      303,
+      177,
+      381
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      63,
+      78
+     ]
+    },
+    "e": {
+     "file": "male-mace-e.png",
+     "bbox": [
+      191,
+      176,
+      348,
+      492
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      157,
+      316
+     ]
+    },
+    "n": {
+     "file": "male-mace-n.png",
+     "bbox": [
+      334,
+      290,
+      396,
+      371
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      62,
+      81
+     ]
+    },
+    "w": {
+     "file": "male-mace-w.png",
+     "bbox": [
+      116,
+      260,
+      227,
+      359
+     ],
+     "groundY": 491,
+     "trimmed_size": [
+      111,
+      99
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-mace-s.png",
+     "bbox": [
+      114,
+      152,
+      292,
+      381
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      178,
+      229
+     ]
+    },
+    "e": {
+     "file": "female-mace-e.png",
+     "bbox": [
+      191,
+      164,
+      351,
+      492
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      160,
+      328
+     ]
+    },
+    "n": {
+     "file": "female-mace-n.png",
+     "bbox": [
+      221,
+      227,
+      397,
+      496
+     ],
+     "groundY": 497,
+     "trimmed_size": [
+      176,
+      269
+     ]
+    },
+    "w": {
+     "file": "female-mace-w.png",
+     "bbox": [
+      116,
+      199,
+      306,
+      492
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      190,
+      293
+     ]
+    }
+   }
+  },
+  "bow": {
+   "male": {
+    "s": {
+     "file": "male-bow-s.png",
+     "bbox": [
+      269,
+      184,
+      352,
+      306
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      83,
+      122
+     ]
+    },
+    "e": {
+     "file": "male-bow-e.png",
+     "bbox": [
+      90,
+      209,
+      415,
+      313
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      325,
+      104
+     ]
+    },
+    "n": {
+     "file": "male-bow-n.png",
+     "bbox": [
+      141,
+      203,
+      180,
+      288
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      39,
+      85
+     ]
+    },
+    "w": {
+     "file": "male-bow-w.png",
+     "bbox": [
+      89,
+      210,
+      415,
+      323
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      326,
+      113
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-bow-s.png",
+     "bbox": [
+      226,
+      109,
+      353,
+      371
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      127,
+      262
+     ]
+    },
+    "e": {
+     "file": "female-bow-e.png",
+     "bbox": [
+      91,
+      209,
+      415,
+      313
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      324,
+      104
+     ]
+    },
+    "n": {
+     "file": "female-bow-n.png",
+     "bbox": [
+      141,
+      203,
+      286,
+      289
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      145,
+      86
+     ]
+    },
+    "w": {
+     "file": "female-bow-w.png",
+     "bbox": [
+      89,
+      210,
+      415,
+      313
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      326,
+      103
+     ]
+    }
+   }
+  },
+  "crossbow": {
+   "male": {
+    "s": {
+     "file": "male-crossbow-s.png",
+     "bbox": [
+      204,
+      28,
+      418,
+      494
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      214,
+      466
+     ]
+    },
+    "e": {
+     "file": "male-crossbow-e.png",
+     "bbox": [
+      150,
+      30,
+      369,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      219,
+      465
+     ]
+    },
+    "n": {
+     "file": "male-crossbow-n.png",
+     "bbox": [
+      94,
+      29,
+      317,
+      497
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      223,
+      468
+     ]
+    },
+    "w": {
+     "file": "male-crossbow-w.png",
+     "bbox": [
+      177,
+      29,
+      361,
+      486
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      184,
+      457
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-crossbow-s.png",
+     "bbox": [
+      199,
+      28,
+      418,
+      494
+     ],
+     "groundY": 502,
+     "trimmed_size": [
+      219,
+      466
+     ]
+    },
+    "e": {
+     "file": "female-crossbow-e.png",
+     "bbox": [
+      150,
+      29,
+      369,
+      495
+     ],
+     "groundY": 495,
+     "trimmed_size": [
+      219,
+      466
+     ]
+    },
+    "n": {
+     "file": "female-crossbow-n.png",
+     "bbox": [
+      94,
+      29,
+      314,
+      497
+     ],
+     "groundY": 498,
+     "trimmed_size": [
+      220,
+      468
+     ]
+    },
+    "w": {
+     "file": "female-crossbow-w.png",
+     "bbox": [
+      178,
+      28,
+      347,
+      439
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      169,
+      411
+     ]
+    }
+   }
+  },
+  "staff": {
+   "male": {
+    "s": {
+     "file": "male-staff-s.png",
+     "bbox": [
+      154,
+      46,
+      338,
+      485
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      184,
+      439
+     ]
+    },
+    "e": {
+     "file": "male-staff-e.png",
+     "bbox": [
+      268,
+      50,
+      347,
+      495
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      79,
+      445
+     ]
+    },
+    "n": {
+     "file": "male-staff-n.png",
+     "bbox": [
+      218,
+      49,
+      352,
+      480
+     ],
+     "groundY": 494,
+     "trimmed_size": [
+      134,
+      431
+     ]
+    },
+    "w": {
+     "file": "male-staff-w.png",
+     "bbox": [
+      166,
+      51,
+      360,
+      471
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      194,
+      420
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-staff-s.png",
+     "bbox": [
+      155,
+      46,
+      336,
+      485
+     ],
+     "groundY": 500,
+     "trimmed_size": [
+      181,
+      439
+     ]
+    },
+    "e": {
+     "file": "female-staff-e.png",
+     "bbox": [
+      228,
+      50,
+      347,
+      495
+     ],
+     "groundY": 496,
+     "trimmed_size": [
+      119,
+      445
+     ]
+    },
+    "n": {
+     "file": "female-staff-n.png",
+     "bbox": [
+      219,
+      49,
+      352,
+      480
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      133,
+      431
+     ]
+    },
+    "w": {
+     "file": "female-staff-w.png",
+     "bbox": [
+      166,
+      51,
+      360,
+      470
+     ],
+     "groundY": 489,
+     "trimmed_size": [
+      194,
+      419
+     ]
+    }
+   }
+  },
+  "wand": {
+   "male": {
+    "s": {
+     "file": "male-wand-s.png",
+     "bbox": [
+      149,
+      226,
+      336,
+      383
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      187,
+      157
+     ]
+    },
+    "e": {
+     "file": "male-wand-e.png",
+     "bbox": [
+      245,
+      230,
+      316,
+      303
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      71,
+      73
+     ]
+    },
+    "n": {
+     "file": "male-wand-n.png",
+     "bbox": [
+      218,
+      232,
+      361,
+      370
+     ],
+     "groundY": 493,
+     "trimmed_size": [
+      143,
+      138
+     ]
+    },
+    "w": {
+     "file": "male-wand-w.png",
+     "bbox": [
+      126,
+      131,
+      360,
+      458
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      234,
+      327
+     ]
+    }
+   },
+   "female": {
+    "s": {
+     "file": "female-wand-s.png",
+     "bbox": [
+      149,
+      151,
+      336,
+      383
+     ],
+     "groundY": 499,
+     "trimmed_size": [
+      187,
+      232
+     ]
+    },
+    "e": {
+     "file": "female-wand-e.png",
+     "bbox": [
+      237,
+      226,
+      316,
+      332
+     ],
+     "groundY": 486,
+     "trimmed_size": [
+      79,
+      106
+     ]
+    },
+    "n": {
+     "file": "female-wand-n.png",
+     "bbox": [
+      220,
+      227,
+      361,
+      370
+     ],
+     "groundY": 492,
+     "trimmed_size": [
+      141,
+      143
+     ]
+    },
+    "w": {
+     "file": "female-wand-w.png",
+     "bbox": [
+      126,
+      133,
+      360,
+      457
+     ],
+     "groundY": 488,
+     "trimmed_size": [
+      234,
+      324
+     ]
+    }
+   }
+  }
+ }
+}

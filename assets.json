@@ -54065,6 +54065,2256 @@
    "license": "own",
    "source": "Playwright live screenshot of /thornvael/ on dev server (1280x720 viewport), 2026-12-21",
    "note": "Live Playwright 2-panel crop (dpr 2): male warrior with Shadow Dirk dagger-16 + armor-16 + helmet-16 + shield-16 + boots-16 in carrying pose (left) and mid-attack dagger-attack-4dir e3 strike with all slot overlays still on top (right)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-walk-4dir/male-walk-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-cast-4dir/male-cast-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-hit-flinch-4dir/male-hit-flinch-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-block-parry-4dir/male-block-parry-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/male-death-4dir/male-death-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Male death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-walk-4dir/female-walk-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female walk 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-cast-4dir/female-cast-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female cast 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-hit-flinch-4dir/female-hit-flinch-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female hit-flinch 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-block-parry-4dir/female-block-parry-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female block-parry 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-4dir-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir contact sheet"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-east-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-east-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-east-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-east-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-east.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-north-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-north-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-north-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-north-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-north.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-south-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-south-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-south-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-south-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-south.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-west-01-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-west-02-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-west-03-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-west-04-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir body frame trimmed PNG (512 cell, 4 directions x 4 frames, no gear baked in)"
+  },
+  {
+   "path": "public/art/sprites/female-death-4dir/female-death-west.gif",
+   "license": "own",
+   "source": "Ivan's Gemini 4-dir hero body animation sets via Muse 21.12.2026",
+   "note": "Female death 4-dir preview GIF (south/east/north/west)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/baker-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/beggar-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/blacksmith-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/fisher-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/grandmother-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/guard-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/herbalist-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/hunter-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/innkeeper-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/merchant-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/miner-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/noble-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/priest-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/scribe-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/stable-boy-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/tailor-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted townsfolk NPC sprite (look addendum 5, replaces grey town placeholders)"
+  },
+  {
+   "path": "public/art/sprites/townsfolk-npcs/townsfolk-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Contact sheet for the townsfolk-npcs look pack (from the 4x4 source sheet)"
+  },
+  {
+   "path": "public/art/sprites/market-props/anvil-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/apple-crates-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/barrels-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/bench-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/cauldron-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/fence-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/forge-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/fountain-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/grain-sacks-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/hay-cart-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/lantern-post-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/market-props-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Contact sheet for the market-props look pack (from the 4x4 source sheet)"
+  },
+  {
+   "path": "public/art/sprites/market-props/market-stall-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/notice-board-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/signpost-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/weapon-rack-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/market-props/well-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted market prop sprite (look addendum 6, Thornwick Market square)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/ash-ground.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/cobblestone-broken.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/cobblestone-clean.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/cobblestone-moss.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/cobblestone-worn.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/dirt-muddy.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/dirt-road.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/dirt-ruts.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/grass-dark.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/grass-dry.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/grass-flowers.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/grass-stones.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/gravel-path.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/ground-tiles-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Contact sheet for the ground-tiles look pack (from the 4x4 source sheet)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/stone-slabs.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/straw-floor.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/ground-tiles/wooden-planks.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted ground tile (look addendum 6, plaza cobblestones and terrain variants)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/berry-bush-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/birch-tree-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/bramble-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/bridge-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/dead-tree-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/fallen-log-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/fern-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/mossy-rock-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/mushrooms-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/nature-props-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Contact sheet for the nature-props look pack (from the 4x4 source sheet)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/oak-tree-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/pine-tree-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/reeds-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/rocks-pile-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/tall-grass-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/tree-stump-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/nature-props/wildflowers-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted nature prop sprite (trees, shrubs, rocks; look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/apothecary-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/bakery-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/chapel-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/cottage-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/forge-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/gatehouse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/general-store-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/guard-tower-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/inn-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/mayor-house-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/mill-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/ruined-house-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/stable-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/timber-house-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/town-buildings-contact.jpg",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Contact sheet for the town-buildings look pack (from the 4x4 source sheet)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/warehouse-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/art/sprites/town-buildings/watchtower-trimmed.png",
+   "license": "own",
+   "source": "Ivan's Gemini look art pack via Muse 21.12.2026",
+   "note": "Painted town building sprite (look addendum 6 pack)"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-sword-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-sword-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-sword-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-sword-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-sword-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-sword-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-sword-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-sword-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), sword female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-dagger-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-dagger-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-dagger-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-dagger-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-dagger-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-dagger-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-dagger-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-dagger-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), dagger female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-axe-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-axe-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-axe-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-axe-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-axe-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-axe-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-axe-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-axe-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), axe female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-mace-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-mace-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-mace-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-mace-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-mace-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-mace-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-mace-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-mace-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), mace female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-bow-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-bow-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-bow-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-bow-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-bow-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-bow-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-bow-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-bow-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), bow female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-crossbow-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-crossbow-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-crossbow-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-crossbow-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-crossbow-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-crossbow-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-crossbow-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-crossbow-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), crossbow female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-staff-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-staff-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-staff-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-staff-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-staff-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-staff-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-staff-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-staff-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), staff female w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-wand-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand male s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-wand-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand male e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-wand-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand male n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/male-wand-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand male w; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-wand-s.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand female s; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-wand-e.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand female e; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-wand-n.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand female n; source art unchanged"
+  },
+  {
+   "path": "public/sprites/hero16/body-weapons/female-wand-w.png",
+   "license": "own",
+   "source": "tools/make-hero-body-weapons.mjs from Ivan's Gemini 16-dir weapon sets via Muse 21.12.2026",
+   "note": "Derived 4-dir weapon overlay piece (consensus body removed), wand female w; source art unchanged"
+  },
+  {
+   "path": "docs/screenshots/slicea-after-market-1280.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "After Slice A + look addendum, same spot and viewport 1280x720"
+  },
+  {
+   "path": "docs/screenshots/slicea-after-market-phone.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "After Slice A + look addendum, phone 390x844"
+  },
+  {
+   "path": "docs/screenshots/slicea-before-market-1280.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Before (origin/main 5b1d7e6a) Thornwick Market, hero at spawn, 1280x720"
+  },
+  {
+   "path": "docs/screenshots/slicea-before-market-phone.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Before (origin/main 5b1d7e6a) Thornwick Market, phone 390x844"
+  },
+  {
+   "path": "docs/screenshots/slicea-block-with-shield.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Block-parry 4-dir frame 2 with Wooden Buckler equipped, shield overlay in front of the raised forearm, blocked text, 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-block-without-shield.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Same damage without a shield: hit-flinch pose, no block (block chance 0 without shield), 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-cast.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Cast 4-dir frame 2 (mage, staff overlay visible; spell effect on its own VFX layer), 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-death.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Death 4-dir held frame 4 (hero lying, weapon visible, no loop), 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-gear-town.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Town square with equipped helmet + shield overlays after walking"
+  },
+  {
+   "path": "docs/screenshots/slicea-gear-walk.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Walk frame with helmet + shield overlays following the body, 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-hit-flinch.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Hit-flinch 4-dir frame 3 after real HP loss (hit flash in code), 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-shield-equipped-town.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "Thornwick Market square with Wooden Buckler + Leather Cap equipped (hero gear layers visible)"
+  },
+  {
+   "path": "docs/screenshots/slicea-walk-east.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "4-dir walk east (male-walk-4dir + body-weapon-mace overlay), 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-walk-north.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "4-dir walk north, 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-walk-south.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "4-dir walk south, 2x crop"
+  },
+  {
+   "path": "docs/screenshots/slicea-walk-west.png",
+   "license": "own",
+   "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
+   "note": "4-dir walk west, 2x crop"
   }
  ],
  "townart/portrait-necromancer.png": {

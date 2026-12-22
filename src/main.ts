@@ -225,6 +225,7 @@ import { sqTrack, sqFinish, sideQuestBonusGold, type AdvanceStepResult } from ".
 import { DebugPanel } from "./debugpanel";
 import { KNOWN_HI, SPELLS, St, Tk, maskHas } from "./sim/spelldata";
 import { addStatus, validTarget } from "./sim/spells";
+import { SHIELD_BASH_SID, heroHasShield } from "./sim/shield-rule";
 import { installDebugBridge } from "./debug-bridge";
 import { installScrollAffordance } from "./ui/scroll-affordance";
 import {
@@ -311,6 +312,7 @@ import { VirtualStick } from "./virtualstick";
 import { getHubEvolutionStage } from "./data/hub-evolution";
 import "./style.css";
 import "./styles/q149b-no-scroll.css";
+import "./styles/look-addendum.css";
 import "./ui/squad-bar.css";
 
 const initialParams = new URLSearchParams(location.search);
@@ -686,6 +688,9 @@ let looseMode = false; // orders ignore formations
 let forceState = 0; // 0 off, 1 forced move, 2 forced attack (touch toggle; Alt and Ctrl do the same on desktop)
 let armed: ArmKind | null = null;
 let outcome: "win" | "lose" | null = null;
+/** Sim tick when the hero's HP first hit 0; delays the defeat screen so death-4dir plays. */
+let heroDownAtTick = -1;
+let pendingLose: { at: number; text?: string } | null = null;
 let boxDrag: View["box"] = null;
 let ping: { x: number; y: number; t: number } | null = null;
 /** Quest goal set by the journal's Navigate button or auto-guidance; stays marked until the hero arrives. */
@@ -1037,8 +1042,12 @@ function execute(kind: ArmKind, sx: number, sy: number): boolean {
 }
 
 const casters = (sid: number): number[] => {
-  const who = selectedIds().filter((i) =>
-    maskHas(sim.cb.known[i], sim.cb.knownHi, i * KNOWN_HI, sid),
+  // Shield Bash is available ONLY with a shield equipped on the hero (portrait + sprite rule).
+  const shieldBlocked = (i: number): boolean =>
+    sid === SHIELD_BASH_SID && !!sim.hero && i === sim.hero.id && !heroHasShield(sim.hero);
+  const who = selectedIds().filter(
+    (i) =>
+      maskHas(sim.cb.known[i], sim.cb.knownHi, i * KNOWN_HI, sid) && !shieldBlocked(i),
   );
   // WASD mode drives the hero without selecting him, so the right button casts as him.
   if (
@@ -1046,7 +1055,8 @@ const casters = (sid: number): number[] => {
     inputController.getControlMode() === "wasd" &&
     sim.hero &&
     alive(sim.hero.id) &&
-    heroKnows(sid)
+    heroKnows(sid) &&
+    !shieldBlocked(sim.hero.id)
   )
     return [sim.hero.id];
   return who;
@@ -1087,6 +1097,10 @@ function spellTargetAt(
 function castAt(sid: number, sx: number, sy: number, snap: number): boolean {
   const who = casters(sid);
   if (who.length === 0) {
+    if (sid === SHIELD_BASH_SID && sim.hero && heroKnows(sid) && !heroHasShield(sim.hero)) {
+      toast("Shield Bash requires an equipped shield");
+      return false;
+    }
     toast(S.noKnown);
     return false;
   }
@@ -1149,6 +1163,10 @@ function armSpell(sid: number): void {
   if (outcome) return;
   const who = casters(sid);
   if (who.length === 0) {
+    if (sid === SHIELD_BASH_SID && sim.hero && heroKnows(sid) && !heroHasShield(sim.hero)) {
+      toast("Shield Bash requires an equipped shield");
+      return;
+    }
     toast(selectedIds().length === 0 ? S.selectFirst : S.noKnown);
     return;
   }
@@ -1340,6 +1358,8 @@ function toggleMinimap(): void {
   const miniEl = document.getElementById("minimap");
   if (!miniEl) return;
   const isLarge = miniEl.classList.toggle("large");
+  // Draw at once when opening (the frame loop also refreshes it every 125 ms while open).
+  if (isLarge && typeof minimap !== "undefined") minimap.draw(sim, renderer.viewTiles(), selected);
   const btnToggle = document.getElementById("btn-minimap-toggle");
   if (btnToggle) {
     btnToggle.textContent = isLarge ? "⤡" : "⤢";
@@ -4687,6 +4707,8 @@ function victoryCtx(): VictoryScreenContext {
     onClearOutcomeForFreeRoam: () => {
       userPause = false;
       outcome = null;
+      heroDownAtTick = -1;
+      pendingLose = null;
       victoryBarked = false;
     },
     onFinalize: (win, narrative, dest) => endNode(win, narrative, dest),
@@ -4729,6 +4751,21 @@ function persistChar(
 }
 
 function finish(kind: "win" | "lose", text?: string): void {
+  // Slice A: when the hero dies, let the 4-dir death animation play and hold its last
+  // frame (~1.2 s = 24 ticks) before the defeat screen pauses the world.
+  if (kind === "lose" && sim.hero && sim.cb.hp[sim.hero.id] <= 0) {
+    if (heroDownAtTick < 0) heroDownAtTick = sim.tick;
+    if (sim.tick - heroDownAtTick < 24) {
+      pendingLose = { at: heroDownAtTick + 24, text };
+      return;
+    }
+  }
+  finishNow(kind, text);
+}
+
+function finishNow(kind: "win" | "lose", text?: string): void {
+  pendingLose = null;
+  heroDownAtTick = -1;
   if (telemetry.enabled) {
     if (kind === "lose") {
       telemetry.event("hero_down", {
@@ -6784,6 +6821,11 @@ function frame(): void {
     }
     if (n === 5) acc = 0;
   } else if (hidden) pending.length = 0; // a user pause keeps orders queued for the resume
+  // Deferred defeat: hero death-4dir has played and held its last frame for 24 ticks.
+  if (pendingLose && !outcome && sim.tick >= pendingLose.at) {
+    const pl = pendingLose;
+    finishNow("lose", pl.text);
+  }
 
   // Poll gamepad inputs (sticks and edge-triggered buttons)
   if (!hidden) {
@@ -6953,7 +6995,10 @@ function frame(): void {
   dropLog.update(now);
   if (now - lastMini >= 125) {
     lastMini = now;
-    minimap.draw(sim, renderer.viewTiles(), selected);
+    // Look addendum 4: the full-screen D2 automap sketch was always on and its house/wall
+    // symbols read as empty placeholder squares over the town art. It is now drawn only
+    // while the tactical map is toggled open (M / [+/-] button); the world stays clean.
+    if (miniCanvas.classList.contains("large")) minimap.draw(sim, renderer.viewTiles(), selected);
     $("clock").textContent = clockText(sim.tick + sim.dayOffset);
     updateStats();
     checkVisit();
@@ -7487,7 +7532,7 @@ void renderer
       hoverUnit: hoveredUnit,
       aim: armed === "spell" ? aimView : null,
     });
-    minimap.draw(sim, renderer.viewTiles(), selected);
+    if (miniCanvas.classList.contains("large")) minimap.draw(sim, renderer.viewTiles(), selected);
     loadingScreen?.setStatus("Summoning all cohorts & attire...", 94);
     // The loading screen must not vanish while unit sheets, portraits or the loading art
     // itself are still being fetched: a sheet landing afterwards makes sprites pop in over

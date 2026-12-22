@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 523140634,
+ "total": 524010623,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -20638,6 +20638,266 @@
   {
    "path": "sprites/hero.png",
    "size": 1048204
+  },
+  {
+   "path": "sprites/hero16/body-weapons/body-weapons.json",
+   "size": 12844
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-axe-e.png",
+   "size": 7122
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-axe-n.png",
+   "size": 5295
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-axe-s.png",
+   "size": 10416
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-axe-w.png",
+   "size": 10001
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-bow-e.png",
+   "size": 9837
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-bow-n.png",
+   "size": 4481
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-bow-s.png",
+   "size": 10543
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-bow-w.png",
+   "size": 11744
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-crossbow-e.png",
+   "size": 26668
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-crossbow-n.png",
+   "size": 24096
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-crossbow-s.png",
+   "size": 23896
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-crossbow-w.png",
+   "size": 31152
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-dagger-e.png",
+   "size": 18944
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-dagger-n.png",
+   "size": 5014
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-dagger-s.png",
+   "size": 10790
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-dagger-w.png",
+   "size": 12899
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-mace-e.png",
+   "size": 18701
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-mace-n.png",
+   "size": 8453
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-mace-s.png",
+   "size": 8151
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-mace-w.png",
+   "size": 15232
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-staff-e.png",
+   "size": 20922
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-staff-n.png",
+   "size": 19127
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-staff-s.png",
+   "size": 25603
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-staff-w.png",
+   "size": 28549
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-sword-e.png",
+   "size": 9400
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-sword-n.png",
+   "size": 5529
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-sword-s.png",
+   "size": 13966
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-sword-w.png",
+   "size": 10036
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-wand-e.png",
+   "size": 8079
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-wand-n.png",
+   "size": 3953
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-wand-s.png",
+   "size": 7565
+  },
+  {
+   "path": "sprites/hero16/body-weapons/female-wand-w.png",
+   "size": 19296
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-axe-e.png",
+   "size": 7744
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-axe-n.png",
+   "size": 3822
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-axe-s.png",
+   "size": 4897
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-axe-w.png",
+   "size": 8381
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-bow-e.png",
+   "size": 10926
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-bow-n.png",
+   "size": 3084
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-bow-s.png",
+   "size": 5013
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-bow-w.png",
+   "size": 11841
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-crossbow-e.png",
+   "size": 26440
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-crossbow-n.png",
+   "size": 24608
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-crossbow-s.png",
+   "size": 23343
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-crossbow-w.png",
+   "size": 30765
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-dagger-e.png",
+   "size": 19830
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-dagger-n.png",
+   "size": 3736
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-dagger-s.png",
+   "size": 9606
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-dagger-w.png",
+   "size": 20106
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-mace-e.png",
+   "size": 15106
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-mace-n.png",
+   "size": 5423
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-mace-s.png",
+   "size": 6002
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-mace-w.png",
+   "size": 7547
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-staff-e.png",
+   "size": 18605
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-staff-n.png",
+   "size": 18642
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-staff-s.png",
+   "size": 23438
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-staff-w.png",
+   "size": 35271
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-sword-e.png",
+   "size": 9232
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-sword-n.png",
+   "size": 3983
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-sword-s.png",
+   "size": 8169
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-sword-w.png",
+   "size": 8500
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-wand-e.png",
+   "size": 6187
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-wand-n.png",
+   "size": 2410
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-wand-s.png",
+   "size": 4464
+  },
+  {
+   "path": "sprites/hero16/body-weapons/male-wand-w.png",
+   "size": 24564
   },
   {
    "path": "sprites/hero16/female-armor-e.png",

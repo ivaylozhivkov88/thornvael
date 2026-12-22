@@ -6,6 +6,7 @@ import { FP } from './path';
 import type { Sim } from './sim';
 import { rulesOf } from './difficulty';
 import { CORPSE_TICKS, CURSES, KNOWN_HI, NST, POISON_STACKS, SPELLS, St, Tk, maskHas } from './spelldata';
+import { SHIELD_BASH_SID, unitCanUseShield } from './shield-rule';
 
 /** Spell effects, statuses and autocast. Runs inside the sim, so everything here is integer and deterministic. */
 
@@ -344,6 +345,7 @@ export function autoCast(sim: Sim, i: number): boolean {
   const cb = sim.cb;
   const sid = cb.auto[i] - 1;
   if (sid < 0 || !knows(sim, i, sid) || cb.cd[i] > 0) return false;
+  if (sid === SHIELD_BASH_SID && !unitCanUseShield(sim, i)) return false;
   const sp = SPELLS[sid];
   if (cb.mana[i] < sp.cost) return false;
   const reach = sp.reach * FP;

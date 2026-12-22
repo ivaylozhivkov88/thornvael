@@ -36,7 +36,14 @@
   transition: opacity 0.22s ease, background 0.22s ease;
 }
 
+/* Look addendum 4: hidden by default so the live world is clean; toggled open with M / [+/-]. */
+#minimap:not(.large) {
+  display: none;
+  background: none;
+}
+
 #minimap.large {
+  display: block;
   opacity: 1;
   background: radial-gradient(
     ellipse at 50% 50%,

@@ -6,6 +6,7 @@ import type { EliteDirector, EliteTickEvent } from './ai/elite-director';
 import type { WorldEventsDirector } from './ai/shrines-events';
 import type { SkirmishModeController } from './ai/skirmish-modes';
 import { CombatState, DEFS, Elem, Ord, POOLS, enemyNear, lootPos, nearestLoot, strike, think, toGuard, type CombatSnap } from './combat';
+import { SHIELD_BASH_SID, unitCanUseShield } from './shield-rule';
 import { Did, INV_MAX, addHeroXp, addItem, cloneHero, dropBag, hashHero, heroCommand, recalc, type HeroCommand, type HeroState } from './hero';
 import { NST, SPELLS, St, Tk } from './spelldata';
 import { isCorpse, knows, resolveTarget, revive } from './spells';
@@ -1008,6 +1009,7 @@ export class Sim {
         const tk = SPELLS[sid].tk;
         for (const id of ids) {
           if (!knows(this, id, sid)) continue;
+          if (sid === SHIELD_BASH_SID && !unitCanUseShield(this, id)) continue;
           let tt = -1;
           if (tk !== Tk.Ground && tk !== Tk.Self) {
             tt = resolveTarget(this, id, sid, t, pxf, pyf, hasPoint);

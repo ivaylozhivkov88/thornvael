@@ -151,14 +151,22 @@ export function classifyBodyArmorKind(itemDef?: HeroBodyInfo | null): HeroBodyKi
   return 'armor';
 }
 
-export type Hero16Slot = 'weapon' | 'weapon-attack' | 'weapon-attack-4dir' | 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe' | 'helmet' | 'shield' | 'boots';
+export type Hero16Slot = 'weapon' | 'weapon-attack' | 'weapon-attack-4dir' | 'armor' | 'robe' | 'lava-armor' | 'roman-armor' | 'veil-robe' | 'helmet' | 'shield' | 'boots' | 'body-anim';
+
+/** 4-direction full-body animation sets (walk / cast / hit-flinch / block-parry / death). */
+export type HeroBodyAnim = 'walk' | 'cast' | 'hit-flinch' | 'block-parry' | 'death';
+export const HERO_BODY_ANIMS: readonly HeroBodyAnim[] = ['walk', 'cast', 'hit-flinch', 'block-parry', 'death'];
+export const HERO_BODY_FRAMES = [1, 2, 3, 4] as const;
+export const BODY_DIR_LONG: Readonly<Record<Dir4Sector, string>> = { s: 'south', e: 'east', n: 'north', w: 'west' };
 
 export interface Dir16SetDef {
   id: string;
   slot: Hero16Slot;
   /** Weapon kind drawn by a weapon carry/attack set; other slots omit it. */
   kind?: HeroAttackKind;
-  /** Folder under public/art/sprites/. */
+  /** Body animation kind for `body-anim` sets. */
+  anim?: HeroBodyAnim;
+  /** Folder under public/art/sprites/ (or under public/ for derived body weapon pieces). */
   folder: string;
   manifest: string;
   /** File stem: `<sex>-<prefix>-<sector>-trimmed.png`. */
@@ -209,6 +217,109 @@ export const HERO16_SET_LIST: readonly Dir16SetDef[] = [
 export const HERO16_SETS: Readonly<Record<string, Dir16SetDef>> = Object.freeze(
   Object.fromEntries(HERO16_SET_LIST.map((set) => [set.id, set])),
 );
+
+/**
+ * Hero body animation sets (`<sex>-<anim>-4dir/`): 4 directions (south/east/north/west)
+ * x 4 frames of the bare body, no weapon/armour/helmet/shield/boots baked in. At runtime
+ * the equipped slot pieces (weapon body-piece, body armour/robe, boots, helmet, shield)
+ * are stacked on top so every equipped item stays visible in every animation.
+ */
+export const HERO_BODY_SET_LIST: readonly Dir16SetDef[] = HERO_BODY_ANIMS.flatMap((anim) =>
+  DIR16_SEXES.map((sex) => ({
+    id: `${sex}-${anim}-4dir`,
+    slot: 'body-anim' as const,
+    anim,
+    folder: `${sex}-${anim}-4dir`,
+    manifest: 'manifest.json',
+    prefix: anim,
+  })),
+);
+export const HERO_BODY_SETS: Readonly<Record<string, Dir16SetDef>> = Object.freeze(
+  Object.fromEntries(HERO_BODY_SET_LIST.map((set) => [set.id, set])),
+);
+
+/** Body animation set for one animation + sex. */
+export function heroBodySet(anim: HeroBodyAnim, sex: Dir16Sex): Dir16SetDef | undefined {
+  return HERO_BODY_SETS[`${sex}-${anim}-4dir`];
+}
+
+/** Derived 4-direction weapon overlay set (public/sprites/hero16/body-weapons/). */
+export const HERO_BODY_WEAPONS_PATH = 'sprites/hero16/body-weapons/';
+export const HERO_BODY_WEAPONS_MANIFEST = 'body-weapons.json';
+export function heroBodyWeaponSet(kind: HeroAttackKind): Dir16SetDef {
+  return {
+    id: `body-weapon-${kind}`,
+    slot: 'weapon',
+    kind,
+    folder: HERO_BODY_WEAPONS_PATH,
+    manifest: HERO_BODY_WEAPONS_MANIFEST,
+    prefix: kind,
+    piece: true,
+  };
+}
+
+/**
+ * Active layers while a body animation plays, in draw order: the bare body animation
+ * base first, then every equipped item as an overlay piece — weapon, body armour/robe,
+ * boots, helmet, shield last (the shield overlays the raised forearm during block/parry).
+ * Bow/crossbow fill both hands, so a stale shield is skipped exactly like the carrying
+ * and attack stacks. Armour/robe are alternatives of the same body slot.
+ */
+export function resolveHeroBodyLayers(input: {
+  anim: HeroBodyAnim;
+  sex: Dir16Sex;
+  weapon?: HeroWeaponInfo | null;
+  armor?: HeroBodyInfo | null;
+  helmet?: { name: string } | null;
+  shield?: { name: string } | null;
+  boots?: { name: string } | null;
+}): HeroLayerEntry[] {
+  const base = heroBodySet(input.anim, input.sex);
+  if (!base) return [];
+  const layers: HeroLayerEntry[] = [{ slot: 'body-anim', setId: base.id, def: base, sex: input.sex, piece: false }];
+  const overlay = (set: Dir16SetDef | undefined) => {
+    if (set) layers.push({ slot: set.slot, setId: set.id, def: set, sex: input.sex, piece: true });
+  };
+  const kind = input.weapon ? classifyHeroWeaponKind(input.weapon) : undefined;
+  if (kind) overlay(heroBodyWeaponSet(kind));
+  if (input.armor) overlay(findSet(HERO16_SETS, (set) => set.slot === classifyBodyArmorKind(input.armor)));
+  if (input.boots) overlay(findSet(HERO16_SETS, (set) => set.slot === 'boots'));
+  if (input.helmet) overlay(findSet(HERO16_SETS, (set) => set.slot === 'helmet'));
+  const twoHanded = kind === 'bow' || kind === 'crossbow';
+  if (input.shield && !twoHanded) overlay(findSet(HERO16_SETS, (set) => set.slot === 'shield'));
+  return layers;
+}
+
+/** Body animation chosen for a hero pose: walk while moving, cast/hit/block/death clips; idle & attack keep the 16-dir sets. */
+export function heroBodyAnimFor(clip: string, moving: boolean): HeroBodyAnim | null {
+  if (clip === 'die') return 'death';
+  if (clip === 'block') return 'block-parry';
+  if (clip === 'cast') return 'cast';
+  if (clip === 'hurt') return 'hit-flinch';
+  if (clip === 'walk' || (clip === 'stand' && moving)) return 'walk';
+  return null;
+}
+
+/**
+ * Frame 1..4 of a body animation. Walk loops on the sim tick (run/haste = faster cycle),
+ * cast/hit/block advance on clip age, death holds frame 4 (no loop).
+ */
+export function heroBodyFrame(anim: HeroBodyAnim, age: number, tick: number, haste = false): Dir4Frame {
+  const a = Math.max(0, age);
+  const t = Math.max(0, tick);
+  switch (anim) {
+    case 'walk':
+      return ((Math.floor(t / (haste ? 2 : 3)) % 4) + 1) as Dir4Frame;
+    case 'cast':
+      return Math.min(4, 1 + Math.floor(a / 2)) as Dir4Frame;
+    case 'hit-flinch':
+      return Math.min(4, 1 + Math.floor((a * 4) / 6)) as Dir4Frame;
+    case 'block-parry':
+      return Math.min(4, 1 + Math.floor(a / 2)) as Dir4Frame;
+    case 'death':
+      return Math.min(4, 1 + Math.floor(a / 3)) as Dir4Frame;
+  }
+}
 
 /** Derived overlay manifest path (public/sprites/hero16/pieces.json). */
 export const HERO16_PIECES_PATH = 'sprites/hero16/';
@@ -510,6 +621,8 @@ export interface Dir4FrameMeta {
   phase: string;
   bbox: readonly [number, number, number, number];
   trimmedSize: readonly [number, number];
+  /** Ground line y in the 512 cell; defaults to bbox[3]. */
+  groundY?: number;
 }
 
 export interface Dir4AttackManifest {
@@ -544,4 +657,85 @@ export function dir16DisplayPlacement(
     width: p.width * scale,
     height: p.height * scale,
   };
+}
+
+/**
+ * Normalise a 4-direction body-animation manifest:
+ * `{ cell: 512, rows: { south|east|north|west: { frames: [{ frame, bbox, trimmed_size }] } } }`
+ * into 16 frames ordered S1..S4, E1..E4, N1..N4, W1..W4.
+ */
+export function normalizeDir4BodyManifest(raw: unknown): Dir4AttackManifest {
+  if (!raw || typeof raw !== 'object') throw new Error('hero16 body manifest: not an object');
+  const rows = (raw as Record<string, unknown>).rows;
+  if (!rows || typeof rows !== 'object') throw new Error('hero16 body manifest: missing rows');
+  const longToShort: Record<string, Dir4Sector> = { south: 's', east: 'e', north: 'n', west: 'w' };
+  const frames: Dir4FrameMeta[] = [];
+  const seen = new Set<string>();
+  for (const [long, direction] of Object.entries(longToShort)) {
+    const row = (rows as Record<string, unknown>)[long];
+    const list = row && typeof row === 'object' ? (row as Record<string, unknown>).frames : undefined;
+    if (!Array.isArray(list)) throw new Error(`hero16 body manifest: missing row ${long}`);
+    for (const item of list) {
+      if (!item || typeof item !== 'object') throw new Error(`hero16 body manifest: invalid entry ${direction}`);
+      const entry = item as Record<string, unknown>;
+      const frame = Number(entry.frame);
+      if (!Number.isInteger(frame) || frame < 1 || frame > 4) throw new Error(`hero16 body manifest: invalid frame ${String(entry.frame)}`);
+      const key = `${direction}:${frame}`;
+      if (seen.has(key)) throw new Error(`hero16 body manifest: duplicate frame ${key}`);
+      seen.add(key);
+      const bbox = asNumbers(entry.bbox_in_cell ?? entry.bbox, 4, `bbox ${key}`) as [number, number, number, number];
+      const trimmed = asNumbers(entry.trimmed_size, 2, `trimmed_size ${key}`) as [number, number];
+      if (bbox[0] < 0 || bbox[1] < 0 || bbox[2] > DIR16_CELL || bbox[3] > DIR16_CELL || bbox[2] <= bbox[0] || bbox[3] <= bbox[1]) {
+        throw new Error(`hero16 body manifest: bbox ${key} outside the ${DIR16_CELL} cell`);
+      }
+      if (trimmed[0] !== bbox[2] - bbox[0] || trimmed[1] !== bbox[3] - bbox[1]) {
+        throw new Error(`hero16 body manifest: trimmed_size ${key} disagrees with bbox`);
+      }
+      frames.push({ direction, frame: frame as Dir4Frame, phase: '', bbox, trimmedSize: trimmed });
+    }
+  }
+  for (const dir of DIR4_SECTORS) {
+    for (const frame of DIR4_FRAMES) {
+      if (!seen.has(`${dir}:${frame}`)) throw new Error(`hero16 body manifest: missing ${dir}:${frame}`);
+    }
+  }
+  frames.sort((a, b) => dir4FrameIndex(a.direction, a.frame) - dir4FrameIndex(b.direction, b.frame));
+  return { sex: 'male', frames };
+}
+
+/** Trimmed PNG file of a 4-direction body animation frame: `<sex>-<prefix>-<south|east|north|west>-0N-trimmed.png`. */
+export function dir4BodyTrimmedFile(setDef: Dir16SetDef, sex: Dir16Sex, direction: Dir4Sector, frame: Dir4Frame): string {
+  const long = BODY_DIR_LONG[direction];
+  return `${sex}-${setDef.prefix}-${long}-0${frame}-trimmed.png`;
+}
+
+/**
+ * Normalise the derived 4-direction weapon overlay manifest
+ * (`public/sprites/hero16/body-weapons/body-weapons.json`):
+ * `{ sets: { <kind>: { male|female: { s|e|n|w: { file, bbox, groundY, trimmed_size } } } } }`.
+ */
+export function normalizeBodyWeaponManifest(raw: unknown, kind: string, sex: Dir16Sex): Record<Dir4Sector, Dir4FrameMeta & { file: string }> {
+  if (!raw || typeof raw !== 'object') throw new Error('hero16 body weapons: not an object');
+  const sets = (raw as Record<string, unknown>).sets;
+  const kindBlock = sets && typeof sets === 'object' ? (sets as Record<string, unknown>)[kind] : undefined;
+  const block = kindBlock && typeof kindBlock === 'object' ? (kindBlock as Record<string, unknown>)[sex] : undefined;
+  if (!block || typeof block !== 'object') throw new Error(`hero16 body weapons: missing ${kind}/${sex}`);
+  const out = {} as Record<Dir4Sector, Dir4FrameMeta & { file: string }>;
+  for (const dir of DIR4_SECTORS) {
+    const entry = (block as Record<string, unknown>)[dir];
+    if (!entry || typeof entry !== 'object') throw new Error(`hero16 body weapons: missing ${kind}/${sex}/${dir}`);
+    const row = entry as Record<string, unknown>;
+    if (typeof row.file !== 'string') throw new Error(`hero16 body weapons: missing file ${kind}/${sex}/${dir}`);
+    const bbox = asNumbers(row.bbox, 4, `weapon bbox ${kind}/${sex}/${dir}`) as [number, number, number, number];
+    const trimmed = asNumbers(row.trimmed_size, 2, `weapon trimmed_size ${kind}/${sex}/${dir}`) as [number, number];
+    if (bbox[0] < 0 || bbox[1] < 0 || bbox[2] > DIR16_CELL || bbox[3] > DIR16_CELL || bbox[2] <= bbox[0] || bbox[3] <= bbox[1]) {
+      throw new Error(`hero16 body weapons: bbox ${kind}/${sex}/${dir} outside the ${DIR16_CELL} cell`);
+    }
+    if (trimmed[0] !== bbox[2] - bbox[0] || trimmed[1] !== bbox[3] - bbox[1]) {
+      throw new Error(`hero16 body weapons: trimmed_size ${kind}/${sex}/${dir} disagrees with bbox`);
+    }
+    const groundY = typeof row.groundY === 'number' && Number.isFinite(row.groundY) ? row.groundY : bbox[3];
+    out[dir] = { direction: dir, frame: 1, phase: '', bbox, trimmedSize: trimmed, groundY, file: row.file };
+  }
+  return out;
 }

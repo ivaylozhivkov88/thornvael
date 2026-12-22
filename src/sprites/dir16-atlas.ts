@@ -11,19 +11,38 @@ import {
   DIR4_SECTORS,
   DIR16_SECTORS,
   HERO16_PIECES_PATH,
+  HERO_BODY_WEAPONS_MANIFEST,
+  HERO_BODY_WEAPONS_PATH,
+  dir4BodyTrimmedFile,
   dir4TrimmedFile,
   dir16FramePlacement,
   dir16PieceFile,
   dir16TrimmedFile,
+  normalizeBodyWeaponManifest,
   normalizeDir4AttackManifest,
+  normalizeDir4BodyManifest,
   normalizeDir16Manifest,
   normalizeDir16PiecesManifest,
+  HERO_BODY_ANIMS,
+  heroBodySet,
   type Dir4FrameMeta,
   type Dir16FrameMeta,
   type Dir16SetDef,
   type Dir16SetManifest,
   type Dir16Sex,
 } from './hero16';
+
+/**
+ * Warm the five 4-dir body animation atlases (walk/cast/hit-flinch/block-parry/death)
+ * for one sex in the background, so the first hit, block, cast or death does not wait
+ * for sixteen PNG decodes. Missing sets are ignored (fallbacks stay in place).
+ */
+export function preloadHeroBodySets(sex: Dir16Sex): void {
+  for (const anim of HERO_BODY_ANIMS) {
+    const def = heroBodySet(anim, sex);
+    if (def) void Dir16Atlas.load(def, sex, false).catch(() => {});
+  }
+}
 
 export interface Dir16Frame {
   sector: string;
@@ -59,6 +78,20 @@ export class Dir16Atlas {
   private static readonly resolved = new Map<string, Dir16Atlas>();
   private static readonly pending = new Map<string, Promise<Dir16Atlas | null>>();
   private static piecesJson: Promise<unknown> | null = null;
+  private static bodyWeaponsJson: Promise<unknown> | null = null;
+
+  private static loadBodyWeaponsJson(timeoutMs: number): Promise<unknown> {
+    if (!Dir16Atlas.bodyWeaponsJson) {
+      const request = (async () => {
+        const response = await fetchWithTimeout(`${import.meta.env.BASE_URL}${HERO_BODY_WEAPONS_PATH}${HERO_BODY_WEAPONS_MANIFEST}`, timeoutMs);
+        if (!response.ok) throw new Error(`hero16 body weapons manifest: HTTP ${response.status}`);
+        return response.json() as Promise<unknown>;
+      })();
+      Dir16Atlas.bodyWeaponsJson = request;
+      request.catch(() => { if (Dir16Atlas.bodyWeaponsJson === request) Dir16Atlas.bodyWeaponsJson = null; });
+    }
+    return Dir16Atlas.bodyWeaponsJson;
+  }
 
   private static loadPiecesJson(base: string, timeoutMs: number): Promise<unknown> {
     if (!Dir16Atlas.piecesJson) {
@@ -81,6 +114,51 @@ export class Dir16Atlas {
     if (cached) return cached;
     const base = import.meta.env.BASE_URL;
     const promise = (async () => {
+      if (setDef.slot === 'body-anim') {
+        const folder = `${base}art/sprites/${setDef.folder}/`;
+        const response = await fetchWithTimeout(`${folder}${setDef.manifest}`, timeoutMs);
+        if (!response.ok) throw new Error(`hero16 body manifest ${setDef.id}: HTTP ${response.status}`);
+        const manifestBody = normalizeDir4BodyManifest(await response.json());
+        const framesBody: Dir16Frame[] = [];
+        for (const dir of DIR4_SECTORS) {
+          for (const frameNo of DIR4_FRAMES) {
+            const meta = manifestBody.frames.find((f) => f.direction === dir && f.frame === frameNo)!;
+            const file = dir4BodyTrimmedFile(setDef, sex, dir, frameNo);
+            const im = new Image();
+            im.src = folder + file;
+            await withTimeout(im.decode(), timeoutMs, `hero16 body image ${file}`);
+            const texture = Texture.from(im);
+            texture.source.scaleMode = 'linear';
+            framesBody.push({ sector: dir, meta, texture, ...dir16FramePlacement(meta) });
+          }
+        }
+        const atlasBody = new Dir16Atlas(setDef.id, sex, false, framesBody, 4);
+        Dir16Atlas.resolved.set(key, atlasBody);
+        return atlasBody;
+      }
+      if (piece && setDef.slot === 'weapon' && setDef.kind) {
+        const manifestW = normalizeBodyWeaponManifest(await Dir16Atlas.loadBodyWeaponsJson(timeoutMs), setDef.kind, sex);
+        const folder = `${base}${HERO_BODY_WEAPONS_PATH}`;
+        const textures = new Map<string, Texture>();
+        for (const dir of DIR4_SECTORS) {
+          const im = new Image();
+          im.src = folder + manifestW[dir].file;
+          await withTimeout(im.decode(), timeoutMs, `hero16 body weapon ${manifestW[dir].file}`);
+          const texture = Texture.from(im);
+          texture.source.scaleMode = 'linear';
+          textures.set(dir, texture);
+        }
+        const framesW: Dir16Frame[] = [];
+        for (let i = 0; i < 16; i++) {
+          const sector = DIR16_SECTORS[i]!;
+          const dir = DIR4_SECTORS[Math.floor(i / 4) % 4]!;
+          const meta = manifestW[dir];
+          framesW.push({ sector, meta, texture: textures.get(dir)!, ...dir16FramePlacement(meta) });
+        }
+        const atlasW = new Dir16Atlas(setDef.id, sex, true, framesW, 1);
+        Dir16Atlas.resolved.set(key, atlasW);
+        return atlasW;
+      }
       if (setDef.slot === 'weapon-attack-4dir') {
         const folder = `${base}art/sprites/${setDef.folder}/`;
         const response = await fetchWithTimeout(`${folder}${setDef.manifest}`, timeoutMs);

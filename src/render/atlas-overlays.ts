@@ -5,6 +5,15 @@ import type { ExtraAtlases, PackedAtlas } from '../sprites/extra-atlases';
 import { bossSpriteDef, UnitSprite, type UnitAtlas } from '../sprites/units';
 import { bossTelegraphArt, explicitTelegraphPlacement } from '../sprites/boss-telegraphs';
 import { TownFolkPool } from './town-folk';
+import {
+  cellPlacement,
+  loadTownArtPack,
+  MARKET_PROP_LAYOUT,
+  pickTownsfolk,
+  plazaTileFor,
+  townMarketAnchor,
+  type TownArtPack,
+} from './town-art-pack';
 import { FP, type Sim } from '../sim/sim';
 import { St } from '../sim/spelldata';
 import {
@@ -190,15 +199,24 @@ export class AtlasOverlayPass {
   private readonly propPool = new SpritePool(24);
   private readonly cityPool = new SpritePool(16);
   private readonly envPool = new SpritePool(64);
-  private readonly npcPool = new SpritePool(32);
+  private readonly npcPool = new SpritePool(48);
+  private readonly groundTilePool = new SpritePool(0);
+  private readonly marketPool = new SpritePool(0);
   private readonly folk = new TownFolkPool();
   private readonly projPool = new SpritePool(24);
   private readonly statusPool = new SpritePool(24);
+  private townArt: TownArtPack | null = null;
+  private townArtStarted = false;
 
   constructor() {
     this.groundLayer.eventMode = 'none';
     this.overlayLayer.eventMode = 'none';
-    this.groundLayer.addChild(this.telegraphPool.container, this.cityPool.container);
+    this.groundLayer.addChild(
+      this.groundTilePool.container,
+      this.telegraphPool.container,
+      this.cityPool.container,
+      this.marketPool.container,
+    );
     this.overlayLayer.addChild(
       this.propPool.container,
       this.envPool.container,
@@ -215,9 +233,17 @@ export class AtlasOverlayPass {
     this.propPool.beginFrame();
     this.envPool.beginFrame();
     this.npcPool.beginFrame();
+    this.groundTilePool.beginFrame();
+    this.marketPool.beginFrame();
     this.folk.beginFrame();
     this.projPool.beginFrame();
     this.statusPool.beginFrame();
+    if (!this.townArtStarted && typeof fetch === 'function' && typeof Image !== 'undefined') {
+      this.townArtStarted = true;
+      void loadTownArtPack()
+        .then((pack) => { this.townArt = pack; })
+        .catch(() => { /* keep atlas fallbacks when the look packs are unavailable */ });
+    }
 
     const { sim, map, atlases, sprites, quality, reducedMotion, biomeName, vt } = p;
     if (!atlases) {
@@ -337,6 +363,65 @@ export class AtlasOverlayPass {
       for (const town of sim.towns) {
         const cityKey = resolveCityKey(town.def.name ?? '', biomeName);
         const faction = resolveCityFaction(cityKey);
+        const townArt = this.townArt;
+        const anchors = townArt
+          ? townMarketAnchor(
+              (town.def.npcs ?? []).map((npc) => ({ x: npc.x, y: npc.y })),
+              town.centre as ReadonlyArray<readonly [number, number] | null | undefined>,
+            )
+          : null;
+        // Look addendum 6: cobbled market plaza + painted market props around the town's
+        // NPC square (only on explored, walkable, in-view tiles; no gameplay collision added).
+        if (townArt && anchors) {
+          const rx = 10.5;
+          const ry = 7.5;
+          const tx0 = Math.max(0, Math.floor(anchors.x - rx));
+          const tx1 = Math.min(mw - 1, Math.ceil(anchors.x + rx));
+          const ty0 = Math.max(0, Math.floor(anchors.y - ry));
+          const ty1 = Math.min(map.h - 1, Math.ceil(anchors.y + ry));
+          for (let ty = ty0; ty <= ty1; ty++) {
+            for (let tx = tx0; tx <= tx1; tx++) {
+              if (tx < minTx || tx > maxTx || ty < minTy || ty > maxTy) continue;
+              const idx = ty * mw + tx;
+              if (!sim.explored[idx]) continue;
+              const kind = map.terrain[idx];
+              if (kind === 2 || kind === 3) continue; // keep water and rock
+              const d = ((tx + 0.5 - anchors.x) / rx) ** 2 + ((ty + 0.5 - anchors.y) / ry) ** 2;
+              if (d > 1) continue;
+              const edge = d > 0.72 ? Math.max(0, 1 - (d - 0.72) / 0.28) : 1;
+              if (edge < 0.12) continue;
+              const tex = townArt.tiles[plazaTileFor(tx, ty)];
+              if (!tex) continue;
+              const s = TILE / 512;
+              this.groundTilePool.acquireTexture(tex, (tx + 0.5) * TILE, (ty + 0.5) * TILE, {
+                scaleX: s,
+                scaleY: s,
+                anchorX: 0.5,
+                anchorY: 0.5,
+                alpha: 0.94 * edge,
+              });
+            }
+          }
+          for (const spot of MARKET_PROP_LAYOUT) {
+            const frame = townArt.props[spot.key];
+            if (!frame) continue;
+            const wx = anchors.x + spot.dx;
+            const wy = anchors.y + spot.dy;
+            const tx = Math.floor(wx);
+            const ty = Math.floor(wy);
+            if (tx < minTx || tx > maxTx || ty < minTy || ty > maxTy) continue;
+            if (!sim.explored[ty * mw + tx]) continue;
+            const kind = map.terrain[ty * mw + tx];
+            if (kind === 2 || kind === 3) continue;
+            const place = cellPlacement(frame);
+            this.marketPool.acquireTexture(frame.texture, wx * TILE, wy * TILE + TILE * 0.6, {
+              scaleX: spot.scale,
+              scaleY: spot.scale,
+              anchorX: place.anchorX,
+              anchorY: place.anchorY,
+            });
+          }
+        }
         for (let role = 0; role < town.centre.length; role++) {
           const c = town.centre[role];
           if (!c) continue;
@@ -382,6 +467,24 @@ export class AtlasOverlayPass {
           if (!inViewTile(Math.floor(npc.x), Math.floor(npc.y))) continue;
           const x = (npc.x + 0.5) * TILE;
           const y = (npc.y + 0.5) * TILE;
+          // Look addendum 5: painted townsfolk sprites (public/art/sprites/townsfolk-npcs)
+          // replace the grey placeholders as the primary town art; the older 32px atlas
+          // and the unit-sprite folk pool remain only as fallbacks.
+          if (townArt) {
+            const label = `${npc.name ?? ''} ${'text' in npc ? (npc.text ?? '') : ''}`;
+            const key = pickTownsfolk(role, label, n);
+            const frame = townArt.npcs[key];
+            if (frame) {
+              const place = cellPlacement(frame);
+              this.npcPool.acquireTexture(frame.texture, x, y + 4, {
+                scaleX: 0.22,
+                scaleY: 0.22,
+                anchorX: place.anchorX,
+                anchorY: place.anchorY,
+              });
+              continue;
+            }
+          }
           // New painted townfolk sprites (public/townnpcs) come first; the old tinted unit
           // body sprites remain only as a fallback when the townfolk atlas has no frame.
           if (atlases.townnpcs) {
@@ -544,6 +647,8 @@ export class AtlasOverlayPass {
     this.propPool.endFrame();
     this.envPool.endFrame();
     this.npcPool.endFrame();
+    this.groundTilePool.endFrame();
+    this.marketPool.endFrame();
     this.folk.endFrame();
     this.projPool.endFrame();
     this.statusPool.endFrame();

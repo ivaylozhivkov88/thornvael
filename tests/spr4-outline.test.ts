@@ -32,8 +32,8 @@ type OutlineInternals = {
 const internals = (s: UnitSprite) => s as unknown as OutlineInternals;
 
 describe('SPR4: outlineSpecFor', () => {
-  it('marks the hero with a gold outline', () => {
-    expect(outlineSpecFor(true)).toEqual({ thickness: 2, color: 0xf2c14e, alpha: 0.9, quality: 0.15 });
+  it('marks the hero with a thin, clean gold outline (look addendum 2)', () => {
+    expect(outlineSpecFor(true)).toEqual({ thickness: 1, color: 0xf2c14e, alpha: 0.55, quality: 0.15 });
   });
 
   it('marks bosses thicker in their signature colour', () => {

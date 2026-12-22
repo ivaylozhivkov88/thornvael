@@ -133,7 +133,7 @@ class PlateEntry {
       text: '',
       style: {
         fontFamily: 'Cinzel, Georgia, "Times New Roman", serif',
-        fontSize: 13,
+        fontSize: 14,
         fontWeight: 'bold',
         letterSpacing: 0.5,
         fill: 0xffffff,
@@ -179,14 +179,14 @@ class PlateEntry {
       if (this.affixText.style.fill !== data.affixColor) {
         this.affixText.style.fill = data.affixColor;
       }
-      this.affixText.position.set(0, -4);
-      this.nameText.position.set(0, -20);
-    } else {
-      this.nameText.position.set(0, -6);
     }
 
-    // Health bar sits directly ABOVE the name
-    const barY = hasAffixes ? -42 : -28;
+    // Look addendum 3: the name sits ABOVE the health bar with a clear gap; affixes
+    // (when present) stack above the name so nothing overlaps.
+    const barY = -16;
+    const nameBottom = barY - 7;
+    this.nameText.position.set(0, nameBottom);
+    this.affixText.position.set(0, nameBottom - 19);
     const w = data.isElite ? 104 : data.isChampion ? 92 : 82;
     const barH = 6;
 
