@@ -1,0 +1,510 @@
+{
+ "paket": "korekcii",
+ "reports": [
+  "korekcii-001-paket8-038.md",
+  "korekcii-001-paket9-001.md",
+  "korekcii-001-paket9-002.md",
+  "korekcii-001-paket9-007.md",
+  "korekcii-001-paket9-010.md",
+  "korekcii-001-paket9-012.md",
+  "korekcii-001-paket9-013.md",
+  "korekcii-001-paket9-014.md",
+  "korekcii-001-paket9-019.md",
+  "korekcii-001-paket9-020.md",
+  "korekcii-001-paket9-021.md",
+  "korekcii-001-paket9-022.md",
+  "korekcii-001-paket9-023.md",
+  "korekcii-001-paket9-026.md",
+  "korekcii-001-paket9-027.md",
+  "korekcii-001-paket9-028.md",
+  "korekcii-001-paket9-029.md",
+  "korekcii-001-paket9-053.md",
+  "korekcii-001-paket9-055.md",
+  "korekcii-001-paket9-056.md",
+  "korekcii-001-paket9-057.md",
+  "korekcii-001-paket9-058.md",
+  "korekcii-001-paket9-061.md",
+  "korekcii-001-paket9-064.md",
+  "korekcii-001-paket9-066.md",
+  "korekcii-001-paket9-067.md",
+  "korekcii-001.md",
+  "korekcii-002.md",
+  "korekcii-003.md",
+  "korekcii-004.md",
+  "korekcii-005-paket9-096.md",
+  "korekcii-005.md",
+  "korekcii-006-paket9-114.md",
+  "korekcii-006.md",
+  "korekcii-007.md",
+  "korekcii-008.md",
+  "korekcii-009.md",
+  "korekcii-010.md",
+  "korekcii-011.md",
+  "korekcii-012.md",
+  "korekcii-013.md",
+  "korekcii-014.md",
+  "korekcii-015.md",
+  "korekcii-016.md",
+  "korekcii-017.md",
+  "korekcii-018.md",
+  "korekcii-019.md",
+  "korekcii-020.md",
+  "korekcii-021.md",
+  "korekcii-022.md",
+  "korekcii-023.md",
+  "korekcii-024.md",
+  "korekcii-025.md",
+  "korekcii-026.md",
+  "korekcii-027.md",
+  "korekcii-028.md",
+  "korekcii-029.md",
+  "korekcii-030.md"
+ ],
+ "art": [
+  {
+   "file": "korekcii-009.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 996084,
+   "sha256": "e0e3c99a9e766dd93633735baa2623df0ca530c5f052f0f9ae818619132de994",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-010a.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 953194,
+   "sha256": "969acc75e445ac7eb3d284fe21aa3adc5d34b0730ac576486b6aecad09ed409c",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-010b.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1088728,
+   "sha256": "d758055215ef5990db9accf3cad3fbcc2edcf1f985d59a1ee40021b78655cf49",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-011a.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1611124,
+   "sha256": "b048bb9ac9115c6bb35ea1666ea2054f06d38a4fb9651b046d207e205e66535c",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-011b.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1958742,
+   "sha256": "c05fd7c6be17e75d5fe5d3bf5bb47c501ed5922b6c81aa3a5f967ad61f0d6e15",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-011c.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1528592,
+   "sha256": "1580ea7e7aa256a6b982e05bf4d89e2eebb2fb80bf4fa880087e2bcc7393be15",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-011d.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1994238,
+   "sha256": "ebefa2f94a3a48b05f709d7b406c9bbe2d3f589e2fd1f482e2905a0770977bc6",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-012.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1093506,
+   "sha256": "f30a5c447ab1fd4957076d684f5f08357a93c400495d3e7ea7c7458be3011f0f",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-013.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 947046,
+   "sha256": "2c3b114b650fee9499f989e71de28e20106b50411697c7353846a7f3d8200993",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014a.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 904886,
+   "sha256": "9f32ec39b91ad0ac18006f30fd95d344dbccdaa8c0a1019c6dfe6df8c7ece3c5",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014b.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 807040,
+   "sha256": "1961bafcb0e61767dd8d472e76481c446f6918d6423b5cb1767faaa57151d299",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014c.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1061744,
+   "sha256": "6a87e825d4566b1421d9cbc4a874a2dcacdd695d2ba5f7fd14ad5fa2213bdecb",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014d.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 789712,
+   "sha256": "7936335fc55cca866fdd9e789850872cdc294557602650aa85823ba731e5853e",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014e.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 960394,
+   "sha256": "3a2bdb02ef415557c21b9538ef51a013016fcf0176561ce4f2ff390be3ffe663",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014f.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 868036,
+   "sha256": "75106cd3743c7d0647d565e0365caed5094e716f77f7f1b47fd8320e9bd2c95a",
+   "empty_cells": []
+  },
+  {
+   "file": "korekcii-014g.webp",
+   "size": [
+    1600,
+    1600
+   ],
+   "bytes": 1214796,
+   "sha256": "cd1b69eb0ccbf7fdcb1cbbdaa22d70ca5f3638abd0ea5e55cf5509bbd715c147",
+   "empty_cells": []
+  }
+ ],
+ "audio": [
+  {
+   "file": "korekcii-023-ambient-act4-lava.mp3",
+   "group": "task-023",
+   "bytes": 1153611,
+   "sha256": "b2c573066e7824a521c82c872f36042e35889cc30d8c971bc05611353a88d81a"
+  },
+  {
+   "file": "korekcii-023-hit_bone_1.mp3",
+   "group": "task-023",
+   "bytes": 10075,
+   "sha256": "4122aedd1214257f93ce7feab316532ad48cd4353c6ecb0ddf3a93b7949abdac"
+  },
+  {
+   "file": "korekcii-023-magic2_dark-cast.mp3",
+   "group": "task-023",
+   "bytes": 28256,
+   "sha256": "e789424cc79b558289b5f0c2fdaac8ad9f8aa03fdeeb9f2ded9ca4058eebbadc"
+  },
+  {
+   "file": "korekcii-023-magic2_lightning-cast.mp3",
+   "group": "task-023",
+   "bytes": 21986,
+   "sha256": "d06bdec784cd3fc6ff1de78a72fb39aa2058d45cebdbb9b07f31c0e8d4b53bc7"
+  },
+  {
+   "file": "korekcii-023-paket8-061-09.mp3",
+   "group": "task-023",
+   "bytes": 23240,
+   "sha256": "2eec370d5313707c6c2e303dcd8c2bb9fa710b8a31cc83197d2614afe4732f78"
+  },
+  {
+   "file": "korekcii-023-paket8-066-01.mp3",
+   "group": "task-023",
+   "bytes": 10075,
+   "sha256": "b662bcbeee745ce63ce83e0b9ed82bc1a1bc15f58febca7cd462e1e7546c8cd5"
+  },
+  {
+   "file": "korekcii-023-paket8-066-10.mp3",
+   "group": "task-023",
+   "bytes": 25748,
+   "sha256": "ea52926fcca3cf890ba0320e2a07452dc2430035fc345ab633e6d5fa33a8614f"
+  },
+  {
+   "file": "korekcii-023-paket8-066-12.mp3",
+   "group": "task-023",
+   "bytes": 44556,
+   "sha256": "922ec37457263ebab7e92ede68e76ddb1c947f9597d5b001eccb9574420f18db"
+  },
+  {
+   "file": "korekcii-023-paket8-066-14.mp3",
+   "group": "task-023",
+   "bytes": 28256,
+   "sha256": "b42d8f7c5d6e59bd5d3d535698d78bd2f4941752279987a77c81d0b32c2e10ee"
+  },
+  {
+   "file": "korekcii-023-paket8-068-02.mp3",
+   "group": "task-023",
+   "bytes": 7567,
+   "sha256": "fb6e50ec5657f8e1d87aea4bc8047c421d0db5b18799d52b3ee18097322f6526"
+  },
+  {
+   "file": "korekcii-023-paket8-068-04.mp3",
+   "group": "task-023",
+   "bytes": 7567,
+   "sha256": "1e9d252d4aef105166209632cf2527c9f91047780cc31fcafc473dc1798fd5e7"
+  },
+  {
+   "file": "korekcii-023-paket8-068-10.mp3",
+   "group": "task-023",
+   "bytes": 13836,
+   "sha256": "bfd8a6bb539f749b3e29c7d81a751d2d6383212dd44ecb67a45b6c29e81e63c8"
+  },
+  {
+   "file": "korekcii-023-roar_arch-warden.mp3",
+   "group": "task-023",
+   "bytes": 69007,
+   "sha256": "3bf51c356e0c1b89199c36fd737914e2d0b382e1f90a3ed6d25e54c526e09627"
+  },
+  {
+   "file": "korekcii-023-roar_high-tide-oracle.mp3",
+   "group": "task-023",
+   "bytes": 83426,
+   "sha256": "24b2cd394754b6fee198f12d49eeec1ad4720744a13833f359d8103f5ac53f66"
+  },
+  {
+   "file": "korekcii-023-roar_inquisitor.mp3",
+   "group": "task-023",
+   "bytes": 63991,
+   "sha256": "d8848ac7706797f2ab827178e183f588a087eaa8cc370afe5c5126f429d2eef2"
+  },
+  {
+   "file": "korekcii-023-roar_malakor.mp3",
+   "group": "task-023",
+   "bytes": 92831,
+   "sha256": "5c71d95864e011570f8b876ade2f0e41d6659eba7737b82d666090ae5c5c289d"
+  },
+  {
+   "file": "korekcii-023-ui2_potion-drink.mp3",
+   "group": "task-023",
+   "bytes": 24494,
+   "sha256": "65727927e5c6805a47b42a4b5ce189be17d69f27a872aaa2777b3c57506257e6"
+  },
+  {
+   "file": "korekcii-023-ui_hover.mp3",
+   "group": "task-023",
+   "bytes": 3805,
+   "sha256": "ac34f51e5f526a73ebd971f8f0c704cdb8d3360b4467e11ace8de1f0047cc26b"
+  },
+  {
+   "file": "korekcii-023-voice_gnoll.mp3",
+   "group": "task-023",
+   "bytes": 44556,
+   "sha256": "9cd2b14c71ee194bd39ca5a93f519f7170cead93c3bd1fdd75609d3a66055ec4"
+  },
+  {
+   "file": "korekcii-023-voice_rootbound.mp3",
+   "group": "task-023",
+   "bytes": 47064,
+   "sha256": "1a8fcc477c0aff55b04fb08c4a81b412a49f9f33a1500c45ddb767f0564c4960"
+  },
+  {
+   "file": "korekcii-024-achievement-unlocked.mp3",
+   "group": "task-024",
+   "bytes": 28883,
+   "sha256": "bdfbd2ef4c6e4bb8f7e4600b9a8084a575744563f9eec3a6f9bf904d0db4f198"
+  },
+  {
+   "file": "korekcii-024-bounty-accepted.mp3",
+   "group": "task-024",
+   "bytes": 18225,
+   "sha256": "59bc9963f8412a0af83ba371730ecdf6b544ff002f75e12a0ad51068611362c7"
+  },
+  {
+   "file": "korekcii-024-bounty-completed.mp3",
+   "group": "task-024",
+   "bytes": 25748,
+   "sha256": "902b1bcb31fa297df287506157438b19690a5426d459fb8fef78051e829f7ae6"
+  },
+  {
+   "file": "korekcii-024-bounty-expired.mp3",
+   "group": "task-024",
+   "bytes": 20733,
+   "sha256": "45841e4d9d24f1f15ee9fff1160a7f4e6d02bf7b274309a758e75010bb256810"
+  },
+  {
+   "file": "korekcii-024-bounty-poster-tear.mp3",
+   "group": "task-024",
+   "bytes": 12582,
+   "sha256": "1f7f6dea5c03f70ea15d5b104961a9836fb70e6baea264bc36c98eec1b1fca5e"
+  },
+  {
+   "file": "korekcii-024-corruption-dark-choice.mp3",
+   "group": "task-024",
+   "bytes": 31391,
+   "sha256": "ff6b12a5bb6d3dcdf8d16949a314dcf3539946941ba54f32c3832d770fb2eb37"
+  },
+  {
+   "file": "korekcii-024-corruption-threshold.mp3",
+   "group": "task-024",
+   "bytes": 30137,
+   "sha256": "e1473bd36743af739a84b8298253afd97aaf8d5bdc0e5d3b5f5311e6d1820474"
+  },
+  {
+   "file": "korekcii-024-day-night-transition.mp3",
+   "group": "task-024",
+   "bytes": 40168,
+   "sha256": "e33a72684d9640332a7074b1f968ccf59f179d1839bc87cb6d2742c4c2111963"
+  },
+  {
+   "file": "korekcii-024-encounter-sting.mp3",
+   "group": "task-024",
+   "bytes": 18225,
+   "sha256": "7ce9d3f314b26e6e7b92055e3c87ead9e97d254da94283ffee58e7ced7c07416"
+  },
+  {
+   "file": "korekcii-024-faction-rep-down.mp3",
+   "group": "task-024",
+   "bytes": 26375,
+   "sha256": "d0ff94a3767115c70fffc5e242abc05f6586bb2ad1ffa7fb593bc0a2a7290ab3"
+  },
+  {
+   "file": "korekcii-024-faction-rep-up.mp3",
+   "group": "task-024",
+   "bytes": 23867,
+   "sha256": "9a578e8c0256cdff0f85c15d9e90f6f54e4712b8bfd242f8ec046b368d372fe2"
+  },
+  {
+   "file": "korekcii-024-faction-territory-taken.mp3",
+   "group": "task-024",
+   "bytes": 31391,
+   "sha256": "710560c16950c026e022a32af735b0a003404e4b9b620cf97aca620d965e3258"
+  },
+  {
+   "file": "korekcii-024-faction-war-declared.mp3",
+   "group": "task-024",
+   "bytes": 31391,
+   "sha256": "4b9e438daa58e3fd7d821e9c84fc5c235e798d57cecf5a45415e51f1904b31a7"
+  },
+  {
+   "file": "korekcii-024-mercenary-death.mp3",
+   "group": "task-024",
+   "bytes": 35152,
+   "sha256": "2c8d6a3cea70c2c2c04bc0c6486d72c7c140c12dddb1c71f0e321fcf7c12611a"
+  },
+  {
+   "file": "korekcii-024-mercenary-deserted.mp3",
+   "group": "task-024",
+   "bytes": 25748,
+   "sha256": "50163f9c0b8a193f52694ebfa1bde8c289f3fe1fce4cb859a3614a3e2aaed9d4"
+  },
+  {
+   "file": "korekcii-024-mercenary-dismissed.mp3",
+   "group": "task-024",
+   "bytes": 18225,
+   "sha256": "8c41d9b2a819d150d54c617d6e770e84175ed0067a834c994b1e30a5200a2fc2"
+  },
+  {
+   "file": "korekcii-024-mercenary-hired.mp3",
+   "group": "task-024",
+   "bytes": 23867,
+   "sha256": "838312620b711ec029bd8685c4abf17344c9fe0b0ea1c326e40e56bed490a0a8"
+  },
+  {
+   "file": "korekcii-024-mercenary-loyalty-up.mp3",
+   "group": "task-024",
+   "bytes": 27002,
+   "sha256": "5716d5a0847321cc03094b726d7159ab2080e964bd27f75facbb2e12c2aeb5e4"
+  },
+  {
+   "file": "korekcii-024-mode-selected.mp3",
+   "group": "task-024",
+   "bytes": 21986,
+   "sha256": "f0a37a20b61f382f4fa68e354d0a66f17f2762ba833e81d6e354a92c904b16ea"
+  },
+  {
+   "file": "korekcii-024-ngplus-started.mp3",
+   "group": "task-024",
+   "bytes": 40168,
+   "sha256": "a509d12706cb20c9f0b16fef2d09077aede1cb166654db73a095f16f6f8d186d"
+  },
+  {
+   "file": "korekcii-024-ngplus-unlocked.mp3",
+   "group": "task-024",
+   "bytes": 36406,
+   "sha256": "95715756ad86d530bb14a03bbbb3b38a3c6d4391c59b4451d55406b4e4b1de8e"
+  },
+  {
+   "file": "korekcii-024-season-weather-change.mp3",
+   "group": "task-024",
+   "bytes": 35152,
+   "sha256": "529ee0c6e70a80cef4d934f9258099087e19f296c06cd1ee618d3d89b49fe071"
+  },
+  {
+   "file": "korekcii-024-secret-boss-unlocked.mp3",
+   "group": "task-024",
+   "bytes": 37660,
+   "sha256": "8fa8989e9f18d06af0ae6c39eda849efc3259ac9be65e962a5f88abf80c867c0"
+  },
+  {
+   "file": "korekcii-024-seed-accepted.mp3",
+   "group": "task-024",
+   "bytes": 20733,
+   "sha256": "0a56350a0bcde4d57283232d274e9e9177a7e723667c42bac849706d457c60de"
+  },
+  {
+   "file": "korekcii-024-seed-rejected.mp3",
+   "group": "task-024",
+   "bytes": 17598,
+   "sha256": "a507150a03c911e77c9274c28ed589a1011c3a1081eb74e8151c5525f17459b8"
+  },
+  {
+   "file": "korekcii-024-transmog-applied.mp3",
+   "group": "task-024",
+   "bytes": 25748,
+   "sha256": "7c3a27da5db3fa1076172785290f046d2b4b95da65df5200f459330ea5859b86"
+  },
+  {
+   "file": "korekcii-024-transmog-collection-complete.mp3",
+   "group": "task-024",
+   "bytes": 35152,
+   "sha256": "0956f3cd91bf47403e1abc539d657b7921b33bbce43bd794e441387c6ed50b9a"
+  }
+ ],
+ "note": "30/30 tasks, 0 partial, 6 agents. Canon=data Vesperion Act3 Ashkarath Act4. Drafts not wired."
+}
