@@ -98,7 +98,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 | AT11 | Antigravity тест 11 — Наемници (данни, слотове и AI тестове) | Antigravity | **REPORT READY** (`docs/AT11-MERCENARIES-AUDIT.md`: 4/4 vitest файла, 17/17 passed, 0 failed, 0 skipped, 3.25s; one-mercenary cap и follow/squad/warlord-mercs зелени) | Заявка на Ивайло 2026-12-22 19:30 Sofia |
 | AT11 | Antigravity тест 11 — Наемници (данни, слотове, AI тестове) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:30 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT12 | Antigravity тест 12 — Фракции (данни, репутация, тестове) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:31 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
-| AT13 | Antigravity тест 13 — Карта/пътища (world links, навигация, spawn points) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:32 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
+| AT13 | Antigravity тест 13 — Карта/пътища (world links, навигация, spawn points) | Antigravity | **REPORT READY** (`docs/AT13-MAPS-ROADS-AUDIT.md`: 27/27 vitest файла, 289/289 passed, 0 failed, 0 skipped, 41.13s; Q13 navigation `arrived=30 diedEnRoute=0 moved=90 maps=90`) | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT14 | Antigravity тест 14 — Достъпност (contrast, reduced motion, focus, tap targets) | свободен | TODO — след AT13 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT15 | Antigravity тест 15 — Производителност (бюджет, памет, bench тестове) | свободен | TODO — след AT14 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT16 | Antigravity тест 16 — Локализация BG/EN (липсващи/счупени ключове, „семе/семена“) | свободен | TODO — след AT15 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
@@ -1467,3 +1467,7 @@ AT7 (Audio/Voice/Asset manifest audit) -> `REPORT READY` (`docs/AT7-AUDIO-MANIFE
 ## Бележка (2026-12-22, Antigravity) — AT12: REPORT READY
 
 AT12 (Factions data, reputation & tests) -> `REPORT READY` (`docs/AT12-FACTIONS-AUDIT.md`): 2/2 vitest файла, 7/7 passed (0 failed, 0 skipped, 896ms) — `h3-save-reputation` (2/2) и `playtest-report` (5/5); няма отделни `*faction*.test.ts`.
+
+## Бележка (2026-12-22, Antigravity) — AT13: REPORT READY
+
+AT13 (Maps, roads, world links & spawn points audit/tests) -> `REPORT READY` (`docs/AT13-MAPS-ROADS-AUDIT.md`): 27/27 vitest файла, 289/289 passed (0 failed, 0 skipped, 41.13s); Q13 navigation `arrived=30 diedEnRoute=0 moved=90 maps=90`.
