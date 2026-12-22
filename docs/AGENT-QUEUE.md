@@ -1431,3 +1431,7 @@ SLICE A (4-посочни body анимации на героя: walk/cast/hit-f
 ## Бележка (2026-12-22, Antigravity) — AT2: REPORT READY
 
 AT2 (Balance audit Act 1–4) -> `REPORT READY` (`docs/AT2-BALANCE-AUDIT.md`): `gorrathul` (Act 2: 720 HP, 22–34 dmg) > `vesperion` (Act 3: 580 HP, 20–30 dmg); 44 семейства в batches A–E с монотонна прогресия (avg HP 54.9→140.4); 12/16 боса са само narrative в `content/bosses.json`; 46/46 мисии в `campaign.json` нямат gold/XP ключове.
+
+## Бележка (2026-12-22, Antigravity) — AT6: REPORT READY
+
+AT6 (Items/Affixes/Loot audit) -> `REPORT READY` (`docs/AT6-ITEMS-LOOT-AUDIT.md`): 26/26 vitest файла, 166/166 passed (11.73s); `items.json` (176) + 4 `uniques*.json` (134 общо) с 0 дублирани ID-та и 0 липсващи имена; 4 `unsourced` tome-а от `q15-item-pass`.
