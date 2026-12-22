@@ -1,0 +1,3592 @@
+{
+ "paket": 8,
+ "sheets": [
+  {
+   "sheet": "paket8-001.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-001-01.png",
+     "opaque_px": 19302
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-001-02.png",
+     "opaque_px": 37406
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-001-03.png",
+     "opaque_px": 82747
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-001-04.png",
+     "opaque_px": 129557
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-001-05.png",
+     "opaque_px": 46921
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-001-06.png",
+     "opaque_px": 68386
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-001-07.png",
+     "opaque_px": 92720
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-001-08.png",
+     "opaque_px": 112256
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-001-09.png",
+     "opaque_px": 43142
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-001-10.png",
+     "opaque_px": 52343
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-001-11.png",
+     "opaque_px": 58823
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-001-12.png",
+     "opaque_px": 89773
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-001-13.png",
+     "opaque_px": 61007
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-001-14.png",
+     "opaque_px": 75245
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-001-15.png",
+     "opaque_px": 95404
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-001-16.png",
+     "opaque_px": 84659
+    }
+   ],
+   "bytes": 720870,
+   "sha256": "26473521f1050dc811736eba233381ce90df04c3fe6c21cdc7091be801c8cedc"
+  },
+  {
+   "sheet": "paket8-002.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-002-01.png",
+     "opaque_px": 61427
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-002-02.png",
+     "opaque_px": 49093
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-002-03.png",
+     "opaque_px": 56293
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-002-04.png",
+     "opaque_px": 65401
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-002-05.png",
+     "opaque_px": 56437
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-002-06.png",
+     "opaque_px": 60230
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-002-07.png",
+     "opaque_px": 47482
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-002-08.png",
+     "opaque_px": 48627
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-002-09.png",
+     "opaque_px": 60264
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-002-10.png",
+     "opaque_px": 62989
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-002-11.png",
+     "opaque_px": 44954
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-002-12.png",
+     "opaque_px": 44580
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-002-13.png",
+     "opaque_px": 69242
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-002-14.png",
+     "opaque_px": 53495
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-002-15.png",
+     "opaque_px": 58242
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-002-16.png",
+     "opaque_px": 64755
+    }
+   ],
+   "bytes": 502228,
+   "sha256": "6e25d13f2bf3ca2d76eb468165292c4240865ab6265fcd621e210c7e6423a3dc"
+  },
+  {
+   "sheet": "paket8-005.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-005-01.png",
+     "opaque_px": 9455
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-005-02.png",
+     "opaque_px": 26216
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-005-03.png",
+     "opaque_px": 47026
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-005-04.png",
+     "opaque_px": 77449
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-005-05.png",
+     "opaque_px": 9334
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-005-06.png",
+     "opaque_px": 26833
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-005-07.png",
+     "opaque_px": 47040
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-005-08.png",
+     "opaque_px": 74461
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-005-09.png",
+     "opaque_px": 9300
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-005-10.png",
+     "opaque_px": 27134
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-005-11.png",
+     "opaque_px": 46944
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-005-12.png",
+     "opaque_px": 77985
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-005-13.png",
+     "opaque_px": 9419
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-005-14.png",
+     "opaque_px": 26630
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-005-15.png",
+     "opaque_px": 47283
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-005-16.png",
+     "opaque_px": 77997
+    }
+   ],
+   "bytes": 325080,
+   "sha256": "a20d7f7ae01415fc9dba96072dc0873f8be0e7e7dabafa3e8c605daca04c8ada"
+  },
+  {
+   "sheet": "paket8-014.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-014-01.png",
+     "opaque_px": 35109
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-014-02.png",
+     "opaque_px": 32479
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-014-03.png",
+     "opaque_px": 32652
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-014-04.png",
+     "opaque_px": 28522
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-014-05.png",
+     "opaque_px": 48097
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-014-06.png",
+     "opaque_px": 35396
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-014-07.png",
+     "opaque_px": 44743
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-014-08.png",
+     "opaque_px": 35017
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-014-09.png",
+     "opaque_px": 51503
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-014-10.png",
+     "opaque_px": 42414
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-014-11.png",
+     "opaque_px": 28201
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-014-12.png",
+     "opaque_px": 32431
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-014-13.png",
+     "opaque_px": 29432
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-014-14.png",
+     "opaque_px": 50032
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-014-15.png",
+     "opaque_px": 30519
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-014-16.png",
+     "opaque_px": 19820
+    }
+   ],
+   "bytes": 919782,
+   "sha256": "42463320593f6ad803c95edbe0987f482e31e91242512f6a2805d3060ddaa303"
+  },
+  {
+   "sheet": "paket8-041.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-041-01.png",
+     "opaque_px": 88962
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-041-02.png",
+     "opaque_px": 85528
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-041-03.png",
+     "opaque_px": 80528
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-041-04.png",
+     "opaque_px": 81116
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-041-05.png",
+     "opaque_px": 48335
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-041-06.png",
+     "opaque_px": 72326
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-041-07.png",
+     "opaque_px": 48496
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-041-08.png",
+     "opaque_px": 42122
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-041-09.png",
+     "opaque_px": 93491
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-041-10.png",
+     "opaque_px": 87752
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-041-11.png",
+     "opaque_px": 67370
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-041-12.png",
+     "opaque_px": 65265
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-041-13.png",
+     "opaque_px": 50644
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-041-14.png",
+     "opaque_px": 92070
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-041-15.png",
+     "opaque_px": 75841
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-041-16.png",
+     "opaque_px": 68280
+    }
+   ],
+   "bytes": 786316,
+   "sha256": "cd7474dd3e0a49a6491bb91de4f1493f586728d6e5671d3c7a4e93b501c5bf57"
+  },
+  {
+   "sheet": "paket8-042.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-042-01.png",
+     "opaque_px": 53473
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-042-02.png",
+     "opaque_px": 53102
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-042-03.png",
+     "opaque_px": 83155
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-042-04.png",
+     "opaque_px": 76096
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-042-05.png",
+     "opaque_px": 27714
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-042-06.png",
+     "opaque_px": 54940
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-042-07.png",
+     "opaque_px": 106043
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-042-08.png",
+     "opaque_px": 94138
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-042-09.png",
+     "opaque_px": 42631
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-042-10.png",
+     "opaque_px": 85706
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-042-11.png",
+     "opaque_px": 59821
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-042-12.png",
+     "opaque_px": 72788
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-042-13.png",
+     "opaque_px": 41589
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-042-14.png",
+     "opaque_px": 61627
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-042-15.png",
+     "opaque_px": 94905
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-042-16.png",
+     "opaque_px": 67016
+    }
+   ],
+   "bytes": 657516,
+   "sha256": "391b078fb91c267388f948787f80eb630a7729b58ffb524e0eff0d3c57f2da0f"
+  },
+  {
+   "sheet": "paket8-043.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-043-01.png",
+     "opaque_px": 79427
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-043-02.png",
+     "opaque_px": 91558
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-043-03.png",
+     "opaque_px": 69723
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-043-04.png",
+     "opaque_px": 84893
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-043-05.png",
+     "opaque_px": 91791
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-043-06.png",
+     "opaque_px": 92539
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-043-07.png",
+     "opaque_px": 80826
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-043-08.png",
+     "opaque_px": 70045
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-043-09.png",
+     "opaque_px": 98506
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-043-10.png",
+     "opaque_px": 86271
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-043-11.png",
+     "opaque_px": 69922
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-043-12.png",
+     "opaque_px": 72355
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-043-13.png",
+     "opaque_px": 87780
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-043-14.png",
+     "opaque_px": 101142
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-043-15.png",
+     "opaque_px": 73867
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-043-16.png",
+     "opaque_px": 73338
+    }
+   ],
+   "bytes": 803696,
+   "sha256": "7ace1ea9e5ee45227f1941b14c3600d1dc8713a464186e03ce1a25bfb02605c2"
+  },
+  {
+   "sheet": "paket8-044.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-044-01.png",
+     "opaque_px": 89070
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-044-02.png",
+     "opaque_px": 85146
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-044-03.png",
+     "opaque_px": 80864
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-044-04.png",
+     "opaque_px": 94854
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-044-05.png",
+     "opaque_px": 85990
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-044-06.png",
+     "opaque_px": 70204
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-044-07.png",
+     "opaque_px": 91369
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-044-08.png",
+     "opaque_px": 96394
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-044-09.png",
+     "opaque_px": 86772
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-044-10.png",
+     "opaque_px": 80120
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-044-11.png",
+     "opaque_px": 91412
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-044-12.png",
+     "opaque_px": 72263
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-044-13.png",
+     "opaque_px": 90112
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-044-14.png",
+     "opaque_px": 80172
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-044-15.png",
+     "opaque_px": 93456
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-044-16.png",
+     "opaque_px": 99680
+    }
+   ],
+   "bytes": 747688,
+   "sha256": "b09b110062a4875b118d6023b949fd7ab18d3d2e9e37b3c289e8374976596aff"
+  },
+  {
+   "sheet": "paket8-045.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-045-01.png",
+     "opaque_px": 77127
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-045-02.png",
+     "opaque_px": 50249
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-045-03.png",
+     "opaque_px": 57671
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-045-04.png",
+     "opaque_px": 65277
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-045-05.png",
+     "opaque_px": 47062
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-045-06.png",
+     "opaque_px": 76366
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-045-07.png",
+     "opaque_px": 77856
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-045-08.png",
+     "opaque_px": 68683
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-045-09.png",
+     "opaque_px": 64255
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-045-10.png",
+     "opaque_px": 47432
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-045-11.png",
+     "opaque_px": 80959
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-045-12.png",
+     "opaque_px": 76295
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-045-13.png",
+     "opaque_px": 80104
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-045-14.png",
+     "opaque_px": 79415
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-045-15.png",
+     "opaque_px": 62271
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-045-16.png",
+     "opaque_px": 61941
+    }
+   ],
+   "bytes": 716746,
+   "sha256": "206f0f504b3463fd83e6ef1ee78ad7ec773faad762ac9044294729861a6c6cd3"
+  },
+  {
+   "sheet": "paket8-046.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-046-01.png",
+     "opaque_px": 9494
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-046-02.png",
+     "opaque_px": 56124
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-046-03.png",
+     "opaque_px": 34853
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-046-04.png",
+     "opaque_px": 31769
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-046-05.png",
+     "opaque_px": 38134
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-046-06.png",
+     "opaque_px": 17256
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-046-07.png",
+     "opaque_px": 60366
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-046-08.png",
+     "opaque_px": 47082
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-046-09.png",
+     "opaque_px": 34692
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-046-10.png",
+     "opaque_px": 62397
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-046-11.png",
+     "opaque_px": 46157
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-046-12.png",
+     "opaque_px": 34945
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-046-13.png",
+     "opaque_px": 17552
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-046-14.png",
+     "opaque_px": 41432
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-046-15.png",
+     "opaque_px": 62841
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-046-16.png",
+     "opaque_px": 52530
+    }
+   ],
+   "bytes": 493248,
+   "sha256": "15e3fee576aa5057ebb3a1f09dc4da4c2ce8ef868a5a97f317938cd399087589"
+  },
+  {
+   "sheet": "paket8-047.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-047-01.png",
+     "opaque_px": 70074
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-047-02.png",
+     "opaque_px": 53894
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-047-03.png",
+     "opaque_px": 109034
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-047-04.png",
+     "opaque_px": 75114
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-047-05.png",
+     "opaque_px": 93928
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-047-06.png",
+     "opaque_px": 63253
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-047-07.png",
+     "opaque_px": 41676
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-047-08.png",
+     "opaque_px": 67639
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-047-09.png",
+     "opaque_px": 18967
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-047-10.png",
+     "opaque_px": 96442
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-047-11.png",
+     "opaque_px": 86154
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-047-12.png",
+     "opaque_px": 87700
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-047-13.png",
+     "opaque_px": 76204
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-047-14.png",
+     "opaque_px": 73446
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-047-15.png",
+     "opaque_px": 79532
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-047-16.png",
+     "opaque_px": 78350
+    }
+   ],
+   "bytes": 638572,
+   "sha256": "e45c04f63a8b0720bb7653a6b7bc43fb3c3472ec9c8f2f8b7fd60ecf0dd59469"
+  },
+  {
+   "sheet": "paket8-048.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-048-01.png",
+     "opaque_px": 52702
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-048-02.png",
+     "opaque_px": 63952
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-048-03.png",
+     "opaque_px": 62071
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-048-04.png",
+     "opaque_px": 56972
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-048-05.png",
+     "opaque_px": 57456
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-048-06.png",
+     "opaque_px": 65625
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-048-07.png",
+     "opaque_px": 64145
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-048-08.png",
+     "opaque_px": 56755
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-048-09.png",
+     "opaque_px": 65378
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-048-10.png",
+     "opaque_px": 57353
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-048-11.png",
+     "opaque_px": 53231
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-048-12.png",
+     "opaque_px": 63348
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-048-13.png",
+     "opaque_px": 64710
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-048-14.png",
+     "opaque_px": 48026
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-048-15.png",
+     "opaque_px": 49105
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-048-16.png",
+     "opaque_px": 41163
+    }
+   ],
+   "bytes": 582046,
+   "sha256": "3c0bc8639ab3040cc0b33e77e2c6df6ef2684848577b613e7182cb2abdb09e36"
+  },
+  {
+   "sheet": "paket8-049a.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-049a-01.png",
+     "opaque_px": 30602
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-049a-02.png",
+     "opaque_px": 31488
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-049a-03.png",
+     "opaque_px": 40892
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-049a-04.png",
+     "opaque_px": 39449
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-049a-05.png",
+     "opaque_px": 39799
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-049a-06.png",
+     "opaque_px": 39967
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-049a-07.png",
+     "opaque_px": 39711
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-049a-08.png",
+     "opaque_px": 39284
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-049a-09.png",
+     "opaque_px": 34337
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-049a-10.png",
+     "opaque_px": 30824
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-049a-11.png",
+     "opaque_px": 32546
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-049a-12.png",
+     "opaque_px": 30332
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-049a-13.png",
+     "opaque_px": 37584
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-049a-14.png",
+     "opaque_px": 28617
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-049a-15.png",
+     "opaque_px": 31610
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-049a-16.png",
+     "opaque_px": 31095
+    }
+   ],
+   "bytes": 348472,
+   "sha256": "74fd3f8eac72f403ddd7aef82e15da561e3cb142ca014ae0a78d5790bc77544e"
+  },
+  {
+   "sheet": "paket8-049b.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-049b-01.png",
+     "opaque_px": 30276
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-049b-02.png",
+     "opaque_px": 30596
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-049b-03.png",
+     "opaque_px": 40012
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-049b-04.png",
+     "opaque_px": 38804
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-049b-05.png",
+     "opaque_px": 37687
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-049b-06.png",
+     "opaque_px": 36978
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-049b-07.png",
+     "opaque_px": 37830
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-049b-08.png",
+     "opaque_px": 36799
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-049b-09.png",
+     "opaque_px": 27656
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-049b-10.png",
+     "opaque_px": 31191
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-049b-11.png",
+     "opaque_px": 32539
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-049b-12.png",
+     "opaque_px": 29592
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-049b-13.png",
+     "opaque_px": 26409
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-049b-14.png",
+     "opaque_px": 37722
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-049b-15.png",
+     "opaque_px": 31205
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-049b-16.png",
+     "opaque_px": 28989
+    }
+   ],
+   "bytes": 360294,
+   "sha256": "d757f65f35e6617712ca1b21bfb1af0a7ef95020e2b1115bfe200f4b1186b4a7"
+  },
+  {
+   "sheet": "paket8-050b.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-050b-01.png",
+     "opaque_px": 30933
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-050b-02.png",
+     "opaque_px": 50822
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-050b-03.png",
+     "opaque_px": 51120
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-050b-04.png",
+     "opaque_px": 50704
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-050b-05.png",
+     "opaque_px": 54577
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-050b-06.png",
+     "opaque_px": 35854
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-050b-07.png",
+     "opaque_px": 50038
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-050b-08.png",
+     "opaque_px": 52354
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-050b-09.png",
+     "opaque_px": 50583
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-050b-10.png",
+     "opaque_px": 48749
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-050b-11.png",
+     "opaque_px": 53737
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-050b-12.png",
+     "opaque_px": 50448
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-050b-13.png",
+     "opaque_px": 51900
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-050b-14.png",
+     "opaque_px": 49676
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-050b-15.png",
+     "opaque_px": 59268
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-050b-16.png",
+     "opaque_px": 44893
+    }
+   ],
+   "bytes": 535862,
+   "sha256": "b377974ea19c37bb0cb4e452cc42da3f7597e6bd2f1a299f4d6d67c6d6ebdc83"
+  },
+  {
+   "sheet": "paket8-051.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-051-01.png",
+     "opaque_px": 86793
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-051-02.png",
+     "opaque_px": 65742
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-051-03.png",
+     "opaque_px": 13530
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-051-04.png",
+     "opaque_px": 54817
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-051-05.png",
+     "opaque_px": 67696
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-051-06.png",
+     "opaque_px": 73326
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-051-07.png",
+     "opaque_px": 42776
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-051-08.png",
+     "opaque_px": 82205
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-051-09.png",
+     "opaque_px": 79301
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-051-10.png",
+     "opaque_px": 76490
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-051-11.png",
+     "opaque_px": 67376
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-051-12.png",
+     "opaque_px": 13633
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-051-13.png",
+     "opaque_px": 68783
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-051-14.png",
+     "opaque_px": 63802
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-051-15.png",
+     "opaque_px": 37069
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-051-16.png",
+     "opaque_px": 60425
+    }
+   ],
+   "bytes": 677510,
+   "sha256": "dd9eca9ee5c9a5868f7c7a9ca61a1685af3538bb8bd405081f18da2911343cfe"
+  },
+  {
+   "sheet": "paket8-052.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-052-01.png",
+     "opaque_px": 29781
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-052-02.png",
+     "opaque_px": 58689
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-052-03.png",
+     "opaque_px": 10688
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-052-04.png",
+     "opaque_px": 62738
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-052-05.png",
+     "opaque_px": 86467
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-052-06.png",
+     "opaque_px": 80656
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-052-07.png",
+     "opaque_px": 60317
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-052-08.png",
+     "opaque_px": 17106
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-052-09.png",
+     "opaque_px": 40086
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-052-10.png",
+     "opaque_px": 57015
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-052-11.png",
+     "opaque_px": 32109
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-052-12.png",
+     "opaque_px": 52060
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-052-13.png",
+     "opaque_px": 26420
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-052-14.png",
+     "opaque_px": 59790
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-052-15.png",
+     "opaque_px": 64380
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-052-16.png",
+     "opaque_px": 53292
+    }
+   ],
+   "bytes": 714944,
+   "sha256": "314cccd840ff5de89abecfdc517c158e64b6462cf03424ac8e2be8da51377ebe"
+  },
+  {
+   "sheet": "paket8-053.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-053-01.png",
+     "opaque_px": 91516
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-053-02.png",
+     "opaque_px": 83697
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-053-03.png",
+     "opaque_px": 70043
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-053-04.png",
+     "opaque_px": 74083
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-053-05.png",
+     "opaque_px": 47018
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-053-06.png",
+     "opaque_px": 57495
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-053-07.png",
+     "opaque_px": 55083
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-053-08.png",
+     "opaque_px": 50866
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-053-09.png",
+     "opaque_px": 74259
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-053-10.png",
+     "opaque_px": 68545
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-053-11.png",
+     "opaque_px": 21624
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-053-12.png",
+     "opaque_px": 32301
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-053-13.png",
+     "opaque_px": 66677
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-053-14.png",
+     "opaque_px": 82155
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-053-15.png",
+     "opaque_px": 73903
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-053-16.png",
+     "opaque_px": 34812
+    }
+   ],
+   "bytes": 524272,
+   "sha256": "665209198c5f3775a7869728043a01ef963ac7c17d93646170a9adf1c93c273b"
+  },
+  {
+   "sheet": "paket8-054.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-054-01.png",
+     "opaque_px": 101899
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-054-02.png",
+     "opaque_px": 98098
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-054-03.png",
+     "opaque_px": 100055
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-054-04.png",
+     "opaque_px": 101231
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-054-05.png",
+     "opaque_px": 85942
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-054-06.png",
+     "opaque_px": 83454
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-054-07.png",
+     "opaque_px": 40334
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-054-08.png",
+     "opaque_px": 96717
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-054-09.png",
+     "opaque_px": 112115
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-054-10.png",
+     "opaque_px": 53245
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-054-11.png",
+     "opaque_px": 94280
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-054-12.png",
+     "opaque_px": 83949
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-054-13.png",
+     "opaque_px": 87335
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-054-14.png",
+     "opaque_px": 48857
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-054-15.png",
+     "opaque_px": 53347
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-054-16.png",
+     "opaque_px": 77127
+    }
+   ],
+   "bytes": 667196,
+   "sha256": "e1320128f5a9653a03301fd4c580448364613ce4178dac8c4643bc605dd84bf7"
+  },
+  {
+   "sheet": "paket8-055.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-055-01.png",
+     "opaque_px": 84360
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-055-02.png",
+     "opaque_px": 73274
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-055-03.png",
+     "opaque_px": 80818
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-055-04.png",
+     "opaque_px": 46729
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-055-05.png",
+     "opaque_px": 70166
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-055-06.png",
+     "opaque_px": 45034
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-055-07.png",
+     "opaque_px": 95179
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-055-08.png",
+     "opaque_px": 76637
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-055-09.png",
+     "opaque_px": 76751
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-055-10.png",
+     "opaque_px": 74945
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-055-11.png",
+     "opaque_px": 60808
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-055-12.png",
+     "opaque_px": 76991
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-055-13.png",
+     "opaque_px": 51844
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-055-14.png",
+     "opaque_px": 86839
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-055-15.png",
+     "opaque_px": 57899
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-055-16.png",
+     "opaque_px": 89245
+    }
+   ],
+   "bytes": 634330,
+   "sha256": "c2b9555c60d0d710a57707c27c0b4205aff4c784d5c41eace1c60b600e183850"
+  },
+  {
+   "sheet": "paket8-057.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-057-01.png",
+     "opaque_px": 60716
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-057-02.png",
+     "opaque_px": 58148
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-057-03.png",
+     "opaque_px": 48378
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-057-04.png",
+     "opaque_px": 61109
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-057-05.png",
+     "opaque_px": 34797
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-057-06.png",
+     "opaque_px": 33637
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-057-07.png",
+     "opaque_px": 42283
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-057-08.png",
+     "opaque_px": 71983
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-057-09.png",
+     "opaque_px": 76001
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-057-10.png",
+     "opaque_px": 32953
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-057-11.png",
+     "opaque_px": 53176
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-057-12.png",
+     "opaque_px": 44657
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-057-13.png",
+     "opaque_px": 49749
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-057-14.png",
+     "opaque_px": 69840
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-057-15.png",
+     "opaque_px": 50992
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-057-16.png",
+     "opaque_px": 43953
+    }
+   ],
+   "bytes": 478852,
+   "sha256": "588ffb0963e877389cd951c034e75991f55e98d2719ccac18faad568ec427f97"
+  },
+  {
+   "sheet": "paket8-060.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket8-060-01.png",
+     "opaque_px": 66419
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket8-060-02.png",
+     "opaque_px": 45666
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket8-060-03.png",
+     "opaque_px": 93095
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket8-060-04.png",
+     "opaque_px": 36229
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket8-060-05.png",
+     "opaque_px": 79258
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket8-060-06.png",
+     "opaque_px": 77356
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket8-060-07.png",
+     "opaque_px": 51590
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket8-060-08.png",
+     "opaque_px": 68152
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket8-060-09.png",
+     "opaque_px": 83511
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket8-060-10.png",
+     "opaque_px": 69379
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket8-060-11.png",
+     "opaque_px": 43743
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket8-060-12.png",
+     "opaque_px": 78950
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket8-060-13.png",
+     "opaque_px": 77641
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket8-060-14.png",
+     "opaque_px": 80679
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket8-060-15.png",
+     "opaque_px": 59728
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket8-060-16.png",
+     "opaque_px": 59662
+    }
+   ],
+   "bytes": 759860,
+   "sha256": "df5bf03689bc4cb06d32ac68cef9e62d022544bca17ff3015137d621dd664981"
+  }
+ ],
+ "images": [
+  {
+   "file": "paket8-008.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 2217648,
+   "sha256": "3fa39f79b2002f5d2c35e12aef1e6218ee191880d18ac8b0580e187dd4458f12"
+  },
+  {
+   "file": "paket8-013.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 729812,
+   "sha256": "697a4fc7d144446b85f51ce673fb0f870293074859eab4ca04fd95db5d740c21"
+  },
+  {
+   "file": "paket8-015.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 1699320,
+   "sha256": "a7ef5d8602a4809b28cc46ded0ddc3e4f05bdcf7afd1fec83719972bdf1a0658"
+  },
+  {
+   "file": "paket8-016.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 1419972,
+   "sha256": "fffc1c9ddd35226d34e757ff9ddeafc0b63116080df62587f0f1da0eab8737cb"
+  },
+  {
+   "file": "paket8-020a.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 440340,
+   "sha256": "76b7f1b700becbef6c7383aec55bb4fd4684dcb7862b070f61013b2c2a0f2421"
+  },
+  {
+   "file": "paket8-020b.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 455120,
+   "sha256": "713e20d1b600c53eb154b1492aedafdd8cdb5ae4fb9bc600a051d1bdbd27fd89"
+  },
+  {
+   "file": "paket8-020c.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 441818,
+   "sha256": "b140135c858e59e124b3e905ed719119b33b044b3afe56f0b4e9e42b2ca5e0dd"
+  },
+  {
+   "file": "paket8-020d.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 537692,
+   "sha256": "c30bf40828fce607133da968118ddef3dc9c09473ecaec7f8dce8f89f9a8cd0b"
+  },
+  {
+   "file": "paket8-050a.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 668806,
+   "sha256": "fe3886d7bfb962bef7edb94cfb99698f9a7b301f908b410dcd1fa039be02c1f7"
+  },
+  {
+   "file": "paket8-056.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 464108,
+   "sha256": "95c246b3357c89e75bac37bf52ead9037303aba4ae01e43e14d47454316b4bfa"
+  },
+  {
+   "file": "paket8-058.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 792342,
+   "sha256": "abac4cfc44a24b24f563bf9ec26727449d6b43f57e95ce92c50838ab6de2b07e"
+  },
+  {
+   "file": "paket8-059a.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 1382444,
+   "sha256": "b9221d826e13007890b51cfdf4b6c5d107c65b89e041384cb9c1675fe82f7b68"
+  },
+  {
+   "file": "paket8-059b.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 1344088,
+   "sha256": "1c00e1841c6f303eeac04cc3105eadce8d645a8ca1b5e8169d60ab75dea97311"
+  },
+  {
+   "file": "paket8-059c.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 1306198,
+   "sha256": "f00708fe4aef63970b88adb4a1a0a6934bb5c9787dd46c9a165da35ee204f7e3"
+  },
+  {
+   "file": "paket8-059d.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 1409134,
+   "sha256": "b92285b3d3c51f5b709e562e5271e883655f1b3d7edf8f410c6e017c874a9bf9"
+  },
+  {
+   "file": "paket8-113a.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 773634,
+   "sha256": "477dbd9b25f29130db5cf828a4a76b1cf55c4634e5762bc964eac759fb6c9ba1"
+  },
+  {
+   "file": "paket8-113b.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 606196,
+   "sha256": "d5e10456b0c06edb8fb2589ef049045acf62fe5d3448ad9882632e4e450cd292"
+  },
+  {
+   "file": "paket8-113c.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 855384,
+   "sha256": "5becb16742a5a0fbd93f633023816f921bf7d6bbaffdcf791804131650c98c0e"
+  },
+  {
+   "file": "paket8-113d.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 832666,
+   "sha256": "eedd7b6623801b3f22487ecc5c4d9a2fa5bd9e2b3466f33677ce348657dad606"
+  },
+  {
+   "file": "paket8-114a.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 742434,
+   "sha256": "97d586a89f6672649e4473cd555599e51c9dffcf977a1a1bed6dd988ab3941c9"
+  },
+  {
+   "file": "paket8-114b.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 736830,
+   "sha256": "5ccef573ea7937b4be6f86b18170970664e124d395419886eba7725d1f85794b"
+  },
+  {
+   "file": "paket8-114c.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 911488,
+   "sha256": "e558fc9b7fea6856f5fddc1ac03df640a28bd511dbc9baa390b34355b7f1f7a9"
+  },
+  {
+   "file": "paket8-114d.webp",
+   "width": 2048,
+   "height": 1152,
+   "bytes": 816892,
+   "sha256": "6991c1fc21d90ca586a3f20969c51acbcd9b05a8163a3185d26bc84c98969981"
+  },
+  {
+   "file": "paket8-115.webp",
+   "width": 2048,
+   "height": 2048,
+   "bytes": 2498742,
+   "sha256": "0ad70a8677b41aecce3478de9fd5641975dcf3ccf574b66f27d3de70e39a43b7"
+  },
+  {
+   "file": "paket8-116.webp",
+   "width": 2048,
+   "height": 2048,
+   "bytes": 3293554,
+   "sha256": "4eb9ad83b3690e1a91290af1267c58948a721de711b098e1adca67deaecfa659"
+  }
+ ],
+ "audio": [
+  {
+   "file": "task-061/paket8-061-01.mp3",
+   "bytes": 10494,
+   "sha256": "d4b9304f19f659705ef34c6367ae575f6d58f0f06f871a30ddbb6eaa70c102b1"
+  },
+  {
+   "file": "task-061/paket8-061-02.mp3",
+   "bytes": 14151,
+   "sha256": "4c6248311a4a8f6795de107f816a5654afb3cef131dd700ef75fecdfd439d279"
+  },
+  {
+   "file": "task-061/paket8-061-03.mp3",
+   "bytes": 21465,
+   "sha256": "971bf56659ddbed3a02595614a52e94eb98f838999d27283b41ff5ed90f04274"
+  },
+  {
+   "file": "task-061/paket8-061-04.mp3",
+   "bytes": 15196,
+   "sha256": "eea1b997db4ca291d011fb75e8a3cde44d2cb77f5a7a5f06f537e4fd8d5df4e6"
+  },
+  {
+   "file": "task-061/paket8-061-05.mp3",
+   "bytes": 9449,
+   "sha256": "ab14e92402df8bffa9c45776853eb37fdc690dc853a102529c82179983347308"
+  },
+  {
+   "file": "task-061/paket8-061-06.mp3",
+   "bytes": 18330,
+   "sha256": "dd584c91eefdce3dd80b438b59ab28aea3b659f300f79ae37f2b01e1e652dc60"
+  },
+  {
+   "file": "task-061/paket8-061-07.mp3",
+   "bytes": 15196,
+   "sha256": "8552e8c0116a8c6f04057346bcaa9e7320e5328d6a25415907d7728389b98071"
+  },
+  {
+   "file": "task-061/paket8-061-08.mp3",
+   "bytes": 10494,
+   "sha256": "1ab1be26d9d20f1e1071c6036720daaec7ea80c1f6afb8a2754bffdffb457144"
+  },
+  {
+   "file": "task-061/paket8-061-09.mp3",
+   "bytes": 19375,
+   "sha256": "d99186efa6b068e566609b62378983e487b8f5e7342e5ab4dd434170ad88a042"
+  },
+  {
+   "file": "task-061/paket8-061-10.mp3",
+   "bytes": 23555,
+   "sha256": "483958aaa60803cee603d7271c75d717be9a563c52d0505c3341655147281643"
+  },
+  {
+   "file": "task-061/paket8-061-11.mp3",
+   "bytes": 25122,
+   "sha256": "d4e0bd6b54fb6160be055e4c0d911e5ed8b768e2bceb5a1be979e654fdf884b5"
+  },
+  {
+   "file": "task-061/paket8-061-12.mp3",
+   "bytes": 17285,
+   "sha256": "f9e395b8b34f2f14609d076706b01b91edb23eed656229fd4567cc7d6bbda06a"
+  },
+  {
+   "file": "task-062/paket8-062-01.mp3",
+   "bytes": 14151,
+   "sha256": "8bdedb1c962903eec85432b26a6e26548df4a8166e75389b77b43df45a8c7e2a"
+  },
+  {
+   "file": "task-062/paket8-062-02.mp3",
+   "bytes": 19375,
+   "sha256": "c905aadb227b858a612c929d6e39f4bee3fcf5968f3b6266009b2e36e2a66bfe"
+  },
+  {
+   "file": "task-062/paket8-062-03.mp3",
+   "bytes": 20420,
+   "sha256": "7887106adcc4b112aab52fb9bb5b152342ff097139bbc944652cfda553a5eb2f"
+  },
+  {
+   "file": "task-062/paket8-062-04.mp3",
+   "bytes": 13106,
+   "sha256": "56a564bb06a8291330b4fd4dbdb181b6e1b03cf50fb1b33399107fa15d87c023"
+  },
+  {
+   "file": "task-062/paket8-062-05.mp3",
+   "bytes": 14151,
+   "sha256": "1f0a88067ba0d2ba7b5b3171cad66fc0c7777a369c6f83cb481894d97c21684d"
+  },
+  {
+   "file": "task-062/paket8-062-06.mp3",
+   "bytes": 12583,
+   "sha256": "026fddbdbd10294f9c04524378c2198227e21e3685705ed587c76f6d819a0216"
+  },
+  {
+   "file": "task-062/paket8-062-07.mp3",
+   "bytes": 11538,
+   "sha256": "7ebc411d3df18df5ee71ac30d1811a4cc2daa0f984d5584f40085e6fc23b4e3e"
+  },
+  {
+   "file": "task-062/paket8-062-08.mp3",
+   "bytes": 18330,
+   "sha256": "ae5cdf0d8c2eb57de8902ee78889bbc709f292d0eec07b35be422b264f6a37f1"
+  },
+  {
+   "file": "task-062/paket8-062-09.mp3",
+   "bytes": 21465,
+   "sha256": "e629185a2fe4a06d7e68d4466c363ab4647b0958d8afe9d288fd5d07bb7e83ae"
+  },
+  {
+   "file": "task-062/paket8-062-10.mp3",
+   "bytes": 39228,
+   "sha256": "0c48bc168e092a787c47a9a14670cfb261d61b5d3cf294bbd2d53d20a46cfac0"
+  },
+  {
+   "file": "task-062/paket8-062-11.mp3",
+   "bytes": 35571,
+   "sha256": "7433452272df8b27dd2a454f969d73c3a02d5c6dd9300f94c6d622ec006592dd"
+  },
+  {
+   "file": "task-062/paket8-062-12.mp3",
+   "bytes": 45498,
+   "sha256": "32bebcf1861c1b258557dbb754080343a30c88c659fd0c6ef954ef5434f9d14d"
+  },
+  {
+   "file": "task-063/paket8-063-01.mp3",
+   "bytes": 53334,
+   "sha256": "cf34b2c2b937b271cb198a1ad20fa8a2e0d8fde791045aed4a5cd6cbd9661770"
+  },
+  {
+   "file": "task-063/paket8-063-02.mp3",
+   "bytes": 49155,
+   "sha256": "7362975b9e7d1d4c1cf6c7b9f3440519023b5e8cf306dd5fe4bd17c7a6f71adc"
+  },
+  {
+   "file": "task-063/paket8-063-03.mp3",
+   "bytes": 25122,
+   "sha256": "4800d7b5cf954fdb4ddcac018796e5c6712a083634167755057d319d99cf32b9"
+  },
+  {
+   "file": "task-063/paket8-063-04.mp3",
+   "bytes": 41318,
+   "sha256": "075287eb07661f62fe5bec643ada0ccee20ff4ac158880692dd2d468148d7b29"
+  },
+  {
+   "file": "task-063/paket8-063-05.mp3",
+   "bytes": 49155,
+   "sha256": "ed4eb8ce2c171ec7d4712ef4bfcdd76749d88a4c665e7527db0f38697ab257e1"
+  },
+  {
+   "file": "task-063/paket8-063-06.mp3",
+   "bytes": 57514,
+   "sha256": "cf8e4cd53600360a77b7c8609b7fe42bb3f3b0e985094a58ad7510213d78e234"
+  },
+  {
+   "file": "task-063/paket8-063-07.mp3",
+   "bytes": 45498,
+   "sha256": "c11e0d03f9fcd5d9c880842176a0a3ee840a7bc45f59248db56a2fb246b2d598"
+  },
+  {
+   "file": "task-063/paket8-063-08.mp3",
+   "bytes": 29302,
+   "sha256": "c39438d62626897d75227e7484a69d2916979ce0613d45b3ab08c68628eafecd"
+  },
+  {
+   "file": "task-063/paket8-063-09.mp3",
+   "bytes": 23555,
+   "sha256": "f0d370dbb7a434c641cb3fff98d9cd9d29204284e19165a2b07abfe02675e819"
+  },
+  {
+   "file": "task-063/paket8-063-10.mp3",
+   "bytes": 29302,
+   "sha256": "1448f8197ccff29655e23e2e540ebcc2a6bc46ab1dd30a557237c05aa7c4d8f8"
+  },
+  {
+   "file": "task-063/paket8-063-11.mp3",
+   "bytes": 35571,
+   "sha256": "b02126c74c4d1c1423d6830117e59f65204c9e654e402b37eec219a04ee3b204"
+  },
+  {
+   "file": "task-063/paket8-063-12.mp3",
+   "bytes": 53334,
+   "sha256": "c2688623f67be1c82fc641d58e8cc62affcbddc29d014407e29fbfbd1db37c14"
+  },
+  {
+   "file": "task-064/paket8-064-01.mp3",
+   "bytes": 8403,
+   "sha256": "433d1c0a64c15ca1e5f81593a6f3fc40568b15e13165020bf45e13132e374338"
+  },
+  {
+   "file": "task-064/paket8-064-02.mp3",
+   "bytes": 15508,
+   "sha256": "205749a331e2e7b2db4efd58b8a704f94e91222e0255f09b7730f6e764ffff51"
+  },
+  {
+   "file": "task-064/paket8-064-03.mp3",
+   "bytes": 15090,
+   "sha256": "f207e31337d742516e1964e0b0b2fb00e04963a743f2b5502f42a1797b77fd0d"
+  },
+  {
+   "file": "task-064/paket8-064-04.mp3",
+   "bytes": 23449,
+   "sha256": "49526ec514403f37d8383de6154d6c2410f97a23e21f74b4348fd29b08845edc"
+  },
+  {
+   "file": "task-064/paket8-064-05.mp3",
+   "bytes": 15508,
+   "sha256": "fd10c6a3aa55c20815c55f3421837d8d8ca333675995177ff4e2ee2f60727e6c"
+  },
+  {
+   "file": "task-064/paket8-064-06.mp3",
+   "bytes": 13836,
+   "sha256": "4266d650203f1eb8d6861eaa777fe1e26c756d711aada79554bc7f20fbc5ea37"
+  },
+  {
+   "file": "task-064/paket8-064-07.mp3",
+   "bytes": 17598,
+   "sha256": "98fce1338d42c9ace5084ed1e71236018e0c1b8589622f03aa48b846ffe691a3"
+  },
+  {
+   "file": "task-064/paket8-064-08.mp3",
+   "bytes": 13836,
+   "sha256": "e9b01b3c2a57f777f67a2337f1b46b7446f882d9c9f913ee37af8d60c677fdad"
+  },
+  {
+   "file": "task-064/paket8-064-09.mp3",
+   "bytes": 18434,
+   "sha256": "901c82e5510ac89f36c9605d8d35a5acf203f4e6536469d497253ee08c68a158"
+  },
+  {
+   "file": "task-064/paket8-064-10.mp3",
+   "bytes": 10075,
+   "sha256": "b5f3307bc0929a68208d5ce7e3b4317e2c0f0e63ab7bdc9780da355f508925ed"
+  },
+  {
+   "file": "task-064/paket8-064-11.mp3",
+   "bytes": 26793,
+   "sha256": "addf6be10d1bcd1a0a1983beeb0552508485d8e24d1beca04b61800fd1618b89"
+  },
+  {
+   "file": "task-064/paket8-064-12.mp3",
+   "bytes": 11328,
+   "sha256": "dfe86b9153fffa4c4ab17ca8bf4f0fff7be5a29dac9d54eb2c0260b8a1fa0260"
+  },
+  {
+   "file": "task-064/paket8-064-13.mp3",
+   "bytes": 11328,
+   "sha256": "59a0fa1e72933e7f0ca250f4592e54489d5408f5531ad87eabd93829abb7b26b"
+  },
+  {
+   "file": "task-064/paket8-064-14.mp3",
+   "bytes": 20106,
+   "sha256": "8ff805e78e3d4e68753ea2b74e259aea3da61208efaf214e889ccc525a8f0630"
+  },
+  {
+   "file": "task-064/paket8-064-15.mp3",
+   "bytes": 25121,
+   "sha256": "bf5b741cfd7a0a56f750b334ec140eddb573fba2fc52a2f5539c6414c818a2ff"
+  },
+  {
+   "file": "task-064/paket8-064-16.mp3",
+   "bytes": 25121,
+   "sha256": "8961320dfc513ea3c990e459584a82f6c8e249a82194a2608a67eaa2e786b082"
+  },
+  {
+   "file": "task-065/paket8-065-01.mp3",
+   "bytes": 12582,
+   "sha256": "90a5fd608996b793b56de630d8af5253113a6a69fd0b77cebfbcfe66a17d18e9"
+  },
+  {
+   "file": "task-065/paket8-065-02.mp3",
+   "bytes": 25121,
+   "sha256": "664017b068b126a047763bbf1b5e20bba32be03264750a836cdc1063123c5fa4"
+  },
+  {
+   "file": "task-065/paket8-065-03.mp3",
+   "bytes": 18852,
+   "sha256": "8e9cefad06c11fd7e5267b2d04a132077b869d3547ead84be4573d37427c3067"
+  },
+  {
+   "file": "task-065/paket8-065-04.mp3",
+   "bytes": 13836,
+   "sha256": "fe3d205b38b38732b2959b216373f9d02d1ae22502730493549b8a5386fa05d5"
+  },
+  {
+   "file": "task-065/paket8-065-05.mp3",
+   "bytes": 21777,
+   "sha256": "da61756a7f091032e09ca2fb1806d275900755715b737d849a0f876dbfbf60bb"
+  },
+  {
+   "file": "task-065/paket8-065-06.mp3",
+   "bytes": 13000,
+   "sha256": "2c1ecd3c8d9a85fd84600ed6497865f4fabd5b2e5edec895c3ff8b3477c32406"
+  },
+  {
+   "file": "task-065/paket8-065-07.mp3",
+   "bytes": 26793,
+   "sha256": "4173179daae6f29ab3b3addad45da6d860048ef2538a510590438c3288d7988d"
+  },
+  {
+   "file": "task-065/paket8-065-08.mp3",
+   "bytes": 26793,
+   "sha256": "e3654224e4fbd18ee7b71b2114845296a2836c3df3b1e73c8a85d1e25c67987c"
+  },
+  {
+   "file": "task-065/paket8-065-09.mp3",
+   "bytes": 12164,
+   "sha256": "bf02477f4ca3a3e1cc81cae0a384244c9e088d36d3a41ef3360e8787d7cf9409"
+  },
+  {
+   "file": "task-065/paket8-065-10.mp3",
+   "bytes": 15090,
+   "sha256": "a0df7e89e179d6616796e42740f4b80dfbe9abab8162db8161a6b0998224ebed"
+  },
+  {
+   "file": "task-065/paket8-065-11.mp3",
+   "bytes": 16762,
+   "sha256": "b69f102037fbca94e79444f327ad4c8f37e1cb43c56428da0fc7e3290f226201"
+  },
+  {
+   "file": "task-065/paket8-065-12.mp3",
+   "bytes": 6731,
+   "sha256": "5cae13fb442275ebea0086061bf782958e5a948a03e4c96bae6bd40b50c774e9"
+  },
+  {
+   "file": "task-065/paket8-065-13.mp3",
+   "bytes": 10493,
+   "sha256": "07d11d8cff00e9f003efc2defdc9657ecf95bc4658f231570fe01fcaee208f6a"
+  },
+  {
+   "file": "task-065/paket8-065-14.mp3",
+   "bytes": 20106,
+   "sha256": "b444674dbd14567f6c721bd50f5fc0ac05b2ef04337737152bd210b26317790d"
+  },
+  {
+   "file": "task-065/paket8-065-15.mp3",
+   "bytes": 19688,
+   "sha256": "a6f1d40b6b67c2d37e633b1ff51f99ec0c8cfb488f73de6be99a3534df4eedc7"
+  },
+  {
+   "file": "task-065/paket8-065-16.mp3",
+   "bytes": 18852,
+   "sha256": "a02b0315fb8122e362a459626df272545cfc39e467b6b21986a13d536dcca6ce"
+  },
+  {
+   "file": "task-066/paket8-066-01.mp3",
+   "bytes": 6731,
+   "sha256": "673236f1764f606375f4f35ec4c315ff22975203a6aaa4fb79e3ddc8c79f5477"
+  },
+  {
+   "file": "task-066/paket8-066-02.mp3",
+   "bytes": 10911,
+   "sha256": "5e9b1802b8c5b437104f5c3799af00a688fc77c4f714d2e2c13b82e3671a902a"
+  },
+  {
+   "file": "task-066/paket8-066-03.mp3",
+   "bytes": 13000,
+   "sha256": "dc3cba060d1300675e5a569052f55a3faf19513b5ec95a7212830bc7e064dd05"
+  },
+  {
+   "file": "task-066/paket8-066-04.mp3",
+   "bytes": 18852,
+   "sha256": "d1b97bc53cd4acf8afc79205a5299f721ed0639332aa4a4ea0e6490e02c21e08"
+  },
+  {
+   "file": "task-066/paket8-066-05.mp3",
+   "bytes": 15508,
+   "sha256": "3448e6643a021bfcffe5a97b32e1dfddf91e5198f03f0be1026af138d9dc3169"
+  },
+  {
+   "file": "task-066/paket8-066-06.mp3",
+   "bytes": 26793,
+   "sha256": "6e22ee37532e21caffe87e5fe8d5bc30d7990e23d7307694800b73e2e03d12da"
+  },
+  {
+   "file": "task-066/paket8-066-07.mp3",
+   "bytes": 5477,
+   "sha256": "cd83cf48b44e4b4558ab82cfd781d86c81cb306017d53196bff6fe8509fa46b1"
+  },
+  {
+   "file": "task-066/paket8-066-08.mp3",
+   "bytes": 7149,
+   "sha256": "8bb016293b5c7acd98712410247423cb01a16e07051dc1a989e2c1466cffbeb7"
+  },
+  {
+   "file": "task-066/paket8-066-09.mp3",
+   "bytes": 15508,
+   "sha256": "63df439e6ebca670638df9ecc059d27d8ef86dcc666ed7799a8494792f232306"
+  },
+  {
+   "file": "task-066/paket8-066-10.mp3",
+   "bytes": 17180,
+   "sha256": "4f38be8aebbdc8ae06a761cdb3db1cf4ffce6db9c617fa12654dcdc35d6c8c50"
+  },
+  {
+   "file": "task-066/paket8-066-11.mp3",
+   "bytes": 16762,
+   "sha256": "c0fa3883301ca4b23f381fe1f9d8811d3f84dbf854f7233702a603571b75b8b5"
+  },
+  {
+   "file": "task-066/paket8-066-12.mp3",
+   "bytes": 29719,
+   "sha256": "b178b672b0bec06ad68efc53602656e3fd78fe2497e30fe6001ba036da1535ec"
+  },
+  {
+   "file": "task-066/paket8-066-13.mp3",
+   "bytes": 17180,
+   "sha256": "341c57d6723b5b94b77f4719920c05edcdb444549130455da1f6eed8853033cc"
+  },
+  {
+   "file": "task-066/paket8-066-14.mp3",
+   "bytes": 18852,
+   "sha256": "d2b88fc3f600b58282e5408617a633566786561fea3fdd52d1fa5884b3d05bae"
+  },
+  {
+   "file": "task-066/paket8-066-15.mp3",
+   "bytes": 6731,
+   "sha256": "7e9d84e2a684450672b0fe6f6251696c3ed4c0267860af09b9e80a1960a6353d"
+  },
+  {
+   "file": "task-066/paket8-066-16.mp3",
+   "bytes": 23449,
+   "sha256": "bddf9be5d5569b06a79708aebd05e942070c67b30967d91b0e7f1c0ef37a8f60"
+  },
+  {
+   "file": "task-067/paket8-067-01.mp3",
+   "bytes": 45498,
+   "sha256": "2c933c165adf0671ddf88dcf4bf1621d02530f35cf2e337eb84d3f53cde12067"
+  },
+  {
+   "file": "task-067/paket8-067-02.mp3",
+   "bytes": 51245,
+   "sha256": "c0ec8c4e140790cbaf1e980d94894c2787fc624630213210bdf4d10ad6f137e6"
+  },
+  {
+   "file": "task-067/paket8-067-03.mp3",
+   "bytes": 29302,
+   "sha256": "a21338aade6dd1ed9531a676119cfc71aef4011b5cce6987751a914eea13273f"
+  },
+  {
+   "file": "task-067/paket8-067-04.mp3",
+   "bytes": 37138,
+   "sha256": "011057ce6ad3d0eaa92d3f1fae61f972c8a519bd16999954befd50acfce67ba2"
+  },
+  {
+   "file": "task-067/paket8-067-05.mp3",
+   "bytes": 5792,
+   "sha256": "6e07412cf74f924f3a5b79dfac4d15564545334659415618ff767a27e532b519"
+  },
+  {
+   "file": "task-067/paket8-067-06.mp3",
+   "bytes": 9971,
+   "sha256": "a8ea9bfc119480c5faa27d99b07a64eb33c04341ceffeb5b069bcba2b445b23d"
+  },
+  {
+   "file": "task-067/paket8-067-07.mp3",
+   "bytes": 9971,
+   "sha256": "030b9d8855ad1e4e0bfbbb9c095e75ecd919b5fddf791f33a5c0e3557568ae51"
+  },
+  {
+   "file": "task-067/paket8-067-08.mp3",
+   "bytes": 16241,
+   "sha256": "cb8b7ecadcfe7661e4d72527f8c5c2847e15cfbb075600820ac1f11547412e81"
+  },
+  {
+   "file": "task-067/paket8-067-09.mp3",
+   "bytes": 23555,
+   "sha256": "274eeba86b5a5ac2e8e4b7f697ec796c5cd1506136669f01f017332bae877903"
+  },
+  {
+   "file": "task-067/paket8-067-10.mp3",
+   "bytes": 19375,
+   "sha256": "e6024172bbe4d0b31a4abab563c6b0cb6205724fb875346f1d556d46212495cf"
+  },
+  {
+   "file": "task-067/paket8-067-11.mp3",
+   "bytes": 33481,
+   "sha256": "7da7c63262478e16e5ef20c5a7a895cd7186f71e64773d91a555f52a4da1d496"
+  },
+  {
+   "file": "task-067/paket8-067-12.mp3",
+   "bytes": 31392,
+   "sha256": "983ab780e1f30f39c0072cac92a353e9fc441f5a431b6702d2b88cb109d740e8"
+  },
+  {
+   "file": "task-068/paket8-068-01.mp3",
+   "bytes": 5269,
+   "sha256": "95bd2f2b17340f6eaf5889eb90f4c976341957e8ca393f55a5006cbada97f693"
+  },
+  {
+   "file": "task-068/paket8-068-02.mp3",
+   "bytes": 6314,
+   "sha256": "6d958e93da771fab442da6eb52f74d98096ae1808b924f7485e8f0d9359b2d79"
+  },
+  {
+   "file": "task-068/paket8-068-03.mp3",
+   "bytes": 5269,
+   "sha256": "e4dc6ad90dce48dbddc6b4f6eea0e640a90748e79f3aad411bafb69f80883e7c"
+  },
+  {
+   "file": "task-068/paket8-068-04.mp3",
+   "bytes": 6314,
+   "sha256": "92afe333921c9ee9043697f4d928cda69b88bac0e402c97b9507258b9e1d3719"
+  },
+  {
+   "file": "task-068/paket8-068-05.mp3",
+   "bytes": 10494,
+   "sha256": "b2bab2b6e0c22fa890986e85fa398f9e497a32725f0bb1bc61b93667117108e7"
+  },
+  {
+   "file": "task-068/paket8-068-06.mp3",
+   "bytes": 9449,
+   "sha256": "40693f0aa8c2683a7260cf241a7e7c9deb9d7c7e806334b1324fee77317e5788"
+  },
+  {
+   "file": "task-068/paket8-068-07.mp3",
+   "bytes": 9449,
+   "sha256": "6310320b6ea4b8f727dd112afbd9e65f1dfa718d0b63be07aaf293e664a36c13"
+  },
+  {
+   "file": "task-068/paket8-068-08.mp3",
+   "bytes": 15196,
+   "sha256": "6633d3b093f3c7116733b95a46b484448db7114d1ce4fc9dccd66d8a561f7f45"
+  },
+  {
+   "file": "task-068/paket8-068-09.mp3",
+   "bytes": 12583,
+   "sha256": "f48627cfa7b5aa10e53e2a8cd97ecbdf1ff6a083fd88ab6401e41c60e3f895e5"
+  },
+  {
+   "file": "task-068/paket8-068-10.mp3",
+   "bytes": 11538,
+   "sha256": "efc0e08df920830ba2d9ed5cd2b63aede2125d584e4e98f314ea7c11c2000781"
+  },
+  {
+   "file": "task-068/paket8-068-11.mp3",
+   "bytes": 9971,
+   "sha256": "e9da919176295d2b16db0a0efb2564375bb51144a873135394d25d8668ef6ccb"
+  },
+  {
+   "file": "task-068/paket8-068-12.mp3",
+   "bytes": 17285,
+   "sha256": "1ee194adf72ac879c2819a3adb3cedfe6e8573631e571ea635d9f79b963a021b"
+  },
+  {
+   "file": "task-112/paket8-112-01.mp3",
+   "bytes": 321036,
+   "sha256": "ef4504ccc4a214bad5de4ba678223b2bbc97cbb34ec2ad61aa00c274d8635e79"
+  },
+  {
+   "file": "task-112/paket8-112-02.mp3",
+   "bytes": 321036,
+   "sha256": "9c7fd8be7f32e62a053d91e7801d0baaee30473b8e73e1676100ba2654828838"
+  },
+  {
+   "file": "task-112/paket8-112-03.mp3",
+   "bytes": 321036,
+   "sha256": "5f4bd751897ea57d6dc3f59f7372d67e3f23de2b238d1124e548150a3e7f0abc"
+  },
+  {
+   "file": "task-112/paket8-112-04.mp3",
+   "bytes": 321036,
+   "sha256": "27ab1a19f497a393106d38db55019a348b119bee7d657edfd89e02057fefd252"
+  },
+  {
+   "file": "task-112/paket8-112-05.mp3",
+   "bytes": 321036,
+   "sha256": "8d021f356c52ac3f1630cc906450203bd9c5857c175c8feb33a44aead8fd1363"
+  },
+  {
+   "file": "task-112/paket8-112-06.mp3",
+   "bytes": 321036,
+   "sha256": "7ac694c66e61034d56c7be8281654b759ca2a67d9593329ae2321f605610edc4"
+  },
+  {
+   "file": "task-112/paket8-112-07.mp3",
+   "bytes": 321036,
+   "sha256": "aa3b93776f1c69b960631d58416b5c856c7ef10e07000316f0754e55a3274bf6"
+  },
+  {
+   "file": "task-112/paket8-112-08.mp3",
+   "bytes": 321036,
+   "sha256": "ad871ece10a76f6b3027d2964916ee545d94e916f14404207f042ebb17597e36"
+  },
+  {
+   "file": "task-112/paket8-112-09.mp3",
+   "bytes": 321036,
+   "sha256": "6c700170b5d5676701a95282c007000fa5c48e50ef7814ad311c003918820459"
+  },
+  {
+   "file": "task-112/paket8-112-10.mp3",
+   "bytes": 321036,
+   "sha256": "67872627ec2d4a83ca41b2bd61b3eb435bc6d8bd4b9afbbcaddda21f867c3d61"
+  },
+  {
+   "file": "task-112/paket8-112-11.mp3",
+   "bytes": 321036,
+   "sha256": "48da01d5bdd37d0c6eccaa04023c23f53df90ebd72b7e143c904816fdd7f69ef"
+  },
+  {
+   "file": "task-112/paket8-112-12.mp3",
+   "bytes": 321036,
+   "sha256": "0337d8ee916bb3bbaf92779fb44c63992432968e763c2bf5f9b9eca6181c798e"
+  }
+ ],
+ "reports": [
+  "paket8-001.md",
+  "paket8-002.md",
+  "paket8-003.md",
+  "paket8-004.md",
+  "paket8-005.md",
+  "paket8-006.md",
+  "paket8-007.md",
+  "paket8-008.md",
+  "paket8-009.md",
+  "paket8-010.md",
+  "paket8-011.md",
+  "paket8-012.md",
+  "paket8-013.md",
+  "paket8-014.md",
+  "paket8-015.md",
+  "paket8-016.md",
+  "paket8-017.md",
+  "paket8-018.md",
+  "paket8-019.md",
+  "paket8-020.md",
+  "paket8-021.md",
+  "paket8-022.md",
+  "paket8-023.md",
+  "paket8-024.md",
+  "paket8-025.md",
+  "paket8-026.md",
+  "paket8-027.md",
+  "paket8-028.md",
+  "paket8-029.md",
+  "paket8-030.md",
+  "paket8-031.md",
+  "paket8-032.md",
+  "paket8-033.md",
+  "paket8-034.md",
+  "paket8-035.md",
+  "paket8-036.md",
+  "paket8-037.md",
+  "paket8-038.md",
+  "paket8-039.md",
+  "paket8-040.md",
+  "paket8-041.md",
+  "paket8-042.md",
+  "paket8-043.md",
+  "paket8-044.md",
+  "paket8-045.md",
+  "paket8-046.md",
+  "paket8-047.md",
+  "paket8-048.md",
+  "paket8-049.md",
+  "paket8-050.md",
+  "paket8-051.md",
+  "paket8-052.md",
+  "paket8-053.md",
+  "paket8-054.md",
+  "paket8-055.md",
+  "paket8-056.md",
+  "paket8-057.md",
+  "paket8-058.md",
+  "paket8-059.md",
+  "paket8-060.md",
+  "paket8-061.md",
+  "paket8-062.md",
+  "paket8-063.md",
+  "paket8-064.md",
+  "paket8-065.md",
+  "paket8-066.md",
+  "paket8-067.md",
+  "paket8-068.md",
+  "paket8-069.md",
+  "paket8-070.md",
+  "paket8-071.md",
+  "paket8-072.md",
+  "paket8-073.md",
+  "paket8-074.md",
+  "paket8-075.md",
+  "paket8-076.md",
+  "paket8-077.md",
+  "paket8-078.md",
+  "paket8-079.md",
+  "paket8-080.md",
+  "paket8-081.md",
+  "paket8-082.md",
+  "paket8-083.md",
+  "paket8-084.md",
+  "paket8-085.md",
+  "paket8-086.md",
+  "paket8-087.md",
+  "paket8-088.md",
+  "paket8-089.md",
+  "paket8-090.md",
+  "paket8-091.md",
+  "paket8-092.md",
+  "paket8-093.md",
+  "paket8-094.md",
+  "paket8-095.md",
+  "paket8-096.md",
+  "paket8-097.md",
+  "paket8-098.md",
+  "paket8-099.md",
+  "paket8-100.md",
+  "paket8-101.md",
+  "paket8-102.md",
+  "paket8-103.md",
+  "paket8-104.md",
+  "paket8-105.md",
+  "paket8-106.md",
+  "paket8-107.md",
+  "paket8-108.md",
+  "paket8-109.md",
+  "paket8-110.md",
+  "paket8-111.md",
+  "paket8-112.md",
+  "paket8-113.md",
+  "paket8-114.md",
+  "paket8-115.md",
+  "paket8-116.md",
+  "paket8-117.md",
+  "paket8-118.md",
+  "paket8-119.md",
+  "paket8-120.md"
+ ],
+ "partial_tasks": [],
+ "note": "120/120 tasks, 0 partial. Sheets original webp base64; decode.py keys magenta, cuts 4x4 cells row-major uniform pivot. New systems designed, not implemented."
+}
