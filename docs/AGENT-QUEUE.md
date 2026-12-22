@@ -1463,3 +1463,7 @@ AT6 (Items/Affixes/Loot audit) -> `REPORT READY` (`docs/AT6-ITEMS-LOOT-AUDIT.md`
 ## Бележка (2026-12-22, Antigravity) — AT7: REPORT READY
 
 AT7 (Audio/Voice/Asset manifest audit) -> `REPORT READY` (`docs/AT7-AUDIO-MANIFEST-AUDIT.md`): `assets.json` 10 177/10 177 (0 дубликати, 0 липсващи); 8 `public/audio/**/manifest.json` (592 записа, 0 дубликати, 473 налични като `.b64`, 119 липсващи в 4 манифеста); 2 399 `.b64` файла (1 016 audio / 121.78 MiB + 1 383 art / 557.88 MiB = 679.66 MiB).
+
+## Бележка (2026-12-22, Antigravity) — AT12: REPORT READY
+
+AT12 (Factions data, reputation & tests) -> `REPORT READY` (`docs/AT12-FACTIONS-AUDIT.md`): 2/2 vitest файла, 7/7 passed (0 failed, 0 skipped, 896ms) — `h3-save-reputation` (2/2) и `playtest-report` (5/5); няма отделни `*faction*.test.ts`.
