@@ -111,6 +111,69 @@ export function activeWorldExits(
 }
 
 /**
+ * The next tile a Navigate order should walk to on a stitched act world. Inside one zone
+ * (or on maps without zones) that is the target itself. When the target lies in another
+ * zone it is the first authored door on the shortest zone-door route from the hero's zone
+ * to the target's zone: walking into that door triggers the zone transition, and the
+ * caller asks again from the arrival tile. Returns null when no door route exists.
+ */
+export interface ZoneNavLeg {
+  x: number;
+  y: number;
+  /** True when (x, y) is a zone door rather than the final target. */
+  door: boolean;
+  /** Zone the door leads into when `door` is true. */
+  via?: string;
+}
+
+const tileInZoneRect = (
+  zone: { x: number; y: number; w: number; h: number },
+  x: number,
+  y: number,
+): boolean => x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h;
+
+export function nextZoneNavLeg(
+  doc: MapDoc,
+  heroX: number,
+  heroY: number,
+  tx: number,
+  ty: number,
+): ZoneNavLeg | null {
+  const zones = doc.zones ?? [];
+  if (zones.length < 2) return { x: tx, y: ty, door: false };
+  const hx = Math.floor(heroX);
+  const hy = Math.floor(heroY);
+  const gx = Math.floor(tx);
+  const gy = Math.floor(ty);
+  const from = zones.find((z) => tileInZoneRect(z, hx, hy));
+  const to = zones.find((z) => tileInZoneRect(z, gx, gy));
+  if (!from || !to || from.id === to.id) return { x: tx, y: ty, door: false };
+  const byId = new Map(zones.map((z) => [z.id, z]));
+  const prev = new Map<string, { from: string; x: number; y: number }>();
+  const seen = new Set<string>([from.id]);
+  const queue = [from.id];
+  for (let head = 0; head < queue.length; head++) {
+    const id = queue[head];
+    if (id === to.id) break;
+    const zone = byId.get(id);
+    for (const door of zone?.doors ?? []) {
+      if (!byId.has(door.to) || seen.has(door.to)) continue;
+      seen.add(door.to);
+      prev.set(door.to, { from: id, x: door.x, y: door.y });
+      queue.push(door.to);
+    }
+  }
+  if (!prev.has(to.id)) return null;
+  let cur = to.id;
+  let hop = prev.get(cur)!;
+  while (hop.from !== from.id) {
+    cur = hop.from;
+    hop = prev.get(cur)!;
+  }
+  return { x: hop.x, y: hop.y, door: true, via: cur };
+}
+
+/**
  * Roads of a stitched act world: every authored zone door becomes an exit at its own
  * tile, targeting the neighbouring zone's campaign node. Arrival is the reciprocal door
  * (the hero stands where the road meets the next zone); `main.ts` keeps exits asleep

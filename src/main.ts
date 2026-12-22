@@ -94,7 +94,7 @@ import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { MERC_CAP, capMercs, partyMercIds } from "./party";
 import { characterCarry, getCharacter, saveCharacter } from "./characters";
 import { CLASS_KEYS, DIFFICULTY_KEYS, freshRecordAt, type CampaignRecord } from "./flow";
-import { activeWorldExits } from "./connected-world";
+import { activeWorldExits, nextZoneNavLeg } from "./connected-world";
 import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneClearBounty, zoneGarrison, type ZoneFoe } from "./world-zones";
 import { type ZoneObjective, type ZoneObjectiveState } from "./zone-objectives";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
@@ -696,6 +696,8 @@ let ping: { x: number; y: number; t: number } | null = null;
 /** Quest goal set by the journal's Navigate button or auto-guidance; stays marked until the hero arrives. */
 let questGoal: { x: number; y: number } | null = null;
 let manualQuestGoal = false;
+/** Target of the journal's Navigate order; persists across zone doors so the march continues. */
+let navGoal: { x: number; y: number; label: string } | null = null;
 let hover: View["hover"] = null;
 const mods = { alt: false, ctrl: false };
 
@@ -1005,6 +1007,7 @@ function execute(kind: ArmKind, sx: number, sy: number): boolean {
   const enemy = pickUnit(sim.count, posEnemy, sx, sy, PICK);
   switch (kind) {
     case "move":
+      navGoal = null;
       queue({ type: "move", ids, x, y, loose: looseMode });
       playMercVoiceBark(ids, "order");
       break;
@@ -1276,6 +1279,11 @@ const campaignLifecycle = createCampaignLifecycle({
       ty < townZone.y + townZone.h
     ) {
       revealTownZone();
+    }
+    if (navGoal) {
+      // A zone transition (or warp) finished mid-navigate: drop the old-leg motion and march the next leg.
+      for (let u = 0; u < sim.count; u++) if (sim.team[u] === 0) sim.stop(u);
+      issueNavigateLeg(false);
     }
   },
   toast: (msg) => toast(msg),
@@ -2856,27 +2864,47 @@ if (loadedMission && contentKey)
     if (h[0]) setTimeout(() => toast(h[0]), 6000);
     if (h[1]) setTimeout(() => toast(h[1]), 45000);
   });
+
+/**
+ * Walk the next leg of the active Navigate order. On a stitched act world the goal often
+ * lies in another zone: the first leg walks to the authored zone door, the transition
+ * warps the hero, and `armZoneExit` calls this again from the arrival tile.
+ */
+function issueNavigateLeg(announce: boolean): void {
+  if (!navGoal || !sim.hero || !alive(0)) return;
+  const doc = loadedMission?.doc;
+  const leg = doc
+    ? nextZoneNavLeg(doc, sim.x[0] / FP, sim.y[0] / FP, navGoal.x, navGoal.y)
+    : null;
+  const x = leg ? leg.x : navGoal.x;
+  const y = leg ? leg.y : navGoal.y;
+  const sel = selectedIds();
+  const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
+  if (ids.length > 0) {
+    queue({ type: "move", ids, x, y, loose: true });
+  }
+  cameraFollow = true; // stay with the hero; the minimap and ping show the goal
+  ping = { x, y, t: performance.now() };
+  manualQuestGoal = true;
+  questGoal = { x: navGoal.x, y: navGoal.y };
+  minimap.setQuestGoal(navGoal.x, navGoal.y);
+  globalQuestNavigator.setTarget(navGoal.x, navGoal.y, navGoal.label);
+  if (announce) {
+    try {
+      blip();
+    } catch {}
+    toast(`🧭 Marching to: ${navGoal.label}`);
+  }
+}
+
 const missionUi = loadedMission
   ? new MissionUi(
       loadedMission.doc,
       {
         pause: (on) => (userPause = on || outcome !== null),
         navigateTo: (tx: number, ty: number, label: string) => {
-          const sel = selectedIds();
-          const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
-          if (ids.length > 0) {
-            queue({ type: "move", ids, x: tx, y: ty, loose: true });
-          }
-          cameraFollow = true; // stay with the hero; the minimap and ping show the goal
-          ping = { x: tx, y: ty, t: performance.now() };
-          manualQuestGoal = true;
-          questGoal = { x: tx, y: ty };
-          minimap.setQuestGoal(tx, ty);
-          globalQuestNavigator.setTarget(tx, ty, label);
-          try {
-            blip();
-          } catch {}
-          toast(`🧭 Marching to: ${label}`);
+          navGoal = { x: tx, y: ty, label };
+          issueNavigateLeg(true);
         },
         takenQuests: () =>
           steppedQuests.takenQuests(npcName).map((q) => {
@@ -6881,6 +6909,7 @@ function frame(): void {
   ) {
     if (manualQuestGoal) toast("🧭 You have arrived");
     manualQuestGoal = false;
+    navGoal = null;
     questGoal = null;
     minimap.setQuestGoal(null, null);
     globalQuestNavigator.clearTarget();
@@ -6911,13 +6940,8 @@ function frame(): void {
         btn.onclick = () => {
           const t = globalQuestNavigator.getTarget();
           if (!t) return;
-          const sel = selectedIds();
-          const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
-          if (ids.length > 0)
-            queue({ type: "move", ids, x: t.x, y: t.y, loose: true });
-          cameraFollow = true;
-          ping = { x: t.x, y: t.y, t: performance.now() };
-          toast(`🧭 Marching to: ${t.label}`);
+          navGoal = { x: t.x, y: t.y, label: t.label };
+          issueNavigateLeg(true);
         };
         document.body.append(btn);
         compassEl = btn;
