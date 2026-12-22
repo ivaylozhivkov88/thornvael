@@ -3,6 +3,7 @@ import { PropKind, TILE, type GameMap } from '../map';
 import type { AdventureObjectDef, WaypointDef } from '../mapdoc';
 import type { ExtraAtlases, PackedAtlas } from '../sprites/extra-atlases';
 import { bossSpriteDef, UnitSprite, type UnitAtlas } from '../sprites/units';
+import { EnemyAnimSprite } from '../sprites/enemy-anim';
 import { bossTelegraphArt, explicitTelegraphPlacement } from '../sprites/boss-telegraphs';
 import { TownFolkPool } from './town-folk';
 import {
@@ -179,7 +180,7 @@ export interface AtlasOverlayRenderParams {
   sim: Sim;
   map: GameMap;
   atlases: ExtraAtlases | null;
-  sprites: readonly (Sprite | UnitSprite)[];
+  sprites: readonly (Sprite | UnitSprite | EnemyAnimSprite)[];
   quality: number;
   reducedMotion: boolean;
   biomeName: string;
@@ -627,7 +628,7 @@ export class AtlasOverlayPass {
         if (!s || !s.visible || cb.hp[i] <= 0) continue;
         const mask = cb.stMask[i];
         if (!mask) continue;
-        const y = s.y - (s instanceof UnitSprite ? 52 : 36) * s.scale.y - 12;
+        const y = s.y - (s instanceof EnemyAnimSprite ? s.headOffsetY : (s instanceof UnitSprite ? 52 : 36) * s.scale.y) - 12;
         let drawn = 0;
         for (const [bit, key] of STATUS_FRAME_KEYS) {
           if (!(mask & (1 << bit))) continue;

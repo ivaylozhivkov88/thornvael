@@ -1,0 +1,1413 @@
+{
+ "version": 1,
+ "paket": 6,
+ "generatedBy": "tools/make-enemy-anim-manifest.mjs",
+ "baseCellPx": 118,
+ "pivot": [
+  200,
+  400
+ ],
+ "cellSize": 400,
+ "source": "Ivan/Muse paket 5 (standing) + paket 6 (walk/attack/hit/death/special-cast) 22.12.2026",
+ "decodedSheets": [
+  "enemies-act1-attack-impact",
+  "enemies-act1-attack-windup",
+  "enemies-act1-death",
+  "enemies-act1-hit",
+  "enemies-act1-special-cast",
+  "enemies-act1-walk-frame1",
+  "enemies-act1-walk-frame2",
+  "enemies-act1-walk-frame3",
+  "enemies-act1-walk-frame4",
+  "enemies-act2-attack-impact",
+  "enemies-act2-attack-windup",
+  "enemies-act2-death",
+  "enemies-act2-hit",
+  "enemies-act2-special-cast",
+  "enemies-act2-walk-frame1",
+  "enemies-act2-walk-frame2",
+  "enemies-act2-walk-frame3",
+  "enemies-act2-walk-frame4",
+  "enemies-act3-attack-impact",
+  "enemies-act3-attack-windup",
+  "enemies-act3-death",
+  "enemies-act3-hit",
+  "enemies-act3-special-cast",
+  "enemies-act3-walk-frame1",
+  "enemies-act3-walk-frame2",
+  "enemies-act3-walk-frame3",
+  "enemies-act3-walk-frame4",
+  "enemies-act4-attack-impact",
+  "enemies-act4-attack-windup",
+  "enemies-act4-death",
+  "enemies-act4-hit",
+  "enemies-act4-special-cast",
+  "enemies-act4-walk-frame1",
+  "enemies-act4-walk-frame2",
+  "enemies-act4-walk-frame3",
+  "enemies-act4-walk-frame4"
+ ],
+ "families": {
+  "briar-hound": {
+   "family": "briar-hound",
+   "act": 1,
+   "cell": 1,
+   "scale": 0.95,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-01.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-01.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-01.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-01.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-01.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-01.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-01.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-01.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-01.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-01.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "thorn-boar": {
+   "family": "thorn-boar",
+   "act": 1,
+   "cell": 2,
+   "scale": 1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-02.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-02.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-02.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-02.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-02.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-02.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-02.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-02.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-02.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-02.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "cinderling": {
+   "family": "cinderling",
+   "act": 1,
+   "cell": 7,
+   "scale": 0.8,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-07.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-07.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-07.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-07.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-07.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-07.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-07.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-07.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-07.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-07.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "gloom-stag": {
+   "family": "gloom-stag",
+   "act": 1,
+   "cell": 10,
+   "scale": 1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-10.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-10.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-10.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-10.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-10.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-10.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-10.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-10.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-10.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-10.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "fallen-shaman": {
+   "family": "fallen-shaman",
+   "act": 1,
+   "cell": 11,
+   "scale": 0.98,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-11.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-11.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-11.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-11.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-11.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-11.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-11.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-11.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-11.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-11.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "quill-fiend": {
+   "family": "quill-fiend",
+   "act": 1,
+   "cell": 12,
+   "scale": 0.9,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-12.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-12.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-12.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-12.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-12.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-12.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-12.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-12.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-12.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-12.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "rootbound": {
+   "family": "rootbound",
+   "act": 1,
+   "cell": 13,
+   "scale": 1.1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-13.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act1-walk-frame1/enemies-act1-walk-frame1-13.png",
+     "art/paket6/sheets/enemies-act1-walk-frame2/enemies-act1-walk-frame2-13.png",
+     "art/paket6/sheets/enemies-act1-walk-frame3/enemies-act1-walk-frame3-13.png",
+     "art/paket6/sheets/enemies-act1-walk-frame4/enemies-act1-walk-frame4-13.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act1-attack-windup/enemies-act1-attack-windup-13.png",
+     "art/paket6/sheets/enemies-act1-attack-impact/enemies-act1-attack-impact-13.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act1-special-cast/enemies-act1-special-cast-13.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act1-hit/enemies-act1-hit-13.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act1-death/enemies-act1-death-13.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "dune-lurker": {
+   "family": "dune-lurker",
+   "act": 2,
+   "cell": 1,
+   "scale": 0.9,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/dune-lurker.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-01.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-01.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-01.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-01.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-01.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-01.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-01.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-01.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-01.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "sand-raider": {
+   "family": "sand-raider",
+   "act": 2,
+   "cell": 2,
+   "scale": 0.98,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/sand-raider.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-02.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-02.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-02.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-02.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-02.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-02.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-02.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-02.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-02.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "dune-scarab": {
+   "family": "dune-scarab",
+   "act": 2,
+   "cell": 3,
+   "scale": 0.85,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/dune-scarab.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-03.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-03.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-03.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-03.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-03.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-03.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-03.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-03.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-03.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "claw-viper": {
+   "family": "claw-viper",
+   "act": 2,
+   "cell": 4,
+   "scale": 0.95,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/claw-viper.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-04.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-04.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-04.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-04.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-04.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-04.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-04.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-04.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-04.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "dune-beast": {
+   "family": "dune-beast",
+   "act": 2,
+   "cell": 5,
+   "scale": 0.9,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/dune-beast.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-05.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-05.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-05.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-05.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-05.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-05.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-05.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-05.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-05.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "maggot-swarm": {
+   "family": "maggot-swarm",
+   "act": 2,
+   "cell": 6,
+   "scale": 0.72,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/maggot-swarm.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-06.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-06.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-06.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-06.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-06.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-06.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-06.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-06.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-06.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "basalt-brute": {
+   "family": "basalt-brute",
+   "act": 2,
+   "cell": 7,
+   "scale": 1.22,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/basalt-brute.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-07.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-07.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-07.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-07.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-07.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-07.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-07.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-07.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-07.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "pale-burrower": {
+   "family": "pale-burrower",
+   "act": 2,
+   "cell": 8,
+   "scale": 0.82,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/pale-burrower.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-08.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-08.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-08.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-08.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-08.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-08.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-08.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-08.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-08.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "salt-crab": {
+   "family": "salt-crab",
+   "act": 2,
+   "cell": 9,
+   "scale": 0.85,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/salt-crab.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-09.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-09.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-09.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-09.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-09.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-09.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-09.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-09.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-09.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "fetish-blowdart": {
+   "family": "fetish-blowdart",
+   "act": 2,
+   "cell": 10,
+   "scale": 0.9,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/fetish-blowdart.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-10.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-10.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-10.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-10.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-10.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-10.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-10.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-10.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-10.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "witch-doctor": {
+   "family": "witch-doctor",
+   "act": 2,
+   "cell": 11,
+   "scale": 0.98,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/witch-doctor.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-11.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-11.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-11.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-11.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-11.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-11.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-11.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-11.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-11.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "spore-matron": {
+   "family": "spore-matron",
+   "act": 2,
+   "cell": 12,
+   "scale": 1.02,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/spore-matron.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-12.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-12.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-12.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-12.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-12.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-12.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-12.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-12.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-12.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "mire-wisp": {
+   "family": "mire-wisp",
+   "act": 2,
+   "cell": 13,
+   "scale": 0.86,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/mire-wisp.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-13.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-13.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-13.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-13.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-13.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-13.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-13.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-13.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-13.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "flintback": {
+   "family": "flintback",
+   "act": 2,
+   "cell": 14,
+   "scale": 0.85,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/flintback.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-14.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-14.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-14.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-14.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-14.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-14.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-14.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-14.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-14.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "lantern-eel": {
+   "family": "lantern-eel",
+   "act": 2,
+   "cell": 15,
+   "scale": 0.88,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/lantern-eel.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-15.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-15.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-15.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-15.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-15.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-15.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-15.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-15.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-15.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "silt-colossus": {
+   "family": "silt-colossus",
+   "act": 2,
+   "cell": 16,
+   "scale": 1.22,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act2/silt-colossus.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act2-walk-frame1/enemies-act2-walk-frame1-16.png",
+     "art/paket6/sheets/enemies-act2-walk-frame2/enemies-act2-walk-frame2-16.png",
+     "art/paket6/sheets/enemies-act2-walk-frame3/enemies-act2-walk-frame3-16.png",
+     "art/paket6/sheets/enemies-act2-walk-frame4/enemies-act2-walk-frame4-16.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act2-attack-windup/enemies-act2-attack-windup-16.png",
+     "art/paket6/sheets/enemies-act2-attack-impact/enemies-act2-attack-impact-16.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act2-special-cast/enemies-act2-special-cast-16.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act2-hit/enemies-act2-hit-16.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act2-death/enemies-act2-death-16.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "hollow-knight": {
+   "family": "hollow-knight",
+   "act": 3,
+   "cell": 1,
+   "scale": 1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/hollow-knight.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-01.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-01.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-01.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-01.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-01.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-01.png"
+    ],
+    "cast": [],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-01.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-01.png"
+    ]
+   },
+   "missing": {
+    "cast": true
+   }
+  },
+  "hollow-king": {
+   "family": "hollow-king",
+   "act": 3,
+   "cell": 2,
+   "scale": 1.1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/hollow-king.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-02.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-02.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-02.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-02.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-02.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-02.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-02.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-02.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-02.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "greater-mummy": {
+   "family": "greater-mummy",
+   "act": 3,
+   "cell": 3,
+   "scale": 1,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/greater-mummy.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-03.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-03.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-03.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-03.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-03.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-03.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-03.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-03.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-03.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "ruin-mite": {
+   "family": "ruin-mite",
+   "act": 3,
+   "cell": 4,
+   "scale": 0.78,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/ruin-mite.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-04.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-04.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-04.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-04.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-04.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-04.png"
+    ],
+    "cast": [],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-04.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-04.png"
+    ]
+   },
+   "missing": {
+    "cast": true
+   }
+  },
+  "night-orchard": {
+   "family": "night-orchard",
+   "act": 3,
+   "cell": 5,
+   "scale": 1.08,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/night-orchard.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-05.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-05.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-05.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-05.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-05.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-05.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-05.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-05.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-05.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "rift-moth": {
+   "family": "rift-moth",
+   "act": 3,
+   "cell": 6,
+   "scale": 0.9,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/rift-moth.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-06.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-06.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-06.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-06.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-06.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-06.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-06.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-06.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-06.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "ash-weaver": {
+   "family": "ash-weaver",
+   "act": 3,
+   "cell": 8,
+   "scale": 0.98,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act3/ash-weaver.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act3-walk-frame1/enemies-act3-walk-frame1-08.png",
+     "art/paket6/sheets/enemies-act3-walk-frame2/enemies-act3-walk-frame2-08.png",
+     "art/paket6/sheets/enemies-act3-walk-frame3/enemies-act3-walk-frame3-08.png",
+     "art/paket6/sheets/enemies-act3-walk-frame4/enemies-act3-walk-frame4-08.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act3-attack-windup/enemies-act3-attack-windup-08.png",
+     "art/paket6/sheets/enemies-act3-attack-impact/enemies-act3-attack-impact-08.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-08.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act3-hit/enemies-act3-hit-08.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act3-death/enemies-act3-death-08.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "redglass-drake": {
+   "family": "redglass-drake",
+   "act": 4,
+   "cell": 3,
+   "scale": 1.12,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act4/redglass-drake.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act4-walk-frame1/enemies-act4-walk-frame1-03.png",
+     "art/paket6/sheets/enemies-act4-walk-frame2/enemies-act4-walk-frame2-03.png",
+     "art/paket6/sheets/enemies-act4-walk-frame3/enemies-act4-walk-frame3-03.png",
+     "art/paket6/sheets/enemies-act4-walk-frame4/enemies-act4-walk-frame4-03.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act4-attack-windup/enemies-act4-attack-windup-03.png",
+     "art/paket6/sheets/enemies-act4-attack-impact/enemies-act4-attack-impact-03.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-03.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act4-hit/enemies-act4-hit-03.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act4-death/enemies-act4-death-03.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  },
+  "doom-knight": {
+   "family": "doom-knight",
+   "act": 4,
+   "cell": 5,
+   "scale": 1.08,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/paket6/sheets/enemies-act4-walk-frame1/enemies-act4-walk-frame1-05.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act4-walk-frame1/enemies-act4-walk-frame1-05.png",
+     "art/paket6/sheets/enemies-act4-walk-frame2/enemies-act4-walk-frame2-05.png",
+     "art/paket6/sheets/enemies-act4-walk-frame3/enemies-act4-walk-frame3-05.png",
+     "art/paket6/sheets/enemies-act4-walk-frame4/enemies-act4-walk-frame4-05.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act4-attack-windup/enemies-act4-attack-windup-05.png",
+     "art/paket6/sheets/enemies-act4-attack-impact/enemies-act4-attack-impact-05.png"
+    ],
+    "cast": [],
+    "hurt": [
+     "art/paket6/sheets/enemies-act4-hit/enemies-act4-hit-05.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act4-death/enemies-act4-death-05.png"
+    ]
+   },
+   "missing": {
+    "cast": true
+   }
+  },
+  "cinderhorn": {
+   "family": "cinderhorn",
+   "act": 4,
+   "cell": 6,
+   "scale": 1.22,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act4/cinderhorn.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act4-walk-frame1/enemies-act4-walk-frame1-06.png",
+     "art/paket6/sheets/enemies-act4-walk-frame2/enemies-act4-walk-frame2-06.png",
+     "art/paket6/sheets/enemies-act4-walk-frame3/enemies-act4-walk-frame3-06.png",
+     "art/paket6/sheets/enemies-act4-walk-frame4/enemies-act4-walk-frame4-06.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act4-attack-windup/enemies-act4-attack-windup-06.png",
+     "art/paket6/sheets/enemies-act4-attack-impact/enemies-act4-attack-impact-06.png"
+    ],
+    "cast": [],
+    "hurt": [
+     "art/paket6/sheets/enemies-act4-hit/enemies-act4-hit-06.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act4-death/enemies-act4-death-06.png"
+    ]
+   },
+   "missing": {
+    "cast": true
+   }
+  },
+  "anvilmaw-smith": {
+   "family": "anvilmaw-smith",
+   "act": 4,
+   "cell": 7,
+   "scale": 1.28,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act4/anvilmaw-smith.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act4-walk-frame1/enemies-act4-walk-frame1-07.png",
+     "art/paket6/sheets/enemies-act4-walk-frame2/enemies-act4-walk-frame2-07.png",
+     "art/paket6/sheets/enemies-act4-walk-frame3/enemies-act4-walk-frame3-07.png",
+     "art/paket6/sheets/enemies-act4-walk-frame4/enemies-act4-walk-frame4-07.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act4-attack-windup/enemies-act4-attack-windup-07.png",
+     "art/paket6/sheets/enemies-act4-attack-impact/enemies-act4-attack-impact-07.png"
+    ],
+    "cast": [],
+    "hurt": [
+     "art/paket6/sheets/enemies-act4-hit/enemies-act4-hit-07.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act4-death/enemies-act4-death-07.png"
+    ]
+   },
+   "missing": {
+    "cast": true
+   }
+  },
+  "cinder-shaman": {
+   "family": "cinder-shaman",
+   "act": 4,
+   "cell": 9,
+   "scale": 0.98,
+   "cellSize": 400,
+   "pivot": [
+    200,
+    400
+   ],
+   "frames": {
+    "stand": "art/enemies-act4/cinder-warder.png",
+    "walk": [
+     "art/paket6/sheets/enemies-act4-walk-frame1/enemies-act4-walk-frame1-09.png",
+     "art/paket6/sheets/enemies-act4-walk-frame2/enemies-act4-walk-frame2-09.png",
+     "art/paket6/sheets/enemies-act4-walk-frame3/enemies-act4-walk-frame3-09.png",
+     "art/paket6/sheets/enemies-act4-walk-frame4/enemies-act4-walk-frame4-09.png"
+    ],
+    "attack": [
+     "art/paket6/sheets/enemies-act4-attack-windup/enemies-act4-attack-windup-09.png",
+     "art/paket6/sheets/enemies-act4-attack-impact/enemies-act4-attack-impact-09.png"
+    ],
+    "cast": [
+     "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-09.png"
+    ],
+    "hurt": [
+     "art/paket6/sheets/enemies-act4-hit/enemies-act4-hit-09.png"
+    ],
+    "die": [
+     "art/paket6/sheets/enemies-act4-death/enemies-act4-death-09.png"
+    ]
+   },
+   "missing": {
+    "cast": false
+   }
+  }
+ },
+ "missingCells": [
+  {
+   "sheet": "enemies-act3-special-cast",
+   "cell": 1,
+   "file": "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-01.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act3-special-cast",
+   "cell": 4,
+   "file": "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-04.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act3-special-cast",
+   "cell": 7,
+   "file": "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-07.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act3-special-cast",
+   "cell": 10,
+   "file": "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-10.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act3-special-cast",
+   "cell": 11,
+   "file": "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-11.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act3-special-cast",
+   "cell": 16,
+   "file": "art/paket6/sheets/enemies-act3-special-cast/enemies-act3-special-cast-16.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 1,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-01.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 5,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-05.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 6,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-06.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 7,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-07.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 10,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-10.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 11,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-11.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 13,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-13.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  },
+  {
+   "sheet": "enemies-act4-special-cast",
+   "cell": 15,
+   "file": "art/paket6/sheets/enemies-act4-special-cast/enemies-act4-special-cast-15.png",
+   "opaque_px": 0,
+   "reason": "empty cell (opaque_px < 500) — not wired as an invisible sprite"
+  }
+ ],
+ "unmappedFamilies": [
+  "glasswing",
+  "storm-kite",
+  "ironbark",
+  "wendigo-bruiser",
+  "crowned-maw",
+  "frost-bell",
+  "stormtree",
+  "bog-leech",
+  "cultist-warden"
+ ]
+}

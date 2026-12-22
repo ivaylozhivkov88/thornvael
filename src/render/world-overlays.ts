@@ -8,6 +8,7 @@ import { FP, type Sim } from '../sim/sim';
 import { SPELLS, St, Tk } from '../sim/spelldata';
 import { itemRarity } from '../sim/town';
 import { bossSpriteDef, UnitSprite } from '../sprites/units';
+import { EnemyAnimSprite } from '../sprites/enemy-anim';
 import { type VfxSystem } from '../vfx';
 
 export const ELEM_COLOR = [0xffffff, 0xff9a3a, 0x6ac8ff, 0xd8f0ff, 0xb59a6a, 0xd48aff];
@@ -330,7 +331,7 @@ export function renderCorpseMarks(
   r: Graphics,
   sim: Sim,
   mw: number,
-  sprites: readonly (Sprite | UnitSprite)[],
+  sprites: readonly (Sprite | UnitSprite | EnemyAnimSprite)[],
   minTx = 0,
   maxTx = mw - 1,
   minTy = 0,
@@ -345,7 +346,7 @@ export function renderCorpseMarks(
   for (let i = 0; i < sim.count; i++) {
     if (cb.hp[i] > 0 || cb.corp[i] <= 0) continue;
     const body = sprites[i];
-    if (body instanceof UnitSprite && body.atlas.hasClip('die')) continue;
+    if (body instanceof EnemyAnimSprite || (body instanceof UnitSprite && body.atlas.hasClip('die'))) continue;
     const ctx = Math.floor(sim.x[i] / FP);
     const cty = Math.floor(sim.y[i] / FP);
     if (ctx < cx0 || ctx > cx1 || cty < cy0 || cty > cy1) continue;
@@ -420,7 +421,7 @@ export function renderUnitIndicators(
   r: Graphics,
   sh: Graphics,
   sim: Sim,
-  sprites: readonly (Sprite | UnitSprite)[],
+  sprites: readonly (Sprite | UnitSprite | EnemyAnimSprite)[],
   v: WorldViewOverlay,
   quality: number,
   frame8: number,
@@ -443,7 +444,7 @@ export function renderUnitIndicators(
     if (!(sel || (hurt && quality > 0))) continue;
     const f = cb.hp[i] / cb.hpMax[i];
     const w = 20 * (s.scale.x > 1.2 ? 1.4 : 1);
-    const y = s.y - (s instanceof UnitSprite ? 52 : 36) * s.scale.y;
+    const y = s.y - (s instanceof EnemyAnimSprite ? s.headOffsetY : (s instanceof UnitSprite ? 52 : 36) * s.scale.y);
     sh.rect(s.x - w / 2 - 1, y - 1, w + 2, 5).fill(0x000000);
     sh.rect(s.x - w / 2, y, w * f, 3).fill(sim.team[i] === 0 ? (f > 0.35 ? 0x5fd35f : 0xe0b030) : 0xe05a4a);
   }
@@ -453,7 +454,7 @@ export function renderUnitIndicators(
     const s = sprites[i];
     if (!s || !s.visible || cb.hp[i] <= 0) continue;
     const m = cb.stMask[i];
-    const y = s.y - (s instanceof UnitSprite ? 52 : 36) * s.scale.y;
+    const y = s.y - (s instanceof EnemyAnimSprite ? s.headOffsetY : (s instanceof UnitSprite ? 52 : 36) * s.scale.y);
     if (m) {
       let n = 0;
       for (let st = 0; st < 8; st++) {
@@ -520,7 +521,7 @@ export function renderUnitIndicators(
       }
     }
 
-    const headY = s.y - (s instanceof UnitSprite ? 52 : 36) * s.scale.y;
+    const headY = s.y - (s instanceof EnemyAnimSprite ? s.headOffsetY : (s instanceof UnitSprite ? 52 : 36) * s.scale.y);
 
     if (famVis && famVis.ornament !== 'none') {
       const orn = famVis.ornament;
@@ -677,7 +678,7 @@ export function renderUnitIndicators(
 export function renderSelectionAndHover(
   r: Graphics,
   sim: Sim,
-  sprites: readonly (Sprite | UnitSprite)[],
+  sprites: readonly (Sprite | UnitSprite | EnemyAnimSprite)[],
   fxEngine: FxEngine,
   v: WorldViewOverlay,
 ): void {
@@ -685,7 +686,7 @@ export function renderSelectionAndHover(
   for (const id of v.selected) {
     const s = sprites[id];
     if (!s || !s.visible || cb.hp[id] <= 0) continue;
-    const radX = (s instanceof UnitSprite ? 13 : 11) * s.scale.x;
+    const radX = s instanceof EnemyAnimSprite ? s.bodyRadiusX : (s instanceof UnitSprite ? 13 : 11) * s.scale.x;
     const radY = radX * 0.48;
     r.ellipse(s.x, s.y, radX * 1.15, radY * 1.15).stroke({ color: 0x22c55e, width: 1.0, alpha: 0.35 });
     r.ellipse(s.x, s.y, radX, radY).stroke({ color: 0x86efac, width: 1.4, alpha: 0.85 });
@@ -716,7 +717,7 @@ export function renderSelectionAndHover(
   if (v.hover) {
     const s = sprites[v.hover.id];
     if (s && s.visible && cb.hp[v.hover.id] > 0) {
-      const radX = (s instanceof UnitSprite ? 13.5 : 12) * s.scale.x;
+      const radX = s instanceof EnemyAnimSprite ? s.bodyRadiusX * 1.04 : (s instanceof UnitSprite ? 13.5 : 12) * s.scale.x;
       const radY = radX * 0.48;
       const col = hoverOutline ? hoverOutline.color : v.hover.ok ? 0xef4444 : 0x94a3b8;
       const thick = hoverOutline ? hoverOutline.thickness : 1.2;
@@ -824,7 +825,7 @@ export function renderProjectilesAndBursts(
 export function renderScreenOverlays(
   o: Graphics,
   sim: Sim,
-  sprites: readonly (Sprite | UnitSprite)[],
+  sprites: readonly (Sprite | UnitSprite | EnemyAnimSprite)[],
   v: WorldViewOverlay,
   fxEngine: FxEngine,
   pingState: PingState,

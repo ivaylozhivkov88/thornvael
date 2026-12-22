@@ -312,56 +312,64 @@
      "row": 2,
      "col": 0,
      "file": "achievement-icons3-09.png",
-     "opaque_px": 178
+     "opaque_px": 178,
+     "missing": true
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
      "file": "achievement-icons3-10.png",
-     "opaque_px": 172
+     "opaque_px": 172,
+     "missing": true
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
      "file": "achievement-icons3-11.png",
-     "opaque_px": 185
+     "opaque_px": 185,
+     "missing": true
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
      "file": "achievement-icons3-12.png",
-     "opaque_px": 174
+     "opaque_px": 174,
+     "missing": true
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
      "file": "achievement-icons3-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "achievement-icons3-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "achievement-icons3-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "achievement-icons3-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 485170,
@@ -950,28 +958,32 @@
      "row": 3,
      "col": 0,
      "file": "bosses-attack-impact-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "bosses-attack-impact-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "bosses-attack-impact-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "bosses-attack-impact-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 707002,
@@ -1194,28 +1206,32 @@
      "row": 3,
      "col": 0,
      "file": "bosses-death-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "bosses-death-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "bosses-death-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "bosses-death-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 432586,
@@ -1316,28 +1332,32 @@
      "row": 3,
      "col": 0,
      "file": "bosses-idle-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "bosses-idle-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "bosses-idle-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "bosses-idle-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 469514,
@@ -1438,28 +1458,32 @@
      "row": 3,
      "col": 0,
      "file": "bosses-phase2-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "bosses-phase2-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "bosses-phase2-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "bosses-phase2-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 768080,
@@ -1682,28 +1706,32 @@
      "row": 3,
      "col": 0,
      "file": "bosses-walk-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "bosses-walk-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "bosses-walk-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "bosses-walk-16.png",
-     "opaque_px": 6
+     "opaque_px": 6,
+     "missing": true
     }
    ],
    "bytes": 565166,
@@ -4289,14 +4317,16 @@
      "row": 0,
      "col": 1,
      "file": "enemies-act2-projectiles-02.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
      "file": "enemies-act2-projectiles-03.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 4,
@@ -4310,21 +4340,24 @@
      "row": 1,
      "col": 0,
      "file": "enemies-act2-projectiles-05.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
      "file": "enemies-act2-projectiles-06.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
      "file": "enemies-act2-projectiles-07.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 8,
@@ -4338,7 +4371,8 @@
      "row": 2,
      "col": 0,
      "file": "enemies-act2-projectiles-09.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 10,
@@ -4373,7 +4407,8 @@
      "row": 3,
      "col": 1,
      "file": "enemies-act2-projectiles-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
@@ -4387,7 +4422,8 @@
      "row": 3,
      "col": 3,
      "file": "enemies-act2-projectiles-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 292328,
@@ -5502,7 +5538,8 @@
      "row": 0,
      "col": 0,
      "file": "enemies-act3-special-cast-01.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 2,
@@ -5523,7 +5560,8 @@
      "row": 0,
      "col": 3,
      "file": "enemies-act3-special-cast-04.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 5,
@@ -5544,7 +5582,8 @@
      "row": 1,
      "col": 2,
      "file": "enemies-act3-special-cast-07.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 8,
@@ -5565,14 +5604,16 @@
      "row": 2,
      "col": 1,
      "file": "enemies-act3-special-cast-10.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
      "file": "enemies-act3-special-cast-11.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 12,
@@ -5607,7 +5648,8 @@
      "row": 3,
      "col": 3,
      "file": "enemies-act3-special-cast-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 672672,
@@ -5624,7 +5666,8 @@
      "row": 0,
      "col": 0,
      "file": "enemies-act3-special-projectiles-01.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 2,
@@ -5645,7 +5688,8 @@
      "row": 0,
      "col": 3,
      "file": "enemies-act3-special-projectiles-04.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 5,
@@ -5666,7 +5710,8 @@
      "row": 1,
      "col": 2,
      "file": "enemies-act3-special-projectiles-07.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 8,
@@ -5687,14 +5732,16 @@
      "row": 2,
      "col": 1,
      "file": "enemies-act3-special-projectiles-10.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
      "file": "enemies-act3-special-projectiles-11.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 12,
@@ -5729,7 +5776,8 @@
      "row": 3,
      "col": 3,
      "file": "enemies-act3-special-projectiles-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 510464,
@@ -6722,7 +6770,8 @@
      "row": 0,
      "col": 0,
      "file": "enemies-act4-special-cast-01.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 2,
@@ -6750,21 +6799,24 @@
      "row": 1,
      "col": 0,
      "file": "enemies-act4-special-cast-05.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
      "file": "enemies-act4-special-cast-06.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
      "file": "enemies-act4-special-cast-07.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 8,
@@ -6785,14 +6837,16 @@
      "row": 2,
      "col": 1,
      "file": "enemies-act4-special-cast-10.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
      "file": "enemies-act4-special-cast-11.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 12,
@@ -6806,7 +6860,8 @@
      "row": 3,
      "col": 0,
      "file": "enemies-act4-special-cast-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
@@ -6820,7 +6875,8 @@
      "row": 3,
      "col": 2,
      "file": "enemies-act4-special-cast-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
@@ -6844,7 +6900,8 @@
      "row": 0,
      "col": 0,
      "file": "enemies-act4-special-projectiles-01.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 2,
@@ -6872,21 +6929,24 @@
      "row": 1,
      "col": 0,
      "file": "enemies-act4-special-projectiles-05.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
      "file": "enemies-act4-special-projectiles-06.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
      "file": "enemies-act4-special-projectiles-07.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 8,
@@ -6907,14 +6967,16 @@
      "row": 2,
      "col": 1,
      "file": "enemies-act4-special-projectiles-10.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
      "file": "enemies-act4-special-projectiles-11.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 12,
@@ -6928,7 +6990,8 @@
      "row": 3,
      "col": 0,
      "file": "enemies-act4-special-projectiles-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
@@ -6942,7 +7005,8 @@
      "row": 3,
      "col": 2,
      "file": "enemies-act4-special-projectiles-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
@@ -9048,28 +9112,32 @@
      "row": 3,
      "col": 0,
      "file": "hero-portraits1-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "hero-portraits1-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "hero-portraits1-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "hero-portraits1-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 539684,
@@ -9170,28 +9238,32 @@
      "row": 3,
      "col": 0,
      "file": "hero-portraits2-13.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
      "file": "hero-portraits2-14.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
      "file": "hero-portraits2-15.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
      "file": "hero-portraits2-16.png",
-     "opaque_px": 0
+     "opaque_px": 0,
+     "missing": true
     }
    ],
    "bytes": 535452,
@@ -13478,7 +13550,8 @@
      "row": 2,
      "col": 0,
      "file": "weather-particles-09.png",
-     "opaque_px": 314
+     "opaque_px": 314,
+     "missing": true
     },
     {
      "index": 10,
