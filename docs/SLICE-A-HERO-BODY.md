@@ -32,7 +32,7 @@
 | 4 | Без празни бели квадрати | **Причина:** постоянно включен D2-style пълноекранен automap overlay `#minimap` рисуваше крем house/wall символи върху света на всеки 125 ms. Сега `minimap.draw` се вика само когато `.large` е отворен (M / `[+/-]` бутон); CSS `#minimap:not(.large){display:none;background:none}` | `src/main.ts`, `src/gothic-hud.css` |
 | 5 | Реални townsfolk NPC вместо сиви placeholder-и | Нов `src/render/town-art-pack.ts` зарежда `townsfolk-npcs` (16 рисувани NPC) + `market-props` + `ground-tiles`; NPC-тата в града се рисуват първо от `townsfolk-npcs` (избор по role/име/текст чрез `pickTownsfolk`), старият `townnpcs` атлас и `folk` остават само fallback | `src/render/town-art-pack.ts`, `src/render/atlas-overlays.ts` |
 | 6 | По-богат терен и props в Thornwick Market | Павиран площад (4 варианта cobblestone, елипса ~21×15 плочки, fade на ръба, само проучени/проходими плочки, без вода/скала) + 17 market props (сергии, кладенец, кузня, наковалня, бъчви, каси с ябълки, чували, каруца със сено, дъска, фенер, фонтан, пейка, ограда, табела, казан, оръжейна стойка) около anchor-а на пазара (центроид на NPC-тата, fallback към сградите). Props са в ground слоя (под героя/NPC-тата), за да не закриват героя | `src/render/town-art-pack.ts`, `src/render/atlas-overlays.ts` |
-| 7 | По-леко UI задръстване без махане на функции | `src/styles/look-addendum.css` (само ≥901px×501px, телефонът пази 44px touch цели): top bar 30px височина, по-малки бутони (11.5px), stats/hint с по-малък фонт и opacity, tracker max-width 420px; всички бутони и клавиши остават | `src/styles/look-addendum.css`, `src/main.ts` (import) |
+| 7 | По-леко UI задръстване без махане на функции | `src/styles/look-addendum.css` (само ≥901px×501px **и** `(pointer: fine) and (hover: hover)` — телефонът и тъч устройствата пазят 44px touch цели, напр. Android таблет 1180×820): top bar 30px височина, по-малки бутони (11.5px), stats/hint с по-малък фонт и opacity, tracker max-width 420px; всички бутони и клавиши остават | `src/styles/look-addendum.css`, `src/main.ts` (import) |
 
 ## 2. Екранни снимки (всички в `docs/screenshots/`, регистрирани в `assets.json`)
 
@@ -55,13 +55,15 @@
 
 - `node node_modules/typescript/bin/tsc --noEmit` → **0**; `tsc --noEmit -p tsconfig.sw.json` → **0**.
 - `npx --yes @biomejs/biome@2.6.8 lint` по променените файлове → **0 errors** (само pre-existing warnings в `main.ts` и др.); новият `tests/slice-a-hero-body.test.ts`, `town-art-pack.ts`, `shield-rule.ts` → чисти.
-- `node tools/check-repo.mjs` → `Repo check passed (12320 files)`.
+- `node tools/check-repo.mjs` → `Repo check passed (12321 files)`.
 - `node tools/validate-all.mjs` → `validate-all: OK (103 quests, 339 dialogues, all maps/wiki/act2/act3/act4 valid)`.
 - `node tools/check-atlases.mjs` → `Atlas contract, PNG pixels and provenance passed.`
 - Нови guard тестове `tests/slice-a-hero-body.test.ts` (14): всичките 10 сета на диск (4×4 trimmed PNG), нормализация/валидация на body manifest, 64 weapon overlay-а, layer stack в 5-те анимации, robe/armor/boots/helmet/shield + skip shield за bow/crossbow, `heroBodyAnimFor`, `heroBodyFrame` (walk loop + haste, cast/block/death, death frame 4 held), shield rule (`heroHasShield`, `unitCanUseShield`, cast order без щит отказан / с щит приет, autoCast, block клип от fx 11 за 8 тика), `pickTownsfolk`/`MARKET_PROP_LAYOUT`/`plazaTileFor`/`townMarketAnchor`/`cellPlacement` срещу реалните манифести.
 - Targeted: `slice-a-hero-body`, `sprites16-hero16`, `combat-animation`, `nameplate`, `spr4-outline`, `unit-animation`, `hero-gear-visuals`, `thornwick-town`, `town-npcs` → **9 файла / 69 теста passed**; допълнително `holdings-ui`, `q152-mobile-hud`, `d2-ui-layout`, `atmosphere-ux`, `boss-encounters`, `q28-art-wiring`, `questlog`, `camera-controls`, `q10-minimap-goals`, `unit-shadows` → **10 файла / 64 теста passed**; `offline.test.ts` → **7 passed**.
 - Живи probe-и (Playwright, 0 грешки): walk 4 посоки (e2/s3/w2/n2), hit-flinch (`n3`), death (`n1`→`n4`, задържан на `n4` след 0.9 s и 1.6 s), cast (`e2`), block с щит (`e2`), block без щит (hit-flinch, не block), Shield Bash без щит → `{ok:false}`, с щит → работи; NPC/пропс/настилка видими; без крем квадрати.
+- Пълен локален `vitest run --maxWorkers=1` → **399 файла / 2986 passed, 1 skipped** (520 s).
 - `assets.json`: **+375** реда (`license:"own"`, source Ivan/Muse 21.12.2026; 210 body set файла + 85 look pack файла + 64 weapon overlay-а + 16 screenshot-а) → общо **9381**; `npm run manifest` → `public/chapter1-manifest.json` (7129 файла, от git index); `b64/` папките на 15-те декодирани сета са премахнати (295 файла).
+- E2E поправки след първия Deploy (4 падащи теста от стари очаквания, 83 passed): `e2e/hud-layout.spec.ts` вече очаква `#minimap` скрит по подразбиране и го отваря през `#btn-minimap-toggle` (после пълноекранните automap проверки); `src/styles/look-addendum.css` е ограничен до `(pointer: fine) and (hover: hover)`, за да пази 44px touch целта на `#btn-install` при тъч viewport 1180×820 (иначе `android-install.spec.ts` падаше). Локално `hud-layout.spec.ts` + `android-install.spec.ts` → **5/5 passed** (1.3 min).
 
 ## 4. Честни бележки / BLOCKED
 
@@ -75,4 +77,6 @@
 
 ## 5. CI / Deploy
 
-- Виж върха на `docs/DEEPSEEK-STATUS.md` за точните run ID-та на зелената CI + Deploy двойка за HEAD на тази slice (и евентуалния docs follow-up).
+- `29d89481` feat комит: CI `50935524462` success, но Deploy `50935524478` failure в e2e (4 стари очаквания: `#minimap` видим по подразбиране и `#btn-install` ≥44px при 1180×820) → не се брои.
+- `fd355f33` fix комит (e2e очаквания + тъч guard): **CI `50941378624` success + Deploy `50941378342` success** на един и същ HEAD (22.12 ~03:32 Sofia) — зелената двойка за Slice A.
+- Docs follow-up (само `docs/`, без код) е отделен комит след зелената двойка; точните run ID-та и финалните pill числа са и на върха на `docs/DEEPSEEK-STATUS.md`.
