@@ -61067,6 +61067,30 @@
    "license": "own",
    "source": "Playwright screenshot of the Slice C preview build (paket6-c, http://127.0.0.1:5266/thornvael production vite preview, 1280x720, full Chromium, hero=warrior,m,medium playtest=1) for paket 6 bosses verification, 2026-12-22",
    "note": "Main menu (shell ?menu=1) with Music On: High-Tide Oracle theme streams from audio/boss-themes/music_boss_high-tide-oracle.mp3"
+  },
+  {
+   "path": "docs/screenshots/vel3-hero-m-town-high.png",
+   "license": "own",
+   "source": "Playwright live capture (build 5eabefc0)",
+   "note": "VEL3 unit QA live screenshot: male hero-warrior in Thornwick town (High)"
+  },
+  {
+   "path": "docs/screenshots/vel3-hero-f-town-high.png",
+   "license": "own",
+   "source": "Playwright live capture (build 5eabefc0)",
+   "note": "VEL3 unit QA live screenshot: female hero-warrior URL in Thornwick town (High)"
+  },
+  {
+   "path": "docs/screenshots/vel3-combat-hounds-high.png",
+   "license": "own",
+   "source": "Playwright live capture (build 5eabefc0)",
+   "note": "VEL3 unit QA live screenshot: Thornwick Outskirts spawn (High)"
+  },
+  {
+   "path": "docs/screenshots/vel3-combat-hounds-low.png",
+   "license": "own",
+   "source": "Playwright live capture (build 5eabefc0)",
+   "note": "VEL3 unit QA live screenshot: Thornwick Outskirts spawn (Low)"
   }
  ],
  "townart/portrait-necromancer.png": {
