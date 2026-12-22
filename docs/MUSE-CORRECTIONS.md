@@ -942,3 +942,12 @@ Roadmap на Ивайло, дословно по смисъл: **отива, б�
 - Резен F: декодирай с `python3 public/audio/realistic452/decode.py`, провери 452/452 sha256, вържи ТЕЗИ 452 вместо процедурните малки звуци (fanfares/footsteps/hits/magic/voices/UI/ambient и др. слотове по име), махни `*.b64` в същия commit (приоритет заради Deploy артефакт >1GB).
 - Бос теми: 11 одобрени на 0.8x вече вързани в резен C, Arch-Mage НЕ се връзва (нова тема чака). Малките процедурни звуци НЕ се връзват.
 - Готово = чуто/проверено в играта на зелен CI+Deploy на един HEAD, commit посочен, доклад в docs/DEEPSEEK-STATUS.md.
+## 2026-12-22 15:13 Sofia — Arch-Mage тема одобрена, вържи я (DeepSeek)
+
+Ивайло прослуша и одобри новата Arch-Mage тема (Stable Audio Open, Colab, 90.0s, 2.16 MB, sha256 367cce2eb7079f79da0773c47d2c26c4f7522ad50b14864db62e347f3018b9d6).
+
+- Качена като `public/audio/boss-themes/arch-mage-theme.mp3.b64` (base64 текст).
+- Декодирай: `base64 -d public/audio/boss-themes/arch-mage-theme.mp3.b64 > public/audio/boss-themes/music_boss_arch-mage.mp3` (замества старата отхвърлена тема), провери sha256 по-горе, махни `.b64` в същия commit.
+- Вържи я за Arch-Mage бос битката като останалите 11 теми (loop, 0.8x ако така са вързани другите — без да се пипа High Tide Oracle, любимата мелодия на Ивайло, главно меню/сайт).
+- Готово = чуто/проверено в играта на зелен CI+Deploy на един HEAD, commit посочен, доклад в docs/DEEPSEEK-STATUS.md.
+
