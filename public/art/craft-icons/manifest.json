@@ -1,0 +1,482 @@
+[
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R1C1",
+  "name": "scrap-bog-iron-ingot",
+  "file": "craft-icons/scrap-bog-iron-ingot.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R1C2",
+  "name": "refined-harbor-steel-bar",
+  "file": "craft-icons/refined-harbor-steel-bar.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R1C3",
+  "name": "star-iron-ingot",
+  "file": "craft-icons/star-iron-ingot.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R1C4",
+  "name": "meteoric-slag-chunk",
+  "file": "craft-icons/meteoric-slag-chunk.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R2C1",
+  "name": "caldera-ember-core",
+  "file": "craft-icons/caldera-ember-core.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R2C2",
+  "name": "tempered-flux-powder",
+  "file": "craft-icons/tempered-flux-powder.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R2C3",
+  "name": "void-glass-shard",
+  "file": "craft-icons/void-glass-shard.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R2C4",
+  "name": "copper-filings-phial",
+  "file": "craft-icons/copper-filings-phial.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R3C1",
+  "name": "cured-fen-hide-bundle",
+  "file": "craft-icons/cured-fen-hide-bundle.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R3C2",
+  "name": "salt-cured-sinew-coil",
+  "file": "craft-icons/salt-cured-sinew-coil.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R3C3",
+  "name": "wyrm-scale-bundle",
+  "file": "craft-icons/wyrm-scale-bundle.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R3C4",
+  "name": "tanned-oxhide-strap",
+  "file": "craft-icons/tanned-oxhide-strap.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R4C1",
+  "name": "tallied-bone-pointer",
+  "file": "craft-icons/tallied-bone-pointer.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R4C2",
+  "name": "ossuary-ash-incense",
+  "file": "craft-icons/ossuary-ash-incense.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R4C3",
+  "name": "bog-moss-poultice",
+  "file": "craft-icons/bog-moss-poultice.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet1.webp",
+  "cell": "R4C4",
+  "name": "charred-birch-twig",
+  "file": "craft-icons/charred-birch-twig.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R1C1",
+  "name": "bitumen-sealant-jar",
+  "file": "craft-icons/bitumen-sealant-jar.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R1C2",
+  "name": "galvanic-ether-ampoule",
+  "file": "craft-icons/galvanic-ether-ampoule.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R1C3",
+  "name": "leyline-spark-elixir",
+  "file": "craft-icons/leyline-spark-elixir.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R1C4",
+  "name": "notarized-hex-vellum",
+  "file": "craft-icons/notarized-hex-vellum.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R2C1",
+  "name": "rune-tal — Rune of Tally",
+  "file": "craft-icons/rune-tal.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R2C2",
+  "name": "rune-kor — Rune of Iron",
+  "file": "craft-icons/rune-kor.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R2C3",
+  "name": "rune-ven — Rune of Draught",
+  "file": "craft-icons/rune-ven.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R2C4",
+  "name": "rune-silt — Rune of Silt",
+  "file": "craft-icons/rune-silt.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R3C1",
+  "name": "rune-gale — Rune of Gale",
+  "file": "craft-icons/rune-gale.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R3C2",
+  "name": "rune-lien — Rune of Lien",
+  "file": "craft-icons/rune-lien.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R3C3",
+  "name": "rune-ward — Rune of Ward",
+  "file": "craft-icons/rune-ward.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R3C4",
+  "name": "rune-slag — Rune of Slag",
+  "file": "craft-icons/rune-slag.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R4C1",
+  "name": "rune-oath — Rune of Oath",
+  "file": "craft-icons/rune-oath.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R4C2",
+  "name": "rune-flux — Rune of Flux",
+  "file": "craft-icons/rune-flux.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R4C3",
+  "name": "rune-crown — Rune of Order",
+  "file": "craft-icons/rune-crown.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "craft-icons",
+  "sheet": "craft-icons-sheet2.webp",
+  "cell": "R4C4",
+  "name": "rune-ash — Rune of Ember",
+  "file": "craft-icons/rune-ash.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
