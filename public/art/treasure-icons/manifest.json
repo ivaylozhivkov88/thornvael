@@ -1,0 +1,242 @@
+[
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Copper coins, small pile",
+  "file": "treasure-icons/copper-coins-small-pile.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Silver coins, small pile",
+  "file": "treasure-icons/silver-coins-small-pile.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Gold coins, small pile",
+  "file": "treasure-icons/gold-coins-small-pile.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Ledger crowns, stack of crown-stamped gold coins",
+  "file": "treasure-icons/ledger-crowns-stack-of-crown-stamped-gold-coins.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Copper ingot",
+  "file": "treasure-icons/copper-ingot.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Silver ingot",
+  "file": "treasure-icons/silver-ingot.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Gold ingot",
+  "file": "treasure-icons/gold-ingot.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R2C4",
+  "name": "Leather pouch spilling cut gems",
+  "file": "treasure-icons/leather-pouch-spilling-cut-gems.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Chipped Border Garnet (gem-chipped-garnet)",
+  "file": "treasure-icons/chipped-border-garnet.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Caldera Cinder-Ruby (gem-cinder-ruby)",
+  "file": "treasure-icons/caldera-cinder-ruby.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Pre-Schism Diamond (gem-starfall-diamond)",
+  "file": "treasure-icons/pre-schism-diamond.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Tide-Mirror Opal (gem-astral-opal)",
+  "file": "treasure-icons/tide-mirror-opal.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Ancient bronze relic idol",
+  "file": "treasure-icons/ancient-bronze-relic-idol.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Golden chalice with gemstones",
+  "file": "treasure-icons/golden-chalice-with-gemstones.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R4C3",
+  "name": "Jeweled golden crown",
+  "file": "treasure-icons/jeweled-golden-crown.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "treasure-icons",
+  "sheet": "treasure-icons-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Treasure chest overflowing with coins and gems",
+  "file": "treasure-icons/treasure-chest-overflowing-with-coins-and-gems.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
