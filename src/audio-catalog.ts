@@ -153,6 +153,13 @@ export const MENU_ORACLE_THEME_ID: string = `music_boss_high-tide-oracle`;
 export const AUDIO_ASSET_OVERRIDES: Readonly<Record<string, string>> = {
   ...Object.fromEntries(PAKET6_BOSS_THEME_SLUGS.map((slug) => [`music_boss_${slug}`, `audio/boss-themes/music_boss_${slug}.mp3`])),
   ...Object.fromEntries(PAKET6_BOSS_SLUGS.map((slug) => [`boss_roar_${slug}`, `audio/boss-roars-sfx/roar_${slug}.mp3`])),
+  // 22.12.2026: 5 approved Stable Audio themes (High-Tide Oracle menu theme untouched).
+  music_town: 'audio/themes/theme-town.mp3',
+  music_town_thornwick: 'audio/themes/theme-town.mp3',
+  music_battle: 'audio/themes/theme-combat.mp3',
+  music_victory: 'audio/themes/theme-victory.mp3',
+  music_defeat: 'audio/themes/theme-defeat.mp3',
+  music_dungeon: 'audio/themes/theme-dungeon.mp3',
 };
 
 /** 22.12.2026 11:10 correction: boss themes play at 0.8x rate in game (they felt 1.25x fast). */
