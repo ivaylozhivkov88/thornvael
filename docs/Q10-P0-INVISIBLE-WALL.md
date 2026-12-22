@@ -49,7 +49,7 @@
 ## 7. Комити / CI / Deploy
 
 - `d2d167db` `fix(q10-p0): route Navigate through zone doors so Thornmaw is reachable` (src/connected-world.ts, src/main.ts, tests/q10-p0-thornmaw-nav.test.ts) — **CI run `50951954669` success + Deploy run `50951954662` success** на същия HEAD.
-- Docs/evidence follow-up (този файл, `assets.json`, 3 screenshots, `tools/q10p0-thornmaw-live.mjs`, статус) — отделен комит; неговите run ID-та са в `docs/DEEPSEEK-STATUS.md` / финалния отчет.
+- Docs/evidence follow-up `910210ae` (`docs(q10-p0): record Thornmaw navigation fix, live proof and screenshots`: този файл, `assets.json`, 3 screenshots, `tools/q10p0-thornmaw-live.mjs`, статус) — run-овете му бяха отменени от push-ове на Muse; **финална зелена двойка на `c7ca3537`** (наследник на `d2d167db` и `910210ae`, проверено с `git merge-base --is-ancestor`): **CI run `50978352868` success + Deploy run `50978352869` success** на един HEAD.
 
 ## 8. Остатък / BLOCKED
 
