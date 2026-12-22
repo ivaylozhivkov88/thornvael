@@ -179,12 +179,18 @@ export function encodeSave(save: SaveFile): string {
 export function decodeSave(text: string): SaveFile {
   let raw: unknown;
   try {
-    raw = JSON.parse(text, (_k, v: unknown) => {
+    raw = JSON.parse(text, (k, v: unknown) => {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return undefined;
       if (v && typeof v === 'object' && '$t' in v && 'b' in v) {
-        const { $t, b } = v as { $t: string; b: string };
-        const T = TYPED[$t as TypedName];
-        if (!T) throw new Error(`unknown array type ${$t}`);
-        const bytes = fromB64(b);
+        const rec = v as { $t: unknown; b: unknown };
+        if (typeof rec.$t !== 'string' || !Object.hasOwn(TYPED, rec.$t)) {
+          throw new Error(`unknown array type ${String(rec.$t)}`);
+        }
+        if (typeof rec.b !== 'string') {
+          throw new Error(`invalid array data for ${rec.$t}`);
+        }
+        const T = TYPED[rec.$t as TypedName];
+        const bytes = fromB64(rec.b);
         return new T(bytes.buffer as ArrayBuffer, 0, bytes.byteLength / T.BYTES_PER_ELEMENT);
       }
       return v;
