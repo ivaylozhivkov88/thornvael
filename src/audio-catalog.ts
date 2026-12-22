@@ -150,7 +150,11 @@ export const MENU_ORACLE_THEME_ID: string = `music_boss_high-tide-oracle`;
  * audio/boss-themes/*.mp3 and boss roars in audio/boss-roars-sfx/roar_*.mp3.
  * Every other id keeps the classic audio/<id>.m4a layout.
  */
+import REALISTIC452_IDS from './realistic452-sfx.json';
+
 export const AUDIO_ASSET_OVERRIDES: Readonly<Record<string, string>> = {
+  // 22.12.2026: all 452 approved realistic452 SFX mapped by file slug (explicit overrides below take precedence).
+  ...Object.fromEntries((REALISTIC452_IDS as readonly string[]).map((id) => [id, `audio/realistic452/${id}.mp3`])),
   ...Object.fromEntries(PAKET6_BOSS_THEME_SLUGS.map((slug) => [`music_boss_${slug}`, `audio/boss-themes/music_boss_${slug}.mp3`])),
   ...Object.fromEntries(PAKET6_BOSS_SLUGS.map((slug) => [`boss_roar_${slug}`, `audio/boss-roars-sfx/roar_${slug}.mp3`])),
   // 22.12.2026: 5 approved Stable Audio themes (High-Tide Oracle menu theme untouched).
