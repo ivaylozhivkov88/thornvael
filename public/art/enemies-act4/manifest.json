@@ -1,0 +1,242 @@
+[
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Cinderling",
+  "file": "enemies-act4/cinderling.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Ash Weaver",
+  "file": "enemies-act4/ash-weaver.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Redglass Drake",
+  "file": "enemies-act4/redglass-drake.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Night Orchard",
+  "file": "enemies-act4/night-orchard.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Dread Knight (doom-knight)",
+  "file": "enemies-act4/dread-knight.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Cinderhorn",
+  "file": "enemies-act4/cinderhorn.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Anvilmaw Smith",
+  "file": "enemies-act4/anvilmaw-smith.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R2C4",
+  "name": "Cinder Shaman (fallen-shaman)",
+  "file": "enemies-act4/cinder-shaman.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Cinder Warder (cinder-shaman)",
+  "file": "enemies-act4/cinder-warder.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Basalt Brute",
+  "file": "enemies-act4/basalt-brute.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Magma Hound †",
+  "file": "enemies-act4/magma-hound.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Ash Revenant †",
+  "file": "enemies-act4/ash-revenant.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Slag Golem †",
+  "file": "enemies-act4/slag-golem.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Ember Wraith †",
+  "file": "enemies-act4/ember-wraith.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R4C3",
+  "name": "Obsidian Stalker †",
+  "file": "enemies-act4/obsidian-stalker.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act4",
+  "sheet": "enemies-act4-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Pyre Cultist †",
+  "file": "enemies-act4/pyre-cultist.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
