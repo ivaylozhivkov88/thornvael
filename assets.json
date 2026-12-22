@@ -56315,6 +56315,24 @@
    "license": "own",
    "source": "Playwright screenshot of Thornwick Market (http://127.0.0.1:5260/thornvael, mission=market campaign=town-thornwick hero=warrior,m,medium playtest=1) for Slice A verification, 2026-12-22",
    "note": "4-dir walk west, 2x crop"
+  },
+  {
+   "path": "docs/screenshots/q10p0-before-blocked.png",
+   "license": "own",
+   "source": "Playwright screenshot of the pre-fix preview build (origin/main acff5846, http://127.0.0.1:5261/thornvael, mission=act1-world campaign=m01-blood-at-the-ford hero=warrior,m,medium spawnX=607 spawnY=171 playtest=1) for Q10 P0 verification, 2026-12-22",
+   "note": "Before fix: hero at the m01-granary wall, objective Slay Thornmaw the Ironroot 315m, journal Navigate moved 0 tiles"
+  },
+  {
+   "path": "docs/screenshots/q10p0-route-bluff-arrival.png",
+   "license": "own",
+   "source": "Playwright screenshot of the fixed preview build (d2d167db, http://127.0.0.1:5262/thornvael, mission=act1-world campaign=m01-blood-at-the-ford hero=warrior,m,medium spawnX=607 spawnY=171 playtest=1) for Q10 P0 verification, 2026-12-22",
+   "note": "After fix: Navigate walked the granary door and crossed into The High Bluff Ridge at the reciprocal door (720,397); objective 138m"
+  },
+  {
+   "path": "docs/screenshots/q10p0-thornmaw-reached.png",
+   "license": "own",
+   "source": "Playwright screenshot of the fixed preview build (d2d167db, http://127.0.0.1:5262/thornvael, mission=act1-world campaign=m01-blood-at-the-ford hero=warrior,m,medium spawnX=607 spawnY=171 playtest=1) for Q10 P0 verification, 2026-12-22",
+   "note": "After fix: hero reaches Thornmaw the Ironroot at (607,486), 1.7 tiles from the target, toast You have arrived"
   }
  ],
  "townart/portrait-necromancer.png": {
