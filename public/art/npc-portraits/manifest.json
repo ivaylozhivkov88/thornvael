@@ -1,0 +1,482 @@
+[
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Рибарка продавачка",
+  "file": "npc-portraits/cell.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Обущар",
+  "file": "npc-portraits/cell-2.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Градски глашатай",
+  "file": "npc-portraits/cell-3.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Акушерка",
+  "file": "npc-portraits/cell-4.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Пивоварка",
+  "file": "npc-portraits/cell-5.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Гробар",
+  "file": "npc-portraits/cell-6.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Шивачка",
+  "file": "npc-portraits/cell-7.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R2C4",
+  "name": "Мелничар",
+  "file": "npc-portraits/cell-8.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Ловджийка на плъхове",
+  "file": "npc-portraits/cell-9.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Чирак алхимик",
+  "file": "npc-portraits/cell-10.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Набирачка на наемници",
+  "file": "npc-portraits/cell-11.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Пазач на фар",
+  "file": "npc-portraits/cell-12.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Улична музикантка",
+  "file": "npc-portraits/cell-13.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Палач",
+  "file": "npc-portraits/cell-14.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R4C3",
+  "name": "Вдовица",
+  "file": "npc-portraits/cell-15.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Куриерче",
+  "file": "npc-portraits/cell-16.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R1C1",
+  "name": "Рибарка продавачка",
+  "file": "npc-portraits/cell-17.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R1C2",
+  "name": "Обущар",
+  "file": "npc-portraits/cell-18.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R1C3",
+  "name": "Градски глашатай",
+  "file": "npc-portraits/cell-19.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R1C4",
+  "name": "Акушерка",
+  "file": "npc-portraits/cell-20.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R2C1",
+  "name": "Пивоварка",
+  "file": "npc-portraits/cell-21.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R2C2",
+  "name": "Гробар",
+  "file": "npc-portraits/cell-22.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R2C3",
+  "name": "Шивачка",
+  "file": "npc-portraits/cell-23.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R2C4",
+  "name": "Мелничар",
+  "file": "npc-portraits/cell-24.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R3C1",
+  "name": "Ловджийка на плъхове",
+  "file": "npc-portraits/cell-25.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R3C2",
+  "name": "Чирак алхимик",
+  "file": "npc-portraits/cell-26.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R3C3",
+  "name": "Набирачка на наемници",
+  "file": "npc-portraits/cell-27.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R3C4",
+  "name": "Пазач на фар",
+  "file": "npc-portraits/cell-28.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R4C1",
+  "name": "Улична музикантка",
+  "file": "npc-portraits/cell-29.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R4C2",
+  "name": "Палач",
+  "file": "npc-portraits/cell-30.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R4C3",
+  "name": "Вдовица",
+  "file": "npc-portraits/cell-31.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "npc-portraits",
+  "sheet": "npc-portraits-sheet2.webp",
+  "cell": "R4C4",
+  "name": "Куриерче",
+  "file": "npc-portraits/cell-32.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
