@@ -16,5 +16,6 @@
 | AT7 | **REPORT READY** | в този commit | `docs/AT7-AUDIO-MANIFEST-AUDIT.md` — `assets.json` 10 177/10 177 (0 dup, 0 missing); 8 audio манифеста (592 записа, 0 dup, 473 `.b64`, 119 missing); 2 399 `.b64` (1 016 audio / 121.78 MiB, 1 383 art / 557.88 MiB). |
 | AT8 | **REPORT READY** | в този commit | `docs/AT8-SIM-DETERMINISM-TEST.md` — 11/11 vitest файла, 73/73 passed (0 failed, 0 skipped, 3.75s); `same seed` hash, restore continuation, и 300-unit `<0.5ms` step зелени. |
 | AT9 | **REPORT READY** | в този commit | `docs/AT9-QUESTS-AUDIT.md` — 28/28 vitest файла, 209/209 passed (0 failed, 0 skipped, 3.10s); 103 side quests (0 dup IDs, 0 missing title/reward; 56 без `steps`, 25 без `objectives`; 4 в `side-quests-3` липсват в `quest-specs.json`). |
+| AT10 | **REPORT READY** | в този commit | `docs/AT10-ECONOMY-AUDIT.md` — 10/10 vitest файла, 83/83 passed (0 failed, 0 skipped, 4.92s); Q55 100h farm `quarry=404640`, `fen=285120`, gamble EV=`218.0` (161 rolls, net resale loss=`5148`); без infinite-gold или missing-reward дефекти. |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.
