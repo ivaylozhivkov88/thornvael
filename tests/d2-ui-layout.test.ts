@@ -102,7 +102,8 @@ describe('Hero sheets do not pause the game', () => {
   });
 
   it('still lets the pause menu pause through userPause', () => {
-    expect(mainTs).toMatch(/if \(!hidden && !userPause\) \{/);
+    // RDY8: the frame step gate also pauses while the Saves sheet is open.
+    expect(mainTs).toMatch(/if \(!simulationPaused\(\{ hidden, userPause, savesOpen: saveUi\.open \}\)\) \{/);
     expect(mainTs).toContain('userPause = true;');
   });
 });

@@ -14,9 +14,12 @@ describe('Q170 ready-audio wiring', () => {
   it('plays the approved save confirm only on manual saves (not autosaves)', () => {
     const saveui = read('src/saveui.ts');
     expect(saveui).toContain("import { play } from './audio';");
-    const manual = saveui.slice(saveui.indexOf('async save('), saveui.indexOf('autosave()'));
+    const manual = saveui.slice(saveui.indexOf('async save('), saveui.indexOf('async autosave()'));
     expect(manual).toContain("play('sfx_game_save'");
-    expect(manual.indexOf("play('sfx_game_save'")).toBeGreaterThan(manual.indexOf('if (!auto)'));
+    // RDY8: manual saves route through save(); autosave() retries with fresh captures and plays no confirm cue.
+    expect(manual).toContain('return this.autosave();');
+    const auto = saveui.slice(saveui.indexOf('async autosave()'), saveui.indexOf('private async exportSlot('));
+    expect(auto).not.toContain("play('sfx_game_save'");
   });
 
   it('every wired sound id points at a real file in public/audio', () => {
