@@ -11,5 +11,6 @@
 | AT2 | **REPORT READY** | в този commit | `docs/AT2-BALANCE-AUDIT.md` — `gorrathul` (Act 2: 720 HP, 22–34) > `vesperion` (Act 3: 580 HP, 20–30); 44 семейства A–E растат монотонно (avg HP 54.9→140.4); 46/46 мисии в `campaign.json` без gold/XP ключове. |
 | AT3 | **REPORT READY** | в този commit | `docs/AT3-SAVE-LOAD-TEST.md` — 9/9 vitest файла, 93/93 passed (0 failed, 0 skipped, 4.64s); `SAVE_VERSION = 8` (v1→v8 миграции, checksum, damaged campaign recovery). |
 | AT4 | **REPORT READY** | в този commit | `docs/AT4-UI-OVERLAP-AUDIT.md` — Playwright `1280×720` (Town & Outskirts): `0 console.error`, `0 pageerror`, `1280×720` без overflow; `LIFE`/`MANA` `bottom=722` (+2 px), `belt-slot-1` × `dialogue-queue-count` (`51 px²`) + `VEL3` NPC/banner/toast припокривания. |
+| AT5 | **REPORT READY** | в този commit | `docs/AT5-SPELLS-SKILLS-AUDIT.md` — 50 `spells.json` + 37 `spells-new.json` (1 overlap: `Heartseeker`) + 77 `spell-text.json` + 40 `skill-data.json` + 96 `skill-trees.json`; Vitest 21/21 файла, 139/139 passed (3.61s). |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.
