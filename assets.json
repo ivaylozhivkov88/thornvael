@@ -65777,6 +65777,18 @@
    "license": "own",
    "source": "Ivaylo/Muse approved asset (decoded from .b64)",
    "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "docs/screenshots/act1-playtest-menu.png",
+   "license": "own",
+   "source": "Playwright live capture (f1e12963)",
+   "note": "Act 1 live playtest screenshot: main menu at 1280x720"
+  },
+  {
+   "path": "docs/screenshots/act1-playtest-town.png",
+   "license": "own",
+   "source": "Playwright live capture (f1e12963)",
+   "note": "Act 1 live playtest screenshot: Thornwick town at 1280x720"
   }
  ],
  "townart/portrait-necromancer.png": {
