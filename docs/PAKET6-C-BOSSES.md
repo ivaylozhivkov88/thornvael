@@ -103,7 +103,10 @@ Probe: `tools/paket6c-live.mjs` (`node tools/paket6c-live.mjs --url=http://127.0
 
 ## 6. Комити / CI / Deploy
 
-(попълва се след push — виж `docs/DEEPSEEK-STATUS.md` за финалните run ID-та)
+- Feat комит: **`a456949d`** `feat(paket6-c): wire 12 boss animation sheets, 11 boss themes (0.8x rate) and 12 roars with live Krag/Malakor, oracle menu theme` (220 файла: 177 нови/променени + 43 изтрити b64, 50.8 MB нови бинарни; ребейз върху `origin/main` @ `26fc203b`).
+- Push: `git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin HEAD:main` (първите два опита с default HTTP/2 паднаха с HTTP 408 / connection reset на 50 MB pack).
+- **ЗЕЛЕНА ДВОЙКА на `a456949d` (22.12 ~12:34 Sofia): CI run `51027977033` success + Deploy run `51027976806` success на един HEAD.** Веднага след това `origin/main` продължава с `eebc70c8` (Antigravity, docs VEL2), чийто parent е `a456949d` — зелената двойка остава в историята на HEAD-а.
+- Docs follow-up (този раздел + записът в `docs/DEEPSEEK-STATUS.md`) е отделен лек комит след зелената двойка.
 
 ## 7. BLOCKED / честни бележки
 
