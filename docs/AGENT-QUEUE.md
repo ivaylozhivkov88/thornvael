@@ -1435,3 +1435,8 @@ AT2 (Balance audit Act 1–4) -> `REPORT READY` (`docs/AT2-BALANCE-AUDIT.md`): `
 ## Бележка (2026-12-22, Antigravity) — AT6: REPORT READY
 
 AT6 (Items/Affixes/Loot audit) -> `REPORT READY` (`docs/AT6-ITEMS-LOOT-AUDIT.md`): 26/26 vitest файла, 166/166 passed (11.73s); `items.json` (176) + 4 `uniques*.json` (134 общо) с 0 дублирани ID-та и 0 липсващи имена; 4 `unsourced` tome-а от `q15-item-pass`.
+
+
+## Бележка (2026-12-22, Antigravity) — AT7: REPORT READY
+
+AT7 (Audio/Voice/Asset manifest audit) -> `REPORT READY` (`docs/AT7-AUDIO-MANIFEST-AUDIT.md`): `assets.json` 10 177/10 177 (0 дубликати, 0 липсващи); 8 `public/audio/**/manifest.json` (592 записа, 0 дубликати, 473 налични като `.b64`, 119 липсващи в 4 манифеста); 2 399 `.b64` файла (1 016 audio / 121.78 MiB + 1 383 art / 557.88 MiB = 679.66 MiB).
