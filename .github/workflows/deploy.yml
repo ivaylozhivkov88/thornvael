@@ -32,6 +32,7 @@ jobs:
       - run: npm run build
         env:
           SITE_BASE: /thornvael/
+      - run: find dist -type f -name '*.b64' -delete
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
