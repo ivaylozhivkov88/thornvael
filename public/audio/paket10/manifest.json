@@ -1,0 +1,332 @@
+{
+ "paket": 10,
+ "reports": [
+  "paket10-001.md",
+  "paket10-002.md",
+  "paket10-003.md",
+  "paket10-004.md",
+  "paket10-005.md",
+  "paket10-006.md",
+  "paket10-007.md",
+  "paket10-008.md",
+  "paket10-009.md",
+  "paket10-010.md",
+  "paket10-011.md",
+  "paket10-012.md",
+  "paket10-013.md",
+  "paket10-014.md",
+  "paket10-015.md",
+  "paket10-016.md",
+  "paket10-017.md",
+  "paket10-018.md",
+  "paket10-019.md",
+  "paket10-020.md",
+  "paket10-021.md",
+  "paket10-022.md",
+  "paket10-023.md",
+  "paket10-024.md",
+  "paket10-025.md",
+  "paket10-026.md",
+  "paket10-027.md",
+  "paket10-028.md",
+  "paket10-029.md",
+  "paket10-030.md",
+  "paket10-031.md",
+  "paket10-032.md",
+  "paket10-033.md",
+  "paket10-034.md",
+  "paket10-035.md",
+  "paket10-036.md",
+  "paket10-037.md",
+  "paket10-038.md",
+  "paket10-039.md",
+  "paket10-040.md",
+  "paket10-041.md",
+  "paket10-042.md",
+  "paket10-043.md",
+  "paket10-044.md",
+  "paket10-045.md",
+  "paket10-046.md",
+  "paket10-047.md",
+  "paket10-048.md",
+  "paket10-049.md",
+  "paket10-050.md",
+  "paket10-051.md",
+  "paket10-052.md",
+  "paket10-053.md",
+  "paket10-054.md",
+  "paket10-055.md",
+  "paket10-056.md",
+  "paket10-057.md",
+  "paket10-058.md",
+  "paket10-059.md",
+  "paket10-060.md",
+  "paket10-061.md",
+  "paket10-062.md",
+  "paket10-063.md",
+  "paket10-064.md",
+  "paket10-065.md",
+  "paket10-066.md",
+  "paket10-067.md",
+  "paket10-068.md",
+  "paket10-069.md",
+  "paket10-070.md",
+  "paket10-071.md",
+  "paket10-072.md",
+  "paket10-073.md",
+  "paket10-074.md",
+  "paket10-075.md",
+  "paket10-076.md",
+  "paket10-077.md",
+  "paket10-078.md",
+  "paket10-079.md",
+  "paket10-080.md",
+  "paket10-081.md",
+  "paket10-082.md",
+  "paket10-083.md",
+  "paket10-084.md",
+  "paket10-085.md",
+  "paket10-086.md",
+  "paket10-087.md",
+  "paket10-088.md",
+  "paket10-089.md",
+  "paket10-090.md",
+  "paket10-091.md",
+  "paket10-092.md",
+  "paket10-093.md",
+  "paket10-094.md",
+  "paket10-095.md",
+  "paket10-096.md",
+  "paket10-097.md",
+  "paket10-098.md",
+  "paket10-099.md",
+  "paket10-100.md",
+  "paket10-101.md",
+  "paket10-102.md",
+  "paket10-103.md",
+  "paket10-104.md",
+  "paket10-105.md",
+  "paket10-106.md",
+  "paket10-107.md",
+  "paket10-108.md",
+  "paket10-109.md",
+  "paket10-110.md",
+  "paket10-111.md",
+  "paket10-112.md",
+  "paket10-113.md",
+  "paket10-114.md",
+  "paket10-115.md",
+  "paket10-116.md",
+  "paket10-117.md",
+  "paket10-118.md",
+  "paket10-119.md",
+  "paket10-120.md"
+ ],
+ "audio": [
+  {
+   "file": "paket10-070-hit_stone_1.mp3",
+   "group": "task-070",
+   "bytes": 11329,
+   "sha256": "e57600c5e542c7cfc1ec3da4e81bb5e602a35aaf3cf23cd23f110631cfefbaa2"
+  },
+  {
+   "file": "paket10-070-magic2_poison-cast.mp3",
+   "group": "task-070",
+   "bytes": 28256,
+   "sha256": "8168102529a5a02da6c69eb4e8a90ed98770d77a46863818d928f7d26c34fdc7"
+  },
+  {
+   "file": "paket10-070-magic_dark-cast.mp3",
+   "group": "task-070",
+   "bytes": 28256,
+   "sha256": "3bdcedc58c0c6a52bb71cf959cd4c0cea40013a1f5ce86af97c0dbfec8af4e04"
+  },
+  {
+   "file": "paket10-070-magic_earth-cast.mp3",
+   "group": "task-070",
+   "bytes": 25748,
+   "sha256": "6b407db13674cbd3f32fd64284651bb62e485ee738326cce87fee785f952a54d"
+  },
+  {
+   "file": "paket10-070-magic_lightning-hit.mp3",
+   "group": "task-070",
+   "bytes": 23240,
+   "sha256": "83bf8b6b6a1187ffcd5082b7b0d3f69ed6d7b9ee5feba884dd0edc2361f75462"
+  },
+  {
+   "file": "paket10-070-paket8-061-08.mp3",
+   "group": "task-070",
+   "bytes": 12582,
+   "sha256": "2c89efa1d7c8dcacf03ec9012e961ac553827edb1ded1337f92c6a655f1736cc"
+  },
+  {
+   "file": "paket10-070-paket8-064-14.mp3",
+   "group": "task-070",
+   "bytes": 30137,
+   "sha256": "90e6c07507386297f80df921b326d5065f419fa97c8cb9c8d2f4ab95eac307a4"
+  },
+  {
+   "file": "paket10-070-paket8-112-03.mp3",
+   "group": "task-070",
+   "bytes": 481533,
+   "sha256": "bc4052a57f657accafba6d4a8626a2292eabb2f964bbc44bbb402f7a1bf35f95"
+  },
+  {
+   "file": "paket10-070-roar_arch-mage.mp3",
+   "group": "task-070",
+   "bytes": 73395,
+   "sha256": "f6b67f94822cd3c98cdf9707664745e046daf4521e1ff751f8d62d44eaac541b"
+  },
+  {
+   "file": "paket10-070-roar_elder-juggernaut.mp3",
+   "group": "task-070",
+   "bytes": 97846,
+   "sha256": "f4660aa2feaeb43a3e980415c9d5035690130a7178bd9f94431af15c89f8dec0"
+  },
+  {
+   "file": "paket10-070-roar_ember-overlord.mp3",
+   "group": "task-070",
+   "bytes": 85307,
+   "sha256": "f98b7d0c708c161ac6c392fc4293a8bcfd3db4d7ebd87f37eba92c6f0c2e5d62"
+  },
+  {
+   "file": "paket10-070-roar_ironclad-leviathan.mp3",
+   "group": "task-070",
+   "bytes": 92831,
+   "sha256": "8ce292835412f793bc4541ac437f281bad059880b296f46191bfe795755999f1"
+  },
+  {
+   "file": "paket10-070-roar_krag-ironhide.mp3",
+   "group": "task-070",
+   "bytes": 73395,
+   "sha256": "83849467c78b1817f94a6e81ccfd0625ae0a81f91fb46ed6bb76feb58588b773"
+  },
+  {
+   "file": "paket10-070-sfx_axe-hit.mp3",
+   "group": "task-070",
+   "bytes": 15717,
+   "sha256": "2c90f47ee9198168fd1813be3673b83218248839c6f281eb3814d36c440a87ac"
+  },
+  {
+   "file": "paket10-070-sfx_crossbow-release.mp3",
+   "group": "task-070",
+   "bytes": 16344,
+   "sha256": "0dec2b634595c4aa22dec6ed93ba02605cd4b1702849877d36df4b8149a191e9"
+  },
+  {
+   "file": "paket10-070-sfx_sword-hit.mp3",
+   "group": "task-070",
+   "bytes": 17598,
+   "sha256": "7efe4cf90521d3695a320a3c4005d715a3920479e957bf236cd3715d3f091443"
+  },
+  {
+   "file": "paket10-070-voice_briar-hound.mp3",
+   "group": "task-070",
+   "bytes": 40168,
+   "sha256": "2dd12fbcfa095f606b961036b15bbe866ad9260732ed25207f80e0037f707345"
+  },
+  {
+   "file": "paket10-070-voice_gloom-stag.mp3",
+   "group": "task-070",
+   "bytes": 47064,
+   "sha256": "06f7ed5f5f1456470c4c65371c7e4e19e18fcfa11ed8e2c47b6929cfb810fcb6"
+  },
+  {
+   "file": "paket10-070-voice_pale-burrower.mp3",
+   "group": "task-070",
+   "bytes": 42675,
+   "sha256": "1e1fb0f53ee49c77f84dfd2ebe1b94de1ac2d673fcecbaa833a3c0b5ece0c77f"
+  },
+  {
+   "file": "paket10-070-voice_zombie.mp3",
+   "group": "task-070",
+   "bytes": 47064,
+   "sha256": "da0665c923668dc3f4f59ebb2a6e9239be42683b96f1f3efa5964553dd862179"
+  },
+  {
+   "file": "paket10-072-arena-daily-cap.mp3",
+   "group": "task-072",
+   "bytes": 20733,
+   "sha256": "9e11dfd2ef4311a85e6364752fc3658c8cf2da1d1fccdc7f9676ece6fecf3438"
+  },
+  {
+   "file": "paket10-072-arena-run-abandoned.mp3",
+   "group": "task-072",
+   "bytes": 35152,
+   "sha256": "5753dbdf2800ca9866b5c2b682fe37adc87bac804f968b2ae3773536f1cac8aa"
+  },
+  {
+   "file": "paket10-072-arena-wave-cleared.mp3",
+   "group": "task-072",
+   "bytes": 37660,
+   "sha256": "1b08d63f5e02da3159bd822afa365583f550e399b2a6d693686524216e418e03"
+  },
+  {
+   "file": "paket10-072-craft-recipe-learned.mp3",
+   "group": "task-072",
+   "bytes": 30137,
+   "sha256": "afa9d7f5961880add71b4587aaa341fcd05eb16247ed4e1482a67764fdb50e6b"
+  },
+  {
+   "file": "paket10-072-craft-reroll.mp3",
+   "group": "task-072",
+   "bytes": 28256,
+   "sha256": "ece6f344dcbfb489b6b2d38158c925d0e5d36b76823b581a9a1df22136d892bb"
+  },
+  {
+   "file": "paket10-072-craft-salvage.mp3",
+   "group": "task-072",
+   "bytes": 28256,
+   "sha256": "1b7d05a7af1ea793737fdaf9c02475c0e49e7dc87aa03429318393ec678f29af"
+  },
+  {
+   "file": "paket10-072-ledger-defaulted-garnish.mp3",
+   "group": "task-072",
+   "bytes": 32644,
+   "sha256": "3867b91baeebd2b464d08c9929eadf63a6c8e6aec81f4480e20d71307c53fdb3"
+  },
+  {
+   "file": "paket10-072-ledger-overdue-stage.mp3",
+   "group": "task-072",
+   "bytes": 28256,
+   "sha256": "583b836ff7c05c1b4a88aca368e034af8811ce52f1821ceda95eb7eb94bc7a02"
+  },
+  {
+   "file": "paket10-072-ledger-repaid-full.mp3",
+   "group": "task-072",
+   "bytes": 35152,
+   "sha256": "6ecde29bc0018278497bc7083bbb5530b5567108a8d22e2d8c3ca7d89b5898a5"
+  },
+  {
+   "file": "paket10-072-pet-bond-up.mp3",
+   "group": "task-072",
+   "bytes": 30137,
+   "sha256": "f5c1fb5c636375dac8d1a9c352952d615236098198c05a116b9651e516e390cd"
+  },
+  {
+   "file": "paket10-072-pet-downed.mp3",
+   "group": "task-072",
+   "bytes": 25748,
+   "sha256": "827ba359c92fddd50086321fb2ae79246eb6ab317ef45bbc6d005ca22ff7f383"
+  },
+  {
+   "file": "paket10-072-pet-fed.mp3",
+   "group": "task-072",
+   "bytes": 28256,
+   "sha256": "562fcb6c4c9684d636857c1fd72ed17150dc63840647a45fb4313cb5f668abb8"
+  },
+  {
+   "file": "paket10-072-pet-revived.mp3",
+   "group": "task-072",
+   "bytes": 30137,
+   "sha256": "04e410550d336cec2d3f26b54dc32713131321736e66fa06403ef0777cb9b5d3"
+  },
+  {
+   "file": "paket10-072-pet-skill.mp3",
+   "group": "task-072",
+   "bytes": 23240,
+   "sha256": "8967f72083125b132026a64d05bfafa75092007fb76bbc1b07e9b5d089a5e038"
+  }
+ ],
+ "note": "120/120 tasks, 0 partial. Independent tests word-by-word pixel-by-pixel. No art files; 34 new/fixed mp3 tasks 70,72. Canon Vesperion/Ashkarath pending Ivaylo yes/no (paket10-001)."
+}
