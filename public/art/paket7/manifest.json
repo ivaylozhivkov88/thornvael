@@ -734,6 +734,128 @@
    "sha256": "78f75b729dc98a57d1a9b8aee621b4973baa83507eb3194444f0287080cd4740"
   },
   {
+   "sheet": "paket7-005.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket7-005-01.png",
+     "opaque_px": 29282
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket7-005-02.png",
+     "opaque_px": 28662
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket7-005-03.png",
+     "opaque_px": 30717
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket7-005-04.png",
+     "opaque_px": 30341
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket7-005-05.png",
+     "opaque_px": 32341
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket7-005-06.png",
+     "opaque_px": 32633
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket7-005-07.png",
+     "opaque_px": 40236
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket7-005-08.png",
+     "opaque_px": 34635
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket7-005-09.png",
+     "opaque_px": 37193
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket7-005-10.png",
+     "opaque_px": 38455
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket7-005-11.png",
+     "opaque_px": 35328
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket7-005-12.png",
+     "opaque_px": 30021
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket7-005-13.png",
+     "opaque_px": 33284
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket7-005-14.png",
+     "opaque_px": 31204
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket7-005-15.png",
+     "opaque_px": 33714
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket7-005-16.png",
+     "opaque_px": 31258
+    }
+   ],
+   "bytes": 409680,
+   "sha256": "39a39b94bf07e63602e816ea701a8ac8c907f23e20dfc75bc76f58616322b7db"
+  },
+  {
    "sheet": "paket7-011a.webp",
    "cols": 4,
    "rows": 4,
@@ -5248,6 +5370,128 @@
    "sha256": "dedeaaa8d502de0e38d5599f6cc40ddf632cfbbdf03d6e5b4c56638060994850"
   },
   {
+   "sheet": "paket7-033b.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket7-033b-01.png",
+     "opaque_px": 26377
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket7-033b-02.png",
+     "opaque_px": 27790
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket7-033b-03.png",
+     "opaque_px": 27581
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket7-033b-04.png",
+     "opaque_px": 28542
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket7-033b-05.png",
+     "opaque_px": 31824
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket7-033b-06.png",
+     "opaque_px": 26597
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket7-033b-07.png",
+     "opaque_px": 29898
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket7-033b-08.png",
+     "opaque_px": 32407
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket7-033b-09.png",
+     "opaque_px": 29081
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket7-033b-10.png",
+     "opaque_px": 28725
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket7-033b-11.png",
+     "opaque_px": 28821
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket7-033b-12.png",
+     "opaque_px": 27805
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket7-033b-13.png",
+     "opaque_px": 27639
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket7-033b-14.png",
+     "opaque_px": 25925
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket7-033b-15.png",
+     "opaque_px": 28546
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket7-033b-16.png",
+     "opaque_px": 25656
+    }
+   ],
+   "bytes": 382804,
+   "sha256": "8ee76efe7af7aab696fed3d0130d632fd17277d5818d0b70b0d43b8d8ee7ed4c"
+  },
+  {
    "sheet": "paket7-034a.webp",
    "cols": 4,
    "rows": 4,
@@ -5370,6 +5614,128 @@
    "sha256": "da48c88980a1a43cfc8897d2d1fa40ce320476d49e34d8b26c410da6054b4a92"
   },
   {
+   "sheet": "paket7-034b.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket7-034b-01.png",
+     "opaque_px": 39741
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket7-034b-02.png",
+     "opaque_px": 34043
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket7-034b-03.png",
+     "opaque_px": 39820
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket7-034b-04.png",
+     "opaque_px": 34440
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket7-034b-05.png",
+     "opaque_px": 41028
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket7-034b-06.png",
+     "opaque_px": 35222
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket7-034b-07.png",
+     "opaque_px": 45905
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket7-034b-08.png",
+     "opaque_px": 42550
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket7-034b-09.png",
+     "opaque_px": 32598
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket7-034b-10.png",
+     "opaque_px": 38272
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket7-034b-11.png",
+     "opaque_px": 40909
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket7-034b-12.png",
+     "opaque_px": 33807
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket7-034b-13.png",
+     "opaque_px": 44810
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket7-034b-14.png",
+     "opaque_px": 34584
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket7-034b-15.png",
+     "opaque_px": 43152
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket7-034b-16.png",
+     "opaque_px": 34504
+    }
+   ],
+   "bytes": 448958,
+   "sha256": "d33e4ade33f5f04ecaa09cf0a88125ce40934798df4905063246387cfdf52a47"
+  },
+  {
    "sheet": "paket7-035a.webp",
    "cols": 4,
    "rows": 4,
@@ -5490,6 +5856,128 @@
    ],
    "bytes": 393844,
    "sha256": "ba38698a65294381564fd767bea624ad39bf095072b7f56c0ac1993637b279c3"
+  },
+  {
+   "sheet": "paket7-035b.webp",
+   "cols": 4,
+   "rows": 4,
+   "cell": 400,
+   "cells": [
+    {
+     "index": 1,
+     "row": 0,
+     "col": 0,
+     "file": "paket7-035b-01.png",
+     "opaque_px": 28362
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "col": 1,
+     "file": "paket7-035b-02.png",
+     "opaque_px": 29630
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "col": 2,
+     "file": "paket7-035b-03.png",
+     "opaque_px": 33828
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "col": 3,
+     "file": "paket7-035b-04.png",
+     "opaque_px": 30270
+    },
+    {
+     "index": 5,
+     "row": 1,
+     "col": 0,
+     "file": "paket7-035b-05.png",
+     "opaque_px": 33000
+    },
+    {
+     "index": 6,
+     "row": 1,
+     "col": 1,
+     "file": "paket7-035b-06.png",
+     "opaque_px": 35981
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "col": 2,
+     "file": "paket7-035b-07.png",
+     "opaque_px": 37490
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "col": 3,
+     "file": "paket7-035b-08.png",
+     "opaque_px": 33005
+    },
+    {
+     "index": 9,
+     "row": 2,
+     "col": 0,
+     "file": "paket7-035b-09.png",
+     "opaque_px": 32852
+    },
+    {
+     "index": 10,
+     "row": 2,
+     "col": 1,
+     "file": "paket7-035b-10.png",
+     "opaque_px": 35600
+    },
+    {
+     "index": 11,
+     "row": 2,
+     "col": 2,
+     "file": "paket7-035b-11.png",
+     "opaque_px": 33848
+    },
+    {
+     "index": 12,
+     "row": 2,
+     "col": 3,
+     "file": "paket7-035b-12.png",
+     "opaque_px": 31361
+    },
+    {
+     "index": 13,
+     "row": 3,
+     "col": 0,
+     "file": "paket7-035b-13.png",
+     "opaque_px": 33445
+    },
+    {
+     "index": 14,
+     "row": 3,
+     "col": 1,
+     "file": "paket7-035b-14.png",
+     "opaque_px": 37349
+    },
+    {
+     "index": 15,
+     "row": 3,
+     "col": 2,
+     "file": "paket7-035b-15.png",
+     "opaque_px": 34306
+    },
+    {
+     "index": 16,
+     "row": 3,
+     "col": 3,
+     "file": "paket7-035b-16.png",
+     "opaque_px": 32592
+    }
+   ],
+   "bytes": 458774,
+   "sha256": "7cbac39d252c9f2a7cc246701627e5519773b3e286b2204ec47954890a0e656e"
   },
   {
    "sheet": "paket7-036a.webp",
@@ -12434,11 +12922,6 @@
   "paket7-119.md",
   "paket7-120.md"
  ],
- "partial_tasks": [
-  5,
-  33,
-  34,
-  35
- ],
- "note": "Female hero sheets for tasks 5,33,34,35 missing (generator blocked); reports present. Sheets original webp base64; decode.py keys magenta, cuts 4x4 cells row-major uniform pivot."
+ "partial_tasks": [],
+ "note": "Supplement included: female hero sheets tasks 5,33,34,35 arrived, no partials. Sheets original webp base64; decode.py keys magenta, cuts 4x4 cells row-major."
 }
