@@ -14,5 +14,6 @@
 | AT5 | **REPORT READY** | в този commit | `docs/AT5-SPELLS-SKILLS-AUDIT.md` — 50 `spells.json` + 37 `spells-new.json` (1 overlap: `Heartseeker`) + 77 `spell-text.json` + 40 `skill-data.json` + 96 `skill-trees.json`; Vitest 21/21 файла, 139/139 passed (3.61s). |
 | AT6 | **REPORT READY** | в този commit | `docs/AT6-ITEMS-LOOT-AUDIT.md` — 26/26 vitest файла, 166/166 passed (0 failed, 0 skipped, 11.73s); `items.json` (176) + 4 `uniques*.json` (134) с 0 дублирани ID-та и 0 липсващи имена; 4 `unsourced` tome-а. |
 | AT7 | **REPORT READY** | в този commit | `docs/AT7-AUDIO-MANIFEST-AUDIT.md` — `assets.json` 10 177/10 177 (0 dup, 0 missing); 8 audio манифеста (592 записа, 0 dup, 473 `.b64`, 119 missing); 2 399 `.b64` (1 016 audio / 121.78 MiB, 1 383 art / 557.88 MiB). |
+| AT8 | **REPORT READY** | в този commit | `docs/AT8-SIM-DETERMINISM-TEST.md` — 11/11 vitest файла, 73/73 passed (0 failed, 0 skipped, 3.75s); `same seed` hash, restore continuation, и 300-unit `<0.5ms` step зелени. |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.
