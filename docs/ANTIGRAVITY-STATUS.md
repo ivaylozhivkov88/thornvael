@@ -10,5 +10,6 @@
 | AT1 | **REPORT READY** | в този commit | `docs/AT1-ACT1-4-PLAYTEST.md` — Act 1–4 (`campaign.json`: 46 мисии + 4 града; `act1`–`act4-world.map.json` валидни) + Playwright smoke върху `dist/`: `hasCanvas: true`, `0 console.error`, `0 pageerror` за всички 4 акта. |
 | AT2 | **REPORT READY** | в този commit | `docs/AT2-BALANCE-AUDIT.md` — `gorrathul` (Act 2: 720 HP, 22–34) > `vesperion` (Act 3: 580 HP, 20–30); 44 семейства A–E растат монотонно (avg HP 54.9→140.4); 46/46 мисии в `campaign.json` без gold/XP ключове. |
 | AT3 | **REPORT READY** | в този commit | `docs/AT3-SAVE-LOAD-TEST.md` — 9/9 vitest файла, 93/93 passed (0 failed, 0 skipped, 4.64s); `SAVE_VERSION = 8` (v1→v8 миграции, checksum, damaged campaign recovery). |
+| AT4 | **REPORT READY** | в този commit | `docs/AT4-UI-OVERLAP-AUDIT.md` — Playwright `1280×720` (Town & Outskirts): `0 console.error`, `0 pageerror`, `1280×720` без overflow; `LIFE`/`MANA` `bottom=722` (+2 px), `belt-slot-1` × `dialogue-queue-count` (`51 px²`) + `VEL3` NPC/banner/toast припокривания. |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.
