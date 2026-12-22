@@ -1,0 +1,242 @@
+[
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Dune Lurker (`dune-lurker`)",
+  "file": "enemies-act2/dune-lurker.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Sand Raider (`sand-raider`)",
+  "file": "enemies-act2/sand-raider.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Dune Scarab (`dune-scarab`)",
+  "file": "enemies-act2/dune-scarab.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Claw Viper (`claw-viper`)",
+  "file": "enemies-act2/claw-viper.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Dune Beast (`dune-beast`)",
+  "file": "enemies-act2/dune-beast.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Maggot Swarm (`maggot-swarm`)",
+  "file": "enemies-act2/maggot-swarm.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Basalt Brute (`basalt-brute`)",
+  "file": "enemies-act2/basalt-brute.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R2C4",
+  "name": "Pale Burrower (`pale-burrower`)",
+  "file": "enemies-act2/pale-burrower.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Salt Crab (`salt-crab`)",
+  "file": "enemies-act2/salt-crab.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Fetish Blowdart (`fetish-blowdart`)",
+  "file": "enemies-act2/fetish-blowdart.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Witch Doctor (`witch-doctor`)",
+  "file": "enemies-act2/witch-doctor.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Spore Matron (`spore-matron`)",
+  "file": "enemies-act2/spore-matron.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Mire Wisp (`mire-wisp`)",
+  "file": "enemies-act2/mire-wisp.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Flintback (`flintback`)",
+  "file": "enemies-act2/flintback.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R4C3",
+  "name": "Lantern Eel (`lantern-eel`)",
+  "file": "enemies-act2/lantern-eel.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act2",
+  "sheet": "enemies-act2-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Silt Colossus (`silt-colossus`)",
+  "file": "enemies-act2/silt-colossus.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
