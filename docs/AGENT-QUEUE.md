@@ -98,7 +98,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 | AT11 | Antigravity тест 11 — Наемници (данни, слотове и AI тестове) | Antigravity | **REPORT READY** (`docs/AT11-MERCENARIES-AUDIT.md`: 4/4 vitest файла, 17/17 passed, 0 failed, 0 skipped, 3.25s; one-mercenary cap и follow/squad/warlord-mercs зелени) | Заявка на Ивайло 2026-12-22 19:30 Sofia |
 | AT11 | Antigravity тест 11 — Наемници (данни, слотове, AI тестове) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:30 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT12 | Antigravity тест 12 — Фракции (данни, репутация, тестове) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:31 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
-| AT13 | Antigravity тест 13 — Карта/пътища (world links, навигация, spawn points) | свободен | TODO — след AT12 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
+| AT13 | Antigravity тест 13 — Карта/пътища (world links, навигация, spawn points) | Antigravity | IN PROGRESS Antigravity 2026-12-22 19:32 Sofia | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT14 | Antigravity тест 14 — Достъпност (contrast, reduced motion, focus, tap targets) | свободен | TODO — след AT13 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT15 | Antigravity тест 15 — Производителност (бюджет, памет, bench тестове) | свободен | TODO — след AT14 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
 | AT16 | Antigravity тест 16 — Локализация BG/EN (липсващи/счупени ключове, „семе/семена“) | свободен | TODO — след AT15 | Заявка на Ивайло 2026-12-22 19:25 Sofia |
