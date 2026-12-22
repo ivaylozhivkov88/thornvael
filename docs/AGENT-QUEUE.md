@@ -1423,3 +1423,7 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 ## Бележка (2026-12-22, DeepSeek) — SLICE A + LOOK ADDENDUM: DONE
 
 SLICE A (4-посочни body анимации на героя: walk/cast/hit-flinch/block-parry/death × 2 пола = 10 сета, с екипировка върху тялото; Block/Parry + Shield Bash само с щит) и LOOK ADDENDUM (7 точки за Thornwick Market) са завършени и проверени на живо. Пълно описание, екранни снимки преди/след и CI/Deploy run ID-та: `docs/SLICE-A-HERO-BODY.md` и върхът на `docs/DEEPSEEK-STATUS.md`. BLOCKED: няма.
+
+## Бележка (2026-12-22, Antigravity) — AT2: REPORT READY
+
+AT2 (Balance audit Act 1–4) -> `REPORT READY` (`docs/AT2-BALANCE-AUDIT.md`): `gorrathul` (Act 2: 720 HP, 22–34 dmg) > `vesperion` (Act 3: 580 HP, 20–30 dmg); 44 семейства в batches A–E с монотонна прогресия (avg HP 54.9→140.4); 12/16 боса са само narrative в `content/bosses.json`; 46/46 мисии в `campaign.json` нямат gold/XP ключове.

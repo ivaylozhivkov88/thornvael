@@ -8,5 +8,6 @@
 | VEL3 | IN PROGRESS (частично) | `81bf37c1` + `1f14991f` | Проверен `hero-warrior` на 4 живи скрийншота (0 console/page errors); `ashkarath`, `gnoll`, `briar-hound` остават `НЕПРОВЕРЕНО` (`sim.x.length = 747` в Act 1, но `unitArt` не върна ключ за единиците извън кадър/мъгла). |
 | VEL4 | DRAFT READY (чака одобрение от Ивайло) | в този commit | `docs/VEL4-SHOW-WITH-PROOF.md` — избран реален бос кадър `docs/screenshots/paket6-c-boss-malakor-fight.png` (`a456949d` / `5eabefc0`), 3–5 реда BG/EN чернова с честно AI разкриване; БЕЗ линк и БЕЗ playable твърдение. |
 | AT1 | **REPORT READY** | в този commit | `docs/AT1-ACT1-4-PLAYTEST.md` — Act 1–4 (`campaign.json`: 46 мисии + 4 града; `act1`–`act4-world.map.json` валидни) + Playwright smoke върху `dist/`: `hasCanvas: true`, `0 console.error`, `0 pageerror` за всички 4 акта. |
+| AT2 | **REPORT READY** | в този commit | `docs/AT2-BALANCE-AUDIT.md` — `gorrathul` (Act 2: 720 HP, 22–34) > `vesperion` (Act 3: 580 HP, 20–30); 44 семейства A–E растат монотонно (avg HP 54.9→140.4); 46/46 мисии в `campaign.json` без gold/XP ключове. |
 
 Не е пипано: модел на герой, UI стилове, paperdoll, map data. Без `git add -A`.
