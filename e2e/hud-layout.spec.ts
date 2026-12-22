@@ -94,6 +94,10 @@ for (const viewport of [
       await page.goto("/thornvael/?hero=warrior,m,medium");
       await page.waitForFunction(() => window.__game);
       await expect(page.locator("#gothic-hud")).toBeVisible();
+      // Look addendum 4: the world is clean by default - the full-viewport automap
+      // overlay stays hidden until toggled open with the [+/-] button (or M).
+      await expect(page.locator("#minimap")).toBeHidden();
+      await page.locator("#btn-minimap-toggle").click();
       await expect(page.locator("#minimap")).toBeVisible();
       const automap = await page.locator("#minimap").evaluate((el) => {
         const r = el.getBoundingClientRect();

@@ -1,8 +1,10 @@
 /* Look addendum 7 (Ivaylo 21.12): lighter HUD chrome on desktop. Every control
    stays reachable (same buttons, same hotkeys); only padding, size and opacity
-   shrink so the world art is not buried. Phones keep their 44px touch targets.
+   shrink so the world art is not buried. Phones and touch screens keep their
+   44px touch targets ((pointer: fine) and (hover: hover) = mouse/trackpad only,
+   so e.g. an Android tablet at 1180x820 keeps the full-size install button).
    Imported after style.css so these overrides win without !important. */
-@media (min-width: 901px) and (min-height: 501px) {
+@media (min-width: 901px) and (min-height: 501px) and (pointer: fine) and (hover: hover) {
   .bar {
     flex-wrap: nowrap;
     gap: 4px;
