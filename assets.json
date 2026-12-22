@@ -61091,6 +61091,4692 @@
    "license": "own",
    "source": "Playwright live capture (build 5eabefc0)",
    "note": "VEL3 unit QA live screenshot: Thornwick Outskirts spawn (Low)"
+  },
+  {
+   "path": "public/art/banners/banner-boss.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/banners/banner-dungeon.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/banners/banner-hero-mercenaries.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/banners/banner-town.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/bitumen-sealant-jar.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/bog-moss-poultice.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/caldera-ember-core.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/charred-birch-twig.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/copper-filings-phial.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/cured-fen-hide-bundle.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/galvanic-ether-ampoule.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/leyline-spark-elixir.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/meteoric-slag-chunk.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/notarized-hex-vellum.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/ossuary-ash-incense.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/refined-harbor-steel-bar.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-ash.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-crown.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-flux.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-gale.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-kor.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-lien.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-oath.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-silt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-slag.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-tal.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-ven.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/rune-ward.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/salt-cured-sinew-coil.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/scrap-bog-iron-ingot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/star-iron-ingot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/tallied-bone-pointer.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/tanned-oxhide-strap.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/tempered-flux-powder.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/void-glass-shard.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/craft-icons/wyrm-scale-bundle.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/ashbrook-siege-company.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/ember-covenant.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/free-companies.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/greywood-charcoalmen.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/hollow-knights.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/house-of-crowns.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/ironroot-clan.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/ledger-keepers-guild.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/mire-wardens.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/order-of-the-drowned-bells.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/ravenwatch-garrison.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/temple-of-the-pale-dawn.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/the-inquisition.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/thorn-court-of-the-briar-matron.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/thornwick-toll-keepers.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/faction-emblems/tidebound-court.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/amulet.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/antidote.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/battle-axe.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/belt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/boots.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/bread.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/chainmail.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/cloak.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/crossbow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/crown.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/dagger.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/earring.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/elixir.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/flail.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/gem-blue.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/gem-green.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/gem-red.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/gloves.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/gold-coins.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/halberd.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/health-potion.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/helmet.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/hood.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/key.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/leather-armor.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/lockpick.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/long-sword.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/longbow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/mace.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/mana-potion.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/meat.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/plate-armor.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/rapier.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/ring.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/robe.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/rope.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/scroll.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/scythe.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/shield.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/short-sword.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/spear.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/staff.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/tome.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/torch.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/tower-shield.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/two-handed-sword.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/wand.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/item-icons/war-hammer.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/loading-screens/loading-act2.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/loading-screens/loading-act3.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/loading-screens/loading-act4.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/loading-screens/loading-ravenwatch.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/loading-screens/loading-thornwick.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/logo/logo-dark.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/logo/logo-gold.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/logo/logo-simple.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/logo/logo-stone.webp",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/agnes-thorne.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/aldo-pruitt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/berric-stone.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/bram-tolliver.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/casper-lint.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/corvin-ash.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/dunstan-hale.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/edda-karg.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/fenwick-s-nephew.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/henric-voss.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/hulda-brask.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/ivo-silt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/maren-quist.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/marta-quill.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/odile-fenn.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/odo-fenwick.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/pell-durn.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/pella-rusk.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/rook-sallow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/sella-marrow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/silas-pence.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/tam-wick.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/wren-hallow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/mercenary-portraits/ysolde-marr.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-10.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-11.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-12.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-13.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-14.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-15.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-16.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-17.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-18.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-19.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-2.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-20.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-21.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-22.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-23.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-24.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-25.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-26.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-27.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-28.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-29.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-3.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-30.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-31.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-32.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-4.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-5.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-6.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-7.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-8.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell-9.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/npc-portraits/cell.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-01.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-02.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-03.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-04.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-05.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-06.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-07.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-08.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-09.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-10.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-11.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-12.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-13.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-14.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-15.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/props/cell-16.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/astral-conduit.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/barbed-volley.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/battle-cry.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/blight-bolt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/bloodlust.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/bone-lattice.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/bone-splinter.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/brace-the-line.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/caldera-conduit.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/caltrop-volley.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/chain-arc.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/cinder-bolt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/cleaving-arc.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/cold-ledger.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/commanders-presence.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/deadfall-cage.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/executioners-blow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/fieldcraft.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/fireball-volley.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/frost-nova.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/gale-pin.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/glacial-spike.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/grave-chill.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/grave-poise.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/heartseeker-volley.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/heavy-edge.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/ice-armor.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/iron-bulwark.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/ironheart-reckoning.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/kindled-mastery.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/light-step.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/marrow-binding.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/meteor-shower.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/miasma-graft.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/osseous-lance.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/ossuary-vault.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/permafrost.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/phase-blink.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/piercing-longshot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/plague-of-tithes.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/quicklime-cloud.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/rallying-roar.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/rite-of-ash.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/riveted-plate.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/rot-bloom.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/searing-heat.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/shade-pact.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/shatter-mastery.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/shield-charge.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/snare-line.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/soul-siphon.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/steady-draw.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/tailwind.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/tempest-fusillade.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/threshold-toll.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/unbreakable.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/war-banner.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/weir-snares.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/whirlwind.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/windcut-bolt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/skill-icons/yew-tension.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/acid-rain.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/blessing.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/blizzard.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/bodkin-shot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/brine-frost.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/chain-frost.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/chain-lightning.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/cinder-lance.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/cleave-arc.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/corpse-burst.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/executioners-blow.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/fire-bolt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/fireball.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/flame-burst.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/frost-bolt.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/gale.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/grave-chill.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/grit-through-pain.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/hamstring-cut.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/haste.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/healing-rain.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/healing.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/heartseeker.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/ice-storm.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/ignite.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/inferno.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/iron-skin.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/lightning.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/mana-burn.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/marrow-dart.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/meditation.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/meteor.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/peat-gas-blast.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/poison-cloud.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/quake.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/resurrect.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/rock-throw.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/shield-bash.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/siphon-ley.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/static-arc.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/stone-curse.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/stone-skin.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/sunder-plate.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/thunderstorm.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/time-warp.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/vitrify.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/volley-of-reeds.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/weaken.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/whirlwind-maul.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/spell-icons/wind-ward.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/ancient-bronze-relic-idol.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/caldera-cinder-ruby.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/chipped-border-garnet.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/copper-coins-small-pile.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/copper-ingot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/gold-coins-small-pile.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/gold-ingot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/golden-chalice-with-gemstones.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/jeweled-golden-crown.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/leather-pouch-spilling-cut-gems.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/ledger-crowns-stack-of-crown-stamped-gold-coins.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/pre-schism-diamond.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/silver-coins-small-pile.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/silver-ingot.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/tide-mirror-opal.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/treasure-icons/treasure-chest-overflowing-with-coins-and-gems.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-2.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-3.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-4.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-5.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-6.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-7.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-8.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell-9.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/cell.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/checkbox.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/disabled.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/health-bar.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/mana-bar.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/scrollbar.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/slider.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/art/ui-art/tooltip.png",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/achievement-unlocked.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-act2-swamp.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-act4-lava.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-port-day.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-port-night.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-ravenwatch-wind.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-town-day.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-town-market.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient-town-night.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient2_night.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient2_rain.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient2_town.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ambient2_wind.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/arena-daily-cap.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/arena-run-abandoned.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/arena-wave-cleared.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/bounty-accepted.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/bounty-completed.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/bounty-expired.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/bounty-poster-tear.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/combat-act1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/corruption-dark-choice.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/corruption-threshold.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/craft-recipe-learned.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/craft-reroll.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/craft-salvage.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/day-night-transition.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/dungeon-ambient.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/encounter-sting.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_bell-distant.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_birds-dawn.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_cave-drips.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_crow-caw.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_door-creak.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_fire-crackle.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_gust-rain-burst.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_night-insects.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_rain-light.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_river.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_swamp.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_thunder-distant.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_waterfall.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/env_wind-thorns.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/faction-rep-down.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/faction-rep-up.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/faction-territory-taken.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/faction-war-declared.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_act-complete.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_boss-defeated-a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_boss-defeated-b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_boss-defeated-new.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_boss-defeated.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_death-sting.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_level-up-a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_level-up-b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_level-up-new.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_level-up.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_quest-complete-a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_quest-complete-b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_quest-complete-new.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_quest-complete.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_rare-item.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_town-reached.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_unlock.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_victory-a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_victory-b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_victory-large.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/fanfare_victory-small.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_armor_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_armor_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_armor_3.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_bone_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_bone_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_bone_3.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_flesh_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_flesh_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_flesh_3.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_magic_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_magic_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_magic_3.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_stone_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_stone_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_stone_3.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_wood_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_wood_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit2_wood_3.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_armor_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_armor_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_bone_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_bone_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_flesh_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_flesh_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_shield_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_shield_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_stone_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_stone_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_wood_1.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/hit_wood_2.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ledger-defaulted-garnish.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ledger-overdue-stage.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ledger-repaid-full.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_dark-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_dark-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_earth-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_earth-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_fire-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_fire-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_holy-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_holy-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_ice-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_ice-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_lightning-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_lightning-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_poison-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_poison-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_wind-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic2_wind-impact.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_dark-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_dark-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_earth-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_earth-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_fire-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_fire-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_holy-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_holy-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_ice-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_ice-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_lightning-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_lightning-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_poison-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_poison-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_wind-cast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/magic_wind-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/menu-theme.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/mercenary-death.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/mercenary-deserted.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/mercenary-dismissed.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/mercenary-hired.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/mercenary-loyalty-up.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/mode-selected.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ngplus-started.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ngplus-unlocked.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_baker.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_beggar.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_blacksmith.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_butcher.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_child_fortuneteller.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_child_scribe.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_child_stablehand.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_female_baker.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_female_herbalist.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_female_thief.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_fortune-teller.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_guard.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_herbalist.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_innkeeper.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_male_blacksmith.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_male_guard.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_male_merchant.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_merchant.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_moneylender.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_old_beggar.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_old_priest.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_old_veteran.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_priest.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_scribe.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_stablehand.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_tax-collector.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_thief.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/npc_veteran.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-061-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-062-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-063-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-13.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-14.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-15.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-064-16.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-13.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-14.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-15.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-065-16.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-13.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-14.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-15.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-066-16.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-067-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-068-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-01.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-02.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-03.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-04.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-05.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-06.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-07.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-08.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-09.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-10.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-11.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket8-112-12.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-097a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-097b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-097c.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-097d.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-097e.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-097f.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098c.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098d.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098e.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098f.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098g.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098h.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098i.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098j.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098k.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-098l.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110c.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110d.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110e.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110f.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110g.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110h.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110i.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110j.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110k.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-110l.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111a.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111b.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111c.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111d.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111e.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111f.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111g.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111h.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111i.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111j.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111k.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/paket9-111l.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/pet-bond-up.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/pet-downed.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/pet-fed.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/pet-revived.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/pet-skill.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_arch-mage.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_arch-warden.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_elder-juggernaut.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_ember-overlord.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_high-tide-oracle.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_inquisitor.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_ironclad-leviathan.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_krag-ironhide.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/roar_malakor.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/season-weather-change.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/secret-boss-unlocked.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/seed-accepted.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/seed-rejected.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/sfx_axe-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/sfx_crossbow-release.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/sfx_sword-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step2_gravel.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step2_mud.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step2_stone.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step2_wood.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_ash.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_grass.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_mud.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_sand.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_snow.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_stone.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_water.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/step_wood.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/town-ravenwatch.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/town-thornwick.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/transmog-applied.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/transmog-collection-complete.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_click.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_close.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_coin.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_equip.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_error.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_levelup.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_map-open.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_open.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_page-turn.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_potion-drink.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_quest-complete.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui2_success.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_click.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_close.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_coin.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_equip.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_error.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_hover.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_level-up.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_map-open.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_open-inventory.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_page-turn.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_potion-drink.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/ui_quest-complete.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/victory-sting.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_anvilmaw-smith.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_ash-weaver.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_basalt-brute.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_briar-hound.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_cinder-shaman.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_cinderhorn.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_cinderling.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_claw-viper.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_crowned-maw.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_cultist-warden.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_doom-knight.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_dune-beast.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_dune-lurker.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_dune-scarab.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_fallen-shaman.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_fetish-blowdart.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_flintback.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_gloom-stag.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_gnoll.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_greater-mummy.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_hollow-king.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_hollow-knight.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_lantern-eel.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_maggot-swarm.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_mire-wisp.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_night-orchard.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_pale-burrower.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_quill-fiend.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_redglass-drake.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_rootbound.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_salt-crab.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_sand-raider.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_silt-colossus.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_spore-matron.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_thorn-boar.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_wendigo-bruiser.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_witch-doctor.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/voice_zombie.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_arrow-hit-wood.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_axe-hit-wood.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_axe-swing.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_bow-draw.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_bow-release-arrow.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_crossbow-shot.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_dagger-stab.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_dagger-throw.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_flail-chain.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_mace-hit.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_mace-swing.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_magic-enchant.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_shield-bash.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_shield-block.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_spear-thrust.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_sword-hit-armor.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_sword-hit-flesh.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_sword-parry.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_sword-swing-heavy.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/realistic452/weapon_sword-swing-light.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/themes/theme-combat.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/themes/theme-defeat.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/themes/theme-dungeon.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/themes/theme-town.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
+  },
+  {
+   "path": "public/audio/themes/theme-victory.mp3",
+   "license": "own",
+   "source": "Ivaylo/Muse approved asset (decoded from .b64)",
+   "note": "Decoded in Slice D-1/E-1/F-1"
   }
  ],
  "townart/portrait-necromancer.png": {
