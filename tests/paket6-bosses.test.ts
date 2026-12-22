@@ -375,18 +375,18 @@ describe('paket 6 bosses - themes, roars and main menu (Slice C)', () => {
       // Weapon SFX drafts are decoded + registered now; live wiring belongs to Slice F.
       expect(ALL_ON_DEMAND_SFX_IDS.includes(name)).toBe(false);
     }
-    // 11 wired themes: Arch-Mage is unwired per 22.12 11:10 correction (its mp3 stays on disk).
-    expect(PAKET6_UNWIRED_BOSS_THEMES).toEqual(['arch-mage']);
-    expect(Object.keys(PAKET6_BOSS_THEMES)).toEqual([...SLUGS].filter((s) => s !== 'arch-mage'));
-    expect(PAKET6_BOSS_THEME_SLUGS.length).toBe(11);
+    // All 12 themes wired (Arch-Mage approved and decoded on 22.12 15:13).
+    expect(PAKET6_UNWIRED_BOSS_THEMES).toEqual([]);
+    expect(Object.keys(PAKET6_BOSS_THEMES)).toEqual([...SLUGS]);
+    expect(PAKET6_BOSS_THEME_SLUGS.length).toBe(12);
     expect(Object.keys(PAKET6_BOSS_ROARS)).toEqual([...SLUGS]);
-    expect(Object.keys(AUDIO_ASSET_OVERRIDES).length).toBe(23);
-    expect(AUDIO_ASSET_OVERRIDES['music_boss_arch-mage']).toBeUndefined();
+    expect(Object.keys(AUDIO_ASSET_OVERRIDES).length).toBe(24);
+    expect(AUDIO_ASSET_OVERRIDES['music_boss_arch-mage']).toBe('audio/boss-themes/music_boss_arch-mage.mp3');
     expect(existsSync(audio('audio/boss-themes/music_boss_arch-mage.mp3'))).toBe(true);
     expect(assets.find((a) => a.path === 'public/audio/boss-themes/music_boss_arch-mage.mp3')?.license).toBe('own');
   });
 
-  it('maps 11 wired paket 6 boss themes and all 12 roars, leaving Arch-Mage without theme, 4 story bosses on legacy audio', () => {
+  it('maps all 12 wired paket 6 boss themes and all 12 roars, 4 story bosses on legacy audio', () => {
     const aliases: Record<string, string> = {
       'krag-ironhide': 'krag-ironhide',
       'dreadlord-malakor': 'malakor',
@@ -412,19 +412,14 @@ describe('paket 6 bosses - themes, roars and main menu (Slice C)', () => {
     }
     for (const slug of SLUGS) {
       expect(getBossRoarSfx(slug)).toBe(`boss_roar_${slug}`);
-      if (slug === 'arch-mage') {
-        expect(getBossMusic(slug)).toBe('music_battle_elite');
-        expect(getBossMusic(slug, 2)).toBe('music_battle_elite');
-      } else {
-        expect(getBossMusic(slug)).toBe(`music_boss_${slug}`);
-      }
+      expect(getBossMusic(slug)).toBe(`music_boss_${slug}`);
     }
-    // Arch-Mage (unwired theme): previous fallback track, roar still wired, no theme override/path.
+    // Arch-Mage (now wired per 22.12 15:13 approval).
     expect(paket6BossSlugForId('arch-mage-malrik')).toBe('arch-mage');
-    expect(getBossMusic('arch-mage-malrik', 1)).toBe('music_battle_elite');
-    expect(getBossMusic('arch-mage-malrik', 2)).toBe('music_battle_elite');
+    expect(getBossMusic('arch-mage-malrik', 1)).toBe('music_boss_arch-mage');
+    expect(getBossMusic('arch-mage-malrik', 2)).toBe('music_boss_arch-mage');
     expect(getBossRoarSfx('arch-mage-malrik')).toBe('boss_roar_arch-mage');
-    expect(audioAssetSrc('music_boss_arch-mage', '/thornvael/')).toBe('/thornvael/audio/music_boss_arch-mage.m4a');
+    expect(audioAssetSrc('music_boss_arch-mage', '/thornvael/')).toBe('/thornvael/audio/boss-themes/music_boss_arch-mage.mp3');
     expect(audioAssetSrc('boss_roar_arch-mage', '/thornvael/')).toBe('/thornvael/audio/boss-roars-sfx/roar_arch-mage.mp3');
     // Legacy story bosses unchanged (same .m4a paths and ashkarath phase-2 theme).
     expect(getBossMusic('morvessa', 1)).toBe('music_boss_morvessa');
@@ -482,10 +477,10 @@ describe('paket 6 bosses - themes, roars and main menu (Slice C)', () => {
     expect(d2.getCurrentTrackId()).toBe('music_boss_ashkarath_phase2');
     expect(fight.created.at(-1)!.src).toBe('/thornvael/audio/music_boss_ashkarath_phase2.m4a');
     expect(fight.created.at(-1)!.playbackRate).toBe(0.8);
-    // Arch-Mage boss gets the previous fallback track (unwired theme) at normal rate.
+    // Arch-Mage boss now plays the approved music_boss_arch-mage theme at 0.8x rate.
     d2.triggerBossPhase('arch-mage-malrik', 1, undefined, 1900);
-    expect(d2.getCurrentTrackId()).toBe('music_battle_elite');
-    expect(fight.created.at(-1)!.playbackRate).toBe(1);
+    expect(d2.getCurrentTrackId()).toBe('music_boss_arch-mage');
+    expect(fight.created.at(-1)!.playbackRate).toBe(0.8);
     // Every wired paket 6 theme + all 12 roars resolve to an existing file.
     for (const slug of PAKET6_BOSS_THEME_SLUGS) {
       const url = audioAssetSrc(`music_boss_${slug}`, '/thornvael/');

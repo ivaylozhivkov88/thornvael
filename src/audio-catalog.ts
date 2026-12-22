@@ -125,13 +125,11 @@ export const PAKET6_BOSS_SLUGS: readonly Paket6BossSlug[] = [
 ];
 
 /**
- * 22.12.2026 11:10 correction: the Arch-Mage theme is being redone and must NOT be wired.
- * Its mp3 stays in public/audio/boss-themes/ (decoded + registered), but it is not mapped
- * here and getBossMusic falls back to music_battle_elite for the Arch-Mage boss.
+ * 22.12.2026 15:13 update: the newly approved Arch-Mage theme is now wired (sha256 verified, .b64 removed).
  */
-export const PAKET6_UNWIRED_BOSS_THEMES: readonly Paket6BossSlug[] = ['arch-mage'];
+export const PAKET6_UNWIRED_BOSS_THEMES: readonly Paket6BossSlug[] = [];
 
-/** 11 wired paket-6 boss themes (all 12 minus the unwired Arch-Mage theme). */
+/** All 12 wired paket-6 boss themes. */
 export const PAKET6_BOSS_THEME_SLUGS: readonly Paket6BossSlug[] = PAKET6_BOSS_SLUGS.filter(
   (slug) => !PAKET6_UNWIRED_BOSS_THEMES.includes(slug),
 );
