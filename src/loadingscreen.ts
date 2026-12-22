@@ -1,3 +1,4 @@
+import { loadingScreenUrl } from './art-catalog';
 import { detectReducedMotion } from './fx/config';
 import { BUNDLED_LOADING_TIPS, getLoadingTip, hydrateCuratedTips } from './tips';
 
@@ -57,6 +58,31 @@ export const LOADING_SCENES: readonly LoadingScene[] = [
     src: 'art/slides/slide_ending_a_purging.jpg',
     title: 'The Purging Dawn',
     subtitle: 'A realm cleansed in fire',
+  },
+  {
+    src: loadingScreenUrl('loading-thornwick', '')?.replace(/^\//, '') ?? 'art/loading-screens/loading-thornwick.webp',
+    title: 'Thornwick Market',
+    subtitle: 'Act I — Timber, rain and the border watch',
+  },
+  {
+    src: loadingScreenUrl('loading-ravenwatch', '')?.replace(/^\//, '') ?? 'art/loading-screens/loading-ravenwatch.webp',
+    title: 'Ravenwatch',
+    subtitle: 'Act I — Lanterns over the wet stone',
+  },
+  {
+    src: loadingScreenUrl(2, '')?.replace(/^\//, '') ?? 'art/loading-screens/loading-act2.webp',
+    title: 'The Redmarsh',
+    subtitle: 'Act II — Flooded roads and forgotten bells',
+  },
+  {
+    src: loadingScreenUrl(3, '')?.replace(/^\//, '') ?? 'art/loading-screens/loading-act3.webp',
+    title: 'Oakhaven Coast',
+    subtitle: 'Act III — Sea salt and sunken vaults',
+  },
+  {
+    src: loadingScreenUrl(4, '')?.replace(/^\//, '') ?? 'art/loading-screens/loading-act4.webp',
+    title: 'Ironcamp Caldera',
+    subtitle: 'Act IV — Ash, steel and the Cinder King',
   },
   {
     src: 'art/slides/slide_ending_a_dawn.jpg',
