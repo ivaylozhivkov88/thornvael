@@ -571,7 +571,7 @@ export function secondaryMotion(
       if (frame <= 0) return { scaleX: 1.05, scaleY: 0.94 };
       if (frame === 1) return { scaleX: 0.96, scaleY: 1.06 };
       if (frame === 2) return { scaleX: 0.98, scaleY: 1.03 };
-      return { scaleX: 1, scaleY: 1 };
+      return { scaleX: 1.015, scaleY: 0.985 };
     }
     case 'hurt':
       return frame === 0 ? { scaleX: 1.03, scaleY: 0.92 } : { scaleX: 1, scaleY: 1 };

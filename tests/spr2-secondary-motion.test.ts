@@ -34,7 +34,7 @@ describe('SPR2: secondaryMotion', () => {
     expect(secondaryMotion(pose('attack', 0), 0, false)).toEqual({ scaleX: 1.05, scaleY: 0.94 });
     expect(secondaryMotion(pose('attack', 1), 0, false)).toEqual({ scaleX: 0.96, scaleY: 1.06 });
     expect(secondaryMotion(pose('attack', 2), 0, false)).toEqual({ scaleX: 0.98, scaleY: 1.03 });
-    expect(secondaryMotion(pose('attack', 3), 0, false)).toEqual({ scaleX: 1, scaleY: 1 });
+    expect(secondaryMotion(pose('attack', 3), 0, false)).toEqual({ scaleX: 1.015, scaleY: 0.985 });
     expect(secondaryMotion(pose('cast', 1), 0, false).scaleY).toBeGreaterThan(1);
   });
 
