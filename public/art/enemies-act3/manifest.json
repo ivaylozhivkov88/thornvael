@@ -1,0 +1,242 @@
+[
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R1C1",
+  "name": "Hollow Knight (`hollow-knight`, от данните)",
+  "file": "enemies-act3/hollow-knight.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R1C2",
+  "name": "Hollow King (`hollow-king`, от данните)",
+  "file": "enemies-act3/hollow-king.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R1C3",
+  "name": "Greater Mummy (`greater-mummy`, от данните)",
+  "file": "enemies-act3/greater-mummy.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R1C4",
+  "name": "Ruin Mite (`ruin-mite`, от данните)",
+  "file": "enemies-act3/ruin-mite.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R2C1",
+  "name": "Night Orchard (`night-orchard`, от данните)",
+  "file": "enemies-act3/night-orchard.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R2C2",
+  "name": "Rift Moth (`rift-moth`, от данните)",
+  "file": "enemies-act3/rift-moth.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R2C3",
+  "name": "Dread Knight (`doom-knight`, от данните)",
+  "file": "enemies-act3/doom-knight.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R2C4",
+  "name": "Ash Weaver (`ash-weaver`, от данните)",
+  "file": "enemies-act3/ash-weaver.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R3C1",
+  "name": "Tide Warden (чернова, измислено)",
+  "file": "enemies-act3/tide-warden.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R3C2",
+  "name": "Corsair Raider (чернова, измислено)",
+  "file": "enemies-act3/corsair-raider.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R3C3",
+  "name": "Harbor Brute (чернова, измислено)",
+  "file": "enemies-act3/harbor-brute.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R3C4",
+  "name": "Brine Revenant (чернова, измислено)",
+  "file": "enemies-act3/brine-revenant.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R4C1",
+  "name": "Seawall Archer (чернова, измислено)",
+  "file": "enemies-act3/seawall-archer.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R4C2",
+  "name": "Drowned Bell-Keeper (чернова, измислено)",
+  "file": "enemies-act3/drowned-bell-keeper.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R4C3",
+  "name": "Ash Corsair (чернова, измислено)",
+  "file": "enemies-act3/ash-corsair.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ },
+ {
+  "category": "enemies-act3",
+  "sheet": "enemies-act3-sheet1.webp",
+  "cell": "R4C4",
+  "name": "Citadel Sentinel (чернова, измислено)",
+  "file": "enemies-act3/citadel-sentinel.png",
+  "size": [
+   400,
+   400
+  ],
+  "pivot": [
+   200,
+   400
+  ]
+ }
+]
