@@ -42,6 +42,8 @@ export interface SaveState {
   campaignDamaged?: boolean; // a campaign snapshot was present but failed validation at load and was dropped (Q5); the mission itself is intact
   steppedQuests?: unknown; // serialized SteppedQuestSaveV2 state
   reputation?: number; // town/faction reputation score
+  /** Persistent hero that owns this save (RDY8); absent on legacy untagged saves. */
+  characterId?: string;
 }
 export interface SaveFile {
   format: typeof SAVE_FORMAT;
@@ -113,6 +115,7 @@ export function campaignSnapshot(raw: unknown): CampaignRecord {
   const r = parseRecord(raw);
   const bad = (): never => { throw new Error('This campaign snapshot is damaged or from an unsupported version.'); };
   if (!r || !validProgress(r.progress) || ![0, 1, 2, 3].includes(r.hero.cls) || typeof r.hero.female !== 'boolean') return bad();
+  if (r.characterId !== undefined && (typeof r.characterId !== 'string' || !r.characterId.trim())) return bad();
   if (r.last !== null && (!r.last || typeof r.last.node !== 'string' || !r.progress.unlocked.includes(r.last.node)
     || typeof r.last.win !== 'boolean' || typeof r.last.text !== 'string' || ![r.last.up, r.last.size, r.last.gold].every(uint))) return bad();
   if (r.carry !== null) {
@@ -257,6 +260,9 @@ export function migrateSave(raw: unknown): SaveFile {
   if (!Number.isInteger(s.saveVersion) || s.saveVersion < 1) throw new Error('This save has no version.');
   if (s.saveVersion > SAVE_VERSION) throw new Error(`This save is from a newer version of the game (${s.gameVersion}). Update the game first.`);
   if (!s.state?.doc || !s.state.snap) throw new Error('This save is damaged.');
+  if (s.state.characterId !== undefined && (typeof s.state.characterId !== 'string' || !s.state.characterId.trim())) {
+    throw new Error('This save is damaged.');
+  }
   // Integrity first, before any migration mutates the envelope. Saves written before the
   // checksum existed have none and are accepted; a wrong one means the bytes changed.
   if (s.checksum !== undefined && (typeof s.checksum !== 'string' || saveChecksum(s) !== s.checksum)) {

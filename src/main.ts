@@ -95,7 +95,7 @@ import { mergeQuestFlags, setFlag } from "./campaign-flags";
 import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
 import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { MERC_CAP, capMercs, partyMercIds } from "./party";
-import { characterCarry, getCharacter, saveCharacter } from "./characters";
+import { characterCarry, characterLevel, getCharacter, refreshCharacterLevel, saveCharacter } from "./characters";
 import { CLASS_KEYS, DIFFICULTY_KEYS, freshRecordAt, type CampaignRecord } from "./flow";
 import { activeWorldExits, nextZoneNavLeg } from "./connected-world";
 import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneClearBounty, zoneGarrison, type ZoneFoe } from "./world-zones";
@@ -103,8 +103,9 @@ import { type ZoneObjective, type ZoneObjectiveState } from "./zone-objectives";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
-import { getSave, restoreSaveCampaign } from "./savedb";
-import { SaveUi } from "./saveui";
+import { autoSlotFor, getSave, isAutoSlot, restoreSaveCampaign } from "./savedb";
+import { SaveUi, simulationPaused } from "./saveui";
+import { applyZoneEventChoiceOnce, isZoneEventShown, zoneEventFlag } from "./zone-events";
 import { TownUi, type ShopTrade } from "./townui";
 import {
   Role,
@@ -367,7 +368,7 @@ const params = initialParams;
 /** Zone-to-zone travel reloads the page, so the mission intro must not play a second time. */
 const seamlessEntry = params.has("resume");
 /** The persistent hero that plays this page (picked on the hero screen); null for a one-off hero. */
-const activeChar = params.has("char")
+let activeChar = params.has("char")
   ? await getCharacter(params.get("char")!)
   : null;
 const crowd = params.has("crowd"); // 300 units, all yours, no combat: the crowd-movement benchmark
@@ -394,7 +395,7 @@ if (loadId && !crowd && !stress && !battle) {
   try {
     const save = await getSave(loadId);
     if (!save) {
-      if (loadId === "auto") {
+      if (isAutoSlot(loadId)) {
         location.replace("./?menu=hub");
       }
       throw new Error(`"${loadId}" is empty.`);
@@ -404,6 +405,12 @@ if (loadId && !crowd && !stress && !battle) {
   } catch (e) {
     missionError = (e as Error).message;
   }
+}
+// A loaded slot carries its owning hero id: resolve the persistent hero from the save itself,
+// so Continue/slot load keeps tagging future saves and never drops back to an untagged one.
+if (resumed?.save.state.characterId) {
+  const owner = await getCharacter(resumed.save.state.characterId);
+  if (owner) activeChar = owner;
 }
 if (!resumed && missionName && !crowd && !stress && !battle) {
   try {
@@ -558,7 +565,15 @@ if (campaignId && loadedMission) {
         cls: heroCls < 0 ? 0 : heroCls,
         female: sex === "f" || sex === "female",
       }, heroDiff < 0 ? 1 : heroDiff);
+      if (activeChar) crec.characterId = activeChar.id;
       await writeRecord(crec).catch(() => {});
+    }
+    // A hero-owned campaign record carries its owner id (RDY8): Continue in the shell only
+    // resumes a record tagged with the selected hero. Tag fresh/restored records when the
+    // loaded save itself proves the owner (never guess for an untagged legacy save).
+    if (crec && activeChar && !crec.characterId && (!resumed || resumed.save.state.characterId === activeChar.id)) {
+      crec.characterId = activeChar.id;
+      void writeRecord(crec).catch(() => {});
     }
     if (!crec) campaign = null;
     if (resumed && !crec) missionError = S.save.legacyCampaign;
@@ -645,6 +660,22 @@ function revealTownZone(): void {
   sim.fogVersion++;
 }
 if (isTownNode || (campaign && campaignId?.startsWith("town-"))) revealTownZone();
+// RDY8: HUD name/level must be right from the first frame, including while the opening
+// dialogue still holds the hero creation (no "Hero / Lvl 1" placeholder during the intro).
+if (campaign && crec && activeChar) {
+  const hudName = document.getElementById("hud-hero-name");
+  if (hudName) hudName.textContent = activeChar.name;
+  const hudLvl = document.getElementById("hud-hero-lvl");
+  if (hudLvl) {
+    const savedHero = resumed?.save.state.snap.hero;
+    const lvl = savedHero
+      ? (savedHero.level ?? 1)
+      : crec.carry?.hero
+        ? crec.carry.hero.level ?? 1
+        : characterLevel(activeChar);
+    hudLvl.textContent = `Lvl ${Math.max(1, Math.floor(lvl))}`;
+  }
+}
 // Authored zone objectives: a fetch item must exist before the first clear check, and a `su`
 // zone keeps its named encounter even if the map only names the family.
 authorZoneObjectives();
@@ -1261,6 +1292,7 @@ const campaignLifecycle = createCampaignLifecycle({
   getMissionName: () => missionName,
   getIsTownNode: () => isTownNode,
   getSlots: () => slots,
+  autoSlot: () => autoSlotFor(activeChar?.id ?? null),
   alive,
   army,
   setUserPause: (v) => {
@@ -3333,6 +3365,14 @@ const saveUi = new SaveUi({
   },
   label: () =>
     `${loadedMission?.doc.name ?? S.title}, ${sim.hero ? S.hero.classNames[sim.hero.cls] : ""}, ${Math.floor(sim.tick / TICKS_PER_SECOND / 60)} min`,
+  characterId: () => activeChar?.id ?? null,
+  onSaved: (state: SaveState) => {
+    const hero = state.snap.hero;
+    if (!activeChar || !hero) return;
+    const lvl = hero.level;
+    if (typeof lvl === "number" && Number.isFinite(lvl) && lvl >= 1) activeChar.level = Math.floor(lvl);
+    return refreshCharacterLevel(activeChar.id, hero);
+  },
   toast,
   onOpen: () => {
     if (!bookEl.hidden) closeBook();
@@ -3835,7 +3875,7 @@ function autosave(): void {
   });
 }
 setInterval(() => {
-  if (!hidden && !userPause && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND)
+  if (!hidden && !userPause && !saveUi.open && sim.tick - lastAutosave >= 15 * TICKS_PER_SECOND)
     autosave();
 }, 3000);
 function preloadKnownSpellAudio(): Promise<void> {
@@ -5918,7 +5958,7 @@ function advanceStep(): void {
 
     if (alive(sim.hero.id) && !outcome) {
       const autoPotPct = preferences.autoPotionThresholdPct ?? 0;
-      if (autoPotPct > 0 && !userPause) {
+      if (autoPotPct > 0 && !simulationPaused({ hidden, userPause, savesOpen: saveUi.open })) {
         const hpMax = Math.max(1, sim.cb.hpMax[sim.hero.id]);
         const hpPct = (sim.cb.hp[sim.hero.id] / hpMax) * 100;
         if (hpPct > 0 && hpPct <= autoPotPct) {
@@ -6178,12 +6218,21 @@ function applyZoneEventEffect(effect: {
   }
 }
 
-/** Show a zone's bound random event once per run (panel with its choices). */
+/** Show a zone's bound random event once per hero-campaign (RDY8: never again on Continue). */
 function showZoneEvent(zoneId: string): void {
   if (shownZoneEvents.has(zoneId)) return;
   const event: ZoneEvent | undefined = zoneContent.events.get(zoneId);
   if (!event) return;
+  // Persisted shown flag: resuming an autosave no longer pops "A Moment on the Road" again.
+  if (crec && isZoneEventShown(crec.progress.flags, event.id, "shown")) {
+    shownZoneEvents.add(zoneId);
+    return;
+  }
   shownZoneEvents.add(zoneId);
+  if (crec) {
+    crec.progress = setFlag(crec.progress, zoneEventFlag(event.id, "shown"), true);
+    void saveRecord();
+  }
   const title = event.id.replace(/^evt-/, "A Moment on the Road: ");
   openPanel(title, event.text, false, zoneId);
   for (const choice of event.choices ?? []) {
@@ -6191,7 +6240,15 @@ function showZoneEvent(zoneId: string): void {
     btn.className = "tv-btn";
     btn.textContent = choice.label;
     btn.onclick = () => {
-      if (choice.effect) applyZoneEventEffect(choice.effect);
+      // Idempotent claim: the same event (same envelope / resumed campaign) can never pay twice.
+      if (crec) {
+        if (!crec.progress.flags) crec.progress = setFlag(crec.progress, zoneEventFlag(event.id, "shown"), true);
+        applyZoneEventChoiceOnce(crec.progress.flags!, event.id, choice.effect, (eff) => {
+          applyZoneEventEffect(eff);
+          crec!.progress = setFlag(crec!.progress, zoneEventFlag(event.id, "claimed"), true);
+          void saveRecord();
+        });
+      } else if (choice.effect) applyZoneEventEffect(choice.effect);
       openPanel(title, choice.outcome, false, zoneId);
       if (telemetry.enabled) {
         telemetry.event("zone_event", { zone: zoneId, detail: event.id });
@@ -6886,7 +6943,7 @@ function frame(): void {
       } catch {}
     }
   }
-  if (!hidden && !userPause) {
+  if (!simulationPaused({ hidden, userPause, savesOpen: saveUi.open })) {
     if (!renderer.feel.isFrozen(now)) {
       acc += dt * SPEEDS[speedIdx];
     }
@@ -7036,7 +7093,7 @@ function frame(): void {
   if (age >= 1) ping = null;
   const t0 = performance.now();
   playFx();
-  if (!hidden && !userPause) playSteps(now);
+  if (!simulationPaused({ hidden, userPause, savesOpen: saveUi.open })) playSteps(now);
   updateMusic(now);
   const pauseSig = userPause ? getPauseRenderSig() : "";
   const pauseUnchanged =
@@ -7051,7 +7108,7 @@ function frame(): void {
     pauseUnchanged ||
     (userPause && isAnyModalOpen() && !modalFrameDirty);
   if (!freezeWorldDraw) {
-    renderer.draw(sim, prevX, prevY, hidden || userPause ? 1 : acc / STEP_MS, {
+    renderer.draw(sim, prevX, prevY, simulationPaused({ hidden, userPause, savesOpen: saveUi.open }) ? 1 : acc / STEP_MS, {
       selected,
       box: boxDrag,
       ping: ping ? { x: ping.x, y: ping.y, age } : null,
@@ -7084,7 +7141,7 @@ function frame(): void {
   // average/tail stays under ~80% of the display refresh it spends resolution
   // scale first, then effect detail; a sustained smooth stretch climbs back
   // (see adaptive-quality.ts). Hidden tabs and manual pause freeze the timers.
-  const frameActive = !hidden && !userPause;
+  const frameActive = !simulationPaused({ hidden, userPause, savesOpen: saveUi.open });
   const frameStats = frameActive ? frameMonitor.push(dt) : frameMonitor.stats();
   if (!frameActive) frameMonitor.reset();
   if (frameActive && !refreshLocked) {

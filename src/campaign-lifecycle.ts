@@ -39,6 +39,8 @@ export interface CampaignLifecycleContext {
   persistChar: (finished: boolean, clearedDifficulty?: number) => Promise<boolean>;
   saveRecord?: (rec: CampaignRecord) => Promise<unknown>;
   suppressAutosave?: () => void;
+  /** Current hero's autosave slot id (per-hero `auto:<id>`, RDY8). Defaults to legacy auto. */
+  autoSlot?: () => string;
 }
 
 export interface CampaignLifecycleController {
@@ -56,6 +58,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
   const waypointModal = new WaypointTravelModal();
   let isTransitioning = false;
   const persistRecord = (r: CampaignRecord): Promise<unknown> => (ctx.saveRecord ? ctx.saveRecord(r) : writeRecord(r));
+  const currentAuto = (): string => ctx.autoSlot?.() ?? AUTO;
 
   const withCharParam = (url: string): string => {
     const activeChar = ctx.getActiveChar();
@@ -151,7 +154,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     }
     ctx.suppressAutosave?.();
     await persistRecord(crec);
-    await deleteSave(AUTO).catch(() => undefined);
+    await deleteSave(currentAuto()).catch(() => undefined);
     const backUrl = withQuery(withCharParam(nodeUrl(targetNode)), {
       spawnX: tp.x,
       spawnY: tp.y,
@@ -212,7 +215,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       }
       ctx.suppressAutosave?.();
       await persistRecord(crec);
-      await deleteSave(AUTO).catch(() => undefined);
+      await deleteSave(currentAuto()).catch(() => undefined);
       location.assign(withCharParam(`${nodeUrl(townNode)}&tpReturn=1`));
     }
   }
@@ -301,7 +304,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
           }
           ctx.suppressAutosave?.();
           await persistRecord(crec);
-          await deleteSave(AUTO).catch(() => undefined);
+          await deleteSave(currentAuto()).catch(() => undefined);
           const url = withCharParam(withQuery(nodeUrl(targetNode), {
             session: crec.progress.sessionSeed ?? 1234567,
           }));
@@ -357,7 +360,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
         ctx.playSfx('select_hero', 5);
         ctx.suppressAutosave?.();
         await persistRecord(crec);
-        await deleteSave(AUTO).catch(() => undefined);
+        await deleteSave(currentAuto()).catch(() => undefined);
         const url = withCharParam(withQuery(nodeUrl(targetNode), {
           spawnX: exit.targetX,
           spawnY: exit.targetY,
@@ -397,7 +400,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       ctx.setCrec(updated);
       await persistRecord(updated);
     }
-    await deleteSave(AUTO).catch(() => undefined);
+    await deleteSave(currentAuto()).catch(() => undefined);
     location.assign('./?menu=hub');
   }
 
@@ -446,7 +449,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     ctx.setCrec(crec);
     ctx.suppressAutosave?.();
     await persistRecord(crec);
-    await deleteSave(AUTO).catch(() => undefined);
+    await deleteSave(currentAuto()).catch(() => undefined);
     // The Act I finale hands the player back to the hub, which now shows Act II (G7) instead of
     // dropping them into Thornwick with no sign of what just changed.
     const act1Finale =
@@ -478,7 +481,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       ctx.setCrec(crec);
       ctx.suppressAutosave?.();
       await persistRecord(crec);
-      await deleteSave(AUTO).catch(() => undefined);
+      await deleteSave(currentAuto()).catch(() => undefined);
     }
     const isAct1 = campaign && campaignId ? actOf(nodeOf(campaign, campaignId)) === 1 : false;
     location.assign(isAct1 ? './?menu=hub' : './?menu=map');

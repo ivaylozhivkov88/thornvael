@@ -30,7 +30,8 @@ import {
 import { downloadChapter, loadManifest, removeChapter, verifyChapter, type ChapterCheck, type Env, type Manifest } from './offline';
 import { encodeSave } from './save';
 import { applyUpdate, onUpdateWaiting, updateWaiting } from './updategate';
-import { AUTO, deleteRecord, deleteSave, exportAllSaves, getSave, importSaveText, listSaves } from './savedb';
+import { AUTO, autoSlotFor, deleteAutoSave, deleteRecord, isAutoSlot, exportAllSaves, getSave, importSaveText, listSaves } from './savedb';
+import { decideContinue, type ContinueChoice } from './continue-flow';
 import { actTransitionForCompletedNode, endingForCompletedNode, sequenceById, sequenceForNode, STORY_SEQUENCES, type StorySequence } from './story';
 import { S } from './strings';
 import { readPreferences, writePreference } from './preferences';
@@ -195,14 +196,23 @@ export async function runShell(startWorker: () => void): Promise<never> {
   refreshMusicBtn();
   const c = await loadCampaign();
   let rec = await readRecord();
-  let auto = null as Awaited<ReturnType<typeof getSave>>;
-  try {
-    auto = await getSave(AUTO);
-  } catch {
-    /* storage unavailable: no Continue from a slot */
-  }
   let chars = await listCharacters();
   let active: Character | null = chars.find((x) => x.id === getActiveId()) ?? null;
+  // RDY8: Continue reads the selected hero's own autosave slot; a legacy untagged `auto`
+  // is only tracked so Continue can refuse it with a clear message.
+  let auto = null as Awaited<ReturnType<typeof getSave>>;
+  let legacyAuto = false;
+  const refreshAuto = async (): Promise<void> => {
+    try {
+      auto = active ? await getSave(autoSlotFor(active.id)) : null;
+      legacyAuto = (await getSave(AUTO)) !== null;
+    } catch {
+      auto = null;
+      legacyAuto = false;
+    }
+  };
+  await refreshAuto();
+  let shellNotice = '';
   const modals = new ModalManager();
   let activeDispose: (() => void) | null = null;
   // Every game page learns which hero plays it, so the hero keeps what it earns (see characters.ts).
@@ -250,22 +260,48 @@ export async function runShell(startWorker: () => void): Promise<never> {
     else if (mode === 'map') map();
   });
 
+  /**
+   * RDY8 Continue: loads only the selected hero's autosave. A foreign hero's save or a legacy
+   * untagged autosave is refused with a persistent notice instead of silently loading it.
+   */
+  function currentContinue(): ContinueChoice {
+    return decideContinue({ activeId: active?.id ?? null, auto, rec, legacyAuto });
+  }
+  const refusalMessage = (choice: Extract<ContinueChoice, { kind: 'refuse' }>): string =>
+    choice.reason === 'legacy-auto' ? S.save.legacyAuto : choice.reason === 'legacy-record' ? S.save.legacyRecord : S.save.otherHero;
+  function handleContinue(choice: ContinueChoice): void {
+    if (choice.kind === 'refuse') {
+      shellNotice = refusalMessage(choice);
+      menu();
+      return;
+    }
+    shellNotice = '';
+    if (choice.kind === 'auto') {
+      go(`./?load=${encodeURIComponent(choice.slotId)}`);
+      return;
+    }
+    if (choice.kind === 'campaign') {
+      if (rec && activeAct(rec) === 1 && !rec.last) go(resumeCampaignUrl(c, rec), { title: 'Act I — The Border', act: 1 });
+      else map();
+      return;
+    }
+    map();
+  }
+
   // ---- main menu ----
   function menu(): void {
     mode = 'menu';
     syncShellMusic('menu');
-    const canContinue = rec !== null || auto !== null;
-    const cont = btn(T.continue, () => {
-      if (auto && (!rec || auto.state.node)) go(`./?load=${AUTO}`);
-      else if (rec && activeAct(rec) === 1 && !rec.last) go(resumeCampaignUrl(c, rec), { title: 'Act I — The Border', act: 1 });
-      else map();
-    });
+    const choice = currentContinue();
+    const canContinue = choice.kind !== 'map';
+    const cont = btn(T.continue, () => handleContinue(currentContinue()));
     cont.disabled = !canContinue;
     const col = el('div', 'sh-col');
     col.append(
       el('h1', '', S.title),
       ...banner(),
       el('p', 'sh-sub', active ? `Hero: ${active.name} · Level ${active.level} ${clsName(active)}` : ''),
+      ...(shellNotice ? [el('p', 'sh-sub sh-notice', shellNotice)] : []),
       btn('Change Hero', charSelect, 'sh-small'),
       btn(T.newGame, create),
       cont,
@@ -462,11 +498,13 @@ Items, skills and levels carry over.`));
   // ---- hero creation: class, sex, difficulty (Gothic Pillar & Campfire Champion Showcase) ----
   async function startCampaign(pick: HeroPick, diff: number): Promise<void> {
     rec = newRecord(c, pick, diff);
+    // RDY8: the record belongs to the persistent hero selected on the shell.
+    if (active) rec.characterId = active.id;
     // A hero that has played before brings its level, gear and spells into the story.
     if (active?.hero) rec.carry = characterCarry(active, { progress: rec.progress, shopSeed: 1 });
     currentAct = activeAct(rec);
     await writeRecord(rec);
-    await deleteSave(AUTO).catch(() => undefined);
+    await deleteAutoSave(autoSlotFor(active?.id ?? null)).catch(() => undefined);
     auto = null;
     const startNode = nodeOf(c, c.start);
     const worldStart = startNode.id === 'm01-blood-at-the-ford' ? nodeUrl(startNode).replace(/mission=[^&]+/, 'mission=act1-world') : nodeUrl(startNode);
@@ -493,19 +531,17 @@ Items, skills and levels carry over.`));
     mode = 'other';
     syncShellMusic('menu');
     const col = el('div', 'sh-col');
-    const canResume = rec !== null || auto !== null;
+    const choice = currentContinue();
+    const canResume = choice.kind !== 'map';
     col.append(
       el('h1', '', S.title),
       ...banner(),
+      ...(shellNotice ? [el('p', 'sh-sub sh-notice', shellNotice)] : []),
       ...(canResume
         ? [
             btn(
               'Continue Campaign',
-              () => {
-                if (auto && (!rec || auto.state.node)) go(`./?load=${AUTO}`);
-                else if (rec && activeAct(rec) === 1 && !rec.last) go(resumeCampaignUrl(c, rec), { title: 'Act I — The Border', act: 1 });
-                else map();
-              },
+              () => handleContinue(currentContinue()),
               'sh-on',
             ),
           ]
@@ -532,7 +568,8 @@ Items, skills and levels carry over.`));
         onSelect: (sel) => {
           active = sel;
           setActiveId(sel.id);
-          menu();
+          shellNotice = '';
+          void refreshAuto().then(() => menu());
         },
         onDelete: async (victim) => {
           await deleteCharacter(victim.id);
@@ -754,7 +791,7 @@ Items, skills and levels carry over.`));
         if (!rec) return;
         rec.progress.node = n.id;
         await writeRecord(rec);
-        await deleteSave(AUTO).catch(() => undefined);
+        await deleteAutoSave(autoSlotFor(active?.id ?? null)).catch(() => undefined);
         go(nodeUrl(n), { title: n.title, act });
       },
     });
@@ -787,7 +824,7 @@ Items, skills and levels carry over.`));
             }
             currentAct = activeAct(rec);
             await writeRecord(rec);
-            await deleteSave(AUTO).catch(() => undefined);
+            await deleteAutoSave(autoSlotFor(active?.id ?? null)).catch(() => undefined);
             auto = null;
             map();
           }
@@ -833,6 +870,7 @@ Items, skills and levels carry over.`));
         try {
           await importSaveText(await file.text());
           rec = await readRecord();
+          await refreshAuto();
           await slots();
         } catch (e) {
           status.textContent = `${S.save.loadFailed} ${(e as Error).message}`;
@@ -844,14 +882,15 @@ Items, skills and levels carry over.`));
     if (!list.length) col.append(el('p', 'note', T.noSaves));
     for (const s of list) {
       const row = el('div', 'sh-row');
+      const label = isAutoSlot(s.id) ? `Autosave${s.legacy ? ` (${S.save.legacyAutoTag})` : ''}` : s.name;
       row.append(
-        btn(`${T.load}: ${s.id === AUTO ? 'Autosave' : s.name}\n${s.label}`, () => go(`./?load=${encodeURIComponent(s.id)}`), 'sh-wide'),
+        btn(`${T.load}: ${label}\n${s.label}`, () => go(`./?load=${encodeURIComponent(s.id)}`), 'sh-wide'),
         btn(T.exportSave, async () => {
           const f = await getSave(s.id);
           if (!f) return;
           const a = el('a');
           a.href = URL.createObjectURL(new Blob([encodeSave(f)], { type: 'application/json' }));
-          a.download = `thornvael-${(s.id === AUTO ? 'autosave' : s.name).replace(/[^\w-]+/g, '-').toLowerCase() || 'save'}.json`;
+          a.download = `thornvael-${label.replace(/[^\w-]+/g, '-').toLowerCase() || 'save'}.json`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 4000);
         }, 'sh-small'),

@@ -61,10 +61,27 @@ export function newCharacter(name: string, cls: number, female: boolean, diff: n
   };
 }
 
+/** A usable cached hero level, or null when missing/invalid (never coerced to 1 by accident). */
+export function validCharacterLevel(raw: unknown): number | null {
+  return typeof raw === 'number' && Number.isFinite(raw) && raw >= 1 ? Math.floor(raw) : null;
+}
+
+/** The level shown in hero lists: live hero snapshot level first, then cached level, else 1. */
+export function characterLevel(c: Pick<Character, 'level' | 'hero'> | null | undefined): number {
+  return validCharacterLevel(c?.hero?.level) ?? validCharacterLevel(c?.level) ?? 1;
+}
+
+/** New cached level from a fresh hero snapshot: a missing level keeps the previous cache instead of resetting to 1. */
+export function nextCachedLevel(previous: unknown, heroLevel: unknown): number {
+  return validCharacterLevel(heroLevel) ?? validCharacterLevel(previous) ?? 1;
+}
+
 function parse(raw: unknown): Character[] {
   const s = raw as Store | null;
   if (!s || s.v !== 1 || !Array.isArray(s.list)) return [];
-  return s.list.filter((c) => c && typeof c.id === 'string' && typeof c.name === 'string');
+  return s.list
+    .filter((c) => c && typeof c.id === 'string' && typeof c.name === 'string')
+    .map((c) => ({ ...c, level: characterLevel(c) }));
 }
 
 export async function listCharacters(): Promise<Character[]> {
@@ -77,6 +94,19 @@ export async function listCharacters(): Promise<Character[]> {
 
 async function write(list: Character[]): Promise<void> {
   await putRecord(CHARACTERS_KEY, { v: 1, list } satisfies Store);
+}
+
+/** RDY8: autosave/manual save refresh the cached level so the hero list shows the real level. */
+export async function refreshCharacterLevel(id: string, hero: Pick<HeroState, 'level'> | null | undefined): Promise<boolean> {
+  const level = validCharacterLevel(hero?.level);
+  if (level === null) return false;
+  const list = await listCharacters();
+  const c = list.find((x) => x.id === id);
+  if (!c) return false;
+  if (c.level === level) return true;
+  c.level = level;
+  await write(list);
+  return true;
 }
 
 export async function getCharacter(id: string): Promise<Character | null> {
@@ -138,7 +168,8 @@ export function applyCharacterUpdate(
     items: upd.items ? structuredClone(upd.items) : [],
     slots: upd.slots ? [...upd.slots] : c.slots,
     gold: upd.gold !== undefined ? upd.gold : c.gold,
-    level: h.level ?? 1,
+    // Missing level in the incoming snapshot must not reset the cached level to 1 (RDY8).
+    level: nextCachedLevel(c.level, upd.hero?.level),
     lastPlayed: now,
     played: c.played + (upd.finished ? 1 : 0),
   };

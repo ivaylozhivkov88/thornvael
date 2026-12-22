@@ -25,6 +25,8 @@ export interface CampaignRecord {
   hero: HeroPick;
   carry: CarryoverState | null; // what the hero takes into the next node; null before the first mission is won
   last: LastResult | null; // shown once on the map as the result screen
+  /** Persistent hero that owns this campaign record (RDY8); absent on legacy untagged records. */
+  characterId?: string;
 }
 
 export const RECORD_KEY = 'campaign';

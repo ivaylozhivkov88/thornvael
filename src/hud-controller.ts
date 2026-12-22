@@ -26,7 +26,10 @@ export function getBeltPotions(hero: HeroState | null): BeltPotions {
       const def = getItemDef(s.item);
       if (!def || def.kind !== Ik.Potion) continue;
       if (def.heal > 0) {
-        if (def.heal > 60) {
+        // Classify by name: Healing Draught heals 65 HP, so a numeric cutoff wrongly put it in
+        // the Greater slot (hotbar 3 mirrored hotbar 1; drinking a Healing Draught changed it).
+        const isGreaterHeal = /greater|rejuv/i.test(def.name ?? '');
+        if (isGreaterHeal) {
           if (greaterId < 0) greaterId = s.item;
           greaterCount += s.n;
         } else {
@@ -50,10 +53,6 @@ export function getBeltPotions(hero: HeroState | null): BeltPotions {
   if (healId < 0 && greaterId >= 0) {
     healId = greaterId;
     healCount = greaterCount;
-  }
-  if (greaterId < 0 && healId >= 0) {
-    greaterId = healId;
-    greaterCount = healCount;
   }
   if (manaId < 0 && buffId >= 0) {
     manaId = buffId;
@@ -111,7 +110,9 @@ export class HudController {
       targetId = belt.mana.id;
       label = 'Mana Draught';
     } else if (slot === 3) {
-      targetId = belt.greater.id >= 0 ? belt.greater.id : belt.heal.id;
+      // Hotbar 3 is the Greater Healing / Rejuvenation slot only; it must not silently drink
+      // Healing Draught (and change its count) when no Greater potion is carried.
+      targetId = belt.greater.id;
       label = 'Greater Healing / Rejuvenation Draught';
     } else if (slot === 4) {
       targetId = belt.buff.id >= 0 ? belt.buff.id : belt.mana.id;

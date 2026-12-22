@@ -5,7 +5,15 @@ import { S } from '../src/strings';
 vi.mock('../src/audio', () => ({ play: vi.fn() }));
 vi.mock('../src/save', () => ({ makeSave: () => ({}), encodeSave: vi.fn() }));
 vi.mock('../src/savedb', () => ({
-  AUTO: 'auto', putSave: vi.fn().mockRejectedValue(new Error('Storage full')),
+  AUTO: 'auto',
+  autoSlotFor: (id: string | null | undefined) => (id ? `auto:${id}` : 'auto'),
+  isAutoSlot: (id: string) => id === 'auto' || id.startsWith('auto:'),
+  listSaves: vi.fn().mockResolvedValue([]),
+  getSave: vi.fn().mockResolvedValue(null),
+  importSaveText: vi.fn(),
+  deleteSave: vi.fn().mockResolvedValue(undefined),
+  deleteAutoSave: vi.fn().mockResolvedValue(undefined),
+  putSave: vi.fn().mockRejectedValue(new Error('Storage full')),
   putAutoSave: vi.fn().mockRejectedValue(new Error('Storage full')),
 }));
 

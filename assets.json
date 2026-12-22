@@ -65813,6 +65813,108 @@
       "license": "own",
       "source": "Playwright live capture (255ba7e1)",
       "note": "Act 4 live playtest screenshot: Ironcamp (act4-world) at 1280x720"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-continue-a.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): continue-a"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-continue-b.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): continue-b"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-event-popup.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence: A Moment on the Road popup shown once per campaign (evt-outskirts-kiln-row), real production build, full Chromium 1280x720"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-game-a.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): game-a"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-hero-select-list.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): hero-select-list"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-intro-dialogue.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): intro-dialogue"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-reopened-continue.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): reopened-continue"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-saves-dialog.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): saves-dialog"
+    },
+    {
+      "path": "docs/screenshots/rdy8-after-select-a-menu.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live after-fix evidence (real production build, full Chromium 1280x720): select-a-menu"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-continue-a.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): continue-a"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-continue-b.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): continue-b"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-game-a.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): game-a"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-hero-select-list.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): hero-select-list"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-intro-dialogue.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): intro-dialogue"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-reopened-continue.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): reopened-continue"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-saves-dialog.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): saves-dialog"
+    },
+    {
+      "path": "docs/screenshots/rdy8-before-select-a-menu.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
+      "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): select-a-menu"
     }
   ],
   "townart/portrait-necromancer.png": {
