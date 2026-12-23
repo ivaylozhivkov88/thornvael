@@ -1,8 +1,23 @@
 # STATE — къде сме сега
 
-Версия: 0.8.0 · Обновено: 2026-12-19 · Поддържа: Muse
+Версия: 0.8.0 · Обновено: 2026-12-23 · Поддържа: Muse
 Файловете живеят в корена на repo-то, до `HANDOFF.md` (STATE, TASKS, DECISIONS, ART_REGISTER).
 Текущите agent claims са в `docs/AGENT-QUEUE.md`; продуктовата история и планът са в `TASKS.md`. Решения: `DECISIONS.md`. Арт статус: `ART_REGISTER.md`.
+
+## Текуща синхронизация — 2026-12-23 12:40 Sofia (DeepSeek)
+
+- HEAD на `origin/main`: `ff036be2`. **Последен потвърден зелен CI+Deploy чифт на един HEAD: `ff036be2`** — CI `51306824022` success + Deploy `51306824035` success (12:39 Sofia). Deploy `51257792503` на `9049270c` беше failure по 3-те `e2e/squad-controls.spec.ts` теста (конфликт 1–4), вече поправени.
+- **Днес (22–23.12) влязоха:**
+  - **Slice A–C (DeepSeek):** A hero body 4-dir + 7 look фикса (`fd355f33`), Q10 P0 невидима стена/Navigate (`d2d167db`), B врагове 35 фамилии/624 PNG (`974f181b`), C босове 12/112 PNG + 11 теми 0.8× + 12 роара, High Tide Oracle за менюто, Arch-Mage тема НЕ е вързана (BLOCKED) (`a456949d`).
+  - **Antigravity D/E/F:** 458 аудио декодирани (`13145a95`), Arch-Mage тема 0.8× (`cf7f06b0`), 5 Stable Audio теми (`46fe8763`), 452 realistic452 SFX (`38bea07b`/`a48edd9f`), 324 изображения (`e2fed9d0`), `ART_CATALOG` (`c20123c1`), slug resolvers (`6ffd9fb0`), 5 loading екрана (`7b1be7dc`).
+  - **P0 #1–#6 и USER-FB (Antigravity + DeepSeek):** `309c8120`, `978dcaa9`, `5b3e8ca7`, `c2e9ed24`, `e58065aa`, `04d24056`, `1087a399`; USER-FB комити `10faf3da` (HUD), `d31c600e` (ambient NPC), `c2c13b5e` (мащаби/маркери); Biome lint fix `ff036be2`. По `docs/USER-FEEDBACK-2026-12-23.md` #1 (fallback наемници) и #3 (бели квадрати при портата) още не са затворени — USER-FB е с приоритет.
+  - **RDY8 DONE:** `398073bb` (зелено 02:28, CI `51203768624` + Deploy `51203768630`; `docs/RDY8-SAVE-CONTINUE-AUDIT.md`, `docs/RDY8-IVAN-REPORT.md`).
+  - **Balance A DONE:** код `e04bdb1b` → `1e6ea4b6` → `e31d9705` (`docs/BALANCE-A.md`), зелено чрез наследника `ff036be2`.
+  - **Контролен фикс 1–4:** `1e59ace5` — mouse режим = control groups, WASD = potions (`src/input-controller.ts`, `tests/controls-digits-groups.test.ts`).
+- **Пакет 12/13:** staging в main (`docs/ivan-paket12/`, `public/art/paket12/`, `docs/ivan-paket13/`), **НЕвързани** — чакат Antigravity (десерт); DeepSeek не ги пипа.
+- **Опашка DeepSeek:** **Balance B + P1 guards** → куест текстове (sq62–sq65 награди в данни или репликите се сменят; Act 1 = 11 главни + 13 странични) → BLOCKED cleanup/ретест → Q10 → TP1 вариант А → VEL2–VEL5; P2 тестове след P0/P1. Codex OUT; Muse owns visuals; канон = данните (Vesperion = Act 3, Ashkarath = Act 4); 9/9 решения ДА.
+- **Pill (12:40 Sofia):** ден 149.8M = 1.68% от периода (мек таван 2.95%, твърд 4.4%), седмица 37.46%, период pill 61.84% + ~16.4% корекция ≈ реално ~78.2% (остатък ~21.8% до 04.01.2027).
+- Играта още НЕ е player-ready: USER-FB #1/#3 отворени, пакет 12/13 невързани, Balance B/куест текстове/Q10/TP1/VEL предстоят; пикове 03:00–06:00 и 08:00–12:00 без тежка работа.
 
 ## Текуща синхронизация — 2026-12-19 23:46 Sofia (вечерна проверка Muse)
 

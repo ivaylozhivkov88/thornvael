@@ -1,8 +1,29 @@
 # TASKS — опашката
 
-Обновено: 2026-12-19 · Поддържа: Muse
+Обновено: 2026-12-23 · Поддържа: Muse
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
+
+## Синхронизация с общата опашка — 2026-12-23 12:40 Sofia (DeepSeek)
+
+За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. HEAD `ff036be2`; **последен потвърден зелен CI+Deploy чифт на един HEAD: `ff036be2`** (CI `51306824022` + Deploy `51306824035`, success, 12:39 Sofia). Пакет 12/13 е staging, НЕвързан (Antigravity).
+
+| Задача | Собственик | Текущ статус |
+|---|---|---|
+| RDY8 — save/continue/select hero | DeepSeek | **DONE** `398073bb` (зелено 02:28: CI `51203768624` + Deploy `51203768630`); P0 7/7 red→green, 17 скрийншота, `docs/RDY8-SAVE-CONTINUE-AUDIT.md` |
+| Balance Package A — умения/дърво/числа | DeepSeek | **DONE** код `e04bdb1b` → `1e6ea4b6` → `e31d9705`, зелено чрез `ff036be2`; `docs/BALANCE-A.md`, `tests/balance-a.test.ts` 12/12 |
+| Контролен конфликт 1–4 (control groups vs potions) | DeepSeek | **DONE** `1e59ace5`; mouse = control groups, WASD = potions; `tests/controls-digits-groups.test.ts` 4/4; e2e `squad-controls` 3/3 локално |
+| Biome lint fix (2 неизползвани import-а) | DeepSeek | **DONE** `ff036be2` (от Antigravity `10faf3da`/`d31c600e`/`c2c13b5e`) |
+| Slice A–C (герой, Q10 P0, врагове, босове) | DeepSeek | **DONE** `fd355f33`, `d2d167db`, `974f181b`, `a456949d` (зелени чифтове в `docs/DEEPSEEK-STATUS.md`) |
+| Slice D/E/F (град/NPC, икони/UI, 452 realistic452 SFX, теми, loading) | Antigravity | свързани `e2fed9d0`/`c20123c1`/`6ffd9fb0`/`7b1be7dc`, `13145a95`/`cf7f06b0`/`46fe8763`/`38bea07b`/`a48edd9f`; живите проверки/статус — в `docs/ANTIGRAVITY-STATUS.md` |
+| P0 #1–#6 + USER-FB (HUD, NPC патрули, мащаби/маркери) | Antigravity + DeepSeek | P0 #1–#6 DONE (`309c8120`, `978dcaa9`, `5b3e8ca7`, `c2e9ed24`, `e58065aa`, `04d24056`, `1087a399` + `1e59ace5`); USER-FB `10faf3da`, `d31c600e`, `c2c13b5e`; **#1 и #3 още отворени** — USER-FB е приоритет |
+| Пакет 12/13 (десерт) | Antigravity | staging в main, **НЕвързан**; DeepSeek не пипа `docs/ivan-paket12/` и `public/art/paket12/` |
+| Balance Package B + P1 guards | DeepSeek | **следваща** (STEP 4 от `FULL-ORDER-2112.md`, числата в `BALANCE-AUDIT-IVAN.md`) |
+| Куест текстове (sq62–sq65 награди; Act 1 = 11+13) | DeepSeek | TODO — след Balance B |
+| BLOCKED чистене/ретест (32 стари subtask-а, Q52/PX4, Q99–Q116; 44 design-core чакат Ивайло) | DeepSeek | TODO |
+| Q10 — дълга опашка (вкл. playtest находките на Иван) | DeepSeek | TODO — след Balance B/куест текстове/BLOCKED cleanup |
+| TP1 — Town Portal вариант А | DeepSeek | TODO — след Q10 |
+| VEL2–VEL5 | DeepSeek/Antigravity | VEL2 DONE; VEL3 частично IN PROGRESS (Antigravity); VEL4/VEL5 DRAFT READY (чакат одобрение) |
 
 ## Синхронизация с общата опашка — 2026-12-19 23:46 Sofia (вечерна проверка Muse)
 
