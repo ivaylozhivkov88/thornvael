@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { FARM_ZONES, farmZoneFor } from '../src/farm-zones';
 import { loadDoc, migrate } from '../src/mapdoc';
 import { BUILT_IN, SKIRMISH_MAP_NAMES, createMission } from '../src/mission';
-import { createHero, executeHeroSkill } from '../src/sim/hero';
+import { createHero, executeHeroSkill, recalc, xpNeededForLevel } from '../src/sim/hero';
 import { itemId } from '../src/sim/items';
 
 /**
@@ -31,11 +31,21 @@ interface WindowResult {
 function windowRun(key: string, ticks: number): WindowResult {
   const g = createMission(loadDoc(BUILT_IN[key]), 31337, { difficulty: 1 });
   const hero = createHero(g.sim, 0, 0, false, 1);
+  hero.attr[0] += 20; // Balance B: tankier baseline so the stronger Poison Cloud (val 2) does not dominate the measured window
+  recalc(g.sim);
+  g.sim.cb.hp[hero.id] = g.sim.cb.hpMax[hero.id];
   const sim = g.sim;
   const heroId = hero.id;
   const draught = itemId('Healing Draught');
   if (draught >= 0) hero.inv.push({ item: draught, n: 250 });
-  const xp0 = hero.xp ?? 0;
+  // Balance B: hero.xp is the remainder after level-ups (reset on every level), so
+  // measure total XP earned: sum of thresholds for passed levels + current remainder.
+  const totalXp = (): number => {
+    let total = hero.xp ?? 0;
+    for (let lv = 1; lv < (hero.level ?? 1); lv++) total += xpNeededForLevel(lv);
+    return total;
+  };
+  const xp0 = totalXp();
   const gold0 = sim.cb.gold[0];
   const inv0 = sim.instances.size;
   let bossId = -1;
@@ -104,7 +114,7 @@ function windowRun(key: string, ticks: number): WindowResult {
   }
   const diag = sim.lootDiagnostics();
   return {
-    xp: (hero.xp ?? 0) - xp0,
+    xp: totalXp() - xp0,
     gold: sim.cb.gold[0] - gold0,
     kills,
     items: sim.instances.size - inv0,
