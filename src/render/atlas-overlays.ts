@@ -1,4 +1,4 @@
-import { Container, Sprite, type Texture } from 'pixi.js';
+import { Container, Sprite, Text, type Texture } from 'pixi.js';
 import { PropKind, TILE, type GameMap } from '../map';
 import type { AdventureObjectDef, WaypointDef } from '../mapdoc';
 import type { ExtraAtlases, PackedAtlas } from '../sprites/extra-atlases';
@@ -20,9 +20,9 @@ import {
 } from './town-art-pack';
 import {
   buildTownFolkEntries,
-  evaluateTownNpcMotion,
+  evaluateTownNpcRoutine,
   resolveTownNpcRole,
-  TownNpcMotionCache,
+  TownNpcRoutineCache,
 } from './town-npc-motion';
 import { FP, type Sim } from '../sim/sim';
 import { St } from '../sim/spelldata';
@@ -212,7 +212,9 @@ export class AtlasOverlayPass {
   private readonly p12Folk = new Paket12TownPool();
   private readonly projPool = new SpritePool(24);
   private readonly statusPool = new SpritePool(24);
-  private readonly npcMotion = new TownNpcMotionCache();
+  private readonly npcMotion = new TownNpcRoutineCache();
+  private readonly bubbles: Text[] = [];
+  private bubbleUsed = 0;
   private townArt: TownArtPack | null = null;
   private townArtStarted = false;
 
@@ -237,6 +239,53 @@ export class AtlasOverlayPass {
     );
   }
 
+  /** Phase 5: pooled speech bubbles above routine NPCs (talk lines / post-quest `say`). */
+  private beginBubbles(): void {
+    this.bubbleUsed = 0;
+  }
+
+  private acquireBubble(text: string, px: number, py: number): void {
+    if (this.bubbleUsed >= 8) return;
+    let t = this.bubbles[this.bubbleUsed];
+    if (!t) {
+      t = new Text({
+        text,
+        style: {
+          fontFamily: 'Georgia, serif',
+          fontSize: 11,
+          fontWeight: 'bold',
+          fill: 0xfff3d0,
+          stroke: { color: 0x1a120b, width: 3 },
+          wordWrap: true,
+          wordWrapWidth: 150,
+          align: 'center',
+        },
+      });
+      t.anchor.set(0.5, 1);
+      t.eventMode = 'none';
+      this.bubbles.push(t);
+      this.overlayLayer.addChild(t);
+    }
+    this.overlayLayer.addChild(t); // keep on top of pooled sprites
+    t.text = text;
+    t.position.set(px, py);
+    t.visible = true;
+    t.alpha = 0.96;
+    this.bubbleUsed++;
+  }
+
+  /** Diagnostics: the currently visible speech bubbles (text + world position). */
+  bubbleDebug(): Array<{ text: string; x: number; y: number; visible: boolean }> {
+    return this.bubbles.filter((b) => b.visible).map((b) => ({ text: b.text, x: Math.round(b.x), y: Math.round(b.y), visible: b.visible }));
+  }
+
+  private endBubbles(): void {
+    for (let i = this.bubbleUsed; i < this.bubbles.length; i++) {
+      const t = this.bubbles[i]!;
+      if (t.visible) t.visible = false;
+    }
+  }
+
   render(p: AtlasOverlayRenderParams): void {
     this.telegraphPool.beginFrame();
     this.cityPool.beginFrame();
@@ -249,6 +298,7 @@ export class AtlasOverlayPass {
     this.p12Folk.beginFrame();
     this.projPool.beginFrame();
     this.statusPool.beginFrame();
+    this.beginBubbles();
     if (!this.townArtStarted && typeof fetch === 'function' && typeof Image !== 'undefined') {
       this.townArtStarted = true;
       void loadTownArtPack()
@@ -472,7 +522,8 @@ export class AtlasOverlayPass {
           }
         }
 
-        // 3. Town NPCs: ambient patrol + idle breathing + Y-depth sorting
+        // 3. Town NPCs: story routines (POI schedule + activity clips + talk bubbles) with the
+        // legacy anchored/patrol fallback for ambient hub folk and any NPC without a routine.
         const folk = buildTownFolkEntries(town);
         const townKey = `${ti}:${town.def.name ?? ''}`;
         const plans = this.npcMotion.getTownPlans(
@@ -480,9 +531,10 @@ export class AtlasOverlayPass {
           folk.map((e) => e.descriptor),
           map,
         );
+        const dayOffset = sim.dayOffset ?? 0;
         const visibleNpcs = folk
           .map((entry, idx) => {
-            const sample = evaluateTownNpcMotion(plans[idx]!, npcTimeSec, reducedMotion);
+            const sample = evaluateTownNpcRoutine(plans[idx]!, npcTimeSec, dayOffset, reducedMotion);
             return { entry, sample };
           })
           .filter(({ sample }) => inViewTile(Math.floor(sample.x), Math.floor(sample.y)))
@@ -498,9 +550,15 @@ export class AtlasOverlayPass {
           const p12Actor = paket12ActorForNpcId(npc.id);
           const p12Atlas = p12Actor ? getLoadedPaket12Atlas(p12Actor.unit) : undefined;
           if (p12Atlas) {
+            const clip =
+              !sample.moving && (sample.anim === 'attack' || sample.anim === 'special')
+                ? sample.anim
+                : 'idle';
             this.p12Folk.draw(p12Atlas, groundX, drawY, npcTimeSec, sample.moving, sample.dir16, {
               zIndex: groundY + 4,
+              clip,
             });
+            if (sample.bubble) this.acquireBubble(sample.bubble, groundX, drawY - 64);
             continue;
           }
           // Look addendum 5: painted townsfolk sprites (public/art/sprites/townsfolk-npcs)
@@ -705,6 +763,7 @@ export class AtlasOverlayPass {
     this.groundTilePool.endFrame();
     this.marketPool.endFrame();
     this.folk.endFrame();
+    this.endBubbles();
     this.projPool.endFrame();
     this.statusPool.endFrame();
   }

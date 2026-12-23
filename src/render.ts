@@ -2272,6 +2272,11 @@ export class Renderer {
     return x < -40 || y < -40 || x > this.viewW + 40 || y > this.viewH + 40 ? null : [x, y];
   }
 
+  /** Diagnostics: speech bubbles currently visible above routine NPCs. */
+  npcBubbles(): Array<{ text: string; x: number; y: number; visible: boolean }> {
+    return this._atlasOverlay?.bubbleDebug() ?? [];
+  }
+
   /** Diagnostics: paket12 16-dir atlases currently decoded (unit keys). */
   paket12Loaded(): string[] {
     return loadedPaket12Units();

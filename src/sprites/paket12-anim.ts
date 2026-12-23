@@ -475,7 +475,7 @@ export class Paket12TownPool {
     tickSec: number,
     moving: boolean,
     dir16: number,
-    opts?: { scaleMul?: number; zIndex?: number; alpha?: number },
+    opts?: { scaleMul?: number; zIndex?: number; alpha?: number; clip?: 'idle' | 'attack' | 'special' },
   ): boolean {
     let s = this.pool[this.used];
     if (!s || s.atlas !== atlas) {
@@ -485,7 +485,14 @@ export class Paket12TownPool {
       this.container.addChild(s);
     }
     this.used++;
-    s.update(Math.round(tickSec * 25), moving, dir16, undefined, {});
+    // Routine activity clips: attack -> 'attack', special -> 'cast' (maps to special/attack in resolvePaket12Clip).
+    const pose =
+      !moving && opts?.clip === 'attack'
+        ? ({ clip: 'attack' } as unknown as AnimationPose)
+        : !moving && opts?.clip === 'special'
+          ? ({ clip: 'cast' } as unknown as AnimationPose)
+          : undefined;
+    s.update(Math.round(tickSec * 25), moving, dir16, pose, {});
     s.position.set(x, y);
     s.zIndex = opts?.zIndex ?? y;
     s.alpha = opts?.alpha ?? 1;

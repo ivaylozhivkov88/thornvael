@@ -123,7 +123,11 @@ import { MissionUi, showMissionMenu } from "./missionui";
 import { Minimap } from "./minimap";
 import { AutomapOverlay } from "./automap";
 import { Renderer, type View } from "./render";
-import { getTownDefNpcLiveTileCenter } from "./render/town-npc-motion";
+import {
+  getTownDefNpcLiveTileCenter,
+  setTownNpcRoutineContext,
+  townNpcRoutineSnapshot,
+} from "./render/town-npc-motion";
 import {
   Bot,
   MonsterAi,
@@ -595,8 +599,22 @@ const missionSeed =
   (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
 const map = loadedMission ? loadedMission.map : generateMap(7);
 let missionAi: MonsterAi | null = null;
-const dayOffset =
-  params.get("time") === "night" ? Math.floor(DAY_TICKS * 0.7) : 0;
+function dayTimeOffset(raw: string | null): number {
+  if (!raw) return 0;
+  const key = raw.toLowerCase();
+  if (key === "night") return Math.floor(DAY_TICKS * 0.7);
+  const named: Record<string, number> = {
+    dawn: 5.5,
+    morning: 9,
+    midday: 12,
+    afternoon: 15,
+    evening: 19.5,
+  };
+  const hour = named[key] ?? (Number.isFinite(Number(raw)) ? Number(raw) : NaN);
+  if (!Number.isFinite(hour) || hour < 0 || hour >= 24) return 0;
+  return Math.round((((hour - 6) % 24 + 24) % 24) * (DAY_TICKS / 24));
+}
+const dayOffset = dayTimeOffset(params.get("time"));
 let scenario: Scenario | null = null;
 let sim: Sim;
 if (crowd || stress) {
@@ -634,6 +652,7 @@ if (crowd || stress) {
       ),
       ngPlusTier: crec?.progress.ngPlusTier ?? 0,
       difficulty: crec?.progress.difficulty ?? activeChar?.diff ?? 1,
+      dayOffset,
     });
   sim = g.sim;
   scenario = loadedMission.scenario;
@@ -3213,7 +3232,14 @@ let hintAnchorAt: number | null = null;
 let hintAnchorTile = -1;
 let hintHidden = false;
 
+let debugRoutineFlags: Record<string, unknown> | null = null;
+function syncNpcRoutines(): void {
+  if (debugRoutineFlags) setTownNpcRoutineContext(debugRoutineFlags, crec?.progress.quests);
+  else setTownNpcRoutineContext(crec?.progress.flags, crec?.progress.quests);
+}
+
 function refreshMarks(save = true): void {
+  syncNpcRoutines();
   const marks: {
     x: number;
     y: number;
@@ -3235,7 +3261,7 @@ function refreshMarks(save = true): void {
     const tSec = renderer.getAmbientTimeSec();
     (t.def.npcs ?? []).forEach((n, ni) => {
       const mark = n.id ? steppedQuests.npcMark(n.id) : null;
-      const pos = getTownDefNpcLiveTileCenter(ti, t, ni, map, tSec);
+      const pos = getTownDefNpcLiveTileCenter(ti, t, ni, map, tSec, sim.dayOffset);
       marks.push({
         x: pos.x,
         y: pos.y,
@@ -3478,7 +3504,7 @@ function arrive(town: number, role: number, npc: number): boolean {
   const t = sim.towns[town];
   if (npc >= 0) {
     const n = t.def.npcs![npc];
-    const pos = getTownDefNpcLiveTileCenter(town, t, npc, map, renderer.getAmbientTimeSec());
+    const pos = getTownDefNpcLiveTileCenter(town, t, npc, map, renderer.getAmbientTimeSec(), sim.dayOffset);
     if (!heroNear(pos.x, pos.y, TALK_REACH)) return false;
     if (telemetry.enabled) {
       telemetry.event("talk", {
@@ -3528,7 +3554,7 @@ function townTap(sx: number, sy: number, npcOnly = false): boolean {
   for (const [ti, t] of sim.towns.entries()) {
     const tSec = renderer.getAmbientTimeSec();
     const npc = (t.def.npcs ?? []).findIndex((_, ni) => {
-      const pos = getTownDefNpcLiveTileCenter(ti, t, ni, map, tSec);
+      const pos = getTownDefNpcLiveTileCenter(ti, t, ni, map, tSec, sim.dayOffset);
       return Math.abs(tx - pos.x) <= 0.8 && Math.abs(ty - (pos.y - 0.2)) <= 1;
     });
     const role =
@@ -3545,7 +3571,7 @@ function townTap(sx: number, sy: number, npcOnly = false): boolean {
     if (npc < 0 && role < 0) continue;
     if (arrive(ti, role, npc)) return true;
     if (!alive(0)) return true;
-    const npcPos = npc >= 0 ? getTownDefNpcLiveTileCenter(ti, t, npc, map, tSec) : null;
+    const npcPos = npc >= 0 ? getTownDefNpcLiveTileCenter(ti, t, npc, map, tSec, sim.dayOffset) : null;
     const [gx, gy] = npcPos ? [npcPos.x, npcPos.y + 1] : [t.door[role]![0] + 0.5, t.door[role]![1] + 0.5];
     queue({ type: "move", ids: [0], x: gx, y: gy });
     visit = { town: ti, role, npc, until: sim.tick + 40 * TICKS_PER_SECOND };
@@ -7107,6 +7133,7 @@ function updateLabelsAndHint(now: number): void {
 
 let prevTownInsideTut = false;
 function frame(): void {
+  syncNpcRoutines();
   const now = performance.now();
   updateLabelsAndHint(now);
   const insideTut = sim.town.inside >= 0;
@@ -8108,6 +8135,16 @@ void renderer
       unitScreen: (i: number) => renderer.unitScreen(i),
       unitArt: (i: number) => renderer.unitArt(i),
       paket12Loaded: () => renderer.paket12Loaded(),
+      npcRoutines: () =>
+        sim.towns.flatMap((t, ti) =>
+          townNpcRoutineSnapshot(ti, t, map, renderer.getAmbientTimeSec(), sim.dayOffset),
+        ),
+      npcBubbles: () => renderer.npcBubbles(),
+      setNpcRoutineFlags: (flags: Record<string, unknown> | null) => {
+        debugRoutineFlags = flags;
+        syncNpcRoutines();
+        refreshMarks(false);
+      },
       animation: (i: number) => renderer.animationPose(sim, i),
       audioDebug: () => audioDebugSnapshot(),
       bossPresentation: () => ({ key: activeBossKey, unit: activeBossUnit, phase: activeBossPhase }),

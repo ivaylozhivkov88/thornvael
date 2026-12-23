@@ -208,6 +208,8 @@ export function createMission(
     isTownNode?: boolean;
     ngPlusTier?: number;
     difficulty?: number;
+    /** Overrides doc.day (used by ?time=… for day/night phases). */
+    dayOffset?: number;
   },
 ): MissionGame {
   const { scenario, map, def, doc } = loaded;
@@ -216,7 +218,7 @@ export function createMission(
   const sim = new Sim(map, seed, scenario.teams, {
     combat: true,
     kinds: scenario.kinds,
-    dayOffset: doc.day ?? 0,
+    dayOffset: options?.dayOffset ?? doc.day ?? 0,
     tiers: scenario.tiers,
     families: scenario.families,
     bossMods: scenario.bossMods,

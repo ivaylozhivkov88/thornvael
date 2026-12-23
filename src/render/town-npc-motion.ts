@@ -1,5 +1,21 @@
 import { isBlockedAt, TILE, type GameMap } from '../map';
 import type { NpcDef, TownHubNpc, TownRt } from '../sim/town';
+import { DAY_TICKS } from '../sim/daynight';
+import {
+  NPC_ROUTINES,
+  ROUTINE_PHASES,
+  ROUTINE_TOWNS,
+  activeRoutineTalk,
+  resolveRoutineContext,
+  resolveRoutinePhase,
+  routineForNpc,
+  routinePhaseAt,
+  routinePhaseBounds,
+  type NpcRoutineDef,
+  type RoutineAnim,
+  type RoutinePhase,
+  type RoutineTalk,
+} from '../data/npc-routines';
 
 export interface TownNpcDescriptor {
   id?: string;
@@ -508,27 +524,501 @@ export function buildTownFolkEntries(town: TownRt): TownFolkEntry[] {
   return entries;
 }
 
-const sharedNpcCache = new TownNpcMotionCache();
+// ---------------------------------------------------------------------------
+// Phase 5 — story-driven routines for all 75 content NPCs (data: npc-routines.json)
+// ---------------------------------------------------------------------------
 
-/** Returns live tile-center coordinates `(x, y)` for a `town.def.npcs[defNpcIndex]` entry. */
+/** Module-level routine context (truthy campaign flags + completed quest ids). */
+let routineCtxSet = new Set<string>();
+let routineCtxSig = '';
+let routineCtxRev = 0;
+
+/** Sets the campaign flag/quest context used by routine changes (cheap when unchanged). */
+export function setTownNpcRoutineContext(
+  flags?: Readonly<Record<string, unknown>> | null,
+  quests?: unknown,
+): number {
+  const set = resolveRoutineContext(flags, quests);
+  const sig = [...set].sort().join('\u0001');
+  if (sig !== routineCtxSig) {
+    routineCtxSig = sig;
+    routineCtxSet = set;
+    routineCtxRev++;
+  }
+  return routineCtxRev;
+}
+
+export function getTownNpcRoutineRev(): number {
+  return routineCtxRev;
+}
+
+export function getTownNpcRoutineFlags(): ReadonlySet<string> {
+  return routineCtxSet;
+}
+
+export interface RoutineTalkRuntime {
+  with: string;
+  line: string;
+  reply: string;
+  /** Offset target relative to the shared POI so the pair stands face to face. */
+  offsetX: number;
+  /** 16-dir facing toward the partner at the shared POI. */
+  dir16: number;
+  facingX: 1 | -1;
+}
+
+export interface CompiledRoutinePhase {
+  phase: RoutinePhase;
+  startTick: number;
+  durationSec: number;
+  activity: string;
+  anim: RoutineAnim;
+  line: string;
+  /** `say` of the active (first matching) change for this phase, when any. */
+  changeSay: string | null;
+  changeNote: string | null;
+  target: NpcPoint;
+  startPoint: NpcPoint;
+  path: readonly NpcPoint[];
+  walkSec: number;
+  talk?: RoutineTalkRuntime;
+}
+
+export interface TownNpcRoutinePlan {
+  key: string;
+  /** Present when the NPC has a story routine (75 content ids); undefined → legacy motion only. */
+  def?: NpcRoutineDef;
+  legacy: TownNpcPatrolPlan;
+  contextRev: number;
+  seed: number;
+  breathPhase: number;
+  pacePxPerSec: number;
+  phases?: Record<RoutinePhase, CompiledRoutinePhase>;
+}
+
+export interface TownNpcRoutineSample extends TownNpcMotionSample {
+  /** True when this sample comes from a story routine (false = legacy patrol/anchored fallback). */
+  routine: boolean;
+  phase?: RoutinePhase;
+  activity?: string;
+  /** Clip hint for the 16-dir sprite: walk while moving, else the phase activity clip. */
+  anim?: RoutineAnim | 'walk';
+  /** Ambient speech bubble line (talk line or post-quest `say`), or null. */
+  bubble?: string | null;
+  /** Talk partner id while a talk window is open, else null. */
+  talkWith?: string | null;
+  /** Active post-quest change note (for diagnostics), else null. */
+  change?: string | null;
+}
+
+function safeTilePoint(map: GameMap, x: number, y: number): NpcPoint {
+  const tx = Math.floor(x);
+  const ty = Math.floor(y);
+  if (!isBlockedAt(map, tx, ty)) return { x: tx + 0.5, y: ty + 0.5 };
+  for (let r = 1; r <= 6; r++) {
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        if (!isBlockedAt(map, tx + dx, ty + dy)) return { x: tx + dx + 0.5, y: ty + dy + 0.5 };
+      }
+    }
+  }
+  return { x: tx + 0.5, y: ty + 0.5 };
+}
+
+/** Deterministic BFS walk path (4-dir) between two points, smoothed by line-of-sight. */
+function findWalkPath(map: GameMap, from: NpcPoint, to: NpcPoint): NpcPoint[] {
+  const sx = Math.floor(from.x);
+  const sy = Math.floor(from.y);
+  const tx = Math.floor(to.x);
+  const ty = Math.floor(to.y);
+  if (sx === tx && sy === ty) return [to];
+  if (isBlockedAt(map, sx, sy) || isBlockedAt(map, tx, ty)) return [];
+  if (isSegmentWalkable(map, from.x, from.y, to.x, to.y)) return [to];
+
+  const pad = 10;
+  const x0 = Math.max(0, Math.min(sx, tx) - pad);
+  const y0 = Math.max(0, Math.min(sy, ty) - pad);
+  const x1 = Math.min(map.w - 1, Math.max(sx, tx) + pad);
+  const y1 = Math.min(map.h - 1, Math.max(sy, ty) + pad);
+  const bw = x1 - x0 + 1;
+  const bh = y1 - y0 + 1;
+  const prev = new Int32Array(bw * bh).fill(-1);
+  const queue = new Int32Array(bw * bh);
+  let qh = 0;
+  let qt = 0;
+  const startIdx = (sy - y0) * bw + (sx - x0);
+  const goalIdx = (ty - y0) * bw + (tx - x0);
+  prev[startIdx] = startIdx;
+  queue[qt++] = startIdx;
+  const dirs = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+  let found = false;
+  while (qh < qt) {
+    const cur = queue[qh++]!;
+    if (cur === goalIdx) {
+      found = true;
+      break;
+    }
+    const cx = (cur % bw) + x0;
+    const cy = Math.floor(cur / bw) + y0;
+    for (const [dx, dy] of dirs) {
+      const nx = cx + dx;
+      const ny = cy + dy;
+      if (nx < x0 || ny < y0 || nx > x1 || ny > y1) continue;
+      if (isBlockedAt(map, nx, ny)) continue;
+      const ni = (ny - y0) * bw + (nx - x0);
+      if (prev[ni] !== -1) continue;
+      prev[ni] = cur;
+      queue[qt++] = ni;
+    }
+  }
+  if (!found) return [];
+  const raw: NpcPoint[] = [];
+  let cur = goalIdx;
+  for (let guard = 0; guard < bw * bh + 2; guard++) {
+    const cx = (cur % bw) + x0;
+    const cy = Math.floor(cur / bw) + y0;
+    raw.push({ x: cx + 0.5, y: cy + 0.5 });
+    if (cur === startIdx) break;
+    cur = prev[cur]!;
+  }
+  raw.reverse();
+  raw[0] = { x: from.x, y: from.y };
+  raw[raw.length - 1] = { x: to.x, y: to.y };
+
+  // Greedy line-of-sight smoothing so the NPC walks calm straight legs, not a grid staircase.
+  const out: NpcPoint[] = [];
+  let i = 0;
+  while (i < raw.length - 1) {
+    let j = raw.length - 1;
+    while (j > i + 1 && !isSegmentWalkable(map, raw[i]!.x, raw[i]!.y, raw[j]!.x, raw[j]!.y)) j--;
+    out.push(raw[j]!);
+    i = j;
+  }
+  return out;
+}
+
+function pathLengthTiles(path: readonly NpcPoint[]): number {
+  let len = 0;
+  for (let i = 1; i < path.length; i++) {
+    len += Math.hypot(path[i]!.x - path[i - 1]!.x, path[i]!.y - path[i - 1]!.y);
+  }
+  return len;
+}
+
+function buildRoutinePlan(
+  key: string,
+  npc: TownNpcDescriptor,
+  legacy: TownNpcPatrolPlan,
+  map: GameMap,
+  contextRev: number,
+): TownNpcRoutinePlan {
+  const def = routineForNpc(npc.id);
+  const town = def ? ROUTINE_TOWNS[def.town] : undefined;
+  const seed = legacy.seed;
+  const breathPhase = legacy.breathPhase;
+  if (!def || !town) {
+    return {
+      key,
+      legacy,
+      contextRev,
+      seed,
+      breathPhase,
+      pacePxPerSec: 0,
+    };
+  }
+  const speedPxPerSec =
+    NPC_PACE_MIN_PX + hashUnit(seed, 11) * (NPC_PACE_MAX_PX - NPC_PACE_MIN_PX) + 6; // calm, slightly brisker than idle patrol
+  const tilesPerSec = speedPxPerSec / TILE;
+
+  const phaseData = ROUTINE_PHASES.map((phase) => {
+    const resolved = resolveRoutinePhase(def, phase, routineCtxSet);
+    const poi = town.pois[resolved.spec.poi];
+    let point = poi ? safeTilePoint(map, poi.x + 0.5, poi.y + 0.5) : safeTilePoint(map, npc.x + 0.5, npc.y + 0.5);
+    let talkRuntime: RoutineTalkRuntime | undefined;
+    const talk: RoutineTalk | undefined = activeRoutineTalk(def, phase);
+    if (talk) {
+      const partnerFirst = def.id < talk.with;
+      const offsetX = partnerFirst ? -0.34 : 0.34;
+      point = { x: point.x + offsetX, y: point.y };
+      talkRuntime = {
+        with: talk.with,
+        line: talk.line,
+        reply: talk.reply,
+        offsetX,
+        dir16: partnerFirst ? 0 : 8,
+        facingX: partnerFirst ? 1 : -1,
+      };
+    }
+    const [startTick, endTick] = routinePhaseBounds(phase);
+    const durationSec = (endTick - startTick) / 25;
+    return {
+      phase,
+      startTick,
+      durationSec,
+      activity: resolved.spec.activity,
+      anim: resolved.spec.anim,
+      line: resolved.spec.line,
+      changeSay: resolved.change?.say ?? null,
+      changeNote: resolved.change?.note ?? null,
+      target: point,
+      talk: talkRuntime,
+    };
+  });
+
+  const phases = {} as Record<RoutinePhase, CompiledRoutinePhase>;
+  for (let i = 0; i < phaseData.length; i++) {
+    const cur = phaseData[i]!;
+    const prev = phaseData[(i - 1 + phaseData.length) % phaseData.length]!;
+    const startPoint = prev.target;
+    const path = findWalkPath(map, startPoint, cur.target);
+    const len = pathLengthTiles(path);
+    const rawWalk = len / tilesPerSec;
+    const walkSec = path.length === 0 ? 0 : Math.min(rawWalk, cur.durationSec * 0.7);
+    phases[cur.phase] = {
+      phase: cur.phase,
+      startTick: cur.startTick,
+      durationSec: cur.durationSec,
+      activity: cur.activity,
+      anim: cur.anim,
+      line: cur.line,
+      changeSay: cur.changeSay,
+      changeNote: cur.changeNote,
+      target: cur.target,
+      startPoint,
+      path,
+      walkSec,
+      talk: cur.talk,
+    };
+  }
+
+  return {
+    key,
+    def,
+    legacy,
+    contextRev,
+    seed,
+    breathPhase,
+    pacePxPerSec: speedPxPerSec,
+    phases,
+  };
+}
+
+/** Lightweight cached planner of story-routine plans (invalidated on map or flag/quest context change). */
+export class TownNpcRoutineCache {
+  private cachedMap: GameMap | null = null;
+  private rev = -1;
+  private readonly byTown = new Map<string, TownNpcRoutinePlan[]>();
+
+  getTownPlans(
+    townKey: string,
+    npcs: readonly TownNpcDescriptor[],
+    map: GameMap,
+  ): readonly TownNpcRoutinePlan[] {
+    if (this.cachedMap !== map || this.rev !== routineCtxRev) {
+      this.cachedMap = map;
+      this.rev = routineCtxRev;
+      this.byTown.clear();
+    }
+    const existing = this.byTown.get(townKey);
+    if (existing && existing.length === npcs.length) return existing;
+    const legacyPlans = createTownNpcPlans(townKey, npcs, map);
+    const plans = npcs.map((npc, i) =>
+      buildRoutinePlan(townNpcSeedKey(townKey, npc, i), npc, legacyPlans[i]!, map, routineCtxRev),
+    );
+    this.byTown.set(townKey, plans);
+    return plans;
+  }
+}
+
+/**
+ * Pure deterministic evaluation of one NPC's story routine at `timeSec` (sim ambient clock).
+ * `dayOffset` shifts the clock exactly like `sim.dayOffset` / `dayLight`.
+ */
+export function evaluateTownNpcRoutine(
+  plan: TownNpcRoutinePlan,
+  timeSec: number,
+  dayOffset = 0,
+  reducedMotion = false,
+): TownNpcRoutineSample {
+  if (!plan.def || !plan.phases) {
+    return { ...evaluateTownNpcMotion(plan.legacy, timeSec, reducedMotion), routine: false };
+  }
+  const safeTime = Number.isFinite(timeSec) && timeSec >= 0 ? timeSec : 0;
+  const clockTick = safeTime * 25 + dayOffset;
+  const phase = routinePhaseAt(clockTick);
+  const ph = plan.phases[phase];
+  const breathWave = reducedMotion ? 0 : Math.sin(safeTime * 2.1 + plan.breathPhase);
+  const breathIdle = { breathScaleY: 1 + 0.016 * breathWave, breathScaleX: 1 - 0.006 * breathWave };
+  const localDayTick = ((clockTick % DAY_TICKS) + DAY_TICKS) % DAY_TICKS;
+  let elapsed = (((localDayTick - ph.startTick) % DAY_TICKS) + DAY_TICKS) % DAY_TICKS / 25;
+  if (elapsed >= ph.durationSec) elapsed = Math.max(0, ph.durationSec - 0.001);
+
+  if (elapsed < ph.walkSec && ph.path.length > 1) {
+    const total = pathLengthTiles(ph.path);
+    const u = ph.walkSec > 0 ? elapsed / ph.walkSec : 1;
+    let dist = total * Math.min(1, Math.max(0, u));
+    let a = ph.path[0]!;
+    let b = ph.path[1]!;
+    for (let i = 1; i < ph.path.length; i++) {
+      const p0 = ph.path[i - 1]!;
+      const p1 = ph.path[i]!;
+      const seg = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+      if (dist <= seg || i === ph.path.length - 1) {
+        a = p0;
+        b = p1;
+        dist = seg > 0 ? Math.min(1, dist / seg) : 1;
+        break;
+      }
+      dist -= seg;
+    }
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dir16 = Math.round((Math.atan2(dy, dx) / (Math.PI * 2)) * 16 + 16) % 16;
+    const facingX: 1 | -1 = Math.abs(dx) > 0.01 ? (dx >= 0 ? 1 : -1) : 1;
+    const stepBobPx = reducedMotion ? 0 : -Math.abs(Math.sin(elapsed * Math.PI * 2.2)) * 2.2;
+    return {
+      x: a.x + dx * dist,
+      y: a.y + dy * dist,
+      moving: true,
+      facingX,
+      dir16,
+      stepBobPx,
+      breathScaleY: 1,
+      breathScaleX: 1,
+      routine: true,
+      phase,
+      activity: ph.activity,
+      anim: 'walk',
+      bubble: null,
+      talkWith: null,
+      change: ph.changeNote,
+    };
+  }
+
+  // At the phase POI: activity pose, optional partner facing, ambient talk / post-quest bubble.
+  const local = elapsed - ph.walkSec;
+  let bubble: string | null = null;
+  let talkWith: string | null = null;
+  let dir16 = FACING_VIEWER;
+  let facingX: 1 | -1 = 1;
+  if (ph.talk) {
+    talkWith = ph.talk.with;
+    dir16 = ph.talk.dir16;
+    facingX = ph.talk.facingX;
+    const off = 1.0 + hashUnit(plan.seed, 7) * 1.5;
+    if (local >= off && ((local - off) % 16) < 6.5) bubble = ph.talk.line;
+  }
+  if (!bubble && ph.changeSay) {
+    const off = 2.0 + hashUnit(plan.seed, 9) * 1.5;
+    if (local >= off && ((local - off) % 14) < 5.5) bubble = ph.changeSay;
+  }
+  return {
+    x: ph.target.x,
+    y: ph.target.y,
+    moving: false,
+    facingX,
+    dir16,
+    stepBobPx: 0,
+    breathScaleY: breathIdle.breathScaleY,
+    breathScaleX: breathIdle.breathScaleX,
+    routine: true,
+    phase,
+    activity: ph.activity,
+    anim: ph.anim,
+    bubble,
+    talkWith,
+    change: ph.changeNote,
+  };
+}
+
+const sharedRoutineCache = new TownNpcRoutineCache();
+
+export interface TownNpcRoutineSnapshot {
+  index: number;
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  moving: boolean;
+  phase: RoutinePhase;
+  activity: string;
+  anim: string;
+  talkWith: string | null;
+  bubble: string | null;
+  change: string | null;
+  routine: boolean;
+}
+
+/** Diagnostics: live positions/activities of every town NPC for the current time/flag context. */
+export function townNpcRoutineSnapshot(
+  townIndex: number,
+  town: TownRt,
+  map: GameMap,
+  timeSec: number,
+  dayOffset = 0,
+  reducedMotion = false,
+): TownNpcRoutineSnapshot[] {
+  const entries = buildTownFolkEntries(town);
+  const townKey = `${townIndex}:${town.def.name ?? ''}`;
+  const plans = sharedRoutineCache.getTownPlans(
+    townKey,
+    entries.map((e) => e.descriptor),
+    map,
+  );
+  const clockTick = timeSec * 25 + dayOffset;
+  const phase = routinePhaseAt(clockTick);
+  return entries.map((entry, idx) => {
+    const sample = evaluateTownNpcRoutine(plans[idx]!, timeSec, dayOffset, reducedMotion);
+    return {
+      index: idx,
+      id: entry.descriptor.id ?? '',
+      name: entry.descriptor.name ?? '',
+      x: Math.round(sample.x * 100) / 100,
+      y: Math.round(sample.y * 100) / 100,
+      moving: sample.moving,
+      phase: sample.phase ?? phase,
+      activity: sample.activity ?? '',
+      anim: sample.anim ?? 'idle',
+      talkWith: sample.talkWith ?? null,
+      bubble: sample.bubble ?? null,
+      change: sample.change ?? null,
+      routine: sample.routine,
+    };
+  });
+}
+
+export const ROUTINE_NPC_COUNT = NPC_ROUTINES.length;
+
+/**
+ * Returns live tile-center coordinates `(x, y)` for a `town.def.npcs[defNpcIndex]` entry.
+ * Story-routed NPCs follow their phase routine (same evaluation as the renderer); others use
+ * the legacy anchored/patrol plan. `dayOffset` matches `sim.dayOffset`.
+ */
 export function getTownDefNpcLiveTileCenter(
   townIndex: number,
   town: TownRt,
   defNpcIndex: number,
   map: GameMap,
   timeSec: number,
+  dayOffset = 0,
 ): NpcPoint {
   const npc = town.def.npcs?.[defNpcIndex];
   if (!npc) return { x: 0.5, y: 0.5 };
   const entries = buildTownFolkEntries(town);
   const townKey = `${townIndex}:${town.def.name ?? ''}`;
-  const plans = sharedNpcCache.getTownPlans(
+  const plans = sharedRoutineCache.getTownPlans(
     townKey,
     entries.map((e) => e.descriptor),
     map,
   );
   const plan = plans[defNpcIndex];
   if (!plan) return { x: npc.x + 0.5, y: npc.y + 0.5 };
-  const sample = evaluateTownNpcMotion(plan, timeSec, false);
+  const sample = evaluateTownNpcRoutine(plan, timeSec, dayOffset, false);
   return { x: sample.x, y: sample.y };
 }
