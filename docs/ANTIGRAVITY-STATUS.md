@@ -32,3 +32,26 @@
 4. Отбележи, НЕ финализирай: женски листове 143,144,158,159,160 и Matriarch Voss (чакат сверка с модела от Ивайло). Имената-чернови от задача 162 не са финални. Липси + 30 точки за пакет 13: доклад 164. Super-uniques само walk; elite афикси 16/40.
 5. Не пипай арт моделите/paperdoll. Спри при ~3% лимит и запиши точката тук.
 
+
+## Статус 2026-12-23 14:48 (след ресет на квотата)
+- **Квота/ресет:** ресетна се успешно; 4 flash агента бяха пуснати паралелно след ресета.
+- **Готови и пушнати в `origin/main`:**
+  - `10faf3da` — **HUD Layout Cleaner** (`src/style.css`, `src/main.ts`, `src/heroui.ts`, `tests/hud-no-overlap.test.ts`, 72/72 PASS)
+  - `d31c600e` — **Town NPC Routine Animator** (`src/render/town-npc-motion.ts`, `src/render/atlas-overlays.ts`, `src/render/town-folk.ts`, `tests/town-npc-motion.test.ts`, 44/44 PASS)
+  - `c2c13b5e` — **Scale and Marker Fixer** (`src/render/scale-constants.ts`, `src/render.ts`, `src/terrain.ts`, `tests/scale-and-quest-marker.test.ts`, 86/86 PASS)
+- **Още работи:** `Fallback Sprite Fixer` (`de0ff1a3`) — има незавършени промени в `src/render.ts` и `tests/merc-atlas-vram.test.ts` (синьо рицарче на наемниците + 2 бели квадрата при портата).
+- **Следва по ред (MUSE-CORRECTIONS 2026-12-23):**
+  1. Проверка/фикс на `src/input-controller.ts` (`matchesPotion` само в WASD режим, в mouse режим `1–9` са control groups, за да минат 3-те теста в `e2e/squad-controls.spec.ts`).
+  2. Довършване на fallback спрайтовете (`de0ff1a3`).
+  3. Общ `npm run build` и жива браузър проверка със скрийншоти на всички USER-FB редове.
+  4. Обновяване на `docs/USER-FEEDBACK-2026-12-23.md` ред по ред.
+  5. Един batched push + зелен CI+Deploy чифт на един HEAD с run ID-та.
+  6. Едва след това: пакет 12 фази 41–44.
+
+## Батч финал 2026-12-23 15:29
+- **USER-FB #1–#10:** Всичките **LIVE PASS** в браузъра (`http://127.0.0.1:4206/thornvael/`, 1280×800, `ce6299e8`). **#11** (тесни пътеки) е записано като `TODO`.
+- **MUSE-CORRECTIONS (`src/input-controller.ts`):** `Digit1–4`/`Numpad1–4` пият potion само в WASD режим; в mouse режим отиват към `groupKey` (`15/15` PASS).
+- **BLOCKED Audit & Retest (`0a706353`):** 106 targeted Vitest файла (**773 теста PASS**). Отблокирани: `Slice C`, `Q129.3`, `Q119.8`, `Q101.4/Q140.1`, `RDY8/Q123.2–5`, `CB1/CB2`, `Q117` (comparison).
+- **Q10 Verifier (`28b45e9f`):** 13/13 Q10 файла (**122/122 теста PASS**). Остават живите playthrough проверки Act I–IV / класове / real-device.
+- **TP1 & VEL2–5 Auditor (`5e038f49`):** `TP1` = `TODO` (Вариант А одобрен), `VEL2` = `DONE e04da6ab`, `VEL3` = частично `IN PROGRESS`, `VEL4`/`VEL5` = `DRAFT READY` (чакат одобрение от Ивайло).
+- **Следваща стъпка:** един batched push, зелен CI+Deploy чифт с run ID-та на един HEAD, после пакет 12 фази 41–44.
