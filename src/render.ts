@@ -720,7 +720,10 @@ export class Renderer {
     const sim = this.lastSim;
     if (sim) {
       for (let i = 0; i < sim.count; i++) {
-        if (sim.team[i] === 0 && !sim.hidden[i] && sim.cb.hp[i] > 0 && this.resolveCoreArtId(sim, i) === artId) {
+        // Hidden team-0 units are the tavern mercenaries and reserve recruits waiting to be
+        // hired. They can be unhidden on any tick, so their sheet must stay resident: evicting
+        // it while they wait is what left a freshly hired Greywood on fallbackUnitTex.
+        if (sim.team[i] === 0 && sim.cb.hp[i] > 0 && this.resolveCoreArtId(sim, i) === artId) {
           return true;
         }
       }

@@ -175,4 +175,57 @@ describe('Hired mercenary atlas VRAM protection & upgrade', () => {
     expect(vram.has('core:warrior')).toBe(true);
     expect(rAny.sprites[1]).toBeInstanceOf(UnitSprite);
   });
+
+  it('keeps a preloaded tavern mercenary atlas through releasePreloadPins so the hire upgrades with no fallback frame', async () => {
+    const { renderer, map, vram, world } = makeTestRenderer();
+    const sim = new Sim(map, 1, [0, 0], { kinds: [Kind.Hero, Kind.Warrior], combat: true });
+    sim.place(0, 8, 8);
+    sim.place(1, 9, 8);
+    sim.explored.fill(1);
+    sim.visible.fill(1);
+    sim.hidden[1] = 1; // Greywood Timber-Feller waiting in the tavern offer list
+
+    const rAny = renderer as unknown as {
+      sprites: (Sprite | UnitSprite)[];
+      baseTint: number[];
+      animation: CombatAnimation;
+      atlasByArt: Map<string, UnitAtlas>;
+      pendingVramKeys: Set<string>;
+      preloadPins: string[];
+      holdPreloadPins: boolean;
+      lastSim?: Sim;
+      loadCoreAtlas(id: UnitArt): Promise<UnitAtlas | null>;
+      releasePreloadPins(): void;
+    };
+    rAny.animation = new CombatAnimation(sim);
+    rAny.lastSim = sim;
+    const heroSprite = new UnitSprite(rAny.atlasByArt.get('hero-warrior-mixamo')!);
+    const fallbackSprite = new Sprite(Texture.WHITE);
+    world.addChild(heroSprite, fallbackSprite);
+    rAny.sprites = [heroSprite, fallbackSprite];
+    rAny.baseTint = [0xffffff, 0x7ab8ff];
+    rAny.preloadPins = [];
+    rAny.holdPreloadPins = true;
+
+    const warriorAtlas = makeUnitAtlas('warrior');
+    const loadSpy = vi.spyOn(UnitAtlas, 'load').mockResolvedValue(warriorAtlas);
+    await rAny.loadCoreAtlas('warrior');
+    rAny.holdPreloadPins = false;
+    rAny.pendingVramKeys.clear(); // cleared at the end of the following draw, long before pins release
+    expect(rAny.atlasByArt.has('warrior')).toBe(true);
+    expect(rAny.preloadPins).toContain('core:warrior');
+
+    // Loading-screen pins are released 6 s later while the mercenary is still hidden.
+    rAny.releasePreloadPins();
+    expect(rAny.atlasByArt.has('warrior')).toBe(true);
+    expect(vram.has('core:warrior')).toBe(true);
+
+    // Hiring unhides the unit: the very first draw upgrades it with no reload and no fallback.
+    sim.hidden[1] = 0;
+    const view = { selected: new Set<number>(), hover: null, aim: null, box: null, ping: null };
+    renderer.draw(sim, new Int32Array(sim.x), new Int32Array(sim.y), 1, view);
+    expect(loadSpy).toHaveBeenCalledTimes(1);
+    expect(rAny.sprites[1]).toBeInstanceOf(UnitSprite);
+    expect((rAny.sprites[1] as UnitSprite).atlas.unit).toBe('warrior');
+  });
 });
