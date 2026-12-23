@@ -1961,6 +1961,7 @@
     "reward": {
       "xp": 100,
       "gold": 65,
+      "item": "uniq-briar-stalker-hood",
       "flag": "flag_kiln_reliquary"
     },
     "accept_line": "The kiln row swallowed a good mason the year the bailiffs came. His reliquary is still in the cinders, and I am too old to crawl for it. Bring back his rings and charm, and I will see you fitted for the briar.",
@@ -2030,6 +2031,7 @@
         "reward": {
           "gold": 65,
           "xp": 100,
+          "item": "uniq-briar-stalker-hood",
           "flag": "flag_kiln_reliquary"
         }
       }
@@ -2050,6 +2052,7 @@
     "reward": {
       "xp": 105,
       "gold": 65,
+      "item": "uniq-willow-snare-bow",
       "flag": "flag_peat_cuts_clear"
     },
     "accept_line": "Six hounds at least, denned where the peat is soft. My cutters will not go back on the planks until the brutes are dead. Do that and the willow bow is yours; it was my husband's and it wants a string that pulls true.",
@@ -2093,6 +2096,7 @@
         "reward": {
           "gold": 65,
           "xp": 105,
+          "item": "uniq-willow-snare-bow",
           "flag": "flag_peat_cuts_clear"
         }
       }
@@ -2113,6 +2117,7 @@
     "reward": {
       "xp": 110,
       "gold": 65,
+      "item": "uniq-ford-wader-greaves",
       "flag": "flag_pilgrim_crossed"
     },
     "accept_line": "The pilgrim walks slower than the river rises. Take him past the stakes and see him to the far bank, and I will give you the waders I keep for the drowned months. They have kept worse men dry.",
@@ -2155,6 +2160,7 @@
         "reward": {
           "gold": 65,
           "xp": 110,
+          "item": "uniq-ford-wader-greaves",
           "flag": "flag_pilgrim_crossed"
         }
       }
@@ -2175,6 +2181,7 @@
     "reward": {
       "xp": 115,
       "gold": 65,
+      "item": "uniq-granary-tithe-seal",
       "flag": "flag_tithe_vault_opened"
     },
     "accept_line": "The vault is whole and the seals are the bailiff's. Break them and the farmsteads eat; keep them and the bailiff's clerks eat. I have held a shovel longer than I have held a conscience. You decide.",
@@ -2224,6 +2231,7 @@
         "reward": {
           "gold": 65,
           "xp": 115,
+          "item": "uniq-granary-tithe-seal",
           "flag": "flag_tithe_vault_opened"
         }
       },
@@ -2241,6 +2249,7 @@
         "reward": {
           "gold": 5,
           "xp": 115,
+          "item": "uniq-granary-tithe-seal",
           "flag": "flag_tithe_vault_sealed"
         }
       }

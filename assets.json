@@ -65977,6 +65977,12 @@
       "note": "Balance B live evidence: Thunderstorm spellbook formula = 22-32 Shock Damage (was 26-38)"
     },
     {
+      "path": "docs/screenshots/quest-texts-quest-log.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/quest-texts-live-probe.mjs)",
+      "note": "Quest texts live evidence (real production build, full Chromium 1280x720): Adventure/quest panel on boot, served sq62-sq65 reward items verified in built data, 0 console/page errors"
+    },
+    {
       "path": "docs/screenshots/rdy8-after-game-a.png",
       "license": "own",
       "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
