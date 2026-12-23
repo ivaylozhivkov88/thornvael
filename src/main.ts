@@ -4280,6 +4280,10 @@ function playFx(): void {
   const h = renderer.viewH;
   for (let idx = startIdx; idx < fxIdxConsumed; idx++) {
     const e = sim.cb.fx[idx];
+    if (e.type === 7 && e.el === 5) {
+      toast("You have fallen — revived safely (gold and gear kept).");
+      renderer.centerOn(e.x / FP, e.y / FP);
+    }
     let ctx: CueContext | undefined;
     if (e.type === 0 && e.el === 0) {
       if (heroPresent && sim.hero) {
