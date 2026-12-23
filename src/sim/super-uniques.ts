@@ -55,6 +55,8 @@ export interface SuperUniqueDef {
    * story boss that must stay a wall sits over it. Omitted means the palette value.
    */
   readonly hpMult?: number;
+  /** Optional damage multiplier on top of the tier palette and boss factor (default 1). */
+  readonly dmgMult?: number;
 }
 
 export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
@@ -134,6 +136,7 @@ export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
     // First Act I named hunt: the zone is reached at level 5-6, and the raw tier-5 ironbark
     // wall (1010 hp) outlasts a full belt of draughts. Kept just under the belt's reach.
     hpMult: 0.78,
+    dmgMult: 0.5,
     visual: { scale: 1.65, tint: 0x6b8e23, auraColor: 0x8fbc8f, crown: 'thorns' },
     signatureAbilities: [
       'Crushing Ironroot Slam: Massive telegraphed windup slam that shatters frontline armor.',
@@ -625,7 +628,7 @@ export function spawnSuperUniqueInPack(
   const baseFam = monsterFamilyById(def.family);
   const pal = monsterPaletteByTier(def.tier);
   const hpMult = (pal?.hpMult ?? 2.25) * 1.45 * (def.hpMult ?? 1);
-  const dmgMult = (pal?.dmgMult ?? 1.9) * 1.3;
+  const dmgMult = (pal?.dmgMult ?? 1.9) * 1.3 * (def.dmgMult ?? 1);
 
   (cb.kind as Uint8Array)[leaderId] = def.kind;
   (cb.family as string[])[leaderId] = def.id;
