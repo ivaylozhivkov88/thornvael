@@ -1692,7 +1692,7 @@ body.town-open
 }
 #toast {
   z-index: 35;
-  bottom: calc(var(--hud-bottom) + env(safe-area-inset-bottom));
+  bottom: calc(var(--hud-bottom, 76px) + 84px + env(safe-area-inset-bottom));
   pointer-events: none;
   font-size: 13px;
 }
@@ -3940,7 +3940,8 @@ button:disabled,
 /* ========================================================
    Gothic In-Game Pause Menu & Game Codex (#pause-menu)
    ======================================================== */
-#pause-menu {
+#pause-menu,
+#d2r-skill-assignment-modal {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -3950,6 +3951,9 @@ button:disabled,
   background: rgba(8, 6, 4, 0.86);
   padding: 16px;
   animation: pauseFadeIn 0.2s ease-out;
+}
+#d2r-skill-assignment-modal {
+  z-index: 120;
 }
 
 @keyframes pauseFadeIn {
@@ -5115,15 +5119,29 @@ body:has(#sheet:not([hidden])) #gothic-dialogue,
 body:has(#sheet:not([hidden])) .gothic-dialogue-overlay:not(.town-lore-modal),
 body:has(#sheet:not([hidden])) #mission-dispatch,
 body:has(#sheet:not([hidden])) #toast,
+body:has(#sheet:not([hidden])) #objectives,
+body:has(#sheet:not([hidden])) .gothic-hud-tracker,
 body:has(#sheet:not([hidden])) .gothic-journal-overlay,
+body:has(.sheet.town:not([hidden])) #mission-dispatch,
+body:has(.sheet.town:not([hidden])) #toast,
+body:has(.sheet.town:not([hidden])) #objectives,
+body:has(.sheet.town:not([hidden])) .gothic-hud-tracker,
+body:has(#pause-menu:not([hidden])) #mission-dispatch,
+body:has(#pause-menu:not([hidden])) #toast,
+body:has(#pause-menu:not([hidden])) #objectives,
+body:has(#pause-menu:not([hidden])) .gothic-hud-tracker,
 body:has(.gothic-journal-overlay:not([hidden])) #gothic-dialogue,
 body:has(.gothic-journal-overlay:not([hidden])) .gothic-dialogue-overlay:not(.town-lore-modal),
 body:has(.gothic-journal-overlay:not([hidden])) #mission-dispatch,
 body:has(.gothic-journal-overlay:not([hidden])) #toast,
+body:has(.gothic-journal-overlay:not([hidden])) #objectives,
+body:has(.gothic-journal-overlay:not([hidden])) .gothic-hud-tracker,
 body:has(#quest-journal:not([hidden])) #gothic-dialogue,
 body:has(#quest-journal:not([hidden])) .gothic-dialogue-overlay:not(.town-lore-modal),
 body:has(#quest-journal:not([hidden])) #mission-dispatch,
-body:has(#quest-journal:not([hidden])) #toast {
+body:has(#quest-journal:not([hidden])) #toast,
+body:has(#quest-journal:not([hidden])) #objectives,
+body:has(#quest-journal:not([hidden])) .gothic-hud-tracker {
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: 10 !important;
