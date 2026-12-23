@@ -137,34 +137,35 @@ export interface AffixLine {
 
 /** Turn an item's existing fields into the sentences the card prints. No data is added or inferred. */
 export function itemAffixLines(d: ItemDef): AffixLine[] {
+  const sgn = (v: number, s = ''): string => `${v >= 0 ? '+' : ''}${v}${s}`;
   const lines: AffixLine[] = [];
   if (d.max > 0) lines.push({ name: 'Blow Damage', value: `+${d.min}–${d.max}`, note: 'Physical' });
-  if (d.acc) lines.push({ name: 'Attack Rating', value: `+${d.acc}` });
+  if (d.acc) lines.push({ name: 'Attack Rating', value: sgn(d.acc) });
   if (d.cover && (d.def || d.abs)) {
     const parts = PART_NAMES.filter((_, k) => (d.cover >> k) & 1).join(', ');
     const note = parts ? `(${parts})` : undefined;
-    if (d.def) lines.push({ name: 'Defence', value: `+${d.def}`, note });
-    if (d.abs) lines.push({ name: 'Absorb', value: `+${d.abs}`, note });
+    if (d.def) lines.push({ name: 'Defence', value: sgn(d.def), note });
+    if (d.abs) lines.push({ name: 'Absorb', value: sgn(d.abs), note });
   }
-  d.res.forEach((v, n) => v && lines.push({ name: `Resist ${SCHOOL_NAMES[n]}`, value: `+${v}%`, tone: 'magic' }));
-  d.attr.forEach((v, n) => v && lines.push({ name: ATTR_NAMES[n], value: `+${v}` }));
-  if (d.hp) lines.push({ name: 'Life', value: `+${d.hp}` });
-  if (d.mana) lines.push({ name: 'Mana', value: `+${d.mana}`, tone: 'mana' });
-  if (d.pow) lines.push({ name: 'Spell Power', value: `+${d.pow}%`, tone: 'magic' });
+  d.res.forEach((v, n) => v && lines.push({ name: `Resist ${SCHOOL_NAMES[n]}`, value: sgn(v, '%'), tone: 'magic' }));
+  d.attr.forEach((v, n) => v && lines.push({ name: ATTR_NAMES[n], value: sgn(v) }));
+  if (d.hp) lines.push({ name: 'Life', value: sgn(d.hp) });
+  if (d.mana) lines.push({ name: 'Mana', value: sgn(d.mana), tone: 'mana' });
+  if (d.pow) lines.push({ name: 'Spell Power', value: sgn(d.pow, '%'), tone: 'magic' });
   if (d.heal) lines.push({ name: 'Life Restored', value: `${d.heal}` });
   if (d.restore) lines.push({ name: 'Mana Restored', value: `${d.restore}`, tone: 'mana' });
   if (d.grow) lines.push({ name: `${ATTR_NAMES[d.grow - 1]} (permanent)`, value: '+1' });
   if (d.spell >= 0 && SPELLS[d.spell]) lines.push({ name: 'Teaches', value: SPELLS[d.spell].name, tone: 'magic' });
-  if (d.lifesteal) lines.push({ name: 'Life Steal', value: `+${d.lifesteal}%`, tone: 'mana' });
-  if (d.manasteal) lines.push({ name: 'Mana Steal', value: `+${d.manasteal}%`, tone: 'mana' });
-  if (d.crit) lines.push({ name: 'Critical Strike', value: `+${d.crit}%` });
-  if (d.mf) lines.push({ name: 'Magic Find', value: `+${d.mf}%` });
-  if (d.ias) lines.push({ name: 'Attack Speed', value: `+${d.ias}%` });
-  if (d.fcr) lines.push({ name: 'Faster Cast', value: `+${d.fcr}%`, tone: 'magic' });
-  if (d.fhr) lines.push({ name: 'Hit Recovery', value: `+${d.fhr}%` });
-  if (d.crushingBlow) lines.push({ name: 'Crushing Blow', value: `+${d.crushingBlow}%` });
-  if (d.deadlyStrike) lines.push({ name: 'Deadly Strike', value: `+${d.deadlyStrike}%` });
-  if (d.openWounds) lines.push({ name: 'Open Wounds', value: `+${d.openWounds}%` });
+  if (d.lifesteal) lines.push({ name: 'Life Steal', value: sgn(d.lifesteal, '%'), tone: 'mana' });
+  if (d.manasteal) lines.push({ name: 'Mana Steal', value: sgn(d.manasteal, '%'), tone: 'mana' });
+  if (d.crit) lines.push({ name: 'Critical Strike', value: sgn(d.crit, '%') });
+  if (d.mf) lines.push({ name: 'Magic Find', value: sgn(d.mf, '%') });
+  if (d.ias) lines.push({ name: 'Attack Speed', value: sgn(d.ias, '%') });
+  if (d.fcr) lines.push({ name: 'Faster Cast', value: sgn(d.fcr, '%'), tone: 'magic' });
+  if (d.fhr) lines.push({ name: 'Hit Recovery', value: sgn(d.fhr, '%') });
+  if (d.crushingBlow) lines.push({ name: 'Crushing Blow', value: sgn(d.crushingBlow, '%') });
+  if (d.deadlyStrike) lines.push({ name: 'Deadly Strike', value: sgn(d.deadlyStrike, '%') });
+  if (d.openWounds) lines.push({ name: 'Open Wounds', value: sgn(d.openWounds, '%') });
   return lines;
 }
 

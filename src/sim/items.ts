@@ -947,17 +947,18 @@ export function itemText(id: number): string {
   if (d.mf) {
     p.push(`Magic Find: +${d.mf}%`);
   }
+  const sgn = (v: number, s = ''): string => `${v >= 0 ? '+' : ''}${v}${s}`;
   if (d.max > 0) p.push(`Blow damage +${d.min}-${d.max}`);
-  if (d.acc) p.push(`Hit +${d.acc}`);
+  if (d.acc) p.push(`Hit ${sgn(d.acc)}`);
   if (d.cover && (d.def || d.abs)) {
     const parts = PART_NAMES.filter((_, k) => (d.cover >> k) & 1).join(', ');
-    p.push(`Covers ${parts}: defence +${d.def}, absorb +${d.abs}`);
+    p.push(`Covers ${parts}: defence ${sgn(d.def)}, absorb ${sgn(d.abs)}`);
   }
-  d.res.forEach((v, n) => v && p.push(`Resist ${SCHOOL_NAMES[n]} +${v}%`));
-  d.attr.forEach((v, n) => v && p.push(`${ATTR_NAMES[n]} +${v}`));
-  if (d.hp) p.push(`Hit points +${d.hp}`);
-  if (d.mana) p.push(`Mana +${d.mana}`);
-  if (d.pow) p.push(`Spell power +${d.pow}%`);
+  d.res.forEach((v, n) => v && p.push(`Resist ${SCHOOL_NAMES[n]} ${sgn(v, '%')}`));
+  d.attr.forEach((v, n) => v && p.push(`${ATTR_NAMES[n]} ${sgn(v)}`));
+  if (d.hp) p.push(`Hit points ${sgn(d.hp)}`);
+  if (d.mana) p.push(`Mana ${sgn(d.mana)}`);
+  if (d.pow) p.push(`Spell power ${sgn(d.pow, '%')}`);
   if (d.heal) p.push(`Heals ${d.heal}`);
   if (d.restore) p.push(`Restores ${d.restore} mana`);
   if (d.grow) p.push(`Raises ${ATTR_NAMES[d.grow - 1]} by 1 for good`);
