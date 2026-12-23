@@ -70295,6 +70295,54 @@
       "license": "own",
       "source": "Ivan/Muse 23.12.2026 (paket 16 sheets)",
       "note": "Decoded from .webp.b64 (paket16); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-008-squash-stretch.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-009-secondary-motion.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-010-grading-probi-po-akt.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-011-heal-damage-lowhp-overlay.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-013-ui-buttons-bars.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-013-ui-loot-levelup.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-025-contact1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "public/art/paket17/paket17-025-contact2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
+      "note": "Decoded from .webp.b64 (paket17); b64 removed"
     }
   ],
   "townart/portrait-necromancer.png": {
