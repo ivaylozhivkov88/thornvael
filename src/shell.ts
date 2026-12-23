@@ -870,6 +870,11 @@ Items, skills and levels carry over.`));
         try {
           await importSaveText(await file.text());
           rec = await readRecord();
+          // An imported bundle carries its roster and active-character pointer: refresh the
+          // shell's in-memory hero too, or a tagged campaign record would look ownerless.
+          chars = await listCharacters();
+          active = chars.find((x) => x.id === getActiveId()) ?? chars.find((x) => x.id === rec?.characterId) ?? null;
+          if (active) setActiveId(active.id);
           await refreshAuto();
           await slots();
         } catch (e) {
