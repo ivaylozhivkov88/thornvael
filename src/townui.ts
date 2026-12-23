@@ -1081,7 +1081,10 @@ export class TownUi {
     for (const [k, m] of (def.mercs ?? []).entries()) {
       const free = sim.hidden[m.unit] === 1 && sim.cb.hp[m.unit] > 0;
       const fallen = sim.hidden[m.unit] === 0 && sim.cb.hp[m.unit] <= 0;
-      const b = button(DEFS[sim.cb.kind[m.unit]].name, () => {
+      const offerData = DEFS[sim.cb.kind[m.unit]];
+      const offerHint: 'warrior' | 'archer' | 'mage' = offerData.caster ? 'mage' : offerData.ranged ? 'archer' : 'warrior';
+      const offerName = mercContent(m.unit, offerHint)?.name ?? offerData.name;
+      const b = button(offerName, () => {
         this.mercIndex = k;
         this.render();
       }, free ? (activeMerc ? '1/1 Max' : `${S.town.hire}: ${mercPrice(sim, m.price)} ${S.town.gold.toLowerCase()}`) : fallen ? `${S.town.revive}: ${reviveFee(mercPrice(sim, m.price))} ${S.town.gold.toLowerCase()}` : S.town.hired);
@@ -1108,8 +1111,9 @@ export class TownUi {
       image.alt = content?.name ?? data.name;
       const stats = el('dl');
       for (const [label, value] of [[S.town.health, `${sim.cb.hp[chosen.unit]} / ${sim.cb.hpMax[chosen.unit]}`], [S.town.damage, `${data.min}–${data.max}`], [S.town.accuracy, data.acc], [S.town.defence, data.def]] as const) stats.append(el('dt', '', label), el('dd', '', String(value)));
+      const displayName = content?.name ?? data.name;
       mercPanel.append(image);
-      mercPanel.append(el('h3', '', data.name), stats);
+      mercPanel.append(el('h3', '', content?.className ? `${displayName} — ${content.className}` : displayName), stats);
       const free = sim.hidden[chosen.unit] === 1 && sim.cb.hp[chosen.unit] > 0;
       const fallen = sim.hidden[chosen.unit] === 0 && sim.cb.hp[chosen.unit] <= 0;
       const blockedByCap = (free || fallen) && activeMerc;

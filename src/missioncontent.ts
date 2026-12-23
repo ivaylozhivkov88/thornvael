@@ -1,5 +1,6 @@
 import { heroEnding } from './herovoice';
 import { resolveDialogueVoiceClip } from './audio-catalog';
+import { paket12MercByMercId } from './data/paket12-actors';
 /** Flavour text for campaign missions (Gemini packs 4a/4b, imported to public/data/content/missions.json). Optional: the game plays without it. */
 export interface Scene {
   speaker: string;
@@ -860,10 +861,11 @@ export function setMercAct(act: number): void {
   mercAct = act;
 }
 /** Content mercenary (id for the portrait file and display name) shown for a hired-unit id, same pick as mercHireLine. */
+/** Phase 3: the 24 drafted mercenary names/classes (paket12-162 §1, paket13-044) decorate the existing hire records by id; ids and saves stay untouched. */
 export function mercContent(
   unit: number,
   kindHint?: 'warrior' | 'archer' | 'mage',
-): { id: string; name: string } | null {
+): { id: string; name: string; className?: string } | null {
   const actPool = mercLines.filter((m) => m.act === mercAct && m.id);
   const typedPool = kindHint
     ? actPool.filter((m) =>
@@ -872,7 +874,9 @@ export function mercContent(
     : actPool;
   const pool = typedPool.length ? typedPool : actPool;
   const m = pool.length ? pool[unit % pool.length] : null;
-  return m ? { id: m.id!, name: m.name } : null;
+  if (!m) return null;
+  const p12 = paket12MercByMercId(m.id);
+  return { id: m.id!, name: p12?.name ?? m.name, ...(p12 ? { className: p12.className } : {}) };
 }
 /** Loads hire lines of the content mercenaries (Gemini mercenaries.json); optional. */
 export async function loadMercLines(): Promise<void> {
@@ -887,7 +891,9 @@ export async function loadMercLines(): Promise<void> {
 export function mercHireLine(act: number, unit: number): string | null {
   const pool = mercLines.filter((m) => m.act === act);
   const m = pool.length ? pool[unit % pool.length] : null;
-  return m ? `${m.name}: "${m.hire_line}"` : null;
+  if (!m) return null;
+  const p12 = paket12MercByMercId(m.id);
+  return `${p12?.name ?? m.name}: "${m.hire_line}"`;
 }
 
 interface Region {
