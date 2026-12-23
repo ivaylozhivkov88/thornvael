@@ -32,6 +32,14 @@ const VILLAGER_VARIANTS: ReadonlyArray<{ tints: readonly [number, number, number
 /** Sim direction shown as sheet direction 00 (towards the viewer). */
 const FACING_VIEWER = 4;
 
+export interface TownFolkDrawOpts {
+  moving?: boolean;
+  dir16?: number;
+  scaleXMult?: number;
+  scaleYMult?: number;
+  zIndex?: number;
+}
+
 export class TownFolkPool {
   readonly container = new Container();
   private pool: UnitSprite[] = [];
@@ -39,6 +47,7 @@ export class TownFolkPool {
 
   constructor() {
     this.container.eventMode = 'none';
+    this.container.sortableChildren = true;
   }
 
   beginFrame(): void {
@@ -46,7 +55,15 @@ export class TownFolkPool {
   }
 
   /** False when the atlas is not loaded, so the caller can draw something else. */
-  draw(role: string, x: number, y: number, tick: number, atlasOf: (art: string) => UnitAtlas | undefined, variant = 0): boolean {
+  draw(
+    role: string,
+    x: number,
+    y: number,
+    tick: number,
+    atlasOf: (art: string) => UnitAtlas | undefined,
+    variant = 0,
+    opts?: TownFolkDrawOpts,
+  ): boolean {
     const base = TOWN_LOOKS[role as TownRole] ?? TOWN_LOOKS.villager;
     const look = base === TOWN_LOOKS.villager ? { ...base, ...VILLAGER_VARIANTS[variant % VILLAGER_VARIANTS.length]! } : base;
     const atlas = atlasOf(look.art);
@@ -59,12 +76,15 @@ export class TownFolkPool {
       this.container.addChildAt(s, Math.min(this.used, this.container.children.length));
     }
     this.used++;
-    s.update(tick, false, FACING_VIEWER, 0, 0, 1, false);
+    const dir = opts?.dir16 ?? FACING_VIEWER;
+    const moving = opts?.moving ?? false;
+    s.update(tick, moving, dir, 0, 0, 1, false);
     look.tints.forEach((tint, i) => {
       s.layers[i + 1]!.tint = tint;
     });
     s.position.set(x, y);
-    s.scale.set(look.scale);
+    s.scale.set(look.scale * (opts?.scaleXMult ?? 1), look.scale * (opts?.scaleYMult ?? 1));
+    s.zIndex = opts?.zIndex ?? y;
     s.visible = true;
     atlas.gpuUploaded = true;
     return true;

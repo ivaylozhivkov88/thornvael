@@ -15,6 +15,12 @@ import {
   townMarketAnchor,
   type TownArtPack,
 } from './town-art-pack';
+import {
+  buildTownFolkEntries,
+  evaluateTownNpcMotion,
+  resolveTownNpcRole,
+  TownNpcMotionCache,
+} from './town-npc-motion';
 import { FP, type Sim } from '../sim/sim';
 import { St } from '../sim/spelldata';
 import {
@@ -78,15 +84,7 @@ export function resolveCityFaction(city: CityKey): FactionKey {
   return 'thornwatch';
 }
 
-export function resolveTownNpcKey(roleOrName: string): 'smith' | 'innkeeper' | 'mage' | 'priest' | 'guard' | 'villager' {
-  const s = roleOrName.toLowerCase();
-  if (s.includes('smith') || s.includes('forge') || s.includes('blacksmith')) return 'smith';
-  if (s.includes('inn') || s.includes('tavern') || s.includes('keeper') || s.includes('merchant')) return 'innkeeper';
-  if (s.includes('mage') || s.includes('wizard') || s.includes('arcane') || s.includes('scholar') || s.includes('scribe')) return 'mage';
-  if (s.includes('priest') || s.includes('cleric') || s.includes('temple') || s.includes('healer') || s.includes('grave')) return 'priest';
-  if (s.includes('guard') || s.includes('captain') || s.includes('warden') || s.includes('watch') || s.includes('sergeant') || s.includes('pikeman') || s.includes('lookout')) return 'guard';
-  return 'villager';
-}
+export const resolveTownNpcKey = resolveTownNpcRole;
 
 interface SpritePlacement {
   scaleX?: number;
@@ -96,6 +94,7 @@ interface SpritePlacement {
   rotation?: number;
   anchorX?: number;
   anchorY?: number;
+  zIndex?: number;
   /** Additive blending for clean telegraph art (black is transparent under `add`). */
   add?: boolean;
 }
@@ -164,6 +163,7 @@ class SpritePool {
     sp.alpha = opts?.alpha ?? 1;
     sp.tint = opts?.tint ?? 0xffffff;
     sp.rotation = opts?.rotation ?? 0;
+    sp.zIndex = opts?.zIndex ?? 0;
     sp.blendMode = opts?.add ? 'add' : 'normal';
     sp.visible = true;
     return sp;
@@ -190,6 +190,8 @@ export interface AtlasOverlayRenderParams {
   waypoints?: readonly WaypointDef[];
   /** Loaded unit atlas by art id, for town people. */
   unitArt?: (art: string) => UnitAtlas | undefined;
+  /** Deterministic ambient animation clock in seconds (freezes when paused). */
+  ambientTimeSec?: number;
 }
 
 export class AtlasOverlayPass {
@@ -206,12 +208,14 @@ export class AtlasOverlayPass {
   private readonly folk = new TownFolkPool();
   private readonly projPool = new SpritePool(24);
   private readonly statusPool = new SpritePool(24);
+  private readonly npcMotion = new TownNpcMotionCache();
   private townArt: TownArtPack | null = null;
   private townArtStarted = false;
 
   constructor() {
     this.groundLayer.eventMode = 'none';
     this.overlayLayer.eventMode = 'none';
+    this.npcPool.container.sortableChildren = true;
     this.groundLayer.addChild(
       this.groundTilePool.container,
       this.telegraphPool.container,
@@ -361,7 +365,10 @@ export class AtlasOverlayPass {
 
     // 2. City Buildings & Animated Town Props
     if (sim.towns?.length) {
-      for (const town of sim.towns) {
+      const npcTimeSec = p.ambientTimeSec ?? sim.tick / 25;
+      const npcAnimTick = animate ? Math.floor(npcTimeSec * 25) : 0;
+      for (let ti = 0; ti < sim.towns.length; ti++) {
+        const town = sim.towns[ti]!;
         const cityKey = resolveCityKey(town.def.name ?? '', biomeName);
         const faction = resolveCityFaction(cityKey);
         const townArt = this.townArt;
@@ -459,15 +466,27 @@ export class AtlasOverlayPass {
           }
         }
 
-        // 3. Town NPCs: unit sprites, with the small town atlas as a fallback
-        const folk = [
-          ...(town.def.npcs ?? []).map((npc) => ({ npc, role: resolveTownNpcKey(`${npc.name ?? ''} ${npc.text ?? ''}`) as string, offset: 0 })),
-          ...(town.hubNpcs ?? []).map((npc) => ({ npc, role: npc.role as string, offset: npc.frameOffset })),
-        ];
-        for (const [n, { npc, role, offset }] of folk.entries()) {
-          if (!inViewTile(Math.floor(npc.x), Math.floor(npc.y))) continue;
-          const x = (npc.x + 0.5) * TILE;
-          const y = (npc.y + 0.5) * TILE;
+        // 3. Town NPCs: ambient patrol + idle breathing + Y-depth sorting
+        const folk = buildTownFolkEntries(town);
+        const townKey = `${ti}:${town.def.name ?? ''}`;
+        const plans = this.npcMotion.getTownPlans(
+          townKey,
+          folk.map((e) => e.descriptor),
+          map,
+        );
+        const visibleNpcs = folk
+          .map((entry, idx) => {
+            const sample = evaluateTownNpcMotion(plans[idx]!, npcTimeSec, reducedMotion);
+            return { entry, sample };
+          })
+          .filter(({ sample }) => inViewTile(Math.floor(sample.x), Math.floor(sample.y)))
+          .sort((a, b) => a.sample.y - b.sample.y || a.entry.sourceIndex - b.entry.sourceIndex);
+
+        for (const { entry, sample } of visibleNpcs) {
+          const { npc, role, offset, sourceIndex: n } = entry;
+          const groundX = sample.x * TILE;
+          const groundY = sample.y * TILE;
+          const drawY = groundY + sample.stepBobPx;
           // Look addendum 5: painted townsfolk sprites (public/art/sprites/townsfolk-npcs)
           // replace the grey placeholders as the primary town art; the older 32px atlas
           // and the unit-sprite folk pool remain only as fallbacks.
@@ -477,11 +496,12 @@ export class AtlasOverlayPass {
             const frame = townArt.npcs[key];
             if (frame) {
               const place = cellPlacement(frame);
-              this.npcPool.acquireTexture(frame.texture, x, y + 4, {
-                scaleX: 0.22,
-                scaleY: 0.22,
+              this.npcPool.acquireTexture(frame.texture, groundX, drawY + 4, {
+                scaleX: 0.22 * sample.facingX * sample.breathScaleX,
+                scaleY: 0.22 * sample.breathScaleY,
                 anchorX: place.anchorX,
                 anchorY: place.anchorY,
+                zIndex: groundY + 4,
               });
               continue;
             }
@@ -489,14 +509,31 @@ export class AtlasOverlayPass {
           // New painted townfolk sprites (public/townnpcs) come first; the old tinted unit
           // body sprites remain only as a fallback when the townfolk atlas has no frame.
           if (atlases.townnpcs) {
-            const animFrame = animate ? ((sim.tick >> 2) + offset) % 4 : 0;
+            const animFrame = animate ? ((npcAnimTick >> 2) + offset) % 4 : 0;
             const key = `${role === 'villager' ? `villager-${'abcdef'[n % 6]}` : role}/idle/${animFrame}`;
             if (atlases.townnpcs.textures[key]) {
-              this.npcPool.acquire(atlases.townnpcs, key, x, y, { scaleX: 0.82, scaleY: 0.82, anchorX: 0.5, anchorY: 0.88 });
+              this.npcPool.acquire(atlases.townnpcs, key, groundX, drawY, {
+                scaleX: 0.82 * sample.facingX * sample.breathScaleX,
+                scaleY: 0.82 * sample.breathScaleY,
+                anchorX: 0.5,
+                anchorY: 0.88,
+                zIndex: groundY,
+              });
               continue;
             }
           }
-          if (p.unitArt && this.folk.draw(role, x, y, animate ? sim.tick + offset * 10 : 0, p.unitArt, n)) continue;
+          if (
+            p.unitArt &&
+            this.folk.draw(role, groundX, drawY, animate ? npcAnimTick + offset * 10 : 0, p.unitArt, n, {
+              moving: sample.moving,
+              dir16: sample.dir16,
+              scaleXMult: sample.breathScaleX,
+              scaleYMult: sample.breathScaleY,
+              zIndex: groundY,
+            })
+          ) {
+            continue;
+          }
         }
       }
     }

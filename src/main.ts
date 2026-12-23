@@ -120,6 +120,7 @@ import { MissionUi, showMissionMenu } from "./missionui";
 import { Minimap } from "./minimap";
 import { AutomapOverlay } from "./automap";
 import { Renderer, type View } from "./render";
+import { getTownDefNpcLiveTileCenter } from "./render/town-npc-motion";
 import {
   Bot,
   MonsterAi,
@@ -3150,7 +3151,7 @@ function refreshMarks(save = true): void {
     npc: boolean;
     quest?: "!" | "?" | null;
   }[] = [];
-  for (const t of sim.towns) {
+  for (const [ti, t] of sim.towns.entries()) {
     t.centre.forEach(
       (c, role) =>
         c &&
@@ -3161,16 +3162,18 @@ function refreshMarks(save = true): void {
           npc: false,
         }),
     );
-    for (const n of t.def.npcs ?? []) {
+    const tSec = renderer.getAmbientTimeSec();
+    (t.def.npcs ?? []).forEach((n, ni) => {
       const mark = n.id ? steppedQuests.npcMark(n.id) : null;
+      const pos = getTownDefNpcLiveTileCenter(ti, t, ni, map, tSec);
       marks.push({
-        x: n.x + 0.5,
-        y: n.y + 0.5,
+        x: pos.x,
+        y: pos.y,
         label: n.name,
         npc: true,
         quest: mark,
       });
-    }
+    });
   }
   // A town has dozens of buildings and people; all their names at once bury the map. Only the
   // ones the hero is standing among keep their label, and a quest giver is never hidden.
@@ -3259,7 +3262,8 @@ function arrive(town: number, role: number, npc: number): boolean {
   const t = sim.towns[town];
   if (npc >= 0) {
     const n = t.def.npcs![npc];
-    if (!heroNear(n.x + 0.5, n.y + 0.5, TALK_REACH)) return false;
+    const pos = getTownDefNpcLiveTileCenter(town, t, npc, map, renderer.getAmbientTimeSec());
+    if (!heroNear(pos.x, pos.y, TALK_REACH)) return false;
     if (telemetry.enabled) {
       telemetry.event("talk", {
         npc: n.id,
@@ -3301,9 +3305,11 @@ function townTap(sx: number, sy: number): boolean {
   if (!heroPresent || sim.towns.length === 0 || outcome) return false;
   const [tx, ty] = renderer.toTile(sx, sy);
   for (const [ti, t] of sim.towns.entries()) {
-    const npc = (t.def.npcs ?? []).findIndex(
-      (n) => Math.abs(tx - n.x - 0.5) <= 0.8 && Math.abs(ty - n.y - 0.3) <= 1,
-    );
+    const tSec = renderer.getAmbientTimeSec();
+    const npc = (t.def.npcs ?? []).findIndex((_, ni) => {
+      const pos = getTownDefNpcLiveTileCenter(ti, t, ni, map, tSec);
+      return Math.abs(tx - pos.x) <= 0.8 && Math.abs(ty - (pos.y - 0.2)) <= 1;
+    });
     const role =
       npc >= 0
         ? -1
@@ -3318,9 +3324,9 @@ function townTap(sx: number, sy: number): boolean {
     if (npc < 0 && role < 0) continue;
     if (arrive(ti, role, npc)) return true;
     if (!alive(0)) return true;
-    const [gx, gy] =
-      npc >= 0 ? [t.def.npcs![npc].x, t.def.npcs![npc].y + 1] : t.door[role]!;
-    queue({ type: "move", ids: [0], x: gx + 0.5, y: gy + 0.5 });
+    const npcPos = npc >= 0 ? getTownDefNpcLiveTileCenter(ti, t, npc, map, tSec) : null;
+    const [gx, gy] = npcPos ? [npcPos.x, npcPos.y + 1] : [t.door[role]![0] + 0.5, t.door[role]![1] + 0.5];
+    queue({ type: "move", ids: [0], x: gx, y: gy });
     visit = { town: ti, role, npc, until: sim.tick + 40 * TICKS_PER_SECOND };
     toast(
       `${S.town.walking} ${npc >= 0 ? t.def.npcs![npc].name : S.town.roles[role].toLowerCase()}`,
@@ -7260,6 +7266,7 @@ function frame(): void {
       hover,
       hoverUnit: hoveredUnit,
       aim: armed === "spell" ? aimView : null,
+      paused: isSimPaused(),
     });
     lastPauseSig = pauseSig;
     modalFrameDirty = false;
@@ -7807,6 +7814,7 @@ void renderer
       hover,
       hoverUnit: hoveredUnit,
       aim: armed === "spell" ? aimView : null,
+      paused: isSimPaused(),
     });
     if (miniCanvas.classList.contains("large")) minimap.draw(sim, renderer.viewTiles(), selected);
     loadingScreen?.setStatus("Summoning all cohorts & attire...", 94);

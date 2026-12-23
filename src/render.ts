@@ -6,7 +6,7 @@ import { loadTerrainArt, prepareScenery } from './terrain';
 import { bootMark } from './boot-timeline';
 import { Kind } from './sim/combat';
 import { SKILL_NAMES } from './sim/hero';
-import { FP, type Sim } from './sim/sim';
+import { FP, TICKS_PER_SECOND, type Sim } from './sim/sim';
 import { SPELLS, St } from './sim/spelldata';
 import { S } from './strings';
 import { getItemDef, Slot } from './sim/items';
@@ -1356,6 +1356,11 @@ export class Renderer {
 
   private marksLayer: Container | null = null;
   private questLayer: Container | null = null;
+  private ambientTimeSec = 0;
+
+  getAmbientTimeSec(): number {
+    return this.ambientTimeSec;
+  }
 
   /** World labels: town buildings and people to talk to (x, y in tiles). Call after init. */
   setMarks(marks: readonly { x: number; y: number; label: string; npc: boolean; quest?: '!' | '?' | null }[]): void {
@@ -1686,6 +1691,7 @@ export class Renderer {
       this.app.stage.addChild(this.artPreview.layer);
     }
     this.centerOn(sim.x[0] / FP, sim.y[0] / FP);
+    this.ambientTimeSec = sim.tick / TICKS_PER_SECOND;
     this.updateChunks();
     bootMark('chunks-baked');
     this.setQuality(this.quality);
@@ -2378,6 +2384,9 @@ export class Renderer {
 
   draw(sim: Sim, px: Int32Array, py: Int32Array, alpha: number, v: View): void {
     if (this.contextLost) return;
+    if (!v.paused) {
+      this.ambientTimeSec = (sim.tick + alpha) / TICKS_PER_SECOND;
+    }
     this.artPreview?.draw(sim.tick);
     const now = performance.now();
     const dtMs = this.lastDrawNow > 0 ? Math.min(100, now - this.lastDrawNow) : 16;
@@ -2897,6 +2906,7 @@ export class Renderer {
       adventureObjects: this.worldAdventureObjects,
       waypoints: this.worldWaypoints,
       unitArt: (art) => this.atlasByArt.get(art),
+      ambientTimeSec: this.ambientTimeSec,
     });
     if (!this.contextLost && this.app?.renderer) {
       this.app.render();

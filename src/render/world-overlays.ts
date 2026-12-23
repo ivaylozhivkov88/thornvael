@@ -60,6 +60,7 @@ export interface WorldViewOverlay {
   ping: { x: number; y: number; age: number } | null;
   goal?: { x: number; y: number } | null;
   aim: { x: number; y: number; r: number; ok: boolean; target: number } | null;
+  paused?: boolean;
 }
 
 export interface PingState {
