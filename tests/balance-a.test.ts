@@ -18,7 +18,6 @@ import {
 } from '../src/skills/engine';
 import {
   ALL_SKILL_NODES,
-  getSkillNode,
   isCastableSkillNode,
   isSynergyOnlySkillNode,
   skillNodeForHeroSkill,
