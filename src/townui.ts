@@ -679,8 +679,9 @@ export class TownUi {
   }
 
   private addSell(slot: number): void {
-    const s = this.ctx.sim().hero!.inv[slot];
-    if (!s || this.sells.filter((x) => x === slot).length >= s.n) return;
+    const sim = this.ctx.sim();
+    const s = sim.hero!.inv[slot];
+    if (!s || sim.getItemDef(s.item)?.keep === true || this.sells.filter((x) => x === slot).length >= s.n) return;
     this.sells.push(slot);
     this.picks.push({ kind: 's', value: slot });
   }

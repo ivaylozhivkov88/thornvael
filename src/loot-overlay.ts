@@ -214,18 +214,20 @@ export class LootOverlayManager {
       if (tx < 0 || tx >= mw || ty < 0 || ty >= mh) continue;
       if (!sim.explored[ty * mw + tx]) continue;
 
+      const itemId = itemCode - 1;
+      const def = sim.getItemDef(itemId) ?? getItemDef(itemId);
+      const isQuestItem = def?.keep === true;
+
       const key = 'b' + b;
       const dropTime = this.lootDropTimes.get(key) ?? 0;
       const isRecent = now - dropTime < 3500;
-      if (!isAltActive && !isRecent) continue;
+      if (!isAltActive && !isRecent && !isQuestItem) continue;
 
       const pt = pointScreen(cb.bX[b], cb.bY[b]);
       if (!pt) continue;
       const [sx, sy] = pt;
       if (sx < -120 || sy < -60 || sx > window.innerWidth + 120 || sy > window.innerHeight + 60) continue;
 
-      const itemId = itemCode - 1;
-      const def = sim.getItemDef(itemId) ?? getItemDef(itemId);
       const rarity = def ? itemRarity(def) : 'normal';
       let name = def?.name ?? 'Item';
       let cssClass = `relic-loot-label relic-loot-${rarity}`;
