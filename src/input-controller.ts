@@ -11,6 +11,14 @@ import { RadialMenu, type RadialOrder } from './touchx';
 import type { View } from './render';
 
 export type ControlMode = 'wasd' | 'mouse';
+
+/**
+ * Mouse mode keeps Digit1-4/Numpad1-4 for control groups (recall/add/set);
+ * WASD mode uses 1-4 for belt potions. Potions bound to any other key work in both modes.
+ */
+export function potionKeyAllowed(mode: ControlMode, code: string): boolean {
+  return mode === 'wasd' || !/^(?:Digit|Numpad)[1-4]$/.test(code);
+}
 export type InputArmKind = 'move' | 'attack' | 'guard' | 'defend' | 'spell' | 'pickup';
 
 const CLASSIC_ORDER_KEYS: Record<string, string> = {
@@ -404,7 +412,7 @@ export function createInputController(ctx: InputControllerContext): InputControl
     unlock();
     const noMod = !e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey;
     const matchesPotion = (id: string): boolean =>
-      noMod && keybindManager.matches(id, e.code, e.key);
+      noMod && keybindManager.matches(id, e.code, e.key) && potionKeyAllowed(controlMode, e.code);
     if (matchesPotion('potion1')) { e.preventDefault(); ctx.drinkBelt(1); return; }
     if (matchesPotion('potion2')) { e.preventDefault(); ctx.drinkBelt(2); return; }
     if (matchesPotion('potion3')) { e.preventDefault(); ctx.drinkBelt(3); return; }
