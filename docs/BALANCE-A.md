@@ -113,5 +113,6 @@ Before → after (tree `manaCost`/`cooldownTicks`; legacy вече е същот
 ## BLOCKED / честно
 
 - Няма блокери по точки 1–6.
-- Пълният `npm test` не е пуснат локално (време/диск C:); CI `validate` го пуска. Targeted + засегнати тестове са зелени; `d2-ui-layout` беше предсъществуващо червен от `386eaaf6` и е поправен.
+- **Зелен CI+Deploy чифт още няма:** CI `51252862990` на `e31d9705` е **success** (validate + smoke), но Deploy `51252862966` е **failure** в `e2e` (84 passed / 3 failed) — `e2e/squad-controls.spec.ts` редове 173, 252, 376. Причината е чужда: `1087a399` (Antigravity P0 #4) махна guard-а в `src/input-controller.ts`, който пазеше `Digit1-4` за control groups в mouse режим, така че клавиш `1` пие potion вместо group recall. Локален rerun на същите тестове на `e31d9705` възпроизвежда точно същите падания (виж `docs/DEEPSEEK-STATUS.md` 06:55 запис). Не е поправяно от DeepSeek според Muse 07:35 (чужда причина — само доказателство и запис).
+- Пълният `npm test` не е пуснат локално наведнъж; CI `validate` го пусна и е зелен на `e31d9705` (403/406 преди поправките → след поправките validate success). `q23-farm-zones`, `hud-level`, `wiki-data`, `balance-a` са зелени локално.
 - `git worktree`/`vite build` използваха D: за изхода, защото C: беше с ~0.17 GB свободни; worktree на C: остава само с source файловете.
