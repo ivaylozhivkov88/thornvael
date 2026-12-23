@@ -321,7 +321,7 @@ export class SteppedQuestAdapter {
     const step = this.currentStep(questId);
     if (!step) return false;
     const t = step.trigger;
-    if (t.type === 'escort_safe') return this.state.defs[questId].giver === npcId;
+    if (t.type === 'escort_safe') return false;
     return (t.type === 'talk_npc' || t.type === 'dialogue_choice') && t.ref === npcId;
   }
 
@@ -403,8 +403,6 @@ export class SteppedQuestAdapter {
       text = step.journal;
       if (res.grantedReward) rewards.push(res.grantedReward);
     };
-    const first = this.currentStep(questId);
-    if (first?.trigger.type === 'escort_safe') apply('escort_safe', first.trigger.ref);
     apply('talk_npc', npcId);
     return this.outcome(questId, text, rewards, null);
   }
