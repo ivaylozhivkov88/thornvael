@@ -430,11 +430,13 @@ export class Renderer {
 
   private readonly onContextRestored = (): void => {
     this.contextLost = false;
+    // P0 #1: step down to low quality and release any offscreen enemy/boss atlases
+    // before re-uploading textures so we don't trigger another VRAM/context-loss loop.
+    if (this.quality > 0) this.quality = 0;
+    this.releaseUnusedEnemyAnimAtlases([]);
+    this.releaseUnusedBossAnimAtlases([]);
     this.reloadGpuTextures();
     this.updateChunks();
-    // P0 #1: step down to low quality after a WebGL context loss so heavy airLayer
-    // filter passes don't immediately trigger another context-loss loop.
-    if (this.quality > 0) this.quality = 0;
     this.setQuality(this.quality);
     if (this.app?.renderer && typeof window !== 'undefined') {
       try {
@@ -614,6 +616,8 @@ export class Renderer {
 
   private isVramKeyEvictable(key: string): boolean {
     if (key.startsWith('ext:')) return !this.isExtendedArtInUse(key.slice(4) as ExtendedMonsterArt);
+    if (key.startsWith('enemy:')) return !this.isEnemyAnimInUse(key.slice(6));
+    if (key.startsWith('boss:')) return !this.isBossAnimInUse(key.slice(5));
     if (key.startsWith('core:')) {
       const id = key.slice(5);
       if (id === 'fog' || id === this.heroArtId) return false;
@@ -983,8 +987,13 @@ export class Renderer {
     if (this.baselineArtOnly) return null;
     const family = this.resolveEnemyAnimFamily(famId);
     if (!family) return null;
+    const vram = this.ensureVram();
+    const vramKey = `enemy:${family}`;
     const cached = this.enemyAnimAtlases.get(family);
-    if (cached) return cached;
+    if (cached) {
+      vram.touch(vramKey);
+      return cached;
+    }
     if (this.failedEnemyAnim.has(family)) return null;
     const pending = this.enemyAnimPromises.get(family);
     if (pending) return pending;
@@ -992,6 +1001,21 @@ export class Renderer {
       .then((atlas) => {
         this.enemyAnimPromises.delete(family);
         this.enemyAnimAtlases.set(family, atlas);
+        vram.register(
+          {
+            key: vramKey,
+            bytes: this.textureFootprint(atlas.source),
+            pinned: this.holdPreloadPins,
+            onEvict: () => {
+              const cur = this.enemyAnimAtlases.get(family);
+              if (cur === atlas && !this.isEnemyAnimInUse(family)) {
+                atlas.destroy();
+                this.enemyAnimAtlases.delete(family);
+              }
+            },
+          },
+          (key) => this.isVramKeyEvictable(key),
+        );
         return atlas;
       })
       .catch(() => {
@@ -1038,8 +1062,13 @@ export class Renderer {
     if (this.baselineArtOnly) return null;
     const slug = this.resolveBossAnimSlug(famId);
     if (!slug) return null;
+    const vram = this.ensureVram();
+    const vramKey = `boss:${slug}`;
     const cached = this.bossAnimAtlases.get(slug);
-    if (cached) return cached;
+    if (cached) {
+      vram.touch(vramKey);
+      return cached;
+    }
     if (this.failedBossAnim.has(slug)) return null;
     const pending = this.bossAnimPromises.get(slug);
     if (pending) return pending;
@@ -1047,6 +1076,21 @@ export class Renderer {
       .then((atlas) => {
         this.bossAnimPromises.delete(slug);
         this.bossAnimAtlases.set(slug, atlas);
+        vram.register(
+          {
+            key: vramKey,
+            bytes: this.textureFootprint(atlas.source),
+            pinned: this.holdPreloadPins,
+            onEvict: () => {
+              const cur = this.bossAnimAtlases.get(slug);
+              if (cur === atlas && !this.isBossAnimInUse(slug)) {
+                atlas.destroy();
+                this.bossAnimAtlases.delete(slug);
+              }
+            },
+          },
+          (key) => this.isVramKeyEvictable(key),
+        );
         return atlas;
       })
       .catch(() => {

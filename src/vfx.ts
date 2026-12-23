@@ -841,6 +841,12 @@ export class VfxSystem {
    * the ground layer is never filtered.
    */
   private refreshAirFilters(): void {
+    if (this.quality === 0) {
+      if (this.displacementFilter) this.displacementFilter.enabled = false;
+      this.airLayer.filters = null;
+      this.airLayer.filterArea = undefined;
+      return;
+    }
     const chain: Filter[] = [];
     const tuning = this.shockwaveTuning;
     if (this.quality > 0 && this.bloom) chain.push(this.bloom);
