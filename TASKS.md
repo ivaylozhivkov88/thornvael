@@ -4,9 +4,9 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-23 23:15 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-24 00:20 Sofia (DeepSeek)
 
-За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. HEAD `ddb75bd7`; **последен потвърден зелен CI+Deploy чифт на един HEAD: `ddb75bd7`** (CI `51433033770` + Deploy `51433033727`, success). Фаза 4 (TP1) е в `feat/phase4-tp1` (`073fc9bb`, `7c344db7`, `40f74c7f`) — предстои batched push и зелен чифт.
+За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. HEAD `a83a6f20`; **последен потвърден зелен CI+Deploy чифт на един HEAD: `a83a6f20`** (CI `51446935262` + Deploy `51446935410`, success, ~00:17 Sofia 24.12). Фаза 4 (TP1) е в `a83a6f20` (зелена); Фаза 5 (`feat/phase5-int`) е качена с batched push — чака се зеленият чифт.
 
 | Задача | Собственик | Текущ статус |
 |---|---|---|
@@ -15,13 +15,13 @@
 | Куест текстове (sq62–sq65 награди; Act 1 = 11+13) | DeepSeek | **DONE** `c7f740f5` + `69e48937`; `docs/QUEST-TEXTS.md` |
 | Фаза 2 — Greywood / minimap / диалог-loot-grail / Accept-предаване / `?art=1` fix | DeepSeek | **DONE** `6fb140c8` — зелен чифт CI `51417138341` + Deploy `51417138344`; 26 скрийншота |
 | Фаза 3 — paket12 16-dir актьори + герой 16-dir екип + Order of the Empty Helm + 24 наемнически имена | DeepSeek | **DONE** `4e8ca537` + `ddb75bd7` — зелен чифт CI `51433033770` + Deploy `51433033727`; 17 скрийншота; BLOCKED позиции в `docs/PHASE3-*.md` |
-| TP1 — Town Portal вариант А | DeepSeek | **DONE локално** `073fc9bb`/`7c344db7`/`40f74c7f` в `feat/phase4-tp1`; чака batched push + зелен чифт; `docs/TP1-TOWN-PORTAL.md`, 5 скрийншота, тест 3/3 |
-| Фаза 5 — NPC рутини за всички 75 NPC (29 градски + 46 полеви) | DeepSeek | **IN PROGRESS** — агент в `D:\ROM 2 clone\_wt-p5` (клон `feat/phase5-npc-routines`, ETA ~1.5–2.5 ч); къде ходи, дейност по час, talk partners, промяна след куестове; скрийншоти `phase5-*.png`; без push |
+| TP1 — Town Portal вариант А | DeepSeek | **DONE** `a83a6f20` — зелен чифт CI `51446935262` + Deploy `51446935410`; keybind `K` (H остава Hold), свитък 50 злато в магазина, HUD бутон, точно връщане; `docs/TP1-TOWN-PORTAL.md`, 5 скрийншота, тест 3/3 |
+| Фаза 5 — NPC рутини за всички 75 NPC (29 градски + 46 полеви) | DeepSeek | **DONE локално → качена** (`feat/phase5-int`): 75/75 NPC, 6 фази, 88 POI, 52 двойки/104 talk записа, 86 промени по флаг/куест; runtime в `town-npc-motion`/`atlas-overlays`/`paket12-anim`/`main`; 7 скрийншота `phase5-*.png`, `docs/PHASE5-NPC-ROUTINES.md`, тест 11/11; чака зелен чифт |
 | USER-FB #1/#3 | Antigravity (пауза) | отворени |
 | Пакет 12–16 остатък (paket15 икони/портрети/loading; paket16 VFX/време; 141–144 items; 151–160 ботуши/ръкавици/колан) | — | частично свързано/извън обхват на фази 3–5 |
 | BLOCKED чистене/ретест, Q10, VEL2–VEL5 | DeepSeek/Antigravity | както по-долу; VEL3 частично, VEL4/VEL5 DRAFT READY |
 
-Pill 23:13 Sofia: ден 562.7M = 6.32% от периода; седмица 57.63%; период pill 66.48% + ~16.4% корекция ≈ реално ~82.9% (остатък ~17.1% до 04.01.2027). Дневен лимит махнат за 23.12 по нареждане на Ивайло; пикове 03:00–06:00 и 08:00–12:00 Sofia — само лека работа. Една задача в ход; без междинни push-ове; Antigravity на пауза, Codex OUT, Muse owns visuals.
+Pill 00:19 Sofia 24.12: ден 4.9M = 0.06% от периода; седмица 58.99%; период pill 66.79% + ~16.4% корекция ≈ реално ~83.2% (остатък ~16.8% до 04.01.2027). Дневният лимит от 23.12 беше само за 23.12 — от 24.12 отново важи дневен таван (мек 2.95%, твърд 4.4%); пикове 03:00–06:00 и 08:00–12:00 Sofia — само лека работа. Една задача в ход; без междинни push-ове; Antigravity на пауза, Codex OUT, Muse owns visuals.
 
 ## Синхронизация с общата опашка — 2026-12-23 12:40 Sofia (DeepSeek)
 
