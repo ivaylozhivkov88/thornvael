@@ -55,3 +55,9 @@
 - **Q10 Verifier (`28b45e9f`):** 13/13 Q10 файла (**122/122 теста PASS**). Остават живите playthrough проверки Act I–IV / класове / real-device.
 - **TP1 & VEL2–5 Auditor (`5e038f49`):** `TP1` = `TODO` (Вариант А одобрен), `VEL2` = `DONE e04da6ab`, `VEL3` = частично `IN PROGRESS`, `VEL4`/`VEL5` = `DRAFT READY` (чакат одобрение от Ивайло).
 - **Следваща стъпка:** един batched push, зелен CI+Deploy чифт с run ID-та на един HEAD, после пакет 12 фази 41–44.
+
+## Пакет 12 / 13 / 14 декодиране 2026-12-23
+- **Пакет 12 (`301b21a8`):** **482/482** `.webp.b64` → `.webp` (462 RGBA chroma-keyed `#FF00FF` + foot-pivot `baseline = round(ch * 0.97)` + 20 contact sheets), 7,392/7,392 непразни клетки, `.b64` изтрити, `public/art/paket12/manifest.json` добавен (`tools/slice-paket12.py`).
+- **Пакет 13:** **87/87** `.webp.b64` → `.webp` (`bad=0`), `.b64` изтрити.
+- **Пакет 14:** **15/15** `.webp.b64` → `.webp` (`bad=0`), `.b64` изтрити.
+- **Следва:** рязане/chroma-keying на квадратните 4×4 листове в `paket13`/`paket14`, връзване на 16 посоки в играта + жива проверка със скрийншоти + зелен CI+Deploy чифт.
