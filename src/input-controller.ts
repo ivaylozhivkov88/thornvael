@@ -404,9 +404,7 @@ export function createInputController(ctx: InputControllerContext): InputControl
     unlock();
     const noMod = !e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey;
     const matchesPotion = (id: string): boolean =>
-      noMod &&
-      keybindManager.matches(id, e.code, e.key) &&
-      (controlMode === 'wasd' || !/^(?:Digit|Numpad)[1-4]$/.test(e.code));
+      noMod && keybindManager.matches(id, e.code, e.key);
     if (matchesPotion('potion1')) { e.preventDefault(); ctx.drinkBelt(1); return; }
     if (matchesPotion('potion2')) { e.preventDefault(); ctx.drinkBelt(2); return; }
     if (matchesPotion('potion3')) { e.preventDefault(); ctx.drinkBelt(3); return; }

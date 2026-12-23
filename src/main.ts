@@ -1743,7 +1743,7 @@ function defaultRmb(): void {
   if (!sim.hero || activeRmbSkill || activeRmbSpell !== null) return;
   const spell = DEFAULT_SLOTS.find((sid) => heroKnows(sid));
   const caster = sim.hero.cls === Cls.Mage || sim.hero.cls === 3;
-  if (caster && spell !== undefined) activeRmbSpell = spell;
+  if (caster && spell !== undefined && casters(spell).length > 0) activeRmbSpell = spell;
   else activeRmbSkill = getHeroSkills()[0] ?? null;
   updateActiveSkillUI();
 }
