@@ -3,7 +3,7 @@ import { heroHudLevel, heroHudName } from "./hero-presentation";
 import { createPanelDismisser } from "./ui/panel-dismiss";
 import { registerWorker } from "./updategate";
 import { mountUpdateBanner } from "./updatebanner";
-import { SteppedQuestAdapter, isEscortSafePlace, type TalkOutcome } from "./sidequests-adapter";
+import { SteppedQuestAdapter, isEscortSafePlace, type QuestTalkView } from "./sidequests-adapter";
 import { grantSteppedQuestRewards } from "./sidequests-rewards";
 import type { SteppedQuestDef } from "./sidequests";
 import tutorialData from "./data/tutorial.json";
@@ -2052,9 +2052,13 @@ function handle(intents: Intent[]): void {
           toast(S.touch.sameKind);
           break;
         }
-        if (hit >= 0 && !(forced() === 2 && it.type === "tap"))
+        if (hit >= 0 && !(forced() === 2 && it.type === "tap")) {
+          // A townsperson under the pointer wins over a selectable ally standing
+          // in front of them (the tavern mercenary idles beside the quest givers);
+          // the hero itself stays selectable when the player taps their own sprite.
+          if (hit !== (sim.hero?.id ?? -1) && townTap(it.x, it.y, true)) break;
           select([hit], it.additive);
-        else if (townTap(it.x, it.y)) break;
+        } else if (townTap(it.x, it.y)) break;
         else {
           const [wx, wy] = renderer.toTile(it.x, it.y);
           const loot = nearestLoot(
@@ -3232,25 +3236,76 @@ function appendMerchantTradeButton(town: number, npc: NpcDef): void {
   $("panel-choices").append(btn);
 }
 
+/** Gold, XP and items actually paid by an advance, for the completion toast. */
+function questRewardSummary(results: readonly AdvanceStepResult[]): string {
+  let gold = 0;
+  let xp = 0;
+  const items: string[] = [];
+  for (const res of results) {
+    const rew = res.advanced ? res.grantedReward : null;
+    if (!rew) continue;
+    gold += rew.gold;
+    xp += rew.xp;
+    if (rew.item) items.push(jsonUnique(rew.item)?.def.name ?? rew.item);
+  }
+  const parts: string[] = [];
+  if (gold > 0) parts.push(`+${gold} gold`);
+  if (xp > 0) parts.push(`+${xp} XP`);
+  for (const item of items) parts.push(item);
+  return parts.join(", ");
+}
+
+/** One quest telemetry line for the explicit Accept / Complete / choice clicks. */
+function emitQuestTalkEvent(
+  kind: "quest_offer" | "quest_accept" | "quest_step" | "quest_complete",
+  npcId: string,
+  questId: string,
+  title: string,
+  detail: string = title,
+): void {
+  if (!telemetry.enabled) return;
+  telemetry.event(kind, {
+    npc: npcId,
+    quest: questId,
+    detail,
+    zone: sim.towns[0]?.def.name ?? loadedMission?.doc.name,
+    x: sim.x[0] / FP,
+    y: sim.y[0] / FP,
+  });
+}
+
 function showQuestTalk(
   npcId: string,
   name: string,
-  talk: TalkOutcome,
+  talk: QuestTalkView,
   merchant?: { town: number; npc: NpcDef },
 ): void {
+  const zone = sim.towns[0]?.def.name ?? loadedMission?.doc.name;
   if (telemetry.enabled) {
-    for (const line of questTalkEvents({
-      npc: npcId,
-      quest: talk.questId,
-      title: talk.title,
-      offer: talk.offer,
-      options: talk.options?.length ?? 0,
-      completed: steppedQuests.isCompleted(talk.questId),
-      x: sim.x[0] / FP,
-      y: sim.y[0] / FP,
-      zone: sim.towns[0]?.def.name ?? loadedMission?.doc.name,
-    }))
-      telemetry.event(line.kind, line.fields);
+    if (talk.kind === "offer") {
+      // An offer is only a preview now; `quest_accept` is emitted when Accept is clicked.
+      telemetry.event("quest_offer", {
+        npc: npcId,
+        quest: talk.questId,
+        detail: talk.title,
+        zone,
+        x: sim.x[0] / FP,
+        y: sim.y[0] / FP,
+      });
+    } else {
+      for (const line of questTalkEvents({
+        npc: npcId,
+        quest: talk.questId,
+        title: talk.title,
+        offer: false,
+        options: talk.options?.length ?? 0,
+        completed: steppedQuests.isCompleted(talk.questId),
+        x: sim.x[0] / FP,
+        y: sim.y[0] / FP,
+        zone,
+      }))
+        telemetry.event(line.kind, line.fields);
+    }
   }
   let gold = 0;
   let xp = 0;
@@ -3262,19 +3317,19 @@ function showQuestTalk(
     r.item && jsonUnique(r.item) ? [r.item] : [],
   );
   const due = gold > 0 || xp > 0 || items.length > 0;
-  // The adapter's advance already granted this reward through onAdvance →
-  // grantSteppedQuestRewards; queuing a second reward command here paid every
-  // stepped quest turn-in twice (gold, XP and unique).
+  // The preview only describes the reward; the adapter's advance grants it through
+  // onAdvance → grantSteppedQuestRewards, so it is paid exactly once.
   const names = items.map((id) => `, ${jsonUnique(id)!.def.name}`).join("");
   const paid = due ? `\n\nReward: ${gold} gold, ${xp} XP${names}` : "";
   // CB8: giver's authored accept/complete lines (side-quests*.json) are shown
   // with the talk text and voiced; otherwise the displayed text itself resolves.
   const def = steppedQuests.getState().defs[talk.questId];
-  const extraLine = talk.offer
-    ? def?.accept_line
-    : steppedQuests.isCompleted(talk.questId)
-      ? def?.complete_line
-      : undefined;
+  const extraLine =
+    talk.kind === "offer"
+      ? def?.accept_line
+      : talk.kind === "turnin" && talk.final
+        ? def?.complete_line
+        : undefined;
   const shownText = extraLine ? `${talk.text}\n\n${extraLine}` : talk.text;
   openPanel(name, `${talk.title}\n\n${shownText}${paid}`);
   // CB8/Kokoro: voice the briefing/summary first, then the giver's accept/complete line.
@@ -3283,25 +3338,98 @@ function showQuestTalk(
     extraLine ? resolveDialogueVoiceClip(name, extraLine) : null,
   ].filter((c, i, a): c is string => Boolean(c) && a.indexOf(c) === i);
   if (clips.length) playDialogueVoice(clips[0], clips.slice(1));
-  (talk.options ?? []).forEach((label, i) => {
+  const addButton = (label: string, testid: string, run: () => void): void => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "tv-btn";
+    btn.dataset.testid = testid;
     btn.textContent = label;
-    btn.onclick = () => {
-      const next = steppedQuests.choose(talk.questId, npcId, i);
-      if (telemetry.enabled) {
-        const done =
-          steppedQuests.getState().quests[talk.questId]?.completed === true;
-        telemetry.event(done ? "quest_complete" : "quest_step", {
-          npc: npcId,
-          quest: talk.questId,
-          detail: label,
-        });
-      }
-      if (next) showQuestTalk(npcId, name, next, merchant);
-    };
+    btn.onclick = run;
     $("panel-choices").append(btn);
-  });
+  };
+  /** Show the next conversation view, or close the panel and toast the outcome. */
+  const settle = (
+    next: QuestTalkView | null,
+    done: boolean,
+    reward: string,
+  ): void => {
+    if (next) {
+      showQuestTalk(npcId, name, next, merchant);
+      return;
+    }
+    panelDismisser.dismiss();
+    if (done) toast(`📜 Quest complete: ${talk.title}${reward ? ` — ${reward}` : ""}`);
+    else toast(`Quest updated: ${talk.title}`);
+    refreshMarks();
+  };
+  if (talk.kind === "offer") {
+    addButton("Accept", "quest-accept", () => {
+      const res = steppedQuests.acceptOffer(talk.questId, npcId);
+      if (!res?.advanced) return;
+      emitQuestTalkEvent("quest_accept", npcId, talk.questId, talk.title);
+      const next = steppedQuests.previewTalk(npcId, npcName);
+      // A quest that opens with a choice at the giver (sq65) shows those options at once.
+      if (next && (next.kind === "choice" || next.kind === "turnin")) {
+        showQuestTalk(npcId, name, next, merchant);
+        return;
+      }
+      panelDismisser.dismiss();
+      toast(
+        `📜 Quest accepted: ${talk.title}${next?.text ? ` — ${next.text}` : ""}`,
+      );
+      refreshMarks();
+    });
+    addButton("Decline", "quest-decline", () => {
+      steppedQuests.declineOffer(talk.questId, npcId);
+      panelDismisser.dismiss();
+    });
+  } else if (talk.kind === "turnin") {
+    addButton(talk.final ? "Complete" : "Continue", "quest-complete", () => {
+      const results = steppedQuests.completeTalk(talk.questId, npcId);
+      if (results.length === 0) return;
+      const done = steppedQuests.isCompleted(talk.questId);
+      emitQuestTalkEvent(
+        done ? "quest_complete" : "quest_step",
+        npcId,
+        talk.questId,
+        talk.title,
+        talk.final ? "Complete" : "Continue",
+      );
+      settle(
+        steppedQuests.previewTalk(npcId, npcName),
+        done,
+        questRewardSummary(results),
+      );
+    });
+  } else if (talk.kind === "choice") {
+    (talk.options ?? []).forEach((label, i) => {
+      addButton(label, `quest-choice-${i}`, () => {
+        const res = steppedQuests.chooseStep(talk.questId, npcId, i);
+        if (!res) return;
+        const done = steppedQuests.isCompleted(talk.questId);
+        emitQuestTalkEvent(
+          done ? "quest_complete" : "quest_step",
+          npcId,
+          talk.questId,
+          talk.title,
+          label,
+        );
+        settle(
+          steppedQuests.previewTalk(npcId, npcName),
+          done,
+          questRewardSummary([res]),
+        );
+      });
+    });
+  } else if (talk.kind === "escort_reset") {
+    addButton("Pick up again", "quest-rearm", () => {
+      steppedQuests.rearmEscort(talk.questId);
+      const next = steppedQuests.previewTalk(npcId, npcName);
+      if (next) showQuestTalk(npcId, name, next, merchant);
+      else panelDismisser.dismiss();
+      refreshMarks();
+    });
+  }
   if (merchant) appendMerchantTradeButton(merchant.town, merchant.npc);
   refreshMarks();
 }
@@ -3323,7 +3451,7 @@ function arrive(town: number, role: number, npc: number): boolean {
       });
     }
     $("toast").hidden = true;
-    const quest = n.id ? steppedQuests.talk(n.id, npcName) : null;
+    const quest = n.id ? steppedQuests.previewTalk(n.id, npcName) : null;
     if (quest) {
       showQuestTalk(n.id!, n.name, quest, { town, npc: n });
       return true;
@@ -3350,8 +3478,12 @@ function arrive(town: number, role: number, npc: number): boolean {
   return townUi.enter(town, role);
 }
 
-/** A tap on the map: true when it hit a town building or a person (then the hero walks there). */
-function townTap(sx: number, sy: number): boolean {
+/**
+ * A tap on the map: true when it hit a town building or a person (then the hero walks there).
+ * `npcOnly` limits the hit test to people, so a click that also lands on a selectable ally
+ * still starts the conversation with the quest giver standing there.
+ */
+function townTap(sx: number, sy: number, npcOnly = false): boolean {
   if (!heroPresent || sim.towns.length === 0 || outcome) return false;
   const [tx, ty] = renderer.toTile(sx, sy);
   for (const [ti, t] of sim.towns.entries()) {
@@ -3361,7 +3493,7 @@ function townTap(sx: number, sy: number): boolean {
       return Math.abs(tx - pos.x) <= 0.8 && Math.abs(ty - (pos.y - 0.2)) <= 1;
     });
     const role =
-      npc >= 0
+      npc >= 0 || npcOnly
         ? -1
         : t.centre.findIndex(
             (c) =>
@@ -6778,19 +6910,21 @@ let steppedQuests = new SteppedQuestAdapter(
   [],
   resumed?.save.state.steppedQuests,
 );
-/** One drop-log row for an advanced quest step: title — journal line. */
-function questLogLine(questId: string): string | null {
-  const title = steppedQuests.getState().defs[questId]?.title;
+/** One drop-log row for an advanced quest step: title — the journal line of the step just closed. */
+function questLogLine(questId: string, stepId?: string | null): string | null {
+  const def = steppedQuests.getState().defs[questId];
+  const title = def?.title;
+  const closed = stepId ? def?.steps.find((s) => s.id === stepId) : undefined;
   const journal = steppedQuests.getJournal(questId);
-  const step = journal.length > 0 ? journal[journal.length - 1] : "";
-  const text = [title, step].filter(Boolean).join(" — ");
+  const last = journal.length > 0 ? journal[journal.length - 1] : "";
+  const text = [title, closed?.journal ?? last].filter(Boolean).join(" — ");
   return text || null;
 }
 function onQuestAdvance(res: readonly AdvanceStepResult[]): void {
   grantSteppedQuestRewards(sim, res, toast);
   for (const result of res) {
     if (!result.advanced || !result.questId) continue;
-    const line = questLogLine(result.questId);
+    const line = questLogLine(result.questId, result.stepId);
     if (line) dropLog.pushQuest(line);
   }
   refreshMarks();

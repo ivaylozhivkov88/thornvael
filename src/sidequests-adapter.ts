@@ -23,6 +23,19 @@ export interface TalkOutcome {
   offer?: boolean;
 }
 
+/**
+ * What a conversation with an NPC looks like before the player commits to it
+ * (`previewTalk`), so the dialog can show Accept / Decline / Complete buttons.
+ * `rewards` is the preview of what the pending action pays (never the payout itself).
+ */
+export type QuestTalkKind = 'offer' | 'turnin' | 'choice' | 'progress' | 'escort_reset';
+
+export interface QuestTalkView extends TalkOutcome {
+  kind: QuestTalkKind;
+  /** True when completing this talk step finishes the quest. */
+  final: boolean;
+}
+
 /** An escort step that is being walked right now: the NPC trails the hero. */
 export interface PendingEscort {
   questId: string;
@@ -64,6 +77,18 @@ function huntPrecedes(def: SteppedQuestDef, stepId: string): boolean {
   const at = def.steps.findIndex((s) => s.id === stepId);
   if (at <= 0) return false;
   return def.steps.slice(0, at).some((s) => s.trigger.type === 'kill_count');
+}
+
+/** The reward a step will pay when it closes, shown in the turn-in dialog before the click. */
+function stepRewardPreview(step: QuestStepDef): GrantedStepReward | null {
+  const r = step.reward;
+  if (!r) return null;
+  const gold = r.gold ?? 0;
+  const xp = r.xp ?? 0;
+  const item = r.item ?? null;
+  const flag = r.flag ?? null;
+  if (!gold && !xp && !item && !flag) return null;
+  return { stepId: step.id, gold, xp, item, flag };
 }
 
 /**
@@ -196,6 +221,126 @@ export class SteppedQuestAdapter {
     return this.offer(npcId) ? '!' : null;
   }
 
+  /**
+   * What talking to `npcId` would show right now, without touching quest state.
+   * The dialog uses this to offer explicit Accept / Decline / Complete buttons:
+   * - `offer`: a new quest can be taken (accept with `acceptOffer`, or leave it with `declineOffer`)
+   * - `turnin` / `choice`: an active step waits here (`completeTalk` / `chooseStep`)
+   * - `progress`: the giver repeats the current objective
+   * - `escort_reset`: the escorted NPC fell behind and waits here to leave again (`rearmEscort`)
+   */
+  previewTalk(npcId: string, npcName: (id: string) => string = titleCase): QuestTalkView | null {
+    for (const qid of this.resetEscorts) {
+      const step = this.currentStep(qid);
+      if (!step || step.trigger.type !== 'escort_safe' || this.state.defs[qid].giver !== npcId) continue;
+      return {
+        kind: 'escort_reset',
+        questId: qid,
+        title: this.state.defs[qid].title,
+        text: `${npcName(step.target)} fell behind on the road and waits here to set out again.`,
+        rewards: [],
+        options: null,
+        final: false,
+      };
+    }
+    const waiting = this.activeIds().find((q) => this.waitsFor(q, npcId));
+    if (waiting) {
+      const step = this.currentStep(waiting)!;
+      const def = this.state.defs[waiting];
+      if (step.trigger.type === 'dialogue_choice') {
+        const branches = Array.isArray(step.next) ? step.next : [];
+        return {
+          kind: 'choice',
+          questId: waiting,
+          title: def.title,
+          text: step.journal,
+          rewards: [],
+          options: step.options ?? branches.map((_n, i) => `Option ${i + 1}`),
+          final: false,
+        };
+      }
+      const preview = stepRewardPreview(step);
+      return {
+        kind: 'turnin',
+        questId: waiting,
+        title: def.title,
+        text: step.journal,
+        rewards: preview ? [preview] : [],
+        options: null,
+        final: step.next === null,
+      };
+    }
+    const own = this.activeIds().find((q) => this.state.defs[q].giver === npcId);
+    if (own) {
+      const def = this.state.defs[own];
+      return {
+        kind: 'progress',
+        questId: own,
+        title: def.title,
+        text: this.task(own, npcName) ?? '',
+        rewards: [],
+        options: null,
+        final: false,
+      };
+    }
+    const next = this.offer(npcId);
+    if (!next) return null;
+    const def = this.state.defs[next];
+    return {
+      kind: 'offer',
+      questId: next,
+      title: def.title,
+      text: def.briefing ?? def.summary ?? def.steps[0].journal,
+      rewards: [],
+      options: null,
+      offer: true,
+      final: false,
+    };
+  }
+
+  /** Accepts the quest offered by `npcId`; the opening talk step is the acceptance step. */
+  acceptOffer(questId: string, npcId: string): AdvanceStepResult | null {
+    if (this.offer(npcId) !== questId) return null;
+    const res = advanceQuestStep(this.state, questId, { type: 'talk_npc', ref: npcId });
+    if (!res.advanced) return null;
+    this.onAdvance?.([res]);
+    return res;
+  }
+
+  /** Declines the offer for now: nothing changes and the giver keeps offering it. */
+  declineOffer(_questId: string, _npcId: string): void {
+    // Intentionally empty: leaving the dialog is the decline.
+  }
+
+  /** Turns in (or moves on) the talk step waiting at `npcId`, paying its reward once. */
+  completeTalk(questId: string, npcId: string): AdvanceStepResult[] {
+    const out: AdvanceStepResult[] = [];
+    const step = this.currentStep(questId);
+    if (!step || step.trigger.type !== 'talk_npc' || step.trigger.ref !== npcId) return out;
+    if (!this.stepReady(questId, step)) return out;
+    const res = advanceQuestStep(this.state, questId, { type: 'talk_npc', ref: npcId });
+    if (!res.advanced) return out;
+    out.push(res);
+    this.onAdvance?.([res]);
+    return out;
+  }
+
+  /** Re-arms an escort after the escorted NPC fell behind, once the giver is told. */
+  rearmEscort(questId: string): boolean {
+    return this.resetEscorts.delete(questId);
+  }
+
+  /** Advances a dialogue choice without auto-completing a talk step that follows it. */
+  chooseStep(questId: string, npcId: string, choiceIndex: number): AdvanceStepResult | null {
+    const step = this.currentStep(questId);
+    if (!step || step.trigger.type !== 'dialogue_choice' || step.trigger.ref !== npcId) return null;
+    if (!this.stepReady(questId, step)) return null;
+    const res = advanceQuestStep(this.state, questId, { type: 'dialogue_choice', ref: npcId, choiceIndex });
+    if (!res.advanced) return null;
+    this.onAdvance?.([res]);
+    return res;
+  }
+
   /** One conversation: turns in, reminds, or hands out at most one quest. */
   talk(npcId: string, npcName: (id: string) => string = titleCase): TalkOutcome | null {
     // A failed escort waits at the giver: this conversation picks them up again.
@@ -233,11 +378,8 @@ export class SteppedQuestAdapter {
     }
     const next = this.offer(npcId);
     if (!next) return null;
-    const accepted = advanceQuestStep(this.state, next, { type: 'talk_npc', ref: npcId });
-    // The accept is a real step advance: report it so main.ts grants the step
-    // reward and writes the drop-log row, exactly like kills and turn-ins.
-    if (accepted.advanced) this.onAdvance?.([accepted]);
-    if (!this.isTaken(next)) return null;
+    const accepted = this.acceptOffer(next, npcId);
+    if (!accepted || !this.isTaken(next)) return null;
     const def = this.state.defs[next];
     return { ...this.outcome(next, def.briefing ?? def.summary ?? def.steps[0].journal, [], null), offer: true };
   }
@@ -245,14 +387,14 @@ export class SteppedQuestAdapter {
   /** Answers a choice step; turns the quest in at once if the same NPC takes the result. */
   choose(questId: string, npcId: string, choiceIndex: number): TalkOutcome | null {
     const step = this.currentStep(questId);
-    if (!step || step.trigger.type !== 'dialogue_choice' || step.trigger.ref !== npcId) return null;
-    const res = advanceQuestStep(this.state, questId, { type: 'dialogue_choice', ref: npcId, choiceIndex });
-    if (!res.advanced) return null;
-    this.onAdvance?.([res]);
+    const res = this.chooseStep(questId, npcId, choiceIndex);
+    if (!res) return null;
     const after = this.currentStep(questId);
-    if (after?.trigger.type === 'talk_npc' && after.trigger.ref === npcId) return this.turnIn(questId, npcId);
+    if (after?.trigger.type === 'talk_npc' && after.trigger.ref === npcId && this.stepReady(questId, after)) {
+      return this.turnIn(questId, npcId);
+    }
     const rest = this.task(questId, (id) => titleCase(id.replace(/^npc-/, '')));
-    return this.outcome(questId, rest ?? step.journal, res.grantedReward ? [res.grantedReward] : [], null);
+    return this.outcome(questId, rest ?? step!.journal, res.grantedReward ? [res.grantedReward] : [], null);
   }
 
   /**
@@ -317,12 +459,19 @@ export class SteppedQuestAdapter {
     return this.questIds.filter((q) => this.isTaken(q) && !this.state.quests[q].completed);
   }
 
+  /** A step's own `requires_step` gate is satisfied (completed earlier in the chain). */
+  private stepReady(questId: string, step: QuestStepDef): boolean {
+    const req = step.trigger.requires_step;
+    return !req || (this.state.quests[questId]?.completedStepIds.includes(req) ?? false);
+  }
+
   private waitsFor(questId: string, npcId: string): boolean {
     const step = this.currentStep(questId);
     if (!step) return false;
     const t = step.trigger;
     if (t.type === 'escort_safe') return false;
-    return (t.type === 'talk_npc' || t.type === 'dialogue_choice') && t.ref === npcId;
+    if ((t.type !== 'talk_npc' && t.type !== 'dialogue_choice') || t.ref !== npcId) return false;
+    return this.stepReady(questId, step);
   }
 
   /**
@@ -377,7 +526,7 @@ export class SteppedQuestAdapter {
     }
     if (type === 'escort_safe') {
       if (this.resetEscorts.has(questId)) return `Collect ${npcName(step.target)} from ${npcName(this.state.defs[questId].giver ?? '')}`;
-      return `Report back to ${npcName(this.state.defs[questId].giver ?? '')}`;
+      return `Escort ${npcName(step.target)} to a safe waypoint`;
     }
     return `Speak with ${npcName(ref)}`;
   }
@@ -397,6 +546,7 @@ export class SteppedQuestAdapter {
     const apply = (type: 'talk_npc' | 'escort_safe', ref: string): void => {
       const step = this.currentStep(questId);
       if (!step || step.trigger.type !== type) return;
+      if (!this.stepReady(questId, step)) return;
       const res = advanceQuestStep(this.state, questId, { type, ref });
       if (!res.advanced) return;
       this.onAdvance?.([res]);
@@ -404,6 +554,18 @@ export class SteppedQuestAdapter {
       if (res.grantedReward) rewards.push(res.grantedReward);
     };
     apply('talk_npc', npcId);
+    // A talk step can hand straight over to a choice at the same NPC (sq60 step-2 →
+    // step-3 at Hobb): show those options in this conversation, not after a re-talk.
+    const next = this.currentStep(questId);
+    if (next?.trigger.type === 'dialogue_choice' && next.trigger.ref === npcId && this.stepReady(questId, next)) {
+      const branches = Array.isArray(next.next) ? next.next : [];
+      return this.outcome(
+        questId,
+        text || next.journal,
+        rewards,
+        next.options ?? branches.map((_n, i) => `Option ${i + 1}`),
+      );
+    }
     return this.outcome(questId, text, rewards, null);
   }
 
