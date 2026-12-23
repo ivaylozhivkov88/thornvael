@@ -24,19 +24,19 @@
   background: radial-gradient(
     ellipse at 50% 50%,
     rgba(8, 12, 18, 0.02) 0%,
-    rgba(8, 12, 18, 0.12) 58%,
-    rgba(8, 12, 18, 0.34) 100%
+    rgba(8, 12, 18, 0.1) 58%,
+    rgba(8, 12, 18, 0.36) 100%
   );
   box-shadow: none;
   image-rendering: auto;
   pointer-events: none;
   touch-action: auto;
   cursor: default;
-  opacity: 0.97;
+  opacity: 1;
   transition: opacity 0.22s ease, background 0.22s ease;
 }
 
-/* Look addendum 4: hidden by default so the live world is clean; toggled open with M / [+/-]. */
+/* Hidden by default so the live world is clean; toggled open with M / [+/-]. */
 #minimap:not(.large) {
   display: none;
   background: none;
@@ -48,9 +48,19 @@
   background: radial-gradient(
     ellipse at 50% 50%,
     rgba(8, 12, 18, 0.02) 0%,
-    rgba(8, 12, 18, 0.08) 52%,
-    rgba(8, 12, 18, 0.28) 100%
+    rgba(8, 12, 18, 0.07) 50%,
+    rgba(8, 12, 18, 0.3) 100%
   );
+  animation: minimap-fade-in 0.22s ease-out;
+}
+
+@keyframes minimap-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .btn-minimap-toggle {
@@ -95,6 +105,17 @@
 }
 .btn-minimap-toggle:active {
   transform: scale(0.94);
+}
+.btn-minimap-toggle[aria-pressed="true"] {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(62, 46, 18, 0.96), rgba(30, 22, 12, 0.96));
+  color: #ffe066;
+  border-color: #ffd770;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.35), inset 0 0 6px rgba(255, 215, 0, 0.18);
+}
+.btn-minimap-toggle:focus-visible {
+  outline: 2px solid #ffe066;
+  outline-offset: 2px;
 }
 
 .gothic-hud {
