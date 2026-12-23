@@ -4,11 +4,12 @@
  * manifest, normalises it, decodes the 16 PNGs per sex once and hands out
  * textures with their restored-cell offsets.
  */
-import { Texture } from 'pixi.js';
+import { Rectangle, Texture } from 'pixi.js';
 import { DEFAULT_LOAD_TIMEOUT_MS, fetchWithTimeout, withTimeout } from './load-pool';
 import {
   DIR4_FRAMES,
   DIR4_SECTORS,
+  DIR16_CELL,
   DIR16_SECTORS,
   HERO16_PIECES_PATH,
   HERO_BODY_WEAPONS_MANIFEST,
@@ -114,6 +115,41 @@ export class Dir16Atlas {
     if (cached) return cached;
     const base = import.meta.env.BASE_URL;
     const promise = (async () => {
+      if (setDef.sheet) {
+        // 4x4 sheet layer (paket12-14 hero gear): one webp holds all 16 directions. Each
+        // cell is a sub-texture; placement is normalised into the 512-cell space around the
+        // per-sheet feet pivot, so the shared renderer scale (0.1) and ground offset apply
+        // unchanged and there is no per-frame rescale.
+        const sheet = setDef.sheet;
+        const im = new Image();
+        im.src = `${base}${sheet.file}`;
+        await withTimeout(im.decode(), timeoutMs, `hero16 sheet image ${sheet.file}`);
+        const sheetTex = Texture.from(im);
+        sheetTex.source.scaleMode = 'linear';
+        const [cw, ch] = sheet.cell;
+        const extra = sheet.scale ?? 1;
+        const kx = (DIR16_CELL / cw) * extra;
+        const ky = (DIR16_CELL / ch) * extra;
+        const framesSheet: Dir16Frame[] = [];
+        for (let i = 0; i < 16; i++) {
+          const col = i % 4;
+          const row = Math.floor(i / 4);
+          const sector = DIR16_SECTORS[i]!;
+          const texture = new Texture({ source: sheetTex.source, frame: new Rectangle(col * cw, row * ch, cw, ch) });
+          framesSheet.push({
+            sector,
+            meta: { sector, bbox: [0, 0, DIR16_CELL, DIR16_CELL], trimmedSize: [DIR16_CELL, DIR16_CELL] },
+            texture,
+            offsetX: -sheet.pivot[0] * kx,
+            offsetY: -sheet.pivot[1] * ky,
+            width: cw * kx,
+            height: ch * ky,
+          });
+        }
+        const atlasSheet = new Dir16Atlas(setDef.id, sex, false, framesSheet);
+        Dir16Atlas.resolved.set(key, atlasSheet);
+        return atlasSheet;
+      }
       if (setDef.slot === 'body-anim') {
         const folder = `${base}art/sprites/${setDef.folder}/`;
         const response = await fetchWithTimeout(`${folder}${setDef.manifest}`, timeoutMs);

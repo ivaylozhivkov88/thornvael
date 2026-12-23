@@ -39,6 +39,7 @@ import {
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { classifyHeroWeaponKind, heroBodyAnimFor, resolveHeroBodyLayers, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
+import { adaptHeroBodyLayers, resolveHeroGearLayers } from './sprites/hero-gear16';
 import { preloadHeroBodySets } from './sprites/dir16-atlas';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
 import { DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS, runWithPool } from './sprites/load-pool';
@@ -2843,29 +2844,48 @@ export class Renderer {
         const hero16Cast = hero16Kind === 'bow' || hero16Kind === 'crossbow' || hero16Kind === 'staff' || hero16Kind === 'wand';
         const hero16Attack = isHero && (this.pose.clip === 'attack' || (this.pose.clip === 'cast' && hero16Cast));
         const heroBodyAnim = isHero && sim.hero ? heroBodyAnimFor(this.pose.clip, !!sim.moving[i]) : null;
-        const hero16Layers = isHero && sim.hero
-          ? heroBodyAnim
-            ? resolveHeroBodyLayers({
-                anim: heroBodyAnim,
-                sex: sim.hero.female ? 'female' : 'male',
-                weapon: weaponDef ?? null,
-                armor: armorDef ?? null,
-                helmet: helmDef ?? null,
-                shield: shieldDef ?? null,
-                boots: bootsDef ?? null,
-              })
-            : resolveHeroLayers({
-                sex: sim.hero.female ? 'female' : 'male',
-                weapon: weaponDef ?? null,
-                attack: hero16Attack,
-                armor: armorDef ?? null,
-                helmet: helmDef ?? null,
-                shield: shieldDef ?? null,
-                boots: bootsDef ?? null,
-              })
+        // Paket 12-14 gear sheets (hero units 120-150) override the base layer when the
+        // equipped combo matches one; otherwise the legacy slot stack / body anim stays.
+        const heroGearInput = isHero && sim.hero
+          ? {
+              sex: sim.hero.female ? ('female' as const) : ('male' as const),
+              weapon: weaponDef ?? null,
+              attack: hero16Attack,
+              armor: armorDef ?? null,
+              helmet: helmDef ?? null,
+              shield: shieldDef ?? null,
+              boots: bootsDef ?? null,
+              clip: this.pose.clip,
+            }
+          : null;
+        const gearLayers = heroGearInput ? resolveHeroGearLayers(heroGearInput) : null;
+        const hero16Layers = heroGearInput
+          ? gearLayers ??
+            (heroBodyAnim
+              ? adaptHeroBodyLayers(
+                  resolveHeroBodyLayers({
+                    anim: heroBodyAnim,
+                    sex: heroGearInput.sex,
+                    weapon: weaponDef ?? null,
+                    armor: armorDef ?? null,
+                    helmet: helmDef ?? null,
+                    shield: shieldDef ?? null,
+                    boots: bootsDef ?? null,
+                  }),
+                  heroGearInput,
+                )
+              : resolveHeroLayers({
+                  sex: heroGearInput.sex,
+                  weapon: weaponDef ?? null,
+                  attack: hero16Attack,
+                  armor: armorDef ?? null,
+                  helmet: helmDef ?? null,
+                  shield: shieldDef ?? null,
+                  boots: bootsDef ?? null,
+                }))
           : [];
         const attack16 = hero16Layers.some((layer) => layer.slot === 'weapon-attack' || layer.slot === 'weapon-attack-4dir');
-        const helmet16 = attack16 || hero16Layers.some((layer) => layer.slot === 'helmet');
+        const helmet16 = attack16 || gearLayers !== null || hero16Layers.some((layer) => layer.slot === 'helmet');
         if (isHero && sim.hero && !this.heroBodyPreloaded) {
           this.heroBodyPreloaded = true;
           preloadHeroBodySets(sim.hero.female ? 'female' : 'male');

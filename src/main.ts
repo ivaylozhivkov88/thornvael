@@ -8064,6 +8064,7 @@ void renderer
       sim,
       queue,
       dropLog,
+      itemDef: (id: number) => getItemDef(id),
       selected: () => [...selected],
       unitScreen: (i: number) => renderer.unitScreen(i),
       unitArt: (i: number) => renderer.unitArt(i),

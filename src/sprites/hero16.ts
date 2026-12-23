@@ -159,6 +159,15 @@ export const HERO_BODY_ANIMS: readonly HeroBodyAnim[] = ['walk', 'cast', 'hit-fl
 export const HERO_BODY_FRAMES = [1, 2, 3, 4] as const;
 export const BODY_DIR_LONG: Readonly<Record<Dir4Sector, string>> = { s: 'south', e: 'east', n: 'north', w: 'west' };
 
+/** Geometry of a paket12/13/14 4x4 sheet (16 dirs, S..SSW row-major), `file` relative to public/. */
+export interface Dir16SheetDef {
+  file: string;
+  cell: readonly [number, number];
+  pivot: readonly [number, number];
+  /** Uniform figure scale around the feet pivot (headwear sheets normalised to the canonical height). */
+  scale?: number;
+}
+
 export interface Dir16SetDef {
   id: string;
   slot: Hero16Slot;
@@ -173,6 +182,8 @@ export interface Dir16SetDef {
   prefix: string;
   /** True when tools/make-hero16-pieces.mjs also ships a derived overlay piece for this slot. */
   piece?: boolean;
+  /** 4x4 sheet layer (paket12-150 hero gear): one webp, 16 cells, axes scaled into the 512 cell space. */
+  sheet?: Dir16SheetDef;
 }
 
 /**
