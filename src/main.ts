@@ -1409,6 +1409,7 @@ function toggleMinimap(): void {
 }
 
 function closeCompetingModals(except?: "hero" | "spellbook" | "quest" | "skills"): void {
+  hideTip();
   if (except !== "hero" && heroUi.isOpen) heroUi.close();
   if (except !== "spellbook") {
     if (spellbookUi?.isOpen) spellbookUi.close();
@@ -1746,6 +1747,11 @@ function defaultRmb(): void {
 }
 
 function initGothicHud(): void {
+  const hudLeft = document.querySelector("#gothic-hud .hud-left");
+  const globeMana = document.getElementById("globe-mana");
+  if (hudLeft && globeMana && globeMana.parentElement !== hudLeft) {
+    hudLeft.append(globeMana);
+  }
   for (let i = 1; i <= 4; i++) {
     const slot = document.getElementById(`belt-slot-${i}`);
     if (slot) slot.onclick = () => drinkBelt(i);
@@ -2127,13 +2133,21 @@ function handle(intents: Intent[]): void {
 const tipEl = $("tip");
 let tipHide = 0;
 let hoveredUnit: number | null = null;
-function showTip(text: string, x: number, y: number): void {
+let activeTipTarget: HTMLElement | null = null;
+function showTip(
+  text: string,
+  x: number,
+  y: number,
+  target?: HTMLElement | null,
+): void {
+  activeTipTarget = target ?? null;
   tipEl.textContent = text;
   tipEl.hidden = false;
   tipEl.style.left = `${Math.max(4, Math.min(window.innerWidth - 270, x - 120))}px`;
-  tipEl.style.top = `${Math.max(4, y - 70)}px`;
+  tipEl.style.top = `${Math.max(4, Math.min(window.innerHeight - 100, y - 70))}px`;
 }
 function hideTip(): void {
+  activeTipTarget = null;
   tipEl.hidden = true;
   clearTimeout(tipHide);
 }
@@ -2150,7 +2164,7 @@ function tipOn(b: HTMLElement, text: string): void {
       const curText =
         (b as unknown as { __tipText?: string }).__tipText ?? text;
       const r = b.getBoundingClientRect();
-      showTip(curText, r.left + r.width / 2 + 120, r.top - 4 + 70);
+      showTip(curText, r.left + r.width / 2 + 120, r.top - 4 + 70, b);
     }
   });
   b.addEventListener("pointerleave", (e) => {
@@ -2166,7 +2180,7 @@ function tipOn(b: HTMLElement, text: string): void {
       const curText =
         (b as unknown as { __tipText?: string }).__tipText ?? text;
       const r = b.getBoundingClientRect();
-      showTip(curText, r.left + r.width / 2 + 120, r.top - 4 + 70);
+      showTip(curText, r.left + r.width / 2 + 120, r.top - 4 + 70, b);
       tipHide = window.setTimeout(hideTip, 2500);
     }, 450);
   });
@@ -2798,6 +2812,7 @@ const heroUi = new HeroUi({
   queue,
   toast,
   tipOn,
+  hideTip,
   setSlot: (n, v) => {
     slots[n] = v;
     saveSlots();
@@ -4537,30 +4552,6 @@ function updateBossRuntime(): void {
         getSuperUniqueForUnit(sim, i)?.id === boss.id
       ) {
         bossRuntimeUnit = i;
-        if (!bossRuntimeTaunted) {
-          bossRuntimeTaunted = true;
-          const taunt =
-            boss.tauntByClass?.[
-              ["warrior", "mage", "archer", "necromancer"][
-                activeChar?.cls ?? sim.hero?.cls ?? 0
-              ] ?? "warrior"
-            ];
-          const tauntClip = taunt ? resolveDialogueVoiceClip(boss.id, taunt) : null;
-          if (taunt) toast(`"${taunt}"`);
-          // CB8/Kokoro B.8: the mission's boss_spawn radio line precedes the taunt when authored.
-          const playTaunt = (): void => {
-            if (tauntClip) playDialogueVoice(tauntClip);
-          };
-          if (contentKey) {
-            void missionRadio(contentKey, "boss_spawn").then((l) => {
-              if (!l) return playTaunt();
-              toast(`Radio: ${l}`);
-              const spawnClip = resolveDialogueVoiceClip("Radio dispatch", l);
-              if (spawnClip) playDialogueVoice(spawnClip, tauntClip ? [tauntClip] : []);
-              else playTaunt();
-            });
-          } else playTaunt();
-        }
         break;
       }
     }
@@ -4568,6 +4559,40 @@ function updateBossRuntime(): void {
   const unit = bossRuntimeUnit;
   if (unit < 0 || unit >= sim.count) return;
   const hp = sim.cb.hp[unit] ?? 0;
+  const heroId = sim.hero?.id ?? 0;
+  const heroAlive =
+    heroPresent && heroId >= 0 && heroId < sim.count && alive(heroId);
+  const bossDist = heroAlive
+    ? Math.hypot(
+        (sim.x[unit] - sim.x[heroId]) / FP,
+        (sim.y[unit] - sim.y[heroId]) / FP,
+      )
+    : Infinity;
+  const nearBoss = heroAlive && hp > 0 && bossDist <= 14;
+  if (!bossRuntimeTaunted && nearBoss) {
+    bossRuntimeTaunted = true;
+    const taunt =
+      boss.tauntByClass?.[
+        ["warrior", "mage", "archer", "necromancer"][
+          activeChar?.cls ?? sim.hero?.cls ?? 0
+        ] ?? "warrior"
+      ];
+    const tauntClip = taunt ? resolveDialogueVoiceClip(boss.id, taunt) : null;
+    if (taunt) toast(`"${taunt}"`);
+    // CB8/Kokoro B.8: the mission's boss_spawn radio line precedes the taunt when authored.
+    const playTaunt = (): void => {
+      if (tauntClip) playDialogueVoice(tauntClip);
+    };
+    if (contentKey) {
+      void missionRadio(contentKey, "boss_spawn").then((l) => {
+        if (!l) return playTaunt();
+        toast(`Radio: ${l}`);
+        const spawnClip = resolveDialogueVoiceClip("Radio dispatch", l);
+        if (spawnClip) playDialogueVoice(spawnClip, tauntClip ? [tauntClip] : []);
+        else playTaunt();
+      });
+    } else playTaunt();
+  }
   if (hp <= 0) {
     if (!bossRuntimeDropped) {
       bossRuntimeDropped = true;
@@ -4586,7 +4611,7 @@ function updateBossRuntime(): void {
   const maxHp = Math.max(1, sim.cb.hpMax[unit] ?? 1);
   const hpPct = (hp * 100) / maxHp;
   // CB8/Kokoro B.8: one boss_low radio line the first time the boss drops into its last third.
-  if (!bossRuntimeLow && hpPct <= 33) {
+  if (!bossRuntimeLow && hpPct <= 33 && bossDist <= 18) {
     bossRuntimeLow = true;
     if (contentKey)
       void missionRadio(contentKey, "boss_low").then((l) => {
@@ -4597,25 +4622,26 @@ function updateBossRuntime(): void {
   }
   const phaseIdx = bossPhaseAtHp(boss.phases, hpPct);
   if (phaseIdx <= bossRuntimePhase) return;
-  const heroId = sim.hero?.id ?? 0;
   for (let p = Math.max(0, bossRuntimePhase + 1); p <= phaseIdx; p++) {
     const phase = boss.phases[p];
     if (!phase) continue;
-    if (phase.line) toast(`"${phase.line}"`);
-    const phaseVoice = boss.dialoguePhaseLines?.[p];
-    if (phaseVoice) {
-      const clip = resolveDialogueVoiceClip(boss.id, phaseVoice);
-      if (clip) playDialogueVoice(clip);
-    }
-    // The authored special attack for this surge: shout before it, confirm on hit.
-    const callout = bossCalloutAt(boss.special_callouts, p);
-    if (callout) {
-      setTimeout(() => toast(`"${callout.telegraph_line}"`), 1200);
-    } else {
-      const barks = phase.taunt_barks ?? [];
-      if (barks.length > 0) {
-        const bark = barks[p % barks.length];
-        setTimeout(() => toast(`"${bark}"`), 1500);
+    if (bossDist <= 18) {
+      if (phase.line) toast(`"${phase.line}"`);
+      const phaseVoice = boss.dialoguePhaseLines?.[p];
+      if (phaseVoice) {
+        const clip = resolveDialogueVoiceClip(boss.id, phaseVoice);
+        if (clip) playDialogueVoice(clip);
+      }
+      // The authored special attack for this surge: shout before it, confirm on hit.
+      const callout = bossCalloutAt(boss.special_callouts, p);
+      if (callout) {
+        setTimeout(() => toast(`"${callout.telegraph_line}"`), 1200);
+      } else {
+        const barks = phase.taunt_barks ?? [];
+        if (barks.length > 0) {
+          const bark = barks[p % barks.length];
+          setTimeout(() => toast(`"${bark}"`), 1500);
+        }
       }
     }
     // Speed and resilience: the sim's own Haste and Shield statuses, deeper each phase.
@@ -4630,6 +4656,7 @@ function updateBossRuntime(): void {
       const dy = sim.y[heroId] - by;
       if (dx * dx + dy * dy <= (6 * FP) ** 2) {
         strike(sim, heroId, 6 + p * 4, 10 + p * 6, Elem.Fire, 14, unit);
+        const callout = bossCalloutAt(boss.special_callouts, p);
         if (callout) setTimeout(() => toast(`"${callout.hit_line}"`), 2400);
       }
     }
@@ -6206,7 +6233,26 @@ function showZoneBanner({ name, lore }: ZoneArrival): void {
   line.textContent = lore ?? "";
   line.hidden = !lore;
   box.replaceChildren(title, line);
+  box.style.top = "";
+  box.style.left = "";
+  box.style.transform = "";
   box.hidden = false;
+  const squadEl = document.querySelector<HTMLElement>(".squad-bar");
+  if (squadEl && !squadEl.hidden) {
+    const sr = squadEl.getBoundingClientRect();
+    const br = box.getBoundingClientRect();
+    const overlaps =
+      sr.width > 0 &&
+      sr.height > 0 &&
+      br.left < sr.right + 12 &&
+      br.right > sr.left - 12 &&
+      br.top < sr.bottom + 8 &&
+      br.bottom > sr.top - 8;
+    if (overlaps) {
+      const maxTop = Math.max(48, window.innerHeight - br.height - 130);
+      box.style.top = `${Math.min(maxTop, Math.round(sr.bottom + 10))}px`;
+    }
+  }
   clearTimeout(zoneBannerTimer);
   zoneBannerTimer = window.setTimeout(
     () => (box.hidden = true),
@@ -6328,6 +6374,7 @@ function eliteBarks(): void {
       toast(bark.aggro[Math.floor(Math.random() * bark.aggro.length)]);
     }
     if (
+      near &&
       sim.cb.hp[i] < sim.cb.hpMax[i] * 0.5 &&
       !shownEliteHurt.has(i) &&
       bark.hurt?.length
@@ -7079,10 +7126,38 @@ function frame(): void {
     globalQuestNavigator.clearTarget();
   }
   {
+    const panelOpen = !document.getElementById("panel")?.hidden;
+    const questModalOpen = !document.getElementById("quest-modal")?.hidden;
+    const spellModalOpen = !document.getElementById("spellbook-modal")?.hidden;
+    const createOpen = !document.getElementById("create")?.hidden;
+    const sheetOrMenuOpen =
+      isAnyModalOpen() ||
+      heroUi.isOpen ||
+      Boolean(classSkillsUi?.isOpen) ||
+      Boolean(spellbookUi?.isOpen) ||
+      panelOpen ||
+      questModalOpen ||
+      spellModalOpen ||
+      createOpen ||
+      document.body.classList.contains("hud-menu-open") ||
+      Boolean(
+        document.querySelector(
+          ".sheet:not([hidden]), .gothic-dialog:not([hidden]), .q149-skills-modal:not([hidden]), .pause-menu:not([hidden]), .death-revive-overlay:not([hidden])",
+        ),
+      );
+    if (
+      !tipEl.hidden &&
+      activeTipTarget &&
+      (!activeTipTarget.isConnected ||
+        activeTipTarget.closest("[hidden]") !== null ||
+        (sheetOrMenuOpen && activeTipTarget.closest("#gothic-hud") !== null))
+    ) {
+      hideTip();
+    }
     let compassEl = document.getElementById("quest-compass");
     const target = globalQuestNavigator.getTarget();
     const arrow =
-      target && heroPresent && alive(0) && !isAnyModalOpen() && !hidden
+      target && heroPresent && alive(0) && !sheetOrMenuOpen && !hidden
         ? globalQuestNavigator.computeScreenEdgeArrow(
             renderer.camX,
             renderer.camY,
@@ -7114,20 +7189,6 @@ function frame(): void {
         1,
         Math.round(arrow.distancePx / (32 * renderer.zoom)),
       );
-      const hudCenter = document.querySelector(
-        "#gothic-hud .hud-center, .gothic-hud .hud-center",
-      ) as HTMLElement | null;
-      const hudTop = hudCenter
-        ? hudCenter.getBoundingClientRect().top
-        : renderer.viewH - 130;
-      const maxCompassY = Math.min(renderer.viewH - 156, hudTop - 24);
-      const clampedX = Math.max(
-        110,
-        Math.min(renderer.viewW - 110, arrow.screenX),
-      );
-      const clampedY = Math.max(78, Math.min(maxCompassY, arrow.screenY));
-      compassEl.style.left = `${Math.round(clampedX)}px`;
-      compassEl.style.top = `${Math.round(clampedY)}px`;
       const arrowSpan = compassEl.querySelector(
         ".qc-arrow",
       ) as HTMLElement | null;
@@ -7135,12 +7196,37 @@ function frame(): void {
       const labelSpan = compassEl.querySelector(
         ".qc-label",
       ) as HTMLElement | null;
-      if (labelSpan) {
-        const shortName = target.label
-          .replace(/^(?:Clear|Secure)\s+[^:]+:\s*/i, "")
-          .replace(/^Leave town and hunt the foes in\s+/i, "")
-          .replace(/\s*\(\d+\s*left\)$/i, "");
-        labelSpan.textContent = `${shortName} · ${distTiles}m`;
+      const shortName = target.label
+        .replace(/^(?:Clear|Secure)\s+[^:]+:\s*/i, "")
+        .replace(/^Leave town and hunt the foes in\s+/i, "")
+        .replace(/\s*\(\d+\s*left\)$/i, "");
+      if (labelSpan) labelSpan.textContent = `${distTiles}m`;
+      compassEl.title = `Click to march toward: ${shortName} (${distTiles}m)`;
+      compassEl.setAttribute("aria-label", `${shortName}, ${distTiles} meters`);
+      const objEl = document.getElementById("objectives");
+      const objRect = objEl && !objEl.hidden ? objEl.getBoundingClientRect() : null;
+      const compactHud = document.body.classList.contains("hud-compact");
+      if (objRect && objRect.width > 0) {
+        if (compactHud) {
+          compassEl.style.left = "auto";
+          compassEl.style.right = `${Math.max(8, Math.round(renderer.viewW - objRect.right))}px`;
+          compassEl.style.top = `${Math.round(objRect.bottom + 4)}px`;
+        } else {
+          const nextLeft = objRect.right + 8;
+          if (nextLeft + 76 < renderer.viewW - 56) {
+            compassEl.style.left = `${Math.round(nextLeft)}px`;
+            compassEl.style.right = "auto";
+            compassEl.style.top = `${Math.round(objRect.top + Math.max(0, (objRect.height - 22) / 2))}px`;
+          } else {
+            compassEl.style.left = `${Math.round(objRect.left)}px`;
+            compassEl.style.right = "auto";
+            compassEl.style.top = `${Math.round(objRect.bottom + 4)}px`;
+          }
+        }
+      } else {
+        compassEl.style.left = "calc(10px + env(safe-area-inset-left))";
+        compassEl.style.right = "auto";
+        compassEl.style.top = "calc(var(--hud-top, 56px) + env(safe-area-inset-top))";
       }
       compassEl.hidden = false;
     } else if (compassEl) {
@@ -7296,6 +7382,7 @@ function recordAchWin(): void {
 }
 let toastTimer = 0;
 function toast(msg: string, action?: { label: string; run: () => void }): void {
+  if (!action && /^(?:🚪\s*)?Entering\b/i.test(msg.trim())) return;
   clearTimeout(toastTimer);
   const t = $("toast");
   t.textContent = msg + " ";
@@ -7318,6 +7405,7 @@ function openPanel(
   restart = false,
   zoneEventZone: string | null = null,
 ): void {
+  hideTip();
   $("panel-title").textContent = title;
   $("panel-body").textContent = body;
   $("panel-choices").replaceChildren();

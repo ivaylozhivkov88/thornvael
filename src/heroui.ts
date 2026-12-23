@@ -27,6 +27,7 @@ export interface HeroUiCtx {
   queue: (c: Command) => void;
   toast: (m: string) => void;
   tipOn: (b: HTMLElement, text: string) => void;
+  hideTip?: () => void;
   /** Put a quick-slot value (spell id, or 100 + item id) into slot n. */
   setSlot: (n: number, v: number) => void;
   openBook: () => void;
@@ -909,6 +910,8 @@ export class HeroUi {
 
   closeStats(): void {
     this.blurSheetFocus(this.charSheet);
+    this.hideCardTooltip();
+    this.ctx.hideTip?.();
     this.charSheet.hidden = true;
   }
 
@@ -945,6 +948,7 @@ export class HeroUi {
     this.hideMobilePopover();
     this.cancelDrag();
     this.hideCardTooltip();
+    this.ctx.hideTip?.();
     this.sheet.hidden = true;
   }
 
@@ -1010,6 +1014,7 @@ export class HeroUi {
     const sig = JSON.stringify([h, cb.hp[h.id], cb.hpMax[h.id], cb.mana[h.id], cb.manaMax[h.id], h.statPoints, h.skillPoints, this.skillTreeOpen]);
     if (!force && sig === this.sigStats) return;
     this.sigStats = sig;
+    this.ctx.hideTip?.();
 
     this.charHead.replaceChildren();
     const titleWrap = el('div', 'sheet-head-title-wrap');
@@ -1048,6 +1053,8 @@ export class HeroUi {
     canceled ||= this.drag?.ghost != null;
     this.cancelDrag();
     this.sigInv = sig;
+    this.ctx.hideTip?.();
+    this.hideCardTooltip();
     const focus = (document.activeElement as HTMLElement | null)?.dataset?.k;
 
     this.head.replaceChildren();
