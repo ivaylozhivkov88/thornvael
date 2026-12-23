@@ -1471,3 +1471,5 @@ AT12 (Factions data, reputation & tests) -> `REPORT READY` (`docs/AT12-FACTIONS-
 ## Бележка (2026-12-22, Antigravity) — AT13: REPORT READY
 
 AT13 (Maps, roads, world links & spawn points audit/tests) -> `REPORT READY` (`docs/AT13-MAPS-ROADS-AUDIT.md`): 27/27 vitest файла, 289/289 passed (0 failed, 0 skipped, 41.13s); Q13 navigation `arrived=30 diedEnRoute=0 moved=90 maps=90`.
+
+## USER-FB (приоритет): виж docs/USER-FEEDBACK-2026-12-23.md — 10 забележки на Ивайло, изпълни ги преди останалата опашка.
