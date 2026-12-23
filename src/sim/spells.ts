@@ -41,7 +41,10 @@ function clearStatus(sim: Sim, t: number, st: number): void {
 
 /** Bosses, super-uniques and elites resist hard control: Balance A halves Stone/stun duration on them. */
 function isBossOrUnique(sim: Sim, t: number): boolean {
-  return Boolean(sim.cb.bossMods[t]?.length) || sim.cb.tier[t] >= 3 || getSuperUniqueForUnit(sim, t) !== undefined;
+  if (sim.cb.bossMods[t]?.length) return true;
+  if (getSuperUniqueForUnit(sim, t) !== undefined) return true;
+  const fam = sim.cb.family[t];
+  return fam === 'morvessa' || fam === 'gorrathul' || fam === 'vesperion' || fam === 'ashkarath';
 }
 
 /**

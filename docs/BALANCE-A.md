@@ -64,7 +64,7 @@ Before → after (tree `manaCost`/`cooldownTicks`; legacy вече е същот
 ### 4. Stone Curse / Shield Charge
 
 - **Stone Curse:** `dur 5 → 3` s, `cd 40 → 75` ticks (`public/data/spells.json`); tooltip/formula от данни.
-- **Boss/unique resistance:** добавена в `addStatus` (`src/sim/spells.ts`) — за `bossMods.length > 0`, `tier >= 3` или super-unique продължителността на `St.Stone` (petrify/stun) се **наполовина** (`Math.max(1, Math.floor(ticks / 2))`). Stone Curse на нормален враг = 75 ticks (3s), на бос/уника = 37 ticks (~1.5s).
+- **Boss/unique resistance:** добавена в `addStatus` (`src/sim/spells.ts`) — за единици с `bossMods.length > 0` (босове/елити/шампиони), super-unique (`getSuperUniqueForUnit`) или акт-босовете `morvessa/gorrathul/vesperion/ashkarath` продължителността на `St.Stone` (petrify/stun) се **наполовина** (`Math.max(1, Math.floor(ticks / 2))`). Stone Curse на нормален враг = 75 ticks (3s), на бос/уника = 37 ticks (~1.5s). Важно: НЕ се ползва `cb.tier >= 3` (това е палитра/тиър на обикновени чудовища, не бос ранг — при първата версия чупеше Q23 farm guard-а).
 - **Shield Charge:** избран е **stun 3s → 2s (50 ticks)**, cd остава **75 ticks (3.00s)**. Обосновка: точка 2 фиксира Shield Charge cd точно на 3.00s = 75 ticks, затова вариантът „cd 125 ticks“ би нарушил единния източник на истина; вместо това stun-ът пада от 3s на 2s (вече не е perma-lock на 3s cd). Бос/уника получава 25 ticks stun през същата резистентност.
 
 ### 5. Tooltip числата = данни
@@ -83,7 +83,8 @@ Before → after (tree `manaCost`/`cooldownTicks`; legacy вече е същот
 
 - **Причина (от лога на CI `51246726024` / Deploy `51246725978`):** `validate` и `build` падат на `npm run check:repo` с 11 грешки: `docs/user-feedback-2026-12-23/media_*.{png,jpg}: no provenance entry in assets.json` — файловете са добавени в `4504780f` без записи в `assets.json`.
 - **Поправка:** 11 записа в `assets.json` (`license:"own"`, source „User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)“, note). Нищо в арт/UI/map не е пипано.
-- Допълнително: `tests/d2-ui-layout.test.ts` очакваше стар single-line `simulationPaused({ hidden, userPause, savesOpen: saveUi.open })`, но `386eaaf6` го смени на `isSimPaused()` с `savesOpen: saveUi.open || isAnyModalOpen()`; тестът е обновен към новия договор (иначе `npm test` в CI би паднал след check:repo).
+- Допълнително: `tests/d2-ui-layout.test.ts` очакваше стар single-line `simulationPaused({ hidden, userPause, savesOpen: saveUi.open })`, но `386eaaf6` го смени на `isSimPaused()` с `savesOpen: saveUi.open || isAnyModalOpen()`; тестът е обновен към новия договор (иначе `npm test` в CI би паднал след check:repo). Същото и за `tests/hud-level.test.ts`: `af2ad02e` смени `heroHudLevel` да показва `skillPoints` (unspent) вместо сбора на legacy ранговете — тестът е обновен към новия договор.
+- **Втори CI цикъл:** `npm test` падна на `tests/wiki-data.test.ts` (stale `src/wiki/data/*.json` след промените в spells.json/spell-text.json) → пуснат `node tools/build-wiki-data.mjs` (20 файла) и добавени; `tests/q23-farm-zones.test.ts` падна заради твърде широкия `cb.tier >= 3` в boss resistance (половин stun на обикновени tier-3 чудовища) → поправено `isBossOrUnique` да ползва само `bossMods`/super-unique/акт-босове; `tests/hud-level.test.ts` — виж по-горе. След това `q23-farm-zones` 3/3 + `balance-a` 12/12 зелени локално.
 - След поправката: `node tools/check-repo.mjs` → `Repo check passed (16162 files).`
 
 ## Доказателства
@@ -107,7 +108,7 @@ Before → after (tree `manaCost`/`cooldownTicks`; legacy вече е същот
 ## Файлове
 
 - Нов: `src/sim/hero-skill-stats.ts`, `public/data/content/spells-new.meta.json`, `tests/balance-a.test.ts`, `tools/balance-a-live-probe.mjs`, `docs/BALANCE-A.md`, 4 PNG в `docs/screenshots/`.
-- Променен: `src/sim/hero.ts`, `src/sim/spells.ts`, `src/sim/combat.ts`, `src/sim/data.ts`, `src/sim/spelldata.ts`, `src/sprites/combat-animation.ts`, `src/skills/types.ts`, `src/skills/trees.ts`, `src/skills/engine.ts`, `src/skillsscreen.ts`, `src/heroui.ts`, `src/spellbookui.ts`, `src/main.ts`, `public/data/spells.json`, `public/data/content/spell-text.json`, `assets.json`, `public/chapter1-manifest.json`, `tests/*` (горе изброените), `docs/DEEPSEEK-STATUS.md`.
+- Променен: `src/sim/hero.ts`, `src/sim/spells.ts`, `src/sim/combat.ts`, `src/sim/data.ts`, `src/sim/spelldata.ts`, `src/sprites/combat-animation.ts`, `src/skills/types.ts`, `src/skills/trees.ts`, `src/skills/engine.ts`, `src/skillsscreen.ts`, `src/heroui.ts`, `src/spellbookui.ts`, `src/main.ts`, `public/data/spells.json`, `public/data/content/spell-text.json`, `assets.json`, `public/chapter1-manifest.json`, `src/wiki/data/{index,items,spells}.json` (регенерирани с `node tools/build-wiki-data.mjs`), `tests/*` (горе изброените + `hud-level`, `d2-ui-layout`), `docs/DEEPSEEK-STATUS.md`.
 
 ## BLOCKED / честно
 
