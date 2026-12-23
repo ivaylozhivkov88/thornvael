@@ -432,6 +432,9 @@ export class Renderer {
     this.contextLost = false;
     this.reloadGpuTextures();
     this.updateChunks();
+    // P0 #1: step down to low quality after a WebGL context loss so heavy airLayer
+    // filter passes don't immediately trigger another context-loss loop.
+    if (this.quality > 0) this.quality = 0;
     this.setQuality(this.quality);
     if (this.app?.renderer && typeof window !== 'undefined') {
       try {
