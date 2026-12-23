@@ -2,6 +2,19 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-23 02:30 Sofia — RDY8 завършен: зелен CI+Deploy на `398073bb`
+
+- **Час:** 02:30 Sofia, 23.12.2026 (преди пика 03:00–06:00; само лек docs запис). **RDY8 DONE.**
+- **Зелен чифт на един HEAD:** **`398073bb`** — **CI `51203768624` success** + **Deploy `51203768630` success** (02:28:32 Sofia, e2e 87 теста). Няма по-нов чужд push върху него към 02:30.
+- **Комити по веригата (всички мои, само мои файлове):**
+  - `11010073` — `fix(rdy8): per-hero autosaves, continue identity, IDB reopen+retry, Saves pause and idempotent events with P0 tests` (код, P0 тестове, скинове доклад, 17 скрийншота, assets.json, probe инструменти).
+  - `55809fb9` — `docs(rdy8): status report, RDY8 DONE in queue...` (този статус + `docs/AGENT-QUEUE.md`; съобщението на комита още пази старата препратка към pre-rebase SHA, съдържанието е с `11010073`).
+  - `bd3549cf` — `test(rdy8): align pause-gate and save-cue assertions...` (2 остарели теста след промените: `d2-ui-layout` очакваше стария `if (!hidden && !userPause) {`, `q170-audio-wiring` търсеше `play('sfx_game_save'` вътре в стария `save()`; и двата вече проверяват новата врата/път). Първи CI `51195079455` на `55809fb9` беше failure точно по тези 2 теста; след `bd3549cf` CI `51196534864` success, но Deploy `51196534956` failure на e2e `savebackup.spec.ts` „campaign-only Export All → fresh browser context → import UI restores map progress“ (импортът не обновяваше in-memory `chars`/`active` в shell, тагнатият campaign запис изглеждаше чужд → Continue отказваше).
+  - `398073bb` — `fix(rdy8): refresh imported roster and active hero so tagged campaign resumes after backup import` (`src/shell.ts` import handler презарежда `chars`/`active` от storage и `setActiveId`); локално `e2e/savebackup.spec.ts` 2/2 passed, после CI+Deploy зелени.
+- **Pill (`127.0.0.1:45871/usage`, 02:28 Sofia):** tokens.day = **72.99M** = **27.34%** от дневния мек таван 267M (= **0.82%** от месечните 8.9B); week **689.98M** = **33.71%** от 2.047B (над 23%, отчетено); month **5.4266B** = **60.97%** от 8.9B (1% = 89.0M), reset **2027-01-04**. Реалният period% с ~**+16.4%** корекция ≈ **~77.4%**, остатък **~22.6%**.
+- **Финални проверки:** P0 `tests/rdy8-p0-save-continue.test.ts` 7/7; целеви + нови 11 файла/78 теста passed (преди e2e фикса; след него P0+savebackup+d2-ui+q170 4 файла/40 теста passed); `tsc --noEmit` 0 (и `-p tsconfig.sw.json` 0); `check:repo` 15474 passed; `check:atlases` passed; `make-manifest` 7129 без промяна; `vite build` OK; локално e2e `savebackup.spec.ts` 2/2; CI пълен suite + Deploy e2e 87/87 зелени. Живи before/after доказателства и 17 скрийншота — в записа от 01:12 и `docs/RDY8-SAVE-CONTINUE-AUDIT.md`; след `398073bb` само импортният shell sync се добавя (не пипа живите пътища).
+- **Следваща точка:** RDY8 е DONE и зелено; **Balance Package A (STEP 3)** → Balance B + P1 guards → quest текстове → BLOCKED cleanup/ретест → Q10 → TP1 → VEL2–VEL5. Пикът 03:00–06:00 Sofia е само лека работа/насрочване; Codex OUT; Muse owns visuals.
+
 ## 2026-12-23 01:12 Sofia — RDY8 фикси + P0 тестове (DONE)
 
 - **Час/място:** 01:12 Sofia, 23.12.2026. Собствен worktree `C:\Users\SD\AppData\Local\Temp\opencode\rdy8-wt`, клон `fix/rdy8-save-continue`, база `origin/main` @ `f828b28f`. Код commit **`11010073`** (`fix(rdy8): per-hero autosaves, continue identity, IDB reopen+retry, Saves pause and idempotent events with P0 tests`); този запис/опашката са отделен docs комит върху него (един push на двата).

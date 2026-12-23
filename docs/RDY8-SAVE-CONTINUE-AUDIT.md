@@ -73,6 +73,11 @@ Test Files  11 passed (11)
 - Втори reload: gold 295 (не 295+35). `resumeIdempotent: true`, 0 errors.
 - Скрийншот: `rdy8-after-event-popup.png`.
 
+## 4b. CI / Deploy и e2e итерации
+- Първи push (`11010073` + docs `55809fb9`): CI `51195079455` failure — 2 стари теста проверяваха стар код: `tests/d2-ui-layout.test.ts` (regex `if (!hidden && !userPause) {`) и `tests/q170-audio-wiring.test.ts` (`play('sfx_game_save'` вътре в стария `save()`). Поправени в `bd3549cf` да проверяват новата `simulationPaused(...)` врата и новия manual-save път (autosave без звук).
+- Втори push (`bd3549cf`): CI `51196534864` success, но Deploy `51196534956` failure в e2e `e2e/savebackup.spec.ts` „campaign-only Export All → fresh browser context → import UI restores map progress“ (timeout): след импорт на bundle с тагнат campaign запис, shell пазеше старите `chars=[]`/`active=null` → `decideContinue` отказваше като чужд герой и Continue не навигираше. Поправено в `398073bb` (`src/shell.ts`: import handler презарежда `chars`/`active` от storage, `setActiveId`); локално `e2e/savebackup.spec.ts` 2/2 passed (също и двата теста поотделно).
+- Трети push (`398073bb`): **CI `51203768624` success + Deploy `51203768630` success на един HEAD `398073bb`** (02:28:32 Sofia; CI пълен suite ~404 файла, Deploy e2e 87/87).
+
 ## 5. Честни BLOCKED / ограничения
 - **IDB „connection is closing“ на живо**: в реален Chromium не се форсира надеждно затваряне на връзката по средата на транзакция; затова е доказано с unit double в P0 тест 3 (първата връзка хвърля `The database connection is closing.` → reopen+retry връща слотовете; `onclose` чисти кеша) + на живо е потвърдено, че Saves списъкът показва всички слотове (2) и никога не пише „No saves yet“ при налични такива.
 - **Autosave retry с FRESH capture**: доказано в P0 тест 4 (първият write хвърля, вторият записва второто capture с gold 200, не stale 100). На живо autosave след прогрес + tab close + Continue е потвърден; изкуствен transient fail на IDB на живо не е инжектиран.
