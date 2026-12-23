@@ -46,14 +46,6 @@ function createWorld(foes: FoeSpec[], seed = 7): Sim {
   return sim;
 }
 
-const QUALITY_RANK: Record<string, number> = {
-  normal: 0,
-  magic: 1,
-  rare: 2,
-  set: 3,
-  unique: 4,
-};
-
 describe('RB-07 fewer drops that matter', () => {
   it('cuts the trash drop chance below the old 40% average', () => {
     const chances = LOOT_RULES.map((r) => r[0]).filter((c) => c > 0);

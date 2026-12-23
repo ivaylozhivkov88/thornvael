@@ -27,8 +27,6 @@ export const RANK_LABELS = {
   boss: 'Act boss',
 };
 
-const success = (chance) => (chance <= 1 ? 1 : 1 / chance);
-
 /**
  * Exact per-kill odds for one rank at tier parity (monster level == item level) and Normal
  * difficulty. Returns fractions that sum to 1 across `nothing` plus the five qualities.

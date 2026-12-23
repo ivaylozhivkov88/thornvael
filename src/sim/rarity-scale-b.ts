@@ -91,7 +91,6 @@ export function scaleBWeights(
   if (row.normal > 0) {
     // Normal row: common is the buffer. Gains never exceed the common share here
     // (worst case caps: 25×1 + 60×1.2 + 350×1.5 + 1800×2 = 4232 < 7765).
-    const extra = gUnique + gSet + gRare + gMagic;
     const out = {
       unique: Math.round(row.unique + gUnique),
       set: Math.round(row.set + gSet),
