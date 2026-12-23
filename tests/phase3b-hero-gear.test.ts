@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { Slot, getItemDef } from '../src/sim/items';
+import { getItemDef } from '../src/sim/items';
 import { heroHasShield } from '../src/sim/shield-rule';
 import { HERO16_SET_LIST, resolveHeroLayers, type HeroLayerEntry } from '../src/sprites/hero16';
 import {

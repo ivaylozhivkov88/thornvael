@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 524011400,
+ "total": 524012417,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -16677,7 +16677,7 @@
   },
   {
    "path": "data/content/achievement-triggers.json",
-   "size": 55194
+   "size": 55192
   },
   {
    "path": "data/content/achievements-2.json",
@@ -16817,7 +16817,7 @@
   },
   {
    "path": "data/content/factions.json",
-   "size": 8177
+   "size": 9234
   },
   {
    "path": "data/content/field-npcs.json",
@@ -16869,7 +16869,7 @@
   },
   {
    "path": "data/content/kill-achievements.json",
-   "size": 12298
+   "size": 12296
   },
   {
    "path": "data/content/loading-screens.json",
@@ -16921,7 +16921,7 @@
   },
   {
    "path": "data/content/mission-radio-extra.json",
-   "size": 21355
+   "size": 21351
   },
   {
    "path": "data/content/mission-radio.json",
@@ -16941,7 +16941,7 @@
   },
   {
    "path": "data/content/monster-codex.json",
-   "size": 46047
+   "size": 46045
   },
   {
    "path": "data/content/new-prices.json",
@@ -16993,15 +16993,15 @@
   },
   {
    "path": "data/content/side-quests-2.json",
-   "size": 33126
+   "size": 33124
   },
   {
    "path": "data/content/side-quests-3.json",
-   "size": 79068
+   "size": 79064
   },
   {
    "path": "data/content/side-quests-4.json",
-   "size": 32503
+   "size": 32487
   },
   {
    "path": "data/content/side-quests.json",
@@ -17029,7 +17029,7 @@
   },
   {
    "path": "data/content/tavern-rumors.json",
-   "size": 11725
+   "size": 11723
   },
   {
    "path": "data/content/timeline.json",
@@ -17077,7 +17077,7 @@
   },
   {
    "path": "data/monsters.json",
-   "size": 11570
+   "size": 11568
   },
   {
    "path": "data/spells.json",
@@ -17085,11 +17085,11 @@
   },
   {
    "path": "data/text/achievements-60.json",
-   "size": 20330
+   "size": 20328
   },
   {
    "path": "data/text/bestiary-52.json",
-   "size": 22579
+   "size": 22577
   },
   {
    "path": "data/text/death-messages-30.json",

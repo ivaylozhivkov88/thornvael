@@ -1,6 +1,5 @@
 /** Focused Phase 3A probes: variant NPCs close-up, tavern panel, clean boss special/attack/death. */
 import { chromium } from 'playwright';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const base = 'http://localhost:5291/thornvael/';
 const shots = 'docs/screenshots';
@@ -177,7 +176,6 @@ try {
   // the attack and special (cast) clips on the live 16-dir boss sprite.
   let gotSpecial = false, gotAttack = false;
   const seen = new Set();
-  const fullHero = () => { const g = window.__game; const sim = g.sim; sim.cb.hp[0] = sim.cb.hpMax[0]; };
   for (let n = 0; n < 160 && !(gotSpecial && gotAttack); n++) {
     const a = await page.evaluate((id) => {
       const g = window.__game; const sim = g.sim;

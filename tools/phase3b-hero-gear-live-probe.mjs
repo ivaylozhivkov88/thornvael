@@ -184,7 +184,6 @@ try {
     if (i % 12 === 0 && staged.eid >= 0) {
       const pt = await page.evaluate((eid) => {
         const g = window.__game;
-        const hid = g.sim.hero.id;
         g.sim.cb.hp[eid] = Math.max(g.sim.cb.hp[eid], 50000); g.sim.cb.stMask[eid] |= 64;
         return g.unitScreen(eid);
       }, staged.eid);
