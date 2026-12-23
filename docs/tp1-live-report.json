@@ -1,0 +1,129 @@
+{
+  "checks": {
+    "start": {
+      "hero": {
+        "x": 28.5,
+        "y": 22.5,
+        "tileX": 28,
+        "tileY": 22,
+        "scrolls": 0,
+        "gold": 300
+      },
+      "url": "?mission=market&campaign=town-thornwick&hero=warrior,m,medium",
+      "townPanelVisible": false,
+      "tpBtn": {
+        "hidden": true,
+        "label": "Portal",
+        "key": "H",
+        "title": "Town Portal [H]"
+      },
+      "toast": "Commanding the Vanguard: Left-click your Hero (or tap on mobile) to select them. Drag a box around multiple units to command your whole squad. "
+    },
+    "shop": {
+      "door": [
+        15,
+        10
+      ],
+      "centre": [
+        16,
+        9
+      ],
+      "name": "Thornwick Market"
+    },
+    "shopOpenedByCanvasTap": true,
+    "shelfSlot2": {
+      "item": "500",
+      "label": "Scroll of Town Portal, 50  ∞",
+      "text": "Scroll of Town Portal50 ∞"
+    },
+    "dealBefore": {
+      "text": "Confirm deal-50",
+      "disabled": false
+    },
+    "afterBuy": {
+      "hero": {
+        "x": 15.5,
+        "y": 10.5,
+        "tileX": 15,
+        "tileY": 10,
+        "scrolls": 1,
+        "gold": 250
+      },
+      "url": "?mission=market&campaign=town-thornwick&hero=warrior,m,medium",
+      "townPanelVisible": true,
+      "tpBtn": {
+        "hidden": true,
+        "label": "Portal",
+        "key": "H",
+        "title": "Town Portal [H]"
+      },
+      "toast": ""
+    },
+    "fieldBefore": {
+      "hero": {
+        "x": 69.5,
+        "y": 23.5,
+        "tileX": 69,
+        "tileY": 23,
+        "scrolls": 1,
+        "gold": 250
+      },
+      "url": "?mission=market&campaign=m01-blood-at-the-ford&hero=warrior%2Cm%2Cmedium",
+      "townPanelVisible": false,
+      "tpBtn": {
+        "hidden": false,
+        "label": "Portal",
+        "key": "H",
+        "title": "Cast Scroll of Town Portal [H] — 1 in pack"
+      },
+      "toast": "Slow frames: quality lowered to Auto (Low) · 0.72x "
+    },
+    "townAfterCast": {
+      "hero": {
+        "x": 28.5,
+        "y": 22.5,
+        "tileX": 28,
+        "tileY": 22,
+        "scrolls": 0,
+        "gold": 250
+      },
+      "url": "?mission=market&campaign=town-thornwick&hero=warrior%2Cm%2Cmedium",
+      "townPanelVisible": false,
+      "tpBtn": {
+        "hidden": false,
+        "label": "Return",
+        "key": "H",
+        "title": "Return through Town Portal [H]"
+      },
+      "toast": "🌀 Blue Town Portal opened! Press [H] to return to the wilderness. "
+    },
+    "fieldReturned": {
+      "hero": {
+        "x": 69.5,
+        "y": 23.5,
+        "tileX": 69,
+        "tileY": 23,
+        "scrolls": 0,
+        "gold": 250
+      },
+      "url": "?mission=market&campaign=m01-blood-at-the-ford&hero=warrior%2Cm%2Cmedium",
+      "townPanelVisible": false,
+      "tpBtn": {
+        "hidden": true,
+        "label": "Return",
+        "key": "H",
+        "title": "Return through Town Portal [H]"
+      },
+      "toast": "🌀 Returning through the Town Portal to the wilderness... "
+    },
+    "sameTile": true,
+    "scrollBought": true,
+    "goldSpent50": true,
+    "scrollConsumedOnCast": true,
+    "returnedViaButtonVisible": true,
+    "toastNamesH": true,
+    "backInTown": true
+  },
+  "errors": [],
+  "ok": true
+}
