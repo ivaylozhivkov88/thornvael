@@ -7,7 +7,7 @@ import {
   createSkillTreeState,
   refundSkillNode,
 } from "../skills/engine";
-import { skillNodeForHeroSkill } from "../skills/trees";
+import { SYNERGY_CAP_PCT, skillNodeForHeroSkill } from "../skills/trees";
 import type { SkillClass } from "../skills/types";
 import { HERO_SKILL_STATS, type HeroSkillId } from "./hero-skill-stats";
 export type { HeroSkillId } from "./hero-skill-stats";
@@ -232,7 +232,7 @@ export const SPELL_SYNERGY_POW = 4;
 export function spellSynergy(h: HeroState | null, sid: number): number {
   let n = 0;
   for (const src of SPELL_SYNERGY[sid] ?? []) n += spellRankOf(h, src);
-  return n * SPELL_SYNERGY_POW;
+  return Math.min(SYNERGY_CAP_PCT, n * SPELL_SYNERGY_POW);
 }
 export function spellPrereqMet(h: HeroState | null, sid: number): boolean {
   const need = SPELL_PREREQ[sid];
@@ -430,6 +430,7 @@ export interface Derived {
   chillDurPct: number;
   killMana: number;
   cheatDeathHpPct: number;
+  burnDmgPct: number;
 }
 
 function skillClassOf(cls: number): SkillClass {
@@ -468,6 +469,7 @@ export function derive(h: HeroState): Derived {
   let chillDurPct = 0;
   let killMana = 0;
   let cheatDeathHpPct = 0;
+  let burnDmgPct = 0;
   const res = [0, 0, 0, 0, 0];
   const pdef = [0, 0, 0, 0];
   const pabs = [0, 0, 0, 0];
@@ -595,6 +597,7 @@ export function derive(h: HeroState): Derived {
     chillDurPct += passives.chillDurPct ?? 0;
     killMana += passives.killMana ?? 0;
     cheatDeathHpPct += passives.cheatDeathHpPct ?? 0;
+    burnDmgPct += passives.burnDmgPct ?? 0;
     if (passives.meleeDmgPct > 0) {
       dmgMin += Math.max(
         1,
@@ -640,6 +643,7 @@ export function derive(h: HeroState): Derived {
     chillDurPct,
     killMana,
     cheatDeathHpPct,
+    burnDmgPct,
   };
 }
 

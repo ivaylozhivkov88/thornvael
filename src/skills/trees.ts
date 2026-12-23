@@ -3,6 +3,8 @@ import { HERO_SKILL_STATS } from '../sim/hero-skill-stats';
 import type { SkillClass, SkillNodeDef } from './types';
 
 export const SYNERGY_PCT_PER_RANK = 6;
+/** Balance B: total synergy bonus (tree ranks and spell ranks) is capped at +30%. */
+export const SYNERGY_CAP_PCT = 30;
 export const MAX_LOADOUT_SLOTS = 6;
 
 export const WARRIOR_SKILL_TREE: readonly SkillNodeDef[] = [
@@ -43,8 +45,8 @@ export const WARRIOR_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['war_ber_1'],
     synergies: [],
-    desc: '+2% lifesteal and +4% attack speed per rank.',
-    passivePerRank: { lifestealPct: 2, iasPct: 4 },
+    desc: '+1% lifesteal and +3% attack speed per rank.',
+    passivePerRank: { lifestealPct: 1, iasPct: 3 },
   },
   {
     id: 'war_ber_4',
@@ -118,8 +120,8 @@ export const WARRIOR_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['war_grd_1'],
     synergies: [],
-    desc: '+6% block chance and +15 Max HP per rank.',
-    passivePerRank: { blockPct: 6, maxHp: 15 },
+    desc: '+4% block chance and +15 Max HP per rank.',
+    passivePerRank: { blockPct: 4, maxHp: 15 },
   },
   {
     id: 'war_grd_4',
@@ -259,8 +261,8 @@ export const MAGE_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['mag_pyr_1'],
     synergies: [],
-    desc: 'Burning enemies take +6% increased damage per rank.',
-    passivePerRank: { firePowPct: 3 },
+    desc: 'Burning enemies take +6% increased Fire spell damage per rank.',
+    passivePerRank: { burnDmgPct: 6 },
   },
   {
     id: 'mag_pyr_4',
@@ -357,8 +359,8 @@ export const MAGE_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 3,
     requires: ['mag_cry_3', 'mag_cry_4'],
     synergies: [],
-    desc: '+10% crit chance per rank against chilled or frozen foes.',
-    passivePerRank: { critPct: 10 },
+    desc: '+6% crit chance per rank against chilled or frozen foes.',
+    passivePerRank: { critPct: 6 },
   },
 
   // Branch 3: Shadowcaller
@@ -531,8 +533,8 @@ export const ARCHER_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: [],
     synergies: [],
-    desc: '+3% ranged accuracy and +2% critical strike chance per rank working from cover.',
-    passivePerRank: { acc: 3, critPct: 2 },
+    desc: '+5% ranged accuracy and +2% critical strike chance per rank working from cover.',
+    passivePerRank: { acc: 5, critPct: 2 },
   },
   {
     id: 'arc_trp_3',
@@ -703,8 +705,8 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: ['nec_oss_2'],
     synergies: ['nec_oss_2'],
-    desc: '+4 defense and +2 absorb per rank woven into the ossuary guard.',
-    passivePerRank: { def: 4, abs: 2 },
+    desc: '+3 defense and +1 absorb per rank woven into the ossuary guard.',
+    passivePerRank: { def: 3, abs: 1 },
   },
   {
     id: 'nec_oss_4',
@@ -729,8 +731,8 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 3,
     requires: ['nec_oss_4'],
     synergies: ['nec_oss_2'],
-    desc: '+8 maximum health and +3 defense per rank drawn from the sealed bone vault.',
-    passivePerRank: { maxHp: 8, def: 3 },
+    desc: '+15 maximum health and +5 defense per rank drawn from the sealed bone vault.',
+    passivePerRank: { maxHp: 15, def: 5 },
   },
   {
     id: 'nec_plg_2',
@@ -811,8 +813,8 @@ export const NECROMANCER_SKILL_TREE: readonly SkillNodeDef[] = [
     maxRank: 5,
     requires: [],
     synergies: [],
-    desc: '+3% Faster Cast Rate and +5 maximum mana per rank standing at the threshold.',
-    passivePerRank: { fcrPct: 3, maxMana: 5 },
+    desc: '+3% Faster Cast Rate and +8 maximum mana per rank standing at the threshold.',
+    passivePerRank: { fcrPct: 3, maxMana: 8 },
   },
   {
     id: 'nec_thr_4',

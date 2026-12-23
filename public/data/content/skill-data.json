@@ -262,7 +262,7 @@
   "max": 28,
   "status": "burn",
   "dur": 4,
-  "val": 6
+  "val": 3
  },
  {
   "name": "Brine Frost",
@@ -297,7 +297,7 @@
   "target": "foe",
   "cost": 12,
   "cd": 28,
-  "reach": 6,
+  "reach": 8,
   "min": 18,
   "max": 26,
   "val": 30

@@ -150,12 +150,18 @@ export function spellHit(sim: Sim, t: number, sid: number, pow = 100, src = -1):
   }
   if (sp.max > 0) {
     // val on a pure damage spell is an execute bonus: that % extra against foes below 30% HP
-    const p = sp.st < 0 && sp.val > 0 && cb.hp[t] * 100 < cb.hpMax[t] * 30 ? Math.floor((pow * (100 + sp.val)) / 100) : pow;
+    let p = sp.st < 0 && sp.val > 0 && cb.hp[t] * 100 < cb.hpMax[t] * 30 ? Math.floor((pow * (100 + sp.val)) / 100) : pow;
+    // Balance B: Searing Heat adds +6%/rank Fire spell damage to already-burning targets.
+    if (src >= 0 && sim.hero !== null && src === sim.hero.id && sp.school === Elem.Fire && hasStatus(sim, t, St.Burn)) {
+      const burnPct = derive(sim.hero).burnDmgPct;
+      if (burnPct > 0) p = Math.floor((p * (100 + burnPct)) / 100);
+    }
     strike(sim, t, Math.floor((sp.min * p) / 100), Math.floor((sp.max * p) / 100), sp.phys ? 0 : sp.school, 99, src);
   }
   if (cb.hp[t] > 0) {
     if (sid === 30 && cb.mana[t] > 0) {
-      const drained = Math.min(cb.mana[t], Math.max(10, Math.floor((20 * pow) / 100)));
+      // Balance B: Mana Burn costs 20, drains up to 10 mana (half..full = 5-10 bonus astral hit).
+      const drained = Math.min(cb.mana[t], Math.max(10, Math.floor((10 * pow) / 100)));
       cb.mana[t] -= drained;
       if (drained > 0) strike(sim, t, Math.max(1, drained >> 1), Math.max(1, drained), Elem.Astral, 99, src, 1);
     } else if (sid === 35) {

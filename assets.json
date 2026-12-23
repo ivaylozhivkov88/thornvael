@@ -65923,6 +65923,60 @@
       "note": "Balance A live evidence: Healing Rain tooltip formula read from runtime data = Restores 12-18 Hit Points (was hardcoded 14-22)"
     },
     {
+      "path": "docs/screenshots/balance-b-skills-mage.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Mage Skills screen, Searing Heat rank 5 desc \"+6% increased Fire spell damage per rank\", Cinder Bolt synergy-only, synergy label shows cap +30%"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-ignite.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Ignite spellbook formula from runtime data = Burn 5 dmg/s for 6s (was 2/s)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-ice-storm.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Ice Storm spellbook formula = 14-20 Cold Damage, 14 MP, 1.6s cooldown (was 10-16, 16, 1.8s)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-mana-burn.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Mana Burn spellbook formula = 25-40 Astral Damage + drains up to 10 Mana for 5-10 bonus, 20 MP (was 15)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-healing-rain.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Healing Rain spellbook formula from runtime data = Restores 16-24 Hit Points (was 12-18)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-iron-skin.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Iron Skin spellbook formula = Absorbs 70 Damage for 30s (was 100 for 60s)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-time-warp.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Time Warp spellbook formula = Haste for 25s, 20 MP (was 40s, 25 MP)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-inferno.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Inferno spellbook formula = 22-34 Fire Damage (Strikes up to 4 foes) (was 5)"
+    },
+    {
+      "path": "docs/screenshots/balance-b-tooltip-thunderstorm.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-b-live-probe.mjs)",
+      "note": "Balance B live evidence: Thunderstorm spellbook formula = 22-32 Shock Damage (was 26-38)"
+    },
+    {
       "path": "docs/screenshots/rdy8-after-game-a.png",
       "license": "own",
       "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",

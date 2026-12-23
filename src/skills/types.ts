@@ -68,6 +68,8 @@ export interface ComputedPassiveBonuses {
   readonly critPct: number;
   readonly acc: number;
   readonly firePowPct: number;
+  /** Balance B: extra Fire spell damage percent against already-burning targets (Searing Heat). */
+  readonly burnDmgPct: number;
   readonly fireResPct: number;
   readonly waterPowPct: number;
   readonly chillDurPct: number;

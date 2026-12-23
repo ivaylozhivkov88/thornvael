@@ -268,24 +268,24 @@ describe('Balance A — points 3/4: Siphon Ley, Meditation, Stone Curse, Shield 
 });
 
 describe('Balance A — points 5/6: tooltip numbers = data, spells-new marked wiki/codex', () => {
-  it('Healing 20-28 and Healing Rain 12-18 come from runtime SPELLS and spellbook formulas', () => {
+  it('Healing 20-28 and Healing Rain 16-24 come from runtime SPELLS and spellbook formulas', () => {
     const heal = SPELLS[sid('Healing')];
     const rain = SPELLS[sid('Healing Rain')];
     expect([heal.min, heal.max]).toEqual([20, 28]);
-    expect([rain.min, rain.max]).toEqual([12, 18]);
+    expect([rain.min, rain.max]).toEqual([16, 24]); // Balance B: 12-18 -> 16-24
     expect(spellFormulaFromData(sid('Healing'))).toContain('20–28');
-    expect(spellFormulaFromData(sid('Healing Rain'))).toContain('12–18');
+    expect(spellFormulaFromData(sid('Healing Rain'))).toContain('16–24');
     expect(spellFormulaFromData(sid('Stone Curse'))).toContain('3s');
     expect(spellFormulaFromData(sid('Meditation'))).toContain('12 Mana');
     expect(SPELL_DATABASE[sid('Stone Curse')].cd).toBe(75);
     expect(SPELL_DATABASE[sid('Meditation')].cd).toBe(500);
-    expect(SPELL_DATABASE[sid('Healing')].formula).toContain('20 – 28');
-    expect(SPELL_DATABASE[sid('Healing Rain')].formula).toContain('12 – 18');
+    expect(SPELL_DATABASE[sid('Healing')].formula).toMatch(/20\s*[–-]\s*28/);
+    expect(SPELL_DATABASE[sid('Healing Rain')].formula).toMatch(/16\s*[–-]\s*24/);
 
     const texts = load('public/data/content/spell-text.json') as Array<{ name: string; tooltip: string }>;
     const tip = (name: string) => texts.find((t) => t.name === name)?.tooltip ?? '';
     expect(tip('Healing')).toContain('20-28');
-    expect(tip('Healing Rain')).toContain('12-18');
+    expect(tip('Healing Rain')).toContain('16-24');
     expect(tip('Stone Curse')).toContain('3s');
     expect(tip('Stone Curse')).toContain('CD: 75');
     expect(tip('Meditation')).toContain('CD: 500');

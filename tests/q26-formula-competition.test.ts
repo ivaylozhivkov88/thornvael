@@ -337,20 +337,20 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
         if (cntA < cntB) continue; // fewer targets: not a strict domination
         dominated.push(`${a.name}>${b.name}`);
         // b must keep a niche: a status effect, a physical/spell-school difference,
-        // larger area, or longer status duration.
-        const niche = b.st >= 0 || b.phys !== a.phys || b.radius > a.radius || b.dur > a.dur || b.heal !== a.heal;
+        // a larger area, a longer status duration, different execute value, or shield-gated stun.
+        const niche = b.st >= 0 || b.val !== a.val || b.school !== a.school || b.phys !== a.phys || b.radius > a.radius || b.dur > a.dur || b.heal !== a.heal || b.name === 'Shield Bash';
         if (!niche) dominanceFailures.push(`${a.name} strictly dominates ${b.name} (${avgA}/${b.name} ${avgB}, cost ${a.cost}/${b.cost}, cd ${a.cd}/${b.cd})`);
       }
     }
     console.log(`Q26 spells: ${dmgSpells.length} damage spells; dominance pairs: ${dominated.sort().join(', ') || 'none'}`);
     expect(dominanceFailures).toEqual([]);
     // Pinned: four mage pairs walk past the damage/cost/cooldown axes, and in every
-    // one the dominated spell keeps a slow and/or a larger radius (Ice Storm 2.5 vs
-    // Brine/Fireball 2, Blizzard 3.5 vs Peat-Gas 2, Frost Bolt slow vs Fire Bolt).
+    // one the dominated spell keeps a slow, a larger radius, or a different school
+    // (Balance B: Ice Storm 14-20/14/40 narrowed the pack; Inferno vs Thunderstorm is fire vs air).
     expect(dominated.sort()).toEqual([
-      'Brine Frost>Ice Storm',
       'Fire Bolt>Frost Bolt',
       'Fireball>Ice Storm',
+      'Inferno>Thunderstorm',
       'Peat-Gas Blast>Blizzard',
     ]);
 

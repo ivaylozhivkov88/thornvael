@@ -19,7 +19,7 @@
   },
   {
     "name": "Ignite",
-    "tooltip": "Sets a foe ablaze (reach 6), inflicting burn (2) for 6s. Cost: 8 mana, CD: 30.",
+    "tooltip": "Sets a foe ablaze (reach 6), inflicting burn (5) for 6s. Cost: 8 mana, CD: 30.",
     "flavor": "It does not kill quickly, which makes it unpopular with duelists and favored by quartermasters.",
     "cast_line": "Smolder from the marrow out."
   },
@@ -31,13 +31,13 @@
   },
   {
     "name": "Ice Storm",
-    "tooltip": "Pelts an area with sleet (reach 8, radius 2.5) for 10-16 damage, slowing foes for 6s. Cost: 16, CD: 45.",
+    "tooltip": "Pelts an area with sleet (reach 8, radius 2.5) for 14-20 damage, slowing foes for 6s. Cost: 14, CD: 40.",
     "flavor": "A brief, localized January borrowed from the northern crags.",
     "cast_line": "Bury the road in rime."
   },
   {
     "name": "Chain Frost",
-    "tooltip": "Bounces across 4 foes in radius 3.5 (reach 7) for 9-14 damage, slowing for 4s. Cost: 14, CD: 40.",
+    "tooltip": "Bounces across 4 foes in radius 3.5 (reach 7) for 12-18 damage, slowing for 4s. Cost: 13, CD: 40.",
     "flavor": "Misery loves company; hypothermia insists upon it.",
     "cast_line": "Share the winter among you."
   },
@@ -49,7 +49,7 @@
   },
   {
     "name": "Healing Rain",
-    "tooltip": "Showers a 3-radius area (reach 8), restoring 12-18 HP to allies within. Cost: 18 mana, CD: 50.",
+    "tooltip": "Showers a 3-radius area (reach 8), restoring 16-24 HP to allies within. Cost: 18 mana, CD: 50.",
     "flavor": "Tastes of peat moss and iron, but washes the coagulated dust from the eyes.",
     "cast_line": "Drink before the mud takes it."
   },
@@ -67,25 +67,25 @@
   },
   {
     "name": "Haste",
-    "tooltip": "Quickens an ally's stride and swing (reach 7) with haste for 25s. Cost: 12 mana, CD: 30.",
+    "tooltip": "Quickens an ally's stride and swing (reach 7) with haste for 15s. Cost: 12 mana, CD: 30.",
     "flavor": "The heart beats twice as fast, borrowing tomorrow's vigor to pay today's butcher bill.",
     "cast_line": "Double-time, or die in the mud!"
   },
   {
     "name": "Gale",
-    "tooltip": "Buffets a 3-radius area (reach 8) for 8-12 air damage and slows foes for 5s. Cost: 12, CD: 40.",
+    "tooltip": "Buffets a 3-radius area (reach 8) for 12-18 air damage and slows foes for 5s. Cost: 12, CD: 40.",
     "flavor": "A sudden coastal squall that fills helmets with grit and ruins bowstrings.",
     "cast_line": "Against the teeth of the wind!"
   },
   {
     "name": "Wind Ward",
-    "tooltip": "Sheathes the caster in whirling air, granting a 35-point shield for 45s. Cost: 8 mana, CD: 30.",
+    "tooltip": "Sheathes the caster in whirling air, granting a 35-point shield for 30s. Cost: 8 mana, CD: 30.",
     "flavor": "Arrows do not miss; they simply decide they have urgent business three inches to the left.",
     "cast_line": "Turn the shaft aside."
   },
   {
     "name": "Rock Throw",
-    "tooltip": "Hurls a jagged chunk of granite at a foe (reach 7) for 18-26 earth damage. Cost: 9, CD: 32.",
+    "tooltip": "Hurls a jagged chunk of granite at a foe (reach 7) for 18-26 earth damage. Cost: 12, CD: 32.",
     "flavor": "Six years of classical academy Latin, culminating in throwing a very large brick.",
     "cast_line": "Stone is cheaper than steel."
   },
@@ -97,13 +97,13 @@
   },
   {
     "name": "Stone Skin",
-    "tooltip": "Hardens an ally's flesh (reach 7) with a 50-point earth shield for 45s. Cost: 10, CD: 30.",
+    "tooltip": "Hardens an ally's flesh (reach 7) with a 40-point earth shield for 30s. Cost: 10, CD: 30.",
     "flavor": "The skin turns the color of wet slate and itches abominably, yet blades bounce off.",
     "cast_line": "Wear the mountain's hide."
   },
   {
     "name": "Poison Cloud",
-    "tooltip": "Fills a 2.5-radius area (reach 8) with toxic marsh gas, poisoning (1) for 12s. Cost: 12, CD: 40.",
+    "tooltip": "Fills a 2.5-radius area (reach 8) with toxic marsh gas, poisoning (2) for 12s. Cost: 12, CD: 40.",
     "flavor": "Distilled from what bubbles up when you step on a bloated horse in the Redmarsh.",
     "cast_line": "Breathe deep of the fen."
   },
@@ -115,13 +115,13 @@
   },
   {
     "name": "Blessing",
-    "tooltip": "Steadies an ally's hand and spirit (reach 7), granting bless for 60s. Cost: 10 mana, CD: 30.",
+    "tooltip": "Steadies an ally's hand and spirit (reach 7), granting bless for 30s. Cost: 10 mana, CD: 30.",
     "flavor": "Not a prayer to the gods—who are notoriously busy—but a cold alignment of nerve and iron.",
     "cast_line": "Steady the hand, narrow the eye."
   },
   {
     "name": "Weaken",
-    "tooltip": "Saps a foe's sinews (reach 7), inflicting weaken for 30s. Cost: 8 mana, CD: 30.",
+    "tooltip": "Saps a foe's sinews (reach 7), inflicting weaken for 15s. Cost: 8 mana, CD: 30.",
     "flavor": "Suddenly the sword weighs forty pounds and the shield feels like a wet mattress.",
     "cast_line": "Your bones remember their age."
   },
@@ -133,7 +133,7 @@
   },
   {
     "name": "Corpse Burst",
-    "tooltip": "Detonates a corpse (reach 7, radius 2.5), dealing 18-26 astral damage. Cost: 14, CD: 50.",
+    "tooltip": "Detonates a corpse (reach 7, radius 2.5), dealing 24-34 astral damage. Cost: 14, CD: 50.",
     "flavor": "An unsentimental recycling of fallen vanguard assets.",
     "cast_line": "Serve one last time."
   },
@@ -151,25 +151,25 @@
   },
   {
     "name": "Inferno",
-    "tooltip": "Engulfs up to 5 foes in radius 4 (reach 7) for 22-34 fire damage each. Cost: 20 mana, CD: 45.",
+    "tooltip": "Engulfs up to 4 foes in radius 4 (reach 7) for 22-34 fire damage each. Cost: 20 mana, CD: 45.",
     "flavor": "Turns a defensive shield-wall into a communal Dutch oven.",
     "cast_line": "Roast in your own mail!"
   },
   {
     "name": "Blizzard",
-    "tooltip": "Unleashes a freezing gale (reach 8, radius 3.5) for 20-30 damage, slowing for 10s. Cost: 24, CD: 65.",
+    "tooltip": "Unleashes a freezing gale (reach 8, radius 3.5) for 20-30 damage, slowing for 10s. Cost: 20, CD: 55.",
     "flavor": "The kind of frost that snaps pine trunks like dry macaroni.",
     "cast_line": "Winter comes early this year."
   },
   {
     "name": "Thunderstorm",
-    "tooltip": "Strikes 4 foes in radius 4 (reach 8) with 26-38 air damage each. Cost: 22 mana, CD: 50.",
+    "tooltip": "Strikes 4 foes in radius 4 (reach 8) with 22-32 air damage each. Cost: 22 mana, CD: 50.",
     "flavor": "Four bolts, four blackened craters, and a sudden shortage of officers.",
     "cast_line": "Count the seconds to the thunder!"
   },
   {
     "name": "Iron Skin",
-    "tooltip": "Encases the caster in living plate, granting a 100-point shield for 60s. Cost: 18 mana, CD: 60.",
+    "tooltip": "Encases the caster in living plate, granting a 70-point shield for 30s. Cost: 18 mana, CD: 60.",
     "flavor": "For one minute, you are an anvil, and the rest of the world is merely a poorly tempered hammer.",
     "cast_line": "Break your teeth upon me."
   },
@@ -181,13 +181,13 @@
   },
   {
     "name": "Mana Burn",
-    "tooltip": "Ignites a foe's internal aether (reach 7), dealing 25-40 astral damage. Cost: 15 mana, CD: 40.",
+    "tooltip": "Ignites a foe's internal aether (reach 7), dealing 25-40 astral damage, draining up to 10 Mana and adding 5-10 bonus astral damage. Cost: 20 mana, CD: 40.",
     "flavor": "Boils the uncast syllables right on the enemy sorcerer's tongue.",
     "cast_line": "Choke on your own craft."
   },
   {
     "name": "Time Warp",
-    "tooltip": "Bends the local hour around the caster, granting haste for 40s. Cost: 25 mana, CD: 80.",
+    "tooltip": "Bends the local hour around the caster, granting haste for 25s. Cost: 20 mana, CD: 80.",
     "flavor": "To the rest of the battlefield, you are a blur; to yourself, everyone else is wading through cold molasses.",
     "cast_line": "Step between the seconds."
   },
@@ -334,7 +334,7 @@
   {
     "name": "Cinder Lance",
     "class": "mage",
-    "tooltip": "Fires a compressed beam of white-hot ash (reach 8), dealing 20-28 fire damage and igniting for 6/s. Cost: 14 mana, CD: 30.",
+    "tooltip": "Fires a compressed beam of white-hot ash (reach 8), dealing 20-28 fire damage and igniting for 3/s for 5s. Cost: 14 mana, CD: 30.",
     "flavor": "Concentrated foundry heat melts bronze buckles before the wearer even screams.",
     "cast_line": "Burn clean!"
   },
@@ -355,7 +355,7 @@
   {
     "name": "Static Arc",
     "class": "mage",
-    "tooltip": "Discharges jagged copper sparks (reach 6), dealing 18-26 lightning damage; deals +30% in water or mud. Cost: 12 mana, CD: 28.",
+    "tooltip": "Discharges jagged copper sparks (reach 8), dealing 18-26 lightning damage; deals +30% in water or mud. Cost: 12 mana, CD: 28.",
     "flavor": "Wet boots and iron mail turn every ford into a death trap.",
     "cast_line": "Ground yourself!"
   },

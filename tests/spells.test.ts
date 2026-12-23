@@ -265,11 +265,11 @@ describe('determinism', () => {
 });
 
 describe('master and apex spells', () => {
-  it('Iron Skin applies 100 point shield and Time Warp hastes caster', () => {
+  it('Iron Skin applies 70 point shield for 30s and Time Warp hastes caster', () => {
     const sim = arena([[0, Kind.Hero, 5, 5], [1, Kind.Gnoll, 30, 25]]);
     run(sim, 1, { 1: [cast([0], 'Iron Skin')] });
     run(sim, 2);
-    expect(sim.cb.stV[0 * 8 + St.Shield]).toBe(100);
+    expect(sim.cb.stV[0 * 8 + St.Shield]).toBe(70); // Balance B: 100 -> 70
     expect(hasStatus(sim, 0, St.Shield)).toBe(true);
 
     sim.cb.cd[0] = 0;
@@ -309,7 +309,7 @@ describe('master and apex spells', () => {
     run(sim, 1, { 1: [cast([0], 'Inferno', { target: 1 })] });
     run(sim, 90);
     const hitInferno = [1, 2, 3, 4, 5].filter((t) => sim.cb.hp[t] < sim.cb.hpMax[t]).length;
-    expect(hitInferno).toBe(5);
+    expect(hitInferno).toBe(4); // Balance B: Inferno count 5 -> 4
 
     const sim2 = arena([[0, Kind.Hero, 5, 5], [1, Kind.Golem, 10, 5], [1, Kind.Golem, 11, 5], [1, Kind.Golem, 10, 6], [1, Kind.Golem, 11, 6], [1, Kind.Golem, 12, 6]], 1, 5);
     still(sim2, 1, 2, 3, 4, 5);

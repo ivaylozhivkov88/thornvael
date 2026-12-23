@@ -1,5 +1,6 @@
 import {
   MAX_LOADOUT_SLOTS,
+  SYNERGY_CAP_PCT,
   SYNERGY_PCT_PER_RANK,
   getSkillNode,
   getSkillTreeForClass,
@@ -98,7 +99,7 @@ export function computeSkillSynergyPct(state: SkillTreeState, skillId: string): 
   for (const synId of node.synergies) {
     totalRanks += state.ranks[synId] ?? 0;
   }
-  return totalRanks * SYNERGY_PCT_PER_RANK;
+  return Math.min(SYNERGY_CAP_PCT, totalRanks * SYNERGY_PCT_PER_RANK);
 }
 
 export function computeActiveSkillPowerPct(state: SkillTreeState, skillId: string): number {
@@ -122,6 +123,7 @@ export function computePassiveBonuses(state: SkillTreeState): ComputedPassiveBon
     critPct: 0,
     acc: 0,
     firePowPct: 0,
+    burnDmgPct: 0,
     fireResPct: 0,
     waterPowPct: 0,
     chillDurPct: 0,

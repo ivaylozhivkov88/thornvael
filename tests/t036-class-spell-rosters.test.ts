@@ -15,7 +15,7 @@ describe('T-036 piece 4a: Healing is common and weak; every other spell belongs 
     const heal = SPELLS.find((s) => s.name === 'Healing')!;
     const rain = SPELLS.find((s) => s.name === 'Healing Rain')!;
     expect(heal.max).toBeLessThanOrEqual(28);
-    expect(rain.max).toBeLessThanOrEqual(18);
+    expect(rain.max).toBeLessThanOrEqual(24); // Balance B: Healing Rain 12-18 -> 16-24
     // weaker than the class-bound heals/attacks available around the same tier
     expect(heal.max).toBeLessThan(SPELLS.find((s) => s.name === 'Grit Through Pain')!.max);
   });

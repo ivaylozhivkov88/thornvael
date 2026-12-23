@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 524010944,
+ "total": 524011015,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -17017,7 +17017,7 @@
   },
   {
    "path": "data/content/spell-text.json",
-   "size": 23946
+   "size": 24015
   },
   {
    "path": "data/content/spells-new.json",
@@ -17081,7 +17081,7 @@
   },
   {
    "path": "data/spells.json",
-   "size": 6973
+   "size": 6975
   },
   {
    "path": "data/text/achievements-60.json",

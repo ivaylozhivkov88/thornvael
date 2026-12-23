@@ -126,7 +126,7 @@ export function buildClassSkillsView(state: SkillTreeState): ClassSkillsView {
           rank: state.ranks[synId] ?? 0,
         }));
         const synergyText = synergies.length
-          ? `Synergy +6% per rank: ${synergies.map((s) => `${s.name} (rank ${s.rank})`).join(', ')}`
+          ? `Synergy +6% per rank (cap +30%): ${synergies.map((s) => `${s.name} (rank ${s.rank})`).join(', ')}`
           : '';
         const icon = skillNodeIconRect(node.id);
         const synergyOnly = node.type === 'active' && node.synergyOnly === true;
