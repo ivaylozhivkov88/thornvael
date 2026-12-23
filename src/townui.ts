@@ -164,7 +164,7 @@ export class TownUi {
   private previousFocus: HTMLElement | null = null;
   private inertSiblings: [HTMLElement, boolean][] = [];
   private readonly cardTooltip: HTMLElement = el('div', 'hero-floating-card-tooltip');
-  private readonly loreModal: HTMLElement = el('div', 'gothic-dialogue-overlay');
+  private readonly loreModal: HTMLElement = el('div', 'gothic-dialogue-overlay town-lore-modal');
   private loreTypingTimer: number | null = null;
   private lastLoreSpeakerIdx = -1;
   private shopUndoBtn: HTMLButtonElement | null = null;
@@ -200,6 +200,15 @@ export class TownUi {
     this.root.tabIndex = -1;
     this.cardTooltip.hidden = true;
     this.loreModal.hidden = true;
+    this.loreModal.setAttribute('role', 'dialog');
+    this.loreModal.setAttribute('aria-modal', 'true');
+    this.loreModal.setAttribute('aria-label', 'Lore & Spoils');
+    this.loreModal.tabIndex = -1;
+    this.loreModal.addEventListener('click', (e) => {
+      if (e.target === this.loreModal) {
+        e.stopPropagation();
+      }
+    });
     document.body.append(this.cardTooltip, this.loreModal);
     this.root.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') { event.preventDefault(); this.close(); }
@@ -1581,6 +1590,7 @@ export class TownUi {
 
     this.loreModal.hidden = false;
     renderModal();
+    this.loreModal.focus();
     return true;
   }
 
@@ -2052,5 +2062,6 @@ export class TownUi {
 
     this.loreModal.hidden = false;
     renderModal();
+    this.loreModal.focus();
   }
 }

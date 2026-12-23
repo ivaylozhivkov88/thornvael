@@ -5112,16 +5112,16 @@ button:disabled,
    dialogue modal and the bottom-center dispatch/subtitle strip (#mission-dispatch, z 34) and
    toast (z 35) must never print over the panel (sheet z 16). Hidden until the panel closes. */
 body:has(#sheet:not([hidden])) #gothic-dialogue,
-body:has(#sheet:not([hidden])) .gothic-dialogue-overlay,
+body:has(#sheet:not([hidden])) .gothic-dialogue-overlay:not(.town-lore-modal),
 body:has(#sheet:not([hidden])) #mission-dispatch,
 body:has(#sheet:not([hidden])) #toast,
 body:has(#sheet:not([hidden])) .gothic-journal-overlay,
 body:has(.gothic-journal-overlay:not([hidden])) #gothic-dialogue,
-body:has(.gothic-journal-overlay:not([hidden])) .gothic-dialogue-overlay,
+body:has(.gothic-journal-overlay:not([hidden])) .gothic-dialogue-overlay:not(.town-lore-modal),
 body:has(.gothic-journal-overlay:not([hidden])) #mission-dispatch,
 body:has(.gothic-journal-overlay:not([hidden])) #toast,
 body:has(#quest-journal:not([hidden])) #gothic-dialogue,
-body:has(#quest-journal:not([hidden])) .gothic-dialogue-overlay,
+body:has(#quest-journal:not([hidden])) .gothic-dialogue-overlay:not(.town-lore-modal),
 body:has(#quest-journal:not([hidden])) #mission-dispatch,
 body:has(#quest-journal:not([hidden])) #toast {
   visibility: hidden !important;
