@@ -2,6 +2,7 @@ import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { Kind } from './sim/combat';
 import { FP, type Sim } from './sim/sim';
 import { bossSpriteDef } from './sprites/units';
+import { KIND_RENDER_SCALE } from './render/scale-constants';
 
 export interface UnitShadowsOptions {
   quality?: number;
@@ -139,16 +140,8 @@ export class UnitShadowsLayer {
   }
 }
 
-/** Visual scale by kind, mirroring render.ts KIND_LOOK (kept local to avoid a render import cycle). */
-const KIND_SHADOW_SCALE: Readonly<Record<number, number>> = {
-  [Kind.Warrior]: 1.35,
-  [Kind.Archer]: 1.25,
-  [Kind.Hero]: 1.85,
-  [Kind.Mage]: 1.28,
-  [Kind.Gnoll]: 1.35,
-  [Kind.Golem]: 1.85,
-  [Kind.Imp]: 1.22,
-};
+/** Visual scale by kind, shared with render.ts via scale-constants. */
+const KIND_SHADOW_SCALE = KIND_RENDER_SCALE;
 
 /**
  * Contact-shadow radius (world px) for a unit: boss def scale, else kind

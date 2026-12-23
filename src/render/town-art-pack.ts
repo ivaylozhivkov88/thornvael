@@ -112,29 +112,29 @@ export interface MarketPropSpot {
   /** Offset from the town's market anchor in tiles. */
   dx: number;
   dy: number;
-  /** Display scale relative to the 512 cell (hero body scale is 0.275). */
+  /** Display scale relative to the 512 cell (hero body scale is 0.124, townsfolk 0.115). */
   scale: number;
 }
 
 /** The 16 market props arranged as a lively square around the town's market anchor. */
 export const MARKET_PROP_LAYOUT: readonly MarketPropSpot[] = [
-  { key: 'market-stall', dx: -5.2, dy: -2.6, scale: 0.36 },
-  { key: 'market-stall', dx: 4.8, dy: -2.8, scale: 0.36 },
-  { key: 'well', dx: -1.8, dy: -4.6, scale: 0.32 },
-  { key: 'forge', dx: -6.8, dy: 1.4, scale: 0.32 },
-  { key: 'anvil', dx: -5.2, dy: 1.8, scale: 0.24 },
-  { key: 'barrels', dx: -3.8, dy: 0.6, scale: 0.25 },
-  { key: 'apple-crates', dx: 3.2, dy: 0.6, scale: 0.25 },
-  { key: 'grain-sacks', dx: 4.4, dy: 1.2, scale: 0.25 },
-  { key: 'hay-cart', dx: 6.6, dy: 2.0, scale: 0.32 },
-  { key: 'notice-board', dx: 1.4, dy: -3.4, scale: 0.28 },
-  { key: 'lantern-post', dx: 2.4, dy: 3.2, scale: 0.3 },
-  { key: 'fountain', dx: -2.6, dy: 5.2, scale: 0.36 },
-  { key: 'bench', dx: 3.8, dy: 2.4, scale: 0.24 },
-  { key: 'fence', dx: -7.4, dy: -0.8, scale: 0.24 },
-  { key: 'signpost', dx: 0.8, dy: -1.6, scale: 0.27 },
-  { key: 'cauldron', dx: -3.8, dy: 2.2, scale: 0.24 },
-  { key: 'weapon-rack', dx: 6.0, dy: -0.6, scale: 0.28 },
+  { key: 'market-stall', dx: -5.2, dy: -2.6, scale: 0.24 },
+  { key: 'market-stall', dx: 4.8, dy: -2.8, scale: 0.24 },
+  { key: 'well', dx: -1.8, dy: -4.6, scale: 0.18 },
+  { key: 'forge', dx: -6.8, dy: 1.4, scale: 0.2 },
+  { key: 'anvil', dx: -5.2, dy: 1.8, scale: 0.16 },
+  { key: 'barrels', dx: -3.8, dy: 0.6, scale: 0.16 },
+  { key: 'apple-crates', dx: 3.2, dy: 0.6, scale: 0.16 },
+  { key: 'grain-sacks', dx: 4.4, dy: 1.2, scale: 0.16 },
+  { key: 'hay-cart', dx: 6.6, dy: 2.0, scale: 0.2 },
+  { key: 'notice-board', dx: 1.4, dy: -3.4, scale: 0.17 },
+  { key: 'lantern-post', dx: 2.4, dy: 3.2, scale: 0.2 },
+  { key: 'fountain', dx: -2.6, dy: 5.2, scale: 0.22 },
+  { key: 'bench', dx: 3.8, dy: 2.4, scale: 0.16 },
+  { key: 'fence', dx: -7.4, dy: -0.8, scale: 0.16 },
+  { key: 'signpost', dx: 0.8, dy: -1.6, scale: 0.16 },
+  { key: 'cauldron', dx: -3.8, dy: 2.2, scale: 0.16 },
+  { key: 'weapon-rack', dx: 6.0, dy: -0.6, scale: 0.16 },
 ];
 
 /** Cobblestone variants used across the market plaza. */

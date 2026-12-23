@@ -6,6 +6,7 @@ import { bossSpriteDef, UnitSprite, type UnitAtlas } from '../sprites/units';
 import { type AnimSprite, isAnimSprite } from '../sprites/anim-sprite';
 import { bossTelegraphArt, explicitTelegraphPlacement } from '../sprites/boss-telegraphs';
 import { TownFolkPool } from './town-folk';
+import { CITY_BUILDING_SCALE, LEGACY_TOWNNPC_SCALE, TOWNSFOLK_NPC_SCALE } from './scale-constants';
 import {
   cellPlacement,
   loadTownArtPack,
@@ -442,8 +443,8 @@ export class AtlasOverlayPass {
           if (atlases.cityBuildings) {
             const roleKey = CITY_ROLES[role % CITY_ROLES.length]!;
             this.cityPool.acquire(atlases.cityBuildings, `${cityKey}/${roleKey}`, bx, by + 18, {
-              scaleX: 1.0,
-              scaleY: 1.0,
+              scaleX: CITY_BUILDING_SCALE,
+              scaleY: CITY_BUILDING_SCALE,
               alpha: 0.96,
               anchorX: 0.5,
               anchorY: 0.9,
@@ -452,16 +453,16 @@ export class AtlasOverlayPass {
 
           if (atlases.envAnims) {
             const env = atlases.envAnims;
-            this.envPool.acquire(env, `torch-flicker/${frame6}`, bx - 28, by + 20, { scaleX: 0.52, scaleY: 0.52 });
-            this.envPool.acquire(env, `torch-flicker/${(frame6 + 3) % 6}`, bx + 28, by + 20, { scaleX: 0.52, scaleY: 0.52 });
-            this.envPool.acquire(env, `banner/${faction}/${frame4}`, bx - 36, by + 10, { scaleX: 0.48, scaleY: 0.48 });
+            this.envPool.acquire(env, `torch-flicker/${frame6}`, bx - 38, by + 20, { scaleX: 0.52, scaleY: 0.52 });
+            this.envPool.acquire(env, `torch-flicker/${(frame6 + 3) % 6}`, bx + 38, by + 20, { scaleX: 0.52, scaleY: 0.52 });
+            this.envPool.acquire(env, `banner/${faction}/${frame4}`, bx - 50, by + 10, { scaleX: 0.48, scaleY: 0.48 });
             if (role === 0) {
-              this.envPool.acquire(env, `bonfire/${frame6}`, bx + 34, by + 18, { scaleX: 0.48, scaleY: 0.48 });
-              this.envPool.acquire(env, `smoke-column/${frame6}`, bx + 6, by - 26, { scaleX: 0.5, scaleY: 0.5, alpha: 0.72 });
+              this.envPool.acquire(env, `bonfire/${frame6}`, bx + 46, by + 18, { scaleX: 0.48, scaleY: 0.48 });
+              this.envPool.acquire(env, `smoke-column/${frame6}`, bx + 10, by - 42, { scaleX: 0.55, scaleY: 0.55, alpha: 0.72 });
             } else if (role === 1) {
-              this.envPool.acquire(env, `smoke-column/${(frame6 + 2) % 6}`, bx + 18, by - 20, { scaleX: 0.55, scaleY: 0.55, alpha: 0.76 });
+              this.envPool.acquire(env, `smoke-column/${(frame6 + 2) % 6}`, bx + 26, by - 34, { scaleX: 0.58, scaleY: 0.58, alpha: 0.76 });
             } else if (role === 2) {
-              this.envPool.acquire(env, `cauldron/${frame6}`, bx + 30, by + 14, { scaleX: 0.5, scaleY: 0.5 });
+              this.envPool.acquire(env, `cauldron/${frame6}`, bx + 42, by + 14, { scaleX: 0.5, scaleY: 0.5 });
             }
           }
         }
@@ -497,8 +498,8 @@ export class AtlasOverlayPass {
             if (frame) {
               const place = cellPlacement(frame);
               this.npcPool.acquireTexture(frame.texture, groundX, drawY + 4, {
-                scaleX: 0.22 * sample.facingX * sample.breathScaleX,
-                scaleY: 0.22 * sample.breathScaleY,
+                scaleX: TOWNSFOLK_NPC_SCALE * sample.facingX * sample.breathScaleX,
+                scaleY: TOWNSFOLK_NPC_SCALE * sample.breathScaleY,
                 anchorX: place.anchorX,
                 anchorY: place.anchorY,
                 zIndex: groundY + 4,
@@ -513,8 +514,8 @@ export class AtlasOverlayPass {
             const key = `${role === 'villager' ? `villager-${'abcdef'[n % 6]}` : role}/idle/${animFrame}`;
             if (atlases.townnpcs.textures[key]) {
               this.npcPool.acquire(atlases.townnpcs, key, groundX, drawY, {
-                scaleX: 0.82 * sample.facingX * sample.breathScaleX,
-                scaleY: 0.82 * sample.breathScaleY,
+                scaleX: LEGACY_TOWNNPC_SCALE * sample.facingX * sample.breathScaleX,
+                scaleY: LEGACY_TOWNNPC_SCALE * sample.breathScaleY,
                 anchorX: 0.5,
                 anchorY: 0.88,
                 zIndex: groundY,

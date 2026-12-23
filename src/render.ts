@@ -79,6 +79,15 @@ import { TerrainChunkCache } from './render/chunk-cache';
 import { LightingPass, SHRINE_COLORS } from './render/lighting-pass';
 import { LruVramManager, estimateTextureBytes, type VramStats } from './render/vram-manager';
 import {
+  BOSS_ANIM_DISPLAY_SCALE,
+  ENEMY_ANIM_DISPLAY_SCALE,
+  FAMILY_LEGACY_SCALE_MULT,
+  KIND_RENDER_SCALE,
+  QUEST_MARKER_FONT_SIZE,
+  npcLabelBaseY,
+  questMarkerY,
+} from './render/scale-constants';
+import {
   BUFF_COLOR,
   drawGlint,
   ELEM_COLOR,
@@ -171,15 +180,14 @@ const HIT_SCHOOL_BY_ELEMENT: Readonly<Record<number, SpellSchool | undefined>> =
 };
 /** Tint and size per unit kind; monsters are told apart by colour and size until the art pipeline arrives. */
 const KIND_LOOK: Record<number, { tint?: number; scale: number }> = {
-  // Look addendum 1: the hero is the clear lead figure at default zoom; mercenaries
-  // are scaled up with him (same model, no proportion change).
-  [Kind.Warrior]: { scale: 1.65 },
-  [Kind.Archer]: { scale: 1.55 },
-  [Kind.Hero]: { tint: HERO_TINT, scale: 2.75 },
-  [Kind.Mage]: { tint: 0xc9a0ff, scale: 1.6 },
-  [Kind.Gnoll]: { tint: 0xc4a35a, scale: 1.35 },
-  [Kind.Golem]: { tint: 0xa8a8b0, scale: 1.85 },
-  [Kind.Imp]: { tint: 0xff7a3a, scale: 1.22 },
+  // Hero, mercenaries, townsfolk and humanoid foes share ~52-57 px on-screen height.
+  [Kind.Warrior]: { scale: KIND_RENDER_SCALE[Kind.Warrior]! },
+  [Kind.Archer]: { scale: KIND_RENDER_SCALE[Kind.Archer]! },
+  [Kind.Hero]: { tint: HERO_TINT, scale: KIND_RENDER_SCALE[Kind.Hero]! },
+  [Kind.Mage]: { tint: 0xc9a0ff, scale: KIND_RENDER_SCALE[Kind.Mage]! },
+  [Kind.Gnoll]: { tint: 0xc4a35a, scale: KIND_RENDER_SCALE[Kind.Gnoll]! },
+  [Kind.Golem]: { tint: 0xa8a8b0, scale: KIND_RENDER_SCALE[Kind.Golem]! },
+  [Kind.Imp]: { tint: 0xff7a3a, scale: KIND_RENDER_SCALE[Kind.Imp]! },
 };
 
 /** Distinct battlefield proportions, 3-layer color harmonies and silhouette ornaments for all 41 monster families. */
@@ -1217,7 +1225,7 @@ export class Renderer {
     // data bosses with boss sheets (story bosses keep the old UnitAtlas path).
     if (bossSlug && !this.baselineArtOnly) {
       const paket6BossAtlas = this.bossAnimAtlases.get(bossSlug);
-      if (paket6BossAtlas) return { sprite: new BossAnimSprite(paket6BossAtlas, 1), baseTint: 0xffffff };
+      if (paket6BossAtlas) return { sprite: new BossAnimSprite(paket6BossAtlas, BOSS_ANIM_DISPLAY_SCALE), baseTint: 0xffffff };
     }
     // Paket-6 enemy animation art (2-direction, 400px cells) overrides the legacy atlas for
     // families that have decoded cells; bosses and baseline art modes keep the old path.
@@ -1226,7 +1234,7 @@ export class Renderer {
       const enemyAtlas = enemyFamily ? this.enemyAnimAtlases.get(enemyFamily) : undefined;
       if (enemyAtlas) {
         const isChamp = (sim.cb.bossMods[i]?.length ?? 0) > 0;
-        return { sprite: new EnemyAnimSprite(enemyAtlas, isChamp ? 1.2 : 1), baseTint: 0xffffff };
+        return { sprite: new EnemyAnimSprite(enemyAtlas, (isChamp ? 1.2 : 1) * ENEMY_ANIM_DISPLAY_SCALE), baseTint: 0xffffff };
       }
     }
     const extArtId = !this.baselineArtOnly && resolvedFam ? EXTENDED_FAMILY_ART[resolvedFam] : undefined;
@@ -1266,7 +1274,7 @@ export class Renderer {
     if (boss) {
       s.scale.set(boss.scale);
     } else if (famVis) {
-      s.scale.set(famVis.scaleX * champMul * 1.32, famVis.scaleY * champMul * 1.32);
+      s.scale.set(famVis.scaleX * champMul * FAMILY_LEGACY_SCALE_MULT, famVis.scaleY * champMul * FAMILY_LEGACY_SCALE_MULT);
     } else {
       s.scale.set(look.scale * champMul);
     }
@@ -1386,7 +1394,7 @@ export class Renderer {
       });
       t.anchor.set(0.5, 1);
       // Above the figure's head; neighbours with long names stack instead of overlapping.
-      let ty = py - (m.npc ? 52 : 0);
+      let ty = npcLabelBaseY(py, m.npc);
       while (placed.some((p) => Math.abs(p.y - ty) < 14 && Math.abs(p.x - px) < (p.w + t.width) / 2)) ty -= 14;
       placed.push({ x: px, y: ty, w: t.width });
       t.position.set(px, ty);
@@ -1394,10 +1402,10 @@ export class Renderer {
       if (m.quest) {
         const q = new Text({
           text: m.quest,
-          style: { fontFamily: 'Georgia, serif', fontSize: 30, fontWeight: 'bold', fill: 0xffd23a, stroke: { color: 0x000000, width: 5 } },
+          style: { fontFamily: 'Georgia, serif', fontSize: QUEST_MARKER_FONT_SIZE, fontWeight: 'bold', fill: 0xffd23a, stroke: { color: 0x000000, width: 4 } },
         });
         q.anchor.set(0.5, 1);
-        q.position.set(px, ty - 14);
+        q.position.set(px, questMarkerY(ty));
         quests.addChild(q);
       }
     }

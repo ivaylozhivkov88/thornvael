@@ -7,6 +7,7 @@ import storySheet from '../public/props-story/props-story.json';
 import natureSheet from '../public/objects/nature-props.json';
 import { ObjectKind, TILE, Terrain, type GameMap, type MapObject } from './map';
 import type { Region } from './mapdoc';
+import { HOUSE_SCALE, NATURE_DEAD_TREE_SCALE, NATURE_OAK_PINE_SCALE, TREE_SCALE } from './render/scale-constants';
 
 /** Packed RGBA atlas frame (Pixi format, anchor relative to the sprite box). */
 interface PackedFrame {
@@ -121,21 +122,21 @@ export const MODERN_OBJECT_FRAMES: Record<string, ModernRef> = {
   'camp/banner': { sheet: 'wave2', key: 'banners/thornwatch', scale: 1.0 },
   'camp/fire': { sheet: 'nature', key: 'nature/campfire', scale: 1.4 },
   'camp/crates': { sheet: 'wave3', key: 'camp/supply-crates', scale: 0.3 },
-  'camp/tent': { sheet: 'wave3', key: 'camp/canvas-tent', scale: 0.34 },
+  'camp/tent': { sheet: 'wave3', key: 'camp/canvas-tent', scale: 0.55 },
   'camp/rack': { sheet: 'wave3', key: 'camp/weapon-rack', scale: 0.3 },
   'highland/log': { sheet: 'wave2', key: 'flora/driftwood', scale: 1.2 },
   'highland/gorse': { sheet: 'nature', key: 'nature/bush', scale: 1.15 },
-  'highland/oak': { sheet: 'nature', key: 'nature/oak', scale: 0.74 },
-  'highland/pine-a': { sheet: 'nature', key: 'nature/pine', scale: 0.74 },
-  'highland/pine-b': { sheet: 'nature', key: 'nature/pine', scale: 0.68 },
+  'highland/oak': { sheet: 'nature', key: 'nature/oak', scale: NATURE_OAK_PINE_SCALE },
+  'highland/pine-a': { sheet: 'nature', key: 'nature/pine', scale: NATURE_OAK_PINE_SCALE },
+  'highland/pine-b': { sheet: 'nature', key: 'nature/pine', scale: 0.86 },
   'highland/standing-stone': { sheet: 'story', key: 'story/boundary-obelisk', scale: 0.85 },
   'rocks/boulder-m': { sheet: 'wave3', key: 'rocks/mossy-crag', scale: 0.28 },
   'rocks/boulder-l': { sheet: 'wave3', key: 'rocks/granite-boulder', scale: 0.32 },
   'rocks/cluster': { sheet: 'wave3', key: 'rocks/granite-boulder', scale: 0.26 },
   'rocks/slab': { sheet: 'wave3', key: 'rocks/slate-outcrop', scale: 0.28 },
   'rocks/spire': { sheet: 'wave3', key: 'rocks/sandstone-spire', scale: 0.3 },
-  'ruins/arch': { sheet: 'wave3', key: 'ruins/stone-arch', scale: 0.36 },
-  'ruins/wall': { sheet: 'wave3', key: 'ruins/crumbled-wall', scale: 0.34 },
+  'ruins/arch': { sheet: 'wave3', key: 'ruins/stone-arch', scale: 0.5 },
+  'ruins/wall': { sheet: 'wave3', key: 'ruins/crumbled-wall', scale: 0.45 },
   'ruins/column-broken': { sheet: 'wave3', key: 'ruins/broken-pillar', scale: 0.34 },
   'ruins/column': { sheet: 'wave3', key: 'ruins/broken-pillar', scale: 0.38 },
   'ruins/statue': { sheet: 'story', key: 'story/cairn', scale: 0.78 },
@@ -151,10 +152,10 @@ export const MODERN_OBJECT_FRAMES: Record<string, ModernRef> = {
   'volcanic/vent': { sheet: 'wave3', key: 'volcanic/vent', scale: 0.32 },
   'volcanic/stump': { sheet: 'wave3', key: 'volcanic/stump', scale: 0.3 },
   'volcanic/logs': { sheet: 'wave3', key: 'volcanic/logs', scale: 0.32 },
-  'desert/palm-a': { sheet: 'wave3', key: 'desert/palm-a', scale: 0.36 },
-  'desert/palm-b': { sheet: 'wave3', key: 'desert/palm-b', scale: 0.36 },
+  'desert/palm-a': { sheet: 'wave3', key: 'desert/palm-a', scale: 0.52 },
+  'desert/palm-b': { sheet: 'wave3', key: 'desert/palm-b', scale: 0.52 },
   'desert/cactus': { sheet: 'wave3', key: 'desert/cactus', scale: 0.32 },
-  'desert/dead': { sheet: 'nature', key: 'nature/dead-tree', scale: 0.7 },
+  'desert/dead': { sheet: 'nature', key: 'nature/dead-tree', scale: NATURE_DEAD_TREE_SCALE },
   'desert/thorn': { sheet: 'nature', key: 'nature/bush', scale: 1.0 },
 };
 
@@ -468,7 +469,11 @@ export function sceneryPlacement(map: GameMap, o: MapObject): SceneryPlacement |
     const pool = biomeTrees[themeBiome] ?? (marsh ? ['nature/dead-tree', 'nature/pine'] : ['nature/oak', 'nature/pine', 'nature/oak']);
     const key = pool[terrainVariant(o.x, o.y, o.kind, pool.length)]!;
     if (natureImg) {
-      const placed = modernPlacement(map, o, { sheet: 'nature', key, scale: key === 'nature/dead-tree' ? 0.72 : 0.76 });
+      const placed = modernPlacement(map, o, {
+        sheet: 'nature',
+        key,
+        scale: key === 'nature/dead-tree' ? NATURE_DEAD_TREE_SCALE : NATURE_OAK_PINE_SCALE,
+      });
       if (placed) return placed;
     }
     name = `tree/${marsh ? 2 : terrainVariant(o.x, o.y, o.kind, 2)}`;
@@ -480,9 +485,6 @@ export function sceneryPlacement(map: GameMap, o: MapObject): SceneryPlacement |
   const s = o.kind === ObjectKind.House ? HOUSE_SCALE : TREE_SCALE;
   return { frame: name, s, x: o.x * TILE - f.anchor![0] * s, y: o.y * TILE - f.anchor![1] * s, w: f.w * s, h: f.h * s };
 }
-
-const HOUSE_SCALE = 1.6;
-const TREE_SCALE = 1.3;
 
 /** Prepare once per map, without sorting/mutating the gameplay object array. */
 export function prepareScenery(map: GameMap): SceneryPlacement[] {

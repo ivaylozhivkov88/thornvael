@@ -1,6 +1,7 @@
 /** Town people drawn with our own unit sprites (standing, facing the viewer), dressed by role. */
 import { Container } from 'pixi.js';
 import { UnitSprite, type UnitAtlas } from '../sprites/units';
+import { TOWN_FOLK_ROLE_SCALES } from './scale-constants';
 
 export type TownRole = 'smith' | 'innkeeper' | 'mage' | 'priest' | 'guard' | 'villager';
 
@@ -12,21 +13,21 @@ interface TownLook {
 }
 
 export const TOWN_LOOKS: Record<TownRole, TownLook> = {
-  smith: { art: 'hero', tints: [0x7a4a28, 0x6b6f75, 0xd9772b], scale: 1.3 },
-  innkeeper: { art: 'archer', tints: [0x8c2f2f, 0xa8885c, 0xe0b45a], scale: 1.2 },
-  mage: { art: 'mage', tints: [0x4338ca, 0x9aa4c8, 0x67e8f9], scale: 1.25 },
-  priest: { art: 'mage', tints: [0xe5dcc0, 0xd8d2bc, 0xf2c14e], scale: 1.25 },
-  guard: { art: 'warrior', tints: [0x1e40af, 0xa9afb9, 0xf59e0b], scale: 1.3 },
-  villager: { art: 'archer', tints: [0x5f6b3c, 0x8a7458, 0xb89a6a], scale: 1.12 },
+  smith: { art: 'hero', tints: [0x7a4a28, 0x6b6f75, 0xd9772b], scale: TOWN_FOLK_ROLE_SCALES.smith },
+  innkeeper: { art: 'archer', tints: [0x8c2f2f, 0xa8885c, 0xe0b45a], scale: TOWN_FOLK_ROLE_SCALES.innkeeper },
+  mage: { art: 'mage', tints: [0x4338ca, 0x9aa4c8, 0x67e8f9], scale: TOWN_FOLK_ROLE_SCALES.mage },
+  priest: { art: 'mage', tints: [0xe5dcc0, 0xd8d2bc, 0xf2c14e], scale: TOWN_FOLK_ROLE_SCALES.priest },
+  guard: { art: 'warrior', tints: [0x1e40af, 0xa9afb9, 0xf59e0b], scale: TOWN_FOLK_ROLE_SCALES.guard },
+  villager: { art: 'archer', tints: [0x5f6b3c, 0x8a7458, 0xb89a6a], scale: TOWN_FOLK_ROLE_SCALES.villager },
 };
 
 /** Cloth, metal and accent colours so that neighbouring villagers do not look like copies. */
 const VILLAGER_VARIANTS: ReadonlyArray<{ tints: readonly [number, number, number]; scale: number }> = [
-  { tints: [0x5f6b3c, 0x8a7458, 0xb89a6a], scale: 1.12 },
-  { tints: [0x8a4b32, 0x6e6258, 0xd7c08a], scale: 1.18 },
-  { tints: [0x3f5a78, 0x9a8f80, 0xc9a27a], scale: 1.05 },
-  { tints: [0x6d4a6e, 0x7d6a52, 0xa9b87a], scale: 1.15 },
-  { tints: [0xa88a5a, 0x55483c, 0x7a9a9a], scale: 1.0 },
+  { tints: [0x5f6b3c, 0x8a7458, 0xb89a6a], scale: 1.08 },
+  { tints: [0x8a4b32, 0x6e6258, 0xd7c08a], scale: 1.12 },
+  { tints: [0x3f5a78, 0x9a8f80, 0xc9a27a], scale: 1.02 },
+  { tints: [0x6d4a6e, 0x7d6a52, 0xa9b87a], scale: 1.1 },
+  { tints: [0xa88a5a, 0x55483c, 0x7a9a9a], scale: 0.98 },
 ];
 
 /** Sim direction shown as sheet direction 00 (towards the viewer). */
