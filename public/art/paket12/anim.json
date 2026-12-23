@@ -1,0 +1,7529 @@
+{
+ "version": 1,
+ "paket": 12,
+ "generatedBy": "tools/make-paket12-anim-manifest.mjs",
+ "directions": 16,
+ "grid": [
+  4,
+  4
+ ],
+ "sourceManifest": "art/paket12/manifest.json",
+ "notes": "Runtime manifest for 16-dir actor sheets (units 001-119) with curated paket13/14/15 replacement clips. Pivot/baseline come from the source manifest (or cell*0.97 for replacement sheets); sheets are keyed at load time (alpha or magenta chroma-key).",
+ "unitCount": 119,
+ "clipsPerUnit": {
+  "walk+attack+hit+death+special": 42,
+  "walkOnly": 2
+ },
+ "units": {
+  "paket12-001": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-001-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-001-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-001-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-001-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-001-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-002": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-002-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-002-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-002-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-002-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-002-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-003": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-003-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-003-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-003-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-003-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-003-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-004": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-004-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-004-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-004-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-004-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-004-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-005": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-005-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-005-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-005-hit.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-005-death.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-005-special.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-006": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-006-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-006-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-006-hit.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-006-death.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-006-special.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-007": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-015-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-007-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket13/paket13-015-hit.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket13/paket13-015-death.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-007-special.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "hit",
+    "death"
+   ]
+  },
+  "paket12-008": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-008-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-008-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-008-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-008-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-008-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-009": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-009-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-009-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-009-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-009-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-009-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-010": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-007-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket13/paket13-007-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-010-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket13/paket13-008-death.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-010-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "attack",
+    "death"
+   ]
+  },
+  "paket12-011": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-011-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-011-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-011-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-011-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-011-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-012": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-012-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-012-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-012-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-012-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-012-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-013": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-013-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-013-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-013-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-013-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-013-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-014": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-014-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-014-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-014-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-014-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-014-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-015": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-015-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-015-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-015-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-015-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-015-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-016": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-016-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-016-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-016-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-016-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-016-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-017": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-017-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-017-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-017-hit.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-017-death.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-017-special.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-018": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-018-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-018-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-018-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-018-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket12/paket12-018-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-019": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-019-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-020": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-020-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-021": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-021-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-021-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-021-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-021-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-021-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-022": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-022-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-022-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-022-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-022-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-022-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-023": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-023-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-023-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-023-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-023-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-023-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-024": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-024-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-024-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-024-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-024-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-024-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-025": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-025-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-025-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-025-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket13/paket13-014-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-025-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "death",
+    "special"
+   ]
+  },
+  "paket12-026": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-026-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-026-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-026-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-026-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-026-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-027": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-027-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-027-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-027-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-027-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-027-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-028": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-028-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-028-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-028-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-028-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-028-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-029": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-029-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-029-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-029-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-029-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-029-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-030": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-030-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-030-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-030-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-030-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-030-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-031": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-016-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-031-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-031-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-031-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-031-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "special"
+   ]
+  },
+  "paket12-032": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-032-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-032-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-032-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-032-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-032-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-033": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-033-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-033-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-033-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-033-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-033-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-034": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-017-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-034-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket13/paket13-017-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-034-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-034-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "attack",
+    "hit",
+    "special"
+   ]
+  },
+  "paket12-035": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-035-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-035-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-035-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-035-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-035-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-036": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-036-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-036-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-036-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-036-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-036-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-037": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-037-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-037-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-037-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-037-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-037-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-038": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-038-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-038-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-038-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-038-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-038-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-039": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-039-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-039-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-039-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-039-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-039-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-040": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-040-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-040-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-040-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-040-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-040-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-041": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-041-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-041-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-041-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-041-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-041-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-042": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-042-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-042-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-042-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-042-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-042-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-043": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-043-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-043-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-043-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-043-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-043-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-044": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-044-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-044-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "hit": {
+     "file": "art/paket12/paket12-044-hit.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "death": {
+     "file": "art/paket12/paket12-044-death.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "special": {
+     "file": "art/paket15/paket15-003-merc-044-special.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "special"
+   ]
+  },
+  "paket12-045": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-045-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-045-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-046": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-046-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-046-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-047": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-047-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-047-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-048": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-048-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-048-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-049": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-049-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-049-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-050": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-050-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-050-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-051": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-051-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-051-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-052": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-052-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-052-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-053": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-053-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-053-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-054": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-054-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-054-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-055": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-055-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-055-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-056": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-056-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-056-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-057": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-057-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-057-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-058": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-058-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-058-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-059": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-059-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-059-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-060": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-060-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-060-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-061": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-061-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-061-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-062": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-062-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-062-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-063": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-063-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-063-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-064": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-064-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-064-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-065": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-065-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-065-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-066": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-066-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-066-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-067": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-067-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-067-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-068": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-068-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-068-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-069": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-069-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-069-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-070": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-070-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-070-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-071": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-071-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-071-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-072": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-072-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-072-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-073": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-073-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-073-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-074": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-041-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-041-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket13/paket13-041-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-075": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-036-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-036-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle"
+   ]
+  },
+  "paket12-076": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-076-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-076-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-077": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-037-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-037-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle"
+   ]
+  },
+  "paket12-078": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-018-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-018-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle"
+   ]
+  },
+  "paket12-079": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-038-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-038-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket13/paket13-038-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-080": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-039-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-039-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle"
+   ]
+  },
+  "paket12-081": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-040-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-040-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle"
+   ]
+  },
+  "paket12-082": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-082-walk.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-082-idle.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-082-attack.webp",
+     "sheet": [
+      2048,
+      2048
+     ],
+     "cell": [
+      512,
+      512
+     ],
+     "pivot": [
+      256,
+      497
+     ],
+     "baseline": 497,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-083": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-083-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-083-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-083-attack.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-084": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-084-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-084-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-084-attack.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-085": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-085-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-085-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-086": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-086-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-086-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-087": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-087-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-087-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-088": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-088-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-088-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-088-attack.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-089": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-089-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-089-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-090": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-090-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-090-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-090-attack.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-091": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-091-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-091-idle.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-091-attack.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-092": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-022-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-022-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket15/paket15-004-022-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-093": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-023-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-023-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket15/paket15-004-023-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-094": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-094-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-094-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-095": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-095-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-095-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-096": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-024-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket14/paket14-014-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket14/paket14-014-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-097": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-097-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-097-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-098": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-098-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-098-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-099": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-025-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-025-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket15/paket15-004-025-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-100": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-100-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-100-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-101": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-101-walk.webp",
+     "sheet": [
+      1024,
+      1024
+     ],
+     "cell": [
+      256,
+      256
+     ],
+     "pivot": [
+      128,
+      248
+     ],
+     "baseline": 248,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-101-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-102": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-102-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-102-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-103": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-103-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-103-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-104": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-104-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-104-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-105": {
+   "clips": {
+    "walk": {
+     "file": "art/paket13/paket13-026-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket13/paket13-026-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket15/paket15-004-026-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-106": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-106-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-106-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-107": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-107-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-107-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-108": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-108-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-108-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-108-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-109": {
+   "clips": {
+    "walk": {
+     "file": "art/paket15/paket15-004-027-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket15/paket15-004-027-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket13/paket13-027-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": [
+    "walk",
+    "idle",
+    "attack"
+   ]
+  },
+  "paket12-110": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-110-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-110-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-111": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-111-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-111-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-112": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-112-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-112-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-113": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-113-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-113-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-114": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-114-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-114-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "attack": {
+     "file": "art/paket12/paket12-114-attack.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-115": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-115-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-115-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-116": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-116-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-116-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-117": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-117-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-117-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-118": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-118-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-118-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  },
+  "paket12-119": {
+   "clips": {
+    "walk": {
+     "file": "art/paket12/paket12-119-walk.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    },
+    "idle": {
+     "file": "art/paket12/paket12-119-idle.webp",
+     "sheet": [
+      1600,
+      1600
+     ],
+     "cell": [
+      400,
+      400
+     ],
+     "pivot": [
+      200,
+      388
+     ],
+     "baseline": 388,
+     "cols": 4,
+     "rows": 4
+    }
+   },
+   "override": []
+  }
+ },
+ "missing": [
+  "paket12-034:attack"
+ ]
+}
