@@ -4944,6 +4944,14 @@ function getPauseRenderSig(): string {
   const hoverKey = hover ? `${hover.id},${hover.ok ? 1 : 0}` : "";
   return `${sim.tick}|${sim.cb.mana[0]}|${sim.cb.hp[0]}|${sim.cb.cd[0]}|${renderer.camX | 0},${renderer.camY | 0},${renderer.zoom},${renderer.viewW}x${renderer.viewH},${renderer.quality}|${armed ?? ""},${curSpell},${aimKey}|${hoverKey},${hoveredUnit ?? -1}|${selected.size},${firstSel}|${pending.length}|${ping ? 1 : 0}|${boxDrag ? 1 : 0}`;
 }
+function isSimPaused(): boolean {
+  return simulationPaused({
+    hidden,
+    userPause,
+    savesOpen: saveUi.open || isAnyModalOpen(),
+  });
+}
+
 function isAnyModalOpen(): boolean {
   const pmOpen = pauseMenu
     ? typeof (pauseMenu as unknown as { isOpen?: (() => boolean) | boolean })
@@ -6008,7 +6016,7 @@ function advanceStep(): void {
 
     if (alive(sim.hero.id) && !outcome) {
       const autoPotPct = preferences.autoPotionThresholdPct ?? 0;
-      if (autoPotPct > 0 && !simulationPaused({ hidden, userPause, savesOpen: saveUi.open })) {
+      if (autoPotPct > 0 && !isSimPaused()) {
         const hpMax = Math.max(1, sim.cb.hpMax[sim.hero.id]);
         const hpPct = (sim.cb.hp[sim.hero.id] / hpMax) * 100;
         if (hpPct > 0 && hpPct <= autoPotPct) {
@@ -6997,7 +7005,7 @@ function frame(): void {
       } catch {}
     }
   }
-  if (!simulationPaused({ hidden, userPause, savesOpen: saveUi.open || deathModalOpen })) {
+  if (!isSimPaused()) {
     if (!renderer.feel.isFrozen(now)) {
       acc += dt * SPEEDS[speedIdx];
     }
@@ -7147,7 +7155,7 @@ function frame(): void {
   if (age >= 1) ping = null;
   const t0 = performance.now();
   playFx();
-  if (!simulationPaused({ hidden, userPause, savesOpen: saveUi.open })) playSteps(now);
+  if (!isSimPaused()) playSteps(now);
   updateMusic(now);
   const pauseSig = userPause ? getPauseRenderSig() : "";
   const pauseUnchanged =
@@ -7162,7 +7170,7 @@ function frame(): void {
     pauseUnchanged ||
     (userPause && isAnyModalOpen() && !modalFrameDirty);
   if (!freezeWorldDraw) {
-    renderer.draw(sim, prevX, prevY, simulationPaused({ hidden, userPause, savesOpen: saveUi.open }) ? 1 : acc / STEP_MS, {
+    renderer.draw(sim, prevX, prevY, isSimPaused() ? 1 : acc / STEP_MS, {
       selected,
       box: boxDrag,
       ping: ping ? { x: ping.x, y: ping.y, age } : null,
@@ -7195,7 +7203,7 @@ function frame(): void {
   // average/tail stays under ~80% of the display refresh it spends resolution
   // scale first, then effect detail; a sustained smooth stretch climbs back
   // (see adaptive-quality.ts). Hidden tabs and manual pause freeze the timers.
-  const frameActive = !simulationPaused({ hidden, userPause, savesOpen: saveUi.open });
+  const frameActive = !isSimPaused();
   const frameStats = frameActive ? frameMonitor.push(dt) : frameMonitor.stats();
   if (!frameActive) frameMonitor.reset();
   if (frameActive && !refreshLocked) {
