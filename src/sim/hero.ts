@@ -902,7 +902,9 @@ function useItem(sim: Sim, item: number): void {
     h.pinnacle = true;
     cb.emit(9, sim.x[i], sim.y[i], 98, 0);
   } else if (d.kind === Ik.Portal) {
-    cb.emit(9, sim.x[i], sim.y[i], 99, 0);
+    // Town Portal scrolls are consumed by the campaign castTownPortal path, never by the generic sim use.
+    refuse(sim, Why.None);
+    return;
   } else if (d.kind === Ik.Identify) {
     let unIdItem = -1;
     for (const stack of h.inv) {

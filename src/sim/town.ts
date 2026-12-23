@@ -26,8 +26,12 @@ import type { Sim } from './sim';
 export const Role = { Tavern: 0, Shop: 1, School: 2 } as const;
 export const ROLE_COUNT = 3;
 export const SHELF = 28; // shop shelf slots (a scrolling list)
-/** Healing and mana draughts are unlimited: they stay on the shelf and can be bought in any quantity. */
-export const isUnlimited = (id: number): boolean => id >= 0 && (ITEMS[id]?.name === 'Healing Draught' || ITEMS[id]?.name === 'Mana Draught');
+const UNLIMITED_NAMES = new Set(['Healing Draught', 'Mana Draught', 'Scroll of Town Portal']);
+/** Healing/mana draughts and Town Portal scrolls are unlimited: they stay on the shelf and can be bought in any quantity. */
+export const isUnlimited = (id: number): boolean => {
+  if (id < 0) return false;
+  return UNLIMITED_NAMES.has(getItemDef(id)?.name ?? '');
+};
 export const OFFERS = 3;
 export const MAX_QUESTS = 3;
 /** Rerolls the player may ask for inside one shop visit, on top of the automatic roll on entry. */
@@ -1098,8 +1102,8 @@ export function rollStock(sim: Sim, town: number, rng: Rng = sim.lootRng ?? sim.
   if (forge) hi = Math.max(hi, Math.min(5, hi + forge));
   const shelf = Array<number>(SHELF).fill(-1);
   let k = 0;
-  for (const name of ['Healing Draught', 'Mana Draught']) {
-    const id = ITEMS.findIndex((d) => d.name === name);
+  for (const name of ['Healing Draught', 'Mana Draught', 'Scroll of Town Portal']) {
+    const id = itemId(name);
     if (id >= 0) shelf[k++] = id;
   }
 

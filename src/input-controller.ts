@@ -112,6 +112,7 @@ export interface InputControllerContext {
   toggleObjectivesOrQuests: () => void;
   toggleQuestLog: () => void;
   toggleMinimap: () => void;
+  townPortalAction: () => void;
   triggerHeroSkill: (idx: number) => void;
   toggleLoose: () => void;
   orderPickupLoot: (lootId: number) => void;
@@ -366,7 +367,7 @@ export function createInputController(ctx: InputControllerContext): InputControl
           e.code === 'ArrowUp' || e.code === 'ArrowLeft' || e.code === 'ArrowDown' || e.code === 'ArrowRight' ||
           lowerKey === 'w' || lowerKey === 'a' || lowerKey === 's' || lowerKey === 'd' ||
           lowerKey === 'arrowup' || lowerKey === 'arrowleft' || lowerKey === 'arrowdown' || lowerKey === 'arrowright');
-      if (!sheetMoveKey && lowerKey !== 'i' && lowerKey !== 's' && lowerKey !== 'b' && lowerKey !== 'c') return;
+      if (!sheetMoveKey && lowerKey !== 'i' && lowerKey !== 's' && lowerKey !== 'b' && lowerKey !== 'c' && !keybindManager.matches('townPortal', e.code, e.key)) return;
     }
     if (ctx.isHeroCreating()) return;
     if (e.key === 'Tab') {
@@ -417,6 +418,11 @@ export function createInputController(ctx: InputControllerContext): InputControl
     if (matchesPotion('potion2')) { e.preventDefault(); ctx.drinkBelt(2); return; }
     if (matchesPotion('potion3')) { e.preventDefault(); ctx.drinkBelt(3); return; }
     if (matchesPotion('potion4')) { e.preventDefault(); ctx.drinkBelt(4); return; }
+    if (noMod && keybindManager.matches('townPortal', e.code, e.key)) {
+      e.preventDefault();
+      ctx.townPortalAction();
+      return;
+    }
     const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
     if (digit) {
       const d = Number(digit[1]);

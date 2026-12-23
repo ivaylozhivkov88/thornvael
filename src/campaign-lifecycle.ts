@@ -13,6 +13,7 @@ import { endingForCompletedNode } from './story';
 import { S } from './strings';
 import { takeItem } from './sim/hero';
 import { itemId } from './sim/items';
+import { keybindManager } from './keybinds';
 
 export interface CampaignLifecycleContext {
   getSim: () => Sim;
@@ -172,14 +173,28 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
       return;
     }
     const crec = ctx.getCrec();
-    const tpScrollId = itemId('Scroll of Town Portal');
-    const hasScroll = tpScrollId >= 0 && sim.hero.inv.some((s) => s.item === tpScrollId && s.n > 0);
-    if (!hasScroll && ctx.getIsTownNode()) {
-      if (crec?.progress.townPortal) {
-        void returnThroughTownPortal();
-        return;
+    // The main page's isTownNode flag only reflects the initial URL node; in a stitched act world the
+    // hero warps between town and field in place, so read the current node from the campaign record.
+    let inTown = ctx.getIsTownNode();
+    const campaignNow = ctx.getCampaign();
+    const currentNodeId = crec?.progress.node ?? ctx.getCampaignId();
+    if (campaignNow && currentNodeId) {
+      try {
+        inTown = nodeOf(campaignNow, currentNodeId).kind === 'town';
+      } catch {
+        /* keep the page flag */
       }
     }
+    if (inTown) {
+      if (crec?.progress.townPortal) {
+        await returnThroughTownPortal();
+        return;
+      }
+      ctx.toast('No active Town Portal to return through.');
+      return;
+    }
+    const tpScrollId = itemId('Scroll of Town Portal');
+    const hasScroll = tpScrollId >= 0 && sim.hero.inv.some((s) => s.item === tpScrollId && s.n > 0);
     if (!hasScroll) {
       ctx.toast('A Scroll of Town Portal is required!');
       return;
@@ -189,18 +204,20 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
     ctx.playSfx('cast_water', 5);
 
     const campaign = ctx.getCampaign();
-    const campaignId = ctx.getCampaignId();
-    if (campaign && crec && campaignId) {
+    // In a stitched act world the page campaignId is fixed at load time; the record's current node
+    // is where the hero actually stands (waypoint travel updates it in place).
+    const zoneNodeId = crec?.progress.node ?? ctx.getCampaignId();
+    if (campaign && crec && zoneNodeId) {
       const hx = Math.floor(sim.x[sim.hero.id] / FP);
       const hy = Math.floor(sim.y[sim.hero.id] / FP);
       const loadedMission = ctx.getLoadedMission();
       crec.progress.townPortal = {
-        zoneNodeId: campaignId,
+        zoneNodeId,
         map: loadedMission?.doc.name || ctx.getMissionName() || 'zone',
         x: hx,
         y: hy,
       };
-      const currentAct = actOf(nodeOf(campaign, campaignId));
+      const currentAct = actOf(nodeOf(campaign, zoneNodeId));
       const townNode = townNodeForAct(campaign, currentAct);
       const carry = extractCarryover(sim, crec.progress, townSeed(1, crec.progress.townVisits + 1), ctx.getSlots());
       crec.progress.node = townNode.id;
@@ -211,6 +228,7 @@ export function createCampaignLifecycle(ctx: CampaignLifecycleContext): Campaign
         const tile = spawnTileForNode(ctx.getLoadedMission()!.doc, actOf(townNode), townNode);
         syncNodeUrl(townNode);
         warpHeroTo(tile.x, tile.y);
+        ctx.toast(`🌀 Blue Town Portal opened! Press [${keybindManager.getBinding('townPortal').key}] to return to the wilderness.`);
         return;
       }
       ctx.suppressAutosave?.();

@@ -102,6 +102,7 @@ import { clearedNodeIds, clearedZoneIds, spawnTileForNode, zoneClearBounty, zone
 import { type ZoneObjective, type ZoneObjectiveState } from "./zone-objectives";
 import { createCampaignLifecycle } from "./campaign-lifecycle";
 import { createInputController } from "./input-controller";
+import { keybindManager } from "./keybinds";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
 import { autoSlotFor, getSave, isAutoSlot, restoreSaveCampaign } from "./savedb";
 import { SaveUi, simulationPaused } from "./saveui";
@@ -1242,7 +1243,17 @@ function useItemSlot(id: number): void {
     toast(S.hero.noItem);
     return;
   }
+  if (getItemDef(id)?.kind === Ik.Portal) {
+    townPortalAction();
+    return;
+  }
   queue({ type: "hero", op: "use", item: id });
+}
+
+/** H / HUD button / inventory scroll click: cast the scroll in the field or step back through an open Town Portal in town. */
+function townPortalAction(): void {
+  if (outcome) return;
+  void castTownPortal();
 }
 
 function getBeltPotions() {
@@ -1732,6 +1743,31 @@ function updateGothicHud(): void {
   const pinBtn = document.getElementById("btn-pinnacle");
   if (pinBtn) pinBtn.hidden = sim.hero?.pinnacle !== true;
 
+  const tpBtn = document.getElementById("btn-town-portal");
+  if (tpBtn) {
+    const tpKey = keybindManager.getBinding("townPortal").key;
+    const tpScrollId = itemId("Scroll of Town Portal");
+    let inTownNow = isTownNode;
+    try {
+      if (campaign && crec) inTownNow = nodeOf(campaign, crec.progress.node).kind === "town";
+    } catch {
+      /* keep the page flag */
+    }
+    const canReturn = inTownNow && Boolean(crec?.progress.townPortal);
+    const scrolls = tpScrollId >= 0 ? itemCount(tpScrollId) : 0;
+    const show = Boolean(sim.hero) && !outcome && (canReturn || (!inTownNow && scrolls > 0));
+    tpBtn.hidden = !show;
+    if (show) {
+      const keyEl = document.getElementById("btn-town-portal-key");
+      const labelEl = document.getElementById("btn-town-portal-label");
+      if (keyEl) keyEl.textContent = tpKey;
+      if (labelEl) labelEl.textContent = canReturn ? "Return" : scrolls > 1 ? `Portal (${scrolls})` : "Portal";
+      tpBtn.title = canReturn
+        ? `Return through Town Portal [${tpKey}]`
+        : `Cast Scroll of Town Portal [${tpKey}] — ${scrolls} in pack`;
+    }
+  }
+
   const statsEl = document.getElementById("stats");
   if (statsEl) {
     statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}`;
@@ -1812,6 +1848,8 @@ function initGothicHud(): void {
   if (btnMenu) btnMenu.onclick = togglePauseMenu;
   const btnRun = document.getElementById("btn-run");
   if (btnRun) btnRun.onclick = toggleRun;
+  const btnTownPortal = document.getElementById("btn-town-portal");
+  if (btnTownPortal) btnTownPortal.onclick = () => townPortalAction();
   const btnPin = document.getElementById("btn-pinnacle");
   if (btnPin)
     btnPin.onclick = () => {
@@ -2313,6 +2351,7 @@ const inputController = createInputController({
   },
   toggleQuestLog,
   toggleMinimap,
+  townPortalAction: () => townPortalAction(),
   triggerHeroSkill,
   toggleLoose,
   orderPickupLoot,
@@ -7898,7 +7937,7 @@ function startHero(): void {
     }
     if (isTownNode && (params.has("tpReturn") || crec.progress.townPortal)) {
       toast(
-        "🌀 Blue Town Portal opened! Press [T] to return to the wilderness.",
+        `🌀 Blue Town Portal opened! Press [${keybindManager.getBinding("townPortal").key}] to return to the wilderness.`,
       );
     }
     renderer.resetAnimation(sim);

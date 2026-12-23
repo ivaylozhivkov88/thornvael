@@ -73,7 +73,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
     expect(a.town.stockVisits![0]).toBe(1);
     a.now(cmd('enter', Role.Shop));
     const second = a.town.stock[0].slice();
-    const changed = first.filter((id, k) => k >= 2 && id !== second[k]).length;
+    const changed = first.filter((id, k) => k >= 3 && id !== second[k]).length;
     expect(changed).toBeGreaterThanOrEqual(3);
 
     // A second sim replayed through the same visits lands on the same second shelf.
@@ -109,8 +109,8 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
     for (let r = 0; r < ROLLS; r++) {
       rollStock(sim, 0);
       const shelf = sim.town.stock[0];
-      // Skip slots 0 & 1 which are fixed Healing / Mana draughts
-      for (let k = 2; k < SHELF; k++) {
+      // Skip slots 0, 1, 2 which are fixed Healing / Mana draughts and the Scroll of Town Portal
+      for (let k = 3; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
         const tier = getItemDef(id)!.tier;
@@ -144,7 +144,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
     for (let r = 0; r < ROLLS; r++) {
       rollStock(sim, 0);
       const shelf = sim.town.stock[0];
-      for (let k = 2; k < SHELF; k++) {
+      for (let k = 3; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
         const tier = getItemDef(id)!.tier;
@@ -181,7 +181,7 @@ describe('Dynamic Shop Restock & Difficulty-Based Economy', () => {
     for (let r = 0; r < ROLLS; r++) {
       rollStock(sim, 0);
       const shelf = sim.town.stock[0];
-      for (let k = 2; k < SHELF; k++) {
+      for (let k = 3; k < SHELF; k++) {
         const id = shelf[k];
         if (id < 0) continue;
         const d = getItemDef(id)!;
@@ -414,7 +414,7 @@ describe('campaign forge', () => {
     let top = 0;
     for (let r = 0; r < 200; r++) {
       rollStock(sim, 0);
-      for (let k = 2; k < SHELF; k++) {
+      for (let k = 3; k < SHELF; k++) {
         const id = sim.town.stock[0][k];
         if (id >= 0) top = Math.max(top, getItemDef(id)!.tier);
       }
