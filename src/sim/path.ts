@@ -98,29 +98,62 @@ export function isChokepoint(map: GameMap, tx: number, ty: number): boolean {
 
 function rayClear(map: GameMap, x0: number, y0: number, x1: number, y1: number): boolean {
   const { w, h, blocked } = map;
-  const tx0 = x0 >> 8;
-  const ty0 = y0 >> 8;
-  const tx1 = x1 >> 8;
-  const ty1 = y1 >> 8;
-  if (tx0 === tx1 && ty0 === ty1) {
-    return tx0 >= 0 && ty0 >= 0 && tx0 < w && ty0 < h && blocked[ty0 * w + tx0] === 0;
-  }
+  let tx = Math.floor(x0 / FP);
+  let ty = Math.floor(y0 / FP);
+  const tx1 = Math.floor(x1 / FP);
+  const ty1 = Math.floor(y1 / FP);
+  if (tx < 0 || ty < 0 || tx >= w || ty >= h || blocked[ty * w + tx]) return false;
+  if (tx1 < 0 || ty1 < 0 || tx1 >= w || ty1 >= h || blocked[ty1 * w + tx1]) return false;
+  if (tx === tx1 && ty === ty1) return true;
+
   const dx = x1 - x0;
   const dy = y1 - y0;
-  const len = Math.sqrt(dx * dx + dy * dy);
-  const steps = Math.max(1, Math.ceil(len / 64)); // a sample every quarter tile
-  // Remember only the last clear tile on this ray.
-  let previousX = -999999;
-  let previousY = -999999;
-  for (let s = 0; s <= steps; s++) {
-    const x = x0 + Math.trunc((dx * s) / steps);
-    const y = y0 + Math.trunc((dy * s) / steps);
-    const tx = x >> 8;
-    const ty = y >> 8;
-    if (tx === previousX && ty === previousY) continue;
-    if (tx < 0 || ty < 0 || tx >= w || ty >= h || blocked[ty * w + tx]) return false;
-    previousX = tx;
-    previousY = ty;
+  const sx = dx > 0 ? 1 : dx < 0 ? -1 : 0;
+  const sy = dy > 0 ? 1 : dy < 0 ? -1 : 0;
+  if (sx === 0) {
+    while (ty !== ty1) {
+      ty += sy;
+      if (blocked[ty * w + tx]) return false;
+    }
+    return true;
+  }
+  if (sy === 0) {
+    while (tx !== tx1) {
+      tx += sx;
+      if (blocked[ty * w + tx]) return false;
+    }
+    return true;
+  }
+
+  // Exact grid DDA (supercover on exact tile corners) so smoothing never skips corner tiles.
+  const absDx = Math.abs(dx);
+  const absDy = Math.abs(dy);
+  const nextX = (tx + (sx > 0 ? 1 : 0)) * FP;
+  const nextY = (ty + (sy > 0 ? 1 : 0)) * FP;
+  let tMaxX = Math.abs(nextX - x0) * absDy;
+  let tMaxY = Math.abs(nextY - y0) * absDx;
+  const tDeltaX = FP * absDy;
+  const tDeltaY = FP * absDx;
+
+  while (tx !== tx1 || ty !== ty1) {
+    const stepX = tx !== tx1 && (ty === ty1 || tMaxX <= tMaxY);
+    const stepY = ty !== ty1 && (tx === tx1 || tMaxY <= tMaxX);
+    if (stepX && stepY) {
+      if (blocked[ty * w + (tx + sx)] || blocked[(ty + sy) * w + tx]) return false;
+      tMaxX += tDeltaX;
+      tMaxY += tDeltaY;
+      tx += sx;
+      ty += sy;
+      if (blocked[ty * w + tx]) return false;
+    } else if (stepX) {
+      tMaxX += tDeltaX;
+      tx += sx;
+      if (blocked[ty * w + tx]) return false;
+    } else {
+      tMaxY += tDeltaY;
+      ty += sy;
+      if (blocked[ty * w + tx]) return false;
+    }
   }
   return true;
 }

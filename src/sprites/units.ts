@@ -654,6 +654,7 @@ export class UnitSprite extends Container {
   // breathing phase desynced per instance so a crowd does not pulse in unison.
   private baseScaleX = 0;
   private baseScaleY = 0;
+  private reducedMotion = false;
   private static nextMotionPhase = 0;
   private readonly motionPhase = (UnitSprite.nextMotionPhase++ % 8) * 0.7;
   // SPR3: additive hit-flash silhouette (mirrors layer 0, decays per tick).
@@ -762,6 +763,11 @@ export class UnitSprite extends Container {
       const view = this.hero16Views.get(hero16ViewKey(entry));
       if (view && this.hero16Root.children.includes(view.sprite)) this.hero16Root.addChild(view.sprite);
     }
+  }
+
+  /** Disable procedural squash/stretch and breathing when reduced motion is active. */
+  setReducedMotion(on: boolean): void {
+    this.reducedMotion = on;
   }
 
   /** Tell the sprite which 4-dir body animation (if any) the hero is playing this frame. */
@@ -1024,13 +1030,13 @@ export class UnitSprite extends Container {
     }
 
     // SPR2: secondary motion over the existing frames (breathing / bob /
-    // squash-and-stretch / recoil). Stone units stay rigid.
+    // squash-and-stretch / recoil). Stone units and reduced-motion stay rigid.
     if (this.baseScaleX <= 0 && this.scale.x > 0) {
       this.baseScaleX = this.scale.x;
       this.baseScaleY = this.scale.y;
     }
     if (this.baseScaleX > 0) {
-      if (stone) {
+      if (stone || this.reducedMotion) {
         this.scale.set(this.baseScaleX, this.baseScaleY);
       } else {
         const motion = secondaryMotion(pose, tick, moving, this.motionPhase);

@@ -272,10 +272,15 @@ export class CombatFeelSystem {
     this.quality = quality;
   }
 
-  /** Flatten the rise/pop curves for reduced-motion users and drop any active freeze. */
+  /** Flatten the rise/pop curves for reduced-motion users and drop any active freeze or shake. */
   setReducedMotion(reducedMotion: boolean): void {
     this.reducedMotion = reducedMotion;
-    if (reducedMotion) this.freezeUntil = 0;
+    if (reducedMotion) {
+      this.freezeUntil = 0;
+      this.trauma = 0;
+      this.shakeX = 0;
+      this.shakeY = 0;
+    }
   }
 
   /** Hit-stop length (ms) for a hit kind under the current quality/reduced-motion state. */
@@ -310,8 +315,9 @@ export class CombatFeelSystem {
     }));
   }
 
-  /** Trigger screen shake. Trauma 0.0 to 1.0 (clamped). */
+  /** Trigger screen shake. Trauma 0.0 to 1.0 (clamped); suppressed under reducedMotion. */
   addTrauma(amount: number): void {
+    if (this.reducedMotion) return;
     this.trauma = Math.min(1.0, this.trauma + amount);
   }
 
@@ -779,8 +785,12 @@ export class CombatFeelSystem {
 
   /** Update particles, screen shake, slashes, bubbles, and damage numbers */
   update(dt: number, now: number, camX: number, camY: number, zoom: number): void {
-    // Screen shake decay (trauma squared gives natural feel)
-    if (this.trauma > 0.001) {
+    // Screen shake decay (trauma squared gives natural feel; zeroed under reducedMotion)
+    if (this.reducedMotion) {
+      this.shakeX = 0;
+      this.shakeY = 0;
+      this.trauma = 0;
+    } else if (this.trauma > 0.001) {
       this.shakeTime += dt * 35;
       const intensity = this.trauma * this.trauma;
       const maxOffset = 14 * intensity;

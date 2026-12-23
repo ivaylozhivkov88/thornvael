@@ -264,6 +264,161 @@ export function prepareSteeringDirections(sim: Sim, ctx: SteeringContext): void 
   }
 }
 
+/** Verify destination tile is walkable and diagonal motion does not clip across a blocked corner. */
+function isStepClear(map: GameMap, x0: number, y0: number, nx: number, ny: number): boolean {
+  const tx0 = Math.floor(x0 / FP);
+  const ty0 = Math.floor(y0 / FP);
+  const ntx = Math.floor(nx / FP);
+  const nty = Math.floor(ny / FP);
+  if (isBlockedAt(map, ntx, nty)) return false;
+  if (ntx !== tx0 && nty !== ty0) {
+    if (isBlockedAt(map, ntx, ty0) || isBlockedAt(map, tx0, nty)) return false;
+  }
+  return true;
+}
+
+/**
+ * Keep a moving unit centered away from WALL_CLEARANCE_PAD along blocked orthogonal edges
+ * when passing through tiles, preventing wall-scraping that breaks lineClear and snags corners.
+ */
+function applyWallClearance(
+  map: GameMap,
+  x0: number,
+  y0: number,
+  nx: number,
+  ny: number,
+  sx: number,
+  sy: number,
+  goalTileX: number,
+  goalTileY: number,
+  effSpd: number,
+): { x: number; y: number } {
+  const maxX = map.w * FP - 1;
+  const maxY = map.h * FP - 1;
+  let cx = Math.min(maxX, Math.max(0, nx));
+  let cy = Math.min(maxY, Math.max(0, ny));
+  const ntx = Math.floor(cx / FP);
+  const nty = Math.floor(cy / FP);
+  if (ntx === goalTileX && nty === goalTileY) return { x: cx, y: cy };
+
+  const nudge = Math.max(4, Math.floor(effSpd / 2));
+  const blockW = isBlockedAt(map, ntx - 1, nty);
+  const blockE = isBlockedAt(map, ntx + 1, nty);
+  // Keep lateral clearance when moving along Y or inside a 1-tile vertical corridor.
+  if (blockW && blockE) {
+    const minL = (ntx << 8) + WALL_CLEARANCE_PAD;
+    const maxL = (ntx << 8) + (FP - 1 - WALL_CLEARANCE_PAD);
+    if (cx < minL) cx = x0 >= minL ? minL : Math.min(minL, Math.max(x0, cx) + nudge);
+    else if (cx > maxL) cx = x0 <= maxL ? maxL : Math.max(maxL, Math.min(x0, cx) - nudge);
+  } else if (Math.abs(sy) >= Math.abs(sx)) {
+    if (blockW) {
+      const limit = (ntx << 8) + WALL_CLEARANCE_PAD;
+      if (cx < limit) cx = x0 >= limit ? limit : Math.min(limit, Math.max(x0, cx) + nudge);
+    } else if (blockE) {
+      const limit = (ntx << 8) + (FP - 1 - WALL_CLEARANCE_PAD);
+      if (cx > limit) cx = x0 <= limit ? limit : Math.max(limit, Math.min(x0, cx) - nudge);
+    }
+  }
+
+  const blockN = isBlockedAt(map, ntx, nty - 1);
+  const blockS = isBlockedAt(map, ntx, nty + 1);
+  // Keep lateral clearance when moving along X or inside a 1-tile horizontal corridor.
+  if (blockN && blockS) {
+    const minL = (nty << 8) + WALL_CLEARANCE_PAD;
+    const maxL = (nty << 8) + (FP - 1 - WALL_CLEARANCE_PAD);
+    if (cy < minL) cy = y0 >= minL ? minL : Math.min(minL, Math.max(y0, cy) + nudge);
+    else if (cy > maxL) cy = y0 <= maxL ? maxL : Math.max(maxL, Math.min(y0, cy) - nudge);
+  } else if (Math.abs(sx) >= Math.abs(sy)) {
+    if (blockN) {
+      const limit = (nty << 8) + WALL_CLEARANCE_PAD;
+      if (cy < limit) cy = y0 >= limit ? limit : Math.min(limit, Math.max(y0, cy) + nudge);
+    } else if (blockS) {
+      const limit = (nty << 8) + (FP - 1 - WALL_CLEARANCE_PAD);
+      if (cy > limit) cy = y0 <= limit ? limit : Math.max(limit, Math.min(y0, cy) - nudge);
+    }
+  }
+
+  return isStepClear(map, x0, y0, cx, cy) ? { x: cx, y: cy } : { x: nx, y: ny };
+}
+
+/** Commit a steered step with corner-cut safety, wall clearance, and obstacle-corner sliding. */
+function commitSteerStep(
+  map: GameMap,
+  sim: Sim,
+  i: number,
+  x: number,
+  y: number,
+  sx: number,
+  sy: number,
+  tgx: number,
+  tgy: number,
+  effSpd: number,
+): boolean {
+  const goalTx = Math.floor(tgx / FP);
+  const goalTy = Math.floor(tgy / FP);
+  const nx = x + sx;
+  const ny = y + sy;
+  if (isStepClear(map, x, y, nx, ny)) {
+    const adj = applyWallClearance(map, x, y, nx, ny, sx, sy, goalTx, goalTy, effSpd);
+    sim.x[i] = adj.x;
+    sim.y[i] = adj.y;
+    return true;
+  }
+
+  // Axis slide with boosted tangential speed when grazing a wall at a shallow angle.
+  const minSlide = Math.max(4, Math.floor((effSpd * 3) / 4));
+  const canX = sx !== 0 && isStepClear(map, x, y, nx, y);
+  const canY = sy !== 0 && isStepClear(map, x, y, x, ny);
+  if (canX && (!canY || Math.abs(sx) >= Math.abs(sy))) {
+    const slideX = Math.abs(sx) >= minSlide ? nx : x + Math.sign(sx) * minSlide;
+    const useX = isStepClear(map, x, y, slideX, y) ? slideX : nx;
+    const adj = applyWallClearance(map, x, y, useX, y, useX - x, 0, goalTx, goalTy, effSpd);
+    sim.x[i] = adj.x;
+    sim.y[i] = adj.y;
+    return true;
+  }
+  if (canY) {
+    const slideY = Math.abs(sy) >= minSlide ? ny : y + Math.sign(sy) * minSlide;
+    const useY = isStepClear(map, x, y, x, slideY) ? slideY : ny;
+    const adj = applyWallClearance(map, x, y, x, useY, 0, useY - y, goalTx, goalTy, effSpd);
+    sim.x[i] = adj.x;
+    sim.y[i] = adj.y;
+    return true;
+  }
+
+  // Head-on / corner deflection: if primary axis is blocked, step laterally toward open corner around obstacle.
+  if (effSpd <= 0) return false;
+  const tx = Math.floor(x / FP);
+  const ty = Math.floor(y / FP);
+  if (Math.abs(sx) >= Math.abs(sy) && sx !== 0) {
+    const dirX = Math.sign(sx);
+    const prefY = tgy !== y ? Math.sign(tgy - y) : y - (ty << 8) >= 128 ? 1 : -1;
+    for (const side of [prefY, -prefY]) {
+      const py = y + side * effSpd;
+      if (isStepClear(map, x, y, x, py) && !isBlockedAt(map, tx + dirX, ty + side)) {
+        const adj = applyWallClearance(map, x, y, x, py, 0, py - y, goalTx, goalTy, effSpd);
+        sim.x[i] = adj.x;
+        sim.y[i] = adj.y;
+        return true;
+      }
+    }
+  } else if (sy !== 0) {
+    const dirY = Math.sign(sy);
+    const prefX = tgx !== x ? Math.sign(tgx - x) : x - (tx << 8) >= 128 ? 1 : -1;
+    for (const side of [prefX, -prefX]) {
+      const px = x + side * effSpd;
+      if (isStepClear(map, x, y, px, y) && !isBlockedAt(map, tx + side, ty + dirY)) {
+        const adj = applyWallClearance(map, x, y, px, y, px - x, 0, goalTx, goalTy, effSpd);
+        sim.x[i] = adj.x;
+        sim.y[i] = adj.y;
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 /**
  * Local steering for unit `i`: advances waypoints, applies deterministic weight-aware neighbor avoidance,
  * handles 1-tile chokepoint trailing without wall-slamming, and slides smoothly along walls.
@@ -459,37 +614,14 @@ export function steerUnit(sim: Sim, i: number, ctx: SteeringContext): void {
     sy = Math.round(uy * effSpd);
   }
 
-  const nx = x + sx;
-  const ny = y + sy;
-  if (!isBlockedAt(map, Math.floor(nx / FP), Math.floor(ny / FP))) {
-    sim.x[i] = nx;
-    sim.y[i] = ny;
-    return;
-  }
+  if (commitSteerStep(map, sim, i, x, y, sx, sy, tgx, tgy, effSpd)) return;
 
-  // If steered vector clipped a wall, fall back to direct heading before axis-sliding.
+  // If steered vector was blocked, fall back to direct heading with corner-safe sliding.
   if (latSteer !== 0) {
     const uxStep = Math.round(ux * effSpd);
     const uyStep = Math.round(uy * effSpd);
-    const dnx = x + uxStep;
-    const dny = y + uyStep;
-    if (!isBlockedAt(map, Math.floor(dnx / FP), Math.floor(dny / FP))) {
-      sim.x[i] = dnx;
-      sim.y[i] = dny;
-      return;
-    }
-    if (!isBlockedAt(map, Math.floor(dnx / FP), Math.floor(y / FP))) {
-      sim.x[i] = dnx;
-      return;
-    }
-    if (!isBlockedAt(map, Math.floor(x / FP), Math.floor(dny / FP))) {
-      sim.y[i] = dny;
-      return;
-    }
+    commitSteerStep(map, sim, i, x, y, uxStep, uyStep, tgx, tgy, effSpd);
   }
-
-  if (!isBlockedAt(map, Math.floor(nx / FP), Math.floor(y / FP))) sim.x[i] = nx;
-  else if (!isBlockedAt(map, Math.floor(x / FP), Math.floor(ny / FP))) sim.y[i] = ny;
 }
 
 function applySafeSlideSeparation(
@@ -527,20 +659,16 @@ function applySafeSlideSeparation(
     if (ny > limit) ny = y0 <= limit ? limit : Math.min(y0, ny);
   }
 
-  const nxTile = Math.floor(nx / FP);
-  const nyTile = Math.floor(ny / FP);
-  if (!isBlockedAt(map, nxTile, nyTile)) {
+  if (isStepClear(map, x0, y0, nx, ny)) {
     x[i] = nx;
     y[i] = ny;
     return;
   }
-  const y0Tile = Math.floor(y0 / FP);
-  if (!isBlockedAt(map, nxTile, y0Tile)) {
+  if (isStepClear(map, x0, y0, nx, y0)) {
     x[i] = nx;
     return;
   }
-  const x0Tile = Math.floor(x0 / FP);
-  if (!isBlockedAt(map, x0Tile, nyTile)) {
+  if (isStepClear(map, x0, y0, x0, ny)) {
     y[i] = ny;
   }
 }

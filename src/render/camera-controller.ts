@@ -166,6 +166,14 @@ export class RenderCameraController {
     return [fx * k * this.zoom - this.camX, fy * k * this.zoom - this.camY];
   }
 
+  /** Zero-allocation screen position of a fixed-point world coordinate. */
+  pointScreenInto(fx: number, fy: number, out: [number, number]): [number, number] {
+    const k = TILE / FP;
+    out[0] = fx * k * this.zoom - this.camX;
+    out[1] = fy * k * this.zoom - this.camY;
+    return out;
+  }
+
   /** Visible camera rectangle in tile units. */
   viewTiles(): CameraTileBounds {
     const vp = this.host.getViewport();
@@ -176,5 +184,16 @@ export class RenderCameraController {
       x1: (this.camX + vp.w) / s,
       y1: (this.camY + vp.h) / s,
     };
+  }
+
+  /** Zero-allocation visible camera rectangle in tile units. */
+  viewTilesInto<T extends { x0: number; y0: number; x1: number; y1: number }>(out: T): T {
+    const vp = this.host.getViewport();
+    const s = TILE * this.zoom;
+    out.x0 = this.camX / s;
+    out.y0 = this.camY / s;
+    out.x1 = (this.camX + vp.w) / s;
+    out.y1 = (this.camY + vp.h) / s;
+    return out;
   }
 }

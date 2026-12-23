@@ -571,6 +571,12 @@ export class HitFeedbackSystem {
   /** Trigger a white-flash timer on a struck unit sprite. */
   triggerFlash(unitId: number, durationMs = 90): void {
     if (durationMs <= 0) return;
+    const existing = this.flashes.get(unitId);
+    if (existing) {
+      existing.remainingMs = durationMs;
+      existing.totalMs = durationMs;
+      return;
+    }
     this.flashes.set(unitId, { remainingMs: durationMs, totalMs: durationMs });
   }
 

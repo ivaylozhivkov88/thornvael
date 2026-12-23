@@ -90,7 +90,12 @@ export function getRarityBadge(rarity: ItemRarityTier, colorblindMode = true): R
 export function loadUxSettings(): UxSettingsState {
   const rawQuality = readStorage(STORAGE_KEYS.graphicsQuality);
   const graphicsQuality: GraphicsQualityPreset = rawQuality === 'low' ? 'low' : 'high';
-  const reducedMotion = readStorage(STORAGE_KEYS.reducedMotion) === 'true';
+  const rawReducedMotion = readStorage(STORAGE_KEYS.reducedMotion);
+  const osReducedMotion =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? Boolean(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      : false;
+  const reducedMotion = rawReducedMotion === null ? osReducedMotion : rawReducedMotion === 'true';
   const rawScale = Number(readStorage(STORAGE_KEYS.textScale));
   const textScale: TextScalePreset = VALID_SCALES.includes(rawScale as TextScalePreset)
     ? (rawScale as TextScalePreset)

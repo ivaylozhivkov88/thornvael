@@ -2385,6 +2385,26 @@ function cycleForce(): void {
 }
 const FX_LABELS = ["Low", "Medium", "High"] as const;
 const frameMonitor = new FrameTimeMonitor(120);
+const fxScreenOut: [number, number] = [0, 0];
+const fxCueCtx: CueContext = { weapon: "sword" };
+const renderPingScratch = { x: 0, y: 0, age: 0 };
+const renderViewScratch: Parameters<Renderer["draw"]>[4] = {
+  selected: new Set<number>(),
+  box: null,
+  ping: null,
+  goal: null,
+  hover: null,
+  hoverUnit: -1,
+  aim: null,
+  paused: false,
+};
+const adaptiveSampleScratch = {
+  now: 0,
+  avgMs: 0,
+  p95Ms: 0,
+  active: false,
+  refreshHz: 60,
+};
 let refreshSamples: number[] = [];
 let refreshHz = 60;
 let refreshLocked = false;
@@ -4307,21 +4327,23 @@ function playFx(): void {
     }
     let ctx: CueContext | undefined;
     if (e.type === 0 && e.el === 0) {
+      let weapon = "sword";
       if (heroPresent && sim.hero) {
         const wepId = sim.hero.eq[Slot.Weapon];
         if (wepId >= 0) {
           const d = getItemDef(wepId);
-          if (d) ctx = { weapon: classifyWeapon(d.name) };
+          if (d) weapon = classifyWeapon(d.name);
         }
       }
-      if (!ctx) ctx = { weapon: "sword" };
+      fxCueCtx.weapon = weapon;
+      ctx = fxCueCtx;
     }
     const c = cueFor(e, ctx);
     if (!c) continue;
     if (!sim.visible[Math.floor(e.y / FP) * map.w + Math.floor(e.x / FP)])
       continue;
-    const [sx, sy] = renderer.pointScreen(e.x, e.y);
-    play(c.name, c.priority, { x: sx, y: sy, w, h });
+    renderer.pointScreenInto(e.x, e.y, fxScreenOut);
+    play(c.name, c.priority, { x: fxScreenOut[0], y: fxScreenOut[1], w, h });
   }
 }
 let lastStep = 0;
@@ -7258,16 +7280,20 @@ function frame(): void {
     pauseUnchanged ||
     (userPause && isAnyModalOpen() && !modalFrameDirty);
   if (!freezeWorldDraw) {
-    renderer.draw(sim, prevX, prevY, isSimPaused() ? 1 : acc / STEP_MS, {
-      selected,
-      box: boxDrag,
-      ping: ping ? { x: ping.x, y: ping.y, age } : null,
-      goal: questGoal,
-      hover,
-      hoverUnit: hoveredUnit,
-      aim: armed === "spell" ? aimView : null,
-      paused: isSimPaused(),
-    });
+    if (ping) {
+      renderPingScratch.x = ping.x;
+      renderPingScratch.y = ping.y;
+      renderPingScratch.age = age;
+    }
+    renderViewScratch.selected = selected;
+    renderViewScratch.box = boxDrag;
+    renderViewScratch.ping = ping ? renderPingScratch : null;
+    renderViewScratch.goal = questGoal;
+    renderViewScratch.hover = hover;
+    renderViewScratch.hoverUnit = hoveredUnit;
+    renderViewScratch.aim = armed === "spell" ? aimView : null;
+    renderViewScratch.paused = isSimPaused();
+    renderer.draw(sim, prevX, prevY, isSimPaused() ? 1 : acc / STEP_MS, renderViewScratch);
     lastPauseSig = pauseSig;
     modalFrameDirty = false;
     automap.draw(sim, map, renderer);
@@ -7306,13 +7332,12 @@ function frame(): void {
   if (graphicsMode === "auto") {
     const prevFx = adaptiveState.effectQuality;
     const prevScale = adaptiveState.scale;
-    const stepped = stepAdaptiveQuality(adaptiveState, {
-      now,
-      avgMs: frameStats.count > 0 ? frameStats.avgMs : dt,
-      p95Ms: frameStats.count > 0 ? frameStats.p95Ms : dt,
-      active: frameActive,
-      refreshHz: refreshLocked ? refreshHz : 60,
-    });
+    adaptiveSampleScratch.now = now;
+    adaptiveSampleScratch.avgMs = frameStats.count > 0 ? frameStats.avgMs : dt;
+    adaptiveSampleScratch.p95Ms = frameStats.count > 0 ? frameStats.p95Ms : dt;
+    adaptiveSampleScratch.active = frameActive;
+    adaptiveSampleScratch.refreshHz = refreshLocked ? refreshHz : 60;
+    const stepped = stepAdaptiveQuality(adaptiveState, adaptiveSampleScratch);
     adaptiveState = stepped.state;
     if (
       adaptiveState.effectQuality !== prevFx ||
@@ -7806,16 +7831,15 @@ void renderer
     }
     lastNow = performance.now();
     renderer.resetAnimation(sim);
-    renderer.draw(sim, prevX, prevY, 1, {
-      selected,
-      box: boxDrag,
-      ping: null,
-      goal: questGoal,
-      hover,
-      hoverUnit: hoveredUnit,
-      aim: armed === "spell" ? aimView : null,
-      paused: isSimPaused(),
-    });
+    renderViewScratch.selected = selected;
+    renderViewScratch.box = boxDrag;
+    renderViewScratch.ping = null;
+    renderViewScratch.goal = questGoal;
+    renderViewScratch.hover = hover;
+    renderViewScratch.hoverUnit = hoveredUnit;
+    renderViewScratch.aim = armed === "spell" ? aimView : null;
+    renderViewScratch.paused = isSimPaused();
+    renderer.draw(sim, prevX, prevY, 1, renderViewScratch);
     if (miniCanvas.classList.contains("large")) minimap.draw(sim, renderer.viewTiles(), selected);
     loadingScreen?.setStatus("Summoning all cohorts & attire...", 94);
     // The loading screen must not vanish while unit sheets, portraits or the loading art

@@ -631,6 +631,81 @@ export function setAmbience(on: boolean): void {
   } else startAmbience();
 }
 
+const lastPitchByCue = new Map<string, number>();
+
+/**
+ * Returns the signed pitch variation bounds [minDelta, maxDelta] for a decoded SFX cue
+ * (paket17-014 §1.2-1.3). Fixed-signal cues (UI confirms, quests, level-up, barks,
+ * boss roars, ambient beds) stay strictly at [0, 0].
+ */
+export function pitchRangeForCue(name: string): readonly [number, number] {
+  if (
+    name.startsWith('ui_') ||
+    name === 'click' ||
+    name === 'select_hero' ||
+    name === SHOP_ENTRY_CUE ||
+    name.startsWith('sfx_quest') ||
+    name === 'sfx_achievement' ||
+    name === 'sfx_game_save' ||
+    name === 'sfx_level_up' ||
+    name.startsWith('bark_') ||
+    name.startsWith('boss_') ||
+    name.startsWith('roar_') ||
+    name.startsWith('amb_') ||
+    name === 'ambience' ||
+    name === 'nomana' ||
+    name === 'revive' ||
+    name === 'buff' ||
+    name === 'curse' ||
+    name === 'rune_reveal' ||
+    name.startsWith('music_') ||
+    name.startsWith('stinger_')
+  ) {
+    return [0, 0];
+  }
+  if (name.startsWith('death')) return [-0.06, 0];
+  if (name.startsWith('mon_')) return [-0.06, 0.06];
+  if (name.startsWith('step') || name.startsWith('swing')) return [-0.04, 0.04];
+  if (name === 'hit' || name.startsWith('hit_') || name.startsWith('block') || name.startsWith('armor') || name === 'bow') {
+    return [-0.03, 0.03];
+  }
+  if (name.startsWith('cast') || name.startsWith('sfx_spell_') || name.startsWith('spell_') || name === 'boom') {
+    return [-0.025, 0.025];
+  }
+  if (name === 'gold' || name.startsWith('loot_')) return [-0.025, 0.025];
+  if (name.startsWith('potion_') || name === 'heal') return [-0.02, 0.02];
+  return [0, 0];
+}
+
+/**
+ * Samples a playbackRate multiplier using a centered triangular distribution with
+ * ±0.8% anti-repeat memory against the previous sample for the same cue.
+ */
+export function sampleCuePlaybackRate(name: string, rng: () => number = Math.random): number {
+  const [minDelta, maxDelta] = pitchRangeForCue(name);
+  if (minDelta === 0 && maxDelta === 0) return 1;
+  const prev = lastPitchByCue.get(name);
+  let best = 1;
+  let bestDist = -1;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const tri = (rng() + rng()) * 0.5; // [0..1], peaked at 0.5
+    const rate = minDelta < 0 && maxDelta === 0
+      ? 1 + minDelta * tri
+      : 1 + minDelta + (maxDelta - minDelta) * tri;
+    if (prev === undefined || Math.abs(rate - prev) >= 0.008) {
+      best = rate;
+      break;
+    }
+    const dist = Math.abs(rate - prev);
+    if (dist > bestDist) {
+      bestDist = dist;
+      best = rate;
+    }
+  }
+  lastPitchByCue.set(name, best);
+  return best;
+}
+
 function playDecodedBuffer(name: string, b: AudioBuffer, priority: number, at?: SpatialPoint): void {
   if (!ctx || !sfxBus || !sfxOn || backgrounded || ctx.state !== 'running') return;
   let gain = 1;
@@ -664,6 +739,10 @@ function playDecodedBuffer(name: string, b: AudioBuffer, priority: number, at?: 
   }
   const src = ctx.createBufferSource();
   src.buffer = b;
+  if (src.playbackRate && typeof src.playbackRate.value === 'number') {
+    const rate = sampleCuePlaybackRate(name);
+    if (rate !== 1) src.playbackRate.value = rate;
+  }
   const g = ctx.createGain();
   g.gain.value = gain;
   let node: AudioNode = g;

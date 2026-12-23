@@ -234,6 +234,7 @@ export class EnemyAnimSprite extends Container {
   private prevResolved = '';
   private prevFrame = -1;
   private readonly baseScale: number;
+  private reducedMotion = false;
   private static nextMotionPhase = 0;
   private readonly motionPhase = (EnemyAnimSprite.nextMotionPhase++ % 8) * 0.7;
 
@@ -260,6 +261,11 @@ export class EnemyAnimSprite extends Container {
 
   get art(): EnemyFamilyArt {
     return this.atlas.art;
+  }
+
+  /** Disable procedural squash/stretch and breathing when reduced motion is active. */
+  setReducedMotion(on: boolean): void {
+    this.reducedMotion = on;
   }
 
   /** World-pixel offset from feet to the top of the figure (uniform cell pivot, no per-frame flip). */
@@ -313,7 +319,7 @@ export class EnemyAnimSprite extends Container {
     }
     if (this.flashAlpha <= 0.02 || stone) this.flashAlpha = 0;
 
-    const motion = stone
+    const motion = stone || this.reducedMotion
       ? { scaleX: 1, scaleY: 1 }
       : secondaryMotion({ clip: sel.resolvedClip, frame: sel.frameIndex } as AnimationPose, tick, moving, this.motionPhase);
     this.scale.set(this.baseScale * motion.scaleX, this.baseScale * motion.scaleY);

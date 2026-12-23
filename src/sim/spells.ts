@@ -201,12 +201,14 @@ function area(sim: Sim, caster: number, sid: number, px: number, py: number, pow
 const CHAIN_MAX = 32;
 const chainBestD2 = new Int32Array(CHAIN_MAX);
 const chainBestId = new Int32Array(CHAIN_MAX);
+const chainOut = new Int32Array(CHAIN_MAX);
 
-/** The target plus the nearest other enemies within the spell's radius of it, nearest first (zero-alloc insertion sort). */
-function chain(sim: Sim, t: number, sid: number, team: number): number[] {
+/** Fill `chainOut[0..count-1]` with the target plus nearest enemies in radius (zero-alloc insertion sort). */
+function chain(sim: Sim, t: number, sid: number, team: number): number {
   const sp = SPELLS[sid];
   const need = Math.min(CHAIN_MAX - 1, Math.max(0, sp.count - 1));
-  if (need === 0) return [t];
+  chainOut[0] = t;
+  if (need === 0) return 1;
   const r2 = (sp.radius * FP) ** 2;
   const tx = sim.x[t];
   const ty = sim.y[t];
@@ -234,10 +236,8 @@ function chain(sim: Sim, t: number, sid: number, team: number): number[] {
     }
   }
 
-  const out = new Array<number>(1 + filled);
-  out[0] = t;
-  for (let k = 0; k < filled; k++) out[k + 1] = chainBestId[k];
-  return out;
+  for (let k = 0; k < filled; k++) chainOut[k + 1] = chainBestId[k];
+  return 1 + filled;
 }
 
 export function revive(sim: Sim, t: number): void {
@@ -273,8 +273,10 @@ export function castSpell(sim: Sim, i: number, sid: number, t: number, px: numbe
       launch(sim, sim.x[i], sim.y[i], t, sp.min, sp.max, sp.school, 99, sid, pow, i);
       return;
     case Tk.Multi: {
-      const ids = chain(sim, t, sid, sim.team[i]);
-      ids.forEach((id, n) => launch(sim, n === 0 ? sim.x[i] : sim.x[t], n === 0 ? sim.y[i] : sim.y[t], id, sp.min, sp.max, sp.school, 99, sid, pow, i));
+      const count = chain(sim, t, sid, sim.team[i]);
+      for (let n = 0; n < count; n++) {
+        launch(sim, n === 0 ? sim.x[i] : sim.x[t], n === 0 ? sim.y[i] : sim.y[t], chainOut[n], sp.min, sp.max, sp.school, 99, sid, pow, i);
+      }
       return;
     }
     case Tk.Ground:

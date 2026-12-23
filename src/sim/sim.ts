@@ -240,6 +240,8 @@ export class Sim {
     townOnly?: boolean;
   } | null = null;
   private bossPrevHp: number[] = [];
+  private readonly eliteEventsScratch: EliteTickEvent[] = [];
+  private readonly bossEventsScratch: BossTickEvent[] = [];
   private nextInstanceId = DYNAMIC_ITEM_OFFSET;
   readonly instances = new Map<number, ItemInstance>();
   private readonly usedSerials = new Set<number>();
@@ -595,7 +597,7 @@ export class Sim {
     while (this.repathQueue.length > 0 && this.budget > 0) {
       const qi = this.repathQueue.shift()!;
       this.queuedRepath[qi] = 0;
-      if (this.moving[qi] && this.pathId[qi] >= 0 && this.repaths[qi] < 4 && this.repath(qi)) this.stuck[qi] = 0;
+      if (this.moving[qi] && this.repaths[qi] < 4 && this.repath(qi)) this.stuck[qi] = 0;
     }
     this.ox.set(this.x);
     this.oy.set(this.y);
@@ -626,7 +628,8 @@ export class Sim {
     const hy = hId >= 0 && hId < this.count ? this.y[hId] : 0;
     dir.events.step(hx, hy, this.daylight < 100);
 
-    const eliteEvents: EliteTickEvent[] = [];
+    const eliteEvents = this.eliteEventsScratch;
+    eliteEvents.length = 0;
     dir.elites.step(hx, hy, eliteEvents);
     for (const ev of eliteEvents) {
       if (ev.kind === 'fire_aura') {
@@ -638,8 +641,10 @@ export class Sim {
         this.cb.emit(8, ev.x, ev.y, 1, 0);
       }
     }
+    eliteEvents.length = 0;
 
     const bossIds = dir.bossUnitIds ?? [];
+    const bossEvents = this.bossEventsScratch;
     for (let k = 0; k < dir.bosses.length; k++) {
       const uid = bossIds[k] ?? -1;
       const ctrl = dir.bosses[k];
@@ -653,7 +658,7 @@ export class Sim {
       const dx = this.x[uid] - hx;
       const dy = this.y[uid] - hy;
       if (dx * dx + dy * dy > (14 * FP) ** 2 && curHp === this.cb.hpMax[uid]) continue;
-      const bossEvents: BossTickEvent[] = [];
+      bossEvents.length = 0;
       ctrl.step(hx, hy, bossEvents);
       for (const bev of bossEvents) {
         if (bev.kind === 'telegraph_spawn') {
@@ -671,6 +676,7 @@ export class Sim {
           this.cb.emit(6, this.x[uid], this.y[uid], bev.value, Elem.Astral);
         }
       }
+      bossEvents.length = 0;
     }
   }
 
@@ -1306,8 +1312,9 @@ export class Sim {
     }
     const s = ++this.stuck[i];
     const near = (this.x[i] - this.tx[i]) ** 2 + (this.y[i] - this.ty[i]) ** 2 <= 2 * FP * 2 * FP;
+    const onGoalTile = (this.x[i] >> 8) === (this.tx[i] >> 8) && (this.y[i] >> 8) === (this.ty[i] >> 8);
     if (near && s >= 12) this.finish(i);
-    else if (s >= STUCK_REPATH && this.pathId[i] >= 0 && this.repaths[i] < 4) {
+    else if (s >= STUCK_REPATH && (this.pathId[i] >= 0 || !onGoalTile) && this.repaths[i] < 4) {
       if (this.budget > 0) {
         this.repath(i);
         this.stuck[i] = 0;

@@ -1165,6 +1165,22 @@ function findSkillFoe(
   return bestFoe;
 }
 
+let heroChainStamp = new Int32Array(0);
+let heroChainGen = 0;
+
+function beginHeroChainStamp(count: number): number {
+  if (heroChainStamp.length < count) {
+    heroChainStamp = new Int32Array(count);
+    heroChainGen = 0;
+  }
+  heroChainGen++;
+  if (heroChainGen >= 0x7fffffff) {
+    heroChainStamp.fill(0);
+    heroChainGen = 1;
+  }
+  return heroChainGen;
+}
+
 export function executeHeroSkill(
   sim: Sim,
   skill: HeroSkillId,
@@ -1306,9 +1322,9 @@ export function executeHeroSkill(
       let minDmg = syn(26 + Math.round(pow * 0.4));
       let maxDmg = syn(36 + Math.round(pow * 0.5));
 
-      const hitFoes = new Set<number>();
+      const stamp = beginHeroChainStamp(sim.count);
       let cur = primary;
-      hitFoes.add(cur);
+      heroChainStamp[cur] = stamp;
       strike(sim, cur, minDmg, maxDmg, Elem.Air, d.acc + 15, id);
       cb.emit(0, sim.x[cur], sim.y[cur], minDmg, Elem.Air);
 
@@ -1322,7 +1338,7 @@ export function executeHeroSkill(
             sim.team[u] === 0 ||
             cb.hp[u] <= 0 ||
             sim.hidden[u] ||
-            hitFoes.has(u)
+            heroChainStamp[u] === stamp
           )
             continue;
           const d2 =
@@ -1334,7 +1350,7 @@ export function executeHeroSkill(
         }
         if (nextFoe < 0) break;
         cur = nextFoe;
-        hitFoes.add(cur);
+        heroChainStamp[cur] = stamp;
         minDmg = Math.max(1, Math.round(minDmg * 0.85));
         maxDmg = Math.max(minDmg, Math.round(maxDmg * 0.85));
         strike(sim, cur, minDmg, maxDmg, Elem.Air, d.acc + 15, id);
@@ -1569,7 +1585,8 @@ export function executeHeroSkill(
       h.skillCd[skill] = HERO_SKILL_STATS.bone_splinter.cd;
       const minDmg = syn(24 + Math.round(d.pow * 0.45));
       const maxDmg = syn(34 + Math.round(d.pow * 0.55));
-      const hits = new Set<number>([primary]);
+      const stamp = beginHeroChainStamp(sim.count);
+      heroChainStamp[primary] = stamp;
       strike(sim, primary, minDmg, maxDmg, Elem.Astral, d.acc + 15, id);
       cb.emit(0, sim.x[primary], sim.y[primary], minDmg, Elem.Astral);
       const arcR2 = (4.0 * FP) ** 2;
@@ -1582,7 +1599,7 @@ export function executeHeroSkill(
             sim.team[u] === 0 ||
             cb.hp[u] <= 0 ||
             sim.hidden[u] ||
-            hits.has(u)
+            heroChainStamp[u] === stamp
           )
             continue;
           const d2 =
@@ -1594,7 +1611,7 @@ export function executeHeroSkill(
         }
         if (next < 0) break;
         cur = next;
-        hits.add(cur);
+        heroChainStamp[cur] = stamp;
         strike(sim, cur, minDmg, maxDmg, Elem.Astral, d.acc + 15, id);
         cb.emit(0, sim.x[cur], sim.y[cur], minDmg, Elem.Astral);
       }

@@ -111,9 +111,41 @@ export function calcSteerVector(
 }
 
 /**
+ * Check if moving from `(x0, y0)` to `(x1, y1)` enters a blocked tile, cuts across a blocked
+ * diagonal corner, or encroaches closer into the 0.25-tile clearance margin of a blocked neighbor.
+ */
+function isSlideStepBlocked(
+  map: GameMap,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  isBlockedFn: (map: GameMap, x: number, y: number) => boolean,
+): boolean {
+  if (isBlockedFn(map, x1, y1)) return true;
+  const tx0 = Math.floor(x0);
+  const ty0 = Math.floor(y0);
+  const tx1 = Math.floor(x1);
+  const ty1 = Math.floor(y1);
+  if (tx1 !== tx0 && ty1 !== ty0) {
+    if (isBlockedFn(map, x1, y0) || isBlockedFn(map, x0, y1)) return true;
+  }
+  if (isBlockedFn === isPointBlocked) {
+    const pad = 0.25;
+    const fx = x1 - tx1;
+    const fy = y1 - ty1;
+    if (x1 > x0 && fx > 1 - pad && isBlockedAt(map, tx1 + 1, ty1)) return true;
+    if (x1 < x0 && fx < pad && isBlockedAt(map, tx1 - 1, ty1)) return true;
+    if (y1 > y0 && fy > 1 - pad && isBlockedAt(map, tx1, ty1 + 1)) return true;
+    if (y1 < y0 && fy < pad && isBlockedAt(map, tx1, ty1 - 1)) return true;
+  }
+  return false;
+}
+
+/**
  * Obstacle Sliding / Wall Deflection:
  * When moving along (vx, vy) into an obstacle, project the movement onto the open axis
- * (horizontal or vertical wall sliding) so the hero slides smoothly along walls.
+ * (horizontal or vertical wall sliding) so the hero slides smoothly along walls and around corners.
  */
 export function slideMove(
   map: GameMap,
@@ -130,36 +162,64 @@ export function slideMove(
   const targetX = currentX + vx;
   const targetY = currentY + vy;
 
-  // 1. Direct step unobstructed
-  if (!isBlockedFn(map, targetX, targetY)) {
+  // 1. Direct step unobstructed (and no diagonal corner cut)
+  if (!isSlideStepBlocked(map, currentX, currentY, targetX, targetY, isBlockedFn)) {
     return { x: targetX, y: targetY, vx, vy, slid: false, blocked: false };
   }
 
   // 2. Obstacle encountered! Wall deflection / axis projection
-  const canMoveX = vx !== 0 && !isBlockedFn(map, targetX, currentY);
-  const canMoveY = vy !== 0 && !isBlockedFn(map, currentX, targetY);
+  const speed = Math.hypot(vx, vy);
+  const canMoveX = vx !== 0 && !isSlideStepBlocked(map, currentX, currentY, targetX, currentY, isBlockedFn);
+  const canMoveY = vy !== 0 && !isSlideStepBlocked(map, currentX, currentY, currentX, targetY, isBlockedFn);
 
-  if (canMoveX && !canMoveY) {
-    // Wall deflects vertically -> slide horizontally along wall
-    return { x: targetX, y: currentY, vx, vy: 0, slid: true, blocked: false };
+  if (canMoveX && (!canMoveY || Math.abs(vx) >= Math.abs(vy))) {
+    // Wall deflects vertically -> slide horizontally along wall at steady speed
+    const slideVx = Math.sign(vx) * Math.max(Math.abs(vx), speed * 0.75);
+    const sx = !isSlideStepBlocked(map, currentX, currentY, currentX + slideVx, currentY, isBlockedFn)
+      ? currentX + slideVx
+      : targetX;
+    return { x: sx, y: currentY, vx: sx - currentX, vy: 0, slid: true, blocked: false };
   }
 
-  if (canMoveY && !canMoveX) {
-    // Wall deflects horizontally -> slide vertically along wall
-    return { x: currentX, y: targetY, vx: 0, vy, slid: true, blocked: false };
+  if (canMoveY) {
+    // Wall deflects horizontally -> slide vertically along wall at steady speed
+    const slideVy = Math.sign(vy) * Math.max(Math.abs(vy), speed * 0.75);
+    const sy = !isSlideStepBlocked(map, currentX, currentY, currentX, currentY + slideVy, isBlockedFn)
+      ? currentY + slideVy
+      : targetY;
+    return { x: currentX, y: sy, vx: 0, vy: sy - currentY, slid: true, blocked: false };
   }
 
-  if (canMoveX && canMoveY) {
-    // Diagonal step into inner corner where both cardinal axes are open.
-    // Slide along the axis with greater movement magnitude.
-    if (Math.abs(vx) >= Math.abs(vy)) {
-      return { x: targetX, y: currentY, vx, vy: 0, slid: true, blocked: false };
-    } else {
-      return { x: currentX, y: targetY, vx: 0, vy, slid: true, blocked: false };
+  // 3. Head-on / corner collision: deflect perpendicularly if an adjacent corner clears the obstacle ahead
+  const tx = Math.floor(currentX);
+  const ty = Math.floor(currentY);
+  if (Math.abs(vx) >= Math.abs(vy) && vx !== 0) {
+    const dirX = Math.sign(vx);
+    const prefY = Math.abs(vy) > 1e-4 ? Math.sign(vy) : currentY - ty >= 0.5 ? 1 : -1;
+    for (const side of [prefY, -prefY]) {
+      const ny = currentY + side * speed;
+      if (
+        !isSlideStepBlocked(map, currentX, currentY, currentX, ny, isBlockedFn) &&
+        !isBlockedFn(map, tx + dirX + 0.5, ty + side + 0.5)
+      ) {
+        return { x: currentX, y: ny, vx: 0, vy: side * speed, slid: true, blocked: false };
+      }
+    }
+  } else if (vy !== 0) {
+    const dirY = Math.sign(vy);
+    const prefX = Math.abs(vx) > 1e-4 ? Math.sign(vx) : currentX - tx >= 0.5 ? 1 : -1;
+    for (const side of [prefX, -prefX]) {
+      const nx = currentX + side * speed;
+      if (
+        !isSlideStepBlocked(map, currentX, currentY, nx, currentY, isBlockedFn) &&
+        !isBlockedFn(map, tx + side + 0.5, ty + dirY + 0.5)
+      ) {
+        return { x: nx, y: currentY, vx: side * speed, vy: 0, slid: true, blocked: false };
+      }
     }
   }
 
-  // 3. Both axes blocked (direct corner collision)
+  // 4. Enclosed dead-end
   return { x: currentX, y: currentY, vx: 0, vy: 0, slid: false, blocked: true };
 }
 
@@ -200,6 +260,10 @@ export class D2InteractionController {
   private lockedEnemy: number | null = null;
   private lockedEnemyDied = false;
   private lockedInteractable: D2Interactable | null = null;
+  private deflectAxis: 'x' | 'y' | null = null;
+  private deflectSign: 1 | -1 = 1;
+  private deflectDirX = 0;
+  private deflectDirY = 0;
 
   get isHolding(): boolean {
     return this.isDown;
@@ -253,6 +317,7 @@ export class D2InteractionController {
       this.lockedEnemy = null;
       this.lockedInteractable = null;
     }
+    this.deflectAxis = null;
   }
 
   onPointerMove(worldX: number, worldY: number, shift?: boolean): void {
@@ -266,6 +331,7 @@ export class D2InteractionController {
       this.lockedEnemy = null;
       this.lockedEnemyDied = false;
       this.lockedInteractable = null;
+      this.deflectAxis = null;
     }
   }
 
@@ -278,6 +344,7 @@ export class D2InteractionController {
     this.lockedEnemy = null;
     this.lockedEnemyDied = false;
     this.lockedInteractable = null;
+    this.deflectAxis = null;
   }
 
   /**
@@ -380,8 +447,32 @@ export class D2InteractionController {
       };
     }
 
-    // Obstacle sliding / wall deflection
-    const slide = slideMove(sim.map, hx, hy, steer.vx, steer.vy);
+    // Obstacle sliding / wall deflection with sticky side choice so corners clear without oscillation
+    if (this.deflectAxis !== null && steer.vx * this.deflectDirX + steer.vy * this.deflectDirY <= 0) {
+      this.deflectAxis = null;
+    }
+    let slide = slideMove(sim.map, hx, hy, steer.vx, steer.vy);
+    if (!slide.slid && !slide.blocked) {
+      this.deflectAxis = null;
+    } else if (this.deflectAxis === 'y') {
+      const keep = slideMove(sim.map, hx, hy, 0, this.deflectSign * moveSpeed);
+      if (!keep.blocked) slide = keep;
+    } else if (this.deflectAxis === 'x') {
+      const keep = slideMove(sim.map, hx, hy, this.deflectSign * moveSpeed, 0);
+      if (!keep.blocked) slide = keep;
+    } else if (slide.slid) {
+      if (slide.vx === 0 && slide.vy !== 0) {
+        this.deflectAxis = 'y';
+        this.deflectSign = slide.vy > 0 ? 1 : -1;
+        this.deflectDirX = steer.vx;
+        this.deflectDirY = steer.vy;
+      } else if (slide.vy === 0 && slide.vx !== 0) {
+        this.deflectAxis = 'x';
+        this.deflectSign = slide.vx > 0 ? 1 : -1;
+        this.deflectDirX = steer.vx;
+        this.deflectDirY = steer.vy;
+      }
+    }
     return {
       type: 'steer',
       targetX: this.cursor.x,

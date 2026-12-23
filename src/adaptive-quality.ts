@@ -164,24 +164,60 @@ export function summarizeFrameTimes(samples: readonly number[]): FrameSummary {
   };
 }
 
+/** In-place insertion sort on a Float64Array prefix [0, len) with zero allocations. */
+function sortFloat64Prefix(arr: Float64Array, len: number): void {
+  for (let i = 1; i < len; i++) {
+    const key = arr[i];
+    let j = i - 1;
+    while (j >= 0 && arr[j] > key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = key;
+  }
+}
+
 /**
  * Rolling frame-time window (about 2 s at 60 Hz). Long gaps from tab switches
  * are ignored so returning to the tab does not fake a slow frame stretch.
  */
 export class FrameTimeMonitor {
-  private readonly samples: number[] = [];
+  private readonly ring: Float64Array;
+  private readonly scratch: Float64Array;
   private readonly capacity: number;
-  private latest: FrameSummary = { count: 0, avgMs: 0, p95Ms: 0, maxMs: 0, fps: 0 };
+  private writeIdx = 0;
+  private count = 0;
+  private readonly latest: FrameSummary = { count: 0, avgMs: 0, p95Ms: 0, maxMs: 0, fps: 0 };
 
   constructor(capacity = 120) {
     this.capacity = Math.max(4, Math.floor(capacity));
+    this.ring = new Float64Array(this.capacity);
+    this.scratch = new Float64Array(this.capacity);
   }
 
   push(dtMs: number): FrameSummary {
     if (Number.isFinite(dtMs) && dtMs > 0 && dtMs <= 250) {
-      this.samples.push(dtMs);
-      if (this.samples.length > this.capacity) this.samples.shift();
-      this.latest = summarizeFrameTimes(this.samples);
+      this.ring[this.writeIdx] = dtMs;
+      this.writeIdx = (this.writeIdx + 1) % this.capacity;
+      if (this.count < this.capacity) this.count++;
+
+      const n = this.count;
+      let sum = 0;
+      let max = 0;
+      for (let i = 0; i < n; i++) {
+        const v = this.ring[i];
+        this.scratch[i] = v;
+        sum += v;
+        if (v > max) max = v;
+      }
+      sortFloat64Prefix(this.scratch, n);
+      const p95 = this.scratch[Math.min(n - 1, Math.floor(n * 0.95))];
+      const avg = sum / n;
+      this.latest.count = n;
+      this.latest.avgMs = avg;
+      this.latest.p95Ms = p95;
+      this.latest.maxMs = max;
+      this.latest.fps = avg > 0 ? 1000 / avg : 0;
     }
     return this.latest;
   }
@@ -191,8 +227,13 @@ export class FrameTimeMonitor {
   }
 
   reset(): void {
-    this.samples.length = 0;
-    this.latest = { count: 0, avgMs: 0, p95Ms: 0, maxMs: 0, fps: 0 };
+    this.writeIdx = 0;
+    this.count = 0;
+    this.latest.count = 0;
+    this.latest.avgMs = 0;
+    this.latest.p95Ms = 0;
+    this.latest.maxMs = 0;
+    this.latest.fps = 0;
   }
 }
 
@@ -225,11 +266,15 @@ export interface AdaptiveThresholds {
   scaleStep: number;
 }
 
+const THRESHOLDS_CACHE = new Map<number, AdaptiveThresholds>();
+
 export function adaptiveThresholds(refreshHz: number): AdaptiveThresholds {
   const hz = Number.isFinite(refreshHz) && refreshHz >= 30 ? Math.min(240, refreshHz) : 60;
+  const cached = THRESHOLDS_CACHE.get(hz);
+  if (cached) return cached;
   const lowFps = Math.max(45, hz * 0.8);
   const recoverFps = Math.max(55, hz * 0.94);
-  return {
+  const t: AdaptiveThresholds = {
     lowFps,
     recoverFps,
     lowMs: 1000 / lowFps,
@@ -239,6 +284,8 @@ export function adaptiveThresholds(refreshHz: number): AdaptiveThresholds {
     cooldownMs: 3000,
     scaleStep: 0.85,
   };
+  THRESHOLDS_CACHE.set(hz, t);
+  return t;
 }
 
 export function createAdaptiveState(preset: GraphicsPreset): AdaptiveState {

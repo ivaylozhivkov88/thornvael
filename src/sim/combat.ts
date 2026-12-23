@@ -199,6 +199,9 @@ export class CombatState {
   alive = new Int32Array(4);
   /** Visual events for the renderer; not part of sim state. */
   fx: Fx[] = [];
+  private readonly fxPool: Fx[] = Array.from({ length: 160 }, () => ({ type: 0, x: 0, y: 0, v: 0, el: 0 }));
+  fxPeak = 0;
+  fxDropped = 0;
   recordFx = false;
   /** Hit log for the debug overlay (newest last, at most LOG_MAX); null when off, so it costs nothing in play. */
   log: HitRec[] | null = null;
@@ -316,7 +319,20 @@ export class CombatState {
   }
 
   emit(type: number, x: number, y: number, v: number, el: number): void {
-    if (this.recordFx && this.fx.length < 160) this.fx.push({ type, x, y, v, el });
+    if (!this.recordFx) return;
+    const len = this.fx.length;
+    if (len >= 160) {
+      this.fxDropped++;
+      return;
+    }
+    const slot = this.fxPool[len];
+    slot.type = type;
+    slot.x = x;
+    slot.y = y;
+    slot.v = v;
+    slot.el = el;
+    this.fx.push(slot);
+    if (len + 1 > this.fxPeak) this.fxPeak = len + 1;
   }
 
   hashInto(mix: (v: number) => void): void {

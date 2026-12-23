@@ -73,10 +73,10 @@ import { AtmosphereLayers } from './atmosphere-layers';
 import { GrassLayer } from './grass-layer';
 import { WaterLayer } from './water-layer';
 import { UnitShadowsLayer } from './unit-shadows';
-import { FxEngine, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
+import { FxEngine, type HitEventInput, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
-import { LightingPass, SHRINE_COLORS } from './render/lighting-pass';
+import { LightingPass, SHRINE_COLORS, type LightingPassRenderParams } from './render/lighting-pass';
 import { LruVramManager, estimateTextureBytes, type VramStats } from './render/vram-manager';
 import {
   BOSS_ANIM_DISPLAY_SCALE,
@@ -108,6 +108,36 @@ import {
 } from './render/world-overlays';
 
 export { MAX_ZOOM, MIN_ZOOM, type RenderBossTelegraph };
+
+const DMG_STR_CAP = 1000;
+const DMG_STR: readonly string[] = Array.from({ length: DMG_STR_CAP }, (_, i) => String(i));
+const DMG_CRIT_STR: readonly string[] = Array.from({ length: DMG_STR_CAP }, (_, i) => `${i}!`);
+function formatDamageFloater(v: number, isCrit: boolean): string {
+  if (v >= 0 && v < DMG_STR_CAP && (v | 0) === v) return isCrit ? DMG_CRIT_STR[v] : DMG_STR[v];
+  return isCrit ? `${v}!` : String(v);
+}
+
+interface DustPuffSlot {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  alpha: number;
+  born: number;
+  lifeMs: number;
+  color: number;
+}
+
+interface SwingTrailSlot {
+  x: number;
+  y: number;
+  angle: number;
+  radius: number;
+  color: number;
+  born: number;
+  lifeMs: number;
+}
 
 export function getHeroWeaponVisual(itemDef?: { name: string; cls?: number } | null): HeroWeaponVisual {
   if (!itemDef) return 'sword';
@@ -325,8 +355,10 @@ export class Renderer {
   private swingTrailGraphics = new Graphics();
   private unitAngles: Float32Array = new Float32Array(0);
   private wasAlive: boolean[] = [];
-  private dustPuffs: Array<{ x: number; y: number; vx: number; vy: number; size: number; alpha: number; born: number; lifeMs: number; color: number }> = [];
-  private swingTrails: Array<{ x: number; y: number; angle: number; radius: number; color: number; born: number; lifeMs: number }> = [];
+  private dustPuffs: DustPuffSlot[] = [];
+  private dustPuffPool: DustPuffSlot[] = [];
+  private swingTrails: SwingTrailSlot[] = [];
+  private swingTrailPool: SwingTrailSlot[] = [];
   private readonly dbgGrid = new Graphics();
   private readonly dbgPath = new Graphics();
   private dbgBuilt = false;
@@ -432,6 +464,19 @@ export class Renderer {
   private readonly rumbleVec: [number, number] = [0, 0];
   private readonly shakeVec: ShakeVector = { x: 0, y: 0, trauma: 0 };
   private readonly camOffset = { x: 0, y: 0 };
+  private readonly _viewTiles = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  private readonly _hitEventScratch: HitEventInput = {
+    x: 0,
+    y: 0,
+    dirX: 0,
+    dirY: 0,
+    damage: 0,
+    maxHp: 1,
+    isCrit: false,
+    unitId: undefined,
+    family: undefined,
+  };
+  private _lightingParams?: LightingPassRenderParams;
 
   private readonly onContextLost = (event: Event): void => {
     event.preventDefault();
@@ -562,7 +607,9 @@ export class Renderer {
       layer.destroy({ children: true });
     }
     this.marksLayers = [];
+    for (let i = 0; i < this.dustPuffs.length; i++) this.dustPuffPool.push(this.dustPuffs[i]);
     this.dustPuffs.length = 0;
+    for (let i = 0; i < this.swingTrails.length; i++) this.swingTrailPool.push(this.swingTrails[i]);
     this.swingTrails.length = 0;
     this.bursts.length = 0;
     this.spellVfxLayer.clear();
@@ -759,7 +806,7 @@ export class Renderer {
       let cx = sim.x[0]! / FP;
       let cy = sim.y[0]! / FP;
       try {
-        const vt = this.viewTiles();
+        const vt = this.ensureCamera().viewTilesInto(this._viewTiles);
         cx = (vt.x0 + vt.x1) / 2;
         cy = (vt.y0 + vt.y1) / 2;
       } catch {
@@ -958,7 +1005,7 @@ export class Renderer {
   private shouldLoadAtlasNow(sim: Sim, i: number): boolean {
     if (!this.backgroundLoadActive) return true;
     try {
-      const vt = this.viewTiles();
+      const vt = this.ensureCamera().viewTilesInto(this._viewTiles);
       const tx = sim.x[i]! / FP;
       const ty = sim.y[i]! / FP;
       const margin = 4;
@@ -1879,6 +1926,11 @@ export class Renderer {
     return this.ensureCamera().pointScreen(fx, fy);
   }
 
+  /** Zero-allocation screen position of a fixed-point world point. */
+  pointScreenInto(fx: number, fy: number, out: [number, number]): [number, number] {
+    return this.ensureCamera().pointScreenInto(fx, fy, out);
+  }
+
   setBiome(biomeOrAct: BiomeWeatherType | BiomeAct | number | string): void {
     if (typeof biomeOrAct === 'number') {
       (this.aestheticVfx as AestheticVfxSystem | undefined)?.setBiome(biomeOrAct);
@@ -1952,7 +2004,7 @@ export class Renderer {
         const isCrit = e.v >= 18 || e.el > 0;
         const floaterColor = isHero ? 0xff4444 : isCrit ? 0xffd700 : 0xf5f5f5;
         this.feel.addDamageFloater(
-          String(e.v) + (isCrit ? '!' : ''),
+          formatDamageFloater(e.v, isCrit),
           wx,
           wy,
           floaterColor,
@@ -2030,17 +2082,17 @@ export class Renderer {
             this.feel?.addTrauma(0.2);
           }
 
-          this.fxEngine.hitFeedback.onHit({
-            x: wx,
-            y: wy + 12,
-            dirX,
-            dirY,
-            damage: e.v,
-            maxHp: hitIdx >= 0 ? sim.cb.hpMax[hitIdx] : Math.max(1, e.v * 2),
-            isCrit,
-            unitId: hitIdx >= 0 ? hitIdx : undefined,
-            family: hitIdx >= 0 ? sim.cb.family[hitIdx] : undefined,
-          });
+          const hitEv = this._hitEventScratch;
+          hitEv.x = wx;
+          hitEv.y = wy + 12;
+          hitEv.dirX = dirX;
+          hitEv.dirY = dirY;
+          hitEv.damage = e.v;
+          hitEv.maxHp = hitIdx >= 0 ? sim.cb.hpMax[hitIdx] : Math.max(1, e.v * 2);
+          hitEv.isCrit = isCrit;
+          hitEv.unitId = hitIdx >= 0 ? hitIdx : undefined;
+          hitEv.family = hitIdx >= 0 ? sim.cb.family[hitIdx] : undefined;
+          this.fxEngine.hitFeedback.onHit(hitEv);
         } else if (e.type === 5) {
           const radPx = Math.max(24, (e.v / 10) * TILE);
           if (!this.vfx?.isApexCast(this.lastCastSid)) this.burst(e.x * k, e.y * k, radPx, 480, ELEM_COLOR[e.el], true, now, e.el);
@@ -2244,7 +2296,7 @@ export class Renderer {
   private updateChunks(): void {
     this.ensureChunkCache().update(
       this.map,
-      this.viewTiles(),
+      this.ensureCamera().viewTilesInto(this._viewTiles),
       this.currentBiomeName === 'highlands' ? 0.55 : 0,
     );
   }
@@ -2464,7 +2516,7 @@ export class Renderer {
     );
     this.updateChunks();
     if (this.quality > 0 || (this.fogTick++ & 1) === 0) this.updateFog(sim);
-    const vt = this.viewTiles();
+    const vt = this.ensureCamera().viewTilesInto(this._viewTiles);
     const mw = this.map.w;
     const minTx = Math.max(0, Math.floor(vt.x0));
     const maxTx = Math.min(mw - 1, Math.ceil(vt.x1));
@@ -2474,7 +2526,7 @@ export class Renderer {
     const k = TILE / FP;
     this.feel?.renderAuras(sim, now, k, minTx, maxTx, minTy, maxTy);
 
-    this.ensureLightingPass().render({
+    const lp = this._lightingParams ?? (this._lightingParams = {
       dl: this.fxEngine.dynamicLighting,
       sim,
       map: this.map,
@@ -2488,6 +2540,18 @@ export class Renderer {
       quality: this.quality,
       onFallbackDaylight: (daylight) => this.updateLight(daylight),
     });
+    lp.dl = this.fxEngine.dynamicLighting;
+    lp.sim = sim;
+    lp.map = this.map;
+    lp.biomeName = this.currentBiomeName;
+    lp.vt = vt;
+    lp.camX = this.camX;
+    lp.camY = this.camY;
+    lp.zoom = this.zoom;
+    lp.viewW = this.viewW;
+    lp.viewH = this.viewH;
+    lp.quality = this.quality;
+    this.ensureLightingPass().render(lp);
 
     // A7 Region / Weather / Daylight Color Grade overlay
     const grade = this.fxEngine.regionGrade.getCurrentGrade();
@@ -2715,22 +2779,23 @@ export class Renderer {
       const smoothDir = ((Math.round((curAngle / (Math.PI * 2)) * 16) % 16) + 16) % 16;
 
       if (newSimTick && s.visible && !dead && sim.moving[i] && (sim.tick + i * 5) % 5 === 0 && this.dustPuffs.length < 120) {
-        this.dustPuffs.push({
-          x: s.x - Math.cos(curAngle) * 7 + (Math.random() - 0.5) * 4,
-          y: s.y - Math.sin(curAngle) * 4 + (Math.random() - 0.5) * 3,
-          vx: -Math.cos(curAngle) * 0.35 + (Math.random() - 0.5) * 0.2,
-          vy: -Math.sin(curAngle) * 0.2 - 0.1,
-          size: 2.5 + Math.random() * 2.5,
-          alpha: 0.5,
-          born: now,
-          lifeMs: 360,
-          color: 0x8a7b68,
-        });
+        const puff = this.dustPuffPool.pop() ?? { x: 0, y: 0, vx: 0, vy: 0, size: 0, alpha: 0, born: 0, lifeMs: 0, color: 0 };
+        puff.x = s.x - Math.cos(curAngle) * 7 + (Math.random() - 0.5) * 4;
+        puff.y = s.y - Math.sin(curAngle) * 4 + (Math.random() - 0.5) * 3;
+        puff.vx = -Math.cos(curAngle) * 0.35 + (Math.random() - 0.5) * 0.2;
+        puff.vy = -Math.sin(curAngle) * 0.2 - 0.1;
+        puff.size = 2.5 + Math.random() * 2.5;
+        puff.alpha = 0.5;
+        puff.born = now;
+        puff.lifeMs = 360;
+        puff.color = 0x8a7b68;
+        this.dustPuffs.push(puff);
       }
 
       if (s.visible && s instanceof EnemyAnimSprite) {
         this.animation?.sample(sim, i, this.pose);
         const stone = !!(mask & (1 << St.Stone));
+        s.setReducedMotion(reducedMotion);
         s.update(sim.tick, !!sim.moving[i], smoothDir, this.pose, effectiveStatusTint, stone);
       }
 
@@ -2805,6 +2870,7 @@ export class Renderer {
         // The legacy 96px-cell helmet overlay yields to the helmet-16 slot layer (and to the attack pose).
         s.setHelmet(helmet16 ? null : helmetForm, helmetTint);
         const hasted = !!(mask & (1 << St.Haste));
+        s.setReducedMotion(reducedMotion);
         s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint, hasted);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;
@@ -2827,15 +2893,15 @@ export class Renderer {
         if (newSimTick && !dead && this.pose.clip === 'attack' && this.pose.frame >= 1 && this.pose.frame <= 3 && (sim.tick & 1) === 0 && this.swingTrails.length < 48) {
           const swingCol = isHero ? 0x93c5fd : 0xf87171;
           const swingRadius = (isHero ? 22 : 16) * s.scale.x;
-          this.swingTrails.push({
-            x: s.x,
-            y: s.y - 12 * s.scale.y,
-            angle: curAngle,
-            radius: swingRadius,
-            color: swingCol,
-            born: now,
-            lifeMs: 160,
-          });
+          const trail = this.swingTrailPool.pop() ?? { x: 0, y: 0, angle: 0, radius: 0, color: 0, born: 0, lifeMs: 0 };
+          trail.x = s.x;
+          trail.y = s.y - 12 * s.scale.y;
+          trail.angle = curAngle;
+          trail.radius = swingRadius;
+          trail.color = swingCol;
+          trail.born = now;
+          trail.lifeMs = 160;
+          this.swingTrails.push(trail);
         }
 
         if (isHero && !dead) {
@@ -2860,7 +2926,10 @@ export class Renderer {
       const p = this.dustPuffs[pIdx];
       const age = now - p.born;
       if (age >= p.lifeMs) {
-        this.dustPuffs.splice(pIdx, 1);
+        const lastIdx = this.dustPuffs.length - 1;
+        if (pIdx !== lastIdx) this.dustPuffs[pIdx] = this.dustPuffs[lastIdx];
+        this.dustPuffs.pop();
+        this.dustPuffPool.push(p);
         continue;
       }
       const progress = age / p.lifeMs;
@@ -2877,7 +2946,10 @@ export class Renderer {
       const st = this.swingTrails[tIdx];
       const age = now - st.born;
       if (age >= st.lifeMs) {
-        this.swingTrails.splice(tIdx, 1);
+        const lastIdx = this.swingTrails.length - 1;
+        if (tIdx !== lastIdx) this.swingTrails[tIdx] = this.swingTrails[lastIdx];
+        this.swingTrails.pop();
+        this.swingTrailPool.push(st);
         continue;
       }
       const progress = age / st.lifeMs;
@@ -2976,8 +3048,12 @@ export class Renderer {
       heroGearGraphics?: Graphics;
       dustGraphics?: Graphics;
       swingTrailGraphics?: Graphics;
-      dustPuffs?: Array<{ x: number; y: number; vx: number; vy: number; size: number; alpha: number; born: number; lifeMs: number; color: number }>;
-      swingTrails?: Array<{ x: number; y: number; angle: number; radius: number; color: number; born: number; lifeMs: number }>;
+      dustPuffs?: DustPuffSlot[];
+      dustPuffPool?: DustPuffSlot[];
+      swingTrails?: SwingTrailSlot[];
+      swingTrailPool?: SwingTrailSlot[];
+      _viewTiles?: { x0: number; y0: number; x1: number; y1: number };
+      _hitEventScratch?: HitEventInput;
       atlasByArt?: Map<string, UnitAtlas>;
       pendingVramKeys?: Set<string>;
       extendedAtlases?: Map<ExtendedMonsterArt, UnitAtlas>;
@@ -3006,7 +3082,21 @@ export class Renderer {
     self.dustGraphics ??= new Graphics();
     self.swingTrailGraphics ??= new Graphics();
     self.dustPuffs ??= [];
+    self.dustPuffPool ??= [];
     self.swingTrails ??= [];
+    self.swingTrailPool ??= [];
+    self._viewTiles ??= { x0: 0, y0: 0, x1: 0, y1: 0 };
+    self._hitEventScratch ??= {
+      x: 0,
+      y: 0,
+      dirX: 0,
+      dirY: 0,
+      damage: 0,
+      maxHp: 1,
+      isCrit: false,
+      unitId: undefined,
+      family: undefined,
+    };
     self.atlasByArt ??= new Map();
     self.pendingVramKeys ??= new Set();
     self.extendedAtlases ??= new Map();

@@ -90,6 +90,7 @@ interface ErosionBurst {
   container: Container | null;
   filter: ErosionFilter | null;
   puffs: ErosionPuff[];
+  puffCount: number;
   elapsed: number; // seconds
   life: number; // seconds
   tintHot: number;
@@ -327,6 +328,7 @@ export class VfxSystem {
   private screenFlashDecay = 0;
   private screenFlashColor = 0xe0f2fe;
   private cameraRumble = 0;
+  private reducedMotion = false;
   private quality = 2; // 0 Low, 1 Medium, 2 High
   private bloom: AdvancedBloomFilter | null = null; // PX1: air-layer bloom, quality-gated
   private bloomLoading = false;
@@ -355,6 +357,11 @@ export class VfxSystem {
   // PX3: erosion bursts — pooled puff containers with a per-burst ErosionFilter
   // (noise dissolve instead of alpha fade for impact smoke / energy).
   private readonly erosionBursts: ErosionBurst[] = [];
+  private readonly airFilterChain: Filter[] = [];
+  private readonly chainTargetX = new Float32Array(16);
+  private readonly chainTargetY = new Float32Array(16);
+  private chainVisitedStamp = new Int32Array(0);
+  private chainVisitGen = 0;
   private viewZoom = 1;
   private viewCamX = 0;
   private viewCamY = 0;
@@ -847,7 +854,8 @@ export class VfxSystem {
       this.airLayer.filterArea = undefined;
       return;
     }
-    const chain: Filter[] = [];
+    const chain = this.airFilterChain;
+    chain.length = 0;
     const tuning = this.shockwaveTuning;
     if (this.quality > 0 && this.bloom) chain.push(this.bloom);
     if (tuning.enabled) {
@@ -1164,17 +1172,19 @@ export class VfxSystem {
     ts.branchCount = 0;
 
     // Collect targets from active projectiles with pS == 28 (sid 27 + 1)
-    const targets: [number, number][] = [];
-    for (let p = 0; p < sim.cb.pAlive.length; p++) {
+    let targetCount = 0;
+    for (let p = 0; p < sim.cb.pAlive.length && targetCount < this.chainTargetX.length; p++) {
       if (sim.cb.pAlive[p] && sim.cb.pS[p] === 28) {
         const tid = sim.cb.pT[p];
         if (tid >= 0 && tid < sim.count) {
-          targets.push([sim.x[tid] * k, sim.y[tid] * k - 12]);
+          this.chainTargetX[targetCount] = sim.x[tid] * k;
+          this.chainTargetY[targetCount] = sim.y[tid] * k - 12;
+          targetCount++;
         }
       }
     }
 
-    if (targets.length === 0) {
+    if (targetCount === 0) {
       // Fallback: pick nearest enemy in radius
       let nearestDist = 8 * FP;
       let targetId = -1;
@@ -1186,15 +1196,19 @@ export class VfxSystem {
           targetId = j;
         }
       }
-      if (targetId >= 0) targets.push([sim.x[targetId] * k, sim.y[targetId] * k - 12]);
+      if (targetId >= 0) {
+        this.chainTargetX[0] = sim.x[targetId] * k;
+        this.chainTargetY[0] = sim.y[targetId] * k - 12;
+        targetCount = 1;
+      }
     }
 
     // Build forked lightning path: Caster -> Target 0, and Target 0 -> Target 1..N
     let prevX = cx;
     let prevY = cy - 16;
-    for (let t = 0; t < targets.length && ts.branchCount < ts.branches.length; t++) {
-      const tx = targets[t][0];
-      const ty = targets[t][1];
+    for (let t = 0; t < targetCount && ts.branchCount < ts.branches.length; t++) {
+      const tx = this.chainTargetX[t];
+      const ty = this.chainTargetY[t];
       this.generateFractalBolt(ts.branches[ts.branchCount], prevX, prevY, tx, ty);
       ts.branchCount++;
 
@@ -1459,12 +1473,26 @@ export class VfxSystem {
     if (this.disposed || typeof document === 'undefined') return;
     const smokeTex = this.subTextures[TEX_SMOKE];
     if (!smokeTex) return;
-    let burst = this.erosionBursts.find((b) => !b.active) ?? null;
+    let burst: ErosionBurst | null = null;
+    for (let i = 0; i < this.erosionBursts.length; i++) {
+      if (!this.erosionBursts[i].active) {
+        burst = this.erosionBursts[i];
+        break;
+      }
+    }
     if (!burst) {
       if (this.erosionBursts.length >= 6) {
-        burst = this.erosionBursts.reduce((oldest, b) => (b.elapsed / b.life > oldest.elapsed / oldest.life ? b : oldest));
+        burst = this.erosionBursts[0];
+        let maxRatio = burst.elapsed / burst.life;
+        for (let i = 1; i < this.erosionBursts.length; i++) {
+          const r = this.erosionBursts[i].elapsed / this.erosionBursts[i].life;
+          if (r > maxRatio) {
+            maxRatio = r;
+            burst = this.erosionBursts[i];
+          }
+        }
       } else {
-        burst = { active: false, container: null, filter: null, puffs: [], elapsed: 0, life: 1, tintHot: 0xffffff, tintCool: 0x8a7f8c };
+        burst = { active: false, container: null, filter: null, puffs: [], puffCount: 0, elapsed: 0, life: 1, tintHot: 0xffffff, tintCool: 0x8a7f8c };
         this.erosionBursts.push(burst);
       }
     }
@@ -1474,31 +1502,40 @@ export class VfxSystem {
       burst.container.filters = [burst.filter];
       this.airLayer.addChild(burst.container);
     }
-    // Clear sprites from any previous use of this slot.
-    burst.container.removeChildren().forEach((c) => c.destroy());
-    burst.puffs = [];
     const qScale = this.quality === 0 ? 0.55 : this.quality === 1 ? 0.8 : 1;
     const count = Math.max(3, Math.round((opts.count ?? 6) * qScale));
     const baseScale = opts.baseScale ?? 1.6;
+    burst.puffCount = count;
     for (let i = 0; i < count; i++) {
-      const sprite = new Sprite(smokeTex);
-      sprite.anchor.set(0.5);
-      sprite.tint = opts.tint;
       const ang = Math.random() * Math.PI * 2;
       const dist = Math.random() * 18;
-      sprite.position.set(Math.cos(ang) * dist, Math.sin(ang) * dist * 0.6);
-      sprite.rotation = Math.random() * Math.PI * 2;
       const scale0 = baseScale * (0.65 + Math.random() * 0.7);
-      sprite.scale.set(scale0);
-      burst.container.addChild(sprite);
-      burst.puffs.push({
-        sprite,
-        vx: Math.cos(ang) * (14 + Math.random() * 30),
-        vy: Math.sin(ang) * (8 + Math.random() * 14) - 16,
-        rotSpeed: (Math.random() - 0.5) * 1.6,
-        scale0,
-        scale1: scale0 * 2.3,
-      });
+      const vx = Math.cos(ang) * (14 + Math.random() * 30);
+      const vy = Math.sin(ang) * (8 + Math.random() * 14) - 16;
+      const rotSpeed = (Math.random() - 0.5) * 1.6;
+      let puff = burst.puffs[i];
+      if (!puff) {
+        const sprite = new Sprite(smokeTex);
+        sprite.anchor.set(0.5);
+        burst.container.addChild(sprite);
+        puff = { sprite, vx, vy, rotSpeed, scale0, scale1: scale0 * 2.3 };
+        burst.puffs.push(puff);
+      } else {
+        puff.sprite.texture = smokeTex;
+        puff.sprite.visible = true;
+        puff.vx = vx;
+        puff.vy = vy;
+        puff.rotSpeed = rotSpeed;
+        puff.scale0 = scale0;
+        puff.scale1 = scale0 * 2.3;
+      }
+      puff.sprite.tint = opts.tint;
+      puff.sprite.position.set(Math.cos(ang) * dist, Math.sin(ang) * dist * 0.6);
+      puff.sprite.rotation = Math.random() * Math.PI * 2;
+      puff.sprite.scale.set(scale0);
+    }
+    for (let i = count; i < burst.puffs.length; i++) {
+      burst.puffs[i].sprite.visible = false;
     }
     burst.active = true;
     burst.elapsed = 0;
@@ -1521,7 +1558,8 @@ export class VfxSystem {
         burst.container.visible = false;
         continue;
       }
-      for (const puff of burst.puffs) {
+      for (let i = 0; i < burst.puffCount; i++) {
+        const puff = burst.puffs[i];
         const drag = Math.exp(-2.0 * dt);
         puff.vx *= drag;
         puff.vy = puff.vy * drag - 6 * dt;
@@ -1626,8 +1664,17 @@ export class VfxSystem {
     cl.elapsed = 0;
     cl.branchCount = 0;
 
-    const targets: [number, number][] = [];
-    const visited = new Set<number>();
+    if (this.chainVisitedStamp.length < sim.count) {
+      this.chainVisitedStamp = new Int32Array(sim.count);
+      this.chainVisitGen = 0;
+    }
+    this.chainVisitGen++;
+    if (this.chainVisitGen >= 0x7fffffff) {
+      this.chainVisitedStamp.fill(0);
+      this.chainVisitGen = 1;
+    }
+    const stamp = this.chainVisitGen;
+    let targetCount = 0;
     let lastX = casterFx;
     let lastY = casterFy;
 
@@ -1635,7 +1682,7 @@ export class VfxSystem {
       let nearestDist = 8 * FP;
       let nextId = -1;
       for (let j = 0; j < sim.count; j++) {
-        if (sim.cb.hp[j] <= 0 || sim.team[j] === 0 || visited.has(j)) continue;
+        if (sim.cb.hp[j] <= 0 || sim.team[j] === 0 || this.chainVisitedStamp[j] === stamp) continue;
         const d = Math.hypot(sim.x[j] - lastX, sim.y[j] - lastY);
         if (d < nearestDist) {
           nearestDist = d;
@@ -1643,18 +1690,20 @@ export class VfxSystem {
         }
       }
       if (nextId >= 0) {
-        visited.add(nextId);
+        this.chainVisitedStamp[nextId] = stamp;
         lastX = sim.x[nextId];
         lastY = sim.y[nextId];
-        targets.push([sim.x[nextId] * k, sim.y[nextId] * k - 12]);
+        this.chainTargetX[targetCount] = sim.x[nextId] * k;
+        this.chainTargetY[targetCount] = sim.y[nextId] * k - 12;
+        targetCount++;
       } else break;
     }
 
     let prevX = cx;
     let prevY = cy;
-    for (let t = 0; t < targets.length && cl.branchCount < cl.branches.length; t++) {
-      const tx = targets[t][0];
-      const ty = targets[t][1];
+    for (let t = 0; t < targetCount && cl.branchCount < cl.branches.length; t++) {
+      const tx = this.chainTargetX[t];
+      const ty = this.chainTargetY[t];
       this.generateFractalBolt(cl.branches[cl.branchCount], prevX, prevY, tx, ty);
       cl.branchCount++;
 
@@ -2755,13 +2804,14 @@ export class VfxSystem {
 
   // --- 12. SCREEN FLASH ---
   triggerScreenFlash(alpha = 0.35, decay = 0.008, color = 0xe0f2fe): void {
+    if (this.reducedMotion) return;
     this.screenFlash = Math.max(this.screenFlash, alpha);
     this.screenFlashDecay = decay;
     this.screenFlashColor = color;
   }
 
   drawScreenOverlay(overlayGfx: Graphics, viewW: number, viewH: number): void {
-    if (this.screenFlash <= 0) return;
+    if (this.reducedMotion || this.screenFlash <= 0) return;
     overlayGfx.rect(0, 0, viewW, viewH).fill({ color: this.screenFlashColor, alpha: this.screenFlash });
     this.screenFlash = Math.max(0, this.screenFlash - this.screenFlashDecay * 60);
   }
@@ -2779,9 +2829,10 @@ export class VfxSystem {
 
   /** Allocation-free variant of {@link rumbleOffset}: writes into a caller-owned pair. */
   readRumbleOffset(out: [number, number]): void {
-    if (this.cameraRumble <= 0) {
+    if (this.reducedMotion || this.cameraRumble <= 0) {
       out[0] = 0;
       out[1] = 0;
+      if (this.reducedMotion) this.cameraRumble = 0;
       return;
     }
     out[0] = (Math.random() - 0.5) * this.cameraRumble * 2;
@@ -2814,8 +2865,13 @@ export class VfxSystem {
     this.groundBlastVfx.setReducedFlash(on);
   }
 
-  /** Reduced-effects fallback (prefers-reduced-motion): quieter ground, fewer fragments, no flash. */
+  /** Reduced-effects fallback (prefers-reduced-motion): quieter ground, fewer fragments, no flash/rumble. */
   setReducedMotion(on: boolean): void {
+    this.reducedMotion = on;
+    if (on) {
+      this.cameraRumble = 0;
+      this.screenFlash = 0;
+    }
     this.shadowBoltVfx.setReducedMotion(on);
     this.chargeOrbVfx.setReducedMotion(on);
     this.groundBlastVfx.setReducedMotion(on);

@@ -282,6 +282,10 @@ export class RegionGradeSystem {
   }
 
   update(dtMs: number): void {
+    if (this.config.reducedMotion) {
+      this.snapToTarget();
+      return;
+    }
     const dt = Math.max(0, dtMs) / 1000;
     if (dt <= 0) return;
 

@@ -9,6 +9,18 @@ export interface PoolSlot<T> {
   data: T;
 }
 
+export interface PoolStats {
+  active: number;
+  cap: number;
+  maxCapacity: number;
+  peak: number;
+  peakSession: number;
+  acquires: number;
+  evictions: number;
+  evictionsShrink: number;
+  denied: number;
+}
+
 export class FxPool<T> {
   private readonly slots: PoolSlot<T>[];
   private readonly freeIndices: Int32Array;
@@ -16,6 +28,13 @@ export class FxPool<T> {
   private cap: number;
   private activeCountInternal = 0;
   private seqCounter = 0;
+  private peakInternal = 0;
+  private peakSessionInternal = 0;
+  private acquiresInternal = 0;
+  private evictionsInternal = 0;
+  private evictionsShrinkInternal = 0;
+  private deniedInternal = 0;
+  private readonly statsOut: PoolStats;
   private readonly resetFn: (item: T) => void;
 
   constructor(
@@ -36,6 +55,39 @@ export class FxPool<T> {
     }
     this.freeTop = cap;
     this.cap = Math.max(0, Math.min(cap, Math.floor(initialCap)));
+    this.statsOut = {
+      active: 0,
+      cap: this.cap,
+      maxCapacity: cap,
+      peak: 0,
+      peakSession: 0,
+      acquires: 0,
+      evictions: 0,
+      evictionsShrink: 0,
+      denied: 0,
+    };
+  }
+
+  /** Zero-allocation read of pool counters (reuses internal stats object). */
+  stats(): PoolStats {
+    this.statsOut.active = this.activeCountInternal;
+    this.statsOut.cap = this.cap;
+    this.statsOut.peak = this.peakInternal;
+    this.statsOut.peakSession = this.peakSessionInternal;
+    this.statsOut.acquires = this.acquiresInternal;
+    this.statsOut.evictions = this.evictionsInternal;
+    this.statsOut.evictionsShrink = this.evictionsShrinkInternal;
+    this.statsOut.denied = this.deniedInternal;
+    return this.statsOut;
+  }
+
+  /** Reset scene counters without touching active slots or session peak. */
+  resetStats(): void {
+    this.peakInternal = this.activeCountInternal;
+    this.acquiresInternal = 0;
+    this.evictionsInternal = 0;
+    this.evictionsShrinkInternal = 0;
+    this.deniedInternal = 0;
   }
 
   get maxCapacity(): number {
@@ -61,6 +113,7 @@ export class FxPool<T> {
       const oldestIdx = this.findOldestActiveIndex();
       if (oldestIdx < 0) break;
       this.releaseIndex(oldestIdx);
+      this.evictionsShrinkInternal++;
     }
   }
 
@@ -70,25 +123,38 @@ export class FxPool<T> {
    * Returns null only if capLimit is 0.
    */
   acquire(): T | null {
-    if (this.cap <= 0) return null;
+    if (this.cap <= 0) {
+      this.deniedInternal++;
+      return null;
+    }
 
     if (this.activeCountInternal >= this.cap) {
       const oldestIdx = this.findOldestActiveIndex();
-      if (oldestIdx < 0) return null;
+      if (oldestIdx < 0) {
+        this.deniedInternal++;
+        return null;
+      }
       const slot = this.slots[oldestIdx];
       this.resetFn(slot.data);
       slot.seq = ++this.seqCounter;
       slot.active = true;
+      this.acquiresInternal++;
+      this.evictionsInternal++;
       return slot.data;
     }
 
     if (this.freeTop <= 0) {
       const oldestIdx = this.findOldestActiveIndex();
-      if (oldestIdx < 0) return null;
+      if (oldestIdx < 0) {
+        this.deniedInternal++;
+        return null;
+      }
       const slot = this.slots[oldestIdx];
       this.resetFn(slot.data);
       slot.seq = ++this.seqCounter;
       slot.active = true;
+      this.acquiresInternal++;
+      this.evictionsInternal++;
       return slot.data;
     }
 
@@ -98,6 +164,9 @@ export class FxPool<T> {
     slot.active = true;
     slot.seq = ++this.seqCounter;
     this.activeCountInternal++;
+    this.acquiresInternal++;
+    if (this.activeCountInternal > this.peakInternal) this.peakInternal = this.activeCountInternal;
+    if (this.activeCountInternal > this.peakSessionInternal) this.peakSessionInternal = this.activeCountInternal;
     return slot.data;
   }
 

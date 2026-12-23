@@ -73,13 +73,22 @@ export const VETERAN_RANKS: readonly MercenaryRankDef[] = [
   },
 ];
 
+const MERC_BONUS_ZERO: { acc: number; critPct: number } = Object.freeze({ acc: 0, critPct: 0 });
+const MERC_BONUS_CACHE = new Map<number, { acc: number; critPct: number }>();
+
 /**
  * Warlord command bonuses granted to the party mercenary: Commander's Presence
  * (`war_wrl_2`, +3% crit and +2 Accuracy per rank). Zero for other classes or no rank.
  */
 export function warlordMercBonuses(h: HeroState | null): { acc: number; critPct: number } {
   const rank = h && h.cls === 0 ? (h.classSkills?.war_wrl_2 ?? 0) : 0;
-  return { acc: 2 * rank, critPct: 3 * rank };
+  if (rank === 0) return MERC_BONUS_ZERO;
+  let cached = MERC_BONUS_CACHE.get(rank);
+  if (!cached) {
+    cached = Object.freeze({ acc: 2 * rank, critPct: 3 * rank });
+    MERC_BONUS_CACHE.set(rank, cached);
+  }
+  return cached;
 }
 
 export interface MercenaryPassivePerk {
