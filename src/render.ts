@@ -36,6 +36,16 @@ import {
   loadBossAnimAtlas as loadPaket6BossAtlas,
   bossSlugForDataId,
 } from './sprites/boss-anim';
+import {
+  Paket12AnimSprite,
+  type Paket12Atlas,
+  loadPaket12Atlas as loadPaket12AnimAtlas,
+  getLoadedPaket12Atlas,
+  releaseAllPaket12Atlases,
+  loadedPaket12Units,
+  PAKET12_DISPLAY_PX,
+} from './sprites/paket12-anim';
+import { paket12ActorForSimUnit, paket12ActorForNpcId, type Paket12ActorDef } from './data/paket12-actors';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { classifyHeroWeaponKind, heroBodyAnimFor, resolveHeroBodyLayers, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
@@ -377,7 +387,7 @@ export class Renderer {
   private resolutionScale = 1;
   private customResolution = false;
   private resizeHooked = false;
-  private sprites: (Sprite | UnitSprite | EnemyAnimSprite | BossAnimSprite)[] = [];
+  private sprites: (Sprite | UnitSprite | EnemyAnimSprite | BossAnimSprite | Paket12AnimSprite)[] = [];
   private artStress = false;
   private baselineArtOnly = false;
   private artPreview?: ArtPreview;
@@ -400,6 +410,9 @@ export class Renderer {
   private bossAnimPromises = new Map<string, Promise<BossAnimAtlas | null>>();
   private failedBossAnim = new Set<string>();
   private deferredBossSlugs = new Set<string>();
+  /** Phase 3: 16-dir paket12 actor atlases (lazy, module-cached, keyed at load). */
+  private paket12Promises = new Map<string, Promise<Paket12Atlas | null>>();
+  private failedPaket12 = new Set<string>();
   /** T-044: sheets that did not block the first frame, loaded in idle background slices. */
   private deferredCore = new Set<UnitArt>();
   private deferredExtendedFamilies = new Set<string>();
@@ -627,6 +640,9 @@ export class Renderer {
     this.bossAnimPromises?.clear();
     this.failedBossAnim?.clear();
     this.deferredBossSlugs?.clear();
+    this.paket12Promises?.clear();
+    this.failedPaket12?.clear();
+    releaseAllPaket12Atlases();
     for (const atlas of this.loadedAtlases) {
       (atlas as UnitAtlas & { source?: { destroy?: (destroySource?: boolean) => void } }).source?.destroy?.(true);
     }
@@ -1045,6 +1061,48 @@ export class Renderer {
     return EXTENDED_FAMILY_ART[resolved];
   }
 
+  /** Phase 3: resolve a sim unit to its 16-dir paket12 actor (bosses + bog-leech/cultist-warden). */
+  private resolvePaket12Actor(sim: Sim, i: number): Paket12ActorDef | undefined {
+    if (this.baselineArtOnly) return undefined;
+    const kind = sim.cb.kind[i] === Kind.Hero ? 'other' : 'boss-or-enemy';
+    const actor = paket12ActorForSimUnit(sim.cb.family[i], sim.cb.bossMods[i], kind);
+    return actor && actor.kind !== 'merc' ? actor : undefined;
+  }
+
+  private loadPaket12Atlas(unit: string): Promise<Paket12Atlas | null> {
+    const cached = getLoadedPaket12Atlas(unit);
+    if (cached) return Promise.resolve(cached);
+    if (this.failedPaket12.has(unit)) return Promise.resolve(null);
+    const pending = this.paket12Promises.get(unit);
+    if (pending) return pending;
+    const promise = loadPaket12AnimAtlas(unit)
+      .then((atlas) => {
+        this.paket12Promises.delete(unit);
+        if (!atlas) this.failedPaket12.add(unit);
+        return atlas;
+      })
+      .catch(() => {
+        this.paket12Promises.delete(unit);
+        this.failedPaket12.add(unit);
+        return null;
+      });
+    this.paket12Promises.set(unit, promise);
+    return promise;
+  }
+
+  /** Start loading the 16-dir atlases of town/field NPCs placed in the active map (fire and forget). */
+  private ensureTownPaket12(sim: Sim): void {
+    if (this.baselineArtOnly) return;
+    for (const town of sim.towns ?? []) {
+      for (const npc of town.def.npcs ?? []) {
+        const actor = paket12ActorForNpcId(npc.id);
+        if (!actor) continue;
+        if (getLoadedPaket12Atlas(actor.unit) || this.paket12Promises.has(actor.unit) || this.failedPaket12.has(actor.unit)) continue;
+        void this.loadPaket12Atlas(actor.unit);
+      }
+    }
+  }
+
   /** Family id (after super-unique resolution) that has decoded paket-6 enemy animation art. */
   private resolveEnemyAnimFamily(famId: string | undefined): string | undefined {
     if (!famId) return undefined;
@@ -1199,11 +1257,15 @@ export class Renderer {
     return released;
   }
 
-  /** Hold the roar frame on a live paket-6 boss sprite (called at intro/aggro and phase change). */
+  /** Hold the roar/special frame on a live boss sprite (paket-6 or paket-12 16-dir). */
   triggerBossRoar(unitId: number, tick: number, ticks = 24): boolean {
     const s = this.sprites[unitId];
     if (s instanceof BossAnimSprite) {
       s.triggerRoar(tick, ticks);
+      return true;
+    }
+    if (s instanceof Paket12AnimSprite) {
+      s.triggerSpecial(tick, ticks);
       return true;
     }
     return false;
@@ -1287,12 +1349,19 @@ export class Renderer {
     return released;
   }
 
-  private createUnitSprite(sim: Sim, i: number): { sprite: Sprite | UnitSprite | EnemyAnimSprite | BossAnimSprite; baseTint: number } {
+  private createUnitSprite(sim: Sim, i: number): { sprite: Sprite | UnitSprite | EnemyAnimSprite | BossAnimSprite | Paket12AnimSprite; baseTint: number } {
     const kind = sim.cb.kind[i];
     const rawFam = sim.cb.family[i];
     const resolvedFam = rawFam ? (getSuperUniqueById(rawFam)?.family ?? rawFam) : '';
+    // Phase 3: 16-direction paket12 sheets (bosses, bog-leech, cultist-warden) take priority
+    // over paket-6 2-dir art and legacy atlases once their atlas is decoded.
+    const p12Actor = this.resolvePaket12Actor(sim, i);
+    if (p12Actor) {
+      const p12Atlas = getLoadedPaket12Atlas(p12Actor.unit);
+      if (p12Atlas) return { sprite: new Paket12AnimSprite(p12Atlas, PAKET12_DISPLAY_PX[p12Actor.kind]), baseTint: 0xffffff };
+    }
     const boss = resolvedFam ? bossSpriteDef(resolvedFam) : undefined;
-    const bossSlug = !boss && rawFam ? this.resolveBossAnimSlug(rawFam) : undefined;
+    const bossSlug = !p12Actor && !boss && rawFam ? this.resolveBossAnimSlug(rawFam) : undefined;
     // Paket-6 boss animation art (2-direction, 400px cells) overrides the legacy atlas for
     // data bosses with boss sheets (story bosses keep the old UnitAtlas path).
     if (bossSlug && !this.baselineArtOnly) {
@@ -2203,9 +2272,14 @@ export class Renderer {
     return x < -40 || y < -40 || x > this.viewW + 40 || y > this.viewH + 40 ? null : [x, y];
   }
 
+  /** Diagnostics: paket12 16-dir atlases currently decoded (unit keys). */
+  paket12Loaded(): string[] {
+    return loadedPaket12Units();
+  }
+
   unitArt(i: number) {
     const sprite = this.sprites[i];
-    if (sprite instanceof UnitSprite || sprite instanceof EnemyAnimSprite || sprite instanceof BossAnimSprite) return sprite.inspect();
+    if (sprite instanceof UnitSprite || sprite instanceof EnemyAnimSprite || sprite instanceof BossAnimSprite || sprite instanceof Paket12AnimSprite) return sprite.inspect();
     return null;
   }
 
@@ -2621,11 +2695,31 @@ export class Renderer {
       }
       if (!sim.hidden[i] && !this.baselineArtOnly && this.fallbackUnitTex && this.atlasByArt.size > 0) {
         const rawFam = cb.family[i];
-        const bossSlug = this.resolveBossAnimSlug(rawFam);
-        const enemyFam = bossSlug ? undefined : this.resolveEnemyAnimFamily(rawFam);
-        const extArtId = enemyFam || bossSlug ? undefined : this.resolveExtendedArtId(rawFam);
-        const coreArtId = enemyFam || extArtId || bossSlug ? undefined : this.resolveCoreArtId(sim, i);
-        if (bossSlug && (!(s instanceof BossAnimSprite) || s.atlas.slug !== bossSlug)) {
+        const p12Actor = this.resolvePaket12Actor(sim, i);
+        const bossSlug = p12Actor ? undefined : this.resolveBossAnimSlug(rawFam);
+        const enemyFam = bossSlug || p12Actor ? undefined : this.resolveEnemyAnimFamily(rawFam);
+        const extArtId = enemyFam || bossSlug || p12Actor ? undefined : this.resolveExtendedArtId(rawFam);
+        const coreArtId = enemyFam || extArtId || bossSlug || p12Actor ? undefined : this.resolveCoreArtId(sim, i);
+        if (p12Actor && (!(s instanceof Paket12AnimSprite) || s.atlas.unit !== p12Actor.unit)) {
+          const loaded = getLoadedPaket12Atlas(p12Actor.unit);
+          if (loaded) {
+            const { sprite: upgraded, baseTint } = this.createUnitSprite(sim, i);
+            if (s) {
+              const childIdx = this.world.getChildIndex(s);
+              if (childIdx >= 0) this.world.addChildAt(upgraded, childIdx);
+              else this.world.addChild(upgraded);
+              this.world.removeChild(s);
+              s.destroy({ children: true });
+            } else {
+              this.world.addChild(upgraded);
+            }
+            this.sprites[i] = upgraded;
+            this.baseTint[i] = baseTint;
+            s = upgraded;
+          } else if (this.shouldLoadAtlasNow(sim, i)) {
+            void this.loadPaket12Atlas(p12Actor.unit);
+          }
+        } else if (bossSlug && (!(s instanceof BossAnimSprite) || s.atlas.slug !== bossSlug)) {
           if (this.bossAnimAtlases.has(bossSlug)) {
             const { sprite: upgraded, baseTint } = this.createUnitSprite(sim, i);
             if (s) {
@@ -2812,6 +2906,12 @@ export class Renderer {
         const hpMax = Math.max(1, cb.hpMax[i] ?? 1);
         const bossPhase2 = hp > 0 && hp * 2 <= hpMax;
         s.update(sim.tick, !!sim.moving[i], smoothDir, this.pose, bossPhase2, effectiveStatusTint, stone);
+      }
+
+      if (s.visible && s instanceof Paket12AnimSprite) {
+        this.animation?.sample(sim, i, this.pose);
+        const stone = !!(mask & (1 << St.Stone));
+        s.update(sim.tick, !!sim.moving[i], smoothDir, this.pose, { statusTint: effectiveStatusTint, stone, reducedMotion });
       }
 
       if (s.visible && s instanceof UnitSprite) {
@@ -3024,6 +3124,7 @@ export class Renderer {
       this.vfx,
     );
     this.renderFxEngineLayers();
+    this.ensureTownPaket12(sim);
     this.ensureAtlasOverlay().render({
       sim,
       map: this.map,

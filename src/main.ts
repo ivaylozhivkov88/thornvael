@@ -8068,6 +8068,7 @@ void renderer
       selected: () => [...selected],
       unitScreen: (i: number) => renderer.unitScreen(i),
       unitArt: (i: number) => renderer.unitArt(i),
+      paket12Loaded: () => renderer.paket12Loaded(),
       animation: (i: number) => renderer.animationPose(sim, i),
       audioDebug: () => audioDebugSnapshot(),
       bossPresentation: () => ({ key: activeBossKey, unit: activeBossUnit, phase: activeBossPhase }),

@@ -6,6 +6,8 @@ import { bossSpriteDef, UnitSprite, type UnitAtlas } from '../sprites/units';
 import { type AnimSprite, isAnimSprite } from '../sprites/anim-sprite';
 import { bossTelegraphArt, explicitTelegraphPlacement } from '../sprites/boss-telegraphs';
 import { TownFolkPool } from './town-folk';
+import { Paket12TownPool, getLoadedPaket12Atlas } from '../sprites/paket12-anim';
+import { paket12ActorForNpcId } from '../data/paket12-actors';
 import { CITY_BUILDING_SCALE, LEGACY_TOWNNPC_SCALE, TOWNSFOLK_NPC_SCALE } from './scale-constants';
 import {
   cellPlacement,
@@ -207,6 +209,7 @@ export class AtlasOverlayPass {
   private readonly groundTilePool = new SpritePool(0);
   private readonly marketPool = new SpritePool(0);
   private readonly folk = new TownFolkPool();
+  private readonly p12Folk = new Paket12TownPool();
   private readonly projPool = new SpritePool(24);
   private readonly statusPool = new SpritePool(24);
   private readonly npcMotion = new TownNpcMotionCache();
@@ -227,6 +230,7 @@ export class AtlasOverlayPass {
       this.propPool.container,
       this.envPool.container,
       this.npcPool.container,
+      this.p12Folk.container,
       this.folk.container,
       this.projPool.container,
       this.statusPool.container,
@@ -242,6 +246,7 @@ export class AtlasOverlayPass {
     this.groundTilePool.beginFrame();
     this.marketPool.beginFrame();
     this.folk.beginFrame();
+    this.p12Folk.beginFrame();
     this.projPool.beginFrame();
     this.statusPool.beginFrame();
     if (!this.townArtStarted && typeof fetch === 'function' && typeof Image !== 'undefined') {
@@ -488,6 +493,16 @@ export class AtlasOverlayPass {
           const groundX = sample.x * TILE;
           const groundY = sample.y * TILE;
           const drawY = groundY + sample.stepBobPx;
+          // Phase 3: individual 16-dir paket12/paket13/15 NPC sheets (town + field NPCs) take
+          // priority over the shared painted townsfolk/generic role sprites once decoded.
+          const p12Actor = paket12ActorForNpcId(npc.id);
+          const p12Atlas = p12Actor ? getLoadedPaket12Atlas(p12Actor.unit) : undefined;
+          if (p12Atlas) {
+            this.p12Folk.draw(p12Atlas, groundX, drawY, npcTimeSec, sample.moving, sample.dir16, {
+              zIndex: groundY + 4,
+            });
+            continue;
+          }
           // Look addendum 5: painted townsfolk sprites (public/art/sprites/townsfolk-npcs)
           // replace the grey placeholders as the primary town art; the older 32px atlas
           // and the unit-sprite folk pool remain only as fallbacks.
@@ -536,6 +551,7 @@ export class AtlasOverlayPass {
             continue;
           }
         }
+        this.p12Folk.endFrame();
       }
     }
 
