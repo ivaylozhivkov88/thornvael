@@ -372,6 +372,8 @@ export class Renderer {
   private backgroundLoadActive = false;
   private preloadPins: string[] = [];
   private holdPreloadPins = false;
+  private pendingVramKeys = new Set<string>();
+  private lastSim?: Sim;
   private animation?: CombatAnimation;
   private readonly pose: AnimationPose = { clip: 'stand', frame: 0, age: 0, finished: false, unresolved: false };
   private fogCv!: HTMLCanvasElement;
@@ -586,6 +588,8 @@ export class Renderer {
     this.deferredCore.clear();
     this.deferredExtendedFamilies.clear();
     this.backgroundLoadActive = false;
+    this.pendingVramKeys?.clear();
+    this.lastSim = undefined;
     this.vfx?.destroy?.();
     this.feel?.destroy?.();
     this._lightingPass?.destroy?.();
@@ -623,6 +627,7 @@ export class Renderer {
   }
 
   private isVramKeyEvictable(key: string): boolean {
+    if (this.pendingVramKeys?.has(key)) return false;
     if (key.startsWith('ext:')) return !this.isExtendedArtInUse(key.slice(4) as ExtendedMonsterArt);
     if (key.startsWith('enemy:')) return !this.isEnemyAnimInUse(key.slice(6));
     if (key.startsWith('boss:')) return !this.isBossAnimInUse(key.slice(5));
@@ -664,14 +669,25 @@ export class Renderer {
     if (artId === this.heroArtId) return true;
     const atlas = this.atlasByArt.get(artId);
     if (!atlas) return false;
-    return this.sprites.some((s) => s instanceof UnitSprite && s.atlas === atlas);
+    if (this.sprites.some((s) => s instanceof UnitSprite && s.atlas === atlas)) return true;
+    const sim = this.lastSim;
+    if (sim) {
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.team[i] === 0 && !sim.hidden[i] && sim.cb.hp[i] > 0 && this.resolveCoreArtId(sim, i) === artId) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   private async loadCoreAtlas(artId: UnitArt): Promise<UnitAtlas | null> {
+    this.ensureFxState();
     const vram = this.ensureVram();
+    const vramKey = `core:${artId}`;
     const cached = this.atlasByArt.get(artId);
     if (cached) {
-      vram.touch(`core:${artId}`);
+      vram.touch(vramKey);
       return cached;
     }
     if (this.failedCoreAtlases.has(artId)) return null;
@@ -682,9 +698,10 @@ export class Renderer {
         this.coreAtlasPromises.delete(artId);
         this.loadedAtlases.push(atlas);
         this.atlasByArt.set(artId, atlas);
+        this.pendingVramKeys.add(vramKey);
         vram.register(
           {
-            key: `core:${artId}`,
+            key: vramKey,
             bytes: this.textureFootprint(atlas.source),
             pinned: artId === this.heroArtId || this.holdPreloadPins,
             onEvict: () => {
@@ -699,8 +716,8 @@ export class Renderer {
           (key) => this.isVramKeyEvictable(key),
         );
         if (this.holdPreloadPins) {
-          vram.setPinned(`core:${artId}`, true);
-          this.preloadPins.push(`core:${artId}`);
+          vram.setPinned(vramKey, true);
+          this.preloadPins.push(vramKey);
         }
         return atlas;
       })
@@ -1009,6 +1026,7 @@ export class Renderer {
       .then((atlas) => {
         this.enemyAnimPromises.delete(family);
         this.enemyAnimAtlases.set(family, atlas);
+        this.pendingVramKeys.add(vramKey);
         vram.register(
           {
             key: vramKey,
@@ -1084,6 +1102,7 @@ export class Renderer {
       .then((atlas) => {
         this.bossAnimPromises.delete(slug);
         this.bossAnimAtlases.set(slug, atlas);
+        this.pendingVramKeys.add(vramKey);
         vram.register(
           {
             key: vramKey,
@@ -1159,6 +1178,7 @@ export class Renderer {
       .then((atlas) => {
         this.extendedAtlases.set(artId, atlas);
         this.extendedAtlasPromises.delete(artId);
+        this.pendingVramKeys.add(vramKey);
         vram.register(
           {
             key: vramKey,
@@ -1415,6 +1435,7 @@ export class Renderer {
   }
 
   async init(sim: Sim): Promise<void> {
+    this.lastSim = sim;
     this.animation = new CombatAnimation(sim);
     await this.app.init({
       canvas: this.canvas,
@@ -1608,6 +1629,13 @@ export class Renderer {
     this.loadedAtlases = atlases;
     this.extraAtlases = extraAtlases;
     this.spellVfxLayer.setAtlases(extraAtlases?.spellVfx, extraAtlases?.staticVfx);
+    this.atlasByArt = new Map<string, UnitAtlas>(atlases.map((a) => [a.unit, a]));
+    for (let i = 0; i < sim.count; i++) {
+      const { sprite, baseTint } = this.createUnitSprite(sim, i);
+      this.baseTint.push(baseTint);
+      this.sprites.push(sprite);
+      this.world.addChild(sprite);
+    }
     const vram = this.ensureVram();
     for (const atlas of atlases) {
       const artId = atlas.unit as UnitArt;
@@ -1652,13 +1680,6 @@ export class Renderer {
       },
       (key) => this.isVramKeyEvictable(key),
     );
-    this.atlasByArt = new Map<string, UnitAtlas>(atlases.map((a) => [a.unit, a]));
-    for (let i = 0; i < sim.count; i++) {
-      const { sprite, baseTint } = this.createUnitSprite(sim, i);
-      this.baseTint.push(baseTint);
-      this.sprites.push(sprite);
-      this.world.addChild(sprite);
-    }
     bootMark('sprites-built');
 
     this.dbgGrid.visible = false;
@@ -2392,6 +2413,7 @@ export class Renderer {
 
   draw(sim: Sim, px: Int32Array, py: Int32Array, alpha: number, v: View): void {
     if (this.contextLost) return;
+    this.lastSim = sim;
     if (!v.paused) {
       this.ambientTimeSec = (sim.tick + alpha) / TICKS_PER_SECOND;
     }
@@ -2827,6 +2849,10 @@ export class Renderer {
         else if (mask & (1 << St.Burn)) this.feel?.spawnBurnEmbers(s.x, s.y - 12, 1);
       }
     }
+    if (this.pendingVramKeys.size > 0) {
+      this.pendingVramKeys.clear();
+      this.ensureVram().evictToBudget((key) => this.isVramKeyEvictable(key));
+    }
 
     const dg = this.dustGraphics;
     dg.clear();
@@ -2953,6 +2979,7 @@ export class Renderer {
       dustPuffs?: Array<{ x: number; y: number; vx: number; vy: number; size: number; alpha: number; born: number; lifeMs: number; color: number }>;
       swingTrails?: Array<{ x: number; y: number; angle: number; radius: number; color: number; born: number; lifeMs: number }>;
       atlasByArt?: Map<string, UnitAtlas>;
+      pendingVramKeys?: Set<string>;
       extendedAtlases?: Map<ExtendedMonsterArt, UnitAtlas>;
       extendedAtlasPromises?: Map<ExtendedMonsterArt, Promise<UnitAtlas | null>>;
       failedExtendedAtlases?: Set<ExtendedMonsterArt>;
@@ -2981,6 +3008,7 @@ export class Renderer {
     self.dustPuffs ??= [];
     self.swingTrails ??= [];
     self.atlasByArt ??= new Map();
+    self.pendingVramKeys ??= new Set();
     self.extendedAtlases ??= new Map();
     self.extendedAtlasPromises ??= new Map();
     self.failedExtendedAtlases ??= new Set();
