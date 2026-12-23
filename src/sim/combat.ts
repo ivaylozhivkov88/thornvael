@@ -948,7 +948,7 @@ function die(sim: Sim, t: number, elem = 0, depth = 0, src = -1): void {
     // the map has one) with the purse and the pack. Older mission maps still carry a
     // `hero-dead` -> `lose` trigger; it is inert now, because the hero is alive again
     // before the script gets to look. The defeat screen stays for scripted failures.
-    respawnHero(sim);
+    respawnHero(sim, src);
     return;
   }
   const cb = sim.cb;

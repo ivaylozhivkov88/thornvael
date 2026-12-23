@@ -708,6 +708,7 @@ function army(): [number, number] {
 }
 
 let userPause = false;
+let deathModalOpen = false;
 let pausedToast = false;
 let pauseMenu!: PauseMenu;
 let hidden = document.hidden;
@@ -4281,8 +4282,11 @@ function playFx(): void {
   for (let idx = startIdx; idx < fxIdxConsumed; idx++) {
     const e = sim.cb.fx[idx];
     if (e.type === 7 && e.el === 5) {
-      toast("You have fallen — revived safely (gold and gear kept).");
       renderer.centerOn(e.x / FP, e.y / FP);
+      showDeathReviveModal(
+        sim.hero?.lastKiller || "Unknown Foe",
+        sim.hero?.deaths ?? 1,
+      );
     }
     let ctx: CueContext | undefined;
     if (e.type === 0 && e.el === 0) {
@@ -4956,8 +4960,49 @@ function isAnyModalOpen(): boolean {
     outcome !== null ||
     Boolean(missionUi?.isDialogueOpen()) ||
     Boolean(missionUi?.isJournalOpen()) ||
+    deathModalOpen ||
     pmOpen,
   );
+}
+
+function showDeathReviveModal(killerName: string, deaths: number): void {
+  if (typeof document === "undefined" || !document.body) return;
+  let modal = document.getElementById("death-revive-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "death-revive-modal";
+    modal.className = "death-revive-overlay";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("data-testid", "death-revive-modal");
+    modal.tabIndex = -1;
+    modal.innerHTML = `
+      <div class="death-revive-card">
+        <h2 class="death-revive-title">You Have Fallen</h2>
+        <p class="death-revive-killer"></p>
+        <p class="death-revive-count"></p>
+        <p class="death-revive-note">Your gold and equipment remain intact.</p>
+        <button type="button" class="death-revive-btn" data-testid="death-revive-btn">Revive in Town</button>
+      </div>
+    `;
+    modal.addEventListener("click", (ev) => {
+      if (ev.target === modal) ev.stopPropagation();
+    });
+    const btn = modal.querySelector<HTMLButtonElement>(".death-revive-btn");
+    btn?.addEventListener("click", () => {
+      if (modal) modal.hidden = true;
+      deathModalOpen = false;
+      toast("Revived safely in town (gold and gear kept).");
+    });
+    document.body.appendChild(modal);
+  }
+  const killerEl = modal.querySelector(".death-revive-killer");
+  if (killerEl) killerEl.textContent = `Slain by: ${killerName}`;
+  const countEl = modal.querySelector(".death-revive-count");
+  if (countEl) countEl.textContent = `Total Deaths: ${deaths}`;
+  modal.hidden = false;
+  deathModalOpen = true;
+  modal.querySelector<HTMLButtonElement>(".death-revive-btn")?.focus();
 }
 
 /** A `prompt` title for the playtest snapshot, cheap enough to read every 100 ms. */
@@ -6952,7 +6997,7 @@ function frame(): void {
       } catch {}
     }
   }
-  if (!simulationPaused({ hidden, userPause, savesOpen: saveUi.open })) {
+  if (!simulationPaused({ hidden, userPause, savesOpen: saveUi.open || deathModalOpen })) {
     if (!renderer.feel.isFrozen(now)) {
       acc += dt * SPEEDS[speedIdx];
     }

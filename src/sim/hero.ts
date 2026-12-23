@@ -15,6 +15,7 @@ import {
   staminaResumeAt,
 } from "./mechanics";
 import { DEFS, Elem, M, MODN, Ord, hashStr, strike } from "./combat";
+import { getSuperUniqueById } from "./super-uniques";
 import { rulesOf } from "./difficulty";
 import { getDifficultyCalibration } from "./balance";
 import {
@@ -146,6 +147,10 @@ export interface HeroState {
   stamina?: number;
   /** Pinnacle Writ used: the vault is open. */
   pinnacle?: boolean;
+  /** Number of hero deaths in this run. */
+  deaths?: number;
+  /** Display name of the last enemy/source that killed the hero. */
+  lastKiller?: string;
 }
 
 export const MAX_SPELL_RANK = 5;
@@ -1027,11 +1032,34 @@ export function heroTick(sim: Sim): void {
   }
 }
 
-export function respawnHero(sim: Sim): boolean {
+function formatKillerName(sim: Sim, killerUnit: number): string {
+  const cb = sim.cb;
+  if (killerUnit >= 0 && killerUnit < sim.x.length) {
+    const fam = cb.family[killerUnit] ?? "";
+    const su = fam ? getSuperUniqueById(fam) : undefined;
+    if (su?.name) return su.name;
+    if (fam) {
+      return fam
+        .replace(/[-_]+/g, " ")
+        .trim()
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+    const def = DEFS[cb.kind[killerUnit]];
+    if (def && "name" in def && typeof (def as { name?: string }).name === "string") {
+      return (def as { name: string }).name;
+    }
+  }
+  return "Unknown Foe";
+}
+
+export function respawnHero(sim: Sim, killerUnit = -1): boolean {
   const h = sim.hero;
   if (!h) return false;
   const cb = sim.cb;
   const id = h.id;
+
+  h.deaths = (h.deaths ?? 0) + 1;
+  h.lastKiller = formatKillerName(sim, killerUnit);
 
   cb.emit(10, sim.x[id], sim.y[id], 0, 0);
 
