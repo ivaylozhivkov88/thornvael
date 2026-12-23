@@ -684,6 +684,18 @@ export function normalizeVoiceHashKey(text: string): string {
   return `${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`;
 }
 
+/**
+ * Voice lines recorded before the 2026-12-23 display rename "Hollow Knight(s)" -> "Husk Knight(s)".
+ * The generated TEXT_VOICE_INDEX still hashes the old wording; map the current text hash to the
+ * same recorded clip so briefings/radio keep their voiceover after the rename.
+ */
+const VOICE_TEXT_RENAME_ALIASES: Readonly<Record<string, string>> = {
+  f70937394093c2fd: 'radio_m24_reinforce',
+  f3159c2732de7cd0: 'radio_m27_reinforce',
+  '6a73df8195bd1662': 'sq__sq42_barons_cellar_keys__brief',
+  '4abd6fd2cd447e6a': 'sq__sq71_split_tooth_cages__brief',
+};
+
 /** Resolves neural human voiceover clip ID (`public/audio/voices/<id>.m4a`), or null. */
 export function resolveDialogueVoiceClip(
   who: string,
@@ -699,7 +711,8 @@ export function resolveDialogueVoiceClip(
   for (const entry of MISSION1_VOICE_MATCHERS) {
     if (entry.match(whoLower, text, docName)) return entry.clipId;
   }
-  const byText = TEXT_VOICE_INDEX[normalizeVoiceHashKey(text)];
+  const textHash = normalizeVoiceHashKey(text);
+  const byText = TEXT_VOICE_INDEX[textHash] ?? VOICE_TEXT_RENAME_ALIASES[textHash];
   if (byText) return byText;
   if (docName && text.startsWith(`${docName}:`)) {
     const stripped = text.slice(docName.length + 1).trim();
