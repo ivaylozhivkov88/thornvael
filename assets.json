@@ -70499,6 +70499,372 @@
       "license": "own",
       "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
       "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-10-tracker-objective"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-attack-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-attack-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-attack-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-attack-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-death-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-death-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-death-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-death-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-hit-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-hit-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-hit-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-hit-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-special-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-special-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/claymore-special-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: claymore-special-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-attack-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-attack-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-attack-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-attack-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-death-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-death-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-death-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-death-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-hit-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-hit-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-hit-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-hit-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-special-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-special-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/crossbow-special-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: crossbow-special-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-120-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-120-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-120-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-120-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-121-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-121-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-121-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-121-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-122-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-122-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-122-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-122-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-123-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-123-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-123-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-123-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-124-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-124-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-124-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-124-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-125-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-125-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-125-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-125-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-126-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-126-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-126-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-126-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-127-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-127-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-127-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-127-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-128-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-128-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-128-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-128-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-129-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-129-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-129-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-129-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-130-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-130-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-130-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-130-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-131-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-131-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/head-131-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: head-131-male.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/spear-female.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: spear-female.webp"
+    },
+    {
+      "path": "public/sprites/hero16/paket/spear-male.webp",
+      "license": "own",
+      "source": "Derived from Ivan paket12-15 16-dir hero gear sheets (tools/make-hero-gear16.py)",
+      "note": "Keyed/normalized hero16 gear piece (512 cell, pivot per manifest); source sheets untouched: spear-male.webp"
+    },
+    {
+      "path": "public/art/faction-emblems/order-of-the-empty-helm.png",
+      "license": "own",
+      "source": "Cut/keyed from Ivan paket15-008-chernovi sheet R4C4 (Order of the Empty Helm emblem)",
+      "note": "400x400 RGBA faction emblem for Order of the Empty Helm"
+    },
+    {
+      "path": "public/wiki/icons/faction-fac-empty-helm.png",
+      "license": "own",
+      "source": "96x96 RGBA wiki icon derived from order-of-the-empty-helm.png",
+      "note": "Wiki faction icon for fac-empty-helm"
+    },
+    {
+      "path": "docs/screenshots/phase3a-boss-ashkarath-death.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-boss-ashkarath-death"
+    },
+    {
+      "path": "docs/screenshots/phase3a-boss-ashkarath-special.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-boss-ashkarath-special"
+    },
+    {
+      "path": "docs/screenshots/phase3a-enemies-bog-leech-cultist.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-enemies-bog-leech-cultist"
+    },
+    {
+      "path": "docs/screenshots/phase3a-tavern-mercs.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-tavern-mercs"
+    },
+    {
+      "path": "docs/screenshots/phase3a-town-corporal-vane.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-town-corporal-vane"
+    },
+    {
+      "path": "docs/screenshots/phase3a-town-oakhaven-npcs.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-town-oakhaven-npcs"
+    },
+    {
+      "path": "docs/screenshots/phase3a-town-vane-pip.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-town-vane-pip"
+    },
+    {
+      "path": "docs/screenshots/phase3a-town-variants.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3a-live.mjs / phase3a-probe2.mjs)",
+      "note": "Phase 3A 16-dir actors live evidence (production build, Chrome 1280x720): phase3a-town-variants"
+    },
+    {
+      "path": "docs/screenshots/phase3b-claymore-attack.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-claymore-attack"
+    },
+    {
+      "path": "docs/screenshots/phase3b-empty-helm-faction.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-empty-helm-faction"
+    },
+    {
+      "path": "docs/screenshots/phase3b-focus-orb.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-focus-orb"
+    },
+    {
+      "path": "docs/screenshots/phase3b-helm-shield.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-helm-shield"
+    },
+    {
+      "path": "docs/screenshots/phase3b-spear-shield.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-spear-shield"
+    },
+    {
+      "path": "docs/screenshots/phase3b-zoom-claymore-attack.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-zoom-claymore-attack"
+    },
+    {
+      "path": "docs/screenshots/phase3b-zoom-focus-orb.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-zoom-focus-orb"
+    },
+    {
+      "path": "docs/screenshots/phase3b-zoom-helm-shield.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-zoom-helm-shield"
+    },
+    {
+      "path": "docs/screenshots/phase3b-zoom-spear-shield.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
+      "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-zoom-spear-shield"
     }
   ],
   "townart/portrait-necromancer.png": {
