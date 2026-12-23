@@ -29,7 +29,10 @@ export const DROP_LOG_QUEST_COLOR = 0xc8c0f8;
 /** Meta grey (`#A39FAA`) — gold is plumbing, not loot, so it stays quiet. */
 export const DROP_LOG_GOLD_COLOR = 0xa39faa;
 
-export type DropLogKind = 'item' | 'gold' | 'quest';
+export type DropLogKind = 'item' | 'gold' | 'quest' | 'grail';
+
+/** Grail notices share the feed but stay gold, brighter than any item rarity row. */
+export const DROP_LOG_GRAIL_COLOR = 0xffd76a;
 
 export interface DropLogRow {
   readonly id: number;
@@ -179,6 +182,13 @@ export class DropLog {
     this.push('quest', line, DROP_LOG_QUEST_COLOR);
   }
 
+  /** Rare Grail discovery / roll upgrade - same feed as drops, gold accent. */
+  pushGrail(text: string): void {
+    const line = text.trim();
+    if (!line) return;
+    this.push('grail', line, DROP_LOG_GRAIL_COLOR);
+  }
+
   push(kind: DropLogKind, text: string, color: number): void {
     const row = this.stack.push(
       { kind, text, color },
@@ -193,7 +203,7 @@ export class DropLog {
     node.title = row.text;
     const bullet = document.createElement('span');
     bullet.className = 'drop-log__bullet';
-    bullet.textContent = '·';
+    bullet.textContent = kind === 'grail' ? '✦' : '·';
     const label = document.createElement('span');
     label.className = 'drop-log__text';
     label.textContent = row.text;

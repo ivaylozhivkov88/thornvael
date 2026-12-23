@@ -60,20 +60,36 @@ describe('Clean HUD with zero overlaps (feedback rows 2, 3, 6, 8, 10)', () => {
     expect(mainTs).toMatch(/if\s*\(!action && \/\^\(\?:🚪\\s\*\)\?Entering\\b\/i\.test\(msg\.trim\(\)\)\)\s*return;/);
   });
 
-  it('moves mana orb next to life orb in bottom-left and uses freed bottom-right for drop-log and toasts', () => {
+  it('moves mana orb next to life orb in bottom-left, groups the loot/grail feed bottom-left above HUD and keeps toasts bottom-right', () => {
     expect(mainTs).toContain('const hudLeft = document.querySelector("#gothic-hud .hud-left");');
     expect(mainTs).toContain('const globeMana = document.getElementById("globe-mana");');
     expect(mainTs).toContain('hudLeft.append(globeMana);');
 
     const dropRule = extractRule(styleCss, '#drop-log {');
-    expect(dropRule).toContain('left: auto;');
-    expect(dropRule).toContain('right:');
+    expect(dropRule).toContain('left:');
+    expect(dropRule).toContain('right: auto;');
+    expect(dropRule).toContain('bottom: calc(var(--hud-h, 114px) + 8px);');
+    expect(dropRule).toContain('align-items: flex-start;');
+    expect(dropRule).toContain('text-align: left;');
+
+    const toastRule = extractRule(styleCss, '#toast {\n  z-index:');
+    expect(toastRule).toContain('bottom: calc(12px');
+    expect(toastRule).toContain('right:');
+
+    // Dialogue is docked to the bottom above the HUD, never floating mid-screen.
+    const dialogueOverlay = extractRule(styleCss, '.gothic-dialogue-overlay {');
+    expect(dialogueOverlay).toContain('align-items: flex-end;');
+    expect(dialogueOverlay).toContain('var(--hud-h, 114px)');
+    expect(styleCss).toContain('body:has(.gothic-dialogue-overlay:not([hidden])) #toast');
+    expect(styleCss).toContain('body:has(.gothic-dialogue-overlay:not([hidden])) #drop-log');
+    expect(styleCss).toContain('body:has(.gothic-dialogue-overlay:not([hidden])) #mission-dispatch');
 
     expect(styleCss).toContain('.hud-right {\n  display: none;\n}');
     expect(styleCss).toContain('body.hud-compact #toast {');
     const compactToast = extractRule(styleCss, 'body.hud-compact #toast {');
     expect(compactToast).toContain('right:');
     expect(compactToast).toContain('left: auto;');
+    expect(compactToast).toContain('var(--hud-h, 60px)');
   });
 
   it('hides stuck Allocate 1 Stat Point tooltips when sheet closes or DOM re-renders', () => {
@@ -88,7 +104,9 @@ describe('Clean HUD with zero overlaps (feedback rows 2, 3, 6, 8, 10)', () => {
   it('keeps #zone-banner clear of .squad-bar / Regroup button', () => {
     const zbRule = extractRule(styleCss, '#zone-banner {');
     expect(zbRule).toContain('calc(100vw - 420px)');
-    expect(styleCss).toMatch(/@media \(max-width: 900px\), \(max-height: 540px\)[\s\S]*?#zone-banner\s*\{\s*top:\s*calc\(var\(--hud-top\) \+ 122px/);
+    expect(styleCss).toMatch(
+      /@media \(max-width: 900px\), \(max-height: 540px\)[\s\S]*?#zone-banner\s*\{\s*top:\s*calc\(var\(--hud-top\) \+ 122px/,
+    );
     expect(mainTs).toContain('document.querySelector<HTMLElement>(".squad-bar")');
   });
 

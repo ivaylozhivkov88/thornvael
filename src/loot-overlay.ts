@@ -1,8 +1,26 @@
 import { isGrailDiscovered } from './codex';
 import { POOLS } from './sim/combat';
-import { getItemDef } from './sim/items';
+import { Ik, type ItemDef, getItemDef } from './sim/items';
 import { FP, type Sim } from './sim/sim';
 import { itemRarity } from './sim/town';
+
+/**
+ * Only true Grail tomes earn a "NEW GRAIL" callout: uniques, set pieces,
+ * runewords and runes. Ordinary armory bases - potions, scrolls, common gear,
+ * gems - are never "NEW GRAIL!", even the first time the codex records them.
+ * The instance quality covers unidentified uniques/sets whose def is the base.
+ */
+export function isGrailRareItem(
+  def: ItemDef | undefined,
+  inst?: { quality?: string; runeword?: unknown },
+): boolean {
+  if (!def) return false;
+  if (inst?.runeword || inst?.quality === 'unique' || inst?.quality === 'set') return true;
+  if (def.rarity === 'unique' || def.rarity === 'artifact' || def.rarity === 'set' || def.set) {
+    return true;
+  }
+  return def.kind === Ik.Gem && /^Rune of /.test(def.name);
+}
 
 export interface VisibleLootItem {
   key: string;
@@ -37,17 +55,16 @@ export class LootOverlayManager {
         style.textContent = `
           @keyframes grailPulseBeam {
             0% { box-shadow: 0 0 5px #ffd700, 0 0 12px rgba(168, 85, 247, 0.7); border-color: #ffd700; transform: translate(-50%, -100%) scale(1); }
-            50% { box-shadow: 0 0 16px #ffd700, 0 0 28px rgba(168, 85, 247, 0.95); border-color: #fef08a; transform: translate(-50%, -100%) scale(1.05); }
+            50% { box-shadow: 0 0 14px #ffd700, 0 0 24px rgba(168, 85, 247, 0.85); border-color: #fef08a; transform: translate(-50%, -100%) scale(1.04); }
             100% { box-shadow: 0 0 5px #ffd700, 0 0 12px rgba(168, 85, 247, 0.7); border-color: #ffd700; transform: translate(-50%, -100%) scale(1); }
           }
           .relic-loot-new-grail {
-            animation: grailPulseBeam 1.3s infinite ease-in-out !important;
+            animation: grailPulseBeam 1.6s ease-out 1 !important;
             font-weight: 700 !important;
             border: 2px solid #ffd700 !important;
             background: radial-gradient(circle, rgba(58, 12, 85, 0.95) 0%, rgba(18, 6, 32, 0.98) 100%) !important;
             color: #fef9c3 !important;
             text-shadow: 0 0 6px rgba(255, 215, 0, 0.9), 0 0 12px rgba(168, 85, 247, 0.85) !important;
-            z-index: 100 !important;
           }
         `;
         document.head.appendChild(style);
@@ -236,7 +253,8 @@ export class LootOverlayManager {
       }
 
       try {
-        if (!isGrailDiscovered(itemId, sim)) {
+        const inst = sim.instances.get(itemId);
+        if (isGrailRareItem(def, inst) && !isGrailDiscovered(itemId, sim)) {
           name = `🏆 NEW GRAIL! ${name}`;
           cssClass += ' relic-loot-new-grail';
         }

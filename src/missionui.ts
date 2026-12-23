@@ -1680,8 +1680,8 @@ export class MissionUi {
       const firstChoice = choicesEl.querySelector<HTMLButtonElement>(
         ".commander-choice-btn",
       );
-      if (firstChoice) firstChoice.focus();
-      else contBtn.focus();
+      if (firstChoice) firstChoice.focus({ preventScroll: true });
+      else contBtn.focus({ preventScroll: true });
     };
 
     this.finishCurrentTyping = finishTyping;
@@ -1895,7 +1895,7 @@ export class MissionUi {
     contentCol.append(nameplate, bodyEl);
     frame.append(contentCol);
     this.dialogueModal.append(frame);
-    this.dialogueModal.querySelector<HTMLButtonElement>(".optional-choice-btn")?.focus();
+    this.dialogueModal.querySelector<HTMLButtonElement>(".optional-choice-btn")?.focus({ preventScroll: true });
     return true;
   }
 

@@ -1694,9 +1694,9 @@ body.town-open
   z-index: 15;
   left: auto;
   right: calc(14px + env(safe-area-inset-right));
-  bottom: calc(98px + env(safe-area-inset-bottom));
+  bottom: calc(12px + env(safe-area-inset-bottom));
   transform: none;
-  max-width: min(320px, max(200px, calc(50vw - 265px)));
+  max-width: min(320px, max(180px, calc(50vw - 300px)));
   padding: 6px 10px;
   pointer-events: none;
   font-size: 12px;
@@ -1722,19 +1722,21 @@ body.town-open
   top: calc(var(--hud-top) + 44px + env(safe-area-inset-top));
 }
 
-/* RB-04 drop log: bottom-right text stack in the freed orb slot, no panel.
-   Rows clip with an ellipsis inside the HUD width and carry the full line in `title`. */
+/* Loot & Grail feed: bottom-left text stack in the shape of the Riteborn drop log,
+   docked just above the HUD orbs/belt so it never covers a HUD control. No panel:
+   a 1 px dark shadow carries the glyphs over the battlefield. The newest row sits
+   at the bottom and the oldest falls off the top. */
 #drop-log {
   position: fixed;
-  left: auto;
-  right: calc(14px + env(safe-area-inset-right));
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: calc(14px + env(safe-area-inset-left));
+  right: auto;
+  bottom: calc(var(--hud-h, 114px) + 8px);
   z-index: 12;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  width: min(320px, max(180px, calc(50vw - 265px)));
+  align-items: flex-start;
+  text-align: left;
+  width: min(340px, max(180px, calc(50vw - 300px)));
   pointer-events: none;
   font-family: var(
     --font-base,
@@ -1752,7 +1754,7 @@ body.town-open
 }
 #drop-log .drop-log__row {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   align-items: baseline;
   max-width: 100%;
   min-width: 0;
@@ -1763,11 +1765,21 @@ body.town-open
      eating clicks aimed at the battlefield behind the container. */
   pointer-events: auto;
 }
+#drop-log .drop-log__row[data-kind="grail"] {
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-shadow:
+    0 0 8px rgba(255, 196, 64, 0.5),
+    0 1px 1px #000;
+}
 #drop-log .drop-log__bullet {
   flex: 0 0 auto;
-  margin-right: 0;
-  margin-left: 0.6em;
+  margin-right: 0.6em;
+  margin-left: 0;
   color: inherit;
+}
+#drop-log .drop-log__row[data-kind="grail"] .drop-log__bullet {
+  color: #ffd76a;
 }
 #drop-log .drop-log__text {
   flex: 0 1 auto;
@@ -5121,16 +5133,24 @@ button:disabled,
   z-index: 4;
 }
 
-/* --- Gothic Character Portrait Dialogue Box (#gothic-dialogue) --- */
+/* --- Gothic Character Portrait Dialogue Box (#gothic-dialogue) ---
+   Docked to the bottom of the screen as a dialogue dock: the world stays visible
+   above, the HUD orbs/belt sit below it (never overlapped) and loot/grail feed,
+   toasts and dispatch strips are hidden while a dialogue is open. */
 .gothic-dialogue-overlay {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(4, 7, 10, 0.84);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 7, 10, 0.58) 0%,
+    rgba(4, 7, 10, 0.78) 55%,
+    rgba(4, 7, 10, 0.92) 100%
+  );
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 16px 16px calc(var(--hud-h, 114px) + 12px);
   pointer-events: auto;
   box-sizing: border-box;
 }
@@ -5208,7 +5228,28 @@ body:has(#quest-journal:not([hidden])) .gothic-hud-tracker,
 body:has(#quest-journal:not([hidden])) #quest-compass,
 body:has(#quest-journal:not([hidden])) #zone-banner,
 body.hud-menu-open #quest-compass,
-body.town-open #quest-compass {
+body.town-open #quest-compass,
+body:has(.gothic-dialogue-overlay:not([hidden])) #toast,
+body:has(.gothic-dialogue-overlay:not([hidden])) #drop-log,
+body:has(.gothic-dialogue-overlay:not([hidden])) #mission-dispatch,
+body:has(.gothic-dialogue-overlay:not([hidden])) #objectives,
+body:has(.gothic-dialogue-overlay:not([hidden])) .gothic-hud-tracker,
+body:has(.gothic-dialogue-overlay:not([hidden])) #quest-compass,
+body:has(.gothic-dialogue-overlay:not([hidden])) #zone-banner,
+body:has(.gothic-dialogue-overlay:not([hidden])) .squad-bar,
+body:has(.gothic-dialogue-overlay:not([hidden])) #loot-overlay,
+body:has(.sheet:not([hidden])) #loot-overlay,
+body:has(#panel:not([hidden])) #loot-overlay,
+body:has(#pause-menu:not([hidden])) #loot-overlay,
+body:has(.gothic-journal-overlay:not([hidden])) #loot-overlay,
+body:has(#quest-journal:not([hidden])) #loot-overlay,
+body:has(#quest-modal:not([hidden])) #drop-log,
+body:has(#spellbook-modal:not([hidden])) #drop-log,
+body:has(#book:not([hidden])) #drop-log,
+body:has(.death-revive-overlay:not([hidden])) #drop-log,
+body:has(#pause-menu:not([hidden])) #drop-log,
+body:has(.gothic-journal-overlay:not([hidden])) #drop-log,
+body:has(#quest-journal:not([hidden])) #drop-log {
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: 10 !important;
@@ -5274,20 +5315,20 @@ body.town-open #quest-compass {
 }
 
 .gothic-dialogue-frame {
-  width: min(94vw, 920px);
-  height: min(86vh, 580px);
-  min-height: 380px;
-  max-height: min(88vh, 620px);
+  width: min(94vw, 860px);
+  height: auto;
+  max-height: min(62dvh, 420px);
+  min-height: 220px;
   display: flex;
   flex-direction: row;
-  gap: 20px;
+  gap: 18px;
   background: linear-gradient(155deg, #182027 0%, #0f141a 60%, #080c10 100%);
   border: 2px solid #8f7244;
   border-radius: 8px;
   box-shadow:
     0 18px 56px rgba(0, 0, 0, 0.95),
     inset 0 1px 0 rgba(255, 230, 150, 0.25);
-  padding: 18px 22px;
+  padding: 14px 18px;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -5323,10 +5364,11 @@ body.town-open #quest-compass {
 
 /* Side Portrait: Grand Disco Elysium Expressionist Canvas */
 .gothic-portrait-wrapper {
-  flex: 0 0 clamp(200px, 24vw, 245px);
-  height: 100%;
-  min-height: 280px;
-  max-height: 100%;
+  flex: 0 0 clamp(130px, 15vw, 180px);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  align-self: stretch;
   position: relative;
   overflow: hidden;
   border-radius: 6px;
@@ -5444,7 +5486,9 @@ body.town-open #quest-compass {
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  height: 100%;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
 }
 
 .gothic-nameplate {
@@ -5692,8 +5736,9 @@ body.town-open #quest-compass {
 /* Responsive Adaptive Viewport Containment for Dialogue Modal */
 @media (max-height: 480px) {
   .gothic-dialogue-frame {
-    height: min(94vh, 360px);
-    min-height: 260px;
+    height: auto;
+    min-height: 0;
+    max-height: calc(100dvh - var(--hud-h, 96px) - 22px);
     padding: 10px 14px;
     gap: 12px;
   }
@@ -5717,8 +5762,9 @@ body.town-open #quest-compass {
 @media (max-width: 640px) and (orientation: portrait) {
   .gothic-dialogue-frame {
     flex-direction: column;
-    height: min(92vh, 620px);
-    min-height: 360px;
+    height: auto;
+    max-height: min(62dvh, 520px);
+    min-height: 0;
     gap: 10px;
     padding: 12px;
   }
@@ -7581,7 +7627,7 @@ body.hud-compact .globe-container {
 /* Compact phone HUD: toasts sit in the freed bottom-right corner, small & unobtrusive. */
 body.hud-compact #toast {
   top: auto;
-  bottom: calc(8px + env(safe-area-inset-bottom));
+  bottom: calc(var(--hud-h, 60px) + 8px);
   left: auto;
   right: calc(8px + env(safe-area-inset-right));
   transform: none;
@@ -7804,33 +7850,32 @@ body.hud-menu-open :is(#objectives, .gothic-hud-tracker) {
   visibility: hidden;
 }
 
-/* --- Dialogue on short phones: small portrait, scrolling body, pinned Next, full width --- */
+/* --- Dialogue on short phones: bottom dock above the HUD, small portrait, scrolling body, pinned Next --- */
 @media (max-height: 500px) {
   .gothic-dialogue-overlay {
-    padding: 0;
-    align-items: stretch;
+    padding: 6px 8px calc(var(--hud-h, 60px) + 8px);
+    align-items: flex-end;
   }
   .gothic-dialogue-frame {
-    width: 100% !important;
+    width: min(96vw, 860px) !important;
     max-width: 100% !important;
-    height: 100dvh !important;
+    height: auto !important;
     min-height: 0 !important;
-    max-height: 100dvh !important;
+    max-height: calc(100dvh - var(--hud-h, 60px) - 20px) !important;
     flex-direction: row;
     gap: 8px;
     padding: 6px 8px;
-    border-radius: 0;
   }
   .gothic-portrait-wrapper {
     flex: 0 0 clamp(84px, 20vw, 140px);
     width: clamp(84px, 20vw, 140px);
-    height: 45%;
+    height: auto;
     min-height: 0;
-    max-height: 45%;
-    align-self: center;
+    max-height: none;
+    align-self: stretch;
   }
   .gothic-dialogue-content {
-    height: 100%;
+    height: auto;
     min-height: 0;
   }
   .gothic-nameplate {
@@ -7861,10 +7906,10 @@ body.hud-menu-open :is(#objectives, .gothic-hud-tracker) {
     gap: 6px;
   }
   .gothic-portrait-wrapper {
-    flex: 0 0 45%;
+    flex: 0 0 72px;
     width: 100%;
-    height: 45%;
-    max-height: 45%;
+    height: 72px;
+    max-height: 72px;
   }
 }
 
@@ -8966,6 +9011,14 @@ body:not(.hud-compact) .hud-center {
   width: min(92vw, 500px) !important;
 }
 
+/* Narrow pointer-fine windows: the bottom-right toast slot has no room beside the
+   centre bar, so it stacks just above the HUD like the left loot feed. */
+@media (max-width: 840px) {
+  body:not(.hud-compact) #toast {
+    bottom: calc(var(--hud-h, 114px) + 8px);
+  }
+}
+
 @media (max-width: 640px) {
   body:not(.hud-compact) .gothic-hud {
     display: flex;
@@ -8975,7 +9028,7 @@ body:not(.hud-compact) .hud-center {
     row-gap: 4px;
   }
   body.hud-compact #toast {
-    bottom: calc(var(--hud-bottom, 108px) + 14px + env(safe-area-inset-bottom));
+    bottom: calc(var(--hud-h, 60px) + 10px);
     max-width: min(280px, 72vw);
   }
   #mission-dispatch {

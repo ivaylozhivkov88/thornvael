@@ -3,6 +3,7 @@ import { RARITY_COLORS } from '../src/fx/cursor-target';
 import {
   DROP_LOG_FADE_MS,
   DROP_LOG_GOLD_COLOR,
+  DROP_LOG_GRAIL_COLOR,
   DROP_LOG_MAX_ROWS,
   DROP_LOG_QUEST_COLOR,
   DROP_LOG_ROW_LIFETIME_MS,
@@ -46,7 +47,7 @@ describe('drop log stack', () => {
     }
   });
 
-  it('keeps gold and quest rows outside the rarity palette', () => {
+  it('keeps gold, quest and grail rows outside the rarity palette', () => {
     expect(goldLine(142)).toBe('142 gold');
     expect(goldLine(-3)).toBe('0 gold');
     // Gold is meta grey, never the rare yellow, so a drop stays the brightest row.
@@ -54,6 +55,19 @@ describe('drop log stack', () => {
     expect(DROP_LOG_GOLD_COLOR).not.toBe(RARITY_COLORS.rare);
     expect(DROP_LOG_QUEST_COLOR).not.toBe(RARITY_COLORS.rare);
     expect(DROP_LOG_QUEST_COLOR).not.toBe(RARITY_COLORS.unique);
+    expect(DROP_LOG_GRAIL_COLOR).toBe(0xffd76a);
+    expect(DROP_LOG_GRAIL_COLOR).not.toBe(DROP_LOG_GOLD_COLOR);
+  });
+
+  it('accepts rare grail notices as their own gold-fed kind in the same capped stack', () => {
+    const log = new DropLogStack();
+    const row = log.push({ kind: 'grail', text: '🏆 NEW GRAIL: The Red Tithe', color: DROP_LOG_GRAIL_COLOR }, 10);
+    expect(row.kind).toBe('grail');
+    expect(row.color).toBe(DROP_LOG_GRAIL_COLOR);
+    for (let i = 1; i <= DROP_LOG_MAX_ROWS; i++) {
+      log.push({ kind: 'item', text: `row ${i}`, color: 0xffffff }, 10 + i);
+    }
+    expect(log.entries).toHaveLength(DROP_LOG_MAX_ROWS);
   });
 
   it('holds full brightness for 4 s and is gone by 5.5 s', () => {
@@ -71,8 +85,6 @@ describe('drop log lines', () => {
 
   it('appends the hint only when the item actually carries one', () => {
     expect(itemUseAt({ useAt: '  the Hollow Stair ' })).toBe('the Hollow Stair');
-    expect(itemLine('Ollstone II', 'the Hollow Stair')).toBe(
-      'Ollstone II (use it at the Hollow Stair)',
-    );
+    expect(itemLine('Ollstone II', 'the Hollow Stair')).toBe('Ollstone II (use it at the Hollow Stair)');
   });
 });

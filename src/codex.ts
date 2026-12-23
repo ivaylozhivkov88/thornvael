@@ -1086,7 +1086,18 @@ export function isGrailDiscovered(keyOrItemId: string | number, sim?: Sim): bool
       if (memoryGrail.has(`unique:${slug(name)}`)) return true;
     }
     const baseId = inst?.baseId ?? -1;
-    if (baseId >= 0 && (memoryGrail.has(`armory:${baseId}`) || memoryDiscovered.has(baseId))) return true;
+    // A rare instance must be tracked by its own Grail entry: an already-discovered
+    // base armour/weapon must never hide an undiscovered unique/set/runeword on it.
+    const instRare = inst as { quality?: string; runeword?: unknown } | undefined;
+    const rareInstance =
+      instRare?.quality === 'unique' ||
+      instRare?.quality === 'set' ||
+      Boolean(instRare?.runeword) ||
+      def?.rarity === 'unique' ||
+      def?.rarity === 'artifact' ||
+      def?.rarity === 'set' ||
+      Boolean(def?.set);
+    if (!rareInstance && baseId >= 0 && (memoryGrail.has(`armory:${baseId}`) || memoryDiscovered.has(baseId))) return true;
     return false;
   }
 

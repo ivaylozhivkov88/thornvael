@@ -302,11 +302,12 @@ import { createSaveExitConfirmer } from "./ui/save-exit-confirm";
 import { CameraController } from "./camera";
 import { LootOverlayManager } from "./loot-overlay";
 import { DropLog, itemUseAt } from "./ui/drop-log";
+import { grailFeedLine } from "./ui/grail-feed";
 import {
   HudController,
   getBeltPotions as getBeltPotionsHelper,
 } from "./hud-controller";
-import { discoverBossTrophy, discoverItem, onDiscovery } from "./codex";
+import { discoverBossTrophy, discoverItem, onGrailDiscovery } from "./codex";
 import { SpellbookUi } from "./spellbookui";
 import { ClassSkillsUi } from "./skillsscreen";
 import { PauseMenu } from "./pausemenu";
@@ -1350,8 +1351,9 @@ const {
 
 // --- classic ARPG Style Ground Loot Overlay ---
 const lootOverlay = new LootOverlayManager();
-// RB-04: plain-text pickup/gold/quest stack in the bottom-left (no panel).
+// RB-04: plain-text pickup/gold/quest/grail stack in the bottom-left feed (no panel).
 const dropLog = new DropLog();
+const grailNotifiedAt = new Map<string, number>();
 let altMobileToggle = false;
 
 function ensureLootOverlay(): HTMLElement {
@@ -7473,9 +7475,22 @@ function toast(msg: string, action?: { label: string; run: () => void }): void {
   t.hidden = false;
   if (!action) toastTimer = window.setTimeout(() => (t.hidden = true), 3000);
 }
-onDiscovery((id) => {
-  const item = getItemDef(id);
-  if (item) toast(`✨ Codex: Discovered ${item.name}!`);
+onGrailDiscovery((res) => {
+  const line = grailFeedLine(res);
+  if (!line) return;
+  const now = typeof performance === "undefined" ? Date.now() : performance.now();
+  const last = grailNotifiedAt.get(res.entry.key);
+  if (last !== undefined && now - last < 1200) return;
+  grailNotifiedAt.set(res.entry.key, now);
+  if (grailNotifiedAt.size > 64) {
+    for (const [key, at] of grailNotifiedAt) {
+      if (now - at > 10_000) grailNotifiedAt.delete(key);
+    }
+  }
+  // Desktop: one gold row in the bottom-left loot feed. Compact phones hide
+  // that feed (RB-04), so the same rare notice falls back to the toast slot.
+  if (dropLog.enabled) dropLog.pushGrail(line.text);
+  else toast(line.text);
 });
 function openPanel(
   title: string,
@@ -8039,6 +8054,7 @@ if (telemetry.enabled) {
   const barEl = document.querySelector<HTMLElement>(".bar");
   const miniEl = document.getElementById("minimap");
   const miniBtnEl = document.getElementById("btn-minimap-toggle");
+  const hudEl = document.getElementById("gothic-hud");
   const sync = (): void => {
     if (barEl) {
       const r = barEl.getBoundingClientRect();
@@ -8046,6 +8062,17 @@ if (telemetry.enabled) {
         "--hud-top",
         `${Math.ceil(r.bottom) + 6}px`,
       );
+    }
+    // Bottom HUD height drives the clearance for the docked dialogue, the
+    // loot/grail feed and the toast slot (desktop 114px, compact phone ~55px).
+    if (hudEl) {
+      const hr = hudEl.getBoundingClientRect();
+      if (hr.height > 0) {
+        document.documentElement.style.setProperty(
+          "--hud-h",
+          `${Math.ceil(hr.height)}px`,
+        );
+      }
     }
     // The minimap is now a full-viewport transparent automap overlay, so anchor the ALT
     // button and compact quest tracker to the small zoom button instead of the canvas.
@@ -8060,11 +8087,12 @@ if (telemetry.enabled) {
       }
     }
   };
-  if (barEl || miniEl || miniBtnEl) {
+  if (barEl || miniEl || miniBtnEl || hudEl) {
     sync();
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(sync);
       if (barEl) ro.observe(barEl);
+      if (hudEl) ro.observe(hudEl);
       if (miniBtnEl) ro.observe(miniBtnEl);
       else if (miniEl) ro.observe(miniEl);
     }
