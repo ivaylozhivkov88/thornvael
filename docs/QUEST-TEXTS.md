@@ -53,6 +53,7 @@ Real results:
 - `node tools/check-repo.mjs` → passed.
 - `npx vite build` → OK.
 - `npx biome check` on new test + probe → clean.
+- First push `c7f740f5` CI/Deploy failed on two pre-existing guards that pin the Act 1 side-quest reward set: `tests/mission-choice.test.ts` (expected 4 unique reward ids, now 8 — updated to include the four sq62–sq65 uniques) and `tests/wiki-data.test.ts` (`src/wiki/data/lore.json` stale — regenerated with `node tools/build-wiki-data.mjs`, 20 files/2401 entries/0 placeholders). Both pass after the fix (34/34 with `quest-texts`).
 
 Live probe (`tools/quest-texts-live-probe.mjs`, real production build via `vite preview`, full Chromium 1280×720):
 - served `/thornvael/data/content/side-quests-3.json`: sq62–sq65 quest reward and all terminal step rewards equal the expected uniques (`ok: true` for all 4);

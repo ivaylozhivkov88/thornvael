@@ -468,9 +468,13 @@ describe('T-029 batch 3 (m07-m11, side quests, uniques)', () => {
     }
     expect([...items].sort()).toEqual([
       'uniq-alder-flatbow',
+      'uniq-briar-stalker-hood',
       'uniq-copper-grounding-ring',
       'uniq-flintbound-cuirass',
+      'uniq-ford-wader-greaves',
+      'uniq-granary-tithe-seal',
       'uniq-leaden-parish-amulet',
+      'uniq-willow-snare-bow',
     ]);
     const chronicle = read<{ id: string }[]>('public/data/content/uniques-act1-chronicle.json');
     expect(chronicle.map((u) => u.id).sort()).toEqual([
