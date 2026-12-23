@@ -35,13 +35,13 @@ export function equipmentLayers(h: HeroState) {
  * the skill ranks kept separate. Summing the three skill tracks and subtracting
  * two put a level-4 hero at "Lvl 6/7" (playtest run 7, N3).
  */
-export function heroHudLevel(h: Pick<HeroState, 'level' | 'skill'>): {
+export function heroHudLevel(h: Pick<HeroState, 'level' | 'skill'> & { skillPoints?: number }): {
   level: number;
   skillPoints: number;
 } {
   return {
     level: Math.max(1, Math.floor(h.level ?? 1)),
-    skillPoints: h.skill.reduce((sum, rank) => sum + rank, 0),
+    skillPoints: Math.max(0, Math.floor(h.skillPoints ?? 0)),
   };
 }
 
