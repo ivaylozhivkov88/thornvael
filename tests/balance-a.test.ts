@@ -6,6 +6,7 @@ import { Kind } from '../src/sim/combat';
 import { addStatus, spellHit } from '../src/sim/spells';
 import { SPELLS, St, Tk } from '../src/sim/spelldata';
 import { createHero, executeHeroSkill, heroCommand, type HeroSkillId } from '../src/sim/hero';
+import { staminaMax } from '../src/sim/mechanics';
 import { HERO_SKILL_STATS } from '../src/sim/hero-skill-stats';
 import { Sim } from '../src/sim/sim';
 import {
@@ -42,20 +43,20 @@ const sid = (name: string): number => {
   return i;
 };
 
-/** Balance Package A (STEP 3) — exact expected legacy numbers from the order. */
-const EXPECTED: Record<HeroSkillId, { mana: number; cd: number }> = {
-  whirlwind: { mana: 15, cd: 50 },
-  shield_charge: { mana: 12, cd: 75 },
-  iron_bulwark: { mana: 20, cd: 150 },
-  frost_nova: { mana: 20, cd: 75 },
-  teleport: { mana: 25, cd: 100 },
-  chain_lightning: { mana: 22, cd: 50 },
-  barbed_volley: { mana: 13, cd: 75 },
-  weir_snares: { mana: 16, cd: 100 },
-  gale_pin: { mana: 20, cd: 125 },
-  grave_chill: { mana: 14, cd: 80 },
-  quicklime_cloud: { mana: 18, cd: 110 },
-  bone_splinter: { mana: 22, cd: 100 },
+/** Balance Package A (STEP 3) - exact expected legacy numbers. Warrior costs moved to stamina (paket13-053). */
+const EXPECTED: Record<HeroSkillId, { mana: number; stamina: number; cd: number }> = {
+  whirlwind: { mana: 0, stamina: 55, cd: 50 },
+  shield_charge: { mana: 0, stamina: 35, cd: 75 },
+  iron_bulwark: { mana: 0, stamina: 50, cd: 150 },
+  frost_nova: { mana: 20, stamina: 0, cd: 75 },
+  teleport: { mana: 25, stamina: 0, cd: 100 },
+  chain_lightning: { mana: 22, stamina: 0, cd: 50 },
+  barbed_volley: { mana: 13, stamina: 0, cd: 75 },
+  weir_snares: { mana: 16, stamina: 0, cd: 100 },
+  gale_pin: { mana: 20, stamina: 0, cd: 125 },
+  grave_chill: { mana: 14, stamina: 0, cd: 80 },
+  quicklime_cloud: { mana: 18, stamina: 0, cd: 110 },
+  bone_splinter: { mana: 22, stamina: 0, cd: 100 },
 };
 
 describe('Balance A — point 1: castable vs honest synergy-only, refund, no dead choices', () => {
@@ -158,9 +159,16 @@ describe('Balance A — point 2: tree numbers equal legacy execution (one source
   it('HERO_SKILL_STATS and every castable tree node match the exact order numbers', () => {
     for (const id of Object.keys(EXPECTED) as HeroSkillId[]) {
       expect(HERO_SKILL_STATS[id].mana, `${id} mana`).toBe(EXPECTED[id].mana);
+      expect(HERO_SKILL_STATS[id].stamina, `${id} stamina`).toBe(EXPECTED[id].stamina);
       expect(HERO_SKILL_STATS[id].cd, `${id} cd`).toBe(EXPECTED[id].cd);
       const node = skillNodeForHeroSkill(id)!;
-      expect(node.manaCost, `${node.id} tree mana`).toBe(EXPECTED[id].mana);
+      // Warrior skills pay stamina from the run pool (paket13-053); other classes keep mana.
+      expect(node.manaCost, `${node.id} tree mana`).toBe(
+        EXPECTED[id].stamina > 0 ? undefined : EXPECTED[id].mana,
+      );
+      expect(node.staminaCost, `${node.id} tree stamina`).toBe(
+        EXPECTED[id].stamina > 0 ? EXPECTED[id].stamina : undefined,
+      );
       expect(node.cooldownTicks, `${node.id} tree cd`).toBe(EXPECTED[id].cd);
     }
   });
@@ -187,9 +195,14 @@ describe('Balance A — point 2: tree numbers equal legacy execution (one source
       const h = createHero(sim, 0, c.cls, false, 1);
       sim.cb.mana[0] = 999;
       sim.cb.manaMax[0] = 999;
+      const beforeStamina = h.stamina ?? staminaMax(h.attr[0]);
       const ok = executeHeroSkill(sim, c.id, c.x, c.y, c.target ? 1 : undefined);
       expect(ok, `${c.id} cast`).toBe(true);
       expect(sim.cb.mana[0], `${c.id} mana spent`).toBe(999 - EXPECTED[c.id].mana);
+      if (EXPECTED[c.id].stamina > 0) {
+        expect(h.stamina, `${c.id} stamina spent`).toBe(beforeStamina - EXPECTED[c.id].stamina);
+        expect(h.staminaPause, `${c.id} regen pause`).toBe(25);
+      }
       expect(h.skillCd?.[c.id], `${c.id} cd ticks`).toBe(EXPECTED[c.id].cd);
     }
   });

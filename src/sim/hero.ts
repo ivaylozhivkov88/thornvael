@@ -15,7 +15,6 @@ import {
   STAMINA_DRAIN,
   STAMINA_REGEN_IDLE,
   STAMINA_REGEN_WALK,
-  calculateEffectiveMFTable,
   staminaMax,
   staminaResumeAt,
 } from "./mechanics";
@@ -44,14 +43,9 @@ import {
   rollLoot,
   type ItemDef,
 } from "./items";
-import {
-  calculateActiveSetBonuses,
-  ALL_SET_ITEMS,
-  COMBINED_SET_ITEMS,
-} from "./sets";
+import { calculateActiveSetBonuses, COMBINED_SET_ITEMS } from "./sets";
 import {
   ALL_UNIQUE_ARTIFACTS,
-  UNIQUE_ARTIFACTS,
   rollMagicItem,
   rollRareItem,
 } from "./affixes";
@@ -136,6 +130,8 @@ export interface HeroState {
   running?: boolean;
   /** Current stamina; absent = full. */
   stamina?: number;
+  /** Ticks left without stamina regeneration after paying a stamina-priced skill (paket13-053 §2.4). */
+  staminaPause?: number;
   /** Pinnacle Writ used: the vault is open. */
   pinnacle?: boolean;
   /** Number of hero deaths in this run. */
@@ -998,6 +994,25 @@ export function addHeroXp(sim: Sim, amount: number): boolean {
   return leveled;
 }
 
+/** Paket13-053 §2.4: after a stamina-priced skill, regeneration pauses for 25 ticks (1 s). */
+export const STAMINA_SKILL_REGEN_PAUSE_TICKS = 25;
+
+/**
+ * Pay a skill price from the ONE stamina pool (same pool as running). Refuses when
+ * the pool cannot cover the price: never negative, never partially paid, cooldown
+ * untouched by the caller (paket13-053 §2.5). A skill can be paid below the 1/4
+ * run-resume threshold — that threshold is only for resuming a run.
+ */
+export function spendStamina(h: HeroState, cost: number): boolean {
+  if (cost <= 0) return true;
+  const max = staminaMax(h.attr[0]);
+  const cur = h.stamina ?? max;
+  if (cur < cost) return false;
+  h.stamina = cur - cost;
+  h.staminaPause = STAMINA_SKILL_REGEN_PAUSE_TICKS;
+  return true;
+}
+
 /** Stamina pool and run state for one tick. Absent fields mean full stamina and walking, so old replays are unchanged. */
 export function staminaTick(sim: Sim, h: HeroState): void {
   const max = staminaMax(h.attr[0]);
@@ -1008,11 +1023,20 @@ export function staminaTick(sim: Sim, h: HeroState): void {
     if (next <= 0) h.running = false;
     h.stamina = next;
   } else if (cur < max) {
+    // Skill payment pause (paket13-053 §2.4): no regeneration while it lasts.
+    if (h.staminaPause !== undefined && h.staminaPause > 0) {
+      h.staminaPause -= 1;
+      if (h.staminaPause <= 0) delete h.staminaPause;
+      return;
+    }
     h.stamina = Math.min(
       max,
       cur + (moving ? STAMINA_REGEN_WALK : STAMINA_REGEN_IDLE),
     );
     if (h.stamina >= max) delete h.stamina;
+  } else if (h.staminaPause !== undefined && h.staminaPause > 0) {
+    h.staminaPause -= 1;
+    if (h.staminaPause <= 0) delete h.staminaPause;
   }
 }
 
@@ -1024,7 +1048,7 @@ export function heroRunning(sim: Sim): boolean {
 
 export function heroTick(sim: Sim): void {
   const h = sim.hero;
-  if (h && (h.running || h.stamina !== undefined)) staminaTick(sim, h);
+  if (h && (h.running || h.stamina !== undefined || h.staminaPause !== undefined)) staminaTick(sim, h);
   if (!h || !h.skillCd) return;
   for (const k in h.skillCd) {
     if (h.skillCd[k] > 0) h.skillCd[k]--;
@@ -1169,8 +1193,8 @@ export function executeHeroSkill(
 
   switch (skill) {
     case "whirlwind": {
-      if (h.cls !== Cls.Warrior || cb.mana[id] < HERO_SKILL_STATS.whirlwind.mana) return false;
-      cb.mana[id] -= HERO_SKILL_STATS.whirlwind.mana;
+      // Warrior resource = stamina (paket13-053): paid from the run pool, not mana.
+      if (h.cls !== Cls.Warrior || !spendStamina(h, HERO_SKILL_STATS.whirlwind.stamina)) return false;
       h.skillCd[skill] = HERO_SKILL_STATS.whirlwind.cd; // 2.0s cooldown
       const r2 = (2.5 * FP) ** 2;
       for (let u = 0; u < sim.count; u++) {
@@ -1186,7 +1210,7 @@ export function executeHeroSkill(
       return true;
     }
     case "shield_charge": {
-      if (h.cls !== Cls.Warrior || cb.mana[id] < HERO_SKILL_STATS.shield_charge.mana) return false;
+      if (h.cls !== Cls.Warrior || (h.stamina ?? staminaMax(h.attr[0])) < HERO_SKILL_STATS.shield_charge.stamina) return false;
       let tx = x !== undefined ? Math.round(x * FP) : -1;
       let ty = y !== undefined ? Math.round(y * FP) : -1;
       let foe = target ?? -1;
@@ -1205,7 +1229,7 @@ export function executeHeroSkill(
       const dist = Math.hypot(dx, dy);
       if (dist > 7.0 * FP) return false;
 
-      cb.mana[id] -= HERO_SKILL_STATS.shield_charge.mana;
+      if (!spendStamina(h, HERO_SKILL_STATS.shield_charge.stamina)) return false;
       h.skillCd[skill] = HERO_SKILL_STATS.shield_charge.cd; // 3.0s cooldown
       const stopDist = foe >= 0 ? 0.8 * FP : 0;
       const moveDist = Math.max(0, dist - stopDist);
@@ -1240,8 +1264,7 @@ export function executeHeroSkill(
       return true;
     }
     case "iron_bulwark": {
-      if (h.cls !== Cls.Warrior || cb.mana[id] < HERO_SKILL_STATS.iron_bulwark.mana) return false;
-      cb.mana[id] -= HERO_SKILL_STATS.iron_bulwark.mana;
+      if (h.cls !== Cls.Warrior || !spendStamina(h, HERO_SKILL_STATS.iron_bulwark.stamina)) return false;
       h.skillCd[skill] = HERO_SKILL_STATS.iron_bulwark.cd; // 6.0s cooldown
       const shieldVal = syn(80 + totals(h)[0] * 6);
       addStatus(sim, id, St.Shield, 300, shieldVal);
@@ -1769,88 +1792,17 @@ export type MonsterRank =
   | "superUnique"
   | "boss";
 
-/** D2 `ItemRatio.txt` Normal row base divisors: one success in `divisor` rolls. */
-export const QUALITY_BASE_DIVISORS = {
-  unique: 400,
-  set: 160,
-  rare: 100,
-  magic: 34,
-} as const;
-
-export const QUALITY_FACTORS = {
-  unique: 40,
-  set: 20,
-  rare: 10,
-  magic: 5,
-} as const;
-
-/** Quality bias (reduces the divisor, increasing the chance of higher quality drops). */
-export const QUALITY_BIAS: Record<
-  MonsterRank,
-  Record<"unique" | "set" | "rare" | "magic", number>
-> = {
-  normal: { unique: 0, set: 0, rare: 0, magic: 0 },
-  minion: { unique: 0, set: 0, rare: 0, magic: 0 },
-  champion: { unique: 60, set: 40, rare: 25, magic: 8 },
-  elite: { unique: 100, set: 70, rare: 40, magic: 12 },
-  superUnique: { unique: 120, set: 80, rare: 50, magic: 15 },
-  boss: { unique: 160, set: 100, rare: 60, magic: 20 },
-};
-
 /**
- * Diminishing returns formula for Magic Find (MF):
- * - Magic: effectiveMF = MF (uncapped)
- * - Rare: effectiveMF = Math.floor((MF * 500) / (MF + 500))
- * - Set: effectiveMF = Math.floor((MF * 400) / (MF + 400))
- * - Unique: effectiveMF = Math.floor((MF * 250) / (MF + 250))
+ * Rarity scale B (canon from 23.12.2026, paket13-045 §1) replaces the scale A
+ * D2 divisor table on the drop path. See `src/sim/rarity-scale-b.ts`.
  */
-export function calculateEffectiveMF(
-  mf: number,
-  quality: "unique" | "set" | "rare" | "magic",
-): number {
-  return calculateEffectiveMFTable(mf)[quality];
-}
-
-/**
- * Divisor adjustment:
- * div = Math.max(minLimit, baseDiv - (monsterTier - itemTier) * factor - monsterBias)
- */
-export function calculateQualityDivisor(
-  baseDiv: number,
-  monsterTier: number,
-  itemTier: number,
-  factor = 20,
-  monsterBias = 0,
-  minLimit = 1,
-): number {
-  return Math.max(
-    minLimit,
-    baseDiv - (monsterTier - itemTier) * factor - monsterBias,
-  );
-}
-
-/**
- * Chance denominator:
- * chance = Math.floor((div * 1000) / (1000 + effectiveMF * 10))
- * The result is “one success in `chance` rolls”: a divisor of 400 is the classic 1-in-400.
- */
-export function calculateQualityChance(
-  div: number,
-  effectiveMF: number,
-): number {
-  return Math.max(1, Math.floor((div * 1000) / (1000 + effectiveMF * 10)));
-}
-
-/**
- * Quality roll check, D2 style: `rnd(chance) === 0` is the one success in `chance`.
- */
-export function rollQualitySuccess(
-  chance: number,
-  rnd: (n: number) => number,
-): boolean {
-  if (chance <= 1) return true;
-  return rnd(chance) < 1;
-}
+import {
+  rollScaleBQuality,
+  rollGoldColumnAmount,
+  upgradeToActBossGuarantee,
+  type ScaleBQuality,
+} from "./rarity-scale-b";
+export * from "./rarity-scale-b";
 
 /**
  * Difficulty scaling on No-Drop rate:
@@ -1906,11 +1858,26 @@ export interface LootDropResult {
   magicDef?: ItemDef;
   /** True when a unique was picked outside the exact slot+tier pool (E4 telemetry). */
   fallback?: boolean;
+  /** Scale B fallback: the rolled rarity fell down one step (unique/set → rare) at the same slot+tier. */
+  fallbackFrom?: ItemQuality;
+  /** Act-boss first-kill guarantee could not be honoured: both unique and set pools are empty for slot/tier. */
+  guaranteeFailed?: boolean;
+}
+
+export interface EvaluateQualityOptions {
+  /** Act-boss first kill: floor the gear roll to unique OR set (12:16 split, paket13-045 §4.3). */
+  guaranteedUniqueOrSet?: boolean;
 }
 
 /**
- * Evaluates the classic ARPG quality hierarchy:
- * Unique -> Set -> Rare -> Magic -> Normal
+ * Scale B quality roll (paket13-045 §1, paket13-046 §3–4):
+ * - rarity comes from the scale B table by rank (normal / boss rows), with the
+ *   recalibrated MF and difficulty multipliers; at MF 0, Normal, tier parity it is
+ *   the exact canon table;
+ * - set/unique are drawn ONLY from their own registries at the same slot+tier;
+ * - a missing registry entry falls DOWN one rarity step (unique/set → rare) at the
+ *   same slot+tier, never sideways to the other registry, never to another tier;
+ * - common/magic/rare stay on the base item (base pool records only).
  */
 export function evaluateQualityHierarchy(
   baseItemId: number,
@@ -1921,176 +1888,102 @@ export function evaluateQualityHierarchy(
   diff?: number | string,
   heroCls?: number,
   monsterFamily?: string,
+  opts: EvaluateQualityOptions = {},
 ): LootDropResult {
   const baseItem = getItemDef(baseItemId);
   if (!baseItem || baseItem.kind !== Ik.Gear) {
     return { quality: "normal", itemId: baseItemId, itemDef: baseItem };
   }
-  // Only uniques/sets the hero's class can actually wear can drop (4-class mask, Q7):
-  // archer/necromancer uniques no longer collapse into the warrior/mage pools.
+  // Only uniques/sets the hero's class can actually wear can drop (4-class mask, Q7).
   const kitMask = heroCls === undefined ? undefined : wearMaskForCls(heroCls);
   const wearable = (def: ItemDef): boolean => kitMask === undefined || (def.cls & kitMask) !== 0;
 
   const cal = getDifficultyCalibration(diff);
+  const rolled = rollScaleBQuality(
+    rank,
+    mf,
+    { uniqueDropMult: cal.uniqueDropMult, setDropMult: cal.setDropMult },
+    rnd,
+  );
+  const quality: ScaleBQuality = opts.guaranteedUniqueOrSet
+    ? upgradeToActBossGuarantee(rolled, rnd)
+    : rolled;
 
-  // 1. Unique Check
-  const effMFUnique = calculateEffectiveMF(mf, "unique");
-  const biasUnique = QUALITY_BIAS[rank].unique;
-  const baseDivUnique = Math.max(
-    1,
-    Math.round(QUALITY_BASE_DIVISORS.unique / cal.uniqueDropMult),
+  const uniquePool = ALL_UNIQUE_ARTIFACTS.filter(
+    (a) => wearable(a) && (a.act === undefined || a.act <= monsterTier),
   );
-  const divUnique = calculateQualityDivisor(
-    baseDivUnique,
-    monsterTier,
-    baseItem.tier,
-    QUALITY_FACTORS.unique,
-    biasUnique,
+  const exactUniques = uniquePool.filter(
+    (a) => a.slot === baseItem.slot && a.tier === baseItem.tier,
   );
-  const chanceUnique = calculateQualityChance(divUnique, effMFUnique);
-  if (rollQualitySuccess(chanceUnique, rnd)) {
-    // Pick from unified ALL_UNIQUE_ARTIFACTS matching slot/tier if available.
-    // Act gate (Q7): a unique cannot drop ahead of its content act — monsterTier is the
-    // map-assigned tier that already encodes act progression, so gate on def.act <= it.
-    // Target farm (Q7): uniques whose drop_from is this monster's family are picked
-    // first when one matches slot+tier, so farming the named foe actually helps.
-    const uniquePool = ALL_UNIQUE_ARTIFACTS.filter(
-      (a) => wearable(a) && (a.act === undefined || a.act <= monsterTier),
-    );
-    const exactMatches = uniquePool.filter(
-      (a) => a.slot === baseItem.slot && a.tier === baseItem.tier,
-    );
+  const exactSets = COMBINED_SET_ITEMS.filter(
+    (s) => wearable(s) && s.slot === baseItem.slot && s.tier === baseItem.tier,
+  );
+  const pickUnique = (): LootDropResult | null => {
+    if (exactUniques.length === 0) return null;
+    // Target farm (Q7): uniques whose drop_from is this monster's family are picked first.
     const targeted = monsterFamily
-      ? exactMatches.filter((a) => a.dropFrom === monsterFamily)
+      ? exactUniques.filter((a) => a.dropFrom === monsterFamily)
       : [];
-    let slotMatches: ItemDef[];
-    // E4: mark picks that fell outside the exact slot+tier pool so their frequency
-    // is measurable instead of silently changing the rolled rarity.
-    let usedFallback = false;
-    if (targeted.length > 0) {
-      slotMatches = targeted;
-    } else if (exactMatches.length > 0) {
-      slotMatches = exactMatches;
-      if (!exactMatches.some((a) => UNIQUE_ARTIFACTS.includes(a))) {
-        const fallbackBuiltin = UNIQUE_ARTIFACTS.find(
-          (a) => a.slot === baseItem.slot && (a.act === undefined || a.act <= monsterTier),
-        );
-        if (fallbackBuiltin) {
-          slotMatches = [fallbackBuiltin, ...exactMatches];
-          usedFallback = true;
-        }
-      }
-    } else {
-      slotMatches = uniquePool.filter((a) => a.slot === baseItem.slot);
-      usedFallback = slotMatches.length > 0;
-    }
-    if (slotMatches.length > 0) {
-      const match = slotMatches[rnd(slotMatches.length)];
-      const regId = itemId(match.name);
-      return {
-        quality: "unique",
-        itemId: regId >= 0 ? regId : baseItemId,
-        itemDef: match,
-        ...(usedFallback ? { fallback: true } : {}),
-      };
-    }
-  }
+    const pool = targeted.length > 0 ? targeted : exactUniques;
+    const match = pool[rnd(pool.length)];
+    const regId = itemId(match.name);
+    return { quality: "unique", itemId: regId >= 0 ? regId : baseItemId, itemDef: match };
+  };
+  const pickSet = (): LootDropResult | null => {
+    if (exactSets.length === 0) return null;
+    const match = exactSets[rnd(exactSets.length)];
+    const regId = itemId(match.name);
+    return { quality: "set", itemId: regId >= 0 ? regId : baseItemId, itemDef: match };
+  };
+  const rareOnBase = (fallbackFrom?: ItemQuality): LootDropResult => ({
+    quality: "rare",
+    itemId: baseItemId,
+    itemDef: baseItem,
+    magicDef: rollRareItem(baseItem, baseItem.tier, rnd),
+    ...(fallbackFrom ? { fallbackFrom } : {}),
+  });
 
-  // 2. Set Check
-  const effMFSet = calculateEffectiveMF(mf, "set");
-  const biasSet = QUALITY_BIAS[rank].set;
-  const baseDivSet = Math.max(
-    1,
-    Math.round(QUALITY_BASE_DIVISORS.set / cal.setDropMult),
-  );
-  const divSet = calculateQualityDivisor(
-    baseDivSet,
-    monsterTier,
-    baseItem.tier,
-    QUALITY_FACTORS.set,
-    biasSet,
-  );
-  const chanceSet = calculateQualityChance(divSet, effMFSet);
-  if (rollQualitySuccess(chanceSet, rnd)) {
-    // Pick from unified COMBINED_SET_ITEMS matching slot/tier if available
-    const setPool = COMBINED_SET_ITEMS.filter(wearable);
-    const exactMatches = setPool.filter(
-      (s) => s.slot === baseItem.slot && s.tier === baseItem.tier,
-    );
-    let slotMatches =
-      exactMatches.length > 0
-        ? exactMatches
-        : setPool.filter((s) => s.slot === baseItem.slot);
-    if (
-      exactMatches.length > 0 &&
-      !exactMatches.some((s) => ALL_SET_ITEMS.includes(s))
-    ) {
-      const fallbackBuiltin = ALL_SET_ITEMS.find(
-        (s) => s.slot === baseItem.slot,
-      );
-      if (fallbackBuiltin) slotMatches = [fallbackBuiltin, ...exactMatches];
+  if (quality === "unique") {
+    const u = pickUnique();
+    if (u) return u;
+    if (opts.guaranteedUniqueOrSet) {
+      // The guarantee (unique OR set) is not lost by fallback: an empty unique
+      // registry may fall to set, but both empty is a data defect, never a quiet rare.
+      const s = pickSet();
+      if (s) return { ...s, fallbackFrom: "unique" };
+      return { quality: "unique", itemId: baseItemId, itemDef: baseItem, guaranteeFailed: true };
     }
-    if (slotMatches.length > 0) {
-      const match = slotMatches[rnd(slotMatches.length)];
-      const regId = itemId(match.name);
-      return {
-        quality: "set",
-        itemId: regId >= 0 ? regId : baseItemId,
-        itemDef: match,
-      };
-    }
+    // Fallback DOWN one step at the same slot+tier: unique → rare (never to set).
+    return rareOnBase("unique");
   }
-
-  // 3. Rare Check
-  const effMFRare = calculateEffectiveMF(mf, "rare");
-  const biasRare = QUALITY_BIAS[rank].rare;
-  const divRare = calculateQualityDivisor(
-    QUALITY_BASE_DIVISORS.rare,
-    monsterTier,
-    baseItem.tier,
-    QUALITY_FACTORS.rare,
-    biasRare,
-  );
-  const chanceRare = calculateQualityChance(divRare, effMFRare);
-  if (rollQualitySuccess(chanceRare, rnd)) {
-    // Rare: prefix AND suffix
-    const magicDef = rollRareItem(baseItem, baseItem.tier, rnd);
+  if (quality === "set") {
+    const s = pickSet();
+    if (s) return s;
+    if (opts.guaranteedUniqueOrSet) {
+      const u = pickUnique();
+      if (u) return { ...u, fallbackFrom: "set" };
+      return { quality: "set", itemId: baseItemId, itemDef: baseItem, guaranteeFailed: true };
+    }
+    // Fallback DOWN one step: set → rare.
+    return rareOnBase("set");
+  }
+  if (quality === "rare") {
     return {
       quality: "rare",
       itemId: baseItemId,
       itemDef: baseItem,
-      magicDef,
+      magicDef: rollRareItem(baseItem, baseItem.tier, rnd),
     };
   }
-
-  // 4. Magic Check
-  const effMFMagic = calculateEffectiveMF(mf, "magic");
-  const biasMagic = QUALITY_BIAS[rank].magic;
-  const divMagic = calculateQualityDivisor(
-    QUALITY_BASE_DIVISORS.magic,
-    monsterTier,
-    baseItem.tier,
-    QUALITY_FACTORS.magic,
-    biasMagic,
-  );
-  const chanceMagic = calculateQualityChance(divMagic, effMFMagic);
-  if (rollQualitySuccess(chanceMagic, rnd)) {
-    // Magic: prefix OR suffix
-    const magicDef = rollMagicItem(baseItem, baseItem.tier, rnd, "magic");
+  if (quality === "magic") {
     return {
       quality: "magic",
       itemId: baseItemId,
       itemDef: baseItem,
-      magicDef,
+      magicDef: rollMagicItem(baseItem, baseItem.tier, rnd, "magic"),
     };
   }
-
-  // 5. Normal Fallback
-  return {
-    quality: "normal",
-    itemId: baseItemId,
-    itemDef: baseItem,
-  };
+  return { quality: "normal", itemId: baseItemId, itemDef: baseItem };
 }
 
 /**
@@ -2110,15 +2003,6 @@ export const RANK_DROPS: Record<
   elite: { picks: 1, potions: 4, gold: 0, minQuality: "magic" },
   superUnique: { picks: 2, potions: 4, gold: 0, minQuality: "rare" },
   boss: { picks: 2, potions: 4, gold: 0, minQuality: "rare" },
-};
-
-/** Ordering used by the RB-07 quality floor: a drop may not land below its rank minimum. */
-const QUALITY_RANK: Record<ItemQuality, number> = {
-  normal: 0,
-  magic: 1,
-  rare: 2,
-  set: 3,
-  unique: 4,
 };
 
 /** Classic cap: never more than six item/potion/gold drops from one kill. */
@@ -2143,6 +2027,11 @@ export function dropLoot(sim: Sim, t: number): void {
     fam === "gorrathul" ||
     fam === "vesperion" ||
     fam === "ashkarath";
+  // Scale B (paket13-045 §1/§4): only the FIRST kill of an act boss carries the
+  // unique/set guarantee; repeat kills roll the plain boss row (0/30/42/16/12).
+  const bossKey = fam || `unit:${sim.cb.kind[t] ?? 0}`;
+  const firstActBossKill = isActBoss && !sim.bossFirstKills[bossKey];
+  if (isActBoss) sim.bossFirstKills[bossKey] = true;
 
   let picks = 1;
   if (isActBoss) {
@@ -2248,46 +2137,12 @@ export function dropLoot(sim: Sim, t: number): void {
       diff,
       sim.hero.cls,
       fam,
+      { guaranteedUniqueOrSet: firstActBossKill && pick === 0 },
     );
 
-    if (
-      isActBoss &&
-      pick === 0 &&
-      drop.quality !== "unique" &&
-      drop.quality !== "set"
-    ) {
-      const kitMask = wearMaskForCls(sim.hero.cls);
-      const highTierUniques = ALL_UNIQUE_ARTIFACTS.filter(
-        (a) => a.tier >= 4 && (a.cls & kitMask) !== 0 && (a.act === undefined || a.act <= monsterTier),
-      );
-      if (highTierUniques.length > 0) {
-        const u = highTierUniques[lootRng.int(highTierUniques.length)];
-        const regId = itemId(u.name);
-        drop = {
-          quality: "unique",
-          itemId: regId >= 0 ? regId : baseItemId,
-          itemDef: u,
-        };
-      }
-    }
-
-    // Act bosses promise an item of magic quality or better.
-    if (rank === "boss" && pick === 0 && drop.quality === "normal") {
-      const baseDef = getItemDef(baseItemId);
-      if (baseDef?.kind === Ik.Gear) {
-        drop = {
-          quality: "magic",
-          itemId: baseItemId,
-          itemDef: baseDef,
-          magicDef: rollMagicItem(
-            baseDef,
-            monsterTier,
-            (n) => lootRng.int(n),
-            "magic",
-          ),
-        };
-      }
-    }
+    // Act boss first kill guarantee is inside the evaluate call above. The material
+    // add-on (2× fragment III + 1× fragment IV) is BLOCKED until the fragment
+    // currency exists (paket13-057) — no invented placeholder drop.
 
     // Secondary relic roll on boss/champion/elite kills when a pick lands on Normal:
     // allow Runes & Gems from SPECIAL_ITEMS. Every rare rank takes part, so an old
@@ -2321,31 +2176,21 @@ export function dropLoot(sim: Sim, t: number): void {
       }
     }
 
-    // RB-07 quality floor: the first pick of a rare rank must land at or above
-    // its guaranteed minimum, so an elite never coughs up a plain white item.
-    // Rune/gem relic rolls replace `itemId`, stand on their own as valuable
-    // finds, and are left untouched so their supply does not shrink.
-    if (pick === 0 && spec.minQuality && drop.itemId === baseItemId) {
-      const baseDef = getItemDef(baseItemId);
-      if (
-        baseDef?.kind === Ik.Gear &&
-        QUALITY_RANK[drop.quality] < QUALITY_RANK[spec.minQuality]
-      ) {
-        const mode = spec.minQuality === "rare" ? "rare" : "magic";
-        drop = {
-          quality: mode,
-          itemId: baseItemId,
-          itemDef: baseDef,
-          magicDef: rollMagicItem(baseDef, baseDef.tier, (n) => lootRng.int(n), mode),
-        };
-      }
-    }
-
-    // E4 telemetry: count the final unique outcome (after every override above).
+    // Telemetry (paket13-046 §4.5): count every rarity fallback with its reason,
+    // and the guaranteed act-boss floor outcome.
     if (drop.quality === "unique") {
       sim.lootUniques++;
       sim.lootUniqueByRank[rank] = (sim.lootUniqueByRank[rank] ?? 0) + 1;
-      if (drop.fallback) sim.lootFallbacks++;
+    }
+    if (drop.guaranteeFailed) {
+      sim.lootGuaranteeFailures++;
+    }
+    if (drop.fallbackFrom) {
+      const key = `${drop.fallbackFrom}->${drop.quality}`;
+      sim.lootRarityFallbacks[key] = (sim.lootRarityFallbacks[key] ?? 0) + 1;
+      sim.lootFallbacks++;
+    } else if (drop.fallback) {
+      sim.lootFallbacks++;
     }
 
     let finalItemId = drop.itemId;
@@ -2383,10 +2228,8 @@ export function dropLoot(sim: Sim, t: number): void {
   // come before the potions: potions are the filler that soaks up whatever room is
   // left under the six-drop cap, so a rare special drop is never crowded out.
   if (spec.gold > 0 && spawnedDrops < MAX_DROPS_PER_KILL) {
-    const amount = Math.max(
-      1,
-      Math.round((spec.gold + monsterTier * 8) * (1 + diff * 0.25)),
-    );
+    // Gold column quantity by tier (paket13-046 §5.3): base 5/10/20/40/80 × 50–150%.
+    const amount = rollGoldColumnAmount(monsterTier, (n) => lootRng.int(n));
     placeGold(amount);
   }
 
@@ -2461,6 +2304,7 @@ export function hashHero(h: HeroState | null, mix: (v: number) => void): void {
   if (h.pinnacle) mix(0x91ac);
   if (h.running) mix(0x5a17);
   if (h.stamina !== undefined) mix(0x57a0 + h.stamina);
+  if (h.staminaPause !== undefined) mix(0x57b1 + h.staminaPause);
   if (h.activeAura) hashStr(mix, h.activeAura);
   if (h.spellRank)
     h.spellRank.forEach((r, i) => {

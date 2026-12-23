@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  QUALITY_BASE_DIVISORS,
-  QUALITY_BIAS,
-  QUALITY_FACTORS,
   RANK_DROPS,
   MAX_DROPS_PER_KILL,
-  calculateQualityChance,
+  RARITY_SCALE_B,
+  RARITY_SCALE_B_PCT,
+  SCALE_B_GUARANTEE_SPLIT,
+  effectiveMfScaleB,
   evaluateQualityHierarchy,
-  rollQualitySuccess,
+  scaleBQualityOdds,
+  scaleBWeights,
 } from '../src/sim/hero';
 import { ALL_UNIQUE_ARTIFACTS, JSON_UNIQUE_ARTIFACTS } from '../src/sim/affixes';
 import { CLS_MAGE, CLS_WARRIOR } from '../src/sim/item-types';
@@ -32,21 +33,31 @@ const ALLOWED_STATS_KEYS = new Set([
   'minion_hp', 'minion_dmg',
 ]);
 
-describe('T-038 piece 1: single rarity truth table', () => {
-  it('keeps the quality base divisors, factors and rank bias at the classic values', () => {
-    expect(QUALITY_BASE_DIVISORS).toEqual({ unique: 400, set: 160, rare: 100, magic: 34 });
-    expect(QUALITY_FACTORS).toEqual({ unique: 40, set: 20, rare: 10, magic: 5 });
-    expect(QUALITY_BIAS.normal).toEqual({ unique: 0, set: 0, rare: 0, magic: 0 });
-    expect(QUALITY_BIAS.boss).toEqual({ unique: 160, set: 100, rare: 60, magic: 20 });
+describe('T-038 piece 1: single rarity truth table (scale B canon 23.12.2026)', () => {
+  it('pins the scale B canon: normal 77.65/18/3.5/0.60/0.25 and boss 0/30/42/16/12', () => {
+    expect(RARITY_SCALE_B_PCT.normal).toEqual({ unique: 0.25, set: 0.6, rare: 3.5, magic: 18, normal: 77.65 });
+    expect(RARITY_SCALE_B_PCT.boss).toEqual({ unique: 12, set: 16, rare: 42, magic: 30, normal: 0 });
+    expect(RARITY_SCALE_B.normal).toEqual({ unique: 25, set: 60, rare: 350, magic: 1800, normal: 7765 });
+    expect(RARITY_SCALE_B.boss).toEqual({ unique: 1200, set: 1600, rare: 4200, magic: 3000, normal: 0 });
+    expect(SCALE_B_GUARANTEE_SPLIT).toEqual({ unique: 12, set: 16 });
   });
 
-  it('turns a divisor into a 1-in-N chance and only a zero roll succeeds', () => {
-    for (const [q, div] of Object.entries(QUALITY_BASE_DIVISORS)) {
-      expect(calculateQualityChance(div, 0), q).toBe(div);
-    }
-    expect(rollQualitySuccess(400, () => 0)).toBe(true);
-    expect(rollQualitySuccess(400, () => 1)).toBe(false);
-    expect(rollQualitySuccess(1, () => 99)).toBe(true);
+  it('rolls the exact point table at reference conditions and scales MF with scale B caps', () => {
+    const normal = scaleBQualityOdds('normal', 0);
+    expect(normal.unique).toBeCloseTo(0.0025, 6);
+    expect(normal.set).toBeCloseTo(0.006, 6);
+    expect(normal.rare).toBeCloseTo(0.035, 6);
+    expect(normal.magic).toBeCloseTo(0.18, 6);
+    expect(normal.normal).toBeCloseTo(0.7765, 6);
+    const boss = scaleBQualityOdds('boss', 0);
+    expect(boss).toEqual({ unique: 0.12, set: 0.16, rare: 0.42, magic: 0.3, normal: 0 });
+    // MF lifts the rare tiers monotonically and never touches the total.
+    const w0 = scaleBWeights('normal', 0);
+    const w100 = scaleBWeights('normal', 100);
+    expect(w100.unique).toBeGreaterThan(w0.unique);
+    expect(w100.magic).toBeGreaterThan(w0.magic);
+    expect(w100.unique + w100.set + w100.rare + w100.magic + w100.normal).toBe(10000);
+    expect(effectiveMfScaleB(100, 'unique')).toBeCloseTo(50, 6);
   });
 });
 

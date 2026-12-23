@@ -775,7 +775,7 @@ const SKILL_META: Record<
 > = Object.fromEntries(
   Object.entries(HERO_SKILL_STATS).map(([id, stat]) => [
     id,
-    { cost: stat.mana, range: stat.range, kind: stat.kind },
+    { cost: stat.mana + stat.stamina, range: stat.range, kind: stat.kind },
   ]),
 ) as Record<
   HeroSkillId,

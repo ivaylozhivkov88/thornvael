@@ -4,21 +4,19 @@ import { Kind, nearestLoot, lootPos, Ord, POOLS } from '../src/sim/combat';
 import { FP } from '../src/sim/path';
 import { itemRarity } from '../src/sim/town';
 import {
-  calculateEffectiveMF,
   calculateNoDropRate,
-  calculateQualityChance,
-  calculateQualityDivisor,
   createHero,
   dropLoot,
   evaluateQualityHierarchy,
   getHeroMF,
   getMonsterRank,
-  QUALITY_BASE_DIVISORS,
-  QUALITY_BIAS,
+  RARITY_SCALE_B_PCT,
+  effectiveMfScaleB,
+  scaleBQualityOdds,
 } from '../src/sim/hero';
 import { ITEMS, Ik, Slot, } from '../src/sim/items';
 import { UNIQUE_ARTIFACTS } from '../src/sim/affixes';
-import { ALL_SET_ITEMS } from '../src/sim/sets';
+import { ALL_SET_ITEMS, COMBINED_SET_ITEMS } from '../src/sim/sets';
 import { Sim, } from '../src/sim/sim';
 
 function field(w: number, h: number): GameMap {
@@ -54,70 +52,33 @@ function createTestWorld(
 }
 
 describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
-  describe('1. Diminishing Returns for Magic Find (MF)', () => {
-    it('applies exact formulas for effective MF across all item qualities', () => {
-      const testCases = [0, 50, 100, 250, 400, 500, 1000];
-
-      for (const mf of testCases) {
-        // Magic: uncapped
-        expect(calculateEffectiveMF(mf, 'magic')).toBe(mf);
-
-        // Rare: (MF * 600) / (MF + 600)
-        const expectedRare = mf <= 0 ? 0 : Math.round((mf * 600) / (mf + 600));
-        expect(calculateEffectiveMF(mf, 'rare')).toBe(expectedRare);
-
-        // Set: (MF * 500) / (MF + 500)
-        const expectedSet = mf <= 0 ? 0 : Math.round((mf * 500) / (mf + 500));
-        expect(calculateEffectiveMF(mf, 'set')).toBe(expectedSet);
-
-        // Unique: (MF * 250) / (MF + 250)
-        const expectedUnique = mf <= 0 ? 0 : Math.round((mf * 250) / (mf + 250));
-        expect(calculateEffectiveMF(mf, 'unique')).toBe(expectedUnique);
-      }
+  describe('1. Rarity scale B (canon 23.12.2026) replaces scale A', () => {
+    it('pins the scale B table (normal 77.65/18/3.5/0.60/0.25; boss 0/30/42/16/12)', () => {
+      expect(RARITY_SCALE_B_PCT.normal).toEqual({ unique: 0.25, set: 0.6, rare: 3.5, magic: 18, normal: 77.65 });
+      expect(RARITY_SCALE_B_PCT.boss).toEqual({ unique: 12, set: 16, rare: 42, magic: 30, normal: 0 });
     });
 
-    it('handles negative or zero MF safely', () => {
-      expect(calculateEffectiveMF(0, 'unique')).toBe(0);
-      expect(calculateEffectiveMF(-50, 'set')).toBe(0);
-      expect(calculateEffectiveMF(-100, 'rare')).toBe(0);
-      expect(calculateEffectiveMF(-1, 'magic')).toBe(0);
+    it('handles negative or zero MF safely and lifts rare tiers monotonically', () => {
+      expect(effectiveMfScaleB(0, 'unique')).toBe(0);
+      expect(effectiveMfScaleB(-50, 'set')).toBe(0);
+      expect(effectiveMfScaleB(-100, 'rare')).toBe(0);
+      const o0 = scaleBQualityOdds('normal', 0);
+      const o300 = scaleBQualityOdds('normal', 300);
+      expect(o300.unique).toBeGreaterThan(o0.unique);
+      expect(o300.set).toBeGreaterThan(o0.set);
+      expect(o300.rare).toBeGreaterThan(o0.rare);
+      expect(o300.magic).toBeGreaterThan(o0.magic);
     });
 
-    it('demonstrates asymptotic diminishing returns behavior', () => {
-      // Unique approaches 250
-      expect(calculateEffectiveMF(1000, 'unique')).toBe(200);
-      expect(calculateEffectiveMF(10000, 'unique')).toBe(244);
-      expect(calculateEffectiveMF(100000, 'unique')).toBe(249);
-
-      // Set approaches 500
-      expect(calculateEffectiveMF(1000, 'set')).toBe(333);
-      expect(calculateEffectiveMF(10000, 'set')).toBe(476);
-      expect(calculateEffectiveMF(100000, 'set')).toBe(498);
-
-      // Rare approaches 600
-      expect(calculateEffectiveMF(1000, 'rare')).toBe(375);
-      expect(calculateEffectiveMF(10000, 'rare')).toBe(566);
-      expect(calculateEffectiveMF(100000, 'rare')).toBe(596);
-
-      // Magic has no cap
-      expect(calculateEffectiveMF(1000, 'magic')).toBe(1000);
-      expect(calculateEffectiveMF(10000, 'magic')).toBe(10000);
-    });
-
-    it('calculates divisor and chance adjustment properly with MF', () => {
-      const baseDiv = QUALITY_BASE_DIVISORS.unique; // 400
-      const div = calculateQualityDivisor(baseDiv, 3, 3, 40, 0, 1);
-      expect(div).toBe(400);
-
-      // With 0 MF: chance = (400 * 1000) / 1000 = 400 -> one success in 400
-      const chanceNoMF = calculateQualityChance(div, 0);
-      expect(chanceNoMF).toBe(400);
-
-      // With 100 MF on Unique: effMF = 71 -> (400 * 1000) / (1000 + 710) = 400000 / 1710 = 233
-      const effMF = calculateEffectiveMF(100, 'unique');
-      const chanceWithMF = calculateQualityChance(div, effMF);
-      expect(chanceWithMF).toBe(233);
-      expect(chanceWithMF).toBeLessThan(chanceNoMF); // Higher chance of rolling success
+    it('keeps diminishing returns below the scale B caps', () => {
+      // unique cap 100% => effective MF approaches 100, set 120, rare 150, magic 200
+      expect(effectiveMfScaleB(1000, 'unique')).toBeCloseTo(90.9, 1);
+      expect(effectiveMfScaleB(10000, 'unique')).toBeCloseTo(99.0, 1);
+      expect(effectiveMfScaleB(1000, 'set')).toBeCloseTo(107.1, 1);
+      expect(effectiveMfScaleB(1000, 'rare')).toBeCloseTo(130.4, 1);
+      expect(effectiveMfScaleB(1000, 'magic')).toBeCloseTo(166.7, 1);
+      // higher MF never lowers a rare-tier chance
+      expect(scaleBQualityOdds('normal', 500).unique).toBeGreaterThan(scaleBQualityOdds('normal', 100).unique);
     });
   });
 
@@ -126,39 +87,30 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
     const potionId = ITEMS.findIndex((d) => d.kind === Ik.Potion);
 
     it('evaluates to Unique when Unique check succeeds', () => {
-      // rnd returns 0 -> rnd(chance) < 100 succeeds on the first (Unique) check
+      // Exact slot/tier uniques are rolled first because rnd()=0 selects them.
       const res = evaluateQualityHierarchy(swordId, 5, 'boss', 100, () => 0);
       expect(res.quality).toBe('unique');
       expect(res.itemDef).toBeDefined();
       expect(res.itemDef?.slot).toBe(Slot.Weapon);
-      expect(UNIQUE_ARTIFACTS).toContain(res.itemDef);
+      expect(res.itemDef?.tier).toBe(ITEMS[swordId].tier);
     });
 
     it('evaluates to Set when Unique fails but Set succeeds', () => {
-      // rnd call sequence:
-      // Call 1 (Unique check): returns 500 (fails since 500 >= 100)
-      // Call 2 (Set check): returns 0 (succeeds since 0 < 100)
-      let callCount = 0;
-      const rnd = () => {
-        callCount++;
-        return callCount === 1 ? 500 : 0;
-      };
-
-      const res = evaluateQualityHierarchy(swordId, 3, 'champion', 50, rnd);
+      // Scale B normal row: 0..24 unique, 25..84 set, 85..434 rare.
+      const res = evaluateQualityHierarchy(swordId, 3, 'champion', 50, (n) => 50 % n);
       expect(res.quality).toBe('set');
       expect(res.itemDef).toBeDefined();
       expect(res.itemDef?.slot).toBe(Slot.Weapon);
-      expect(ALL_SET_ITEMS).toContain(res.itemDef);
+      expect(COMBINED_SET_ITEMS).toContain(res.itemDef);
     });
 
     it('evaluates to Rare when Unique and Set fail but Rare succeeds', () => {
-      // Unique fails, Set fails, Rare succeeds
+      // 100 lands in the rare band (85..434); later calls are affix rolls.
       let callCount = 0;
       const rnd = (n: number) => {
         callCount++;
-        if (callCount <= 2) return 500; // Fail Unique & Set
-        if (callCount === 3) return 0; // Succeed Rare
-        return callCount % n; // Affix rolls
+        if (callCount === 1) return 100;
+        return callCount % n;
       };
 
       const res = evaluateQualityHierarchy(swordId, 3, 'normal', 0, rnd);
@@ -171,15 +123,8 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
     });
 
     it('evaluates to Magic when Unique, Set, Rare fail but Magic succeeds', () => {
-      let callCount = 0;
-      const rnd = (n: number) => {
-        callCount++;
-        if (callCount <= 3) return 500; // Fail Unique, Set, Rare
-        if (callCount === 4) return 0; // Succeed Magic
-        return callCount % n; // Affix rolls
-      };
-
-      const res = evaluateQualityHierarchy(swordId, 2, 'normal', 0, rnd);
+      // 500 lands in the magic band (435..2234); affix rolls use the same constant.
+      const res = evaluateQualityHierarchy(swordId, 2, 'normal', 0, () => 500);
       expect(res.quality).toBe('magic');
       expect(res.magicDef).toBeDefined();
       // Magic has prefix OR suffix
@@ -187,8 +132,8 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
     });
 
     it('evaluates to Normal when all quality rolls fail', () => {
-      // Every check returns 999 -> fails Unique, Set, Rare, Magic
-      const res = evaluateQualityHierarchy(swordId, 1, 'normal', 0, () => 999);
+      // 9999 lands in the common band (2235..9999) of the normal scale B row.
+      const res = evaluateQualityHierarchy(swordId, 1, 'normal', 0, () => 9999);
       expect(res.quality).toBe('normal');
       expect(res.itemId).toBe(swordId);
       expect(res.itemDef?.name).toBe(ITEMS[swordId].name);
@@ -259,14 +204,13 @@ describe('classic ARPG 2-Stage Drop Rate & Quality Engine', () => {
       expect(bags() - afterElite).toBeLessThanOrEqual(6);
     });
 
-    it('grants positive quality bias to champions and bosses', () => {
-      expect(QUALITY_BIAS.normal.unique).toBe(0);
-      expect(QUALITY_BIAS.champion.unique).toBeGreaterThan(0);
-      expect(QUALITY_BIAS.boss.unique).toBeGreaterThan(QUALITY_BIAS.champion.unique);
-
-      expect(QUALITY_BIAS.normal.rare).toBe(0);
-      expect(QUALITY_BIAS.champion.rare).toBeGreaterThan(0);
-      expect(QUALITY_BIAS.boss.rare).toBeGreaterThan(QUALITY_BIAS.champion.rare);
+    it('uses the scale B boss row (common 0, unique 12) above the normal row', () => {
+      const normal = scaleBQualityOdds('normal', 0);
+      const boss = scaleBQualityOdds('boss', 0);
+      expect(normal.normal).toBeCloseTo(0.7765, 6);
+      expect(boss.normal).toBe(0);
+      expect(boss.unique).toBeGreaterThan(normal.unique);
+      expect(boss.rare).toBeGreaterThan(normal.rare);
     });
 
     it('places multiple drops with non-overlapping offsets', () => {

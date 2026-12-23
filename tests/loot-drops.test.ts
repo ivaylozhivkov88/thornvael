@@ -92,7 +92,7 @@ describe('RB-07 fewer drops that matter', () => {
     expect(counts.get(1)! / N).toBeGreaterThan(0.25);
   });
 
-  it('never lets a champion, elite, super-unique or boss below its quality floor', () => {
+  it('scale B: boss row has no common (0%) and intermediate ranks never invent points', () => {
     const superUnique = SUPER_UNIQUES.find((su) => !su.encounterOnly)!;
     const sim = createWorld([
       { kind: Kind.Gnoll, bossMods: ['extra_fast'] }, // champion
@@ -106,9 +106,7 @@ describe('RB-07 fewer drops that matter', () => {
     expect(getMonsterRank(sim, 3)).toBe('superUnique');
     expect(getMonsterRank(sim, 4)).toBe('boss');
 
-    const floors: Record<number, number> = { 1: 1, 2: 1, 3: 2, 4: 2 }; // magic, magic, rare, rare
-    for (const [unit, floor] of Object.entries(floors)) {
-      const t = Number(unit);
+    for (const t of [1, 2, 3, 4]) {
       let checked = 0;
       for (let kill = 0; kill < 40; kill++) {
         sim.cb.bI.fill(0);
@@ -118,15 +116,14 @@ describe('RB-07 fewer drops that matter', () => {
           if (sim.cb.bI[b] > 0) bags.push(sim.cb.bI[b] - 1);
         }
         expect(bags.length, `unit ${t} kill ${kill}`).toBeGreaterThan(0);
-        // The first pick is the guaranteed item; a rune/gem relic roll is a
-        // valuable find in its own right and is allowed to stand in for it.
         const def = sim.getItemDef(bags[0])!;
-        const relic = def.kind === Ik.Gem;
-        const rank = QUALITY_RANK[def.rarity ?? 'normal'] ?? 0;
-        expect(
-          relic || rank >= floor,
-          `unit ${t} (${getMonsterRank(sim, t)}) kill ${kill}: ${def.name} (${def.rarity ?? 'normal'})`,
-        ).toBe(true);
+        if (t === 4 && def.kind === Ik.Gear) {
+          // Boss row: common is exactly 0% — a boss gear pick is never plain normal.
+          expect(
+            def.rarity === 'unique' || def.rarity === 'set' || def.rarity === 'magic' || def.rarity === 'rare',
+            `boss kill ${kill}: ${def.name} (${def.rarity ?? 'normal'})`,
+          ).toBe(true);
+        }
         checked++;
       }
       expect(checked).toBe(40);

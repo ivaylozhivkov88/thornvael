@@ -203,6 +203,6 @@ export function setMonsters(data: { palettes: readonly MonsterPaletteDef[]; fami
 export function installData(files: DataFiles): void {
   setSpells(parseSpells(files.spells));
   const parsed = parseItems(files.items);
-  setItems([...parsed, ...ALL_SET_ITEMS, ...UNIQUE_ARTIFACTS]);
+  setItems({ base: parsed, set: ALL_SET_ITEMS, unique: UNIQUE_ARTIFACTS });
   if (files.monsters !== undefined) setMonsters(parseMonsters(files.monsters));
 }

@@ -117,19 +117,20 @@ const CASTABLE: Readonly<Record<string, HeroSkillId>> = {
   nec_thr_1: 'bone_splinter',
 };
 
-const LEGACY_NUMBERS: Readonly<Record<HeroSkillId, { mana: number; cd: number }>> = {
-  whirlwind: { mana: 15, cd: 50 },
-  shield_charge: { mana: 12, cd: 75 },
-  iron_bulwark: { mana: 20, cd: 150 },
-  frost_nova: { mana: 20, cd: 75 },
-  teleport: { mana: 25, cd: 100 },
-  chain_lightning: { mana: 22, cd: 50 },
-  barbed_volley: { mana: 13, cd: 75 },
-  weir_snares: { mana: 16, cd: 100 },
-  gale_pin: { mana: 20, cd: 125 },
-  grave_chill: { mana: 14, cd: 80 },
-  quicklime_cloud: { mana: 18, cd: 110 },
-  bone_splinter: { mana: 22, cd: 100 },
+const LEGACY_NUMBERS: Readonly<Record<HeroSkillId, { mana: number; stamina: number; cd: number }>> = {
+  // Warrior resource = stamina (paket13-053): 55 / 35 / 50 from the 305 starting pool.
+  whirlwind: { mana: 0, stamina: 55, cd: 50 },
+  shield_charge: { mana: 0, stamina: 35, cd: 75 },
+  iron_bulwark: { mana: 0, stamina: 50, cd: 150 },
+  frost_nova: { mana: 20, stamina: 0, cd: 75 },
+  teleport: { mana: 25, stamina: 0, cd: 100 },
+  chain_lightning: { mana: 22, stamina: 0, cd: 50 },
+  barbed_volley: { mana: 13, stamina: 0, cd: 75 },
+  weir_snares: { mana: 16, stamina: 0, cd: 100 },
+  gale_pin: { mana: 20, stamina: 0, cd: 125 },
+  grave_chill: { mana: 14, stamina: 0, cd: 80 },
+  quicklime_cloud: { mana: 18, stamina: 0, cd: 110 },
+  bone_splinter: { mana: 22, stamina: 0, cd: 100 },
 };
 
 const avg = (s: (typeof SPELLS)[number]): number => (s.max > 0 ? (s.min + s.max) / 2 : 0);
@@ -299,8 +300,15 @@ describe('Balance B — P1 guards', () => {
       const node = skillNodeForHeroSkill(id)!;
       expect(node, id).toBeDefined();
       expect(HERO_SKILL_STATS[id].mana, `${id} stats mana`).toBe(LEGACY_NUMBERS[id].mana);
+      expect(HERO_SKILL_STATS[id].stamina, `${id} stats stamina`).toBe(LEGACY_NUMBERS[id].stamina);
       expect(HERO_SKILL_STATS[id].cd, `${id} stats cd`).toBe(LEGACY_NUMBERS[id].cd);
-      expect(node.manaCost, `${node.id} tree mana`).toBe(LEGACY_NUMBERS[id].mana);
+      // Warrior skills moved to staminaCost (paket13-053); other classes keep manaCost.
+      expect(node.manaCost, `${node.id} tree mana`).toBe(
+        LEGACY_NUMBERS[id].stamina > 0 ? undefined : LEGACY_NUMBERS[id].mana,
+      );
+      expect(node.staminaCost, `${node.id} tree stamina`).toBe(
+        LEGACY_NUMBERS[id].stamina > 0 ? LEGACY_NUMBERS[id].stamina : undefined,
+      );
       expect(node.cooldownTicks, `${node.id} tree cd`).toBe(LEGACY_NUMBERS[id].cd);
       expect(node.synergyOnly, `${node.id} not synergy-only`).toBeFalsy();
     }

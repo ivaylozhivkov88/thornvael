@@ -364,11 +364,12 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
       'barbed_volley', 'weir_snares', 'gale_pin',
       'grave_chill', 'quicklime_cloud', 'bone_splinter',
     ] as const;
-    const legacy: { id: string; mana: number; cd: number }[] = [];
+    const legacy: { id: string; mana: number; stamina: number; cd: number }[] = [];
     for (const id of legacyIds) {
-      const m = new RegExp(`${id}: \\{ mana: (\\d+), cd: (\\d+)`).exec(statsSrc);
+      // Warrior skills carry stamina (paket13-053), other classes mana.
+      const m = new RegExp(`${id}: \\{ mana: (\\d+), stamina: (\\d+), cd: (\\d+)`).exec(statsSrc);
       expect(m, `${id} stats`).not.toBeNull();
-      legacy.push({ id, mana: Number(m![1]), cd: Number(m![2]) });
+      legacy.push({ id, mana: Number(m![1]), stamina: Number(m![2]), cd: Number(m![3]) });
     }
     expect(legacy.length).toBe(12);
     const classBit = [1, 2, 4, 8];
@@ -390,11 +391,12 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
       const myLegacy = legacy.filter((l) => classLegacy[cls].includes(l.id));
       expect(myLegacy.length).toBe(3);
       for (const l of myLegacy) {
-        expect(basic.cost, `${basic.name} cost vs ${l.id}`).toBeLessThan(l.mana);
+        const price = l.stamina > 0 ? l.stamina : l.mana;
+        expect(basic.cost, `${basic.name} cost vs ${l.id}`).toBeLessThan(price);
         expect(basic.cd, `${basic.name} cd vs ${l.id}`).toBeLessThan(l.cd);
       }
       skillRows.push(
-        `class ${classNames[cls]}: basic ${basic.name} ${basicAvg.toFixed(1)}dmg/${basic.cost}m/${basic.cd}t vs skills ${myLegacy.map((l) => `${l.id} ${l.mana}m/${l.cd}t`).join(', ')}`,
+        `class ${classNames[cls]}: basic ${basic.name} ${basicAvg.toFixed(1)}dmg/${basic.cost}m/${basic.cd}t vs skills ${myLegacy.map((l) => `${l.id} ${l.stamina > 0 ? `${l.stamina}st` : `${l.mana}m`}/${l.cd}t`).join(', ')}`,
       );
     }
     for (const r of skillRows) console.log(`Q26 skills ${r}`);

@@ -35,28 +35,13 @@ const success = (chance) => (chance <= 1 ? 1 : 1 / chance);
  */
 export function rankOdds(hero, rank, mf = 0, tier = 3, dropChance = TRASH_DROP_CHANCE / 100) {
   const spec = hero.RANK_DROPS[rank];
-  const bias = hero.QUALITY_BIAS[rank];
-  const monsterTier = tier;
-  const itemTier = tier;
-
-  const chanceOf = (quality) => {
-    const div = hero.calculateQualityDivisor(
-      hero.QUALITY_BASE_DIVISORS[quality],
-      monsterTier,
-      itemTier,
-      hero.QUALITY_FACTORS[quality],
-      bias[quality],
-    );
-    return success(
-      hero.calculateQualityChance(div, hero.calculateEffectiveMF(mf, quality)),
-    );
-  };
-
-  const pUnique = chanceOf('unique');
-  const pSet = (1 - pUnique) * chanceOf('set');
-  const pRare = (1 - pUnique - pSet) * chanceOf('rare');
-  const pMagic = (1 - pUnique - pSet - pRare) * chanceOf('magic');
-  const pNormal = 1 - pUnique - pSet - pRare - pMagic;
+  // Scale B (paket13-045 §1): one roll against the canon table (exact at MF 0, Normal, tier parity).
+  const p = hero.scaleBQualityOdds(rank, mf);
+  const pUnique = p.unique;
+  const pSet = p.set;
+  const pRare = p.rare;
+  const pMagic = p.magic;
+  const pNormal = p.normal;
 
   const isTrash = rank === 'normal' || rank === 'minion';
   const effectiveDrop = isTrash ? dropChance : 1;
@@ -94,16 +79,8 @@ export function trashDropChance(hero, items, kind, diff = 1) {
 
 /** The same per-pick quality odds, for the “possible uniques by slot” notes. */
 export function rollOdds(hero, quality, mf, rank, monsterTier = 3, itemTier = 3) {
-  const div = hero.calculateQualityDivisor(
-    hero.QUALITY_BASE_DIVISORS[quality],
-    monsterTier,
-    itemTier,
-    hero.QUALITY_FACTORS[quality],
-    hero.QUALITY_BIAS[rank][quality],
-  );
-  const chance = hero.calculateQualityChance(
-    div,
-    hero.calculateEffectiveMF(mf, quality),
-  );
-  return { chance, oneIn: chance, percent: 100 / chance };
+  // Scale B: per-pick probability; `chance` stays 1-in-N, `percent` is its percent share.
+  const p = hero.scaleBQualityOdds(rank, mf)[quality] ?? 0;
+  const chance = p > 0 ? 1 / p : Infinity;
+  return { chance, oneIn: chance, percent: p * 100 };
 }

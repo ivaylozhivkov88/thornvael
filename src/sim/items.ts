@@ -757,16 +757,64 @@ export const itemId = (name: string): number => {
 /** Loot pools: [category][tier] -> item ids. Categories: 0 gear, 1 potion, 2 learn. */
 let POOL: number[][][] = [];
 
-export function setItems(defs: readonly ItemDef[]): void {
+/**
+ * Provenance tag of each runtime item record (spec 45 §2, paket13-046 §2): set by
+ * the loading code from WHICH registry submitted the record — never read from a
+ * `rarity` field, `kind`, name or id prefix (the items have no rarity field).
+ */
+export type ItemOrigin = 'base' | 'set' | 'unique';
+let ITEM_ORIGINS: ItemOrigin[] = [];
+
+export function itemOrigin(id: number): ItemOrigin | undefined {
+  return ITEM_ORIGINS[id];
+}
+
+export interface ItemRegistries {
+  /** Ordinary bases from items.json (loot pool + bases). */
+  readonly base: readonly ItemDef[];
+  /** Set registry (built-in + JSON set pieces). */
+  readonly set: readonly ItemDef[];
+  /** Unique registry (built-in + JSON uniques). */
+  readonly unique: readonly ItemDef[];
+}
+
+/**
+ * Load the runtime item registry from its three origin lists. A duplicate name
+ * (id) across two registries is a load-time error, never "first one wins"
+ * (paket13-046 §2.4). Gear pools are filled from origin `base` only, which is the
+ * P0 closure: a set/unique record can never be picked as an ordinary base.
+ */
+export function setItems(registries: ItemRegistries): void {
+  const defs: ItemDef[] = [];
+  const origins: ItemOrigin[] = [];
+  const seen = new Map<string, ItemOrigin>();
+  for (const origin of ['base', 'set', 'unique'] as const) {
+    for (const d of registries[origin]) {
+      const prev = seen.get(d.name);
+      if (prev !== undefined) {
+        throw new Error(`item "${d.name}" is registered in both ${prev} and ${origin} registries`);
+      }
+      seen.set(d.name, origin);
+      defs.push(d);
+      origins.push(origin);
+    }
+  }
   LIST.length = 0;
   LIST.push(...defs);
+  ITEM_ORIGINS = origins;
   clearDynamicItems();
   POOL = [0, 1, 2, 3, 4, 5].map(() => [[], [], [], [], [], []]);
   ITEMS.forEach((d, id) => {
-    if (POOL[d.kind] && POOL[d.kind][d.tier]) {
-      POOL[d.kind][d.tier].push(id);
-    }
+    if (!POOL[d.kind] || !POOL[d.kind][d.tier]) return;
+    // Origin filter (not a rarity field): only ordinary bases enter the gear pool.
+    if (d.kind === Ik.Gear && ITEM_ORIGINS[id] !== 'base') return;
+    POOL[d.kind][d.tier].push(id);
   });
+}
+
+/** Gear base ids per tier (origin `base` only) — test/audit helper. */
+export function baseGearPoolIds(tier: number): number[] {
+  return (POOL[0] && POOL[0][tier] ? POOL[0][tier] : []).slice();
 }
 
 /**

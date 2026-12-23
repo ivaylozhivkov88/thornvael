@@ -209,6 +209,12 @@ export class Sim {
   lootFallbacks = 0;
   lootUniques = 0;
   lootUniqueByRank: Record<string, number> = {};
+  /** Scale B rarity fallbacks by reason (`unique->rare`, `set->rare`). */
+  lootRarityFallbacks: Record<string, number> = {};
+  /** Act-boss first-kill guarantees that could not be honoured (empty registry defect). */
+  lootGuaranteeFailures = 0;
+  /** Act bosses whose first kill was already rolled this session (guarantee only on the first). */
+  bossFirstKills: Record<string, boolean> = {};
   readonly cb: CombatState;
   /** The player's hero (attributes, pack, gear), or null in games without one. Set up with createHero before the first tick. */
   hero: HeroState | null = null;
@@ -468,8 +474,20 @@ export class Sim {
   }
 
   /** E4 loot telemetry snapshot (session counters, not saved state). */
-  lootDiagnostics(): { uniques: number; fallbacks: number; byRank: Record<string, number> } {
-    return { uniques: this.lootUniques, fallbacks: this.lootFallbacks, byRank: { ...this.lootUniqueByRank } };
+  lootDiagnostics(): {
+    uniques: number;
+    fallbacks: number;
+    byRank: Record<string, number>;
+    rarityFallbacks: Record<string, number>;
+    guaranteeFailures: number;
+  } {
+    return {
+      uniques: this.lootUniques,
+      fallbacks: this.lootFallbacks,
+      byRank: { ...this.lootUniqueByRank },
+      rarityFallbacks: { ...this.lootRarityFallbacks },
+      guaranteeFailures: this.lootGuaranteeFailures,
+    };
   }
 
   /** Walkable-region id of a tile, or -1 outside/blocked. Read-only; for AI gates (Q8). */

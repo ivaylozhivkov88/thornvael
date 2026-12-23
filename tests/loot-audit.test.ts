@@ -253,9 +253,13 @@ describe('E4: unique fallback picks are flagged for telemetry', () => {
       }
     }
     expect(fbSlot).toBeGreaterThanOrEqual(0);
-    const fbDrop = evaluateQualityHierarchy(baseFor(fbSlot, fbTier), 5, 'boss', 0, alwaysZero, 1, 0);
-    expect(fbDrop.quality).toBe('unique');
-    expect(fbDrop.fallback).toBe(true);
+    const fbBase = baseFor(fbSlot, fbTier);
+    const fbDrop = evaluateQualityHierarchy(fbBase, 5, 'boss', 0, alwaysZero, 1, 0);
+    // Scale B (paket13-046 §4): a missing exact slot+tier unique falls DOWN to rare
+    // at the same slot+tier — never sideways to another tier, slot or to set.
+    expect(fbDrop.quality).toBe('rare');
+    expect(fbDrop.fallbackFrom).toBe('unique');
+    expect(fbDrop.itemId).toBe(fbBase);
   });
 
   it('sim loot diagnostics start at zero and stay consistent', async () => {
@@ -265,7 +269,13 @@ describe('E4: unique fallback picks are flagged for telemetry', () => {
     const { createHero } = await import('../src/sim/hero');
     const g = createMission(loadDoc(BUILT_IN.market), 5);
     createHero(g.sim, 0, 0, true, 1);
-    expect(g.sim.lootDiagnostics()).toEqual({ uniques: 0, fallbacks: 0, byRank: {} });
+    expect(g.sim.lootDiagnostics()).toEqual({
+      uniques: 0,
+      fallbacks: 0,
+      byRank: {},
+      rarityFallbacks: {},
+      guaranteeFailures: 0,
+    });
     const diag = g.sim.lootDiagnostics();
     diag.byRank.boss = 99; // returned copy must not mutate the sim counters
     expect(g.sim.lootUniqueByRank.boss).toBeUndefined();

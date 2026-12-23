@@ -2,14 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   MAX_DROPS_PER_KILL,
-  QUALITY_BASE_DIVISORS,
-  QUALITY_BIAS,
-  QUALITY_FACTORS,
   RANK_DROPS,
-  calculateEffectiveMF,
   calculateNoDropRate,
-  calculateQualityChance,
-  calculateQualityDivisor,
+  scaleBQualityOdds,
 } from '../src/sim/hero';
 import { LOOT_RULES, SLOT_NAMES } from '../src/sim/items';
 import { ALL_UNIQUE_ARTIFACTS } from '../src/sim/affixes';
@@ -42,25 +37,16 @@ const round4 = (v: number): number => Number((v * 100).toFixed(4));
 const round2 = (v: number, d = 2): number => Number((v * 100).toFixed(d));
 
 type Rank = keyof typeof RANK_DROPS;
-type Quality = keyof typeof QUALITY_BASE_DIVISORS;
 
 function rankOdds(rank: Rank, mf: number, tier: number, dropChance: number) {
   const spec = RANK_DROPS[rank];
-  const bias = QUALITY_BIAS[rank];
-  const chanceOf = (quality: Quality): number => {
-    const div = calculateQualityDivisor(
-      QUALITY_BASE_DIVISORS[quality], tier, tier, QUALITY_FACTORS[quality], bias[quality],
-    );
-    return (() => {
-      const c = calculateQualityChance(div, calculateEffectiveMF(mf, quality));
-      return c <= 1 ? 1 : 1 / c;
-    })();
-  };
-  const pUnique = chanceOf('unique');
-  const pSet = (1 - pUnique) * chanceOf('set');
-  const pRare = (1 - pUnique - pSet) * chanceOf('rare');
-  const pMagic = (1 - pUnique - pSet - pRare) * chanceOf('magic');
-  const pNormal = 1 - pUnique - pSet - pRare - pMagic;
+  // Scale B (paket13-045 §1): one roll against the canon table.
+  const p = scaleBQualityOdds(rank, mf);
+  const pUnique = p.unique;
+  const pSet = p.set;
+  const pRare = p.rare;
+  const pMagic = p.magic;
+  const pNormal = p.normal;
   const effectiveDrop = rank === 'normal' || rank === 'minion' ? dropChance : 1;
   const effectivePicks = Math.min(spec.picks, MAX_DROPS_PER_KILL - spec.potions);
   return {
