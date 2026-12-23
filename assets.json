@@ -66065,6 +66065,3510 @@
       "license": "own",
       "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",
       "note": "RDY8 live before-fix evidence (real production build, full Chromium 1280x720): select-a-menu"
+    },
+    {
+      "path": "public/art/paket12/paket12-001-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-001-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-001-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-001-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-001-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-002-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-002-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-002-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-002-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-002-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-003-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-003-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-003-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-003-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-003-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-004-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-004-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-004-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-004-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-004-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-005-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-005-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-005-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-005-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-005-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-006-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-006-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-006-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-006-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-006-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-007-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-007-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-007-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-007-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-007-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-008-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-008-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-008-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-008-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-008-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-009-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-009-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-009-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-009-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-009-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-010-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-010-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-010-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-010-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-010-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-011-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-011-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-011-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-011-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-011-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-012-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-012-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-012-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-012-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-012-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-013-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-013-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-013-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-013-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-013-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-014-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-014-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-014-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-014-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-014-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-015-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-015-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-015-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-015-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-015-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-016-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-016-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-016-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-016-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-016-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-017-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-017-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-017-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-017-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-017-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-018-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-018-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-018-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-018-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-018-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-019-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-020-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-021-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-021-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-021-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-021-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-022-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-022-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-022-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-022-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-023-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-023-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-023-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-023-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-024-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-024-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-024-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-024-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-025-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-025-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-025-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-025-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-026-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-026-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-026-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-026-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-027-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-027-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-027-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-027-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-028-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-028-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-028-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-028-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-029-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-029-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-029-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-029-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-030-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-030-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-030-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-030-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-031-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-031-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-031-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-031-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-032-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-032-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-032-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-032-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-033-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-033-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-033-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-033-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-034-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-034-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-034-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-034-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-035-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-035-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-035-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-035-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-036-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-036-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-036-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-036-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-037-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-037-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-037-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-037-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-038-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-038-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-038-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-038-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-039-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-039-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-039-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-039-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-040-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-040-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-040-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-040-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-041-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-041-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-041-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-041-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-042-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-042-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-042-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-042-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-043-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-043-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-043-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-043-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-044-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-044-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-044-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-044-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-045-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-045-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-046-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-046-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-047-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-047-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-048-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-048-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-049-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-049-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-050-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-050-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-051-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-051-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-052-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-052-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-053-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-053-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-054-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-054-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-055-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-055-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-056-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-056-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-057-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-057-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-058-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-058-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-059-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-059-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-060-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-060-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-061-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-061-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-062-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-062-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-063-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-063-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-064-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-064-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-065-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-065-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-066-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-066-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-067-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-067-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-068-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-068-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-069-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-069-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-070-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-070-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-071-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-071-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-072-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-072-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-073-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-073-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-074-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-074-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-074-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-075-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-075-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-076-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-076-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-077-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-077-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-078-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-078-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-079-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-079-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-079-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-080-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-080-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-081-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-081-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-082-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-082-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-082-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-083-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-083-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-083-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-084-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-084-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-084-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-085-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-085-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-086-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-086-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-087-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-087-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-088-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-088-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-088-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-089-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-089-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-090-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-090-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-090-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-091-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-091-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-091-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-092-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-092-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-093-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-093-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-094-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-094-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-095-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-095-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-096-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-096-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-096-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-097-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-097-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-098-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-098-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-099-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-099-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-100-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-100-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-101-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-101-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-102-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-102-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-103-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-103-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-104-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-104-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-105-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-105-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-106-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-106-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-107-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-107-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-108-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-108-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-108-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-109-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-109-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-109-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-110-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-110-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-111-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-111-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-112-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-112-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-113-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-113-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-114-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-114-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-114-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-115-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-115-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-116-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-116-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-117-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-117-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-118-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-118-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-119-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-119-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-120-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-120-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-121-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-121-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-122-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-122-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-123-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-123-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-124-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-124-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-125-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-125-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-126-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-126-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-127-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-127-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-128-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-128-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-129-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-129-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-130-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-130-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-131-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-131-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-iron-shield-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-iron-shield-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-iron-shield-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-iron-shield-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-wooden-buckler-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-wooden-buckler-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-wooden-buckler-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-132-wooden-buckler-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-knight-shield-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-knight-shield-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-knight-shield-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-knight-shield-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-tower-shield-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-tower-shield-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-tower-shield-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-133-tower-shield-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-mithril-gale-buckler-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-mithril-gale-buckler-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-mithril-gale-buckler-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-mithril-gale-buckler-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-steel-kite-shield-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-steel-kite-shield-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-steel-kite-shield-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-134-steel-kite-shield-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-135-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-135-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-135-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-135-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-136-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-136-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-136-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-136-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-137-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-137-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-137-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-137-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-138-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-138-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-138-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-138-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-139-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-139-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-139-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-139-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-140-female-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-140-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-140-male-block.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-140-male-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-141-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-141-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-142-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-142-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-143-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-143-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-144-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-144-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-145-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-145-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-146-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-146-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-147-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-147-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-148-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-148-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-149-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-149-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-150-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-150-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-151-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-151-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-152-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-152-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-153-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-153-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-154-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-154-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-155-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-155-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-156-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-156-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-157-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-157-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-158-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-158-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-159-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-159-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-160-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-160-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-a1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-a2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-a3.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-a4.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-b.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-c1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-c2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-c3.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-c4.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-d1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-d2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-e1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-e2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-e3.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-e4.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-f1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-f2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-f3.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-g1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket12/paket12-161-g2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 12 16-dir sprite sheets)",
+      "note": "Decoded from .webp.b64 (paket12); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-001-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-002-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-003-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-004.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-005.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-006.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-007-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-007-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-008-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-008-female-shield-bash.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-009-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-010-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-011-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-012-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-013-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-014-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-015-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-015-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-015-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-016-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-017-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-017-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-018-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-018-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-019-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-019-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-022-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-022-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-023-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-023-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-024-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-024-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-024-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-025-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-025-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-026-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-026-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-027-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-female-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-female-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-female-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-female-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-male-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-male-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-male-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-032-male-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-female-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-female-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-female-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-female-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-male-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-male-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-male-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-033-male-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-034-female-tier1-2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-034-female-tier3-4.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-034-male-tier1-2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-034-male-tier3-4.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-036-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-036-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-037-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-037-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-038-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-038-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-038-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-039-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-039-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-040-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-040-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-041-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-041-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-041-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-042-boss005.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-042-boss006.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-042-boss007.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-043-a.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-043-b.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-043-c.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-044-a.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-044-b.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-057.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-071-blok-a.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-071-blok-b.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-071-blok-c.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-071-blok-d.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-071-blok-e.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket13/paket13-071-blok-f.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 13 rework & boss sheets)",
+      "note": "Decoded from .webp.b64 (paket13); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-003-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-005-female.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-005-male.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-009-female-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-009-female-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-011-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-012-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-013-boss007.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-014-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-014-idle.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-019-amulets-belts.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-019-belts-shields.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-019-rings.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-019-shields-helmets-boots.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
+    },
+    {
+      "path": "public/art/paket14/paket14-020-contact1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 23.12.2026 (paket 14 rework & icon sheets)",
+      "note": "Decoded from .webp.b64 (paket14); b64 removed"
     }
   ],
   "townart/portrait-necromancer.png": {
