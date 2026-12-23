@@ -70895,6 +70895,48 @@
       "license": "own",
       "source": "Playwright live capture (tools/tp1-live-probe.mjs)",
       "note": "TP1 Town Portal variant A live evidence (production build, Chrome 1280x720): tp1-town-after"
+    },
+    {
+      "path": "docs/screenshots/phase5-field-npc-routine.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-field-npc-routine"
+    },
+    {
+      "path": "docs/screenshots/phase5-quest-change-after.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-quest-change-after"
+    },
+    {
+      "path": "docs/screenshots/phase5-quest-change-before.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-quest-change-before"
+    },
+    {
+      "path": "docs/screenshots/phase5-talk-bram-zahra.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-talk-bram-zahra"
+    },
+    {
+      "path": "docs/screenshots/phase5-talk-hobb-marta.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-talk-hobb-marta"
+    },
+    {
+      "path": "docs/screenshots/phase5-town-morning-routine.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-town-morning-routine"
+    },
+    {
+      "path": "docs/screenshots/phase5-town-night-routine.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
+      "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-town-night-routine"
     }
   ],
   "townart/portrait-necromancer.png": {
