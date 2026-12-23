@@ -1,18 +1,14 @@
 # ANTIGRAVITY — статус
 
-Обновено: 2026-12-22 20:51 Sofia. Агент: Antigravity (`Gemini Helium Low`).
+Обновено: 2026-12-23 05:52 Sofia. Агент: Antigravity (`Gemini Helium Low`).
 
-## Направено и пушнато на `origin/main`
-- **`AT1`–`AT30` (`0d0ca213`):** всички 30 QA одита и тестове (`docs/AT30-FINAL-QA-SUMMARY.md`).
-- **Одити + Provenance (`d56ca923`):** `AUDIT-16DIR-MISSING.md`, `AUDIT-HERO-COMBOS.md`, `781` provenance записа в `assets.json` (`check:repo` passed: `15315 files`).
-- **Slice F — Аудио:** `13145a95` (458 MP3 декодирани, 458 `.b64` изтрити, `-10.97 MiB`), `cf7f06b0` (Arch-Mage бос тема `0.8x`), `46fe8763` (5 одобрени теми), `a48edd9f` (всички 452 `realistic452` SFX вързани; `High Tide Oracle` непокътнат).
-- **Slice D & E — Арт:** `e2fed9d0` (324 изображения декодирани, 324 `.b64` изтрити, `-19.44 MiB`), `c20123c1` (`src/art-catalog.ts`), `6ffd9fb0` (slug resolvers), `7b1be7dc` (5 Act 1–4 loading екрана в `src/loadingscreen.ts`).
-- **Rigging (`2b33c520`):** `attack`/`cast` frame-3 follow-through settle `{ scaleX: 1.015, scaleY: 0.985 }` в `src/sprites/units.ts`.
-- **Save Security (`d28a38de`):** `decodeSave` reviver hardened (`__proto__`/`constructor`/`prototype`, `Object.hasOwn`, `typeof b === 'string'`).
-- **NG+ Cap Fix (`7920e3a9`):** `ngPlusTier` clamped `<= 2` в `src/flow.ts:166`.
-- **Фаза 1 #2 (`7a78be13`):** почистени 5 остарели `IN PROGRESS` реда в `docs/AGENT-QUEUE.md` (`AT2`, `AT6`, `AT7`, `AT11`, `AT12` → `REPORT READY`).
+## P0 бъгове от `LIVE-PLAYTEST-MUSE-ACT1-FULL.md` (`5aaa92a4`)
+- **P0 #1 — WebGL context loss около Thornmaw:** **DONE (`309c8120`)** — `src/render.ts:431-438` сваля `quality` до `0` при `onContextRestored` след `webglcontextlost`, спирайки цикъла от повторни shader/filter сривове. `typecheck` **PASS**.
+- **P0 #2 — Reload/save-load нулира Act 1 куестове:** **DONE (`978dcaa9`)** — `clearedZones?: string[]` в `SaveState` (`src/save.ts:44`), записва се и се възстановява в `announcedZones` (`src/main.ts:3355,6545`). **`3/3` файла, `59/59` теста PASS (`1.45s`)**, `typecheck` **PASS**.
+- **P0 #3 — Death/Revive екран вместо тих телепорт:** **IN PROGRESS (root cause готов `bfcb56b3`)** — `src/sim/combat.ts:945-952` вика `respawnHero(sim)` (`src/sim/hero.ts:1030-1081`), което емитва `cb.emit(7, rx, ry, cb.hpMax[id], 5)`. Следва UI toast/modal + `renderer.centerOn(...)` в `src/main.ts`.
+- **P0 #4 — `RMB Fire Bolt` + клавиш `1` potion:** **DONE (`1087a399`)** — `defaultRmb` проверява `casters(spell).length > 0` (`src/main.ts:1746`); `matchesPotion` разрешава `1–4` за potions във всички режими (`src/input-controller.ts:406-409`). **`2/2` файла, `15/15` теста PASS (`331ms`)**, `typecheck` **PASS**.
+- **P0 #5 — Куест предмети (не се продават + видими без `ALT`):** **DONE (`c2e9ed24`)** — `src/townui.ts:684` (`s.item` / `keep: true`) и `src/loot-overlay.ts:217-226`. **`2/2` файла, `17/17` теста PASS (`2.18s`)**, `typecheck` **PASS**.
+- **P0 #6 — Баланс *Thornmaw the Ironroot*:** **DONE (`c2e9ed24`)** — `dmgMult: 0.5` в `src/sim/super-uniques.ts:58,139,631`. **`3/3` файла, `14/14` теста PASS (`798ms`)**, `typecheck` **PASS**.
 
-## Следваща стъпка (`docs/ANTIGRAVITY-FINAL-QUEUE.md`)
-- Проверка на зеления CI+Deploy чифт на текущия HEAD.
-- Фаза 1 #4/#5: останалите `.b64` файлове в `public/art/` и `public/audio/` (за Deploy артефакт < 1 GB).
-- Фаза 2+: Act 1 playtest бот + скрийншоти; Фаза 41–44 чакат Иван (пакет 12 десерт).
+## Следваща стъпка
+- **P0 #3:** добави Death/Revive прозорец / центриране на камерата при `cb.emit(7, rx, ry, cb.hpMax[id], 5)` в `src/main.ts`, тестове, commit и push.
