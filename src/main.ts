@@ -3352,6 +3352,7 @@ const saveUi = new SaveUi({
       ai: missionAi?.snapshot() ?? [],
       aix: missionAi?.snapshotExtra(),
       steppedQuests: steppedQuests.save(),
+      clearedZones: [...announcedZones],
       reputation: townUi.getReputation(),
       ui: {
         cam: [renderer.camX, renderer.camY, renderer.zoom],
@@ -6541,6 +6542,10 @@ function syncClearedZones(): void {
   // A loaded save starts with its already-cleared zones; only announce what falls during this run.
   if (!zoneSeeded) {
     zoneSeeded = true;
+    const savedZones = resumed?.save.state.clearedZones;
+    if (Array.isArray(savedZones)) {
+      for (const id of savedZones) if (typeof id === "string") announcedZones.add(id);
+    }
     for (const id of cleared) announcedZones.add(id);
   }
   for (const id of cleared) {

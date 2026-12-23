@@ -41,6 +41,7 @@ export interface SaveState {
   campaign?: CampaignRecord; // versioned (v: 1), independent snapshot of the campaign at capture time
   campaignDamaged?: boolean; // a campaign snapshot was present but failed validation at load and was dropped (Q5); the mission itself is intact
   steppedQuests?: unknown; // serialized SteppedQuestSaveV2 state
+  clearedZones?: string[]; // P0 #2: persisted cleared world zone ids across save/load
   reputation?: number; // town/faction reputation score
   /** Persistent hero that owns this save (RDY8); absent on legacy untagged saves. */
   characterId?: string;
