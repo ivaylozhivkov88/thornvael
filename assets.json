@@ -70865,6 +70865,36 @@
       "license": "own",
       "source": "Playwright live capture (tools/phase3b-hero-gear-live-probe.mjs)",
       "note": "Phase 3B hero gear16 + Order of the Empty Helm live evidence (production build, Chrome 1280x720): phase3b-zoom-spear-shield"
+    },
+    {
+      "path": "docs/screenshots/tp1-field-before.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/tp1-live-probe.mjs)",
+      "note": "TP1 Town Portal variant A live evidence (production build, Chrome 1280x720): tp1-field-before"
+    },
+    {
+      "path": "docs/screenshots/tp1-field-returned.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/tp1-live-probe.mjs)",
+      "note": "TP1 Town Portal variant A live evidence (production build, Chrome 1280x720): tp1-field-returned"
+    },
+    {
+      "path": "docs/screenshots/tp1-shop-bought.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/tp1-live-probe.mjs)",
+      "note": "TP1 Town Portal variant A live evidence (production build, Chrome 1280x720): tp1-shop-bought"
+    },
+    {
+      "path": "docs/screenshots/tp1-shop-scroll.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/tp1-live-probe.mjs)",
+      "note": "TP1 Town Portal variant A live evidence (production build, Chrome 1280x720): tp1-shop-scroll"
+    },
+    {
+      "path": "docs/screenshots/tp1-town-after.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/tp1-live-probe.mjs)",
+      "note": "TP1 Town Portal variant A live evidence (production build, Chrome 1280x720): tp1-town-after"
     }
   ],
   "townart/portrait-necromancer.png": {
