@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isBlockedAt, TILE, type GameMap } from '../src/map';
 import { loadDoc, type MapDoc } from '../src/mapdoc';
-import { BUILT_IN, createMission } from '../src/mission';
+import { createMission } from '../src/mission';
 import { buildTowns } from '../src/sim/town';
 import {
   buildNpcPatrolWaypoints,

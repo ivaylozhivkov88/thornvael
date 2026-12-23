@@ -1,5 +1,4 @@
 import { Container, Graphics, Sprite, Texture } from 'pixi.js';
-import { Kind } from './sim/combat';
 import { FP, type Sim } from './sim/sim';
 import { bossSpriteDef } from './sprites/units';
 import { KIND_RENDER_SCALE } from './render/scale-constants';
