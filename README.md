@@ -45,8 +45,8 @@
 
 Thornvael is a browser dark-fantasy tactical RPG/RTS built around one idea:
 **your party is a payroll.** Other RPGs give you destined companions.
-Thornvael gives you a ledger — contracts, wages, debts, and a company of
-hired swords who fight where you stand them and die when you stand them wrong.
+Thornvael gives you hired swords — mercenaries who fight where you stand
+them and die when you stand them wrong.
 
 - **One hero, hired company.** Hire, equip and command mercenaries;
   positioning matters as much as damage.
@@ -57,7 +57,7 @@ hired swords who fight where you stand them and die when you stand them wrong.
 - **Loot with depth.** Affixes, rare and unique items, sets, runes and gems,
   crafting and salvage.
 - **Towns that keep accounts.** Shop, tavern and school in every hub:
-  enchanted stock, rumours, bounty contracts, spell training, gambling.
+  enchanted stock, rumours, spell training, gambling.
 
 ## The four acts
 

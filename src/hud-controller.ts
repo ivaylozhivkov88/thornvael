@@ -231,7 +231,7 @@ export class HudController {
 
     const statsEl = document.getElementById('stats');
     if (statsEl) {
-      statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}  Foes: ${sim.cb.alive[1] ?? 0}`;
+      statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}`;
     }
   }
 

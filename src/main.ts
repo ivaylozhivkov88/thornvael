@@ -111,10 +111,12 @@ import {
   Role,
   ROLE_COUNT,
   Tfx,
+  isTownMerchantNpc,
   itemRarity,
   priceOf,
   sellPrice,
   townCommand,
+  type NpcDef,
 } from "./sim/town";
 import { MissionUi, showMissionMenu } from "./missionui";
 import { Minimap } from "./minimap";
@@ -131,7 +133,7 @@ import {
   setupSquads,
   type Scenario,
 } from "./sim/bot";
-import { DEFS, Elem, Kind, lootPos, nearestLoot, strike } from "./sim/combat";
+import { DEFS, Elem, Kind, Ord, lootPos, nearestLoot, strike } from "./sim/combat";
 import { dir16 } from "./sim/path";
 import { mercPrice } from "./sim/difficulty";
 import { D2InteractionController } from "./sim/movement";
@@ -934,14 +936,16 @@ const deviceProfile = getDeviceProfile();
 // persisted; a saved mode wins next, then the legacy 0..2 key from older saves.
 let storedModeRaw: string | null = null;
 let storedLegacyRaw: string | null = null;
+let storedUxQualityRaw: string | null = null;
 try {
   storedModeRaw = localStorage.getItem(GRAPHICS_MODE_STORAGE_KEY);
   storedLegacyRaw = localStorage.getItem(LEGACY_QUALITY_STORAGE_KEY);
+  storedUxQualityRaw = localStorage.getItem("thornvael.graphicsQuality");
 } catch {
   // storage may be blocked
 }
 const urlGraphicsMode = parseGraphicsMode(params.get("quality"));
-const resolvedMode = resolveGraphicsMode(storedModeRaw, storedLegacyRaw);
+const resolvedMode = resolveGraphicsMode(storedModeRaw, storedLegacyRaw, storedUxQualityRaw);
 let graphicsMode: GraphicsMode = urlGraphicsMode ?? resolvedMode.mode;
 let activePreset: GraphicsPreset = effectivePreset(graphicsMode, deviceProfile);
 let adaptiveState: AdaptiveState = createAdaptiveState(activePreset);
@@ -1728,7 +1732,7 @@ function updateGothicHud(): void {
 
   const statsEl = document.getElementById("stats");
   if (statsEl) {
-    statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}  Foes: ${sim.cb.alive[1] ?? 0}`;
+    statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}`;
   }
 }
 
@@ -2421,6 +2425,7 @@ function persistGraphicsMode(): void {
     localStorage.setItem(GRAPHICS_MODE_STORAGE_KEY, graphicsMode);
     if (graphicsMode === "auto") {
       localStorage.removeItem(LEGACY_QUALITY_STORAGE_KEY);
+      localStorage.removeItem("thornvael.graphicsQuality");
     } else {
       const legacy = graphicsMode === "low" ? 0 : graphicsMode === "medium" ? 1 : 2;
       localStorage.setItem(LEGACY_QUALITY_STORAGE_KEY, String(legacy));
@@ -2956,7 +2961,7 @@ function issueNavigateLeg(announce: boolean): void {
   const sel = selectedIds();
   const ids = sel.length > 0 ? sel : alive(0) ? [0] : [];
   if (ids.length > 0) {
-    queue({ type: "move", ids, x, y, loose: true });
+    queue({ type: "order", order: "attack", ids, x, y });
   }
   cameraFollow = true; // stay with the hero; the minimap and ping show the goal
   ping = { x, y, t: performance.now() };
@@ -3209,7 +3214,28 @@ function refreshMarks(save = true): void {
   if (save && questsLoaded && !outcome) void saveRecord();
 }
 
-function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
+function appendMerchantTradeButton(town: number, npc: NpcDef): void {
+  if (!sim.towns[town]?.centre[Role.Shop] || !isTownMerchantNpc(npc)) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tv-btn";
+  btn.dataset.testid = "merchant-trade-btn";
+  btn.textContent = "Trade";
+  btn.setAttribute("aria-label", `Trade with ${npc.name}`);
+  btn.onclick = () => {
+    panelDismisser.dismiss();
+    closeCompetingModals();
+    townUi.enter(town, Role.Shop);
+  };
+  $("panel-choices").append(btn);
+}
+
+function showQuestTalk(
+  npcId: string,
+  name: string,
+  talk: TalkOutcome,
+  merchant?: { town: number; npc: NpcDef },
+): void {
   if (telemetry.enabled) {
     for (const line of questTalkEvents({
       npc: npcId,
@@ -3270,10 +3296,11 @@ function showQuestTalk(npcId: string, name: string, talk: TalkOutcome): void {
           detail: label,
         });
       }
-      if (next) showQuestTalk(npcId, name, next);
+      if (next) showQuestTalk(npcId, name, next, merchant);
     };
     $("panel-choices").append(btn);
   });
+  if (merchant) appendMerchantTradeButton(merchant.town, merchant.npc);
   refreshMarks();
 }
 
@@ -3296,11 +3323,12 @@ function arrive(town: number, role: number, npc: number): boolean {
     $("toast").hidden = true;
     const quest = n.id ? steppedQuests.talk(n.id, npcName) : null;
     if (quest) {
-      showQuestTalk(n.id!, n.name, quest);
+      showQuestTalk(n.id!, n.name, quest, { town, npc: n });
       return true;
     }
     const npcText = loadedMission?.doc.text[n.text] ?? "";
     openPanel(n.name, npcText);
+    appendMerchantTradeButton(town, n);
     const npcClip = resolveDialogueVoiceClip(
       n.name,
       npcText,
@@ -4845,7 +4873,7 @@ function updateStats(): void {
     achLevel(sim.hero?.level ?? 0);
     const [up, size] = army();
     $("stats").textContent =
-      `${S.army} ${up}/${size}  ${S.foes} ${sim.cb.alive[1]}  ${S.gold} ${sim.cb.gold[0]}${heroMana}`;
+      `${S.army} ${up}/${size}  ${S.gold} ${sim.cb.gold[0]}${heroMana}`;
     refreshQuick();
     refreshPortraits();
     heroUi.refresh();
@@ -6132,7 +6160,19 @@ function advanceStep(): void {
             q.pts[0],
             q.pts[1],
           );
-          if (
+          if (nav.haltedByEnemy && nav.enemyId !== undefined) {
+            if (
+              sim.cb.ord[sim.hero.id] !== Ord.Attack ||
+              sim.cb.tgt[sim.hero.id] !== nav.enemyId
+            ) {
+              queue({
+                type: "order",
+                order: "attack",
+                ids: [sim.hero.id, ...squadIds],
+                target: nav.enemyId,
+              });
+            }
+          } else if (
             !nav.haltedByEnemy &&
             !nav.arrived &&
             nav.nextX !== undefined &&
@@ -7337,7 +7377,13 @@ function frame(): void {
     adaptiveSampleScratch.p95Ms = frameStats.count > 0 ? frameStats.p95Ms : dt;
     adaptiveSampleScratch.active = frameActive;
     adaptiveSampleScratch.refreshHz = refreshLocked ? refreshHz : 60;
-    const stepped = stepAdaptiveQuality(adaptiveState, adaptiveSampleScratch);
+    const stepped = stepAdaptiveQuality(
+      adaptiveState,
+      adaptiveSampleScratch,
+      activePreset === "high" || activePreset === "ultra"
+        ? { minScale: 0.85, minEffectQuality: 1 }
+        : undefined,
+    );
     adaptiveState = stepped.state;
     if (
       adaptiveState.effectQuality !== prevFx ||

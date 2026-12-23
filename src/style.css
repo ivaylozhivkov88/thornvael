@@ -8460,8 +8460,8 @@ body #sheet.sheet .hero-compact-detail {
     align-items: center;
     gap: 10px;
     margin: 0;
-    padding: 8px 18px;
-    min-height: 56px;
+    padding: 6px 16px;
+    min-height: 46px;
     box-sizing: border-box;
     background: linear-gradient(180deg, rgba(72, 48, 25, 0.58), rgba(20, 13, 8, 0.28));
     border-bottom: 1px solid #8a6b3a;
@@ -8495,8 +8495,8 @@ body #sheet.sheet .hero-compact-detail {
 
   body #char-sheet.sheet > .sheet-head button,
   body #sheet.sheet > .sheet-head button {
-    min-height: 44px;
-    padding: 8px 14px;
+    min-height: 36px;
+    padding: 6px 12px;
     font-size: clamp(12px, 0.95vw, 14px);
     border-radius: 4px;
   }
@@ -8507,7 +8507,7 @@ body #sheet.sheet .hero-compact-detail {
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    padding: 10px 18px 12px;
+    padding: 6px 14px 8px;
     scrollbar-width: thin;
     scrollbar-color: #8a6b3a #120c08;
   }
@@ -8518,7 +8518,7 @@ body #sheet.sheet .hero-compact-detail {
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    padding: 8px 16px;
+    padding: 6px 14px;
     scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: #8a6b3a #120c08;
@@ -8532,19 +8532,19 @@ body #sheet.sheet .hero-compact-detail {
     border: 0;
     background: transparent;
     box-shadow: none;
-    gap: clamp(6px, 0.8dvh, 12px);
+    gap: clamp(4px, 0.65dvh, 10px);
   }
 
   body #char-sheet.sheet .hero-level-wrap {
     margin-block: 0;
-    padding: clamp(6px, 0.9dvh, 12px) clamp(10px, 1.2vw, 16px);
+    padding: clamp(5px, 0.75dvh, 10px) clamp(8px, 1vw, 14px);
     border-color: #63482a;
     background: linear-gradient(180deg, rgba(30, 20, 12, 0.92), rgba(12, 8, 5, 0.9));
   }
 
   body #char-sheet.sheet .hero-level-title {
-    font-size: clamp(12px, 1vw, 17px);
-    margin-bottom: clamp(4px, 0.6dvh, 9px);
+    font-size: clamp(12px, 1vw, 16px);
+    margin-bottom: clamp(3px, 0.5dvh, 7px);
     gap: 4px 10px;
   }
 
@@ -8554,7 +8554,7 @@ body #sheet.sheet .hero-compact-detail {
   }
 
   body #char-sheet.sheet .hero-gold-progress-bar {
-    height: clamp(8px, 1.1dvh, 14px);
+    height: clamp(7px, 1dvh, 12px);
     border-width: 1px;
     border-color: #8a6b3a;
   }
@@ -8564,7 +8564,7 @@ body #sheet.sheet .hero-compact-detail {
   }
 
   body #char-sheet.sheet .resource-gauge {
-    height: clamp(36px, 5.1dvh, 64px);
+    height: clamp(32px, 4.5dvh, 56px);
     border-width: 1px;
   }
 
@@ -8606,37 +8606,37 @@ body #sheet.sheet .hero-compact-detail {
   }
 
   body #char-sheet.sheet .section-hdr {
-    font-size: clamp(12px, 0.95vw, 17px);
-    margin-bottom: clamp(4px, 0.65dvh, 10px);
-    padding-bottom: clamp(3px, 0.35dvh, 5px);
+    font-size: clamp(12px, 0.95vw, 16px);
+    margin-bottom: clamp(3px, 0.5dvh, 8px);
+    padding-bottom: clamp(2px, 0.3dvh, 4px);
     letter-spacing: 0.09em;
     color: #e6c067;
   }
 
   body #char-sheet.sheet .hero-attr-list,
   body #char-sheet.sheet .combat-stats-list {
-    gap: clamp(4px, 0.55dvh, 8px);
+    gap: clamp(3px, 0.45dvh, 7px);
   }
 
   body #char-sheet.sheet .hero-attr-row,
   body #char-sheet.sheet .combat-stat-row {
-    min-height: clamp(36px, 5.5dvh, 60px);
-    padding: clamp(4px, 0.6dvh, 10px) clamp(8px, 0.8vw, 12px);
-    gap: clamp(8px, 0.8vw, 12px);
+    min-height: clamp(30px, 4.4dvh, 52px);
+    padding: clamp(3px, 0.45dvh, 8px) clamp(6px, 0.7vw, 10px);
+    gap: clamp(6px, 0.7vw, 10px);
     border-color: #4f3922;
     background: linear-gradient(90deg, rgba(24, 16, 10, 0.85), rgba(12, 8, 5, 0.72));
   }
 
   body #char-sheet.sheet .attr-crest,
   body #char-sheet.sheet .combat-stat-row .cstat-icon {
-    width: clamp(26px, 2.2vw, 38px);
-    height: clamp(26px, 2.2vw, 38px);
-    font-size: clamp(15px, 1.3vw, 22px);
+    width: clamp(24px, 2vw, 34px);
+    height: clamp(24px, 2vw, 34px);
+    font-size: clamp(14px, 1.2vw, 20px);
   }
 
   body #char-sheet.sheet .attr-name,
   body #char-sheet.sheet .combat-stat-row .cstat-label {
-    font-size: clamp(12px, 0.95vw, 17px);
+    font-size: clamp(12px, 0.92vw, 16px);
   }
 
   body #char-sheet.sheet .combat-stat-row .cstat-label {
@@ -8647,34 +8647,34 @@ body #sheet.sheet .hero-compact-detail {
 
   body #char-sheet.sheet .attr-val .attr-total,
   body #char-sheet.sheet .combat-stat-row .cstat-val {
-    font-size: clamp(12px, 0.95vw, 17px);
+    font-size: clamp(12px, 0.92vw, 16px);
   }
 
   body #char-sheet.sheet .attr-val .attr-bonus {
-    font-size: clamp(10px, 0.8vw, 13px);
+    font-size: clamp(10px, 0.78vw, 12.5px);
   }
 
   body #char-sheet.sheet .combat-stat-row .cstat-sub {
-    font-size: clamp(10px, 0.78vw, 13px);
+    font-size: clamp(10px, 0.74vw, 12.5px);
   }
 
   body #char-sheet.sheet .attr-plus-btn {
-    min-width: 44px;
-    min-height: 44px;
-    width: 44px;
-    height: 44px;
+    min-width: 32px;
+    min-height: 32px;
+    width: 32px;
+    height: 32px;
   }
 
   body #char-sheet.sheet .hero-char-left .hero-skills-strip {
     margin-top: auto;
-    padding: clamp(4px, 0.6dvh, 8px) clamp(8px, 1vw, 14px);
-    gap: 6px 10px;
+    padding: clamp(4px, 0.55dvh, 8px) clamp(8px, 1vw, 14px);
+    gap: 5px 8px;
     flex-wrap: wrap;
   }
 
   body #char-sheet.sheet .skill-tree-toggle-btn {
-    min-height: clamp(34px, 4dvh, 44px) !important;
-    padding: 4px 12px !important;
+    min-height: clamp(30px, 3.6dvh, 40px) !important;
+    padding: 3px 10px !important;
   }
 
   body #char-sheet.sheet .skill-strip-chip {
@@ -8708,7 +8708,7 @@ body #sheet.sheet .hero-compact-detail {
   }
 
   body #char-sheet.sheet .hero-char-right .hero-res-section {
-    margin-top: clamp(8px, 1.2dvh, 16px);
+    margin-top: clamp(6px, 0.9dvh, 12px);
   }
 
   body #char-sheet.sheet .elemental-res-grid {
@@ -8717,7 +8717,7 @@ body #sheet.sheet .hero-compact-detail {
   }
 
   body #char-sheet.sheet .res-shield-badge {
-    padding: clamp(4px, 0.8dvh, 12px) 3px;
+    padding: clamp(3px, 0.6dvh, 10px) 3px;
     gap: 2px;
     min-width: 0;
   }
@@ -8761,9 +8761,9 @@ body #sheet.sheet .hero-compact-detail {
   }
 
   body #sheet.sheet {
-    --slot-cell: clamp(54px, 8.6dvh, 96px);
-    --potion-cell: clamp(48px, 6.8dvh, 76px);
-    --pack-cell: clamp(32px, calc(3.3vw - 10px), 76px);
+    --slot-cell: clamp(48px, 7.8dvh, 88px);
+    --potion-cell: clamp(42px, 6.2dvh, 72px);
+    --pack-cell: clamp(32px, calc(3.3vw - 10px), 74px);
   }
 
   body #sheet.sheet .hero-workspace {
@@ -8774,7 +8774,7 @@ body #sheet.sheet .hero-compact-detail {
       "gear portrait"
       "belt portrait"
       "pack portrait";
-    gap: clamp(8px, 1dvh, 12px);
+    gap: clamp(6px, 0.8dvh, 10px);
     align-items: stretch;
   }
 
@@ -8800,6 +8800,18 @@ body #sheet.sheet .hero-compact-detail {
     flex: 1 1 auto;
     min-height: 0;
     max-height: none;
+  }
+}
+
+/* Desktop 720p/1080p: avoid scrollbars on Stats & Inventory unless an inline drawer/detail expands */
+@media (min-width: 1181px) and (min-height: 700px) {
+  body #char-sheet.sheet > #char-sheet-body,
+  body #sheet.sheet > #sheet-body {
+    overflow-y: hidden;
+  }
+  body #char-sheet.sheet:has([data-k="class-skill-tree"]:not([hidden])) > #char-sheet-body,
+  body #sheet.sheet:has(#sheet-body > .detail) > #sheet-body {
+    overflow-y: auto;
   }
 }
 

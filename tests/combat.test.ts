@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { generateMap, type GameMap } from '../src/map';
 import { MonsterAi, battleScenario, fightScenario, placeScenario } from '../src/sim/bot';
 import { DEFS, Elem, Kind, Ord, strike } from '../src/sim/combat';
+import { addItem, createHero, heroCommand } from '../src/sim/hero';
+import { itemId } from '../src/sim/items';
+import { D2InteractionController } from '../src/sim/movement';
 import { FP, Sim, replay, type Command } from '../src/sim/sim';
 
 function field(w: number, h: number): GameMap {
@@ -274,5 +277,74 @@ describe('determinism', () => {
 
     // Enemy unit 3 did not receive Bless
     expect((sim.cb.stMask[3] & 1)).toBe(0);
+  });
+
+  it('ranged units on attack-move stop at bow range (range - margin) and fire arrows deterministically', () => {
+    const sim = arena(
+      [
+        [0, Kind.Archer, 4, 15],
+        [1, Kind.Golem, 20, 15],
+      ],
+      11,
+      10,
+    );
+    // Keep the golem still so we measure the archer's exact approach stop distance.
+    run(sim, 1, {
+      1: [
+        { type: 'order', order: 'still', ids: [1] },
+        { type: 'order', order: 'attack', ids: [0], x: 25, y: 15 },
+      ],
+    });
+    run(sim, 25 * 10);
+
+    const distTiles = Math.hypot(sim.x[1] - sim.x[0], sim.y[1] - sim.y[0]) / FP;
+    expect(distTiles).toBeGreaterThanOrEqual(5.8);
+    expect(distTiles).toBeLessThanOrEqual(7.0);
+    expect(sim.moving[0]).toBe(0);
+    expect(sim.cb.hp[1]).toBeLessThan(sim.cb.hpMax[1]);
+
+    // Replay & snapshot determinism check
+    const b = arena(
+      [
+        [0, Kind.Archer, 4, 15],
+        [1, Kind.Golem, 20, 15],
+      ],
+      11,
+      10,
+    );
+    replay(b, sim.log, sim.tick);
+    expect(b.hash()).toBe(sim.hash());
+    const c = arena(
+      [
+        [0, Kind.Archer, 4, 15],
+        [1, Kind.Golem, 20, 15],
+      ],
+      11,
+      10,
+    );
+    c.restore(sim.snapshot());
+    expect(c.hash()).toBe(sim.hash());
+  });
+
+  it('bow-equipped hero stops at bow range in both combat and D2InteractionController', () => {
+    const sim = arena(
+      [
+        [0, Kind.Hero, 4, 15],
+        [1, Kind.Golem, 10, 15],
+      ],
+      17,
+      10,
+    );
+    createHero(sim, 0, 2, false, 1); // Archer hero
+    const bowId = itemId('Recurve Bow');
+    expect(bowId).toBeGreaterThanOrEqual(0);
+    addItem(sim.hero!, bowId);
+    heroCommand(sim, { type: 'hero', op: 'equip', item: bowId });
+
+    // 6.0 tiles away: within bow range (7 - 0.5 = 6.5), well outside melee (1.3)
+    const d2 = new D2InteractionController();
+    d2.onPointerDown(10, 15, 0, false, 1);
+    const act = d2.step(sim, 0);
+    expect(act.type).toBe('attack_target');
   });
 });

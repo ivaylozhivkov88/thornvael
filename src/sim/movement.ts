@@ -1,5 +1,5 @@
 import { isBlockedAt, type GameMap } from '../map';
-import { DEFS, } from './combat';
+import { DEFS, effectiveReach, unitIsRanged, unitReach } from './combat';
 import { dir16 } from './path';
 import { FP, type Sim } from './sim';
 
@@ -393,7 +393,10 @@ export class D2InteractionController {
       const tx = sim.x[tid] / FP;
       const ty = sim.y[tid] / FP;
       const dist = Math.hypot(tx - hx, ty - hy);
-      const reach = (DEFS[sim.cb.kind[heroId]].reach / FP) + 0.35;
+      const d = DEFS[sim.cb.kind[heroId]];
+      const ranged = unitIsRanged(sim, heroId, d);
+      const effReach = effectiveReach(sim, heroId, tid, unitReach(sim, heroId, d), ranged) / FP;
+      const reach = ranged ? Math.max(1, effReach - 0.5) : effReach + 0.35;
       const facing = dir16(Math.round((tx - hx) * 1000), Math.round((ty - hy) * 1000));
 
       if (dist <= reach) {

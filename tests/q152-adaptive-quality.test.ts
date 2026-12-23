@@ -375,4 +375,28 @@ describe('Q152 adaptive quality hysteresis', () => {
     expect(stepAdaptiveQuality(state, sample(0, Number.NaN)).change).toBeNull();
     expect(stepAdaptiveQuality(state, sample(0, 0)).state).toBe(state);
   });
+
+  it('respects High quality floor (minScale >= 0.85, effectQuality >= 1) and manual lock', () => {
+    expect(resolveGraphicsMode(null, null, 'high')).toEqual({ mode: 'high', legacy: true });
+    expect(resolveGraphicsMode('auto', null, 'high')).toEqual({ mode: 'auto', legacy: false });
+
+    // Locked / manual preset never downscales under sustained slow frames.
+    let locked = createAdaptiveState('high');
+    for (let now = 0; now <= 10000; now += 100) {
+      locked = stepAdaptiveQuality(locked, sample(now, 50), { adaptive: false }).state;
+    }
+    expect(locked.scale).toBe(1);
+    expect(locked.effectQuality).toBe(2);
+
+    // High/Ultra adaptive floor clamps scale >= 0.85 and never drops to quality === 0.
+    let highAuto = createAdaptiveState('high');
+    for (let now = 0; now <= 30000; now += 100) {
+      highAuto = stepAdaptiveQuality(highAuto, sample(now, 50), {
+        minScale: 0.85,
+        minEffectQuality: 1,
+      }).state;
+    }
+    expect(highAuto.scale).toBeGreaterThanOrEqual(0.85);
+    expect(highAuto.effectQuality).toBeGreaterThanOrEqual(1);
+  });
 });

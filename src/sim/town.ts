@@ -35,6 +35,28 @@ export const MAX_SHOP_REFRESHES = 3;
 const REACH = 4.5; // tiles from a building's centre to enter it
 const CHECK_EVERY = 25; // quests are checked once a second
 
+const MERCHANT_NPC_IDS = new Set([
+  'npc-hobb-smith',
+  'npc-marta-alchemist',
+  'npc-bram-quartermaster',
+  'npc-tull-water-seller',
+  'npc-kors-shipwright',
+  'npc-vok-forgemaster',
+  'npc-elias-penitent',
+  'field-border-peddler',
+  'field-bridge-tinker',
+]);
+
+const MERCHANT_NPC_NAME_RE =
+  /\b(blacksmith|smith|weaponsmith|forgemaster|armorer|armourer|merchant|trader|peddler|quartermaster|tinker|fence|shopkeeper|vendor|alchemist|water-seller)\b/i;
+
+/** True when a town NPC serves as a merchant/vendor whose dialog can open the town shop. */
+export function isTownMerchantNpc(npc: Pick<NpcDef, 'id' | 'name' | 'text'>): boolean {
+  if (npc.id && MERCHANT_NPC_IDS.has(npc.id)) return true;
+  if (npc.text === 'npc.kors') return true;
+  return MERCHANT_NPC_NAME_RE.test(npc.name);
+}
+
 export interface MercDef {
   unit: number; // a dormant team-0 unit of the map
   price: number;
@@ -522,7 +544,11 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
     const role = cmd.v ?? -1;
     const c = rt.centre[role];
     if (!c) return;
-    if (!near(sim, c[0] - 0.5, c[1] - 0.5, REACH)) {
+    const nearBuilding = near(sim, c[0] - 0.5, c[1] - 0.5, REACH);
+    const nearMerchant =
+      role === Role.Shop &&
+      Boolean(rt.def.npcs?.some((n) => isTownMerchantNpc(n) && near(sim, n.x, n.y, REACH)));
+    if (!nearBuilding && !nearMerchant) {
       refuse(sim, Why.Far);
       return;
     }

@@ -46,7 +46,7 @@
   flex: 0 0 auto;
   display: flex;
   gap: 6px;
-  padding: 8px 12px 0;
+  padding: 5px 12px 0;
   border-bottom: 1px solid #3c2a19;
   background: rgba(0, 0, 0, 0.2);
 }
@@ -94,7 +94,7 @@
 }
 .q149-skills-panel .q149-branches {
   display: block;
-  padding: 10px 12px 14px;
+  padding: 7px 12px 8px;
 }
 .q149-skills-panel .q149-branch {
   padding: 0;
@@ -112,8 +112,17 @@
 .q149-skills-panel .q149-nodes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 7px;
   align-items: stretch;
+}
+@media (min-width: 821px) and (min-height: 700px) {
+  .q149-skills-panel .q149-branches {
+    overflow-y: hidden;
+  }
+  .q149-skills-panel .q149-rank-btn {
+    min-height: 34px;
+    padding: 4px 10px;
+  }
 }
 @media (min-width: 821px) and (max-width: 1100px) {
   /* 1024x768: 3 narrower columns — shrink the icon a touch so two rows still fit. */
@@ -135,15 +144,15 @@
   }
 }
 .q149-skills-panel .q149-node {
-  padding: 10px 12px;
-  gap: 5px;
+  padding: 7px 10px;
+  gap: 3px;
   height: var(--q149-card-h, auto);
   margin-bottom: var(--q149-spill, 0px);
   box-sizing: border-box;
 }
 .q149-skills-panel .q149-desc {
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.32;
   color: #e2d2b6;
 }
 .q149-skills-panel .q149-req {

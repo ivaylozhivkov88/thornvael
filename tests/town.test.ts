@@ -4,7 +4,7 @@ import { BUILT_IN, createMission } from '../src/mission';
 import { createHero } from '../src/sim/hero';
 import { ITEMS } from '../src/sim/items';
 import { FP, Sim, replay } from '../src/sim/sim';
-import { MAX_QUESTS, QUEST_TYPES, QuestType, reviveFee, Role, makeQuest, priceOf, sellPrice, spellPrice, trainPrice, type TownCommand } from '../src/sim/town';
+import { MAX_QUESTS, QUEST_TYPES, QuestType, reviveFee, Role, isTownMerchantNpc, makeQuest, priceOf, sellPrice, spellPrice, trainPrice, type TownCommand } from '../src/sim/town';
 
 function game(seed = 1, cls = 0) {
   const g = createMission(loadDoc(BUILT_IN.market), seed);
@@ -318,5 +318,29 @@ describe('trade tray: unlimited potions and confirmed deals', () => {
     const g = sim.cb.gold[0];
     sim.now({ type: 'town', op: 'deal', town: 0, list: [gearSlot === 2 ? 3 : gearSlot], list2: [] });
     expect(sim.cb.gold[0]).toBeLessThanOrEqual(g);
+  });
+
+  it('merchant NPC identification and shop entry from merchant position stay deterministic', () => {
+    expect(isTownMerchantNpc({ id: 'npc-hobb-smith', name: 'Master Hobb', text: 'npc.hobb' })).toBe(true);
+    expect(isTownMerchantNpc({ id: 'npc-bram-quartermaster', name: 'Quartermaster Bram', text: 'npc.bram' })).toBe(true);
+    expect(isTownMerchantNpc({ id: 'field-border-peddler', name: 'Peddler Merrin', text: 'npc.field-border-peddler' })).toBe(true);
+    expect(isTownMerchantNpc({ id: 'npc-garrick-captain', name: 'Sergeant-at-Arms Garrick', text: 'npc.garrick' })).toBe(false);
+    expect(isTownMerchantNpc({ id: 'npc-fenwick-ferryman', name: 'Old Fenwick', text: 'npc.fenwick' })).toBe(false);
+
+    const a = game(7);
+    const b = game(7);
+    const hobb = a.sim.towns[0].def.npcs!.find((n) => n.id === 'npc-hobb-smith')!;
+    expect(hobb).toBeDefined();
+    for (const sim of [a.sim, b.sim]) {
+      put(sim, 0, hobb.x, hobb.y);
+      sim.now(cmd('enter', Role.Shop));
+      expect(sim.town.inside).toBe(Role.Shop);
+    }
+    expect(a.sim.hash()).toBe(b.sim.hash());
+
+    const snap = a.sim.snapshot();
+    const c = game(7).sim;
+    c.restore(snap);
+    expect(c.hash()).toBe(a.sim.hash());
   });
 });

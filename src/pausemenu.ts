@@ -1248,7 +1248,7 @@ export class PauseMenu {
       qb.textContent = item.label;
       qb.setAttribute('aria-pressed', String(currentMode === item.mode));
       qb.onclick = () => {
-        if ((item.mode === 'auto' || item.mode === 'ultra') && this.ctx.setGraphicsMode) {
+        if (this.ctx.setGraphicsMode) {
           this.ctx.setGraphicsMode(item.mode);
         } else {
           this.ctx.setQuality(item.q);

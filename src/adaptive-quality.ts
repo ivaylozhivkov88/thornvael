@@ -58,6 +58,7 @@ export function parseGraphicsMode(raw: string | null | undefined): GraphicsMode 
 export function resolveGraphicsMode(
   storedModeRaw: string | null | undefined,
   legacyQualityRaw: string | null | undefined,
+  storedUxQualityRaw?: string | null | undefined,
 ): { mode: GraphicsMode; legacy: boolean } {
   const parsed = parseGraphicsMode(storedModeRaw);
   if (parsed) return { mode: parsed, legacy: false };
@@ -65,6 +66,12 @@ export function resolveGraphicsMode(
     const legacy = legacyQualityRaw.trim();
     if (legacy === '0' || legacy === '1' || legacy === '2') {
       return { mode: legacy === '0' ? 'low' : legacy === '1' ? 'medium' : 'high', legacy: true };
+    }
+  }
+  if (typeof storedUxQualityRaw === 'string') {
+    const ux = storedUxQualityRaw.trim().toLowerCase();
+    if (ux === 'high' || ux === 'low') {
+      return { mode: ux, legacy: true };
     }
   }
   return { mode: 'auto', legacy: false };
@@ -311,6 +318,15 @@ export interface AdaptiveStepResult {
   change: AdaptiveChange | null;
 }
 
+export interface AdaptiveStepOptions {
+  /** When false, adaptive tuning is locked (manual preset) and never downscales. */
+  adaptive?: boolean;
+  /** Optional minimum resolution scale floor override (e.g. 0.85 for High/Ultra). */
+  minScale?: number;
+  /** Optional minimum effectQuality floor override (e.g. 1 so High never drops to Low). */
+  minEffectQuality?: 0 | 1 | 2;
+}
+
 function roundScale(value: number): number {
   return Math.round(Math.max(0.4, Math.min(1, value)) * 100) / 100;
 }
@@ -319,7 +335,15 @@ function roundScale(value: number): number {
  * Advance the adaptive controller by one frame-time summary. Pure: the same
  * state and sample always produce the same next state.
  */
-export function stepAdaptiveQuality(state: AdaptiveState, sample: AdaptiveSample): AdaptiveStepResult {
+export function stepAdaptiveQuality(
+  state: AdaptiveState,
+  sample: AdaptiveSample,
+  options?: AdaptiveStepOptions,
+): AdaptiveStepResult {
+  if (options?.adaptive === false) {
+    if (state.slowSince === null && state.fastSince === null) return { state, change: null };
+    return { state: { ...state, slowSince: null, fastSince: null }, change: null };
+  }
   if (!sample.active) {
     if (state.slowSince === null && state.fastSince === null) return { state, change: null };
     return { state: { ...state, slowSince: null, fastSince: null }, change: null };
@@ -327,6 +351,8 @@ export function stepAdaptiveQuality(state: AdaptiveState, sample: AdaptiveSample
   if (!Number.isFinite(sample.avgMs) || sample.avgMs <= 0) return { state, change: null };
 
   const cfg = GRAPHICS_PRESETS[state.preset];
+  const minScale = Math.max(cfg.minScale, options?.minScale ?? cfg.minScale);
+  const minEffectQuality = Math.max(0, Math.min(cfg.effectQuality, options?.minEffectQuality ?? 0)) as 0 | 1 | 2;
   const t = adaptiveThresholds(sample.refreshHz);
   const slow = sample.avgMs > t.lowMs || sample.p95Ms > t.lowMs * 1.6;
   const fast = sample.avgMs < t.recoverMs && sample.p95Ms < t.recoverMs * 1.6;
@@ -338,8 +364,8 @@ export function stepAdaptiveQuality(state: AdaptiveState, sample: AdaptiveSample
       return { state: { ...state, slowSince, fastSince: null }, change: null };
     }
     // 1) spend resolution scale first, 2) then drop one effect tier.
-    if (state.scale > cfg.minScale + 0.001) {
-      const scale = roundScale(Math.max(cfg.minScale, state.scale * t.scaleStep));
+    if (state.scale > minScale + 0.001) {
+      const scale = roundScale(Math.max(minScale, state.scale * t.scaleStep));
       if (scale < state.scale) {
         return {
           state: { ...state, scale, slowSince: null, fastSince: null, lastChangeAt: sample.now },
@@ -347,7 +373,7 @@ export function stepAdaptiveQuality(state: AdaptiveState, sample: AdaptiveSample
         };
       }
     }
-    if (state.effectQuality > 0) {
+    if (state.effectQuality > minEffectQuality) {
       return {
         state: {
           ...state,

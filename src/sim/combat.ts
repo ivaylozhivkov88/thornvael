@@ -1115,11 +1115,11 @@ function heroIsRanged(sim: Sim, i: number): boolean {
   return isTwoHandedRanged(w);
 }
 
-function unitReach(sim: Sim, i: number, d: KindDef): number {
+export function unitReach(sim: Sim, i: number, d: KindDef): number {
   return heroIsRanged(sim, i) ? Math.max(d.reach, 7 * T) : d.reach;
 }
 
-function unitIsRanged(sim: Sim, i: number, d: KindDef): boolean {
+export function unitIsRanged(sim: Sim, i: number, d: KindDef): boolean {
   return d.ranged || heroIsRanged(sim, i);
 }
 
@@ -1215,7 +1215,9 @@ function stepProjectiles(sim: Sim): void {
 
 const HG_RANGE_BONUS = Math.round(1.5 * FP);
 
-function effectiveReach(sim: Sim, src: number, tgt: number, baseReach: number, ranged: boolean): number {
+export const RANGED_CHASE_MARGIN = Math.round(0.5 * FP);
+
+export function effectiveReach(sim: Sim, src: number, tgt: number, baseReach: number, ranged: boolean): number {
   const h = sim.map?.height;
   if (!ranged || !h) return baseReach;
   const w = sim.map.w;
@@ -1227,19 +1229,41 @@ function effectiveReach(sim: Sim, src: number, tgt: number, baseReach: number, r
   return h[ay * w + ax] - h[ty * w + tx] >= 2 ? baseReach + HG_RANGE_BONUS : baseReach;
 }
 
+function rangedStandoffTarget(sim: Sim, i: number, t: number, standoff: number, dd: number): [number, number] {
+  if (dd <= 0) return [sim.x[t], sim.y[t]];
+  const w = sim.map.w;
+  const h = sim.map.h;
+  const sr = sim.regionAt(Math.floor(sim.x[i] / FP), Math.floor(sim.y[i] / FP));
+  const dx = sim.x[i] - sim.x[t];
+  const dy = sim.y[i] - sim.y[t];
+  const gx = Math.max(0, Math.min(w * FP - 1, sim.x[t] + Math.round((dx * standoff) / dd)));
+  const gy = Math.max(0, Math.min(h * FP - 1, sim.y[t] + Math.round((dy * standoff) / dd)));
+  const tx = Math.floor(gx / FP);
+  const ty = Math.floor(gy / FP);
+  if (sr >= 0 && tx >= 0 && ty >= 0 && tx < w && ty < h && !isBlockedAt(sim.map, tx, ty) && sim.regionAt(tx, ty) === sr) {
+    return [gx, gy];
+  }
+  return [sim.x[t], sim.y[t]];
+}
+
 /** Close in on `t` and attack when in reach. */
 function fight(sim: Sim, i: number, t: number): void {
   const cb = sim.cb;
   const d = DEFS[cb.kind[i]];
+  const ranged = unitIsRanged(sim, i, d);
+  const reach = effectiveReach(sim, i, t, unitReach(sim, i, d), ranged);
   const dd = dist(sim, i, sim.x[t], sim.y[t]);
-  if (dd <= effectiveReach(sim, i, t, unitReach(sim, i, d), unitIsRanged(sim, i, d))) {
+  const standoff = Math.max(FP, reach - RANGED_CHASE_MARGIN);
+  const stopReach = ranged && sim.moving[i] ? standoff : reach;
+  if (dd <= stopReach) {
     if (sim.moving[i]) sim.stop(i);
     sim.dir[i] = dir16(sim.x[t] - sim.x[i], sim.y[t] - sim.y[i]);
     if (cb.cd[i] === 0) attack(sim, i, t);
     return;
   }
-  const same = Math.floor(sim.tx[i] / FP) === Math.floor(sim.x[t] / FP) && Math.floor(sim.ty[i] / FP) === Math.floor(sim.y[t] / FP);
-  if (!sim.moving[i] || (!same && ((sim.tick + i) & 7) === 0)) sim.goTo(i, sim.x[t], sim.y[t]);
+  const [gx, gy] = ranged ? rangedStandoffTarget(sim, i, t, standoff, dd) : [sim.x[t], sim.y[t]];
+  const same = Math.floor(sim.tx[i] / FP) === Math.floor(gx / FP) && Math.floor(sim.ty[i] / FP) === Math.floor(gy / FP);
+  if (!sim.moving[i] || (!same && ((sim.tick + i) & 7) === 0)) sim.goTo(i, gx, gy);
 }
 
 function returnTo(sim: Sim, i: number, x: number, y: number, slack: number): void {

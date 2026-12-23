@@ -205,4 +205,10 @@ describe('Q149b: phone / landscape hero sheets (Stats | Inventory tabs)', () => 
     expect(snapRules).not.toContain('#char-sheet-body');
     expect(snapRules).not.toContain('.town .trade-layout');
   });
+
+  it('avoids vertical scrolling on desktop 720p/1080p for Skills, Stats, and Inventory', () => {
+    const styleCss = read('src/style.css');
+    expect(css).toMatch(/@media \(min-width: 821px\) and \(min-height: 700px\)[\s\S]*?\.q149-skills-panel \.q149-branches\s*\{\s*overflow-y:\s*hidden;/);
+    expect(styleCss).toMatch(/@media \(min-width: 1181px\) and \(min-height: 700px\)[\s\S]*?body #char-sheet\.sheet > #char-sheet-body,\s*body #sheet\.sheet > #sheet-body\s*\{\s*overflow-y:\s*hidden;/);
+  });
 });

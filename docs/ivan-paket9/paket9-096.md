@@ -39,7 +39,7 @@
 
 ## 2. Вариант A — кратко описание (EN, само [ИГРА])
 
-Thornvael is a dark-fantasy tactical RPG about one hero, one hired companion, and a ledger that remembers every debt — including the name of whoever killed you.
+Thornvael is a dark-fantasy tactical RPG about one hero, one hired companion, and a ledger that remembers every debt — including yours.
 
 Choose from four classes, hire a single mercenary at a time, and take the road through Act 1: 11 main quests and 13 side quests across ruined towns and thorn-choked country. Combat is tactical and unforgiving — a stronger enemy is sometimes a reason to retreat, return to town, buy better gear and potions, take safer work, and come back when the balance has shifted.
 

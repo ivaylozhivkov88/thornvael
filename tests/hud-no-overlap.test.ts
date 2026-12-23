@@ -6,6 +6,7 @@ const root = resolve(__dirname, '..');
 const styleCss = readFileSync(resolve(root, 'src/style.css'), 'utf8');
 const mainTs = readFileSync(resolve(root, 'src/main.ts'), 'utf8');
 const heroUiTs = readFileSync(resolve(root, 'src/heroui.ts'), 'utf8');
+const hudControllerTs = readFileSync(resolve(root, 'src/hud-controller.ts'), 'utf8');
 
 function extractRule(css: string, selectorStart: string): string {
   const idx = css.indexOf(selectorStart);
@@ -95,5 +96,13 @@ describe('Clean HUD with zero overlaps (feedback rows 2, 3, 6, 8, 10)', () => {
     expect(mainTs).toContain('const nearBoss = heroAlive && hp > 0 && bossDist <= 14;');
     expect(mainTs).toContain('if (!bossRuntimeTaunted && nearBoss)');
     expect(mainTs).toMatch(/near &&\s*sim\.cb\.hp\[i\] < sim\.cb\.hpMax\[i\] \* 0\.5 &&\s*!shownEliteHurt\.has\(i\)/);
+  });
+
+  it('omits the Foes counter from the top HUD #stats readout', () => {
+    expect(hudControllerTs).not.toMatch(/Foes:\s*\$\{/);
+    expect(mainTs).not.toMatch(/Foes:\s*\$\{/);
+    expect(mainTs).not.toContain('${S.foes}');
+    expect(hudControllerTs).toContain('statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}`;');
+    expect(mainTs).toContain('statsEl.textContent = `Gold: ${sim.cb.gold[0] ?? 0}`;');
   });
 });
