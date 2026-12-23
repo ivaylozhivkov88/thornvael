@@ -65833,6 +65833,96 @@
       "note": "RDY8 live after-fix evidence: A Moment on the Road popup shown once per campaign (evt-outskirts-kiln-row), real production build, full Chromium 1280x720"
     },
     {
+      "path": "docs/user-feedback-2026-12-23/media_1797999101748_94a1d50a.png",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999120317_77c47f9d.png",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999152256_3f5afa4d.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999166762_b78934aa.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999199970_8b66a862.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999248088_c55daa4b.png",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999290135_d554edf7.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999323271_a172a426.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999352214_7eba4c6c.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999499894_199107f2.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/user-feedback-2026-12-23/media_1797999538302_243af9af.jpg",
+      "license": "own",
+      "source": "User feedback screenshots 2026-12-23 (Ivaylo, commit 4504780f)",
+      "note": "User live playtest feedback screenshot kept for the priority USER-FB work; registered for check:repo provenance (red CI fix 2026-12-23)"
+    },
+    {
+      "path": "docs/screenshots/balance-a-skills-warrior.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-a-live-probe.mjs)",
+      "note": "Balance A live evidence (real production build, full Chromium 1280x720, 0 console/page errors): Warrior Skills screen with 3 Castable nodes, 6 Synergy-only nodes/badges and free Refund buttons for spent synergy-only ranks"
+    },
+    {
+      "path": "docs/screenshots/balance-a-skills-refund.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-a-live-probe.mjs)",
+      "note": "Balance A live evidence: after clicking Refund 2 pts on synergy-only Cleaving Arc, points 10 -> 12, war_ber_2 rank removed, Whirlwind rank kept"
+    },
+    {
+      "path": "docs/screenshots/balance-a-tooltip-healing.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-a-live-probe.mjs)",
+      "note": "Balance A live evidence: Healing tooltip formula read from runtime data = Restores 20-28 Hit Points (was hardcoded 30-45)"
+    },
+    {
+      "path": "docs/screenshots/balance-a-tooltip-healing-rain.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/balance-a-live-probe.mjs)",
+      "note": "Balance A live evidence: Healing Rain tooltip formula read from runtime data = Restores 12-18 Hit Points (was hardcoded 14-22)"
+    },
+    {
       "path": "docs/screenshots/rdy8-after-game-a.png",
       "license": "own",
       "source": "Playwright live capture (tools/rdy8-live-probe.mjs / rdy8-event-probe.mjs)",

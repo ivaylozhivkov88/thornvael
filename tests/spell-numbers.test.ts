@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ALL_SKILL_NODES } from '../src/skills/trees';
 
 interface SpellNums {
   name: string;
@@ -22,16 +21,16 @@ const load = (p: string): SpellNums[] => {
 
 const RUNTIME = load('public/data/spells.json'); // what the sim actually casts
 const SKILL_DATA = load('public/data/content/skill-data.json'); // canonical class-skill file (Q6)
-const SPELLS_NEW = load('public/data/content/spells-new.json'); // wiki/codex flavor file
+// Balance A: public/data/content/spells-new.json is wiki/codex flavor ONLY
+// (see spells-new.meta.json). It is deliberately NOT a balance source of truth.
 
 const NUM_FIELDS = ['cost', 'cd', 'reach', 'min', 'max'] as const;
 
-describe('spell numbers agree across every source that names the spell (E3)', () => {
-  it('shared names carry identical cost/cd/reach/min/max in runtime, skill-data and spells-new', () => {
+describe('spell numbers agree across every runtime source that names the spell (E3)', () => {
+  it('shared names carry identical cost/cd/reach/min/max in runtime spells.json and skill-data.json', () => {
     const sources: Array<[string, SpellNums[]]> = [
       ['spells.json', RUNTIME],
       ['skill-data.json', SKILL_DATA],
-      ['spells-new.json', SPELLS_NEW],
     ];
     const byName = new Map<string, Array<[string, SpellNums]>>();
     for (const [src, arr] of sources) {
@@ -54,15 +53,15 @@ describe('spell numbers agree across every source that names the spell (E3)', ()
     expect(byName.has('heartseeker')).toBe(true);
   });
 
-  it('spells-new mana cost matches the tree node manaCost for same-named nodes', () => {
-    const nodeByName = new Map(ALL_SKILL_NODES.map((n) => [n.name, n]));
-    let checked = 0;
-    for (const e of SPELLS_NEW) {
-      const node = nodeByName.get(e.name);
-      if (!node || node.manaCost === undefined || e.cost === undefined) continue;
-      checked++;
-      expect(e.cost, `${e.name} spells-new cost vs tree manaCost`).toBe(node.manaCost);
-    }
-    expect(checked).toBeGreaterThanOrEqual(4); // Gale Pin, Quicklime Cloud, Bone Splinter, Rite of Ash, …
+  it('Balance A: spells-new.json is explicitly wiki/codex-only and not a runtime/balance source', () => {
+    const meta = JSON.parse(
+      readFileSync(resolve(__dirname, '..', 'public/data/content/spells-new.meta.json'), 'utf8'),
+    ) as { status?: string; runtime?: boolean; sourceOfTruth?: boolean };
+    expect(meta.status).toBe('wiki/codex-only');
+    expect(meta.runtime).toBe(false);
+    expect(meta.sourceOfTruth).toBe(false);
+    // Runtime SPELLS are loaded from spells.json only (parseSpells/data.ts).
+    const dataSrc = readFileSync(resolve(__dirname, '..', 'src/sim/data.ts'), 'utf8');
+    expect(dataSrc).not.toContain('spells-new');
   });
 });

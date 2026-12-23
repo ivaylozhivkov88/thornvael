@@ -93,7 +93,7 @@ export function parseSpells(file: unknown): SpellDef[] {
     school: word(e, 'school', SCHOOLS) + 1,
     tk: word(e, 'target', TARGETS),
     cost: num(e, 'cost'),
-    cd: Math.min(255, num(e, 'cd')),
+    cd: Math.min(65535, num(e, 'cd')),
     reach: num(e, 'reach'),
     min: num(e, 'min'),
     max: num(e, 'max'),

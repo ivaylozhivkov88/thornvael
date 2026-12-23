@@ -7,6 +7,7 @@ import type { Sim } from './sim';
 import { rulesOf } from './difficulty';
 import { CORPSE_TICKS, CURSES, KNOWN_HI, NST, POISON_STACKS, SPELLS, St, Tk, maskHas } from './spelldata';
 import { SHIELD_BASH_SID, unitCanUseShield } from './shield-rule';
+import { getSuperUniqueForUnit } from './super-uniques';
 
 /** Spell effects, statuses and autocast. Runs inside the sim, so everything here is integer and deterministic. */
 
@@ -38,10 +39,15 @@ function clearStatus(sim: Sim, t: number, st: number): void {
   cb.stV[t * NST + st] = 0;
 }
 
+/** Bosses, super-uniques and elites resist hard control: Balance A halves Stone/stun duration on them. */
+function isBossOrUnique(sim: Sim, t: number): boolean {
+  return Boolean(sim.cb.bossMods[t]?.length) || sim.cb.tier[t] >= 3 || getSuperUniqueForUnit(sim, t) !== undefined;
+}
+
 /**
  * Stacking rules: Bless, Haste, Slow, Burn, Weaken and Stone refresh to the longer timer and never stack. Shield keeps the larger
  * pool. Poison stacks up to three and every cast refreshes the timer. Haste and Slow cancel each other. A stone unit ignores every
- * new curse while it lasts.
+ * new curse while it lasts. Bosses/uniques take half the Stone (petrify/stun) duration.
  */
 export function addStatus(sim: Sim, t: number, st: number, ticks: number, val: number): void {
   const cb = sim.cb;
@@ -51,6 +57,7 @@ export function addStatus(sim: Sim, t: number, st: number, ticks: number, val: n
     const chill = derive(sim.hero).chillDurPct ?? 0;
     if (chill > 0) ticks = Math.round((ticks * (100 + chill)) / 100);
   }
+  if (st === St.Stone && isBossOrUnique(sim, t)) ticks = Math.max(1, Math.floor(ticks / 2));
   const k = t * NST + st;
   const active = (cb.stMask[t] & bit(st)) !== 0;
   if (bit(st) & CURSES && cb.stMask[t] & bit(St.Stone)) return;
@@ -153,7 +160,8 @@ export function spellHit(sim: Sim, t: number, sid: number, pow = 100, src = -1):
       cb.mod[t * MODN + M.Abs] = Math.max(-4, cb.mod[t * MODN + M.Abs] - 1);
       addStatus(sim, t, St.Weaken, 4 * TICKS, 0);
     } else if (sid === 46 && src >= 0 && cb.hp[src] > 0) {
-      const gain = Math.max(4, Math.floor((8 * pow) / 100));
+      // Balance A: Siphon Ley costs 6 mana and restores 4 at pow 100 (was 8 -> net mana print).
+      const gain = Math.max(2, Math.floor((4 * pow) / 100));
       cb.mana[src] = Math.min(cb.manaMax[src], cb.mana[src] + gain);
       cb.emit(10, sim.x[src], sim.y[src], 2, 5);
     }

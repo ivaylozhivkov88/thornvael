@@ -43,13 +43,13 @@
   },
   {
     "name": "Healing",
-    "tooltip": "Mends an ally's wounds (reach 7), restoring 30-45 HP. Cost: 10 mana, CD: 30.",
+    "tooltip": "Mends an ally's wounds (reach 7), restoring 20-28 HP. Cost: 10 mana, CD: 30.",
     "flavor": "Knits torn flesh with the cold, indifferent efficiency of a cobbler's awl.",
     "cast_line": "Get up; your pay isn't spent."
   },
   {
     "name": "Healing Rain",
-    "tooltip": "Showers a 3-radius area (reach 8), restoring 14-22 HP to allies within. Cost: 18 mana, CD: 50.",
+    "tooltip": "Showers a 3-radius area (reach 8), restoring 12-18 HP to allies within. Cost: 18 mana, CD: 50.",
     "flavor": "Tastes of peat moss and iron, but washes the coagulated dust from the eyes.",
     "cast_line": "Drink before the mud takes it."
   },
@@ -91,7 +91,7 @@
   },
   {
     "name": "Stone Curse",
-    "tooltip": "Calcifies a foe (reach 6), petrifying them into stone for 5s. Cost: 16 mana, CD: 40.",
+    "tooltip": "Calcifies a foe (reach 6), petrifying them into stone for 3s. Cost: 16 mana, CD: 75.",
     "flavor": "For five quiet seconds, even the most fanatical raider becomes a garden ornament.",
     "cast_line": "Be still and wait for the chisel."
   },
@@ -139,7 +139,7 @@
   },
   {
     "name": "Meditation",
-    "tooltip": "Centers the mind to restore 12 mana to the caster. Cost: 0 mana, CD: 250.",
+    "tooltip": "Centers the mind to restore 12 mana to the caster. Cost: 0 mana, CD: 500.",
     "flavor": "Three deep breaths of gun-smoke and blood, counting backwards from a hundred.",
     "cast_line": "Silence behind the eyes."
   },
@@ -376,7 +376,7 @@
   {
     "name": "Siphon Ley",
     "class": "mage",
-    "tooltip": "Draws ambient magic from a target (reach 7), dealing 14-20 arcane damage and restoring 20 Mana. Cost: 6 mana, CD: 32.",
+    "tooltip": "Draws ambient magic from a target (reach 7), dealing 14-20 arcane damage and restoring 4 Mana at full power. Cost: 6 mana, CD: 32.",
     "flavor": "Why carry heavy mana draughts when enemy casters are full to bursting?",
     "cast_line": "Mine now."
   },

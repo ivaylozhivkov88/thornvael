@@ -58,6 +58,8 @@ export interface SkillNodeView {
   readonly y: number;
   readonly costPoints: number;
   readonly castNote: string | null;
+  readonly synergyOnly: boolean;
+  readonly refundable: boolean;
 }
 
 export interface SkillBranchView {
@@ -127,8 +129,11 @@ export function buildClassSkillsView(state: SkillTreeState): ClassSkillsView {
           ? `Synergy +6% per rank: ${synergies.map((s) => `${s.name} (rank ${s.rank})`).join(', ')}`
           : '';
         const icon = skillNodeIconRect(node.id);
+        const synergyOnly = node.type === 'active' && node.synergyOnly === true;
         let castNote: string | null = null;
-        if (node.type === 'active') castNote = node.legacyId ? 'Castable' : 'No castable skill yet';
+        if (node.type === 'active') {
+          castNote = synergyOnly ? 'Synergy-only — not castable' : node.legacyId ? 'Castable' : 'Synergy-only — not castable';
+        }
         return {
           id: node.id,
           name: node.name,
@@ -151,6 +156,8 @@ export function buildClassSkillsView(state: SkillTreeState): ClassSkillsView {
           y: icon?.y ?? 0,
           costPoints: 1,
           castNote,
+          synergyOnly,
+          refundable: synergyOnly && rank > 0,
         };
       }),
     };
@@ -213,6 +220,7 @@ export function renderClassSkillsHtml(
         .map((n) => {
           const stateClass = [
             'q149-node',
+            n.synergyOnly ? 'is-synergy-only' : '',
             n.rank > 0 ? 'is-learned' : '',
             n.canRank ? 'is-ready' : '',
             n.rank >= n.maxRank ? 'is-maxed' : '',
@@ -227,13 +235,14 @@ export function renderClassSkillsHtml(
               : n.canRank
                 ? 'Ready to rank up'
                 : n.reason;
-          return `<article class="${stateClass}" data-skill-id="${esc(n.id)}" data-branch="${esc(n.branch)}" data-tier="${n.tier}" data-type="${n.type}" data-rank="${n.rank}" data-max-rank="${n.maxRank}" data-can-rank="${n.canRank ? '1' : '0'}" data-frame="${esc(n.frame)}" data-x="${n.x}" data-y="${n.y}">
+          const badge = n.synergyOnly ? 'Synergy-only' : n.type === 'active' ? 'Active' : 'Passive';
+          return `<article class="${stateClass}" data-skill-id="${esc(n.id)}" data-branch="${esc(n.branch)}" data-tier="${n.tier}" data-type="${n.type}" data-synergy-only="${n.synergyOnly ? '1' : '0'}" data-rank="${n.rank}" data-max-rank="${n.maxRank}" data-can-rank="${n.canRank ? '1' : '0'}" data-frame="${esc(n.frame)}" data-x="${n.x}" data-y="${n.y}">
             <div class="q149-node-top">
               ${skillIconSpan(n.frame, base)}
               <div class="q149-node-head">
                 <div class="q149-node-name-row">
                   <h4 class="q149-node-name">${esc(n.name)}</h4>
-                  <span class="q149-type-badge q149-type-${n.type}">${n.type === 'active' ? 'Active' : 'Passive'}</span>
+                  <span class="q149-type-badge q149-type-${n.type}${n.synergyOnly ? ' q149-type-synergy-only' : ''}">${badge}</span>
                 </div>
                 <div class="q149-node-meta">
                   <span class="q149-rank">Rank ${n.rank}/${n.maxRank}</span>
@@ -247,6 +256,7 @@ export function renderClassSkillsHtml(
             ${n.synergyText ? `<div class="q149-synergy">${esc(n.synergyText)}</div>` : ''}
             <div class="q149-action">
               <span class="q149-cost">Cost: ${n.costPoints} skill point${n.costPoints === 1 ? '' : 's'}</span>
+              ${n.refundable ? `<button type="button" class="q149-rank-btn q149-refund-btn" data-refund-node="${esc(n.id)}" aria-label="Refund ${esc(n.name)}">Refund ${n.rank} pt${n.rank === 1 ? '' : 's'}</button>` : ''}
               <button type="button" class="q149-rank-btn${n.canRank ? ' is-ready' : ''}" data-skill-node="${esc(n.id)}" data-cost="${n.costPoints}" aria-label="Rank up ${esc(n.name)}"${n.canRank ? '' : ' disabled'}>${esc(btnLabel)}</button>
             </div>
             <div class="q149-status" data-status="${n.canRank ? 'ready' : n.rank >= n.maxRank ? 'maxed' : 'locked'}">${esc(status)}</div>
@@ -471,6 +481,21 @@ export class ClassSkillsUi {
     if (target.closest('[data-q149-spellbook]')) {
       this.close();
       this.opt.openSpellbook?.();
+      return;
+    }
+    const refundBtn = target.closest<HTMLButtonElement>('button[data-refund-node]');
+    if (refundBtn?.dataset.refundNode) {
+      const skillId = refundBtn.dataset.refundNode;
+      const hero = this.opt.sim().hero ?? null;
+      const view = buildHeroClassSkillsView(hero);
+      const node = view?.branches.flatMap((b) => b.nodes).find((n) => n.id === skillId);
+      if (!view || !node?.refundable) return;
+      this.opt.queue({ type: 'hero', op: 'class_refund', skillId });
+      this.opt.toast(`Refunded ${node.rank} pt${node.rank === 1 ? '' : 's'} from ${node.name}`);
+      this.clearTimers();
+      for (const ms of [80, 250, 600]) {
+        this.timers.push(setTimeout(() => this.refresh(), ms));
+      }
       return;
     }
     const btn = target.closest<HTMLButtonElement>('button[data-skill-node]');

@@ -3,9 +3,14 @@ import XP_CURVE from "../data/xp-curve.json";
 import {
   allocateSkill,
   computePassiveBonuses,
+  computeSkillSynergyPct,
   createSkillTreeState,
+  refundSkillNode,
 } from "../skills/engine";
+import { skillNodeForHeroSkill } from "../skills/trees";
 import type { SkillClass } from "../skills/types";
+import { HERO_SKILL_STATS, type HeroSkillId } from "./hero-skill-stats";
+export type { HeroSkillId } from "./hero-skill-stats";
 import {
   STAMINA_DRAIN,
   STAMINA_REGEN_IDLE,
@@ -99,20 +104,6 @@ export interface Stack {
   item: number;
   n: number;
 }
-
-export type HeroSkillId =
-  | "whirlwind"
-  | "shield_charge"
-  | "iron_bulwark"
-  | "chain_lightning"
-  | "frost_nova"
-  | "teleport"
-  | "barbed_volley"
-  | "weir_snares"
-  | "gale_pin"
-  | "grave_chill"
-  | "quicklime_cloud"
-  | "bone_splinter";
 
 export interface HeroState {
   id: number;
@@ -272,7 +263,11 @@ export type HeroCommand =
       target?: number;
     }
   | { type: "hero"; op: "aura"; aura?: string }
-  | { type: "hero"; op: "class_skill"; skillId: string };
+  | {
+      type: "hero";
+      op: "class_skill" | "class_refund";
+      skillId: string;
+    };
 
 export type EquipmentAction =
   { op: "equip"; item: number } | { op: "unequip"; slot: number };
@@ -1157,19 +1152,29 @@ export function executeHeroSkill(
   if ((h.skillCd[skill] ?? 0) > 0) return false;
 
   const d = derive(h);
+  // Balance A: ranks in linked tree nodes (including synergy-only nodes) add +6%/rank
+  // power to the castable legacy skill via the node synergy lists.
+  const linkedNode = skillNodeForHeroSkill(skill);
+  const treeState =
+    h.classSkills && linkedNode
+      ? createSkillTreeState(skillClassOf(h.cls), h.level ?? 1, h.classSkills)
+      : null;
+  const synPct = treeState && linkedNode ? computeSkillSynergyPct(treeState, linkedNode.id) : 0;
+  const syn = (v: number): number =>
+    synPct > 0 ? Math.max(1, Math.floor((v * (100 + synPct)) / 100)) : v;
 
   switch (skill) {
     case "whirlwind": {
-      if (h.cls !== Cls.Warrior || cb.mana[id] < 15) return false;
-      cb.mana[id] -= 15;
-      h.skillCd[skill] = 50; // 2.0s cooldown
+      if (h.cls !== Cls.Warrior || cb.mana[id] < HERO_SKILL_STATS.whirlwind.mana) return false;
+      cb.mana[id] -= HERO_SKILL_STATS.whirlwind.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.whirlwind.cd; // 2.0s cooldown
       const r2 = (2.5 * FP) ** 2;
       for (let u = 0; u < sim.count; u++) {
         if (sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u]) continue;
         const dx = sim.x[u] - sim.x[id];
         const dy = sim.y[u] - sim.y[id];
         if (dx * dx + dy * dy <= r2) {
-          strike(sim, u, d.min + 12, d.max + 18, Elem.Physical, d.acc + 6, id);
+          strike(sim, u, syn(d.min + 12), syn(d.max + 18), Elem.Physical, d.acc + 6, id);
         }
       }
       cb.emit(5, sim.x[id], sim.y[id], 25, Elem.Physical);
@@ -1177,7 +1182,7 @@ export function executeHeroSkill(
       return true;
     }
     case "shield_charge": {
-      if (h.cls !== Cls.Warrior || cb.mana[id] < 12) return false;
+      if (h.cls !== Cls.Warrior || cb.mana[id] < HERO_SKILL_STATS.shield_charge.mana) return false;
       let tx = x !== undefined ? Math.round(x * FP) : -1;
       let ty = y !== undefined ? Math.round(y * FP) : -1;
       let foe = target ?? -1;
@@ -1196,8 +1201,8 @@ export function executeHeroSkill(
       const dist = Math.hypot(dx, dy);
       if (dist > 7.0 * FP) return false;
 
-      cb.mana[id] -= 12;
-      h.skillCd[skill] = 75; // 3.0s cooldown
+      cb.mana[id] -= HERO_SKILL_STATS.shield_charge.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.shield_charge.cd; // 3.0s cooldown
       const stopDist = foe >= 0 ? 0.8 * FP : 0;
       const moveDist = Math.max(0, dist - stopDist);
       const ratio = dist > 0 ? moveDist / dist : 0;
@@ -1223,18 +1228,18 @@ export function executeHeroSkill(
       if (foe >= 0) {
         const bluntMin = Math.round(20 + totals(h)[0] * 1.5);
         const bluntMax = Math.round(28 + totals(h)[0] * 2.0);
-        strike(sim, foe, bluntMin, bluntMax, Elem.Physical, d.acc + 10, id);
-        addStatus(sim, foe, St.Stone, 75, 0); // Stun 3s
+        strike(sim, foe, syn(bluntMin), syn(bluntMax), Elem.Physical, d.acc + 10, id);
+        addStatus(sim, foe, St.Stone, 50, 0); // Stun 2s (Balance A: 3s stun on a 3s cd was a perma-lock)
       }
       cb.emit(0, nx, ny, 20, Elem.Earth);
       heroUse(sim, 1); // Guard skill grows
       return true;
     }
     case "iron_bulwark": {
-      if (h.cls !== Cls.Warrior || cb.mana[id] < 20) return false;
-      cb.mana[id] -= 20;
-      h.skillCd[skill] = 150; // 6.0s cooldown
-      const shieldVal = 80 + totals(h)[0] * 6;
+      if (h.cls !== Cls.Warrior || cb.mana[id] < HERO_SKILL_STATS.iron_bulwark.mana) return false;
+      cb.mana[id] -= HERO_SKILL_STATS.iron_bulwark.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.iron_bulwark.cd; // 6.0s cooldown
+      const shieldVal = syn(80 + totals(h)[0] * 6);
       addStatus(sim, id, St.Shield, 300, shieldVal);
       addStatus(sim, id, St.Bless, 300, 0);
       cb.emit(8, sim.x[id], sim.y[id], St.Shield, 4);
@@ -1242,7 +1247,7 @@ export function executeHeroSkill(
       return true;
     }
     case "chain_lightning": {
-      if (h.cls !== Cls.Mage || cb.mana[id] < 22) return false;
+      if (h.cls !== Cls.Mage || cb.mana[id] < HERO_SKILL_STATS.chain_lightning.mana) return false;
       let primary = target ?? -1;
       if (
         primary < 0 ||
@@ -1268,11 +1273,11 @@ export function executeHeroSkill(
       }
       if (primary < 0) return false;
 
-      cb.mana[id] -= 22;
-      h.skillCd[skill] = 50; // 2.0s cooldown
+      cb.mana[id] -= HERO_SKILL_STATS.chain_lightning.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.chain_lightning.cd; // 2.0s cooldown
       const pow = d.pow;
-      let minDmg = 26 + Math.round(pow * 0.4);
-      let maxDmg = 36 + Math.round(pow * 0.5);
+      let minDmg = syn(26 + Math.round(pow * 0.4));
+      let maxDmg = syn(36 + Math.round(pow * 0.5));
 
       const hitFoes = new Set<number>();
       let cur = primary;
@@ -1312,12 +1317,12 @@ export function executeHeroSkill(
       return true;
     }
     case "frost_nova": {
-      if (h.cls !== Cls.Mage || cb.mana[id] < 20) return false;
-      cb.mana[id] -= 20;
-      h.skillCd[skill] = 75; // 3.0s cooldown
+      if (h.cls !== Cls.Mage || cb.mana[id] < HERO_SKILL_STATS.frost_nova.mana) return false;
+      cb.mana[id] -= HERO_SKILL_STATS.frost_nova.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.frost_nova.cd; // 3.0s cooldown
       const pow = d.pow;
-      const minDmg = 18 + Math.round(pow * 0.3);
-      const maxDmg = 26 + Math.round(pow * 0.4);
+      const minDmg = syn(18 + Math.round(pow * 0.3));
+      const maxDmg = syn(26 + Math.round(pow * 0.4));
       const r2 = (3.5 * FP) ** 2;
 
       for (let u = 0; u < sim.count; u++) {
@@ -1334,7 +1339,7 @@ export function executeHeroSkill(
       return true;
     }
     case "teleport": {
-      if (h.cls !== Cls.Mage || cb.mana[id] < 25) return false;
+      if (h.cls !== Cls.Mage || cb.mana[id] < HERO_SKILL_STATS.teleport.mana) return false;
       let tx = x !== undefined ? Math.round(x * FP) : -1;
       let ty = y !== undefined ? Math.round(y * FP) : -1;
       if (tx < 0 || ty < 0) return false;
@@ -1347,8 +1352,8 @@ export function executeHeroSkill(
         ty = Math.round(sim.y[id] + dy * ratio);
       }
 
-      cb.mana[id] -= 25;
-      h.skillCd[skill] = 100; // 4.0s cooldown
+      cb.mana[id] -= HERO_SKILL_STATS.teleport.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.teleport.cd; // 4.0s cooldown
       cb.emit(9, sim.x[id], sim.y[id], 0, Elem.Astral);
 
       const minX = sim.map.w > 2 ? FP : 0;
@@ -1412,13 +1417,13 @@ export function executeHeroSkill(
       return true;
     }
     case "barbed_volley": {
-      if (h.cls !== 2 || cb.mana[id] < 13) return false;
+      if (h.cls !== 2 || cb.mana[id] < HERO_SKILL_STATS.barbed_volley.mana) return false;
       const primary = findSkillFoe(sim, 8.5, x, y, target);
       if (primary < 0) return false;
-      cb.mana[id] -= 13;
-      h.skillCd[skill] = 75;
-      const minDmg = d.min + 8;
-      const maxDmg = d.max + 14;
+      cb.mana[id] -= HERO_SKILL_STATS.barbed_volley.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.barbed_volley.cd;
+      const minDmg = syn(d.min + 8);
+      const maxDmg = syn(d.max + 14);
       const hit = [primary];
       const spreadR2 = (2.8 * FP) ** 2;
       for (let u = 0; u < sim.count && hit.length < 3; u++) {
@@ -1448,19 +1453,19 @@ export function executeHeroSkill(
       return true;
     }
     case "weir_snares": {
-      if (h.cls !== 2 || cb.mana[id] < 16) return false;
+      if (h.cls !== 2 || cb.mana[id] < HERO_SKILL_STATS.weir_snares.mana) return false;
       const gx = x !== undefined ? Math.round(x * FP) : sim.x[id];
       const gy = y !== undefined ? Math.round(y * FP) : sim.y[id];
       if (Math.hypot(gx - sim.x[id], gy - sim.y[id]) > 8.0 * FP) return false;
-      cb.mana[id] -= 16;
-      h.skillCd[skill] = 100;
+      cb.mana[id] -= HERO_SKILL_STATS.weir_snares.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.weir_snares.cd;
       const r2 = (2.5 * FP) ** 2;
       for (let u = 0; u < sim.count; u++) {
         if (sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u]) continue;
         const dx = sim.x[u] - gx;
         const dy = sim.y[u] - gy;
         if (dx * dx + dy * dy <= r2) {
-          strike(sim, u, d.min + 6, d.max + 12, Elem.Physical, d.acc + 10, id);
+          strike(sim, u, syn(d.min + 6), syn(d.max + 12), Elem.Physical, d.acc + 10, id);
           if (cb.hp[u] > 0) addStatus(sim, u, St.Slow, 125, 0);
         }
       }
@@ -1469,27 +1474,27 @@ export function executeHeroSkill(
       return true;
     }
     case "gale_pin": {
-      if (h.cls !== 2 || cb.mana[id] < 20) return false;
+      if (h.cls !== 2 || cb.mana[id] < HERO_SKILL_STATS.gale_pin.mana) return false;
       const primary = findSkillFoe(sim, 9.0, x, y, target);
       if (primary < 0) return false;
-      cb.mana[id] -= 20;
-      h.skillCd[skill] = 125;
-      strike(sim, primary, d.min + 18, d.max + 28, Elem.Air, d.acc + 16, id);
+      cb.mana[id] -= HERO_SKILL_STATS.gale_pin.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.gale_pin.cd;
+      strike(sim, primary, syn(d.min + 18), syn(d.max + 28), Elem.Air, d.acc + 16, id);
       if (cb.hp[primary] > 0) {
         addStatus(sim, primary, St.Stone, 75, 0);
         addStatus(sim, primary, St.Slow, 125, 0);
       }
-      cb.emit(0, sim.x[primary], sim.y[primary], d.min + 18, Elem.Air);
+      cb.emit(0, sim.x[primary], sim.y[primary], syn(d.min + 18), Elem.Air);
       heroUse(sim, 0);
       return true;
     }
     case "grave_chill": {
-      if (h.cls !== 3 || cb.mana[id] < 14) return false;
-      cb.mana[id] -= 14;
-      h.skillCd[skill] = 80;
+      if (h.cls !== 3 || cb.mana[id] < HERO_SKILL_STATS.grave_chill.mana) return false;
+      cb.mana[id] -= HERO_SKILL_STATS.grave_chill.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.grave_chill.cd;
       const r2 = (3.0 * FP) ** 2;
-      const minDmg = 16 + Math.round(d.pow * 0.35);
-      const maxDmg = 24 + Math.round(d.pow * 0.45);
+      const minDmg = syn(16 + Math.round(d.pow * 0.35));
+      const maxDmg = syn(24 + Math.round(d.pow * 0.45));
       for (let u = 0; u < sim.count; u++) {
         if (sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u]) continue;
         const dx = sim.x[u] - sim.x[id];
@@ -1504,15 +1509,15 @@ export function executeHeroSkill(
       return true;
     }
     case "quicklime_cloud": {
-      if (h.cls !== 3 || cb.mana[id] < 18) return false;
+      if (h.cls !== 3 || cb.mana[id] < HERO_SKILL_STATS.quicklime_cloud.mana) return false;
       const gx = x !== undefined ? Math.round(x * FP) : sim.x[id];
       const gy = y !== undefined ? Math.round(y * FP) : sim.y[id];
       if (Math.hypot(gx - sim.x[id], gy - sim.y[id]) > 8.0 * FP) return false;
-      cb.mana[id] -= 18;
-      h.skillCd[skill] = 110;
+      cb.mana[id] -= HERO_SKILL_STATS.quicklime_cloud.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.quicklime_cloud.cd;
       const r2 = (2.8 * FP) ** 2;
-      const minDmg = 14 + Math.round(d.pow * 0.3);
-      const maxDmg = 22 + Math.round(d.pow * 0.4);
+      const minDmg = syn(14 + Math.round(d.pow * 0.3));
+      const maxDmg = syn(22 + Math.round(d.pow * 0.4));
       for (let u = 0; u < sim.count; u++) {
         if (sim.team[u] === 0 || cb.hp[u] <= 0 || sim.hidden[u]) continue;
         const dx = sim.x[u] - gx;
@@ -1530,13 +1535,13 @@ export function executeHeroSkill(
       return true;
     }
     case "bone_splinter": {
-      if (h.cls !== 3 || cb.mana[id] < 22) return false;
+      if (h.cls !== 3 || cb.mana[id] < HERO_SKILL_STATS.bone_splinter.mana) return false;
       const primary = findSkillFoe(sim, 8.0, x, y, target);
       if (primary < 0) return false;
-      cb.mana[id] -= 22;
-      h.skillCd[skill] = 100;
-      const minDmg = 24 + Math.round(d.pow * 0.45);
-      const maxDmg = 34 + Math.round(d.pow * 0.55);
+      cb.mana[id] -= HERO_SKILL_STATS.bone_splinter.mana;
+      h.skillCd[skill] = HERO_SKILL_STATS.bone_splinter.cd;
+      const minDmg = syn(24 + Math.round(d.pow * 0.45));
+      const maxDmg = syn(34 + Math.round(d.pow * 0.55));
       const hits = new Set<number>([primary]);
       strike(sim, primary, minDmg, maxDmg, Elem.Astral, d.acc + 15, id);
       cb.emit(0, sim.x[primary], sim.y[primary], minDmg, Elem.Astral);
@@ -1703,6 +1708,24 @@ export function heroCommand(sim: Sim, cmd: HeroCommand): void {
           ? { ...baseState, availablePoints: h.skillPoints }
           : baseState;
       const nextState = allocateSkill(treeState, cmd.skillId);
+      if (!nextState) return;
+      h.classSkills = { ...nextState.ranks };
+      h.skillPoints = nextState.availablePoints;
+      recalc(sim);
+      sim.cb.emit(6, sim.x[h.id], sim.y[h.id], 0, 0);
+      return;
+    }
+    case "class_refund": {
+      const baseState = createSkillTreeState(
+        skillClassOf(h.cls),
+        h.level ?? 1,
+        h.classSkills ?? {},
+      );
+      const treeState =
+        h.skillPoints !== undefined
+          ? { ...baseState, availablePoints: h.skillPoints }
+          : baseState;
+      const nextState = refundSkillNode(treeState, cmd.skillId);
       if (!nextState) return;
       h.classSkills = { ...nextState.ranks };
       h.skillPoints = nextState.availablePoints;

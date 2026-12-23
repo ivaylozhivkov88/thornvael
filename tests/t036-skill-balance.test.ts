@@ -8,10 +8,16 @@ describe('T-036 piece 8: skill numbers keep the trade-off model honest', () => {
       expect(node.desc.length, node.id).toBeGreaterThan(10);
       expect(node.maxRank, node.id).toBeGreaterThanOrEqual(1);
       expect(node.maxRank, node.id).toBeLessThanOrEqual(5);
-      if (node.type === 'active') {
+      if (node.type === 'active' && !node.synergyOnly) {
         expect((node.manaCost ?? 0) + (node.staminaCost ?? 0), `${node.id} cost`).toBeGreaterThan(0);
         expect(node.cooldownTicks ?? 0, `${node.id} cooldownTicks`).toBeGreaterThan(0);
         expect(node.basePct ?? 0, `${node.id} basePct`).toBeGreaterThan(0);
+      } else if (node.synergyOnly) {
+        // Balance A: synergy-only nodes are honest about not being castable; their value is
+        // the +6%/rank synergy they feed to castable nodes.
+        expect(node.desc, `${node.id} synergy desc`).toMatch(/Synergy-only/);
+        const feeds = ALL_SKILL_NODES.some((c) => c.type === 'active' && !c.synergyOnly && c.synergies.includes(node.id));
+        expect(feeds, `${node.id} feeds a castable node`).toBe(true);
       } else {
         const hasEffect =
           Boolean(node.aura) ||

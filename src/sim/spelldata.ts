@@ -13,7 +13,7 @@ export interface SpellDef {
   school: number;
   tk: number;
   cost: number;
-  cd: number; // ticks, at most 255
+  cd: number; // ticks (Balance A: Uint16, Meditation is 500 = 20s)
   reach: number; // tiles
   min: number;
   max: number;

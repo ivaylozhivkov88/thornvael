@@ -101,9 +101,10 @@ describe('Hero sheets do not pause the game', () => {
     expect(body).toContain('pmOpen');
   });
 
-  it('still lets the pause menu pause through userPause', () => {
-    // RDY8: the frame step gate also pauses while the Saves sheet is open.
-    expect(mainTs).toMatch(/if \(!simulationPaused\(\{ hidden, userPause, savesOpen: saveUi\.open \}\)\) \{/);
+  it('still lets the pause menu pause through userPause and the frame gate pauses any modal', () => {
+    // RDY8 + 386eaaf6: the frame step gate pauses while Saves or any modal overlay is open.
+    expect(mainTs).toContain('function isSimPaused(): boolean {');
+    expect(mainTs).toMatch(/function isSimPaused\(\): boolean \{\s*return simulationPaused\(\{\s*hidden,\s*userPause,\s*savesOpen: saveUi\.open \|\| isAnyModalOpen\(\),/);
     expect(mainTs).toContain('userPause = true;');
   });
 });

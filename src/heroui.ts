@@ -1380,9 +1380,13 @@ export class HeroUi {
         nb.disabled = !check.ok;
         nb.style.cssText = `min-height:26px; min-width:auto; width:100%; display:flex; justify-content:space-between; align-items:center; gap:4px; padding:2px 5px; font-size:10px; text-align:left; border-radius:3px; border:1px solid ${check.ok ? '#c89b3c' : curRank > 0 ? '#6e5633' : '#3a2b1c'}; background:${curRank > 0 ? '#2b2013' : '#19120b'}; color:${curRank > 0 ? '#ffe5a3' : '#bfa888'}; cursor:${check.ok ? 'pointer' : 'default'};`;
         nb.innerHTML = `${skillIconSpanAt(SKILL_ICON_FRAME[node.id] ?? '', 20, 'q149-tree-ico')}<span style="flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${node.name}</span><b>${curRank}/${node.maxRank}</b>`;
-        // Active nodes without a legacyId have no cast path (Q6): say so instead of
-        // letting the desc promise damage nobody can trigger.
-        const castNote = node.type === 'active' && !node.legacyId ? ' [No castable skill yet]' : '';
+        // Balance A: active nodes without a cast path are honestly synergy-only
+        // (never promise a cast nobody can trigger); their points can be refunded.
+        const castNote = node.type === 'active'
+          ? node.synergyOnly
+            ? ' [Synergy-only: not castable, boosts linked castable skills; refund in Skills]'
+            : node.legacyId ? ' [Castable]' : ''
+          : '';
         this.ctx.tipOn(nb, `${node.name} (${node.type}, Rank ${curRank}/${node.maxRank}): ${node.desc}${castNote}${check.ok ? '' : ` [${check.reason}]`}`);
         nb.onclick = (e) => {
           e.stopPropagation();

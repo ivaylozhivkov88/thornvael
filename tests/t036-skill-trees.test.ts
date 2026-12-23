@@ -78,12 +78,22 @@ describe('Q6: every castable hero skill is linked to exactly one tree node', () 
     }
   });
 
-  it('pins the unlinked active count so new actives must link or consciously bump it', () => {
+  it('Balance A: 12 castable legacy nodes and 26 honestly synergy-only nodes (no dead picks)', () => {
     const actives = ALL_SKILL_NODES.filter((n) => n.type === 'active');
     expect(actives).toHaveLength(38);
-    expect(actives.filter((n) => n.legacyId)).toHaveLength(12);
-    // The other 26 actives have no cast path; the tree UI tooltip must say so (heroui).
-    expect(actives.filter((n) => !n.legacyId)).toHaveLength(26);
+    const castable = actives.filter((n) => n.legacyId && !n.synergyOnly);
+    const synergyOnly = actives.filter((n) => n.synergyOnly);
+    expect(castable).toHaveLength(12);
+    expect(synergyOnly).toHaveLength(26);
+    // Every synergy-only node boosts at least one castable node (it appears in its synergies list).
+    for (const n of synergyOnly) {
+      expect(n.legacyId, n.id).toBeUndefined();
+      expect(n.cooldownTicks, n.id).toBeUndefined();
+      expect(n.manaCost, n.id).toBeUndefined();
+      expect(n.basePct, n.id).toBeUndefined();
+      const sources = actives.filter((c) => c.legacyId && !c.synergyOnly && c.synergies.includes(n.id));
+      expect(sources.length, `${n.id} boosts at least one castable node`).toBeGreaterThan(0);
+    }
     // No passive node may claim a legacyId.
     expect(ALL_SKILL_NODES.filter((n) => n.type === 'passive' && n.legacyId)).toHaveLength(0);
   });

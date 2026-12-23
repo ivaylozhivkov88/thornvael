@@ -25,7 +25,7 @@ describe('spell table', () => {
     expect(SPELLS.length).toBe(50);
     expect(new Set(SPELLS.map((s) => s.school))).toEqual(new Set([1, 2, 3, 4, 5]));
     expect(new Set(SPELLS.map((s) => s.tk))).toEqual(new Set([Tk.Foe, Tk.Ally, Tk.Ground, Tk.Multi, Tk.Self, Tk.Corpse]));
-    for (const s of SPELLS) expect(s.cd).toBeLessThanOrEqual(255);
+    for (const s of SPELLS) expect(s.cd).toBeLessThanOrEqual(65535);
   });
   it('only the right units know a spell', () => {
     const sim = arena([[0, Kind.Warrior, 5, 5], [0, Kind.Mage, 5, 6], [0, Kind.Hero, 5, 7], [1, Kind.Gnoll, 9, 6]]);

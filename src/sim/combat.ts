@@ -123,7 +123,7 @@ export interface CombatSnap {
   aux: Int32Array;
   px: Int32Array;
   py: Int32Array;
-  cd: Uint8Array;
+  cd: Uint16Array;
   pAlive: Uint8Array;
   pX: Int32Array;
   pY: Int32Array;
@@ -176,7 +176,7 @@ export class CombatState {
   aux: Int32Array; // Defend: ward id; Pickup: sack index; Attack: 1 when the target is locked
   px: Int32Array; // post or goal point (fixed point)
   py: Int32Array;
-  cd: Uint8Array;
+  cd: Uint16Array;
   pAlive = new Uint8Array(MAXP);
   pX = new Int32Array(MAXP);
   pY = new Int32Array(MAXP);
@@ -300,7 +300,7 @@ export class CombatState {
     this.aux = new Int32Array(count);
     this.px = new Int32Array(count);
     this.py = new Int32Array(count);
-    this.cd = new Uint8Array(count);
+    this.cd = new Uint16Array(count);
     this.stMask = new Uint16Array(count);
     this.stT = new Int16Array(count * NST);
     this.stV = new Int16Array(count * NST);

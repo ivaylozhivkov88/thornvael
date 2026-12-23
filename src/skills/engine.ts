@@ -66,7 +66,7 @@ export function allocateSkill(state: SkillTreeState, skillId: string): SkillTree
   const node = getSkillNode(skillId)!;
 
   let nextLoadout = [...state.loadout];
-  if (node.type === 'active' && curRank === 0 && !nextLoadout.includes(skillId)) {
+  if (node.type === 'active' && !node.synergyOnly && curRank === 0 && !nextLoadout.includes(skillId)) {
     const emptyIdx = nextLoadout.indexOf(null);
     if (emptyIdx >= 0) nextLoadout[emptyIdx] = skillId;
   }
@@ -83,7 +83,7 @@ export function setLoadoutSlot(state: SkillTreeState, slotIndex: number, skillId
   if (slotIndex < 0 || slotIndex >= MAX_LOADOUT_SLOTS) return null;
   if (skillId !== null) {
     const node = getSkillNode(skillId);
-    if (!node || node.cls !== state.cls || node.type !== 'active') return null;
+    if (!node || node.cls !== state.cls || node.type !== 'active' || node.synergyOnly) return null;
     if ((state.ranks[skillId] ?? 0) < 1) return null;
   }
   const nextLoadout = [...state.loadout];
@@ -104,7 +104,7 @@ export function computeSkillSynergyPct(state: SkillTreeState, skillId: string): 
 export function computeActiveSkillPowerPct(state: SkillTreeState, skillId: string): number {
   const node = getSkillNode(skillId);
   const rank = state.ranks[skillId] ?? 0;
-  if (!node || rank <= 0) return 0;
+  if (!node || rank <= 0 || node.synergyOnly) return 0;
   const base = (node.basePct ?? 100) + Math.max(0, rank - 1) * (node.perRankPct ?? 0);
   const syn = computeSkillSynergyPct(state, skillId);
   return Math.floor((base * (100 + syn)) / 100);
@@ -147,6 +147,26 @@ export function computePassiveBonuses(state: SkillTreeState): ComputedPassiveBon
   }
 
   return totals as unknown as ComputedPassiveBonuses;
+}
+
+/**
+ * Balance Package A: free refund of all ranks spent on a synergy-only node.
+ * Returns null for unknown nodes, foreign-class nodes, castable/passive nodes
+ * and nodes with no ranks. The refunded points return to availablePoints.
+ */
+export function refundSkillNode(state: SkillTreeState, skillId: string): SkillTreeState | null {
+  const node = getSkillNode(skillId);
+  if (!node || node.cls !== state.cls || !node.synergyOnly) return null;
+  const rank = state.ranks[skillId] ?? 0;
+  if (rank <= 0) return null;
+  const nextRanks = { ...state.ranks };
+  delete nextRanks[skillId];
+  return {
+    ...state,
+    availablePoints: state.availablePoints + rank,
+    ranks: nextRanks,
+    loadout: state.loadout.map((id) => (id === skillId ? null : id)),
+  };
 }
 
 export function getTotalAllocatedPoints(state: SkillTreeState): number {

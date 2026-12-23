@@ -151,8 +151,9 @@ describe('3-Branch Skill Trees, Synergies & Gold Respec', () => {
     // Cannot take Tier 3 Whirlwind before Tier 1 Cleaving Arc
     expect(canAllocateSkill(state, 'war_ber_4').ok).toBe(false);
 
-    state = allocateSkill(state, 'war_ber_2')!; // Cleaving Arc rank 1 (auto-loads slot 0)
-    expect(state.loadout[0]).toBe('war_ber_2');
+    state = allocateSkill(state, 'war_ber_2')!; // Cleaving Arc rank 1 (synergy-only: does not auto-load)
+    expect(state.loadout[0]).toBeNull();
+    expect(setLoadoutSlot(state, 0, 'war_ber_2')).toBeNull();
 
     state = allocateSkill(state, 'war_ber_2')!; // Cleaving Arc rank 2
     state = allocateSkill(state, 'war_ber_4')!; // Whirlwind rank 1 (synergy from Cleaving Arc!)
@@ -186,9 +187,10 @@ describe('3-Branch Skill Trees, Synergies & Gold Respec', () => {
   it('computes Mage passive and synergy scaling cleanly', () => {
     let state = createSkillTreeState('mage', 12);
     state = allocateSkill(state, 'mag_pyr_1')!; // +5% fire pow, +4% fire res
-    state = allocateSkill(state, 'mag_pyr_2')!; // Cinder Bolt
-    state = allocateSkill(state, 'mag_pyr_4')!; // Fireball Volley (synergy from Cinder Bolt)
+    state = allocateSkill(state, 'mag_pyr_2')!; // Cinder Bolt (synergy-only, feeds Chain Arc)
+    state = allocateSkill(state, 'mag_cry_2')!; // Frost Nova (castable)
     expect(computePassiveBonuses(state).firePowPct).toBe(5);
-    expect(computeSkillSynergyPct(state, 'mag_pyr_4')).toBe(6);
+    // Frost Nova is boosted by Ice Armor/Glacial Spike ranks, not by the Pyromancer node.
+    expect(computeSkillSynergyPct(state, 'mag_cry_2')).toBe(0);
   });
 });

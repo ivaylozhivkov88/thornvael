@@ -354,10 +354,10 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
       'Peat-Gas Blast>Blizzard',
     ]);
 
-    // 4b. Parse every castable legacy hero skill's mana cost and cooldown straight
-    // from src/sim/hero.ts (the only runtime path that executes them) and prove the
-    // class's cheapest damage spell stays cheaper and faster for all four classes.
-    const heroSrc = readFileSync(resolve(process.cwd(), 'src/sim/hero.ts'), 'utf8');
+    // 4b. Read every castable legacy hero skill's mana cost and cooldown from the single
+    // source of truth (src/sim/hero-skill-stats.ts, used by hero.ts and trees.ts) and prove
+    // the class's cheapest damage spell stays cheaper and faster for all four classes.
+    const statsSrc = readFileSync(resolve(process.cwd(), 'src/sim/hero-skill-stats.ts'), 'utf8');
     const legacyIds = [
       'whirlwind', 'shield_charge', 'iron_bulwark',
       'chain_lightning', 'frost_nova', 'teleport',
@@ -366,15 +366,9 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
     ] as const;
     const legacy: { id: string; mana: number; cd: number }[] = [];
     for (const id of legacyIds) {
-      const start = heroSrc.indexOf(`case "${id}":`);
-      expect(start, `${id} case`).toBeGreaterThanOrEqual(0);
-      const nextCase = heroSrc.indexOf('\n    case "', start + 1);
-      const block = heroSrc.slice(start, nextCase < 0 ? undefined : nextCase);
-      const mana = /cb\.mana\[id\] < (\d+)/.exec(block);
-      const cd = /h\.skillCd\[skill\] = (\d+)/.exec(block);
-      expect(mana, `${id} mana`).not.toBeNull();
-      expect(cd, `${id} cooldown`).not.toBeNull();
-      legacy.push({ id, mana: Number(mana?.[1]), cd: Number(cd?.[1]) });
+      const m = new RegExp(`${id}: \\{ mana: (\\d+), cd: (\\d+)`).exec(statsSrc);
+      expect(m, `${id} stats`).not.toBeNull();
+      legacy.push({ id, mana: Number(m![1]), cd: Number(m![2]) });
     }
     expect(legacy.length).toBe(12);
     const classBit = [1, 2, 4, 8];
@@ -405,18 +399,21 @@ describe('Q26 formula competition guards', { timeout: 120000 }, () => {
     }
     for (const r of skillRows) console.log(`Q26 skills ${r}`);
 
-    // 4c. Skill trees: the tier-5 apex actives of each class are strictly stronger
-    // in basePct than every active below tier 5 (no capstone is power-crept, and no
-    // lower-tier active matches the apex).
+    // 4c. Skill trees (Balance A): all tier-5 apexes are honestly synergy-only and feed a
+    // castable node; every class keeps exactly 3 castable legacy nodes with real power pct.
     for (const cls of ['warrior', 'mage', 'archer', 'necromancer'] as const) {
       const actives = ALL_SKILL_NODES.filter((n) => n.cls === cls && n.type === 'active');
+      const castable = actives.filter((n) => n.legacyId && !n.synergyOnly);
       const apex = actives.filter((n) => n.tier === 5);
-      const lower = actives.filter((n) => n.tier < 5);
       expect(apex.length, `${cls} apex nodes`).toBeGreaterThan(0);
-      const minApex = Math.min(...apex.map((n) => n.basePct ?? 0));
-      const maxLower = Math.max(...lower.map((n) => n.basePct ?? 0));
-      console.log(`Q26 skills ${cls}: min tier5 basePct ${minApex} > max tier<=4 basePct ${maxLower}; apex ${apex.map((n) => n.name).join(', ')}`);
-      expect(minApex, `${cls} tier-5 apex vs lower tiers`).toBeGreaterThan(maxLower);
+      expect(castable.length, `${cls} castable actives`).toBe(3);
+      for (const n of castable) expect(n.basePct ?? 0, `${cls}.${n.id} basePct`).toBeGreaterThan(0);
+      for (const n of apex) {
+        expect(n.synergyOnly, `${cls}.${n.id} apex is synergy-only`).toBe(true);
+        expect(n.basePct, `${cls}.${n.id} apex has no fake cast power`).toBeUndefined();
+        expect(castable.some((c) => c.synergies.includes(n.id)), `${cls}.${n.id} apex feeds a castable node`).toBe(true);
+      }
+      console.log(`Q26 skills ${cls}: apex ${apex.map((n) => n.name).join(', ')} are synergy-only; castable ${castable.map((n) => n.name).join(', ')}`);
     }
   });
 

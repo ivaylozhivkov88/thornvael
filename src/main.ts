@@ -162,6 +162,7 @@ import {
   type HeroSkillId,
   type HeroState,
 } from "./sim/hero";
+import { HERO_SKILL_STATS } from "./sim/hero-skill-stats";
 import { Cls, Ik, getItemDef, itemId, itemText, Slot } from "./sim/items";
 import { itemScore } from "./playtest/shopper";
 import { canAllocateSkill, createSkillTreeState } from "./skills/engine";
@@ -763,27 +764,22 @@ const SKILL_ICONS: Record<
 };
 
 /**
- * Cost, reach and role of each class skill, mirroring the gates inside
- * `executeHeroSkill` (src/sim/hero.ts). The scripted player aims by these;
- * the sim still re-checks cooldown and mana, so a stale value costs a wasted call, nothing more.
+ * Cost, reach and role of each class skill, read from the single source of truth
+ * shared with executeHeroSkill (src/sim/hero-skill-stats.ts). The scripted player
+ * aims by these; the sim still re-checks cooldown and mana.
  */
 const SKILL_META: Record<
   HeroSkillId,
   { cost: number; range: number; kind: "damage" | "defence" | "escape" }
-> = {
-  whirlwind: { cost: 15, range: 2.5, kind: "damage" },
-  shield_charge: { cost: 12, range: 7.0, kind: "damage" },
-  iron_bulwark: { cost: 20, range: 0, kind: "defence" },
-  chain_lightning: { cost: 22, range: 7.0, kind: "damage" },
-  frost_nova: { cost: 20, range: 3.5, kind: "damage" },
-  teleport: { cost: 25, range: 7.0, kind: "escape" },
-  barbed_volley: { cost: 13, range: 8.5, kind: "damage" },
-  weir_snares: { cost: 16, range: 8.0, kind: "damage" },
-  gale_pin: { cost: 20, range: 9.0, kind: "damage" },
-  grave_chill: { cost: 14, range: 3.0, kind: "damage" },
-  quicklime_cloud: { cost: 18, range: 8.0, kind: "damage" },
-  bone_splinter: { cost: 22, range: 8.0, kind: "damage" },
-};
+> = Object.fromEntries(
+  Object.entries(HERO_SKILL_STATS).map(([id, stat]) => [
+    id,
+    { cost: stat.mana, range: stat.range, kind: stat.kind },
+  ]),
+) as Record<
+  HeroSkillId,
+  { cost: number; range: number; kind: "damage" | "defence" | "escape" }
+>;
 
 function getHeroSkills(): HeroSkillId[] {
   if (!sim.hero) return [];

@@ -243,18 +243,26 @@ describe('Q149: every class gets its own Skills screen with only its own skills'
     }
   });
 
-  it('active nodes without a cast path are labelled, castable ones are marked Castable', () => {
+  it('active nodes without a cast path are honestly labelled synergy-only, castable ones are marked Castable', () => {
     const view = buildHeroClassSkillsView({ cls: 0, level: 24, skillPoints: 5, classSkills: {} } as HeroState)!;
     const nodes = view.branches.flatMap((b) => b.nodes);
     const castable = nodes.find((n) => n.id === 'war_ber_4')!; // Whirlwind (legacyId)
     expect(castable.castNote).toBe('Castable');
+    expect(castable.synergyOnly).toBe(false);
     const noPath = nodes.find((n) => n.id === 'war_ber_5')!; // Executioner's Blow (no legacyId)
-    expect(noPath.castNote).toBe('No castable skill yet');
+    expect(noPath.castNote).toBe('Synergy-only — not castable');
+    expect(noPath.synergyOnly).toBe(true);
     const passive = nodes.find((n) => n.id === 'war_ber_1')!;
     expect(passive.castNote).toBeNull();
     const html = renderClassSkillsHtml(view);
     expect(html).toContain('>Castable<');
-    expect(html).toContain('>No castable skill yet<');
+    expect(html).toContain('>Synergy-only — not castable<');
+    expect(html).toContain('Synergy-only');
+    // Spent synergy-only ranks offer a free refund button.
+    const withRank = buildHeroClassSkillsView({ cls: 0, level: 24, skillPoints: 5, classSkills: { war_ber_5: 2 } } as unknown as HeroState)!;
+    const htmlRanked = renderClassSkillsHtml(withRank);
+    expect(htmlRanked).toContain('data-refund-node="war_ber_5"');
+    expect(htmlRanked).toContain('Refund 2 pts');
   });
 });
 

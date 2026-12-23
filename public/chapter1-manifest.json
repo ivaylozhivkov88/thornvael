@@ -1,7 +1,7 @@
 {
  "id": "ch1",
  "cache": "thornvael-ch1-v1",
- "total": 524010623,
+ "total": 524010944,
  "files": [
   {
    "path": "audio/amb_fen_ev0.m4a",
@@ -17017,11 +17017,15 @@
   },
   {
    "path": "data/content/spell-text.json",
-   "size": 23933
+   "size": 23946
   },
   {
    "path": "data/content/spells-new.json",
    "size": 13333
+  },
+  {
+   "path": "data/content/spells-new.meta.json",
+   "size": 308
   },
   {
    "path": "data/content/tavern-rumors.json",

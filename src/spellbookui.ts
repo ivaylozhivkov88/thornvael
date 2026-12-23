@@ -1,4 +1,4 @@
-import { KNOWN_HI, SPELLS, maskHas } from './sim/spelldata';
+import { KNOWN_HI, SPELLS, St, Tk, maskHas } from './sim/spelldata';
 import { teacherOf } from './sim/town';
 import { getItemDef } from './sim/items';
 import { spellPrereqMet, spellSynergy, SPELL_PREREQ, spellRankOf, spellRankLevelNeed, MAX_SPELL_RANK, SPELL_RANK_POW } from './sim/hero';
@@ -98,6 +98,49 @@ export const SCHOOLS: readonly SchoolInfo[] = [
     quote: '"Beyond mortal flesh lies the woven fabric of souls, where time bendeth and spirits obey."',
   },
 ];
+
+const SCHOOL_ELEMENT = ['', 'Fire', 'Cold', 'Shock', 'Earth', 'Astral'] as const;
+
+/**
+ * Balance Package A: build the spellbook formula from runtime data (spells.json via SPELLS)
+ * instead of hardcoded numbers, so tooltips can never drift from what the sim casts.
+ */
+export function spellFormulaFromData(sid: number): string | null {
+  const sp = SPELLS[sid];
+  if (!sp) return null;
+  const el = SCHOOL_ELEMENT[sp.school] ?? 'Arcane';
+  const parts: string[] = [];
+  if (sp.heal) {
+    const base = `Restores ${sp.min}–${sp.max} Hit Points`;
+    if (sp.tk === Tk.Ground) return `${base} to all allies in ${sp.radius.toFixed(1)} tiles`;
+    return `${base} to friendly target`;
+  }
+  if (sp.max > 0) {
+    let dmg = `${sp.min}–${sp.max} ${el} Damage`;
+    if (sp.tk === Tk.Multi) dmg += ` (Strikes up to ${sp.count} foes in ${sp.radius.toFixed(1)} tiles)`;
+    else if (sp.tk === Tk.Ground && sp.radius > 0) dmg += ` in ${sp.radius.toFixed(1)}-tile area`;
+    parts.push(dmg);
+  }
+  if (sp.st >= 0) {
+    switch (sp.st) {
+      case St.Burn: parts.push(`Burn ${sp.val} dmg/s for ${sp.dur}s`); break;
+      case St.Shield: parts.push(`Absorbs ${sp.val} Damage for ${sp.dur}s`); break;
+      case St.Stone: parts.push(`Petrifies target into solid stone for ${sp.dur}s (Complete Stun)`); break;
+      case St.Slow: parts.push(`Slows for ${sp.dur}s`); break;
+      case St.Poison: parts.push(`Poison for ${sp.dur}s`); break;
+      case St.Haste: parts.push(`Haste for ${sp.dur}s`); break;
+      case St.Bless: parts.push(`Bless for ${sp.dur}s`); break;
+      case St.Weaken: parts.push(`Weaken for ${sp.dur}s`); break;
+    }
+    if (sp.radius > 0 && sp.max === 0 && sp.tk === Tk.Ground) parts.push(`in ${sp.radius.toFixed(1)} tiles`);
+  }
+  if (parts.length === 0) {
+    if (sp.tk === Tk.Self && sp.cost === 0) return `Restores ${sp.val} Mana Points instantly`;
+    if (sp.name === 'Siphon Ley') return `Deals ${sp.min}–${sp.max} ${el} Damage and restores 4 Mana at full power`;
+    if (sp.name === 'Resurrect') return 'Restores fallen ally back to life';
+  }
+  return parts.join(' + ');
+}
 
 export const SPELL_DATABASE: Record<number, SpellMeta> = {
   // --- School 1: Fire ---
@@ -256,7 +299,7 @@ export const SPELL_DATABASE: Record<number, SpellMeta> = {
     cost: 10,
     reach: 7,
     cd: 30,
-    formula: 'Restores 30 – 45 Hit Points to friendly target',
+    formula: 'Restores 20 – 28 Hit Points to friendly target',
     targetDesc: 'Living Ally',
     lore: 'Channels the pure restorative waters of life, rapidly knitting torn flesh, mending fractures, and soothing trauma on the battlefield.',
     scrollName: 'Scroll of Healing',
@@ -272,7 +315,7 @@ export const SPELL_DATABASE: Record<number, SpellMeta> = {
     cost: 18,
     reach: 8,
     cd: 50,
-    formula: 'Restores 14 – 22 Hit Points to all allies in 3.0 tiles',
+    formula: 'Restores 12 – 18 Hit Points to all allies in 3.0 tiles',
     targetDesc: 'Ground Point / Area of Rejuvenation',
     lore: 'A miraculous mist falls over the chosen ground, rejuvenating weary companions and shielding wounded soldiers from death.',
     scrollName: 'Tome of Healing Rain',
@@ -435,8 +478,8 @@ export const SPELL_DATABASE: Record<number, SpellMeta> = {
     tierLevel: 2,
     cost: 16,
     reach: 6,
-    cd: 40,
-    formula: 'Petrifies target into solid stone for 5s (Complete Stun)',
+    cd: 75,
+    formula: 'Petrifies target into solid stone for 3s (Complete Stun)',
     targetDesc: 'Single Enemy',
     lore: 'An ancient petrification hex. Turns the victim’s limbs to inanimate gray marble, rendering them completely helpless.',
     scrollName: 'Tome of Stone Curse',
@@ -549,7 +592,7 @@ export const SPELL_DATABASE: Record<number, SpellMeta> = {
     tierLevel: 1,
     cost: 0,
     reach: 0,
-    cd: 250,
+    cd: 500,
     formula: 'Restores 12 Mana Points instantly',
     targetDesc: 'Self (Caster)',
     lore: 'The sorcerer turns their gaze inward, attuning spirit to the ambient leylines to channel pure mana back into their reservoir.',
@@ -1094,18 +1137,23 @@ export class SpellbookUi {
     dossierHeader.append(crest, titleGroup);
     page.append(dossierHeader);
 
+    const live = SPELLS[spell.id];
+    const cost = live?.cost ?? spell.cost;
+    const reach = live?.reach ?? spell.reach;
+    const cd = live?.cd ?? spell.cd;
+    const formula = spellFormulaFromData(spell.id) ?? spell.formula;
     // Specifications Grid
     const specsGrid = document.createElement('div');
     specsGrid.className = 'dossier-specs-grid';
-    const cdSec = (spell.cd / 20).toFixed(1);
+    const cdSec = (cd / 25).toFixed(1);
     specsGrid.innerHTML = `
       <div class="spec-card">
         <span class="spec-label">Mana Cost</span>
-        <span class="spec-value mana-cost">${spell.cost} MP</span>
+        <span class="spec-value mana-cost">${cost} MP</span>
       </div>
       <div class="spec-card">
         <span class="spec-label">Casting Range</span>
-        <span class="spec-value">${spell.reach > 0 ? `${spell.reach} Tiles` : 'Self (0)'}</span>
+        <span class="spec-value">${reach > 0 ? `${reach} Tiles` : 'Self (0)'}</span>
       </div>
       <div class="spec-card">
         <span class="spec-label">Incantation Cooldown</span>
@@ -1123,7 +1171,7 @@ export class SpellbookUi {
     effectCard.className = 'dossier-effect-card';
     effectCard.innerHTML = `
       <div class="effect-card-title">Arcane Formula & Combat Manifestation</div>
-      <div class="effect-card-formula">${spell.formula}</div>
+      <div class="effect-card-formula">${formula}</div>
       <div class="effect-card-sub">School of ${school.sphereName} • Enhanced by Hero Mind (+3% power/pt) & Sorcery Skill</div>
     `;
     page.append(effectCard);

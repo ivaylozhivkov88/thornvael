@@ -27,13 +27,13 @@ export const ATTACK_IMPACT_FRAME = 2;
 export class CombatAnimation {
   private sim!: Sim;
   private hpRef!: Int16Array;
-  private cdRef!: Uint8Array;
+  private cdRef!: Uint16Array;
   private xRef!: Int32Array;
   private yRef!: Int32Array;
   private tick = 0;
   private fxCursor = 0;
   private hp = new Int16Array(0);
-  private cd = new Uint8Array(0);
+  private cd = new Uint16Array(0);
   private x = new Int32Array(0);
   private y = new Int32Array(0);
   private action = new Uint8Array(0); // 1 attack, 2 cast, 3 unresolved
@@ -50,7 +50,7 @@ export class CombatAnimation {
   reset(sim: Sim): void {
     const n = sim.count;
     if (this.hp.length !== n) {
-      this.hp = new Int16Array(n); this.cd = new Uint8Array(n);
+      this.hp = new Int16Array(n); this.cd = new Uint16Array(n);
       this.x = new Int32Array(n); this.y = new Int32Array(n);
       this.action = new Uint8Array(n); this.edge = new Uint8Array(n);
       this.actionAt = new Float64Array(n); this.hurtAt = new Float64Array(n); this.blockAt = new Float64Array(n);

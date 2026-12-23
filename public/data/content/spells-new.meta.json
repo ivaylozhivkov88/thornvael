@@ -1,0 +1,6 @@
+{
+  "status": "wiki/codex-only",
+  "runtime": false,
+  "sourceOfTruth": false,
+  "note": "Flavor and class-roster expansion for the wiki/codex only; the sim never loads this file. Balance numbers come from public/data/spells.json (runtime) and public/data/content/skill-data.json (class-skill reference)."
+}

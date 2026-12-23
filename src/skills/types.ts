@@ -25,6 +25,13 @@ export interface SkillNodeDef {
   readonly staminaCost?: number;
   /** Castable legacy hero skill this node backs (sim executeHeroSkill), when one exists. */
   readonly legacyId?: HeroSkillId;
+  /**
+   * Balance Package A: active-looking tree node that has no cast path in the sim.
+   * It is honestly labelled synergy-only in the UI, never enters the cast loadout,
+   * only contributes its synergy bonus to linked castable nodes, and its spent
+   * points can be refunded for free.
+   */
+  readonly synergyOnly?: boolean;
   readonly passivePerRank?: Readonly<Record<string, number>>;
   /** One-time flat bonus applied when the node has at least one rank. */
   readonly passiveBase?: Readonly<Record<string, number>>;

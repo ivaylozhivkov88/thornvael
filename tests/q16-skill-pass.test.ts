@@ -109,7 +109,7 @@ describe('Q16: every skill', { timeout: 600000 }, () => {
           `${name}: runtime(sid=${sid}) cost=${def.cost}/${String(raw.cost)} cd=${def.cd}/${String(raw.cd)} reach=${def.reach}/${String(raw.reach)} min=${def.min}/${String(raw.min)} max=${def.max}/${String(raw.max)} dupes=${dup.map((d) => d.i).join(',')}`,
         );
       }
-      if (!(def.cd >= 1 && def.cd <= 255)) failures.push(`${name}: cd ${def.cd} out of range`);
+      if (!(def.cd >= 1 && def.cd <= 65535)) failures.push(`${name}: cd ${def.cd} out of range`);
       if (def.cost < 0) failures.push(`${name}: negative cost`);
       if ((def.tk === Tk.Foe || def.tk === Tk.Ground || def.tk === Tk.Multi) && !(def.reach >= 1)) failures.push(`${name}: reach ${def.reach}`);
     }
@@ -250,7 +250,9 @@ describe('Q16: every skill', { timeout: 600000 }, () => {
       if (spent <= 0) failures.push(`${skillClass}: nothing allocatable at level 30`);
       const actives = tree.filter((n) => n.type === 'active' && (state.ranks[n.id] ?? 0) > 0);
       for (const n of actives) {
-        if (!(computeActiveSkillPowerPct(state, n.id) > 0)) failures.push(`${skillClass}:${n.id}: allocated active has no power pct`);
+        if (n.synergyOnly) {
+          if (computeActiveSkillPowerPct(state, n.id) !== 0) failures.push(`${skillClass}:${n.id}: synergy-only node has cast power`);
+        } else if (!(computeActiveSkillPowerPct(state, n.id) > 0)) failures.push(`${skillClass}:${n.id}: allocated active has no power pct`);
       }
       const res = respecSkills(state, 1_000_000);
       if (!res.ok) failures.push(`${skillClass}: respec refused with ample gold`);
