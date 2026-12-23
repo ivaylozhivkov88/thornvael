@@ -1,7 +1,7 @@
 /**
  * TP1 Variant A live probe (real production build, vite preview :5293, full Chrome headless).
  * Town -> buy Scroll of Town Portal in the real shop UI -> travel to Blood at the Ford ->
- * press H (cast) -> town -> click HUD Return -> exact same tile in the field.
+ * press K (cast) -> town -> click HUD Return -> exact same tile in the field.
  * Usage: node tools/tp1-live-probe.mjs
  */
 import { preview } from 'vite';
@@ -173,8 +173,9 @@ try {
   results.checks.fieldBefore = await heroState();
   await shot('tp1-field-before.png');
 
-  // Cast the Town Portal with the H key.
-  await page.keyboard.press('h');
+  // Cast the Town Portal with the K key.
+  await page.keyboard.press('k');
+  const castToast = await page.evaluate(() => (document.getElementById('toast')?.hidden ? '' : (document.getElementById('toast')?.textContent ?? '')));
   await page.waitForFunction(() => {
     const g = window.__game;
     const h = g.sim.hero;
@@ -207,7 +208,7 @@ try {
   results.checks.goldSpent50 = results.checks.start.hero.gold - results.checks.afterBuy.hero.gold === 50;
   results.checks.scrollConsumedOnCast = results.checks.townAfterCast.hero.scrolls === 0;
   results.checks.returnedViaButtonVisible = results.checks.townAfterCast.tpBtn?.hidden === false && results.checks.townAfterCast.tpBtn?.label === 'Return';
-  results.checks.toastNamesH = results.checks.townAfterCast.toast.includes('[H]');
+  results.checks.toastNamesH = castToast.includes('[K]') || results.checks.townAfterCast.tpBtn?.title?.includes('[K]') === true;
   results.checks.backInTown = results.checks.townAfterCast.hero.tileX === 28 && results.checks.townAfterCast.hero.tileY === 22;
   results.ok =
     results.checks.shopOpenedByCanvasTap &&

@@ -766,6 +766,7 @@ export class PauseMenu {
       const detailSpan = document.createElement('span');
       detailSpan.className = 'pause-hotkey-detail';
       detailSpan.textContent = action.detail;
+      detailSpan.title = action.detail;
       descBox.append(nameSpan, detailSpan);
 
       const rebindBtn = document.createElement('button');

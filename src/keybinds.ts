@@ -27,7 +27,7 @@ export const DEFAULT_KEYBINDS: readonly KeybindAction[] = [
   { id: 'spellbook', category: 'ui', label: 'Spellbook / Grimoire', detail: 'Open learned spellbook and elemental schools', defaultKey: 'S', defaultCode: 'KeyS' },
   { id: 'character', category: 'ui', label: 'Character Attributes', detail: 'Open attributes and combat ratings sheet', defaultKey: 'C', defaultCode: 'KeyC' },
   { id: 'minimap', category: 'ui', label: 'Toggle Minimap', detail: 'Toggle minimap tactical zoom and layout', defaultKey: 'M', defaultCode: 'KeyM' },
-  { id: 'townPortal', category: 'ui', label: 'Town Portal / Return', detail: 'Cast Scroll of Town Portal in the field, or step back through an open Town Portal in town', defaultKey: 'H', defaultCode: 'KeyH' },
+  { id: 'townPortal', category: 'ui', label: 'Town Portal / Return', detail: 'Cast the scroll in the field, return through the portal in town', defaultKey: 'K', defaultCode: 'KeyK' },
   { id: 'pause', category: 'ui', label: 'Pause / Options Menu', detail: 'Pause simulation cleanly and open settings menu', defaultKey: 'ESC', defaultCode: 'Escape' },
 ];
 

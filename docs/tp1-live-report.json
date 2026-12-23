@@ -15,7 +15,7 @@
         "hidden": true,
         "label": "Portal",
         "key": "H",
-        "title": "Town Portal [H]"
+        "title": "Town Portal [K]"
       },
       "toast": "Commanding the Vanguard: Left-click your Hero (or tap on mobile) to select them. Drag a box around multiple units to command your whole squad. "
     },
@@ -55,7 +55,7 @@
         "hidden": true,
         "label": "Portal",
         "key": "H",
-        "title": "Town Portal [H]"
+        "title": "Town Portal [K]"
       },
       "toast": ""
     },
@@ -73,8 +73,8 @@
       "tpBtn": {
         "hidden": false,
         "label": "Portal",
-        "key": "H",
-        "title": "Cast Scroll of Town Portal [H] — 1 in pack"
+        "key": "K",
+        "title": "Cast Scroll of Town Portal [K] — 1 in pack"
       },
       "toast": "Slow frames: quality lowered to Auto (Low) · 0.72x "
     },
@@ -92,10 +92,10 @@
       "tpBtn": {
         "hidden": false,
         "label": "Return",
-        "key": "H",
-        "title": "Return through Town Portal [H]"
+        "key": "K",
+        "title": "Return through Town Portal [K]"
       },
-      "toast": "🌀 Blue Town Portal opened! Press [H] to return to the wilderness. "
+      "toast": "Slow frames: quality lowered to Auto (Low) · 0.61x "
     },
     "fieldReturned": {
       "hero": {
@@ -111,8 +111,8 @@
       "tpBtn": {
         "hidden": true,
         "label": "Return",
-        "key": "H",
-        "title": "Return through Town Portal [H]"
+        "key": "K",
+        "title": "Return through Town Portal [K]"
       },
       "toast": "🌀 Returning through the Town Portal to the wilderness... "
     },

@@ -373,6 +373,11 @@
 .pause-hotkey-table--rebind .pause-hotkey-detail {
   font-size: 11px;
   line-height: 1.25;
+  /* 16 actions in 3 columns: clamp details to one line so the 6th row cannot overflow the modal on any font. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
 }
 .pause-hotkey-table--rebind .pause-rebind-btn {
   flex: 0 0 auto;

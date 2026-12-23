@@ -1133,7 +1133,9 @@ export function rollStock(sim: Sim, town: number, rng: Rng = sim.lootRng ?? sim.
     }
   });
 
-  const n = Math.min(SHELF, k + 14 + rng.int(9));
+  // Keep the same total shelf size as before (16-24 slots): the third fixed slot (Town Portal scroll)
+  // replaces one random gear slot instead of growing the list past the one-screen shop layout.
+  const n = Math.min(SHELF, k + 13 + rng.int(9));
   while (k < n) {
     let chosenId = -1;
     const roll = rng.int(100);

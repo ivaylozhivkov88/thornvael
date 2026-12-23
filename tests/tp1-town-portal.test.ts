@@ -62,17 +62,20 @@ describe('TP1 Variant A: Scroll of Town Portal', () => {
     expect(sim.hero!.inv.find((s) => s.item === scrollId)?.n).toBe(2);
   });
 
-  it('has a free default keybind (H) that matches the KeybindManager', () => {
+  it('has a free default keybind (K) that matches the KeybindManager', () => {
     const row = DEFAULT_KEYBINDS.find((k) => k.id === 'townPortal');
     expect(row).toBeDefined();
-    expect(row?.defaultKey).toBe('H');
-    expect(row?.defaultCode).toBe('KeyH');
+    expect(row?.defaultKey).toBe('K');
+    expect(row?.defaultCode).toBe('KeyK');
     const taken = DEFAULT_KEYBINDS.filter((k) => k.id !== 'townPortal').map((k) => k.defaultCode);
-    expect(taken).not.toContain('KeyH');
-    const mgr = new KeybindManager();
-    expect(mgr.matches('townPortal', 'KeyH', 'h')).toBe(true);
-    // The input controller wires the keybind to the town portal action and the HUD has a button.
+    expect(taken).not.toContain('KeyK');
+    // K must not collide with the classic/WASD order keys (H stays Hold, G guard, P pickup, ...).
     const input = readFileSync(new URL('../src/input-controller.ts', import.meta.url), 'utf8');
+    expect(input).toContain("h: 'hold'");
+    expect(input).not.toMatch(/^\s*k:/m);
+    const mgr = new KeybindManager();
+    expect(mgr.matches('townPortal', 'KeyK', 'k')).toBe(true);
+    // The input controller wires the keybind to the town portal action and the HUD has a button.
     expect(input).toContain("keybindManager.matches('townPortal', e.code, e.key)");
     expect(input).toContain('ctx.townPortalAction()');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -132,7 +135,7 @@ describe('TP1 Variant A: Scroll of Town Portal', () => {
     expect(rec.progress.node).toBe('town-thornwick');
     expect(isTown).toBe(false); // the ctx flag is main's business; lifecycle used the record + campaign nodes
     expect(Math.abs(sim.x[0] / FP - 28.5) < 3).toBe(true);
-    expect(toasts.some((t) => t.includes('Press [H] to return'))).toBe(true);
+    expect(toasts.some((t) => t.includes('Press [K] to return'))).toBe(true);
 
     // In town without an open portal and without a scroll: clear message, nothing breaks.
     isTown = true;
