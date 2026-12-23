@@ -380,6 +380,7 @@ export class Renderer {
   private artStress = false;
   private baselineArtOnly = false;
   private artPreview?: ArtPreview;
+  private artPreviewMode = false;
   private loadedAtlases: UnitAtlas[] = [];
   private atlasByArt = new Map<string, UnitAtlas>();
   private coreAtlasPromises = new Map<UnitArt, Promise<UnitAtlas | null>>();
@@ -712,7 +713,7 @@ export class Renderer {
   }
 
   private isCoreArtInUse(artId: UnitArt): boolean {
-    if (this.artPreview) return true;
+    if (this.artPreview || this.artPreviewMode) return true;
     if (artId === this.heroArtId) return true;
     const atlas = this.atlasByArt.get(artId);
     if (!atlas) return false;
@@ -1563,7 +1564,8 @@ export class Renderer {
     const tex = unitTexture();
     this.fallbackUnitTex = tex;
     const params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
-    this.baselineArtOnly = params.has('crowd') || params.get('art') === '1' || params.get('artstress') === '1';
+    this.artPreviewMode = params.get('art') === '1';
+    this.baselineArtOnly = params.has('crowd') || this.artPreviewMode || params.get('artstress') === '1';
     this.artStress = params.get('artstress') === '1' && (params.has('crowd') || params.has('battle'));
 
     const neededExtended = new Set<string>();
@@ -1765,7 +1767,7 @@ export class Renderer {
     if (this.feel.floaterContainer) stageItems.push(this.feel.floaterContainer);
     stageItems.push(this.nameplates.container, this.overlay);
     this.app.stage.addChild(...stageItems);
-    if (new URLSearchParams(location.search).get('art') === '1') {
+    if (this.artPreviewMode) {
       this.artPreview = new ArtPreview(atlases);
       this.app.stage.addChild(this.artPreview.layer);
     }

@@ -70343,6 +70343,162 @@
       "license": "own",
       "source": "Ivan/Muse 23.12.2026 (paket 17 polish & juice sheets)",
       "note": "Decoded from .webp.b64 (paket17); b64 removed"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-dialogue-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-dialogue-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-dialogue-mobile.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-dialogue-mobile"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-grail-toast-mobile.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-grail-toast-mobile"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-ground-labels-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-ground-labels-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-ground-labels-mobile.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-ground-labels-mobile"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-inventory-clean-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-inventory-clean-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-dlg-loot-grail-toast-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-dlg-live-probe.mjs)",
+      "note": "Phase 2 dialog/loot/grail layout live evidence (production build, Chrome 1280x720 + 390x844): phase2-dlg-loot-grail-toast-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-greywood-after-hire.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 Greywood live probe)",
+      "note": "Phase 2 Greywood mercenary sprite live evidence (production build, Chrome 1280x720): phase2-greywood-after-hire"
+    },
+    {
+      "path": "docs/screenshots/phase2-greywood-before-fallback.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 Greywood live probe)",
+      "note": "Phase 2 Greywood mercenary sprite live evidence (production build, Chrome 1280x720): phase2-greywood-before-fallback"
+    },
+    {
+      "path": "docs/screenshots/phase2-greywood-live.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 Greywood live probe)",
+      "note": "Phase 2 Greywood mercenary sprite live evidence (production build, Chrome 1280x720): phase2-greywood-live"
+    },
+    {
+      "path": "docs/screenshots/phase2-greywood-tavern.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 Greywood live probe)",
+      "note": "Phase 2 Greywood mercenary sprite live evidence (production build, Chrome 1280x720): phase2-greywood-tavern"
+    },
+    {
+      "path": "docs/screenshots/phase2-minimap-combat-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 minimap live probe)",
+      "note": "Phase 2 minimap rework live evidence (production build, Chrome 1280x720 + 390x844): phase2-minimap-combat-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-minimap-combat-phone.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 minimap live probe)",
+      "note": "Phase 2 minimap rework live evidence (production build, Chrome 1280x720 + 390x844): phase2-minimap-combat-phone"
+    },
+    {
+      "path": "docs/screenshots/phase2-minimap-mission-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 minimap live probe)",
+      "note": "Phase 2 minimap rework live evidence (production build, Chrome 1280x720 + 390x844): phase2-minimap-mission-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-minimap-town-desktop.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 minimap live probe)",
+      "note": "Phase 2 minimap rework live evidence (production build, Chrome 1280x720 + 390x844): phase2-minimap-town-desktop"
+    },
+    {
+      "path": "docs/screenshots/phase2-minimap-town-phone.png",
+      "license": "own",
+      "source": "Playwright live capture (phase2 minimap live probe)",
+      "note": "Phase 2 minimap rework live evidence (production build, Chrome 1280x720 + 390x844): phase2-minimap-town-phone"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-01-offer-accept-decline.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-01-offer-accept-decline"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-02-declined-journal-empty.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-02-declined-journal-empty"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-03-accepted-toast.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-03-accepted-toast"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-04-journal-accepted.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-04-journal-accepted"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-05-turnin-complete.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-05-turnin-complete"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-06-completed-toast-reward.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-06-completed-toast-reward"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-07-journal-completed.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-07-journal-completed"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-08-aldous-offer.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-08-aldous-offer"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-09-aldous-accepted.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-09-aldous-accepted"
+    },
+    {
+      "path": "docs/screenshots/phase2-quest-10-tracker-objective.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/phase2-quest-live.mjs)",
+      "note": "Phase 2 quest Accept/Decline/Complete live evidence (production build, Chrome 1280x720): phase2-quest-10-tracker-objective"
     }
   ],
   "townart/portrait-necromancer.png": {

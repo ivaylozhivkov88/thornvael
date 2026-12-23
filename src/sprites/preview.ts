@@ -38,7 +38,8 @@ export class ArtPreview {
       // The VRAM manager evicts atlases the game does not draw. The preview does
       // draw them, so keep it alive across an eviction instead of binding a source
       // whose style/resource were already released.
-      atlas.source.source.on('destroy', () => resurrect(atlas));
+      if (atlas.source.source) atlas.source.source.on('destroy', () => resurrect(atlas));
+      else resurrect(atlas);
       this.layer.addChild(unit);
       return unit;
     });
