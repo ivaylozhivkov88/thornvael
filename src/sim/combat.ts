@@ -1117,7 +1117,7 @@ function attack(sim: Sim, i: number, t: number): void {
   let max = d.max + cb.mod[mo + M.Max];
   let acc = d.acc + cb.mod[mo + M.Acc];
   if (sim.hero !== null && i === sim.hero.id) {
-    heroUse(sim, 0); // Blade grows with blows struck
+    if (!unitIsRanged(sim, i, d)) heroUse(sim, 0); // Blade grows with melee blows struck
     const ias = derive(sim.hero).ias;
     if (ias > 0) cd = getIASAttackCooldown(cd, ias);
   }
