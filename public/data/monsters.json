@@ -24,7 +24,7 @@
     { "id": "fetish-blowdart", "name": "Bog Dartblower", "batch": "B", "archetype": 1, "elem": 4, "baseHp": 35, "baseMin": 5, "baseMax": 10, "speed": 125, "ranged": true, "caster": false, "role": "Jungle poison dart skirmisher" },
     { "id": "witch-doctor", "name": "Witch Doctor", "batch": "B", "archetype": 3, "elem": 4, "baseHp": 70, "baseMin": 8, "baseMax": 13, "speed": 100, "ranged": true, "caster": true, "role": "Marsh hexer & tribal elder" },
 
-    { "id": "hollow-knight", "name": "Hollow Knight", "batch": "C", "archetype": 0, "elem": 0, "baseHp": 92, "baseMin": 8, "baseMax": 13, "speed": 95, "ranged": false, "caster": false, "role": "Disciplined blade" },
+    { "id": "hollow-knight", "name": "Husk Knight", "batch": "C", "archetype": 0, "elem": 0, "baseHp": 92, "baseMin": 8, "baseMax": 13, "speed": 95, "ranged": false, "caster": false, "role": "Disciplined blade" },
     { "id": "spore-matron", "name": "Spore Matron", "batch": "C", "archetype": 3, "elem": 4, "baseHp": 58, "baseMin": 6, "baseMax": 10, "speed": 88, "ranged": true, "caster": true, "role": "Earth poison hexer" },
     { "id": "dune-lurker", "name": "Dune Lurker", "batch": "C", "archetype": 4, "elem": 0, "baseHp": 54, "baseMin": 7, "baseMax": 11, "speed": 118, "ranged": false, "caster": false, "role": "Ambush striker" },
     { "id": "storm-kite", "name": "Storm Kite", "batch": "C", "archetype": 6, "elem": 3, "baseHp": 44, "baseMin": 7, "baseMax": 12, "speed": 128, "ranged": true, "caster": true, "role": "Lightning ranged kite" },

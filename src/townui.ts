@@ -1688,7 +1688,7 @@ export class TownUi {
               skillTag: 'COHORT MEMORY - Challenging: Success',
               badgeClass: 'de-cohort',
               sensoryBeat: '*(He gazes past you into the tavern shadows, where the rain drums ceaselessly against the leaded glass.)*',
-              speech: 'Three centuries ago, the First Wardens swore an oath upon celestial gold. When the continental bedrock buckled, their flesh rotted away, but the words stayed chained to their marrow. They march beneath the earth in unbroken ranks—Hollow Knights who know neither fear nor fatigue. Pray you never hear their iron tread in the dark.',
+              speech: 'Three centuries ago, the First Wardens swore an oath upon celestial gold. When the continental bedrock buckled, their flesh rotted away, but the words stayed chained to their marrow. They march beneath the earth in unbroken ranks—Husk Knights who know neither fear nor fatigue. Pray you never hear their iron tread in the dark.',
               choices: [
                 { tag: '[Astral Shiver]', text: 'Is there any release for them, or only destruction?' },
                 { tag: '[War Logic]', text: 'Disciplined undead are still subject to kinetics. Heavy blades will shatter their bone.' },

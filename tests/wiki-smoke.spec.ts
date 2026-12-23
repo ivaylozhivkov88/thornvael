@@ -68,9 +68,9 @@ test.describe('Thornvael Wiki smoke & offline PWA', () => {
 
     await searchInput.fill('hollow');
     await searchInput.press('Enter');
-    await page.locator('.wiki-card', { hasText: 'Hollow Knight' }).first().click();
+    await page.locator('.wiki-card', { hasText: 'Husk Knight' }).first().click();
 
-    await expect(page.getByRole('heading', { name: 'Hollow Knight' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Husk Knight' })).toBeVisible();
     await expect(page.getByLabel('Article infobox')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'See also' })).toBeVisible();
 

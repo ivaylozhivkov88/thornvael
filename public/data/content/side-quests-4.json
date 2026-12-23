@@ -388,7 +388,7 @@
      "type": "talk_npc",
      "ref": "field-greystone-sentry"
     },
-    "journal": "Varo has quicklime barrels ready for the breach, but hollow knights hold the wall stair between them and Greystone.",
+    "journal": "Varo has quicklime barrels ready for the breach, but husk knights hold the wall stair between them and Greystone.",
     "next": "step-2"
    },
    {
@@ -401,7 +401,7 @@
      "ref": "hollow-knight",
      "requires_step": "step-1"
     },
-    "journal": "Cleared five hollow knights off the stair so the lime barrels could be carried up to the breach.",
+    "journal": "Cleared five husk knights off the stair so the lime barrels could be carried up to the breach.",
     "next": "step-3"
    },
    {
@@ -540,7 +540,7 @@
      "type": "talk_npc",
      "ref": "field-ash-collector"
     },
-    "journal": "The ley-salt magazines under the crags will go up in one spark unless the hollow knights camping on their caps are broken first.",
+    "journal": "The ley-salt magazines under the crags will go up in one spark unless the husk knights camping on their caps are broken first.",
     "next": "step-2"
    },
    {
@@ -553,7 +553,7 @@
      "ref": "hollow-knight",
      "requires_step": "step-1"
     },
-    "journal": "Broke six hollow knights away from the magazine caps and kept the powder-men clear of the vents.",
+    "journal": "Broke six husk knights away from the magazine caps and kept the powder-men clear of the vents.",
     "next": "step-3"
    },
    {
@@ -692,7 +692,7 @@
      "type": "talk_npc",
      "ref": "field-siege-sapper"
     },
-    "journal": "Two sluice-gates feed molten rock into the Citadel moat; Garr needs the hollow knights on the sluice walk knocked off the levers.",
+    "journal": "Two sluice-gates feed molten rock into the Citadel moat; Garr needs the husk knights on the sluice walk knocked off the levers.",
     "next": "step-2"
    },
    {
@@ -705,7 +705,7 @@
      "ref": "hollow-knight",
      "requires_step": "step-1"
     },
-    "journal": "Cleared six hollow knights from the sluice walk and kept the lever teeth clean of slag.",
+    "journal": "Cleared six husk knights from the sluice walk and kept the lever teeth clean of slag.",
     "next": "step-3"
    },
    {
@@ -844,7 +844,7 @@
      "type": "talk_npc",
      "ref": "field-threshold-penitent"
     },
-    "journal": "Sola asks that the Threshold steles be read clean, which means driving the hollow-knight wardens off the nave first.",
+    "journal": "Sola asks that the Threshold steles be read clean, which means driving the husk-knight wardens off the nave first.",
     "next": "step-2"
    },
    {
@@ -857,7 +857,7 @@
      "ref": "hollow-knight",
      "requires_step": "step-1"
     },
-    "journal": "Drove three hollow-knight wardens from the stele ring and held the glass floor quiet long enough to read.",
+    "journal": "Drove three husk-knight wardens from the stele ring and held the glass floor quiet long enough to read.",
     "next": "step-3"
    },
    {

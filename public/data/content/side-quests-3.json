@@ -1345,9 +1345,9 @@
     "act": 3,
     "title": "Chains of the Split Tooth",
     "giver": "npc-lyra-warden",
-    "summary": "Privateers strung rusted gibbet-cages across the Split Tooth pass, rattling nerves and blocking supply wains. Cut down the cages and clear the Hollow Knights.",
+    "summary": "Privateers strung rusted gibbet-cages across the Split Tooth pass, rattling nerves and blocking supply wains. Cut down the cages and clear the Husk Knights.",
     "objectives": [
-      "Defeat 4 Hollow Knights guarding loc-split-tooth-spire",
+      "Defeat 4 Husk Knights guarding loc-split-tooth-spire",
       "Cut down 3 Rusted Gibbet-Cages"
     ],
     "reward": {

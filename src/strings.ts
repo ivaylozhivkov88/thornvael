@@ -488,7 +488,7 @@ export const S = {
       },
       {
         id: 'beast-hollow-knight',
-        name: 'Hollow Knight',
+        name: 'Husk Knight',
         classification: 'Disciplined Undead Imperial Crusader',
         role: 'Disciplined Blade · Iron-Bound Sentinel',
         lore: 'The tragic remnants of the Iron Warden Vanguard who swore to defend Thornvael unto eternity. Trapped beneath collapsed granite vaults centuries ago, their flesh rotted away within soot-blackened plate armor, yet their oaths remained bound by necromantic runic chains. Within their vacant eye-slits burn piercing cyan soul-fires; they march in terrifying, unbroken military discipline, wielding greatswords with flawless martial precision against former brethren whom they perceive only as intruders in their eternal tomb.',

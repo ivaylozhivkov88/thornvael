@@ -113,7 +113,7 @@ describe('Hall of Relics Codex system', () => {
     expect(names).toContain('Gloom Stag');
     expect(names).toContain('Spore Matron');
     expect(names).toContain('Basalt Brute');
-    expect(names).toContain('Hollow Knight');
+    expect(names).toContain('Husk Knight');
 
     for (const beast of S.codex.bestiary) {
       expect(beast.lore.length).toBeGreaterThan(150);

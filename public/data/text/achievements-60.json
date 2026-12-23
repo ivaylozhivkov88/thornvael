@@ -87,7 +87,7 @@
       "titleKey": "ach.ossuary_purger.title",
       "title": "Debt Discharged",
       "descKey": "ach.ossuary_purger.desc",
-      "desc": "Destroy 200 hollow knights or crypt embalmers.",
+      "desc": "Destroy 200 husk knights or crypt embalmers.",
       "category": "combat",
       "condition": { "metric": "undead_kills", "target": 200 }
     },

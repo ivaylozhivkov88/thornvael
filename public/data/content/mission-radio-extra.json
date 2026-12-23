@@ -209,7 +209,7 @@
   },
   {
    "mission": "m24",
-   "reinforce": "Hollow knights are wading through the Greywash mudflats toward our flank!",
+   "reinforce": "Husk knights are wading through the Greywash mudflats toward our flank!",
    "low_hp": "The tide is rising fast and your wounds are open, reach the jetties!",
    "half_cleared": "The blockade pontoons are burning down to the waterline.",
    "boss_spawn": null,
@@ -236,7 +236,7 @@
   },
   {
    "mission": "m27",
-   "reinforce": "Hollow knights are breaking through the ruined chapel graveyard fence!",
+   "reinforce": "Husk knights are breaking through the ruined chapel graveyard fence!",
    "low_hp": "Levymen are falling around the stretchers, hold the bracken line!",
    "half_cleared": "Most of the wounded are loaded; the triage wagon is ready.",
    "boss_spawn": null,

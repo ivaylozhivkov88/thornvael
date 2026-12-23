@@ -201,9 +201,9 @@ export const SUPER_UNIQUES: readonly SuperUniqueDef[] = [
     ai: 'shaman_reviver',
     visual: { scale: 1.6, tint: 0xd4af37, auraColor: 0x9b59b6, crown: 'skull' },
     signatureAbilities: [
-      'Unholy Embalming: Continuously raises fallen Hollow Knights from their crypts.',
+      'Unholy Embalming: Continuously raises fallen Husk Knights from their crypts.',
       'Pestilent Breath: Clouds of toxic decay and Mana Burn hexes.',
-      'Crypt Guard: Protected by disciplined undead Hollow Knights.',
+      'Crypt Guard: Protected by disciplined undead Husk Knights.',
     ],
     summary: 'Unholy Embalming resurrection, Pestilent Breath, Mana Burn hexes',
   },

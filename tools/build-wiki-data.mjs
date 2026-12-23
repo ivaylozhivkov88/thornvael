@@ -150,7 +150,7 @@ const SUPER_UNIQUE_LORE = {
   'venomscale-ssorath':
     'Patriarch of the alkali-pit vipers that drove three Redmarsh tax-garrisons out of their silt trenches. His fangs weep a pale mineral venom honed to slip past leather vambraces and drop unwary arcanists mid-incantation.',
   'ash-embalmer-khepri':
-    'Third-Dynasty mortuary warden whose bitumen-soaked wrappings survived the fault-shift that sank the Salt-Vaults. Whenever hollow knights shatter beneath heavy mauls, Khepri binds their dry joints back together with probate wire.',
+    'Third-Dynasty mortuary warden whose bitumen-soaked wrappings survived the fault-shift that sank the Salt-Vaults. Whenever husk knights shatter beneath heavy mauls, Khepri binds their dry joints back together with probate wire.',
   'crimson-prowler-zara':
     'Outcast captain of the Sand-Clan reavers who painted her scimitars in red ochre mud and swore no quarter to northern levies. Wounded, she sheds shield discipline altogether for a relentless berserk charge.',
   'bog-hexer-zulmar':
@@ -809,7 +809,7 @@ export function buildWikiData() {
       infobox: [
         ['Kind', 'Creature (Field)'],
         ['Family', cap(e.family)],
-        ...(art?.sprite ? [['Sprite family', cap(art.sprite.replace(/-/g, ' '))]] : []),
+        ...(art?.sprite ? [['Sprite family', art.sprite === 'hollow-knight' ? 'Husk Knight' : cap(art.sprite.replace(/-/g, ' '))]] : []),
         ['Act', String(e.act)],
         ['Weakness', cap(e.weakness)],
       ],

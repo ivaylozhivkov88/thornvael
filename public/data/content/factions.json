@@ -150,5 +150,24 @@
    "friendly": "You mended what traitors fractured. The pillars recognize a true defender of the soil.",
    "honored": "By star-iron and unbroken vow, the First Watch salutes its rightful commander at the Threshold."
   }
+ },
+ {
+  "id": "fac-empty-helm",
+  "name": "Order of the Empty Helm",
+  "desc": "An order that remained around the empty helm and the broken sword after its last knights were hollowed out. Its Husk Knights are the hollow blades it still sends into the ruins of Act III and Act IV, and its seat is unknown.",
+  "ranks": [
+   "Helm-Bearer",
+   "Empty Vigil",
+   "Broken-Sword Knight",
+   "Vault-Warden",
+   "Master of the Empty Helm"
+  ],
+  "rep_lines": {
+   "hostile": "The visor turns toward you without a face behind it—the empty helm has marked you for the broken sword.",
+   "wary": "Walk softly beneath the hollow banners; the Husk Knights count every living heartbeat as a trespass.",
+   "neutral": "The helm is empty and the sword is broken, yet the order still keeps its watch. Do not disturb the vault.",
+   "friendly": "You have laid Husk Knights to rest without mocking the empty helm. The order remembers that mercy.",
+   "honored": "By the empty helm and the broken sword, the order names you Helm-Bearer and opens its last vault to you."
+  }
  }
 ]

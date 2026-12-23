@@ -713,7 +713,7 @@
     "town": "town-oakhaven",
     "giver": "npc-pip-mudlark",
     "title": "The Baron's Cellar Keys",
-    "briefing": "Baron Vane's tax-bailiffs locked forty barrels of salted herring and twelve crates of crossbow strings inside his flooded sea-cellar before fleeing the keep. Hollow Knights drawn to the brine have nested behind the iron grate. Clear the undead out of the lower vault so Oakhaven's dockworkers can haul out the provisions.",
+    "briefing": "Baron Vane's tax-bailiffs locked forty barrels of salted herring and twelve crates of crossbow strings inside his flooded sea-cellar before fleeing the keep. Husk Knights drawn to the brine have nested behind the iron grate. Clear the undead out of the lower vault so Oakhaven's dockworkers can haul out the provisions.",
     "objective": {
       "type": "kill",
       "target": "hollow-knight",
