@@ -1,0 +1,196 @@
+{
+  "startedAt": "2026-12-24T14:26:45.042Z",
+  "scenes": {
+    "dunstanMorning": {
+      "id": "npc-dunstan-innkeeper",
+      "found": true,
+      "snapshot": {
+        "id": "npc-dunstan-innkeeper",
+        "name": "Dunstan",
+        "x": 10.5,
+        "y": 11.5,
+        "phase": "morning",
+        "activity": "sweep-the-steps",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        250
+      ],
+      "onScreen": true,
+      "legacyAtTile": [
+        {
+          "id": "npc-dunstan-innkeeper",
+          "name": "Dunstan",
+          "x": 10,
+          "y": 11,
+          "text": "npc.dunstan"
+        }
+      ],
+      "hubAtTile": [
+        {
+          "id": "town-0-innkeeper",
+          "name": "Thornwick Innkeeper",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "id": "town-0-patron",
+          "name": "Tavern Patron",
+          "x": 11,
+          "y": 10
+        }
+      ],
+      "shot": "npc-spawn-thornwick-dunstan-innkeeper-morning.png"
+    },
+    "dunstanEvening": {
+      "id": "npc-dunstan-innkeeper",
+      "found": true,
+      "snapshot": {
+        "id": "npc-dunstan-innkeeper",
+        "name": "Dunstan",
+        "x": 10.16,
+        "y": 11.5,
+        "phase": "evening",
+        "activity": "share-rumours",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-fenwick-ferryman",
+        "bubble": "Sit, Fenwick. The stew is hot and the rumours are free. The ale costs extra.",
+        "change": null,
+        "routine": true
+      },
+      "fenwick": {
+        "id": "npc-fenwick-ferryman",
+        "name": "Old Fenwick",
+        "x": 10.84,
+        "y": 11.5,
+        "phase": "evening",
+        "activity": "share-rumours",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-dunstan-innkeeper",
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "screenCoords": [
+        618,
+        324
+      ],
+      "onScreen": true,
+      "drawnBubbles": [
+        {
+          "text": "Sit, Fenwick. The stew is hot and the rumours are free. The ale costs extra.",
+          "x": 325,
+          "y": 304,
+          "visible": true
+        }
+      ],
+      "shot": "npc-spawn-thornwick-dunstan-innkeeper.png"
+    },
+    "blocked": {
+      "npc-marlow-reeve": {
+        "id": "npc-marlow-reeve",
+        "spawnedById": false,
+        "legacyOccupant": {
+          "id": null,
+          "name": "Reeve Marlow",
+          "x": 12,
+          "y": 13,
+          "text": "npc.reeve"
+        },
+        "legacyLabelVisible": true,
+        "screenCoords": [
+          650,
+          255
+        ],
+        "onScreen": true,
+        "snapshotMatchingName": [
+          {
+            "id": "",
+            "name": "Reeve Marlow",
+            "x": 12.5,
+            "y": 13.5,
+            "routine": false,
+            "phase": "morning"
+          }
+        ],
+        "shot": "npc-spawn-thornwick-blocked-marlow-reeve.png"
+      },
+      "npc-edda-miller": {
+        "id": "npc-edda-miller",
+        "spawnedById": false,
+        "legacyOccupant": {
+          "id": null,
+          "name": "Edda the Miller",
+          "x": 26,
+          "y": 13,
+          "text": "npc.miller"
+        },
+        "legacyLabelVisible": true,
+        "screenCoords": [
+          669,
+          255
+        ],
+        "onScreen": true,
+        "snapshotMatchingName": [
+          {
+            "id": "",
+            "name": "Edda the Miller",
+            "x": 26.5,
+            "y": 13.5,
+            "routine": false,
+            "phase": "morning"
+          }
+        ],
+        "shot": "npc-spawn-thornwick-blocked-edda-miller.png"
+      },
+      "npc-vaelen-arcanist": {
+        "id": "npc-vaelen-arcanist",
+        "spawnedById": false,
+        "legacyOccupant": {
+          "id": null,
+          "name": "Academy Scribe",
+          "x": 22,
+          "y": 14,
+          "text": "npc.scribe"
+        },
+        "legacyLabelVisible": true,
+        "screenCoords": [
+          669,
+          255
+        ],
+        "onScreen": true,
+        "snapshotMatchingName": [
+          {
+            "id": "",
+            "name": "Academy Scribe",
+            "x": 22.5,
+            "y": 14.5,
+            "routine": false,
+            "phase": "morning"
+          }
+        ],
+        "shot": "npc-spawn-thornwick-blocked-vaelen-arcanist.png"
+      }
+    }
+  },
+  "errors": {
+    "page": [],
+    "console": []
+  },
+  "shots": [
+    "npc-spawn-thornwick-dunstan-innkeeper-morning.png",
+    "npc-spawn-thornwick-dunstan-innkeeper.png",
+    "npc-spawn-thornwick-blocked-marlow-reeve.png",
+    "npc-spawn-thornwick-blocked-edda-miller.png",
+    "npc-spawn-thornwick-blocked-vaelen-arcanist.png"
+  ],
+  "finishedAt": "2026-12-24T14:28:28.075Z"
+}

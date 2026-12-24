@@ -84933,6 +84933,7 @@
     "fail.1": "Your hero has fallen.",
     "npc.reeve": "Raiders choke every mountain pass, and half the garrison is either shivering with marsh fever or drinking away their back pay. Take the tavern contracts on the board, Commander—Thornwick still pays in silver, even if the coins are tarnished by blood.",
     "npc.miller": "Gnolls broke into the mill at midnight, dragging two sacks of coarse flour into the marsh. If you march eastward toward the border ford, keep your shield tilted high—their barbed horn-bows punch straight through boiled leather.",
+    "npc.dunstan": "Dunstan: Sit. The stew is hot and the rumours are free. The ale costs extra.",
     "npc.gate_n1": "North Gate Watchman: Keep your steel dry on the Mint Road.",
     "npc.gate_n2": "North Gate Pikeman: Hound packs prowl past the third milestone.",
     "npc.gate_e1": "East Gate Watchman: The Sunken Ford bridge holds, barely.",
@@ -85203,6 +85204,13 @@
           "x": 46,
           "y": 26,
           "text": "npc.field-bridge-tinker"
+        },
+        {
+          "id": "npc-dunstan-innkeeper",
+          "name": "Dunstan",
+          "x": 10,
+          "y": 11,
+          "text": "npc.dunstan"
         }
       ]
     }
