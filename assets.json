@@ -71651,6 +71651,36 @@
       "license": "own",
       "source": "Playwright live video capture (tools/combat-smoothness-live.mjs)",
       "note": "Combat smoothness D2 after: 4.0s 960x540 VP9 combat clip (windup -> impact -> recovery -> kill/death -> remaining corpse)"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-blocked-edda-miller.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick (Act 1) live evidence, production build Chrome 1280x720: npc-spawn-thornwick-blocked-edda-miller"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-blocked-marlow-reeve.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick (Act 1) live evidence, production build Chrome 1280x720: npc-spawn-thornwick-blocked-marlow-reeve"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-blocked-vaelen-arcanist.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick (Act 1) live evidence, production build Chrome 1280x720: npc-spawn-thornwick-blocked-vaelen-arcanist"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-dunstan-innkeeper-morning.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick (Act 1) live evidence, production build Chrome 1280x720: npc-spawn-thornwick-dunstan-innkeeper-morning"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-dunstan-innkeeper.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick (Act 1) live evidence, production build Chrome 1280x720: npc-spawn-thornwick-dunstan-innkeeper"
     }
   ],
   "townart/portrait-necromancer.png": {
