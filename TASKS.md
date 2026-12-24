@@ -4,6 +4,23 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
+## Синхронизация с общата опашка — 2026-12-24 16:35 Sofia (DeepSeek)
+
+За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `4a6eef87`** (бойна плавност D2 + регистри sync върху `bcf08516` paket19 staging docs); CI `51602344076` / Deploy `51602344190` вървят. Зелени чифтове днес: `e0ad6ed8`, `82cedf5c` (Paperdoll A), `15fa6f6c` (Claim 3 + сборен доклад), `91fc6596`, `21b45758` (Claim 2), `46f0b9e4` (Claim 1), `c556c652`, `ff72a9ad`, `f75f7a3f`.
+
+| Задача | Собственик | Текущ статус |
+|---|---|---|
+| Paket 18 Claim 1–3 (ден/нощ + светлина) | DeepSeek | **DONE — ЗЕЛЕНИ** `46f0b9e4`, `21b45758`, `15fa6f6c`; сборен `docs/PAKET18-FULL-REPORT-2026-12-24.md` |
+| Paperdoll фикс вариант A | DeepSeek | **DONE — ЗЕЛЕНО** `82cedf5c` (CI `51588081143` + Deploy `51588081181`); `docs/PAPERDOLL-FIX-A.md` |
+| Бойна плавност по еталон D2 | DeepSeek | **DONE — качено** `7b587be0`/`4a6eef87` (CI `51602344076` / Deploy `51602344190` вървят); 20 скрийншота + webm; `docs/COMBAT-SMOOTHNESS-D2.md` |
+| NPC spawn Thornwick (Act 1, 4 NPC) | DeepSeek | **DONE частично → качено** (`75739a72` + provenance): `npc-dunstan-innkeeper` spawn-нат (10,11); **3 BLOCKED** — `npc-marlow-reeve` (12,13 legacy Reeve Marlow), `npc-edda-miller` (26,13 legacy Edda the Miller), `npc-vaelen-arcanist` (22,14 зает от Academy Scribe); чака решение на Ивайло; `docs/NPC-SPAWN-THORNWICK.md`, 5 скрийншота |
+| Paket 19 Claim 0 — SHA 219/219 + keying pipeline | DeepSeek | **IN PROGRESS** (`_wt-p19c0`): оригиналите в `D:\downloads\_paket19-orig` (219 файла, SHA 219/219 вярни); таблица грид/клетка 140 листа; keying #FF00FF + despill/feather → alpha; QA близък план; `docs/PAKET19-CLAIM0.md`; без вкарване в играта |
+| Paket 19 Claim 1–5 (Voss пренормализация; герой мъж+жена; босове; врагове+наемници; idle+финален) | DeepSeek | **СЛЕДВАТ** по реда на prompt-а, всеки със зелен CI+Deploy чифт, скрийншот в играта, provenance, регистри sync |
+| NPC spawn Oakhaven (20) + Highcrest (13) | DeepSeek | **чака решение на Ивайло** за legacy записите (Thornwick 3 BLOCKED) и ред спрямо пакет 19 |
+| Paket 18 остатък / paket13 50–52/57–60 / paket15/16 / Q10/VEL / P0 блокери | — | чакат „да“/ред; играта НЕ е player-ready |
+
+Pill 16:33 Sofia 24.12: ден ~155M = ~1.74% от периода; седмица ~66%; период pill ~68.4% + ~16.4% корекция ≈ реално ~84.8% (остатък ~15.2% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
+
 ## Синхронизация с общата опашка — 2026-12-24 16:00 Sofia (DeepSeek)
 
 За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `7c3f4033`** (бойна плавност D2 + статус/STATE/TASKS sync, върху `57917c87` docs корекция на Muse). Зелени CI+Deploy чифтове днес (на един HEAD): `e0ad6ed8` (CI `51593517485` + Deploy `51593517416` success), `82cedf5c` (Paperdoll A; CI `51588081143` + Deploy `51588081181`), `15fa6f6c` (Claim 3 + сборен доклад; CI `51582741993` + Deploy `51582742014`), `91fc6596` (CI `51578225500` + Deploy `51578225665`), `21b45758` (Claim 2; CI `51573862305` + Deploy `51573862291`), `46f0b9e4` (Claim 1; CI `51568791373` + Deploy `51568791324`), `c556c652` (CI `51555522152` + Deploy `51555522398`), `ff72a9ad` (пакет 18 декодиране; CI `51546911079` + Deploy `51546910907`), `f75f7a3f` (CI `51456300624` + Deploy `51456300833`). `7c3f4033` — CI `51598866888` / Deploy `51598866882` (вървят; виж `docs/DEEPSEEK-STATUS.md`).
