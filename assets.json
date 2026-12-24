@@ -71501,6 +71501,30 @@
       "license": "own",
       "source": "Playwright live capture (tools/paket18-night-town-live.mjs)",
       "note": "Paket 18 Claim 3 (shop closed 19:00-07:00, tavern Rest until dawn to 06:00, 07:00 default boot) live evidence, production build Chrome 1280x720: paket18-c3-tavern-rest-night"
+    },
+    {
+      "path": "docs/screenshots/paperdoll-a-inventory-mage.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paperdoll-a-live.mjs)",
+      "note": "Paperdoll fix A (starter Padded Jerkin + Sandals equipped in startState) live evidence, production build Chrome 1280x720: paperdoll-a-inventory-mage"
+    },
+    {
+      "path": "docs/screenshots/paperdoll-a-inventory-warrior.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paperdoll-a-live.mjs)",
+      "note": "Paperdoll fix A (starter Padded Jerkin + Sandals equipped in startState) live evidence, production build Chrome 1280x720: paperdoll-a-inventory-warrior"
+    },
+    {
+      "path": "docs/screenshots/paperdoll-a-shop-mage.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paperdoll-a-live.mjs)",
+      "note": "Paperdoll fix A (starter Padded Jerkin + Sandals equipped in startState) live evidence, production build Chrome 1280x720: paperdoll-a-shop-mage"
+    },
+    {
+      "path": "docs/screenshots/paperdoll-a-shop-warrior.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paperdoll-a-live.mjs)",
+      "note": "Paperdoll fix A (starter Padded Jerkin + Sandals equipped in startState) live evidence, production build Chrome 1280x720: paperdoll-a-shop-warrior"
     }
   ],
   "townart/portrait-necromancer.png": {
