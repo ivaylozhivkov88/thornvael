@@ -712,7 +712,7 @@
     "threshold_penitent": {
       "id": "field-threshold-penitent",
       "hour": 19,
-      "capturedAt": "19:15",
+      "capturedAt": "19:13",
       "found": true,
       "quiet": true,
       "bubbleShown": false,
@@ -861,5 +861,20 @@
     "npc-spawn-highcrest-threshold-penitent.png",
     "npc-spawn-highcrest-cinder-apothecary.png"
   ],
-  "finishedAt": "2026-12-24T17:58:15.436Z"
+  "finishedAt": "2026-12-24T17:58:15.436Z",
+  "zorderMarksLabels": {
+    "updatedAt": "2026-12-24T20:11:14.177Z",
+    "note": "Refreshed after marks/labels layer moved above groundLayer (commit feat/zorder-marks-labels)",
+    "scenes": [
+      "vok_forgemaster",
+      "mad_prophet",
+      "rowan_commander",
+      "elias_penitent",
+      "threshold_penitent"
+    ],
+    "errors": {
+      "page": [],
+      "console": []
+    }
+  }
 }

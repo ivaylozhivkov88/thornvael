@@ -1159,10 +1159,10 @@
         "id": "npc-toren-master",
         "name": "Master-at-Arms Toren",
         "x": 17.5,
-        "y": 20.9,
+        "y": 21.35,
         "tile": [
           17,
-          20
+          21
         ],
         "phase": "night",
         "activity": "rest-by-the-hearth",
@@ -1174,7 +1174,7 @@
       },
       "screenCoords": [
         640,
-        360
+        403
       ],
       "onScreen": true,
       "frameCenter": [
@@ -1229,5 +1229,21 @@
     "npc-spawn-oakhaven-salt-corporal.png",
     "npc-spawn-oakhaven-toren-master.png"
   ],
-  "finishedAt": "2026-12-24T17:17:20.448Z"
+  "finishedAt": "2026-12-24T17:17:20.448Z",
+  "zorderMarksLabels": {
+    "updatedAt": "2026-12-24T20:11:49.233Z",
+    "note": "Refreshed after marks/labels layer moved above groundLayer (commit feat/zorder-marks-labels)",
+    "scenes": [
+      "sera_healer",
+      "aldric_bailiff",
+      "kors_shipwright",
+      "odo_shipwright",
+      "riverlock_keeper",
+      "toren_master"
+    ],
+    "errors": {
+      "page": [],
+      "console": []
+    }
+  }
 }

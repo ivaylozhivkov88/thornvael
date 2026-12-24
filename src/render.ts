@@ -1564,7 +1564,8 @@ export class Renderer {
         quests.addChild(q);
       }
     }
-    this.world.addChildAt(layer, 2);
+    // Above every world layer (ground art, sprites) so NPC/building names stay readable; quests go on top right after.
+    this.world.addChild(layer);
     this.marksLayers.push(layer, quests);
     this.world.addChild(quests); // above figures, so a quest giver is never hidden
   }
