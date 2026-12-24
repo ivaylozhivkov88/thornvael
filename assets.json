@@ -71447,6 +71447,30 @@
       "license": "own",
       "source": "Playwright live capture (tools/paket18-day-clock-live.mjs)",
       "note": "Paket 18 Claim 1 (20-minute day + daylight curve) live evidence, production build Chrome 1280x720: paket18-c1-night-2100"
+    },
+    {
+      "path": "docs/screenshots/paket18-c2-dawn-0600.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paket18-night-lighting-live.mjs)",
+      "note": "Paket 18 Claim 2 (night darkness + lights: hero 120-195px, campfire 256px, 18-light cap, warm dusk tint) live evidence, production build Chrome 1280x720: paket18-c2-dawn-0600"
+    },
+    {
+      "path": "docs/screenshots/paket18-c2-day-1200.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paket18-night-lighting-live.mjs)",
+      "note": "Paket 18 Claim 2 (night darkness + lights: hero 120-195px, campfire 256px, 18-light cap, warm dusk tint) live evidence, production build Chrome 1280x720: paket18-c2-day-1200"
+    },
+    {
+      "path": "docs/screenshots/paket18-c2-dusk-1900.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paket18-night-lighting-live.mjs)",
+      "note": "Paket 18 Claim 2 (night darkness + lights: hero 120-195px, campfire 256px, 18-light cap, warm dusk tint) live evidence, production build Chrome 1280x720: paket18-c2-dusk-1900"
+    },
+    {
+      "path": "docs/screenshots/paket18-c2-night-2100.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/paket18-night-lighting-live.mjs)",
+      "note": "Paket 18 Claim 2 (night darkness + lights: hero 120-195px, campfire 256px, 18-light cap, warm dusk tint) live evidence, production build Chrome 1280x720: paket18-c2-night-2100"
     }
   ],
   "townart/portrait-necromancer.png": {
