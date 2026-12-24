@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "paket": 20,
+  "claim": 2,
+  "tasks": {
+    "layer": [
+      "020",
+      "021",
+      "022",
+      "023"
+    ],
+    "contact": [
+      "024"
+    ]
+  },
+  "actors": {
+    "male": {
+      "actorId": "hero",
+      "label": "Hero (male)",
+      "layers": {
+        "armor": {
+          "walk": {
+            "file": "art/paket20/hero-armor-walk.webp",
+            "task": "021",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "run": {
+            "file": "art/paket20/hero-armor-run.webp",
+            "task": "021",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          }
+        },
+        "sword": {
+          "walk": {
+            "file": "art/paket20/hero-sword-walk.webp",
+            "task": "022",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "run": {
+            "file": "art/paket20/hero-sword-run.webp",
+            "task": "022",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "attack": {
+            "file": "art/paket20/hero-sword-attack.webp",
+            "task": "022",
+            "cols": 4,
+            "rows": 16,
+            "frames": 4,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          }
+        },
+        "shield": {
+          "walk": {
+            "file": "art/paket20/hero-shield-walk.webp",
+            "task": "023",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "run": {
+            "file": "art/paket20/hero-shield-run.webp",
+            "task": "023",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          }
+        }
+      }
+    },
+    "female": {
+      "actorId": "heroine",
+      "label": "Heroine (female)",
+      "layers": {
+        "armor": {
+          "walk": {
+            "file": "art/paket20/heroine-armor-walk.webp",
+            "task": "020",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "run": {
+            "file": "art/paket20/heroine-armor-run.webp",
+            "task": "020",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          }
+        },
+        "sword": {
+          "walk": {
+            "file": "art/paket20/heroine-sword-walk.webp",
+            "task": "022",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "run": {
+            "file": "art/paket20/heroine-sword-run.webp",
+            "task": "022",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "attack": {
+            "file": "art/paket20/heroine-sword-attack.webp",
+            "task": "022",
+            "cols": 4,
+            "rows": 16,
+            "frames": 4,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          }
+        },
+        "shield": {
+          "walk": {
+            "file": "art/paket20/heroine-shield-walk.webp",
+            "task": "023",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          },
+          "run": {
+            "file": "art/paket20/heroine-shield-run.webp",
+            "task": "023",
+            "cols": 8,
+            "rows": 16,
+            "frames": 8,
+            "nativeBaseline": 300,
+            "baselineShiftY": 6,
+            "directionOrder": [
+              "S",
+              "SSE",
+              "SE",
+              "ESE",
+              "E",
+              "ENE",
+              "NE",
+              "NNE",
+              "N",
+              "NNW",
+              "NW",
+              "WNW",
+              "W",
+              "WSW",
+              "SW",
+              "SSW"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "directions": 16,
+  "layerDirectionOrder": [
+    "S",
+    "SSE",
+    "SE",
+    "ESE",
+    "E",
+    "ENE",
+    "NE",
+    "NNE",
+    "N",
+    "NNW",
+    "NW",
+    "WNW",
+    "W",
+    "WSW",
+    "SW",
+    "SSW"
+  ],
+  "bodyDirectionOrder": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "directionMapping": "by name: layer row = layerDirectionOrder.indexOf(body direction label for the DIR16 sector); do not use the row index of the body sheet",
+  "grid": "frames across columns, direction down rows; layer row 0 = S, 1 = SSE ... 15 = SSW (body row 0 = S, 1 = SSW ... 15 = SSE)",
+  "cell": [
+    320,
+    320
+  ],
+  "nativeBaseline": 300,
+  "baseline": 306,
+  "baselineShiftY": 6,
+  "baselineNote": "Layer sheets 020-023 have ground line row 300; the paket 20 body ground line is row 306. Every layer is drawn with the same cell placement as the body clip plus baselineShiftY = 6 source px (0.96 display px at scale 0.16); the art is not repainted or shifted on disk.",
+  "source": "Ivan paket20 tasks 020-023 (D:/downloads/_paket20-orig); keyed + compressed by tools/paket20-c2-build.mjs"
+}
