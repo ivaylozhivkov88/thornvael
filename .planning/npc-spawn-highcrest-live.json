@@ -1,0 +1,865 @@
+{
+  "startedAt": "2026-12-24T17:54:22.490Z",
+  "scenes": {
+    "ash_scout": {
+      "id": "field-ash-scout",
+      "hour": 9,
+      "capturedAt": "09:15",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        10,
+        30
+      ],
+      "heroPos": [
+        10.5,
+        30.5
+      ],
+      "snapshot": {
+        "id": "field-ash-scout",
+        "name": "Ash-Scout Riven",
+        "x": 10.16,
+        "y": 28.5,
+        "tile": [
+          10,
+          28
+        ],
+        "phase": "morning",
+        "activity": "greet-travellers",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-siege-sapper",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        10.5,
+        27
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-ash-scout",
+        "name": "Ash-Scout Riven",
+        "x": 26,
+        "y": 5,
+        "text": "npc.ash_scout"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-ash-scout",
+          "name": "Ash-Scout Riven",
+          "x": 26,
+          "y": 5,
+          "text": "npc.ash_scout"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-ash-scout.png"
+    },
+    "siege_sapper": {
+      "id": "field-siege-sapper",
+      "hour": 9,
+      "capturedAt": "09:15",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        10,
+        30
+      ],
+      "heroPos": [
+        10.5,
+        30.5
+      ],
+      "snapshot": {
+        "id": "field-siege-sapper",
+        "name": "Sapper Garr",
+        "x": 10.84,
+        "y": 28.5,
+        "tile": [
+          10,
+          28
+        ],
+        "phase": "morning",
+        "activity": "open-the-stall",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-ash-scout",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        10.5,
+        27
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-siege-sapper",
+        "name": "Sapper Garr",
+        "x": 10,
+        "y": 27,
+        "text": "npc.siege_sapper"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-siege-sapper",
+          "name": "Sapper Garr",
+          "x": 10,
+          "y": 27,
+          "text": "npc.siege_sapper"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-siege-sapper.png"
+    },
+    "vok_forgemaster": {
+      "id": "npc-vok-forgemaster",
+      "hour": 12,
+      "capturedAt": "12:14",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        17,
+        15
+      ],
+      "heroPos": [
+        17.5,
+        15.5
+      ],
+      "snapshot": {
+        "id": "npc-vok-forgemaster",
+        "name": "Forgemaster Vok",
+        "x": 16.84,
+        "y": 13.5,
+        "tile": [
+          16,
+          13
+        ],
+        "phase": "midday",
+        "activity": "shoe-a-horse",
+        "anim": "attack",
+        "moving": false,
+        "talkWith": "field-foundry-stoker",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        16.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-vok-forgemaster",
+        "name": "Forgemaster Vok",
+        "x": 16,
+        "y": 13,
+        "text": "npc.vok"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-vok-forgemaster",
+          "name": "Forgemaster Vok",
+          "x": 16,
+          "y": 13,
+          "text": "npc.vok"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-vok-forgemaster.png"
+    },
+    "foundry_stoker": {
+      "id": "field-foundry-stoker",
+      "hour": 12,
+      "capturedAt": "12:15",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        17,
+        15
+      ],
+      "heroPos": [
+        17.5,
+        15.5
+      ],
+      "snapshot": {
+        "id": "field-foundry-stoker",
+        "name": "Stoker Brann",
+        "x": 16.16,
+        "y": 13.5,
+        "tile": [
+          16,
+          13
+        ],
+        "phase": "midday",
+        "activity": "temper-steel",
+        "anim": "attack",
+        "moving": false,
+        "talkWith": "npc-vok-forgemaster",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        16.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-foundry-stoker",
+        "name": "Stoker Brann",
+        "x": 17,
+        "y": 13,
+        "text": "npc.foundry_stoker"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-foundry-stoker",
+          "name": "Stoker Brann",
+          "x": 17,
+          "y": 13,
+          "text": "npc.foundry_stoker"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-foundry-stoker.png"
+    },
+    "mad_prophet": {
+      "id": "field-mad-prophet",
+      "hour": 12,
+      "capturedAt": "12:19",
+      "found": true,
+      "quiet": false,
+      "bubbleShown": true,
+      "heroTile": [
+        11,
+        15
+      ],
+      "heroPos": [
+        11.5,
+        15.5
+      ],
+      "snapshot": {
+        "id": "field-mad-prophet",
+        "name": "Old Cinder-Tongue",
+        "x": 10.84,
+        "y": 12.5,
+        "tile": [
+          10,
+          12
+        ],
+        "phase": "midday",
+        "activity": "sort-the-goods",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "field-ash-collector",
+        "bubble": "Gold melts, iron bends, flesh chars — only the ash remains equal under the Sovereign's sky!",
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        10.5,
+        11
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-mad-prophet",
+        "name": "Old Cinder-Tongue",
+        "x": 24,
+        "y": 19,
+        "text": "npc.mad_prophet"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-mad-prophet",
+          "name": "Old Cinder-Tongue",
+          "x": 24,
+          "y": 19,
+          "text": "npc.mad_prophet"
+        }
+      ],
+      "drawnBubbles": [
+        {
+          "text": "Gold melts, iron bends, flesh chars — only the ash remains equal under the Sovereign's sky!",
+          "x": 347,
+          "y": 336,
+          "visible": true
+        },
+        {
+          "text": "Vok needs slag-billets from the lower vents before we re-temper the vanguard's shields.",
+          "x": 539,
+          "y": 368,
+          "visible": true
+        },
+        {
+          "text": "Normal steel goes soft as butter in this caldera heat. Shove the billet in, Brann.",
+          "x": 517,
+          "y": 368,
+          "visible": true
+        }
+      ],
+      "shot": "npc-spawn-highcrest-mad-prophet.png"
+    },
+    "rowan_commander": {
+      "id": "npc-rowan-commander",
+      "hour": 15,
+      "capturedAt": "15:14",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        26,
+        34
+      ],
+      "heroPos": [
+        26.5,
+        34.5
+      ],
+      "snapshot": {
+        "id": "npc-rowan-commander",
+        "name": "Captain Rowan",
+        "x": 26.84,
+        "y": 32.5,
+        "tile": [
+          26,
+          32
+        ],
+        "phase": "afternoon",
+        "activity": "check-the-watch",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-greystone-sentry",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        26.5,
+        31
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-rowan-commander",
+        "name": "Captain Rowan",
+        "x": 32,
+        "y": 11,
+        "text": "npc.rowan"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-rowan-commander",
+          "name": "Captain Rowan",
+          "x": 32,
+          "y": 11,
+          "text": "npc.rowan"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-rowan-commander.png"
+    },
+    "greystone_sentry": {
+      "id": "field-greystone-sentry",
+      "hour": 15,
+      "capturedAt": "15:15",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        26,
+        34
+      ],
+      "heroPos": [
+        26.5,
+        34.5
+      ],
+      "snapshot": {
+        "id": "field-greystone-sentry",
+        "name": "Watchman Varo",
+        "x": 26.16,
+        "y": 32.5,
+        "tile": [
+          26,
+          32
+        ],
+        "phase": "afternoon",
+        "activity": "drill-with-the-levy",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-rowan-commander",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        26.5,
+        31
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-greystone-sentry",
+        "name": "Watchman Varo",
+        "x": 26,
+        "y": 31,
+        "text": "npc.greystone_sentry"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-greystone-sentry",
+          "name": "Watchman Varo",
+          "x": 26,
+          "y": 31,
+          "text": "npc.greystone_sentry"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-greystone-sentry.png"
+    },
+    "elias_penitent": {
+      "id": "npc-elias-penitent",
+      "hour": 15,
+      "capturedAt": "15:18",
+      "found": true,
+      "quiet": false,
+      "bubbleShown": true,
+      "heroTile": [
+        24,
+        17
+      ],
+      "heroPos": [
+        24.5,
+        17.5
+      ],
+      "snapshot": {
+        "id": "npc-elias-penitent",
+        "name": "Brother Elias the Scorched",
+        "x": 24.84,
+        "y": 15.5,
+        "tile": [
+          24,
+          15
+        ],
+        "phase": "afternoon",
+        "activity": "tend-the-sick",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "field-cinder-apothecary",
+        "bubble": "I looked directly at the Shattered Beacons when they first ignited. Now I only see the heat of blood.",
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        24.5,
+        14
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-elias-penitent",
+        "name": "Brother Elias the Scorched",
+        "x": 24,
+        "y": 15,
+        "text": "npc.elias"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-elias-penitent",
+          "name": "Brother Elias the Scorched",
+          "x": 24,
+          "y": 15,
+          "text": "npc.elias"
+        }
+      ],
+      "drawnBubbles": [
+        {
+          "text": "I looked directly at the Shattered Beacons when they first ignited. Now I only see the heat of blood.",
+          "x": 795,
+          "y": 432,
+          "visible": true
+        }
+      ],
+      "shot": "npc-spawn-highcrest-elias-penitent.png"
+    },
+    "ash_collector": {
+      "id": "field-ash-collector",
+      "hour": 15,
+      "capturedAt": "15:18",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        31,
+        31
+      ],
+      "heroPos": [
+        31.5,
+        31.5
+      ],
+      "snapshot": {
+        "id": "field-ash-collector",
+        "name": "Sweeper Dax",
+        "x": 30.5,
+        "y": 30.5,
+        "tile": [
+          30,
+          30
+        ],
+        "phase": "afternoon",
+        "activity": "sweep-the-steps",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        30.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-ash-collector",
+        "name": "Sweeper Dax",
+        "x": 30,
+        "y": 30,
+        "text": "npc.ash_collector"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-ash-collector",
+          "name": "Sweeper Dax",
+          "x": 30,
+          "y": 30,
+          "text": "npc.ash_collector"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-ash-collector.png"
+    },
+    "disgraced_scribe": {
+      "id": "field-disgraced-scribe",
+      "hour": 15,
+      "capturedAt": "15:27",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        38,
+        15
+      ],
+      "heroPos": [
+        38.5,
+        15.5
+      ],
+      "snapshot": {
+        "id": "field-disgraced-scribe",
+        "name": "Scribe Malen",
+        "x": 38.16,
+        "y": 13.5,
+        "tile": [
+          38,
+          13
+        ],
+        "phase": "afternoon",
+        "activity": "check-the-instruments",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-relic-smuggler",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        38.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-disgraced-scribe",
+        "name": "Scribe Malen",
+        "x": 22,
+        "y": 11,
+        "text": "npc.disgraced_scribe"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-disgraced-scribe",
+          "name": "Scribe Malen",
+          "x": 22,
+          "y": 11,
+          "text": "npc.disgraced_scribe"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-disgraced-scribe.png"
+    },
+    "siege_deserter": {
+      "id": "field-siege-deserter",
+      "hour": 15,
+      "capturedAt": "15:28",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        20,
+        29
+      ],
+      "heroPos": [
+        20.5,
+        29.5
+      ],
+      "snapshot": {
+        "id": "field-siege-deserter",
+        "name": "Sergeant Thorne",
+        "x": 18.16,
+        "y": 28.5,
+        "tile": [
+          18,
+          28
+        ],
+        "phase": "afternoon",
+        "activity": "drill-with-the-levy",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-siege-sapper",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        18.5,
+        27
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-siege-deserter",
+        "name": "Sergeant Thorne",
+        "x": 18,
+        "y": 27,
+        "text": "npc.siege_deserter"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-siege-deserter",
+          "name": "Sergeant Thorne",
+          "x": 18,
+          "y": 27,
+          "text": "npc.siege_deserter"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-siege-deserter.png"
+    },
+    "threshold_penitent": {
+      "id": "field-threshold-penitent",
+      "hour": 19,
+      "capturedAt": "19:15",
+      "found": true,
+      "quiet": true,
+      "bubbleShown": false,
+      "heroTile": [
+        17,
+        15
+      ],
+      "heroPos": [
+        17.5,
+        15.5
+      ],
+      "snapshot": {
+        "id": "field-threshold-penitent",
+        "name": "Penitent Sola",
+        "x": 16.16,
+        "y": 13.5,
+        "tile": [
+          16,
+          13
+        ],
+        "phase": "evening",
+        "activity": "read-by-candlelight",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-vok-forgemaster",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        16.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-threshold-penitent",
+        "name": "Penitent Sola",
+        "x": 24,
+        "y": 20,
+        "text": "npc.threshold_penitent"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-threshold-penitent",
+          "name": "Penitent Sola",
+          "x": 24,
+          "y": 20,
+          "text": "npc.threshold_penitent"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-highcrest-threshold-penitent.png"
+    },
+    "cinder_apothecary": {
+      "id": "field-cinder-apothecary",
+      "hour": 17,
+      "walkTransition": true,
+      "capturedAt": "18:02",
+      "targetTick": 15032,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        17,
+        16
+      ],
+      "heroPos": [
+        17.5,
+        16.5
+      ],
+      "snapshot": {
+        "id": "field-cinder-apothecary",
+        "name": "Sister Vesper",
+        "x": 18.14,
+        "y": 14.03,
+        "tile": [
+          18,
+          14
+        ],
+        "phase": "evening",
+        "activity": "cut-willow-bark",
+        "anim": "walk",
+        "moving": true,
+        "talkWith": null,
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        360
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        18.14,
+        13.129999999999999
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-cinder-apothecary",
+        "name": "Sister Vesper",
+        "x": 24,
+        "y": 14,
+        "text": "npc.cinder_apothecary"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-cinder-apothecary",
+          "name": "Sister Vesper",
+          "x": 24,
+          "y": 14,
+          "text": "npc.cinder_apothecary"
+        }
+      ],
+      "drawnBubbles": [
+        {
+          "text": "I cannot see your heraldry, commander, only the heat of your blood and the weight of the iron.",
+          "x": 773,
+          "y": 432,
+          "visible": true
+        }
+      ],
+      "shot": "npc-spawn-highcrest-cinder-apothecary.png"
+    }
+  },
+  "errors": {
+    "page": [],
+    "console": []
+  },
+  "shots": [
+    "npc-spawn-highcrest-ash-scout.png",
+    "npc-spawn-highcrest-siege-sapper.png",
+    "npc-spawn-highcrest-vok-forgemaster.png",
+    "npc-spawn-highcrest-foundry-stoker.png",
+    "npc-spawn-highcrest-mad-prophet.png",
+    "npc-spawn-highcrest-rowan-commander.png",
+    "npc-spawn-highcrest-greystone-sentry.png",
+    "npc-spawn-highcrest-elias-penitent.png",
+    "npc-spawn-highcrest-ash-collector.png",
+    "npc-spawn-highcrest-disgraced-scribe.png",
+    "npc-spawn-highcrest-siege-deserter.png",
+    "npc-spawn-highcrest-threshold-penitent.png",
+    "npc-spawn-highcrest-cinder-apothecary.png"
+  ],
+  "finishedAt": "2026-12-24T17:58:15.436Z"
+}
