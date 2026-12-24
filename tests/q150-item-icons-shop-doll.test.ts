@@ -8,6 +8,7 @@ import iconAliases from '../src/data/item-icon-aliases.json' with { type: 'json'
 import { dollSet, lookFor, weaponKind } from '../src/doll';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { createHero } from '../src/sim/hero';
 import { itemClassAllowed, wearMaskForCls } from '../src/sim/item-types';
 import { getItemDef, itemId, ITEMS, rollLoot, Slot, type ItemDef } from '../src/sim/items';
@@ -19,7 +20,7 @@ const BAD = new Set<string>(badItemIcons);
 const SLUGS = ['Weapon', 'Shield', 'Helm', 'Armor', 'Boots', 'Ring', 'Amulet'];
 
 function game(cls = 0, diff = 1, seed = 42) {
-  const g = createMission(loadDoc(BUILT_IN.market), seed);
+  const g = createMission(loadDoc(BUILT_IN.market), seed, { dayOffset: DEFAULT_DAY_OFFSET });
   createHero(g.sim, 0, cls, false, diff);
   return g;
 }

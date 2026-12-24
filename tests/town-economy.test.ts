@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { UNIQUE_ARTIFACTS } from '../src/sim/affixes';
 import { createHero } from '../src/sim/hero';
 import { ITEMS, getItemDef, itemId } from '../src/sim/items';
@@ -26,7 +27,7 @@ import {
 } from '../src/sim/town';
 
 function game(seed = 42, cls = 0, diff = 1) {
-  const g = createMission(loadDoc(BUILT_IN.market), seed);
+  const g = createMission(loadDoc(BUILT_IN.market), seed, { dayOffset: DEFAULT_DAY_OFFSET });
   createHero(g.sim, 0, cls, false, diff);
   return g;
 }

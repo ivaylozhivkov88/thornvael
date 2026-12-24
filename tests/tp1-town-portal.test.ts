@@ -6,6 +6,7 @@ import { newRecord } from '../src/flow';
 import { DEFAULT_KEYBINDS, KeybindManager } from '../src/keybinds';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { createHero, takeItem } from '../src/sim/hero';
 import { getItemDef, Ik, itemId } from '../src/sim/items';
 import { FP } from '../src/sim/sim';
@@ -16,7 +17,7 @@ const campaign = parseCampaign(
 );
 
 function shopGame(seed = 1, cls = 0) {
-  const g = createMission(loadDoc(BUILT_IN.market), seed);
+  const g = createMission(loadDoc(BUILT_IN.market), seed, { dayOffset: DEFAULT_DAY_OFFSET });
   createHero(g.sim, 0, cls, false, 1);
   return g;
 }

@@ -11,6 +11,7 @@ import { placeCampaignGoldPiles } from './sim/loot';
 import { D2R_BOSS_MODS, applyDynamicSessionRespawn } from './sim/respawn';
 import { ScriptRuntime } from './sim/script';
 import { Sim } from './sim/sim';
+import { DEFAULT_DAY_OFFSET } from './sim/daynight';
 
 export const TEST_KEY = 'thornvael.testmap';
 
@@ -218,7 +219,8 @@ export function createMission(
   const sim = new Sim(map, seed, scenario.teams, {
     combat: true,
     kinds: scenario.kinds,
-    dayOffset: options?.dayOffset ?? doc.day ?? 0,
+    // New games/missions start at 07:00 (paket18-020 §2.1); ?time= still overrides.
+    dayOffset: options?.dayOffset ?? doc.day ?? DEFAULT_DAY_OFFSET,
     tiers: scenario.tiers,
     families: scenario.families,
     bossMods: scenario.bossMods,

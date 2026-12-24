@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadDoc, migrate } from '../src/mapdoc';
 import { BUILT_IN, BUILT_IN_NAMES, createMission } from '../src/mission';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { allocateSkill, createSkillTreeState, skillClassForHero } from '../src/skills/engine';
 import { getSkillTreeForClass } from '../src/skills/trees';
 import { createHero, spellForHero } from '../src/sim/hero';
@@ -38,7 +39,7 @@ const ROLE = { Tavern: 0, Shop: 1, School: 2 } as const;
 type Game = ReturnType<typeof createMission>;
 
 function startTown(mapName = 'market', cls = 0): { g: Game; heroId: number } {
-  const g = createMission(loadDoc(BUILT_IN[mapName]), 42);
+  const g = createMission(loadDoc(BUILT_IN[mapName]), 42, { dayOffset: DEFAULT_DAY_OFFSET });
   const h = createHero(g.sim, 0, cls, false, 1);
   g.sim.cb.gold[0] = 100000;
   return { g, heroId: h.id };
@@ -237,7 +238,7 @@ describe('Q17: every town and NPC', { timeout: 600000 }, () => {
     const mid = g.sim.snapshot();
     const midAi = g.ai.snapshot();
     const midExtra = g.ai.snapshotExtra();
-    const b = createMission(loadDoc(BUILT_IN.market), 42);
+    const b = createMission(loadDoc(BUILT_IN.market), 42, { dayOffset: DEFAULT_DAY_OFFSET });
     const bh = createHero(b.sim, 0, 0, false, 1);
     void bh;
     b.sim.restore(structuredClone(mid));

@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { createHero } from '../src/sim/hero';
 import { ITEMS } from '../src/sim/items';
 import { FP, Sim, replay } from '../src/sim/sim';
 import { MAX_QUESTS, QUEST_TYPES, QuestType, reviveFee, Role, isTownMerchantNpc, makeQuest, priceOf, sellPrice, spellPrice, trainPrice, type TownCommand } from '../src/sim/town';
 
 function game(seed = 1, cls = 0) {
-  const g = createMission(loadDoc(BUILT_IN.market), seed);
+  const g = createMission(loadDoc(BUILT_IN.market), seed, { dayOffset: DEFAULT_DAY_OFFSET });
   createHero(g.sim, 0, cls, false, 1);
   return g;
 }

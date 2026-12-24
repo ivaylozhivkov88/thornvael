@@ -149,7 +149,8 @@ import {
   stepAutoNavigate,
   type SquadStance,
 } from "./sim/tactics";
-import { clockText, dayPhase, dayTimeOffset, heroLightIntensity, heroLightRadius } from "./sim/daynight";
+import { DEFAULT_DAY_OFFSET, clockText, dayPhase, dayTimeOffset, heroLightIntensity, heroLightRadius } from "./sim/daynight";
+import { SHOP_CLOSED_TEXT, TAVERN_REST_TOAST, isShopOpen } from "./sim/town-hours";
 import { HeroUi } from "./heroui";
 import { staminaMax } from "./sim/mechanics";
 import { jsonUnique } from "./sim/affixes";
@@ -599,7 +600,7 @@ const missionSeed =
   (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
 const map = loadedMission ? loadedMission.map : generateMap(7);
 let missionAi: MonsterAi | null = null;
-const dayOffset = dayTimeOffset(params.get("time"));
+const dayOffset = params.has("time") ? dayTimeOffset(params.get("time")) : DEFAULT_DAY_OFFSET;
 let scenario: Scenario | null = null;
 let sim: Sim;
 if (crowd || stress) {
@@ -3280,6 +3281,10 @@ function appendMerchantTradeButton(town: number, npc: NpcDef): void {
   btn.setAttribute("aria-label", `Trade with ${npc.name}`);
   btn.onclick = () => {
     panelDismisser.dismiss();
+    if (!isShopOpen(sim.tick + sim.dayOffset)) {
+      toast(SHOP_CLOSED_TEXT);
+      return;
+    }
     closeCompetingModals();
     townUi.enter(town, Role.Shop);
   };
@@ -3524,6 +3529,11 @@ function arrive(town: number, role: number, npc: number): boolean {
   const c = t.centre[role]!;
   if (!heroNear(c[0], c[1], 4.5)) return false;
   $("toast").hidden = true;
+  // Night hours (claim 3): tapping the shop refuses with the closed line, no shop panel.
+  if (role === Role.Shop && !isShopOpen(sim.tick + sim.dayOffset)) {
+    toast(SHOP_CLOSED_TEXT);
+    return true;
+  }
   closeCompetingModals();
   return townUi.enter(town, role);
 }
@@ -4213,6 +4223,9 @@ function heroEvents(startIdx: number): void {
       touched = true;
     } else if (e.type === Tfx.Failed) {
       toast(S.town.failed);
+    } else if (e.type === Tfx.Rested) {
+      toast(TAVERN_REST_TOAST);
+      updateStats();
     } else if (e.type === Tfx.Hired) {
       toast(S.town.hiredToast);
       if (e.el === 0) achHired();

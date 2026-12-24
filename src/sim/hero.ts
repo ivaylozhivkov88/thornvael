@@ -310,6 +310,7 @@ export const Why = {
   Busy: 11,
   Unidentified: 12,
   Tired: 13,
+  Closed: 14,
 } as const;
 export const WHY_TEXT = [
   "",
@@ -326,6 +327,7 @@ export const WHY_TEXT = [
   "You already carry three quests.",
   "Item must be identified before equipping.",
   "Too winded to run.",
+  "The shop is closed. It opens at dawn (07:00).",
 ] as const;
 /** Item events (fx type 14, v = item id, el = what happened). */
 export const Did = {

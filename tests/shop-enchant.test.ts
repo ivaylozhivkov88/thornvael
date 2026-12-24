@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadDoc } from '../src/mapdoc';
 import { BUILT_IN, createMission } from '../src/mission';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { M, MODN } from '../src/sim/combat';
 import { createHero, recalc } from '../src/sim/hero';
 import { DYNAMIC_ITEM_OFFSET, getItemDef } from '../src/sim/items';
@@ -15,7 +16,7 @@ import {
 } from '../src/sim/town';
 
 function game(seed = 42, cls = 0, diff = 1) {
-  const g = createMission(loadDoc(BUILT_IN.market), seed);
+  const g = createMission(loadDoc(BUILT_IN.market), seed, { dayOffset: DEFAULT_DAY_OFFSET });
   createHero(g.sim, 0, cls, false, diff);
   return g;
 }

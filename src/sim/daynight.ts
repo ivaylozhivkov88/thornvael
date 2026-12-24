@@ -6,6 +6,11 @@ export const TICKS_PER_HOUR = DAY_TICKS / 24;
 export const MIDNIGHT_TICKS = 6 * TICKS_PER_HOUR;
 /** Real seconds per game hour (DAY_TICKS / 25 / 24 = 50). */
 export const SECONDS_PER_HOUR = DAY_TICKS / 25 / 24;
+/**
+ * Default clock offset for a new game/mission (paket18-020 §2.1): 07:00, one hour
+ * after tick 0 = 06:00, so the hero starts with a full day ahead. `?time=` overrides it.
+ */
+export const DEFAULT_DAY_OFFSET = TICKS_PER_HOUR;
 
 export const DAYLIGHT_MIN = 75;
 export const DAYLIGHT_MAX = 255;

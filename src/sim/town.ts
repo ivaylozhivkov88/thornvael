@@ -15,6 +15,8 @@ import { createMercenaryRecord, templeResurrectionCost, type MercenaryRecord } f
 import { createSkillTreeState, respecSkills } from '../skills/engine';
 import type { SkillClass } from '../skills/types';
 import type { Sim } from './sim';
+import { DAY_TICKS } from './daynight';
+import { isShopOpen, nextDawnOffset } from './town-hours';
 
 /**
  * Towns inside a mission: tavern (mercenaries, quests), shop (one trade screen) and school (spells,
@@ -173,7 +175,8 @@ export type TownOp =
   | 'temple_revive'
   | 'accept_bounty'
   | 'claim_bounty'
-  | 'respec';
+  | 'respec'
+  | 'rest';
 /** `v`: role (enter), merc index (hire), spell (learn), skill (train), offer (accept), slot (gamble). `list`: shelf slots (buy) or item ids (sell). */
 export type TownCommand = { type: 'town'; op: TownOp; town: number; v?: number; list?: number[]; list2?: number[] };
 /** `deal`: `list` = shelf slots to buy (unlimited potions may repeat), `list2` = item ids to sell; settled together, sales first. */
@@ -201,7 +204,7 @@ function followHero(sim: Sim, u: number): void {
   sim.cb.tgt[u] = -1;
 }
 
-export const Tfx = { Paid: 20, Failed: 21, Hired: 22, Trade: 23 } as const;
+export const Tfx = { Paid: 20, Failed: 21, Hired: 22, Trade: 23, Rested: 24 } as const;
 
 /** Generate deterministic regional bounty contracts from Super-Unique bosses for the town's tavern board. */
 export function generateTownBounties(townIndex: number, act = 1): BountyContract[] {
@@ -556,6 +559,11 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       refuse(sim, Why.Far);
       return;
     }
+    // Paket 18 claim 3: the shop keeps 07:00–19:00 hours; at night the door stays shut.
+    if (role === Role.Shop && !isShopOpen(sim.tick + sim.dayOffset)) {
+      refuse(sim, Why.Closed);
+      return;
+    }
     st.inside = cmd.town * ROLE_COUNT + role;
     if (role === Role.Shop) {
       st.stockRolled = st.stockRolled ?? Array<boolean>(sim.towns.length).fill(false);
@@ -646,11 +654,28 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
     train: Role.School,
     respec: Role.School,
     temple_revive: Role.School,
+    rest: Role.Tavern,
   }[cmd.op];
   if (st.inside !== cmd.town * ROLE_COUNT + role) return;
   const gold = sim.cb.gold;
   const v = cmd.v ?? -1;
   switch (cmd.op) {
+    case 'rest': {
+      // Tavern sleep (paket18-020 §6.1, claim 3): skip the clock to the next 06:00 without
+      // stepping intermediate ticks, restore the hero and any living hired merc to full HP/MP.
+      // No gold is charged yet: the inn price awaits a separate economy decision.
+      // sim.now() applies the command one tick ahead (tick++) and rolls it back after; the
+      // clock the player sees is `sim.tick + dayOffset`, so aim at that (tick - 1 in here).
+      const delta = nextDawnOffset(sim.tick - 1, sim.dayOffset);
+      sim.dayOffset = (((sim.dayOffset + delta) % DAY_TICKS) + DAY_TICKS) % DAY_TICKS;
+      for (let i = 0; i < sim.count; i++) {
+        if (sim.team[i] !== 0 || sim.hidden[i] !== 0 || sim.cb.hp[i] <= 0) continue;
+        sim.cb.hp[i] = sim.cb.hpMax[i];
+        sim.cb.mana[i] = sim.cb.manaMax[i];
+      }
+      sim.cb.emit(Tfx.Rested, sim.x[h.id], sim.y[h.id], 0, 0);
+      return;
+    }
     case 'transmute': {
       if (!cmd.list || cmd.list.length !== 3) {
         refuse(sim, Why.None);

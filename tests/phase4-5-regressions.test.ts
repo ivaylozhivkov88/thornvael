@@ -21,6 +21,7 @@ import { transmuteCube } from '../src/sim/cube';
 import { MAGE_SPELLS, SPELLS, St } from '../src/sim/spelldata';
 import { spellHit } from '../src/sim/spells';
 import { QuestType, townCommand } from '../src/sim/town';
+import { DEFAULT_DAY_OFFSET } from '../src/sim/daynight';
 import { parseJsonSetBonus } from '../src/sim/sets';
 import { getSalvationResistBonus, isUnitUnderConviction, isUnitUnderThorns } from '../src/sim/auras';
 import { FP, Sim } from '../src/sim/sim';
@@ -127,7 +128,7 @@ describe('Phase 4.1 Core Gameplay, Spell, Set, Aura & Economy Fixes', () => {
   });
 
   it('prevents Gather unequip exploit, rerolls the shop per visit, and strips runeword bonuses on Cube Un-socket', () => {
-    const game = createMission(missionFromName('market'), 5);
+    const game = createMission(missionFromName('market'), 5, { dayOffset: DEFAULT_DAY_OFFSET });
     const sim = game.sim;
     createHero(sim, 0, Cls.Warrior, false, 1);
     const h = sim.hero!;

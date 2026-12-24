@@ -11,6 +11,7 @@ import { MAX_SHOP_REFRESHES, OFFERS, isUnlimited, QuestType, reviveFee, ROLE_COU
 import { computeItemComparison, getCompatibleRunewordsForItem } from './town';
 import { VETERAN_RANKS, templeResurrectionCost } from './sim/mercs';
 import { S } from './strings';
+import { TAVERN_REST_LABEL, isShopOpen } from './sim/town-hours';
 import { respecCost } from './skills/engine';
 import { createRarityBadgeEl, itemIconEl } from './townicons';
 import { getRumorsByStage, loadTavernRumors, type CampaignStage, type TavernRumorEntry } from './data/text/index';
@@ -1128,6 +1129,19 @@ export class TownUi {
       }, blockedByCap ? '1/1' : String(mercCost));
       hire.disabled = (!free && !fallen) || blockedByCap;
       controls.append(hire);
+    }
+    // Claim 3: the tavern stays open after the shop shuts; outside 07:00–19:00 the inn
+    // offers the bed. Free for now — the sleep price is a separate economy decision.
+    if (!isShopOpen(sim.tick + sim.dayOffset)) {
+      const rest = button(TAVERN_REST_LABEL, () => {
+        this.cmd('rest');
+        this.setMood(1);
+        this.ctx.changed();
+        this.render();
+      });
+      rest.dataset.testid = 'tavern-rest';
+      rest.setAttribute('aria-label', TAVERN_REST_LABEL);
+      controls.append(rest);
     }
     controls.append(button('📜 Rumors & Lore', () => this.openLoreDialogue('tavern')), button(S.town.leave, () => this.close()));
     mercPanel.append(def.mercs?.length ? ml : el('p', 'note', S.town.noMercs));

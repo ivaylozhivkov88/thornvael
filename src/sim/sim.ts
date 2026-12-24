@@ -199,7 +199,8 @@ export class Sim {
   /** Bumped whenever fog changes; the renderer redraws its fog texture on a new value. */
   fogVersion = 0;
   readonly log: LoggedCommand[] = [];
-  readonly dayOffset: number;
+  /** Clock offset from tick 0 = 06:00; moved by tavern sleep ("Rest until dawn"). */
+  dayOffset: number;
   readonly combat: boolean;
   ngPlusTier: number;
   /**
