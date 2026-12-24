@@ -4,7 +4,7 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-24 14:55 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-24 15:25 Sofia (DeepSeek)
 
 За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `15fa6f6c`** (Claim 3 + сборен доклад). Зелени чифтове днес: `91fc6596` (CI `51578225500` + Deploy `51578225665`), `21b45758` (CI `51573862305` + Deploy `51573862291`), `46f0b9e4` (CI `51568791373` + Deploy `51568791324`), `c556c652` (CI `51555522152` + Deploy `51555522398`), `ff72a9ad` (CI `51546911079` + Deploy `51546910907`), `f75f7a3f` (CI `51456300624` + Deploy `51456300833`); `15fa6f6c` — CI `51582741993` success, Deploy `51582742014` (виж статуса).
 
@@ -14,13 +14,13 @@
 | Paket 18 Claim 2 — нощна тъмнина + светлина | DeepSeek | **DONE — ЗЕЛЕНО** `21b45758` (CI `51573862305` + Deploy `51573862291`) |
 | Paket 18 Claim 3 — магазин затворен нощем + хан за сън | DeepSeek | **DONE — качено** `15fa6f6c` (CI `51582741993` success; Deploy `51582742014`) |
 | Paperdoll фикс вариант A — стартова туника+ботуши | DeepSeek | **DONE — ЗЕЛЕНО** `82cedf5c` (CI `51588081143` + Deploy `51588081181` success): `START_ARMOR=Padded Jerkin`, `START_BOOTS=Sandals` в `startState()`; тест `paperdoll-starter-gear`; 4 скрийншота `paperdoll-a-*.png`; `docs/PAPERDOLL-FIX-A.md` |
-| Бойна плавност по еталон D2 | DeepSeek | **IN PROGRESS** — агент в `_wt-combat`: easing/интерполация, walk по дистанция, атака windup→impact→recovery, врагове hit/death/трупове, hit-stop + отхвърляне; тестове + скрийншоти/запис преди/след; без push |
+| Бойна плавност по еталон D2 | DeepSeek | **DONE локално → качено** (`7b587be0` върху `e0ad6ed8` + provenance): easing/интерполация, walk по дистанция, attack windup→impact→recovery, врагове hit reaction/death/трупове, hit-stop + knockback (reduced-motion safe); тест 10/10 + интеграция 44/44 (агент 71 файла/683), e2e локално 18/18; 20 скрийншота + `combat-smooth-after.webm`; `docs/COMBAT-SMOOTHNESS-D2.md`; чака зелен чифт |
 | Spawn на 37 блокирани NPC по хъбове | DeepSeek | **СЛЕДВАНА** (пакет `D:\downloads\thornvael-npc-spawn-paket-deepseek.md`): Thornwick Act 1 (4 NPC) → Oakhaven Act 3 (20 NPC) → Highcrest Act 4 (13 NPC); всяка = batched push + зелен чифт + скрийншот за всеки NPC; guard тест; полеви Act 3/4 в хъба по home POI (чака решение на Ивайло) |
 | Paket 18 остатък (сезони, нощни врагове, бос фази, слухове, скрити места, срещи, цени за сън, save схема) | — | **чака „да“ от Ивайло** механика по механика |
 | Пакет 18 декодиране | DeepSeek | **DONE — ЗЕЛЕНО** `ff72a9ad` (CI `51546911079` + Deploy `51546910907`) |
 | USER-FB #1/#3, paket13 50–52/57–60, paket15/16 остатък, Q10/VEL, P0 блокери | — | чакат ред/решение; играта НЕ е player-ready |
 
-Pill 14:31 Sofia 24.12: ден 68.0M = 0.76% от периода; седмица 62.07%; период pill 67.50% + ~16.4% корекция ≈ реално ~83.9% (остатък ~16.1% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
+Pill 15:19 Sofia 24.12: ден 110.8M = 1.24% от периода; седмица 64.16%; период pill 67.98% + ~16.4% корекция ≈ реално ~84.4% (остатък ~15.6% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
 
 ## Синхронизация с общата опашка — 2026-12-24 13:50 Sofia (DeepSeek)
 
