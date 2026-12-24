@@ -1,0 +1,75 @@
+{
+  "base": "http://localhost:5298/thornvael/",
+  "shots": [
+    {
+      "name": "paket18-c1-dawn-0600",
+      "url": "http://localhost:5298/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=6",
+      "path": "docs/screenshots/paket18-c1-dawn-0600.png",
+      "expectedPhase": "dawn",
+      "bridge": {
+        "clock": "06:00",
+        "phase": "dawn",
+        "daylight": 140
+      },
+      "clockDom": "06:00",
+      "clockDisplay": "block",
+      "clockBox": {
+        "x": 1203,
+        "y": 10,
+        "w": 61,
+        "h": 29
+      },
+      "dayOffset": 0,
+      "tick": 14,
+      "simDaylight": 140,
+      "errors": []
+    },
+    {
+      "name": "paket18-c1-day-1200",
+      "url": "http://localhost:5298/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=12",
+      "path": "docs/screenshots/paket18-c1-day-1200.png",
+      "expectedPhase": "day",
+      "bridge": {
+        "clock": "12:00",
+        "phase": "day",
+        "daylight": 255
+      },
+      "clockDom": "12:00",
+      "clockDisplay": "block",
+      "clockBox": {
+        "x": 1205,
+        "y": 10,
+        "w": 59,
+        "h": 29
+      },
+      "dayOffset": 7500,
+      "tick": 15,
+      "simDaylight": 255,
+      "errors": []
+    },
+    {
+      "name": "paket18-c1-night-2100",
+      "url": "http://localhost:5298/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=21",
+      "path": "docs/screenshots/paket18-c1-night-2100.png",
+      "expectedPhase": "night",
+      "bridge": {
+        "clock": "21:00",
+        "phase": "night",
+        "daylight": 75
+      },
+      "clockDom": "21:00",
+      "clockDisplay": "block",
+      "clockBox": {
+        "x": 1205,
+        "y": 10,
+        "w": 59,
+        "h": 29
+      },
+      "dayOffset": 18750,
+      "tick": 14,
+      "simDaylight": 75,
+      "errors": []
+    }
+  ],
+  "errors": []
+}
