@@ -48,7 +48,7 @@ export function measureKeyed(rgba, width, cols, rows = 16, cell = VOSS_CELL) {
           const stack = [idx];
           seen[idx] = 1;
           let n = 0, minX = cell, maxX = -1, minY = cell, maxY = -1;
-          let sx = 0, sy = 0, sw = 0;
+          let sx = 0, sw = 0;
           let bBottom = -1;
           while (stack.length) {
             const q = stack.pop();
@@ -62,7 +62,6 @@ export function measureKeyed(rgba, width, cols, rows = 16, cell = VOSS_CELL) {
             if (qy > maxY) maxY = qy;
             if (a >= T_BOTTOM && qy > bBottom) bBottom = qy;
             sx += qx * a;
-            sy += qy * a;
             sw += a;
             for (let dy = -1; dy <= 1; dy++) {
               const ny = qy + dy;

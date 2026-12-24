@@ -101,7 +101,6 @@ for (const sheet of VOSS_SHEETS) {
   const before = panel(rgba, width, sheet.cols, sheet.clip);
   const after = panel(out, width, sheet.cols, sheet.clip);
   const W = Math.max(before.W, after.W, 430);
-  const GAP = 26;
   const H = 26 + before.H + 14 + after.H + 8;
   const canvas = Buffer.alloc(W * H * 4);
   for (let i = 0; i < W * H; i++) {
