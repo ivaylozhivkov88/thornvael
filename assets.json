@@ -72071,6 +72071,318 @@
       "license": "own",
       "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
       "note": "Walk audit strip (E and S direction GIF frames decoded) for voss"
+    },
+    {
+      "path": "public/art/paket20/hero-idle.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero idle 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/hero-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero walk 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/hero-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero run 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/hero-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero attack 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/hero-cast.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero cast 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/hero-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero hurt 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/hero-die.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 hero die 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-idle.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine idle 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine walk 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine run 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine attack 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-cast.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine cast 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine hurt 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "public/art/paket20/heroine-die.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
+      "note": "Paket 20 heroine die 16-dir multi-frame alpha sheet (baseline 306; Claim 1)"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-cast.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-cast.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-die.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-die.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-hurt.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-hurt.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-idle.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-idle.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-run-e.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-run-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-run-n.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-run-n.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-run-ne.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-run-ne.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-run-s.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-run-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-run-se.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-run-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-run-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-run-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-e.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-walk-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-n.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-walk-n.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-ne.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-walk-ne.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-run.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game motion capture (walk/run, hero and heroine): hero-walk-run.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-run.webm",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game motion capture (walk/run, hero and heroine): hero-walk-run.webm"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-s.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-walk-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-se.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-walk-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-hero-walk-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): hero-walk-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-cast.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-cast.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-die.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-die.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-hurt.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-hurt.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-idle.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-idle.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-run-e.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-run-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-run-n.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-run-n.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-run-ne.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-run-ne.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-run-s.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-run-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-run-se.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-run-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-run-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-run-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-e.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-n.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-n.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-ne.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-ne.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-run.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game motion capture (walk/run, hero and heroine): heroine-walk-run.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-run.webm",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game motion capture (walk/run, hero and heroine): heroine-walk-run.webm"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-s.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-se.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c1-heroine-walk-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
+      "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-w.png"
     }
   ],
   "townart/portrait-necromancer.png": {
