@@ -71681,6 +71681,24 @@
       "license": "own",
       "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
       "note": "NPC spawn Thornwick (Act 1) live evidence, production build Chrome 1280x720: npc-spawn-thornwick-dunstan-innkeeper"
+    },
+    {
+      "path": "docs/screenshots/paket19-c0-sample-composite.png",
+      "license": "own",
+      "source": "DeepSeek paket19 claim0 QA (originals D:\\\\downloads\\\\_paket19-orig)",
+      "note": "Claim 0 keying QA: hero male walk S/E/N/W (task 001) + briar-hound walk S/W/N/E (task 021) after #FF00FF keying, on dark/checkerboard background"
+    },
+    {
+      "path": "docs/screenshots/paket19-c0-edge-closeup-hero.png",
+      "license": "own",
+      "source": "DeepSeek paket19 claim0 QA (originals D:\\\\downloads\\\\_paket19-orig)",
+      "note": "Claim 0 keying QA: 5x closeups of paket19-001-male-walk head/shoulder, hand/torso, leg/foot on dark background (no pink halo, no eaten edges)"
+    },
+    {
+      "path": "docs/screenshots/paket19-c0-edge-closeup-enemy.png",
+      "license": "own",
+      "source": "DeepSeek paket19 claim0 QA (originals D:\\\\downloads\\\\_paket19-orig)",
+      "note": "Claim 0 keying QA: 6x closeups of paket19-021-briar-hound-walk torso/spines/claws on checkerboard background"
     }
   ],
   "townart/portrait-necromancer.png": {
