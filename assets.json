@@ -71837,6 +71837,84 @@
       "license": "own",
       "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
       "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-wellwright-maren"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-ash-collector.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-ash-collector"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-ash-scout.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-ash-scout"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-cinder-apothecary.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-cinder-apothecary"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-disgraced-scribe.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-disgraced-scribe"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-elias-penitent.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-elias-penitent"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-foundry-stoker.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-foundry-stoker"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-greystone-sentry.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-greystone-sentry"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-mad-prophet.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-mad-prophet"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-rowan-commander.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-rowan-commander"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-siege-deserter.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-siege-deserter"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-siege-sapper.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-siege-sapper"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-threshold-penitent.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-threshold-penitent"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-highcrest-vok-forgemaster.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
+      "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-vok-forgemaster"
     }
   ],
   "townart/portrait-necromancer.png": {
