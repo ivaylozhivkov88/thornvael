@@ -71717,6 +71717,126 @@
       "license": "own",
       "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
       "note": "NPC spawn Thornwick fix live evidence, production build Chrome 1280x720: npc-spawn-thornwick-vaelen-arcanist"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-aldric-bailiff.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-aldric-bailiff"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-corin-scout.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-corin-scout"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-elowen-scholar.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-elowen-scholar"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-harbor-firewarden.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-harbor-firewarden"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-harbor-pilot.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-harbor-pilot"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-kors-shipwright.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-kors-shipwright"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-lyra-warden.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-lyra-warden"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-mara-captain.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-mara-captain"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-oakhaven-surgeon.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-oakhaven-surgeon"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-odo-shipwright.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-odo-shipwright"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-orin-artificer.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-orin-artificer"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-pip-mudlark.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-pip-mudlark"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-riverlock-keeper.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-riverlock-keeper"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-rolf-gunner.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-rolf-gunner"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-salt-corporal.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-salt-corporal"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-sera-healer.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-sera-healer"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-tobb-sapper.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-tobb-sapper"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-toren-master.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-toren-master"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-venn-pilot.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-venn-pilot"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-oakhaven-wellwright-maren.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-oakhaven-live.mjs)",
+      "note": "NPC spawn Oakhaven (Act 3) live evidence, production build Chrome 1280x720: npc-spawn-oakhaven-wellwright-maren"
     }
   ],
   "townart/portrait-necromancer.png": {
