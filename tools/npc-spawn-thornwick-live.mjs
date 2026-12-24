@@ -1,10 +1,13 @@
 /**
- * Live verification for Thornwick (Act 1) blocked-NPC spawn — 24.12.2026.
- * Spawned: npc-dunstan-innkeeper at tavern (10,11) on act1-world.
- * BLOCKED: npc-marlow-reeve (12,13), npc-edda-miller (26,13), npc-vaelen-arcanist (22,14)
- * — their home POI tiles are occupied by legacy role records; the probe captures the
- * occupants honestly instead of faking a spawn.
- * Run: node tools/npc-spawn-thornwick-live.mjs --url=http://localhost:5307/thornvael/ --shots=docs/screenshots
+ * Live verification for Thornwick (Act 1) NPC spawn — 24.12.2026 (updated for Ivaylo's decision:
+ * legacy records upgraded by id). Spawned by id on Act 1:
+ * - npc-dunstan-innkeeper at tavern (10,11)
+ * - npc-marlow-reeve at reeve-hall (12,13) — legacy record upgraded in place
+ * - npc-edda-miller at mill (26,13) — legacy record upgraded in place
+ * - npc-vaelen-arcanist — record at academy neighbour (23,14); Academy Scribe legacy stays (22,14)
+ * Captures the 4 spawned NPCs live (and the kept Academy Scribe legacy record) with their
+ * routine phase/activity/bubble and on-screen coordinates.
+ * Run: node tools/npc-spawn-thornwick-live.mjs --url=http://localhost:5308/thornvael/ --shots=docs/screenshots
  */
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -277,49 +280,146 @@ try {
   report.scenes.dunstanEveningError = String(e);
 }
 
-// ---------------- Scene 3: BLOCKED home POIs — legacy role occupant on the tile ----------------
+const zoomInfo = async () => ({
+  zoom: await page.evaluate(() => window.__game.zoom()),
+  pxPerTile: await page.evaluate(() => {
+    const g = window.__game;
+    return g.tile(1, 0)[0] - g.tile(0, 0)[0];
+  }),
+});
+// Runs the sim briefly until every listed id has no speech bubble, then pauses and frames the shot.
+const settleNoBubbles = async (ids, timeoutMs) => {
+  await setPaused(false);
+  const deadline = Date.now() + timeoutMs;
+  let snap = await page.evaluate(() => window.__game.npcRoutines());
+  while (Date.now() < deadline) {
+    if (ids.every((id) => !byId(snap, id)?.bubble)) break;
+    await page.waitForTimeout(120);
+    snap = await page.evaluate(() => window.__game.npcRoutines());
+  }
+  await setPaused(true);
+  await page.waitForTimeout(150);
+  snap = await page.evaluate(() => window.__game.npcRoutines());
+  return { snap, clear: ids.every((id) => !byId(snap, id)?.bubble) };
+};
+
+// ---------------- Scene 3: Marlow midday at the reeve-hall (12,13) — upgraded legacy record ----------------
+try {
+  await openMission('act1-world', 12);
+  await revealAt(10, 15);
+  await zoomIn(-450, 3);
+  await frameOn(12.5, 13.0);
+  // Midday: only the market pair (17,15) talks nearby; wait until its bubbles are off for a clean shot.
+  const { snap, clear } = await settleNoBubbles(['field-border-peddler', 'field-bridge-tinker'], 40000);
+  await frameOn(12.5, 13.0);
+  const marlow = byId(snap, 'npc-marlow-reeve');
+  const scr = await screenOf(marlow?.x ?? 12.5, (marlow?.y ?? 13.5) - 0.9);
+  report.scenes.marlowMidday = {
+    id: 'npc-marlow-reeve',
+    hour: 12,
+    found: Boolean(marlow),
+    bubbleWindowMet: clear,
+    snapshot: summary(marlow),
+    screenCoords: scr,
+    onScreen: alive(scr),
+    ...(await zoomInfo()),
+    tileAt: marlow ? [Math.floor(marlow.x), Math.floor(marlow.y)] : null,
+    recordsAtTile: await legacyAt(12, 13),
+    hubNear: await page.evaluate(() =>
+      (window.__game.sim.towns[0]?.hubNpcs ?? [])
+        .filter((n) => Math.abs(n.x - 12) <= 2 && Math.abs(n.y - 13) <= 2)
+        .map((n) => ({ id: n.id, name: n.name, x: n.x, y: n.y })),
+    ),
+    drawnBubbles: await page.evaluate(() => window.__game.npcBubbles()),
+    shot: 'npc-spawn-thornwick-marlow-reeve.png',
+  };
+  await shot('npc-spawn-thornwick-marlow-reeve.png');
+} catch (e) {
+  report.scenes.marlowMiddayError = String(e);
+}
+
+// ---------------- Scene 4: Edda morning at the mill (26,13) — upgraded legacy record ----------------
 try {
   await openMission('act1-world', 9);
-  const blockedScenes = [
-    { id: 'npc-marlow-reeve', tile: [12, 13], hero: [12, 14], cam: [12.4, 13.2], shot: 'npc-spawn-thornwick-blocked-marlow-reeve.png' },
-    { id: 'npc-edda-miller', tile: [26, 13], hero: [26, 14], cam: [26.2, 13.2], shot: 'npc-spawn-thornwick-blocked-edda-miller.png' },
-    { id: 'npc-vaelen-arcanist', tile: [22, 14], hero: [22, 15], cam: [22.2, 14.2], shot: 'npc-spawn-thornwick-blocked-vaelen-arcanist.png' },
-  ];
-  report.scenes.blocked = {};
-  let zoomed = false;
-  for (const b of blockedScenes) {
-    await revealAt(b.hero[0], b.hero[1]);
-    if (!zoomed) {
-      await zoomIn(-450, 2);
-      zoomed = true;
-    }
-    await page.evaluate(() => {
-      for (let i = 0; i < 4; i++) {
-        try {
-          window.__game.step(10);
-        } catch {}
-      }
-    });
-    await frameOn(b.cam[0], b.cam[1]);
-    const s = await page.evaluate(() => window.__game.npcRoutines());
-    const occupant = (await legacyAt(b.tile[0], b.tile[1]))[0] ?? null;
-    const scr = await screenOf(b.tile[0] + 0.5, b.tile[1] - 0.9);
-    report.scenes.blocked[b.id] = {
-      id: b.id,
-      spawnedById: Boolean(byId(s, b.id)),
-      legacyOccupant: occupant,
-      legacyLabelVisible: Boolean(occupant),
-      screenCoords: scr,
-      onScreen: alive(scr),
-      snapshotMatchingName: s
-        .filter((n) => occupant && n.name === occupant.name)
-        .map((n) => ({ id: n.id, name: n.name, x: n.x, y: n.y, routine: n.routine, phase: n.phase })),
-      shot: b.shot,
-    };
-    await shot(b.shot);
-  }
+  await revealAt(23, 15);
+  await zoomIn(-450, 3);
+  await frameOn(26.3, 13.0);
+  const snap = await page.evaluate(() => window.__game.npcRoutines());
+  const edda = byId(snap, 'npc-edda-miller');
+  const marlow = byId(snap, 'npc-marlow-reeve');
+  const scr = await screenOf(edda?.x ?? 26.5, (edda?.y ?? 13.5) - 0.9);
+  report.scenes.eddaMorning = {
+    id: 'npc-edda-miller',
+    hour: 9,
+    found: Boolean(edda),
+    snapshot: summary(edda),
+    marlowElsewhere: summary(marlow),
+    screenCoords: scr,
+    onScreen: alive(scr),
+    ...(await zoomInfo()),
+    tileAt: edda ? [Math.floor(edda.x), Math.floor(edda.y)] : null,
+    recordsAtTile: await legacyAt(26, 13),
+    drawnBubbles: await page.evaluate(() => window.__game.npcBubbles()),
+    shot: 'npc-spawn-thornwick-edda-miller.png',
+  };
+  await shot('npc-spawn-thornwick-edda-miller.png');
 } catch (e) {
-  report.scenes.blockedError = String(e);
+  report.scenes.eddaMorningError = String(e);
+}
+
+// ---------------- Scene 5: Vaelen afternoon at the academy (22,14 POI, talks with Marta) + kept Academy Scribe ----------------
+try {
+  await openMission('act1-world', 15);
+  await revealAt(25, 15);
+  await zoomIn(-450, 3);
+  await frameOn(22.4, 13.0);
+  // All talk pairs in the afternoon share the same 16s bubble cycle; wait for the quiet part, then pause.
+  const { snap, clear } = await settleNoBubbles(
+    [
+      'npc-vaelen-arcanist',
+      'npc-marta-alchemist',
+      'npc-edda-miller',
+      'npc-marlow-reeve',
+      'npc-hobb-smith',
+      'npc-garrick-captain',
+    ],
+    40000,
+  );
+  await frameOn(22.4, 13.0);
+  const vaelen = byId(snap, 'npc-vaelen-arcanist');
+  const marta = byId(snap, 'npc-marta-alchemist');
+  const edda = byId(snap, 'npc-edda-miller');
+  const marlow = byId(snap, 'npc-marlow-reeve');
+  const scribe = snap.find((n) => n.name === 'Academy Scribe') ?? null;
+  const scr = await screenOf(vaelen?.x ?? 22.84, (vaelen?.y ?? 14.5) - 0.9);
+  report.scenes.vaelenAfternoon = {
+    id: 'npc-vaelen-arcanist',
+    hour: 15,
+    found: Boolean(vaelen),
+    bubbleWindowMet: clear,
+    snapshot: summary(vaelen),
+    marta: summary(marta),
+    eddaAtMill: summary(edda),
+    marlowAtMill: summary(marlow),
+    scribeSnapshot: scribe
+      ? { id: scribe.id, name: scribe.name, x: scribe.x, y: scribe.y, routine: scribe.routine, phase: scribe.phase }
+      : null,
+    screenCoords: scr,
+    onScreen: alive(scr),
+    ...(await zoomInfo()),
+    tileAt: vaelen ? [Math.floor(vaelen.x), Math.floor(vaelen.y)] : null,
+    recordsAtAcademyPoi: await legacyAt(22, 14),
+    recordsAtVaelenTile: await legacyAt(23, 14),
+    vaelenRecord: await page.evaluate(() => {
+      const n = (window.__game.sim.towns[0]?.def?.npcs ?? []).find((x) => x.id === 'npc-vaelen-arcanist');
+      return n ? { id: n.id, name: n.name, x: n.x, y: n.y, text: n.text } : null;
+    }),
+    drawnBubbles: await page.evaluate(() => window.__game.npcBubbles()),
+    shot: 'npc-spawn-thornwick-vaelen-arcanist.png',
+  };
+  await shot('npc-spawn-thornwick-vaelen-arcanist.png');
+} catch (e) {
+  report.scenes.vaelenAfternoonError = String(e);
 }
 
 report.finishedAt = new Date().toISOString();

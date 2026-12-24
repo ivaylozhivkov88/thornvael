@@ -15,13 +15,14 @@ import {
 } from '../src/render/town-npc-motion';
 
 /**
- * Thornwick (Act 1) blocked NPC spawn guard — 24.12.2026.
+ * Thornwick (Act 1) NPC spawn — 24.12.2026 (decision by Ivaylo: upgrade legacy records by id).
  *
- * Scope: 4 Thornwick content NPCs whose home POI exists in npc-routines.json.
- * - npc-dunstan-innkeeper: spawned by id in act1-world at the tavern home POI (10,11).
- * - npc-marlow-reeve (12,13), npc-edda-miller (26,13), npc-vaelen-arcanist (22,14):
- *   BLOCKED — the home POI tile is already occupied by an existing legacy role record in
- *   towns[0].npcs (see docs/NPC-SPAWN-THORNWICK.md). They are not spawned on an invented tile.
+ * Scope: the 4 Thornwick content NPCs whose home POI exists in npc-routines.json.
+ * - npc-dunstan-innkeeper: spawned by id at the tavern home POI (10,11).
+ * - npc-marlow-reeve: legacy record upgraded by id on the same tile (12,13); nobody moved.
+ * - npc-edda-miller: legacy record upgraded by id on the same tile (26,13); nobody moved.
+ * - npc-vaelen-arcanist: Academy Scribe stays on (22,14); Vaelen stands on the free adjacent
+ *   tile (23,14) with his own map text `npc.vaelen` and his routine from npc-routines.json.
  */
 
 const ROOT = resolve(__dirname, '..');
@@ -32,28 +33,24 @@ const loaded = loadDoc(world);
 const map = loaded.map;
 const npcs = world.towns?.[0]?.npcs ?? [];
 
-const SPAWNED = {
-  id: 'npc-dunstan-innkeeper',
-  name: 'Dunstan',
-  poi: 'tavern',
-  x: 10,
-  y: 11,
-} as const;
-
-const BLOCKED = [
-  { id: 'npc-marlow-reeve', name: 'Reeve Marlow', poi: 'reeve-hall', x: 12, y: 13, occupant: 'Reeve Marlow', occupantText: 'npc.reeve' },
-  { id: 'npc-edda-miller', name: 'Edda the Miller', poi: 'mill', x: 26, y: 13, occupant: 'Edda the Miller', occupantText: 'npc.miller' },
-  { id: 'npc-vaelen-arcanist', name: 'High Arcanist Vaelen', poi: 'academy', x: 22, y: 14, occupant: 'Academy Scribe', occupantText: 'npc.scribe' },
+const SPAWNED = [
+  { id: 'npc-dunstan-innkeeper', name: 'Dunstan', poi: 'tavern', home: [10, 11], x: 10, y: 11, text: 'npc.dunstan' },
+  { id: 'npc-marlow-reeve', name: 'Reeve Marlow', poi: 'reeve-hall', home: [12, 13], x: 12, y: 13, text: 'npc.reeve' },
+  { id: 'npc-edda-miller', name: 'Edda the Miller', poi: 'mill', home: [26, 13], x: 26, y: 13, text: 'npc.miller' },
+  { id: 'npc-vaelen-arcanist', name: 'High Arcanist Vaelen', poi: 'academy', home: [22, 14], x: 23, y: 14, text: 'npc.vaelen' },
 ] as const;
+
+/** Pre-existing legacy role record that was deliberately left in place. */
+const KEPT_LEGACY = { name: 'Academy Scribe', x: 22, y: 14, text: 'npc.scribe' } as const;
 
 const thornwick = ROUTINE_TOWNS['town-thornwick']!;
 
 describe('Thornwick Act 1 NPC spawn (24.12.2026)', () => {
   it('keeps the 4 home POIs matching npc-routines.json in the Thornwick hub', () => {
-    for (const n of [SPAWNED, ...BLOCKED]) {
+    for (const n of SPAWNED) {
       const poi = thornwick.pois[n.poi];
       expect(poi, `${n.id} home poi ${n.poi}`).toBeDefined();
-      expect({ x: poi!.x, y: poi!.y }, `${n.id} home tile`).toEqual({ x: n.x, y: n.y });
+      expect({ x: poi!.x, y: poi!.y }, `${n.id} home tile`).toEqual({ x: n.home[0], y: n.home[1] });
       const routine = routineForNpc(n.id);
       expect(routine, `${n.id} routine`).toBeDefined();
       expect(routine!.town).toBe('town-thornwick');
@@ -61,63 +58,93 @@ describe('Thornwick Act 1 NPC spawn (24.12.2026)', () => {
     }
   });
 
-  it('spawns npc-dunstan-innkeeper exactly once in act1-world at the tavern home POI', () => {
-    const hits = npcs.filter((n) => n.id === SPAWNED.id);
-    expect(hits).toHaveLength(1);
-    const entry = hits[0]!;
-    expect(entry.name).toBe(SPAWNED.name);
-    expect({ x: entry.x, y: entry.y }).toEqual({ x: SPAWNED.x, y: SPAWNED.y });
-    expect(world.text[entry.text]?.trim().length ?? 0).toBeGreaterThan(0);
-    expect(world.text[entry.text]).toContain(SPAWNED.name);
+  it('places each of the 4 ids exactly once in act1-world with its name and non-empty map text', () => {
+    for (const n of SPAWNED) {
+      const hits = npcs.filter((x) => x.id === n.id);
+      expect(hits, `${n.id} count`).toHaveLength(1);
+      const entry = hits[0]!;
+      expect(entry.name).toBe(n.name);
+      expect({ x: entry.x, y: entry.y }).toEqual({ x: n.x, y: n.y });
+      expect(entry.text).toBe(n.text);
+      const text = world.text[entry.text] ?? '';
+      expect(text.trim().length, `${n.id} map text ${entry.text}`).toBeGreaterThan(20);
+      if (entry.text === 'npc.dunstan' || entry.text === 'npc.vaelen') {
+        expect(text, `${n.id} map text mentions name`).toContain(n.name);
+      }
+    }
   });
 
-  it('places Dunstan on a walkable tile with no other town NPC, hub NPC or unit on it', () => {
-    expect(isBlockedAt(map, SPAWNED.x, SPAWNED.y)).toBe(false);
-    const sameTile = npcs.filter((n) => n.x === SPAWNED.x && n.y === SPAWNED.y);
-    expect(sameTile).toHaveLength(1);
-    expect(sameTile[0]!.id).toBe(SPAWNED.id);
+  it('upgraded Marlow (12,13) and Edda (26,13) in place without leaving legacy duplicates', () => {
+    for (const [id, name, x, y] of [
+      ['npc-marlow-reeve', 'Reeve Marlow', 12, 13],
+      ['npc-edda-miller', 'Edda the Miller', 26, 13],
+    ] as const) {
+      const atTile = npcs.filter((n) => n.x === x && n.y === y);
+      expect(atTile, `${id} tile ${x},${y}`).toHaveLength(1);
+      expect(atTile[0]!.id).toBe(id);
+      expect(atTile[0]!.name).toBe(name);
+      const sameName = npcs.filter((n) => n.name === name);
+      expect(sameName, `${name} records`).toHaveLength(1);
+      expect(sameName[0]!.id, `${name} legacy record must not remain`).toBe(id);
+    }
+  });
+
+  it('keeps the Academy Scribe locked on (22,14) and places Vaelen on the free adjacent tile (23,14)', () => {
+    const scribeTile = npcs.filter((n) => n.x === 22 && n.y === 14);
+    expect(scribeTile).toHaveLength(1);
+    expect(scribeTile[0]!.name).toBe(KEPT_LEGACY.name);
+    expect(scribeTile[0]!.text).toBe(KEPT_LEGACY.text);
+    expect(scribeTile[0]!.id, 'Academy Scribe stays a legacy role record').toBeUndefined();
+    expect(npcs.filter((n) => n.name === KEPT_LEGACY.name)).toHaveLength(1);
+
+    const vaelen = npcs.find((n) => n.id === 'npc-vaelen-arcanist')!;
+    expect({ x: vaelen.x, y: vaelen.y }).toEqual({ x: 23, y: 14 });
+    const distanceToAcademy = Math.abs(vaelen.x - 22) + Math.abs(vaelen.y - 14);
+    expect(distanceToAcademy, 'Vaelen stands on a direct neighbour of the academy POI').toBe(1);
+    expect(isBlockedAt(map, vaelen.x, vaelen.y)).toBe(false);
+  });
+
+  it('puts all 4 ON walkable tiles with no other town NPC, hub NPC, unit or object on them', () => {
     const mission = createMission(loaded, 7);
     const towns = buildTowns(mission.sim, world.towns ?? []);
     const hub = towns[0]!.hubNpcs ?? [];
-    expect(hub.some((n) => n.x === SPAWNED.x && n.y === SPAWNED.y)).toBe(false);
-    expect((world.units ?? []).some((u) => u.x === SPAWNED.x && u.y === SPAWNED.y)).toBe(false);
-    expect((world.objects ?? []).some((o) => o.x === SPAWNED.x && o.y === SPAWNED.y)).toBe(false);
+    for (const n of SPAWNED) {
+      expect(isBlockedAt(map, n.x, n.y), `${n.id} walkable`).toBe(false);
+      const sameTile = npcs.filter((x) => x.x === n.x && x.y === n.y);
+      expect(sameTile, `${n.id} sole town NPC on tile`).toHaveLength(1);
+      expect(sameTile[0]!.id).toBe(n.id);
+      expect(hub.some((h) => h.x === n.x && h.y === n.y), `${n.id} no hub NPC`).toBe(false);
+      expect((world.units ?? []).some((u) => u.x === n.x && u.y === n.y), `${n.id} no unit`).toBe(false);
+      expect((world.objects ?? []).some((o) => o.x === n.x && o.y === n.y), `${n.id} no object`).toBe(false);
+    }
   });
 
-  it('resolves Dunstan as a routine town NPC that stays walkable through a full day', () => {
+  it('resolves all 4 as routine town NPCs that stay walkable through a full day', () => {
     setTownNpcRoutineContext({}, null);
     const mission = createMission(loaded, 7);
     const towns = buildTowns(mission.sim, world.towns ?? []);
     const town = towns[0]!;
     const folk = buildTownFolkEntries(town);
-    const idx = folk.findIndex((f) => f.descriptor.id === SPAWNED.id);
-    expect(idx).toBeGreaterThanOrEqual(0);
-    expect(folk.filter((f) => f.descriptor.id === SPAWNED.id)).toHaveLength(1);
     const cache = new TownNpcRoutineCache();
     const plans = cache.getTownPlans(`0:${town.def.name}`, folk.map((f) => f.descriptor), map);
-    const plan = plans[idx]!;
-    expect(plan.def?.id).toBe(SPAWNED.id);
-    const morningSec = (3 * DAY_TICKS) / 24 / 25; // 09:00
-    const m = evaluateTownNpcRoutine(plan, morningSec);
-    expect(m.routine).toBe(true);
-    expect(m.phase).toBe('morning');
-    expect(Math.floor(m.x)).toBe(SPAWNED.x);
-    expect(Math.floor(m.y)).toBe(SPAWNED.y);
-    for (let t = 0; t <= 360; t += 15) {
-      const s = evaluateTownNpcRoutine(plan, t);
-      expect(isBlockedAt(map, Math.floor(s.x), Math.floor(s.y)), `${SPAWNED.id}@${t}`).toBe(false);
-    }
-  });
-
-  it('keeps the 3 occupied home POIs unscattered by a duplicate id spawn (BLOCKED, legacy occupant intact)', () => {
-    for (const b of BLOCKED) {
-      expect(npcs.some((n) => n.id === b.id), `${b.id} must not be spawned over an occupied tile`).toBe(false);
-      const atTile = npcs.filter((n) => n.x === b.x && n.y === b.y);
-      expect(atTile, `${b.id} tile ${b.x},${b.y} occupant`).toHaveLength(1);
-      expect(atTile[0]!.id).toBeUndefined();
-      expect(atTile[0]!.name).toBe(b.occupant);
-      expect(atTile[0]!.text).toBe(b.occupantText);
-      expect(isBlockedAt(map, b.x, b.y), `${b.x},${b.y} walkable`).toBe(false);
+    for (const n of SPAWNED) {
+      const matches = folk.filter((f) => f.descriptor.id === n.id);
+      expect(matches, `${n.id} folk entries`).toHaveLength(1);
+      expect(matches[0]!.descriptor.x, `${n.id} record tile`).toBe(n.x);
+      const idx = folk.findIndex((f) => f.descriptor.id === n.id);
+      const plan = plans[idx]!;
+      expect(plan.def?.id).toBe(n.id);
+      const morningSec = (3 * DAY_TICKS) / 24 / 25; // 09:00
+      const m = evaluateTownNpcRoutine(plan, morningSec);
+      expect(m.routine, `${n.id} routine`).toBe(true);
+      expect(m.phase, `${n.id} phase`).toBe('morning');
+      const morningPoi = thornwick.pois[plan.def!.phases.morning.poi]!;
+      expect(Math.floor(m.x), `${n.id} morning x at scheduled POI`).toBe(morningPoi.x);
+      expect(Math.floor(m.y), `${n.id} morning y at scheduled POI`).toBe(morningPoi.y);
+      for (let t = 0; t <= 360; t += 15) {
+        const s = evaluateTownNpcRoutine(plan, t);
+        expect(isBlockedAt(map, Math.floor(s.x), Math.floor(s.y)), `${n.id}@${t}`).toBe(false);
+      }
     }
   });
 

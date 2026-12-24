@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-24T14:26:45.042Z",
+  "startedAt": "2026-12-24T15:23:36.020Z",
   "scenes": {
     "dunstanMorning": {
       "id": "npc-dunstan-innkeeper",
@@ -86,99 +86,244 @@
       "onScreen": true,
       "drawnBubbles": [
         {
+          "text": "The Mint copper is signed in Oakhaven. Somebody there will answer for it.",
+          "x": 325,
+          "y": 304,
+          "visible": true
+        },
+        {
+          "text": "Then refill it, Dunstan. A mill with one stone grinds slow and gossips faster.",
+          "x": 347,
+          "y": 304,
+          "visible": true
+        },
+        {
           "text": "Sit, Fenwick. The stew is hot and the rumours are free. The ale costs extra.",
           "x": 325,
+          "y": 304,
+          "visible": true
+        },
+        {
+          "text": "Speak plainly, Reeve. The prism listens, and it dislikes flattery.",
+          "x": 347,
           "y": 304,
           "visible": true
         }
       ],
       "shot": "npc-spawn-thornwick-dunstan-innkeeper.png"
     },
-    "blocked": {
-      "npc-marlow-reeve": {
+    "marlowMidday": {
+      "id": "npc-marlow-reeve",
+      "hour": 12,
+      "found": true,
+      "bubbleWindowMet": true,
+      "snapshot": {
         "id": "npc-marlow-reeve",
-        "spawnedById": false,
-        "legacyOccupant": {
-          "id": null,
+        "name": "Reeve Marlow",
+        "x": 12.5,
+        "y": 13.5,
+        "phase": "midday",
+        "activity": "sweep-the-steps",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        322
+      ],
+      "onScreen": true,
+      "zoom": 3,
+      "pxPerTile": 96,
+      "tileAt": [
+        12,
+        13
+      ],
+      "recordsAtTile": [
+        {
+          "id": "npc-marlow-reeve",
           "name": "Reeve Marlow",
           "x": 12,
           "y": 13,
           "text": "npc.reeve"
-        },
-        "legacyLabelVisible": true,
-        "screenCoords": [
-          650,
-          255
-        ],
-        "onScreen": true,
-        "snapshotMatchingName": [
-          {
-            "id": "",
-            "name": "Reeve Marlow",
-            "x": 12.5,
-            "y": 13.5,
-            "routine": false,
-            "phase": "morning"
-          }
-        ],
-        "shot": "npc-spawn-thornwick-blocked-marlow-reeve.png"
-      },
-      "npc-edda-miller": {
+        }
+      ],
+      "hubNear": [
+        {
+          "id": "town-0-guard-gate",
+          "name": "Thornwick Gate Guard",
+          "x": 13,
+          "y": 11
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-thornwick-marlow-reeve.png"
+    },
+    "eddaMorning": {
+      "id": "npc-edda-miller",
+      "hour": 9,
+      "found": true,
+      "snapshot": {
         "id": "npc-edda-miller",
-        "spawnedById": false,
-        "legacyOccupant": {
-          "id": null,
+        "name": "Edda the Miller",
+        "x": 26.5,
+        "y": 13.5,
+        "phase": "morning",
+        "activity": "greet-travellers",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "marlowElsewhere": {
+        "id": "npc-marlow-reeve",
+        "name": "Reeve Marlow",
+        "x": 15.84,
+        "y": 13.5,
+        "phase": "morning",
+        "activity": "greet-travellers",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-garrick-captain",
+        "bubble": "Mind the tithe carts, Garrick. The Border Mint copper turned up in gnoll purses.",
+        "change": null,
+        "routine": true
+      },
+      "screenCoords": [
+        659,
+        322
+      ],
+      "onScreen": true,
+      "zoom": 3,
+      "pxPerTile": 96,
+      "tileAt": [
+        26,
+        13
+      ],
+      "recordsAtTile": [
+        {
+          "id": "npc-edda-miller",
           "name": "Edda the Miller",
           "x": 26,
           "y": 13,
           "text": "npc.miller"
-        },
-        "legacyLabelVisible": true,
-        "screenCoords": [
-          669,
-          255
-        ],
-        "onScreen": true,
-        "snapshotMatchingName": [
-          {
-            "id": "",
-            "name": "Edda the Miller",
-            "x": 26.5,
-            "y": 13.5,
-            "routine": false,
-            "phase": "morning"
-          }
-        ],
-        "shot": "npc-spawn-thornwick-blocked-edda-miller.png"
-      },
-      "npc-vaelen-arcanist": {
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-thornwick-edda-miller.png"
+    },
+    "vaelenAfternoon": {
+      "id": "npc-vaelen-arcanist",
+      "hour": 15,
+      "found": true,
+      "bubbleWindowMet": true,
+      "snapshot": {
         "id": "npc-vaelen-arcanist",
-        "spawnedById": false,
-        "legacyOccupant": {
+        "name": "High Arcanist Vaelen",
+        "x": 22.84,
+        "y": 14.5,
+        "phase": "afternoon",
+        "activity": "take-measurements",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "npc-marta-alchemist",
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "marta": {
+        "id": "npc-marta-alchemist",
+        "name": "Widow Marta",
+        "x": 22.16,
+        "y": 14.5,
+        "phase": "afternoon",
+        "activity": "tend-the-sick",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "npc-vaelen-arcanist",
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "eddaAtMill": {
+        "id": "npc-edda-miller",
+        "name": "Edda the Miller",
+        "x": 26.16,
+        "y": 13.5,
+        "phase": "afternoon",
+        "activity": "open-the-stall",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-marlow-reeve",
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "marlowAtMill": {
+        "id": "npc-marlow-reeve",
+        "name": "Reeve Marlow",
+        "x": 26.84,
+        "y": 13.5,
+        "phase": "afternoon",
+        "activity": "open-the-stall",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-edda-miller",
+        "bubble": null,
+        "change": null,
+        "routine": true
+      },
+      "scribeSnapshot": {
+        "id": "",
+        "name": "Academy Scribe",
+        "x": 22.5,
+        "y": 14.5,
+        "routine": false,
+        "phase": "afternoon"
+      },
+      "screenCoords": [
+        683,
+        418
+      ],
+      "onScreen": true,
+      "zoom": 3,
+      "pxPerTile": 96,
+      "tileAt": [
+        22,
+        14
+      ],
+      "recordsAtAcademyPoi": [
+        {
           "id": null,
           "name": "Academy Scribe",
           "x": 22,
           "y": 14,
           "text": "npc.scribe"
-        },
-        "legacyLabelVisible": true,
-        "screenCoords": [
-          669,
-          255
-        ],
-        "onScreen": true,
-        "snapshotMatchingName": [
-          {
-            "id": "",
-            "name": "Academy Scribe",
-            "x": 22.5,
-            "y": 14.5,
-            "routine": false,
-            "phase": "morning"
-          }
-        ],
-        "shot": "npc-spawn-thornwick-blocked-vaelen-arcanist.png"
-      }
+        }
+      ],
+      "recordsAtVaelenTile": [
+        {
+          "id": "npc-vaelen-arcanist",
+          "name": "High Arcanist Vaelen",
+          "x": 23,
+          "y": 14,
+          "text": "npc.vaelen"
+        }
+      ],
+      "vaelenRecord": {
+        "id": "npc-vaelen-arcanist",
+        "name": "High Arcanist Vaelen",
+        "x": 23,
+        "y": 14,
+        "text": "npc.vaelen"
+      },
+      "drawnBubbles": [],
+      "shot": "npc-spawn-thornwick-vaelen-arcanist.png"
     }
   },
   "errors": {
@@ -188,9 +333,9 @@
   "shots": [
     "npc-spawn-thornwick-dunstan-innkeeper-morning.png",
     "npc-spawn-thornwick-dunstan-innkeeper.png",
-    "npc-spawn-thornwick-blocked-marlow-reeve.png",
-    "npc-spawn-thornwick-blocked-edda-miller.png",
-    "npc-spawn-thornwick-blocked-vaelen-arcanist.png"
+    "npc-spawn-thornwick-marlow-reeve.png",
+    "npc-spawn-thornwick-edda-miller.png",
+    "npc-spawn-thornwick-vaelen-arcanist.png"
   ],
-  "finishedAt": "2026-12-24T14:28:28.075Z"
+  "finishedAt": "2026-12-24T15:27:41.682Z"
 }
