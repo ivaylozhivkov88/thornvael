@@ -1,0 +1,363 @@
+{
+  "base": "http://localhost:5299/thornvael/",
+  "shots": [
+    {
+      "name": "paket18-c2-dawn-0600",
+      "path": "docs/screenshots/paket18-c2-dawn-0600.png",
+      "hour": "6",
+      "bridge": {
+        "clock": "06:00",
+        "phase": "dawn",
+        "daylight": 141
+      },
+      "lighting": {
+        "daylight": 141,
+        "heroRadius": 185,
+        "heroIntensity": 0.85,
+        "ambient": [
+          125,
+          129,
+          146
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "06:00",
+      "dayOffset": 0,
+      "tick": 17,
+      "simDaylight": 141,
+      "errors": []
+    },
+    {
+      "name": "paket18-c2-day-1200",
+      "path": "docs/screenshots/paket18-c2-day-1200.png",
+      "hour": "12",
+      "bridge": {
+        "clock": "12:00",
+        "phase": "day",
+        "daylight": 255
+      },
+      "lighting": {
+        "daylight": 255,
+        "heroRadius": 120,
+        "heroIntensity": 0.4,
+        "ambient": [
+          232,
+          236,
+          228
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "12:00",
+      "dayOffset": 7500,
+      "tick": 17,
+      "simDaylight": 255,
+      "errors": []
+    },
+    {
+      "name": "paket18-c2-dusk-1900",
+      "path": "docs/screenshots/paket18-c2-dusk-1900.png",
+      "hour": "19",
+      "bridge": {
+        "clock": "19:00",
+        "phase": "dusk",
+        "daylight": 175
+      },
+      "lighting": {
+        "daylight": 175,
+        "heroRadius": 175,
+        "heroIntensity": 0.8,
+        "ambient": [
+          172,
+          164,
+          152
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "19:00",
+      "dayOffset": 16250,
+      "tick": 17,
+      "simDaylight": 175,
+      "errors": []
+    },
+    {
+      "name": "paket18-c2-night-2100",
+      "path": "docs/screenshots/paket18-c2-night-2100.png",
+      "hour": "21",
+      "bridge": {
+        "clock": "21:00",
+        "phase": "night",
+        "daylight": 75
+      },
+      "lighting": {
+        "daylight": 75,
+        "heroRadius": 195,
+        "heroIntensity": 1,
+        "ambient": [
+          56,
+          66,
+          106
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "21:00",
+      "dayOffset": 18750,
+      "tick": 17,
+      "simDaylight": 75,
+      "errors": []
+    }
+  ],
+  "probes": [
+    {
+      "hour": "6",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=6",
+      "bridge": {
+        "clock": "06:00",
+        "phase": "dawn",
+        "daylight": 141
+      },
+      "lighting": {
+        "daylight": 141,
+        "heroRadius": 185,
+        "heroIntensity": 0.85,
+        "ambient": [
+          125,
+          129,
+          146
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "06:00",
+      "dayOffset": 0,
+      "tick": 17,
+      "simDaylight": 141,
+      "errors": []
+    },
+    {
+      "hour": "7",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=7",
+      "bridge": {
+        "clock": "07:00",
+        "phase": "day",
+        "daylight": 240
+      },
+      "lighting": {
+        "daylight": 240,
+        "heroRadius": 140,
+        "heroIntensity": 0.55,
+        "ambient": [
+          217,
+          222,
+          218
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "07:00",
+      "dayOffset": 1250,
+      "tick": 17,
+      "simDaylight": 240,
+      "errors": []
+    },
+    {
+      "hour": "12",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=12",
+      "bridge": {
+        "clock": "12:00",
+        "phase": "day",
+        "daylight": 255
+      },
+      "lighting": {
+        "daylight": 255,
+        "heroRadius": 120,
+        "heroIntensity": 0.4,
+        "ambient": [
+          232,
+          236,
+          228
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "12:00",
+      "dayOffset": 7500,
+      "tick": 17,
+      "simDaylight": 255,
+      "errors": []
+    },
+    {
+      "hour": "17.5",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=17.5",
+      "bridge": {
+        "clock": "17:30",
+        "phase": "day",
+        "daylight": 245
+      },
+      "lighting": {
+        "daylight": 245,
+        "heroRadius": 130,
+        "heroIntensity": 0.5,
+        "ambient": [
+          222,
+          227,
+          221
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "17:30",
+      "dayOffset": 14375,
+      "tick": 17,
+      "simDaylight": 245,
+      "errors": []
+    },
+    {
+      "hour": "18.5",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=18.5",
+      "bridge": {
+        "clock": "18:30",
+        "phase": "dusk",
+        "daylight": 215
+      },
+      "lighting": {
+        "daylight": 215,
+        "heroRadius": 155,
+        "heroIntensity": 0.65,
+        "ambient": [
+          193,
+          198,
+          201
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "18:30",
+      "dayOffset": 15625,
+      "tick": 17,
+      "simDaylight": 215,
+      "errors": []
+    },
+    {
+      "hour": "19",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=19",
+      "bridge": {
+        "clock": "19:00",
+        "phase": "dusk",
+        "daylight": 175
+      },
+      "lighting": {
+        "daylight": 175,
+        "heroRadius": 175,
+        "heroIntensity": 0.8,
+        "ambient": [
+          172,
+          164,
+          152
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "19:00",
+      "dayOffset": 16250,
+      "tick": 17,
+      "simDaylight": 175,
+      "errors": []
+    },
+    {
+      "hour": "19.5",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=19.5",
+      "bridge": {
+        "clock": "19:30",
+        "phase": "dusk",
+        "daylight": 130
+      },
+      "lighting": {
+        "daylight": 130,
+        "heroRadius": 190,
+        "heroIntensity": 0.9,
+        "ambient": [
+          110,
+          118,
+          143
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "19:30",
+      "dayOffset": 16875,
+      "tick": 17,
+      "simDaylight": 130,
+      "errors": []
+    },
+    {
+      "hour": "20",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=20",
+      "bridge": {
+        "clock": "20:00",
+        "phase": "night",
+        "daylight": 100
+      },
+      "lighting": {
+        "daylight": 100,
+        "heroRadius": 195,
+        "heroIntensity": 1,
+        "ambient": [
+          80,
+          90,
+          123
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "20:00",
+      "dayOffset": 17500,
+      "tick": 17,
+      "simDaylight": 100,
+      "errors": []
+    },
+    {
+      "hour": "21",
+      "url": "http://localhost:5299/thornvael/?mission=act1-world&campaign=town-thornwick&spawnX=14&spawnY=14&hero=warrior,m,medium&playtest=1&time=21",
+      "bridge": {
+        "clock": "21:00",
+        "phase": "night",
+        "daylight": 75
+      },
+      "lighting": {
+        "daylight": 75,
+        "heroRadius": 195,
+        "heroIntensity": 1,
+        "ambient": [
+          56,
+          66,
+          106
+        ],
+        "biome": "forest",
+        "maxLights": 18,
+        "lightingEnabled": true
+      },
+      "clockDom": "21:00",
+      "dayOffset": 18750,
+      "tick": 17,
+      "simDaylight": 75,
+      "errors": []
+    }
+  ],
+  "errors": []
+}
