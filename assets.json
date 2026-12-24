@@ -71915,6 +71915,90 @@
       "license": "own",
       "source": "Playwright live capture (tools/npc-spawn-highcrest-live.mjs)",
       "note": "NPC spawn Highcrest (Act 4) live evidence, production build Chrome 1280x720: npc-spawn-highcrest-vok-forgemaster"
+    },
+    {
+      "path": "public/art/paket19/voss-walk.webp",
+      "license": "own",
+      "source": "Ivan paket19 originals (D:\\downloads\\_paket19-orig, SHA 219/219) via tools/paket19-keying.mjs + tools/paket19-voss-normalize.mjs",
+      "note": "Matriarch Voss 16-direction sheet (renormalized baseline 397, alpha WebP, Claim 1): voss-walk.webp"
+    },
+    {
+      "path": "public/art/paket19/voss-attack.webp",
+      "license": "own",
+      "source": "Ivan paket19 originals (D:\\downloads\\_paket19-orig, SHA 219/219) via tools/paket19-keying.mjs + tools/paket19-voss-normalize.mjs",
+      "note": "Matriarch Voss 16-direction sheet (renormalized baseline 397, alpha WebP, Claim 1): voss-attack.webp"
+    },
+    {
+      "path": "public/art/paket19/voss-death.webp",
+      "license": "own",
+      "source": "Ivan paket19 originals (D:\\downloads\\_paket19-orig, SHA 219/219) via tools/paket19-keying.mjs + tools/paket19-voss-normalize.mjs",
+      "note": "Matriarch Voss 16-direction sheet (renormalized baseline 397, alpha WebP, Claim 1): voss-death.webp"
+    },
+    {
+      "path": "public/art/paket19/voss-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket19 originals (D:\\downloads\\_paket19-orig, SHA 219/219) via tools/paket19-keying.mjs + tools/paket19-voss-normalize.mjs",
+      "note": "Matriarch Voss 16-direction sheet (renormalized baseline 397, alpha WebP, Claim 1): voss-hurt.webp"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-baseline-before-after-walk.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "QA contact sheet before/after baseline (walk 8 frames x 16 dirs, red line y=397)"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-baseline-before-after-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "QA contact sheet before/after baseline (attack 4 frames x 16 dirs, red line y=397)"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-baseline-before-after-death.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "QA contact sheet before/after baseline (death 4 frames x 16 dirs, red line y=397)"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-baseline-before-after-hurt.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "QA contact sheet before/after baseline (hurt 2 frames x 16 dirs, red line y=397)"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-voss-ingame-s.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "In-game evidence: Matriarch Voss in act2-world, new 16-dir sheet, sector S walk"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-voss-ingame-e.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "In-game evidence: Matriarch Voss, sector E walk"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-voss-ingame-n.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "In-game evidence: Matriarch Voss, sector N walk"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-voss-ingame-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "In-game evidence: Matriarch Voss, sector W walk"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-voss-ingame-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "In-game evidence: Matriarch Voss, attack frame"
+    },
+    {
+      "path": "docs/screenshots/paket19-c1-voss-ingame-death.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
+      "note": "In-game evidence: Matriarch Voss, death frame"
     }
   ],
   "townart/portrait-necromancer.png": {
