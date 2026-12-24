@@ -71525,6 +71525,132 @@
       "license": "own",
       "source": "Playwright live capture (tools/paperdoll-a-live.mjs)",
       "note": "Paperdoll fix A (starter Padded Jerkin + Sandals equipped in startState) live evidence, production build Chrome 1280x720: paperdoll-a-shop-warrior"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-corpse-after-corp-expiry.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-corpse-after-corp-expiry"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-corpse.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-corpse"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-death-mid.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-death-mid"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-death.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-death"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-hit-reaction.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-hit-reaction"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-impact.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-impact"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-move-after-6-ticks.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-move-after-6-ticks"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-move-during-recovery.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-move-during-recovery"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-recovery.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-recovery"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-reduced-motion.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-reduced-motion"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after-windup.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after (fix) live evidence, Chrome 1280x720: combat-smooth-after-windup"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-corpse-after-corp-expiry.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-corpse-after-corp-expiry"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-corpse.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-corpse"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-death-mid.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-death-mid"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-death.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-death"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-hit-reaction.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-hit-reaction"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-impact.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-impact"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-move-after-6-ticks.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-move-after-6-ticks"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-move-during-recovery.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-move-during-recovery"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-before-recovery.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 before (base 82cedf5c) live evidence, Chrome 1280x720: combat-smooth-before-recovery"
+    },
+    {
+      "path": "docs/screenshots/combat-smooth-after.webm",
+      "license": "own",
+      "source": "Playwright live video capture (tools/combat-smoothness-live.mjs)",
+      "note": "Combat smoothness D2 after: 4.0s 960x540 VP9 combat clip (windup -> impact -> recovery -> kill/death -> remaining corpse)"
     }
   ],
   "townart/portrait-necromancer.png": {
