@@ -2,6 +2,20 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-24 13:20 Sofia — Пакет 18, Claim 2: нощна тъмнина + светлини (първа механика, част 2/3); Claim 1 зелен
+
+- **Час:** 13:20 Sofia, 24.12.2026. Pill (13:17 Sofia, `127.0.0.1:45871/usage`): ден **36.1M** = **0.41%** от периода; седмица **60.51%**; period pill **67.14%** + ~16.4% корекция ≈ реално **~83.5%**, остатък **~16.5%** до reset 04.01.2027.
+- **Claim 1 (20-минутен ден + крива на дневната светлина) — потвърден зелен CI+Deploy чифт:** **`46f0b9e4`** — **CI `51568791373` success + Deploy `51568791324` success** (~13:15 Sofia 24.12). 4 комита: `50d928f9` код+тестове (DAY_TICKS 30 000, smoothstep dayLight по 020 §3.1, dayPhase/dayHour/visionRadiusAt 8/7/6, ?time= hook), `b22e2e01` док+probe+3 скрийншота, `d477ef99` provenance, `46f0b9e4` статус/STATE/TASKS.
+- **Claim 2 (нощна тъмнина + светлини) — качен с batched push, чака зелен чифт:**
+  - `src/sim/daynight.ts`: `heroLightRadius(daylight)` (120 ден → 195 нощ, smoothstep по daylight, никога <96), `heroLightIntensity(daylight)` (0.40 → 1.00), `HERO_LIGHT_MIN_RADIUS = 96`.
+  - `src/fx/dynamic-lighting.ts`: `MAX_LIGHTS_TOTAL = 18` (общ таван 18 **вкл. transient spell светлините и hero**; hero винаги в тавана, spell ≤12 от общите 18; constructor clamp ≤18); `artificialLightIntensity(kind, daylight)` — torch 0.25/0.75/1.00, shrine 0.60/0.85/1.00, lava 0.80/0.95/1.10, campfire 0.30/0.85/1.00, spell 0.95; топъл tint в `computeAmbientColor` при daylight 130–215 (триъгълник с пик 175; R+18/G+4/B−22; crypt/caldera наполовина).
+  - `src/render/lighting-pass.ts`: hero радиус/интензитет от `sim.daylight`; `CAMPFIRE_LIGHT_RADIUS = 256`, цвят `0xff7018`, `collectCampfireMarkers(map)` чете `map.campfires` / `map.objects` с `campfire: true` (**dormant** — няма map данни, карт данните не са пипани); `renderAmbientFallback` clamp 75..255. `src/main.ts`: само `nightLighting()` в debug bridge за probe.
+  - Тестове: нов `tests/paket18-night-lighting.test.ts` **19 теста**; targeted `paket18-night-lighting` + `paket18-day-clock` + `arch-decomposition` + `fx-wave2` + `paket17-polish-gates` → **53/53 passed** (интеграция: 5 файла/53; агентът: 8 файла/74); старите тестове не са пипани/отслабвани. `tsc --noEmit` 0, `-p tsconfig.sw.json` 0; biome error-level 0; `vite build` OK; `check:repo` **pass (16879 files)** след provenance.
+  - Живи скрийншоти (Chrome headless 1280×720, preview :5299, 0 console/page errors; прегледани): `docs/screenshots/paket18-c2-day-1200.png` (12:00, daylight 255, hero 120 px/0.40, факли едва светят), `paket18-c2-dusk-1900.png` (19:00, 175, hero 175 px/0.80, топъл кафеникав tint), `paket18-c2-night-2100.png` (21:00, 75, hero 195 px/1.00, тъмносиня нощ, ярки градски факли), `paket18-c2-dawn-0600.png` (06:00, 141, hero 185 px/0.85, хладна зора); probe `docs/screenshots/paket18-c2-probe.json` (6, 7, 12, 17.5, 18.5, 19, 19.5, 20, 21 ч.).
+  - Интеграция: `3c0d92ec` (код+тестове), `3e8ea090` (док `docs/PAKET18-CLAIM2-NIGHT-LIGHT.md`, probe, 4 PNG), + `assets.json` provenance за 4-те PNG.
+  - BLOCKED/остава: campfire dormant до `campfire: true` маркер в map данни (без промяна на карт данни); `quality === 0` в `LightingPass.render` още крие динамичните слоеве (няма отделен multiply overlay в low — извън обхвата, записано); `#clock` в HUD остава `display:none` (UI стиловете не се пипат).
+- **Точна точка за продължаване:** изчакване на зеления CI+Deploy чифт на claim 2 HEAD (`feat/paket18-c2-int` → `origin/main`); предишен зелен чифт `46f0b9e4` (CI `51568791373` + Deploy `51568791324`). След зелен чифт: **Claim 3 — магазин затворен нощем (19:00–07:00, реплика „closed — opens at dawn“, без shop UI) + хан отворен нощем за сън (събуждане 06:00)**. Нищо друго от пакет 18 без ново „да“; играта НЕ е player-ready.
+
 ## 2026-12-24 12:50 Sofia — Пакет 18, Claim 1: 20-минутен ден + крива на дневната светлина (първа механика, част 1/3)
 
 - **Час:** 12:50 Sofia, 24.12.2026 (извън пик). Решения на Ивайло за пакет 18 (24.12) записани; първа механика „ден/нощ + светлина“ = 3 отделни claim задачи (всяка: код → тест → скрийншот → зелен CI+Deploy).

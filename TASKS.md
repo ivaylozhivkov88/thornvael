@@ -4,14 +4,14 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-24 12:50 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-24 13:20 Sofia (DeepSeek)
 
 За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. Реален HEAD преди този push: `f600b05d` (staging на пакет 18); **последен потвърден зелен CI+Deploy чифт на един HEAD: `f75f7a3f`** (CI `51456300624` + Deploy `51456300833`, success, 00:44 Sofia 24.12). Фаза 4 (`a83a6f20`), Фаза 5 (`c30c77d4`; CI `51451859634` + Deploy `51451859757`) — зелени; **Paket 18 декодиране** (`ff72a9ad`: `8aede28a` + docs) — **ЗЕЛЕНО**: CI `51546911079` + Deploy `51546910907` success (~11:20 Sofia 24.12).
 
 | Задача | Собственик | Текущ статус |
 |---|---|---|
-| Paket 18 Claim 1 — 20-минутен ден + daylight крива | DeepSeek | **DONE локално → качено** (`50d928f9`, `b22e2e01` + provenance): `DAY_TICKS=30 000`, smoothstep крива по 020 §3.1, `dayPhase`/`dayHour`/`visionRadiusAt` 8/7/6, `?time=` hook; `tests/paket18-day-clock.test.ts` 11 + 38/38 targeted; 3 скрийншота `paket18-c1-*.png`; чака зелен чифт |
-| Paket 18 Claim 2 — нощна тъмнина + светлина | DeepSeek | TODO — hero 120→195, интензитет 0.40→1.00, campfire 256 px, таван 18 светлини; след зелен чифт на Claim 1 |
+| Paket 18 Claim 1 — 20-минутен ден + daylight крива | DeepSeek | **DONE — ЗЕЛЕНО** `46f0b9e4` (CI `51568791373` + Deploy `51568791324`, ~13:15 Sofia): `DAY_TICKS=30 000`, smoothstep крива по 020 §3.1, `dayPhase`/`dayHour`/`visionRadiusAt` 8/7/6, `?time=` hook; тест 11 + targeted 38/38; 3 скрийншота `paket18-c1-*.png` |
+| Paket 18 Claim 2 — нощна тъмнина + светлина | DeepSeek | **DONE локално → качено** (`3c0d92ec`, `3e8ea090` + provenance): hero 120→195 + интензитет 0.40→1.00, интензитети по тъмнина (torch/shrine/lava/campfire), топъл tint при зора/залез, campfire 256 px (dormant до map маркер), общ таван 18 светлини вкл. transient spell; `tests/paket18-night-lighting.test.ts` 19 + targeted 53/53; 4 скрийншота `paket18-c2-*.png`; чака зелен чифт |
 | Paket 18 Claim 3 — магазин затворен нощем + хан за сън | DeepSeek | TODO — 19:00–07:00 затворен, сън до 06:00; след Claim 2 |
 | Paket 18 (жив свят) — декодиране | DeepSeek | **DONE локално → качено** `8aede28a`: 82/82 webp (SHA 82/82 вярни), 3 прекомпресирани под 3 MiB, 82 provenance реда, `docs/PAKET18-DECODE.md`; **СТОП — без връзване в двигателя**; **ЗЕЛЕНО** `ff72a9ad` (CI `51546911079` + Deploy `51546910907`); чака решение на Ивайло по §3/§5 |
 | Balance Package B + P1 guards | DeepSeek | **DONE** `b29c2aab`→`84b4e8d8` (CI `51320981202` + Deploy `51320981317`); `docs/BALANCE-B.md`, `tests/balance-b.test.ts` 15/15 |
@@ -25,7 +25,7 @@
 | Пакет 12–16 остатък (paket15 икони/портрети/loading; paket16 VFX/време; 141–144 items; 151–160 ботуши/ръкавици/колан) | — | частично свързано/извън обхват на фази 3–5 |
 | BLOCKED чистене/ретест, Q10, VEL2–VEL5 | DeepSeek/Antigravity | както по-долу; VEL3 частично, VEL4/VEL5 DRAFT READY |
 
-Pill 12:45 Sofia 24.12: ден 27.3M = 0.31% от периода; седмица 60.08%; период pill 67.04% + ~16.4% корекция ≈ реално ~83.4% (остатък ~16.6% до 04.01.2027). Дневният лимит от 23.12 беше само за 23.12 — от 24.12 отново важи дневен таван (мек 2.95%, твърд 4.4%); пикове 03:00–06:00 и 08:00–12:00 Sofia — само лека работа. Една задача в ход; без междинни push-ове; Antigravity на пауза, Codex OUT, Muse owns visuals.
+Pill 13:17 Sofia 24.12: ден 36.1M = 0.41% от периода; седмица 60.51%; период pill 67.14% + ~16.4% корекция ≈ реално ~83.5% (остатък ~16.5% до 04.01.2027). Дневният лимит от 23.12 беше само за 23.12 — от 24.12 отново важи дневен таван (мек 2.95%, твърд 4.4%); пикове 03:00–06:00 и 08:00–12:00 Sofia — само лека работа. Една задача в ход; без междинни push-ове; Antigravity на пауза, Codex OUT, Muse owns visuals.
 
 ## Синхронизация с общата опашка — 2026-12-23 12:40 Sofia (DeepSeek)
 
