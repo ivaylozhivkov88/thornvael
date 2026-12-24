@@ -2,9 +2,10 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
-## 2026-12-24 14:35 Sofia — Paperdoll фикс вариант A (стартова туника + ботуши) — качен; Claim 3 + сборен доклад в main
+## 2026-12-24 14:55 Sofia — Paperdoll фикс вариант A (стартова туника + ботуши) — ЗЕЛЕН; Claim 3 + сборен доклад в main
 
-- **Час:** 14:35 Sofia, 24.12.2026. Pill (14:31 Sofia, `127.0.0.1:45871/usage`): ден **68.0M** = **0.76%** от периода; седмица **62.07%**; period pill **67.50%** + ~16.4% корекция ≈ реално **~83.9%**, остатък **~16.1%** до reset 04.01.2027.
+- **Paperdoll фикс A — потвърден зелен CI+Deploy чифт:** **`82cedf5c`** — **CI `51588081143` success + Deploy `51588081181` success** (~14:52 Sofia 24.12; 4 комита: `1e695d01`, `58fc7ae8`, `82cedf5c` + docs). Claim 3: `15fa6f6c` — CI `51582741993` + Deploy `51582742014` success.
+- **Час:** 14:55 Sofia, 24.12.2026. Pill (14:52 Sofia, `127.0.0.1:45871/usage`): ден **~72M** = **~0.81%** от периода; седмица **~62.2%**; period pill **~67.6%** + ~16.4% корекция ≈ реално **~84.0%**, остатък **~16.0%** до reset 04.01.2027.
 - **Claim 3 (магазин затворен нощем + хан „Rest until dawn“ до 06:00) + сборният доклад — в `origin/main` @ `15fa6f6c`** (batched push `91fc6596..15fa6f6c`: `119583ef` код/тестове, `a68d32e6` док/probe/5 скрийншота, `d3885f2d` provenance, `1ce5f336` статус, `348288a3` paperdoll диагноза/притеснения, `15fa6f6c` `docs/PAKET18-FULL-REPORT-2026-12-24.md`): CI `51582741993` **success**; Deploy `51582742014` (върви/зелен — виж следващия запис). Предишен зелен чифт `91fc6596`: CI `51578225500` + Deploy `51578225665` success. Сборният md: `docs/PAKET18-FULL-REPORT-2026-12-24.md` (в GitHub main).
 - **Paperdoll фикс вариант A (решение на Ивайло 24.12) — качен с batched push, чака зелен чифт:**
   - Избрани предмети (еднакви за всички класове, tier 1, `cls: both`, реални paperdoll слоеве във всичките 8 тела): **armor = Padded Jerkin** (`armor:Padded Jerkin`, `doll-anchored/{m,f}/armor--leather-heavy.png` + `--leg-shoes-peasant.png`/`--cutout.png`), **boots = Sandals** (`boots:Sandals`, `doll-anchored/{m,f}/shoes-peasant--fit.png`); всички файлове съществуват, `lookFor` ги резолвва без промяна в `src/doll.ts`.
@@ -13,7 +14,7 @@
   - Живи скрийншоти (Chrome headless 1280×720, preview :5303, 0 console/page errors; прегледани с read): `docs/screenshots/paperdoll-a-shop-warrior.png` (магазин: героят е с кожена туника/ризница и ботуши, не гол), `paperdoll-a-inventory-warrior.png`, `paperdoll-a-shop-mage.png`, `paperdoll-a-inventory-mage.png` (магьосница с броня + ботуши + тояга в инвентара); probe `docs/paperdoll-a-live-report.json` (eq `[оръжие, null, null, Padded Jerkin, Sandals, null, null]`, DOM слоеве `data-layer="3"`/`"4"`); `docs/PAPERDOLL-FIX-A.md`.
   - Интеграция: `1e695d01` (код+тестове+док+probe+4 PNG), `58fc7ae8` (+4 provenance записа в `assets.json`).
   - BLOCKED/остава: RB-09 остарели armor пътища и вариант B (нов облечен базов арт) — извън обхвата; `assets.json`/manifest — основната сесия.
-- **Следваща задача (одобрена от Ивайло, след зелен чифт на paperdoll A):** **бойна плавност по еталон D2** — easing старт/стоп + интерполация между тикове; walk анимация по изминато разстояние; атака къс windup → impact → бърз recovery (героят не чака анимацията, за да се движи); врагове — видима hit реакция, пълна death анимация, трупове остават; hit-stop + леко отхвърляне; тестове + СКРИЙНШОТИ/ЗАПИС бой преди/след; зелен чифт.
+- **В ход (одобрена от Ивайло):** **бойна плавност по еталон D2** (агент в `_wt-combat`) — easing старт/стоп + интерполация между тикове; walk анимация по изминато разстояние; атака къс windup → impact → бърз recovery (героят не чака анимацията, за да се движи); врагове — видима hit реакция, пълна death анимация, трупове остават; hit-stop + леко отхвърляне; тестове + СКРИЙНШОТИ/ЗАПИС бой преди/след; зелен чифт. **След нея (по пакета `D:\downloads\thornvael-npc-spawn-paket-deepseek.md`): spawn на 37 блокирани NPC — 3 задачи по хъб: Thornwick (Act 1, 4 NPC) → Oakhaven (Act 3, 20 NPC) → Highcrest (Act 4, 13 NPC), всяка с batched push, зелен чифт и скрийншот за всеки NPC; полевите Act 3/4 в хъба по home POI (чака решение на Ивайло дали само в мисии).**
 
 ## 2026-12-24 13:50 Sofia — Пакет 18, Claim 3: магазин затворен нощем + хан „Rest until dawn“ до 06:00 (първа механика, част 3/3); Claim 2 зелен
 

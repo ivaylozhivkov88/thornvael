@@ -4,7 +4,7 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-24 14:35 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-24 14:55 Sofia (DeepSeek)
 
 За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `15fa6f6c`** (Claim 3 + сборен доклад). Зелени чифтове днес: `91fc6596` (CI `51578225500` + Deploy `51578225665`), `21b45758` (CI `51573862305` + Deploy `51573862291`), `46f0b9e4` (CI `51568791373` + Deploy `51568791324`), `c556c652` (CI `51555522152` + Deploy `51555522398`), `ff72a9ad` (CI `51546911079` + Deploy `51546910907`), `f75f7a3f` (CI `51456300624` + Deploy `51456300833`); `15fa6f6c` — CI `51582741993` success, Deploy `51582742014` (виж статуса).
 
@@ -13,8 +13,9 @@
 | Paket 18 Claim 1 — 20-минутен ден + daylight крива | DeepSeek | **DONE — ЗЕЛЕНО** `46f0b9e4` (CI `51568791373` + Deploy `51568791324`) |
 | Paket 18 Claim 2 — нощна тъмнина + светлина | DeepSeek | **DONE — ЗЕЛЕНО** `21b45758` (CI `51573862305` + Deploy `51573862291`) |
 | Paket 18 Claim 3 — магазин затворен нощем + хан за сън | DeepSeek | **DONE — качено** `15fa6f6c` (CI `51582741993` success; Deploy `51582742014`) |
-| Paperdoll фикс вариант A — стартова туника+ботуши | DeepSeek | **DONE локално → качено**: `1e695d01` (`START_ARMOR=Padded Jerkin`, `START_BOOTS=Sandals` в `startState()`), `58fc7ae8` provenance; тест `paperdoll-starter-gear` + hero 41/41; 4 скрийншота `paperdoll-a-*.png`; `docs/PAPERDOLL-FIX-A.md`; чака зелен чифт |
-| Бойна плавност по еталон D2 | DeepSeek | **СЛЕДВАНА** — easing/интерполация, walk по дистанция, атака windup→impact→recovery, врагове hit/death/трупове, hit-stop + отхвърляне; тестове + скрийншоти/запис преди/след; след зелен чифт на paperdoll A |
+| Paperdoll фикс вариант A — стартова туника+ботуши | DeepSeek | **DONE — ЗЕЛЕНО** `82cedf5c` (CI `51588081143` + Deploy `51588081181` success): `START_ARMOR=Padded Jerkin`, `START_BOOTS=Sandals` в `startState()`; тест `paperdoll-starter-gear`; 4 скрийншота `paperdoll-a-*.png`; `docs/PAPERDOLL-FIX-A.md` |
+| Бойна плавност по еталон D2 | DeepSeek | **IN PROGRESS** — агент в `_wt-combat`: easing/интерполация, walk по дистанция, атака windup→impact→recovery, врагове hit/death/трупове, hit-stop + отхвърляне; тестове + скрийншоти/запис преди/след; без push |
+| Spawn на 37 блокирани NPC по хъбове | DeepSeek | **СЛЕДВАНА** (пакет `D:\downloads\thornvael-npc-spawn-paket-deepseek.md`): Thornwick Act 1 (4 NPC) → Oakhaven Act 3 (20 NPC) → Highcrest Act 4 (13 NPC); всяка = batched push + зелен чифт + скрийншот за всеки NPC; guard тест; полеви Act 3/4 в хъба по home POI (чака решение на Ивайло) |
 | Paket 18 остатък (сезони, нощни врагове, бос фази, слухове, скрити места, срещи, цени за сън, save схема) | — | **чака „да“ от Ивайло** механика по механика |
 | Пакет 18 декодиране | DeepSeek | **DONE — ЗЕЛЕНО** `ff72a9ad` (CI `51546911079` + Deploy `51546910907`) |
 | USER-FB #1/#3, paket13 50–52/57–60, paket15/16 остатък, Q10/VEL, P0 блокери | — | чакат ред/решение; играта НЕ е player-ready |
