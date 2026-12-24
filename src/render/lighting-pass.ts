@@ -1,9 +1,41 @@
 import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { type DynamicLightingSystem } from '../fx/dynamic-lighting';
-import { Terrain, TILE, type GameMap } from '../map';
+import { Terrain, TILE, type GameMap, type MapObject } from '../map';
+import { heroLightIntensity, heroLightRadius } from '../sim/daynight';
 import { FP, type Sim } from '../sim/sim';
 
 export const NIGHT_RGB: readonly [number, number, number] = [0x5a, 0x6a, 0xa6];
+/** Campfire radius from Ivan's 24.12 decision (paket18-020 §3.3 / 024 §2 = 8 tiles). */
+export const CAMPFIRE_LIGHT_RADIUS = 256;
+export const CAMPFIRE_LIGHT_COLOR = 0xff7018;
+
+export interface CampfireMarker {
+  x: number;
+  y: number;
+}
+
+/**
+ * Campfire markers are data-driven map entries, but no map in the repo has any yet.
+ * Supported shapes (read defensively without widening GameMap/MapObject):
+ *  - `(map as { campfires?: {x,y}[] }).campfires` in tile coordinates
+ *  - `map.objects` entries tagged `campfire: true` (not destroyed) in tile coordinates
+ * Dormant until map data adds campfire markers.
+ */
+export function collectCampfireMarkers(map: GameMap): CampfireMarker[] {
+  const out: CampfireMarker[] = [];
+  const extra = (map as GameMap & { campfires?: readonly CampfireMarker[] }).campfires;
+  if (Array.isArray(extra)) {
+    for (const c of extra) {
+      if (c && Number.isFinite(c.x) && Number.isFinite(c.y)) out.push({ x: c.x, y: c.y });
+    }
+  }
+  for (const o of map.objects as (MapObject & { campfire?: boolean })[]) {
+    if (o.campfire === true && !o.destroyed && Number.isFinite(o.x) && Number.isFinite(o.y)) {
+      out.push({ x: o.x, y: o.y });
+    }
+  }
+  return out;
+}
 
 export const SHRINE_COLORS: Readonly<Record<string, number>> = {
   healing: 0xe84a5f,
@@ -114,9 +146,25 @@ export class LightingPass {
     dl.beginFrame();
     const heroIdx = sim.hero ? sim.hero.id : 0;
     if (sim.count > heroIdx && sim.cb.hp[heroIdx] > 0) {
-      dl.setHeroLight(sim.x[heroIdx] * k, sim.y[heroIdx] * k, 195);
+      dl.setHeroLight(
+        sim.x[heroIdx] * k,
+        sim.y[heroIdx] * k,
+        heroLightRadius(sim.daylight),
+        undefined,
+        heroLightIntensity(sim.daylight),
+      );
     } else {
       dl.clearHeroLight();
+    }
+
+    for (const c of collectCampfireMarkers(map)) {
+      dl.addLight({
+        kind: 'campfire',
+        x: (c.x + 0.5) * TILE,
+        y: (c.y + 0.5) * TILE,
+        radius: CAMPFIRE_LIGHT_RADIUS,
+        color: CAMPFIRE_LIGHT_COLOR,
+      });
     }
 
     for (let n = 0; n < sim.shrines.length; n++) {
@@ -168,7 +216,9 @@ export class LightingPass {
 
   /** Full-screen multiply ambient layer fallback when offscreen 2D canvases are absent. */
   renderAmbientFallback(daylight: number, viewW: number, viewH: number): void {
-    const t = Math.max(0, Math.min(1, (255 - daylight) / 180));
+    // Daylight range from paket18-020 §3.1: 75 (deep night) .. 255 (noon).
+    const d = Math.max(75, Math.min(255, daylight));
+    const t = Math.max(0, Math.min(1, (255 - d) / 180));
     const key = `${t.toFixed(3)}:${viewW}x${viewH}`;
     if (key === this.lightKey) return;
     this.lightKey = key;

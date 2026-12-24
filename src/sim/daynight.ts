@@ -122,6 +122,77 @@ export function visionRadiusAt(daylight: number): 6 | 7 | 8 {
   return 6;
 }
 
+/** Absolute floor for the hero's own light (paket18-024 §2: never below 3 tiles = 96 px). */
+export const HERO_LIGHT_MIN_RADIUS = 96;
+
+/**
+ * Hero light radius keyframes in daylight units (paket18-020 §3.1/§3.3):
+ * 120 px at full day (255), 195 px at night (75), smooth between. Keyed on daylight so
+ * it works for both dawn and dusk; the two periods share the same 130..255 daylight band,
+ * so dawn 06:00 (daylight 140) reads 185 px against the 180 px table row.
+ */
+export const HERO_LIGHT_RADIUS_KEYS: readonly (readonly [number, number])[] = [
+  [75, 195],
+  [100, 195],
+  [130, 190],
+  [140, 185],
+  [175, 175],
+  [200, 160],
+  [215, 155],
+  [240, 140],
+  [245, 130],
+  [255, 120],
+];
+
+/**
+ * Hero light intensity keyframes in daylight units (paket18-020 §3.3/§3.1):
+ * 0.40 at full day (255), 1.00 at night (75), 0.80 at dusk peak (daylight 175).
+ * Dawn 05:30 (daylight 95) reads 1.00 against the 0.95 table row because the
+ * single daylight axis cannot separate the dawn and dusk tails (dusk 20:00 at
+ * daylight 100 is 1.00).
+ */
+export const HERO_LIGHT_INTENSITY_KEYS: readonly (readonly [number, number])[] = [
+  [75, 1],
+  [100, 1],
+  [130, 0.9],
+  [140, 0.85],
+  [175, 0.8],
+  [200, 0.7],
+  [215, 0.65],
+  [240, 0.55],
+  [245, 0.5],
+  [255, 0.4],
+];
+
+function sampleKeys(keys: readonly (readonly [number, number])[], daylight: number): number {
+  const d = Math.max(keys[0]![0], Math.min(255, daylight));
+  if (d <= keys[0]![0]) return keys[0]![1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [d0, v0] = keys[i]!;
+    const [d1, v1] = keys[i + 1]!;
+    if (d <= d1) {
+      if (v0 === v1) return v0;
+      const t = (d - d0) / (d1 - d0);
+      return v0 + (v1 - v0) * smoothstep(t);
+    }
+  }
+  return keys[keys.length - 1]![1];
+}
+
+/**
+ * Hero torch/lantern light radius in world pixels for a daylight value (75..255).
+ * 120 px in daytime, 195 px at night; smooth, monotonic non-increasing in daylight,
+ * and never below HERO_LIGHT_MIN_RADIUS.
+ */
+export function heroLightRadius(daylight: number): number {
+  return Math.max(HERO_LIGHT_MIN_RADIUS, Math.round(sampleKeys(HERO_LIGHT_RADIUS_KEYS, daylight)));
+}
+
+/** Hero light intensity (multiplier) for a daylight value: 0.40 day → 1.00 night. */
+export function heroLightIntensity(daylight: number): number {
+  return Math.round(sampleKeys(HERO_LIGHT_INTENSITY_KEYS, daylight) * 100) / 100;
+}
+
 /**
  * Tick offset for the `?time=` URL hook: `night` = 70% of the day (22:48), named
  * moments (dawn 05:30, morning 09:00, midday 12:00, afternoon 15:00, evening 19:30)

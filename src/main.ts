@@ -149,7 +149,7 @@ import {
   stepAutoNavigate,
   type SquadStance,
 } from "./sim/tactics";
-import { clockText, dayPhase, dayTimeOffset } from "./sim/daynight";
+import { clockText, dayPhase, dayTimeOffset, heroLightIntensity, heroLightRadius } from "./sim/daynight";
 import { HeroUi } from "./heroui";
 import { staminaMax } from "./sim/mechanics";
 import { jsonUnique } from "./sim/affixes";
@@ -8123,6 +8123,19 @@ void renderer
       dayNight: () => {
         const t = sim.tick + sim.dayOffset;
         return { clock: clockText(t), phase: dayPhase(t), daylight: sim.daylight };
+      },
+      nightLighting: () => {
+        const dl = renderer.fxEngine.dynamicLighting;
+        const d = sim.daylight;
+        return {
+          daylight: d,
+          heroRadius: heroLightRadius(d),
+          heroIntensity: heroLightIntensity(d),
+          ambient: dl.computeAmbientColor(d),
+          biome: dl.getBiome(),
+          maxLights: dl.getMaxLights(),
+          lightingEnabled: dl.isEnabled(),
+        };
       },
       npcRoutines: () =>
         sim.towns.flatMap((t, ti) =>

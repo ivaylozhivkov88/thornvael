@@ -7,6 +7,7 @@
  * - Zeroes flame flicker when reducedMotion is true
  */
 
+import { heroLightIntensity } from '../sim/daynight';
 import { type FxConfig } from './config';
 import { FxPool } from './pool';
 import { type SpellSchool, getSpellSchoolPalette } from './spell-vfx';
@@ -125,8 +126,80 @@ const KIND_PRIORITY: Readonly<Record<LightSourceKind, number>> = {
   lava: 40,
 };
 
-const MAX_MOBILE_LIGHTS_HIGH = 18;
-const MAX_TRANSIENT_SPELL_LIGHTS = 12;
+export const MAX_MOBILE_LIGHTS_HIGH = 18;
+/** Pool size for transient spell lights; also the ceiling of spell lights in one frame. */
+export const MAX_TRANSIENT_SPELL_LIGHTS = 12;
+/** Core ceiling shared by the pool and the per-frame cap (hero + spells + world lights ≤ 18). */
+export const MAX_LIGHTS_TOTAL = MAX_MOBILE_LIGHTS_HIGH;
+
+type ArtificialLightKind = 'torch' | 'shrine' | 'lava' | 'campfire' | 'town';
+
+/**
+ * Artificial light intensity by phase (paket18-020 §3.3): [day, dusk, night].
+ * Keyed on daylight: day ≥ 200, dusk 130–200 (peak at 165), night < 130; smoothstep between.
+ * `town` is not listed in 020 §3.3 (town centres are gathered as `torch` and use the torch row);
+ * its row follows the earlier paket17 0.55→1.0 guidance if ever passed explicitly.
+ */
+export const ARTIFICIAL_LIGHT_INTENSITY: Readonly<Record<ArtificialLightKind, readonly [number, number, number]>> = {
+  torch: [0.25, 0.75, 1.0],
+  shrine: [0.6, 0.85, 1.0],
+  lava: [0.8, 0.95, 1.1],
+  campfire: [0.3, 0.85, 1.0],
+  town: [0.55, 0.8, 1.0],
+};
+
+export const ARTIFICIAL_LIGHT_DAY = 200;
+export const ARTIFICIAL_LIGHT_DUSK_PEAK = 165;
+export const ARTIFICIAL_LIGHT_NIGHT = 130;
+
+function clampStep(t: number): number {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
+/** Artificial light intensity multiplier for a daylight value (see table above). */
+export function artificialLightIntensity(kind: LightSourceKind, daylight: number): number {
+  if (kind === 'hero') return heroLightIntensity(daylight);
+  if (kind === 'spell') return 0.95;
+  const row = ARTIFICIAL_LIGHT_INTENSITY[kind as ArtificialLightKind];
+  if (!row) return 1;
+  const [day, dusk, night] = row;
+  if (daylight >= ARTIFICIAL_LIGHT_DAY) return day;
+  if (daylight >= ARTIFICIAL_LIGHT_DUSK_PEAK) {
+    const t = (ARTIFICIAL_LIGHT_DAY - daylight) / (ARTIFICIAL_LIGHT_DAY - ARTIFICIAL_LIGHT_DUSK_PEAK);
+    return Math.round((day + (dusk - day) * clampStep(t)) * 1000) / 1000;
+  }
+  if (daylight >= ARTIFICIAL_LIGHT_NIGHT) {
+    const t = (ARTIFICIAL_LIGHT_DUSK_PEAK - daylight) / (ARTIFICIAL_LIGHT_DUSK_PEAK - ARTIFICIAL_LIGHT_NIGHT);
+    return Math.round((dusk + (night - dusk) * clampStep(t)) * 1000) / 1000;
+  }
+  return night;
+}
+
+/** Default intensity for a light whose caller did not pass one (paket18-020 §3.3 + §3.4). */
+export function defaultLightIntensity(kind: LightSourceKind, daylight: number): number {
+  if (kind === 'hero') return heroLightIntensity(daylight);
+  if (kind === 'spell') return 0.95;
+  return artificialLightIntensity(kind, daylight);
+}
+
+/** Warm dawn/dusk ambient shift from paket18-020 §3.2: daylight 130..215, triangular peak at 175. */
+export const WARM_TINT_MIN_DAYLIGHT = 130;
+export const WARM_TINT_PEAK_DAYLIGHT = 175;
+export const WARM_TINT_MAX_DAYLIGHT = 215;
+export const WARM_TINT_DELTA: readonly [number, number, number] = [18, 4, -22];
+
+/** Weight 0..1 of the warm tint (peaks at daylight 175); underground biomes take half. */
+export function warmTintWeight(daylight: number, biome?: string): number {
+  if (daylight <= WARM_TINT_MIN_DAYLIGHT || daylight >= WARM_TINT_MAX_DAYLIGHT) return 0;
+  const raw =
+    daylight <= WARM_TINT_PEAK_DAYLIGHT
+      ? (daylight - WARM_TINT_MIN_DAYLIGHT) / (WARM_TINT_PEAK_DAYLIGHT - WARM_TINT_MIN_DAYLIGHT)
+      : (WARM_TINT_MAX_DAYLIGHT - daylight) / (WARM_TINT_MAX_DAYLIGHT - WARM_TINT_PEAK_DAYLIGHT);
+  const key = normalizeLightingBiome(biome ?? 'forest');
+  const half = key === 'crypt' || key === 'caldera' ? 0.5 : 1;
+  return Math.max(0, Math.min(1, raw * half));
+}
 
 export function normalizeLightingBiome(biome?: string): string {
   if (!biome) return 'forest';
@@ -199,7 +272,7 @@ export class DynamicLightingSystem {
   private readonly resolved: ResolvedLight[] = [];
 
   constructor(private config: FxConfig, maxLightsHigh = MAX_MOBILE_LIGHTS_HIGH) {
-    this.maxLightsHigh = Math.max(1, Math.floor(maxLightsHigh));
+    this.maxLightsHigh = Math.max(1, Math.min(MAX_LIGHTS_TOTAL, Math.floor(maxLightsHigh)));
     this.spellLights = new FxPool<TransientSpellLight>(
       MAX_TRANSIENT_SPELL_LIGHTS,
       createTransientLight,
@@ -237,9 +310,9 @@ export class DynamicLightingSystem {
   setHeroLight(
     x: number,
     y: number,
-    radius = 190,
+    radius = 195,
     color = DEFAULT_LIGHT_COLORS.hero,
-    intensity = 1,
+    intensity?: number,
   ): void {
     this.heroLight = {
       kind: 'hero',
@@ -293,7 +366,7 @@ export class DynamicLightingSystem {
     return slot;
   }
 
-  /** Compute ambient multiply RGB [0..255] from biome profile and sim daylight [0..255]. */
+  /** Compute ambient multiply RGB [0..255] from biome profile and sim daylight [75..255]. */
   computeAmbientColor(daylight: number): [number, number, number] {
     const profile = getLightingBiomeProfile(this.biome);
     // sim.daylight spans 75 (deep night) to 255 (noon)
@@ -302,7 +375,15 @@ export class DynamicLightingSystem {
     const r = Math.round(profile.nightAmbient[0] + (profile.dayAmbient[0] - profile.nightAmbient[0]) * dayFactor);
     const g = Math.round(profile.nightAmbient[1] + (profile.dayAmbient[1] - profile.nightAmbient[1]) * dayFactor);
     const b = Math.round(profile.nightAmbient[2] + (profile.dayAmbient[2] - profile.nightAmbient[2]) * dayFactor);
-    return [r, g, b];
+    // Warm dawn/dusk tint (paket18-020 §3.2): daylight 130..215, triangular peak at 175.
+    const w = warmTintWeight(clamped, this.biome);
+    if (w <= 0) return [r, g, b];
+    const clampByte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+    return [
+      clampByte(r + WARM_TINT_DELTA[0] * w),
+      clampByte(g + WARM_TINT_DELTA[1] * w),
+      clampByte(b + WARM_TINT_DELTA[2] * w),
+    ];
   }
 
   /** Advance flicker clock and transient spell light lifetimes. */
@@ -333,6 +414,7 @@ export class DynamicLightingSystem {
     zoom: number,
     viewW: number,
     viewH: number,
+    daylight = 255,
   ): readonly ResolvedLight[] {
     this.resolved.length = 0;
     if (!this.isEnabled() || viewW <= 0 || viewH <= 0 || zoom <= 0) {
@@ -342,7 +424,7 @@ export class DynamicLightingSystem {
     this.candidates.length = 0;
 
     if (this.heroLight) {
-      this.pushCandidate(this.heroLight, camX, camY, zoom, viewW, viewH);
+      this.pushCandidate(this.heroLight, camX, camY, zoom, viewW, viewH, daylight);
     }
 
     this.spellLights.forEachActive((sl) => {
@@ -361,22 +443,28 @@ export class DynamicLightingSystem {
         zoom,
         viewW,
         viewH,
+        daylight,
       );
     });
 
     for (let i = 0; i < this.frameLights.length; i++) {
-      this.pushCandidate(this.frameLights[i]!, camX, camY, zoom, viewW, viewH);
+      this.pushCandidate(this.frameLights[i]!, camX, camY, zoom, viewW, viewH, daylight);
     }
 
     if (this.candidates.length > this.maxLightsHigh) {
       this.candidates.sort((a, b) => b.priority - a.priority);
     }
 
-    const cap = Math.min(this.maxLightsHigh, this.candidates.length);
+    const cap = Math.min(this.maxLightsHigh, MAX_LIGHTS_TOTAL, this.candidates.length);
     const profile = getLightingBiomeProfile(this.biome);
+    let spellCount = 0;
 
-    for (let i = 0; i < cap; i++) {
+    for (let i = 0; i < this.candidates.length && this.resolved.length < cap; i++) {
       const c = this.candidates[i]!;
+      if (c.kind === 'spell') {
+        if (spellCount >= MAX_TRANSIENT_SPELL_LIGHTS) continue;
+        spellCount++;
+      }
       const flickerAmp = this.config.reducedMotion ? 0 : (c.flicker ?? defaultFlicker(c.kind));
       const phase = (c.x * 0.037 + c.y * 0.053) % (Math.PI * 2);
       const flickerMul =
@@ -390,7 +478,8 @@ export class DynamicLightingSystem {
       const screenX = c.x * zoom - camX;
       const screenY = c.y * zoom - camY;
       const screenRadius = Math.max(4, c.radius * zoom * flickerMul);
-      const intensity = Math.max(0.05, Math.min(1.5, (c.intensity ?? 1) * flickerMul));
+      const baseIntensity = c.intensity ?? defaultLightIntensity(c.kind, daylight);
+      const intensity = Math.max(0.05, Math.min(1.5, baseIntensity * flickerMul));
       const baseAdd = c.kind === 'spell' ? 0.34 : c.kind === 'lava' ? 0.24 : c.kind === 'campfire' ? 0.22 : 0.17;
 
       this.resolved.push({
@@ -415,6 +504,7 @@ export class DynamicLightingSystem {
     zoom: number,
     viewW: number,
     viewH: number,
+    daylight: number,
   ): void {
     const sx = input.x * zoom - camX;
     const sy = input.y * zoom - camY;
@@ -424,7 +514,11 @@ export class DynamicLightingSystem {
     const dx = sx - viewW * 0.5;
     const dy = sy - viewH * 0.5;
     const distNorm = Math.hypot(dx, dy) / Math.max(1, Math.hypot(viewW, viewH));
-    const priority = KIND_PRIORITY[input.kind] * (input.intensity ?? 1) - distNorm * 10;
+    // Hero light always wins the cap; others by KIND_PRIORITY × intensity minus distance.
+    const priority =
+      input.kind === 'hero'
+        ? Number.MAX_SAFE_INTEGER
+        : KIND_PRIORITY[input.kind] * (input.intensity ?? defaultLightIntensity(input.kind, daylight)) - distNorm * 10;
     this.candidates.push({ ...input, priority });
   }
 
@@ -453,7 +547,7 @@ export class DynamicLightingSystem {
     const scaleX = lowW / viewW;
     const scaleY = lowH / viewH;
     const [ar, ag, ab] = this.computeAmbientColor(daylight);
-    const lights = this.resolveVisibleLights(camX, camY, zoom, viewW, viewH);
+    const lights = this.resolveVisibleLights(camX, camY, zoom, viewW, viewH, daylight);
 
     if (mulCtx) {
       mulCtx.clearRect(0, 0, lowW, lowH);
@@ -515,8 +609,7 @@ export class DynamicLightingSystem {
   }
 }
 
-function defaultFlicker(kind: LightSourceKind): number {
-  switch (kind) {
+function defaultFlicker(kind: LightSourceKind): number {  switch (kind) {
     case 'torch':
       return 0.07;
     case 'campfire':
