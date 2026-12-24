@@ -71999,6 +71999,78 @@
       "license": "own",
       "source": "Playwright Chrome headless production preview (tools/paket19-c1-live.mjs / paket19-voss-qa.mjs)",
       "note": "In-game evidence: Matriarch Voss, death frame"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-keying-closeup-arms.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Keying QA closeup: arms/hands edges"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-keying-closeup-head.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Keying QA closeup: head/braid/armor edges"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-keying-closeup-legs.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Keying QA closeup: legs/feet/leaf skirt edges"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-keying-composite.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Keying QA composite (heroine walk frame) on dark/checkerboard background"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-ashkarath.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for ashkarath"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-gorrathul.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for gorrathul"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-hero-female.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for hero-female"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-hero-male.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for hero-male"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-morvessa.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for morvessa"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-velen.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for velen"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-vesperion.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for vesperion"
+    },
+    {
+      "path": "docs/screenshots/paket20-c0-walk-voss.png",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket20-qa-screens.mjs / tools/paket19-keying.mjs",
+      "note": "Walk audit strip (E and S direction GIF frames decoded) for voss"
     }
   ],
   "townart/portrait-necromancer.png": {
