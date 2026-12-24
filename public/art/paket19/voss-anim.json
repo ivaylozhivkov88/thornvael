@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "paket": 19,
+  "unit": "paket12-010",
+  "actorId": "matriarch-voss",
+  "source": "Ivan paket19 tasks 013 (walk) + 014 (attack/death/hurt); keyed + baseline-normalised by tools/paket19-voss-normalize.mjs",
+  "directions": 16,
+  "directionOrder": ["S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE"],
+  "grid": "frames across columns, direction down rows (row 0 = S)",
+  "cell": [400, 400],
+  "pivot": [200, 398],
+  "baseline": 398,
+  "clips": {
+    "walk": { "file": "art/paket19/voss-walk.webp", "cols": 8, "rows": 16, "frames": 8, "ticksPerFrame": 2, "loop": true },
+    "attack": { "file": "art/paket19/voss-attack.webp", "cols": 4, "rows": 16, "frames": 4, "ticksPerFrame": 2, "loop": false },
+    "hit": { "file": "art/paket19/voss-hurt.webp", "cols": 2, "rows": 16, "frames": 2, "ticksPerFrame": 2, "loop": false },
+    "death": { "file": "art/paket19/voss-death.webp", "cols": 4, "rows": 16, "frames": 4, "ticksPerFrame": 3, "loop": false }
+  }
+}

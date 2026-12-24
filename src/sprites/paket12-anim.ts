@@ -19,6 +19,14 @@ import type { AnimationPose } from './combat-animation';
 import { DEFAULT_LOAD_TIMEOUT_MS, withTimeout } from './load-pool';
 import { hitFlashDecay } from './units';
 import { dir16SectorForSimDir } from './hero16';
+import {
+  PAKET19_VOSS_ANIM,
+  PAKET19_VOSS_CLIP_NAMES,
+  PAKET19_VOSS_UNIT,
+  vossFrameIndex,
+  vossRowForSector,
+  vossSheetSize,
+} from './paket19-voss';
 
 export const PAKET12_CLIP_NAMES = ['walk', 'idle', 'attack', 'hit', 'death', 'special'] as const;
 export type Paket12ClipName = (typeof PAKET12_CLIP_NAMES)[number];
@@ -100,7 +108,11 @@ export function keyMagentaRgba(d: Uint8ClampedArray, _w?: number, _h?: number): 
 export interface Paket12ClipFrames {
   meta: Paket12ClipMeta;
   base: Texture;
+  /** One static cell per sector (paket12/13/14/15 grid) OR multi-frame: sector-major
+   *  layout `frames[sector * frameCount + frame]` (paket19 Voss sheets). */
   frames: Texture[];
+  /** Frames per direction; 1 (default) = static cell per direction. */
+  frameCount?: number;
 }
 
 export class Paket12Atlas {
@@ -126,12 +138,19 @@ export class Paket12Atlas {
     return [...this.clips.keys()];
   }
 
+  /** Frames per direction of a clip (1 = static cell per direction). */
+  frameCount(clip: Paket12ClipName): number {
+    return this.clips.get(clip)?.frameCount ?? 1;
+  }
+
   /** Texture for one 16-dir cell of a clip. Sector = DIR16_SECTORS index (0=S .. 15=SSW). */
-  frame(clip: Paket12ClipName, sector: number): { texture: Texture; meta: Paket12ClipMeta } | null {
+  frame(clip: Paket12ClipName, sector: number, frameIndex = 0): { texture: Texture; meta: Paket12ClipMeta } | null {
     const c = this.clips.get(clip);
     if (!c) return null;
     const s = ((Math.round(sector) % 16) + 16) % 16;
-    const frame = c.frames[s]!;
+    const fc = c.frameCount ?? 1;
+    const f = Math.max(0, Math.min(fc - 1, Math.round(frameIndex)));
+    const frame = c.frames[s * fc + f]!;
     return { texture: frame, meta: c.meta };
   }
 
@@ -192,6 +211,62 @@ function defaultSheetDecoder(): (url: string, meta: Paket12ClipMeta, timeoutMs: 
   };
 }
 
+/**
+ * Paket19 multi-frame Voss sheets (walk 8 / attack 4 / hurt 2 / death 4 frames x 16 dirs).
+ * Returns null when any of the four sheets cannot be decoded, so the caller falls back to
+ * the old paket13/paket12 clips from anim.json.
+ */
+async function loadPaket19VossClips(
+  unit: string,
+  base: string,
+  decode: (url: string, meta: Paket12ClipMeta, timeoutMs: number) => Promise<Texture>,
+  timeoutMs: number,
+): Promise<Map<Paket12ClipName, Paket12ClipFrames> | null> {
+  const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
+  const [cw, ch] = PAKET19_VOSS_ANIM.cell;
+  try {
+    for (const clip of PAKET19_VOSS_CLIP_NAMES) {
+      const cm: Paket12ClipMeta = {
+        file: PAKET19_VOSS_ANIM.clips[clip].file,
+        sheet: vossSheetSize(PAKET19_VOSS_ANIM.clips[clip]),
+        cell: [cw, ch],
+        pivot: [PAKET19_VOSS_ANIM.pivot[0], PAKET19_VOSS_ANIM.pivot[1]],
+        baseline: PAKET19_VOSS_ANIM.baseline,
+        cols: PAKET19_VOSS_ANIM.clips[clip].cols,
+        rows: PAKET19_VOSS_ANIM.clips[clip].rows,
+      };
+      const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
+      const texW = Math.round(tex.width);
+      const texH = Math.round(tex.height);
+      if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
+        tex.destroy(true);
+        throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
+      }
+      const frames: Texture[] = [];
+      for (let s = 0; s < 16; s++) {
+        const row = vossRowForSector(s);
+        for (let f = 0; f < cm.cols; f++) {
+          frames.push(
+            new Texture({
+              source: tex.source,
+              frame: new Rectangle(f * cw, row * ch, cw, ch),
+            }),
+          );
+        }
+      }
+      clips.set(clip, { meta: cm, base: tex, frames, frameCount: cm.cols });
+    }
+    return clips;
+  } catch (err) {
+    console.warn(`[paket19] ${unit} multi-frame Voss sheets unavailable, using paket13/paket12 fallback:`, err);
+    for (const c of clips.values()) {
+      for (const f of c.frames) f.destroy(false);
+      c.base.destroy(true);
+    }
+    return null;
+  }
+}
+
 /** Load (once) and cache the keyed 16-dir atlas for one paket12 unit. */
 export function loadPaket12Atlas(
   unit: string,
@@ -206,6 +281,12 @@ export function loadPaket12Atlas(
   const base = import.meta.env?.BASE_URL ?? '/';
   const decode = paket12SheetDecoder ?? defaultSheetDecoder();
   const promise = (async () => {
+    // Paket19 Claim 1: Matriarch Voss uses the new multi-frame 16-dir sheets when present;
+    // any missing/failed sheet falls back to the old anim.json clips below.
+    if (unit === PAKET19_VOSS_UNIT) {
+      const vossClips = await loadPaket19VossClips(unit, base, decode, timeoutMs);
+      if (vossClips) return new Paket12Atlas(unit, vossClips);
+    }
     const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
     for (const clip of PAKET12_CLIP_NAMES) {
       const cm = meta.clips[clip];
@@ -339,6 +420,9 @@ export class Paket12AnimSprite extends Container {
   private flashLastTick = -1;
   private prevClip = '';
   private sector = -1;
+  private animFrame = 0;
+  private lastTick = -1;
+  private tickAnchorNow = -1;
   private readonly baseScale: number;
   private specialUntilTick = -1;
   private currentTint = 0xffffff;
@@ -398,9 +482,25 @@ export class Paket12AnimSprite extends Container {
     this.requestedClip = sel.requestedClip;
     this.resolvedClip = sel.clip;
     this.fallback = sel.fallback;
-    const key = `${sel.clip}/${sector}`;
+    // Smooth sub-tick phase (render frame rate) for multi-frame clips; 40 ms = 25 Hz sim tick.
+    const now = typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : -1;
+    if (now >= 0) {
+      if (this.lastTick !== tick || this.tickAnchorNow < 0) {
+        this.tickAnchorNow = now;
+        this.lastTick = tick;
+      }
+    }
+    const frac = now >= 0 && this.tickAnchorNow >= 0 ? Math.max(0, Math.min(1, (now - this.tickAnchorNow) / 40)) : 0;
+    const clock = tick + frac;
+    const fc = this.atlas.frameCount(sel.clip);
+    let animFrame = 0;
+    if (fc > 1) {
+      animFrame = vossFrameIndex(sel.clip as 'walk' | 'attack' | 'hit' | 'death', moving, (pose?.age ?? 0) + frac, clock, pose?.clip);
+    }
+    this.animFrame = animFrame;
+    const key = fc > 1 ? `${sel.clip}/${sector}#${animFrame}` : `${sel.clip}/${sector}`;
     if (key !== this.frameKey) {
-      const f = this.atlas.frame(sel.clip, sector);
+      const f = this.atlas.frame(sel.clip, sector, animFrame);
       if (f) {
         this.setPlacement(f.meta);
         this.sprite.texture = f.texture;
@@ -440,6 +540,8 @@ export class Paket12AnimSprite extends Container {
       unit: this.atlas.unit,
       frame: this.frameKey,
       sector: this.sector,
+      animFrame: this.animFrame,
+      frameCount: this.atlas.frameCount(this.resolvedClip),
       requestedClip: this.requestedClip,
       resolvedClip: this.resolvedClip,
       fallback: this.fallback,
