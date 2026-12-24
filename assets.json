@@ -70937,6 +70937,498 @@
       "license": "own",
       "source": "Playwright live capture (tools/phase5-npc-live.mjs)",
       "note": "Phase 5 NPC story routines live evidence (production build, Chrome 1280x720): phase5-town-night-routine"
+    },
+    {
+      "path": "public/art/paket18/paket18-004-1-work.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-004-2-chores.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-004-3-carrying.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-004-4-social.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-005-1-redmarsh.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-005-2-oakhaven-work.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-005-3-oakhaven-specialists.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-005-4-ironcamp.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-006-a-lager-pat-act1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-006-b-pat-ruini-act1-2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-006-c-mina-lager-act2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-006-contact.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-006-d-pristanishte-ruini-act3-4.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-007-a-instrumenti.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-007-b-nosim-rekvizit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-007-c-lager-pristanishte-mina.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-007-contact.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-015-01-pryski-lokvi.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-015-02-snyag-natrupvane.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-015-03-magla-sloeve.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-015-04-lista-prah-malniya.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-016-act1-roofs-roads.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed; recompressed q100 under the 3 MiB check:repo limit without changing content (2048x2048, 4x4 grid unchanged; sha256 ab9824659d9a57967f7c1d1bc4e1adadf9f29574c98a9596783e2dd1f8229ff4, 3703636 -> 1458554 bytes)"
+    },
+    {
+      "path": "public/art/paket18/paket18-016-act1-trees-grass.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed; recompressed q100 under the 3 MiB check:repo limit without changing content (2048x2048, 4x4 grid unchanged; sha256 6428a73d07102a7c3b48d4213dedd06cc107bd82ae1ca97ff72d6aa09bbaac7c, 3172732 -> 1191980 bytes)"
+    },
+    {
+      "path": "public/art/paket18/paket18-016-act1-water-bridges.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-016-act2-4-accents.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-019-contact1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-019-contact2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-dusk-hound-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-dusk-hound-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-dusk-hound-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-dusk-hound-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-dusk-hound-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-mire-lantern-wisp-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-mire-lantern-wisp-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-mire-lantern-wisp-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-mire-lantern-wisp-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-022-mire-lantern-wisp-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-lanternless-king-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-lanternless-king-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-lanternless-king-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-lanternless-king-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-lanternless-king-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-starless-stalker-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-starless-stalker-death.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-starless-stalker-hit.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-starless-stalker-special.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-023-starless-stalker-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-026-contact-022.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-026-contact-023.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-028-01-sergii-navesi.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-028-02-stoki.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-028-03-vezni-tabeli-znamena.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-028-04-varianty-akt-sezon.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-030-a-mebeli.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-030-b-halbi-hrana-sveshti.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-030-c-instrumenti-legla-tabeli.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-030-contact.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-030-d-varianti-po-akt.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-035-a-banners-garlands.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-035-b-funeral-candles.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-035-c-caravan-crates.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-035-d-torches-stalls.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-041-contact-sheet.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-041-patnici-16posoki-walk.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-041-razboynici-16posoki-walk-attack.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-041-rekvizit-karutsi-lager-kapan-tabeli.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-041-rekvizit-stranni-sreshti.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-047-1-act-boss-phases.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed; recompressed q100 under the 3 MiB check:repo limit without changing content (2048x2048, 4x4 grid unchanged; sha256 d9ad8e03344f4983ad9365e6729fe8e0e47be629aa6217d8cfa4681ee47f36e1, 3461464 -> 1657218 bytes)"
+    },
+    {
+      "path": "public/art/paket18/paket18-047-2-other-boss-phases.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-047-3-boss-telegraphs.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-047-4-arena-elements.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-047-contact.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-056-057-contact.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-056-chests.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-056-entrances.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-056-tracks.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-056-traps-altars.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-057-inscriptions.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-057-maps.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-D-contact-1.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-D-contact-2.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },
+    {
+      "path": "public/art/paket18/paket18-blockA-contact.webp",
+      "license": "own",
+      "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
+      "note": "Decoded from .webp.b64 (paket18); b64 removed"
     }
   ],
   "townart/portrait-necromancer.png": {
