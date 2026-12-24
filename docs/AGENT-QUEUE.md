@@ -32,6 +32,21 @@ Claim формат в колона „Статус“: `IN PROGRESS <агент>
 - Push дисциплина оттук: един commit + един push на завършена подзадача след локална проверка; без частични push-ове.
 - РЕЗУЛТАТ (2026-12-17 вечерта): CI 50106124906 success + Deploy 50106124973 success на един и същ HEAD `236934be`. Връщам се към опашката; следващ Ember claim: Q143.1.
 
+## DeepSeek — 2026-12-24 (пакет 18, paperdoll A, бойна плавност D2, NPC spawn)
+
+Регистър на задачите на DeepSeek от 24.12 (синхронизирано 2026-12-24 16:00 Sofia; реалният HEAD е в `STATE.md`/`docs/DEEPSEEK-STATUS.md`).
+
+| Задача | Агент / worktree | Статус | Commit-и / run ID-та |
+|---|---|---|---|
+| Paket 18 Claim 1 — 20-минутен ден + daylight крива | DeepSeek `_wt-p18c1int` | DONE | `46f0b9e4` — CI `51568791373` + Deploy `51568791324` success |
+| Paket 18 Claim 2 — нощна тъмнина + светлини (hero 120→195, топъл tint, campfire 256 dormant, таван 18 светлини) | DeepSeek `_wt-p18c2int` | DONE | `21b45758` — CI `51573862305` + Deploy `51573862291` success |
+| Paket 18 Claim 3 — магазин 07:00–19:00 затворен нощем + хан „Rest until dawn“ до 06:00, default старт 07:00 | DeepSeek `_wt-p18c3int` | DONE | `15fa6f6c` (код `119583ef`) — CI `51582741993` + Deploy `51582742014` success |
+| Paperdoll фикс вариант A — стартова туника Padded Jerkin + ботуши Sandals в `startState()` | DeepSeek `_wt-dollAint` | DONE | `82cedf5c` (код `1e695d01`) — CI `51588081143` + Deploy `51588081181` success; `docs/PAPERDOLL-FIX-A.md` |
+| Бойна плавност по еталон D2 (easing/интерполация, walk по дистанция, attack windup→impact→recovery, врагове hit/death/трупове, hit-stop + knockback) | **IN PROGRESS DeepSeek 14:40 Sofia** — `_wt-combat` → `_wt-csint` | **IN PROGRESS DeepSeek 14:40 Sofia** — качена `7c3f4033`, чака зелен CI+Deploy чифт (`51598866888` / `51598866882`) | `17d91fc1` → `7b587be0` + provenance `3c4e065f` + статус `43dc3bd0`; критерии: easing/интерполация за време и позиция (без подмяна на прерисувани крайници), walk по изминато разстояние, щета на impact, движение по време на recovery, видима hit реакция/пълна death/трупове остават, hit-stop+отхвърляне (0 при reducedMotion), тестове + скрийншоти/видео преди/след, `docs/COMBAT-SMOOTHNESS-D2.md` |
+| Spawn на 37 блокирани NPC (22 градски + 15 полеви) по хъбове | DeepSeek — СЛЕДВАЩА (`_wt-npc-town`, `_wt-npc-oak`, `_wt-npc-high`) | TODO — след зелен чифт на бойната плавност | Пакет `D:\downloads\thornvael-npc-spawn-paket-deepseek.md`: Thornwick Act 1 (4 NPC) → Oakhaven Act 3 (20 = 15+5) → Highcrest Act 4 (13 = 3+10); една задача = един batched push + guard тест + скрийншот за всеки NPC + зелен CI+Deploy чифт; home POI от `npc-routines.json`; при зает/непроходим tile или дублиране → BLOCKED без местене; полевите Act 3/4 в хъба по home POI (по пакета) — чакат решение на Ивайло дали само в мисии |
+| Изясняване на NPC бройката 37 срещу 31 | DeepSeek | DONE (документи) | 75 NPC = 29 градски + 46 полеви; в актовите карти по id: 38 (7 градски + 31 полеви); само в данни: **37 = 22 градски + 15 полеви** (0 в `src/missions/*.map.json`); старото „22+9“ беше неточно (15 полеви, не 9); пълен списък по хъб в `TASKS.md` |
+| Paket 18 остатък (сезони, нощни врагове, бос фази, слухове, скрити места, срещи, цени за сън, save схема) | — | чака „да“ от Ивайло | механика по механика; нищо не се пипа без изрично решение |
+
 ## Активни задачи
 
 | № | Задача | Агент | Статус | Източник / бележки |
