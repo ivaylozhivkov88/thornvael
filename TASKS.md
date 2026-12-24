@@ -4,22 +4,22 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-24 16:55 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-24 17:35 Sofia (DeepSeek)
 
-За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `436ad09e`** (Thornwick NPC spawn частично + регистри sync); CI `51607434390` / Deploy `51607434255` вървят. Зелен чифт днес: `4a6eef87` (CI `51602344076` + Deploy `51602344190`), `e0ad6ed8`, `82cedf5c`, `15fa6f6c`, `91fc6596`, `21b45758`, `46f0b9e4`, `c556c652`, `ff72a9ad`, `f75f7a3f`.
+За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `8f5a3e8d`** (Paket 19 Claim 0 + sync); CI `51612768297` success, Deploy `51612768316` в ход. Зелени чифтове днес: `436ad09e` (CI `51607434390` + Deploy `51607434255`), `4a6eef87` (CI `51602344076` + Deploy `51602344190`), `e0ad6ed8`, `82cedf5c`, `15fa6f6c`, `91fc6596`, `21b45758`, `46f0b9e4`, `c556c652`, `ff72a9ad`, `f75f7a3f`.
 
 | Задача | Собственик | Текущ статус |
 |---|---|---|
 | Paket 18 Claim 1–3 | DeepSeek | **DONE — ЗЕЛЕНИ** `46f0b9e4`, `21b45758`, `15fa6f6c` |
 | Paperdoll фикс вариант A | DeepSeek | **DONE — ЗЕЛЕНО** `82cedf5c` (CI `51588081143` + Deploy `51588081181`) |
-| Бойна плавност по еталон D2 | DeepSeek | **DONE — ЗЕЛЕНО** `4a6eef87` (CI `51602344076` + Deploy `51602344190`); 20 скрийншота + webm; `docs/COMBAT-SMOOTHNESS-D2.md` |
-| NPC spawn Thornwick (Act 1, 4 NPC) | DeepSeek | **Dunstan DONE** (`75739a72`, 10,11, скрийншоти); **3 BLOCKED → в ход fix** по решение на Ивайло (`_wt-npc-th2`): Marlow 12,13 + Edda 26,13 upgrade по id; Vaelen на най-близко свободно съседно място в академията (Scribe остава 22,14); guard тест + скрийншоти на тримата |
-| Paket 19 Claim 0 — SHA 219/219 + keying pipeline + таблица 140 листа | DeepSeek | **DONE локално → качено** (`91c89557` върху `436ad09e`): `tools/paket19-keying.mjs`, `tools/paket19-verify-originals.mjs`, `docs/PAKET19-SHEETS.md` (140 листа), `docs/PAKET19-CLAIM0.md`, 3 QA PNG с provenance; тестови листове 001/021 → 0 остатъчни розови пиксела; `check:repo` 16998; чака зелен чифт |
-| NPC spawn Oakhaven (20) + Highcrest (13) | DeepSeek | **СЛЕДВАТ** след Thornwick fix; всяка batched push + зелен чифт + скрийншот за всеки NPC |
-| Paket 19 Claim 1–5 (Voss пренормализация; герой мъж+жена; босове; врагове+наемници; idle+финален) | DeepSeek | **СЛЕДВАТ** по реда; всеки със зелен чифт, скрийншот в играта, provenance, регистри sync |
+| Бойна плавност по еталон D2 | DeepSeek | **DONE — ЗЕЛЕНО** `4a6eef87` (CI `51602344076` + Deploy `51602344190`); 20 скрийншота + webm |
+| NPC spawn Thornwick (Act 1, 4 NPC) | DeepSeek | **DONE — качен в очакване на зелен чифт** (`72fe85f0` + provenance `2bd09c8f` върху `8f5a3e8d`): Dunstan 10,11; Marlow 12,13 + Edda 26,13 upgrade по id (решение на Ивайло); Vaelen на (23,14) до academy POI, Scribe 22,14; guard 7/7; скрийншоти на тримата; `docs/NPC-SPAWN-THORNWICK.md` |
+| Paket 19 Claim 0 — SHA 219/219 + keying pipeline + таблица 140 листа | DeepSeek | **DONE — качено** (`8f5a3e8d`): `tools/paket19-*.mjs`, `docs/PAKET19-SHEETS.md`, `docs/PAKET19-CLAIM0.md`, 3 QA PNG; CI `51612768297` success, Deploy `51612768316` в ход |
+| NPC spawn Oakhaven (20) + Highcrest (13) | DeepSeek | **СЛЕДВАТ** след зеления чифт на Thornwick fix |
+| Paket 19 Claim 1–5 (Voss пренормализация; герой мъж+жена; босове; врагове+наемници; idle+финален) | DeepSeek | **СЛЕДВАТ** по реда (след NPC spawn); всеки със зелен чифт, скрийншот в играта, provenance, регистри sync |
 | Paket 18 остатък / paket13 50–52/57–60 / paket15/16 / Q10/VEL / P0 блокери | — | чакат „да“/ред; играта НЕ е player-ready |
 
-Pill 16:53 Sofia 24.12: ден 183.7M = 2.06% от периода (мек таван 2.95%); седмица 67.72%; период pill 68.80% + ~16.4% корекция ≈ реално ~85.2% (остатък ~14.8% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
+Pill 17:30 Sofia 24.12: ден 195.3M = 2.19% от периода (мек таван 2.95%); седмица 68.29%; период pill 68.93% + ~16.4% корекция ≈ реално ~85.3% (остатък ~14.7% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
 
 ## Синхронизация с общата опашка — 2026-12-24 16:00 Sofia (DeepSeek)
 
